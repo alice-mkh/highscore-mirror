@@ -80,6 +80,15 @@ private class Games.CollectionsMainPage : Gtk.Bin {
 
 	private Gtk.Widget add_collection (Object item) {
 		var collection_icon_view = new CollectionIconView (item as Collection);
+		collection_icon_view.secondary_click.connect (() => {
+			if (is_selection_mode)
+				return;
+
+			is_selection_mode = true;
+			if (item is UserCollection)
+				collection_icon_view.activate ();
+		});
+
 		if (item is UserCollection) {
 			bind_property ("is-selection-mode", collection_icon_view, "is-selection-mode", BindingFlags.DEFAULT);
 			collection_icon_view.notify["checked"].connect (() => {
