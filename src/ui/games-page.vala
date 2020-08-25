@@ -233,6 +233,14 @@ private class Games.GamesPage : Gtk.Bin {
 			selected_items_changed ();
 		});
 
+		game_icon.secondary_click.connect (() => {
+			if (is_selection_mode)
+				return;
+
+			is_selection_mode = true;
+			game_icon.activate ();
+		});
+
 		return game_icon;
 	}
 
