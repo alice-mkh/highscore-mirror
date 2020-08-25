@@ -54,7 +54,7 @@
           <object class="GamesGamesPage" id="games_page">
             <property name="visible">True</property>
             <property name="hexpand">True</property>
-            <property name="is-selection-mode" bind-source="GamesPlatformsPage" bind-property="is-selection-mode"/>
+            <property name="is-selection-mode" bind-source="GamesPlatformsPage" bind-property="is-selection-mode" bind-flags="bidirectional"/>
             <property name="is-search-empty" bind-source="GamesPlatformsPage" bind-property="is-search-empty" bind-flags="bidirectional"/>
             <signal name="game-activated" handler="on_game_activated"/>
           </object>

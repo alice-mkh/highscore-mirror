@@ -27,7 +27,7 @@
             <child>
               <object class="GamesGamesPage" id="collections_subpage">
                 <property name="visible">True</property>
-                <property name="is-selection-mode" bind-source="GamesCollectionsPage" bind-property="is-selection-mode"/>
+                <property name="is-selection-mode" bind-source="GamesCollectionsPage" bind-property="is-selection-mode" bind-flags="bidirectional"/>
                 <signal name="game-activated" handler="on_game_activated"/>
                 <signal name="gamepad-cancel-clicked" handler="on_subpage_back_clicked"/>
                 <style>
