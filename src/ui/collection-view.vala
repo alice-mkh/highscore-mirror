@@ -226,6 +226,14 @@ private class Games.CollectionView : Gtk.Box, UiView {
 			return true;
 		}
 
+		if (((keyval == Gdk.Key.Menu) || ((keyval == Gdk.Key.F10) &&
+		    (event.state & default_modifiers) == Gdk.ModifierType.SHIFT_MASK)) &&
+		    !collections_page.is_collection_empty && !is_empty_collection) {
+			toggle_select ();
+
+			return true;
+		}
+
 		if (is_empty_collection)
 			return false;
 
