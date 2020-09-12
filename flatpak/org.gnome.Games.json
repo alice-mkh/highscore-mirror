@@ -92,7 +92,8 @@
                 {
                     "type" : "git",
                     "url" : "https://gitlab.gnome.org/GNOME/tracker.git",
-                    "branch" : "tracker-2.3"
+                    "tag" : "2.3.6",
+                    "commit" : "5c27e06e6600122d4e2dc7a133e1b3149e76e4de"
                 }
             ]
         },
@@ -108,7 +109,9 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/grilo.git"
+                    "url" : "https://gitlab.gnome.org/GNOME/grilo.git",
+                    "tag" : "grilo-0.3.13",
+                    "commit" : "b3372233ee509676ab4408f049549c1020cff7a1"
                 }
             ],
             "cleanup" : [
@@ -148,7 +151,9 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/grilo-plugins.git"
+                    "url" : "https://gitlab.gnome.org/GNOME/grilo-plugins.git",
+                    "tag" : "grilo-plugins-0.3.12",
+                    "commit" : "2e8a97e73aed257ef3cbb09340d22478c4cd25e2"
                 }
             ],
             "cleanup" : [
@@ -165,7 +170,9 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://gitlab.freedesktop.org/libevdev/libevdev.git"
+                    "url" : "https://gitlab.freedesktop.org/libevdev/libevdev.git",
+                    "tag" : "libevdev-1.11.0",
+                    "commit" : "8855f1ac59a69d5bdff51e3f8980697f0127c270"
                 }
             ]
         },
@@ -178,7 +185,9 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/libmanette.git"
+                    "url" : "https://gitlab.gnome.org/GNOME/libmanette.git",
+                    "tag" : "0.2.6",
+                    "commit" : "f3fc99a3582845725dc3f56fe7ffdc1ae3019d0f"
                 }
             ]
         },
@@ -188,7 +197,9 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/retro-gtk.git"
+                    "url" : "https://gitlab.gnome.org/GNOME/retro-gtk.git",
+                    "tag" : "1.0.1",
+                    "commit" : "b5a8aaa36fab720e65b271e336333ded803a9121"
                 }
             ]
         },
