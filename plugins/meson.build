@@ -9,7 +9,6 @@ plugins = [
   'playstation',
   'sega-cd',
   'sega-saturn',
-  'steam',
   'turbografx-cd',
   'virtual-boy',
   'wii',
