@@ -1,7 +1,6 @@
 plugins = [
   'dreamcast',
   'game-cube',
-  'love',
   'mame',
   'ms-dos',
   'nintendo-3ds',
