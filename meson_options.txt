@@ -10,7 +10,6 @@ option (
 
 # Plugins
 # This must mirror the list in plugins/meson.build
-option ('desktop-plugin',       description: 'Support for desktop games',       type: 'boolean')
 option ('dreamcast-plugin',     description: 'Support for Dreamcast games',     type: 'boolean')
 option ('game-cube-plugin',     description: 'Support for GameCube games',      type: 'boolean')
 option ('libretro-plugin',      description: 'Support for Libretro games',      type: 'boolean')

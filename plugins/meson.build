@@ -1,5 +1,4 @@
 plugins = [
-  'desktop',
   'dreamcast',
   'game-cube',
   'libretro',
