@@ -21,7 +21,6 @@
         "--device=all",
         "--talk-name=org.freedesktop.Flatpak",
         "--filesystem=host:ro",
-        "--filesystem=~/.var/app/com.valvesoftware.Steam:ro",
         "--metadata=X-DConf=migrate-path=/org/gnome/Games/"
     ],
     "add-extensions": {
