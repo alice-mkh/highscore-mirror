@@ -22,7 +22,6 @@ plugins/wii/src/wii-plugin.c
 src/collection/dummy-add-collection.c
 src/collection/favorites-collection.c
 src/collection/recently-played-collection.c
-src/command/command-runner.c
 src/core/snapshot-manager.c
 src/dummy/dummy-platform.c
 src/gameinfo/gameinfo-disc-id-disc-title.c

@@ -19,9 +19,6 @@ vala_sources = [
   'collection/recently-played-collection.vala',
   'collection/user-collection.vala',
 
-  'command/command-error.vala',
-  'command/command-runner.vala',
-
   'core/core.vala',
   'core/cover.vala',
   'core/cover-loader.vala',
