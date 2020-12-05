@@ -16,7 +16,6 @@ mime_types = [
   'application/x-gd-rom-cue',
   'application/x-genesis-32x-rom',
   'application/x-genesis-rom',
-  'application/x-love-game',
   'application/x-mame-rom',
   'application/x-ms-dos-executable',
   'application/x-n64-rom',
