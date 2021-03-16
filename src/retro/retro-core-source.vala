@@ -37,13 +37,14 @@ public class Games.RetroCoreSource : Object {
 
 		var platform_id = platform.get_id ();
 		var firmware_manager = new FirmwareManager ();
-		var core = new RetroCore (core_descriptor);
 
 		if (core_descriptor == null) {
 			var mime_types = platform.get_mime_types ();
 
 			throw new RetroError.MODULE_NOT_FOUND ("No module found for platform “%s” and MIME types [ “%s” ].", platform_id, string.joinv ("”, “", mime_types));
 		}
+
+		var core = new RetroCore (core_descriptor);
 
 		firmware_manager.is_all_firmware_valid (core, platform);
 	}
