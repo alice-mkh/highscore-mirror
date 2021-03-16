@@ -1,3 +1,14 @@
+=============
+Version 40.rc
+=============
+
+* Fix a critical when trying to run a game that's missing a core
+
+* Translation updates
+ Czech
+ Indonesian
+ Italian
+
 ===============
 Version 40.beta
 ===============
