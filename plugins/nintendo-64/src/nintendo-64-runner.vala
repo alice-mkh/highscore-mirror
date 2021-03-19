@@ -112,7 +112,7 @@ private class Games.Nintendo64Runner : RetroRunner {
 		pak4 = n64_snapshot.pak4;
 	}
 
-	protected override void reset_with_snapshot (Snapshot? last_snapshot) throws Error {
+	protected override void reset_with_snapshot (Snapshot last_snapshot) throws Error {
 		base.reset_with_snapshot (last_snapshot);
 
 		if (last_snapshot == null) {

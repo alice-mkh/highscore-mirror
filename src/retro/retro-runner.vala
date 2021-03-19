@@ -219,27 +219,29 @@ public class Games.RetroRunner : Object, Runner {
 
 			tmp_save_dir = create_tmp_save_dir ();
 
-			if (snapshot != null)
+			if (snapshot != null) {
 				snapshot.copy_save_dir_to (tmp_save_dir);
-			else {
+			} else {
 				var path = get_fallback_save_directory_path ();
-
-				var save_ram_path = Path.build_filename (path, "save");
 				var save_dir = File.new_for_path (Path.build_filename (path, "save-dir"));
-
-				if (FileUtils.test (save_ram_path, FileTest.EXISTS) &&
-				    core.get_memory_size (Retro.MemoryType.SAVE_RAM) > 0)
-					core.load_memory (Retro.MemoryType.SAVE_RAM, save_ram_path);
 
 				FileOperations.copy_contents (save_dir, File.new_for_path (tmp_save_dir));
 			}
 
 			prepare_core ();
 
-			reset_with_snapshot (snapshot);
+			if (snapshot != null) {
+				reset_with_snapshot (snapshot);
 
-			if (snapshot != null)
 				preview_snapshot (snapshot);
+			} else {
+				var path = get_fallback_save_directory_path ();
+				var save_ram_path = Path.build_filename (path, "save");
+
+				if (FileUtils.test (save_ram_path, FileTest.EXISTS) &&
+				    core.get_memory_size (Retro.MemoryType.SAVE_RAM) > 0)
+					core.load_memory (Retro.MemoryType.SAVE_RAM, save_ram_path);
+			}
 		}
 		catch (RetroError.MODULE_NOT_FOUND e) {
 			debug ("%s\n", e.message);
@@ -536,10 +538,7 @@ public class Games.RetroRunner : Object, Runner {
 			media_set.selected_media_number = snapshot.get_media_data ();
 	}
 
-	protected virtual void reset_with_snapshot (Snapshot? last_snapshot) throws Error {
-		if (last_snapshot == null)
-			return;
-
+	protected virtual void reset_with_snapshot (Snapshot last_snapshot) throws Error {
 		load_save_ram (last_snapshot.get_save_ram_path ());
 
 		if (last_snapshot.has_media_data ())
