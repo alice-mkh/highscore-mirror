@@ -17,7 +17,7 @@ public class Games.RetroRunner : Object, Runner {
 	}
 
 	public bool supports_snapshots {
-		get { return core.get_can_access_state (); }
+		get { return started && core.get_can_access_state (); }
 	}
 
 	public bool is_integrated {
@@ -64,6 +64,7 @@ public class Games.RetroRunner : Object, Runner {
 		}
 	}
 
+	private bool started;
 	private bool core_loaded;
 	private bool is_error;
 
@@ -273,6 +274,7 @@ public class Games.RetroRunner : Object, Runner {
 		// Unpause an already running game
 		core.run ();
 		running = true;
+		started = true;
 	}
 
 	public void pause () {
@@ -347,6 +349,7 @@ public class Games.RetroRunner : Object, Runner {
 		}
 
 		_running = false;
+		started = false;
 		core_loaded = false;
 	}
 
