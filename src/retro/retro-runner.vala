@@ -223,9 +223,13 @@ public class Games.RetroRunner : Object, Runner {
 				snapshot.copy_save_dir_to (tmp_save_dir);
 			} else {
 				var path = get_fallback_save_directory_path ();
-				var save_dir = File.new_for_path (Path.build_filename (path, "save-dir"));
+				var save_dir_path = Path.build_filename (path, "save-dir");
 
-				FileOperations.copy_contents (save_dir, File.new_for_path (tmp_save_dir));
+				if (FileUtils.test (save_dir_path, FileTest.EXISTS)) {
+					var save_dir = File.new_for_path (save_dir_path);
+
+					FileOperations.copy_contents (save_dir, File.new_for_path (tmp_save_dir));
+				}
 			}
 
 			prepare_core ();
