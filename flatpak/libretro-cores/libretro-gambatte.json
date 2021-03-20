@@ -16,7 +16,8 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/libretro/gambatte-libretro.git"
+                    "url": "https://github.com/libretro/gambatte-libretro.git",
+                    "commit": "f514aa29a0b8b51be8aee8e2b0e50b9f80bcedb9"
                 },
                 {
                     "type": "file",

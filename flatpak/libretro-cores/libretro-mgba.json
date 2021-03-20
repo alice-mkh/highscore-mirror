@@ -16,7 +16,8 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/libretro/mgba"
+                    "url": "https://github.com/libretro/mgba",
+                    "commit": "c1794e1072b21406ae58a56496882fdf2e28770d"
                 },
                 {
                     "type": "file",

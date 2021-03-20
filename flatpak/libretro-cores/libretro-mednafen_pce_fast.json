@@ -16,7 +16,8 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/libretro/beetle-pce-fast-libretro"
+                    "url": "https://github.com/libretro/beetle-pce-fast-libretro",
+                    "commit": "02ff16667613fc1a418f9b0c7f4a8775f6d5881a"
                 },
                 {
                     "type": "file",

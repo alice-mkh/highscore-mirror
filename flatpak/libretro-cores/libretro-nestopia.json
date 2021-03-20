@@ -17,7 +17,8 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/libretro/nestopia.git"
+                    "url": "https://github.com/libretro/nestopia.git",
+                    "commit": "0232076014a2cdb3c9eca29de79df0cdfebca154"
                 },
                 {
                     "type": "file",

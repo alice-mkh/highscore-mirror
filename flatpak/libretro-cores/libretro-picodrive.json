@@ -17,7 +17,8 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/libretro/picodrive"
+                    "url": "https://github.com/libretro/picodrive",
+                    "commit": "e368e586a05bf5e49897dd2b055837d7254cf239"
                 },
                 {
                     "type": "file",

@@ -20,7 +20,8 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/libretro/parallel-n64"
+                    "url": "https://github.com/libretro/parallel-n64",
+                    "commit": "133c655bfcec8e3105ea4d1fc028c6d2ba9e4cdb"
                 },
                 {
                     "type": "file",

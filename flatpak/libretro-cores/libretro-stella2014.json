@@ -16,7 +16,8 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/libretro/stella2014-libretro"
+                    "url": "https://github.com/libretro/stella2014-libretro",
+                    "commit": "138b9709e0b1687826eba6a92eed8a0b04a56ee2"
                 },
                 {
                     "type": "file",

@@ -16,7 +16,8 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/libretro/prosystem-libretro"
+                    "url": "https://github.com/libretro/prosystem-libretro",
+                    "commit": "b4f454db530390dcf2f8b986bfef638b83b118f0"
                 },
                 {
                     "type": "file",

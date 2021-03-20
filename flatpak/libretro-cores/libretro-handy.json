@@ -16,7 +16,8 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/libretro/libretro-handy"
+                    "url": "https://github.com/libretro/libretro-handy",
+                    "commit": "66d5143766f68899ca06c61226e7edc8b66ce465"
                 },
                 {
                     "type": "file",

@@ -21,7 +21,8 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/libretro/desmume2015"
+                    "url": "https://github.com/libretro/desmume2015",
+                    "commit": "b6de1b650d047a43f78b1ae561d379100e22814f"
                 },
                 {
                     "type": "file",
