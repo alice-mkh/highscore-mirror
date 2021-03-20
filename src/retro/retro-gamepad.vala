@@ -1,6 +1,8 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
 private class Games.RetroGamepad : Object, Retro.Controller {
+	private const uint16 RUMBLE_DURATION_MS = int16.MAX;
+
 	public Manette.Device device { get; construct; }
 
 	private bool[] buttons;
@@ -57,7 +59,7 @@ private class Games.RetroGamepad : Object, Retro.Controller {
 
 		device.rumble (rumble_effect[Retro.RumbleEffect.STRONG],
 		               rumble_effect[Retro.RumbleEffect.WEAK],
-		               uint16.MAX);
+		               RUMBLE_DURATION_MS);
 	}
 
 	private bool get_button_pressed (Retro.JoypadId button) {
