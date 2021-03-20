@@ -153,7 +153,7 @@ public class Games.Snapshot : Object {
 		var tmp_path = Path.build_filename (cache_path, "gnome-games", @"snapshot-$random");
 
 		var dir = File.new_for_path (tmp_path);
-		dir.make_directory ();
+		dir.make_directory_with_parents ();
 
 		var save_dir = dir.get_child ("save-dir");
 		save_dir.make_directory ();
