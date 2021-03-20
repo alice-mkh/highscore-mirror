@@ -394,6 +394,8 @@ private class Games.DisplayView : Gtk.Box, UiView {
 
 		update_actions ();
 
+		runner.notify["supports-snapshots"].connect (update_actions);
+
 		is_fullscreen = settings.get_boolean ("fullscreen") && can_fullscreen;
 
 		if (!runner.can_resume) {
@@ -724,7 +726,10 @@ private class Games.DisplayView : Gtk.Box, UiView {
 		}
 
 		runner.stop ();
+
 		runner = try_get_runner (game);
+
+		runner.notify["supports-snapshots"].connect (update_actions);
 
 		try {
 			runner.start ();
