@@ -55,6 +55,7 @@
         "libretro-cores/libretro-bsnes-mercury.json",
         "libretro-cores/libretro-citra.json",
         "libretro-cores/libretro-desmume2015.json",
+        "libretro-cores/libretro-dolphin.json",
         "libretro-cores/libretro-dosbox_svn.json",
         "libretro-cores/libretro-flycast.json",
         "libretro-cores/libretro-gambatte.json",
