@@ -43,7 +43,7 @@
   </screenshots>
 
   <releases>
-    <release version="40.rc" type="development" date="2021-03-16" urgency="medium">
+    <release version="40.0" type="stable" date="2021-03-20" urgency="medium">
       <description>
         <p>Improvements:</p>
         <ul>

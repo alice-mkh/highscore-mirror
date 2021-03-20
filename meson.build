@@ -1,6 +1,6 @@
 project('gnome-games',
   ['vala', 'c'],
-  version: '40.rc',
+  version: '40.0',
   license: 'GPL3+',
   meson_version: '>= 0.50.0'
 )
