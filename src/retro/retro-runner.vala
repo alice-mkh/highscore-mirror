@@ -275,6 +275,8 @@ public class Games.RetroRunner : Object, Runner {
 		core.run ();
 		running = true;
 		started = true;
+
+		notify_property ("supports-snapshots");
 	}
 
 	public void pause () {
@@ -351,6 +353,8 @@ public class Games.RetroRunner : Object, Runner {
 		_running = false;
 		started = false;
 		core_loaded = false;
+
+		notify_property ("supports-snapshots");
 	}
 
 	public Snapshot? try_create_snapshot (bool is_automatic) {
