@@ -113,7 +113,7 @@ public class Games.FileOperations {
 		}
 	}
 
-	public static void delete_files (File file, string[] excluded) throws Error {
+	public static void delete_files (File file, string[] excluded = {}) throws Error {
 		delete_files_recurse (file, excluded);
 	}
 
