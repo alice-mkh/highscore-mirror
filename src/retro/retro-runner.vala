@@ -220,6 +220,11 @@ public class Games.RetroRunner : Object, Runner {
 
 			tmp_save_dir = create_tmp_save_dir ();
 
+			var tmp_dir = File.new_for_path (tmp_save_dir);
+			if (tmp_dir.query_exists ())
+				FileOperations.delete_files (tmp_dir);
+			tmp_dir.make_directory ();
+
 			if (snapshot != null) {
 				snapshot.copy_save_dir_to (tmp_save_dir);
 			} else {
@@ -319,7 +324,7 @@ public class Games.RetroRunner : Object, Runner {
 				var tmp_dir = File.new_for_path (tmp_save_dir);
 				var dest_dir = File.new_for_path (Path.build_filename (path, "save-dir"));
 				if (dest_dir.query_exists ())
-					FileOperations.delete_files (dest_dir, {});
+					FileOperations.delete_files (dest_dir);
 				FileOperations.copy_contents (tmp_dir, dest_dir);
 			}
 			catch (Error e) {
@@ -538,9 +543,13 @@ public class Games.RetroRunner : Object, Runner {
 	}
 
 	protected virtual void load_from_snapshot (Snapshot snapshot) throws Error {
-		tmp_save_dir = create_tmp_save_dir ();
+		File tmp_dir = File.new_for_path (tmp_save_dir);
+
+		if (tmp_dir.query_exists ())
+			FileOperations.delete_files (tmp_dir);
+		tmp_dir.make_directory ();
+
 		snapshot.copy_save_dir_to (tmp_save_dir);
-		core.save_directory = tmp_save_dir;
 
 		load_save_ram (snapshot.get_save_ram_path ());
 		core.load_state (snapshot.get_snapshot_path ());
