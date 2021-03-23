@@ -39,7 +39,6 @@ public class Games.RetroRunner : Object, Runner {
 		}
 	}
 
-	private Retro.CoreDescriptor core_descriptor;
 	private RetroCoreSource core_source;
 	private Settings settings;
 	private Game game;
@@ -81,14 +80,6 @@ public class Games.RetroRunner : Object, Runner {
 		_media_set.notify["selected-media-number"].connect (on_media_number_changed);
 	}
 
-	public RetroRunner.from_descriptor (Game game, Retro.CoreDescriptor descriptor) {
-		this.game = game;
-
-		core_descriptor = descriptor;
-
-		_media_set = new MediaSet ();
-	}
-
 	construct {
 		settings = new Settings ("org.gnome.Games");
 		view = new Retro.CoreView ();
@@ -124,10 +115,7 @@ public class Games.RetroRunner : Object, Runner {
 	}
 
 	private string get_core_id () throws Error {
-		if (core_descriptor != null)
-			return core_descriptor.get_id ();
-		else
-			return core_source.get_core_id ();
+		return core_source.get_core_id ();
 	}
 
 	private string create_tmp_save_dir () throws Error {
@@ -147,16 +135,7 @@ public class Games.RetroRunner : Object, Runner {
 	}
 
 	private void prepare_core () throws Error {
-		string module_path;
-		if (core_descriptor != null) {
-			var module_file = core_descriptor.get_module_file ();
-			if (module_file == null)
-				throw new RetroError.MODULE_NOT_FOUND ("No module found for “%s”.", core_descriptor.get_name ());
-
-			module_path = module_file.get_path ();
-		}
-		else
-			module_path = core_source.get_module_path ();
+		var module_path = core_source.get_module_path ();
 
 		core = new Retro.Core (module_path);
 
