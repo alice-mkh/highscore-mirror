@@ -95,7 +95,7 @@ private class Games.DisplayView : Gtk.Box, UiView {
 			else
 				extra_widget = null;
 
-			secondary_menu_button.visible = runner != null && runner.is_integrated;
+			secondary_menu_button.visible = runner != null;
 
 			runner.snapshot_created.connect (flash_box.flash);
 		}
@@ -554,13 +554,6 @@ private class Games.DisplayView : Gtk.Box, UiView {
 
 		runner.pause ();
 
-		if (!runner.is_integrated) {
-			// Game does not and will not support snapshots (e.g. Steam games)
-			// => Progress cannot be saved so game can be quit safely
-			runner.stop ();
-			return true;
-		}
-
 		if (runner.try_create_snapshot (true) != null) {
 			// Progress saved => can quit game safely
 			runner.stop ();
@@ -681,7 +674,7 @@ private class Games.DisplayView : Gtk.Box, UiView {
 	}
 
 	private void show_snapshots () {
-		if (runner != null && runner.is_integrated)
+		if (runner != null)
 			is_showing_snapshots = true;
 	}
 
@@ -690,7 +683,7 @@ private class Games.DisplayView : Gtk.Box, UiView {
 	}
 
 	private async void restart_internal () {
-		if (runner == null || !runner.is_integrated) {
+		if (runner == null) {
 			yield run_game (game);
 
 			return;

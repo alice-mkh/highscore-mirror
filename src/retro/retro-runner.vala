@@ -20,10 +20,6 @@ public class Games.RetroRunner : Object, Runner {
 		get { return started && core.get_can_access_state (); }
 	}
 
-	public bool is_integrated {
-		get { return true; }
-	}
-
 	private MediaSet _media_set;
 	public MediaSet? media_set {
 		get { return _media_set; }
