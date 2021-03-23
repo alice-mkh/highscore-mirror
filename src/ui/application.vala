@@ -4,8 +4,6 @@ public class Games.Application : Gtk.Application {
 	const string HELP_URI = "https://wiki.gnome.org/Apps/Games/Documentation";
 	const string TEST_QUERY = "SELECT nie:url(?f) WHERE { ?f fts:match 'test query to check tracker' }";
 
-	private static bool? is_flatpak;
-
 	private Database database;
 
 	private PreferencesWindow preferences_window;
@@ -152,17 +150,6 @@ public class Games.Application : Gtk.Application {
 		catch (Error e) {
 			critical ("Couldn't create dir '%s': %s", path, e.message);
 		}
-	}
-
-	public static bool is_running_in_flatpak () {
-		if (is_flatpak != null)
-			return is_flatpak;
-
-		var file = File.new_for_path ("/.flatpak-info");
-
-		is_flatpak = file.query_exists ();
-
-		return is_flatpak;
 	}
 
 	private void add_game_files () {
