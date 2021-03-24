@@ -458,7 +458,7 @@ private class Games.DisplayView : Gtk.Box, UiView {
 			resume_dialog = null;
 		});
 
-		var response = yield run_dialog_async (resume_dialog);
+		var response = yield DialogUtils.run_async (resume_dialog);
 
 		// The null check is necessary because the dialog could already
 		// be canceled by this point
@@ -506,7 +506,7 @@ private class Games.DisplayView : Gtk.Box, UiView {
 			resume_failed_dialog = null;
 		});
 
-		var response = yield run_dialog_async (resume_failed_dialog);
+		var response = yield DialogUtils.run_async (resume_failed_dialog);
 
 		resume_failed_dialog.destroy ();
 		resume_failed_dialog = null;
@@ -591,7 +591,7 @@ private class Games.DisplayView : Gtk.Box, UiView {
 			quit_dialog = null;
 		});
 
-		var response = yield run_dialog_async (quit_dialog);
+		var response = yield DialogUtils.run_async (quit_dialog);
 
 		// The null check is necessary because the dialog could already
 		// be canceled by this point
@@ -713,7 +713,7 @@ private class Games.DisplayView : Gtk.Box, UiView {
 			var button = restart_dialog.add_button (_("Restart"), Gtk.ResponseType.ACCEPT);
 			button.get_style_context ().add_class ("destructive-action");
 
-			var response = yield run_dialog_async (restart_dialog);
+			var response = yield DialogUtils.run_async (restart_dialog);
 
 			restart_dialog.destroy ();
 			restart_dialog = null;
@@ -826,21 +826,5 @@ private class Games.DisplayView : Gtk.Box, UiView {
 		default:
 			return false;
 		}
-	}
-
-	private async Gtk.ResponseType run_dialog_async (Gtk.Dialog dialog) {
-		var response = Gtk.ResponseType.CANCEL;
-
-		dialog.response.connect (r => {
-			response = (Gtk.ResponseType) r;
-
-			run_dialog_async.callback ();
-		});
-
-		dialog.present ();
-
-		yield;
-
-		return response;
 	}
 }

@@ -174,6 +174,7 @@ vala_sources = [
   'utils/cue-sheet/cue-sheet-file-node.vala',
   'utils/cue-sheet/cue-sheet-track-mode.vala',
   'utils/cue-sheet/cue-sheet-track-node.vala',
+  'utils/dialog-utils.vala',
   'utils/directory.vala',
   'utils/file-operations.vala',
   'utils/filename-title.vala',
