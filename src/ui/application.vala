@@ -165,12 +165,18 @@ public class Games.Application : Gtk.Application {
 		return is_flatpak;
 	}
 
-	public void add_game_files () {
-		var chooser = new Gtk.FileChooserDialog (
-			_("Select game files"), window, Gtk.FileChooserAction.OPEN,
-			_("_Cancel"), Gtk.ResponseType.CANCEL,
-			_("_Add"), Gtk.ResponseType.ACCEPT);
+	private void add_game_files () {
+		add_game_files_async.begin ();
+	}
 
+	private async void add_game_files_async () {
+		var chooser = new Gtk.FileChooserDialog (
+			_("Select game files"),
+			window,
+			Gtk.FileChooserAction.OPEN,
+			_("_Cancel"), Gtk.ResponseType.CANCEL,
+			_("_Add"), Gtk.ResponseType.ACCEPT
+		);
 
 		chooser.select_multiple = true;
 
@@ -179,13 +185,15 @@ public class Games.Application : Gtk.Application {
 		foreach (var mime_type in game_collection.get_accepted_mime_types ())
 			filter.add_mime_type (mime_type);
 
-		if (chooser.run () == Gtk.ResponseType.ACCEPT)
+		var response = yield DialogUtils.run_async (chooser);
+
+		if (response == Gtk.ResponseType.ACCEPT)
 			foreach (unowned string uri_string in chooser.get_uris ()) {
 				var uri = new Uri (uri_string);
 				add_cached_uri (uri);
 			}
 
-		chooser.close ();
+		chooser.destroy ();
 	}
 
 	protected override void open (File[] files, string hint) {
