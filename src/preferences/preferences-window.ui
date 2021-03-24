@@ -67,16 +67,6 @@
                     <property name="icon-name">view-list-bullet-symbolic</property>
                   </packing>
                 </child>
-                <child>
-                  <object class="GamesPreferencesPageImportExport" id="import_export_page">
-                    <property name="visible">True</property>
-                    <property name="window">GamesPreferencesWindow</property>
-                  </object>
-                  <packing>
-                    <property name="title" translatable="yes">Import &amp; Export</property>
-                    <property name="icon-name">package-x-generic-symbolic</property>
-                  </packing>
-                </child>
               </object>
             </child>
             <child>

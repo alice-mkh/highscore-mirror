@@ -28,6 +28,8 @@ public class Games.Application : Gtk.Application {
 		{ "about",          about            },
 		{ "quit",           quit_application },
 		{ "add-game-files", add_game_files   },
+		{ "import-saves",   import_saves     },
+		{ "export-saves",   export_saves     },
 	};
 
 	private const OptionEntry[] option_entries = {
@@ -179,6 +181,95 @@ public class Games.Application : Gtk.Application {
 				var uri = new Uri (uri_string);
 				add_cached_uri (uri);
 			}
+
+		chooser.destroy ();
+	}
+
+	private void import_saves () {
+		import_saves_async.begin ();
+	}
+
+	private async void import_saves_async () {
+		var dialog = new Gtk.MessageDialog (
+			window,
+			Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+			Gtk.MessageType.WARNING,
+			Gtk.ButtonsType.CANCEL,
+			_("Import save data?")
+		);
+
+		dialog.format_secondary_text (_("This will replace existing saves and cannot be undone."));
+		dialog.show ();
+
+		var btn = dialog.add_button (_("_Import"), Gtk.ResponseType.ACCEPT);
+		btn.get_style_context ().add_class ("destructive-action");
+
+		var response = yield DialogUtils.run_async (dialog);
+
+		dialog.destroy ();
+
+		if (response != Gtk.ResponseType.ACCEPT)
+			return;
+
+		var chooser = new Gtk.FileChooserNative (
+			_("Import save data"),
+			window,
+			Gtk.FileChooserAction.OPEN,
+			_("_Import"),
+			_("_Cancel")
+		);
+
+		response = yield DialogUtils.run_native_async (chooser);
+
+		if (response == Gtk.ResponseType.ACCEPT) {
+			var archive_name = chooser.get_filename ();
+
+			try {
+				import_from (archive_name);
+			}
+			catch (ExtractionError e) {
+				var msg = _("Couldn’t import save data: %s").printf (e.message);
+				window.show_error (msg);
+			}
+		}
+
+		chooser.destroy ();
+	}
+
+	private void export_saves () {
+		export_saves_async.begin ();
+	}
+
+	private async void export_saves_async () {
+		var chooser = new Gtk.FileChooserNative (
+			_("Export save data"),
+			window,
+			Gtk.FileChooserAction.SAVE,
+			_("_Export"),
+			_("_Cancel")
+		);
+
+		chooser.do_overwrite_confirmation = true;
+
+		var current_time = new DateTime.now_local ();
+		var creation_time = current_time.format ("%c");
+		var archive_filename = "gnome-games-save-data-%s.tar.gz".printf (creation_time);
+
+		chooser.set_current_name (archive_filename);
+
+		var response = yield DialogUtils.run_native_async (chooser);
+
+		if (response == Gtk.ResponseType.ACCEPT) {
+			var filename = chooser.get_filename ();
+
+			try {
+				export_to (filename);
+			}
+			catch (CompressionError e) {
+				var msg = _("Couldn’t export save data: %s").printf (e.message);
+				window.show_error (msg);
+			}
+		}
 
 		chooser.destroy ();
 	}

@@ -641,6 +641,16 @@
   <menu id="primary_menu">
     <section>
       <item>
+        <attribute name="label" translatable="yes">_Import Save Data…</attribute>
+        <attribute name="action">app.import-saves</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">E_xport Save Data…</attribute>
+        <attribute name="action">app.export-saves</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
         <attribute name="label" translatable="yes">Pr_eferences</attribute>
         <attribute name="action">app.preferences</attribute>
       </item>

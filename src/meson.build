@@ -91,7 +91,6 @@ vala_sources = [
 
   'preferences/preferences-page.vala',
   'preferences/preferences-page-controllers.vala',
-  'preferences/preferences-page-import-export.vala',
   'preferences/preferences-page-platforms.vala',
   'preferences/preferences-page-platforms-retro-row.vala',
   'preferences/preferences-page-video.vala',
