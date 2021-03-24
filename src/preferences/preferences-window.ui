@@ -40,7 +40,6 @@
                 <child>
                   <object class="GamesPreferencesPageVideo" id="video_page">
                     <property name="visible">True</property>
-                    <property name="window">GamesPreferencesWindow</property>
                   </object>
                   <packing>
                     <property name="title" translatable="yes">Video</property>
@@ -50,7 +49,6 @@
                 <child>
                   <object class="GamesPreferencesPageControllers" id="controllers_page">
                     <property name="visible">True</property>
-                    <property name="window">GamesPreferencesWindow</property>
                   </object>
                   <packing>
                     <property name="title" translatable="yes">Controllers</property>
@@ -60,7 +58,6 @@
                 <child>
                   <object class="GamesPreferencesPagePlatforms" id="platforms_page">
                     <property name="visible">True</property>
-                    <property name="window">GamesPreferencesWindow</property>
                   </object>
                   <packing>
                     <property name="title" translatable="yes">Platforms</property>

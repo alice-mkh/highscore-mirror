@@ -89,7 +89,6 @@ vala_sources = [
   'keyboard/keyboard-mapping-manager.vala',
   'keyboard/keyboard-tester.vala',
 
-  'preferences/preferences-page.vala',
   'preferences/preferences-page-controllers.vala',
   'preferences/preferences-page-platforms.vala',
   'preferences/preferences-page-platforms-retro-row.vala',

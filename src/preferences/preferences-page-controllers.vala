@@ -1,7 +1,7 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/Games/preferences/preferences-page-controllers.ui")]
-private class Games.PreferencesPageControllers : PreferencesPage {
+private class Games.PreferencesPageControllers : Hdy.PreferencesPage {
 	[GtkChild]
 	private unowned Hdy.PreferencesGroup gamepads_group;
 	[GtkChild]
@@ -39,6 +39,7 @@ private class Games.PreferencesPageControllers : PreferencesPage {
 			var this_device = device;
 
 			row.activated.connect (() => {
+				var window = get_toplevel () as PreferencesWindow;
 				window.open_subpage (new PreferencesSubpageGamepad (this_device));
 			});
 
@@ -62,6 +63,7 @@ private class Games.PreferencesPageControllers : PreferencesPage {
 		row.activatable = true;
 
 		row.activated.connect (() => {
+			var window = get_toplevel () as PreferencesWindow;
 			window.open_subpage (new PreferencesSubpageKeyboard ());
 		});
 
