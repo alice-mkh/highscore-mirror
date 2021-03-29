@@ -6,6 +6,9 @@ public class Games.Runner : Object {
 	public signal void crash (string message);
 	public signal void controllers_changed ();
 
+	public Game game { get; construct; }
+	public RetroCoreSource core_source { get; construct; }
+
 	public bool can_fullscreen {
 		get { return true; }
 	}
@@ -42,9 +45,7 @@ public class Games.Runner : Object {
 		}
 	}
 
-	private RetroCoreSource core_source;
 	private Settings settings;
-	private Game game;
 	private SnapshotManager snapshot_manager;
 
 	private Snapshot previewed_snapshot;
@@ -67,9 +68,15 @@ public class Games.Runner : Object {
 	private bool is_error;
 
 	public Runner (Game game, RetroCoreSource source) {
-		this.game = game;
+		Object (game: game, core_source: source);
+	}
 
-		core_source = source;
+	construct {
+		settings = new Settings ("org.gnome.Games");
+		view = new Retro.CoreView ();
+
+		settings.changed["video-filter"].connect (on_video_filter_changed);
+		on_video_filter_changed ();
 
 		_media_set = game.media_set;
 		if (media_set == null && game.uri != null) {
@@ -81,14 +88,6 @@ public class Games.Runner : Object {
 		}
 
 		_media_set.notify["selected-media-number"].connect (on_media_number_changed);
-	}
-
-	construct {
-		settings = new Settings ("org.gnome.Games");
-		view = new Retro.CoreView ();
-
-		settings.changed["video-filter"].connect (on_video_filter_changed);
-		on_video_filter_changed ();
 	}
 
 	private void on_video_filter_changed () {
@@ -478,10 +477,6 @@ public class Games.Runner : Object {
 
 	public Retro.Core get_core () {
 		return core;
-	}
-
-	public Game get_game () {
-		return game;
 	}
 
 	private void save_screenshot (string path) throws Error {

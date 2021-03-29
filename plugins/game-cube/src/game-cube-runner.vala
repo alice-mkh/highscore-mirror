@@ -16,7 +16,6 @@ private class Games.GameCubeRunner : Runner {
 	}
 
 	private string get_game_id () {
-		var game = get_game ();
 		var prefix = game.platform.get_uid_prefix ();
 		var uid = game.uid.to_string ();
 
