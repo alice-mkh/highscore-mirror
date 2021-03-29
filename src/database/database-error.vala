@@ -5,4 +5,5 @@ private errordomain Games.DatabaseError {
 	EXECUTION_FAILED,
 	PREPARATION_FAILED,
 	BINDING_FAILED,
+	INVALID_GAME,
 }
