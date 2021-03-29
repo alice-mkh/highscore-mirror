@@ -1,23 +1,17 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
 public class Games.GenericUriGameFactory : Object, UriGameFactory {
-	private GameUriAdapter game_uri_adapter;
+	private Platform platform;
 	private HashTable<Uri, Game> game_for_uri;
-	private string[] mime_types;
 	private unowned GameCallback game_added_callback;
 
-	public GenericUriGameFactory (GameUriAdapter game_uri_adapter) {
-		this.game_uri_adapter = game_uri_adapter;
+	public GenericUriGameFactory (Platform platform) {
+		this.platform = platform;
 		game_for_uri = new HashTable<Uri, Game> (Uri.hash, Uri.equal);
-		mime_types = {};
 	}
 
 	public string[] get_mime_types () {
-		return mime_types;
-	}
-
-	public void add_mime_type (string mime_type) {
-		mime_types += mime_type;
+		return platform.get_mime_types ();
 	}
 
 	public void add_uri (Uri uri) {
@@ -25,7 +19,7 @@ public class Games.GenericUriGameFactory : Object, UriGameFactory {
 			return;
 
 		try {
-			var game = game_uri_adapter.game_for_uri (uri);
+			var game = get_game_for_uri (uri);
 			game_for_uri[uri] = game;
 
 			if (game_added_callback != null)
@@ -51,5 +45,26 @@ public class Games.GenericUriGameFactory : Object, UriGameFactory {
 
 	public void set_game_added_callback (GameCallback game_callback) {
 		game_added_callback = game_callback;
+	}
+
+	private Game get_game_for_uri (Uri uri) throws Error {
+		var parser = Object.new (platform.parser_type, platform: platform, uri: uri) as GameParser;
+
+		parser.parse ();
+
+		var uid = new Uid (parser.get_uid ());
+		var title = parser.get_title ();
+		var media = new GriloMedia (title, platform.get_presentation_mime_type ());
+		var cover = new CompositeCover ({
+			new LocalCover (uri),
+			new GriloCover (media, uid)});
+		var icon = parser.get_icon ();
+
+		var game = new Game (uid, uri, title, platform);
+		game.set_cover (cover);
+		if (icon != null)
+			game.set_icon (icon);
+
+		return game;
 	}
 }

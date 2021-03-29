@@ -18,9 +18,7 @@ private class Games.WiiPlugin : Object, Plugin {
 	}
 
 	public UriGameFactory[] get_uri_game_factories () {
-		var game_uri_adapter = new RetroSimpleGameUriAdapter (platform);
-		var factory = new GenericUriGameFactory (game_uri_adapter);
-		factory.add_mime_type (MIME_TYPE);
+		var factory = new GenericUriGameFactory (platform);
 
 		return { factory };
 	}

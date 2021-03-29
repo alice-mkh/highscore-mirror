@@ -32,16 +32,8 @@ private class Games.SegaCDPlugin : Object, Plugin {
 	}
 
 	public UriGameFactory[] get_uri_game_factories () {
-		var sega_cd_adapter = new RetroSimpleGameUriAdapter (platform_sega_cd);
-		var sega_cd_factory = new GenericUriGameFactory (sega_cd_adapter);
-		sega_cd_factory.add_mime_type (CUE_MIME_TYPE);
-		sega_cd_factory.add_mime_type (SEGA_CD_MIME_TYPE);
-
-		var sega_cd_32x_adapter = new RetroSimpleGameUriAdapter (platform_sega_cd_32x);
-		var sega_cd_32x_factory = new GenericUriGameFactory (sega_cd_32x_adapter);
-		sega_cd_32x_factory.add_mime_type (CUE_MIME_TYPE);
-		sega_cd_32x_factory.add_mime_type (SEGA_CD_MIME_TYPE);
-		sega_cd_32x_factory.add_mime_type (32X_MIME_TYPE);
+		var sega_cd_factory = new GenericUriGameFactory (platform_sega_cd);
+		var sega_cd_32x_factory = new GenericUriGameFactory (platform_sega_cd_32x);
 
 		return { sega_cd_factory, sega_cd_32x_factory };
 	}

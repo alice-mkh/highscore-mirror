@@ -20,10 +20,7 @@ private class Games.Nintendo3DsPlugin : Object, Plugin {
 	}
 
 	public UriGameFactory[] get_uri_game_factories () {
-		var game_uri_adapter = new RetroSimpleGameUriAdapter (platform);
-		var factory = new GenericUriGameFactory (game_uri_adapter);
-		foreach (var mime_type in MIME_TYPES)
-			factory.add_mime_type (mime_type);
+		var factory = new GenericUriGameFactory (platform);
 
 		return { factory };
 	}

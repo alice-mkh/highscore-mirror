@@ -30,7 +30,6 @@ vala_sources = [
   'core/game-collection.vala',
   'core/game-model.vala',
   'core/game-parser.vala',
-  'core/game-uri-adapter.vala',
   'core/icon.vala',
   'core/input-capabilities.vala',
   'core/input-mode.vala',
@@ -101,7 +100,6 @@ vala_sources = [
   'retro/retro-gamepad.vala',
   'retro/retro-input-manager.vala',
   'retro/retro-options.vala',
-  'retro/retro-simple-game-uri-adapter.vala',
   'retro/retro-simple-type.vala',
   'retro/retro-simple-types.vala',
 
