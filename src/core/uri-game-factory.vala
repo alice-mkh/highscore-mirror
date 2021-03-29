@@ -5,10 +5,6 @@ public interface Games.UriGameFactory : Object {
 		return {};
 	}
 
-	public virtual string[] get_schemes () {
-		return {};
-	}
-
 	public abstract void add_uri (Uri uri);
 	public abstract Game? query_game_for_uri (Uri uri);
 	public abstract void foreach_game (GameCallback game_callback);

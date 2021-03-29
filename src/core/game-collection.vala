@@ -14,7 +14,6 @@ private class Games.GameCollection : Object {
 	private Database database;
 
 	private HashTable<string, Array<UriGameFactory>> factories_for_mime_type;
-	private HashTable<string, Array<UriGameFactory>> factories_for_scheme;
 
 	private SourceFunc search_games_cb;
 	private bool is_preloading_done;
@@ -28,7 +27,6 @@ private class Games.GameCollection : Object {
 		games = new HashTable<string, Game> (str_hash, str_equal);
 		cached_games = new HashTable<string, Game> (str_hash, str_equal);
 		factories_for_mime_type = new HashTable<string, Array<UriGameFactory>> (str_hash, str_equal);
-		factories_for_scheme = new HashTable<string, Array<UriGameFactory>> (str_hash, str_equal);
 
 		add_source (database.get_uri_source ());
 	}
@@ -44,12 +42,6 @@ private class Games.GameCollection : Object {
 			if (!factories_for_mime_type.contains (mime_type))
 				factories_for_mime_type[mime_type] = new Array<UriGameFactory> ();
 			factories_for_mime_type[mime_type].append_val (factory);
-		}
-
-		foreach (var scheme in factory.get_schemes ()) {
-			if (!factories_for_scheme.contains (scheme))
-				factories_for_scheme[scheme] = new Array<UriGameFactory> ();
-			factories_for_scheme[scheme].append_val (factory);
 		}
 
 		factory.set_game_added_callback (store_game);
@@ -169,30 +161,14 @@ private class Games.GameCollection : Object {
 	private UriGameFactory[] get_factories_for_uri (Uri uri) {
 		UriGameFactory[] factories = {};
 
-		string scheme;
 		try {
-			scheme = uri.get_scheme ();
+			var file = uri.to_file ();
+			foreach (var factory in get_factories_for_file (file))
+				factories += factory;
 		}
 		catch (Error e) {
 			debug (e.message);
-
-			return factories;
 		}
-
-		if (scheme == "file") {
-			try {
-				var file = uri.to_file ();
-				foreach (var factory in get_factories_for_file (file))
-					factories += factory;
-			}
-			catch (Error e) {
-				debug (e.message);
-			}
-		}
-		// TODO Add support for URN.
-		if (factories_for_scheme.contains (scheme))
-			foreach (var factory in factories_for_scheme[scheme].data)
-				factories += factory;
 
 		return factories;
 	}
