@@ -74,7 +74,6 @@ vala_sources = [
   'gamepad/gamepad-mapping-builder.vala',
   'gamepad/gamepad-tester.vala',
 
-  'generic/generic-game-uri-adapter.vala',
   'generic/generic-title.vala',
   'generic/generic-uri-game-factory.vala',
 
