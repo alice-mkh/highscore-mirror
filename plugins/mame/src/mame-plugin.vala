@@ -23,7 +23,7 @@ private class Games.MamePlugin : Object, Plugin {
 	}
 
 	public UriGameFactory[] get_uri_game_factories () {
-		var game_uri_adapter = new MameGameUriAdapter (platform);
+		var game_uri_adapter = new GenericGameUriAdapter (game_for_uri);
 		var factory = new GenericUriGameFactory (game_uri_adapter);
 		factory.add_mime_type (SEARCHED_MIME_TYPE);
 
@@ -34,6 +34,31 @@ private class Games.MamePlugin : Object, Plugin {
 		var factory = new RunnerFactory (platform);
 
 		return { factory };
+	}
+
+	private static Game game_for_uri (Uri uri) throws Error {
+		var supported_games = MameGameInfo.get_supported_games ();
+
+		var file = uri.to_file ();
+		var game_id = file.get_basename ();
+		game_id = /\.zip$/.replace (game_id, game_id.length, 0, "");
+
+		if (!supported_games.contains (game_id))
+			throw new MameError.INVALID_GAME_ID ("Invalid MAME game id “%s” for “%s”.", game_id, uri.to_string ());
+
+		var uid_string = @"mame-$game_id".down ();
+		var uid = new Uid (uid_string);
+
+		var title_string = supported_games[game_id];
+		title_string = title_string.split ("(")[0];
+		title_string = title_string.strip ();
+		var title = new GenericTitle (title_string);
+		var cover = new LocalCover (uri);
+
+		var game = new Game (uid, uri, title, platform);
+		game.set_cover (cover);
+
+		return game;
 	}
 }
 
