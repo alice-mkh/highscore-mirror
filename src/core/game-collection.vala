@@ -11,12 +11,10 @@ private class Games.GameCollection : Object {
 	private HashTable<string, Game> cached_games;
 	private UriSource[] sources;
 	private UriGameFactory[] factories;
-	private RunnerFactory[] runner_factories;
 	private Database database;
 
 	private HashTable<string, Array<UriGameFactory>> factories_for_mime_type;
 	private HashTable<string, Array<UriGameFactory>> factories_for_scheme;
-	private HashTable<Platform, Array<RunnerFactory>> runner_factories_for_platforms;
 
 	private SourceFunc search_games_cb;
 	private bool is_preloading_done;
@@ -31,7 +29,6 @@ private class Games.GameCollection : Object {
 		cached_games = new HashTable<string, Game> (str_hash, str_equal);
 		factories_for_mime_type = new HashTable<string, Array<UriGameFactory>> (str_hash, str_equal);
 		factories_for_scheme = new HashTable<string, Array<UriGameFactory>> (str_hash, str_equal);
-		runner_factories_for_platforms = new HashTable<Platform, Array<RunnerFactory>> (Platform.hash, Platform.equal);
 
 		add_source (database.get_uri_source ());
 	}
@@ -56,16 +53,6 @@ private class Games.GameCollection : Object {
 		}
 
 		factory.set_game_added_callback (store_game);
-	}
-
-	public void add_runner_factory (RunnerFactory factory) {
-		runner_factories += factory;
-
-		foreach (var platform in factory.get_platforms ()) {
-			if (!runner_factories_for_platforms.contains (platform))
-				runner_factories_for_platforms[platform] = new Array<RunnerFactory> ();
-			runner_factories_for_platforms[platform].append_val (factory);
-		}
 	}
 
 	public string[] get_accepted_mime_types () {
@@ -173,27 +160,10 @@ private class Games.GameCollection : Object {
 	}
 
 	public Runner? create_runner (Game game) {
-		var platform = game.platform;
+		var core_source = new RetroCoreSource (game.platform);
+		var type = game.platform.get_runner_type ();
 
-		if (!runner_factories_for_platforms.contains (platform))
-			return null;
-
-		var factories = runner_factories_for_platforms[platform];
-		if (factories == null)
-			return null;
-
-		foreach (var factory in factories.data) {
-			try {
-				var runner = factory.create_runner (game);
-				if (runner != null)
-					return runner;
-			}
-			catch (Error e) {
-				critical ("Couldn't create runner: %s", e.message);
-			}
-		}
-
-		return null;
+		return Object.new (type, game: game, core_source: core_source) as Runner;
 	}
 
 	private UriGameFactory[] get_factories_for_uri (Uri uri) {

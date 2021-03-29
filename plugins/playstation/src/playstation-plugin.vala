@@ -27,12 +27,6 @@ private class Games.PlayStation : Object, Plugin {
 
 		return { factory };
 	}
-
-	public RunnerFactory[] get_runner_factories () {
-		var factory = new RunnerFactory (platform);
-
-		return { factory };
-	}
 }
 
 [ModuleInit]

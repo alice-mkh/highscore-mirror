@@ -46,7 +46,6 @@ vala_sources = [
   'core/plugin-registrar.vala',
   'core/runner.vala',
   'core/runner-error.vala',
-  'core/runner-factory.vala',
   'core/snapshot.vala',
   'core/snapshot-manager.vala',
   'core/title.vala',

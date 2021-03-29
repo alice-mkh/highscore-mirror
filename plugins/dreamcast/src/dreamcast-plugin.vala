@@ -32,12 +32,6 @@ private class Games.DreamcastPlugin : Object, Plugin {
 		return { factory };
 	}
 
-	public RunnerFactory[] get_runner_factories () {
-		var factory = new RunnerFactory (platform);
-
-		return { factory };
-	}
-
 	private static string get_uid (DreamcastHeader header) throws Error {
 		var product_number = header.get_product_number ();
 		var areas = header.get_areas ();

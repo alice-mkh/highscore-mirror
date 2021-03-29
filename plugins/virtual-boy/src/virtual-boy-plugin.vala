@@ -28,12 +28,6 @@ private class Games.VirtualBoyPlugin : Object, Plugin {
 		return { factory };
 	}
 
-	public RunnerFactory[] get_runner_factories () {
-		var factory = new RunnerFactory (platform);
-
-		return { factory };
-	}
-
 	private static Game game_for_uri (Uri uri) throws Error {
 		var file = uri.to_file ();
 

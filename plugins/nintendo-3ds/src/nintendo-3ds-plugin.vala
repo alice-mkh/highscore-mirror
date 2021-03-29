@@ -31,12 +31,6 @@ private class Games.Nintendo3DsPlugin : Object, Plugin {
 		return { factory };
 	}
 
-	public RunnerFactory[] get_runner_factories () {
-		var factory = new RunnerFactory (platform, typeof (Nintendo3DsRunner));
-
-		return { factory };
-	}
-
 	private static Game game_for_uri (Uri uri) throws Error {
 		var uid = new Uid (Fingerprint.get_uid (uri, PLATFORM_UID_PREFIX));
 		var title = new FilenameTitle (uri);

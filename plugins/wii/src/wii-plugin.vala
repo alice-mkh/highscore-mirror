@@ -28,12 +28,6 @@ private class Games.WiiPlugin : Object, Plugin {
 		return { factory };
 	}
 
-	public RunnerFactory[] get_runner_factories () {
-		var factory = new RunnerFactory (platform);
-
-		return { factory };
-	}
-
 	private static string get_uid (WiiHeader header) throws Error {
 		var game_id = header.get_game_id ();
 

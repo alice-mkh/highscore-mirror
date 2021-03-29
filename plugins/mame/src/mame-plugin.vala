@@ -30,12 +30,6 @@ private class Games.MamePlugin : Object, Plugin {
 		return { factory };
 	}
 
-	public RunnerFactory[] get_runner_factories () {
-		var factory = new RunnerFactory (platform);
-
-		return { factory };
-	}
-
 	private static Game game_for_uri (Uri uri) throws Error {
 		var supported_games = MameGameInfo.get_supported_games ();
 
