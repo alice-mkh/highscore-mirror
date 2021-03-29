@@ -14,6 +14,6 @@ public class Games.RetroRunnerFactory : Object, RunnerFactory {
 	public Runner? create_runner (Game game) throws Error {
 		var core_source = new RetroCoreSource (platform);
 
-		return new RetroRunner.from_source (game, core_source);
+		return new RetroRunner (game, core_source);
 	}
 }

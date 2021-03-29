@@ -47,7 +47,7 @@ private class Games.MsDosPlugin : Object, Plugin {
 
 	private static Runner? create_runner (Game game) throws Error {
 		var core_source = new RetroCoreSource (platform);
-		var runner = new RetroRunner.from_source (game, core_source);
+		var runner = new RetroRunner (game, core_source);
 
 		runner.input_capabilities = new GenericInputCapabilities (true, false);
 

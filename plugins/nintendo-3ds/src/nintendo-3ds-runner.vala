@@ -35,7 +35,7 @@ private class Games.Nintendo3DsRunner : RetroRunner {
 	}
 
 	public Nintendo3DsRunner (Game game, RetroCoreSource source) {
-		base.from_source (game, source);
+		base (game, source);
 	}
 
 	private bool core_supports_layouts () {

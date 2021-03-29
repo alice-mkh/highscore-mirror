@@ -2,7 +2,7 @@
 
 private class Games.GameCubeRunner : RetroRunner {
 	public GameCubeRunner (Game game, RetroCoreSource source) {
-		base.from_source (game, source);
+		base (game, source);
 	}
 
 	private bool is_dolphin () {

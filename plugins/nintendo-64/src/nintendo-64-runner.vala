@@ -39,7 +39,7 @@ private class Games.Nintendo64Runner : RetroRunner {
 	}
 
 	public Nintendo64Runner (Game game, RetroCoreSource source) {
-		base.from_source (game, source);
+		base (game, source);
 	}
 
 	private bool has_pak_options (string prefix) {

@@ -63,7 +63,7 @@ public class Games.RetroRunner : Object, Runner {
 	private bool core_loaded;
 	private bool is_error;
 
-	public RetroRunner.from_source (Game game, RetroCoreSource source) {
+	public RetroRunner (Game game, RetroCoreSource source) {
 		this.game = game;
 
 		core_source = source;
