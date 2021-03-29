@@ -1,5 +1,6 @@
 vala_sources = [
   'turbografx-cd-error.vala',
+  'turbografx-cd-parser.vala',
   'turbografx-cd-plugin.vala',
 ]
 
