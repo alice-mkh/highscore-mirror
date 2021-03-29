@@ -6,11 +6,14 @@ public class Games.Platform : Object {
 	private string[] mime_types;
 	private string prefix;
 
-	public Platform (string id, string name, string[] mime_types, string prefix) {
+	public bool autodiscovery { get; private set; }
+
+	public Platform (string id, string name, string[] mime_types, string prefix, bool autodiscovery = true) {
 		this.id = id;
 		this.name = name;
 		this.mime_types = mime_types;
 		this.prefix = prefix;
+		this.autodiscovery = autodiscovery;
 	}
 
 	public string get_id () {

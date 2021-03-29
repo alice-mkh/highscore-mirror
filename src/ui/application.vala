@@ -476,18 +476,20 @@ public class Games.Application : Gtk.Application {
 			try {
 				var plugin = plugin_registrar.get_plugin ();
 
-				if (tracker_uri_source != null)
-					foreach (var mime_type in plugin.get_mime_types ()) {
-						if (mime_types.contains (mime_type))
-							continue;
-
-						mime_types.add (mime_type);
-						var query = new MimeTypeTrackerUriQuery (mime_type);
-						tracker_uri_source.add_query (query);
-					}
-
-				foreach (var platform in plugin.get_platforms ())
+				foreach (var platform in plugin.get_platforms ()) {
 					platform_register.add_platform (platform);
+
+					if (platform.autodiscovery && tracker_uri_source != null) {
+						foreach (var mime_type in platform.get_mime_types ()) {
+							if (mime_types.contains (mime_type))
+								continue;
+
+							mime_types.add (mime_type);
+							var query = new MimeTypeTrackerUriQuery (mime_type);
+							tracker_uri_source.add_query (query);
+						}
+					}
+				}
 
 				foreach (var factory in plugin.get_uri_game_factories ())
 					game_collection.add_factory (factory);
