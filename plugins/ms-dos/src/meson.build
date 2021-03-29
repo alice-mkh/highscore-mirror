@@ -1,5 +1,6 @@
 vala_sources = [
   'ms-dos-plugin.vala',
+  'ms-dos-runner.vala',
 ]
 
 c_args = [
