@@ -18,25 +18,11 @@ private class Games.MsDosPlugin : Object, Plugin {
 	}
 
 	public UriGameFactory[] get_uri_game_factories () {
-		var game_uri_adapter = new GenericGameUriAdapter (game_for_uri);
+		var game_uri_adapter = new RetroSimpleGameUriAdapter (platform);
 		var factory = new GenericUriGameFactory (game_uri_adapter);
 		factory.add_mime_type (MIME_TYPE);
 
 		return { factory };
-	}
-
-	private static Game game_for_uri (Uri uri) throws Error {
-		var uid = new Uid (Fingerprint.get_uid (uri, PLATFORM_UID_PREFIX));
-		var title = new FilenameTitle (uri);
-		var media = new GriloMedia (title, MIME_TYPE);
-		var cover = new CompositeCover ({
-			new LocalCover (uri),
-			new GriloCover (media, uid)});
-
-		var game = new Game (uid, uri, title, platform);
-		game.set_cover (cover);
-
-		return game;
 	}
 }
 
