@@ -4,8 +4,4 @@ public class Games.Nintendo64Platform : Platform {
 	public Nintendo64Platform (string id, string name, string mime_type, string prefix) {
 		base (id, name, mime_type, prefix);
 	}
-
-	public override Type get_runner_type () {
-		return typeof (Nintendo64Runner);
-	}
 }

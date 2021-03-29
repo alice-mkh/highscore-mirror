@@ -10,6 +10,7 @@ private class Games.GameCubePlugin : Object, Plugin {
 
 	static construct {
 		platform = new GameCubePlatform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPE, PLATFORM_UID_PREFIX);
+		platform.runner_type = typeof (GameCubeRunner);
 	}
 
 	public Platform[] get_platforms () {

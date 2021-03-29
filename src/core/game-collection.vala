@@ -153,7 +153,7 @@ private class Games.GameCollection : Object {
 
 	public Runner? create_runner (Game game) {
 		var core_source = new RetroCoreSource (game.platform);
-		var type = game.platform.get_runner_type ();
+		var type = game.platform.runner_type;
 
 		return Object.new (type, game: game, core_source: core_source) as Runner;
 	}

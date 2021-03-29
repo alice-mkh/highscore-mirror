@@ -12,6 +12,7 @@ private class Games.Nintendo3DsPlugin : Object, Plugin {
 
 	static construct {
 		platform = new Nintendo3DsPlatform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPES, 3DS_MIME_TYPE, PLATFORM_UID_PREFIX);
+		platform.runner_type = typeof (Nintendo3DsRunner);
 	}
 
 	public Platform[] get_platforms () {
