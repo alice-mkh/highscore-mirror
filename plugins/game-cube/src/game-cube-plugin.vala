@@ -29,7 +29,7 @@ private class Games.GameCubePlugin : Object, Plugin {
 	}
 
 	public RunnerFactory[] get_runner_factories () {
-		var factory = new RetroRunnerFactory (platform, typeof (GameCubeRunner));
+		var factory = new RunnerFactory (platform, typeof (GameCubeRunner));
 
 		return { factory };
 	}

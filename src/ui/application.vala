@@ -469,7 +469,7 @@ public class Games.Application : Gtk.Application {
 
 			game_collection.add_factory (factory);
 
-			var runner_factory = new RetroRunnerFactory (platform);
+			var runner_factory = new RunnerFactory (platform);
 
 			game_collection.add_runner_factory (runner_factory);
 		}

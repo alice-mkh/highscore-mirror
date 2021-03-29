@@ -29,7 +29,7 @@ private class Games.NintendoDsPlugin : Object, Plugin {
 	}
 
 	public RunnerFactory[] get_runner_factories () {
-		var factory = new RetroRunnerFactory (platform, typeof (NintendoDsRunner));
+		var factory = new RunnerFactory (platform, typeof (NintendoDsRunner));
 
 		return { factory };
 	}

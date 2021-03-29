@@ -42,8 +42,8 @@ private class Games.SegaCDPlugin : Object, Plugin {
 	}
 
 	public RunnerFactory[] get_runner_factories () {
-		var factory_sega_cd = new RetroRunnerFactory (platform_sega_cd);
-		var factory_sega_cd_32x = new RetroRunnerFactory (platform_sega_cd_32x);
+		var factory_sega_cd = new RunnerFactory (platform_sega_cd);
+		var factory_sega_cd_32x = new RunnerFactory (platform_sega_cd_32x);
 
 		return { factory_sega_cd, factory_sega_cd_32x };
 	}

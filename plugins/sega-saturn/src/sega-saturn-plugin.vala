@@ -35,7 +35,7 @@ private class Games.SegaSaturnPlugin : Object, Plugin {
 	}
 
 	public RunnerFactory[] get_runner_factories () {
-		var factory = new RetroRunnerFactory (platform);
+		var factory = new RunnerFactory (platform);
 
 		return { factory };
 	}

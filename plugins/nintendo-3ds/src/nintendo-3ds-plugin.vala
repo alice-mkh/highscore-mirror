@@ -32,7 +32,7 @@ private class Games.Nintendo3DsPlugin : Object, Plugin {
 	}
 
 	public RunnerFactory[] get_runner_factories () {
-		var factory = new RetroRunnerFactory (platform, typeof (Nintendo3DsRunner));
+		var factory = new RunnerFactory (platform, typeof (Nintendo3DsRunner));
 
 		return { factory };
 	}
