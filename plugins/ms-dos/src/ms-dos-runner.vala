@@ -6,6 +6,6 @@ private class Games.MsDosRunner : Runner {
 	}
 
 	construct {
-		input_capabilities = new GenericInputCapabilities (true, false);
+		input_capabilities = new InputCapabilities (true, false);
 	}
 }
