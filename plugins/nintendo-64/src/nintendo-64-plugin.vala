@@ -10,6 +10,7 @@ private class Games.Nintendo64Plugin : Object, Plugin {
 
 	static construct {
 		platform = new Nintendo64Platform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPE, PLATFORM_UID_PREFIX);
+		platform.snapshot_type = typeof (Nintendo64Snapshot);
 	}
 
 	public Platform[] get_platforms () {

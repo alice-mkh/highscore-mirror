@@ -8,6 +8,7 @@ public class Games.Platform : Object {
 	private string prefix;
 
 	public bool autodiscovery { get; set; }
+	public Type snapshot_type { get; set; default = typeof (Snapshot); }
 
 	public Platform (string id, string name,  string mime_type, string prefix) {
 		this.id = id;
@@ -43,10 +44,6 @@ public class Games.Platform : Object {
 
 	public string get_presentation_mime_type () {
 		return presentation_mime_type;
-	}
-
-	public virtual Type get_snapshot_type () {
-		return typeof (Snapshot);
 	}
 
 	public virtual Type get_runner_type () {

@@ -5,10 +5,6 @@ public class Games.Nintendo64Platform : Platform {
 		base (id, name, mime_type, prefix);
 	}
 
-	public override Type get_snapshot_type () {
-		return typeof (Nintendo64Snapshot);
-	}
-
 	public override Type get_runner_type () {
 		return typeof (Nintendo64Runner);
 	}

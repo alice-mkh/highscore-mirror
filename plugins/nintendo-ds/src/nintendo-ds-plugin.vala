@@ -10,6 +10,7 @@ private class Games.NintendoDsPlugin : Object, Plugin {
 
 	static construct {
 		platform = new NintendoDsPlatform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPE, PLATFORM_UID_PREFIX);
+		platform.snapshot_type = typeof (NintendoDsSnapshot);
 	}
 
 	public Platform[] get_platforms () {

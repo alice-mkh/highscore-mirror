@@ -13,7 +13,7 @@ public class Games.Snapshot : Object {
 	public double screenshot_aspect_ratio { get; set; }
 
 	public static Snapshot load (Platform platform, string core_id, string path) {
-		var type = platform.get_snapshot_type ();
+		var type = platform.snapshot_type;
 
 		var snapshot = Object.new (type,
 		                            "path", path,

@@ -5,10 +5,6 @@ public class Games.NintendoDsPlatform : Platform {
 		base (id, name, mime_type, prefix);
 	}
 
-	public override Type get_snapshot_type () {
-		return typeof (NintendoDsSnapshot);
-	}
-
 	public override Type get_runner_type () {
 		return typeof (NintendoDsRunner);
 	}
