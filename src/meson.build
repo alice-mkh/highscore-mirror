@@ -62,7 +62,6 @@ vala_sources = [
 
   'dummy/dummy-cover.vala',
   'dummy/dummy-icon.vala',
-  'dummy/dummy-platform.vala',
 
   'gameinfo/gameinfo-doc.vala',
   'gameinfo/gameinfo-error.vala',
