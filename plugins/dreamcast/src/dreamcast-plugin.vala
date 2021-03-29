@@ -9,10 +9,10 @@ private class Games.DreamcastPlugin : Object, Plugin {
 	private const string PLATFORM_UID_PREFIX = "dreamcast";
 	private const string[] MIME_TYPES = { GDI_MIME_TYPE, CDI_MIME_TYPE };
 
-	private static RetroPlatform platform;
+	private static Platform platform;
 
 	static construct {
-		platform = new RetroPlatform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPES, PLATFORM_UID_PREFIX);
+		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPES, PLATFORM_UID_PREFIX);
 	}
 
 	public Platform[] get_platforms () {

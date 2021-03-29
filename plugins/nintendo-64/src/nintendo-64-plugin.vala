@@ -6,7 +6,7 @@ private class Games.Nintendo64Plugin : Object, Plugin {
 	private const string PLATFORM_NAME = _("Nintendo 64");
 	private const string PLATFORM_UID_PREFIX = "nintendo-64";
 
-	private static RetroPlatform platform;
+	private static Platform platform;
 
 	static construct {
 		platform = new Nintendo64Platform (PLATFORM_ID, PLATFORM_NAME, { MIME_TYPE }, PLATFORM_UID_PREFIX);

@@ -6,10 +6,10 @@ private class Games.VirtualBoyPlugin : Object, Plugin {
 	private const string PLATFORM_NAME = _("Virtual Boy");
 	private const string PLATFORM_UID_PREFIX = "virtual-boy";
 
-	private static RetroPlatform platform;
+	private static Platform platform;
 
 	static construct {
-		platform = new RetroPlatform (PLATFORM_ID, PLATFORM_NAME, { MIME_TYPE }, PLATFORM_UID_PREFIX);
+		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, { MIME_TYPE }, PLATFORM_UID_PREFIX);
 	}
 
 	public Platform[] get_platforms () {

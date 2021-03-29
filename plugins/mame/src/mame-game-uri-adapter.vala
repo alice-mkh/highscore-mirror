@@ -1,9 +1,9 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
 private class Games.MameGameUriAdapter : GameUriAdapter, Object {
-	private RetroPlatform platform;
+	private Platform platform;
 
-	public MameGameUriAdapter (RetroPlatform platform) {
+	public MameGameUriAdapter (Platform platform) {
 		this.platform = platform;
 	}
 

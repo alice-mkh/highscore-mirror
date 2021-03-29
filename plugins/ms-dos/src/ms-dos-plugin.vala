@@ -6,10 +6,10 @@ private class Games.MsDosPlugin : Object, Plugin {
 	private const string PLATFORM_NAME = _("MS-DOS");
 	private const string PLATFORM_UID_PREFIX = "ms-dos";
 
-	private static RetroPlatform platform;
+	private static Platform platform;
 
 	static construct {
-		platform = new RetroPlatform (PLATFORM_ID, PLATFORM_NAME, { MIME_TYPE }, PLATFORM_UID_PREFIX);
+		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, { MIME_TYPE }, PLATFORM_UID_PREFIX);
 	}
 
 	public Platform[] get_platforms () {

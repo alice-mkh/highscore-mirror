@@ -9,11 +9,11 @@ private class Games.TurboGrafxCDPlugin : Object, Plugin {
 	private const string PLATFORM_NAME = _("TurboGrafx-CD");
 	private const string PLATFORM_UID_PREFIX = "pc-engine";
 
-	private static RetroPlatform platform;
+	private static Platform platform;
 
 	static construct {
 		string[] mime_types = { CUE_MIME_TYPE, PHONY_MIME_TYPE };
-		platform = new RetroPlatform (PLATFORM_ID, PLATFORM_NAME, mime_types, PLATFORM_UID_PREFIX);
+		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, mime_types, PLATFORM_UID_PREFIX);
 	}
 
 	public Platform[] get_platforms () {

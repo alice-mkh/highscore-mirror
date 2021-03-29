@@ -277,27 +277,22 @@ class Games.Migrator : Object {
 	}
 
 
-	private static RetroPlatform platform_from_game_uid (string game_uid) {
+	private static Platform platform_from_game_uid (string game_uid) {
 		// [game_uid] is currently formed as "[platform]-[hash]"
 		// So we can use the game_uid to get the platform
 		var platforms_register = PlatformRegister.get_register ();
 		var platforms = platforms_register.get_all_platforms ();
 
 		string best_match = null;
-		RetroPlatform result_platform = null;
+		Platform result_platform = null;
 
 		foreach (var platform in platforms) {
-			var retro_platform = platform as RetroPlatform;
-
-			if (retro_platform == null)
-				continue; // not a RetroPlatform
-
 			var platform_uid_prefix = platform.get_uid_prefix ();
 
 			if (game_uid.contains (platform_uid_prefix)) {
 				if (best_match == null || platform_uid_prefix.length > best_match.length) {
 					best_match = platform_uid_prefix;
-					result_platform = retro_platform;
+					result_platform = platform;
 				}
 			}
 		}

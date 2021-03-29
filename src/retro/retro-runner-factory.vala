@@ -1,9 +1,9 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
 public class Games.RetroRunnerFactory : Object, RunnerFactory {
-	private RetroPlatform platform;
+	private Platform platform;
 
-	public RetroRunnerFactory (RetroPlatform platform) {
+	public RetroRunnerFactory (Platform platform) {
 		this.platform = platform;
 	}
 

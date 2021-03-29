@@ -1,11 +1,11 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
 public class Games.RetroCoreSource : Object {
-	private RetroPlatform platform;
+	private Platform platform;
 
 	private Retro.CoreDescriptor core_descriptor;
 
-	public RetroCoreSource (RetroPlatform platform) {
+	public RetroCoreSource (Platform platform) {
 		this.platform = platform;
 	}
 

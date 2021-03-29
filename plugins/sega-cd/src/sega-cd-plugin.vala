@@ -14,14 +14,14 @@ private class Games.SegaCDPlugin : Object, Plugin {
 	/* translators: known as "Mega-CD 32X" in most of the world */
 	private const string SEGA_CD_32X_PLATFORM_NAME = _("Sega CD 32X");
 
-	private static RetroPlatform platform_sega_cd;
-	private static RetroPlatform platform_sega_cd_32x;
+	private static Platform platform_sega_cd;
+	private static Platform platform_sega_cd_32x;
 
 	static construct {
 		string[] mime_types = { CUE_MIME_TYPE, SEGA_CD_MIME_TYPE };
 		string[] mime_types_32x = { CUE_MIME_TYPE, SEGA_CD_MIME_TYPE, 32X_MIME_TYPE };
-		platform_sega_cd = new RetroPlatform (SEGA_CD_PLATFORM_ID, SEGA_CD_PLATFORM_NAME, mime_types, SEGA_CD_UID_PREFIX);
-		platform_sega_cd_32x = new RetroPlatform (SEGA_CD_32X_PLATFORM_ID, SEGA_CD_32X_PLATFORM_NAME, mime_types_32x, SEGA_CD_32X_UID_PREFIX);
+		platform_sega_cd = new Platform (SEGA_CD_PLATFORM_ID, SEGA_CD_PLATFORM_NAME, mime_types, SEGA_CD_UID_PREFIX);
+		platform_sega_cd_32x = new Platform (SEGA_CD_32X_PLATFORM_ID, SEGA_CD_32X_PLATFORM_NAME, mime_types_32x, SEGA_CD_32X_UID_PREFIX);
 	}
 
 	public Platform[] get_platforms () {
@@ -71,7 +71,7 @@ private class Games.SegaCDPlugin : Object, Plugin {
 		var header = new SegaCDHeader (bin_file);
 		header.check_validity ();
 
-		RetroPlatform platform;
+		Platform platform;
 		if (header.is_sega_cd ())
 			platform = platform_sega_cd;
 		else if (header.is_sega_cd_32x ())

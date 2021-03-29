@@ -46,16 +46,16 @@ public class Games.RetroCoreManager : Object {
 		return core_descriptor_ids[id];
 	}
 
-	private Settings get_settings (RetroPlatform platform) {
+	private Settings get_settings (Platform platform) {
 		var path = "/org/gnome/Games/platforms/%s/".printf (platform.get_id ());
 		return new Settings.with_path ("org.gnome.Games.platforms", path);
 	}
 
-	public void set_preferred_core (RetroPlatform platform, Retro.CoreDescriptor core_descriptor) {
+	public void set_preferred_core (Platform platform, Retro.CoreDescriptor core_descriptor) {
 		get_settings (platform).set_string ("preferred-core", core_descriptor.get_id ());
 	}
 
-	public Retro.CoreDescriptor? get_preferred_core (RetroPlatform platform) {
+	public Retro.CoreDescriptor? get_preferred_core (Platform platform) {
 		if (!searched) {
 			searched = true;
 			search_modules ();
@@ -76,7 +76,7 @@ public class Games.RetroCoreManager : Object {
 		return core_descriptor;
 	}
 
-	public Retro.CoreDescriptor[] get_cores_for_platform (RetroPlatform platform) {
+	public Retro.CoreDescriptor[] get_cores_for_platform (Platform platform) {
 		if (!searched) {
 			searched = true;
 			search_modules ();

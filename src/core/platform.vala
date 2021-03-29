@@ -1,15 +1,41 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
-public interface Games.Platform : Object {
-	public abstract string get_id ();
+public class Games.Platform : Object {
+	private string name;
+	private string id;
+	private string[] mime_types;
+	private string prefix;
 
-	public abstract string get_name ();
+	public Platform (string id, string name, string[] mime_types, string prefix) {
+		this.id = id;
+		this.name = name;
+		this.mime_types = mime_types;
+		this.prefix = prefix;
+	}
 
-	public abstract string get_uid_prefix ();
+	public string get_id () {
+		return id;
+	}
 
-	public abstract Gtk.ListBoxRow get_row ();
+	public string get_name () {
+		return name;
+	}
 
-	public abstract Type get_snapshot_type ();
+	public string get_uid_prefix () {
+		return prefix;
+	}
+
+	public string[] get_mime_types () {
+		return mime_types;
+	}
+
+	public Gtk.ListBoxRow get_row () {
+		return new PreferencesPagePlatformsRetroRow (this);
+	}
+
+	public virtual Type get_snapshot_type () {
+		return typeof (Snapshot);
+	}
 
 	public static uint hash (Platform platform) {
 		return str_hash (platform.get_id ());
@@ -29,5 +55,4 @@ public interface Games.Platform : Object {
 
 		return @"$platforms_dir/$id/system";
 	}
-
 }

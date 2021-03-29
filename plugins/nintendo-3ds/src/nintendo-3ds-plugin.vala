@@ -8,10 +8,10 @@ private class Games.Nintendo3DsPlugin : Object, Plugin {
 	private const string PLATFORM_UID_PREFIX = "nintendo-3ds";
 	private const string[] MIME_TYPES = { 3DS_MIME_TYPE, 3DSX_MIME_TYPE };
 
-	private static RetroPlatform platform;
+	private static Platform platform;
 
 	static construct {
-		platform = new RetroPlatform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPES, PLATFORM_UID_PREFIX);
+		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPES, PLATFORM_UID_PREFIX);
 	}
 
 	public Platform[] get_platforms () {

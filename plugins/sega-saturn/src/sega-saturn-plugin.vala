@@ -7,11 +7,11 @@ private class Games.SegaSaturnPlugin : Object, Plugin {
 	private const string PLATFORM_NAME = _("Sega Saturn");
 	private const string PLATFORM_UID_PREFIX = "sega-saturn";
 
-	private static RetroPlatform platform;
+	private static Platform platform;
 
 	static construct {
 		string[] mime_types = { CUE_MIME_TYPE, SEGA_SATURN_MIME_TYPE };
-		platform = new RetroPlatform (PLATFORM_ID, PLATFORM_NAME, mime_types, PLATFORM_UID_PREFIX);
+		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, mime_types, PLATFORM_UID_PREFIX);
 	}
 
 	public Platform[] get_platforms () {

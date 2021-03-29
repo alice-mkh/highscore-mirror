@@ -2,9 +2,9 @@
 
 private class Games.RetroSimpleGameUriAdapter : GameUriAdapter, Object {
 	private RetroSimpleType simple_type;
-	private RetroPlatform platform;
+	private Platform platform;
 
-	public RetroSimpleGameUriAdapter (RetroSimpleType simple_type, RetroPlatform platform) {
+	public RetroSimpleGameUriAdapter (RetroSimpleType simple_type, Platform platform) {
 		this.simple_type = simple_type;
 		this.platform = platform;
 	}
