@@ -76,7 +76,6 @@ vala_sources = [
 
   'generic/generic-game-uri-adapter.vala',
   'generic/generic-input-capabilities.vala',
-  'generic/generic-runner-factory.vala',
   'generic/generic-title.vala',
   'generic/generic-uri-game-factory.vala',
 
