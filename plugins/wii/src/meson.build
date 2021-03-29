@@ -1,5 +1,6 @@
 vala_sources = [
   'wii-header.vala',
+  'wii-parser.vala',
   'wii-plugin.vala',
 ]
 
