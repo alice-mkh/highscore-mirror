@@ -1,5 +1,6 @@
 vala_sources = [
   'sega-cd-header.vala',
+  'sega-cd-parser.vala',
   'sega-cd-plugin.vala',
   'sega-cd-system.vala',
 ]
