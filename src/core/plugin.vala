@@ -1,10 +1,6 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
 public interface Games.Plugin : Object {
-	public virtual string[] get_mime_types () {
-		return {};
-	}
-
 	public virtual Platform[] get_platforms () {
 		return {};
 	}

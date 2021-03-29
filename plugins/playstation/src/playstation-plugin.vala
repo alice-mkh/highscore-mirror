@@ -18,10 +18,6 @@ private class Games.PlayStation : Object, Plugin {
 		return { platform };
 	}
 
-	public string[] get_mime_types () {
-		return { CUE_MIME_TYPE };
-	}
-
 	public UriGameFactory[] get_uri_game_factories () {
 		var factory = new PlayStationGameFactory (platform);
 

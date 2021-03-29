@@ -20,10 +20,6 @@ private class Games.TurboGrafxCDPlugin : Object, Plugin {
 		return { platform };
 	}
 
-	public string[] get_mime_types () {
-		return { CUE_MIME_TYPE };
-	}
-
 	public UriGameFactory[] get_uri_game_factories () {
 		var game_uri_adapter = new GenericGameUriAdapter (game_for_uri);
 		var factory = new GenericUriGameFactory (game_uri_adapter);
