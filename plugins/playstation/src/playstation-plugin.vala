@@ -10,7 +10,7 @@ private class Games.PlayStation : Object, Plugin {
 	private static Platform platform;
 
 	static construct {
-		string[] mime_types = { CUE_MIME_TYPE, PHONY_MIME_TYPE };
+		string[] mime_types = { CUE_MIME_TYPE };
 		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, mime_types, PLATFORM_UID_PREFIX);
 	}
 
