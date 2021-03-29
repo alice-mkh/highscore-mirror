@@ -1,6 +1,6 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
-private class Games.NintendoDsRunner : RetroRunner {
+private class Games.NintendoDsRunner : Runner {
 	// Map the 1,2,3,4 key values to the 4 screen layouts of the Nintendo DS
 	private static HashTable<uint, ScreenLayout?> layouts;
 	private static HashTable<string, string> gap_overrides;

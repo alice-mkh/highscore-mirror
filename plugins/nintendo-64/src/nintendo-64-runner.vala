@@ -1,6 +1,6 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
-private class Games.Nintendo64Runner : RetroRunner {
+private class Games.Nintendo64Runner : Runner {
 	private const string MUPEN64PLUS_PAK_OPTION = "mupen64plus-pak%u";
 	private const string PARALLEL_N64_PAK_OPTION = "parallel-n64-pak%u";
 
