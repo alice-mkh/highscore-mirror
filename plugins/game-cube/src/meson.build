@@ -1,5 +1,6 @@
 vala_sources = [
   'game-cube-header.vala',
+  'game-cube-parser.vala',
   'game-cube-plugin.vala',
   'game-cube-runner.vala',
 ]

@@ -11,6 +11,7 @@ private class Games.GameCubePlugin : Object, Plugin {
 	static construct {
 		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPE, PLATFORM_UID_PREFIX);
 		platform.runner_type = typeof (GameCubeRunner);
+		platform.parser_type = typeof (GameCubeParser);
 	}
 
 	public Platform[] get_platforms () {
@@ -18,35 +19,11 @@ private class Games.GameCubePlugin : Object, Plugin {
 	}
 
 	public UriGameFactory[] get_uri_game_factories () {
-		var game_uri_adapter = new GenericGameUriAdapter (game_for_uri);
+		var game_uri_adapter = new RetroSimpleGameUriAdapter (platform);
 		var factory = new GenericUriGameFactory (game_uri_adapter);
 		factory.add_mime_type (MIME_TYPE);
 
 		return { factory };
-	}
-
-	private static string get_uid (GameCubeHeader header) throws Error {
-		var game_id = header.get_game_id ();
-
-		return @"$PLATFORM_UID_PREFIX-$game_id".down ();
-	}
-
-	private static Game game_for_uri (Uri uri) throws Error {
-		var file = uri.to_file ();
-		var header = new GameCubeHeader (file);
-		header.check_validity ();
-
-		var uid = new Uid (get_uid (header));
-		var title = new FilenameTitle (uri);
-		var media = new GriloMedia (title, MIME_TYPE);
-		var cover = new CompositeCover ({
-			new LocalCover (uri),
-			new GriloCover (media, uid)});
-
-		var game = new Game (uid, uri, title, platform);
-		game.set_cover (cover);
-
-		return game;
 	}
 }
 
