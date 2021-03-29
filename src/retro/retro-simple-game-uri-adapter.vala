@@ -1,18 +1,16 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
 private class Games.RetroSimpleGameUriAdapter : GameUriAdapter, Object {
-	private RetroSimpleType simple_type;
 	private Platform platform;
 
-	public RetroSimpleGameUriAdapter (RetroSimpleType simple_type, Platform platform) {
-		this.simple_type = simple_type;
+	public RetroSimpleGameUriAdapter (Platform platform) {
 		this.platform = platform;
 	}
 
 	public Game game_for_uri (Uri uri) throws Error {
-		var uid = new Uid (Fingerprint.get_uid (uri, simple_type.prefix));
+		var uid = new Uid (Fingerprint.get_uid (uri, platform.get_uid_prefix ()));
 		var title = new FilenameTitle (uri);
-		var media = new GriloMedia (title, simple_type.mime_type);
+		var media = new GriloMedia (title, platform.get_presentation_mime_type ());
 		var cover = new CompositeCover ({
 			new LocalCover (uri),
 			new GriloCover (media, uid)});

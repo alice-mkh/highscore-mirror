@@ -463,7 +463,7 @@ public class Games.Application : Gtk.Application {
 			var platform = new Platform (simple_type.platform, platform_name, simple_type.mime_type, simple_type.prefix);
 			platform_register.add_platform (platform);
 
-			var game_uri_adapter = new RetroSimpleGameUriAdapter (simple_type, platform);
+			var game_uri_adapter = new RetroSimpleGameUriAdapter (platform);
 			var factory = new GenericUriGameFactory (game_uri_adapter);
 			factory.add_mime_type (simple_type.mime_type);
 
