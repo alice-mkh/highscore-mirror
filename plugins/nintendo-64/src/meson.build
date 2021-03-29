@@ -2,7 +2,6 @@ vala_sources = [
   'nintendo-64-pak.vala',
   'nintendo-64-pak-controller.vala',
   'nintendo-64-pak-switcher.vala',
-  'nintendo-64-platform.vala',
   'nintendo-64-plugin.vala',
   'nintendo-64-runner.vala',
   'nintendo-64-snapshot.vala',

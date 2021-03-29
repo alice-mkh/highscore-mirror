@@ -1,7 +1,0 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
-
-public class Games.Nintendo64Platform : Platform {
-	public Nintendo64Platform (string id, string name, string mime_type, string prefix) {
-		base (id, name, mime_type, prefix);
-	}
-}

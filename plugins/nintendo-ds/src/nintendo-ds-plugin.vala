@@ -6,10 +6,10 @@ private class Games.NintendoDsPlugin : Object, Plugin {
 	private const string PLATFORM_NAME = _("Nintendo DS");
 	private const string PLATFORM_UID_PREFIX = "nintendo-ds";
 
-	private static NintendoDsPlatform platform;
+	private static Platform platform;
 
 	static construct {
-		platform = new NintendoDsPlatform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPE, PLATFORM_UID_PREFIX);
+		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPE, PLATFORM_UID_PREFIX);
 		platform.snapshot_type = typeof (NintendoDsSnapshot);
 		platform.runner_type = typeof (NintendoDsRunner);
 	}
