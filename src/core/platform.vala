@@ -10,6 +10,7 @@ public class Games.Platform : Object {
 	public bool autodiscovery { get; set; }
 	public Type snapshot_type { get; set; default = typeof (Snapshot); }
 	public Type runner_type { get; set; default = typeof (Runner); }
+	public Type parser_type { get; set; default = typeof (GameParser); }
 
 	public Platform (string id, string name,  string mime_type, string prefix) {
 		this.id = id;
