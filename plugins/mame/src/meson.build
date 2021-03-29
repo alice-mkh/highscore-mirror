@@ -1,6 +1,7 @@
 vala_sources = [
   'mame-error.vala',
   'mame-game-info.vala',
+  'mame-parser.vala',
   'mame-plugin.vala',
 ]
 
