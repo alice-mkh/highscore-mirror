@@ -33,6 +33,10 @@ public class Games.Platform : Object {
 		return typeof (Snapshot);
 	}
 
+	public virtual Type get_runner_type () {
+		return typeof (Runner);
+	}
+
 	public static uint hash (Platform platform) {
 		return str_hash (platform.get_id ());
 	}

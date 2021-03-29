@@ -8,4 +8,8 @@ public class Games.NintendoDsPlatform : Platform {
 	public override Type get_snapshot_type () {
 		return typeof (NintendoDsSnapshot);
 	}
+
+	public override Type get_runner_type () {
+		return typeof (NintendoDsRunner);
+	}
 }
