@@ -1,6 +1,7 @@
 vala_sources = [
   'sega-saturn-error.vala',
   'sega-saturn-header.vala',
+  'sega-saturn-parser.vala',
   'sega-saturn-plugin.vala',
 ]
 
