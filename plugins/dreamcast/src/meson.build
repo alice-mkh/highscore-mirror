@@ -1,6 +1,7 @@
 vala_sources = [
   'dreamcast-error.vala',
   'dreamcast-header.vala',
+  'dreamcast-parser.vala',
   'dreamcast-plugin.vala',
   'gdi.vala',
 ]
