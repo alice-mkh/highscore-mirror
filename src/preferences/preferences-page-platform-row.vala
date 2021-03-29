@@ -1,11 +1,11 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
-private class Games.PreferencesPagePlatformsRetroRow : Hdy.ComboRow {
+private class Games.PreferencesPagePlatformRow : Hdy.ComboRow {
 	public Platform platform { get; construct; }
 
 	private ListStore model;
 
-	public PreferencesPagePlatformsRetroRow (Platform platform) {
+	public PreferencesPagePlatformRow (Platform platform) {
 		Object (platform: platform);
 	}
 

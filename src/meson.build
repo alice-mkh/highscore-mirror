@@ -89,8 +89,8 @@ vala_sources = [
   'keyboard/keyboard-tester.vala',
 
   'preferences/preferences-page-controllers.vala',
+  'preferences/preferences-page-platform-row.vala',
   'preferences/preferences-page-platforms.vala',
-  'preferences/preferences-page-platforms-retro-row.vala',
   'preferences/preferences-page-video.vala',
   'preferences/preferences-subpage.vala',
   'preferences/preferences-subpage-gamepad.vala',

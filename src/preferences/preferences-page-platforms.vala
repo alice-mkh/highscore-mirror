@@ -10,7 +10,7 @@ private class Games.PreferencesPagePlatforms : Hdy.PreferencesPage {
 		var platforms = register.get_all_platforms ();
 
 		foreach (var platform in platforms) {
-			var row = platform.get_row ();
+			var row = new PreferencesPagePlatformRow (platform);
 			row.show ();
 
 			platforms_group.add (row);

@@ -29,10 +29,6 @@ public class Games.Platform : Object {
 		return mime_types;
 	}
 
-	public Gtk.ListBoxRow get_row () {
-		return new PreferencesPagePlatformsRetroRow (this);
-	}
-
 	public virtual Type get_snapshot_type () {
 		return typeof (Snapshot);
 	}
