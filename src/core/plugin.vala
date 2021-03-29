@@ -9,10 +9,6 @@ public interface Games.Plugin : Object {
 		return {};
 	}
 
-	public virtual UriSource[] get_uri_sources () {
-		return {};
-	}
-
 	public virtual UriGameFactory[] get_uri_game_factories () {
 		return {};
 	}

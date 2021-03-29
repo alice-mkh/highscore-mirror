@@ -493,9 +493,6 @@ public class Games.Application : Gtk.Application {
 				foreach (var platform in plugin.get_platforms ())
 					platform_register.add_platform (platform);
 
-				foreach (var uri_source in plugin.get_uri_sources ())
-					game_collection.add_source (uri_source);
-
 				foreach (var factory in plugin.get_uri_game_factories ())
 					game_collection.add_factory (factory);
 
