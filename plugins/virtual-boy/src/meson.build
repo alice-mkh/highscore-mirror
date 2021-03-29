@@ -1,5 +1,6 @@
 vala_sources = [
   'virtual-boy-header.vala',
+  'virtual-boy-parser.vala',
   'virtual-boy-plugin.vala',
 ]
 
