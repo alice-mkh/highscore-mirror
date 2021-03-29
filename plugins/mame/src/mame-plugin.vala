@@ -11,7 +11,7 @@ private class Games.MamePlugin : Object, Plugin {
 
 	static construct {
 		string[] mime_types = { SEARCHED_MIME_TYPE };
-		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, mime_types, PLATFORM_UID_PREFIX);
+		platform = new Platform.with_mime_types (PLATFORM_ID, PLATFORM_NAME, mime_types, SPECIFIC_MIME_TYPE, PLATFORM_UID_PREFIX);
 	}
 
 	public Platform[] get_platforms () {
@@ -43,7 +43,10 @@ private class Games.MamePlugin : Object, Plugin {
 		title_string = title_string.split ("(")[0];
 		title_string = title_string.strip ();
 		var title = new GenericTitle (title_string);
-		var cover = new LocalCover (uri);
+		var media = new GriloMedia (title, SPECIFIC_MIME_TYPE);
+		var cover = new CompositeCover ({
+			new LocalCover (uri),
+			new GriloCover (media, uid)});
 
 		var game = new Game (uid, uri, title, platform);
 		game.set_cover (cover);

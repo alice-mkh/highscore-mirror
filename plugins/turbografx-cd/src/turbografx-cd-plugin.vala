@@ -13,7 +13,7 @@ private class Games.TurboGrafxCDPlugin : Object, Plugin {
 
 	static construct {
 		string[] mime_types = { CUE_MIME_TYPE };
-		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, mime_types, PLATFORM_UID_PREFIX);
+		platform = new Platform.with_mime_types (PLATFORM_ID, PLATFORM_NAME, mime_types, PHONY_MIME_TYPE, PLATFORM_UID_PREFIX);
 	}
 
 	public Platform[] get_platforms () {

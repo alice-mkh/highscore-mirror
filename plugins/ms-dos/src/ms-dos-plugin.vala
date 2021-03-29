@@ -9,7 +9,7 @@ private class Games.MsDosPlugin : Object, Plugin {
 	private static Platform platform;
 
 	static construct {
-		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, { MIME_TYPE }, PLATFORM_UID_PREFIX, false);
+		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPE, PLATFORM_UID_PREFIX, false);
 	}
 
 	public Platform[] get_platforms () {

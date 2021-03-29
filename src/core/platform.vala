@@ -4,14 +4,25 @@ public class Games.Platform : Object {
 	private string name;
 	private string id;
 	private string[] mime_types;
+	private string presentation_mime_type;
 	private string prefix;
 
 	public bool autodiscovery { get; private set; }
 
-	public Platform (string id, string name, string[] mime_types, string prefix, bool autodiscovery = true) {
+	public Platform (string id, string name,  string mime_type, string prefix, bool autodiscovery = true) {
+		this.id = id;
+		this.name = name;
+		this.mime_types = { mime_type };
+		this.presentation_mime_type = mime_type;
+		this.prefix = prefix;
+		this.autodiscovery = autodiscovery;
+	}
+
+	public Platform.with_mime_types (string id, string name, string[] mime_types, string presentation_mime_type, string prefix, bool autodiscovery = true) {
 		this.id = id;
 		this.name = name;
 		this.mime_types = mime_types;
+		this.presentation_mime_type = presentation_mime_type;
 		this.prefix = prefix;
 		this.autodiscovery = autodiscovery;
 	}
@@ -30,6 +41,10 @@ public class Games.Platform : Object {
 
 	public string[] get_mime_types () {
 		return mime_types;
+	}
+
+	public string get_presentation_mime_type () {
+		return presentation_mime_type;
 	}
 
 	public virtual Type get_snapshot_type () {

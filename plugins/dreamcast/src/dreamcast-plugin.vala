@@ -12,7 +12,7 @@ private class Games.DreamcastPlugin : Object, Plugin {
 	private static Platform platform;
 
 	static construct {
-		platform = new Platform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPES, PLATFORM_UID_PREFIX);
+		platform = new Platform.with_mime_types (PLATFORM_ID, PLATFORM_NAME, MIME_TYPES, DREAMCAST_MIME_TYPE, PLATFORM_UID_PREFIX);
 	}
 
 	public Platform[] get_platforms () {

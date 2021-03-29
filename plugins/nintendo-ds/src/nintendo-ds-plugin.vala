@@ -9,7 +9,7 @@ private class Games.NintendoDsPlugin : Object, Plugin {
 	private static NintendoDsPlatform platform;
 
 	static construct {
-		platform = new NintendoDsPlatform (PLATFORM_ID, PLATFORM_NAME, { MIME_TYPE }, PLATFORM_UID_PREFIX);
+		platform = new NintendoDsPlatform (PLATFORM_ID, PLATFORM_NAME, MIME_TYPE, PLATFORM_UID_PREFIX);
 	}
 
 	public Platform[] get_platforms () {
