@@ -111,6 +111,14 @@ vala_sources = [
   'platforms/nintendo-ds/nintendo-ds-runner.vala',
   'platforms/nintendo-ds/nintendo-ds-snapshot.vala',
 
+  'platforms/playstation/disc-file-info.c',
+  'platforms/playstation/disc-image.c',
+  'platforms/playstation/disc-image-time.c',
+  'platforms/playstation/playstation-disc-image.c',
+  'platforms/playstation/playstation-error.vala',
+  'platforms/playstation/playstation-header.vala',
+  'platforms/playstation/playstation-parser.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',
@@ -204,6 +212,8 @@ vala_sources = [
   'main.vala',
 ]
 
+subdir('platforms/playstation')
+
 resources = gnome.compile_resources(
   'org.gnome.Games',
   'org.gnome.Games.gresource.xml',
@@ -237,7 +247,7 @@ dependencies = [
 
 gnome_games_exec = executable (
   'gnome-games',
-  vala_sources + resources,
+  vala_sources + resources + playstation_resources,
   dependencies: dependencies,
   vala_args: vala_args,
   c_args: c_args,

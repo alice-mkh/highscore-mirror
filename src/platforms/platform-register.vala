@@ -230,6 +230,16 @@ private class Games.PlatformRegister : Object {
 		);
 		add_platform (platform);
 
+		platform = new Platform.with_mime_types (
+			"PlayStation",
+			_("PlayStation"),
+			{ "application/x-cue" },
+			"application/x-playstation-rom",
+			"playstation"
+		);
+		platform.parser_type = typeof (PlayStationParser);
+		add_platform (platform);
+
 		platform = new Platform (
 			"Sega32X",
 			/* translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places */
