@@ -143,8 +143,6 @@ vala_sources = [
   'preferences/preferences-subpage-keyboard.vala',
   'preferences/preferences-window.vala',
 
-  'retro/retro-error.vala',
-
   'screen-layout/screen-layout.vala',
   'screen-layout/screen-layout-item.vala',
   'screen-layout/screen-layout-switcher.vala',

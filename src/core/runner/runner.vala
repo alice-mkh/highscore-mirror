@@ -257,7 +257,7 @@ public class Games.Runner : Object {
 				critical ("Couldn't prepare save directory: %s", e.message);
 			}
 		}
-		catch (RetroError.MODULE_NOT_FOUND e) {
+		catch (CoreError.MODULE_NOT_FOUND e) {
 			debug ("%s\n", e.message);
 			throw new RunnerError.UNSUPPORTED_SYSTEM (get_unsupported_system_message ());
 		}

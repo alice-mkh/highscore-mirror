@@ -26,7 +26,7 @@ public class Games.CoreSource : Object {
 		if (module_file == null) {
 			var mime_types = platform.get_mime_types ();
 
-			throw new RetroError.MODULE_NOT_FOUND ("No module found for platform “%s” and MIME types [ “%s” ].", platform.get_id (), string.joinv ("”, “", mime_types));
+			throw new CoreError.MODULE_NOT_FOUND ("No module found for platform “%s” and MIME types [ “%s” ].", platform.get_id (), string.joinv ("”, “", mime_types));
 		}
 
 		return module_file.get_path ();
@@ -41,7 +41,7 @@ public class Games.CoreSource : Object {
 		if (core_descriptor == null) {
 			var mime_types = platform.get_mime_types ();
 
-			throw new RetroError.MODULE_NOT_FOUND ("No module found for platform “%s” and MIME types [ “%s” ].", platform_id, string.joinv ("”, “", mime_types));
+			throw new CoreError.MODULE_NOT_FOUND ("No module found for platform “%s” and MIME types [ “%s” ].", platform_id, string.joinv ("”, “", mime_types));
 		}
 
 		var core = new Core (core_descriptor);
@@ -57,4 +57,8 @@ public class Games.CoreSource : Object {
 		if (core_descriptors.length > 0)
 			core_descriptor = core_descriptors[0];
 	}
+}
+
+private errordomain Games.CoreError {
+	MODULE_NOT_FOUND,
 }
