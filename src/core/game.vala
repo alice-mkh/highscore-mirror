@@ -3,27 +3,7 @@
 public class Games.Game : Object {
 	public signal void replaced (Game new_game);
 
-	private string _name;
-	public string name {
-		get {
-			if (_name != null)
-				return _name;
-
-			try {
-				_name = title.get_title ();
-			}
-			catch (Error e) {
-				warning (e.message);
-			}
-
-			if (_name == null)
-				_name = "";
-
-			return _name;
-		}
-	}
-
-	public Title title { get; private set; }
+	public string title { get; private set; }
 	public Uid uid { get; private set; }
 	public Uri uri { get; private set; }
 	public Platform platform { get; private set; }
@@ -34,7 +14,7 @@ public class Games.Game : Object {
 	private Icon game_icon;
 	private Cover game_cover;
 
-	public Game (Uid uid, Uri uri, Title title, Platform platform) {
+	public Game (Uid uid, Uri uri, string title, Platform platform) {
 		this.uid = uid;
 		this.uri = uri;
 		this.title = title;
@@ -66,7 +46,7 @@ public class Games.Game : Object {
 	public bool matches_search_terms (string[] search_terms) {
 		if (search_terms.length != 0)
 			foreach (var term in search_terms)
-				if (!(term.casefold () in name.casefold ()))
+				if (!(term.casefold () in title.casefold ()))
 					return false;
 
 		return true;
@@ -88,7 +68,7 @@ public class Games.Game : Object {
 	}
 
 	public static int compare (Game a, Game b) {
-		var ret = a.name.collate (b.name);
+		var ret = a.title.collate (b.title);
 		if (ret != 0)
 			return ret;
 

@@ -41,7 +41,6 @@ vala_sources = [
   'core/runner-error.vala',
   'core/snapshot.vala',
   'core/snapshot-manager.vala',
-  'core/title.vala',
   'core/uid.vala',
   'core/uri-game-factory.vala',
   'core/uri-iterator.vala',
@@ -63,8 +62,6 @@ vala_sources = [
   'gamepad/gamepad-mapper.vala',
   'gamepad/gamepad-mapping-builder.vala',
   'gamepad/gamepad-tester.vala',
-
-  'generic/generic-title.vala',
 
   'grilo/grilo-cover.vala',
   'grilo/grilo-media.vala',

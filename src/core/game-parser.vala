@@ -15,8 +15,8 @@ public class Games.GameParser : Object {
 		return Fingerprint.get_uid (uri, platform.get_uid_prefix ());
 	}
 
-	public virtual Title get_title () {
-		return new GenericTitle (Filename.get_title (uri));
+	public virtual string get_title () {
+		return Filename.get_title (uri);
 	}
 
 	public virtual Icon? get_icon () {

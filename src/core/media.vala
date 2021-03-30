@@ -2,11 +2,11 @@
 
 public class Games.Media : Object {
 	public string id { get; private set; }
-	public Title title { get; private set; }
+	public string title { get; private set; }
 
 	private Uri[] uris;
 
-	public Media (string id, Title title) {
+	public Media (string id, string title) {
 		this.id = id;
 		this.title = title;
 		this.uris = {};
@@ -21,7 +21,7 @@ public class Games.Media : Object {
 		var uris_child = variant.get_child_value (child_index++);
 
 		id = id_child.get_string ();
-		title = new GenericTitle (title_child.get_string ());
+		title = title_child.get_string ();
 
 		uris = {};
 		for (int i = 0; i < uris_child.n_children (); i++) {
@@ -39,23 +39,13 @@ public class Games.Media : Object {
 	}
 
 	public Variant serialize () {
-		string title_string = null;
-		if (title != null)
-			try {
-				title_string = title.get_title ();
-			}
-			catch (Error e) {
-				critical ("Couldn't get title: %s", e.message);
-				title_string = "";
-			}
-
 		Variant[] uri_variants = {};
 		foreach (var uri in uris)
 			uri_variants += new Variant.string (uri.to_string ());
 
 		return new Variant.tuple ({
 			new Variant.string (id),
-			new Variant.string (title_string),
+			new Variant.string (title),
 			new Variant.array (VariantType.STRING, uri_variants)
 		});
 	}

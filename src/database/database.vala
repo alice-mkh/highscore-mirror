@@ -343,7 +343,7 @@ private class Games.Database : Object {
 	public Game? store_game (Game game) throws Error {
 		var uid = game.uid.to_string ();
 		var uri = game.uri.to_string ();
-		var title = game.name;
+		var title = game.title;
 		var platform = game.platform.get_id ();
 		var media_set = serialize_media_set (game);
 
@@ -377,9 +377,9 @@ private class Games.Database : Object {
 	public void update_game (Game game, Game? prev_game = null) throws Error {
 		var uid = game.uid.to_string ();
 		var uri = game.uri.to_string ();
-		var title = game.name;
+		var title = game.title;
 		var media_set = serialize_media_set (game);
-		var old_title = prev_game != null ? prev_game.name : null;
+		var old_title = prev_game != null ? prev_game.title : null;
 		var old_media_set = prev_game != null ? serialize_media_set (prev_game) : null;
 
 		if (old_title == title && old_media_set == media_set)
@@ -487,13 +487,12 @@ private class Games.Database : Object {
 	                          int is_favorite, string? last_played) throws DatabaseError {
 		var game_uid = new Uid (uid);
 		var game_uri = new Uri (uri);
-		var game_title = new GenericTitle (title);
 		var game_platform = PlatformRegister.get_register ().get_platform (platform);
 
 		if (game_platform == null)
 			throw new DatabaseError.INVALID_GAME ("Unknown platform: %s", platform);
 
-		var game = new Game (game_uid, game_uri, game_title, game_platform);
+		var game = new Game (game_uid, game_uri, title, game_platform);
 		game.is_favorite = is_favorite == 1;
 
 		if (last_played != null)
@@ -516,7 +515,7 @@ private class Games.Database : Object {
 		var result = set_is_favorite_query.step ();
 		if (result != Sqlite.DONE)
 			throw new DatabaseError.EXECUTION_FAILED ("Failed to make %s %sfavorite",
-			                                           game.name, game.is_favorite ? "" : "non-");
+			                                           game.title, game.is_favorite ? "" : "non-");
 
 		return true;
 	}
@@ -563,7 +562,7 @@ private class Games.Database : Object {
 
 		var result = update_recently_played_game_query.step ();
 		if (result != Sqlite.DONE)
-			throw new DatabaseError.EXECUTION_FAILED ("Failed to update last played date-time of %s", game.name);
+			throw new DatabaseError.EXECUTION_FAILED ("Failed to update last played date-time of %s", game.title);
 	}
 
 	private bool does_user_collection_exist (string uuid) throws Error {
@@ -619,7 +618,7 @@ private class Games.Database : Object {
 		var result = add_game_to_user_collection_query.step ();
 		if (result != Sqlite.DONE)
 			throw new DatabaseError.EXECUTION_FAILED ("Failed to add %s to user collection %s",
-			                                          game.name, collection.title);
+			                                          game.title, collection.title);
 
 		return true;
 	}
@@ -674,7 +673,7 @@ private class Games.Database : Object {
 		var result = remove_game_from_user_collection_query.step ();
 		if (result != Sqlite.DONE)
 			throw new DatabaseError.EXECUTION_FAILED ("Failed to remove %s from user collection %s",
-			                                          game.name, collection.title);
+			                                          game.title, collection.title);
 
 		return true;
 	}

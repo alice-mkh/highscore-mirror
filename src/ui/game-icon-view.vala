@@ -26,7 +26,7 @@ private class Games.GameIconView : Gtk.FlowBoxChild {
 			_game = value;
 
 			thumbnail.game = game;
-			title.label = game.name;
+			title.label = game.title;
 
 			game.bind_property ("is-favorite", this, "is-favorite", BindingFlags.SYNC_CREATE);
 			game_replaced_id = game.replaced.connect (game_replaced);

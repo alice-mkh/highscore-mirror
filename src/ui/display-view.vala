@@ -361,7 +361,7 @@ private class Games.DisplayView : Gtk.Box, UiView {
 	}
 
 	private async void run_game_with_cancellable (Game game, Cancellable cancellable) {
-		game_title = game.name;
+		game_title = game.title;
 
 		// Reset the UI parts depending on the runner to avoid an
 		// inconsistent state is case we couldn't retrieve it.

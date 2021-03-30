@@ -2,7 +2,7 @@
 
 public class Games.MameParser : GameParser {
 	private string uid;
-	private Title title;
+	private string title;
 
 	public MameParser (Platform platform, Uri uri) {
 		base (platform, uri);
@@ -20,17 +20,16 @@ public class Games.MameParser : GameParser {
 
 		uid = @"mame-$game_id".down ();
 
-		var title_string = supported_games[game_id];
-		title_string = title_string.split ("(")[0];
-		title_string = title_string.strip ();
-		title = new GenericTitle (title_string);
+		title = supported_games[game_id];
+		title = title.split ("(")[0];
+		title = title.strip ();
 	}
 
 	public override string get_uid () {
 		return uid;
 	}
 
-	public override Title get_title () {
+	public override string get_title () {
 		return title;
 	}
 }

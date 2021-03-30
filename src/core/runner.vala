@@ -486,7 +486,7 @@ public class Games.Runner : Object {
 
 		var now = new GLib.DateTime.now_local ();
 		var creation_time = now.to_string ();
-		var game_title = game.name;
+		var game_title = game.title;
 		var platform = game.platform;
 		var platform_name = platform.get_name ();
 		var platform_id = platform.get_id ();

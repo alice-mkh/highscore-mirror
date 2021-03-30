@@ -5,12 +5,12 @@ public class Games.MediaSet : Object {
 
 	public int selected_media_number { get; set; default = 0; }
 	public string id { get; private set; }
-	public Title title { get; private set; }
+	public string? title { get; private set; }
 	public string icon_name { get; set; }
 
 	private Media[] medias;
 
-	public MediaSet (string id, Title? title = null) {
+	public MediaSet (string id, string? title = null) {
 		this.id = id;
 		this.title = title;
 	}
@@ -24,7 +24,7 @@ public class Games.MediaSet : Object {
 		var medias_child = variant.get_child_value (3);
 
 		id = id_child.get_string ();
-		title = new GenericTitle (title_child.get_string ());
+		title = title_child.get_string ();
 		icon_name = icon_child.get_string ();
 
 		medias = {};
@@ -64,17 +64,9 @@ public class Games.MediaSet : Object {
 			media_variants += media.serialize ();
 		});
 
-		string title_string = null;
-		try {
-			title_string = title.get_title ();
-		} catch (Error e) {
-			critical ("Couldn't get title: %s", e.message);
-			title_string = "";
-		}
-
 		return new Variant.tuple ({
 			new Variant.string (id),
-			new Variant.string (title_string),
+			new Variant.string (title),
 			new Variant.string (icon_name),
 			new Variant.array (Media.get_variant_type (), media_variants)
 		});
