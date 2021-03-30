@@ -93,6 +93,8 @@ vala_sources = [
   'platforms/mame/mame-game-info.vala',
   'platforms/mame/mame-parser.vala',
 
+  'platforms/ms-dos/ms-dos-runner.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',

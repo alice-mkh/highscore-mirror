@@ -164,6 +164,16 @@ private class Games.PlatformRegister : Object {
 		add_platform (platform);
 
 		platform = new Platform (
+			"MSDOS",
+			_("MS-DOS"),
+			"application/x-ms-dos-executable",
+			"ms-dos"
+		);
+		platform.autodiscovery = false;
+		platform.runner_type = typeof (MsDosRunner);
+		add_platform (platform);
+
+		platform = new Platform (
 			"NeoGeoPocket",
 			_("Neo Geo Pocket"),
 			"application/x-neo-geo-pocket-rom",
