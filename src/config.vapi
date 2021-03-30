@@ -8,7 +8,6 @@ namespace Config {
 	public const string NAME_SUFFIX;
 	public const string OPTIONS_DIR;
 	public const string SYSTEM_DIR;
-	public const string PLUGINS_DIR;
 	public const string PROFILE;
 	public const string VERSION;
 }

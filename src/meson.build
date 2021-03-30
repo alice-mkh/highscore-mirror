@@ -37,10 +37,6 @@ vala_sources = [
   'core/media-set/media-set.vala',
   'core/media-set/media-set-error.vala',
   'core/migrator.vala',
-  'core/plugin.vala',
-  'core/plugin-register.vala',
-  'core/plugin-register-iterator.vala',
-  'core/plugin-registrar.vala',
   'core/runner.vala',
   'core/runner-error.vala',
   'core/snapshot.vala',
@@ -298,22 +294,4 @@ executable (
   include_directories: confinc,
   install: true,
   install_dir: libexecdir
-)
-
-plugin_dependencies = [
-  archive_dep,
-  gio_dep,
-  glib_dep,
-  gtk_dep,
-  retro_gtk_dep,
-  soup_dep,
-  tracker_sparql_dep,
-
-  event_codes_dep,
-]
-
-gnome_games_dep = declare_dependency (
-  dependencies: plugin_dependencies,
-  link_with: gnome_games_exec,
-  include_directories: srcinc
 )

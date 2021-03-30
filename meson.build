@@ -60,7 +60,6 @@ localedir = prefix / get_option ('localedir')
 servicedir = datadir / 'dbus-1' / 'services'
 options_dir = datadir / meson.project_name() / 'options'
 system_dir = datadir / meson.project_name() / 'system'
-plugins_dir = libdir / meson.project_name() / 'plugins'
 
 config_h = configuration_data ()
 config_h.set_quoted ('APPLICATION_ID', application_id)
@@ -69,7 +68,6 @@ config_h.set_quoted ('GNOMELOCALEDIR', localedir)
 config_h.set_quoted ('NAME_SUFFIX', name_suffix)
 config_h.set_quoted ('OPTIONS_DIR', options_dir)
 config_h.set_quoted ('SYSTEM_DIR', system_dir)
-config_h.set_quoted ('PLUGINS_DIR', plugins_dir)
 config_h.set_quoted ('PROFILE', profile)
 config_h.set_quoted ('VERSION', '@0@@1@'.format (meson.project_version (), version_suffix))
 
@@ -98,9 +96,6 @@ meson.add_install_script (
   datadir
 )
 
-# FIXME 'plugins' have to be after 'src' as the plugins depend on the
-# produced VAPI file and dependency tracking doesn't work as expected.
 subdir ('data')
 subdir ('po')
 subdir ('src')
-subdir ('plugins')

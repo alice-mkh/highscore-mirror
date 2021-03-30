@@ -447,23 +447,9 @@ public class Games.Application : Gtk.Application {
 			game_collection.add_source (tracker_uri_source);
 
 		var platform_register = PlatformRegister.get_register ();
-
-		/* Register game types from the plugins */
-		var register = PluginRegister.get_register ();
-		foreach (var plugin_registrar in register) {
-			try {
-				var plugin = plugin_registrar.get_plugin ();
-
-				foreach (var platform in plugin.get_platforms ())
-					platform_register.add_platform (platform);
-			}
-			catch (Error e) {
-				debug ("Error: %s", e.message);
-			}
-		}
-
 		var mime_types = new GenericSet<string> (str_hash, str_equal);
-		foreach (var platform in PlatformRegister.get_register ().get_all_platforms ()) {
+
+		foreach (var platform in platform_register.get_all_platforms ()) {
 			var factory = new UriGameFactory (platform);
 			game_collection.add_factory (factory);
 

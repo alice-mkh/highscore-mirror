@@ -1,8 +1,0 @@
-plugins = [
-]
-
-foreach plugin_name : plugins
-  if get_option (plugin_name +'-plugin')
-    subdir (plugin_name)
-  endif
-endforeach
