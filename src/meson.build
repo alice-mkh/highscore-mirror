@@ -100,8 +100,6 @@ vala_sources = [
   'retro/retro-gamepad.vala',
   'retro/retro-input-manager.vala',
   'retro/retro-options.vala',
-  'retro/retro-simple-type.vala',
-  'retro/retro-simple-types.vala',
 
   'screen-layout/screen-layout.vala',
   'screen-layout/screen-layout-item.vala',

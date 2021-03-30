@@ -446,26 +446,7 @@ public class Games.Application : Gtk.Application {
 		if (tracker_uri_source != null)
 			game_collection.add_source (tracker_uri_source);
 
-		var mime_types = new GenericSet<string> (str_hash, str_equal);
 		var platform_register = PlatformRegister.get_register ();
-
-		/* Register simple Libretro-based game types */
-		foreach (var simple_type in RETRO_SIMPLE_TYPES) {
-			assert (!mime_types.contains (simple_type.mime_type));
-
-			if (simple_type.search_mime_type && tracker_uri_source != null) {
-				mime_types.add (simple_type.mime_type);
-				var query = new MimeTypeTrackerUriQuery (simple_type.mime_type);
-				tracker_uri_source.add_query (query);
-			}
-
-			var platform_name = simple_type.get_platform_name ();
-			var platform = new Platform (simple_type.platform, platform_name, simple_type.mime_type, simple_type.prefix);
-			platform_register.add_platform (platform);
-
-			var factory = new UriGameFactory (platform);
-			game_collection.add_factory (factory);
-		}
 
 		/* Register game types from the plugins */
 		var register = PluginRegister.get_register ();
@@ -473,26 +454,28 @@ public class Games.Application : Gtk.Application {
 			try {
 				var plugin = plugin_registrar.get_plugin ();
 
-				foreach (var platform in plugin.get_platforms ()) {
+				foreach (var platform in plugin.get_platforms ())
 					platform_register.add_platform (platform);
-
-					var factory = new UriGameFactory (platform);
-					game_collection.add_factory (factory);
-
-					if (platform.autodiscovery && tracker_uri_source != null) {
-						foreach (var mime_type in platform.get_mime_types ()) {
-							if (mime_types.contains (mime_type))
-								continue;
-
-							mime_types.add (mime_type);
-							var query = new MimeTypeTrackerUriQuery (mime_type);
-							tracker_uri_source.add_query (query);
-						}
-					}
-				}
 			}
 			catch (Error e) {
 				debug ("Error: %s", e.message);
+			}
+		}
+
+		var mime_types = new GenericSet<string> (str_hash, str_equal);
+		foreach (var platform in PlatformRegister.get_register ().get_all_platforms ()) {
+			var factory = new UriGameFactory (platform);
+			game_collection.add_factory (factory);
+
+			if (platform.autodiscovery && tracker_uri_source != null) {
+				foreach (var mime_type in platform.get_mime_types ()) {
+					if (mime_types.contains (mime_type))
+						continue;
+
+					mime_types.add (mime_type);
+					var query = new MimeTypeTrackerUriQuery (mime_type);
+					tracker_uri_source.add_query (query);
+				}
 			}
 		}
 	}
