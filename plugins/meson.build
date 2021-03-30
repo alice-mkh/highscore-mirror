@@ -1,5 +1,4 @@
 plugins = [
-  'game-cube',
   'mame',
   'ms-dos',
   'nintendo-3ds',

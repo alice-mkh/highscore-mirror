@@ -85,6 +85,10 @@ vala_sources = [
   'platforms/dreamcast/dreamcast-parser.vala',
   'platforms/dreamcast/gdi.vala',
 
+  'platforms/game-cube/game-cube-header.vala',
+  'platforms/game-cube/game-cube-parser.vala',
+  'platforms/game-cube/game-cube-runner.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',

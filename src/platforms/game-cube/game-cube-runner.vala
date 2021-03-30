@@ -23,7 +23,7 @@ private class Games.GameCubeRunner : Runner {
 	}
 
 	private void inject_override (string save_dir_path, string name) throws Error {
-		var file = File.new_for_uri (@"resource:///org/gnome/Games/plugins/game-cube/game-settings/$name.ini");
+		var file = File.new_for_uri (@"resource:///org/gnome/Games/platforms/game-cube/game-settings/$name.ini");
 
 		if (!file.query_exists ())
 			return;

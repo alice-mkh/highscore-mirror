@@ -127,6 +127,16 @@ private class Games.PlatformRegister : Object {
 		add_platform (platform);
 
 		platform = new Platform (
+			"GameCube",
+			_("Nintendo GameCube"),
+			"application/x-gamecube-rom",
+			"game-cube"
+		);
+		platform.parser_type = typeof (GameCubeParser);
+		platform.runner_type = typeof (GameCubeRunner);
+		add_platform (platform);
+
+		platform = new Platform (
 			"GameGear",
 			_("Game Gear"),
 			"application/x-gamegear-rom",
