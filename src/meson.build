@@ -74,7 +74,6 @@ vala_sources = [
   'gamepad/gamepad-tester.vala',
 
   'generic/generic-title.vala',
-  'generic/generic-uri-game-factory.vala',
 
   'grilo/grilo-cover.vala',
   'grilo/grilo-media.vala',

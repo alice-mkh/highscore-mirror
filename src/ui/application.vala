@@ -463,7 +463,7 @@ public class Games.Application : Gtk.Application {
 			var platform = new Platform (simple_type.platform, platform_name, simple_type.mime_type, simple_type.prefix);
 			platform_register.add_platform (platform);
 
-			var factory = new GenericUriGameFactory (platform);
+			var factory = new UriGameFactory (platform);
 			game_collection.add_factory (factory);
 		}
 
@@ -476,7 +476,7 @@ public class Games.Application : Gtk.Application {
 				foreach (var platform in plugin.get_platforms ()) {
 					platform_register.add_platform (platform);
 
-					var factory = new GenericUriGameFactory (platform);
+					var factory = new UriGameFactory (platform);
 					game_collection.add_factory (factory);
 
 					if (platform.autodiscovery && tracker_uri_source != null) {
