@@ -123,6 +123,10 @@ vala_sources = [
   'platforms/sega-cd/sega-cd-parser.vala',
   'platforms/sega-cd/sega-cd-system.vala',
 
+  'platforms/sega-saturn/sega-saturn-error.vala',
+  'platforms/sega-saturn/sega-saturn-header.vala',
+  'platforms/sega-saturn/sega-saturn-parser.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',

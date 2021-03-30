@@ -1,5 +1,4 @@
 plugins = [
-  'sega-saturn',
   'turbografx-cd',
   'virtual-boy',
   'wii',

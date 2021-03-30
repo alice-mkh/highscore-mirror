@@ -280,6 +280,16 @@ private class Games.PlatformRegister : Object {
 		);
 		add_platform (platform);
 
+		platform = new Platform.with_mime_types (
+			"SegaSaturn",
+			_("Sega Saturn"),
+			{ "application/x-cue", "application/x-saturn-rom" },
+			"application/x-saturn-rom",
+			"sega-saturn"
+		);
+		platform.parser_type = typeof (SegaSaturnParser);
+		add_platform (platform);
+
 		platform = new Platform (
 			"SegaPico",
 			_("Sega Pico"),
