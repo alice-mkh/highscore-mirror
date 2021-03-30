@@ -54,8 +54,6 @@ vala_sources = [
   'dummy/dummy-cover.vala',
   'dummy/dummy-icon.vala',
 
-  'gameinfo/gameinfo-doc.vala',
-
   'gamepad/gamepad-dpad.vala',
   'gamepad/gamepad-input.vala',
   'gamepad/gamepad-mapper.vala',
@@ -104,6 +102,7 @@ vala_sources = [
   'platforms/playstation/disc-file-info.c',
   'platforms/playstation/disc-image.c',
   'platforms/playstation/disc-image-time.c',
+  'platforms/playstation/gameinfo-doc.vala',
   'platforms/playstation/playstation-disc-image.c',
   'platforms/playstation/playstation-error.vala',
   'platforms/playstation/playstation-header.vala',
