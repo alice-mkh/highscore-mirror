@@ -1,19 +1,9 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
-public class Games.FilenameTitle : Object, Title {
-	private static Regex filename_ext_regex;
+public class Games.Filename : Object {
+	private static Regex filename_ext_regex = null;
 
-	private Uri uri;
-
-	static construct {
-		filename_ext_regex = /\.\w+$/;
-	}
-
-	public FilenameTitle (Uri uri) {
-		this.uri = uri;
-	}
-
-	public string get_title () throws Error {
+	public static string get_title (Uri uri) {
 		var file = uri.to_file ();
 		string name;
 		try {
@@ -26,7 +16,15 @@ public class Games.FilenameTitle : Object, Title {
 			name = file.get_basename ();
 		}
 
-		name = filename_ext_regex.replace (name, name.length, 0, "");
+		try {
+			if (filename_ext_regex == null)
+				filename_ext_regex = /\.\w+$/;;
+
+			name = filename_ext_regex.replace (name, name.length, 0, "");
+		} catch (RegexError e) {
+			error ("Regex replacement failed: %s", e.message);
+		}
+
 		name = name.split ("(")[0];
 		name = name.strip ();
 

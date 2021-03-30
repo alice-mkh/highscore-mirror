@@ -211,7 +211,7 @@ vala_sources = [
   'utils/dialog-utils.vala',
   'utils/directory.vala',
   'utils/file-operations.vala',
-  'utils/filename-title.vala',
+  'utils/filename.vala',
   'utils/fingerprint.vala',
   'utils/grep.vala',
   'utils/local-cover.vala',

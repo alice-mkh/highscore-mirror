@@ -16,7 +16,7 @@ public class Games.GameParser : Object {
 	}
 
 	public virtual Title get_title () {
-		return new FilenameTitle (uri);
+		return new GenericTitle (Filename.get_title (uri));
 	}
 
 	public virtual Icon? get_icon () {
