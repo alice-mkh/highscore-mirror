@@ -201,6 +201,16 @@ private class Games.PlatformRegister : Object {
 		add_platform (platform);
 
 		platform = new Platform (
+			"Nintendo64",
+			_("Nintendo 64"),
+			"application/x-n64-rom",
+			"nintendo-64"
+		);
+		platform.snapshot_type = typeof (Nintendo64Snapshot);
+		platform.runner_type = typeof (Nintendo64Runner);
+		add_platform (platform);
+
+		platform = new Platform (
 			"NintendoEntertainmentSystem",
 			/* translators: known as "Famicom" in eastern Asia */
 			_("Nintendo Entertainment System"),

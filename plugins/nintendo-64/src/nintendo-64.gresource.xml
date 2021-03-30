@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<gresources>
-  <gresource prefix="/org/gnome/Games/plugins/nintendo-64">
-    <file>nintendo-64-pak-controller.ui</file>
-    <file>nintendo-64-pak-switcher.ui</file>
-  </gresource>
-</gresources>

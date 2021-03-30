@@ -98,6 +98,12 @@ vala_sources = [
   'platforms/nintendo-3ds/nintendo-3ds-layout.vala',
   'platforms/nintendo-3ds/nintendo-3ds-runner.vala',
 
+  'platforms/nintendo-64/nintendo-64-pak.vala',
+  'platforms/nintendo-64/nintendo-64-pak-controller.vala',
+  'platforms/nintendo-64/nintendo-64-pak-switcher.vala',
+  'platforms/nintendo-64/nintendo-64-runner.vala',
+  'platforms/nintendo-64/nintendo-64-snapshot.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',
