@@ -50,7 +50,7 @@ public class Games.RetroCoreSource : Object {
 	}
 
 	private void search_module () throws Error {
-		var core_manager = RetroCoreManager.get_instance ();
+		var core_manager = CoreManager.get_instance ();
 
 		var core_descriptors = core_manager.get_cores_for_platform (platform);
 

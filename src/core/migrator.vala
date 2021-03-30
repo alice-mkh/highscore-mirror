@@ -199,7 +199,7 @@ class Games.Migrator : Object {
 
 		// Getting the core_id
 		var platform = platform_from_game_uid (game_uid);
-		var core_manager = RetroCoreManager.get_instance ();
+		var core_manager = CoreManager.get_instance ();
 		var preferred_core = core_manager.get_preferred_core (platform);
 		var core_id = preferred_core.get_id ();
 

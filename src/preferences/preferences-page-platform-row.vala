@@ -20,7 +20,7 @@ private class Games.PreferencesPagePlatformRow : Hdy.ComboRow {
 
 		model = new ListStore (typeof (Retro.CoreDescriptor));
 
-		var core_manager = RetroCoreManager.get_instance ();
+		var core_manager = CoreManager.get_instance ();
 		var cores = core_manager.get_cores_for_platform (platform);
 
 		foreach (var core in cores)
@@ -50,7 +50,7 @@ private class Games.PreferencesPagePlatformRow : Hdy.ComboRow {
 		if (core == null)
 			return;
 
-		var core_manager = RetroCoreManager.get_instance ();
+		var core_manager = CoreManager.get_instance ();
 		core_manager.set_preferred_core (platform, core);
 	}
 }

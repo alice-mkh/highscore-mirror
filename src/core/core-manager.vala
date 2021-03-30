@@ -1,20 +1,20 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
-public class Games.RetroCoreManager : Object {
-	private static RetroCoreManager instance;
+public class Games.CoreManager : Object {
+	private static CoreManager instance;
 
 	private Retro.CoreDescriptor[] core_descriptors;
 	private HashTable<string, Retro.CoreDescriptor> core_descriptor_ids;
 	private bool searched;
 
-	public static RetroCoreManager get_instance () {
+	public static CoreManager get_instance () {
 		if (instance == null)
-			instance = new RetroCoreManager ();
+			instance = new CoreManager ();
 
 		return instance;
 	}
 
-	private RetroCoreManager () {
+	private CoreManager () {
 		searched = false;
 		core_descriptors = {};
 		core_descriptor_ids = new HashTable<string, Retro.CoreDescriptor> (str_hash, str_equal);

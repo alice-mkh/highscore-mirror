@@ -20,6 +20,7 @@ vala_sources = [
   'collection/user-collection.vala',
 
   'core/core.vala',
+  'core/core-manager.vala',
   'core/cover.vala',
   'core/cover-loader.vala',
   'core/firmware.vala',
@@ -138,7 +139,6 @@ vala_sources = [
   'preferences/preferences-subpage-keyboard.vala',
   'preferences/preferences-window.vala',
 
-  'retro/retro-core-manager.vala',
   'retro/retro-core-source.vala',
   'retro/retro-error.vala',
   'retro/retro-gamepad.vala',
