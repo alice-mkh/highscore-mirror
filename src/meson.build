@@ -104,6 +104,13 @@ vala_sources = [
   'platforms/nintendo-64/nintendo-64-runner.vala',
   'platforms/nintendo-64/nintendo-64-snapshot.vala',
 
+  'platforms/nintendo-ds/nintendo-ds-icon.vala',
+  'platforms/nintendo-ds/nintendo-ds-icon-extract.c',
+  'platforms/nintendo-ds/nintendo-ds-layout.vala',
+  'platforms/nintendo-ds/nintendo-ds-parser.vala',
+  'platforms/nintendo-ds/nintendo-ds-runner.vala',
+  'platforms/nintendo-ds/nintendo-ds-snapshot.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',

@@ -211,6 +211,17 @@ private class Games.PlatformRegister : Object {
 		add_platform (platform);
 
 		platform = new Platform (
+			"NintendoDS",
+			_("Nintendo DS"),
+			"application/x-nintendo-ds-rom",
+			"nintendo-ds"
+		);
+		platform.snapshot_type = typeof (NintendoDsSnapshot);
+		platform.runner_type = typeof (NintendoDsRunner);
+		platform.parser_type = typeof (NintendoDsParser);
+		add_platform (platform);
+
+		platform = new Platform (
 			"NintendoEntertainmentSystem",
 			/* translators: known as "Famicom" in eastern Asia */
 			_("Nintendo Entertainment System"),

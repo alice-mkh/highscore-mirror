@@ -1,5 +1,4 @@
 plugins = [
-  'nintendo-ds',
   'playstation',
   'sega-cd',
   'sega-saturn',

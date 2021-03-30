@@ -42,7 +42,7 @@ private class Games.NintendoDsRunner : Runner {
 		gap_overrides = new HashTable<string, string> (str_hash, str_equal);
 
 		try {
-			var bytes = resources_lookup_data ("/org/gnome/Games/plugins/nintendo-ds/layout-overrides", ResourceLookupFlags.NONE);
+			var bytes = resources_lookup_data ("/org/gnome/Games/platforms/nintendo-ds/layout-overrides", ResourceLookupFlags.NONE);
 			var text = (string) bytes.get_data ();
 			var lines = text.split ("\n");
 
