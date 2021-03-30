@@ -22,4 +22,16 @@ public class Games.GameParser : Object {
 	public virtual Icon? get_icon () {
 		return null;
 	}
+
+	public virtual string? get_media_id () {
+		return null;
+	}
+
+	public virtual string? get_media_set_id () {
+		return null;
+	}
+
+	public virtual MediaSet? create_media_set () throws Error {
+		return null;
+	}
 }

@@ -12,6 +12,7 @@ private class Games.PlayStation : Object, Plugin {
 	static construct {
 		string[] mime_types = { CUE_MIME_TYPE };
 		platform = new Platform.with_mime_types (PLATFORM_ID, PLATFORM_NAME, mime_types, PHONY_MIME_TYPE, PLATFORM_UID_PREFIX);
+		platform.parser_type = typeof (PlayStationParser);
 	}
 
 	public Platform[] get_platforms () {

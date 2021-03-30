@@ -2,4 +2,6 @@
 
 errordomain Games.PlayStationError {
 	INVALID_HEADER,
+	INVALID_FILE_TYPE,
+	INVALID_CUE_SHEET,
 }

@@ -1,14 +1,6 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
 public class Games.PlayStationGameFactory : Object, UriGameFactory {
-	private const string CUE_MIME_TYPE = "application/x-cue";
-	private const string PHONY_MIME_TYPE = "application/x-playstation-rom";
-	private const string ICON_NAME = "media-optical-symbolic";
-	private const string GAMEINFO = "resource:///org/gnome/Games/plugin/playstation/playstation.gameinfo.xml";
-	private const string PLATFORM_UID_PREFIX = "playstation";
-
-	private static GameinfoDoc gameinfo;
-
 	private HashTable<string, Media> media_for_disc_id;
 	private HashTable<Uri, Game> game_for_uri;
 	private HashTable<string, Game> game_for_disc_set_id;
@@ -25,7 +17,7 @@ public class Games.PlayStationGameFactory : Object, UriGameFactory {
 	}
 
 	public string[] get_mime_types () {
-		return { CUE_MIME_TYPE };
+		return platform.get_mime_types ();
 	}
 
 	public Game? query_game_for_uri (Uri uri) {
@@ -49,36 +41,11 @@ public class Games.PlayStationGameFactory : Object, UriGameFactory {
 		if (game_for_uri.contains (uri))
 			return;
 
-		var file = uri.to_file ();
-		var file_info = file.query_info (FileAttribute.STANDARD_CONTENT_TYPE, FileQueryInfoFlags.NONE);
-		var mime_type = file_info.get_content_type ();
+		var parser = Object.new (platform.parser_type, platform: platform, uri: uri) as GameParser;
+		parser.parse ();
 
-		File bin_file;
-		switch (mime_type) {
-		case CUE_MIME_TYPE:
-			var cue = new CueSheet (file);
-			if (cue.tracks_number == 0)
-				return;
-
-			var track = cue.get_track (0);
-			if (track.track_mode != CueSheetTrackMode.MODE1_2352 &&
-			    track.track_mode != CueSheetTrackMode.MODE2_2352)
-				return;
-
-			bin_file = track.file.file;
-
-			break;
-		// TODO Add support for binary files.
-		default:
-			return;
-		}
-
-		var header = new PlayStationHeader (bin_file);
-		header.check_validity ();
-		var disc_id = header.disc_id;
-
-		var gameinfo = get_gameinfo ();
-		var disc_set_id = gameinfo.get_disc_set_id_for_disc_id (disc_id);
+		var disc_id = parser.get_media_id ();
+		var disc_set_id = parser.get_media_set_id ();
 
 		return_if_fail (media_for_disc_id.contains (disc_id) == game_for_disc_set_id.contains (disc_set_id));
 
@@ -96,31 +63,14 @@ public class Games.PlayStationGameFactory : Object, UriGameFactory {
 
 		// A game correspond to this URI but we don't have it yet: create it.
 
-		var new_medias = new HashTable<string, Media> (str_hash, str_equal);
-		Media[] new_medias_array = {};
-		var new_disc_ids = gameinfo.get_disc_set_ids_for_disc_id (disc_id);
-		foreach (var new_disc_id in new_disc_ids) {
-			assert (!media_for_disc_id.contains (new_disc_id));
-
-			var title = new GameinfoDiscIdDiscTitle (gameinfo, new_disc_id);
-			var media = new Media (new_disc_id, title);
-			new_medias_array += media;
-			new_medias[new_disc_id] = media;
-		}
-
-		var media = new_medias.lookup (disc_id);
-		media.add_uri (uri);
-
-		var media_set = new MediaSet (disc_set_id, new GameinfoDiscIdGameTitle (gameinfo, disc_set_id));
-		foreach (var game_media in new_medias_array)
-			media_set.add_media (game_media);
-		media_set.icon_name = ICON_NAME;
-		var game = create_game (media_set, disc_set_id, uri);
+		var media_set = parser.create_media_set ();
+		var game = create_game (media_set, uri);
 
 		// Creating the Medias, MediaSet and Game worked, we can save them.
 
-		foreach (var new_disc_id in new_medias.get_keys ())
-			media_for_disc_id[new_disc_id] = new_medias[new_disc_id];
+		media_set.foreach_media (media => {
+			media_for_disc_id[media.id] = media;
+		});
 
 		game_for_uri[uri] = game;
 		game_for_disc_set_id[disc_set_id] = game;
@@ -148,16 +98,17 @@ public class Games.PlayStationGameFactory : Object, UriGameFactory {
 		games.foreach ((game) => game_callback (game));
 	}
 
-	private Game create_game (MediaSet media_set, string disc_set_id, Uri uri) throws Error {
-		var uid_string = @"$PLATFORM_UID_PREFIX-$disc_set_id".down ();
+	private Game create_game (MediaSet media_set, Uri uri) throws Error {
+		var prefix = platform.get_uid_prefix ();
+		var media_set_id = media_set.id;
+		var uid_string = @"$prefix-$media_set_id".down ();
 
-		var gameinfo = get_gameinfo ();
 		var uid = new Uid (uid_string);
 		var title = new CompositeTitle ({
-			new GameinfoDiscIdGameTitle (gameinfo, disc_set_id),
+			media_set.title,
 			new FilenameTitle (uri)
 		});
-		var media = new GriloMedia (title, PHONY_MIME_TYPE);
+		var media = new GriloMedia (title, platform.get_presentation_mime_type ());
 		var cover = new CompositeCover ({
 			new LocalCover (uri),
 			new GriloCover (media, uid)});
@@ -167,27 +118,6 @@ public class Games.PlayStationGameFactory : Object, UriGameFactory {
 		game.media_set = media_set;
 
 		return game;
-	}
-
-	private static GameinfoDoc get_gameinfo () throws Error {
-		if (gameinfo != null)
-			return gameinfo;
-
-		var file = File.new_for_uri (GAMEINFO);
-		var input_stream = file.read ();
-
-		input_stream.seek (0, SeekType.END);
-		var length = input_stream.tell ();
-		input_stream.seek (0, SeekType.SET);
-
-		var buffer = new uint8[length];
-		size_t size = 0;
-
-		input_stream.read_all (buffer, out size);
-
-		gameinfo = new GameinfoDoc.from_data (buffer);
-
-		return gameinfo;
 	}
 
 	public void set_game_added_callback (GameCallback game_callback) {
