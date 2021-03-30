@@ -19,6 +19,9 @@ vala_sources = [
   'collection/recently-played-collection.vala',
   'collection/user-collection.vala',
 
+  'core/runner/runner.vala',
+  'core/runner/runner-error.vala',
+
   'core/core.vala',
   'core/core-manager.vala',
   'core/core-source.vala',
@@ -39,8 +42,6 @@ vala_sources = [
   'core/media-set/media-set.vala',
   'core/media-set/media-set-error.vala',
   'core/migrator.vala',
-  'core/runner.vala',
-  'core/runner-error.vala',
   'core/snapshot.vala',
   'core/snapshot-manager.vala',
   'core/uid.vala',
