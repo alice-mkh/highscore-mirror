@@ -144,7 +144,6 @@ vala_sources = [
   'preferences/preferences-window.vala',
 
   'retro/retro-error.vala',
-  'retro/retro-options.vala',
 
   'screen-layout/screen-layout.vala',
   'screen-layout/screen-layout-item.vala',

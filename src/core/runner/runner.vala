@@ -136,6 +136,19 @@ public class Games.Runner : Object {
 		return @"$(Config.OPTIONS_DIR)/$options_name.options";
 	}
 
+	public void override_options (Retro.Core core, string filename) throws Error {
+		var keyfile = new KeyFile ();
+		keyfile.load_from_file (filename, KeyFileFlags.NONE);
+
+		var options_keys = keyfile.get_keys ("Options");
+
+		foreach (var key in options_keys) {
+			var val = keyfile.get_string ("Options", key);
+
+			core.override_option_default (key, val);
+		}
+	}
+
 	private void prepare_core () throws Error {
 		var module_path = core_source.get_module_path ();
 
@@ -144,8 +157,7 @@ public class Games.Runner : Object {
 		var options_path = get_options_path ();
 		if (FileUtils.test (options_path, FileTest.EXISTS))
 			try {
-				var options = new RetroOptions (options_path);
-				options.apply (core);
+				override_options (core, options_path);
 			} catch (Error e) {
 				critical (e.message);
 			}
