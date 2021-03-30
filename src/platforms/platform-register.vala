@@ -324,6 +324,17 @@ private class Games.PlatformRegister : Object {
 		);
 		add_platform (platform);
 
+		platform = new Platform.with_mime_types (
+			"TurboGrafxCD",
+			/* translators: known as "CD-ROM²" in eastern Asia and France */
+			_("TurboGrafx-CD"),
+			{ "application/x-cue" },
+			"application/x-pc-engine-cd-rom",
+			"pc-engine"
+		);
+		platform.parser_type = typeof (TurboGrafxCDParser);
+		add_platform (platform);
+
 		platform = new Platform (
 			"WiiWare",
 			_("WiiWare"),

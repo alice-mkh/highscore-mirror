@@ -10,6 +10,5 @@ option (
 
 # Plugins
 # This must mirror the list in plugins/meson.build
-option ('turbografx-cd-plugin', description: 'Support for TurboGrafx-CD games', type: 'boolean')
 option ('virtual-boy-plugin',   description: 'Support for Virtual Boy games',   type: 'boolean')
 option ('wii-plugin',           description: 'Support for Wii games',           type: 'boolean')

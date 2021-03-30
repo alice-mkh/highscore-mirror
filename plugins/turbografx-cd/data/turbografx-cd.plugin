@@ -1,6 +1,0 @@
-[Plugin]
-Module=libgames-turbografx-cd-plugin
-Name=TurboGrafx-CD Plugin
-Description=Provides support for TurboGrafx-CD games.
-Authors=Adrien Plazas <kekun.plazas@laposte.net>
-Copyright=Copyright © 2017 Adrien Plazas
