@@ -1,5 +1,4 @@
 plugins = [
-  'virtual-boy',
   'wii',
 ]
 

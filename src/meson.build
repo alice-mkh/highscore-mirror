@@ -130,6 +130,9 @@ vala_sources = [
   'platforms/turbografx-cd/turbografx-cd-error.vala',
   'platforms/turbografx-cd/turbografx-cd-parser.vala',
 
+  'platforms/virtual-boy/virtual-boy-header.vala',
+  'platforms/virtual-boy/virtual-boy-parser.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',

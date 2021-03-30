@@ -336,6 +336,15 @@ private class Games.PlatformRegister : Object {
 		add_platform (platform);
 
 		platform = new Platform (
+			"VirtualBoy",
+			_("Virtual Boy"),
+			"application/x-virtual-boy-rom",
+			"virtual-boy"
+		);
+		platform.parser_type = typeof (VirtualBoyParser);
+		add_platform (platform);
+
+		platform = new Platform (
 			"WiiWare",
 			_("WiiWare"),
 			"application/x-wii-wad",
