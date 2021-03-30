@@ -1,5 +1,4 @@
 plugins = [
-  'wii',
 ]
 
 foreach plugin_name : plugins

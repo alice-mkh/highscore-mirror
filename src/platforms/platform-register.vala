@@ -345,6 +345,15 @@ private class Games.PlatformRegister : Object {
 		add_platform (platform);
 
 		platform = new Platform (
+			"Wii",
+			_("Wii"),
+			"application/x-wii-rom",
+			"wii"
+		);
+		platform.parser_type = typeof (WiiParser);
+		add_platform (platform);
+
+		platform = new Platform (
 			"WiiWare",
 			_("WiiWare"),
 			"application/x-wii-wad",

@@ -133,6 +133,9 @@ vala_sources = [
   'platforms/virtual-boy/virtual-boy-header.vala',
   'platforms/virtual-boy/virtual-boy-parser.vala',
 
+  'platforms/wii/wii-header.vala',
+  'platforms/wii/wii-parser.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',

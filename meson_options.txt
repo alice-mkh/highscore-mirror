@@ -7,7 +7,3 @@ option (
   ],
   value: 'default'
 )
-
-# Plugins
-# This must mirror the list in plugins/meson.build
-option ('wii-plugin',           description: 'Support for Wii games',           type: 'boolean')
