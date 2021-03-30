@@ -37,9 +37,6 @@ vala_sources = [
   'core/media-set/media-set.vala',
   'core/media-set/media-set-error.vala',
   'core/migrator.vala',
-  'core/platform.vala',
-  'core/platform-model.vala',
-  'core/platform-register.vala',
   'core/plugin.vala',
   'core/plugin-register.vala',
   'core/plugin-register-iterator.vala',
@@ -82,6 +79,10 @@ vala_sources = [
   'keyboard/keyboard-mapping-builder.vala',
   'keyboard/keyboard-mapping-manager.vala',
   'keyboard/keyboard-tester.vala',
+
+  'platforms/platform.vala',
+  'platforms/platform-model.vala',
+  'platforms/platform-register.vala',
 
   'preferences/preferences-page-controllers.vala',
   'preferences/preferences-page-platform-row.vala',
