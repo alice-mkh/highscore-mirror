@@ -144,6 +144,16 @@ private class Games.PlatformRegister : Object {
 		);
 		add_platform (platform);
 
+		platform = new Platform.with_mime_types (
+			"MAME",
+			_("Arcade"),
+			{ "application/zip" },
+			"application/x-mame-rom",
+			"mame"
+		);
+		platform.parser_type = typeof (MameParser);
+		add_platform (platform);
+
 		platform = new Platform (
 			"MasterSystem",
 			/* translators: also known as "Sega Mark III" in eastern Asia */

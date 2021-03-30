@@ -9,7 +9,7 @@ private class Games.MameGameInfo {
 
 		supported_games = new HashTable<string, string> (str_hash, str_equal);
 
-		var bytes = resources_lookup_data ("/org/gnome/Games/plugins/mame/supported-games", ResourceLookupFlags.NONE);
+		var bytes = resources_lookup_data ("/org/gnome/Games/platforms/mame/supported-games", ResourceLookupFlags.NONE);
 		var text = (string) bytes.get_data ();
 
 		var lines = text.split ("\n");

@@ -89,6 +89,10 @@ vala_sources = [
   'platforms/game-cube/game-cube-parser.vala',
   'platforms/game-cube/game-cube-runner.vala',
 
+  'platforms/mame/mame-error.vala',
+  'platforms/mame/mame-game-info.vala',
+  'platforms/mame/mame-parser.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',

@@ -27,6 +27,8 @@
 
     <file>platforms/game-cube/game-settings/GZ2.ini</file>
 
+    <file>platforms/mame/supported-games</file>
+
     <file preprocess="xml-stripblanks">preferences/preferences-page-controllers.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-page-platforms.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-page-video.ui</file>
