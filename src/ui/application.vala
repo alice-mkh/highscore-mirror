@@ -476,6 +476,9 @@ public class Games.Application : Gtk.Application {
 				foreach (var platform in plugin.get_platforms ()) {
 					platform_register.add_platform (platform);
 
+					var factory = new GenericUriGameFactory (platform);
+					game_collection.add_factory (factory);
+
 					if (platform.autodiscovery && tracker_uri_source != null) {
 						foreach (var mime_type in platform.get_mime_types ()) {
 							if (mime_types.contains (mime_type))
@@ -487,9 +490,6 @@ public class Games.Application : Gtk.Application {
 						}
 					}
 				}
-
-				foreach (var factory in plugin.get_uri_game_factories ())
-					game_collection.add_factory (factory);
 			}
 			catch (Error e) {
 				debug ("Error: %s", e.message);

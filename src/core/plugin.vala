@@ -4,8 +4,4 @@ public interface Games.Plugin : Object {
 	public virtual Platform[] get_platforms () {
 		return {};
 	}
-
-	public virtual UriGameFactory[] get_uri_game_factories () {
-		return {};
-	}
 }

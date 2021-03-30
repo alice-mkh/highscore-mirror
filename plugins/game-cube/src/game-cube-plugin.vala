@@ -17,12 +17,6 @@ private class Games.GameCubePlugin : Object, Plugin {
 	public Platform[] get_platforms () {
 		return { platform };
 	}
-
-	public UriGameFactory[] get_uri_game_factories () {
-		var factory = new GenericUriGameFactory (platform);
-
-		return { factory };
-	}
 }
 
 [ModuleInit]

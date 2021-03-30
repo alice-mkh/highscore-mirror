@@ -30,13 +30,6 @@ private class Games.SegaCDPlugin : Object, Plugin {
 	public Platform[] get_platforms () {
 		return { platform_sega_cd, platform_sega_cd_32x };
 	}
-
-	public UriGameFactory[] get_uri_game_factories () {
-		var sega_cd_factory = new GenericUriGameFactory (platform_sega_cd);
-		var sega_cd_32x_factory = new GenericUriGameFactory (platform_sega_cd_32x);
-
-		return { sega_cd_factory, sega_cd_32x_factory };
-	}
 }
 
 [ModuleInit]
