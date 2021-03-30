@@ -69,3 +69,7 @@ public class Games.GameinfoDoc : Object {
 		return xml_doc.get_contents (expr);
 	}
 }
+
+private errordomain Games.GameinfoError {
+	DISC_NOT_FOUND,
+}

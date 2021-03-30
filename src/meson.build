@@ -55,7 +55,6 @@ vala_sources = [
   'dummy/dummy-icon.vala',
 
   'gameinfo/gameinfo-doc.vala',
-  'gameinfo/gameinfo-error.vala',
 
   'gamepad/gamepad-dpad.vala',
   'gamepad/gamepad-input.vala',
