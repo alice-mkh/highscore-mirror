@@ -12,7 +12,7 @@ public class Games.Core : Object {
 		Firmware[] firmware_list = {};
 		if (core_descriptor.has_firmwares (platform_id))
 			foreach (var firmware in core_descriptor.get_firmwares (platform_id))
-				firmware_list += new RetroFirmware (firmware, core_descriptor);
+				firmware_list += new Firmware (firmware, core_descriptor);
 
 		return firmware_list;
 	}
