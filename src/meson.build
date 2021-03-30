@@ -19,6 +19,7 @@ vala_sources = [
   'collection/recently-played-collection.vala',
   'collection/user-collection.vala',
 
+  'core/runner/input-manager.vala',
   'core/runner/runner.vala',
   'core/runner/runner-error.vala',
 
@@ -143,7 +144,6 @@ vala_sources = [
   'preferences/preferences-window.vala',
 
   'retro/retro-error.vala',
-  'retro/retro-input-manager.vala',
   'retro/retro-options.vala',
 
   'screen-layout/screen-layout.vala',

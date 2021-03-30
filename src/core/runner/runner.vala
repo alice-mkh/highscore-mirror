@@ -35,7 +35,7 @@ public class Games.Runner : Object {
 
 	private Retro.Core core;
 	private Retro.CoreView view;
-	private RetroInputManager input_manager;
+	private InputManager input_manager;
 	private InputMode _input_mode;
 	public InputMode input_mode {
 		get { return _input_mode; }
@@ -187,12 +187,12 @@ public class Games.Runner : Object {
 		if (medias_uris.length > 0)
 			core.set_current_media (media_set.selected_media_number);
 
-		input_manager = new RetroInputManager (core, view);
+		input_manager = new InputManager (core, view);
 		input_manager.controllers_changed.connect (() => {
 			controllers_changed ();
 		});
 
-		// Keep the internal values of input_mode in sync between RetroRunner and RetroInputManager
+		// Keep the internal values of input_mode in sync between Runner and InputManager
 		input_mode = get_available_input_modes ()[0];
 
 		core_loaded = true;

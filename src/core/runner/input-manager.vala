@@ -1,6 +1,6 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
-private class Games.RetroInputManager : Object {
+private class Games.InputManager : Object {
 	public signal void controllers_changed ();
 
 	private Retro.Core core;
@@ -34,7 +34,7 @@ private class Games.RetroInputManager : Object {
 	private Retro.Controller?[] controllers;
 	private int core_view_joypad_port;
 
-	public RetroInputManager (Retro.Core core, Retro.CoreView view) {
+	public InputManager (Retro.Core core, Retro.CoreView view) {
 		this.core = core;
 		this.view = view;
 
@@ -67,7 +67,7 @@ private class Games.RetroInputManager : Object {
 		input_mode = InputMode.GAMEPAD;
 	}
 
-	~RetroInputManager () {
+	~InputManager () {
 		// Break the reference cycle between the core and its view by unsetting
 		// all the references of the view we gave to the core.
 		core.set_keyboard (null);
