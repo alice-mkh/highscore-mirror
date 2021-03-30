@@ -119,6 +119,10 @@ vala_sources = [
   'platforms/playstation/playstation-header.vala',
   'platforms/playstation/playstation-parser.vala',
 
+  'platforms/sega-cd/sega-cd-header.vala',
+  'platforms/sega-cd/sega-cd-parser.vala',
+  'platforms/sega-cd/sega-cd-system.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',

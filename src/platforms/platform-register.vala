@@ -240,6 +240,28 @@ private class Games.PlatformRegister : Object {
 		platform.parser_type = typeof (PlayStationParser);
 		add_platform (platform);
 
+		platform = new Platform.with_mime_types (
+			"SegaCD",
+			/* translators: known as "Mega-CD" in most of the world */
+			_("Sega CD"),
+			{ "application/x-cue", "application/x-sega-cd-rom" },
+			"application/x-sega-cd-rom",
+			"mega-cd"
+		);
+		platform.parser_type = typeof (SegaCDParser);
+		add_platform (platform);
+
+		platform = new Platform.with_mime_types (
+			"SegaCD32X",
+			/* translators: known as "Mega-CD 32X" in most of the world */
+			_("Sega CD 32X"),
+			{ "application/x-cue", "application/x-sega-cd-rom", "application/x-genesis-32x-rom" },
+			"application/x-sega-cd-rom",
+			"mega-cd"
+		);
+		platform.parser_type = typeof (SegaCDParser);
+		add_platform (platform);
+
 		platform = new Platform (
 			"Sega32X",
 			/* translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places */
