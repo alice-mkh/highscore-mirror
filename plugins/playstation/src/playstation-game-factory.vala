@@ -103,7 +103,7 @@ public class Games.PlayStationGameFactory : Object, UriGameFactory {
 			assert (!media_for_disc_id.contains (new_disc_id));
 
 			var title = new GameinfoDiscIdDiscTitle (gameinfo, new_disc_id);
-			var media = new Media (title);
+			var media = new Media (new_disc_id, title);
 			new_medias_array += media;
 			new_medias[new_disc_id] = media;
 		}
