@@ -10,7 +10,7 @@ public class Games.Game : Object {
 				return _name;
 
 			try {
-				_name = game_title.get_title ();
+				_name = title.get_title ();
 			}
 			catch (Error e) {
 				warning (e.message);
@@ -23,6 +23,7 @@ public class Games.Game : Object {
 		}
 	}
 
+	public Title title { get; private set; }
 	public Uid uid { get; private set; }
 	public Uri uri { get; private set; }
 	public Platform platform { get; private set; }
@@ -30,14 +31,13 @@ public class Games.Game : Object {
 	public bool is_favorite { get; set; }
 	public DateTime? last_played { get; set; }
 
-	private Title game_title;
 	private Icon game_icon;
 	private Cover game_cover;
 
 	public Game (Uid uid, Uri uri, Title title, Platform platform) {
 		this.uid = uid;
 		this.uri = uri;
-		game_title = title;
+		this.title = title;
 		this.platform = platform;
 	}
 
