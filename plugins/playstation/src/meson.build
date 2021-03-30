@@ -1,6 +1,5 @@
 vala_sources = [
   'playstation-error.vala',
-  'playstation-game-factory.vala',
   'playstation-header.vala',
   'playstation-parser.vala',
   'playstation-plugin.vala',

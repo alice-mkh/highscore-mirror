@@ -20,7 +20,7 @@ private class Games.PlayStation : Object, Plugin {
 	}
 
 	public UriGameFactory[] get_uri_game_factories () {
-		var factory = new PlayStationGameFactory (platform);
+		var factory = new GenericUriGameFactory (platform);
 
 		return { factory };
 	}
