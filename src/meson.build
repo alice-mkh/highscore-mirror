@@ -201,7 +201,6 @@ vala_sources = [
 
   'utils/cairo-blur.vala',
   'utils/composite-cover.vala',
-  'utils/composite-title.vala',
   'utils/cue-sheet/cue-sheet.vala',
   'utils/cue-sheet/cue-sheet-error.vala',
   'utils/cue-sheet/cue-sheet-file-format.vala',
