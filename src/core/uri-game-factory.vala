@@ -121,20 +121,19 @@ public class Games.UriGameFactory : Object {
 
 	private Game create_game (GameParser parser, MediaSet? media_set = null) throws Error {
 		var uid = new Uid (parser.get_uid ());
-		var title = parser.get_title ();
+
+		string title = null;
+		if (media_set != null)
+			title = media_set.title;
+		else
+			title = parser.get_title ();
+
 		var media = new GriloMedia (title, platform.get_presentation_mime_type ());
 		var cover = new CompositeCover ({
 			new LocalCover (parser.uri),
 			new GriloCover (media, uid)}
 		);
 		var icon = parser.get_icon ();
-
-		if (media_set != null) {
-			title = new CompositeTitle ({
-				media_set.title,
-				title
-			});
-		}
 
 		var game = new Game (uid, parser.uri, title, platform);
 		game.set_cover (cover);
