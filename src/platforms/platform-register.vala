@@ -190,6 +190,16 @@ private class Games.PlatformRegister : Object {
 		);
 		add_platform (platform);
 
+		platform = new Platform.with_mime_types (
+			"Nintendo3DS",
+			_("Nintendo 3DS"),
+			{ "application/x-nintendo-3ds-rom", "application/x-nintendo-3ds-executable" },
+			"application/x-nintendo-3ds-rom",
+			"nintendo-3ds"
+		);
+		platform.runner_type = typeof (Nintendo3DsRunner);
+		add_platform (platform);
+
 		platform = new Platform (
 			"NintendoEntertainmentSystem",
 			/* translators: known as "Famicom" in eastern Asia */

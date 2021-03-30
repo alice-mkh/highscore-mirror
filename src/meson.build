@@ -95,6 +95,9 @@ vala_sources = [
 
   'platforms/ms-dos/ms-dos-runner.vala',
 
+  'platforms/nintendo-3ds/nintendo-3ds-layout.vala',
+  'platforms/nintendo-3ds/nintendo-3ds-runner.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',
