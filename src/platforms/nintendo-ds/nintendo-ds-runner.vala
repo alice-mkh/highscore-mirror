@@ -65,7 +65,7 @@ private class Games.NintendoDsRunner : Runner {
 		}
 	}
 
-	public NintendoDsRunner (Game game, RetroCoreSource source) {
+	public NintendoDsRunner (Game game, CoreSource source) {
 		base (game, source);
 	}
 

@@ -38,7 +38,7 @@ private class Games.Nintendo64Runner : Runner {
 		}
 	}
 
-	public Nintendo64Runner (Game game, RetroCoreSource source) {
+	public Nintendo64Runner (Game game, CoreSource source) {
 		base (game, source);
 	}
 

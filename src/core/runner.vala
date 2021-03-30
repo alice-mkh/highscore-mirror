@@ -7,7 +7,7 @@ public class Games.Runner : Object {
 	public signal void controllers_changed ();
 
 	public Game game { get; construct; }
-	public RetroCoreSource core_source { get; construct; }
+	public CoreSource core_source { get; construct; }
 
 	public bool can_fullscreen {
 		get { return true; }
@@ -67,7 +67,7 @@ public class Games.Runner : Object {
 	private bool core_loaded;
 	private bool is_error;
 
-	public Runner (Game game, RetroCoreSource source) {
+	public Runner (Game game, CoreSource source) {
 		Object (game: game, core_source: source);
 	}
 

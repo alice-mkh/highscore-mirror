@@ -1,7 +1,7 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
 private class Games.GameCubeRunner : Runner {
-	public GameCubeRunner (Game game, RetroCoreSource source) {
+	public GameCubeRunner (Game game, CoreSource source) {
 		base (game, source);
 	}
 

@@ -34,7 +34,7 @@ private class Games.Nintendo3DsRunner : Runner {
 		layouts[Gdk.Key.@4] = ScreenLayout.QUICK_SWITCH;
 	}
 
-	public Nintendo3DsRunner (Game game, RetroCoreSource source) {
+	public Nintendo3DsRunner (Game game, CoreSource source) {
 		base (game, source);
 	}
 

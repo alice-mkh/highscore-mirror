@@ -1,7 +1,7 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
 private class Games.MsDosRunner : Runner {
-	public MsDosRunner (Game game, RetroCoreSource source) {
+	public MsDosRunner (Game game, CoreSource source) {
 		base (game, source);
 	}
 
