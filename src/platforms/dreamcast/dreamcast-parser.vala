@@ -3,7 +3,6 @@
 public class Games.DreamcastParser : GameParser {
 	private const string GDI_MIME_TYPE = "application/x-gd-rom-cue";
 	private const string CDI_MIME_TYPE = "application/x-discjuggler-cd-image";
-	private const string DREAMCAST_MIME_TYPE = "application/x-dreamcast-rom";
 
 	private string uid;
 
@@ -11,7 +10,7 @@ public class Games.DreamcastParser : GameParser {
 		base (platform, uri);
 	}
 
-	private static File get_binary_file (Gdi gdi) throws Error {
+	private File get_binary_file (Gdi gdi) throws Error {
 		if (gdi.tracks_number == 0)
 			throw new DreamcastError.INVALID_GDI ("The file “%s” doesn’t have a track.", gdi.file.get_uri ());
 
@@ -19,7 +18,7 @@ public class Games.DreamcastParser : GameParser {
 		var file = track.file;
 
 		var file_info = file.query_info ("*", FileQueryInfoFlags.NONE);
-		if (file_info.get_content_type () != DREAMCAST_MIME_TYPE)
+		if (file_info.get_content_type () != platform.get_presentation_mime_type ())
 			throw new DreamcastError.INVALID_FILE_TYPE ("The file “%s” doesn’t have a valid Dreamcast binary file.", gdi.file.get_uri ());
 
 		return file;

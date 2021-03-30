@@ -80,6 +80,11 @@ vala_sources = [
   'keyboard/keyboard-mapping-manager.vala',
   'keyboard/keyboard-tester.vala',
 
+  'platforms/dreamcast/dreamcast-error.vala',
+  'platforms/dreamcast/dreamcast-header.vala',
+  'platforms/dreamcast/dreamcast-parser.vala',
+  'platforms/dreamcast/gdi.vala',
+
   'platforms/platform.vala',
   'platforms/platform-model.vala',
   'platforms/platform-register.vala',

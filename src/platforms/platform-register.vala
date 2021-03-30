@@ -82,6 +82,16 @@ private class Games.PlatformRegister : Object {
 		);
 		add_platform (platform);
 
+		platform = new Platform.with_mime_types (
+			"Dreamcast",
+			_("Dreamcast"),
+			{ "application/x-gd-rom-cue", "application/x-discjuggler-cd-image" },
+			"application/x-dreamcast-rom",
+			"dreamcast"
+		);
+		platform.parser_type = typeof (DreamcastParser);
+		add_platform (platform);
+
 		platform = new Platform (
 			"FamicomDiskSystem",
 			/* translators: only released in eastern Asia */
