@@ -111,7 +111,7 @@ public class Games.PlayStationGameFactory : Object, UriGameFactory {
 		var media = new_medias.lookup (disc_id);
 		media.add_uri (uri);
 
-		var media_set = new MediaSet ();
+		var media_set = new MediaSet (disc_set_id, new GameinfoDiscIdGameTitle (gameinfo, disc_set_id));
 		foreach (var game_media in new_medias_array)
 			media_set.add_media (game_media);
 		media_set.icon_name = ICON_NAME;

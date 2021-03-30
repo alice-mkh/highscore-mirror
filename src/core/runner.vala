@@ -83,7 +83,7 @@ public class Games.Runner : Object {
 			var media = new Media (game.uid.to_string (), game.title);
 			media.add_uri (game.uri);
 
-			_media_set = new MediaSet ();
+			_media_set = new MediaSet (game.uid.to_string (), game.title);
 			_media_set.add_media (media);
 		}
 
