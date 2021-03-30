@@ -57,6 +57,7 @@ vala_sources = [
   'dummy/dummy-cover.vala',
   'dummy/dummy-icon.vala',
 
+  'gamepad/gamepad-controller.vala',
   'gamepad/gamepad-dpad.vala',
   'gamepad/gamepad-input.vala',
   'gamepad/gamepad-mapper.vala',
@@ -142,7 +143,6 @@ vala_sources = [
   'preferences/preferences-window.vala',
 
   'retro/retro-error.vala',
-  'retro/retro-gamepad.vala',
   'retro/retro-input-manager.vala',
   'retro/retro-options.vala',
 

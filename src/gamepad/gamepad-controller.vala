@@ -1,6 +1,6 @@
 // This file is part of GNOME Games. License: GPL-3.0+.
 
-private class Games.RetroGamepad : Object, Retro.Controller {
+private class Games.GamepadController : Object, Retro.Controller {
 	private const uint16 RUMBLE_DURATION_MS = int16.MAX;
 
 	public Manette.Device device { get; construct; }
@@ -9,7 +9,7 @@ private class Games.RetroGamepad : Object, Retro.Controller {
 	private int16[] axes;
 	private uint16 rumble_effect[2];
 
-	public RetroGamepad (Manette.Device device) {
+	public GamepadController (Manette.Device device) {
 		Object (device: device);
 	}
 

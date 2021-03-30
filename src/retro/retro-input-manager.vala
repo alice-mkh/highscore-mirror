@@ -52,10 +52,10 @@ private class Games.RetroInputManager : Object {
 		Manette.Device device = null;
 		while (iterator.next (out device)) {
 			var port = controllers.length;
-			var retro_gamepad = new RetroGamepad (device);
+			var gamepad = new GamepadController (device);
 			devices += device;
-			controllers += retro_gamepad;
-			core.set_controller (port, retro_gamepad);
+			controllers += gamepad;
+			core.set_controller (port, gamepad);
 			device.disconnected.connect (on_device_disconnected);
 		}
 
@@ -96,9 +96,9 @@ private class Games.RetroInputManager : Object {
 		// connected as a last resort.
 		var port = core_view_joypad_port;
 		devices[port] = device;
-		var retro_gamepad = new RetroGamepad (device);
-		controllers[port] = retro_gamepad;
-		core.set_controller (port, retro_gamepad);
+		var gamepad = new GamepadController (device);
+		controllers[port] = gamepad;
+		core.set_controller (port, gamepad);
 		device.disconnected.connect (on_device_disconnected);
 
 		// Assign the CoreView's joypad to another disconnected port if it
