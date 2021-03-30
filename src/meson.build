@@ -57,8 +57,6 @@ vala_sources = [
 
   'gameinfo/gameinfo-doc.vala',
   'gameinfo/gameinfo-error.vala',
-  'gameinfo/gameinfo-disc-id-disc-title.vala',
-  'gameinfo/gameinfo-disc-id-game-title.vala',
 
   'gamepad/gamepad-dpad.vala',
   'gamepad/gamepad-input.vala',

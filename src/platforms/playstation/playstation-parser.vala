@@ -69,7 +69,16 @@ public class Games.PlayStationParser : GameParser {
 		Media[] new_medias_array = {};
 		var new_disc_ids = gameinfo.get_disc_set_ids_for_disc_id (disc_id);
 		foreach (var new_disc_id in new_disc_ids) {
-			var title = new GameinfoDiscIdDiscTitle (gameinfo, new_disc_id);
+			string title;
+			try {
+				title = gameinfo.get_disc_title_for_disc_id (new_disc_id);
+			}
+			catch (Error e) {
+				var index = gameinfo.get_disc_set_index_for_disc_id (new_disc_id);
+
+				title = _("Disc %d").printf (index + 1);
+			}
+
 			var media = new Media (new_disc_id, title);
 			new_medias_array += media;
 			new_medias[new_disc_id] = media;
@@ -78,7 +87,7 @@ public class Games.PlayStationParser : GameParser {
 		var media = new_medias.lookup (disc_id);
 		media.add_uri (uri);
 
-		var media_set = new MediaSet (disc_set_id, new GameinfoDiscIdGameTitle (gameinfo, disc_set_id));
+		var media_set = new MediaSet (disc_set_id, gameinfo.get_game_title_for_disc_id (disc_set_id));
 		foreach (var game_media in new_medias_array)
 			media_set.add_media (game_media);
 		media_set.icon_name = ICON_NAME;
