@@ -261,6 +261,12 @@ public class Games.RetroRunner : Object, Runner {
 				    core.get_memory_size (Retro.MemoryType.SAVE_RAM) > 0)
 					core.load_memory (Retro.MemoryType.SAVE_RAM, save_ram_path);
 			}
+
+			try {
+				prepare_save_dir (tmp_save_dir);
+			} catch (Error e) {
+				critical ("Couldn't prepare save directory: %s", e.message);
+			}
 		}
 		catch (RetroError.MODULE_NOT_FOUND e) {
 			debug ("%s\n", e.message);
@@ -576,5 +582,8 @@ public class Games.RetroRunner : Object, Runner {
 
 		if (last_snapshot.has_media_data ())
 			media_set.selected_media_number = last_snapshot.get_media_data ();
+	}
+
+	protected virtual void prepare_save_dir (string path) throws Error {
 	}
 }
