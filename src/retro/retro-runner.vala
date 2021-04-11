@@ -175,7 +175,16 @@ public class Games.RetroRunner : Object, Runner {
 
 		var platforms_dir = Application.get_platforms_dir ();
 		var platform_id = game.platform.get_id ();
-		core.system_directory = @"$platforms_dir/$platform_id/system";
+
+		var user_system_dir = @"$platforms_dir/$platform_id/system";
+		var system_dir = @"$(Config.SYSTEM_DIR)/$platform_id";
+
+		/* Prefer the user system directory if both exist */
+		if (FileUtils.test (system_dir, FileTest.EXISTS) &&
+		    !FileUtils.test (user_system_dir, FileTest.EXISTS))
+			core.system_directory = system_dir;
+		else
+			core.system_directory = user_system_dir;
 
 		core.save_directory = tmp_save_dir;
 
