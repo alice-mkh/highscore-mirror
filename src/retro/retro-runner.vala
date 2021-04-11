@@ -496,6 +496,10 @@ public class Games.RetroRunner : Object, Runner {
 		return core;
 	}
 
+	public Game get_game () {
+		return game;
+	}
+
 	private void save_screenshot (string path) throws Error {
 		var pixbuf = current_state_pixbuf;
 		if (pixbuf == null)
