@@ -1,6 +1,7 @@
 vala_sources = [
   'game-cube-header.vala',
   'game-cube-plugin.vala',
+  'game-cube-runner.vala',
 ]
 
 c_args = [
