@@ -29,8 +29,7 @@ private class Games.GameCubePlugin : Object, Plugin {
 	}
 
 	public RunnerFactory[] get_runner_factories () {
-		var factory = new GenericRunnerFactory (create_runner);
-		factory.add_platform (platform);
+		var factory = new RetroRunnerFactory (platform, typeof (GameCubeRunner));
 
 		return { factory };
 	}
@@ -57,12 +56,6 @@ private class Games.GameCubePlugin : Object, Plugin {
 		game.set_cover (cover);
 
 		return game;
-	}
-
-	private static Runner? create_runner (Game game) throws Error {
-		var core_source = new RetroCoreSource (platform);
-
-		return new GameCubeRunner (game, core_source);
 	}
 }
 
