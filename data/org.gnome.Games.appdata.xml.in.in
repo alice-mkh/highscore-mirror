@@ -261,7 +261,7 @@
   <project_group>GNOME</project_group>
   <developer_name>The GNOME Project</developer_name>
   <update_contact>kekun.plazas_at_laposte.net</update_contact>
-  <translation type="gettext">org.gnome.Games</translation>
+  <translation type="gettext">gnome-games</translation>
 
   <content_rating type="oars-1.1">
     <content_attribute id="violence-cartoon">none</content_attribute>
