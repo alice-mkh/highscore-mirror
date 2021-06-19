@@ -7,7 +7,7 @@ private class Games.CollectionView : Gtk.Box, UiView {
 	public signal void game_activated (Game game);
 
 	[GtkChild]
-	private unowned Hdy.Deck collections_deck;
+	private unowned Gtk.Stack collections_stack;
 	[GtkChild]
 	private unowned Gtk.Stack header_bar_stack;
 	[GtkChild]
@@ -40,8 +40,6 @@ private class Games.CollectionView : Gtk.Box, UiView {
 	private unowned Gtk.Stack viewstack;
 	[GtkChild]
 	private unowned Hdy.ViewSwitcherBar view_switcher_bar;
-	[GtkChild]
-	private unowned Hdy.SwipeGroup collections_swipe_group;
 	[GtkChild]
 	private unowned UndoNotification undo_notification;
 	[GtkChild]
@@ -161,8 +159,6 @@ private class Games.CollectionView : Gtk.Box, UiView {
 		var icon_name = Config.APPLICATION_ID + "-symbolic";
 		viewstack.child_set (games_page, "icon-name", icon_name);
 		empty_collection.icon_name = icon_name;
-
-		collections_swipe_group.add_swipeable (collections_page.get_collections_deck ());
 
 		konami_code = new KonamiCode (window);
 		konami_code.code_performed.connect (on_konami_code_performed);
@@ -469,6 +465,11 @@ private class Games.CollectionView : Gtk.Box, UiView {
 		update_bottom_bar ();
 		update_available_selection_actions ();
 		search_mode = false;
+
+		if (collections_page.is_subpage_open)
+			collections_stack.visible_child = collection_subpage_header_bar;
+		else
+			collections_stack.visible_child = header_bar;
 	}
 
 	[GtkCallback]
@@ -554,11 +555,11 @@ private class Games.CollectionView : Gtk.Box, UiView {
 		}
 		else {
 			select_none ();
-			header_bar_stack.visible_child = collections_deck;
+			header_bar_stack.visible_child = collections_stack;
 			if (collections_page.is_subpage_open)
-				collections_deck.visible_child = collection_subpage_header_bar;
+				collections_stack.visible_child = collection_subpage_header_bar;
 			else
-				collections_deck.visible_child = header_bar;
+				collections_stack.visible_child = header_bar;
 		}
 
 		update_bottom_bar ();

@@ -131,10 +131,6 @@ private class Games.CollectionsPage : Gtk.Bin {
 			collections_main_page.set_filter (filtering_terms);
 	}
 
-	public Hdy.Deck get_collections_deck () {
-		return collections_deck;
-	}
-
 	public bool exit_subpage () {
 		return on_subpage_back_clicked ();
 	}

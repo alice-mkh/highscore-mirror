@@ -17,9 +17,9 @@
         <property name="visible">True</property>
         <property name="transition-type">crossfade</property>
         <child>
-          <object class="HdyDeck" id="collections_deck">
+          <object class="GtkStack" id="collections_stack">
             <property name="visible">True</property>
-            <property name="can-swipe-back">True</property>
+            <property name="transition-type">crossfade</property>
             <child>
               <object class="HdyHeaderBar" id="header_bar">
                 <property name="visible">True</property>
@@ -566,11 +566,6 @@
         </child>
       </object>
     </child>
-  </object>
-  <object class="HdySwipeGroup" id="collections_swipe_group">
-    <swipeables>
-      <swipeable name="collections_deck"/>
-    </swipeables>
   </object>
   <menu id="primary_menu">
     <section>
