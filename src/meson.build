@@ -185,7 +185,6 @@ vala_sources = [
   'ui/snapshot-row.vala',
   'ui/snapshot-thumbnail.vala',
   'ui/snapshots-list.vala',
-  'ui/titlebar-box.vala',
   'ui/ui-view.vala',
   'ui/undo-notification.vala',
 

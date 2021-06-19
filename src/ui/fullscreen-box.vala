@@ -23,7 +23,21 @@ private class Games.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
 		}
 	}
 
-	public bool overlay { get; set; }
+	private bool _overlay;
+	public bool overlay {
+		get { return _overlay; }
+		set {
+			if (value == overlay)
+				return;
+
+			_overlay = value;
+
+			if (flap == null)
+				return;
+
+			flap.fold_policy = overlay ? Hdy.FlapFoldPolicy.ALWAYS : Hdy.FlapFoldPolicy.NEVER;
+		}
+	}
 
 	private bool _autohide = true;
 	public bool autohide {
@@ -50,14 +64,14 @@ private class Games.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
 					cursor_timeout_id = -1;
 				}
 
-				titlebar_box.reveal_titlebar = true;
+				flap.reveal_flap = true;
 				show_cursor (true);
 			}
 		}
 	}
 
 	[GtkChild]
-	private unowned TitlebarBox titlebar_box;
+	private unowned Hdy.Flap flap;
 
 	private uint ui_timeout_id;
 	private uint cursor_timeout_id;
@@ -70,15 +84,15 @@ private class Games.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
 	public void add_child (Gtk.Builder builder, Object child, string? type) {
 		var widget = child as Gtk.Widget;
 
-		if (titlebar_box == null) {
+		if (flap == null) {
 			add (widget);
 			return;
 		}
 
 		if (type == "titlebar")
-			titlebar_box.titlebar = widget;
+			flap.flap = widget;
 		else
-			titlebar_box.add (widget);
+			flap.content = widget;
 	}
 
 	[GtkCallback]
@@ -104,7 +118,7 @@ private class Games.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
 			return;
 
 		ui_timeout_id = Timeout.add (INACTIVITY_TIME_MILLISECONDS, hide_ui);
-		titlebar_box.reveal_titlebar = true;
+		flap.reveal_flap = true;
 	}
 
 	private bool hide_ui () {
@@ -113,8 +127,8 @@ private class Games.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
 		if (!is_fullscreen)
 			return false;
 
-		titlebar_box.reveal_titlebar = false;
-		titlebar_box.grab_focus ();
+		flap.reveal_flap = false;
+		flap.grab_focus ();
 
 		return false;
 	}
@@ -150,7 +164,7 @@ private class Games.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
 
 		// This is needed when restoring via a keyboard shortcut when the
 		// titlebar is concealed.
-		titlebar_box.reveal_titlebar = true;
+		flap.reveal_flap = true;
 
 		on_cursor_moved ();
 	}

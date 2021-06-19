@@ -127,3 +127,12 @@ window.fullscreen headerbar:backdrop {
   border-color: alpha(#202020, .75);
   background: image(alpha(#353535, .75));
 }
+
+flap.titlebar-box dimming,
+flap.titlebar-box border,
+flap.titlebar-box outline,
+flap.titlebar-box shadow {
+  background: none;
+  min-width: 0;
+  min-height: 0;
+}

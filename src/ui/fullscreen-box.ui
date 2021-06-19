@@ -6,9 +6,16 @@
     <property name="events">pointer-motion-mask</property>
     <signal name="motion-notify-event" handler="on_motion_event"/>
     <child>
-      <object class="GamesTitlebarBox" id="titlebar_box">
+      <object class="HdyFlap" id="flap">
         <property name="visible">True</property>
-        <property name="overlay" bind-source="GamesFullscreenBox" bind-property="overlay" bind-flags="bidirectional|sync-create"/>
+        <property name="orientation">vertical</property>
+        <property name="locked">True</property>
+        <property name="modal">False</property>
+        <property name="swipe-to-open">False</property>
+        <property name="swipe-to-close">False</property>
+        <style>
+          <class name="titlebar-box"/>
+        </style>
       </object>
     </child>
   </template>
