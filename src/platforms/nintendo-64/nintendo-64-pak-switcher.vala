@@ -1,11 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/platforms/nintendo-64/nintendo-64-pak-switcher.ui")]
-private class Highscore.Nintendo64PakSwitcher : Gtk.Bin, HeaderBarWidget {
+private class Highscore.Nintendo64PakSwitcher : Adw.Bin, HeaderBarWidget {
 	[GtkChild]
 	private unowned Gtk.MenuButton menu_button;
-	[GtkChild]
-	private unowned Gtk.Box controllers_box;
 
 	public Nintendo64Runner runner { get; construct; }
 
@@ -19,7 +17,12 @@ private class Highscore.Nintendo64PakSwitcher : Gtk.Bin, HeaderBarWidget {
 		get { return is_menu_open; }
 	}
 
+	private Menu menu;
+
 	public override void constructed () {
+		menu = new Menu ();
+		menu_button.menu_model = menu;
+
 		update_ui ();
 
 		runner.controllers_changed.connect (update_ui);
@@ -40,20 +43,25 @@ private class Highscore.Nintendo64PakSwitcher : Gtk.Bin, HeaderBarWidget {
 		Object (runner: runner);
 	}
 
+	static construct {
+		install_property_action ("n64.set_pak1", "pak1");
+		install_property_action ("n64.set_pak2", "pak2");
+		install_property_action ("n64.set_pak3", "pak3");
+		install_property_action ("n64.set_pak4", "pak4");
+	}
+
 	[GtkCallback]
 	private void on_menu_state_changed () {
-		is_menu_open = menu_button.active;
+// FIXME GTK4		is_menu_open = menu_button.active;
 		notify_property ("block-autohide");
 	}
 
 	private void update_ui () {
-		foreach (var row in controllers_box.get_children ())
-			controllers_box.remove (row);
+		menu.remove_all ();
 
 		var core = runner.get_core ();
 		var iterator = core.iterate_controllers ();
 
-		Nintendo64PakController first_widget = null;
 		uint n_players = 0;
 
 		uint port;
@@ -63,19 +71,39 @@ private class Highscore.Nintendo64PakSwitcher : Gtk.Bin, HeaderBarWidget {
 				break;
 
 			n_players++;
-
-			var widget = new Nintendo64PakController (controller, port);
-
-			if (first_widget == null)
-				first_widget = widget;
-
-			bind_property (@"pak$(port + 1)", widget, "pak",
-			               BindingFlags.SYNC_CREATE | BindingFlags.BIDIRECTIONAL);
-
-			controllers_box.add (widget);
 		}
 
-		if (n_players == 1)
-			first_widget.show_title = false;
+		iterator = core.iterate_controllers ();
+
+		uint i = 0;
+
+		while (iterator.next (out port, out controller)) {
+			if (i > n_players)
+				break;
+
+			i++;
+
+			var section = new Menu ();
+
+			var item = new MenuItem (_("Controller Pak"), "n64.set_pak");
+			item.set_action_and_target (@"n64.set_pak$i", "s", "memory");
+			section.append_item (item);
+
+			item = new MenuItem (_("Rumble Pak"), "n64.set_pak");
+
+			if (controller.get_supports_rumble ()) {
+				item.set_action_and_target (@"n64.set_pak$i", "s", "rumble");
+			} else {
+				// We just want to disable the item
+				item.set_detailed_action ("n64.empty");
+			}
+
+			section.append_item (item);
+
+			if (n_players > 1)
+				menu.append_section (_("Player %u").printf (i), section);
+			else
+				menu.append_section (null, section);
+		}
 	}
 }

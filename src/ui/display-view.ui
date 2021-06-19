@@ -1,149 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="HighscoreDisplayView" parent="GtkBox">
-    <property name="orientation">vertical</property>
+  <template class="HighscoreDisplayView" parent="AdwBin">
     <signal name="notify::is-showing-snapshots" handler="on_showing_snapshots_changed"/>
     <signal name="notify::can-fullscreen" handler="on_fullscreen_changed"/>
     <signal name="notify::is-fullscreen" handler="on_fullscreen_changed"/>
     <child>
       <object class="HighscoreFullscreenBox" id="fullscreen_box">
-        <property name="visible">True</property>
         <property name="is-fullscreen" bind-source="HighscoreDisplayView" bind-property="is-fullscreen" bind-flags="bidirectional"/>
         <child type="titlebar">
           <object class="GtkStack" id="headerbar_stack">
-            <property name="visible">True</property>
             <property name="transition-type">crossfade</property>
             <property name="transition-duration">250</property>
             <child>
-              <object class="HdyHeaderBar" id="ingame_header_bar">
-                <property name="visible">True</property>
-                <property name="title" bind-source="HighscoreDisplayView" bind-property="game-title" bind-flags="bidirectional"/>
-                <property name="show-close-button" bind-source="HighscoreDisplayView" bind-property="is-fullscreen" bind-flags="bidirectional|sync-create|invert-boolean"/>
-                <child>
+              <object class="GtkHeaderBar" id="ingame_header_bar">
+                <property name="can-focus">False</property>
+                <property name="show-title-buttons" bind-source="HighscoreDisplayView" bind-property="is-fullscreen" bind-flags="bidirectional|sync-create|invert-boolean"/>
+                <property name="title-widget">
+                  <object class="AdwWindowTitle">
+                    <property name="title" bind-source="HighscoreDisplayView" bind-property="game-title" bind-flags="bidirectional"/>
+                  </object>
+                </property>
+                <child type="start">
                   <object class="GtkButton" id="back">
-                    <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="valign">center</property>
+                    <property name="icon-name">go-previous-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Back</property>
                     <signal name="clicked" handler="on_back_clicked"/>
-                    <style>
-                      <class name="image-button"/>
-                    </style>
-                    <child internal-child="accessible">
-                      <object class="AtkObject" id="a11y-back">
-                        <property name="accessible-name" translatable="yes">Back</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImage" id="back_image">
-                        <property name="visible">True</property>
-                        <property name="icon-name">go-previous-symbolic</property>
-                        <property name="icon-size">1</property>
-                      </object>
-                    </child>
                   </object>
                 </child>
-                <child>
+                <child type="end">
                   <object class="GtkButton" id="restore">
                     <property name="visible">False</property>
-                    <property name="can_focus">False</property>
-                    <property name="valign">center</property>
+                    <property name="icon-name">view-restore-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Restore</property>
                     <signal name="clicked" handler="on_restore_clicked"/>
-                    <style>
-                      <class name="image-button"/>
-                    </style>
-                    <child internal-child="accessible">
-                      <object class="AtkObject" id="a11y-restore">
-                        <property name="accessible-name" translatable="yes">Restore</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImage" id="restore_image">
-                        <property name="visible">True</property>
-                        <property name="icon-name">view-restore-symbolic</property>
-                        <property name="icon-size">1</property>
-                      </object>
-                    </child>
                   </object>
-                  <packing>
-                    <property name="pack-type">end</property>
-                  </packing>
                 </child>
-                <child>
+                <child type="end">
                   <object class="GtkMenuButton" id="secondary_menu_button">
                     <property name="visible">False</property>
-                    <property name="valign">center</property>
-                    <property name="can-focus">False</property>
+                    <property name="icon-name">view-more-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Menu</property>
                     <property name="menu-model">secondary_menu</property>
                     <signal name="notify::active" handler="update_fullscreen_box"/>
-                    <style>
-                      <class name="image-button"/>
-                    </style>
-                    <child>
-                      <object class="GtkImage">
-                        <property name="visible">True</property>
-                        <property name="icon-name">view-more-symbolic</property>
-                        <property name="icon-size">1</property>
-                      </object>
-                    </child>
                   </object>
-                  <packing>
-                    <property name="pack-type">end</property>
-                  </packing>
                 </child>
-                <child>
+                <child type="end">
                   <object class="GtkButton" id="fullscreen">
                     <property name="visible">False</property>
-                    <property name="can_focus">False</property>
-                    <property name="valign">center</property>
+                    <property name="icon-name">view-fullscreen-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Fullscreen</property>
                     <signal name="clicked" handler="on_fullscreen_clicked"/>
-                    <style>
-                      <class name="image-button"/>
-                    </style>
-                    <child internal-child="accessible">
-                      <object class="AtkObject" id="a11y-fullscreen">
-                        <property name="accessible-name" translatable="yes">Fullscreen</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImage" id="fullscreen_image">
-                        <property name="visible">True</property>
-                        <property name="icon-name">view-fullscreen-symbolic</property>
-                        <property name="icon-size">1</property>
-                      </object>
-                    </child>
                   </object>
-                  <packing>
-                    <property name="pack-type">end</property>
-                  </packing>
                 </child>
-                <child>
+                <child type="end">
                   <object class="HighscoreMediaMenuButton" id="media_button">
                     <signal name="notify::active" handler="update_fullscreen_box"/>
                   </object>
-                  <packing>
-                    <property name="pack-type">end</property>
-                  </packing>
                 </child>
-                <child>
-                  <object class="HighscoreInputModeSwitcher" id="input_mode_switcher">
-                    <property name="visible">False</property>
-                  </object>
-                  <packing>
-                    <property name="pack-type">end</property>
-                  </packing>
+                <child type="end">
+                  <object class="HighscoreInputModeSwitcher" id="input_mode_switcher"/>
                 </child>
               </object>
             </child>
             <child>
-              <object class="HdyHeaderBar" id="snapshots_header_bar">
-                <property name="visible">True</property>
-                <property name="title" bind-source="HighscoreDisplayView" bind-property="game-title" bind-flags="bidirectional"/>
-                <child>
+              <object class="GtkHeaderBar" id="snapshots_header_bar">
+                <property name="show-title-buttons">False</property>
+                <property name="title-widget">
+                  <object class="AdwWindowTitle">
+                    <property name="title" bind-source="HighscoreDisplayView" bind-property="game-title" bind-flags="bidirectional"/>
+                  </object>
+                </property>
+                <child type="start">
+                  <object class="GtkButton">
+                    <property name="icon-name">go-previous-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Back</property>
+                    <signal name="clicked" handler="on_back_clicked"/>
+                  </object>
+                </child>
+                <child type="end">
                   <object class="GtkButton">
                     <property name="sensitive">False</property>
-                    <property name="visible">True</property>
-                    <property name="valign">center</property>
                     <property name="use-underline">True</property>
                     <property name="label" translatable="yes">_Load</property>
                     <property name="action-name">display.load-snapshot</property>
@@ -151,35 +88,6 @@
                       <class name="suggested-action"/>
                     </style>
                   </object>
-                  <packing>
-                    <property name="pack-type">end</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkButton">
-                    <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="valign">center</property>
-                    <signal name="clicked" handler="on_back_clicked"/>
-                    <style>
-                      <class name="image-button"/>
-                    </style>
-                    <child internal-child="accessible">
-                      <object class="AtkObject" id="a11y-snapshots-back">
-                        <property name="accessible-name" translatable="yes">Back</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImage">
-                        <property name="visible">True</property>
-                        <property name="icon-name">go-previous-symbolic</property>
-                        <property name="icon-size">1</property>
-                      </object>
-                    </child>
-                  </object>
-                  <packing>
-                    <property name="pack-type">start</property>
-                  </packing>
                 </child>
               </object>
             </child>
@@ -187,14 +95,11 @@
         </child>
         <child>
           <object class="GtkStack" id="stack">
-            <property name="visible">True</property>
             <child>
-              <object class="HdyStatusPage" id="error_display">
-                <property name="visible">True</property>
+              <object class="AdwStatusPage" id="error_display">
                 <property name="icon-name">face-uncertain-symbolic</property>
                 <child>
                   <object class="GtkButton" id="restart_btn">
-                    <property name="visible">True</property>
                     <property name="label">_Restart Game</property>
                     <property name="use-underline">True</property>
                     <property name="halign">center</property>
@@ -204,8 +109,7 @@
               </object>
             </child>
             <child>
-              <object class="HdyFlap" id="display_flap">
-                <property name="visible">True</property>
+              <object class="AdwFlap" id="display_flap">
                 <property name="flap-position">end</property>
                 <property name="reveal-flap" bind-source="HighscoreDisplayView" bind-property="is-showing-snapshots" bind-flags="bidirectional|sync-create"/>
                 <property name="locked">True</property>
@@ -213,30 +117,22 @@
                 <property name="modal">False</property>
                 <signal name="notify::reveal-progress" handler="maybe_resume_game"/>
                 <signal name="notify::reveal-flap" handler="maybe_resume_game"/>
-                <child type="content">
+                <property name="content">
                   <object class="GtkOverlay">
-                    <property name="visible">True</property>
                     <property name="width-request">360</property>
                     <child>
-                      <object class="GtkEventBox" id="display_bin">
-                        <property name="visible">True</property>
+                      <object class="AdwBin" id="display_bin">
                         <property name="hexpand">True</property>
                       </object>
                     </child>
                     <child type="overlay">
                       <object class="HighscoreFlashBox" id="flash_box"/>
-                      <packing>
-                        <property name="pass-through">True</property>
-                      </packing>
                     </child>
                   </object>
-                </child>
-                <child type="flap">
-                  <object class="HighscoreSnapshotsList" id="snapshots_list">
-                    <property name="visible">True</property>
-                    <property name="halign">end</property>
-                  </object>
-                </child>
+                </property>
+                <property name="flap">
+                  <object class="HighscoreSnapshotsList" id="snapshots_list"/>
+                </property>
               </object>
             </child>
           </object>

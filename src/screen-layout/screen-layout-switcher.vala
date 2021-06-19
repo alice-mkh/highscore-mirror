@@ -5,11 +5,9 @@ public class Highscore.ScreenLayoutSwitcher : Gtk.Box, HeaderBarWidget {
 	[GtkChild]
 	private unowned Gtk.Revealer change_screen_revealer;
 	[GtkChild]
-	private unowned Gtk.Image change_screen_image;
+	private unowned Gtk.Button change_screen_button;
 	[GtkChild]
 	private unowned Gtk.MenuButton layout_button;
-	[GtkChild]
-	private unowned Gtk.Image layout_image;
 	[GtkChild]
 	private unowned Gtk.Popover layout_popover;
 	[GtkChild]
@@ -31,7 +29,7 @@ public class Highscore.ScreenLayoutSwitcher : Gtk.Box, HeaderBarWidget {
 			var item = new ScreenLayoutItem (layout);
 
 			items[layout] = item;
-			list_box.add (item);
+			list_box.append (item);
 		}
 
 		update_ui ();
@@ -44,13 +42,13 @@ public class Highscore.ScreenLayoutSwitcher : Gtk.Box, HeaderBarWidget {
 
 	[GtkCallback]
 	private void on_menu_state_changed () {
-		is_menu_open = layout_button.active;
+// FIXME GTK4		is_menu_open = layout_button.active;
 		notify_property ("block-autohide");
 	}
 
 	[GtkCallback]
 	private void update_ui () {
-		layout_image.icon_name = screen_layout.get_icon ();
+		layout_button.icon_name = screen_layout.get_icon ();
 
 		foreach (var item in items.get_values ())
 			item.selected = item.layout == screen_layout;
@@ -59,9 +57,9 @@ public class Highscore.ScreenLayoutSwitcher : Gtk.Box, HeaderBarWidget {
 		list_box.select_row (item);
 
 		change_screen_revealer.reveal_child = (screen_layout == ScreenLayout.QUICK_SWITCH);
-		change_screen_image.icon_name = view_bottom_screen ?
-		                                "view-top-screen-symbolic" :
-		                                "view-bottom-screen-symbolic";
+		change_screen_button.icon_name = view_bottom_screen ?
+		                                 "view-top-screen-symbolic" :
+		                                 "view-bottom-screen-symbolic";
 	}
 
 	[GtkCallback]

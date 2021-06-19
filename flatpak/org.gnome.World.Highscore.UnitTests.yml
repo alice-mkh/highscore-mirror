@@ -58,13 +58,13 @@ modules:
     sources:
       - type: script
         commands:
-          - /app/libexec/installed-tests/retro-gtk-1/retro-reftest /app/tests/bsnes_mercury_balanced.240pSuite.test 2>&1
-          - /app/libexec/installed-tests/retro-gtk-1/retro-reftest /app/tests/desmume2015.pong-ds.test 2>&1
-          - /app/libexec/installed-tests/retro-gtk-1/retro-reftest /app/tests/gambatte.OpenMAZE.test 2>&1
-          - /app/libexec/installed-tests/retro-gtk-1/retro-reftest /app/tests/mednafen_pce_fast.240pSuite.test 2>&1
-          - /app/libexec/installed-tests/retro-gtk-1/retro-reftest /app/tests/mgba.nomad2_full.test 2>&1
-          - /app/libexec/installed-tests/retro-gtk-1/retro-reftest /app/tests/nestopia.240pee.test 2>&1
-          - /app/libexec/installed-tests/retro-gtk-1/retro-reftest /app/tests/pcsx_rearmed.240pTestSuitePS1.test 2>&1
+          - /app/libexec/installed-tests/retro-gtk-2/retro-reftest /app/tests/bsnes_mercury_balanced.240pSuite.test 2>&1
+          - /app/libexec/installed-tests/retro-gtk-2/retro-reftest /app/tests/desmume2015.pong-ds.test 2>&1
+          - /app/libexec/installed-tests/retro-gtk-2/retro-reftest /app/tests/gambatte.OpenMAZE.test 2>&1
+          - /app/libexec/installed-tests/retro-gtk-2/retro-reftest /app/tests/mednafen_pce_fast.240pSuite.test 2>&1
+          - /app/libexec/installed-tests/retro-gtk-2/retro-reftest /app/tests/mgba.nomad2_full.test 2>&1
+          - /app/libexec/installed-tests/retro-gtk-2/retro-reftest /app/tests/nestopia.240pee.test 2>&1
+          - /app/libexec/installed-tests/retro-gtk-2/retro-reftest /app/tests/pcsx_rearmed.240pTestSuitePS1.test 2>&1
         dest-filename: highscore-unit-tests
       - type: file
         path: org.gnome.World.Highscore.UnitTests.desktop
@@ -79,4 +79,3 @@ modules:
     sources:
       - type: git
         url: https://gitlab.gnome.org/GNOME/retro-gtk.git
-        branch: retro-gtk-1

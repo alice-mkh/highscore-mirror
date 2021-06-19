@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/application-window.ui")]
-private class Highscore.ApplicationWindow : Hdy.ApplicationWindow {
+private class Highscore.ApplicationWindow : Adw.ApplicationWindow {
 	private const uint WINDOW_SIZE_UPDATE_DELAY_MILLISECONDS = 500;
 
 	[GtkChild]
@@ -35,19 +35,6 @@ private class Highscore.ApplicationWindow : Hdy.ApplicationWindow {
 		}
 	}
 
-	private bool _is_fullscreen;
-	public bool is_fullscreen {
-		get { return _is_fullscreen; }
-		set {
-			_is_fullscreen = value && (current_view == display_view);
-
-			if (_is_fullscreen)
-				fullscreen ();
-			else
-				unfullscreen ();
-		}
-	}
-
 	public bool loading_notification { get; set; }
 
 	private Settings settings;
@@ -76,12 +63,8 @@ private class Highscore.ApplicationWindow : Hdy.ApplicationWindow {
 
 		int width, height;
 		settings.get ("window-size", "(ii)", out width, out height);
-		var geometry = get_geometry ();
-		if (geometry != null) {
-			width = int.min (width, geometry.width);
-			height = int.min (height, geometry.height);
-		}
-		resize (width, height);
+		default_width = width;
+		default_height = height;
 
 		if (settings.get_boolean ("window-maximized"))
 			maximize ();
@@ -91,7 +74,7 @@ private class Highscore.ApplicationWindow : Hdy.ApplicationWindow {
 		inhibit_flags = 0;
 
 		if (Config.PROFILE == "Devel")
-			get_style_context ().add_class ("devel");
+			add_css_class ("devel");
 
 		init_help_overlay ();
 	}
@@ -143,15 +126,7 @@ private class Highscore.ApplicationWindow : Hdy.ApplicationWindow {
 		return yield display_view.quit_game ();
 	}
 
-	public override void size_allocate (Gtk.Allocation allocation) {
-		base.size_allocate (allocation);
-
-		if (window_size_update_timeout == -1 && !is_maximized)
-			window_size_update_timeout = Timeout.add (WINDOW_SIZE_UPDATE_DELAY_MILLISECONDS, store_window_size);
-	}
-
-	[GtkCallback]
-	public bool on_delete_event () {
+	protected override bool close_request () {
 		if (confirm_exit)
 			return true;
 
@@ -168,57 +143,15 @@ private class Highscore.ApplicationWindow : Hdy.ApplicationWindow {
 	}
 
 	[GtkCallback]
-	public bool on_key_pressed (Gdk.EventKey event) {
-		var default_modifiers = Gtk.accelerator_get_default_mod_mask ();
-
-		uint keyval;
-		var keymap = Gdk.Keymap.get_for_display (get_display ());
-		keymap.translate_keyboard_state (event.hardware_keycode, event.state,
-		                                 event.group, out keyval, null, null, null);
-
-		if ((keyval == Gdk.Key.q || keyval == Gdk.Key.Q) &&
-		    (event.state & default_modifiers) == Gdk.ModifierType.CONTROL_MASK) {
-
-			quit_game.begin ((obj, res) => {
-				if (!quit_game.end (res))
-					return;
-
-				destroy ();
-			});
-
-			return true;
-		}
-
-		return current_view.on_key_pressed (event);
+	public bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
+		return current_view.on_key_pressed (keycode, keyval, state);
 	}
 
 	[GtkCallback]
-	public bool on_button_pressed (Gdk.EventButton event) {
-		return current_view.on_button_pressed (event);
-	}
+	public void on_button_pressed (Gtk.GestureClick gesture, int n_press, double x, double y) {
+		uint button = gesture.get_current_button ();
 
-	[GtkCallback]
-	public bool on_window_state_event (Gdk.EventWindowState event) {
-		var is_maximized = (bool) (event.new_window_state & Gdk.WindowState.MAXIMIZED);
-		settings.set_boolean ("window-maximized", is_maximized);
-
-		is_fullscreen = (bool) (event.new_window_state & Gdk.WindowState.FULLSCREEN);
-		if (current_view == display_view)
-			display_view.update_pause ();
-
-		if (!(bool) (event.changed_mask & Gdk.WindowState.FOCUSED))
-			return true;
-
-		var focused = (bool) (event.new_window_state & Gdk.WindowState.FOCUSED);
-		var playing = (current_view == display_view);
-
-		if (focused && playing)
-			inhibit (Gtk.ApplicationInhibitFlags.IDLE);
-
-		if (!focused)
-			uninhibit (Gtk.ApplicationInhibitFlags.IDLE);
-
-		return true;
+		current_view.on_button_pressed (button);
 	}
 
 	public bool gamepad_button_press_event (Manette.Event event) {
@@ -256,40 +189,28 @@ private class Highscore.ApplicationWindow : Hdy.ApplicationWindow {
 
 	[GtkCallback]
 	private void on_active_changed () {
-		if (current_view == display_view)
+		var playing = (current_view == display_view);
+
+		if (playing)
 			display_view.update_pause ();
+
+		if (is_active && playing)
+			inhibit (Gtk.ApplicationInhibitFlags.IDLE);
+
+		if (!is_active)
+			uninhibit (Gtk.ApplicationInhibitFlags.IDLE);
 	}
 
-	private Gdk.Rectangle? get_geometry () {
-		var display = get_display ();
-		if (display == null)
-			return null;
+	[GtkCallback]
+	private void window_state_changed () {
+		settings.set_boolean ("window-maximized", maximized);
 
-		var window = get_window ();
-		if (window == null)
-			return null;
-
-		var monitor = display.get_monitor_at_window (window);
-		if (monitor == null)
-			return null;
-
-		return monitor.geometry;
+		if (window_size_update_timeout == -1 && !maximized)
+			window_size_update_timeout = Timeout.add (WINDOW_SIZE_UPDATE_DELAY_MILLISECONDS, store_window_size);
 	}
 
 	private bool store_window_size () {
-		var geometry = get_geometry ();
-		if (geometry == null)
-			return false;
-
-		int width = 0;
-		int height = 0;
-
-		get_size (out width, out height);
-
-		width = int.min (width, geometry.width);
-		height = int.min (height, geometry.height);
-
-		settings.set ("window-size", "(ii)", width, height);
+		settings.set ("window-size", "(ii)", default_width, default_height);
 
 		Source.remove ((uint) window_size_update_timeout);
 		window_size_update_timeout = -1;

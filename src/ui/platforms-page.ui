@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="HighscorePlatformsPage" parent="GtkBin">
-    <property name="visible">True</property>
+  <template class="HighscorePlatformsPage" parent="AdwBin">
     <signal name="map" after="yes" handler="on_map"/>
     <signal name="unmap" after="no" handler="on_unmap"/>
     <signal name="notify::is-folded" handler="on_folded_changed"/>
     <signal name="notify::is-selection-mode" handler="on_selection_mode_changed"/>
     <child>
-      <object class="HdyFlap" id="flap">
-        <property name="visible">True</property>
+      <object class="AdwFlap" id="flap">
         <property name="swipe-to-close" bind-source="flap" bind-property="folded" bind-flags="sync-create"/>
         <property name="swipe-to-open" bind-source="HighscorePlatformsPage" bind-property="is-selection-mode" bind-flags="invert-boolean"/>
         <property name="locked" bind-source="HighscorePlatformsPage" bind-property="is-selection-mode"/>
@@ -17,32 +15,33 @@
         <signal name="notify::folded" handler="on_flap_folded_changed"/>
         <child type="flap">
           <object class="GtkScrolledWindow" id="scrolled_window">
-            <property name="visible">True</property>
             <property name="vexpand">True</property>
             <property name="width-request">250</property>
-            <child>
-              <object class="GtkBox">
-                <property name="visible">True</property>
-                <property name="orientation">vertical</property>
-                <style>
-                  <class name="sidebar"/>
-                </style>
-                <child>
-                  <object class="GtkListBox" id="list_box">
-                    <property name="visible">True</property>
-                    <signal name="row-activated" handler="on_list_box_row_activated"/>
+            <property name="child">
+              <object class="GtkViewport">
+                <property name="scroll-to-focus">True</property>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
                     <style>
-                      <class name="separators"/>
+                      <class name="sidebar"/>
                     </style>
+                    <child>
+                      <object class="GtkListBox" id="list_box">
+                        <signal name="row-activated" handler="on_list_box_row_activated"/>
+                        <style>
+                          <class name="separators"/>
+                        </style>
+                      </object>
+                    </child>
                   </object>
-                </child>
+                </property>
               </object>
-            </child>
+            </property>
           </object>
         </child>
         <child type="separator">
           <object class="GtkSeparator">
-            <property name="visible">True</property>
             <style>
               <class name="sidebar"/>
             </style>
@@ -50,7 +49,6 @@
         </child>
         <child type="content">
           <object class="HighscoreGamesPage" id="games_page">
-            <property name="visible">True</property>
             <property name="hexpand">True</property>
             <property name="is-selection-mode" bind-source="HighscorePlatformsPage" bind-property="is-selection-mode" bind-flags="bidirectional"/>
             <property name="is-search-empty" bind-source="HighscorePlatformsPage" bind-property="is-search-empty" bind-flags="bidirectional"/>

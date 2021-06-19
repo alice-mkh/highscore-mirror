@@ -1,9 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/fullscreen-box.ui")]
-private class Highscore.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
+private class Highscore.FullscreenBox : Adw.Bin, Gtk.Buildable {
 	private const uint INACTIVITY_TIME_MILLISECONDS = 3000;
 	private const int SHOW_HEADERBAR_DISTANCE = 5;
+
+	[GtkChild]
+	private unowned Adw.Flap flap;
 
 	private bool _is_fullscreen;
 	public bool is_fullscreen {
@@ -35,7 +38,7 @@ private class Highscore.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
 			if (flap == null)
 				return;
 
-			flap.fold_policy = overlay ? Hdy.FlapFoldPolicy.ALWAYS : Hdy.FlapFoldPolicy.NEVER;
+			flap.fold_policy = overlay ? Adw.FlapFoldPolicy.ALWAYS : Adw.FlapFoldPolicy.NEVER;
 		}
 	}
 
@@ -70,9 +73,6 @@ private class Highscore.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
 		}
 	}
 
-	[GtkChild]
-	private unowned Hdy.Flap flap;
-
 	private uint ui_timeout_id;
 	private uint cursor_timeout_id;
 
@@ -82,12 +82,13 @@ private class Highscore.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
 	}
 
 	public void add_child (Gtk.Builder builder, Object child, string? type) {
-		var widget = child as Gtk.Widget;
+		if (!(child is Gtk.Widget) || flap == null) {
+			base.add_child (builder, child, type);
 
-		if (flap == null) {
-			add (widget);
 			return;
 		}
+
+		var widget = child as Gtk.Widget;
 
 		if (type == "titlebar")
 			flap.flap = widget;
@@ -96,16 +97,14 @@ private class Highscore.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
 	}
 
 	[GtkCallback]
-	private bool on_motion_event (Gdk.EventMotion event) {
+	private void motion_cb (double x, double y) {
 		if (!autohide)
-			return false;
+			return;
 
-		if (event.y_root <= SHOW_HEADERBAR_DISTANCE)
+		if (y <= SHOW_HEADERBAR_DISTANCE)
 			show_ui ();
 
 		on_cursor_moved ();
-
-		return false;
 	}
 
 	private void show_ui () {
@@ -170,19 +169,13 @@ private class Highscore.FullscreenBox : Gtk.EventBox, Gtk.Buildable {
 	}
 
 	private void show_cursor (bool show) {
-		var window = get_window ();
-		if (window == null)
-			return;
-
-		if ((show && window.cursor == null) ||
-		    (!show && window.cursor != null))
+		if (show == (cursor == null))
 			return;
 
 		if (!show) {
-			var display = window.get_display ();
-			window.cursor = new Gdk.Cursor.from_name (display, "none");
+			cursor = new Gdk.Cursor.from_name ("none", null);
 		}
 		else
-			window.cursor = null;
+			cursor = null;
 	}
 }

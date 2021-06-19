@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="HighscorePreferencesPagePlatforms" parent="HdyPreferencesPage">
+  <template class="HighscorePreferencesPagePlatforms" parent="AdwPreferencesPage">
     <property name="title" translatable="yes">Platforms</property>
     <property name="icon-name">view-list-bullet-symbolic</property>
     <child>
-      <object class="HdyPreferencesGroup" id="platforms_group">
-        <property name="visible">True</property>
-      </object>
+      <object class="AdwPreferencesGroup" id="platforms_group"/>
     </child>
   </template>
 </interface>

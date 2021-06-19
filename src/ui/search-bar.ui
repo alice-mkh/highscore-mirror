@@ -1,25 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="HighscoreSearchBar" parent="GtkBin">
-    <property name="visible">True</property>
-    <child>
-      <object class="HdySearchBar" id="search_bar">
-        <property name="visible">True</property>
+  <template class="HighscoreSearchBar" parent="AdwBin">
+    <property name="child">
+      <object class="GtkSearchBar" id="search_bar">
+        <property name="key-capture-widget" bind-source="HighscoreSearchBar" bind-property="key-capture-widget"/>
         <property name="search-mode-enabled" bind-source="HighscoreSearchBar" bind-property="search-mode-enabled" bind-flags="sync-create|bidirectional"/>
-        <child>
-          <object class="HdyClamp">
-            <property name="visible">True</property>
-            <child>
+        <property name="child">
+          <object class="AdwClamp">
+            <property name="hexpand">True</property>
+            <property name="child">
               <object class="GtkSearchEntry" id="entry">
-                <property name="visible">True</property>
+                <property name="hexpand">True</property>
                 <signal name="search-changed" handler="on_search_changed"/>
                 <signal name="activate" handler="on_search_activated"/>
               </object>
-            </child>
+            </property>
           </object>
-        </child>
+        </property>
       </object>
-    </child>
+    </property>
   </template>
 </interface>

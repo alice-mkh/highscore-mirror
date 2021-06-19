@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/selection-action-bar.ui")]
-private class Highscore.SelectionActionBar : Gtk.ActionBar {
+private class Highscore.SelectionActionBar : Adw.Bin {
 	[GtkChild]
 	private unowned Gtk.Stack icon_stack;
 	[GtkChild]
@@ -88,5 +88,10 @@ private class Highscore.SelectionActionBar : Gtk.ActionBar {
 				return false;
 
 		return true;
+	}
+
+	[GtkCallback]
+	private bool and_2 (bool a, bool b) {
+		return a && b;
 	}
 }

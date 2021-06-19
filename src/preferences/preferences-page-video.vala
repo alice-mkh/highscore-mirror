@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/preferences/preferences-page-video.ui")]
-private class Highscore.PreferencesPageVideo : Hdy.PreferencesPage {
+private class Highscore.PreferencesPageVideo : Adw.PreferencesPage {
 	private string _filter_active;
 	public string filter_active {
 		set {
@@ -17,7 +17,7 @@ private class Highscore.PreferencesPageVideo : Hdy.PreferencesPage {
 	}
 
 	[GtkChild]
-	private unowned Hdy.PreferencesGroup filter_group;
+	private unowned Adw.PreferencesGroup filter_group;
 
 	// same as video-filters in gschema
 	/* Translators: These values are video filters applied to the screen. Smooth
@@ -27,17 +27,20 @@ private class Highscore.PreferencesPageVideo : Hdy.PreferencesPage {
 	private string[] filter_names = { "smooth", "sharp", "crt" };
 
 	private Settings settings;
-	private Gtk.RadioButton filter_radios[3];
+	private Gtk.CheckButton filter_radios[3];
 
 	construct {
 		for (var i = 0; i < filter_display_names.length; i++) {
-			var row = new Hdy.ActionRow ();
+			var row = new Adw.ActionRow ();
 			row.title = filter_display_names [i];
 
-			filter_radios[i] = new Gtk.RadioButton.from_widget (filter_radios[0]);
+			filter_radios[i] = new Gtk.CheckButton ();
+
+			if (i > 0)
+				filter_radios[i].group = filter_radios[0];
+
 			filter_radios[i].name = filter_names[i];
 			filter_radios[i].valign = Gtk.Align.CENTER;
-			filter_radios[i].can_focus = false;
 			filter_radios[i].toggled.connect ((radio) => {
 				if (!radio.active)
 					return;
@@ -47,11 +50,6 @@ private class Highscore.PreferencesPageVideo : Hdy.PreferencesPage {
 
 			row.add_prefix (filter_radios[i]);
 			row.activatable_widget = filter_radios[i];
-			row.show_all ();
-
-			row.activated.connect (() => {
-				filter_active = filter_names[i];
-			});
 
 			filter_group.add (row);
 		}

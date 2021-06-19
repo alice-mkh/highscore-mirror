@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/preferences/preferences-window.ui")]
-private class Highscore.PreferencesWindow : Hdy.PreferencesWindow {
+private class Highscore.PreferencesWindow : Adw.PreferencesWindow {
 	private Binding swipe_back_binding;
 
 	public void open_subpage (PreferencesSubpage subpage) {

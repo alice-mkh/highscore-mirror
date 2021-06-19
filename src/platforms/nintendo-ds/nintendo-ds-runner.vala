@@ -134,7 +134,7 @@ private class Highscore.NintendoDsRunner : Runner {
 	}
 
 	public override bool key_press_event (uint keyval, Gdk.ModifierType state) {
-		if (state == Gdk.ModifierType.MOD1_MASK) {
+		if (state == Gdk.ModifierType.ALT_MASK) {
 			// Alt + 1|2|3|4
 			var shortcut_layout = layouts[keyval];
 			if (shortcut_layout != null) {

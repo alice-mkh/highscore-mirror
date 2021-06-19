@@ -10,8 +10,6 @@ private class Highscore.GameIconView : Gtk.FlowBoxChild {
 	private unowned Gtk.Label title;
 
 	private ulong game_replaced_id;
-	private Gtk.GestureMultiPress multi_press_gesture;
-	private Gtk.GestureLongPress long_press_gesture;
 
 	private Game _game;
 	public Game game {
@@ -38,26 +36,26 @@ private class Highscore.GameIconView : Gtk.FlowBoxChild {
 	public bool is_favorite { get; set; }
 
 	construct {
-		add_events (Gdk.EventMask.TOUCH_MASK);
-
-		multi_press_gesture = new Gtk.GestureMultiPress (this);
-		multi_press_gesture.button = 0;
-		multi_press_gesture.pressed.connect (() => {
-			var event = Gtk.get_current_event ();
+		var click_gesture = new Gtk.GestureClick ();
+		click_gesture.button = 0;
+		click_gesture.pressed.connect (() => {
+			var event = click_gesture.get_current_event ();
 
 			if (event.triggers_context_menu ()) {
 				secondary_click ();
-				multi_press_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+				click_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
 			} else {
-				multi_press_gesture.set_state (Gtk.EventSequenceState.DENIED);
+				click_gesture.set_state (Gtk.EventSequenceState.DENIED);
 			}
 		});
+		add_controller (click_gesture);
 
-		long_press_gesture = new Gtk.GestureLongPress (this);
+		var long_press_gesture = new Gtk.GestureLongPress ();
 		long_press_gesture.pressed.connect (() => {
 			secondary_click ();
 			long_press_gesture.set_state (Gtk.EventSequenceState.CLAIMED);
 		});
+		add_controller (long_press_gesture);
 	}
 
 	public GameIconView (Game game) {

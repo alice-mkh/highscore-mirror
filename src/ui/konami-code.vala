@@ -48,19 +48,16 @@ private class Highscore.KonamiCode : Object {
 	}
 
 	construct {
-		widget.key_press_event.connect (on_key_pressed);
+		var controller = new Gtk.EventControllerKey ();
+		controller.key_pressed.connect (on_key_pressed);
+		widget.add_controller (controller);
 	}
 
 	public void reset () {
 		current_index = 0;
 	}
 
-	private bool on_key_pressed (Gdk.EventKey event) {
-		uint keyval;
-		var keymap = Gdk.Keymap.get_for_display (widget.get_display ());
-		keymap.translate_keyboard_state (event.hardware_keycode, event.state,
-		                                 event.group, out keyval, null, null, null);
-
+	private bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
 		if (keyval != CODE_LOWER_KEYS[current_index] &&
 		    keyval != CODE_UPPER_KEYS[current_index]) {
 			current_index = 0;

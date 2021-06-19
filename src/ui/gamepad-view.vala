@@ -61,6 +61,8 @@ private class Highscore.GamepadView : Gtk.DrawingArea {
 		handle = new Rsvg.Handle ();
 		configuration = { "", new GamepadButtonPath[0] };
 		input_state = new HashTable<string, InputState?> (str_hash, str_equal);
+
+		set_draw_func (draw_cb);
 	}
 
 	private void get_dimensions (out double width, out double height) {
@@ -121,52 +123,55 @@ private class Highscore.GamepadView : Gtk.DrawingArea {
 		return false;
 	}
 
-	public override bool draw (Cairo.Context context) {
-		double x, y, scale;
-		calculate_image_dimensions (out x, out y, out scale);
+	int ii;
 
-		context.translate (x, y);
-		context.scale (scale, scale);
+	private void draw_cb (Gtk.DrawingArea area, Cairo.Context cr, int width, int height) {
+		double x, y, scale;
+		calculate_image_dimensions (width, height, out x, out y, out scale);
+
+		cr.translate (x, y);
+		cr.scale (scale, scale);
+
+		var context = get_style_context ();
+		ii = 0;
 
 		foreach (var path in configuration.background_paths) {
-			Gdk.RGBA color;
-			get_style_context ().lookup_color ("theme_fg_color", out color);
+			var color = context.get_color ();
 
-			draw_path (context, path, color, 0, 0);
+			draw_path (cr, path, color, 0, 0);
+			ii++;
 		}
 
 		input_state.for_each ((path, state) => {
-			var color_name = state.highlight ? "theme_selected_bg_color" : "theme_fg_color";
-
 			Gdk.RGBA color;
-			get_style_context ().lookup_color (color_name, out color);
 
-			draw_path (context, path, color, state.offset_x, state.offset_y);
+			if (state.highlight)
+				context.lookup_color ("accent_color", out color);
+			else
+				color = context.get_color ();
+
+			draw_path (cr, path, color, state.offset_x, state.offset_y);
+			ii++;
 		});
-
-		return false;
 	}
 
-	private void draw_path (Cairo.Context context, string path, Gdk.RGBA color, double offset_x, double offset_y) {
-		context.push_group ();
+	private void draw_path (Cairo.Context cr, string path, Gdk.RGBA color, double offset_x, double offset_y) {
+		cr.push_group ();
 
-		context.translate (offset_x, offset_y);
+		cr.translate (offset_x, offset_y);
+		handle.render_cairo_sub (cr, @"#$path");
 
-		handle.render_cairo_sub (context, @"#$path");
-		var group = context.pop_group ();
+		var group = cr.pop_group ();
 
-		context.set_source_rgba (color.red, color.green, color.blue, color.alpha);
-		context.mask (group);
+		Gdk.cairo_set_source_rgba (cr, color);
+		cr.mask (group);
 	}
 
-	private void calculate_image_dimensions (out double x, out double y, out double scale) {
-		double width = get_allocated_width ();
-		double height = get_allocated_height ();
-
+	private void calculate_image_dimensions (int width, int height, out double x, out double y, out double scale) {
 		double image_width, image_height;
 		get_dimensions (out image_width, out image_height);
 
-		scale = double.min (height / image_height, width / image_width);
+		scale = double.min ((double) height / image_height, (double) width / image_width);
 
 		x = (width - image_width * scale) / 2;
 		y = (height - image_height * scale) / 2;

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/gamepad/gamepad-mapper.ui")]
-private class Highscore.GamepadMapper : Gtk.Bin {
+private class Highscore.GamepadMapper : Adw.Bin {
 	private const double ANALOG_ANIMATION_SPEED = 166660.0;
 
 	public signal void finished (string sdl_string);

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/display-view.ui")]
-private class Highscore.DisplayView : Gtk.Box, UiView {
+private class Highscore.DisplayView : Adw.Bin, UiView {
 	private const uint FOCUS_OUT_DELAY_MILLISECONDS = 500;
 
 	public signal void back ();
@@ -9,7 +9,7 @@ private class Highscore.DisplayView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned Gtk.Stack headerbar_stack;
 	[GtkChild]
-	private unowned Hdy.HeaderBar ingame_header_bar;
+	private unowned Gtk.HeaderBar ingame_header_bar;
 	[GtkChild]
 	private unowned Gtk.Button fullscreen;
 	[GtkChild]
@@ -17,7 +17,7 @@ private class Highscore.DisplayView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned Gtk.MenuButton secondary_menu_button;
 	[GtkChild]
-	private unowned Hdy.HeaderBar snapshots_header_bar;
+	private unowned Gtk.HeaderBar snapshots_header_bar;
 	[GtkChild]
 	private unowned MediaMenuButton media_button;
 	[GtkChild]
@@ -25,13 +25,13 @@ private class Highscore.DisplayView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned Gtk.Stack stack;
 	[GtkChild]
-	private unowned Hdy.StatusPage error_display;
+	private unowned Adw.StatusPage error_display;
 	[GtkChild]
 	private unowned Gtk.Button restart_btn;
 	[GtkChild]
-	private unowned Hdy.Flap display_flap;
+	private unowned Adw.Flap display_flap;
 	[GtkChild]
-	private unowned Gtk.EventBox display_bin;
+	private unowned Adw.Bin display_bin;
 	[GtkChild]
 	private unowned FullscreenBox fullscreen_box;
 	[GtkChild]
@@ -77,7 +77,7 @@ private class Highscore.DisplayView : Gtk.Box, UiView {
 				runner.snapshot_created.disconnect (flash_box.flash);
 
 			_runner = value;
-			remove_display ();
+			display_bin.child = null;
 
 			if (runner == null)
 				return;
@@ -152,9 +152,11 @@ private class Highscore.DisplayView : Gtk.Box, UiView {
 		window.insert_action_group ("display", action_group);
 	}
 
-	public bool on_button_pressed (Gdk.EventButton event) {
+	public bool on_button_pressed (uint button) {
+		// FIXME GTK4 we can add the controller right here instead of
+		// ApplicationWindow
 		// Mouse button 8 is the navigation previous button
-		if (event.button == 8) {
+		if (button == 8) {
 			back ();
 			return true;
 		}
@@ -162,26 +164,20 @@ private class Highscore.DisplayView : Gtk.Box, UiView {
 		return false;
 	}
 
-	public bool on_key_pressed (Gdk.EventKey event) {
+	public bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
 		if (!get_mapped ())
 			return false;
 
-		var default_modifiers = Gtk.accelerator_get_default_mod_mask ();
-
-		uint keyval;
-		var keymap = Gdk.Keymap.get_for_display (window.get_display ());
-		keymap.translate_keyboard_state (event.hardware_keycode, event.state,
-		                                 event.group, out keyval, null, null, null);
-		var ctrl_pressed = (event.state & default_modifiers) == Gdk.ModifierType.CONTROL_MASK;
+		var ctrl_pressed = state == Gdk.ModifierType.CONTROL_MASK;
 
 		if (runner == null)
 			return false;
 
 		if (is_showing_snapshots &&
-		    snapshots_list.on_key_press_event (keyval, event.state & default_modifiers))
+		    snapshots_list.on_key_press_event (keyval, state))
 			return true;
 
-		if (runner.key_press_event (keyval, event.state & default_modifiers))
+		if (runner.key_press_event (keyval, state))
 			return true;
 
 		if ((keyval == Gdk.Key.f || keyval == Gdk.Key.F) && ctrl_pressed &&
@@ -205,7 +201,7 @@ private class Highscore.DisplayView : Gtk.Box, UiView {
 			return true;
 		}
 
-		if (((event.state & default_modifiers) == Gdk.ModifierType.MOD1_MASK) &&
+		if ((state == Gdk.ModifierType.ALT_MASK) &&
 		    (((window.get_direction () == Gtk.TextDirection.LTR) && keyval == Gdk.Key.Left) ||
 		     ((window.get_direction () == Gtk.TextDirection.RTL) && keyval == Gdk.Key.Right))) {
 			on_display_back ();
@@ -577,7 +573,7 @@ private class Highscore.DisplayView : Gtk.Box, UiView {
 		quit_dialog.format_secondary_text ("%s", _("All unsaved progress will be lost."));
 
 		var button = quit_dialog.add_button (_("Quit"), Gtk.ResponseType.ACCEPT);
-		button.get_style_context ().add_class ("destructive-action");
+		button.add_css_class ("destructive-action");
 
 		cancellable.cancelled.connect (() => {
 			quit_dialog.destroy ();
@@ -706,7 +702,7 @@ private class Highscore.DisplayView : Gtk.Box, UiView {
 			restart_dialog.format_secondary_text ("%s", _("All unsaved progress will be lost."));
 
 			var button = restart_dialog.add_button (_("Restart"), Gtk.ResponseType.ACCEPT);
-			button.get_style_context ().add_class ("destructive-action");
+			button.add_css_class ("destructive-action");
 
 			var response = yield DialogUtils.run_async (restart_dialog);
 
@@ -735,22 +731,17 @@ private class Highscore.DisplayView : Gtk.Box, UiView {
 	}
 
 	private void set_display (Gtk.Widget display) {
-		remove_display ();
-		display_bin.add (display);
-		display.visible = true;
-	}
-
-	private void remove_display () {
-		var child = display_bin.get_child ();
-		if (child != null)
-			display_bin.remove (child);
+		display_bin.child = display;
 	}
 
 	[GtkCallback]
 	private void update_fullscreen_box () {
-		var is_menu_open = media_button.active ||
+		var is_menu_open = false;
+/* FIXME GTK4
+		                   media_button.active ||
 		                   secondary_menu_button.active ||
 		                   (extra_widget != null && extra_widget.block_autohide);
+*/
 
 		fullscreen_box.autohide = !is_menu_open &&
 		                          !is_showing_snapshots;

@@ -5,7 +5,7 @@ public class Highscore.CoverLoader : Object {
 	const double SHADOW_FACTOR = 20.0 / 128;
 	const uint TINY_ICON_SIZE = 32;
 
-	public delegate void CoverReadyCallback (int scale_factor, int cover_size, Gdk.Pixbuf? cover_pixbuf, int icon_size, Gdk.Pixbuf? icon_pixbuf);
+	public delegate void CoverReadyCallback (int scale_factor, int cover_size, Gdk.Paintable? cover_paintable, int icon_size, Gdk.Paintable? icon_paintable);
 
 	private struct CoverRequest {
 		Game game;
@@ -23,57 +23,64 @@ public class Highscore.CoverLoader : Object {
 		thread = new Thread<void> (null, run_loader_thread);
 	}
 
-	private void run_callback (CoverRequest request, int scale_factor, int cover_size, Gdk.Pixbuf? cover_pixbuf, int icon_size, Gdk.Pixbuf? icon_pixbuf) {
+	private void run_callback (CoverRequest request, int scale_factor, int cover_size, Gdk.Paintable? cover_paintable, int icon_size, Gdk.Paintable? icon_paintable) {
 		Idle.add (() => {
-			request.cb (scale_factor, cover_size, cover_pixbuf, icon_size, icon_pixbuf);
+			request.cb (scale_factor, cover_size, cover_paintable, icon_size, icon_paintable);
 			return Source.REMOVE;
 		});
 	}
 
-	private Gdk.Pixbuf? try_load_cover (Game game, int size, int scale_factor) {
-		var pixbuf = load_cache_from_disk (game, size, scale_factor, "covers");
-		if (pixbuf != null)
-			return pixbuf;
+	private Gdk.Paintable? try_load_cover (Game game, int size, int scale_factor) {
+		var paintable = load_cache_from_disk (game, size, scale_factor, "covers");
+		if (paintable != null)
+			return paintable;
 
 		var file = game.get_cover ().get_cover ();
 
-		if (file != null) {
-			pixbuf = create_cover_thumbnail (file, size, scale_factor);
-			save_cache_to_disk (game, pixbuf, size, scale_factor, "covers");
-		}
+		if (file == null)
+			return null;
 
-		return pixbuf;
+		var pixbuf = create_cover_thumbnail (file, size, scale_factor);
+		save_cache_to_disk (game, pixbuf, size, scale_factor, "covers");
+
+		return Gdk.Texture.for_pixbuf (pixbuf);
 	}
 
-	private Gdk.Pixbuf? try_load_icon (Game game, int size, int scale_factor) {
-		var pixbuf = load_cache_from_disk (game, size, scale_factor, "icons");
-		if (pixbuf != null)
-			return pixbuf;
+	private Gdk.Paintable? try_load_icon (Game game, int size, int scale_factor) {
+		var paintable = load_cache_from_disk (game, size, scale_factor, "icons");
+		if (paintable != null)
+			return paintable;
 
 		var icon = game.get_icon ().get_icon ();
 		if (icon == null)
 			return null;
 
-		var theme = Gtk.IconTheme.get_default ();
-		var lookup_flags = Gtk.IconLookupFlags.FORCE_SIZE | Gtk.IconLookupFlags.FORCE_REGULAR;
-		var icon_info = theme.lookup_by_gicon (icon, (int) size, lookup_flags);
+		var display = Gdk.Display.get_default ();
+		var theme = Gtk.IconTheme.get_for_display (display);
+		var lookup_flags = Gtk.IconLookupFlags.FORCE_REGULAR;
+		paintable = theme.lookup_by_gicon (icon, -1, -1, Gtk.TextDirection.LTR, lookup_flags);
 
-		if (icon_info == null)
+		if (paintable == null)
 			return null;
 
-		try {
-			if (icon is Gdk.Pixbuf && ((Gdk.Pixbuf) icon).get_width () <= TINY_ICON_SIZE)
-				pixbuf = ((Gdk.Pixbuf) icon).scale_simple (size * scale_factor, size * scale_factor, Gdk.InterpType.NEAREST);
-			else
-				pixbuf = icon_info.load_icon ();
-			save_cache_to_disk (game, pixbuf, size, scale_factor, "icons");
-		}
-		catch (Error e) {
-			critical ("Couldn’t load the icon: %s", e.message);
-			return null;
-		}
+		var width = paintable.get_intrinsic_width ();
+		var height = paintable.get_intrinsic_height ();
+		var image_surface = new Cairo.ImageSurface (Cairo.Format.ARGB32, width, height);
+		var cr = new Cairo.Context (image_surface);
 
-		return pixbuf;
+		var snapshot = new Gtk.Snapshot ();
+		paintable.snapshot (snapshot, width, height);
+		var node = snapshot.free_to_node ();
+		node.draw (cr);
+
+		var pixbuf = Gdk.pixbuf_get_from_surface (image_surface, 0, 0, width, height);
+
+		if (width <= TINY_ICON_SIZE)
+			pixbuf = pixbuf.scale_simple (size, size, Gdk.InterpType.NEAREST);
+
+		save_cache_to_disk (game, pixbuf, size, scale_factor, "icons");
+
+		return Gdk.Texture.for_pixbuf (pixbuf);
 	}
 
 	private void run_loader_thread () {
@@ -84,15 +91,15 @@ public class Highscore.CoverLoader : Object {
 			var cover_size = request.cover_size;
 			var icon_size = request.icon_size;
 
-			var cover_pixbuf = try_load_cover (game, cover_size, scale_factor);
-			if (cover_pixbuf != null)
-				run_callback (request, scale_factor, cover_size, cover_pixbuf, icon_size, null);
+			var cover_paintable = try_load_cover (game, cover_size, scale_factor);
+			if (cover_paintable != null)
+				run_callback (request, scale_factor, cover_size, cover_paintable, icon_size, null);
 
-			var icon_pixbuf = try_load_icon (game, icon_size, scale_factor);
+			var icon_paintable = try_load_icon (game, icon_size, scale_factor);
 
 			run_callback (request, scale_factor,
-			              cover_size, cover_pixbuf,
-			              icon_size, icon_pixbuf);
+			              cover_size, cover_paintable,
+			              icon_size, icon_paintable);
 		}
 	}
 
@@ -104,11 +111,11 @@ public class Highscore.CoverLoader : Object {
 		return @"$dir/$uid.png";
 	}
 
-	private Gdk.Pixbuf? load_cache_from_disk (Game game, int size, int scale_factor, string dir) {
+	private Gdk.Paintable? load_cache_from_disk (Game game, int size, int scale_factor, string dir) {
 		var cache_path = get_cache_path (game, size, scale_factor, dir);
 
 		try {
-			return new Gdk.Pixbuf.from_file (cache_path);
+			return Gdk.Texture.from_file (File.new_for_path (cache_path));
 		}
 		catch (Error e) {
 			return null;
@@ -151,7 +158,11 @@ public class Highscore.CoverLoader : Object {
 		cr.clip ();
 
 		var subpixbuf = new Gdk.Pixbuf.subpixbuf (pixbuf, x, y, w, h);
-		var surface = Gdk.cairo_surface_create_from_pixbuf (subpixbuf, 0, null);
+		var surface = new Cairo.ImageSurface (Cairo.Format.ARGB32, w, h);
+		var surface_cr = new Cairo.Context (surface);
+		Gdk.cairo_set_source_pixbuf (surface_cr, subpixbuf, 0, 0);
+		surface_cr.paint ();
+
 		CairoBlur.blur_surface (surface, radius);
 		cr.set_source_surface (surface, 0, 0);
 		cr.paint ();

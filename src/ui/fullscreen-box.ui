@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="HighscoreFullscreenBox" parent="GtkEventBox">
-    <property name="visible">True</property>
-    <property name="events">pointer-motion-mask</property>
-    <signal name="motion-notify-event" handler="on_motion_event"/>
-    <child>
-      <object class="HdyFlap" id="flap">
-        <property name="visible">True</property>
+  <template class="HighscoreFullscreenBox" parent="AdwBin">
+    <property name="child">
+      <object class="AdwFlap" id="flap">
         <property name="orientation">vertical</property>
         <property name="locked">True</property>
         <property name="modal">False</property>
@@ -16,6 +12,11 @@
         <style>
           <class name="titlebar-box"/>
         </style>
+      </object>
+    </property>
+    <child>
+      <object class="GtkEventControllerMotion">
+        <signal name="motion" handler="motion_cb"/>
       </object>
     </child>
   </template>

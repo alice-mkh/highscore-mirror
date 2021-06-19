@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/preferences/preferences-subpage-keyboard.ui")]
-private class Highscore.PreferencesSubpageKeyboard : Gtk.Bin, PreferencesSubpage {
+private class Highscore.PreferencesSubpageKeyboard : Adw.Bin, PreferencesSubpage {
 	private const GamepadInput[] KEYBOARD_GAMEPAD_INPUTS = {
 		{ EventCode.EV_KEY, EventCode.BTN_EAST },
 		{ EventCode.EV_KEY, EventCode.BTN_SOUTH },
@@ -66,6 +66,10 @@ private class Highscore.PreferencesSubpageKeyboard : Gtk.Bin, PreferencesSubpage
 	[GtkChild]
 	private unowned Gtk.Box mapper_box;
 	[GtkChild]
+	private unowned Gtk.HeaderBar tester_header_bar;
+	[GtkChild]
+	private unowned Gtk.HeaderBar mapper_header_bar;
+	[GtkChild]
 	private unowned Gtk.Button reset_button;
 
 	private KeyboardMapper mapper;
@@ -77,10 +81,8 @@ private class Highscore.PreferencesSubpageKeyboard : Gtk.Bin, PreferencesSubpage
 		tester = new KeyboardTester (GamepadViewConfiguration.get_default ());
 		mapping_manager = new KeyboardMappingManager ();
 
-		tester_box.add (tester);
-		tester_box.reorder_child (tester, 1);
-		mapper_box.add (mapper);
-		mapper_box.reorder_child (mapper, 1);
+		tester_box.insert_child_after (tester, tester_header_bar);
+		mapper_box.insert_child_after (mapper, mapper_header_bar);
 
 		tester.mapping = mapping_manager.mapping;
 		mapping_manager.changed.connect (() => {
@@ -119,7 +121,7 @@ private class Highscore.PreferencesSubpageKeyboard : Gtk.Bin, PreferencesSubpage
 
 	private void reset_mapping () {
 		var dialog = new Gtk.MessageDialog (
-			get_toplevel () as Gtk.Window,
+			get_root () as Gtk.Window,
 			Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 			Gtk.MessageType.QUESTION,
 			Gtk.ButtonsType.CANCEL,
@@ -130,7 +132,7 @@ private class Highscore.PreferencesSubpageKeyboard : Gtk.Bin, PreferencesSubpage
 		dialog.format_secondary_text ("%s", _("Your mapping will be lost"));
 
 		var button = dialog.add_button (C_("Confirm controller configuration factory reset", "_Reset"), Gtk.ResponseType.ACCEPT);
-		button.get_style_context ().add_class ("destructive-action");
+		button.add_css_class ("destructive-action");
 
 		dialog.response.connect ((response) => {
 			switch (response) {

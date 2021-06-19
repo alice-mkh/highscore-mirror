@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/keyboard/keyboard-mapper.ui")]
-private class Highscore.KeyboardMapper : Gtk.Bin {
+private class Highscore.KeyboardMapper : Adw.Bin {
 	public signal void finished (Retro.KeyJoypadMapping mapping);
 
 	[GtkChild]
@@ -11,6 +11,8 @@ private class Highscore.KeyboardMapper : Gtk.Bin {
 	private GamepadInput[] mapping_inputs;
 	private GamepadInput input;
 	private uint current_input_index;
+
+	private Gtk.EventControllerKey? controller;
 
 	public string info_message { get; private set; }
 
@@ -53,18 +55,28 @@ private class Highscore.KeyboardMapper : Gtk.Bin {
 	}
 
 	private void connect_to_keyboard () {
-		get_toplevel ().key_release_event.connect (on_keyboard_event);
+		if (controller != null)
+			return;
+
+		controller = new Gtk.EventControllerKey ();
+
+		controller.key_pressed.connect (() => {
+			return Gdk.EVENT_STOP;
+		});
+		controller.key_released.connect ((keyval, keycode, state) => {
+			if (mapping_builder.set_input_mapping (input, (uint16) keycode))
+				next_input ();
+		});
+
+		add_controller (controller);
 	}
 
 	private void disconnect_from_keyboard () {
-		get_toplevel ().key_release_event.disconnect (on_keyboard_event);
-	}
+		if (controller == null)
+			return;
 
-	private bool on_keyboard_event (Gdk.EventKey key) {
-		if (mapping_builder.set_input_mapping (input, key.hardware_keycode))
-			next_input ();
-
-		return true;
+		remove_controller (controller);
+		controller = null;
 	}
 
 	private void next_input () {

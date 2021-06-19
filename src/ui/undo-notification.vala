@@ -1,27 +1,26 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/undo-notification.ui")]
-private class Highscore.UndoNotification : Gtk.EventBox {
+private class Highscore.UndoNotification : Adw.Bin {
 	private const uint NOTIFICATION_TIMEOUT_SEC = 3;
 
 	public signal void undo ();
 	public signal void closed ();
 
 	private uint timeout_id = 0;
-	private Gtk.EventControllerMotion motion_controller;
 
 	public bool reveal { get; set; }
 	public string label { get; set; }
 
 	construct {
-		motion_controller = new Gtk.EventControllerMotion (this);
-		motion_controller.propagation_phase = Gtk.PropagationPhase.TARGET;
+		var motion_controller = new Gtk.EventControllerMotion ();
 		motion_controller.enter.connect (() => {
 			remove_current_timeout_if_exists ();
 		});
 		motion_controller.leave.connect (() => {
 			set_new_timeout ();
 		});
+		add_controller (motion_controller);
 	}
 
 	public void show_notification () {

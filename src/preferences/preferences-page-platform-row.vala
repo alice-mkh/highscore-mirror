@@ -1,9 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-private class Highscore.PreferencesPagePlatformRow : Hdy.ComboRow {
+private class Highscore.PreferencesPagePlatformRow : Adw.ComboRow {
 	public Platform platform { get; construct; }
-
-	private ListStore model;
 
 	public PreferencesPagePlatformRow (Platform platform) {
 		Object (platform: platform);
@@ -12,30 +10,36 @@ private class Highscore.PreferencesPagePlatformRow : Hdy.ComboRow {
 	construct {
 		title = platform.get_name ();
 
-		/* Translators: This is displayed under the platform name when no
-		 * core is available for this platform. To see this message, click
-		 * on the hamburger menu, click on Preferences, then on Platforms */
-		subtitle = _("None");
 		use_subtitle = true;
 
-		model = new ListStore (typeof (Retro.CoreDescriptor));
+		var store = new ListStore (typeof (Retro.CoreDescriptor));
 
 		var core_manager = CoreManager.get_instance ();
 		var cores = core_manager.get_cores_for_platform (platform);
 
 		foreach (var core in cores)
-			model.append (core);
+			store.append (core);
 
-		notify["selected-index"].connect (notify_selected_index_cb);
+		model = store;
 
-		bind_name_model (model, get_core_name);
+		expression = new Gtk.CClosureExpression (typeof (string),
+		                                         null, {},
+		                                         (Callback) get_core_name,
+		                                         null, null);
+
+		notify["selected"].connect (notify_selected_cb);
+
+		if (store.get_n_items () < 1) {
+			use_subtitle = false;
+
+			/* Translators: This is displayed under the platform name when no
+			 * core is available for this platform. To see this message, click
+			 * on the hamburger menu, click on Preferences, then on Platforms */
+			subtitle = _("None");
+		}
 	}
 
-	private string get_core_name (Object object) {
-		assert (object is Retro.CoreDescriptor);
-
-		var core = object as Retro.CoreDescriptor;
-
+	private static string get_core_name (Retro.CoreDescriptor core) {
 		try {
 			return core.get_name ();
 		}
@@ -44,8 +48,8 @@ private class Highscore.PreferencesPagePlatformRow : Hdy.ComboRow {
 		}
 	}
 
-	private void notify_selected_index_cb () {
-		var core = model.get_item (selected_index) as Retro.CoreDescriptor;
+	private void notify_selected_cb () {
+		var core = model.get_item (selected) as Retro.CoreDescriptor;
 
 		if (core == null)
 			return;

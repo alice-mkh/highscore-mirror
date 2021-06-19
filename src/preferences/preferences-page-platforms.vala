@@ -1,9 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/preferences/preferences-page-platforms.ui")]
-private class Highscore.PreferencesPagePlatforms : Hdy.PreferencesPage {
+private class Highscore.PreferencesPagePlatforms : Adw.PreferencesPage {
 	[GtkChild]
-	private unowned Hdy.PreferencesGroup platforms_group;
+	private unowned Adw.PreferencesGroup platforms_group;
 
 	construct {
 		var register = PlatformRegister.get_register ();
@@ -11,7 +11,6 @@ private class Highscore.PreferencesPagePlatforms : Hdy.PreferencesPage {
 
 		foreach (var platform in platforms) {
 			var row = new PreferencesPagePlatformRow (platform);
-			row.show ();
 
 			platforms_group.add (row);
 		}

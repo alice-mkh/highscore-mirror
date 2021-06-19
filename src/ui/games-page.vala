@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/games-page.ui")]
-private class Highscore.GamesPage : Gtk.Bin {
+private class Highscore.GamesPage : Adw.Bin {
 	public signal void game_activated (Game game);
 	public signal void selected_items_changed ();
 	public signal bool gamepad_cancel_clicked ();
@@ -31,9 +31,9 @@ private class Highscore.GamesPage : Gtk.Bin {
 			_hide_stars = value;
 
 			if (hide_stars)
-				get_style_context ().add_class ("hide-stars");
+				add_css_class ("hide-stars");
 			else
-				get_style_context ().remove_class ("hide-stars");
+				remove_css_class ("hide-stars");
 		}
 	}
 
@@ -72,6 +72,18 @@ private class Highscore.GamesPage : Gtk.Bin {
 		flow_box.set_filter_func (filter_box);
 
 		selected_games = new GenericSet<GameIconView> (GameIconView.hash, GameIconView.equal);
+
+		var paintable = new Gtk.WidgetPaintable (this);
+		paintable.invalidate_size.connect (() => {
+			// If the window's width is less than half the width of a 1920×1080
+			// screen, display the game thumbnails at half the size to see more of
+			// them rather than a few huge thumbnails, making Games more usable on
+			// small screens.
+			if (paintable.get_intrinsic_width () < 960)
+				remove_css_class ("large");
+			else
+				add_css_class ("large");
+		});
 	}
 
 	[GtkCallback]
@@ -159,12 +171,13 @@ private class Highscore.GamesPage : Gtk.Bin {
 	}
 
 	public void select_all () {
-		foreach (var child in flow_box.get_children ()) {
-			var game_icon_view = child as GameIconView;
+		for (int i = 0; i < game_model.get_n_items (); i++) {
+			var child = flow_box.get_child_at_index (i) as GameIconView;
+
 			if (game_filter == null)
-				game_icon_view.checked = filtering_terms == null || filter_game (game_icon_view.game);
-			else if (filter_game (game_icon_view.game))
-				game_icon_view.checked = true;
+				child.checked = filtering_terms == null || filter_game (child.game);
+			else if (filter_game (child.game))
+				child.checked = true;
 		}
 	}
 
@@ -184,13 +197,13 @@ private class Highscore.GamesPage : Gtk.Bin {
 
 		switch (direction) {
 		case Gtk.DirectionType.UP:
-			return flow_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, -1);
+			return flow_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, -1, false, false);
 		case Gtk.DirectionType.DOWN:
-			return flow_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, 1);
+			return flow_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, 1, false, false);
 		case Gtk.DirectionType.LEFT:
-			return flow_box.move_cursor (Gtk.MovementStep.VISUAL_POSITIONS, -1);
+			return flow_box.move_cursor (Gtk.MovementStep.VISUAL_POSITIONS, -1, false, false);
 		case Gtk.DirectionType.RIGHT:
-			return flow_box.move_cursor (Gtk.MovementStep.VISUAL_POSITIONS, 1);
+			return flow_box.move_cursor (Gtk.MovementStep.VISUAL_POSITIONS, 1, false, false);
 		default:
 			return false;
 		}
@@ -282,17 +295,5 @@ private class Highscore.GamesPage : Gtk.Bin {
 			is_search_empty = false;
 
 		is_search_empty = !found_games ();
-	}
-
-	[GtkCallback]
-	private void on_size_allocate (Gtk.Allocation allocation) {
-		// If the window's width is less than half the width of a 1920×1080
-		// screen, display the game thumbnails at half the size to see more of
-		// them rather than a few huge thumbnails, making Games more usable on
-		// small screens.
-		if (allocation.width < 960)
-			get_style_context ().remove_class ("large");
-		else
-			get_style_context ().add_class ("large");
 	}
 }

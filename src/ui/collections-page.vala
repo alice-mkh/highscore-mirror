@@ -1,12 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/collections-page.ui")]
-private class Highscore.CollectionsPage : Gtk.Bin {
+private class Highscore.CollectionsPage : Adw.Bin {
 	public signal void game_activated (Game game);
 	public signal void selected_items_changed ();
 
 	[GtkChild]
-	private unowned Hdy.Deck collections_deck;
+	private unowned Adw.Leaflet collections_leaflet;
 	[GtkChild]
 	private unowned CollectionsMainPage collections_main_page;
 	[GtkChild]
@@ -14,7 +14,7 @@ private class Highscore.CollectionsPage : Gtk.Bin {
 	[GtkChild]
 	private unowned GamesPage collections_subpage;
 	[GtkChild]
-	private unowned Hdy.StatusPage collection_empty_subpage;
+	private unowned Adw.StatusPage collection_empty_subpage;
 
 	private UserCollection[]? last_removed_collections;
 	private CollectionManager collection_manager;
@@ -200,28 +200,28 @@ private class Highscore.CollectionsPage : Gtk.Bin {
 			return false;
 
 		is_search_mode = false;
-		collections_deck.visible_child = collections_main_page;
+		collections_leaflet.visible_child = collections_main_page;
 		current_collection = null;
 		return true;
 	}
 
 	[GtkCallback]
 	private void on_collection_activated (Collection collection) {
-		if (collection.get_collection_type () ==
-		    CollectionType.PLACEHOLDER) {
-				// Finalize any pending removal of collection and dismiss undo notification if shown.
-				finalize_collection_removal ();
+		if (collection.get_collection_type () == CollectionType.PLACEHOLDER) {
+			// Finalize any pending removal of collection and dismiss undo notification if shown.
+			finalize_collection_removal ();
 
-				var dialog = new CollectionActionWindow ();
-				dialog.transient_for = get_toplevel () as ApplicationWindow;
-				dialog.modal = true;
-				dialog.visible = true;
-				return;
+			var dialog = new CollectionActionWindow ();
+			dialog.transient_for = get_root () as ApplicationWindow;
+			dialog.modal = true;
+			dialog.visible = true;
+
+			return;
 		}
 
 		current_collection = collection;
 		collection_title = collection.title;
-		collections_deck.visible_child = collections_subpage_stack;
+		collections_leaflet.visible_child = collections_subpage_stack;
 
 		is_collection_empty = collection.get_game_model ().get_n_items () == 0;
 		if (is_collection_empty)
@@ -239,7 +239,7 @@ private class Highscore.CollectionsPage : Gtk.Bin {
 
 	[GtkCallback]
 	private void on_visible_child_changed () {
-		is_subpage_open = collections_deck.visible_child == collections_subpage_stack;
+		is_subpage_open = collections_leaflet.visible_child == collections_subpage_stack;
 	}
 
 	[GtkCallback]

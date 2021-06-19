@@ -29,7 +29,6 @@ cc = meson.get_compiler ('c')
 valac = meson.get_compiler ('vala')
 
 glib_min_version = '2.38'
-handy_min_version = '1.1.90'
 manette_min_version = '0.2.0'
 retro_gtk_min_version = '1.0.0'
 
@@ -37,11 +36,11 @@ archive_dep = dependency ('libarchive')
 gio_dep = dependency ('gio-2.0', version: '>=' + glib_min_version)
 glib_dep = dependency ('glib-2.0', version: '>=' + glib_min_version)
 grilo_dep = dependency ('grilo-0.3')
-gtk_dep = dependency ('gtk+-3.0')
-handy_dep = dependency ('libhandy-1', version: '>=' + handy_min_version)
+gtk_dep = dependency ('gtk4')
+libadwaita_dep = dependency ('libadwaita-1')
 m_dep = cc.find_library('m', required : false)
 manette_dep = dependency ('manette-0.2', version: '>=' + manette_min_version)
-retro_gtk_dep = dependency ('retro-gtk-1', version: '>=' + retro_gtk_min_version)
+retro_gtk_dep = dependency ('retro-gtk-2', version: '>=' + retro_gtk_min_version)
 rsvg_dep = dependency ('librsvg-2.0')
 soup_dep = dependency ('libsoup-2.4')
 sqlite_dep = dependency ('sqlite3')

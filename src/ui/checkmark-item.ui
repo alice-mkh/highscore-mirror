@@ -2,18 +2,15 @@
 <interface>
   <requires lib="gtk+" version="3.24"/>
   <template class="HighscoreCheckmarkItem" parent="GtkListBoxRow">
-    <property name="visible">true</property>
-    <child>
+    <property name="child">
       <object class="GtkBox">
         <property name="margin-top">10</property>
         <property name="margin-bottom">10</property>
         <property name="margin-start">10</property>
         <property name="margin-end">10</property>
         <property name="spacing">12</property>
-        <property name="visible">true</property>
         <child>
           <object class="GtkLabel">
-            <property name="visible">true</property>
             <property name="vexpand">true</property>
             <property name="wrap">true</property>
             <property name="label" bind-source="HighscoreCheckmarkItem" bind-property="label" bind-flags="default"/>
@@ -21,12 +18,12 @@
         </child>
         <child>
           <object class="GtkImage">
-            <property name="visible" bind-source="HighscoreCheckmarkItem" bind-property="checkmark-visible" bind-flags="default">False</property>
+            <property name="visible" bind-source="HighscoreCheckmarkItem" bind-property="checkmark-visible" bind-flags="sync-create"/>
             <property name="icon-name">object-select-symbolic</property>
             <property name="valign">center</property>
           </object>
         </child>
       </object>
-    </child>
+    </property>
   </template>
 </interface>

@@ -1,37 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="HighscoreCollectionActionWindow" parent="HdyWindow">
+  <template class="HighscoreCollectionActionWindow" parent="AdwWindow">
     <property name="title" translatable="yes">Add to Collection</property>
     <property name="default-height">550</property>
     <property name="default-width">400</property>
-    <property name="window-position">center-on-parent</property>
-    <signal name="key-press-event" after="yes" handler="on_key_pressed"/>
-    <child>
-      <object class="HdyDeck" id="deck">
-        <property name="visible">True</property>
+    <property name="child">
+      <object class="AdwLeaflet" id="leaflet">
+        <property name="can-unfold">False</property>
         <property name="can-swipe-back" bind-source="HighscoreCollectionActionWindow" bind-property="create-collection-page-only" bind-flags="invert-boolean|sync-create"/>
         <signal name="notify::visible-child" handler="on_visible_child_changed"/>
         <child>
           <object class="GtkBox" id="add_to_collection_page">
-            <property name="visible">True</property>
             <property name="orientation">vertical</property>
             <child>
-              <object class="HdyHeaderBar">
-                <property name="visible">True</property>
-                <property name="title" translatable="yes">Add to Collection</property>
-                <property name="show-close-button">False</property>
-                <child>
+              <object class="GtkHeaderBar">
+                <property name="show-title-buttons">False</property>
+                <property name="title-widget">
+                  <object class="AdwWindowTitle">
+                    <property name="title" translatable="yes">Add to Collection</property>
+                  </object>
+                </property>
+                <child type="start">
                   <object class="GtkButton" id="cancel_button">
-                    <property name="visible">True</property>
                     <property name="label" translatable="yes">_Cancel</property>
                     <property name="use_underline">True</property>
                     <property name="action-name">collection-action.go-back</property>
                   </object>
                 </child>
-                <child>
+                <child type="end">
                   <object class="GtkButton" id="add_button">
-                    <property name="visible">True</property>
                     <property name="label" translatable="yes">_Add</property>
                     <property name="use_underline">True</property>
                     <property name="sensitive" bind-source="HighscoreCollectionActionWindow" bind-property="is-user-collections-empty" bind-flags="invert-boolean|sync-create"/>
@@ -40,96 +38,75 @@
                       <class name="suggested-action"/>
                     </style>
                   </object>
-                  <packing>
-                    <property name="pack_type">end</property>
-                  </packing>
                 </child>
-                <child>
+                <child type="end">
                   <object class="GtkToggleButton">
-                    <property name="visible">True</property>
-                    <property name="valign">center</property>
+                    <property name="icon-name">edit-find-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Search</property>
                     <property name="active" bind-source="HighscoreCollectionActionWindow" bind-property="is-search-mode" bind-flags="bidirectional"/>
                     <property name="sensitive" bind-source="HighscoreCollectionActionWindow" bind-property="is-user-collections-empty" bind-flags="invert-boolean|sync-create"/>
-                    <child>
-                      <object class="GtkImage">
-                        <property name="visible">True</property>
-                        <property name="icon-name">edit-find-symbolic</property>
-                      </object>
-                    </child>
-                    <child internal-child="accessible">
-                      <object class="AtkObject">
-                        <property name="accessible-name" translatable="yes">Search</property>
-                      </object>
-                    </child>
-                    <style>
-                      <class name="image-button"/>
-                    </style>
                   </object>
-                  <packing>
-                    <property name="pack-type">end</property>
-                  </packing>
                 </child>
               </object>
             </child>
             <child>
-              <object class="HdySearchBar" id="search_bar">
-                <property name="visible">True</property>
+              <object class="GtkSearchBar" id="search_bar">
+                <property name="key-capture-widget">HighscoreCollectionActionWindow</property>
                 <property name="search-mode-enabled" bind-source="HighscoreCollectionActionWindow" bind-property="is-search-mode" bind-flags="sync-create|bidirectional"/>
-                <child>
-                  <object class="HdyClamp">
-                    <property name="visible">True</property>
+                <property name="child">
+                  <object class="AdwClamp">
                     <property name="maximum-size">400</property>
-                    <child>
+                    <property name="hexpand">True</property>
+                    <property name="child">
                       <object class="GtkSearchEntry" id="search_entry">
-                        <property name="visible">True</property>
                         <signal name="search-changed" handler="on_search_text_notify"/>
                         <signal name="activate" handler="create_collection"/>
+                        <property name="hexpand">True</property>
                       </object>
-                    </child>
+                    </property>
                   </object>
-                </child>
+                </property>
               </object>
             </child>
             <child>
               <object class="GtkStack" id="user_collections_page_stack">
-                <property name="visible">True</property>
                 <property name="vexpand">True</property>
                 <child>
                   <object class="GtkScrolledWindow" id="list_page">
-                    <property name="visible">True</property>
                     <property name="hscrollbar-policy">never</property>
-                    <child>
-                      <object class="HdyClamp">
-                        <property name="visible">True</property>
-                        <property name="maximum-size">400</property>
-                        <property name="margin-top">18</property>
-                        <property name="margin-bottom">18</property>
-                        <property name="margin-start">18</property>
-                        <property name="margin-end">18</property>
-                        <child>
-                          <object class="GtkListBox" id="list_box">
-                            <property name="visible">True</property>
-                            <property name="activate-on-single-click">True</property>
-                            <property name="selection-mode">none</property>
-                            <signal name="row-activated" handler="on_listbox_row_activated"/>
-                            <style>
-                              <class name="content"/>
-                            </style>
+                    <property name="child">
+                      <object class="GtkViewport">
+                        <property name="scroll-to-focus">True</property>
+                        <property name="child">
+                          <object class="AdwClamp">
+                            <property name="maximum-size">400</property>
+                            <property name="margin-top">18</property>
+                            <property name="margin-bottom">18</property>
+                            <property name="margin-start">18</property>
+                            <property name="margin-end">18</property>
+                            <property name="child">
+                              <object class="GtkListBox" id="list_box">
+                                <property name="activate-on-single-click">True</property>
+                                <property name="selection-mode">none</property>
+                                <signal name="row-activated" handler="on_listbox_row_activated"/>
+                                <style>
+                                  <class name="content"/>
+                                </style>
+                              </object>
+                            </property>
                           </object>
-                        </child>
+                        </property>
                       </object>
-                    </child>
+                    </property>
                   </object>
                 </child>
                 <child>
-                  <object class="HdyStatusPage" id="empty_page">
-                    <property name="visible">True</property>
+                  <object class="AdwStatusPage" id="empty_page">
                     <property name="icon-name">folder-symbolic</property>
                     <property name="title" translatable="yes">No collections found</property>
                     <property name="description" translatable="yes">Add a new collection to add games to it.</property>
-                    <child>
+                    <property name="child">
                       <object class="GtkButton">
-                        <property name="visible">True</property>
                         <property name="label" translatable="yes">Create Collection</property>
                         <property name="tooltip-text" translatable="yes">Create a collection</property>
                         <property name="halign">center</property>
@@ -139,7 +116,7 @@
                           <class name="pill-button"/>
                         </style>
                       </object>
-                    </child>
+                    </property>
                   </object>
                 </child>
               </object>
@@ -148,52 +125,36 @@
         </child>
         <child>
           <object class="GtkBox" id="create_collection_page">
-            <property name="visible">True</property>
             <property name="orientation">vertical</property>
             <child>
-              <object class="HdyHeaderBar">
-                <property name="visible">True</property>
-                <property name="title" translatable="yes">Add a Collection</property>
-                <property name="show-close-button" bind-source="HighscoreCollectionActionWindow" bind-property="create-collection-page-only"/>
-                <child>
+              <object class="GtkHeaderBar">
+                <property name="show-title-buttons" bind-source="HighscoreCollectionActionWindow" bind-property="create-collection-page-only" bind-flags="sync-create"/>
+                <property name="title-widget">
+                  <object class="AdwWindowTitle">
+                    <property name="title" translatable="yes">Add a Collection</property>
+                  </object>
+                </property>
+                <child type="start">
                   <object class="GtkButton">
                     <property name="visible" bind-source="HighscoreCollectionActionWindow" bind-property="create-collection-page-only" bind-flags="invert-boolean|sync-create"/>
                     <property name="action-name">collection-action.go-back</property>
-                    <child internal-child="accessible">
-                      <object class="AtkObject">
-                        <property name="accessible-name" translatable="yes">Back</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImage">
-                        <property name="visible">True</property>
-                        <property name="icon-name">go-previous-symbolic</property>
-                      </object>
-                    </child>
-                    <style>
-                      <class name="image-button"/>
-                    </style>
+                    <property name="tooltip-text" translatable="yes">Back</property>
+                    <property name="icon-name">go-previous-symbolic</property>
                   </object>
                 </child>
-                <style>
-                    <class name="titlebar"/>
-                </style>
               </object>
             </child>
             <child>
-              <object class="HdyStatusPage">
-                <property name="visible">True</property>
+              <object class="AdwStatusPage">
                 <property name="icon-name">folder-new-symbolic</property>
                 <property name="title" translatable="yes">Enter a collection name</property>
                 <property name="vexpand">True</property>
-                <child>
+                <property name="child">
                   <object class="GtkBox">
-                    <property name="visible">True</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">24</property>
                     <child>
                       <object class="GtkEntry" id="name_entry">
-                        <property name="visible">True</property>
                         <property name="width-request">300</property>
                         <property name="halign">center</property>
                         <signal name="notify::text" handler="on_collection_name_entry_changed"/>
@@ -202,7 +163,6 @@
                     </child>
                     <child>
                       <object class="GtkLabel" id="error_label">
-                        <property name="visible">True</property>
                         <property name="halign">center</property>
                         <style>
                           <class name="dim-label"/>
@@ -211,7 +171,6 @@
                     </child>
                     <child>
                       <object class="GtkButton">
-                        <property name="visible">True</property>
                         <property name="label" translatable="yes">C_reate</property>
                         <property name="tooltip-text" translatable="yes">Create a collection</property>
                         <property name="use-underline">True</property>
@@ -226,26 +185,29 @@
                       </object>
                     </child>
                   </object>
-                </child>
+                </property>
               </object>
             </child>
           </object>
         </child>
       </object>
+    </property>
+    <child>
+      <object class="GtkEventControllerKey">
+        <signal name="key-pressed" handler="key_pressed_cb"/>
+      </object>
     </child>
   </template>
   <object class="GtkListBoxRow" id="add_row">
-    <property name="visible">True</property>
     <property name="activatable">True</property>
-    <child>
+    <property name="child">
       <object class="GtkImage">
-        <property name="visible">True</property>
         <property name="icon-name">list-add-symbolic</property>
         <property name="margin-top">12</property>
         <property name="margin-bottom">12</property>
         <property name="margin-start">12</property>
         <property name="margin-end">12</property>
       </object>
-    </child>
+    </property>
   </object>
 </interface>

@@ -1,9 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/media-menu-button.ui")]
-private class Highscore.MediaMenuButton : Gtk.Bin {
+private class Highscore.MediaMenuButton : Adw.Bin {
 	[GtkChild]
-	private unowned Gtk.Image media_image;
+	private unowned Gtk.MenuButton menu_button;
 	[GtkChild]
 	private unowned Gtk.Popover popover;
 	[GtkChild]
@@ -24,7 +24,7 @@ private class Highscore.MediaMenuButton : Gtk.Bin {
 
 			if (_media_set != null) {
 				media_set_changed_id = _media_set.notify["selected-media-number"].connect (reset_media);
-				media_image.set_from_icon_name (media_set.icon_name, Gtk.IconSize.BUTTON);
+				menu_button.icon_name = media_set.icon_name ?? "";
 			}
 
 			reset_media ();
@@ -54,14 +54,21 @@ private class Highscore.MediaMenuButton : Gtk.Bin {
 			checkmark_item.sensitive = media_has_uris;
 			var is_current_media = (_media_set.selected_media_number == media_number);
 			checkmark_item.checkmark_visible = is_current_media;
-			list_box.add (checkmark_item);
+			list_box.append (checkmark_item);
 
 			media_number++;
 		});
 	}
 
 	private void remove_media () {
-		list_box.foreach ((child) => child.destroy ());
+		while (true) {
+			var row = list_box.get_row_at_index (0);
+
+			if (row == null)
+				break;
+
+			list_box.remove (row);
+		}
 	}
 
 	[GtkCallback]

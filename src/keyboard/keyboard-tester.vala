@@ -1,9 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/keyboard/keyboard-tester.ui")]
-private class Highscore.KeyboardTester : Gtk.Bin {
+private class Highscore.KeyboardTester : Adw.Bin {
 	[GtkChild]
 	private unowned GamepadView gamepad_view;
+
+	private Gtk.EventControllerKey? controller;
 
 	public Retro.KeyJoypadMapping mapping { get; set; }
 
@@ -30,33 +32,35 @@ private class Highscore.KeyboardTester : Gtk.Bin {
 	}
 
 	private void connect_to_keyboard () {
-		var window = get_toplevel ();
-		window.key_press_event.connect (on_key_press_event);
-		window.key_release_event.connect (on_key_release_event);
+		if (controller != null)
+			return;
+
+		controller = new Gtk.EventControllerKey ();
+
+		controller.key_pressed.connect ((keyval, keycode, state) => {
+			update_gamepad_view (keycode, true);
+
+			return Gdk.EVENT_STOP;
+		});
+		controller.key_released.connect ((keyval, keycode, state) => {
+			update_gamepad_view (keycode, false);
+		});
+
+		add_controller (controller);
 	}
 
 	private void disconnect_from_keyboard () {
-		var window = get_toplevel ();
-		window.key_press_event.disconnect (on_key_press_event);
-		window.key_release_event.disconnect (on_key_release_event);
+		if (controller == null)
+			return;
+
+		remove_controller (controller);
+		controller = null;
 	}
 
-	private bool on_key_press_event (Gdk.EventKey key) {
-		update_gamepad_view (key, true);
-
-		return true;
-	}
-
-	private bool on_key_release_event (Gdk.EventKey key) {
-		update_gamepad_view (key, false);
-
-		return true;
-	}
-
-	private void update_gamepad_view (Gdk.EventKey key, bool highlight) {
+	private void update_gamepad_view (uint keycode, bool highlight) {
 		int count = Retro.ControllerType.JOYPAD.get_id_count ();
 		for (Retro.JoypadId joypad_id = 0; joypad_id < count; joypad_id += 1) {
-			if (mapping.get_button_key (joypad_id) == key.hardware_keycode) {
+			if (mapping.get_button_key (joypad_id) == keycode) {
 				var code = joypad_id.to_button_code ();
 				gamepad_view.highlight ({ EventCode.EV_KEY, code }, highlight);
 			}

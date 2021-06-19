@@ -1,21 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="HighscoreApplicationWindow" parent="HdyApplicationWindow">
+  <template class="HighscoreApplicationWindow" parent="AdwApplicationWindow">
     <property name="default-width">768</property>
     <property name="default-height">600</property>
-    <property name="show-menubar">False</property>
-    <signal name="delete-event" after="yes" handler="on_delete_event"/>
-    <signal name="key-press-event" after="yes" handler="on_key_pressed"/>
-    <signal name="button-press-event" after="yes" handler="on_button_pressed"/>
-    <signal name="window-state-event" after="yes" handler="on_window_state_event"/>
     <signal name="notify::is-active" after="yes" handler="on_active_changed"/>
-    <child>
+    <signal name="notify::default-width" after="yes" handler="window_state_changed"/>
+    <signal name="notify::default-height" after="yes" handler="window_state_changed"/>
+    <signal name="notify::maximized" after="yes" handler="window_state_changed"/>
+    <property name="child">
       <object class="GtkStack" id="stack">
-        <property name="visible">True</property>
         <child>
           <object class="HighscoreCollectionView" id="collection_view">
-            <property name="visible">True</property>
             <property name="window">HighscoreApplicationWindow</property>
             <property name="loading-notification" bind-source="HighscoreApplicationWindow" bind-property="loading-notification"/>
             <signal name="game-activated" handler="on_game_activated"/>
@@ -23,10 +19,31 @@
         </child>
         <child>
           <object class="HighscoreDisplayView" id="display_view">
-            <property name="visible">True</property>
             <property name="window">HighscoreApplicationWindow</property>
-            <property name="is-fullscreen" bind-source="HighscoreApplicationWindow" bind-property="is-fullscreen" bind-flags="bidirectional"/>
+            <property name="is-fullscreen" bind-source="HighscoreApplicationWindow" bind-property="fullscreened" bind-flags="bidirectional"/>
             <signal name="back" handler="on_display_back"/>
+          </object>
+        </child>
+      </object>
+    </property>
+    <child>
+      <object class="GtkEventControllerKey">
+        <signal name="key-pressed" handler="on_key_pressed"/>
+      </object>
+    </child>
+    <child>
+      <object class="GtkGestureClick">
+        <property name="button">0</property>
+        <signal name="pressed" handler="on_button_pressed"/>
+      </object>
+    </child>
+    <child>
+      <object class="GtkShortcutController">
+        <property name='scope'>managed</property>
+        <child>
+          <object class="GtkShortcut">
+            <property name="trigger">&lt;Control&gt;q</property>
+            <property name="action">action(app.quit)</property>
           </object>
         </child>
       </object>

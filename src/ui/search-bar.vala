@@ -1,12 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/search-bar.ui")]
-private class Highscore.SearchBar : Gtk.Bin {
+private class Highscore.SearchBar : Adw.Bin {
 	public string text { get; private set; }
 	public bool search_mode_enabled { get; set; }
+	public unowned Gtk.Widget key_capture_widget { get; set; }
 
 	[GtkChild]
-	private unowned Hdy.SearchBar search_bar;
+	private unowned Gtk.SearchBar search_bar;
 	[GtkChild]
 	private unowned Gtk.SearchEntry entry;
 
@@ -25,14 +26,10 @@ private class Highscore.SearchBar : Gtk.Bin {
 	}
 
 	public void focus_entry () {
-		entry.grab_focus_without_selecting ();
+		entry.grab_focus ();
 	}
 
 	public void run_search (string query) {
 		entry.text = query;
-	}
-
-	public bool handle_event (Gdk.Event event) {
-		return search_bar.handle_event (event);
 	}
 }

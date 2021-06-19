@@ -10,40 +10,42 @@ private class Highscore.SnapshotRow : Gtk.ListBoxRow {
 	private unowned Gtk.Label date_label;
 	[GtkChild]
 	private unowned Gtk.Revealer revealer;
+	[GtkChild]
+	private unowned Gtk.Popover rename_popover;
+	[GtkChild]
+	private unowned Gtk.Entry rename_entry;
+	[GtkChild]
+	private unowned Gtk.Button rename_popover_btn;
+	[GtkChild]
+	private unowned Gtk.Label rename_error_label;
 
-	private Snapshot _snapshot;
-	public Snapshot snapshot {
-		get { return _snapshot; }
+	public Runner runner { get; set; }
+
+	private Snapshot _game_snapshot;
+	public Snapshot game_snapshot {
+		get { return _game_snapshot; }
 		set {
-			_snapshot = value;
+			_game_snapshot = value;
 
-			if (snapshot.is_automatic)
+			if (game_snapshot.is_automatic)
 				name_label.label = _("Autosave");
 			else
-				name_label.label = snapshot.name;
+				name_label.label = game_snapshot.name;
 
-			var creation_date = snapshot.creation_date;
+			var creation_date = game_snapshot.creation_date;
 			var date_format = get_date_format (creation_date);
 			date_label.label = creation_date.format (date_format);
 
-			thumbnail.snapshot = snapshot;
+			thumbnail.game_snapshot = game_snapshot;
 		}
 	}
 
-	public SnapshotRow (Snapshot snapshot) {
-		Object (snapshot: snapshot);
+	public SnapshotRow (Runner runner, Snapshot game_snapshot) {
+		Object (runner: runner, game_snapshot: game_snapshot);
 	}
 
-	public void set_name (string name) {
-		name_label.label = name;
-		snapshot.name = name;
-
-		try {
-			snapshot.write_metadata ();
-		}
-		catch (Error e) {
-			critical ("Couldn't update snapshot name: %s", e.message);
-		}
+	static construct {
+		typeof (PopoverBin).ensure ();
 	}
 
 	public void reveal () {
@@ -53,7 +55,8 @@ private class Highscore.SnapshotRow : Gtk.ListBoxRow {
 	public void remove_animated () {
 		selectable = false;
 		revealer.notify["child-revealed"].connect (() => {
-			get_parent ().remove (this);
+			var listbox = get_parent () as Gtk.ListBox;
+			listbox.remove (this);
 		});
 		revealer.reveal_child = false;
 	}
@@ -99,5 +102,73 @@ private class Highscore.SnapshotRow : Gtk.ListBoxRow {
 			/* xgettext:no-c-format */
 			return _("%-e %b %Y %X");
 		}
+	}
+
+	[GtkCallback]
+	private void on_rename_entry_activated () {
+		if (check_rename_is_valid ())
+			apply_rename ();
+	}
+
+	[GtkCallback]
+	private void on_rename_entry_text_changed () {
+		check_rename_is_valid ();
+	}
+
+	private bool check_rename_is_valid () {
+		var entry_text = rename_entry.text.strip ();
+
+		if (entry_text == _("Autosave") || entry_text == "") {
+			rename_entry.add_css_class ("error");
+			rename_popover_btn.sensitive = false;
+
+			/* Translators: This message is shown to the user if he tried to rename
+			 * his snapshot either with an empty string, or with the name of the
+			 * autosave */
+			rename_error_label.label = _("Invalid name");
+
+			return false;
+		}
+
+		var snapshots = runner.get_snapshots ();
+		foreach (var snapshot in snapshots) {
+			if (snapshot.is_automatic)
+				continue;
+
+			if (snapshot.name == entry_text) {
+				rename_entry.add_css_class ("error");
+				rename_popover_btn.sensitive = false;
+				rename_error_label.label =_("A snapshot with this name already exists");
+
+				return false;
+			}
+		}
+
+		// All checks passed, rename operation is valid
+		rename_entry.remove_css_class ("error");
+		rename_popover_btn.sensitive = true;
+		rename_error_label.label = "";
+
+		return true;
+	}
+
+	[GtkCallback]
+	private void apply_rename () {
+		game_snapshot.name = rename_entry.text.strip ();
+		name_label.label = game_snapshot.name;
+
+		try {
+			game_snapshot.write_metadata ();
+		}
+		catch (Error e) {
+			critical ("Couldn't update snapshot name: %s", e.message);
+		}
+
+		rename_popover.popdown ();
+	}
+
+	public void start_rename () {
+		rename_entry.text = game_snapshot.name;
+		rename_popover.popup ();
 	}
 }

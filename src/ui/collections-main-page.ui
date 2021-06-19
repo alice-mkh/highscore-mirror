@@ -1,39 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="HighscoreCollectionsMainPage" parent="GtkBin">
-    <property name="visible">True</property>
+  <template class="HighscoreCollectionsMainPage" parent="AdwBin">
     <signal name="map" after="yes" handler="on_map"/>
     <signal name="unmap" after="no" handler="on_unmap"/>
-    <signal name="size-allocate" after="no" handler="on_size_allocate"/>
     <signal name="notify::is-search-mode" handler="on_search_mode_changed"/>
-    <child>
+    <property name="child">
       <object class="GtkScrolledWindow" id="scrolled_window">
-        <property name="visible">True</property>
-        <property name="can-focus">True</property>
         <property name="hscrollbar-policy">never</property>
         <style>
           <class name="content-view"/>
         </style>
-        <child>
-          <object class="GtkFlowBox" id="flow_box">
-            <property name="visible">True</property>
-            <property name="can-focus">True</property>
-            <property name="halign">center</property>
-            <property name="valign">start</property>
-            <property name="margin-start">28</property>
-            <property name="margin-end">28</property>
-            <property name="margin-top">21</property>
-            <property name="margin-bottom">21</property>
-            <property name="homogeneous">True</property>
-            <property name="column-spacing">14</property>
-            <property name="row-spacing">14</property>
-            <property name="selection-mode">single</property>
-            <signal name="child-activated" handler="on_child_activated"/>
+        <property name="child">
+          <object class="GtkViewport">
+            <property name="scroll-to-focus">True</property>
+            <property name="child">
+              <object class="GtkFlowBox" id="flow_box">
+                <property name="halign">center</property>
+                <property name="valign">start</property>
+                <property name="margin-start">28</property>
+                <property name="margin-end">28</property>
+                <property name="margin-top">21</property>
+                <property name="margin-bottom">21</property>
+                <property name="homogeneous">True</property>
+                <property name="column-spacing">14</property>
+                <property name="row-spacing">14</property>
+                <property name="selection-mode">single</property>
+                <signal name="child-activated" handler="on_child_activated"/>
+              </object>
+            </property>
           </object>
-        </child>
+        </property>
       </object>
-    </child>
+    </property>
   </template>
   <object class="HighscoreGamepadBrowse" id="gamepad_browse">
     <signal name="browse" handler="on_gamepad_browse"/>

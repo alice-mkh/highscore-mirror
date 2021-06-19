@@ -23,9 +23,9 @@ private class Highscore.InputModeSwitcher : Gtk.Box {
 	}
 
 	[GtkChild]
-	private unowned Gtk.RadioButton keyboard_mode;
+	private unowned Gtk.ToggleButton keyboard_mode;
 	[GtkChild]
-	private unowned Gtk.RadioButton gamepad_mode;
+	private unowned Gtk.ToggleButton gamepad_mode;
 
 	[GtkCallback]
 	private void on_keyboard_button_toggled () {

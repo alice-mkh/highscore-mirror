@@ -2,22 +2,18 @@
 <interface>
   <requires lib="gtk+" version="3.24"/>
   <template class="HighscoreScreenLayoutItem" parent="GtkListBoxRow">
-    <property name="visible">True</property>
     <child>
       <object class="GtkBox">
         <property name="halign">start</property>
         <property name="spacing">6</property>
         <property name="valign">center</property>
-        <property name="visible">True</property>
         <child>
           <object class="GtkBox">
             <property name="halign">start</property>
             <property name="spacing">12</property>
             <property name="valign">center</property>
-            <property name="visible">True</property>
             <child>
               <object class="GtkImage" id="icon">
-                <property name="visible">True</property>
                 <style>
                   <class name="list-icon"/>
                 </style>
@@ -27,7 +23,6 @@
               <object class="GtkLabel" id="title">
                 <property name="halign">start</property>
                 <property name="valign">center</property>
-                <property name="visible">True</property>
                 <property name="xalign">0</property>
               </object>
             </child>
@@ -35,7 +30,6 @@
         </child>
         <child>
           <object class="GtkImage" id="checkmark">
-            <property name="visible">True</property>
             <property name="valign">center</property>
             <property name="halign">start</property>
             <property name="opacity">0</property>

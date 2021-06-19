@@ -8,21 +8,12 @@ private class Highscore.FlashBox : Gtk.Widget {
 	}
 
 	construct {
-		set_has_window (false);
 		opacity = 0;
+		can_target = false;
 	}
 
 	private int64 flash_start_time;
 	private uint tick_callback_id;
-
-	public override bool draw (Cairo.Context cr) {
-		var width = get_allocated_width ();
-		var height = get_allocated_height ();
-
-		get_style_context ().render_background (cr, 0, 0, width, height);
-
-		return true;
-	}
 
 	public void flash () {
 		if (tick_callback_id == 0) {
@@ -55,8 +46,10 @@ private class Highscore.FlashBox : Gtk.Widget {
 		return t * (2 - t);
 	}
 
-	public override void destroy () {
+	public override void unmap () {
 		if (tick_callback_id != 0)
 			remove_tick_callback (tick_callback_id);
+
+		base.unmap ();
 	}
 }

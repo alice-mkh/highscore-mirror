@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/collection-thumbnail.ui")]
-private class Highscore.CollectionThumbnail : Gtk.Bin {
+private class Highscore.CollectionThumbnail : Adw.Bin {
 	// This should match the number of grid children in the template
 	const uint N_ROWS = 2;
 	const uint N_COLUMNS = 2;
@@ -9,7 +9,13 @@ private class Highscore.CollectionThumbnail : Gtk.Bin {
 	[GtkChild]
 	private unowned Gtk.Stack thumbnail_stack;
 	[GtkChild]
-	private unowned Gtk.Grid grid;
+	private unowned Adw.Bin bin_1;
+	[GtkChild]
+	private unowned Adw.Bin bin_2;
+	[GtkChild]
+	private unowned Adw.Bin bin_3;
+	[GtkChild]
+	private unowned Adw.Bin bin_4;
 	[GtkChild]
 	private unowned Gtk.Image new_collection_image;
 
@@ -37,32 +43,22 @@ private class Highscore.CollectionThumbnail : Gtk.Bin {
 	private void on_games_changed () {
 		var max_subcovers = N_ROWS * N_COLUMNS;
 
-		var children = grid.get_children ();
-		children.reverse ();
+		Adw.Bin[] children = { bin_1, bin_2, bin_3, bin_4 };
 
 		var pos = 0;
 		var game_model = collection.get_game_model ();
 		var n_games = game_model.get_n_items ();
-		foreach (var child in children) {
-			var event_box = child as Gtk.Bin;
-
+		foreach (var bin in children) {
 			if (pos < n_games) {
 				var game = game_model.get_item (pos) as Game;
-				var game_thumbnail = get_game_thumbnail (game);
-
-				var current_thumbnail = event_box.get_child ();
-				if (current_thumbnail != null)
-					event_box.remove (current_thumbnail);
-				event_box.add (game_thumbnail);
-
+				bin.child = get_game_thumbnail (game);
 				pos++;
+
 				continue;
 			}
 
 			if (pos < max_subcovers) {
-				var game_thumbnail = event_box.get_child ();
-				if (game_thumbnail != null)
-					event_box.remove (game_thumbnail);
+				bin.child = null;
 				pos++;
 			}
 		}

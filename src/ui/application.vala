@@ -6,8 +6,8 @@ public class Highscore.Application : Gtk.Application {
 
 	private Database database;
 
-	private PreferencesWindow preferences_window;
-	private ApplicationWindow window;
+	private weak PreferencesWindow preferences_window;
+	private weak ApplicationWindow window;
 	private bool game_list_loaded;
 
 	private GameCollection game_collection;
@@ -176,11 +176,15 @@ public class Highscore.Application : Gtk.Application {
 
 		var response = yield DialogUtils.run_async (chooser);
 
-		if (response == Gtk.ResponseType.ACCEPT)
-			foreach (unowned string uri_string in chooser.get_uris ()) {
-				var uri = new Uri (uri_string);
+		if (response == Gtk.ResponseType.ACCEPT) {
+			var files = chooser.get_files ();
+
+			for (uint i = 0; i < files.get_n_items (); i++) {
+				var file = files.get_item (i) as File;
+				var uri = new Uri (file.get_uri ());
 				add_cached_uri (uri);
 			}
+		}
 
 		chooser.destroy ();
 	}
@@ -202,7 +206,7 @@ public class Highscore.Application : Gtk.Application {
 		dialog.show ();
 
 		var btn = dialog.add_button (_("_Import"), Gtk.ResponseType.ACCEPT);
-		btn.get_style_context ().add_class ("destructive-action");
+		btn.add_css_class ("destructive-action");
 
 		var response = yield DialogUtils.run_async (dialog);
 
@@ -222,10 +226,10 @@ public class Highscore.Application : Gtk.Application {
 		response = yield DialogUtils.run_native_async (chooser);
 
 		if (response == Gtk.ResponseType.ACCEPT) {
-			var archive_name = chooser.get_filename ();
+			var archive_name = chooser.get_file ();
 
 			try {
-				import_from (archive_name);
+				import_from (archive_name.get_path ());
 			}
 			catch (ExtractionError e) {
 				var msg = _("Couldn’t import save data: %s").printf (e.message);
@@ -249,8 +253,6 @@ public class Highscore.Application : Gtk.Application {
 			_("_Cancel")
 		);
 
-		chooser.do_overwrite_confirmation = true;
-
 		var current_time = new DateTime.now_local ();
 		var creation_time = current_time.format ("%c");
 		var archive_filename = "highscore-save-data-%s.tar.gz".printf (creation_time);
@@ -260,10 +262,10 @@ public class Highscore.Application : Gtk.Application {
 		var response = yield DialogUtils.run_native_async (chooser);
 
 		if (response == Gtk.ResponseType.ACCEPT) {
-			var filename = chooser.get_filename ();
+			var file = chooser.get_file ();
 
 			try {
-				export_to (filename);
+				export_to (file.get_path ());
 			}
 			catch (CompressionError e) {
 				var msg = _("Couldn’t export save data: %s").printf (e.message);
@@ -311,15 +313,15 @@ public class Highscore.Application : Gtk.Application {
 	protected override void startup () {
 		base.startup ();
 
-		Hdy.init ();
+		Adw.init ();
 
-		var screen = Gdk.Screen.get_default ();
+		var display = Gdk.Display.get_default ();
 		var provider = load_css ("gtk-style.css");
-		Gtk.StyleContext.add_provider_for_screen (screen, provider, 600);
+		Gtk.StyleContext.add_provider_for_display (display, provider, 600);
 
 		Gtk.Settings.get_default ().gtk_application_prefer_dark_theme = true;
 
-		var icon_theme = Gtk.IconTheme.get_default ();
+		var icon_theme = Gtk.IconTheme.get_for_display (display);
 		icon_theme.add_resource_path ("/org/gnome/World/Highscore/icons/");
 		icon_theme.add_resource_path ("/org/gnome/World/Highscore/gesture");
 	}
@@ -395,15 +397,14 @@ public class Highscore.Application : Gtk.Application {
 		}
 
 		if (window != null) {
-			window.present_with_time (Gtk.get_current_event_time ());
+			window.present ();
 			return;
 		}
 
-		window = new ApplicationWindow (this, game_model, collection_model);
-		window.destroy.connect (() => {
-			quit_application ();
-		});
-		window.show ();
+		var window = new ApplicationWindow (this, game_model, collection_model);
+		this.window = window;
+
+		window.present ();
 
 		if (tracker_failed) {
 			string error_msg = _("Couldn't find Tracker, automatic game discovery may not work.");
@@ -512,26 +513,20 @@ public class Highscore.Application : Gtk.Application {
 
 	private void preferences () {
 		if (preferences_window == null) {
-			preferences_window = new PreferencesWindow ();
+			var preferences_window = new PreferencesWindow ();
 
 			preferences_window.transient_for = window;
 			preferences_window.modal = true;
+			// FIXME GTK4 crashes if you try to open it again after closing
 
-			preferences_window.destroy.connect (() => {
-				preferences_window = null;
-			});
+			this.preferences_window = preferences_window;
 		}
 
-		preferences_window.present_with_time (Gtk.get_current_event_time ());
+		preferences_window.present ();
 	}
 
 	private void help () {
-		try {
-			Gtk.show_uri_on_window (active_window, HELP_URI, Gtk.get_current_event_time ());
-		}
-		catch (Error e) {
-			critical (e.message);
-		}
+		Gtk.show_uri (active_window, HELP_URI, Gdk.CURRENT_TIME);
 	}
 
 	private void about () {
@@ -555,12 +550,7 @@ public class Highscore.Application : Gtk.Application {
 		dialog.documenters = Credits.DOCUMENTERS;
 		dialog.translator_credits = _("translator-credits");
 
-		dialog.response.connect ((response_id) => {
-			if (response_id == Gtk.ResponseType.CANCEL || response_id == Gtk.ResponseType.DELETE_EVENT)
-				dialog.hide_on_delete ();
-		});
-
-		dialog.present_with_time (Gtk.get_current_event_time ());
+		dialog.present ();
 	}
 
 	private void quit_application () {

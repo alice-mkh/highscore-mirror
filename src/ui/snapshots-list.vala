@@ -13,15 +13,6 @@ private class Highscore.SnapshotsList : Gtk.Box {
 	[GtkChild]
 	private unowned Gtk.Button rename_btn;
 
-	[GtkChild]
-	private unowned Gtk.Popover rename_popover;
-	[GtkChild]
-	private unowned Gtk.Entry rename_entry;
-	[GtkChild]
-	private unowned Gtk.Button rename_popover_btn;
-	[GtkChild]
-	private unowned Gtk.Label rename_error_label;
-
 	private Snapshot selected_snapshot;
 
 	public Runner runner { get; set; }
@@ -36,7 +27,7 @@ private class Highscore.SnapshotsList : Gtk.Box {
 
 		if (row != null && row is SnapshotRow) {
 			var snapshot_row = row as SnapshotRow;
-			var snapshot = snapshot_row.snapshot;
+			var snapshot = snapshot_row.game_snapshot;
 
 			if (snapshot != selected_snapshot)
 				select_snapshot_row (row);
@@ -49,7 +40,7 @@ private class Highscore.SnapshotsList : Gtk.Box {
 			var snapshot = runner.try_create_snapshot (false);
 
 			if (snapshot != null) {
-				var snapshot_row = new SnapshotRow (snapshot);
+				var snapshot_row = new SnapshotRow (runner, snapshot);
 
 				list_box.insert (snapshot_row, 1);
 				select_snapshot_row (snapshot_row);
@@ -65,10 +56,13 @@ private class Highscore.SnapshotsList : Gtk.Box {
 	}
 
 	private void populate_list_box () {
-		var list_rows = list_box.get_children ();
-		foreach (var row in list_rows) {
-			if (row != new_snapshot_row)
-				list_box.remove (row);
+		while (true) {
+			var row = list_box.get_row_at_index (1);
+
+			if (row == null)
+				break;
+
+			list_box.remove (row);
 		}
 
 		if (runner == null)
@@ -76,11 +70,11 @@ private class Highscore.SnapshotsList : Gtk.Box {
 
 		var snapshots = _runner.get_snapshots ();
 		foreach (var snapshot in snapshots) {
-			var list_row = new SnapshotRow (snapshot);
+			var list_row = new SnapshotRow (runner, snapshot);
 
 			// Reveal it early so that it doesn't animate
 			list_row.reveal ();
-			list_box.add (list_row);
+			list_box.append (list_row);
 		}
 	}
 
@@ -95,7 +89,7 @@ private class Highscore.SnapshotsList : Gtk.Box {
 		var selected_row = list_box.get_selected_row ();
 		var selected_row_index = selected_row.get_index ();
 		var snapshot_row = selected_row as SnapshotRow;
-		var snapshot = snapshot_row.snapshot;
+		var snapshot = snapshot_row.game_snapshot;
 
 		ensure_row_is_visible (selected_row);
 		runner.delete_snapshot (snapshot);
@@ -130,13 +124,11 @@ private class Highscore.SnapshotsList : Gtk.Box {
 
 	[GtkCallback]
 	private void on_rename_clicked () {
-		var selected_row = list_box.get_selected_row ();
+		var selected_row = list_box.get_selected_row () as SnapshotRow;
 
 		ensure_row_is_visible (selected_row);
 
-		rename_entry.text = selected_snapshot.name;
-		rename_popover.relative_to = selected_row;
-		rename_popover.popup ();
+		selected_row.start_rename ();
 	}
 
 	// Adapted from gtklistbox.c, ensure_row_visible()
@@ -152,75 +144,15 @@ private class Highscore.SnapshotsList : Gtk.Box {
 		scrolled_window.kinetic_scrolling = true;
 	}
 
-	[GtkCallback]
-	private void on_rename_entry_activated () {
-		if (check_rename_is_valid ())
-			apply_rename ();
-	}
-
-	[GtkCallback]
-	private void on_rename_entry_text_changed () {
-		check_rename_is_valid ();
-	}
-
-	private bool check_rename_is_valid () {
-		var entry_text = rename_entry.text.strip ();
-
-		if (entry_text == _("Autosave") || entry_text == "") {
-			rename_entry.get_style_context ().add_class ("error");
-			rename_popover_btn.sensitive = false;
-			/* Translators: This message is shown to the user if he tried to rename
-			 * his snapshot either with an empty string, or with the name of the
-			 * autosave */
-			rename_error_label.label = _("Invalid name");
-
-			return false;
-		}
-
-		foreach (var list_child in list_box.get_children ()) {
-			if (!(list_child is SnapshotRow))
-				continue;
-
-			var snapshot_row = list_child as SnapshotRow;
-			var snapshot = snapshot_row.snapshot;
-
-			if (snapshot.is_automatic)
-				continue;
-
-			if (snapshot.name == entry_text) {
-				rename_entry.get_style_context ().add_class ("error");
-				rename_popover_btn.sensitive = false;
-				rename_error_label.label = _("A snapshot with this name already exists");
-
-				return false;
-			}
-		}
-
-		// All checks passed, rename operation is valid
-		rename_entry.get_style_context ().remove_class ("error");
-		rename_popover_btn.sensitive = true;
-		rename_error_label.label = "";
-
-		return true;
-	}
-
-	[GtkCallback]
-	private void apply_rename () {
-		var selected_row = list_box.get_selected_row ();
-		var snapshot_row = selected_row as SnapshotRow;
-
-		snapshot_row.set_name (rename_entry.text.strip ());
-		rename_popover.popdown ();
-	}
-
 	private void update_header (Gtk.ListBoxRow row, Gtk.ListBoxRow? before) {
 		if (before != null && row.get_header () == null) {
 			var separator = new Gtk.Separator (Gtk.Orientation.HORIZONTAL);
 			row.set_header (separator);
 		}
 	}
-
+/* FIXME GTK4
 	private SimpleAction lookup_action (string name) {
+		// FIXME GTK4
 		var group = get_action_group ("display") as ActionMap;
 		assert (group != null);
 
@@ -229,14 +161,14 @@ private class Highscore.SnapshotsList : Gtk.Box {
 
 		return action as SimpleAction;
 	}
-
+*/
 	private void select_snapshot_row (Gtk.ListBoxRow? row) {
 		list_box.select_row (row);
 
 		if (row == null) {
 			runner.preview_current_state ();
 			selected_snapshot = null;
-			lookup_action ("load-snapshot").set_enabled (false);
+// FIXME GTK4			lookup_action ("load-snapshot").set_enabled (false);
 		}
 		else {
 			row.grab_focus ();
@@ -245,16 +177,16 @@ private class Highscore.SnapshotsList : Gtk.Box {
 				return;
 
 			var snapshot_row = row as SnapshotRow;
-			var snapshot = snapshot_row.snapshot;
+			var snapshot = snapshot_row.game_snapshot;
 
 			if (snapshot == selected_snapshot) {
-				lookup_action ("load-snapshot").activate (null);
+// FIXME GTK4				lookup_action ("load-snapshot").activate (null);
 				return;
 			}
 
 			runner.preview_snapshot (snapshot);
 			selected_snapshot = snapshot;
-			lookup_action ("load-snapshot").set_enabled (true);
+// FIXME GTK4			lookup_action ("load-snapshot").set_enabled (true);
 		}
 
 		delete_btn.sensitive = (selected_snapshot != null);

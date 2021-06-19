@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/error-info-bar.ui")]
-private class Highscore.ErrorInfoBar : Gtk.Bin {
+private class Highscore.ErrorInfoBar : Adw.Bin {
 	[GtkChild]
 	private unowned Gtk.InfoBar info_bar;
 	[GtkChild]

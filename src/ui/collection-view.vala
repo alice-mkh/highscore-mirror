@@ -11,19 +11,21 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned Gtk.Stack header_bar_stack;
 	[GtkChild]
-	private unowned Hdy.HeaderBar header_bar;
+	private unowned Adw.HeaderBar header_bar;
 	[GtkChild]
-	private unowned Hdy.HeaderBar selection_mode_header_bar;
+	private unowned Gtk.HeaderBar selection_mode_header_bar;
 	[GtkChild]
-	private unowned Hdy.ViewSwitcherTitle view_switcher_title;
+	private unowned Adw.ViewSwitcherTitle view_switcher_title;
 	[GtkChild]
 	private unowned ErrorInfoBar error_info_bar;
 	[GtkChild]
 	private unowned SearchBar search_bar;
 	[GtkChild]
-	private unowned Hdy.StatusPage empty_collection;
+	private unowned Adw.StatusPage empty_collection;
 	[GtkChild]
-	private unowned Hdy.StatusPage empty_search;
+	private unowned Adw.StatusPage empty_search;
+	[GtkChild]
+	private unowned Gtk.StackPage games_stack_page;
 	[GtkChild]
 	private unowned GamesPage games_page;
 	[GtkChild]
@@ -31,7 +33,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned CollectionsPage collections_page;
 	[GtkChild]
-	private unowned Hdy.HeaderBar collection_subpage_header_bar;
+	private unowned Gtk.HeaderBar collection_subpage_header_bar;
 	[GtkChild]
 	private unowned SelectionActionBar selection_action_bar;
 	[GtkChild]
@@ -39,7 +41,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned Gtk.Stack viewstack;
 	[GtkChild]
-	private unowned Hdy.ViewSwitcherBar view_switcher_bar;
+	private unowned Adw.ViewSwitcherBar view_switcher_bar;
 	[GtkChild]
 	private unowned UndoNotification undo_notification;
 	[GtkChild]
@@ -49,7 +51,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned Gtk.Label collection_rename_error_label;
 	[GtkChild]
-	private unowned Gtk.Label selection_mode_label;
+	private unowned Gtk.MenuButton selection_mode_menu_button;
 
 	private bool _is_view_active;
 	public bool is_view_active {
@@ -72,6 +74,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		get { return _is_empty_collection; }
 		set {
 			_is_empty_collection = value;
+
 			if (_is_empty_collection)
 				empty_stack.visible_child = empty_collection;
 			else
@@ -154,10 +157,9 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 		undo_notification.undo.connect (collections_page.undo_remove_collection);
 		undo_notification.closed.connect (collections_page.finalize_collection_removal);
-		window.destroy.connect (collections_page.finalize_collection_removal);
 
 		var icon_name = Config.APPLICATION_ID + "-symbolic";
-		viewstack.child_set (games_page, "icon-name", icon_name);
+		games_stack_page.icon_name = icon_name;
 		empty_collection.icon_name = icon_name;
 
 		konami_code = new KonamiCode (window);
@@ -171,23 +173,26 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		update_available_selection_actions ();
 	}
 
+	static construct {
+		typeof (PopoverBin).ensure ();
+	}
+
+	protected override void dispose () {
+		collections_page.finalize_collection_removal ();
+
+		base.dispose ();
+	}
+
 	public void show_error (string error_message) {
 		error_info_bar.show_error (error_message);
 	}
 
-	public bool on_button_pressed (Gdk.EventButton event) {
+	public bool on_button_pressed (uint button) {
 		return false;
 	}
 
-	public bool on_key_pressed (Gdk.EventKey event) {
-		var default_modifiers = Gtk.accelerator_get_default_mod_mask ();
-
-		uint keyval;
-		var keymap = Gdk.Keymap.get_for_display (window.get_display ());
-		keymap.translate_keyboard_state (event.hardware_keycode, event.state,
-		                                 event.group, out keyval, null, null, null);
-
-		if (((event.state & default_modifiers) == Gdk.ModifierType.MOD1_MASK) &&
+	public bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
+		if ((state == Gdk.ModifierType.ALT_MASK) &&
 		    (((window.get_direction () == Gtk.TextDirection.LTR) && keyval == Gdk.Key.Left) ||
 		     ((window.get_direction () == Gtk.TextDirection.RTL) && keyval == Gdk.Key.Right)) &&
 		    !is_selection_mode &&
@@ -196,7 +201,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		}
 
 		if ((keyval == Gdk.Key.f || keyval == Gdk.Key.F) &&
-		    (event.state & default_modifiers) == Gdk.ModifierType.CONTROL_MASK &&
+		    state == Gdk.ModifierType.CONTROL_MASK &&
 		     !collections_page.is_collection_empty &&
 		     !is_empty_collection) {
 			if (!search_mode)
@@ -206,7 +211,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		}
 
 		if ((keyval == Gdk.Key.question) &&
-			(event.state & default_modifiers) == (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK)) {
+			state == (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK)) {
 
 			var win = window as Gtk.ApplicationWindow;
 			var action = win.lookup_action ("show-help-overlay");
@@ -217,7 +222,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		}
 
 		if (((keyval == Gdk.Key.Menu) || ((keyval == Gdk.Key.F10) &&
-		    (event.state & default_modifiers) == Gdk.ModifierType.SHIFT_MASK)) &&
+		    state == Gdk.ModifierType.SHIFT_MASK)) &&
 		    !collections_page.is_collection_empty && !is_empty_collection) {
 			toggle_select ();
 
@@ -229,6 +234,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 		if (is_selection_mode && keyval == Gdk.Key.Escape) {
 			toggle_select ();
+
 			return true;
 		}
 
@@ -236,7 +242,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		    collections_page.is_collection_empty))
 			return false;
 
-		return search_bar.handle_event (event);
+		return false;
 	}
 
 	public bool gamepad_button_press_event (Manette.Event event) {
@@ -258,26 +264,20 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 			if (is_selection_mode || collections_page.is_subpage_open)
 				return true;
 
-			var views = viewstack.get_children ();
-			unowned List<weak Gtk.Widget> current_view = views.find (viewstack.visible_child);
+			var prev_sibling = viewstack.visible_child.get_prev_sibling ();
 
-			assert (current_view != null);
-
-			if (current_view.prev != null)
-				viewstack.visible_child = current_view.prev.data;
+			if (prev_sibling != null)
+				viewstack.visible_child = prev_sibling;
 
 			return true;
 		case EventCode.BTN_TR:
 			if (is_selection_mode || collections_page.is_subpage_open)
 				return true;
 
-			var views = viewstack.get_children ();
-			unowned List<weak Gtk.Widget> current_view = views.find (viewstack.visible_child);
+			var next_sibling = viewstack.visible_child.get_next_sibling ();
 
-			assert (current_view != null);
-
-			if (current_view.next != null)
-				viewstack.visible_child = current_view.next.data;
+			if (next_sibling != null)
+				viewstack.visible_child = next_sibling;
 
 			return true;
 		default:
@@ -324,12 +324,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		if (!is_view_active)
 			return;
 
-		try {
-			Gtk.show_uri_on_window (window, CONTRIBUTE_URI, Gtk.get_current_event_time ());
-		}
-		catch (Error e) {
-			critical (e.message);
-		}
+		Gtk.show_uri (window, CONTRIBUTE_URI, Gdk.CURRENT_TIME);
 	}
 
 	public void run_search (string query) {
@@ -381,7 +376,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		                         collections_page.current_collection;
 		var dialog = new CollectionActionWindow (false, current_collection);
 		dialog.collection_model = collection_model;
-		dialog.transient_for = get_toplevel () as ApplicationWindow;
+		dialog.transient_for = get_root () as ApplicationWindow;
 		dialog.modal = true;
 		dialog.visible = true;
 
@@ -494,9 +489,9 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		}
 
 		if (is_collection_rename_valid)
-			collection_rename_entry.get_style_context ().remove_class ("error");
+			collection_rename_entry.remove_css_class ("error");
 		else
-			collection_rename_entry.get_style_context ().add_class ("error");
+			collection_rename_entry.add_css_class ("error");
 	}
 
 	[GtkCallback]
@@ -538,7 +533,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		else
 			label = _("Click on items to select them");
 
-		selection_mode_label.label = label;
+		selection_mode_menu_button.label = label;
 	}
 
 	[GtkCallback]
@@ -552,8 +547,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 			header_bar_stack.visible_child = selection_mode_header_bar;
 
 			selection_action_bar.favorite_state = SelectionActionBar.FavoriteState.NONE_FAVORITE;
-		}
-		else {
+		} else {
 			select_none ();
 			header_bar_stack.visible_child = collections_stack;
 			if (collections_page.is_subpage_open)
@@ -596,9 +590,8 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 		filtering_text = null;
 
-		if (search_mode) {
+		if (search_mode)
 			on_search_text_notify ();
-		}
 
 		update_add_game_availablity ();
 		update_available_selection_actions ();

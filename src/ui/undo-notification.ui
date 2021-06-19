@@ -1,21 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="HighscoreUndoNotification" parent="GtkEventBox">
-    <property name="visible">True</property>
+  <template class="HighscoreUndoNotification" parent="AdwBin">
     <property name="valign">start</property>"
     <property name="halign">center</property>
-    <child>
+    <property name="child">
       <object class="GtkRevealer">
-        <property name="visible">True</property>
         <property name="reveal-child" bind-source="HighscoreUndoNotification" bind-property="reveal"/>
-        <child>
+        <property name="child">
           <object class="GtkBox">
-            <property name="visible">True</property>
             <property name="spacing">6</property>
             <child>
               <object class="GtkLabel" id="notification_label">
-                <property name="visible">True</property>
                 <property name="ellipsize">end</property>
                 <property name="xalign">0</property>
                 <property name="label" bind-source="HighscoreUndoNotification" bind-property="label"/>
@@ -24,7 +20,6 @@
             </child>
             <child>
               <object class="GtkButton">
-                <property name="visible">True</property>
                 <property name="label" translatable="yes">_Undo</property>
                 <property name="use-underline">True</property>
                 <signal name="clicked" handler="on_undo_button_clicked"/>
@@ -32,14 +27,8 @@
             </child>
             <child>
               <object class="GtkButton">
-                <property name="visible">True</property>
+                <property name="icon-name">window-close-symbolic</property>
                 <signal name="clicked" handler="on_notification_closed"/>
-                <child>
-                  <object class="GtkImage">
-                    <property name="visible">True</property>
-                    <property name="icon-name">window-close-symbolic</property>
-                  </object>
-                </child>
                 <style>
                   <class name="flat"/>
                 </style>
@@ -49,8 +38,8 @@
               <class name="app-notification"/>
             </style>
           </object>
-        </child>
+        </property>
       </object>
-    </child>
+    </property>
   </template>
 </interface>

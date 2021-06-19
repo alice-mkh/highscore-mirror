@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/preferences/preferences-subpage-gamepad.ui")]
-private class Highscore.PreferencesSubpageGamepad : Gtk.Bin, PreferencesSubpage {
+private class Highscore.PreferencesSubpageGamepad : Adw.Bin, PreferencesSubpage {
 	private const GamepadInput[] STANDARD_GAMEPAD_INPUTS = {
 		{ EventCode.EV_KEY, EventCode.BTN_EAST },
 		{ EventCode.EV_KEY, EventCode.BTN_SOUTH },
@@ -75,6 +75,10 @@ private class Highscore.PreferencesSubpageGamepad : Gtk.Bin, PreferencesSubpage 
 	[GtkChild]
 	private unowned Gtk.HeaderBar mapper_header_bar;
 	[GtkChild]
+	private unowned Adw.WindowTitle tester_window_title;
+	[GtkChild]
+	private unowned Adw.WindowTitle mapper_window_title;
+	[GtkChild]
 	private unowned Gtk.Button reset_button;
 
 	private GamepadMapper mapper;
@@ -88,17 +92,15 @@ private class Highscore.PreferencesSubpageGamepad : Gtk.Bin, PreferencesSubpage 
 			mapper = new GamepadMapper (value, GamepadViewConfiguration.get_default (), STANDARD_GAMEPAD_INPUTS);
 			tester = new GamepadTester (value, GamepadViewConfiguration.get_default ());
 
-			tester_box.add (tester);
-			tester_box.reorder_child (tester, 1);
-			mapper_box.add (mapper);
-			mapper_box.reorder_child (mapper, 1);
+			tester_box.insert_child_after (tester, tester_header_bar);
+			mapper_box.insert_child_after (mapper, mapper_header_bar);
 
 			mapper.bind_property ("info-message", this, "info-message", BindingFlags.SYNC_CREATE);
 
 			/* translators: testing a gamepad, %s is its name */
-			tester_header_bar.title = _("Testing %s").printf (device.get_name ());
+			tester_window_title.title = _("Testing %s").printf (device.get_name ());
 			/* translators: configuring a gamepad, %s is its name */
-			mapper_header_bar.title = _("Configuring %s").printf (device.get_name ());
+			mapper_window_title.title = _("Configuring %s").printf (device.get_name ());
 		}
 	}
 
@@ -137,7 +139,7 @@ private class Highscore.PreferencesSubpageGamepad : Gtk.Bin, PreferencesSubpage 
 
 	private void reset_mapping () {
 		var dialog = new Gtk.MessageDialog (
-			get_toplevel () as Gtk.Window,
+			get_root () as Gtk.Window,
 			Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
 			Gtk.MessageType.QUESTION,
 			Gtk.ButtonsType.CANCEL,
@@ -148,7 +150,7 @@ private class Highscore.PreferencesSubpageGamepad : Gtk.Bin, PreferencesSubpage 
 		dialog.format_secondary_text ("%s", _("Your mapping will be lost"));
 
 		var button = dialog.add_button (C_("Confirm controller configuration factory reset", "_Reset"), Gtk.ResponseType.ACCEPT);
-		button.get_style_context ().add_class ("destructive-action");
+		button.add_css_class ("destructive-action");
 
 		dialog.response.connect ((response) => {
 			switch (response) {

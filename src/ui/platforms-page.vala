@@ -1,12 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/platforms-page.ui")]
-private class Highscore.PlatformsPage : Gtk.Bin {
+private class Highscore.PlatformsPage : Adw.Bin {
 	public signal void game_activated (Game game);
 	public signal void selected_items_changed ();
 
 	[GtkChild]
-	private unowned Hdy.Flap flap;
+	private unowned Adw.Flap flap;
 	[GtkChild]
 	private unowned Gtk.ListBox list_box;
 	[GtkChild]
@@ -182,12 +182,12 @@ private class Highscore.PlatformsPage : Gtk.Bin {
 
 		switch (direction) {
 		case Gtk.DirectionType.UP:
-			list_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, -1);
+			list_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, -1, false, false);
 			select_platform_for_row (list_box.get_selected_row ());
 
 			return true;
 		case Gtk.DirectionType.DOWN:
-			list_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, 1);
+			list_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, 1, false, false);
 			select_platform_for_row (list_box.get_selected_row ());
 
 			return true;
@@ -243,8 +243,12 @@ private class Highscore.PlatformsPage : Gtk.Bin {
 	}
 
 	private void select_first_visible_row () {
-		foreach (var child in list_box.get_children ()) {
-			var row = child as Gtk.ListBoxRow;
+		int i = 0;
+		while (true) {
+			var row = list_box.get_row_at_index (i);
+
+			if (row == null)
+				break;
 
 			if (row.get_child_visible ()) {
 				list_box.select_row (row);
@@ -252,6 +256,8 @@ private class Highscore.PlatformsPage : Gtk.Bin {
 				select_platform_for_row (row);
 				break;
 			}
+
+			i++;
 		}
 	}
 

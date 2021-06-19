@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/collections-main-page.ui")]
-private class Highscore.CollectionsMainPage : Gtk.Bin {
+private class Highscore.CollectionsMainPage : Adw.Bin {
 	public signal void collection_activated (Collection collection);
 	public signal void selected_items_changed ();
 	public signal void gamepad_accepted ();
@@ -53,6 +53,18 @@ private class Highscore.CollectionsMainPage : Gtk.Bin {
 		flow_box.max_children_per_line = uint.MAX;
 
 		selected_collections = new GenericSet<CollectionIconView> (CollectionIconView.hash, CollectionIconView.equal);
+
+		var paintable = new Gtk.WidgetPaintable (this);
+		paintable.invalidate_size.connect (() => {
+			// If the window's width is less than half the width of a 1920×1080
+			// screen, display the game thumbnails at half the size to see more of
+			// them rather than a few huge thumbnails, making Games more usable on
+			// small screens.
+			if (paintable.get_intrinsic_width () < 960)
+				remove_css_class ("large");
+			else
+				add_css_class ("large");
+		});
 	}
 
 	public bool has_collection_selected () {
@@ -117,13 +129,14 @@ private class Highscore.CollectionsMainPage : Gtk.Bin {
 	}
 
 	public void select_all () {
-		foreach (var child in flow_box.get_children ()) {
-			var collection_icon_view = child as CollectionIconView;
+		for (int i = 0; i < collection_model.get_n_items (); i++) {
+			var child = flow_box.get_child_at_index (i) as CollectionIconView;
+
 			if (is_search_mode)
-				collection_icon_view.checked = filtering_terms == null ||
-				                               filter_collection (collection_icon_view.collection);
+				child.checked = filtering_terms == null ||
+				                filter_collection (child.collection);
 			else
-				collection_icon_view.checked = collection_icon_view.collection is UserCollection;
+				child.checked = child.collection is UserCollection;
 		}
 
 		selected_items_changed ();
@@ -260,13 +273,13 @@ private class Highscore.CollectionsMainPage : Gtk.Bin {
 
 		switch (direction) {
 		case Gtk.DirectionType.UP:
-			return flow_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, -1);
+			return flow_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, -1, false, false);
 		case Gtk.DirectionType.DOWN:
-			return flow_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, 1);
+			return flow_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, 1, false, false);
 		case Gtk.DirectionType.LEFT:
-			return flow_box.move_cursor (Gtk.MovementStep.VISUAL_POSITIONS, -1);
+			return flow_box.move_cursor (Gtk.MovementStep.VISUAL_POSITIONS, -1, false, false);
 		case Gtk.DirectionType.RIGHT:
-			return flow_box.move_cursor (Gtk.MovementStep.VISUAL_POSITIONS, 1);
+			return flow_box.move_cursor (Gtk.MovementStep.VISUAL_POSITIONS, 1, false, false);
 		default:
 			return false;
 		}
@@ -291,17 +304,5 @@ private class Highscore.CollectionsMainPage : Gtk.Bin {
 
 		if (collection_icon_view != null)
 			collection_activated (collection_icon_view.collection);
-	}
-
-	[GtkCallback]
-	private void on_size_allocate (Gtk.Allocation allocation) {
-		// If the window's width is less than half the width of a 1920×1080
-		// screen, display the game thumbnails at half the size to see more of
-		// them rather than a few huge thumbnails, making Games more usable on
-		// small screens.
-		if (allocation.width < 960)
-			get_style_context ().remove_class ("large");
-		else
-			get_style_context ().add_class ("large");
 	}
 }

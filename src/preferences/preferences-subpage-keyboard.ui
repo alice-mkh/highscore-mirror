@@ -1,84 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="HighscorePreferencesSubpageKeyboard" parent="GtkBin">
-    <property name="visible">True</property>
-    <property name="can-focus">True</property>
+  <template class="HighscorePreferencesSubpageKeyboard" parent="AdwBin">
     <child>
       <object class="GtkStack" id="stack">
-        <property name="visible">True</property>
         <property name="transition-type">crossfade</property>
         <child>
           <object class="GtkBox" id="tester_box">
-            <property name="visible">True</property>
             <property name="orientation">vertical</property>
             <child>
-              <object class="HdyWindowHandle">
-                <property name="visible">True</property>
-                <child>
-                  <object class="GtkHeaderBar">
-                    <property name="visible">True</property>
-                    <property name="show-close-button">True</property>
+              <object class="GtkHeaderBar" id="tester_header_bar">
+                <property name="title-widget">
+                  <object class="AdwWindowTitle">
                     <property name="title" translatable="true">Testing Keyboard</property>
-                    <style>
-                      <class name="titlebar"/>
-                    </style>
-                    <child>
-                      <object class="GtkButton">
-                        <property name="visible">True</property>
-                        <signal name="clicked" handler="on_back_clicked"/>
-                        <style>
-                          <class name="image-button"/>
-                        </style>
-                        <child internal-child="accessible">
-                          <object class="AtkObject" id="a11y-back">
-                            <property name="accessible-name" translatable="yes">Back</property>
-                          </object>
-                        </child>
-                        <child>
-                          <object class="GtkImage">
-                            <property name="visible">True</property>
-                            <property name="icon-name">go-previous-symbolic</property>
-                            <property name="icon-size">1</property>
-                          </object>
-                        </child>
-                      </object>
-                      <packing>
-                        <property name="pack-type">start</property>
-                      </packing>
-                    </child>
+                  </object>
+                </property>
+                <child type="start">
+                  <object class="GtkButton">
+                    <property name="icon-name">go-previous-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Back</property>
+                    <signal name="clicked" handler="on_back_clicked"/>
                   </object>
                 </child>
               </object>
             </child>
             <child>
               <object class="GtkActionBar">
-                <property name="visible">True</property>
-                <child>
-                  <object class="GtkButton" id="reset_button">
-                    <property name="visible">True</property>
-                    <property name="label" translatable="yes" context="Keyboard configuration factory reset">Reset</property>
-                    <signal name="clicked" handler="on_reset_clicked"/>
-                    <style>
-                      <class name="destructive-action"/>
-                    </style>
-                  </object>
-                  <packing>
-                    <property name="pack-type">end</property>
-                  </packing>
-                </child>
-                <child>
+                <child type="start">
                   <object class="GtkButton">
-                    <property name="visible">True</property>
                     <property name="label" translatable="yes">Configure</property>
                     <signal name="clicked" handler="on_configure_clicked"/>
                     <style>
                       <class name="suggested-action"/>
                     </style>
                   </object>
-                  <packing>
-                    <property name="pack-type">start</property>
-                  </packing>
+                </child>
+                <child type="end">
+                  <object class="GtkButton" id="reset_button">
+                    <property name="label" translatable="yes" context="Keyboard configuration factory reset">Reset</property>
+                    <signal name="clicked" handler="on_reset_clicked"/>
+                    <style>
+                      <class name="destructive-action"/>
+                    </style>
+                  </object>
                 </child>
               </object>
             </child>
@@ -86,49 +50,36 @@
         </child>
         <child>
           <object class="GtkBox" id="mapper_box">
-            <property name="visible">True</property>
             <property name="orientation">vertical</property>
             <child>
-              <object class="HdyWindowHandle">
-                <property name="visible">True</property>
-                <child>
-                  <object class="GtkHeaderBar">
-                    <property name="visible">True</property>
+              <object class="GtkHeaderBar" id="mapper_header_bar">
+                <property name="show-title-buttons">False</property>
+                <property name="title-widget">
+                  <object class="AdwWindowTitle">
                     <property name="title" translatable="true">Configuring Keyboard</property>
-                    <style>
-                      <class name="titlebar"/>
-                      <class name="selection-mode"/>
-                    </style>
-                    <child>
-                      <object class="GtkButton">
-                        <property name="visible">True</property>
-                        <property name="label" translatable="yes">Cancel</property>
-                        <signal name="clicked" handler="on_cancel_clicked"/>
-                      </object>
-                      <packing>
-                        <property name="pack-type">end</property>
-                      </packing>
-                    </child>
+                  </object>
+                </property>
+                <style>
+                  <class name="selection-mode"/>
+                </style>
+                <child type="end">
+                  <object class="GtkButton">
+                    <property name="label" translatable="yes">Cancel</property>
+                    <signal name="clicked" handler="on_cancel_clicked"/>
                   </object>
                 </child>
               </object>
             </child>
             <child>
               <object class="GtkActionBar">
-                <property name="visible">True</property>
-                <child>
+                <child type="start">
                   <object class="GtkButton">
-                    <property name="visible">True</property>
                     <property name="label" translatable="yes">Skip</property>
                     <signal name="clicked" handler="on_skip_clicked"/>
                   </object>
-                  <packing>
-                    <property name="pack-type">start</property>
-                  </packing>
                 </child>
                 <child type="center">
                   <object class="GtkLabel">
-                    <property name="visible">True</property>
                     <property name="ellipsize">end</property>
                     <property name="label" bind-source="HighscorePreferencesSubpageKeyboard" bind-property="info-message" bind-flags="bidirectional"/>
                   </object>

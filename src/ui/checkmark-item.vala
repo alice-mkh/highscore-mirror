@@ -2,7 +2,7 @@
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/ui/checkmark-item.ui")]
 private class Highscore.CheckmarkItem : Gtk.ListBoxRow {
-	public bool checkmark_visible { get; set; }
+	public bool checkmark_visible { get; set; default = false; }
 	public string label { get; construct; }
 
 	public CheckmarkItem (string label) {

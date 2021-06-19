@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore/gamepad/gamepad-tester.ui")]
-private class Highscore.GamepadTester : Gtk.Bin {
+private class Highscore.GamepadTester : Adw.Bin {
 	[GtkChild]
 	private unowned GamepadView gamepad_view;
 

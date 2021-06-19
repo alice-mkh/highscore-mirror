@@ -1,19 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="HighscoreCollectionsPage" parent="GtkBin">
-    <property name="visible">True</property>
+  <template class="HighscoreCollectionsPage" parent="AdwBin">
     <signal name="notify::is-search-mode" handler="update_can_swipe_back"/>
     <signal name="notify::is-selection-mode" handler="update_can_swipe_back"/>
-    <child>
-      <object class="HdyDeck" id="collections_deck">
-        <property name="visible">True</property>
+    <property name="child">
+      <object class="AdwLeaflet" id="collections_leaflet">
         <property name="visible-child">collections_main_page</property>
+        <property name="can-unfold">False</property>
         <property name="can-swipe-back" bind-source="HighscoreCollectionsPage" bind-property="can-swipe-back"/>
         <signal name="notify::visible-child" handler="on_visible_child_changed"/>
         <child>
           <object class="HighscoreCollectionsMainPage" id="collections_main_page">
-            <property name="visible">True</property>
             <property name="is-selection-mode" bind-source="HighscoreCollectionsPage" bind-property="is-selection-mode" bind-flags="bidirectional"/>
             <property name="is-search-mode" bind-source="HighscoreCollectionsPage" bind-property="is-search-mode"/>
             <property name="is-search-empty" bind-source="HighscoreCollectionsPage" bind-property="is-search-empty" bind-flags="bidirectional"/>
@@ -22,11 +20,9 @@
         </child>
         <child>
           <object class="GtkStack" id="collections_subpage_stack">
-            <property name="visible">True</property>
             <property name="visible-child">collections_subpage</property>
             <child>
               <object class="HighscoreGamesPage" id="collections_subpage">
-                <property name="visible">True</property>
                 <property name="is-selection-mode" bind-source="HighscoreCollectionsPage" bind-property="is-selection-mode" bind-flags="bidirectional"/>
                 <signal name="game-activated" handler="on_game_activated"/>
                 <signal name="gamepad-cancel-clicked" handler="on_subpage_back_clicked"/>
@@ -36,8 +32,7 @@
               </object>
             </child>
             <child>
-              <object class="HdyStatusPage" id="collection_empty_subpage">
-                <property name="visible">True</property>
+              <object class="AdwStatusPage" id="collection_empty_subpage">
                 <property name="icon-name">folder-symbolic</property>
                 <property name="title" translatable="yes">This collection is empty</property>
                 <property name="description" translatable="yes">Add some games to this collection to see them here.</property>
@@ -46,6 +41,6 @@
           </object>
         </child>
       </object>
-    </child>
+    </property>
   </template>
 </interface>
