@@ -12,6 +12,8 @@
     <file preprocess="xml-stripblanks">icons/screen-layout-right-left-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/screen-layout-top-bottom-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/view-bottom-screen-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/view-sidebar-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/view-sidebar-symbolic-rtl.svg</file>
     <file preprocess="xml-stripblanks">icons/view-top-screen-symbolic.svg</file>
 
     <file preprocess="xml-stripblanks">gesture/button-east-symbolic.svg</file>
