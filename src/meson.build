@@ -163,7 +163,6 @@ vala_sources = [
   'ui/collection-view.vala',
   'ui/collections-main-page.vala',
   'ui/collections-page.vala',
-  'ui/display-bin.vala',
   'ui/display-view.vala',
   'ui/error-info-bar.vala',
   'ui/flash-box.vala',

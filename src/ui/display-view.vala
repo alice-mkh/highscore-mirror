@@ -29,9 +29,9 @@ private class Games.DisplayView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned Gtk.Button restart_btn;
 	[GtkChild]
-	private unowned Gtk.Box display_box;
+	private unowned Hdy.Flap display_flap;
 	[GtkChild]
-	private unowned DisplayBin display_bin;
+	private unowned Gtk.EventBox display_bin;
 	[GtkChild]
 	private unowned FullscreenBox fullscreen_box;
 	[GtkChild]
@@ -82,7 +82,7 @@ private class Games.DisplayView : Gtk.Box, UiView {
 			if (runner == null)
 				return;
 
-			stack.visible_child = display_box;
+			stack.visible_child = display_flap;
 
 			var display = runner.get_display ();
 			set_display (display);
@@ -620,8 +620,8 @@ private class Games.DisplayView : Gtk.Box, UiView {
 	}
 
 	[GtkCallback]
-	private void on_snapshots_hidden () {
-		if (window.is_active) {
+	private void maybe_resume_game () {
+		if (window.is_active && display_flap.reveal_progress <= 0 && !display_flap.reveal_flap) {
 			runner.resume ();
 			runner.get_display ().grab_focus ();
 		}
@@ -674,8 +674,10 @@ private class Games.DisplayView : Gtk.Box, UiView {
 	}
 
 	private void show_snapshots () {
-		if (runner != null)
+		if (runner != null) {
 			is_showing_snapshots = true;
+			snapshots_list.reveal ();
+		}
 	}
 
 	private void restart () {
@@ -742,12 +744,6 @@ private class Games.DisplayView : Gtk.Box, UiView {
 		var child = display_bin.get_child ();
 		if (child != null)
 			display_bin.remove (child);
-	}
-
-	protected override void size_allocate (Gtk.Allocation allocation) {
-		display_bin.child_width = allocation.width;
-
-		base.size_allocate (allocation);
 	}
 
 	[GtkCallback]

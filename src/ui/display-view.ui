@@ -204,13 +204,21 @@
               </object>
             </child>
             <child>
-              <object class="GtkBox" id="display_box">
+              <object class="HdyFlap" id="display_flap">
                 <property name="visible">True</property>
-                <child>
+                <property name="flap-position">end</property>
+                <property name="reveal-flap" bind-source="GamesDisplayView" bind-property="is-showing-snapshots" bind-flags="bidirectional|sync-create"/>
+                <property name="locked">True</property>
+                <property name="swipe-to-open">False</property>
+                <property name="modal">False</property>
+                <signal name="notify::reveal-progress" handler="maybe_resume_game"/>
+                <signal name="notify::reveal-flap" handler="maybe_resume_game"/>
+                <child type="content">
                   <object class="GtkOverlay">
                     <property name="visible">True</property>
+                    <property name="width-request">360</property>
                     <child>
-                      <object class="GamesDisplayBin" id="display_bin">
+                      <object class="GtkEventBox" id="display_bin">
                         <property name="visible">True</property>
                         <property name="hexpand">True</property>
                       </object>
@@ -223,12 +231,10 @@
                     </child>
                   </object>
                 </child>
-                <child>
+                <child type="flap">
                   <object class="GamesSnapshotsList" id="snapshots_list">
                     <property name="visible">True</property>
                     <property name="halign">end</property>
-                    <property name="is-revealed" bind-source="GamesDisplayView" bind-property="is-showing-snapshots" bind-flags="bidirectional"/>
-                    <signal name="hidden" handler="on_snapshots_hidden"/>
                   </object>
                 </child>
               </object>

@@ -2,8 +2,6 @@
 
 [GtkTemplate (ui = "/org/gnome/Games/ui/snapshots-list.ui")]
 private class Games.SnapshotsList : Gtk.Box {
-	public signal void hidden ();
-
 	[GtkChild]
 	private unowned Gtk.ListBox list_box;
 	[GtkChild]
@@ -26,7 +24,6 @@ private class Games.SnapshotsList : Gtk.Box {
 
 	private Snapshot selected_snapshot;
 
-	public bool is_revealed { get; set; }
 	public Runner runner { get; set; }
 
 	construct {
@@ -87,19 +84,10 @@ private class Games.SnapshotsList : Gtk.Box {
 		}
 	}
 
-	[GtkCallback]
-	private void on_revealed_changed () {
-		if (is_revealed) {
-			runner.pause ();
-			populate_list_box ();
-			select_snapshot_row (null);
-		}
-	}
-
-	[GtkCallback]
-	private void on_revealer_transition_end () {
-		if (!is_revealed)
-			hidden ();
+	public void reveal () {
+		runner.pause ();
+		populate_list_box ();
+		select_snapshot_row (null);
 	}
 
 	[GtkCallback]
