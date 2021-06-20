@@ -558,9 +558,6 @@ public class Highscore.Application : Gtk.Application {
 	}
 
 	private async void quit_application_internal () {
-		if (window != null)
-			return;
-
 		if (window != null && !yield window.quit_game ())
 			return;
 
