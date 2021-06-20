@@ -128,7 +128,7 @@ private class Highscore.ApplicationWindow : Adw.ApplicationWindow {
 
 	protected override bool close_request () {
 		if (confirm_exit)
-			return true;
+			return Gdk.EVENT_PROPAGATE;
 
 		quit_game.begin ((obj, res) => {
 			if (!quit_game.end (res))
@@ -139,7 +139,7 @@ private class Highscore.ApplicationWindow : Adw.ApplicationWindow {
 			close ();
 		});
 
-		return false;
+		return Gdk.EVENT_STOP;
 	}
 
 	[GtkCallback]
