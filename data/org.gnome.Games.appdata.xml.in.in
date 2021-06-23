@@ -29,16 +29,16 @@
 
   <screenshots>
     <screenshot type="default">
-      <image width="1313" height="802">https://gitlab.gnome.org/GNOME/gnome-games/raw/master/data/appdata/3-36-games-collection.png</image>
+      <image width="1313" height="802">https://gitlab.gnome.org/World/highscore/raw/master/data/appdata/3-36-games-collection.png</image>
     </screenshot>
     <screenshot>
-      <image width="1313" height="802">https://gitlab.gnome.org/GNOME/gnome-games/raw/master/data/appdata/3-36-platforms.png</image>
+      <image width="1313" height="802">https://gitlab.gnome.org/World/highscore/raw/master/data/appdata/3-36-platforms.png</image>
     </screenshot>
     <screenshot>
-      <image width="1313" height="802">https://gitlab.gnome.org/GNOME/gnome-games/raw/master/data/appdata/3-36-retro-snapshots.png</image>
+      <image width="1313" height="802">https://gitlab.gnome.org/World/highscore/raw/master/data/appdata/3-36-retro-snapshots.png</image>
     </screenshot>
     <screenshot>
-      <image width="852" height="599">https://gitlab.gnome.org/GNOME/gnome-games/raw/master/data/appdata/3-36-gamepad-mapping.png</image>
+      <image width="852" height="599">https://gitlab.gnome.org/World/highscore/raw/master/data/appdata/3-36-gamepad-mapping.png</image>
     </screenshot>
   </screenshots>
 
@@ -255,7 +255,7 @@
 
   <launchable type="desktop-id">@appid@.desktop</launchable>
   <url type="homepage">https://wiki.gnome.org/Apps/Games</url>
-  <url type="bugtracker">https://gitlab.gnome.org/GNOME/gnome-games/issues</url>
+  <url type="bugtracker">https://gitlab.gnome.org/World/highscore/issues</url>
   <url type="donation">http://www.gnome.org/friends/</url>
   <url type="translate">https://wiki.gnome.org/TranslationProject</url>
   <project_group>GNOME</project_group>

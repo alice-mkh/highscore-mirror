@@ -11,16 +11,16 @@ way to play your games and you don’t need advanced features such as
 speedrunning tools or video game development tools.
 
 - Website:      https://wiki.gnome.org/Apps/Games
-- Issues:       https://gitlab.gnome.org/GNOME/gnome-games/issues
+- Issues:       https://gitlab.gnome.org/World/highscore
 - Download:     https://download.gnome.org/sources/gnome-games/
 - Mailing list: https://mail.gnome.org/mailman/listinfo/games-list
 - Matrix room:  https://matrix.to/#/#gnome-games:matrix.org
 - IRC channel:  #gnome-games on irc.gnome.org
 
 ## Contribution guide
-https://gitlab.gnome.org/GNOME/gnome-games/blob/master/HACKING.md
+https://gitlab.gnome.org/World/highscore/blob/master/HACKING.md
 
 ## Developing
 We support development using Flatpak via GNOME Builder. At the Builder
-"Clone..." dialog, enter https://gitlab.gnome.org/GNOME/gnome-games.git, and the
+"Clone..." dialog, enter https://gitlab.gnome.org/World/highscore.git, and the
 default build + run development flow using Flatpak should work.

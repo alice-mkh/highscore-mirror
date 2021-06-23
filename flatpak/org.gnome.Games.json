@@ -207,7 +207,8 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/gnome-games.git"
+                    "url" : "https://gitlab.gnome.org/World/highscore.git",
+                    "branch" : "main"
                 }
             ]
         }
