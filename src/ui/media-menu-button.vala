@@ -47,19 +47,7 @@ private class Games.MediaMenuButton : Gtk.Bin {
 			return;
 
 		_media_set.foreach_media ((media) => {
-			string media_name;
-			if (media.title == null)
-				media_name = _("Media %d").printf (media_number);
-			else {
-				try {
-					media_name = media.title.get_title ();
-				}
-				catch (Error e) {
-					warning (e.message);
-
-					media_name = "";
-				}
-			}
+			var media_name = media.title ?? _("Media %d").printf (media_number);
 
 			var checkmark_item = new CheckmarkItem (media_name);
 			var media_has_uris = (media.get_uris ().length != 0);

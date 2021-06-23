@@ -4,8 +4,6 @@ public class Games.Application : Gtk.Application {
 	const string HELP_URI = "https://wiki.gnome.org/Apps/Games/Documentation";
 	const string TEST_QUERY = "SELECT nie:url(?f) WHERE { ?f fts:match 'test query to check tracker' }";
 
-	private static bool? is_flatpak;
-
 	private Database database;
 
 	private PreferencesWindow preferences_window;
@@ -30,6 +28,8 @@ public class Games.Application : Gtk.Application {
 		{ "about",          about            },
 		{ "quit",           quit_application },
 		{ "add-game-files", add_game_files   },
+		{ "import-saves",   import_saves     },
+		{ "export-saves",   export_saves     },
 	};
 
 	private const OptionEntry[] option_entries = {
@@ -154,17 +154,6 @@ public class Games.Application : Gtk.Application {
 		}
 	}
 
-	public static bool is_running_in_flatpak () {
-		if (is_flatpak != null)
-			return is_flatpak;
-
-		var file = File.new_for_path ("/.flatpak-info");
-
-		is_flatpak = file.query_exists ();
-
-		return is_flatpak;
-	}
-
 	private void add_game_files () {
 		add_game_files_async.begin ();
 	}
@@ -192,6 +181,95 @@ public class Games.Application : Gtk.Application {
 				var uri = new Uri (uri_string);
 				add_cached_uri (uri);
 			}
+
+		chooser.destroy ();
+	}
+
+	private void import_saves () {
+		import_saves_async.begin ();
+	}
+
+	private async void import_saves_async () {
+		var dialog = new Gtk.MessageDialog (
+			window,
+			Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+			Gtk.MessageType.WARNING,
+			Gtk.ButtonsType.CANCEL,
+			_("Import save data?")
+		);
+
+		dialog.format_secondary_text (_("This will replace existing saves and cannot be undone."));
+		dialog.show ();
+
+		var btn = dialog.add_button (_("_Import"), Gtk.ResponseType.ACCEPT);
+		btn.get_style_context ().add_class ("destructive-action");
+
+		var response = yield DialogUtils.run_async (dialog);
+
+		dialog.destroy ();
+
+		if (response != Gtk.ResponseType.ACCEPT)
+			return;
+
+		var chooser = new Gtk.FileChooserNative (
+			_("Import save data"),
+			window,
+			Gtk.FileChooserAction.OPEN,
+			_("_Import"),
+			_("_Cancel")
+		);
+
+		response = yield DialogUtils.run_native_async (chooser);
+
+		if (response == Gtk.ResponseType.ACCEPT) {
+			var archive_name = chooser.get_filename ();
+
+			try {
+				import_from (archive_name);
+			}
+			catch (ExtractionError e) {
+				var msg = _("Couldn’t import save data: %s").printf (e.message);
+				window.show_error (msg);
+			}
+		}
+
+		chooser.destroy ();
+	}
+
+	private void export_saves () {
+		export_saves_async.begin ();
+	}
+
+	private async void export_saves_async () {
+		var chooser = new Gtk.FileChooserNative (
+			_("Export save data"),
+			window,
+			Gtk.FileChooserAction.SAVE,
+			_("_Export"),
+			_("_Cancel")
+		);
+
+		chooser.do_overwrite_confirmation = true;
+
+		var current_time = new DateTime.now_local ();
+		var creation_time = current_time.format ("%c");
+		var archive_filename = "gnome-games-save-data-%s.tar.gz".printf (creation_time);
+
+		chooser.set_current_name (archive_filename);
+
+		var response = yield DialogUtils.run_native_async (chooser);
+
+		if (response == Gtk.ResponseType.ACCEPT) {
+			var filename = chooser.get_filename ();
+
+			try {
+				export_to (filename);
+			}
+			catch (CompressionError e) {
+				var msg = _("Couldn’t export save data: %s").printf (e.message);
+				window.show_error (msg);
+			}
+		}
 
 		chooser.destroy ();
 	}
@@ -368,64 +446,22 @@ public class Games.Application : Gtk.Application {
 		if (tracker_uri_source != null)
 			game_collection.add_source (tracker_uri_source);
 
-		var mime_types = new GenericSet<string> (str_hash, str_equal);
 		var platform_register = PlatformRegister.get_register ();
+		var mime_types = new GenericSet<string> (str_hash, str_equal);
 
-		/* Register simple Libretro-based game types */
-		foreach (var simple_type in RETRO_SIMPLE_TYPES) {
-			assert (!mime_types.contains (simple_type.mime_type));
-
-			if (simple_type.search_mime_type && tracker_uri_source != null) {
-				mime_types.add (simple_type.mime_type);
-				var query = new MimeTypeTrackerUriQuery (simple_type.mime_type);
-				tracker_uri_source.add_query (query);
-			}
-
-			var platform_name = simple_type.get_platform_name ();
-			var platform = new RetroPlatform (simple_type.platform, platform_name, { simple_type.mime_type }, simple_type.prefix);
-			platform_register.add_platform (platform);
-
-			var game_uri_adapter = new RetroSimpleGameUriAdapter (simple_type, platform);
-			var factory = new GenericUriGameFactory (game_uri_adapter);
-			factory.add_mime_type (simple_type.mime_type);
-
+		foreach (var platform in platform_register.get_all_platforms ()) {
+			var factory = new UriGameFactory (platform);
 			game_collection.add_factory (factory);
 
-			var runner_factory = new RetroRunnerFactory (platform);
+			if (platform.autodiscovery && tracker_uri_source != null) {
+				foreach (var mime_type in platform.get_mime_types ()) {
+					if (mime_types.contains (mime_type))
+						continue;
 
-			game_collection.add_runner_factory (runner_factory);
-		}
-
-		/* Register game types from the plugins */
-		var register = PluginRegister.get_register ();
-		foreach (var plugin_registrar in register) {
-			try {
-				var plugin = plugin_registrar.get_plugin ();
-
-				if (tracker_uri_source != null)
-					foreach (var mime_type in plugin.get_mime_types ()) {
-						if (mime_types.contains (mime_type))
-							continue;
-
-						mime_types.add (mime_type);
-						var query = new MimeTypeTrackerUriQuery (mime_type);
-						tracker_uri_source.add_query (query);
-					}
-
-				foreach (var platform in plugin.get_platforms ())
-					platform_register.add_platform (platform);
-
-				foreach (var uri_source in plugin.get_uri_sources ())
-					game_collection.add_source (uri_source);
-
-				foreach (var factory in plugin.get_uri_game_factories ())
-					game_collection.add_factory (factory);
-
-				foreach (var factory in plugin.get_runner_factories ())
-					game_collection.add_runner_factory (factory);
-			}
-			catch (Error e) {
-				debug ("Error: %s", e.message);
+					mime_types.add (mime_type);
+					var query = new MimeTypeTrackerUriQuery (mime_type);
+					tracker_uri_source.add_query (query);
+				}
 			}
 		}
 	}

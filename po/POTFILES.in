@@ -25,7 +25,6 @@ plugins/wii/src/wii-plugin.vala
 src/collection/dummy-add-collection.vala
 src/collection/favorites-collection.vala
 src/collection/recently-played-collection.vala
-src/command/command-runner.vala
 src/core/snapshot-manager.vala
 src/dummy/dummy-platform.vala
 src/gameinfo/gameinfo-disc-id-disc-title.vala

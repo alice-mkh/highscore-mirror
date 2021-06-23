@@ -74,7 +74,7 @@ private class Games.GameModel : Object, ListModel {
 	public void replace_game (Game game, Game prev_game) {
 		// Title changed, just hope it doesn't happen too often
 		// FIX ME always_replace is a temporary hack until on_game_replaced is redone
-		if (prev_game.name != game.name || always_replace) {
+		if (prev_game.title != game.title || always_replace) {
 			remove_game (prev_game);
 			add_game (game);
 

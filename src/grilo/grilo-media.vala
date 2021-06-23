@@ -8,13 +8,13 @@ public class Games.GriloMedia : Object {
 
 	public signal void resolved ();
 
-	private Title title;
+	private string title;
 	private string mime_type;
 	private bool resolving;
 
 	private Grl.Media? media;
 
-	public GriloMedia (Title title, string mime_type) {
+	public GriloMedia (string title, string mime_type) {
 		this.title = title;
 		this.mime_type = mime_type;
 		resolving = false;
@@ -67,8 +67,7 @@ public class Games.GriloMedia : Object {
 			return;
 
 		var base_media = new Grl.Media ();
-		var title_string = title.get_title ();
-		base_media.set_title (title_string);
+		base_media.set_title (title);
 		base_media.set_mime (mime_type);
 
 		var keys = Grl.MetadataKey.list_new (Grl.MetadataKey.THUMBNAIL,

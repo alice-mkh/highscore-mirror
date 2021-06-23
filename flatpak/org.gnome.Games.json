@@ -19,9 +19,7 @@
         "--env=TRACKER_SPARQL_BACKEND=bus",
         "--share=network",
         "--device=all",
-        "--talk-name=org.freedesktop.Flatpak",
         "--filesystem=host:ro",
-        "--filesystem=~/.var/app/com.valvesoftware.Steam:ro",
         "--metadata=X-DConf=migrate-path=/org/gnome/Games/"
     ],
     "add-extensions": {
@@ -194,7 +192,8 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/retro-gtk.git"
+                    "url" : "https://gitlab.gnome.org/GNOME/retro-gtk.git",
+                    "branch" : "retro-gtk-1"
                 }
             ]
         },

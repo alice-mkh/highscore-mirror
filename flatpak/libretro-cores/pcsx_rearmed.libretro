@@ -8,7 +8,7 @@ Authors=PCSX Team;notaz;Exophase;
 License=GPL-2.0+;
 
 [Platform:PlayStation]
-MimeType=application/x-cue;application/x-playstation-rom;
+MimeType=application/x-cue;
 Firmwares=PlayStationE;PlayStationJ;PlayStationU;
 
 [Firmware:PlayStationE]

@@ -6,7 +6,7 @@ private class Games.PlatformsPage : Gtk.Bin {
 	public signal void selected_items_changed ();
 
 	[GtkChild]
-	private unowned Hdy.Leaflet leaflet;
+	private unowned Hdy.Flap flap;
 	[GtkChild]
 	private unowned Gtk.ListBox list_box;
 	[GtkChild]
@@ -15,7 +15,6 @@ private class Games.PlatformsPage : Gtk.Bin {
 	private unowned GamepadBrowse gamepad_browse;
 
 	private Platform selected_platform;
-	private bool has_used_gamepad;
 
 	private string[] filtering_terms;
 
@@ -47,7 +46,7 @@ private class Games.PlatformsPage : Gtk.Bin {
 	}
 
 	public bool is_folded { get; set; }
-	public bool is_subview_open { get; set; }
+	public bool is_sidebar_visible { get; set; }
 	public string subview_title { get; set; }
 	public bool is_selection_mode { get; set; }
 	public bool is_search_empty { get; set; }
@@ -175,9 +174,6 @@ private class Games.PlatformsPage : Gtk.Bin {
 			if (first_row == null)
 				return false;
 
-			has_used_gamepad = true;
-			update_selection_mode ();
-
 			// This is needed to start moving the cursor with the gamepad only.
 			first_row.focus (direction);
 
@@ -196,7 +192,8 @@ private class Games.PlatformsPage : Gtk.Bin {
 
 			return true;
 		case Gtk.DirectionType.RIGHT:
-			leaflet.navigate (Hdy.NavigationDirection.FORWARD);
+			if (flap.folded)
+				flap.reveal_flap = false;
 			games_page.select_default_game (Gtk.DirectionType.RIGHT);
 
 			return true;
@@ -207,7 +204,9 @@ private class Games.PlatformsPage : Gtk.Bin {
 
 	[GtkCallback]
 	private bool on_gamepad_accept () {
-		leaflet.navigate (Hdy.NavigationDirection.FORWARD);
+		if (flap.folded)
+			flap.reveal_flap = false;
+
 		games_page.select_default_game (Gtk.DirectionType.RIGHT);
 
 		return true;
@@ -216,7 +215,7 @@ private class Games.PlatformsPage : Gtk.Bin {
 	[GtkCallback]
 	private bool on_gamepad_cancel () {
 		games_page.unselect_game ();
-		leaflet.navigate (Hdy.NavigationDirection.BACK);
+		flap.reveal_flap = true;
 
 		return true;
 	}
@@ -225,7 +224,8 @@ private class Games.PlatformsPage : Gtk.Bin {
 	private void on_list_box_row_activated (Gtk.ListBoxRow row_item) {
 		select_platform_for_row (row_item);
 
-		leaflet.navigate (Hdy.NavigationDirection.FORWARD);
+		if (flap.folded)
+			flap.reveal_flap = false;
 	}
 
 	private void select_platform_for_row (Gtk.ListBoxRow row_item) {
@@ -239,7 +239,7 @@ private class Games.PlatformsPage : Gtk.Bin {
 
 	public void reset () {
 		select_first_visible_row ();
-		leaflet.navigate (Hdy.NavigationDirection.BACK);
+		flap.reveal_flap = true;
 	}
 
 	private void select_first_visible_row () {
@@ -255,20 +255,6 @@ private class Games.PlatformsPage : Gtk.Bin {
 		}
 	}
 
-	private void select_current_row () {
-		if (is_folded && !has_used_gamepad)
-			return;
-
-		foreach (var child in list_box.get_children ()) {
-			var platform_item = child as PlatformListItem;
-
-			if (Platform.equal (platform_item.platform, selected_platform)) {
-				list_box.select_row (platform_item);
-				break;
-			}
-		}
-	}
-
 	private Gtk.Widget add_platform (Object object) {
 		var platform = object as Platform;
 
@@ -278,38 +264,27 @@ private class Games.PlatformsPage : Gtk.Bin {
 		return item;
 	}
 
-	private void update_selection_mode () {
-		if (!is_folded || has_used_gamepad)
-			list_box.selection_mode = Gtk.SelectionMode.SINGLE;
-		else
-			list_box.selection_mode = Gtk.SelectionMode.NONE;
-		select_current_row ();
-	}
-
 	[GtkCallback]
 	private void on_folded_changed () {
-		update_selection_mode ();
-
 		if (is_selection_mode && is_folded)
-			leaflet.navigate (Hdy.NavigationDirection.FORWARD);
+			flap.reveal_flap = false;
 	}
 
 	[GtkCallback]
-	private void on_leaflet_folded_changed () {
-		is_folded = leaflet.folded;
+	private void on_selection_mode_changed () {
+		if (is_selection_mode)
+			flap.reveal_flap = false;
+		else if (!flap.folded)
+			flap.reveal_flap = true;
+	}
+
+	[GtkCallback]
+	private void on_flap_folded_changed () {
+		is_folded = flap.folded;
 	}
 
 	[GtkCallback]
 	public void on_game_activated (Game game) {
 		game_activated (game);
-	}
-
-	[GtkCallback]
-	private void on_visible_child_changed () {
-		is_subview_open = (leaflet.visible_child == games_page);
-	}
-
-	public Hdy.Leaflet get_leaflet () {
-		return leaflet;
 	}
 }

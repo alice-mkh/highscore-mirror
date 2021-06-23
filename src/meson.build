@@ -19,10 +19,13 @@ vala_sources = [
   'collection/recently-played-collection.vala',
   'collection/user-collection.vala',
 
-  'command/command-error.vala',
-  'command/command-runner.vala',
+  'core/runner/input-manager.vala',
+  'core/runner/runner.vala',
+  'core/runner/runner-error.vala',
 
   'core/core.vala',
+  'core/core-manager.vala',
+  'core/core-source.vala',
   'core/cover.vala',
   'core/cover-loader.vala',
   'core/firmware.vala',
@@ -32,7 +35,7 @@ vala_sources = [
   'core/game-callback.vala',
   'core/game-collection.vala',
   'core/game-model.vala',
-  'core/game-uri-adapter.vala',
+  'core/game-parser.vala',
   'core/icon.vala',
   'core/input-capabilities.vala',
   'core/input-mode.vala',
@@ -40,19 +43,8 @@ vala_sources = [
   'core/media-set/media-set.vala',
   'core/media-set/media-set-error.vala',
   'core/migrator.vala',
-  'core/platform.vala',
-  'core/platform-model.vala',
-  'core/platform-register.vala',
-  'core/plugin.vala',
-  'core/plugin-register.vala',
-  'core/plugin-register-iterator.vala',
-  'core/plugin-registrar.vala',
-  'core/runner.vala',
-  'core/runner-error.vala',
-  'core/runner-factory.vala',
   'core/snapshot.vala',
   'core/snapshot-manager.vala',
-  'core/title.vala',
   'core/uid.vala',
   'core/uri-game-factory.vala',
   'core/uri-iterator.vala',
@@ -65,25 +57,13 @@ vala_sources = [
 
   'dummy/dummy-cover.vala',
   'dummy/dummy-icon.vala',
-  'dummy/dummy-platform.vala',
 
-  'gameinfo/gameinfo-doc.vala',
-  'gameinfo/gameinfo-error.vala',
-  'gameinfo/gameinfo-disc-id-disc-title.vala',
-  'gameinfo/gameinfo-disc-id-game-title.vala',
-
+  'gamepad/gamepad-controller.vala',
   'gamepad/gamepad-dpad.vala',
   'gamepad/gamepad-input.vala',
   'gamepad/gamepad-mapper.vala',
   'gamepad/gamepad-mapping-builder.vala',
   'gamepad/gamepad-tester.vala',
-
-  'generic/generic-game-uri-adapter.vala',
-  'generic/generic-input-capabilities.vala',
-  'generic/generic-platform.vala',
-  'generic/generic-runner-factory.vala',
-  'generic/generic-title.vala',
-  'generic/generic-uri-game-factory.vala',
 
   'grilo/grilo-cover.vala',
   'grilo/grilo-media.vala',
@@ -93,31 +73,75 @@ vala_sources = [
   'keyboard/keyboard-mapping-manager.vala',
   'keyboard/keyboard-tester.vala',
 
-  'preferences/preferences-page.vala',
+  'platforms/dreamcast/dreamcast-error.vala',
+  'platforms/dreamcast/dreamcast-header.vala',
+  'platforms/dreamcast/dreamcast-parser.vala',
+  'platforms/dreamcast/gdi.vala',
+
+  'platforms/game-cube/game-cube-header.vala',
+  'platforms/game-cube/game-cube-parser.vala',
+  'platforms/game-cube/game-cube-runner.vala',
+
+  'platforms/mame/mame-error.vala',
+  'platforms/mame/mame-game-info.vala',
+  'platforms/mame/mame-parser.vala',
+
+  'platforms/ms-dos/ms-dos-runner.vala',
+
+  'platforms/nintendo-3ds/nintendo-3ds-layout.vala',
+  'platforms/nintendo-3ds/nintendo-3ds-runner.vala',
+
+  'platforms/nintendo-64/nintendo-64-pak.vala',
+  'platforms/nintendo-64/nintendo-64-pak-controller.vala',
+  'platforms/nintendo-64/nintendo-64-pak-switcher.vala',
+  'platforms/nintendo-64/nintendo-64-runner.vala',
+  'platforms/nintendo-64/nintendo-64-snapshot.vala',
+
+  'platforms/nintendo-ds/nintendo-ds-icon.vala',
+  'platforms/nintendo-ds/nintendo-ds-icon-extract.c',
+  'platforms/nintendo-ds/nintendo-ds-layout.vala',
+  'platforms/nintendo-ds/nintendo-ds-parser.vala',
+  'platforms/nintendo-ds/nintendo-ds-runner.vala',
+  'platforms/nintendo-ds/nintendo-ds-snapshot.vala',
+
+  'platforms/playstation/disc-file-info.c',
+  'platforms/playstation/disc-image.c',
+  'platforms/playstation/disc-image-time.c',
+  'platforms/playstation/gameinfo-doc.vala',
+  'platforms/playstation/playstation-disc-image.c',
+  'platforms/playstation/playstation-error.vala',
+  'platforms/playstation/playstation-header.vala',
+  'platforms/playstation/playstation-parser.vala',
+
+  'platforms/sega-cd/sega-cd-header.vala',
+  'platforms/sega-cd/sega-cd-parser.vala',
+  'platforms/sega-cd/sega-cd-system.vala',
+
+  'platforms/sega-saturn/sega-saturn-error.vala',
+  'platforms/sega-saturn/sega-saturn-header.vala',
+  'platforms/sega-saturn/sega-saturn-parser.vala',
+
+  'platforms/turbografx-cd/turbografx-cd-error.vala',
+  'platforms/turbografx-cd/turbografx-cd-parser.vala',
+
+  'platforms/virtual-boy/virtual-boy-header.vala',
+  'platforms/virtual-boy/virtual-boy-parser.vala',
+
+  'platforms/wii/wii-header.vala',
+  'platforms/wii/wii-parser.vala',
+
+  'platforms/platform.vala',
+  'platforms/platform-model.vala',
+  'platforms/platform-register.vala',
+
   'preferences/preferences-page-controllers.vala',
-  'preferences/preferences-page-import-export.vala',
+  'preferences/preferences-page-platform-row.vala',
   'preferences/preferences-page-platforms.vala',
-  'preferences/preferences-page-platforms-retro-row.vala',
   'preferences/preferences-page-video.vala',
   'preferences/preferences-subpage.vala',
   'preferences/preferences-subpage-gamepad.vala',
   'preferences/preferences-subpage-keyboard.vala',
   'preferences/preferences-window.vala',
-
-  'retro/retro-core.vala',
-  'retro/retro-core-manager.vala',
-  'retro/retro-core-source.vala',
-  'retro/retro-error.vala',
-  'retro/retro-firmware.vala',
-  'retro/retro-gamepad.vala',
-  'retro/retro-input-manager.vala',
-  'retro/retro-options.vala',
-  'retro/retro-platform.vala',
-  'retro/retro-runner.vala',
-  'retro/retro-runner-factory.vala',
-  'retro/retro-simple-game-uri-adapter.vala',
-  'retro/retro-simple-type.vala',
-  'retro/retro-simple-types.vala',
 
   'screen-layout/screen-layout.vala',
   'screen-layout/screen-layout-item.vala',
@@ -139,7 +163,6 @@ vala_sources = [
   'ui/collection-view.vala',
   'ui/collections-main-page.vala',
   'ui/collections-page.vala',
-  'ui/display-bin.vala',
   'ui/display-view.vala',
   'ui/error-info-bar.vala',
   'ui/flash-box.vala',
@@ -161,13 +184,11 @@ vala_sources = [
   'ui/snapshot-row.vala',
   'ui/snapshot-thumbnail.vala',
   'ui/snapshots-list.vala',
-  'ui/titlebar-box.vala',
   'ui/ui-view.vala',
   'ui/undo-notification.vala',
 
   'utils/cairo-blur.vala',
   'utils/composite-cover.vala',
-  'utils/composite-title.vala',
   'utils/cue-sheet/cue-sheet.vala',
   'utils/cue-sheet/cue-sheet-error.vala',
   'utils/cue-sheet/cue-sheet-file-format.vala',
@@ -177,7 +198,7 @@ vala_sources = [
   'utils/dialog-utils.vala',
   'utils/directory.vala',
   'utils/file-operations.vala',
-  'utils/filename-title.vala',
+  'utils/filename.vala',
   'utils/fingerprint.vala',
   'utils/grep.vala',
   'utils/local-cover.vala',
@@ -190,6 +211,8 @@ vala_sources = [
   'credits.vala',
   'main.vala',
 ]
+
+subdir('platforms/playstation')
 
 resources = gnome.compile_resources(
   'org.gnome.Games',
@@ -224,7 +247,7 @@ dependencies = [
 
 gnome_games_exec = executable (
   'gnome-games',
-  vala_sources + resources,
+  vala_sources + resources + playstation_resources,
   dependencies: dependencies,
   vala_args: vala_args,
   c_args: c_args,
@@ -258,22 +281,4 @@ executable (
   include_directories: confinc,
   install: true,
   install_dir: libexecdir
-)
-
-plugin_dependencies = [
-  archive_dep,
-  gio_dep,
-  glib_dep,
-  gtk_dep,
-  retro_gtk_dep,
-  soup_dep,
-  tracker_sparql_dep,
-
-  event_codes_dep,
-]
-
-gnome_games_dep = declare_dependency (
-  dependencies: plugin_dependencies,
-  link_with: gnome_games_exec,
-  include_directories: srcinc
 )
