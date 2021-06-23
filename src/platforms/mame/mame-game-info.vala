@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.MameGameInfo {
+private class Highscore.MameGameInfo {
 	private static HashTable<string, string> supported_games;
 
 	public static HashTable<string, string> get_supported_games () throws Error {
@@ -9,7 +9,7 @@ private class Games.MameGameInfo {
 
 		supported_games = new HashTable<string, string> (str_hash, str_equal);
 
-		var bytes = resources_lookup_data ("/org/gnome/Games/platforms/mame/supported-games", ResourceLookupFlags.NONE);
+		var bytes = resources_lookup_data ("/org/gnome/World/Highscore/platforms/mame/supported-games", ResourceLookupFlags.NONE);
 		var text = (string) bytes.get_data ();
 
 		var lines = text.split ("\n");

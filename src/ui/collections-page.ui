@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesCollectionsPage" parent="GtkBin">
+  <template class="HighscoreCollectionsPage" parent="GtkBin">
     <property name="visible">True</property>
     <signal name="notify::is-search-mode" handler="update_can_swipe_back"/>
     <signal name="notify::is-selection-mode" handler="update_can_swipe_back"/>
@@ -9,14 +9,14 @@
       <object class="HdyDeck" id="collections_deck">
         <property name="visible">True</property>
         <property name="visible-child">collections_main_page</property>
-        <property name="can-swipe-back" bind-source="GamesCollectionsPage" bind-property="can-swipe-back"/>
+        <property name="can-swipe-back" bind-source="HighscoreCollectionsPage" bind-property="can-swipe-back"/>
         <signal name="notify::visible-child" handler="on_visible_child_changed"/>
         <child>
-          <object class="GamesCollectionsMainPage" id="collections_main_page">
+          <object class="HighscoreCollectionsMainPage" id="collections_main_page">
             <property name="visible">True</property>
-            <property name="is-selection-mode" bind-source="GamesCollectionsPage" bind-property="is-selection-mode" bind-flags="bidirectional"/>
-            <property name="is-search-mode" bind-source="GamesCollectionsPage" bind-property="is-search-mode"/>
-            <property name="is-search-empty" bind-source="GamesCollectionsPage" bind-property="is-search-empty" bind-flags="bidirectional"/>
+            <property name="is-selection-mode" bind-source="HighscoreCollectionsPage" bind-property="is-selection-mode" bind-flags="bidirectional"/>
+            <property name="is-search-mode" bind-source="HighscoreCollectionsPage" bind-property="is-search-mode"/>
+            <property name="is-search-empty" bind-source="HighscoreCollectionsPage" bind-property="is-search-empty" bind-flags="bidirectional"/>
             <signal name="collection-activated" handler="on_collection_activated"/>
           </object>
         </child>
@@ -25,9 +25,9 @@
             <property name="visible">True</property>
             <property name="visible-child">collections_subpage</property>
             <child>
-              <object class="GamesGamesPage" id="collections_subpage">
+              <object class="HighscoreGamesPage" id="collections_subpage">
                 <property name="visible">True</property>
-                <property name="is-selection-mode" bind-source="GamesCollectionsPage" bind-property="is-selection-mode" bind-flags="bidirectional"/>
+                <property name="is-selection-mode" bind-source="HighscoreCollectionsPage" bind-property="is-selection-mode" bind-flags="bidirectional"/>
                 <signal name="game-activated" handler="on_game_activated"/>
                 <signal name="gamepad-cancel-clicked" handler="on_subpage_back_clicked"/>
                 <style>

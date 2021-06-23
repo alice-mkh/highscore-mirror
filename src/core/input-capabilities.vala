@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.InputCapabilities : Object {
+public class Highscore.InputCapabilities : Object {
 	private bool allow_keyboard_mode;
 	private bool allow_gamepad_mode;
 

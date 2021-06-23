@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/collection-action-window.ui")]
-private class Games.CollectionActionWindow : Hdy.Window {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/collection-action-window.ui")]
+private class Highscore.CollectionActionWindow : Hdy.Window {
 	public signal void confirmed (Collection[] collections);
 
 	[GtkChild]

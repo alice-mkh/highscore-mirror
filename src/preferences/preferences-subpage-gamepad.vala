@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/preferences/preferences-subpage-gamepad.ui")]
-private class Games.PreferencesSubpageGamepad : Gtk.Bin, PreferencesSubpage {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/preferences/preferences-subpage-gamepad.ui")]
+private class Highscore.PreferencesSubpageGamepad : Gtk.Bin, PreferencesSubpage {
 	private const GamepadInput[] STANDARD_GAMEPAD_INPUTS = {
 		{ EventCode.EV_KEY, EventCode.BTN_EAST },
 		{ EventCode.EV_KEY, EventCode.BTN_SOUTH },

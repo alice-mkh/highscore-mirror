@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.DatabaseUriIterator : Object, UriIterator {
+private class Highscore.DatabaseUriIterator : Object, UriIterator {
 	private const string SELECT_GAME_RESOURCE_QUERY = """
 		SELECT uri FROM game_resources;
 	""";

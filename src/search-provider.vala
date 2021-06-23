@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 [DBus (name = "org.gnome.Shell.SearchProvider2")]
-private class Games.SearchProvider : Object {
+private class Highscore.SearchProvider : Object {
 	private const string DB_QUERY_BASE = "SELECT games.uid, title FROM games WHERE %s;";
 	private const string DB_QUERY_LIKE = "title LIKE ?";
 	private const string DB_QUERY_AND = " AND ";
@@ -94,7 +94,7 @@ private class Games.SearchProvider : Object {
 
 	private async File? find_game_image (string uid, string subdir_name) throws Error {
 		var cache_dir = Environment.get_user_cache_dir ();
-		var path = @"$cache_dir/gnome-games/$subdir_name/";
+		var path = @"$cache_dir/highscore/$subdir_name/";
 
 		var subdir = File.new_for_path (path);
 
@@ -179,7 +179,7 @@ private class Games.SearchProvider : Object {
 		application.hold ();
 
 		try {
-			string[] args = { "gnome-games" };
+			string[] args = { "highscore" };
 
 			foreach (var arg in run_args)
 				args += arg;
@@ -204,7 +204,7 @@ private class Games.SearchProvider : Object {
 
 	private string[] fetch_games (string[] terms) {
 		var data_dir = Environment.get_user_data_dir ();
-		var path = @"$data_dir/gnome-games/database.sqlite3";
+		var path = @"$data_dir/highscore/database.sqlite3";
 
 		Sqlite.Database db;
 		var result = Sqlite.Database.open (path, out db);
@@ -254,7 +254,7 @@ private class Games.SearchProvider : Object {
 
 // This has to be a Gtk.Application and not GLib.Application because
 // we sort games using string.collate() so the locale must be correct
-public class Games.SearchProviderApplication : Gtk.Application {
+public class Highscore.SearchProviderApplication : Gtk.Application {
 	internal SearchProviderApplication () {
 		Object (application_id: Config.APPLICATION_ID + ".SearchProvider",
 		        flags: ApplicationFlags.IS_SERVICE,
@@ -276,5 +276,5 @@ public class Games.SearchProviderApplication : Gtk.Application {
 }
 
 int main () {
-	return new Games.SearchProviderApplication ().run ();
+	return new Highscore.SearchProviderApplication ().run ();
 }

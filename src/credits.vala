@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-namespace Games.Credits {
+namespace Highscore.Credits {
 	private const string[] AUTHORS = {
 		"Abhinav Singh <theawless@gmail.com>",
 		"Adrien Plazas <kekun.plazas@laposte.net>",

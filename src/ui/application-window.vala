@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/application-window.ui")]
-private class Games.ApplicationWindow : Hdy.ApplicationWindow {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/application-window.ui")]
+private class Highscore.ApplicationWindow : Hdy.ApplicationWindow {
 	private const uint WINDOW_SIZE_UPDATE_DELAY_MILLISECONDS = 500;
 
 	[GtkChild]
@@ -69,7 +69,7 @@ private class Games.ApplicationWindow : Hdy.ApplicationWindow {
 	}
 
 	construct {
-		settings = new Settings ("org.gnome.Games");
+		settings = new Settings ("org.gnome.World.Highscore");
 
 		collection_view.game_model = game_model;
 		collection_view.collection_model = collection_model;
@@ -97,7 +97,7 @@ private class Games.ApplicationWindow : Hdy.ApplicationWindow {
 	}
 
 	private void init_help_overlay () {
-		var builder = new Gtk.Builder.from_resource ("/org/gnome/Games/ui/help-overlay.ui");
+		var builder = new Gtk.Builder.from_resource ("/org/gnome/World/Highscore/ui/help-overlay.ui");
 		var shortcuts_window = builder.get_object ("help_overlay") as Gtk.ShortcutsWindow;
 		var shortcut = builder.get_object ("general_shortcut_alt_left") as Gtk.ShortcutsShortcut;
 
@@ -303,7 +303,7 @@ private class Games.ApplicationWindow : Hdy.ApplicationWindow {
 
 		Gtk.ApplicationInhibitFlags new_flags = (inhibit_flags | flags);
 		/* Translators: This is displayed if the user tries to log out of his
-		 * GNOME session, shutdown, or reboot while Games is running */
+		 * GNOME session, shutdown, or reboot while Highscore is running */
 		uint new_cookie = application.inhibit (this, new_flags, _("Playing a game"));
 
 		if (inhibit_cookie != 0)
@@ -322,7 +322,7 @@ private class Games.ApplicationWindow : Hdy.ApplicationWindow {
 
 		if ((bool) new_flags)
 			/* Translators: This is displayed if the user tries to log out of his
-		 	 * GNOME session, shutdown, or reboot while Games is running */
+		 	 * GNOME session, shutdown, or reboot while Highscore is running */
 			new_cookie = application.inhibit (this, new_flags, _("Playing a game"));
 
 		if (inhibit_cookie != 0)

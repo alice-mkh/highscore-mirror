@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/platforms/nintendo-64/nintendo-64-pak-switcher.ui")]
-private class Games.Nintendo64PakSwitcher : Gtk.Bin, HeaderBarWidget {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/platforms/nintendo-64/nintendo-64-pak-switcher.ui")]
+private class Highscore.Nintendo64PakSwitcher : Gtk.Bin, HeaderBarWidget {
 	[GtkChild]
 	private unowned Gtk.MenuButton menu_button;
 	[GtkChild]

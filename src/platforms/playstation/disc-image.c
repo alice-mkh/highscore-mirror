@@ -1,4 +1,4 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 #include "disc-image.h"
 
@@ -8,36 +8,36 @@
 
 /* Private */
 
-#define GAMES_DISC_IMAGE_ERROR games_disc_image_error_quark ()
+#define HIGHSCORE_DISC_IMAGE_ERROR highscore_disc_image_error_quark ()
 
-#define GAMES_DISC_IMAGE_FRAME_SIZE           2352
-#define GAMES_DISC_IMAGE_FRAME_HEADER_SIZE    12
+#define HIGHSCORE_DISC_IMAGE_FRAME_SIZE           2352
+#define HIGHSCORE_DISC_IMAGE_FRAME_HEADER_SIZE    12
 
-enum GamesDiscImageError {
-  GAMES_DISC_IMAGE_ERROR_INVALID_SECTOR,
+enum HighscoreDiscImageError {
+  HIGHSCORE_DISC_IMAGE_ERROR_INVALID_SECTOR,
 };
 
 typedef struct {
   const gchar        *filename;
-  GamesDiscImageTime *time;
+  HighscoreDiscImageTime *time;
   gboolean            is_dir;
   gboolean            found;
 } GetFileData;
 
 static gboolean
-get_file_co (GamesDiscFileInfo *file_info,
+get_file_co (HighscoreDiscFileInfo *file_info,
              gpointer           user_data)
 {
   GetFileData *data = (GetFileData *) user_data;
 
-  if (games_disc_file_info_is_directory (file_info)) {
-    if (g_ascii_strncasecmp (games_disc_file_info_access_name (file_info), data->filename, file_info->name_length) == 0) {
+  if (highscore_disc_file_info_is_directory (file_info)) {
+    if (g_ascii_strncasecmp (highscore_disc_file_info_access_name (file_info), data->filename, file_info->name_length) == 0) {
       if (data->filename[file_info->name_length] != '\\')
         return TRUE;
 
       data->filename += file_info->name_length + 1;
 
-      games_disc_image_time_set_from_time_reference (data->time, file_info->extent);
+      highscore_disc_image_time_set_from_time_reference (data->time, file_info->extent);
       data->is_dir = TRUE;
       data->found = TRUE;
 
@@ -45,8 +45,8 @@ get_file_co (GamesDiscFileInfo *file_info,
     }
   }
   else {
-    if (g_ascii_strncasecmp (games_disc_file_info_access_name (file_info), data->filename, strlen (data->filename)) == 0) {
-      games_disc_image_time_set_from_time_reference (data->time, file_info->extent);
+    if (g_ascii_strncasecmp (highscore_disc_file_info_access_name (file_info), data->filename, strlen (data->filename)) == 0) {
+      highscore_disc_image_time_set_from_time_reference (data->time, file_info->extent);
       data->is_dir = FALSE;
       data->found = TRUE;
 
@@ -58,17 +58,17 @@ get_file_co (GamesDiscFileInfo *file_info,
 }
 
 static GQuark
-games_disc_image_error_quark (void)
+highscore_disc_image_error_quark (void)
 {
-  return g_quark_from_static_string ("games-disc-image-error-quark");
+  return g_quark_from_static_string ("highscore-disc-image-error-quark");
 }
 
 /* Public */
 
 void
-games_disc_image_open (GamesDiscImage  *disc,
-                       const char      *filename,
-                       GError         **error)
+highscore_disc_image_open (HighscoreDiscImage  *disc,
+                           const char          *filename,
+                           GError             **error)
 {
   GFile *file;
   GError *tmp_error = NULL;
@@ -87,17 +87,17 @@ games_disc_image_open (GamesDiscImage  *disc,
 }
 
 void
-games_disc_image_dispose (GamesDiscImage *disc)
+highscore_disc_image_dispose (HighscoreDiscImage *disc)
 {
   g_clear_object (&disc->input_stream);
 }
 
 gboolean
-games_disc_image_read_frame (GamesDiscImage            *disc,
-                             const GamesDiscImageTime  *time,
-                             GamesDiscFrame            *frame,
-                             GCancellable              *cancellable,
-                             GError                   **error)
+highscore_disc_image_read_frame (HighscoreDiscImage            *disc,
+                                 const HighscoreDiscImageTime  *time,
+                                 HighscoreDiscFrame            *frame,
+                                 GCancellable                  *cancellable,
+                                 GError                       **error)
 {
   gssize read;
   gint sector;
@@ -108,21 +108,21 @@ games_disc_image_read_frame (GamesDiscImage            *disc,
   g_return_val_if_fail (time != NULL, FALSE);
   g_return_val_if_fail (frame != NULL, FALSE);
 
-  sector = games_disc_image_time_get_sector (time);
+  sector = highscore_disc_image_time_get_sector (time);
   if (sector < 0) {
     g_set_error (error,
-                 GAMES_DISC_IMAGE_ERROR,
-                 GAMES_DISC_IMAGE_ERROR_INVALID_SECTOR,
+                 HIGHSCORE_DISC_IMAGE_ERROR,
+                 HIGHSCORE_DISC_IMAGE_ERROR_INVALID_SECTOR,
                  "The sector index %d is inferior to 0 and hence is invalid.",
                  sector);
 
     return FALSE;
   }
 
-  if (!g_size_checked_mul (&offset, sector, sizeof (GamesDiscFrame))) {
+  if (!g_size_checked_mul (&offset, sector, sizeof (HighscoreDiscFrame))) {
     g_set_error (error,
-                 GAMES_DISC_IMAGE_ERROR,
-                 GAMES_DISC_IMAGE_ERROR_INVALID_SECTOR,
+                 HIGHSCORE_DISC_IMAGE_ERROR,
+                 HIGHSCORE_DISC_IMAGE_ERROR_INVALID_SECTOR,
                  "The sector index %d is too big to be usable and hence is invalid.",
                  sector);
 
@@ -139,7 +139,7 @@ games_disc_image_read_frame (GamesDiscImage            *disc,
   }
 
   read = g_input_stream_read (G_INPUT_STREAM (disc->input_stream),
-                              frame, sizeof (GamesDiscFrame),
+                              frame, sizeof (HighscoreDiscFrame),
                               cancellable, &tmp_error);
   if (tmp_error != NULL) {
     g_propagate_error (error, tmp_error);
@@ -147,23 +147,23 @@ games_disc_image_read_frame (GamesDiscImage            *disc,
     return FALSE;
   }
 
-  return read == sizeof (GamesDiscFrame);
+  return read == sizeof (HighscoreDiscFrame);
 }
 
 gboolean
-games_disc_image_read_directory (GamesDiscImage      *disc,
-                                 GamesDiscImageTime  *time,
-                                 guint8              *dst,
-                                 GCancellable        *cancellable,
-                                 GError             **error)
+highscore_disc_image_read_directory (HighscoreDiscImage      *disc,
+                                     HighscoreDiscImageTime  *time,
+                                     guint8                  *dst,
+                                     GCancellable            *cancellable,
+                                     GError                 **error)
 {
   gssize read;
   gint sector;
   GError *tmp_error = NULL;
 
-  sector = games_disc_image_time_get_sector(time);
+  sector = highscore_disc_image_time_get_sector(time);
   g_seekable_seek (G_SEEKABLE (disc->input_stream),
-                   sector * GAMES_DISC_IMAGE_FRAME_SIZE + GAMES_DISC_IMAGE_FRAME_HEADER_SIZE + 12,
+                   sector * HIGHSCORE_DISC_IMAGE_FRAME_SIZE + HIGHSCORE_DISC_IMAGE_FRAME_HEADER_SIZE + 12,
                    G_SEEK_SET, cancellable, &tmp_error);
   if (tmp_error != NULL) {
     g_propagate_error (error, tmp_error);
@@ -183,11 +183,11 @@ games_disc_image_read_directory (GamesDiscImage      *disc,
   if (read == -1)
     return FALSE;
 
-  games_disc_image_time_increment (time);
+  highscore_disc_image_time_increment (time);
 
-  sector = games_disc_image_time_get_sector(time);
+  sector = highscore_disc_image_time_get_sector(time);
   g_seekable_seek (G_SEEKABLE (disc->input_stream),
-                   sector * GAMES_DISC_IMAGE_FRAME_SIZE + GAMES_DISC_IMAGE_FRAME_HEADER_SIZE + 12,
+                   sector * HIGHSCORE_DISC_IMAGE_FRAME_SIZE + HIGHSCORE_DISC_IMAGE_FRAME_HEADER_SIZE + 12,
                    G_SEEK_SET, cancellable, &tmp_error);
   if (tmp_error != NULL) {
     g_propagate_error (error, tmp_error);
@@ -211,12 +211,12 @@ games_disc_image_read_directory (GamesDiscImage      *disc,
 }
 
 gboolean
-games_disc_image_get_file (GamesDiscImage      *disc,
-                           GamesDiscFileInfo   *file_info,
-                           const gchar         *filename,
-                           GamesDiscImageTime  *time,
-                           GCancellable        *cancellable,
-                           GError             **error)
+highscore_disc_image_get_file (HighscoreDiscImage      *disc,
+                               HighscoreDiscFileInfo   *file_info,
+                               const gchar             *filename,
+                               HighscoreDiscImageTime  *time,
+                               GCancellable            *cancellable,
+                               GError                 **error)
 {
   guint8 ddir[4096];
   GetFileData data = { 0 };
@@ -236,10 +236,10 @@ games_disc_image_get_file (GamesDiscImage      *disc,
     data.is_dir = FALSE;
     data.found = FALSE;
 
-    games_disc_file_info_foreach_file (file_info, 4096, get_file_co, &data);
+    highscore_disc_file_info_foreach_file (file_info, 4096, get_file_co, &data);
 
     if (data.found && data.is_dir) {
-      success = games_disc_image_read_directory (disc, time, ddir, cancellable, &tmp_error);
+      success = highscore_disc_image_read_directory (disc, time, ddir, cancellable, &tmp_error);
       if (tmp_error != NULL) {
         g_propagate_error (error, tmp_error);
 
@@ -249,7 +249,7 @@ games_disc_image_get_file (GamesDiscImage      *disc,
       if (!success)
         return FALSE;
 
-      file_info = (GamesDiscFileInfo *) ddir;
+      file_info = (HighscoreDiscFileInfo *) ddir;
 
       break; // Parse the sub directory.
     }

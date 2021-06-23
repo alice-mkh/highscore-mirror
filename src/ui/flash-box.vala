@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.FlashBox : Gtk.Widget {
+private class Highscore.FlashBox : Gtk.Widget {
 	private const int64 FLASH_DURATION = 500; //milliseconds
 
 	static construct {

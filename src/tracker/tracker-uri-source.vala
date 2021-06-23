@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.TrackerUriSource : Object, UriSource {
+public class Highscore.TrackerUriSource : Object, UriSource {
 	private Tracker.Sparql.Connection connection { get; private set; }
 	private TrackerUriQuery[] queries;
 

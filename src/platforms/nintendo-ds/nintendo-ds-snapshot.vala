@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.NintendoDsSnapshot : Snapshot {
+public class Highscore.NintendoDsSnapshot : Snapshot {
 	public ScreenLayout screen_layout { get; set; }
 	public bool view_bottom_screen { get; set; }
 

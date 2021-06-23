@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 [CCode (cheader_filename = "linux/input-event-codes.h", cprefix = "", lower_case_cprefix = "")]
-namespace Games.EventCode {
+namespace Highscore.EventCode {
     public const uint16 EV_KEY;
     public const uint16 EV_ABS;
     public const uint16 EV_MAX;

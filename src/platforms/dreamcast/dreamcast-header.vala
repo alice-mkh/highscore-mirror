@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.DreamcastHeader : Object {
+private class Highscore.DreamcastHeader : Object {
 	private const size_t HEADER_OFFSET = 0x10;
 	private const size_t HEADER_SIZE = 0x100;
 

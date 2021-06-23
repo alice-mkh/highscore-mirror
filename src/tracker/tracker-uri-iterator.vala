@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.TrackerUriIterator : Object, UriIterator {
+private class Highscore.TrackerUriIterator : Object, UriIterator {
 	private Tracker.Sparql.Connection connection;
 	private TrackerUriQuery[] queries;
 	private int query_index;

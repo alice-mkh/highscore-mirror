@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.CueSheet : Object {
+public class Highscore.CueSheet : Object {
 	private const string NEW_LINE = "\n";
 
 	private File _file;

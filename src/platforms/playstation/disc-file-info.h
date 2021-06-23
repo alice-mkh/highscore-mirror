@@ -1,4 +1,4 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 #ifndef DISC_FILE_INFO_H
 #define DISC_FILE_INFO_H
@@ -7,9 +7,9 @@
 
 G_BEGIN_DECLS
 
-typedef struct _GamesDiscFileInfo GamesDiscFileInfo;
+typedef struct _HighscoreDiscFileInfo HighscoreDiscFileInfo;
 
-struct _GamesDiscFileInfo {
+struct _HighscoreDiscFileInfo {
   guint8 length;
   guint8 ext_attr_length;
   guint8 extent[8];
@@ -22,14 +22,14 @@ struct _GamesDiscFileInfo {
   guint8 name_length;
 };
 
-typedef gboolean (*GamesDiscFileInfoForeachCallback) (GamesDiscFileInfo *file_info, gpointer user_data);
+typedef gboolean (*HighscoreDiscFileInfoForeachCallback) (HighscoreDiscFileInfo *file_info, gpointer user_data);
 
-gboolean games_disc_file_info_is_directory (GamesDiscFileInfo *file_info);
-gchar *games_disc_file_info_access_name (GamesDiscFileInfo *file_info);
-void games_disc_file_info_foreach_file (GamesDiscFileInfo                *file_info,
-                                        gsize                             size,
-                                        GamesDiscFileInfoForeachCallback  callback,
-                                        gpointer                          user_data);
+gboolean highscore_disc_file_info_is_directory (HighscoreDiscFileInfo *file_info);
+gchar *highscore_disc_file_info_access_name (HighscoreDiscFileInfo *file_info);
+void highscore_disc_file_info_foreach_file (HighscoreDiscFileInfo                *file_info,
+                                            gsize                                 size,
+                                            HighscoreDiscFileInfoForeachCallback  callback,
+                                            gpointer                              user_data);
 
 G_END_DECLS
 

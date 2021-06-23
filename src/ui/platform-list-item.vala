@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/platform-list-item.ui")]
-private class Games.PlatformListItem : Gtk.ListBoxRow {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/platform-list-item.ui")]
+private class Highscore.PlatformListItem : Gtk.ListBoxRow {
 	[GtkChild]
 	protected unowned Gtk.Label label;
 

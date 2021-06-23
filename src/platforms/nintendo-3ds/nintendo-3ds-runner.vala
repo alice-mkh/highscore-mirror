@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.Nintendo3DsRunner : Runner {
+private class Highscore.Nintendo3DsRunner : Runner {
 	// Map the 1,2,3,4 key values to the 4 screen layouts of the Nintendo 3DS
 	private static HashTable<uint, ScreenLayout?> layouts;
 

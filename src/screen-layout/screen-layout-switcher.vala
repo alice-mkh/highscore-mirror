@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/screen-layout/screen-layout-switcher.ui")]
-public class Games.ScreenLayoutSwitcher : Gtk.Box, HeaderBarWidget {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/screen-layout/screen-layout-switcher.ui")]
+public class Highscore.ScreenLayoutSwitcher : Gtk.Box, HeaderBarWidget {
 	[GtkChild]
 	private unowned Gtk.Revealer change_screen_revealer;
 	[GtkChild]

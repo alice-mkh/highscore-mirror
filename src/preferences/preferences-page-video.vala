@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/preferences/preferences-page-video.ui")]
-private class Games.PreferencesPageVideo : Hdy.PreferencesPage {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/preferences/preferences-page-video.ui")]
+private class Highscore.PreferencesPageVideo : Hdy.PreferencesPage {
 	private string _filter_active;
 	public string filter_active {
 		set {
@@ -56,7 +56,7 @@ private class Games.PreferencesPageVideo : Hdy.PreferencesPage {
 			filter_group.add (row);
 		}
 
-		settings = new Settings ("org.gnome.Games");
+		settings = new Settings ("org.gnome.World.Highscore");
 		settings.bind ("video-filter", this, "filter-active",
 		               SettingsBindFlags.DEFAULT);
 	}

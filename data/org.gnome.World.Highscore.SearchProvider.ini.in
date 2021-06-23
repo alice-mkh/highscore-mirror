@@ -1,5 +1,5 @@
 [Shell Search Provider]
 DesktopId=@appid@.desktop
 BusName=@appid@.SearchProvider
-ObjectPath=/org/gnome/Games@profile@/SearchProvider
+ObjectPath=/org/gnome/World/Highscore@profile@/SearchProvider
 Version=2

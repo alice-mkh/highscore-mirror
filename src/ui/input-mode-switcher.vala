@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/input-mode-switcher.ui")]
-private class Games.InputModeSwitcher : Gtk.Box {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/input-mode-switcher.ui")]
+private class Highscore.InputModeSwitcher : Gtk.Box {
 	private Runner _runner;
 	public Runner runner {
 		get { return _runner; }

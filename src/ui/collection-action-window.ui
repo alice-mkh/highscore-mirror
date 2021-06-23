@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesCollectionActionWindow" parent="HdyWindow">
+  <template class="HighscoreCollectionActionWindow" parent="HdyWindow">
     <property name="title" translatable="yes">Add to Collection</property>
     <property name="default-height">550</property>
     <property name="default-width">400</property>
@@ -10,7 +10,7 @@
     <child>
       <object class="HdyDeck" id="deck">
         <property name="visible">True</property>
-        <property name="can-swipe-back" bind-source="GamesCollectionActionWindow" bind-property="create-collection-page-only" bind-flags="invert-boolean|sync-create"/>
+        <property name="can-swipe-back" bind-source="HighscoreCollectionActionWindow" bind-property="create-collection-page-only" bind-flags="invert-boolean|sync-create"/>
         <signal name="notify::visible-child" handler="on_visible_child_changed"/>
         <child>
           <object class="GtkBox" id="add_to_collection_page">
@@ -34,7 +34,7 @@
                     <property name="visible">True</property>
                     <property name="label" translatable="yes">_Add</property>
                     <property name="use_underline">True</property>
-                    <property name="sensitive" bind-source="GamesCollectionActionWindow" bind-property="is-user-collections-empty" bind-flags="invert-boolean|sync-create"/>
+                    <property name="sensitive" bind-source="HighscoreCollectionActionWindow" bind-property="is-user-collections-empty" bind-flags="invert-boolean|sync-create"/>
                     <property name="action-name">collection-action.add-to-collection</property>
                     <style>
                       <class name="suggested-action"/>
@@ -48,8 +48,8 @@
                   <object class="GtkToggleButton">
                     <property name="visible">True</property>
                     <property name="valign">center</property>
-                    <property name="active" bind-source="GamesCollectionActionWindow" bind-property="is-search-mode" bind-flags="bidirectional"/>
-                    <property name="sensitive" bind-source="GamesCollectionActionWindow" bind-property="is-user-collections-empty" bind-flags="invert-boolean|sync-create"/>
+                    <property name="active" bind-source="HighscoreCollectionActionWindow" bind-property="is-search-mode" bind-flags="bidirectional"/>
+                    <property name="sensitive" bind-source="HighscoreCollectionActionWindow" bind-property="is-user-collections-empty" bind-flags="invert-boolean|sync-create"/>
                     <child>
                       <object class="GtkImage">
                         <property name="visible">True</property>
@@ -74,7 +74,7 @@
             <child>
               <object class="HdySearchBar" id="search_bar">
                 <property name="visible">True</property>
-                <property name="search-mode-enabled" bind-source="GamesCollectionActionWindow" bind-property="is-search-mode" bind-flags="sync-create|bidirectional"/>
+                <property name="search-mode-enabled" bind-source="HighscoreCollectionActionWindow" bind-property="is-search-mode" bind-flags="sync-create|bidirectional"/>
                 <child>
                   <object class="HdyClamp">
                     <property name="visible">True</property>
@@ -154,10 +154,10 @@
               <object class="HdyHeaderBar">
                 <property name="visible">True</property>
                 <property name="title" translatable="yes">Add a Collection</property>
-                <property name="show-close-button" bind-source="GamesCollectionActionWindow" bind-property="create-collection-page-only"/>
+                <property name="show-close-button" bind-source="HighscoreCollectionActionWindow" bind-property="create-collection-page-only"/>
                 <child>
                   <object class="GtkButton">
-                    <property name="visible" bind-source="GamesCollectionActionWindow" bind-property="create-collection-page-only" bind-flags="invert-boolean|sync-create"/>
+                    <property name="visible" bind-source="HighscoreCollectionActionWindow" bind-property="create-collection-page-only" bind-flags="invert-boolean|sync-create"/>
                     <property name="action-name">collection-action.go-back</property>
                     <child internal-child="accessible">
                       <object class="AtkObject">
@@ -215,7 +215,7 @@
                         <property name="label" translatable="yes">C_reate</property>
                         <property name="tooltip-text" translatable="yes">Create a collection</property>
                         <property name="use-underline">True</property>
-                        <property name="sensitive" bind-source="GamesCollectionActionWindow" bind-property="is-collection-name-valid" bind-flags="sync-create"/>
+                        <property name="sensitive" bind-source="HighscoreCollectionActionWindow" bind-property="is-collection-name-valid" bind-flags="sync-create"/>
                         <property name="margin-top">12</property>
                         <property name="halign">center</property>
                         <property name="action-name">collection-action.create-collection</property>

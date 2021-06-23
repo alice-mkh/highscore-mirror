@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesFullscreenBox" parent="GtkEventBox">
+  <template class="HighscoreFullscreenBox" parent="GtkEventBox">
     <property name="visible">True</property>
     <property name="events">pointer-motion-mask</property>
     <signal name="motion-notify-event" handler="on_motion_event"/>

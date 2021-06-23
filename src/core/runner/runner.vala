@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.Runner : Object {
+public class Highscore.Runner : Object {
 	public signal void snapshot_created ();
 	public signal void stopped ();
 	public signal void crash (string message);
@@ -72,7 +72,7 @@ public class Games.Runner : Object {
 	}
 
 	construct {
-		settings = new Settings ("org.gnome.Games");
+		settings = new Settings ("org.gnome.World.Highscore");
 		view = new Retro.CoreView ();
 
 		settings.changed["video-filter"].connect (on_video_filter_changed);
@@ -511,7 +511,7 @@ public class Games.Runner : Object {
 		// for description of used keys. "Game Title" and "Platform" are
 		// non-standard fields as allowed by PNG specification.
 		pixbuf.save (path, "png",
-		             "tEXt::Software", "GNOME Games",
+		             "tEXt::Software", "Highscore",
 		             "tEXt::Title", @"Screenshot of $game_title on $platform_name",
 		             "tEXt::Creation Time", creation_time.to_string (),
 		             "tEXt::Game Title", game_title,

@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.GriloCover : Object, Cover {
+public class Highscore.GriloCover : Object, Cover {
 	private GriloMedia media;
 	private Uid uid;
 	private File? file;

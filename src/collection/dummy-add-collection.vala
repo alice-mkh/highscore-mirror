@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.DummyAddCollection : Object, Collection {
+private class Highscore.DummyAddCollection : Object, Collection {
 	public bool is_empty {
 		get { return true; }
 	}

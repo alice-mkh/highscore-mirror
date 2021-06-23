@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/preferences/preferences-page-controllers.ui")]
-private class Games.PreferencesPageControllers : Hdy.PreferencesPage {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/preferences/preferences-page-controllers.ui")]
+private class Highscore.PreferencesPageControllers : Hdy.PreferencesPage {
 	[GtkChild]
 	private unowned Hdy.PreferencesGroup gamepads_group;
 	[GtkChild]

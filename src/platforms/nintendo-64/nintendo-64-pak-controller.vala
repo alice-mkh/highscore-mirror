@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/platforms/nintendo-64/nintendo-64-pak-controller.ui")]
-private class Games.Nintendo64PakController : Gtk.Box {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/platforms/nintendo-64/nintendo-64-pak-controller.ui")]
+private class Highscore.Nintendo64PakController : Gtk.Box {
 	[GtkChild]
 	private unowned Gtk.Label title;
 	[GtkChild]

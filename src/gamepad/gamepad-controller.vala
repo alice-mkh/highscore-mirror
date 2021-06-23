@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.GamepadController : Object, Retro.Controller {
+private class Highscore.GamepadController : Object, Retro.Controller {
 	private const uint16 RUMBLE_DURATION_MS = int16.MAX;
 
 	public Manette.Device device { get; construct; }

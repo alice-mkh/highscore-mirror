@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-errordomain Games.DreamcastError {
+errordomain Highscore.DreamcastError {
 	INVALID_GDI,
 	INVALID_FILE_TYPE,
 	INVALID_HEADER,

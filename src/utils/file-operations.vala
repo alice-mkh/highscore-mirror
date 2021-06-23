@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public errordomain Games.CompressionError {
+public errordomain Highscore.CompressionError {
 	CLOSING_FAILED,
 	COULDNT_ENUMERATE_CHILDREN,
 	COULDNT_READ_FILE,
@@ -9,13 +9,13 @@ public errordomain Games.CompressionError {
 	INITIALIZATION_FAILED,
 }
 
-public errordomain Games.ExtractionError {
+public errordomain Highscore.ExtractionError {
 	CLEANUP_FAILED,
 	COULDNT_READ_HEADER,
 	DIDNT_REACH_EOF,
 }
 
-public class Games.FileOperations {
+public class Highscore.FileOperations {
 	public static void compress_dir (string archive_path, File exported_data, string[]? exclude_files = null) throws CompressionError {
 		var archive = new Archive.Write ();
 		archive.add_filter_gzip ();

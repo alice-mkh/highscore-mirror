@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.SegaCDParser : GameParser {
+public class Highscore.SegaCDParser : GameParser {
 	private const string SEGA_CD_PLATFORM_ID = "SegaCD";
 	private const string SEGA_CD_32X_PLATFORM_ID = "SegaCD32X";
 	private const string CUE_MIME_TYPE = "application/x-cue";

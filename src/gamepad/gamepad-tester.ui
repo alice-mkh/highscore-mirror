@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesGamepadTester" parent="GtkBin">
+  <template class="HighscoreGamepadTester" parent="GtkBin">
     <property name="visible">True</property>
     <property name="vexpand">True</property>
     <child>
-      <object class="GamesGamepadView" id="gamepad_view">
+      <object class="HighscoreGamepadView" id="gamepad_view">
         <property name="visible">True</property>
       </object>
     </child>

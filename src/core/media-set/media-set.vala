@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.MediaSet : Object {
+public class Highscore.MediaSet : Object {
 	public delegate void MediaCallback (Media media);
 
 	public int selected_media_number { get; set; default = 0; }

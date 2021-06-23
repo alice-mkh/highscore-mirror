@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesPreferencesSubpageGamepad" parent="GtkBin">
+  <template class="HighscorePreferencesSubpageGamepad" parent="GtkBin">
     <property name="visible">True</property>
     <child>
       <object class="GtkStack" id="stack">
@@ -127,7 +127,7 @@
                   <object class="GtkLabel">
                     <property name="visible">True</property>
                     <property name="ellipsize">end</property>
-                    <property name="label" bind-source="GamesPreferencesSubpageGamepad" bind-property="info-message" bind-flags="bidirectional"/>
+                    <property name="label" bind-source="HighscorePreferencesSubpageGamepad" bind-property="info-message" bind-flags="bidirectional"/>
                   </object>
                 </child>
               </object>

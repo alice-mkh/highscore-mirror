@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesGamesPage" parent="GtkBin">
+  <template class="HighscoreGamesPage" parent="GtkBin">
     <property name="visible">True</property>
     <signal name="map" after="yes" handler="on_map"/>
     <signal name="unmap" after="no" handler="on_unmap"/>
@@ -34,7 +34,7 @@
       </object>
     </child>
   </template>
-  <object class="GamesGamepadBrowse" id="gamepad_browse">
+  <object class="HighscoreGamepadBrowse" id="gamepad_browse">
     <signal name="browse" handler="on_gamepad_browse"/>
     <signal name="accept" handler="on_gamepad_accept"/>
     <signal name="cancel" handler="on_gamepad_cancel"/>

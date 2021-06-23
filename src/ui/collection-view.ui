@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesCollectionView" parent="GtkBox">
+  <template class="HighscoreCollectionView" parent="GtkBox">
     <property name="orientation">vertical</property>
     <property name="hexpand">True</property>
     <property name="vexpand">True</property>
@@ -27,7 +27,7 @@
                 <property name="centering-policy">strict</property>
                 <child>
                   <object class="GtkToggleButton" id="sidebar_button">
-                    <property name="visible" bind-source="GamesCollectionView" bind-property="is-sidebar-available"/>
+                    <property name="visible" bind-source="HighscoreCollectionView" bind-property="is-sidebar-available"/>
                     <property name="valign">center</property>
                     <property name="tooltip-text" translatable="yes">Sidebar</property>
                     <property name="active" bind-source="platforms_page" bind-property="is-sidebar-visible" bind-flags="sync-create|bidirectional"/>
@@ -47,7 +47,7 @@
                 </child>
                 <child>
                   <object class="GtkButton" id="add_game">
-                    <property name="visible" bind-source="GamesCollectionView" bind-property="is-add-available"/>
+                    <property name="visible" bind-source="HighscoreCollectionView" bind-property="is-add-available"/>
                     <property name="valign">center</property>
                     <property name="action-name">app.add-game-files</property>
                     <style>
@@ -95,9 +95,9 @@
                 <child type="title">
                   <object class="HdyViewSwitcherTitle" id="view_switcher_title">
                     <property name="visible">True</property>
-                    <property name="title" translatable="yes">Games</property>
+                    <property name="title" translatable="yes">Highscore</property>
                     <property name="stack">viewstack</property>
-                    <property name="view-switcher-enabled" bind-source="GamesCollectionView" bind-property="is-empty-collection" bind-flags="bidirectional|sync-create|invert-boolean"/>
+                    <property name="view-switcher-enabled" bind-source="HighscoreCollectionView" bind-property="is-empty-collection" bind-flags="bidirectional|sync-create|invert-boolean"/>
                     <signal name="notify::title-visible" handler="update_adaptive_state"/>
                   </object>
                 </child>
@@ -106,7 +106,7 @@
                     <property name="visible">True</property>
                     <property name="valign">center</property>
                     <property name="action-name">view.toggle-select</property>
-                    <property name="sensitive" bind-source="GamesCollectionView" bind-property="is-empty-collection" bind-flags="bidirectional|invert-boolean"/>
+                    <property name="sensitive" bind-source="HighscoreCollectionView" bind-property="is-empty-collection" bind-flags="bidirectional|invert-boolean"/>
                     <child>
                       <object class="GtkImage" id="select_image">
                         <property name="visible">True</property>
@@ -127,8 +127,8 @@
                   <object class="GtkToggleButton" id="search">
                     <property name="visible">True</property>
                     <property name="valign">center</property>
-                    <property name="active" bind-source="GamesCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
-                    <property name="sensitive" bind-source="GamesCollectionView" bind-property="is-empty-collection" bind-flags="bidirectional|invert-boolean"/>
+                    <property name="active" bind-source="HighscoreCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
+                    <property name="sensitive" bind-source="HighscoreCollectionView" bind-property="is-empty-collection" bind-flags="bidirectional|invert-boolean"/>
                     <style>
                       <class name="image-button"/>
                     </style>
@@ -224,7 +224,7 @@
                   <object class="GtkToggleButton">
                     <property name="visible">True</property>
                     <property name="valign">center</property>
-                    <property name="active" bind-source="GamesCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
+                    <property name="active" bind-source="HighscoreCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
                     <property name="sensitive" bind-source="collections_page" bind-property="is-collection-empty" bind-flags="invert-boolean"/>
                     <style>
                       <class name="image-button"/>
@@ -274,8 +274,8 @@
               <object class="GtkToggleButton" id="selection_mode_search">
                 <property name="visible">True</property>
                 <property name="valign">center</property>
-                <property name="active" bind-source="GamesCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
-                <property name="sensitive" bind-source="GamesCollectionView" bind-property="is-empty-collection" bind-flags="bidirectional|invert-boolean"/>
+                <property name="active" bind-source="HighscoreCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
+                <property name="sensitive" bind-source="HighscoreCollectionView" bind-property="is-empty-collection" bind-flags="bidirectional|invert-boolean"/>
                 <style>
                   <class name="image-button"/>
                 </style>
@@ -333,14 +333,14 @@
       </object>
     </child>
     <child>
-      <object class="GamesSearchBar" id="search_bar">
+      <object class="HighscoreSearchBar" id="search_bar">
         <property name="visible">True</property>
-        <property name="search-mode-enabled" bind-source="GamesCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
+        <property name="search-mode-enabled" bind-source="HighscoreCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
         <signal name="notify::text" handler="on_search_text_notify"/>
       </object>
     </child>
     <child>
-      <object class="GamesErrorInfoBar" id="error_info_bar"/>
+      <object class="HighscoreErrorInfoBar" id="error_info_bar"/>
     </child>
     <child>
       <object class="GtkOverlay">
@@ -378,9 +378,9 @@
                 <property name="transition-type">crossfade</property>
                 <signal name="notify::visible-child" handler="on_visible_child_changed"/>
                 <child>
-                  <object class="GamesGamesPage" id="games_page">
+                  <object class="HighscoreGamesPage" id="games_page">
                     <property name="visible">True</property>
-                    <property name="is-selection-mode" bind-source="GamesCollectionView" bind-property="is-selection-mode" bind-flags="bidirectional"/>
+                    <property name="is-selection-mode" bind-source="HighscoreCollectionView" bind-property="is-selection-mode" bind-flags="bidirectional"/>
                     <signal name="game-activated" handler="on_game_activated"/>
                     <signal name="selected-items-changed" handler="on_selected_items_changed"/>
                   </object>
@@ -390,10 +390,10 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GamesPlatformsPage" id="platforms_page">
+                  <object class="HighscorePlatformsPage" id="platforms_page">
                     <property name="visible">True</property>
-                    <property name="is-folded" bind-source="GamesCollectionView" bind-property="is-folded" bind-flags="bidirectional"/>
-                    <property name="is-selection-mode" bind-source="GamesCollectionView" bind-property="is-selection-mode" bind-flags="bidirectional"/>
+                    <property name="is-folded" bind-source="HighscoreCollectionView" bind-property="is-folded" bind-flags="bidirectional"/>
+                    <property name="is-selection-mode" bind-source="HighscoreCollectionView" bind-property="is-selection-mode" bind-flags="bidirectional"/>
                     <signal name="game-activated" handler="on_game_activated"/>
                     <signal name="selected-items-changed" handler="on_selected_items_changed"/>
                   </object>
@@ -405,10 +405,10 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GamesCollectionsPage" id="collections_page">
+                  <object class="HighscoreCollectionsPage" id="collections_page">
                     <property name="visible">True</property>
-                    <property name="is-selection-mode" bind-source="GamesCollectionView" bind-property="is-selection-mode" bind-flags="bidirectional"/>
-                    <property name="is-search-mode" bind-source="GamesCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
+                    <property name="is-selection-mode" bind-source="HighscoreCollectionView" bind-property="is-selection-mode" bind-flags="bidirectional"/>
+                    <property name="is-search-mode" bind-source="HighscoreCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
                     <signal name="game-activated" handler="on_game_activated"/>
                     <signal name="selected-items-changed" handler="on_selected_items_changed"/>
                     <signal name="notify::is-subpage-open" handler="on_collection_subpage_opened"/>
@@ -428,7 +428,7 @@
             <property name="visible">True</property>
             <property name="halign">center</property>
             <property name="valign">start</property>
-            <property name="reveal-child" bind-source="GamesCollectionView" bind-property="loading-notification" bind-flags="bidirectional"/>
+            <property name="reveal-child" bind-source="HighscoreCollectionView" bind-property="loading-notification" bind-flags="bidirectional"/>
             <child>
               <object class="GtkBox">
                 <property name="visible">True</property>
@@ -470,7 +470,7 @@
           </object>
         </child>
         <child type="overlay">
-          <object class="GamesUndoNotification" id="undo_notification">
+          <object class="HighscoreUndoNotification" id="undo_notification">
             <property name="visible">True</property>
             <property name="label" bind-source="collections_page" bind-property="removed-notification-title"/>
           </object>
@@ -486,14 +486,14 @@
     <child>
       <object class="GtkRevealer">
         <property name="visible">True</property>
-        <property name="reveal-child" bind-source="GamesCollectionView" bind-property="is-selection-mode"/>
+        <property name="reveal-child" bind-source="HighscoreCollectionView" bind-property="is-selection-mode"/>
         <property name="transition-type">slide-up</property>
         <child>
-          <object class="GamesSelectionActionBar" id="selection_action_bar">
+          <object class="HighscoreSelectionActionBar" id="selection_action_bar">
             <property name="visible">True</property>
             <property name="show-remove-button" bind-source="collections_page" bind-property="is-showing-user-collection"/>
-            <property name="show-game-actions" bind-source="GamesCollectionView" bind-property="show-game-actions"/>
-            <property name="show-remove-collection-button" bind-source="GamesCollectionView" bind-property="show-remove-action-button"/>
+            <property name="show-game-actions" bind-source="HighscoreCollectionView" bind-property="show-game-actions"/>
+            <property name="show-remove-collection-button" bind-source="HighscoreCollectionView" bind-property="show-remove-action-button"/>
           </object>
         </child>
       </object>
@@ -538,7 +538,7 @@
                 <property name="visible">true</property>
                 <property name="label" translatable="yes">_Rename</property>
                 <property name="use-underline">True</property>
-                <property name="sensitive" bind-source="GamesCollectionView" bind-property="is-collection-rename-valid"/>
+                <property name="sensitive" bind-source="HighscoreCollectionView" bind-property="is-collection-rename-valid"/>
                 <signal name="clicked" handler="on_collection_rename_activated"/>
                 <style>
                   <class name="suggested-action"/>
@@ -550,7 +550,7 @@
         <child>
           <object class="GtkRevealer">
             <property name="visible">True</property>
-            <property name="reveal-child" bind-source="GamesCollectionView" bind-property="is-collection-rename-valid" bind-flags="invert-boolean|sync-create"/>
+            <property name="reveal-child" bind-source="HighscoreCollectionView" bind-property="is-collection-rename-valid" bind-flags="invert-boolean|sync-create"/>
             <child>
               <object class="GtkLabel" id="collection_rename_error_label">
                 <property name="visible">true</property>
@@ -592,7 +592,7 @@
         <attribute name="action">app.help</attribute>
       </item>
       <item>
-        <attribute name="label" translatable="yes">_About Games</attribute>
+        <attribute name="label" translatable="yes">_About Highscore</attribute>
         <attribute name="action">app.about</attribute>
       </item>
     </section>

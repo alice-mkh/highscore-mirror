@@ -7,7 +7,7 @@ vala_args = [
 
 c_args = [
   '-I' + gamepad_dir,
-  '-DG_LOG_DOMAIN="Games"',
+  '-DG_LOG_DOMAIN="Highscore"',
 ]
 
 vala_sources = [
@@ -215,8 +215,8 @@ vala_sources = [
 subdir('platforms/playstation')
 
 resources = gnome.compile_resources(
-  'org.gnome.Games',
-  'org.gnome.Games.gresource.xml',
+  'org.gnome.World.Highscore',
+  'org.gnome.World.Highscore.gresource.xml',
   c_name: 'resources'
 )
 
@@ -246,7 +246,7 @@ dependencies = [
 ]
 
 gnome_games_exec = executable (
-  'gnome-games',
+  application_id,
   vala_sources + resources + playstation_resources,
   dependencies: dependencies,
   vala_args: vala_args,
@@ -257,7 +257,7 @@ gnome_games_exec = executable (
 )
 
 search_provider_c_args = [
-  '-DG_LOG_DOMAIN="GamesSearchProvider"',
+  '-DG_LOG_DOMAIN="HighscoreSearchProvider"',
 ]
 
 search_provider_sources = [
@@ -274,7 +274,7 @@ search_provider_deps = [
 ]
 
 executable (
-  'gnome-games-search-provider',
+  application_id + '.SearchProvider',
   search_provider_sources,
   dependencies: search_provider_deps,
   c_args: search_provider_c_args,

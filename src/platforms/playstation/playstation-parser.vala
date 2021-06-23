@@ -1,10 +1,10 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 // TODO support unknown games (not in DB)
-public class Games.PlayStationParser : GameParser {
+public class Highscore.PlayStationParser : GameParser {
 	private const string CUE_MIME_TYPE = "application/x-cue";
 	private const string ICON_NAME = "media-optical-symbolic";
-	private const string GAMEINFO = "resource:///org/gnome/Games/platforms/playstation/playstation.gameinfo.xml";
+	private const string GAMEINFO = "resource:///org/gnome/World/Highscore/platforms/playstation/playstation.gameinfo.xml";
 
 	private static GameinfoDoc gameinfo;
 	private string uid;

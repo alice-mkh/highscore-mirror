@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.Filename : Object {
+public class Highscore.Filename : Object {
 	private static Regex filename_ext_regex = null;
 
 	public static string get_title (Uri uri) {

@@ -1,5 +1,5 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-errordomain Games.MediaSetError {
+errordomain Highscore.MediaSetError {
 	NOT_A_MEDIA,
 }

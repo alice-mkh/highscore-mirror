@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private errordomain Games.DatabaseError {
+private errordomain Highscore.DatabaseError {
 	COULDNT_OPEN,
 	EXECUTION_FAILED,
 	PREPARATION_FAILED,

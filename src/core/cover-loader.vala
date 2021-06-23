@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.CoverLoader : Object {
+public class Highscore.CoverLoader : Object {
 	const double COVER_BLUR_RADIUS_FACTOR = 30.0 / 128.0;
 	const double SHADOW_FACTOR = 20.0 / 128;
 	const uint TINY_ICON_SIZE = 32;
@@ -123,7 +123,7 @@ public class Games.CoverLoader : Object {
 		try {
 			var cover_cache_path = get_cache_path (game, size, scale_factor, dir_name);
 			pixbuf.save (cover_cache_path, "png",
-			            "tEXt::Software", "GNOME Games",
+			            "tEXt::Software", "Highscore",
 			            "tEXt::Creation Time", creation_time.to_string (),
 			            null);
 		}

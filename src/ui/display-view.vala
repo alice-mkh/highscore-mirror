@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/display-view.ui")]
-private class Games.DisplayView : Gtk.Box, UiView {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/display-view.ui")]
+private class Highscore.DisplayView : Gtk.Box, UiView {
 	private const uint FOCUS_OUT_DELAY_MILLISECONDS = 500;
 
 	public signal void back ();
@@ -145,7 +145,7 @@ private class Games.DisplayView : Gtk.Box, UiView {
 	};
 
 	construct {
-		settings = new Settings ("org.gnome.Games");
+		settings = new Settings ("org.gnome.World.Highscore");
 
 		action_group = new SimpleActionGroup ();
 		action_group.add_action_entries (action_entries, this);

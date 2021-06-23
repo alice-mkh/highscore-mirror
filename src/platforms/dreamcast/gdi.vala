@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.Gdi : Object {
+public class Highscore.Gdi : Object {
 	public struct TrackNode {
 		File file;
 		int track_number;
@@ -155,7 +155,7 @@ public class Games.Gdi : Object {
 	}
 }
 
-private errordomain Games.GdiError {
+private errordomain Highscore.GdiError {
 	UNEXPECTED_TOKEN,
 	UNEXPECTED_EOL,
 	UNEXPECTED_EOF,

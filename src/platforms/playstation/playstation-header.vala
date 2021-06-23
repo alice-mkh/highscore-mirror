@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.PlayStationHeader : Object {
+private class Highscore.PlayStationHeader : Object {
 	// The ID prefixes must always be in uppercase.
 	private const size_t DISC_ID_SIZE = 10;
 

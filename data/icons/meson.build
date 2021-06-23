@@ -8,7 +8,7 @@ install_data(
 
 symbolic_dir = 'symbolic' / 'apps'
 install_data(
-  symbolic_dir / 'org.gnome.Games-symbolic.svg',
+  symbolic_dir / 'org.gnome.World.Highscore-symbolic.svg',
   install_dir: hicolor_dir / symbolic_dir,
   rename: '@0@-symbolic.svg'.format(application_id)
 )

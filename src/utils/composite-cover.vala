@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.CompositeCover : Object, Cover {
+public class Highscore.CompositeCover : Object, Cover {
 	private Cover[] covers;
 
 	public CompositeCover (Cover[] covers) {

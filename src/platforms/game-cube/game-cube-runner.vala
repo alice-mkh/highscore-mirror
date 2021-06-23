@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.GameCubeRunner : Runner {
+private class Highscore.GameCubeRunner : Runner {
 	public GameCubeRunner (Game game, CoreSource source) {
 		base (game, source);
 	}
@@ -23,7 +23,7 @@ private class Games.GameCubeRunner : Runner {
 	}
 
 	private void inject_override (string save_dir_path, string name) throws Error {
-		var file = File.new_for_uri (@"resource:///org/gnome/Games/platforms/game-cube/game-settings/$name.ini");
+		var file = File.new_for_uri (@"resource:///org/gnome/World/Highscore/platforms/game-cube/game-settings/$name.ini");
 
 		if (!file.query_exists ())
 			return;

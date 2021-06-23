@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/keyboard/keyboard-mapper.ui")]
-private class Games.KeyboardMapper : Gtk.Bin {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/keyboard/keyboard-mapper.ui")]
+private class Highscore.KeyboardMapper : Gtk.Bin {
 	public signal void finished (Retro.KeyJoypadMapping mapping);
 
 	[GtkChild]

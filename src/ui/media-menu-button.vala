@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/media-menu-button.ui")]
-private class Games.MediaMenuButton : Gtk.Bin {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/media-menu-button.ui")]
+private class Highscore.MediaMenuButton : Gtk.Bin {
 	[GtkChild]
 	private unowned Gtk.Image media_image;
 	[GtkChild]

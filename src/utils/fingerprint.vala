@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-namespace Games.Fingerprint {
+namespace Highscore.Fingerprint {
 	private string get_for_file_uri (Uri uri, size_t start, size_t? length) throws Error {
 		var file = uri.to_file ();
 		var istream = file.read ();

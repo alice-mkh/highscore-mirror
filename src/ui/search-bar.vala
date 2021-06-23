@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/search-bar.ui")]
-private class Games.SearchBar : Gtk.Bin {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/search-bar.ui")]
+private class Highscore.SearchBar : Gtk.Bin {
 	public string text { get; private set; }
 	public bool search_mode_enabled { get; set; }
 

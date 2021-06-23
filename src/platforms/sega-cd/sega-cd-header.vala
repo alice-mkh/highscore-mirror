@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 // Documentation: https://en.wikibooks.org/wiki/Genesis_Programming
-private class Games.SegaCDHeader : Object {
+private class Highscore.SegaCDHeader : Object {
 	public const size_t HEADER_LENGTH = 0x200;
 
 	private const size_t[] POSSIBLE_HEADER_OFFSETS = { 0x0, 0x10 };
@@ -106,7 +106,7 @@ private class Games.SegaCDHeader : Object {
 	}
 }
 
-errordomain Games.SegaCDError {
+errordomain Highscore.SegaCDError {
 	INVALID_HEADER,
 	INVALID_CUE_SHEET,
 	INVALID_FILE_TYPE,

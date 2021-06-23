@@ -1,8 +1,8 @@
 [Flatpak Ref]
-Title=Games (Nightly)
-Comment=Nightly version of GNOME Games
-Description=Games is a GNOME application to browse your video games library and to easily pick and play a game from it.
-Name=org.gnome.GamesDevel
+Title=Highscore (Nightly)
+Comment=Nightly version of Highscore
+Description=Highscore is a GNOME application to browse your video games library and to easily pick and play a game from it.
+Name=org.gnome.World.Highscore.Devel
 Branch=master
 Url=https://nightly.gnome.org/repo/
 IsRuntime=False

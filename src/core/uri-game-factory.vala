@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.UriGameFactory : Object {
+public class Highscore.UriGameFactory : Object {
 	private Platform platform;
 	private HashTable<Uri, Game> game_for_uri;
 	private unowned GameCallback game_added_callback;

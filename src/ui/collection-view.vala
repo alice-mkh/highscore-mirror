@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/collection-view.ui")]
-private class Games.CollectionView : Gtk.Box, UiView {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/collection-view.ui")]
+private class Highscore.CollectionView : Gtk.Box, UiView {
 	private const string CONTRIBUTE_URI = "https://wiki.gnome.org/Apps/Games/Contribute";
 
 	public signal void game_activated (Game game);

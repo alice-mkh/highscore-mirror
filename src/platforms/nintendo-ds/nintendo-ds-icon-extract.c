@@ -111,8 +111,8 @@ load_icon (gchar *tile_data, guint16 *palette_data)
 }
 
 GdkPixbuf *
-games_nintendo_ds_icon_extract (const char  *uri,
-		GError     **error)
+highscore_nintendo_ds_icon_extract (const char  *uri,
+                                    GError     **error)
 {
 	GFile *input;
 	GFileInputStream *stream;

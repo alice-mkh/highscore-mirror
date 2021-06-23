@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesCollectionListItem" parent="HdyActionRow">
+  <template class="HighscoreCollectionListItem" parent="HdyActionRow">
     <property name="visible">True</property>
     <property name="activatable-widget">check_button</property>
     <child type="prefix">

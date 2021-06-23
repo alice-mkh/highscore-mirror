@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.Directory : Object {
+public class Highscore.Directory : Object {
 	public delegate bool FileInfoTest (FileInfo file_info) throws Error;
 
 	private GLib.File file;

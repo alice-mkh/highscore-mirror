@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesPreferencesSubpageKeyboard" parent="GtkBin">
+  <template class="HighscorePreferencesSubpageKeyboard" parent="GtkBin">
     <property name="visible">True</property>
     <property name="can-focus">True</property>
     <child>
@@ -130,7 +130,7 @@
                   <object class="GtkLabel">
                     <property name="visible">True</property>
                     <property name="ellipsize">end</property>
-                    <property name="label" bind-source="GamesPreferencesSubpageKeyboard" bind-property="info-message" bind-flags="bidirectional"/>
+                    <property name="label" bind-source="HighscorePreferencesSubpageKeyboard" bind-property="info-message" bind-flags="bidirectional"/>
                   </object>
                 </child>
               </object>

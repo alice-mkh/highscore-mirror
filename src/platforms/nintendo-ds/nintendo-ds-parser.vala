@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.NintendoDsParser : GameParser {
+public class Highscore.NintendoDsParser : GameParser {
 	private Icon icon;
 
 	public NintendoDsParser (Platform platform, Uri uri) {

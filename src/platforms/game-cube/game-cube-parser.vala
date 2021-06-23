@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.GameCubeParser : GameParser {
+public class Highscore.GameCubeParser : GameParser {
 	private string uid;
 
 	public GameCubeParser (Platform platform, Uri uri) {

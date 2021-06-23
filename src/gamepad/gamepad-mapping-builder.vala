@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.GamepadMappingBuilder : Object {
+private class Highscore.GamepadMappingBuilder : Object {
 	private struct GamepadInputSource {
 		GamepadInput input;
 		string source;

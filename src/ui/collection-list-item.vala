@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/collection-list-item.ui")]
-private class Games.CollectionListItem : Hdy.ActionRow {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/collection-list-item.ui")]
+private class Highscore.CollectionListItem : Hdy.ActionRow {
 	public Collection collection { get; construct; }
 
 	construct {

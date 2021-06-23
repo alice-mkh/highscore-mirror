@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.FavoritesCollection : Object, Collection {
+private class Highscore.FavoritesCollection : Object, Collection {
 	private GameModel game_model;
 
 	private Database database;

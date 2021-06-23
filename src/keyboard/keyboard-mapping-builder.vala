@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.KeyboardMappingBuilder : Object {
+private class Highscore.KeyboardMappingBuilder : Object {
 	public Retro.KeyJoypadMapping mapping { get; private set; }
 
 	construct {

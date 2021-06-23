@@ -1,5 +1,5 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public interface Games.HeaderBarWidget : Gtk.Widget {
+public interface Highscore.HeaderBarWidget : Gtk.Widget {
 	public abstract bool block_autohide { get; }
 }

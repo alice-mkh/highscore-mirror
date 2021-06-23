@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.GriloMedia : Object {
+public class Highscore.GriloMedia : Object {
 	private const string SOURCE_NAME = "grl-thegamesdb";
 	private const string SOURCE_TAG = "games";
 

@@ -1,4 +1,4 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 #include <string.h>
 #include <stdio.h>
@@ -7,31 +7,31 @@
 #define SYSTEM_CNF "SYSTEM.CNF;1"
 #define PSX_EXE "PSX.EXE;1"
 
-typedef struct _PlayStationGamesDiscInfo {
+typedef struct _PlayStationHighscoreDiscInfo {
   gchar *label;
   gchar *exe;
-} PlayStationGamesDiscInfo;
+} PlayStationHighscoreDiscInfo;
 
 static gboolean
-games_disc_image_get_playstation_info (GamesDiscImage            *disc,
-                                       PlayStationGamesDiscInfo  *games_disc_image_info,
-                                       GCancellable              *cancellable,
-                                       GError                   **error)
+highscore_disc_image_get_playstation_info (HighscoreDiscImage            *disc,
+                                           PlayStationHighscoreDiscInfo  *highscore_disc_image_info,
+                                           GCancellable                  *cancellable,
+                                           GError                       **error)
 {
   gchar label_buffer[33] = "";
 
-  GamesDiscFileInfo *dir;
-  GamesDiscImageTime time;
+  HighscoreDiscFileInfo *dir;
+  HighscoreDiscImageTime time;
   guchar mdir[4096];
   gchar exe_buffer[256];
   gchar *ptr;
   gint items_read;
-  GamesDiscFrame frame;
+  HighscoreDiscFrame frame;
   gboolean success;
   GError *tmp_error = NULL;
 
-  games_disc_image_time_set_minute_second_frame (&time, 0, 2, 0x10);
-  success = games_disc_image_read_frame (disc, &time, &frame, cancellable, &tmp_error);
+  highscore_disc_image_time_set_minute_second_frame (&time, 0, 2, 0x10);
+  success = highscore_disc_image_read_frame (disc, &time, &frame, cancellable, &tmp_error);
   if (tmp_error != NULL) {
     g_propagate_error (error, tmp_error);
 
@@ -47,11 +47,11 @@ games_disc_image_get_playstation_info (GamesDiscImage            *disc,
   strncpy (label_buffer, (const char *) frame.mode2.content + 52, 32);
 
   // Skip head and sub, and go to the root directory record
-  dir = (GamesDiscFileInfo *) (frame.mode1.content + 156);
+  dir = (HighscoreDiscFileInfo *) (frame.mode1.content + 156);
 
-  games_disc_image_time_set_from_time_reference (&time, dir->extent);
+  highscore_disc_image_time_set_from_time_reference (&time, dir->extent);
 
-  success = games_disc_image_read_directory (disc, &time, mdir, cancellable, &tmp_error);
+  success = highscore_disc_image_read_directory (disc, &time, mdir, cancellable, &tmp_error);
   if (tmp_error != NULL) {
     g_propagate_error (error, tmp_error);
 
@@ -63,7 +63,7 @@ games_disc_image_get_playstation_info (GamesDiscImage            *disc,
 
   // Look for ststem configuration.
 
-  success = games_disc_image_get_file (disc, (GamesDiscFileInfo *) mdir, SYSTEM_CNF, &time, cancellable, &tmp_error);
+  success = highscore_disc_image_get_file (disc, (HighscoreDiscFileInfo *) mdir, SYSTEM_CNF, &time, cancellable, &tmp_error);
   if (tmp_error != NULL) {
     g_propagate_error (error, tmp_error);
 
@@ -71,7 +71,7 @@ games_disc_image_get_playstation_info (GamesDiscImage            *disc,
   }
 
   if (success) {
-    if (!games_disc_image_read_frame (disc, &time, &frame, cancellable, &tmp_error))
+    if (!highscore_disc_image_read_frame (disc, &time, &frame, cancellable, &tmp_error))
       return FALSE;
 
     if (tmp_error != NULL) {
@@ -85,7 +85,7 @@ games_disc_image_get_playstation_info (GamesDiscImage            *disc,
     items_read = sscanf ((char *) frame.mode1.content, "BOOT = cdrom:\\%255s", exe_buffer);
 
     if (items_read > 0) {
-      success = games_disc_image_get_file (disc, (GamesDiscFileInfo *) mdir, exe_buffer, &time, cancellable, &tmp_error);
+      success = highscore_disc_image_get_file (disc, (HighscoreDiscFileInfo *) mdir, exe_buffer, &time, cancellable, &tmp_error);
 
       if (tmp_error != NULL) {
         g_propagate_error (error, tmp_error);
@@ -94,9 +94,9 @@ games_disc_image_get_playstation_info (GamesDiscImage            *disc,
       }
 
       if (success) {
-        if (games_disc_image_info != NULL) {
-          games_disc_image_info->label = strndup (label_buffer, sizeof (label_buffer));
-          games_disc_image_info->exe = strndup (exe_buffer, sizeof (exe_buffer));
+        if (highscore_disc_image_info != NULL) {
+          highscore_disc_image_info->label = strndup (label_buffer, sizeof (label_buffer));
+          highscore_disc_image_info->exe = strndup (exe_buffer, sizeof (exe_buffer));
         }
 
         return TRUE;
@@ -108,7 +108,7 @@ games_disc_image_get_playstation_info (GamesDiscImage            *disc,
     items_read = sscanf ((char *) frame.mode1.content, "BOOT = cdrom:%255s", exe_buffer);
 
     if (items_read > 0) {
-      success = games_disc_image_get_file (disc, (GamesDiscFileInfo *) mdir, exe_buffer, &time, cancellable, &tmp_error);
+      success = highscore_disc_image_get_file (disc, (HighscoreDiscFileInfo *) mdir, exe_buffer, &time, cancellable, &tmp_error);
       if (tmp_error != NULL) {
         g_propagate_error (error, tmp_error);
 
@@ -116,9 +116,9 @@ games_disc_image_get_playstation_info (GamesDiscImage            *disc,
       }
 
       if (success) {
-        if (games_disc_image_info != NULL) {
-          games_disc_image_info->label = strndup (label_buffer, sizeof (label_buffer));
-          games_disc_image_info->exe = strndup (exe_buffer, sizeof (exe_buffer));
+        if (highscore_disc_image_info != NULL) {
+          highscore_disc_image_info->label = strndup (label_buffer, sizeof (label_buffer));
+          highscore_disc_image_info->exe = strndup (exe_buffer, sizeof (exe_buffer));
         }
 
         return TRUE;
@@ -147,7 +147,7 @@ games_disc_image_get_playstation_info (GamesDiscImage            *disc,
       ptr++;
     *ptr = '\0';
 
-    success = games_disc_image_get_file (disc, (GamesDiscFileInfo *) mdir, exe_buffer, &time, cancellable, &tmp_error);
+    success = highscore_disc_image_get_file (disc, (HighscoreDiscFileInfo *) mdir, exe_buffer, &time, cancellable, &tmp_error);
     if (tmp_error != NULL) {
       g_propagate_error (error, tmp_error);
 
@@ -155,9 +155,9 @@ games_disc_image_get_playstation_info (GamesDiscImage            *disc,
     }
 
     if (success) {
-      if (games_disc_image_info != NULL) {
-        games_disc_image_info->label = strndup (label_buffer, sizeof (label_buffer));
-        games_disc_image_info->exe = strndup (exe_buffer, sizeof (exe_buffer));
+      if (highscore_disc_image_info != NULL) {
+        highscore_disc_image_info->label = strndup (label_buffer, sizeof (label_buffer));
+        highscore_disc_image_info->exe = strndup (exe_buffer, sizeof (exe_buffer));
       }
 
       return TRUE;
@@ -168,7 +168,7 @@ games_disc_image_get_playstation_info (GamesDiscImage            *disc,
 
   // Look for the default executable.
 
-  success = games_disc_image_get_file (disc, (GamesDiscFileInfo *) mdir, PSX_EXE, &time, cancellable, &tmp_error);
+  success = highscore_disc_image_get_file (disc, (HighscoreDiscFileInfo *) mdir, PSX_EXE, &time, cancellable, &tmp_error);
   if (tmp_error != NULL) {
     g_propagate_error (error, tmp_error);
 
@@ -176,9 +176,9 @@ games_disc_image_get_playstation_info (GamesDiscImage            *disc,
   }
 
   if (success) {
-    if (games_disc_image_info != NULL) {
-      games_disc_image_info->label = strndup (label_buffer, sizeof (label_buffer));
-      games_disc_image_info->exe = strndup (PSX_EXE, sizeof (PSX_EXE));
+    if (highscore_disc_image_info != NULL) {
+      highscore_disc_image_info->label = strndup (label_buffer, sizeof (label_buffer));
+      highscore_disc_image_info->exe = strndup (PSX_EXE, sizeof (PSX_EXE));
     }
 
     return TRUE;
@@ -196,34 +196,34 @@ get_playstation_info (const gchar   *image_filename,
                       GCancellable  *cancellable,
                       GError       **error)
 {
-  GamesDiscImage disc = { 0 };
+  HighscoreDiscImage disc = { 0 };
   gboolean success;
   GError *tmp_error = NULL;
 
-  games_disc_image_open (&disc, image_filename, &tmp_error);
+  highscore_disc_image_open (&disc, image_filename, &tmp_error);
   if (tmp_error != NULL) {
     g_debug ("%s", tmp_error->message);
     g_error_free (tmp_error);
-    games_disc_image_dispose (&disc);
+    highscore_disc_image_dispose (&disc);
 
     return FALSE;
   }
 
-  PlayStationGamesDiscInfo games_disc_image_info = { 0 };
-  success = games_disc_image_get_playstation_info (&disc, &games_disc_image_info, cancellable, &tmp_error);
+  PlayStationHighscoreDiscInfo highscore_disc_image_info = { 0 };
+  success = highscore_disc_image_get_playstation_info (&disc, &highscore_disc_image_info, cancellable, &tmp_error);
   if (tmp_error != NULL) {
     g_debug ("%s", tmp_error->message);
     g_error_free (tmp_error);
-    games_disc_image_dispose (&disc);
+    highscore_disc_image_dispose (&disc);
 
     return FALSE;
   }
 
-  games_disc_image_dispose (&disc);
+  highscore_disc_image_dispose (&disc);
 
   if (success) {
-    *label = games_disc_image_info.label;
-    *exe = games_disc_image_info.exe;
+    *label = highscore_disc_image_info.label;
+    *exe = highscore_disc_image_info.exe;
 
     return TRUE;
   }

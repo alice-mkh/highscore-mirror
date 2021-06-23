@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public errordomain Games.RunnerError {
+public errordomain Highscore.RunnerError {
 	UNSUPPORTED_SYSTEM,
 	INVALID_GAME,
 	OTHER

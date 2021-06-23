@@ -1,4 +1,4 @@
-namespace Games.Nintendo3DsLayout {
+namespace Highscore.Nintendo3DsLayout {
 	private string get_option_value (ScreenLayout layout) {
 		switch (layout) {
 		case TOP_BOTTOM:

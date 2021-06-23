@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.SnapshotManager : Object {
+public class Highscore.SnapshotManager : Object {
 	private const int MAX_AUTOSAVES = 5;
 
 	public delegate void SnapshotFunc (Snapshot snapshot) throws Error;

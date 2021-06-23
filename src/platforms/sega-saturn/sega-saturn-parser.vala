@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.SegaSaturnParser : GameParser {
+public class Highscore.SegaSaturnParser : GameParser {
 	private const string CUE_MIME_TYPE = "application/x-cue";
 	private const string SEGA_SATURN_MIME_TYPE = "application/x-saturn-rom";
 

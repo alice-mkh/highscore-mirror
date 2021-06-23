@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.GamepadView : Gtk.DrawingArea {
+private class Highscore.GamepadView : Gtk.DrawingArea {
 	private struct InputState {
 		bool highlight;
 		double offset_x;

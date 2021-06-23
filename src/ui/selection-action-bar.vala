@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/selection-action-bar.ui")]
-private class Games.SelectionActionBar : Gtk.ActionBar {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/selection-action-bar.ui")]
+private class Highscore.SelectionActionBar : Gtk.ActionBar {
 	[GtkChild]
 	private unowned Gtk.Stack icon_stack;
 	[GtkChild]

@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.RecentlyPlayedCollection : Object, Collection {
+private class Highscore.RecentlyPlayedCollection : Object, Collection {
 	private GameModel game_model;
 
 	private Database database;

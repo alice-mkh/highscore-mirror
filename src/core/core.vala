@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+
+// This file is part of Highscore. License: GPL-3.0+
 
-public class Games.Core : Object {
+public class Highscore.Core : Object {
 	private Retro.CoreDescriptor core_descriptor;
 
 	public Core (Retro.CoreDescriptor core_descriptor) {

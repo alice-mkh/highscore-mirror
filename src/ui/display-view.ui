@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesDisplayView" parent="GtkBox">
+  <template class="HighscoreDisplayView" parent="GtkBox">
     <property name="orientation">vertical</property>
     <signal name="notify::is-showing-snapshots" handler="on_showing_snapshots_changed"/>
     <signal name="notify::can-fullscreen" handler="on_fullscreen_changed"/>
     <signal name="notify::is-fullscreen" handler="on_fullscreen_changed"/>
     <child>
-      <object class="GamesFullscreenBox" id="fullscreen_box">
+      <object class="HighscoreFullscreenBox" id="fullscreen_box">
         <property name="visible">True</property>
-        <property name="is-fullscreen" bind-source="GamesDisplayView" bind-property="is-fullscreen" bind-flags="bidirectional"/>
+        <property name="is-fullscreen" bind-source="HighscoreDisplayView" bind-property="is-fullscreen" bind-flags="bidirectional"/>
         <child type="titlebar">
           <object class="GtkStack" id="headerbar_stack">
             <property name="visible">True</property>
@@ -18,8 +18,8 @@
             <child>
               <object class="HdyHeaderBar" id="ingame_header_bar">
                 <property name="visible">True</property>
-                <property name="title" bind-source="GamesDisplayView" bind-property="game-title" bind-flags="bidirectional"/>
-                <property name="show-close-button" bind-source="GamesDisplayView" bind-property="is-fullscreen" bind-flags="bidirectional|sync-create|invert-boolean"/>
+                <property name="title" bind-source="HighscoreDisplayView" bind-property="game-title" bind-flags="bidirectional"/>
+                <property name="show-close-button" bind-source="HighscoreDisplayView" bind-property="is-fullscreen" bind-flags="bidirectional|sync-create|invert-boolean"/>
                 <child>
                   <object class="GtkButton" id="back">
                     <property name="visible">True</property>
@@ -118,7 +118,7 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GamesMediaMenuButton" id="media_button">
+                  <object class="HighscoreMediaMenuButton" id="media_button">
                     <signal name="notify::active" handler="update_fullscreen_box"/>
                   </object>
                   <packing>
@@ -126,7 +126,7 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GamesInputModeSwitcher" id="input_mode_switcher">
+                  <object class="HighscoreInputModeSwitcher" id="input_mode_switcher">
                     <property name="visible">False</property>
                   </object>
                   <packing>
@@ -138,7 +138,7 @@
             <child>
               <object class="HdyHeaderBar" id="snapshots_header_bar">
                 <property name="visible">True</property>
-                <property name="title" bind-source="GamesDisplayView" bind-property="game-title" bind-flags="bidirectional"/>
+                <property name="title" bind-source="HighscoreDisplayView" bind-property="game-title" bind-flags="bidirectional"/>
                 <child>
                   <object class="GtkButton">
                     <property name="sensitive">False</property>
@@ -207,7 +207,7 @@
               <object class="HdyFlap" id="display_flap">
                 <property name="visible">True</property>
                 <property name="flap-position">end</property>
-                <property name="reveal-flap" bind-source="GamesDisplayView" bind-property="is-showing-snapshots" bind-flags="bidirectional|sync-create"/>
+                <property name="reveal-flap" bind-source="HighscoreDisplayView" bind-property="is-showing-snapshots" bind-flags="bidirectional|sync-create"/>
                 <property name="locked">True</property>
                 <property name="swipe-to-open">False</property>
                 <property name="modal">False</property>
@@ -224,7 +224,7 @@
                       </object>
                     </child>
                     <child type="overlay">
-                      <object class="GamesFlashBox" id="flash_box"/>
+                      <object class="HighscoreFlashBox" id="flash_box"/>
                       <packing>
                         <property name="pass-through">True</property>
                       </packing>
@@ -232,7 +232,7 @@
                   </object>
                 </child>
                 <child type="flap">
-                  <object class="GamesSnapshotsList" id="snapshots_list">
+                  <object class="HighscoreSnapshotsList" id="snapshots_list">
                     <property name="visible">True</property>
                     <property name="halign">end</property>
                   </object>

@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private enum Games.SegaCDSystem {
+private enum Highscore.SegaCDSystem {
 	INVALID,
 	SEGA_CD,
 	SEGA_CD_32X,

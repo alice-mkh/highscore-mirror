@@ -1,8 +1,8 @@
 # List of source files containing translatable strings.
 # Please keep this file sorted alphabetically.
-data/org.gnome.Games.appdata.xml.in.in
-data/org.gnome.Games.desktop.in.in
-data/org.gnome.Games.gschema.xml
+data/org.gnome.World.Highscore.metainfo.xml.in.in
+data/org.gnome.World.Highscore.desktop.in.in
+data/org.gnome.World.Highscore.gschema.xml
 plugins/desktop/src/desktop-plugin.vala
 plugins/dreamcast/src/dreamcast-plugin.vala
 plugins/game-cube/src/game-cube-plugin.vala

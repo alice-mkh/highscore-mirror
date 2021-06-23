@@ -4,17 +4,17 @@
   <id>@appid@</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
-  <name>Games</name>
+  <name>Highscore</name>
   <summary>Simple game launcher for GNOME</summary>
 
   <description>
     <p>
-      Games is a GNOME 3 application to browse your video games library and to
+      Highscore is a GNOME 3 application to browse your video games library and to
       easily pick and play a game from it. It aims to do for games what Music
       already does for your music library.
     </p>
     <p>
-      You want to install Games if you just want a very simple and comfortable
+      You want to install Highscore if you just want a very simple and comfortable
       way to play your games and you don’t need advanced features such as
       speedrunning tools or video game development tools.
     </p>
@@ -250,7 +250,7 @@
   </releases>
 
   <provides>
-    <binary>gnome-games</binary>
+    <binary>@appid@</binary>
   </provides>
 
   <launchable type="desktop-id">@appid@.desktop</launchable>
@@ -261,7 +261,7 @@
   <project_group>GNOME</project_group>
   <developer_name>The GNOME Project</developer_name>
   <update_contact>kekun.plazas_at_laposte.net</update_contact>
-  <translation type="gettext">gnome-games</translation>
+  <translation type="gettext">highscore</translation>
 
   <content_rating type="oars-1.1">
     <content_attribute id="violence-cartoon">none</content_attribute>

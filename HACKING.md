@@ -4,11 +4,11 @@ You can install this project either manually (by command line) or with [Builder]
 ## Manual installation
 ### Get the official git repository
 ```shell
-git clone https://gitlab.gnome.org/GNOME/gnome-games.git
+git clone https://gitlab.gnome.org/World/highscore.git
 ```
 
 ### Get dependencies
-Games always requires the matching version of [RetroGTK](https://gitlab.gnome.org/GNOME/retro-gtk "RetroGTK GitLab"), [libmanette](https://gitlab.gnome.org/GNOME/libmanette "libmanette GitLab") and [libhandy](https://gitlab.gnome.org/GNOME/libhandy "libhandy"), so if you use the master version of Games, you need to use the master version of RetroGTK, libmanette and libhandy.
+Highscore always requires the matching version of [RetroGTK](https://gitlab.gnome.org/GNOME/retro-gtk "RetroGTK"), [libmanette](https://gitlab.gnome.org/GNOME/libmanette "libmanette") and [libhandy](https://gitlab.gnome.org/GNOME/libhandy "libhandy"), so if you use the main branch of Highscore, you need to use the development versions of RetroGTK, libmanette and libhandy.
 
 ### Prepare compilation
 ```shell
@@ -112,11 +112,11 @@ fetch_the_document ();
 
 * Prefer `foreach` over `for`.
 
-* Each class should go in a separate .vala file which should be named according to the class in it, but in kebab-case. E.g. the Games.GameSource class should go under game-source.vala.
+* Each class should go in a separate .vala file which should be named according to the class in it, but in kebab-case. E.g. the Highscore.GameSource class should go under game-source.vala.
 
 * Declare the namespace(s) of the class/errordomain with the class/errordomain itself. Like this:
 ```
-private class Games.Hello {
+private class Highscore.Hello {
 	...
 };
 ```
@@ -221,7 +221,7 @@ fetch_the_document ();
 
 * Don't use single statement blocks.
 
-* Each class should go in a separate .c and .h file which should be named according to the class in it, but in kebab-case. E.g. the Games.GameSource class should go under game-source.h and game-source.c.
+* Each class should go in a separate .c and .h file which should be named according to the class in it, but in kebab-case. E.g. the Highscore.GameSource class should go under game-source.h and game-source.c.
 
 * If a function returns several equally important values, they should all be given as out arguments. In other words, prefer this:
 ```

@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.Uri {
+public class Highscore.Uri {
 	private static Regex scheme_regex;
 
 	private string uri;

@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.GameinfoDoc : Object {
+public class Highscore.GameinfoDoc : Object {
 	private XmlDoc xml_doc;
 
 	public GameinfoDoc.from_data (uint8[] data) throws Error {
@@ -70,6 +70,6 @@ public class Games.GameinfoDoc : Object {
 	}
 }
 
-private errordomain Games.GameinfoError {
+private errordomain Highscore.GameinfoError {
 	DISC_NOT_FOUND,
 }

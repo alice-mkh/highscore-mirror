@@ -1,4 +1,4 @@
-project('gnome-games',
+project('highscore',
   ['vala', 'c'],
   version: '40.0',
   license: 'GPL3+',
@@ -14,13 +14,13 @@ if get_option('profile') == 'development'
   else
     version_suffix = '-@0@'.format (vcs_tag)
   endif
+  application_id = 'org.gnome.World.Highscore.Devel'
 else
   profile = ''
   name_suffix = ''
   version_suffix = ''
+  application_id = 'org.gnome.World.Highscore'
 endif
-
-application_id = 'org.gnome.Games@0@'.format(profile)
 
 gnome = import ('gnome')
 i18n = import('i18n')

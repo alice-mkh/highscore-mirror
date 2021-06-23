@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.CollectionModel : Object, ListModel {
+private class Highscore.CollectionModel : Object, ListModel {
 	public signal void collection_added (Collection collection);
 	public signal void collection_removed (Collection collection);
 

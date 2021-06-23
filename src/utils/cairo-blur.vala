@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-namespace Games.CairoBlur {
+namespace Highscore.CairoBlur {
 	public void blur_surface (Cairo.Surface surface, float radius) {
 		if (surface == null)
 			return;

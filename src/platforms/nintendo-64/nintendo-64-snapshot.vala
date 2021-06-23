@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.Nintendo64Snapshot : Snapshot {
+public class Highscore.Nintendo64Snapshot : Snapshot {
 	public Nintendo64Pak pak1 { get; set; }
 	public Nintendo64Pak pak2 { get; set; }
 	public Nintendo64Pak pak3 { get; set; }

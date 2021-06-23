@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private errordomain Games.CueSheetError {
+private errordomain Highscore.CueSheetError {
 	UNEXPECTED_TOKEN,
 	UNEXPECTED_EOL,
 	UNEXPECTED_EOF,

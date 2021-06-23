@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.PlatformRegister : Object {
+private class Highscore.PlatformRegister : Object {
 	private static PlatformRegister instance;
 	private HashTable<string, Platform> platforms;
 

@@ -1,8 +1,8 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 // Documentation: http://koti.kapsi.fi/~antime/sega/files/ST-040-R4-051795.pdf
 // Documentation: http://www.gamefaqs.com/saturn/916393-sega-saturn/faqs/26021
-private class Games.SegaSaturnHeader : Object {
+private class Highscore.SegaSaturnHeader : Object {
 	private const size_t[] HEADER_OFFSETS = { 0x00, 0x10 };
 
 	private const size_t MAGIC_OFFSET = 0x0;

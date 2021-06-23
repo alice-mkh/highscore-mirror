@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesNintendo64PakSwitcher" parent="GtkBin">
+  <template class="HighscoreNintendo64PakSwitcher" parent="GtkBin">
     <property name="visible">True</property>
     <child>
       <object class="GtkMenuButton" id="menu_button">

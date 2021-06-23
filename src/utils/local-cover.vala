@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.LocalCover : Object, Cover {
+public class Highscore.LocalCover : Object, Cover {
 	private Uri uri;
 	private bool resolved;
 	private File? file;

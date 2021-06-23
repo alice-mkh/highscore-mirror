@@ -1,9 +1,9 @@
 {
-    "app-id" : "org.gnome.GamesDevel",
+    "app-id" : "org.gnome.World.Highscore.Devel",
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "master",
     "sdk" : "org.gnome.Sdk",
-    "command" : "gnome-games",
+    "command" : "org.gnome.World.Highscore.Devel",
     "tags" : [
         "devel",
         "development",
@@ -19,11 +19,10 @@
         "--env=TRACKER_SPARQL_BACKEND=bus",
         "--share=network",
         "--device=all",
-        "--filesystem=host:ro",
-        "--metadata=X-DConf=migrate-path=/org/gnome/Games/"
+        "--filesystem=host:ro"
     ],
     "add-extensions": {
-        "org.gnome.Games.LibretroPlugin": {
+        "org.gnome.World.Highscore.LibretroPlugin": {
             "version": "stable",
             "directory": "lib/libretro/extra.d",
             "subdirectories": true,
@@ -198,7 +197,7 @@
             ]
         },
         {
-            "name" : "gnome-games",
+            "name" : "highscore",
             "buildsystem" : "meson",
             "builddir" : true,
             "config-opts" : [

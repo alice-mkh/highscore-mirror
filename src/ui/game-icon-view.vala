@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/game-icon-view.ui")]
-private class Games.GameIconView : Gtk.FlowBoxChild {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/game-icon-view.ui")]
+private class Highscore.GameIconView : Gtk.FlowBoxChild {
 	public signal void secondary_click ();
 
 	[GtkChild]

@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.Database : Object {
+private class Highscore.Database : Object {
 	private Sqlite.Database database;
 
 	private const string CREATE_RESOURCES_TABLE_QUERY = """

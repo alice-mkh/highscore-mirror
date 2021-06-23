@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-namespace Games {
+namespace Highscore {
 	private const GamepadButtonPath[] STANDARD_GAMEPAD_BUTTON_PATHS = {
 		{ { EventCode.EV_KEY, EventCode.BTN_EAST }, "east" },
 		{ { EventCode.EV_KEY, EventCode.BTN_SOUTH }, "south" },
@@ -60,7 +60,7 @@ namespace Games {
 		public static GamepadViewConfiguration get_default () {
 			GamepadViewConfiguration conf = {};
 
-			conf.svg_path = "/org/gnome/Games/gamepad/standard-gamepad.svg";
+			conf.svg_path = "/org/gnome/World/Highscore/gamepad/standard-gamepad.svg";
 			conf.button_paths = STANDARD_GAMEPAD_BUTTON_PATHS;
 			conf.analog_paths = STANDARD_GAMEPAD_ANALOG_PATHS;
 			conf.background_paths = BACKGROUND_PATHS;

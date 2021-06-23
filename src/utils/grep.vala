@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-namespace Games.Grep {
+namespace Highscore.Grep {
 	public size_t[] get_offsets (string filename, string text) {
 		var working_dir = Environment.get_current_dir ();
 		string[] args = { "grep", "--byte-offset", "--only-matching", "--text", text, "--", filename };

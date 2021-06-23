@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.KonamiCode : Object {
+private class Highscore.KonamiCode : Object {
 #if VALA_0_42
 	private const uint[] CODE_LOWER_KEYS = {
 #else

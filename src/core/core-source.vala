@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.CoreSource : Object {
+public class Highscore.CoreSource : Object {
 	private Platform platform;
 
 	private Retro.CoreDescriptor core_descriptor;
@@ -59,6 +59,6 @@ public class Games.CoreSource : Object {
 	}
 }
 
-private errordomain Games.CoreError {
+private errordomain Highscore.CoreError {
 	MODULE_NOT_FOUND,
 }

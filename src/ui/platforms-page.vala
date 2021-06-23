@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/platforms-page.ui")]
-private class Games.PlatformsPage : Gtk.Bin {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/platforms-page.ui")]
+private class Highscore.PlatformsPage : Gtk.Bin {
 	public signal void game_activated (Game game);
 	public signal void selected_items_changed ();
 

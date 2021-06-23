@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.WiiParser : GameParser {
+public class Highscore.WiiParser : GameParser {
 	private string uid;
 
 	public WiiParser (Platform platform, Uri uri) {

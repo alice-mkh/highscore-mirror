@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/undo-notification.ui")]
-private class Games.UndoNotification : Gtk.EventBox {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/undo-notification.ui")]
+private class Highscore.UndoNotification : Gtk.EventBox {
 	private const uint NOTIFICATION_TIMEOUT_SEC = 3;
 
 	public signal void undo ();

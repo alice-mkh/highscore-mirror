@@ -2,7 +2,7 @@
 
 # A replacement for `ninja dist` until it can exclude the `tools` directory.
 
-PROJECT=gnome-games
+PROJECT=highscore
 VERSION=$(grep -Pom1 "version:\s+'\K[\w.]+" ../meson.build)
 
 cd ..

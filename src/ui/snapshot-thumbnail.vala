@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.SnapshotThumbnail : Gtk.DrawingArea {
+private class Highscore.SnapshotThumbnail : Gtk.DrawingArea {
 	public const int THUMBNAIL_SIZE = 64;
 
 	private Snapshot _snapshot;

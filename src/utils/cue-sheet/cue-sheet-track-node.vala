@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.CueSheetTrackNode : Object {
+public class Highscore.CueSheetTrackNode : Object {
 	public CueSheetFileNode file { construct; get; }
 	public int track_number { construct; get; }
 	public CueSheetTrackMode track_mode { construct; get; }

@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-namespace Games.Unicode {
+namespace Highscore.Unicode {
 	public enum Encoding {
 		UTF_32BE,
 		UTF_32LE,

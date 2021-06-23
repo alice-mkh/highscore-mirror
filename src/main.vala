@@ -1,4 +1,4 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 int main (string[] args) {
 	Intl.bindtextdomain (Config.GETTEXT_PACKAGE, Config.GNOMELOCALEDIR);
@@ -13,7 +13,7 @@ int main (string[] args) {
 	// Needed for shortcuts window
 	typeof (ThemedIcon).ensure ();
 
-	var app = new Games.Application ();
+	var app = new Highscore.Application ();
 	var result = app.run (args);
 
 	Grl.deinit ();

@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/snapshots-list.ui")]
-private class Games.SnapshotsList : Gtk.Box {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/snapshots-list.ui")]
+private class Highscore.SnapshotsList : Gtk.Box {
 	[GtkChild]
 	private unowned Gtk.ListBox list_box;
 	[GtkChild]

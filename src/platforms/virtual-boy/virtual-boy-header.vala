@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 // Documentation: https://www.planetvb.com/content/downloads/documents/stsvb.html
-private class Games.VirtualBoyHeader : Object {
+private class Highscore.VirtualBoyHeader : Object {
 	private const size_t MAGIC_OFFSET = 0x20C;
 	private const uint8[] MAGIC_VALUE = { 0, 0, 0, 0, 0 };
 
@@ -62,7 +62,7 @@ private class Games.VirtualBoyHeader : Object {
 	}
 }
 
-errordomain Games.VirtualBoyError {
+errordomain Highscore.VirtualBoyError {
 	CANT_READ_FILE,
 	INVALID_FILE,
 	INVALID_SIZE,

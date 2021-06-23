@@ -41,13 +41,14 @@ mime_types = [
 ]
 
 desktop_conf = configuration_data()
+desktop_conf.set('appid', application_id)
 desktop_conf.set('icon', application_id)
 desktop_conf.set('mimetypes', ';'.join(mime_types) + ';')
 desktop_file = i18n.merge_file ('desktop-file',
   type: 'desktop',
   input: configure_file(
-    input: files('org.gnome.Games.desktop.in.in'),
-    output: 'org.gnome.Games.desktop.in',
+    input: files('org.gnome.World.Highscore.desktop.in.in'),
+    output: 'org.gnome.World.Highscore.desktop.in',
     configuration: desktop_conf
   ),
   output: '@0@.desktop'.format(application_id),
@@ -67,15 +68,15 @@ if desktop_file_validate.found()
   )
 endif
 
-appdata_conf = configuration_data()
-appdata_conf.set('appid', application_id)
-appdata_file = i18n.merge_file ('appdata-file',
+metainfo_conf = configuration_data()
+metainfo_conf.set('appid', application_id)
+metainfo_file = i18n.merge_file ('metainfo-file',
   input: configure_file(
-    input: files('org.gnome.Games.appdata.xml.in.in'),
-    output: 'org.gnome.Games.appdata.xml.in',
-    configuration: appdata_conf
+    input: files('org.gnome.World.Highscore.metainfo.xml.in.in'),
+    output: 'org.gnome.World.Highscore.metainfo.xml.in',
+    configuration: metainfo_conf
   ),
-  output: '@0@.appdata.xml'.format(application_id),
+  output: '@0@.metainfo.xml'.format(application_id),
   po_dir: podir,
   install: true,
   install_dir: datadir / 'metainfo'
@@ -86,7 +87,7 @@ if appstream_util.found()
   test(
     'validate-appdata', appstream_util,
     args: [
-      'validate-strict', '--nonet', appdata_file.full_path()
+      'validate-strict', '--nonet', metainfo_file.full_path()
     ]
   )
 endif
@@ -95,7 +96,7 @@ dbus_conf = configuration_data()
 dbus_conf.set('appid', application_id)
 dbus_conf.set('bindir', bindir)
 configure_file (
-  input: 'org.gnome.Games.service.in',
+  input: 'org.gnome.World.Highscore.service.in',
   output: '@0@.service'.format(application_id),
   configuration: dbus_conf,
   install: true,
@@ -105,8 +106,8 @@ configure_file (
 gsettings_conf = configuration_data ()
 gsettings_conf.set ('GETTEXT_PACKAGE', meson.project_name ())
 configure_file (
-  input: 'org.gnome.Games.gschema.xml',
-  output: 'org.gnome.Games.gschema.xml',
+  input: 'org.gnome.World.Highscore.gschema.xml',
+  output: 'org.gnome.World.Highscore.gschema.xml',
   configuration: gsettings_conf,
   install: true,
   install_dir: datadir / 'glib-2.0' / 'schemas',
@@ -117,7 +118,7 @@ search_provider_conf.set('appid', application_id)
 search_provider_conf.set('profile', profile)
 configure_file(
   configuration: search_provider_conf,
-  input: 'org.gnome.Games.SearchProvider.ini.in',
+  input: 'org.gnome.World.Highscore.SearchProvider.ini.in',
   install_dir: datadir / 'gnome-shell' / 'search-providers',
   install: true,
   output: '@0@.SearchProvider.ini'.format(application_id)
@@ -127,7 +128,7 @@ search_provider_dbus_conf = configuration_data()
 search_provider_dbus_conf.set('appid', application_id)
 search_provider_dbus_conf.set('libexecdir', libexecdir)
 configure_file (
-  input: 'org.gnome.Games.SearchProvider.service.in',
+  input: 'org.gnome.World.Highscore.SearchProvider.service.in',
   output: '@0@.SearchProvider.service'.format(application_id),
   configuration: search_provider_dbus_conf,
   install: true,

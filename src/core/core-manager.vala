@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.CoreManager : Object {
+public class Highscore.CoreManager : Object {
 	private static CoreManager instance;
 
 	private Retro.CoreDescriptor[] core_descriptors;
@@ -47,8 +47,8 @@ public class Games.CoreManager : Object {
 	}
 
 	private Settings get_settings (Platform platform) {
-		var path = "/org/gnome/Games/platforms/%s/".printf (platform.get_id ());
-		return new Settings.with_path ("org.gnome.Games.platforms", path);
+		var path = "/org/gnome/World/Highscore/platforms/%s/".printf (platform.get_id ());
+		return new Settings.with_path ("org.gnome.World.Highscore.platforms", path);
 	}
 
 	public void set_preferred_core (Platform platform, Retro.CoreDescriptor core_descriptor) {

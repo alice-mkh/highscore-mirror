@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.Application : Gtk.Application {
+public class Highscore.Application : Gtk.Application {
 	const string HELP_URI = "https://wiki.gnome.org/Apps/Games/Documentation";
 	const string TEST_QUERY = "SELECT nie:url(?f) WHERE { ?f fts:match 'test query to check tracker' }";
 
@@ -46,7 +46,7 @@ public class Games.Application : Gtk.Application {
 
 	construct {
 		Environment.set_prgname (Config.APPLICATION_ID);
-		Environment.set_application_name (_("Games"));
+		Environment.set_application_name (_("Highscore"));
 		Gtk.Window.set_default_icon_name (Config.APPLICATION_ID);
 		Environment.set_variable ("PULSE_PROP_media.role", "game", true);
 		Environment.set_variable ("PULSE_PROP_application.icon_name", Config.APPLICATION_ID, true);
@@ -90,7 +90,7 @@ public class Games.Application : Gtk.Application {
 	public static string get_data_dir () {
 		var data_dir = Environment.get_user_data_dir ();
 
-		return @"$data_dir/gnome-games";
+		return @"$data_dir/highscore";
 	}
 
 	public static string get_database_path () {
@@ -102,13 +102,13 @@ public class Games.Application : Gtk.Application {
 	public static string get_cache_dir () {
 		var cache_dir = Environment.get_user_cache_dir ();
 
-		return @"$cache_dir/gnome-games";
+		return @"$cache_dir/highscore";
 	}
 
 	public static string get_config_dir () {
 		var config_dir = Environment.get_user_config_dir ();
 
-		return @"$config_dir/gnome-games";
+		return @"$config_dir/highscore";
 	}
 
 	public static string get_platforms_dir () {
@@ -253,7 +253,7 @@ public class Games.Application : Gtk.Application {
 
 		var current_time = new DateTime.now_local ();
 		var creation_time = current_time.format ("%c");
-		var archive_filename = "gnome-games-save-data-%s.tar.gz".printf (creation_time);
+		var archive_filename = "highscore-save-data-%s.tar.gz".printf (creation_time);
 
 		chooser.set_current_name (archive_filename);
 
@@ -320,8 +320,8 @@ public class Games.Application : Gtk.Application {
 		Gtk.Settings.get_default ().gtk_application_prefer_dark_theme = true;
 
 		var icon_theme = Gtk.IconTheme.get_default ();
-		icon_theme.add_resource_path ("/org/gnome/Games/icons/");
-		icon_theme.add_resource_path ("/org/gnome/Games/gesture");
+		icon_theme.add_resource_path ("/org/gnome/World/Highscore/icons/");
+		icon_theme.add_resource_path ("/org/gnome/World/Highscore/gesture");
 	}
 
 	private async void run_by_uid (string uid) {
@@ -540,13 +540,13 @@ public class Games.Application : Gtk.Application {
 		dialog.transient_for = window;
 		dialog.modal = true;
 
-		dialog.program_name = _("GNOME Games") + Config.NAME_SUFFIX;
+		dialog.program_name = _("Highscore") + Config.NAME_SUFFIX;
 		dialog.logo_icon_name = Config.APPLICATION_ID;
 		dialog.comments = _("A video game player for GNOME");
 		dialog.version = Config.VERSION;
 
 		dialog.website = "https://wiki.gnome.org/Apps/Games";
-		dialog.website_label = _("Learn more about GNOME Games");
+		dialog.website_label = _("Learn more about Highscore");
 
 		dialog.license_type = Gtk.License.GPL_3_0;
 
@@ -579,7 +579,7 @@ public class Games.Application : Gtk.Application {
 
 	private static Gtk.CssProvider load_css (string css) {
 		var provider = new Gtk.CssProvider ();
-		provider.load_from_resource ("/org/gnome/Games/" + css);
+		provider.load_from_resource ("/org/gnome/World/Highscore/" + css);
 		return provider;
 	}
 

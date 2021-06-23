@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/collection-thumbnail.ui")]
-private class Games.CollectionThumbnail : Gtk.Bin {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/collection-thumbnail.ui")]
+private class Highscore.CollectionThumbnail : Gtk.Bin {
 	// This should match the number of grid children in the template
 	const uint N_ROWS = 2;
 	const uint N_COLUMNS = 2;

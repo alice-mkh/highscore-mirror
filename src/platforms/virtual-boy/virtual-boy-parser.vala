@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-public class Games.VirtualBoyParser : GameParser {
+public class Highscore.VirtualBoyParser : GameParser {
 	public VirtualBoyParser (Platform platform, Uri uri) {
 		base (platform, uri);
 	}

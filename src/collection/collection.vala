@@ -1,13 +1,13 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 // Collection types are in decreasing order of precedence while comparing between them.
-private enum Games.CollectionType {
+private enum Highscore.CollectionType {
 	AUTO,
 	USER,
 	PLACEHOLDER
 }
 
-private interface Games.Collection : Object {
+private interface Highscore.Collection : Object {
 	public signal void games_changed ();
 
 	public abstract bool is_empty { get; }

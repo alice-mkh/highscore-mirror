@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-namespace Games.DialogUtils {
+namespace Highscore.DialogUtils {
 	public async Gtk.ResponseType run_async (Gtk.Dialog dialog) {
 		var response = Gtk.ResponseType.CANCEL;
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/org/gnome/Games">
+  <gresource prefix="/org/gnome/World/Highscore">
     <file>gtk-style.css</file>
 
     <file>gamepad/standard-gamepad.svg</file>

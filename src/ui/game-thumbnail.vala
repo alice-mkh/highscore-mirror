@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.GameThumbnail : Gtk.DrawingArea {
+private class Highscore.GameThumbnail : Gtk.DrawingArea {
 	private const double EMBLEM_SCALE = 0.125;
 	private const double ICON_SCALE = 0.75;
 	private const double EMBLEM_MIN_SIZE = 16;

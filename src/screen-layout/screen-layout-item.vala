@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/screen-layout/screen-layout-item.ui")]
-private class Games.ScreenLayoutItem : Gtk.ListBoxRow {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/screen-layout/screen-layout-item.ui")]
+private class Highscore.ScreenLayoutItem : Gtk.ListBoxRow {
 	[GtkChild]
 	private unowned Gtk.Image icon;
 	[GtkChild]

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesSnapshotRow" parent="GtkListBoxRow">
+  <template class="HighscoreSnapshotRow" parent="GtkListBoxRow">
     <property name="visible">true</property>
     <style>
       <class name="snapshot-row"/>
@@ -18,7 +18,7 @@
             <property name="margin-start">2</property>
             <property name="margin-end">2</property>
             <child>
-              <object class="GamesSnapshotThumbnail" id="thumbnail">
+              <object class="HighscoreSnapshotThumbnail" id="thumbnail">
                 <property name="visible">true</property>
                 <property name="valign">start</property>
                 <property name="margin-top">7</property>

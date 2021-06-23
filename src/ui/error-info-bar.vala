@@ -1,7 +1,7 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/Games/ui/error-info-bar.ui")]
-private class Games.ErrorInfoBar : Gtk.Bin {
+[GtkTemplate (ui = "/org/gnome/World/Highscore/ui/error-info-bar.ui")]
+private class Highscore.ErrorInfoBar : Gtk.Bin {
 	[GtkChild]
 	private unowned Gtk.InfoBar info_bar;
 	[GtkChild]

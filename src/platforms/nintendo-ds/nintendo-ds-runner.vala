@@ -1,6 +1,6 @@
-// This file is part of GNOME Games. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
-private class Games.NintendoDsRunner : Runner {
+private class Highscore.NintendoDsRunner : Runner {
 	// Map the 1,2,3,4 key values to the 4 screen layouts of the Nintendo DS
 	private static HashTable<uint, ScreenLayout?> layouts;
 	private static HashTable<string, string> gap_overrides;
@@ -42,7 +42,7 @@ private class Games.NintendoDsRunner : Runner {
 		gap_overrides = new HashTable<string, string> (str_hash, str_equal);
 
 		try {
-			var bytes = resources_lookup_data ("/org/gnome/Games/platforms/nintendo-ds/layout-overrides", ResourceLookupFlags.NONE);
+			var bytes = resources_lookup_data ("/org/gnome/World/Highscore/platforms/nintendo-ds/layout-overrides", ResourceLookupFlags.NONE);
 			var text = (string) bytes.get_data ();
 			var lines = text.split ("\n");
 

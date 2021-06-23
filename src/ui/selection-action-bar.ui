@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk+" version="3.24"/>
-  <template class="GamesSelectionActionBar" parent="GtkActionBar">
+  <template class="HighscoreSelectionActionBar" parent="GtkActionBar">
     <property name="visible">True</property>
     <property name="sensitive">False</property>
     <child>
       <object class="GtkBox">
-        <property name="visible" bind-source="GamesSelectionActionBar" bind-property="show-game-actions"/>
+        <property name="visible" bind-source="HighscoreSelectionActionBar" bind-property="show-game-actions"/>
         <property name="hexpand">True</property>
         <property name="spacing">6</property>
         <child>
@@ -60,7 +60,7 @@
         </child>
         <child>
           <object class="GtkButton">
-            <property name="visible" bind-source="GamesSelectionActionBar" bind-property="show-remove-button"/>
+            <property name="visible" bind-source="HighscoreSelectionActionBar" bind-property="show-remove-button"/>
             <property name="label" translatable="yes">_Remove</property>
             <property name="use-underline">True</property>
             <property name="action-name">view.remove-from-collection</property>
@@ -77,7 +77,7 @@
     </child>
     <child>
       <object class="GtkButton">
-        <property name="visible" bind-source="GamesSelectionActionBar" bind-property="show-remove-collection-button"/>
+        <property name="visible" bind-source="HighscoreSelectionActionBar" bind-property="show-remove-collection-button"/>
         <property name="label" translatable="yes">_Remove</property>
         <property name="use-underline">True</property>
         <property name="action-name">view.remove-collection</property>

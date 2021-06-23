@@ -1,8 +1,8 @@
-app-id: org.gnome.Games.UnitTests
+app-id: org.gnome.World.Highscore.UnitTests
 runtime: org.gnome.Platform
 runtime-version: master
 sdk: org.gnome.Sdk
-command: games-unit-tests
+command: highscore-unit-tests
 tags:
   - devel
   - development
@@ -49,12 +49,12 @@ modules:
   - medias/the-nomad-2-trapped.json
   - tests/test-data.json
 
-  - name: games-unit-tests
+  - name: highscore-unit-tests
     buildsystem: simple
     build-commands:
       - mkdir -p /app/bin/
-      - install -m755 -pD games-unit-tests /app/bin/games-unit-tests
-      - install -m755 -pD org.gnome.Games.UnitTests.desktop /app/share/applications/org.gnome.Games.UnitTests.desktop
+      - install -m755 -pD highscore-unit-tests /app/bin/highscore-unit-tests
+      - install -m755 -pD org.gnome.World.Highscore.UnitTests.desktop /app/share/applications/org.gnome.World.Highscore.UnitTests.desktop
     sources:
       - type: script
         commands:
@@ -65,10 +65,10 @@ modules:
           - /app/libexec/installed-tests/retro-gtk-1/retro-reftest /app/tests/mgba.nomad2_full.test 2>&1
           - /app/libexec/installed-tests/retro-gtk-1/retro-reftest /app/tests/nestopia.240pee.test 2>&1
           - /app/libexec/installed-tests/retro-gtk-1/retro-reftest /app/tests/pcsx_rearmed.240pTestSuitePS1.test 2>&1
-        dest-filename: games-unit-tests
+        dest-filename: highscore-unit-tests
       - type: file
-        path: org.gnome.Games.UnitTests.desktop
-        dest-filename: org.gnome.Games.UnitTests.desktop
+        path: org.gnome.World.Highscore.UnitTests.desktop
+        dest-filename: org.gnome.World.Highscore.UnitTests.desktop
 
   - name: retro-gtk
     buildsystem: meson

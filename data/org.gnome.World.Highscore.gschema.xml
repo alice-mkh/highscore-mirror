@@ -1,16 +1,16 @@
 <schemalist>
-  <enum id="org.gnome.Games.video-filters">
+  <enum id="org.gnome.World.Highscore.video-filters">
     <value nick="smooth" value="0"/>
     <value nick="sharp" value="1"/>
     <value nick="crt" value="2"/>
   </enum>
-  <schema path="/org/gnome/Games/" id="org.gnome.Games" gettext-domain="gnome-games">
+  <schema path="/org/gnome/World/Highscore/" id="org.gnome.World.Highscore" gettext-domain="highscore">
     <key name='fullscreen' type='b'>
       <default>false</default>
       <summary>Fullscreen</summary>
       <description>Whether the games should be displayed in full screen or not.</description>
     </key>
-    <key name='video-filter' enum='org.gnome.Games.video-filters'>
+    <key name='video-filter' enum='org.gnome.World.Highscore.video-filters'>
       <default>'smooth'</default>
       <summary>Video filter</summary>
       <description>Filter for the game video output. Allowed values are: “smooth” (blurry pixels), “sharp” (blocky pixels), “crt” (CRT emulation).</description>
@@ -26,7 +26,7 @@
       <description>Window size (width and height).</description>
     </key>
   </schema>
-  <schema id="org.gnome.Games.platforms" gettext-domain="gnome-games">
+  <schema id="org.gnome.World.Highscore.platforms" gettext-domain="highscore">
     <key name="preferred-core" type="s">
       <default>''</default>
       <summary>Preferred core</summary>
