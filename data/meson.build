@@ -87,7 +87,7 @@ if appstream_util.found()
   test(
     'validate-appdata', appstream_util,
     args: [
-      'validate-strict', '--nonet', metainfo_file.full_path()
+      'validate', '--nonet', metainfo_file.full_path()
     ]
   )
 endif
