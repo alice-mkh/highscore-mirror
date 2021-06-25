@@ -99,7 +99,7 @@ private class Highscore.GameThumbnail : Gtk.Widget {
 	}
 
 	private void get_cover (DrawingContext context, out Gdk.Paintable cover) {
-		var cover_size = int.min (context.width, context.height) * scale_factor;
+		var cover_size = int.min (context.width, context.height);
 
 		if (cover_size != last_cover_size || scale_factor != last_scale_factor) {
 			cover_paintable = null;
