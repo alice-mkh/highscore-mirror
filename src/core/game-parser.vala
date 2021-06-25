@@ -19,6 +19,10 @@ public class Highscore.GameParser : Object {
 		return Filename.get_title (uri);
 	}
 
+	public virtual Cover? get_cover () {
+		return null;
+	}
+
 	public virtual Icon? get_icon () {
 		return null;
 	}
