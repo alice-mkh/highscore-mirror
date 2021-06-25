@@ -193,15 +193,26 @@ public class Highscore.CoverLoader : Object {
 		cr.restore ();
 	}
 
+	private Gdk.Pixbuf load_pixbuf_from_file_at_scale (File file, int width, int height, bool is_tiny) throws Error {
+		if (is_tiny) {
+			var pixbuf = new Gdk.Pixbuf.from_file (file.get_path ());
+			return pixbuf = pixbuf.scale_simple (width, height, Gdk.InterpType.NEAREST);
+		}
+		else
+			return new Gdk.Pixbuf.from_file_at_scale (file.get_path (), width, height, false);
+	}
+
 	private Gdk.Pixbuf? create_cover_thumbnail (File file, int size, int scale_factor) {
 		Gdk.Pixbuf overlay_pixbuf, blur_pixbuf;
 		int overlay_x, overlay_y;
 		int width, height, zoom_width, zoom_height;
 		double aspect_ratio;
+		bool is_tiny;
 
 		Gdk.Pixbuf.get_file_info (file.get_path (), out width, out height);
 
 		aspect_ratio = (double) width / height;
+		is_tiny = width <= TINY_ICON_SIZE && height <= TINY_ICON_SIZE;
 
 		if (height >= width) {
 			height = size;
@@ -226,7 +237,7 @@ public class Highscore.CoverLoader : Object {
 
 		if (width == height) {
 			try {
-				return new Gdk.Pixbuf.from_file_at_scale (file.get_path (), width, height, false);
+				return load_pixbuf_from_file_at_scale (file, width, height, is_tiny);
 			}
 			catch (Error e) {
 				critical ("Failed to load cover: %s", e.message);
@@ -237,7 +248,7 @@ public class Highscore.CoverLoader : Object {
 		var cr = new Cairo.Context (image_surface);
 
 		try {
-			overlay_pixbuf = new Gdk.Pixbuf.from_file_at_scale (file.get_path (), width, height, false);
+			overlay_pixbuf = load_pixbuf_from_file_at_scale (file, width, height, is_tiny);
 			blur_pixbuf = new Gdk.Pixbuf.from_file_at_scale (file.get_path (), zoom_width, zoom_height, false);
 		}
 		catch (Error e) {
