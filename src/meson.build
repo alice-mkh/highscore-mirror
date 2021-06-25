@@ -36,7 +36,6 @@ vala_sources = [
   'core/game-collection.vala',
   'core/game-model.vala',
   'core/game-parser.vala',
-  'core/icon.vala',
   'core/input-capabilities.vala',
   'core/input-mode.vala',
   'core/media.vala',
@@ -56,7 +55,6 @@ vala_sources = [
   'database/database-uri-source.vala',
 
   'dummy/dummy-cover.vala',
-  'dummy/dummy-icon.vala',
 
   'gamepad/gamepad-controller.vala',
   'gamepad/gamepad-dpad.vala',

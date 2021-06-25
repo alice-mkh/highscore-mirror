@@ -5,13 +5,12 @@ public class Highscore.CoverLoader : Object {
 	const double SHADOW_FACTOR = 20.0 / 128;
 	const uint TINY_ICON_SIZE = 32;
 
-	public delegate void CoverReadyCallback (int scale_factor, int cover_size, Gdk.Paintable? cover_paintable, int icon_size, Gdk.Paintable? icon_paintable);
+	public delegate void CoverReadyCallback (int scale_factor, int cover_size, Gdk.Paintable? cover_paintable);
 
 	private struct CoverRequest {
 		Game game;
 		int scale_factor;
 		int cover_size;
-		int icon_size;
 		unowned CoverReadyCallback cb;
 	}
 
@@ -23,9 +22,9 @@ public class Highscore.CoverLoader : Object {
 		thread = new Thread<void> (null, run_loader_thread);
 	}
 
-	private void run_callback (CoverRequest request, int scale_factor, int cover_size, Gdk.Paintable? cover_paintable, int icon_size, Gdk.Paintable? icon_paintable) {
+	private void run_callback (CoverRequest request, int scale_factor, int cover_size, Gdk.Paintable? cover_paintable) {
 		Idle.add (() => {
-			request.cb (scale_factor, cover_size, cover_paintable, icon_size, icon_paintable);
+			request.cb (scale_factor, cover_size, cover_paintable);
 			return Source.REMOVE;
 		});
 	}
@@ -46,60 +45,19 @@ public class Highscore.CoverLoader : Object {
 		return Gdk.Texture.for_pixbuf (pixbuf);
 	}
 
-	private Gdk.Paintable? try_load_icon (Game game, int size, int scale_factor) {
-		var paintable = load_cache_from_disk (game, size, scale_factor, "icons");
-		if (paintable != null)
-			return paintable;
-
-		var icon = game.get_icon ().get_icon ();
-		if (icon == null)
-			return null;
-
-		var display = Gdk.Display.get_default ();
-		var theme = Gtk.IconTheme.get_for_display (display);
-		var lookup_flags = Gtk.IconLookupFlags.FORCE_REGULAR;
-		paintable = theme.lookup_by_gicon (icon, -1, -1, Gtk.TextDirection.LTR, lookup_flags);
-
-		if (paintable == null)
-			return null;
-
-		var width = paintable.get_intrinsic_width ();
-		var height = paintable.get_intrinsic_height ();
-		var image_surface = new Cairo.ImageSurface (Cairo.Format.ARGB32, width, height);
-		var cr = new Cairo.Context (image_surface);
-
-		var snapshot = new Gtk.Snapshot ();
-		paintable.snapshot (snapshot, width, height);
-		var node = snapshot.free_to_node ();
-		node.draw (cr);
-
-		var pixbuf = Gdk.pixbuf_get_from_surface (image_surface, 0, 0, width, height);
-
-		if (width <= TINY_ICON_SIZE)
-			pixbuf = pixbuf.scale_simple (size, size, Gdk.InterpType.NEAREST);
-
-		save_cache_to_disk (game, pixbuf, size, scale_factor, "icons");
-
-		return Gdk.Texture.for_pixbuf (pixbuf);
-	}
-
 	private void run_loader_thread () {
 		while (true) {
 			var request = request_queue.pop ();
 			var game = request.game;
 			var scale_factor = request.scale_factor;
 			var cover_size = request.cover_size;
-			var icon_size = request.icon_size;
 
 			var cover_paintable = try_load_cover (game, cover_size, scale_factor);
 			if (cover_paintable != null)
-				run_callback (request, scale_factor, cover_size, cover_paintable, icon_size, null);
-
-			var icon_paintable = try_load_icon (game, icon_size, scale_factor);
+				run_callback (request, scale_factor, cover_size, cover_paintable);
 
 			run_callback (request, scale_factor,
-			              cover_size, cover_paintable,
-			              icon_size, icon_paintable);
+			              cover_size, cover_paintable);
 		}
 	}
 
@@ -297,7 +255,7 @@ public class Highscore.CoverLoader : Object {
 		return Gdk.pixbuf_get_from_surface (image_surface, 0, 0, size, size);
 	}
 
-	public void fetch_cover (Game game, int scale_factor, int cover_size, int icon_size, CoverReadyCallback cb) {
-		request_queue.push ({ game, scale_factor, cover_size, icon_size, cb });
+	public void fetch_cover (Game game, int scale_factor, int cover_size, CoverReadyCallback cb) {
+		request_queue.push ({ game, scale_factor, cover_size, cb });
 	}
 }

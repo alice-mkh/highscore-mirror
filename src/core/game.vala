@@ -11,7 +11,6 @@ public class Highscore.Game : Object {
 	public bool is_favorite { get; set; }
 	public DateTime? last_played { get; set; }
 
-	private Icon game_icon;
 	private Cover game_cover;
 
 	public Game (Uid uid, Uri uri, string title, Platform platform) {
@@ -19,17 +18,6 @@ public class Highscore.Game : Object {
 		this.uri = uri;
 		this.title = title;
 		this.platform = platform;
-	}
-
-	public Icon get_icon () {
-		if (game_icon == null)
-			game_icon = new DummyIcon ();
-
-		return game_icon;
-	}
-
-	public void set_icon (Icon icon) {
-		game_icon = icon;
 	}
 
 	public Cover get_cover () {

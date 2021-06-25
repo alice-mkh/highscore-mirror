@@ -134,14 +134,10 @@ public class Highscore.UriGameFactory : Object {
 			new GriloCover (media, uid),
 			parser.get_cover ()}
 		);
-		var icon = parser.get_icon ();
 
 		var game = new Game (uid, parser.uri, title, platform);
 		game.set_cover (cover);
 		game.media_set = media_set;
-
-		if (icon != null)
-			game.set_icon (icon);
 
 		return game;
 	}

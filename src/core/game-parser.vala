@@ -23,10 +23,6 @@ public class Highscore.GameParser : Object {
 		return null;
 	}
 
-	public virtual Icon? get_icon () {
-		return null;
-	}
-
 	public virtual string? get_media_id () {
 		return null;
 	}
