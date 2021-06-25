@@ -131,7 +131,8 @@ public class Highscore.UriGameFactory : Object {
 		var media = new GriloMedia (title, platform.get_presentation_mime_type ());
 		var cover = new CompositeCover ({
 			new LocalCover (parser.uri),
-			new GriloCover (media, uid)}
+			new GriloCover (media, uid),
+			parser.get_cover ()}
 		);
 		var icon = parser.get_icon ();
 
