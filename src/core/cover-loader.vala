@@ -34,12 +34,12 @@ public class Highscore.CoverLoader : Object {
 		if (paintable != null)
 			return paintable;
 
-		var file = game.get_cover ().get_cover ();
+		var cover = game.get_cover ();
 
-		if (file == null)
+		if (cover.get_cover () == null)
 			return null;
 
-		var pixbuf = create_cover_thumbnail (file, size, scale_factor);
+		var pixbuf = create_cover_thumbnail (cover, size, scale_factor);
 		save_cache_to_disk (game, pixbuf, size, scale_factor, "covers");
 
 		return Gdk.Texture.for_pixbuf (pixbuf);
@@ -151,12 +151,15 @@ public class Highscore.CoverLoader : Object {
 		cr.restore ();
 	}
 
-	private Gdk.Pixbuf? create_cover_thumbnail (File file, int size, int scale_factor) {
+	private Gdk.Pixbuf? create_cover_thumbnail (Cover cover, int size, int scale_factor) {
+		var file = cover.get_cover ();
 		Gdk.Pixbuf overlay_pixbuf, blur_pixbuf;
 		int overlay_x, overlay_y;
 		int width, height, zoom_width, zoom_height;
 		double aspect_ratio;
 		bool is_tiny;
+
+		assert (file != null);
 
 		Gdk.Pixbuf.get_file_info (file.get_path (), out width, out height);
 
@@ -188,18 +191,25 @@ public class Highscore.CoverLoader : Object {
 		var cr = new Cairo.Context (image_surface);
 
 		try {
-			if (is_tiny) {
-				var pixbuf = new Gdk.Pixbuf.from_file (file.get_path ());
-				overlay_pixbuf = pixbuf = pixbuf.scale_simple (width, height, Gdk.InterpType.NEAREST);
-			}
-			else
-				overlay_pixbuf = new Gdk.Pixbuf.from_file_at_scale (file.get_path (), width, height, false);
-			blur_pixbuf = new Gdk.Pixbuf.from_file_at_scale (file.get_path (), zoom_width, zoom_height, false);
+			var pixbuf = new Gdk.Pixbuf.from_file (file.get_path ());
+			var interpolation = is_tiny ? Gdk.InterpType.NEAREST :
+			                              Gdk.InterpType.HYPER;
+			overlay_pixbuf = pixbuf.scale_simple (width, height, interpolation);
+			blur_pixbuf = pixbuf.scale_simple (zoom_width, zoom_height, Gdk.InterpType.HYPER);
 		}
 		catch (Error e) {
 			critical ("Failed to load cover image: %s", e.message);
 			return null;
 		}
+
+		cr.save ();
+
+		var rgba = cover.get_backround_color ();
+		cr.set_source_rgb (rgba.red, rgba.green, rgba.blue);
+		cr.rectangle (0, 0, size, size);
+		cr.fill ();
+
+		cr.restore ();
 
 		cr.save ();
 
