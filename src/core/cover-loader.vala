@@ -151,15 +151,6 @@ public class Highscore.CoverLoader : Object {
 		cr.restore ();
 	}
 
-	private Gdk.Pixbuf load_pixbuf_from_file_at_scale (File file, int width, int height, bool is_tiny) throws Error {
-		if (is_tiny) {
-			var pixbuf = new Gdk.Pixbuf.from_file (file.get_path ());
-			return pixbuf = pixbuf.scale_simple (width, height, Gdk.InterpType.NEAREST);
-		}
-		else
-			return new Gdk.Pixbuf.from_file_at_scale (file.get_path (), width, height, false);
-	}
-
 	private Gdk.Pixbuf? create_cover_thumbnail (File file, int size, int scale_factor) {
 		Gdk.Pixbuf overlay_pixbuf, blur_pixbuf;
 		int overlay_x, overlay_y;
@@ -193,20 +184,16 @@ public class Highscore.CoverLoader : Object {
 			overlay_y = (int) ((width - height) / 2);
 		}
 
-		if (width == height) {
-			try {
-				return load_pixbuf_from_file_at_scale (file, width, height, is_tiny);
-			}
-			catch (Error e) {
-				critical ("Failed to load cover: %s", e.message);
-			}
-		}
-
 		var image_surface = new Cairo.ImageSurface (Cairo.Format.ARGB32, size, size);
 		var cr = new Cairo.Context (image_surface);
 
 		try {
-			overlay_pixbuf = load_pixbuf_from_file_at_scale (file, width, height, is_tiny);
+			if (is_tiny) {
+				var pixbuf = new Gdk.Pixbuf.from_file (file.get_path ());
+				overlay_pixbuf = pixbuf = pixbuf.scale_simple (width, height, Gdk.InterpType.NEAREST);
+			}
+			else
+				overlay_pixbuf = new Gdk.Pixbuf.from_file_at_scale (file.get_path (), width, height, false);
 			blur_pixbuf = new Gdk.Pixbuf.from_file_at_scale (file.get_path (), zoom_width, zoom_height, false);
 		}
 		catch (Error e) {
@@ -216,7 +203,7 @@ public class Highscore.CoverLoader : Object {
 
 		cr.save ();
 
-		if (height >= width) {
+		if (height > width) {
 			var blur_y = (int) ((double) (height - width) / 2);
 
 			draw_cover_blur_rect (cr, blur_pixbuf, size, scale_factor, false,
@@ -231,7 +218,7 @@ public class Highscore.CoverLoader : Object {
 			                      overlay_x + width, blur_y,
 			                      size - width - overlay_x, size);
 		}
-		else {
+		else if (height < width) {
 			var blur_x = (int) ((double) (width - height) / 2);
 
 			draw_cover_blur_rect (cr, blur_pixbuf, size, scale_factor, false,
