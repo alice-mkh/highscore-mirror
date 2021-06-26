@@ -133,17 +133,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 	private CollectionManager collection_manager;
 	private KonamiCode konami_code;
-	private SimpleActionGroup action_group;
-	private const ActionEntry[] action_entries = {
-		{ "select-all",             select_all },
-		{ "select-none",            select_none },
-		{ "toggle-select",          toggle_select },
-		{ "favorite-action",        favorite_action },
-		{ "add-to-collection",      add_to_collection },
-		{ "remove-collection",      remove_collection },
-		{ "rename-collection",      rename_collection },
-		{ "remove-from-collection", remove_from_collection }
-	};
 
 	private Binding title_binding;
 
@@ -163,10 +152,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		konami_code = new KonamiCode (window);
 		konami_code.code_performed.connect (on_konami_code_performed);
 
-		action_group = new SimpleActionGroup ();
-		action_group.add_action_entries (action_entries, this);
-		window.insert_action_group ("view", action_group);
-
 		update_add_game_availablity ();
 		update_available_selection_actions ();
 		on_selection_mode_changed ();
@@ -177,10 +162,58 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 		install_property_action ("view.search", "search-mode");
 
+		install_action ("view.select-all", null, widget => {
+			var self = widget as CollectionView;
+
+			self.select_all ();
+		});
+
+		install_action ("view.select-none", null, widget => {
+			var self = widget as CollectionView;
+
+			self.select_none ();
+		});
+
+		install_action ("view.toggle-select", null, widget => {
+			var self = widget as CollectionView;
+
+			self.toggle_select ();
+		});
+
 		install_action ("view.exit-selection-mode", null, widget => {
 			var self = widget as CollectionView;
 
 			self.toggle_select ();
+		});
+
+		install_action ("view.favorite", null, widget => {
+			var self = widget as CollectionView;
+
+			self.do_favorite ();
+		});
+
+		install_action ("view.add-to-collection", null, widget => {
+			var self = widget as CollectionView;
+
+			self.add_to_collection ();
+		});
+
+		install_action ("view.remove-from-collection", null, widget => {
+			var self = widget as CollectionView;
+
+			self.remove_from_collection ();
+		});
+
+		install_action ("view.remove-collection", null, widget => {
+			var self = widget as CollectionView;
+
+			self.remove_collection ();
+		});
+
+		install_action ("view.rename-collection", null, widget => {
+			var self = widget as CollectionView;
+
+			self.rename_collection ();
 		});
 	}
 
@@ -362,7 +395,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		});
 	}
 
-	private void favorite_action () {
+	private void do_favorite () {
 		collection_manager.toggle_favorite (get_currently_selected_games ());
 
 		if (viewstack.visible_child == collections_page &&

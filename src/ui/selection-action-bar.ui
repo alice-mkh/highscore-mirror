@@ -8,7 +8,7 @@
         <child type="start">
           <object class="GtkButton" id="favorite_button">
             <property name="visible" bind-source="HighscoreSelectionActionBar" bind-property="show-game-actions" bind-flags="sync-create"/>
-            <property name="action-name">view.favorite-action</property>
+            <property name="action-name">view.favorite</property>
             <property name="tooltip-text" translatable="yes">Add/Remove selected games to favorite</property>
             <style>
               <class name="image-button"/>
