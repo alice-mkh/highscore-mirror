@@ -143,11 +143,6 @@ private class Highscore.ApplicationWindow : Adw.ApplicationWindow {
 	}
 
 	[GtkCallback]
-	public bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
-		return current_view.on_key_pressed (keycode, keyval, state);
-	}
-
-	[GtkCallback]
 	public void on_button_pressed (Gtk.GestureClick gesture, int n_press, double x, double y) {
 		uint button = gesture.get_current_button ();
 

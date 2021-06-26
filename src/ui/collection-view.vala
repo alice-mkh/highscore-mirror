@@ -263,10 +263,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		return false;
 	}
 
-	public bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
-		return false;
-	}
-
 	public bool gamepad_button_press_event (Manette.Event event) {
 		if (!window.is_active)
 			return false;

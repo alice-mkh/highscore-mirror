@@ -235,10 +235,6 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		return false;
 	}
 
-	public bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
-		return false;
-	}
-
 	private void create_new_snapshot () {
 		runner.pause ();
 		runner.try_create_snapshot (false);
