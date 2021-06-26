@@ -142,6 +142,12 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 	}
 
 	static construct {
+		install_action ("display.create-snapshot", null, widget => {
+			var self = widget as DisplayView;
+
+			self.create_new_snapshot ();
+		});
+
 		install_action ("display.load-snapshot", null, widget => {
 			var self = widget as DisplayView;
 
@@ -162,10 +168,19 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 
 		install_property_action ("display.fullscreen", "is-fullscreen");
 
+		add_binding_action (Gdk.Key.a, Gdk.ModifierType.CONTROL_MASK,
+		                    "display.show-snapshots", null);
+		add_binding_action (Gdk.Key.s, Gdk.ModifierType.CONTROL_MASK,
+		                    "display.create-snapshot", null);
+		add_binding_action (Gdk.Key.d, Gdk.ModifierType.CONTROL_MASK,
+		                    "display.load-snapshot", null);
 		add_binding_action (Gdk.Key.f, Gdk.ModifierType.CONTROL_MASK,
 		                    "display.fullscreen", null);
-		add_binding_action (Gdk.Key.F11, 0,
-		                    "display.fullscreen", null);
+
+		add_binding_action (Gdk.Key.F2, 0, "display.create-snapshot", null);
+		add_binding_action (Gdk.Key.F3, 0, "display.load-snapshot", null);
+		add_binding_action (Gdk.Key.F4, 0, "display.show-snapshots", null);
+		add_binding_action (Gdk.Key.F11, 0, "display.fullscreen", null);
 	}
 
 	public bool on_button_pressed (uint button) {
@@ -183,8 +198,6 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 	public bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
 		if (!get_mapped ())
 			return false;
-
-		var ctrl_pressed = state == Gdk.ModifierType.CONTROL_MASK;
 
 		if (runner == null)
 			return false;
@@ -210,62 +223,12 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 			return true;
 		}
 
-		if (runner == null)
-			return false;
-
-		if (!runner.supports_snapshots)
-			return false;
-
-		if (is_showing_snapshots)
-			return false;
-
-		if (((keyval == Gdk.Key.a || keyval == Gdk.Key.A) && ctrl_pressed) ||
-		     (keyval == Gdk.Key.F4)) {
-			show_snapshots ();
-
-			return true;
-		}
-
-		if (((keyval == Gdk.Key.s || keyval == Gdk.Key.S) && ctrl_pressed) ||
-		     (keyval == Gdk.Key.F2)) {
-			create_new_snapshot ();
-
-			return true;
-		}
-
-		if ((keyval == Gdk.Key.d || keyval == Gdk.Key.D) && ctrl_pressed ||
-		    (keyval == Gdk.Key.F3)) {
-			load_latest_snapshot ();
-
-			return true;
-		}
-
 		return false;
 	}
 
 	private void create_new_snapshot () {
 		runner.pause ();
 		runner.try_create_snapshot (false);
-		runner.resume ();
-		runner.get_display ().grab_focus ();
-	}
-
-	private void load_latest_snapshot () {
-		var snapshots = runner.get_snapshots ();
-
-		if (snapshots.length == 0)
-			return;
-
-		runner.pause ();
-		runner.preview_snapshot (snapshots[0]);
-
-		try {
-			runner.load_previewed_snapshot ();
-		}
-		catch (Error e) {
-			warning ("Failed to load snapshot: %s", e.message);
-		}
-
 		runner.resume ();
 		runner.get_display ().grab_focus ();
 	}
@@ -657,11 +620,28 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 	}
 
 	private void load_snapshot () {
+		if (!is_showing_snapshots) {
+			var snapshots = runner.get_snapshots ();
+
+			if (snapshots.length == 0)
+				return;
+
+			runner.pause ();
+			runner.preview_snapshot (snapshots[0]);
+		}
+
 		try {
 			runner.load_previewed_snapshot ();
 		}
 		catch (Error e) {
-			critical ("Failed to load snapshot: %s", e.message);
+			warning ("Failed to load snapshot: %s", e.message);
+		}
+
+		// If we're showing snapshots, the game will resume
+		// on its own after the hide animation ends
+		if (!is_showing_snapshots) {
+			runner.resume ();
+			runner.get_display ().grab_focus ();
 		}
 
 		is_showing_snapshots = false;
