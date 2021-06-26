@@ -203,6 +203,24 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 
 			return Gdk.EVENT_STOP;
 		}, null);
+
+		add_binding (Gdk.Key.Escape, 0, widget => {
+			var self = widget as DisplayView;
+
+			if (self.is_showing_snapshots) {
+				self.on_display_back ();
+
+				return Gdk.EVENT_STOP;
+			}
+
+			if (self.is_fullscreen) {
+				self.is_fullscreen = false;
+
+				return Gdk.EVENT_STOP;
+			}
+
+			return Gdk.EVENT_PROPAGATE;
+		}, null);
 	}
 
 	public bool on_button_pressed (uint button) {
@@ -226,16 +244,6 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 
 		if (runner.key_press_event (keyval, state))
 			return true;
-
-		if (keyval == Gdk.Key.Escape) {
-			if (is_showing_snapshots)
-				on_display_back ();
-			else if (can_fullscreen) {
-				is_fullscreen = false;
-			}
-
-			return true;
-		}
 
 		return false;
 	}
