@@ -200,17 +200,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 			return true;
 		}
 
-		if ((keyval == Gdk.Key.question) &&
-			state == (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK)) {
-
-			var win = window as Gtk.ApplicationWindow;
-			var action = win.lookup_action ("show-help-overlay");
-
-			action.activate (null);
-
-			return true;
-		}
-
 		if (((keyval == Gdk.Key.Menu) || ((keyval == Gdk.Key.F10) &&
 		    state == Gdk.ModifierType.SHIFT_MASK)) &&
 		    !collections_page.is_collection_empty && !is_empty_collection) {
