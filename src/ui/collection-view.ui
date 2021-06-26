@@ -56,7 +56,6 @@
                 <child type="end">
                   <object class="GtkButton" id="selection_button">
                     <property name="action-name">view.toggle-select</property>
-                    <property name="sensitive" bind-source="HighscoreCollectionView" bind-property="is-empty-collection" bind-flags="bidirectional|invert-boolean"/>
                     <property name="icon-name">object-select-symbolic</property>
                     <property name="tooltip-text" translatable="yes">Select games</property>
                   </object>
@@ -160,7 +159,6 @@
                 <child type="end">
                   <object class="GtkButton">
                     <property name="action-name">view.toggle-select</property>
-                    <property name="sensitive" bind-source="collections_page" bind-property="is-collection-empty" bind-flags="invert-boolean"/>
                     <property name="icon-name">object-select-symbolic</property>
                     <property name="tooltip-text" translatable="yes">Select games</property>
                   </object>

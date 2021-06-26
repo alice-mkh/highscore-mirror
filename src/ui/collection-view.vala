@@ -213,6 +213,10 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		                    "win.show-help-overlay", null);
 		add_binding_action (Gdk.Key.f, Gdk.ModifierType.CONTROL_MASK,
 		                    "view.search", null);
+		add_binding_action (Gdk.Key.Menu, 0,
+		                    "view.toggle-select", null);
+		add_binding_action (Gdk.Key.F10, Gdk.ModifierType.SHIFT_MASK,
+		                    "view.toggle-select", null);
 
 		add_binding (Gdk.Key.Escape, 0, (widget) => {
 			var self = widget as CollectionView;
@@ -247,14 +251,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		     ((window.get_direction () == Gtk.TextDirection.RTL) && keyval == Gdk.Key.Right)) &&
 		    !is_selection_mode &&
 		    collections_page.exit_subpage ()) {
-			return true;
-		}
-
-		if (((keyval == Gdk.Key.Menu) || ((keyval == Gdk.Key.F10) &&
-		    state == Gdk.ModifierType.SHIFT_MASK)) &&
-		    !collections_page.is_collection_empty && !is_empty_collection) {
-			toggle_select ();
-
 			return true;
 		}
 
@@ -680,5 +676,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 			enable_search &= !collections_page.is_collection_empty;
 
 		action_set_enabled ("view.search", enable_search);
+		action_set_enabled ("view.toggle-select", enable_search);
 	}
 }
