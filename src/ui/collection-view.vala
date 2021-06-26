@@ -154,7 +154,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 		update_add_game_availablity ();
 		update_available_selection_actions ();
-		on_selection_mode_changed ();
 	}
 
 	static construct {
@@ -175,12 +174,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		});
 
 		install_action ("view.toggle-select", null, widget => {
-			var self = widget as CollectionView;
-
-			self.toggle_select ();
-		});
-
-		install_action ("view.exit-selection-mode", null, widget => {
 			var self = widget as CollectionView;
 
 			self.toggle_select ();
@@ -215,6 +208,23 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 			self.rename_collection ();
 		});
+
+		add_binding_action (Gdk.Key.question, Gdk.ModifierType.CONTROL_MASK,
+		                    "win.show-help-overlay", null);
+		add_binding_action (Gdk.Key.f, Gdk.ModifierType.CONTROL_MASK,
+		                    "view.search", null);
+
+		add_binding (Gdk.Key.Escape, 0, (widget) => {
+			var self = widget as CollectionView;
+
+			if (self.is_selection_mode) {
+				self.toggle_select ();
+
+				return Gdk.EVENT_STOP;
+			}
+
+			return Gdk.EVENT_PROPAGATE;
+		}, null);
 	}
 
 	protected override void dispose () {
@@ -564,8 +574,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		}
 
 		update_bottom_bar ();
-
-		action_set_enabled ("view.exit-selection-mode", is_selection_mode);
 	}
 
 	[GtkCallback]
