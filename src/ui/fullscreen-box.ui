@@ -16,6 +16,7 @@
     </property>
     <child>
       <object class="GtkEventControllerMotion">
+        <signal name="enter" handler="motion_cb"/>
         <signal name="motion" handler="motion_cb"/>
       </object>
     </child>
