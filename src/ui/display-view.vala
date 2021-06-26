@@ -236,15 +236,6 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 	}
 
 	public bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
-		if (!get_mapped ())
-			return false;
-
-		if (runner == null)
-			return false;
-
-		if (runner.key_press_event (keyval, state))
-			return true;
-
 		return false;
 	}
 

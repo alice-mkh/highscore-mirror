@@ -85,27 +85,6 @@ private class Highscore.Nintendo3DsRunner : Runner {
 		return switcher;
 	}
 
-	public override bool key_press_event (uint keyval, Gdk.ModifierType state) {
-		if (state == Gdk.ModifierType.ALT_MASK) {
-			// Alt + 1|2|3|4
-			var shortcut_layout = layouts[keyval];
-			if (shortcut_layout != null) {
-				screen_layout = shortcut_layout;
-
-				return true;
-			}
-		}
-
-		if (screen_layout != ScreenLayout.QUICK_SWITCH)
-			return false;
-
-		var switch_keyval = view_bottom_screen ? Gdk.Key.Page_Up : Gdk.Key.Page_Down;
-		if (keyval == switch_keyval)
-			return swap_screens ();
-
-		return false;
-	}
-
 	public override bool gamepad_button_press_event (uint16 button) {
 		if (button == EventCode.BTN_THUMBR)
 			return swap_screens ();

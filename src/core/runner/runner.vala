@@ -440,10 +440,6 @@ public class Highscore.Runner : Object {
 		return modes;
 	}
 
-	public virtual bool key_press_event (uint keyval, Gdk.ModifierType state) {
-		return false;
-	}
-
 	public virtual bool gamepad_button_press_event (uint16 button) {
 		return false;
 	}

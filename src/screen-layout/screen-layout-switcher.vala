@@ -23,6 +23,44 @@ public class Highscore.ScreenLayoutSwitcher : Gtk.Box, HeaderBarWidget {
 		get { return is_menu_open; }
 	}
 
+	static construct {
+		install_action ("switcher.select-top-bottom", null, widget => {
+			var self = widget as ScreenLayoutSwitcher;
+
+			self.screen_layout = ScreenLayout.TOP_BOTTOM;
+		});
+
+		install_action ("switcher.select-left-right", null, widget => {
+			var self = widget as ScreenLayoutSwitcher;
+
+			self.screen_layout = ScreenLayout.LEFT_RIGHT;
+		});
+
+		install_action ("switcher.select-right-left", null, widget => {
+			var self = widget as ScreenLayoutSwitcher;
+
+			self.screen_layout = ScreenLayout.RIGHT_LEFT;
+		});
+
+		install_action ("switcher.select-quick-switch", null, widget => {
+			var self = widget as ScreenLayoutSwitcher;
+
+			self.screen_layout = ScreenLayout.QUICK_SWITCH;
+		});
+
+		install_action ("switcher.view-top-screen", null, widget => {
+			var self = widget as ScreenLayoutSwitcher;
+
+			self.view_bottom_screen = false;
+		});
+
+		install_action ("switcher.view-bottom-screen", null, widget => {
+			var self = widget as ScreenLayoutSwitcher;
+
+			self.view_bottom_screen = true;
+		});
+	}
+
 	public override void constructed () {
 		items = new HashTable<ScreenLayout, ScreenLayoutItem> (direct_hash, direct_equal);
 		foreach (var layout in ScreenLayout.get_layouts ()) {
@@ -60,6 +98,9 @@ public class Highscore.ScreenLayoutSwitcher : Gtk.Box, HeaderBarWidget {
 		change_screen_button.icon_name = view_bottom_screen ?
 		                                 "view-top-screen-symbolic" :
 		                                 "view-bottom-screen-symbolic";
+
+		action_set_enabled ("switcher.select-top-screen", screen_layout == QUICK_SWITCH);
+		action_set_enabled ("switcher.select-bottom-screen", screen_layout == QUICK_SWITCH);
 	}
 
 	[GtkCallback]
