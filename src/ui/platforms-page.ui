@@ -30,7 +30,7 @@
                       <object class="GtkListBox" id="list_box">
                         <signal name="row-activated" handler="on_list_box_row_activated"/>
                         <style>
-                          <class name="separators"/>
+                          <class name="navigation-sidebar"/>
                         </style>
                       </object>
                     </child>
