@@ -6,7 +6,6 @@ public class Highscore.Application : Gtk.Application {
 
 	private Database database;
 
-	private weak PreferencesWindow preferences_window;
 	private weak ApplicationWindow window;
 	private bool game_list_loaded;
 
@@ -512,15 +511,10 @@ public class Highscore.Application : Gtk.Application {
 	}
 
 	private void preferences () {
-		if (preferences_window == null) {
-			var preferences_window = new PreferencesWindow ();
+		var preferences_window = new PreferencesWindow ();
 
-			preferences_window.transient_for = window;
-			preferences_window.modal = true;
-			// FIXME GTK4 crashes if you try to open it again after closing
-
-			this.preferences_window = preferences_window;
-		}
+		preferences_window.transient_for = window;
+		preferences_window.modal = true;
 
 		preferences_window.present ();
 	}
