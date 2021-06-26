@@ -123,9 +123,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	public bool search_mode { get; set; }
 
 	public bool is_folded { get; set; }
-	public bool is_search_available { get; set; }
 	public bool is_showing_bottom_bar { get; set; }
-	public bool is_subview_open { get; set; }
 	public bool is_selection_mode { get; set; }
 	public bool is_collection_rename_valid { get; set; }
 	public bool show_game_actions { get; set; }
@@ -175,6 +173,8 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 	static construct {
 		typeof (PopoverBin).ensure ();
+
+		install_property_action ("view.search", "search-mode");
 	}
 
 	protected override void dispose () {
@@ -197,16 +197,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		     ((window.get_direction () == Gtk.TextDirection.RTL) && keyval == Gdk.Key.Right)) &&
 		    !is_selection_mode &&
 		    collections_page.exit_subpage ()) {
-			return true;
-		}
-
-		if ((keyval == Gdk.Key.f || keyval == Gdk.Key.F) &&
-		    state == Gdk.ModifierType.CONTROL_MASK &&
-		     !collections_page.is_collection_empty &&
-		     !is_empty_collection) {
-			if (!search_mode)
-				search_mode = true;
-
 			return true;
 		}
 
@@ -459,6 +449,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	private void on_collection_subpage_opened () {
 		update_bottom_bar ();
 		update_available_selection_actions ();
+		update_search ();
 		search_mode = false;
 
 		if (collections_page.is_subpage_open)
@@ -653,5 +644,15 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 	private void update_sidebar_availability () {
 		is_sidebar_available = viewstack.visible_child == platforms_page && is_folded;
+	}
+
+	[GtkCallback]
+	private void update_search () {
+		bool enable_search = !is_empty_collection;
+
+		if (collections_page.is_subpage_open)
+			enable_search &= !collections_page.is_collection_empty;
+
+		action_set_enabled ("view.search", enable_search);
 	}
 }

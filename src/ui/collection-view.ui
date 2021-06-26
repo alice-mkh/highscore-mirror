@@ -8,9 +8,9 @@
     <property name="width-request">360</property>
     <signal name="notify::is-folded" handler="on_folded_changed"/>
     <signal name="notify::is-showing-bottom-bar" handler="update_bottom_bar"/>
-    <signal name="notify::is-subview-open" handler="update_bottom_bar"/>
     <signal name="notify::is-selection-mode" handler="on_selection_mode_changed"/>
     <signal name="notify::is-empty-collection" handler="update_adaptive_state"/>
+    <signal name="notify::is-empty-collection" handler="update_search"/>
     <signal name="notify::search-mode" handler="on_search_mode_changed"/>
     <child>
       <object class="GtkStack" id="header_bar_stack">
@@ -63,10 +63,9 @@
                 </child>
                 <child type="end">
                   <object class="GtkToggleButton" id="search">
-                    <property name="active" bind-source="HighscoreCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
-                    <property name="sensitive" bind-source="HighscoreCollectionView" bind-property="is-empty-collection" bind-flags="bidirectional|invert-boolean"/>
                     <property name="tooltip-text" translatable="yes">Search</property>
                     <property name="icon-name">edit-find-symbolic</property>
+                    <property name="action-name">view.search</property>
                   </object>
                 </child>
               </object>
@@ -168,9 +167,8 @@
                 </child>
                 <child type="end">
                   <object class="GtkToggleButton">
-                    <property name="active" bind-source="HighscoreCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
-                    <property name="sensitive" bind-source="collections_page" bind-property="is-collection-empty" bind-flags="invert-boolean"/>
                     <property name="icon-name">edit-find-symbolic</property>
+                    <property name="action-name">view.search</property>
                     <property name="tooltip-text" translatable="yes">Search</property>
                   </object>
                 </child>
@@ -200,8 +198,7 @@
             </child>
             <child type="end">
               <object class="GtkToggleButton" id="selection_mode_search">
-                <property name="active" bind-source="HighscoreCollectionView" bind-property="search-mode" bind-flags="bidirectional"/>
-                <property name="sensitive" bind-source="HighscoreCollectionView" bind-property="is-empty-collection" bind-flags="bidirectional|invert-boolean"/>
+                <property name="action-name">view.search</property>
                 <property name="tooltip-text" translatable="yes">Search</property>
                 <property name="icon-name">edit-find-symbolic</property>
               </object>
@@ -291,6 +288,7 @@
                         <signal name="game-activated" handler="on_game_activated"/>
                         <signal name="selected-items-changed" handler="on_selected_items_changed"/>
                         <signal name="notify::is-subpage-open" handler="on_collection_subpage_opened"/>
+                        <signal name="notify::is-collection-empty" handler="update_search"/>
                       </object>
                     </property>
                   </object>
@@ -356,6 +354,17 @@
             <property name="show-remove-button" bind-source="collections_page" bind-property="is-showing-user-collection"/>
             <property name="show-game-actions" bind-source="HighscoreCollectionView" bind-property="show-game-actions"/>
             <property name="show-remove-collection-button" bind-source="HighscoreCollectionView" bind-property="show-remove-action-button"/>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="GtkShortcutController">
+        <property name='scope'>managed</property>
+        <child>
+          <object class="GtkShortcut">
+            <property name="trigger">&lt;Control&gt;f</property>
+            <property name="action">action(view.search)</property>
           </object>
         </child>
       </object>
