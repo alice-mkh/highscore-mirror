@@ -159,6 +159,13 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 
 			self.restart_internal.begin ();
 		});
+
+		install_property_action ("display.fullscreen", "is-fullscreen");
+
+		add_binding_action (Gdk.Key.f, Gdk.ModifierType.CONTROL_MASK,
+		                    "display.fullscreen", null);
+		add_binding_action (Gdk.Key.F11, 0,
+		                    "display.fullscreen", null);
 	}
 
 	public bool on_button_pressed (uint button) {
@@ -184,19 +191,6 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 
 		if (runner.key_press_event (keyval, state))
 			return true;
-
-		if ((keyval == Gdk.Key.f || keyval == Gdk.Key.F) && ctrl_pressed &&
-		    can_fullscreen && !is_showing_snapshots) {
-			is_fullscreen = !is_fullscreen;
-
-			return true;
-		}
-
-		if (keyval == Gdk.Key.F11 && can_fullscreen && !is_showing_snapshots) {
-			is_fullscreen = !is_fullscreen;
-
-			return true;
-		}
 
 		if (keyval == Gdk.Key.Escape) {
 			if (is_showing_snapshots)
