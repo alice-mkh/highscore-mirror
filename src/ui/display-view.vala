@@ -137,19 +137,28 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 
 	private Game game;
 
-	private SimpleActionGroup action_group;
-	private const ActionEntry[] action_entries = {
-		{ "load-snapshot",  load_snapshot  },
-		{ "show-snapshots", show_snapshots },
-		{ "restart",        restart        },
-	};
-
 	construct {
 		settings = new Settings ("org.gnome.World.Highscore");
+	}
 
-		action_group = new SimpleActionGroup ();
-		action_group.add_action_entries (action_entries, this);
-		window.insert_action_group ("display", action_group);
+	static construct {
+		install_action ("display.load-snapshot", null, widget => {
+			var self = widget as DisplayView;
+
+			self.load_snapshot ();
+		});
+
+		install_action ("display.show-snapshots", null, widget => {
+			var self = widget as DisplayView;
+
+			self.show_snapshots ();
+		});
+
+		install_action ("display.restart", null, widget => {
+			var self = widget as DisplayView;
+
+			self.restart_internal.begin ();
+		});
 	}
 
 	public bool on_button_pressed (uint button) {
@@ -654,8 +663,7 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 	}
 
 	private void update_actions () {
-		var action = action_group.lookup_action ("show-snapshots") as SimpleAction;
-		action.set_enabled (runner != null && runner.supports_snapshots);
+		action_set_enabled ("view.show-snapshots", runner != null && runner.supports_snapshots);
 	}
 
 	private void load_snapshot () {
@@ -674,10 +682,6 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 			is_showing_snapshots = true;
 			snapshots_list.reveal ();
 		}
-	}
-
-	private void restart () {
-		restart_internal.begin ();
 	}
 
 	private async void restart_internal () {
