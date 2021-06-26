@@ -181,6 +181,28 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		add_binding_action (Gdk.Key.F3, 0, "display.load-snapshot", null);
 		add_binding_action (Gdk.Key.F4, 0, "display.show-snapshots", null);
 		add_binding_action (Gdk.Key.F11, 0, "display.fullscreen", null);
+
+		add_binding (Gdk.Key.Left, Gdk.ModifierType.ALT_MASK, widget => {
+			var self = widget as DisplayView;
+
+			if (self.get_direction () == Gtk.TextDirection.RTL)
+				return Gdk.EVENT_PROPAGATE;
+
+			self.on_display_back ();
+
+			return Gdk.EVENT_STOP;
+		}, null);
+
+		add_binding (Gdk.Key.Right, Gdk.ModifierType.ALT_MASK, widget => {
+			var self = widget as DisplayView;
+
+			if (self.get_direction () == Gtk.TextDirection.LTR)
+				return Gdk.EVENT_PROPAGATE;
+
+			self.on_display_back ();
+
+			return Gdk.EVENT_STOP;
+		}, null);
 	}
 
 	public bool on_button_pressed (uint button) {
@@ -211,14 +233,6 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 			else if (can_fullscreen) {
 				is_fullscreen = false;
 			}
-
-			return true;
-		}
-
-		if ((state == Gdk.ModifierType.ALT_MASK) &&
-		    (((window.get_direction () == Gtk.TextDirection.LTR) && keyval == Gdk.Key.Left) ||
-		     ((window.get_direction () == Gtk.TextDirection.RTL) && keyval == Gdk.Key.Right))) {
-			on_display_back ();
 
 			return true;
 		}
