@@ -188,20 +188,22 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		if ((keyval == Gdk.Key.f || keyval == Gdk.Key.F) && ctrl_pressed &&
 		    can_fullscreen && !is_showing_snapshots) {
 			is_fullscreen = !is_fullscreen;
-			settings.set_boolean ("fullscreen", is_fullscreen);
 
 			return true;
 		}
 
 		if (keyval == Gdk.Key.F11 && can_fullscreen && !is_showing_snapshots) {
 			is_fullscreen = !is_fullscreen;
-			settings.set_boolean ("fullscreen", is_fullscreen);
 
 			return true;
 		}
 
 		if (keyval == Gdk.Key.Escape) {
-			on_escape_key_pressed ();
+			if (is_showing_snapshots)
+				on_display_back ();
+			else if (can_fullscreen) {
+				is_fullscreen = false;
+			}
 
 			return true;
 		}
@@ -245,15 +247,6 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		}
 
 		return false;
-	}
-
-	private void on_escape_key_pressed () {
-		if (is_showing_snapshots)
-			on_display_back ();
-		else if (can_fullscreen) {
-			is_fullscreen = false;
-			settings.set_boolean ("fullscreen", false);
-		}
 	}
 
 	private void create_new_snapshot () {
@@ -398,6 +391,7 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		runner.notify["supports-snapshots"].connect (update_actions);
 
 		is_fullscreen = settings.get_boolean ("fullscreen") && can_fullscreen;
+		settings.bind ("fullscreen", this, "is-fullscreen", DEFAULT);
 
 		if (!runner.can_resume) {
 			start_or_resume (runner, false);
@@ -611,7 +605,9 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 	}
 
 	private void reset_display_page () {
+		Settings.unbind (this, "is-fullscreen");
 		can_fullscreen = false;
+		is_fullscreen = false;
 		runner = null;
 		media_button.media_set = null;
 		secondary_menu_button.visible = false;
@@ -778,13 +774,11 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 	[GtkCallback]
 	private void on_fullscreen_clicked () {
 		is_fullscreen = true;
-		settings.set_boolean ("fullscreen", true);
 	}
 
 	[GtkCallback]
 	private void on_restore_clicked () {
 		is_fullscreen = false;
-		settings.set_boolean ("fullscreen", false);
 	}
 
 	private bool handle_dialog_gamepad_button_press_event (Gtk.Dialog dialog, Manette.Event event) {
