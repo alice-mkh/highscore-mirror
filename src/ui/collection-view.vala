@@ -218,7 +218,25 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		add_binding_action (Gdk.Key.F10, Gdk.ModifierType.SHIFT_MASK,
 		                    "view.toggle-select", null);
 
-		add_binding (Gdk.Key.Escape, 0, (widget) => {
+		add_binding (Gdk.Key.Left, Gdk.ModifierType.ALT_MASK, widget => {
+			var self = widget as CollectionView;
+
+			if (self.get_direction () == Gtk.TextDirection.RTL || self.is_selection_mode)
+				return Gdk.EVENT_PROPAGATE;
+
+			return self.collections_page.exit_subpage ();
+		}, null);
+
+		add_binding (Gdk.Key.Right, Gdk.ModifierType.ALT_MASK, widget => {
+			var self = widget as CollectionView;
+
+			if (self.get_direction () == Gtk.TextDirection.LTR || self.is_selection_mode)
+				return Gdk.EVENT_PROPAGATE;
+
+			return self.collections_page.exit_subpage ();
+		}, null);
+
+		add_binding (Gdk.Key.Escape, 0, widget => {
 			var self = widget as CollectionView;
 
 			if (self.is_selection_mode) {
@@ -246,14 +264,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	}
 
 	public bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
-		if ((state == Gdk.ModifierType.ALT_MASK) &&
-		    (((window.get_direction () == Gtk.TextDirection.LTR) && keyval == Gdk.Key.Left) ||
-		     ((window.get_direction () == Gtk.TextDirection.RTL) && keyval == Gdk.Key.Right)) &&
-		    !is_selection_mode &&
-		    collections_page.exit_subpage ()) {
-			return true;
-		}
-
 		return false;
 	}
 
