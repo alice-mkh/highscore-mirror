@@ -142,6 +142,12 @@
         </child>
       </object>
     </child>
+    <child>
+      <object class="GtkGestureClick">
+        <property name="button">8</property>
+        <signal name="pressed" handler="on_back_button_pressed"/>
+      </object>
+    </child>
   </template>
   <menu id="secondary_menu">
     <section>

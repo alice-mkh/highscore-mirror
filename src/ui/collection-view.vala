@@ -259,10 +259,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		error_info_bar.show_error (error_message);
 	}
 
-	public bool on_button_pressed (uint button) {
-		return false;
-	}
-
 	public bool gamepad_button_press_event (Manette.Event event) {
 		if (!window.is_active)
 			return false;

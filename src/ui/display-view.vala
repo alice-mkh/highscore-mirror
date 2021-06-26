@@ -223,16 +223,9 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		}, null);
 	}
 
-	public bool on_button_pressed (uint button) {
-		// FIXME GTK4 we can add the controller right here instead of
-		// ApplicationWindow
-		// Mouse button 8 is the navigation previous button
-		if (button == 8) {
-			back ();
-			return true;
-		}
-
-		return false;
+	[GtkCallback]
+	private void on_back_button_pressed () {
+		back ();
 	}
 
 	private void create_new_snapshot () {

@@ -27,12 +27,6 @@
       </object>
     </property>
     <child>
-      <object class="GtkGestureClick">
-        <property name="button">0</property>
-        <signal name="pressed" handler="on_button_pressed"/>
-      </object>
-    </child>
-    <child>
       <object class="GtkShortcutController">
         <property name='scope'>managed</property>
         <child>

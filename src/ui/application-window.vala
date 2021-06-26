@@ -142,13 +142,6 @@ private class Highscore.ApplicationWindow : Adw.ApplicationWindow {
 		return Gdk.EVENT_STOP;
 	}
 
-	[GtkCallback]
-	public void on_button_pressed (Gtk.GestureClick gesture, int n_press, double x, double y) {
-		uint button = gesture.get_current_button ();
-
-		current_view.on_button_pressed (button);
-	}
-
 	public bool gamepad_button_press_event (Manette.Event event) {
 		return current_view.gamepad_button_press_event (event);
 	}
