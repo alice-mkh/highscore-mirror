@@ -30,13 +30,6 @@ private class Highscore.CollectionActionWindow : Adw.Window {
 	private unowned Gtk.ListBoxRow add_row;
 
 	private CollectionManager collection_manager;
-	private SimpleActionGroup action_group;
-	private const ActionEntry[] action_entries = {
-		{ "go-back",           go_back },
-		{ "new-collection",    new_collection },
-		{ "create-collection", create_collection },
-		{ "add-to-collection", add_to_collection }
-	};
 
 	public string[] filtering_terms;
 	private string filtering_text {
@@ -72,6 +65,8 @@ private class Highscore.CollectionActionWindow : Adw.Window {
 				user_collections_page_stack.visible_child = empty_page;
 			else
 				user_collections_page_stack.visible_child = list_page;
+
+			update_actions ();
 		}
 	}
 
@@ -93,11 +88,79 @@ private class Highscore.CollectionActionWindow : Adw.Window {
 			is_user_collections_empty = collection_manager.n_user_collections == 0;
 		});
 
-		action_group = new SimpleActionGroup ();
-		action_group.add_action_entries (action_entries, this);
-		insert_action_group ("collection-action", action_group);
-
 		search_bar.connect_entry (search_entry);
+
+		update_actions ();
+	}
+
+	static construct {
+		install_action ("window.back", null, widget => {
+			var self = widget as CollectionActionWindow;
+
+			self.leaflet.navigate (Adw.NavigationDirection.BACK);
+		});
+
+		install_action ("window.new-collection", null, widget => {
+			var self = widget as CollectionActionWindow;
+
+			self.leaflet.navigate (Adw.NavigationDirection.FORWARD);
+		});
+
+		install_action ("window.create-collection", null, widget => {
+			var self = widget as CollectionActionWindow;
+
+			self.create_collection ();
+		});
+
+		install_action ("window.add-to-collection", null, widget => {
+			var self = widget as CollectionActionWindow;
+
+			self.add_to_collection ();
+		});
+
+		install_property_action ("window.search", "is-search-mode");
+
+		add_binding_action (Gdk.Key.f, Gdk.ModifierType.CONTROL_MASK,
+		                    "window.search", null);
+
+		add_binding (Gdk.Key.Left, Gdk.ModifierType.ALT_MASK, widget => {
+			var self = widget as CollectionActionWindow;
+
+			if (self.get_direction () == Gtk.TextDirection.RTL)
+				return Gdk.EVENT_PROPAGATE;
+
+			return self.activate_action ("window.back", "()");
+		}, null);
+
+		add_binding (Gdk.Key.Right, Gdk.ModifierType.ALT_MASK, widget => {
+			var self = widget as CollectionActionWindow;
+
+			if (self.get_direction () == Gtk.TextDirection.LTR)
+				return Gdk.EVENT_PROPAGATE;
+
+			return self.activate_action ("window.back", "()");
+		}, null);
+
+		add_binding (Gdk.Key.Escape, 0, widget => {
+			var self = widget as CollectionActionWindow;
+
+			if (self.create_collection_page_only) {
+				self.close ();
+				return Gdk.EVENT_STOP;
+			}
+
+			if (self.leaflet.navigate (Adw.NavigationDirection.BACK))
+				return Gdk.EVENT_STOP;
+
+			if (self.is_search_mode) {
+				self.is_search_mode = false;
+				return Gdk.EVENT_STOP;
+			}
+
+			self.close ();
+
+			return Gdk.EVENT_STOP;
+		}, null);
 	}
 
 	public CollectionActionWindow (bool create_collection_page_only = true, Collection? collection = null) {
@@ -161,63 +224,21 @@ private class Highscore.CollectionActionWindow : Adw.Window {
 		close ();
 	}
 
-	private void new_collection () {
-		leaflet.navigate (Adw.NavigationDirection.FORWARD);
-	}
-
-	private void go_back () {
-		if (create_collection_page_only || !leaflet.navigate (Adw.NavigationDirection.BACK))
-			close ();
-	}
-
 	[GtkCallback]
 	private void create_collection () {
 		if (!is_collection_name_valid)
 			return;
 
 		collection_manager.create_user_collection (name_entry.text.strip ());
-		go_back ();
-	}
 
-	[GtkCallback]
-	private void on_listbox_row_activated (Gtk.ListBoxRow row) {
-		if (row == add_row)
-			new_collection ();
+		if (create_collection_page_only)
+			close ();
+		else
+			leaflet.navigate (Adw.NavigationDirection.BACK);
 	}
 
 	[GtkCallback]
 	private bool key_pressed_cb (uint keyval, uint keycode, Gdk.ModifierType state) {
-		if (keyval == Gdk.Key.Escape) {
-			if (leaflet.visible_child == create_collection_page) {
-				go_back ();
-				return Gdk.EVENT_STOP;
-			}
-
-			if (is_search_mode) {
-				is_search_mode = false;
-				return Gdk.EVENT_STOP;
-			}
-
-			go_back ();
-			return Gdk.EVENT_STOP;
-		}
-
-		if (state == Gdk.ModifierType.ALT_MASK &&
-		   (((get_direction () == Gtk.TextDirection.LTR) && keyval == Gdk.Key.Left) ||
-		    ((get_direction () == Gtk.TextDirection.RTL) && keyval == Gdk.Key.Right)) &&
-		    !create_collection_page_only && leaflet.navigate (Adw.NavigationDirection.BACK))
-			return Gdk.EVENT_STOP;
-
-		if (is_user_collections_empty)
-			return Gdk.EVENT_PROPAGATE;
-
-		if (leaflet.visible_child == add_to_collection_page &&
-		    (keyval == Gdk.Key.f || keyval == Gdk.Key.F) &&
-		    state == Gdk.ModifierType.CONTROL_MASK) {
-			is_search_mode = !is_search_mode;
-			return Gdk.EVENT_STOP;
-		}
-
 		return Gdk.EVENT_PROPAGATE;
 	}
 
@@ -251,11 +272,20 @@ private class Highscore.CollectionActionWindow : Adw.Window {
 			name_entry.remove_css_class ("error");
 			name_entry.grab_focus ();
 		}
+
+		update_actions ();
 	}
 
 	[GtkCallback]
 	private void on_search_text_notify () {
 		filtering_text = search_entry.text;
 		search_entry.grab_focus ();
+	}
+
+	private void update_actions () {
+		action_set_enabled ("window.back", !create_collection_page_only);
+		action_set_enabled ("window.search",
+		                    !is_user_collections_empty &&
+		                    leaflet.visible_child == add_to_collection_page);
 	}
 }
