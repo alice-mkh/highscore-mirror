@@ -182,10 +182,6 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		if (runner == null)
 			return false;
 
-		if (is_showing_snapshots &&
-		    snapshots_list.on_key_press_event (keyval, state))
-			return true;
-
 		if (runner.key_press_event (keyval, state))
 			return true;
 

@@ -30,6 +30,8 @@ private class Highscore.SnapshotsList : Gtk.Box {
 
 			self.do_rename ();
 		});
+
+		add_binding_action (Gdk.Key.Delete, 0, "snapshots.delete", null);
 	}
 
 	[GtkCallback]
@@ -191,16 +193,5 @@ private class Highscore.SnapshotsList : Gtk.Box {
 		action_set_enabled ("snapshots.delete", selected_snapshot != null);
 		action_set_enabled ("snapshots.rename", selected_snapshot != null &&
 		                                        !selected_snapshot.is_automatic);
-	}
-
-	public bool on_key_press_event (uint keyval, Gdk.ModifierType state) {
-		// FIXME: Move the other list shortcuts here
-
-		if (keyval == Gdk.Key.Delete || keyval == Gdk.Key.KP_Delete) {
-			do_delete ();
-			return true;
-		}
-
-		return false;
 	}
 }
