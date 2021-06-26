@@ -8,10 +8,6 @@ private class Highscore.SnapshotsList : Gtk.Box {
 	private unowned Gtk.ListBoxRow new_snapshot_row;
 	[GtkChild]
 	private unowned Gtk.ScrolledWindow scrolled_window;
-	[GtkChild]
-	private unowned Gtk.Button delete_btn;
-	[GtkChild]
-	private unowned Gtk.Button rename_btn;
 
 	private Snapshot selected_snapshot;
 
@@ -20,6 +16,20 @@ private class Highscore.SnapshotsList : Gtk.Box {
 
 	construct {
 		list_box.set_header_func (update_header);
+	}
+
+	static construct {
+		install_action ("snapshots.delete", null, widget => {
+			var self = widget as SnapshotsList;
+
+			self.do_delete ();
+		});
+
+		install_action ("snapshots.rename", null, widget => {
+			var self = widget as SnapshotsList;
+
+			self.do_rename ();
+		});
 	}
 
 	[GtkCallback]
@@ -85,8 +95,7 @@ private class Highscore.SnapshotsList : Gtk.Box {
 		select_snapshot_row (null);
 	}
 
-	[GtkCallback]
-	private void on_delete_clicked () {
+	private void do_delete () {
 		var selected_row = list_box.get_selected_row ();
 		var selected_row_index = selected_row.get_index ();
 		var snapshot_row = selected_row as SnapshotRow;
@@ -123,8 +132,7 @@ private class Highscore.SnapshotsList : Gtk.Box {
 		snapshot_row.remove_animated ();
 	}
 
-	[GtkCallback]
-	private void on_rename_clicked () {
+	private void do_rename () {
 		var selected_row = list_box.get_selected_row () as SnapshotRow;
 
 		ensure_row_is_visible (selected_row);
@@ -180,16 +188,16 @@ private class Highscore.SnapshotsList : Gtk.Box {
 			has_snapshot_selected = true;
 		}
 
-		delete_btn.sensitive = (selected_snapshot != null);
-		rename_btn.sensitive = (selected_snapshot != null &&
-		                        !selected_snapshot.is_automatic);
+		action_set_enabled ("snapshots.delete", selected_snapshot != null);
+		action_set_enabled ("snapshots.rename", selected_snapshot != null &&
+		                                        !selected_snapshot.is_automatic);
 	}
 
 	public bool on_key_press_event (uint keyval, Gdk.ModifierType state) {
 		// FIXME: Move the other list shortcuts here
 
 		if (keyval == Gdk.Key.Delete || keyval == Gdk.Key.KP_Delete) {
-			on_delete_clicked ();
+			do_delete ();
 			return true;
 		}
 

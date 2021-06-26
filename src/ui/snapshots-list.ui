@@ -77,17 +77,17 @@
     <child>
       <object class="GtkActionBar">
         <child type="start">
-          <object class="GtkButton" id="rename_btn">
+          <object class="GtkButton">
             <property name="use-underline">True</property>
             <property name="label" translatable="yes">_Rename</property>
-            <signal name="clicked" handler="on_rename_clicked"/>
+            <property name="action-name">snapshots.rename</property>
           </object>
         </child>
         <child type="end">
-          <object class="GtkButton" id="delete_btn">
+          <object class="GtkButton">
             <property name="use-underline">True</property>
             <property name="label" translatable="yes">_Delete</property>
-            <signal name="clicked" handler="on_delete_clicked"/>
+            <property name="action-name">snapshots.delete</property>
             <style>
               <class name="destructive-action"/>
             </style>
