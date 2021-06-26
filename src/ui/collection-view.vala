@@ -169,12 +169,19 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 		update_add_game_availablity ();
 		update_available_selection_actions ();
+		on_selection_mode_changed ();
 	}
 
 	static construct {
 		typeof (PopoverBin).ensure ();
 
 		install_property_action ("view.search", "search-mode");
+
+		install_action ("view.exit-selection-mode", null, widget => {
+			var self = widget as CollectionView;
+
+			self.toggle_select ();
+		});
 	}
 
 	protected override void dispose () {
@@ -207,19 +214,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 			return true;
 		}
-
-		if (is_empty_collection)
-			return false;
-
-		if (is_selection_mode && keyval == Gdk.Key.Escape) {
-			toggle_select ();
-
-			return true;
-		}
-
-		if (is_empty_collection || (collections_page.is_subpage_open &&
-		    collections_page.is_collection_empty))
-			return false;
 
 		return false;
 	}
@@ -537,6 +531,8 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		}
 
 		update_bottom_bar ();
+
+		action_set_enabled ("view.exit-selection-mode", is_selection_mode);
 	}
 
 	[GtkCallback]
