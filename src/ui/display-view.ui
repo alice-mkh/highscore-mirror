@@ -5,6 +5,7 @@
     <signal name="notify::is-showing-snapshots" handler="on_showing_snapshots_changed"/>
     <signal name="notify::can-fullscreen" handler="on_fullscreen_changed"/>
     <signal name="notify::is-fullscreen" handler="on_fullscreen_changed"/>
+    <signal name="notify::is-showing-snapshots" handler="update_actions"/>
     <child>
       <object class="HighscoreFullscreenBox" id="fullscreen_box">
         <property name="is-fullscreen" bind-source="HighscoreDisplayView" bind-property="is-fullscreen" bind-flags="bidirectional"/>
@@ -131,7 +132,9 @@
                   </object>
                 </property>
                 <property name="flap">
-                  <object class="HighscoreSnapshotsList" id="snapshots_list"/>
+                  <object class="HighscoreSnapshotsList" id="snapshots_list">
+                    <signal name="notify::has-snapshot-selected" handler="update_actions"/>
+                  </object>
                 </property>
               </object>
             </child>

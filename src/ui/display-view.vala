@@ -662,8 +662,12 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		return true;
 	}
 
+	[GtkCallback]
 	private void update_actions () {
-		action_set_enabled ("view.show-snapshots", runner != null && runner.supports_snapshots);
+		bool supports_snapshots = runner != null && runner.supports_snapshots;
+		action_set_enabled ("view.show-snapshots", supports_snapshots);
+		action_set_enabled ("display.load_snapshot",
+		                    supports_snapshots && (snapshots_list.has_snapshot_selected || !is_showing_snapshots));
 	}
 
 	private void load_snapshot () {

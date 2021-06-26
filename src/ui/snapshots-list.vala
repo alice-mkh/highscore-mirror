@@ -16,6 +16,7 @@ private class Highscore.SnapshotsList : Gtk.Box {
 	private Snapshot selected_snapshot;
 
 	public Runner runner { get; set; }
+	public bool has_snapshot_selected { get; set; default = false; }
 
 	construct {
 		list_box.set_header_func (update_header);
@@ -150,25 +151,14 @@ private class Highscore.SnapshotsList : Gtk.Box {
 			row.set_header (separator);
 		}
 	}
-/* FIXME GTK4
-	private SimpleAction lookup_action (string name) {
-		// FIXME GTK4
-		var group = get_action_group ("display") as ActionMap;
-		assert (group != null);
 
-		var action = group.lookup_action (name);
-		assert (action is SimpleAction);
-
-		return action as SimpleAction;
-	}
-*/
 	private void select_snapshot_row (Gtk.ListBoxRow? row) {
 		list_box.select_row (row);
 
 		if (row == null) {
 			runner.preview_current_state ();
 			selected_snapshot = null;
-// FIXME GTK4			lookup_action ("load-snapshot").set_enabled (false);
+			has_snapshot_selected = false;
 		}
 		else {
 			row.grab_focus ();
@@ -180,13 +170,14 @@ private class Highscore.SnapshotsList : Gtk.Box {
 			var snapshot = snapshot_row.game_snapshot;
 
 			if (snapshot == selected_snapshot) {
-// FIXME GTK4				lookup_action ("load-snapshot").activate (null);
+				activate_action ("display.load-snapshot", "()");
+
 				return;
 			}
 
 			runner.preview_snapshot (snapshot);
 			selected_snapshot = snapshot;
-// FIXME GTK4			lookup_action ("load-snapshot").set_enabled (true);
+			has_snapshot_selected = true;
 		}
 
 		delete_btn.sensitive = (selected_snapshot != null);
