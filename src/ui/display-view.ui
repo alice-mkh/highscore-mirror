@@ -43,6 +43,7 @@
                     <property name="icon-name">view-more-symbolic</property>
                     <property name="tooltip-text" translatable="yes">Menu</property>
                     <property name="menu-model">secondary_menu</property>
+                    <property name="primary">True</property>
                     <signal name="notify::active" handler="update_fullscreen_box"/>
                   </object>
                 </child>

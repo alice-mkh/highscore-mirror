@@ -51,6 +51,7 @@
                     <!-- Translators: tooltip for the application menu button -->
                     <property name="tooltip-text" translatable="yes">Menu</property>
                     <property name="icon-name">open-menu-symbolic</property>
+                    <property name="primary">True</property>
                   </object>
                 </child>
                 <child type="end">
@@ -154,6 +155,7 @@
                     <property name="menu-model">collection_menu</property>
                     <property name="icon-name">view-more-symbolic</property>
                     <property name="tooltip-text" translatable="yes">Collection menu</property>
+                    <property name="primary">True</property>
                   </object>
                 </child>
                 <child type="end">
