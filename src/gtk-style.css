@@ -114,15 +114,13 @@ window.fullscreen {
 }
 
 window.fullscreen headerbar {
-  color: #EEEEEC;
-  border-color: alpha(#070707, .75);
-  background: linear-gradient(to top, alpha(#262626, .75), alpha(#2b2b2b, .75));
+  color: @theme_fg_color;
+  border-color: alpha(shade(@borders, .82), .75);
+  background: alpha(shade(@theme_bg_color, 0.9), .75);
 }
 
 window.fullscreen headerbar:backdrop {
-  color: #919190;
-  border-color: alpha(#202020, .75);
-  background: image(alpha(#353535, .75));
+  background: alpha(@theme_bg_color, .75);
 }
 
 flap.titlebar-box dimming,
