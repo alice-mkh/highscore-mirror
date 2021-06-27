@@ -3,10 +3,14 @@
   <requires lib="gtk+" version="3.24"/>
   <template class="HighscoreNintendo64PakSwitcher" parent="AdwBin">
     <child>
-      <object class="GtkMenuButton" id="menu_button">
+      <object class="GtkMenuButton">
         <property name="icon-name">input-gaming-symbolic</property>
         <property name="tooltip-text" translatable="yes">Controller Expansion</property>
-        <signal name="notify::active" handler="on_menu_state_changed"/>
+        <property name="popover">
+          <object class="GtkPopoverMenu" id="menu_popover">
+            <signal name="notify::visible" handler="on_menu_state_changed"/>
+          </object>
+        </property>
       </object>
     </child>
   </template>

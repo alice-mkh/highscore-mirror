@@ -17,6 +17,8 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 	[GtkChild]
 	private unowned Gtk.MenuButton secondary_menu_button;
 	[GtkChild]
+	private unowned Gtk.PopoverMenu secondary_menu_popover;
+	[GtkChild]
 	private unowned Gtk.HeaderBar snapshots_header_bar;
 	[GtkChild]
 	private unowned MediaMenuButton media_button;
@@ -109,15 +111,15 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 				return;
 
 			if (extra_widget != null) {
-				extra_widget.disconnect (extra_widget_notify_block_autohide_id);
+				extra_widget.disconnect (extra_widget_notify_popover_visible_id);
 				ingame_header_bar.remove (extra_widget);
-				extra_widget_notify_block_autohide_id = 0;
+				extra_widget_notify_popover_visible_id = 0;
 			}
 
 			_extra_widget = value;
 
 			if (extra_widget != null) {
-				extra_widget_notify_block_autohide_id = extra_widget.notify["block-autohide"].connect (update_fullscreen_box);
+				extra_widget_notify_popover_visible_id = extra_widget.notify["popover-visible"].connect (update_fullscreen_box);
 				ingame_header_bar.pack_end (extra_widget);
 			}
 		}
@@ -133,7 +135,7 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 	private Gtk.MessageDialog quit_dialog;
 	private Gtk.MessageDialog restart_dialog;
 
-	private ulong extra_widget_notify_block_autohide_id;
+	private ulong extra_widget_notify_popover_visible_id;
 
 	private Game game;
 
@@ -712,12 +714,9 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 
 	[GtkCallback]
 	private void update_fullscreen_box () {
-		var is_menu_open = false;
-/* FIXME GTK4
-		                   media_button.active ||
-		                   secondary_menu_button.active ||
-		                   (extra_widget != null && extra_widget.block_autohide);
-*/
+		var is_menu_open = media_button.popover_visible ||
+		                   secondary_menu_popover.visible ||
+		                   (extra_widget != null && extra_widget.popover_visible);
 
 		fullscreen_box.autohide = !is_menu_open &&
 		                          !is_showing_snapshots;

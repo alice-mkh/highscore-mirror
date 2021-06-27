@@ -42,9 +42,13 @@
                     <property name="visible">False</property>
                     <property name="icon-name">view-more-symbolic</property>
                     <property name="tooltip-text" translatable="yes">Menu</property>
-                    <property name="menu-model">secondary_menu</property>
                     <property name="primary">True</property>
-                    <signal name="notify::active" handler="update_fullscreen_box"/>
+                    <property name="popover">
+                      <object class="GtkPopoverMenu" id="secondary_menu_popover">
+                        <property name="menu-model">secondary_menu</property>
+                        <signal name="notify::visible" handler="update_fullscreen_box"/>
+                      </object>
+                    </property>
                   </object>
                 </child>
                 <child type="end">
@@ -57,7 +61,7 @@
                 </child>
                 <child type="end">
                   <object class="HighscoreMediaMenuButton" id="media_button">
-                    <signal name="notify::active" handler="update_fullscreen_box"/>
+                    <signal name="notify::popover-visible" handler="update_fullscreen_box"/>
                   </object>
                 </child>
                 <child type="end">

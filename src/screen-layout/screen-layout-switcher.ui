@@ -18,9 +18,9 @@
       <object class="GtkMenuButton" id="layout_button">
         <!-- FIXME GTK4 need an arrow -->
         <property name="tooltip-text" translatable="yes">Screen Layout</property>
-        <signal name="notify::active" handler="on_menu_state_changed"/>
         <property name="popover">
           <object class="GtkPopover" id="layout_popover">
+            <signal name="notify::visible" handler="on_menu_state_changed"/>
             <signal name="show" handler="update_ui"/>
             <child>
               <object class="GtkListBox" id="list_box">

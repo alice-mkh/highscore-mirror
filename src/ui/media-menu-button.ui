@@ -6,9 +6,9 @@
       <object class="GtkMenuButton" id="menu_button">
         <!-- FIXME GTK4 Need a dropdown arrow -->
         <property name="tooltip-text" translatable="yes">Media</property>
-<!-- FIXME GTK4        <property name="active" bind-source="HighscoreMediaMenuButton" bind-property="active" bind-flags="bidirectional"/>-->
         <property name="popover">
           <object class="GtkPopover" id="popover">
+            <property name="visible" bind-source="HighscoreMediaMenuButton" bind-property="popover-visible" bind-flags="bidirectional"/>
             <style>
               <class name="combo"/>
             </style>

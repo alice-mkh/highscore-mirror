@@ -18,9 +18,8 @@ public class Highscore.ScreenLayoutSwitcher : Gtk.Box, HeaderBarWidget {
 	public ScreenLayout screen_layout { get; set; }
 	public bool view_bottom_screen { get; set; }
 
-	private bool is_menu_open;
-	public bool block_autohide {
-		get { return is_menu_open; }
+	public bool popover_visible {
+		get { return layout_popover.visible; }
 	}
 
 	static construct {
@@ -80,8 +79,7 @@ public class Highscore.ScreenLayoutSwitcher : Gtk.Box, HeaderBarWidget {
 
 	[GtkCallback]
 	private void on_menu_state_changed () {
-// FIXME GTK4		is_menu_open = layout_button.active;
-		notify_property ("block-autohide");
+		notify_property ("popover-visible");
 	}
 
 	[GtkCallback]

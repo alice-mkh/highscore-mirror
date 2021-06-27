@@ -3,7 +3,7 @@
 [GtkTemplate (ui = "/org/gnome/World/Highscore/platforms/nintendo-64/nintendo-64-pak-switcher.ui")]
 private class Highscore.Nintendo64PakSwitcher : Adw.Bin, HeaderBarWidget {
 	[GtkChild]
-	private unowned Gtk.MenuButton menu_button;
+	private unowned Gtk.PopoverMenu menu_popover;
 
 	public Nintendo64Runner runner { get; construct; }
 
@@ -12,16 +12,15 @@ private class Highscore.Nintendo64PakSwitcher : Adw.Bin, HeaderBarWidget {
 	public Nintendo64Pak pak3 { get; set; }
 	public Nintendo64Pak pak4 { get; set; }
 
-	private bool is_menu_open;
-	public bool block_autohide {
-		get { return is_menu_open; }
+	public bool popover_visible {
+		get { return menu_popover.visible; }
 	}
 
 	private Menu menu;
 
 	public override void constructed () {
 		menu = new Menu ();
-		menu_button.menu_model = menu;
+		menu_popover.menu_model = menu;
 
 		update_ui ();
 
@@ -52,8 +51,7 @@ private class Highscore.Nintendo64PakSwitcher : Adw.Bin, HeaderBarWidget {
 
 	[GtkCallback]
 	private void on_menu_state_changed () {
-// FIXME GTK4		is_menu_open = menu_button.active;
-		notify_property ("block-autohide");
+		notify_property ("popover-visible");
 	}
 
 	private void update_ui () {

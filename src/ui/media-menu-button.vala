@@ -9,7 +9,7 @@ private class Highscore.MediaMenuButton : Adw.Bin {
 	[GtkChild]
 	private unowned Gtk.ListBox list_box;
 
-	public bool active { get; set; }
+	public bool popover_visible { get; set; }
 
 	private MediaSet _media_set;
 	public MediaSet media_set {
