@@ -110,6 +110,25 @@ load_icon (gchar *tile_data, guint16 *palette_data)
 	return pixbuf;
 }
 
+static void
+unround_corners (GdkPixbuf *pixbuf)
+{
+	struct palette_i *pixels = (struct palette_i *) gdk_pixbuf_get_pixels (pixbuf);
+
+	/* Top-left corner. */
+	if (pixels[0].a == 0 && pixels[1].a != 0 && pixels[32].a != 0)
+		pixels[0] = pixels[1];
+	/* Top-right corner. */
+	if (pixels[31].a == 0 && pixels[30].a != 0 && pixels[63].a != 0)
+		pixels[31] = pixels[30];
+	/* Bottom-left corner. */
+	if (pixels[992].a == 0 && pixels[993].a != 0 && pixels[960].a != 0)
+		pixels[992] = pixels[993];
+	/* Bottom-right corner. */
+	if (pixels[1023].a == 0 && pixels[1022].a != 0 && pixels[991].a != 0)
+		pixels[1023] = pixels[1022];
+}
+
 GdkPixbuf *
 highscore_nintendo_ds_cover_extract (const char  *uri,
                                      GError     **error)
@@ -162,6 +181,8 @@ highscore_nintendo_ds_cover_extract (const char  *uri,
 	tile_data = g_memdup2 (banner_data + TILE_DATA_OFFSET, TILE_DATA_LENGTH);
 	palette_data = g_memdup2 (banner_data + PALETTE_DATA_OFFSET, PALETTE_DATA_LENGTH);
 	pixbuf = load_icon (tile_data, palette_data);
+
+	unround_corners (pixbuf);
 
 	return pixbuf;
 }
