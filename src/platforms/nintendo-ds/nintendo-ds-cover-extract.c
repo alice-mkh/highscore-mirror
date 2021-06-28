@@ -119,11 +119,11 @@ highscore_nintendo_ds_cover_extract (const char  *uri,
 	GdkPixbuf *pixbuf;
 
 	guint32 offset;
-	gchar *tile_data;
-	guint16 *palette_data;
+	g_autofree gchar *tile_data = NULL;
+	g_autofree guint16 *palette_data = NULL;
 
 	guint32 logo_offset[4];
-	char *banner_data;
+	g_autofree char *banner_data = NULL;
 
 	/* Open the file for reading */
 	input = g_file_new_for_uri (uri);
@@ -143,7 +143,7 @@ highscore_nintendo_ds_cover_extract (const char  *uri,
 	/* Get the icon data */
 	if (g_input_stream_skip (G_INPUT_STREAM (stream), offset, NULL, error) != offset)
 		BOUND_ERROR(offset);
-	banner_data = g_malloc0(BANNER_LENGTH);
+	banner_data = g_malloc0 (BANNER_LENGTH);
 	if (g_input_stream_read (G_INPUT_STREAM (stream), banner_data, BANNER_LENGTH, NULL, error) != BANNER_LENGTH)
 		BOUND_ERROR(LOGO_OFFSET_OFFSET);
 
@@ -154,7 +154,6 @@ highscore_nintendo_ds_cover_extract (const char  *uri,
 	if ((banner_data[0] != 0x1 || banner_data[1] != 0x0) &&
 	    (banner_data[0] != 0x3 || banner_data[1] != 0x0) &&
 	    (banner_data[0] != 0x3 || banner_data[1] != 0x1)) {
-		g_free (banner_data);
 		g_set_error (error, 0, 0, "Unsupported icon version, probably not an NDS file");
 		return NULL;
 	}
@@ -162,10 +161,7 @@ highscore_nintendo_ds_cover_extract (const char  *uri,
 	/* Get the tile and palette data for the logo */
 	tile_data = g_memdup2 (banner_data + TILE_DATA_OFFSET, TILE_DATA_LENGTH);
 	palette_data = g_memdup2 (banner_data + PALETTE_DATA_OFFSET, PALETTE_DATA_LENGTH);
-	g_free (banner_data);
 	pixbuf = load_icon (tile_data, palette_data);
-	g_free (palette_data);
-	g_free (tile_data);
 
 	return pixbuf;
 }
