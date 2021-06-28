@@ -179,7 +179,7 @@ private class Highscore.SearchProvider : Object {
 		application.hold ();
 
 		try {
-			string[] args = { "highscore" };
+			string[] args = { Config.APPLICATION_ID };
 
 			foreach (var arg in run_args)
 				args += arg;
