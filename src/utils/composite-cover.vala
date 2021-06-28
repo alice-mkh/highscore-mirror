@@ -6,17 +6,20 @@ public class Highscore.CompositeCover : Object, Cover {
 	public CompositeCover (Cover[] covers) {
 		this.covers = covers;
 		foreach (var cover in covers)
-			cover.changed.connect (on_cover_changed);
+			if (cover != null)
+				cover.changed.connect (on_cover_changed);
+	}
+
+	private Cover lookup_cover () {
+		foreach (var cover in covers)
+			if (cover != null && cover.get_cover () != null)
+				return cover;
+
+		return new DummyCover ();
 	}
 
 	public GLib.File? get_cover () {
-		foreach (var cover in covers) {
-			var result_cover = cover.get_cover ();
-			if (result_cover != null)
-				return result_cover;
-		}
-
-		return null;
+		return lookup_cover ().get_cover ();
 	}
 
 	private void on_cover_changed () {
