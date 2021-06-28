@@ -22,6 +22,10 @@ public class Highscore.CompositeCover : Object, Cover {
 		return lookup_cover ().get_cover ();
 	}
 
+	public Gdk.RGBA get_backround_color () {
+		return lookup_cover ().get_backround_color ();
+	}
+
 	private void on_cover_changed () {
 		changed ();
 	}

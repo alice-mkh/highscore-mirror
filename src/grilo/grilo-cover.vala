@@ -33,6 +33,10 @@ public class Highscore.GriloCover : Object, Cover {
 		return file;
 	}
 
+	public Gdk.RGBA get_backround_color () {
+		return { 0.0f, 0.0f, 0.0f, 1.0f };
+	}
+
 	private void on_media_resolved () {
 		var grl_media = media.get_media ();
 

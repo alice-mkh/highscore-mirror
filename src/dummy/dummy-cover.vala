@@ -4,4 +4,8 @@ public class Highscore.DummyCover : Object, Cover {
 	public File? get_cover () {
 		return null;
 	}
+
+	public Gdk.RGBA get_backround_color () {
+		return { 0.0f, 0.0f, 0.0f, 1.0f };
+	}
 }

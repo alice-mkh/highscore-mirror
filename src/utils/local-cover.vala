@@ -33,6 +33,10 @@ public class Highscore.LocalCover : Object, Cover {
 		return file;
 	}
 
+	public Gdk.RGBA get_backround_color () {
+		return { 0.0f, 0.0f, 0.0f, 1.0f };
+	}
+
 	private string? get_cover_path () throws Error {
 		var cover_path = get_sibling_cover_path ();
 		if (cover_path != null && FileUtils.test (cover_path, FileTest.EXISTS))
