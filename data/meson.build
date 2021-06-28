@@ -115,7 +115,7 @@ configure_file (
 
 search_provider_conf = configuration_data()
 search_provider_conf.set('appid', application_id)
-search_provider_conf.set('profile', profile)
+search_provider_conf.set('path', application_path)
 configure_file(
   configuration: search_provider_conf,
   input: 'org.gnome.World.Highscore.SearchProvider.ini.in',

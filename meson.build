@@ -15,11 +15,13 @@ if get_option('profile') == 'development'
     version_suffix = '-@0@'.format (vcs_tag)
   endif
   application_id = 'org.gnome.World.Highscore.Devel'
+  application_path = '/org/gnome/World/Highscore/Devel'
 else
   profile = ''
   name_suffix = ''
   version_suffix = ''
   application_id = 'org.gnome.World.Highscore'
+  application_path = '/org/gnome/World/Highscore'
 endif
 
 gnome = import ('gnome')
