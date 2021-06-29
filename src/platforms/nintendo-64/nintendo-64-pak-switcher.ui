@@ -5,6 +5,7 @@
     <child>
       <object class="GtkMenuButton">
         <property name="icon-name">input-gaming-symbolic</property>
+        <property name="always-show-arrow">True</property>
         <property name="tooltip-text" translatable="yes">Controller Expansion</property>
         <property name="popover">
           <object class="GtkPopoverMenu" id="menu_popover">

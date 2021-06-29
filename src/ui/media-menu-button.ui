@@ -4,8 +4,8 @@
   <template class="HighscoreMediaMenuButton" parent="AdwBin">
     <child>
       <object class="GtkMenuButton" id="menu_button">
-        <!-- FIXME GTK4 Need a dropdown arrow -->
         <property name="tooltip-text" translatable="yes">Media</property>
+        <property name="always-show-arrow">True</property>
         <property name="popover">
           <object class="GtkPopover" id="popover">
             <property name="visible" bind-source="HighscoreMediaMenuButton" bind-property="popover-visible" bind-flags="bidirectional"/>

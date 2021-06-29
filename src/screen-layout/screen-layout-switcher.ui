@@ -16,7 +16,7 @@
     </child>
     <child>
       <object class="GtkMenuButton" id="layout_button">
-        <!-- FIXME GTK4 need an arrow -->
+        <property name="always-show-arrow">True</property>
         <property name="tooltip-text" translatable="yes">Screen Layout</property>
         <property name="popover">
           <object class="GtkPopover" id="layout_popover">
