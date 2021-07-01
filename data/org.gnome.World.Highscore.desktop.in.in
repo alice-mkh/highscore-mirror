@@ -1,9 +1,9 @@
 [Desktop Entry]
 Name=Highscore
-GenericName=Video game player
-Comment=View and play your video games collection
+GenericName=Retro game player
+Comment=Retro game player for GNOME
 # Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-Keywords=game;videogame;video game;player;
+Keywords=game;videogame;video game;player;retro;
 Exec=@appid@ %U
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
 Icon=@icon@

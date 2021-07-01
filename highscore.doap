@@ -6,10 +6,9 @@
          xmlns="http://usefulinc.com/ns/doap#">
 
   <name xml:lang="en">Highscore</name>
-  <shortdesc xml:lang="en">Simple game launcher for GNOME</shortdesc>
+  <shortdesc xml:lang="en">Retro game player for GNOME</shortdesc>
   <description xml:lang="en">
-    Highscore is a GNOME 3 application to browse your video games library and to
-    easily pick and play a game from it.
+    Highscore is a retro gaming application for the GNOME desktop.
   </description>
   <homepage rdf:resource="https://wiki.gnome.org/Apps/Games" />
   <bug-database rdf:resource="https://gitlab.gnome.org/World/highscore/issues" />

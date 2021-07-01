@@ -5,18 +5,17 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
   <name>Highscore</name>
-  <summary>Simple game launcher for GNOME</summary>
+  <summary>Retro game player for GNOME</summary>
 
   <description>
     <p>
-      Highscore is a GNOME 3 application to browse your video games library and to
-      easily pick and play a game from it. It aims to do for games what Music
-      already does for your music library.
+      Highscore is a retro gaming application for the GNOME desktop.
     </p>
+
     <p>
-      You want to install Highscore if you just want a very simple and comfortable
-      way to play your games and you don’t need advanced features such as
-      speedrunning tools or video game development tools.
+      You want to install Highscore if you need a painless way to browse and
+      play your retro games library, without bothering with advanced features
+      such as speedrunning tools or video game development tools.
     </p>
     <p>Features:</p>
     <ul>

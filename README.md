@@ -2,12 +2,10 @@
 
 <a href="https://flathub.org/apps/details/org.gnome.World.Highscore"><img height="51" alt="Download on Flathub" src="https://flathub.org/assets/badges/flathub-badge-en.svg"/> </a>
 
-Highscore is a GNOME 3 application to browse your video games library and to
-easily pick and play a game from it. It aims to do for games what Music
-already does for your music library.
+Highscore is a retro gaming application for the GNOME desktop.
 
-You want to install Highscore if you just want a very simple and comfortable
-way to play your games and you don’t need advanced features such as
+You want to install Highscore if you need a painless way to browse and play your
+retro games library, without bothering with advanced features such as
 speedrunning tools or video game development tools.
 
 - Website:      https://wiki.gnome.org/Apps/Games
