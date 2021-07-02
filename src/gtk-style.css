@@ -1,5 +1,9 @@
 /* This file is part of Highscore. License: GPL-3.0+. */
 
+@define-color accent_color @yellow_1;
+@define-color accent_bg_color @yellow_4;
+@define-color accent_fg_color alpha(black, .75);
+
 .favorite-star {
   color: white;
   -gtk-icon-shadow: 0 1px black, 0 -1px black, 1px 0 black, -1px 0 black;
@@ -133,8 +137,8 @@ flap.titlebar-box shadow {
 }
 
 headerbar.selection-mode {
-  background: @blue_5;
-  color: white;
+  background: @yellow_5;
+  color: @accent_fg_color;
 }
 
 .numeric {
