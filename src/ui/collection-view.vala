@@ -25,8 +25,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned Adw.StatusPage empty_search;
 	[GtkChild]
-	private unowned Gtk.StackPage games_stack_page;
-	[GtkChild]
 	private unowned GamesPage games_page;
 	[GtkChild]
 	private unowned PlatformsPage platforms_page;
@@ -144,10 +142,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 		undo_notification.undo.connect (collections_page.undo_remove_collection);
 		undo_notification.closed.connect (collections_page.finalize_collection_removal);
-
-		var icon_name = Config.APPLICATION_ID + "-symbolic";
-		games_stack_page.icon_name = icon_name;
-		empty_collection.icon_name = icon_name;
 
 		konami_code = new KonamiCode (window);
 		konami_code.code_performed.connect (on_konami_code_performed);

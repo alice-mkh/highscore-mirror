@@ -7,6 +7,7 @@
     <file preprocess="xml-stripblanks">gamepad/gamepad-mapper.ui</file>
     <file preprocess="xml-stripblanks">gamepad/gamepad-tester.ui</file>
 
+    <file preprocess="xml-stripblanks">icons/scalable/actions/game-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/screen-layout-left-right-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/screen-layout-quick-switch-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/screen-layout-right-left-symbolic.svg</file>

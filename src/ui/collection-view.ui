@@ -238,6 +238,7 @@
             </child>
             <child>
               <object class="AdwStatusPage" id="empty_collection">
+                <property name="icon-name">game-symbolic</property>
                 <property name="title" translatable="yes" comments="Translators: This is displayed when the games library is empty.">No games found</property>
                 <property name="description" translatable="yes" comments="Translators: This is displayed when the games library is empty.">Install games or add directories containing games to your search sources.</property>
               </object>
@@ -250,6 +251,7 @@
                 <child>
                   <object class="GtkStackPage" id="games_stack_page">
                     <property name="name">games</property>
+                    <property name="icon-name">game-symbolic</property>
                     <property name="title" translatable="yes">Games</property>
                     <property name="child">
                       <object class="HighscoreGamesPage" id="games_page">

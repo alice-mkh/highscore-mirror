@@ -88,14 +88,12 @@ private class Highscore.GameThumbnail : Gtk.Widget {
 	}
 
 	private Gdk.Paintable? get_emblem (DrawingContext context) {
-		string icon_name = @"$(Config.APPLICATION_ID)-symbolic";
-
 		var display = Gdk.Display.get_default ();
 		var theme = Gtk.IconTheme.get_for_display (display);
 		var size = int.min (context.width, context.height) * EMBLEM_SCALE * scale_factor;
 		size = double.max (size, EMBLEM_MIN_SIZE * scale_factor);
 
-		return theme.lookup_icon (icon_name, null, (int) size, (int) size, get_direction (), 0);
+		return theme.lookup_icon ("game-symbolic", null, (int) size, (int) size, get_direction (), 0);
 	}
 
 	private void get_cover (DrawingContext context, out Gdk.Paintable cover) {
