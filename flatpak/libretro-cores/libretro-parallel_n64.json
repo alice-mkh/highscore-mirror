@@ -5,27 +5,16 @@
                 "arm"
             ],
             "no-autogen": true,
-            "make-args": [
-                "--makefile=Makefile.install",
-                "prefix=/app"
-            ],
-            "make-install-args": [
-                "--makefile=Makefile.install",
-                "prefix=/app"
-            ],
+            "no-make-install": true,
             "post-install": [
                 "mkdir -p /app/lib/libretro/",
+                "install -m644 -p parallel_n64_libretro.so /app/lib/libretro/",
                 "install -m644 -p parallel_n64.libretro /app/lib/libretro/"
             ],
             "sources": [
                 {
                     "type": "git",
                     "url": "https://github.com/libretro/parallel-n64"
-                },
-                {
-                    "type": "file",
-                    "path": "parallel_n64-Makefile.install",
-                    "dest-filename": "Makefile.install"
                 },
                 {
                     "type": "file",

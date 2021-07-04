@@ -1,28 +1,20 @@
         {
             "name": "libretro-picodrive",
             "no-autogen": true,
+            "no-make-install": true,
             "rm-configure": true,
             "make-args": [
-                "--makefile=Makefile.install",
-                "prefix=/app"
-            ],
-            "make-install-args": [
-                "--makefile=Makefile.install",
-                "prefix=/app"
+                "--makefile=Makefile.libretro"
             ],
             "post-install": [
                 "mkdir -p /app/lib/libretro/extra.d/PicoDrive",
+                "install -m644 -p picodrive_libretro.so /app/lib/libretro/extra.d/PicoDrive",
                 "install -m644 -p picodrive.libretro /app/lib/libretro/extra.d/PicoDrive"
             ],
             "sources": [
                 {
                     "type": "git",
                     "url": "https://github.com/libretro/picodrive"
-                },
-                {
-                    "type": "file",
-                    "path": "picodrive-Makefile.install",
-                    "dest-filename": "Makefile.install"
                 },
                 {
                     "type": "file",

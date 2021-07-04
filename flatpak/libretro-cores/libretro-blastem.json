@@ -5,16 +5,13 @@
                 "arm"
             ],
             "no-autogen": true,
+            "no-make-install": true,
             "make-args": [
-                "--makefile=Makefile.libretro",
-                "prefix=/app"
-            ],
-            "make-install-args": [
-                "--makefile=Makefile.libretro",
-                "prefix=/app"
+                "--makefile=Makefile.libretro"
             ],
             "post-install": [
                 "mkdir -p /app/lib/libretro/",
+                "install -m644 -p blastem_libretro.so /app/lib/libretro/",
                 "install -m644 -p blastem.libretro /app/lib/libretro/"
             ],
             "sources": [

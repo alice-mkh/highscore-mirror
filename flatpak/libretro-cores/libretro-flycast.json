@@ -5,17 +5,10 @@
                 "arm"
             ],
             "no-autogen": true,
-            "make-args": [
-                "--makefile=Makefile.install",
-                "prefix=/app"
-            ],
-            "make-install-args": [
-                "--makefile=Makefile.install",
-                "prefix=/app"
-            ],
+            "no-make-install": true,
             "post-install": [
-                /* TODO: Send that upstream */
                 "mkdir -p /app/lib/libretro/",
+                "install -m644 -p flycast_libretro.so /app/lib/libretro/",
                 "install -m644 -p flycast.libretro /app/lib/libretro/"
             ],
             "sources": [
@@ -23,11 +16,6 @@
                     "type": "git",
                     "url": "https://github.com/libretro/flycast",
                     "commit": "3151a18da5c4bbf26c174299d68699c47ea2bf1a"
-                },
-                {
-                    "type": "file",
-                    "path": "flycast-Makefile.install",
-                    "dest-filename": "Makefile.install"
                 },
                 {
                     "type": "file",

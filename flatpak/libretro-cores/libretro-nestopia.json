@@ -1,18 +1,12 @@
         {
             "name": "libretro-nestopia",
             "no-autogen": true,
+            "no-make-install": true,
             "subdir": "libretro",
-            "make-args": [
-                "prefix=/app",
-                "core_installdir=/app/lib/libretro"
-            ],
-            "make-install-args": [
-                "prefix=/app",
-                "core_installdir=/app/lib/libretro"
-            ],
             "post-install": [
                 "mkdir -p /app/lib/libretro/",
-                "install -m644 -p nestopia.libretro /app/lib/libretro/"
+                "install -m644 -p nestopia_libretro.so /app/lib/libretro/",
+                "install -m644 -p ../nestopia.libretro /app/lib/libretro/"
             ],
             "sources": [
                 {
@@ -22,7 +16,7 @@
                 {
                     "type": "file",
                     "path": "nestopia.libretro",
-                    "dest-filename": "libretro/nestopia.libretro"
+                    "dest-filename": "nestopia.libretro"
                 }
             ]
         }

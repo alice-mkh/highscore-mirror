@@ -14,7 +14,6 @@
                 "citra_libretro"
             ],
             "post-install": [
-                /* TODO: Send that upstream */
                 "mkdir -p /app/lib/libretro/",
                 "install -m644 -p src/citra_libretro/citra_libretro.so /app/lib/libretro/"
             ],

@@ -1,18 +1,15 @@
         {
             "name": "libretro-dosbox_svn",
             "no-autogen": true,
+            "no-make-install": true,
             "subdir": "libretro",
             "make-args": [
-                "--makefile=Makefile.install",
-                "prefix=/app"
-            ],
-            "make-install-args": [
-                "--makefile=Makefile.install",
-                "prefix=/app"
+                "--makefile=Makefile.libretro"
             ],
             "post-install": [
                 "mkdir -p /app/lib/libretro/",
-                "install -m644 -p dosbox_svn.libretro /app/lib/libretro/"
+                "install -m644 -p dosbox_svn_libretro.so /app/lib/libretro/",
+                "install -m644 -p ../dosbox_svn.libretro /app/lib/libretro/"
             ],
             "sources": [
                 {
@@ -22,13 +19,8 @@
                 },
                 {
                     "type": "file",
-                    "path": "dosbox_svn-Makefile.install",
-                    "dest-filename": "libretro/Makefile.install"
-                },
-                {
-                    "type": "file",
                     "path": "dosbox_svn.libretro",
-                    "dest-filename": "libretro/dosbox_svn.libretro"
+                    "dest-filename": "dosbox_svn.libretro"
                 }
             ]
         }

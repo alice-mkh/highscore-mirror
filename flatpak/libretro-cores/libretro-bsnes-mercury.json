@@ -1,18 +1,13 @@
         {
             "name": "libretro-bsnes-mercury",
             "no-autogen": true,
+            "no-make-install": true,
             "make-args": [
-                "prefix=/app",
-                "core_installdir=/app/lib/libretro",
-                "profile=balanced"
-            ],
-            "make-install-args": [
-                "prefix=/app",
-                "core_installdir=/app/lib/libretro",
                 "profile=balanced"
             ],
             "post-install": [
                 "mkdir -p /app/lib/libretro/",
+                "install -m644 -p out/bsnes_mercury_balanced_libretro.so /app/lib/libretro/",
                 "install -m644 -p bsnes_mercury_balanced.libretro /app/lib/libretro/"
             ],
             "sources": [

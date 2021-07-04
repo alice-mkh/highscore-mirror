@@ -1,16 +1,10 @@
         {
             "name": "libretro-mgba",
             "no-autogen": true,
-            "make-args": [
-                "prefix=/app",
-                "core_installdir=/app/lib/libretro"
-            ],
-            "make-install-args": [
-                "prefix=/app",
-                "core_installdir=/app/lib/libretro"
-            ],
+            "no-make-install": true,
             "post-install": [
                 "mkdir -p /app/lib/libretro/",
+                "install -m644 -p mgba_libretro.so /app/lib/libretro/",
                 "install -m644 -p mgba.libretro /app/lib/libretro/"
             ],
             "sources": [

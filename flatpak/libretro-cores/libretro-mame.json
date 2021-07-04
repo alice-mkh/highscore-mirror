@@ -1,24 +1,19 @@
         {
             "name": "libretro-mame",
             "no-autogen": true,
+            "no-make-install": true,
             "make-args": [
-                "--makefile=Makefile.libretro",
-                "prefix=/app",
-                "core_installdir=/app/lib/libretro"
-            ],
-            "make-install-args": [
-                "--makefile=Makefile.libretro",
-                "prefix=/app",
-                "core_installdir=/app/lib/libretro"
+                "--makefile=Makefile.libretro"
             ],
             "post-install": [
                 "mkdir -p /app/lib/libretro/",
+                "install -m644 -p mame_libretro.so /app/lib/libretro/",
                 "install -m644 -p mame.libretro /app/lib/libretro/"
             ],
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/Kekun/mame"
+                    "url": "https://github.com/libretro/mame"
                 },
                 {
                     "type": "file",

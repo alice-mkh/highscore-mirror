@@ -5,18 +5,12 @@
                 "arm"
             ],
             "no-autogen": true,
+            "no-make-install": true,
             "subdir": "desmume",
-            "make-args": [
-                "prefix=/app",
-                "core_installdir=/app/lib/libretro"
-            ],
-            "make-install-args": [
-                "prefix=/app",
-                "core_installdir=/app/lib/libretro"
-            ],
             "post-install": [
                 "mkdir -p /app/lib/libretro/",
-                "install -m644 -p desmume2015.libretro /app/lib/libretro/"
+                "install -m644 -p desmume2015_libretro.so /app/lib/libretro/",
+                "install -m644 -p ../desmume2015.libretro /app/lib/libretro/"
             ],
             "sources": [
                 {
@@ -26,7 +20,7 @@
                 {
                     "type": "file",
                     "path": "desmume2015.libretro",
-                    "dest-filename": "desmume/desmume2015.libretro"
+                    "dest-filename": "desmume2015.libretro"
                 }
             ]
         }
