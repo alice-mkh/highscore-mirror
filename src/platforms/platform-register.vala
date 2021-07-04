@@ -364,7 +364,7 @@ private class Highscore.PlatformRegister : Object {
 		platform = new Platform (
 			"WonderSwan",
 			_("WonderSwan"),
-			"application/x-wonderswan-wad",
+			"application/x-wonderswan-rom",
 			"wonderswan"
 		);
 		add_platform (platform);
@@ -372,7 +372,7 @@ private class Highscore.PlatformRegister : Object {
 		platform = new Platform (
 			"WonderSwanColor",
 			_("WonderSwan Color"),
-			"application/x-wonderswan-color-wad",
+			"application/x-wonderswan-color-rom",
 			"wonderswan-color"
 		);
 		add_platform (platform);
