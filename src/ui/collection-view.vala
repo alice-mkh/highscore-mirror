@@ -37,7 +37,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned Gtk.Stack empty_stack;
 	[GtkChild]
-	private unowned Gtk.Stack viewstack;
+	private unowned Adw.ViewStack viewstack;
 	[GtkChild]
 	private unowned Adw.ViewSwitcherBar view_switcher_bar;
 	[GtkChild]

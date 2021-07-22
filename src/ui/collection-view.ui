@@ -244,12 +244,11 @@
               </object>
             </child>
             <child>
-              <object class="GtkStack" id="viewstack">
+              <object class="AdwViewStack" id="viewstack">
                 <property name="visible-child">games_page</property>
-                <property name="transition-type">crossfade</property>
                 <signal name="notify::visible-child" handler="on_visible_child_changed"/>
                 <child>
-                  <object class="GtkStackPage" id="games_stack_page">
+                  <object class="AdwViewStackPage">
                     <property name="name">games</property>
                     <property name="icon-name">game-symbolic</property>
                     <property name="title" translatable="yes">Games</property>
@@ -263,7 +262,7 @@
                   </object>
                 </child>
                 <child>
-                  <object class="GtkStackPage">
+                  <object class="AdwViewStackPage">
                     <property name="name">platform</property>
                     <!-- FIXME: the icon is meant to be used for text formatting -->
                     <property name="icon-name">view-list-bullet-symbolic</property>
@@ -279,7 +278,7 @@
                   </object>
                 </child>
                 <child>
-                  <object class="GtkStackPage">
+                  <object class="AdwViewStackPage">
                     <property name="name">collections</property>
                     <property name="icon-name">folder-symbolic</property>
                     <property name="title" translatable="yes">Collections</property>
