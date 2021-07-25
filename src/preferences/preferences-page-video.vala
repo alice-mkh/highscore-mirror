@@ -17,6 +17,8 @@ private class Highscore.PreferencesPageVideo : Adw.PreferencesPage {
 	}
 
 	[GtkChild]
+	private unowned Gtk.Switch hd_switch;
+	[GtkChild]
 	private unowned Adw.PreferencesGroup filter_group;
 
 	// same as video-filters in gschema
@@ -55,6 +57,8 @@ private class Highscore.PreferencesPageVideo : Adw.PreferencesPage {
 		}
 
 		settings = new Settings ("org.gnome.World.Highscore");
+		settings.bind ("hd", hd_switch, "active",
+		               SettingsBindFlags.DEFAULT);
 		settings.bind ("video-filter", this, "filter-active",
 		               SettingsBindFlags.DEFAULT);
 	}

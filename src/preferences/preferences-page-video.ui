@@ -5,6 +5,24 @@
     <property name="title" translatable="yes">Video</property>
     <property name="icon-name">video-display-symbolic</property>
     <child>
+      <object class="AdwPreferencesGroup" id="resolution_group">
+        <property name="title" translatable="yes">Resolution</property>
+        <child>
+          <object class="AdwActionRow">
+            <property name="title" translatable="yes">High-definition</property>
+            <property name="subtitle" translatable="yes">Use a high-definition internal resolution when possible.</property>
+            <property name="activatable-widget">hd_switch</property>
+            <child>
+              <object class="GtkSwitch" id="hd_switch">
+                <property name="can_focus">True</property>
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
       <object class="AdwPreferencesGroup" id="filter_group">
         <property name="title" translatable="yes">Filter</property>
       </object>

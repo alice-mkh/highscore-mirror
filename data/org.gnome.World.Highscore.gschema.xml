@@ -10,6 +10,11 @@
       <summary>Fullscreen</summary>
       <description>Whether the games should be displayed in full screen or not.</description>
     </key>
+    <key name='hd' type='b'>
+      <default>false</default>
+      <summary>High-definition</summary>
+      <description>Whether to use a high-definition internal resolution when possible.</description>
+    </key>
     <key name='video-filter' enum='org.gnome.World.Highscore.video-filters'>
       <default>'smooth'</default>
       <summary>Video filter</summary>

@@ -147,6 +147,15 @@ public class Highscore.Runner : Object {
 				core.override_option_default (key, val);
 			}
 		}
+
+		var settings = new Settings ("org.gnome.World.Highscore");
+		if (settings.get_boolean ("hd") && keyfile.has_group ("Options.hd")) {
+			foreach (var key in keyfile.get_keys ("Options.hd")) {
+				var val = keyfile.get_string ("Options.hd", key);
+
+				core.override_option_default (key, val);
+			}
+		}
 	}
 
 	private void prepare_core () throws Error {
