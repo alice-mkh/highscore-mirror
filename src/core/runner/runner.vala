@@ -140,12 +140,12 @@ public class Highscore.Runner : Object {
 		var keyfile = new KeyFile ();
 		keyfile.load_from_file (filename, KeyFileFlags.NONE);
 
-		var options_keys = keyfile.get_keys ("Options");
+		if (keyfile.has_group ("Options")) {
+			foreach (var key in keyfile.get_keys ("Options")) {
+				var val = keyfile.get_string ("Options", key);
 
-		foreach (var key in options_keys) {
-			var val = keyfile.get_string ("Options", key);
-
-			core.override_option_default (key, val);
+				core.override_option_default (key, val);
+			}
 		}
 	}
 
