@@ -33,7 +33,7 @@ public class Highscore.GriloCover : Object, Cover {
 		return file;
 	}
 
-	public Gdk.RGBA get_backround_color () {
+	public Gdk.RGBA get_background_color () {
 		return { 0.0f, 0.0f, 0.0f, 1.0f };
 	}
 

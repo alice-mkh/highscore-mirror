@@ -31,7 +31,7 @@ public class Highscore.NintendoDsCover : Object, Cover {
 		return file;
 	}
 
-	public Gdk.RGBA get_backround_color () {
+	public Gdk.RGBA get_background_color () {
 		// The color is about the mean value of the gradients on which icons are
 		// drawn in the Nintendo DS and DSi.
 		return { 0.85f, 0.85f, 0.85f, 1.0f };

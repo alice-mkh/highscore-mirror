@@ -4,5 +4,5 @@ public interface Highscore.Cover : Object {
 	public signal void changed ();
 
 	public abstract File? get_cover ();
-	public abstract Gdk.RGBA get_backround_color ();
+	public abstract Gdk.RGBA get_background_color ();
 }

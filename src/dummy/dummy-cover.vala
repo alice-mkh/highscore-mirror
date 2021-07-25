@@ -5,7 +5,7 @@ public class Highscore.DummyCover : Object, Cover {
 		return null;
 	}
 
-	public Gdk.RGBA get_backround_color () {
+	public Gdk.RGBA get_background_color () {
 		return { 0.0f, 0.0f, 0.0f, 1.0f };
 	}
 }

@@ -205,7 +205,7 @@ public class Highscore.CoverLoader : Object {
 
 		cr.save ();
 
-		var rgba = cover.get_backround_color ();
+		var rgba = cover.get_background_color ();
 		cr.set_source_rgb (rgba.red, rgba.green, rgba.blue);
 		cr.rectangle (0, 0, natural_size, natural_size);
 		cr.fill ();
