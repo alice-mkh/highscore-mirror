@@ -74,14 +74,6 @@ private class Highscore.PlatformRegister : Object {
 		);
 		add_platform (platform);
 
-		platform = new Platform (
-			"DOOM",
-			_("DOOM"),
-			"application/x-doom-wad",
-			"doom"
-		);
-		add_platform (platform);
-
 		platform = new Platform.with_mime_types (
 			"Dreamcast",
 			_("Dreamcast"),

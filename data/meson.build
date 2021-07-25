@@ -6,7 +6,6 @@ mime_types = [
   'application/x-atari-lynx-rom',
   'application/x-cue',
   'application/x-discjuggler-cd-image',
-  'application/x-doom-wad',
   'application/x-fds-disk',
   'application/x-gameboy-color-rom',
   'application/x-gameboy-rom',
