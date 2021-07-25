@@ -21,6 +21,14 @@
                 {
                     "type": "git",
                     "url": "https://github.com/libretro/citra.git"
+                },
+                {
+                    "type": "patch",
+                    "path": "citra-ring_buffer-Add-a-missing-include.patch"
+                },
+                {
+                    "type": "patch",
+                    "path": "citra-gsp_gpu-Works-around-a-non-constexpr-value.patch"
                 }
             ],
             "modules" : [
