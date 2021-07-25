@@ -28,6 +28,18 @@
                     "url": "https://github.com/libretro/dolphin.git"
                 },
                 {
+                    "type": "patch",
+                    "path": "dolphin-WIACompression-Include-limits.patch"
+                },
+                {
+                    "type": "patch",
+                    "path": "dolphin-Config-Include-mutex.patch"
+                },
+                {
+                    "type": "patch",
+                    "path": "dolphin-DSP-Dynamically-calculate-offset-values.patch"
+                },
+                {
                     "type": "file",
                     "path": "dolphin.libretro"
                 }
