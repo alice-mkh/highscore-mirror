@@ -1,2 +1,5 @@
 [Options]
 dolphin_osd_enabled=disabled
+
+[Options.hd]
+dolphin_efb_scale=x2 (1280 x 1056)

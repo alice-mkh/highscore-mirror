@@ -4,6 +4,7 @@ options_files = [
   'desmume2015.options',
   'dolphin.options',
   'flycast.options',
+  'parallel_n64.options',
   'pcsx_rearmed.options',
 ]
 

@@ -1,3 +1,6 @@
 [Options]
 citra_analog_function=C-Stick
 citra_mouse_show_pointer=disabled
+
+[Options.hd]
+citra_resolution_factor=4x

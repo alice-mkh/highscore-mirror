@@ -1,2 +1,5 @@
 [Options]
 reicast_per_content_vmus=All VMUs
+
+[Options.hd]
+reicast_internal_resolution=1440x1080
