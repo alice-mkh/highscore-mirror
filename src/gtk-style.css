@@ -144,3 +144,7 @@ headerbar.selection-mode {
 .numeric {
   font-feature-settings: "tnum";
 }
+
+.sidebar {
+  border: none;
+}
