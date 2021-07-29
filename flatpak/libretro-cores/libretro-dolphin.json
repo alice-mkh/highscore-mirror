@@ -5,7 +5,11 @@
                 "-DLIBRETRO=ON",
                 "-DLIBRETRO_STATIC=1",
                 "-DENABLE_QT=0",
+                "-DENABLE_NOGUI=0",
                 "-DCMAKE_BUILD_TYPE=Release"
+            ],
+            "make-args": [
+                "dolphin_libretro"
             ],
             "no-make-install": true,
             "post-install": [
