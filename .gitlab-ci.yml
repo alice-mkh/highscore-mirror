@@ -6,6 +6,7 @@ variables:
 tests:
   image: registry.gitlab.gnome.org/gnome/gnome-runtime-images/gnome:master
   stage: test
+  allow_failure: true
   tags:
     - flatpak
   variables:
