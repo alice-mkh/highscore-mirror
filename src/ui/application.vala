@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.Application : Gtk.Application {
+public class Highscore.Application : Adw.Application {
 	const string HELP_URI = "https://wiki.gnome.org/Apps/Games/Documentation";
 	const string TEST_QUERY = "SELECT nie:url(?f) WHERE { ?f fts:match 'test query to check tracker' }";
 
@@ -310,18 +310,16 @@ public class Highscore.Application : Gtk.Application {
 	}
 
 	protected override void startup () {
+		set_resource_base_path ("/org/gnome/World/Highscore");
+
 		base.startup ();
 
 		Adw.init ();
 
-		var display = Gdk.Display.get_default ();
-		var provider = load_css ("gtk-style.css");
-		Gtk.StyleContext.add_provider_for_display (display, provider, 600);
-
 		Gtk.Settings.get_default ().gtk_application_prefer_dark_theme = true;
 
+		var display = Gdk.Display.get_default ();
 		var icon_theme = Gtk.IconTheme.get_for_display (display);
-		icon_theme.add_resource_path ("/org/gnome/World/Highscore/icons/");
 		icon_theme.add_resource_path ("/org/gnome/World/Highscore/gesture");
 	}
 
@@ -556,12 +554,6 @@ public class Highscore.Application : Gtk.Application {
 			return;
 
 		quit ();
-	}
-
-	private static Gtk.CssProvider load_css (string css) {
-		var provider = new Gtk.CssProvider ();
-		provider.load_from_resource ("/org/gnome/World/Highscore/" + css);
-		return provider;
 	}
 
 	private void on_gamepad_button_press_event (Manette.Device device, Manette.Event event) {
