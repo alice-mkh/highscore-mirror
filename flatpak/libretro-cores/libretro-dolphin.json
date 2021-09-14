@@ -29,7 +29,8 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/libretro/dolphin.git"
+                    "url": "https://github.com/libretro/dolphin.git",
+                    "disable-submodules": true
                 },
                 {
                     "type": "file",
