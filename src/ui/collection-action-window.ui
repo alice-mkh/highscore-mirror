@@ -5,7 +5,7 @@
     <property name="title" translatable="yes">Add to Collection</property>
     <property name="default-height">550</property>
     <property name="default-width">400</property>
-    <property name="child">
+    <property name="content">
       <object class="AdwLeaflet" id="leaflet">
         <property name="can-unfold">False</property>
         <property name="can-swipe-back" bind-source="HighscoreCollectionActionWindow" bind-property="create-collection-page-only" bind-flags="invert-boolean|sync-create"/>

@@ -8,7 +8,7 @@
     <signal name="notify::default-width" after="yes" handler="window_state_changed"/>
     <signal name="notify::default-height" after="yes" handler="window_state_changed"/>
     <signal name="notify::maximized" after="yes" handler="window_state_changed"/>
-    <property name="child">
+    <property name="content">
       <object class="GtkStack" id="stack">
         <child>
           <object class="HighscoreCollectionView" id="collection_view">
