@@ -314,9 +314,7 @@ public class Highscore.Application : Adw.Application {
 
 		base.startup ();
 
-		Adw.init ();
-
-		Gtk.Settings.get_default ().gtk_application_prefer_dark_theme = true;
+		get_style_manager ().color_scheme = FORCE_DARK;
 
 		var display = Gdk.Display.get_default ();
 		var icon_theme = Gtk.IconTheme.get_for_display (display);
