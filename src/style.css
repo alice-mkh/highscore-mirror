@@ -7,6 +7,10 @@
 /* TODO remove these when they land in libadwaita */
 @define-color card_bg_color alpha(white, 0.055);
 @define-color card_border_color alpha(currentColor, .18);
+@define-color headerbar_bg_color #303030;
+@define-color headerbar_fg_color white;
+@define-color headerbar_border_color alpha(currentColor, .15);
+@define-color headerbar_backdrop_color @bg_color;
 
 .favorite-star {
   color: white;
@@ -144,13 +148,13 @@ window.fullscreen {
 }
 
 window.fullscreen headerbar {
-  color: @theme_fg_color;
-  border-color: alpha(shade(@borders, .82), .75);
-  background: alpha(shade(@theme_bg_color, 0.9), .75);
+  color: @headerbar_fg_color;
+  border-color: alpha(@headerbar_border_color, .75);
+  background: alpha(@headerbar_bg_color, .75);
 }
 
 window.fullscreen headerbar:backdrop {
-  background: alpha(@theme_bg_color, .75);
+  background: alpha(@headerbar_backdrop_color, .75);
 }
 
 flap.titlebar-box dimming,
@@ -164,5 +168,10 @@ flap.titlebar-box shadow {
 
 headerbar.selection-mode {
   background: @yellow_5;
+  color: @accent_fg_color;
+}
+
+headerbar.selection-mode:backdrop {
+  background: mix(@theme_bg_color, @yellow_5 ,.9);
   color: @accent_fg_color;
 }
