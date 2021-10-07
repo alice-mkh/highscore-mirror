@@ -111,7 +111,7 @@
                         <property name="action-name">window.new-collection</property>
                         <style>
                           <class name="suggested-action"/>
-                          <class name="pill-button"/>
+                          <class name="pill"/>
                         </style>
                       </object>
                     </property>
@@ -178,7 +178,7 @@
                         <property name="action-name">window.create-collection</property>
                         <style>
                           <class name="suggested-action"/>
-                          <class name="pill-button"/>
+                          <class name="pill"/>
                         </style>
                       </object>
                     </child>
