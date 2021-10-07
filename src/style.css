@@ -4,6 +4,10 @@
 @define-color accent_bg_color @yellow_4;
 @define-color accent_fg_color alpha(black, .75);
 
+/* TODO remove these when they land in libadwaita */
+@define-color card_bg_color alpha(white, 0.055);
+@define-color card_border_color alpha(currentColor, .18);
+
 .favorite-star {
   color: white;
   -gtk-icon-shadow: 0 1px black, 0 -1px black, 1px 0 black, -1px 0 black;
@@ -44,8 +48,9 @@
 }
 
 gamescollectionsmainpage flowboxchild stack {
-  background: mix(@theme_base_color, @theme_bg_color, 0.5);
+  background-color: @card_bg_color;
   border-radius: 6px;
+  box-shadow: inset 0 0 0 1px @card_border_color;
 }
 
 gamescollectionsmainpage grid {
@@ -60,16 +65,15 @@ gamescollectionsmainpage.large grid {
 }
 
 gamescollectionsmainpage grid widget {
-  background: alpha(black, 0.2);
+  background-color: @card_bg_color;
   border-radius: 6px;
-  box-shadow: inset 0 0 0 1px @borders;
+  box-shadow: inset 0 0 0 1px @card_border_color;
 }
 
-
 gamesgamethumbnail {
-  background-color: mix(@theme_base_color, @theme_bg_color, 0.5);
+  background-color: @card_bg_color;
   border-radius: 6px;
-  box-shadow: inset 0 0 0 1px @borders;
+  box-shadow: inset 0 0 0 1px @card_border_color;
 }
 
 gamesgamethumbnail.cover {
