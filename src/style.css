@@ -96,6 +96,33 @@ gamesgamespage.large gamesgamethumbnail {
   min-height: 256px;
 }
 
+gamesgamespage flowboxchild,
+gamescollectionsmainpage flowboxchild {
+  background: none;
+  outline: none;
+}
+
+gamesgamespage flowboxchild > box > overlay,
+gamescollectionsmainpage flowboxchild > box > overlay {
+  transition-property: outline, outline-width, outline-offset, outline-color;
+  transition-duration: 300ms;
+  animation-timing-function: ease-in-out;
+  border-radius: 11px;
+
+  outline: 0 solid transparent;
+  outline-offset: 1px;
+}
+
+gamesgamespage flowboxchild:selected > box > overlay,
+gamescollectionsmainpage flowboxchild:selected > box > overlay {
+  outline: 5px solid alpha(currentColor, .3);
+}
+
+gamesgamespage flowboxchild:selected:focus:focus-visible > box > overlay,
+gamescollectionsmainpage flowboxchild:selected:focus:focus-visible > box > overlay {
+  outline-color: @accent_bg_color;
+}
+
 gamesflashbox {
   background: rgba(255, 255, 255, 0.5);
 }
