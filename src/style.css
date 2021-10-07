@@ -34,16 +34,6 @@
   font-size: small;
 }
 
-.snapshot-list {
-  border-left: none;
-  border-right: none;
-}
-
-.pill-button {
-  border-radius: 9999px;
-  padding: 6px 32px;
-}
-
 .collection-icon-view {
   transition: opacity 250ms;
 }
@@ -139,12 +129,4 @@ flap.titlebar-box shadow {
 headerbar.selection-mode {
   background: @yellow_5;
   color: @accent_fg_color;
-}
-
-.numeric {
-  font-feature-settings: "tnum";
-}
-
-.sidebar {
-  border: none;
 }
