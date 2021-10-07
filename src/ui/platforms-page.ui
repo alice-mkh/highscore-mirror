@@ -17,23 +17,19 @@
           <object class="GtkScrolledWindow" id="scrolled_window">
             <property name="vexpand">True</property>
             <property name="width-request">250</property>
+            <style>
+              <class name="background"/>
+              <class name="sidebar"/>
+            </style>
             <property name="child">
               <object class="GtkViewport">
                 <property name="scroll-to-focus">True</property>
                 <property name="child">
-                  <object class="GtkBox">
-                    <property name="orientation">vertical</property>
+                  <object class="GtkListBox" id="list_box">
+                    <signal name="row-activated" handler="on_list_box_row_activated"/>
                     <style>
-                      <class name="sidebar"/>
+                      <class name="navigation-sidebar"/>
                     </style>
-                    <child>
-                      <object class="GtkListBox" id="list_box">
-                        <signal name="row-activated" handler="on_list_box_row_activated"/>
-                        <style>
-                          <class name="navigation-sidebar"/>
-                        </style>
-                      </object>
-                    </child>
                   </object>
                 </property>
               </object>
