@@ -54,6 +54,7 @@
                         <property name="yalign">0.25</property>
                         <property name="vexpand">True</property>
                         <style>
+                          <class name="dim-label"/>
                           <class name="snapshot-date"/>
                           <class name="numeric"/>
                         </style>
