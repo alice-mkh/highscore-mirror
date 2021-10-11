@@ -195,18 +195,7 @@ private class Highscore.GamesPage : Adw.Bin {
 			// This is needed to start moving the cursor with the gamepad only.
 			return select_default_game (direction);
 
-		switch (direction) {
-		case Gtk.DirectionType.UP:
-			return flow_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, -1, false, false);
-		case Gtk.DirectionType.DOWN:
-			return flow_box.move_cursor (Gtk.MovementStep.DISPLAY_LINES, 1, false, false);
-		case Gtk.DirectionType.LEFT:
-			return flow_box.move_cursor (Gtk.MovementStep.VISUAL_POSITIONS, -1, false, false);
-		case Gtk.DirectionType.RIGHT:
-			return flow_box.move_cursor (Gtk.MovementStep.VISUAL_POSITIONS, 1, false, false);
-		default:
-			return false;
-		}
+		return flow_box.child_focus (direction);
 	}
 
 	[GtkCallback]
