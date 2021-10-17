@@ -307,7 +307,7 @@
               <object class="GtkBox">
                 <property name="spacing">18</property>
                 <child>
-                  <object class="GtkSpinner">
+                  <object class="HighscoreSpinner">
                     <property name="spinning">True</property>
                     <property name="margin-start">12</property>
                     <property name="margin-end">12</property>
