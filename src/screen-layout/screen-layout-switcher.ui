@@ -29,7 +29,7 @@
               </object>
             </child>
             <style>
-              <class name="combo"/>
+              <class name="menu"/>
             </style>
           </object>
         </property>

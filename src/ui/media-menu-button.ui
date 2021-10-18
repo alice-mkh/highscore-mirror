@@ -9,8 +9,9 @@
         <property name="popover">
           <object class="GtkPopover" id="popover">
             <property name="visible" bind-source="HighscoreMediaMenuButton" bind-property="popover-visible" bind-flags="bidirectional"/>
+            <property name="width-request">120</property>
             <style>
-              <class name="combo"/>
+              <class name="menu"/>
             </style>
             <child>
               <object class="GtkListBox" id="list_box">
