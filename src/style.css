@@ -44,7 +44,7 @@
 
 gamescollectionsmainpage flowboxchild stack {
   background-color: @card_bg_color;
-  border-radius: 11px;
+  border-radius: 12px;
 }
 
 gamescollectionsmainpage grid {
@@ -60,7 +60,7 @@ gamescollectionsmainpage.large grid {
 
 gamescollectionsmainpage grid widget {
   background-color: @card_bg_color;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 gamesgamespage flowboxchild check,
@@ -70,7 +70,7 @@ gamescollectionsmainpage flowboxchild check {
 
 gamesgamethumbnail {
   background-color: @card_bg_color;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 gamesgamethumbnail.cover {
@@ -81,7 +81,7 @@ gamesgamethumbnail.cover {
 gamesgamespage gamesgamethumbnail {
   min-width: 128px;
   min-height: 128px;
-  border-radius: 11px;
+  border-radius: 12px;
 }
 
 gamesgamespage.large gamesgamethumbnail {
@@ -100,7 +100,7 @@ gamescollectionsmainpage flowboxchild > box > overlay {
   transition-property: outline, outline-width, outline-offset, outline-color;
   transition-duration: 300ms;
   animation-timing-function: ease-in-out;
-  border-radius: 11px;
+  border-radius: 12px;
 
   outline: 0 solid transparent;
   outline-offset: 1px;
