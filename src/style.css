@@ -134,7 +134,6 @@ window.fullscreen {
 
 window.fullscreen headerbar {
   color: @headerbar_fg_color;
-  border-color: alpha(@headerbar_border_color, .75);
   background: alpha(@headerbar_bg_color, .75);
 }
 
