@@ -18,9 +18,6 @@
               <object class="GtkListBox" id="list_box">
                 <signal name="move-cursor" after="yes" handler="on_move_cursor"/>
                 <signal name="row-activated" after="yes" handler="on_row_activated"/>
-                <style>
-                  <class name="sidebar"/>
-                </style>
                 <child>
                   <object class="GtkListBoxRow" id="new_snapshot_row">
                     <property name="selectable">False</property>

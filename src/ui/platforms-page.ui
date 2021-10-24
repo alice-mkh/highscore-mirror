@@ -19,7 +19,6 @@
             <property name="width-request">250</property>
             <style>
               <class name="background"/>
-              <class name="sidebar"/>
             </style>
             <property name="child">
               <object class="GtkViewport">
@@ -37,11 +36,7 @@
           </object>
         </child>
         <child type="separator">
-          <object class="GtkSeparator">
-            <style>
-              <class name="sidebar"/>
-            </style>
-          </object>
+          <object class="GtkSeparator"/>
         </child>
         <child type="content">
           <object class="HighscoreGamesPage" id="games_page">
