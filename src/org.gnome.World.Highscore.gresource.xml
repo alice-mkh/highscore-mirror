@@ -69,6 +69,5 @@
     <file preprocess="xml-stripblanks">ui/selection-action-bar.ui</file>
     <file preprocess="xml-stripblanks">ui/snapshot-row.ui</file>
     <file preprocess="xml-stripblanks">ui/snapshots-list.ui</file>
-    <file preprocess="xml-stripblanks">ui/undo-notification.ui</file>
   </gresource>
 </gresources>

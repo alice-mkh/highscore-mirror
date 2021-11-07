@@ -405,15 +405,6 @@ public class Highscore.Application : Adw.Application {
 			string error_msg = _("Couldn't find Tracker, automatic game discovery may not work.");
 			window.show_error (error_msg);
 		}
-
-		GLib.Timeout.add (500, show_loading_notification);
-	}
-
-	private bool show_loading_notification () {
-		if (!game_list_loaded && !game_collection.paused)
-			window.loading_notification = true;
-
-		return false;
 	}
 
 	private void init_game_sources () {
@@ -484,16 +475,12 @@ public class Highscore.Application : Adw.Application {
 	}
 
 	internal async void load_game_list () {
-		GLib.Timeout.add (500, show_loading_notification);
-
 		yield game_collection.search_games ();
 
 		if (game_collection.paused)
 			return;
 
 		game_list_loaded = true;
-		if (window != null)
-			window.loading_notification = false;
 	}
 
 	public void set_pause_loading (bool paused) {

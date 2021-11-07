@@ -13,7 +13,6 @@
         <child>
           <object class="HighscoreCollectionView" id="collection_view">
             <property name="window">HighscoreApplicationWindow</property>
-            <property name="loading-notification" bind-source="HighscoreApplicationWindow" bind-property="loading-notification"/>
             <signal name="game-activated" handler="on_game_activated"/>
           </object>
         </child>

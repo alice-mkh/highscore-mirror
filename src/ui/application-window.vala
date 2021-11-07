@@ -35,8 +35,6 @@ private class Highscore.ApplicationWindow : Adw.ApplicationWindow {
 		}
 	}
 
-	public bool loading_notification { get; set; }
-
 	private Settings settings;
 
 	private long window_size_update_timeout;

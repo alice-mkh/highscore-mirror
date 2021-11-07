@@ -41,8 +41,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned Adw.ViewSwitcherBar view_switcher_bar;
 	[GtkChild]
-	private unowned UndoNotification undo_notification;
-	[GtkChild]
 	private unowned Gtk.Entry collection_rename_entry;
 	[GtkChild]
 	private unowned Gtk.Popover rename_popover;
@@ -50,6 +48,8 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	private unowned Gtk.Label collection_rename_error_label;
 	[GtkChild]
 	private unowned Gtk.MenuButton selection_mode_menu_button;
+	[GtkChild]
+	private unowned Adw.ToastOverlay toast_overlay;
 
 	private bool _is_view_active;
 	public bool is_view_active {
@@ -117,7 +117,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		}
 	}
 
-	public bool loading_notification { get; set; }
 	public bool search_mode { get; set; }
 
 	public bool is_folded { get; set; }
@@ -134,14 +133,13 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 
 	private Binding title_binding;
 
+	private Adw.Toast? undo_toast;
+
 	construct {
 		collection_manager = Application.get_default ().get_collection_manager ();
 		collection_manager.collection_empty_changed.connect (() => {
 			collections_page.invalidate_filter ();
 		});
-
-		undo_notification.undo.connect (collections_page.undo_remove_collection);
-		undo_notification.closed.connect (collections_page.finalize_collection_removal);
 
 		konami_code = new KonamiCode (window);
 		konami_code.code_performed.connect (on_konami_code_performed);
@@ -201,6 +199,12 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 			var self = widget as CollectionView;
 
 			self.rename_collection ();
+		});
+
+		install_action ("view.undo-remove-collection", null, widget => {
+			var self = widget as CollectionView;
+
+			self.collections_page.undo_remove_collection ();
 		});
 
 		add_binding_action (Gdk.Key.question, Gdk.ModifierType.CONTROL_MASK,
@@ -421,7 +425,20 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		else
 			collections_page.remove_currently_selected_user_collections ();
 
-		undo_notification.show_notification ();
+		if (undo_toast == null) {
+			undo_toast = new Adw.Toast (collections_page.removed_notification_title) {
+				priority = HIGH,
+				button_label = _("_Undo"),
+				action_name = "view.undo-remove-collection"
+			};
+			undo_toast.dismissed.connect (() => {
+				collections_page.finalize_collection_removal ();
+				undo_toast = null;
+			});
+			toast_overlay.add_toast (undo_toast);
+		} else {
+			undo_toast.title = collections_page.removed_notification_title;
+		}
 		is_selection_mode = false;
 	}
 
@@ -566,11 +583,6 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		}
 
 		update_bottom_bar ();
-	}
-
-	[GtkCallback]
-	private void on_loading_notification_closed () {
-		loading_notification = false;
 	}
 
 	[GtkCallback]

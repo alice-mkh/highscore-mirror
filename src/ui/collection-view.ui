@@ -221,7 +221,7 @@
       <object class="HighscoreErrorInfoBar" id="error_info_bar"/>
     </child>
     <child>
-      <object class="GtkOverlay">
+      <object class="AdwToastOverlay" id="toast_overlay">
         <property name="vexpand">True</property>
         <child>
           <object class="GtkStack" id="empty_stack">
@@ -296,47 +296,6 @@
                 </child>
               </object>
             </child>
-          </object>
-        </child>
-        <child type="overlay">
-          <object class="GtkRevealer" id="loading_notification_revealer">
-            <property name="halign">center</property>
-            <property name="valign">start</property>
-            <property name="reveal-child" bind-source="HighscoreCollectionView" bind-property="loading-notification" bind-flags="bidirectional"/>
-            <child>
-              <object class="GtkBox">
-                <property name="spacing">18</property>
-                <child>
-                  <object class="HighscoreSpinner">
-                    <property name="spinning">True</property>
-                    <property name="margin-start">12</property>
-                    <property name="margin-end">12</property>
-                  </object>
-                </child>
-                <child>
-                  <object class="GtkLabel">
-                    <property name="label" translatable="yes">Loading</property>
-                  </object>
-                </child>
-                <child>
-                  <object class="GtkButton">
-                    <property name="icon-name">window-close-symbolic</property>
-                    <signal name="clicked" handler="on_loading_notification_closed"/>
-                    <style>
-                      <class name="flat"/>
-                    </style>
-                  </object>
-                </child>
-                <style>
-                  <class name="app-notification"/>
-                </style>
-              </object>
-            </child>
-          </object>
-        </child>
-        <child type="overlay">
-          <object class="HighscoreUndoNotification" id="undo_notification">
-            <property name="label" bind-source="collections_page" bind-property="removed-notification-title"/>
           </object>
         </child>
       </object>
