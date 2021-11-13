@@ -4,7 +4,7 @@ namespace Highscore.Credits {
 	private const string[] AUTHORS = {
 		"Abhinav Singh <theawless@gmail.com>",
 		"Adrien Plazas <kekun.plazas@laposte.net>",
-		"Alexander Mikhaylenko <exalm7659@gmail.com>",
+		"Alexander Mikhaylenko <alexm@gnome.org>",
 		"Andrei Lişiţă <andreii.lisita@gmail.com>",
 		"Megh Parikh <meghprkh@gmail.com>",
 		"Neville Antony <nevilleantony98@gmail.com>",
