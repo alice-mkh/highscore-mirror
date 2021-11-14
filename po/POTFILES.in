@@ -46,5 +46,4 @@ src/ui/selection-action-bar.vala
 src/ui/snapshot-row.ui
 src/ui/snapshot-row.vala
 src/ui/snapshots-list.ui
-src/ui/undo-notification.ui
 src/utils/file-operations.vala
