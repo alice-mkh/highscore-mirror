@@ -7,10 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2021-08-16 10:39+0000\n"
-"PO-Revision-Date: 2021-09-18 20:34+0200\n"
+"POT-Creation-Date: 2021-11-14 13:26+0000\n"
+"PO-Revision-Date: 2021-12-30 14:08+0200\n"
 "Last-Translator: Мирослав Николић <miroslavnikolic@rocketmail.com>\n"
-"Language-Team: српски <gnome-sr@googlegroups.org>\n"
+"Language-Team: Serbian <(nothing)>\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -21,13 +21,12 @@ msgstr ""
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:530 src/ui/collection-view.ui:26
+#: src/ui/application.vala:515 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Најбољи резултат"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:8
 #: data/org.gnome.World.Highscore.desktop.in.in:5
-#| msgid "A video game player for GNOME"
 msgid "Retro game player for GNOME"
 msgstr "Ретро програм за играње видео игара за Гном"
 
@@ -38,10 +37,6 @@ msgstr ""
 "површ."
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:15
-#| msgid ""
-#| "You want to install Games if you just want a very simple and comfortable "
-#| "way to play your games and you don’t need advanced features such as "
-#| "speedrunning tools or video game development tools."
 msgid ""
 "You want to install Highscore if you need a painless way to browse and play "
 "your retro games library, without bothering with advanced features such as "
@@ -77,13 +72,11 @@ msgid "The GNOME Project"
 msgstr "Гномов пројекат"
 
 #: data/org.gnome.World.Highscore.desktop.in.in:4
-#| msgid "Video game player"
 msgid "Retro game player"
 msgstr "Ретро програм за играње видео игара"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.World.Highscore.desktop.in.in:7
-#| msgid "game;videogame;video game;player;"
 msgid "game;videogame;video game;player;retro;"
 msgstr "игра;видеоигра;видео игра;играч;играње;ретро;"
 
@@ -200,13 +193,12 @@ msgid "Controller Expansion"
 msgstr "Проширење контролера"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:86
-#| msgid "Controllers"
 msgid "Controller Pak"
-msgstr ""
+msgstr "Паковање управљача"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:90
 msgid "Rumble Pak"
-msgstr ""
+msgstr "Паковање Рамбла"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:102
 #, c-format
@@ -402,7 +394,6 @@ msgid "Video"
 msgstr "Снимак"
 
 #: src/preferences/preferences-page-video.ui:9
-#| msgid "Collection"
 msgid "Resolution"
 msgstr "Резолуција"
 
@@ -554,14 +545,10 @@ msgid "_Add"
 msgstr "_Додај"
 
 #: src/ui/application.vala:201
-#| msgid "Import save data"
 msgid "Import save data?"
 msgstr "Да увезем податке чувања?"
 
 #: src/ui/application.vala:204
-#| msgid ""
-#| "Import save data for games from existing backup. This will replace "
-#| "existing saves and cannot be undone."
 msgid "This will replace existing saves and cannot be undone."
 msgstr "Ово ће заменити постојећа чувања и не може се опозвати."
 
@@ -596,31 +583,30 @@ msgstr "Не могу да извезем податке чувања: %s"
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Дошло је до неочекиване грешке при покушају покретања „%s“"
 
-#: src/ui/application.vala:330
+#: src/ui/application.vala:328
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Не могу да нађем игру са УИБ-ом „%s“."
 
-#: src/ui/application.vala:407
+#: src/ui/application.vala:405
 msgid "Couldn't find Tracker, automatic game discovery may not work."
 msgstr "Не могу да нађем Пратиоца, аутоматско откривање игара не може да ради."
 
-#: src/ui/application.vala:532
+#: src/ui/application.vala:517
 msgid "A video game player for GNOME"
 msgstr "Програм за играње видео игара за Гном"
 
-#: src/ui/application.vala:536
-#| msgid "Learn more about GNOME Games"
+#: src/ui/application.vala:521
 msgid "Learn more about Highscore"
 msgstr "Сазнајте више о Најбољем резултату"
 
-#: src/ui/application.vala:543
+#: src/ui/application.vala:528
 msgid "translator-credits"
 msgstr "Мирослав Николић <miroslavnikolic@rocketmail.com>"
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Highscore is running
-#: src/ui/application-window.vala:216 src/ui/application-window.vala:235
+#: src/ui/application-window.vala:214 src/ui/application-window.vala:233
 msgid "Playing a game"
 msgstr "Играм игру"
 
@@ -633,7 +619,7 @@ msgstr "Додај у збирку"
 msgid "Search"
 msgstr "Потражи"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:628
+#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Нисам нашао збирке"
 
@@ -662,11 +648,11 @@ msgstr "Упишите назив збирке"
 msgid "C_reate"
 msgstr "_Направи"
 
-#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:489
+#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:506
 msgid "Collection name cannot be empty"
 msgstr "Нзив збирке не може бити празан"
 
-#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:493
+#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:510
 msgid "A collection with this name already exists"
 msgstr "Збирка са овим називом већ постоји"
 
@@ -713,8 +699,8 @@ msgstr "Изаберите игре"
 msgid "Rename Collection"
 msgstr "Преименуј збирку"
 
-#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:408
-#: src/ui/snapshot-row.ui:99 src/ui/snapshots-list.ui:82
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:79
 msgid "_Rename"
 msgstr "_Преименуј"
 
@@ -727,7 +713,7 @@ msgid "Try a different search."
 msgstr "Покушајте другачију претрагу."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:630
+#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Нема игара"
 
@@ -739,57 +725,55 @@ msgstr ""
 "Инсталирајте игре или додајте директоријуме који садрже игре у извориштима "
 "претраге."
 
-#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:592
+#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Игре"
 
-#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:597
+#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Збирке"
 
-#: src/ui/collection-view.ui:318
-msgid "Loading"
-msgstr "Учитавам"
-
-#: src/ui/collection-view.ui:366
-#| msgid "Import save data"
+#: src/ui/collection-view.ui:325
 msgid "_Import Save Data…"
 msgstr "_Увези податке чувања…"
 
-#: src/ui/collection-view.ui:370
-#| msgid "Export save data"
+#: src/ui/collection-view.ui:329
 msgid "E_xport Save Data…"
 msgstr "_Извези податке чувања…"
 
-#: src/ui/collection-view.ui:376
+#: src/ui/collection-view.ui:335
 msgid "Pr_eferences"
 msgstr "_Поставке"
 
-#: src/ui/collection-view.ui:380
+#: src/ui/collection-view.ui:339
 msgid "_Keyboard Shortcuts"
 msgstr "Пречице _тастатуре"
 
-#: src/ui/collection-view.ui:384
+#: src/ui/collection-view.ui:343
 msgid "_Help"
 msgstr "По_моћ"
 
-#: src/ui/collection-view.ui:388
+#: src/ui/collection-view.ui:347
 msgid "_About Highscore"
 msgstr "_О Најбољем резултату"
 
-#: src/ui/collection-view.ui:396
+#: src/ui/collection-view.ui:355
 msgid "Select All"
 msgstr "Изабери све"
 
-#: src/ui/collection-view.ui:400
+#: src/ui/collection-view.ui:359
 msgid "Select None"
 msgstr "Поништи избор"
 
-#: src/ui/collection-view.ui:412
+#: src/ui/collection-view.ui:371
 msgid "R_emove"
 msgstr "_Уклони"
 
-#: src/ui/collection-view.vala:541
+#: src/ui/collection-view.vala:431
+msgid "_Undo"
+msgstr "_Опозови"
+
+#: src/ui/collection-view.vala:558
 #, c-format
 msgid "Selected %d item"
 msgid_plural "Selected %d items"
@@ -798,7 +782,7 @@ msgstr[1] "Изабране су %d ставке"
 msgstr[2] "Изабрано је %d ставки"
 msgstr[3] "Изабрана је једна ставка"
 
-#: src/ui/collection-view.vala:543
+#: src/ui/collection-view.vala:560
 msgid "Click on items to select them"
 msgstr "Кликните на ставке да их изаберете"
 
@@ -1105,7 +1089,7 @@ msgstr "Уклоните изабране игре из омиљених"
 msgid "Add selected games to favorites"
 msgstr "Додајте изабране игре у омиљене"
 
-#: src/ui/snapshot-row.ui:77
+#: src/ui/snapshot-row.ui:78
 msgid "Name"
 msgstr "Назив"
 
@@ -1160,17 +1144,13 @@ msgstr "Неисправан назив"
 msgid "A snapshot with this name already exists"
 msgstr "Снимак стања са овим називом већ постоји"
 
-#: src/ui/snapshots-list.ui:57
+#: src/ui/snapshots-list.ui:54
 msgid "Create new snapshot"
 msgstr "Направите нови снимак стања"
 
-#: src/ui/snapshots-list.ui:89
+#: src/ui/snapshots-list.ui:86
 msgid "_Delete"
 msgstr "_Обриши"
-
-#: src/ui/undo-notification.ui:23
-msgid "_Undo"
-msgstr "_Опозови"
 
 #: src/utils/file-operations.vala:27
 #, c-format
@@ -1181,6 +1161,9 @@ msgstr "Грешка: %s (%d)"
 #, c-format
 msgid "Error writing “%s”: %s (%d)"
 msgstr "Грешка писања „%s“: %s (%d)"
+
+#~ msgid "Loading"
+#~ msgstr "Учитавам"
 
 #~ msgid "Simple game launcher for GNOME"
 #~ msgstr "Једноставан покретач игара за Гном"
