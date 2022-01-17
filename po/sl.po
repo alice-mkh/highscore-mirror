@@ -2,14 +2,14 @@
 # Copyright (C) 2016 gnome-games's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-games package.
 #
-# Matej Urbančič <mateju@src.gnome.org>, 2016–2021
+# Matej Urbančič <mateju@src.gnome.org>, 2016–2022
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
 "POT-Creation-Date: 2021-11-14 13:26+0000\n"
-"PO-Revision-Date: 2021-11-23 21:17+0100\n"
+"PO-Revision-Date: 2022-01-17 22:42+0100\n"
 "Last-Translator: Matej Urbančič <mateju@src.gnome.org>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -42,6 +42,9 @@ msgid ""
 "your retro games library, without bothering with advanced features such as "
 "speedrunning tools or video game development tools."
 msgstr ""
+"Program HighScore omogoča enostaven način brskanja in igranja retro-iger z "
+"uporabo ustreznih knjižnic in brez ukvarjanja s posebnimi nastavitvami in "
+"orodji, ki jih sicer uporabljajo razvijalci."
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:20
 msgid "Features:"
@@ -49,7 +52,7 @@ msgstr "Zmožnosti:"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:22
 msgid "List your installed games, your Steam games, your game ROMs…"
-msgstr ""
+msgstr "Izpis nameščenih iger, pretočnih virov, zapisov iger …"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:23
 msgid "Search in your games collection"
@@ -131,6 +134,9 @@ msgid ""
 "Preferred Libretro core to be used for running games. A different core may "
 "be used if the preferred core is missing firmware."
 msgstr ""
+"Prednostno uporabljeno jedro Libretro, uporabljeno za zaganjanje iger. "
+"Drugačno jedro je mogoče uporabiti, če privzetemu ni določena ustrezna "
+"strojna programska oprema."
 
 #: src/collection/dummy-add-collection.vala:9
 msgid "Add Collection"
@@ -192,7 +198,7 @@ msgstr "Krmilniški paket"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:90
 msgid "Rumble Pak"
-msgstr ""
+msgstr "Razgrajaški paket"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:102
 #, c-format
@@ -601,7 +607,7 @@ msgstr "Več podrobnosti o programu Highscore"
 
 #: src/ui/application.vala:528
 msgid "translator-credits"
-msgstr "Matej Urbančič <mateju@svn@gnome.org>"
+msgstr "Matej Urbančič <mateju@src@gnome.org>"
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Highscore is running
@@ -720,7 +726,7 @@ msgstr "Ni najdenih iger"
 #: src/ui/collection-view.ui:243
 msgid ""
 "Install games or add directories containing games to your search sources."
-msgstr ""
+msgstr "Namesti igre ali dodaj mape z igrami med vire iskanja."
 
 #: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
 msgid "Games"
@@ -875,27 +881,27 @@ msgstr "Pokaže tipkovne bližnjice"
 #: src/ui/help-overlay.ui:47 src/ui/help-overlay.ui:55
 msgctxt "shortcut window"
 msgid "Navigate"
-msgstr ""
+msgstr "Krmarjenje"
 
 #: src/ui/help-overlay.ui:48
 msgctxt "shortcut window"
 msgid "Left analog stick"
-msgstr ""
+msgstr "Leva paličica"
 
 #: src/ui/help-overlay.ui:56
 msgctxt "shortcut window"
 msgid "Directional pad"
-msgstr ""
+msgstr "Usmerjevalni gumbi"
 
 #: src/ui/help-overlay.ui:63
 msgctxt "shortcut window"
 msgid "Select view"
-msgstr "Izbor pogleda"
+msgstr "Pogled izbire"
 
 #: src/ui/help-overlay.ui:64
 msgctxt "shortcut window"
 msgid "Front shoulder buttons"
-msgstr ""
+msgstr "Sprednji ramenski gumbi"
 
 #: src/ui/help-overlay.ui:71 src/ui/help-overlay.ui:79
 msgctxt "shortcut window"
@@ -905,12 +911,12 @@ msgstr "Začne igro"
 #: src/ui/help-overlay.ui:72
 msgctxt "shortcut window"
 msgid "Start button"
-msgstr ""
+msgstr "Gumb Start"
 
 #: src/ui/help-overlay.ui:80 src/ui/help-overlay.ui:131
 msgctxt "shortcut window"
 msgid "Bottom action button"
-msgstr ""
+msgstr "Spodnji akcijski gumb"
 
 #: src/ui/help-overlay.ui:87
 #| msgid "Games"
@@ -950,7 +956,7 @@ msgstr "Skoči na zbirko"
 #: src/ui/help-overlay.ui:123
 msgctxt "shortcut window"
 msgid "Home button"
-msgstr ""
+msgstr "Skok na začetno mesto"
 
 #: src/ui/help-overlay.ui:130
 msgctxt "shortcut window"
@@ -965,7 +971,7 @@ msgstr "Prekliče opravilo"
 #: src/ui/help-overlay.ui:139
 msgctxt "shortcut window"
 msgid "Right action button"
-msgstr ""
+msgstr "Desni akcijski gumb"
 
 #: src/ui/help-overlay.ui:150
 #| msgid "Nintendo 3DS"
@@ -1028,7 +1034,7 @@ msgstr "Preklopi zaslon"
 #: src/ui/help-overlay.ui:202
 msgctxt "shortcut window"
 msgid "Press right analog stick"
-msgstr ""
+msgstr "Pritisni desno poličico"
 
 #: src/ui/help-overlay.ui:213
 msgid "Cheats"
