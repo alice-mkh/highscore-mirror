@@ -2,13 +2,13 @@
 # Copyright (C) 2020 gnome-games's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-games package.
 #
-# Yuri Chornoivan <yurchor@ukr.net>, 2020, 2021.
+# Yuri Chornoivan <yurchor@ukr.net>, 2020, 2021, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2021-08-01 17:18+0000\n"
-"PO-Revision-Date: 2021-08-02 09:18+0300\n"
+"POT-Creation-Date: 2022-01-17 21:48+0000\n"
+"PO-Revision-Date: 2022-01-18 18:30+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -20,36 +20,29 @@ msgstr ""
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:532 src/ui/collection-view.ui:26
+#: src/ui/application.vala:515 src/ui/collection-view.ui:26
 msgid "Highscore"
-msgstr ""
-"Highscore"
+msgstr "Highscore"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:8
 #: data/org.gnome.World.Highscore.desktop.in.in:5
-#| msgid "A video game player for GNOME"
 msgid "Retro game player for GNOME"
 msgstr "Програвач старих відеоігор для GNOME"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:11
 msgid "Highscore is a retro gaming application for the GNOME desktop."
-msgstr ""
-"Highscore — програма для гри у стані ігри для стільниці GNOME."
+msgstr "Highscore — програма для гри у стані ігри для стільниці GNOME."
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:15
-#| msgid ""
-#| "You want to install Games if you just want a very simple and comfortable "
-#| "way to play your games and you don’t need advanced features such as "
-#| "speedrunning tools or video game development tools."
 msgid ""
 "You want to install Highscore if you need a painless way to browse and play "
 "your retro games library, without bothering with advanced features such as "
 "speedrunning tools or video game development tools."
 msgstr ""
-"Встановлення «Highscore» може знадобитися вам, якщо вам потрібен дуже простий і "
-"зручний спосіб гратися у ваші ігри і не потрібні додаткові можливості, "
-"зокрема інструменти проходження ігор на час або інструменти розробки "
-"відеоігор."
+"Встановлення «Highscore» може знадобитися вам, якщо вам потрібен дуже "
+"простий і зручний спосіб гратися у ваші ігри і не потрібні додаткові "
+"можливості, зокрема інструменти проходження ігор на час або інструменти "
+"розробки відеоігор."
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:20
 msgid "Features:"
@@ -77,15 +70,15 @@ msgid "The GNOME Project"
 msgstr "Проєкт GNOME"
 
 #: data/org.gnome.World.Highscore.desktop.in.in:4
-#| msgid "Video game player"
 msgid "Retro game player"
 msgstr "Програвач застарілих ігор"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.World.Highscore.desktop.in.in:7
-#| msgid "game;videogame;video game;player;"
 msgid "game;videogame;video game;player;retro;"
-msgstr "game;videogame;video game;player;retro;гра;відеогра;відео;гравець;програвач;ретро;застарілі;"
+msgstr ""
+"game;videogame;video game;player;retro;гра;відеогра;відео;гравець;програвач;"
+"ретро;застарілі;"
 
 #: data/org.gnome.World.Highscore.gschema.xml:10 src/ui/display-view.ui:58
 msgid "Fullscreen"
@@ -98,13 +91,13 @@ msgstr "Чи має вікно гри бути показаним на увес�
 #: data/org.gnome.World.Highscore.gschema.xml:15
 #: src/preferences/preferences-page-video.ui:12
 msgid "High-definition"
-msgstr ""
-"Висока роздільність"
+msgstr "Висока роздільність"
 
 #: data/org.gnome.World.Highscore.gschema.xml:16
 msgid "Whether to use a high-definition internal resolution when possible."
 msgstr ""
-"Визначає, чи слід використовувати внутрішню високу роздільність, якщо можливо."
+"Визначає, чи слід використовувати внутрішню високу роздільність, якщо "
+"можливо."
 
 #: data/org.gnome.World.Highscore.gschema.xml:20
 msgid "Video filter"
@@ -203,14 +196,12 @@ msgid "Controller Expansion"
 msgstr "Розширення контролера"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:86
-#| msgid "Controllers"
 msgid "Controller Pak"
 msgstr "Controller Pak"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:90
 msgid "Rumble Pak"
-msgstr ""
-"Rumble Pak"
+msgstr "Rumble Pak"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:102
 #, c-format
@@ -234,144 +225,140 @@ msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #: src/platforms/platform-register.vala:79
-msgid "DOOM"
-msgstr "DOOM"
-
-#: src/platforms/platform-register.vala:87
 msgid "Dreamcast"
 msgstr "Dreamcast"
 
 #. translators: only released in eastern Asia
-#: src/platforms/platform-register.vala:98
+#: src/platforms/platform-register.vala:90
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
-#: src/platforms/platform-register.vala:106
+#: src/platforms/platform-register.vala:98
 msgid "Game Boy"
 msgstr "Game Boy"
 
-#: src/platforms/platform-register.vala:114
+#: src/platforms/platform-register.vala:106
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
-#: src/platforms/platform-register.vala:123
+#: src/platforms/platform-register.vala:115
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
-#: src/platforms/platform-register.vala:131
+#: src/platforms/platform-register.vala:123
 msgid "Nintendo GameCube"
 msgstr "Nintendo GameCube"
 
-#: src/platforms/platform-register.vala:141
+#: src/platforms/platform-register.vala:133
 msgid "Game Gear"
 msgstr "Game Gear"
 
-#: src/platforms/platform-register.vala:149
+#: src/platforms/platform-register.vala:141
 msgid "Arcade"
 msgstr "Аркади"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
-#: src/platforms/platform-register.vala:160
+#: src/platforms/platform-register.vala:152
 msgid "Master System"
 msgstr "Master System"
 
-#: src/platforms/platform-register.vala:168
+#: src/platforms/platform-register.vala:160
 msgid "MS-DOS"
 msgstr "MS-DOS"
 
-#: src/platforms/platform-register.vala:178
+#: src/platforms/platform-register.vala:170
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
-#: src/platforms/platform-register.vala:186
+#: src/platforms/platform-register.vala:178
 msgid "Neo Geo Pocket Color"
 msgstr "Neo Geo Pocket Color"
 
-#: src/platforms/platform-register.vala:195
+#: src/platforms/platform-register.vala:187
 msgid "Nintendo 3DS"
 msgstr "Nintendo 3DS"
 
-#: src/platforms/platform-register.vala:205
+#: src/platforms/platform-register.vala:197
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
-#: src/platforms/platform-register.vala:215
+#: src/platforms/platform-register.vala:207
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:219
 msgid "Nintendo Entertainment System"
 msgstr "Nintendo Entertainment System"
 
-#: src/platforms/platform-register.vala:235
+#: src/platforms/platform-register.vala:227
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:246
+#: src/platforms/platform-register.vala:238
 msgid "Sega CD"
 msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" in most of the world
-#: src/platforms/platform-register.vala:257
+#: src/platforms/platform-register.vala:249
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:268
+#: src/platforms/platform-register.vala:260
 msgid "Genesis 32X"
 msgstr "Genesis 32X"
 
 #. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:269
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
-#: src/platforms/platform-register.vala:285
+#: src/platforms/platform-register.vala:277
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:287
 msgid "Sega Pico"
 msgstr "Sega Pico"
 
-#: src/platforms/platform-register.vala:303
+#: src/platforms/platform-register.vala:295
 msgid "SG-1000"
 msgstr "SG-1000"
 
 #. translators: known as "Super Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:312
+#: src/platforms/platform-register.vala:304
 msgid "Super Nintendo Entertainment System"
 msgstr "Super Nintendo Entertainment System"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/platform-register.vala:321
+#: src/platforms/platform-register.vala:313
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:330
+#: src/platforms/platform-register.vala:322
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: src/platforms/platform-register.vala:340
+#: src/platforms/platform-register.vala:332
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:349
+#: src/platforms/platform-register.vala:341
 msgid "Wii"
 msgstr "Wii"
 
-#: src/platforms/platform-register.vala:358
+#: src/platforms/platform-register.vala:350
 msgid "WiiWare"
 msgstr "WiiWare"
 
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:358
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/platforms/platform-register.vala:374
+#: src/platforms/platform-register.vala:366
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
@@ -410,14 +397,12 @@ msgid "Video"
 msgstr "Відео"
 
 #: src/preferences/preferences-page-video.ui:9
-#| msgid "Collection"
 msgid "Resolution"
 msgstr "Роздільність"
 
 #: src/preferences/preferences-page-video.ui:13
 msgid "Use a high-definition internal resolution when possible."
-msgstr ""
-"Використовувати внутрішню високу роздільність, якщо можливо."
+msgstr "Використовувати внутрішню високу роздільність, якщо можливо."
 
 #: src/preferences/preferences-page-video.ui:27
 msgid "Filter"
@@ -495,6 +480,16 @@ msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "С_кинути"
 
+#: src/preferences/preferences-subpage-keyboard.ui:15
+#| msgid "Keyboard"
+msgid "Testing Keyboard"
+msgstr "Тестуємо клавіатуру"
+
+#: src/preferences/preferences-subpage-keyboard.ui:59
+#| msgid "Configuring %s"
+msgid "Configuring Keyboard"
+msgstr "Налаштовуємо клавіатуру"
+
 #: src/preferences/preferences-window.ui:5
 msgid "Preferences"
 msgstr "Налаштування"
@@ -563,17 +558,14 @@ msgid "_Add"
 msgstr "_Додати"
 
 #: src/ui/application.vala:201
-#| msgid "Import save data"
 msgid "Import save data?"
 msgstr "Імпортувати збережені дані?"
 
 #: src/ui/application.vala:204
-#| msgid ""
-#| "Import save data for games from existing backup. This will replace "
-#| "existing saves and cannot be undone."
 msgid "This will replace existing saves and cannot be undone."
 msgstr ""
-"Імпортовані дані замінять наявні збережені ігри — скасувати імпортування неможливо."
+"Імпортовані дані замінять наявні збережені ігри — скасувати імпортування "
+"неможливо."
 
 #: src/ui/application.vala:207 src/ui/application.vala:221
 msgid "_Import"
@@ -606,32 +598,31 @@ msgstr "Не вдалося експортувати збережені дані
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Під час спроби запустити %s сталася неочікувана помилка"
 
-#: src/ui/application.vala:332
+#: src/ui/application.vala:328
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Не вдалося знайти гру з UID «%s»."
 
-#: src/ui/application.vala:409
+#: src/ui/application.vala:405
 msgid "Couldn't find Tracker, automatic game discovery may not work."
 msgstr ""
 "Не вдалося знайти Tracker, автоматичне виявлення ігор може не спрацювати."
 
-#: src/ui/application.vala:534
+#: src/ui/application.vala:517
 msgid "A video game player for GNOME"
 msgstr "Програвач відеоігор для GNOME"
 
-#: src/ui/application.vala:538
-#| msgid "Learn more about GNOME Games"
+#: src/ui/application.vala:521
 msgid "Learn more about Highscore"
 msgstr "Дізнатися більше про «Highscore»"
 
-#: src/ui/application.vala:545
+#: src/ui/application.vala:528
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Highscore is running
-#: src/ui/application-window.vala:216 src/ui/application-window.vala:235
+#: src/ui/application-window.vala:214 src/ui/application-window.vala:233
 msgid "Playing a game"
 msgstr "Граємо у гру"
 
@@ -644,7 +635,7 @@ msgstr "Додати до збірки"
 msgid "Search"
 msgstr "Пошук"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:628
+#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Не знайдено жодної збірки"
 
@@ -673,11 +664,11 @@ msgstr "Введіть назву збірки"
 msgid "C_reate"
 msgstr "С_творити"
 
-#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:489
+#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:506
 msgid "Collection name cannot be empty"
 msgstr "Назва збірки не може бути порожньою"
 
-#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:493
+#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:510
 msgid "A collection with this name already exists"
 msgstr "Збірка із цією назвою вже існує"
 
@@ -705,8 +696,7 @@ msgstr[3] "Вилучено одну збірку"
 
 #: src/ui/collection-view.ui:35
 msgid "Sidebar"
-msgstr ""
-"Бічна панель"
+msgstr "Бічна панель"
 
 #: src/ui/collection-view.ui:43
 msgid "Add game files…"
@@ -725,8 +715,8 @@ msgstr "Вибір ігор"
 msgid "Rename Collection"
 msgstr "Перейменувати збірку"
 
-#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:408
-#: src/ui/snapshot-row.ui:99 src/ui/snapshots-list.ui:82
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:79
 msgid "_Rename"
 msgstr "Перей_менувати"
 
@@ -739,7 +729,7 @@ msgid "Try a different search."
 msgstr "Спробуйте інші критерії пошуку."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:630
+#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Не знайдено жодної гри"
 
@@ -751,58 +741,55 @@ msgstr ""
 "Встановіть ігри або додайте каталоги, у яких зберігаються ігри, до ваших "
 "джерел пошуку."
 
-#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:592
+#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Ігри"
 
-#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:597
+#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Збірки"
 
-#: src/ui/collection-view.ui:318
-msgid "Loading"
-msgstr "Завантаження"
-
-#: src/ui/collection-view.ui:366
-#| msgid "Import save data"
+#: src/ui/collection-view.ui:325
 msgid "_Import Save Data…"
 msgstr "_Імпортувати збережені дані…"
 
-#: src/ui/collection-view.ui:370
-#| msgid "Export save data"
+#: src/ui/collection-view.ui:329
 msgid "E_xport Save Data…"
 msgstr "_Експортувати збережені дані…"
 
-#: src/ui/collection-view.ui:376
+#: src/ui/collection-view.ui:335
 msgid "Pr_eferences"
 msgstr "П_араметри"
 
-#: src/ui/collection-view.ui:380
+#: src/ui/collection-view.ui:339
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-#: src/ui/collection-view.ui:384
+#: src/ui/collection-view.ui:343
 msgid "_Help"
 msgstr "_Довідка"
 
-#: src/ui/collection-view.ui:388
+#: src/ui/collection-view.ui:347
 msgid "_About Highscore"
-msgstr ""
-"_Про «Highscore»"
+msgstr "_Про «Highscore»"
 
-#: src/ui/collection-view.ui:396
+#: src/ui/collection-view.ui:355
 msgid "Select All"
 msgstr "Вибрати все"
 
-#: src/ui/collection-view.ui:400
+#: src/ui/collection-view.ui:359
 msgid "Select None"
 msgstr "Зняти вибір"
 
-#: src/ui/collection-view.ui:412
+#: src/ui/collection-view.ui:371
 msgid "R_emove"
 msgstr "Ви_лучити"
 
-#: src/ui/collection-view.vala:541
+#: src/ui/collection-view.vala:431
+msgid "_Undo"
+msgstr "_Скасувати"
+
+#: src/ui/collection-view.vala:558
 #, c-format
 msgid "Selected %d item"
 msgid_plural "Selected %d items"
@@ -811,7 +798,7 @@ msgstr[1] "Позначено %d записи"
 msgstr[2] "Позначено %d записів"
 msgstr[3] "Позначено %d запис"
 
-#: src/ui/collection-view.vala:543
+#: src/ui/collection-view.vala:560
 msgid "Click on items to select them"
 msgstr "Щоб вибрати пункти, клацніть на них"
 
@@ -1118,7 +1105,7 @@ msgstr "Вилучити позначені ігри з улюблених"
 msgid "Add selected games to favorites"
 msgstr "Додати позначені ігри до улюблених"
 
-#: src/ui/snapshot-row.ui:77
+#: src/ui/snapshot-row.ui:78
 msgid "Name"
 msgstr "Назва"
 
@@ -1173,17 +1160,13 @@ msgstr "Некоректна назва"
 msgid "A snapshot with this name already exists"
 msgstr "Знімок із цією назвою вже існує"
 
-#: src/ui/snapshots-list.ui:57
+#: src/ui/snapshots-list.ui:54
 msgid "Create new snapshot"
 msgstr "Створити знімок вікна"
 
-#: src/ui/snapshots-list.ui:89
+#: src/ui/snapshots-list.ui:86
 msgid "_Delete"
 msgstr "В_илучити"
-
-#: src/ui/undo-notification.ui:23
-msgid "_Undo"
-msgstr "_Скасувати"
 
 #: src/utils/file-operations.vala:27
 #, c-format
@@ -1194,6 +1177,12 @@ msgstr "Помилка: %s (%d)"
 #, c-format
 msgid "Error writing “%s”: %s (%d)"
 msgstr "Помилка під час спроби записати «%s»: %s (%d)"
+
+#~ msgid "DOOM"
+#~ msgstr "DOOM"
+
+#~ msgid "Loading"
+#~ msgstr "Завантаження"
 
 #~ msgid "Simple game launcher for GNOME"
 #~ msgstr "Проста програма для запуску ігор для GNOME"
