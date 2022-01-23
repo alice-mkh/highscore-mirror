@@ -1,15 +1,15 @@
 # Polish translation for highscore.
-# Copyright © 2016-2021 the highscore authors.
+# Copyright © 2016-2022 the highscore authors.
 # This file is distributed under the same license as the highscore package.
-# Piotr Drąg <piotrdrag@gmail.com>, 2016-2021.
-# Aviary.pl <community-poland@mozilla.org>, 2016-2021.
+# Piotr Drąg <piotrdrag@gmail.com>, 2016-2022.
+# Aviary.pl <community-poland@mozilla.org>, 2016-2022.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2021-08-01 17:18+0000\n"
-"PO-Revision-Date: 2021-08-08 13:39+0200\n"
+"POT-Creation-Date: 2022-01-17 21:48+0000\n"
+"PO-Revision-Date: 2022-01-23 12:38+0100\n"
 "Last-Translator: Piotr Drąg <piotrdrag@gmail.com>\n"
 "Language-Team: Polish <community-poland@mozilla.org>\n"
 "Language: pl\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:532 src/ui/collection-view.ui:26
+#: src/ui/application.vala:515 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Highscore"
 
@@ -223,144 +223,140 @@ msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #: src/platforms/platform-register.vala:79
-msgid "DOOM"
-msgstr "DOOM"
-
-#: src/platforms/platform-register.vala:87
 msgid "Dreamcast"
 msgstr "Dreamcast"
 
 #. translators: only released in eastern Asia
-#: src/platforms/platform-register.vala:98
+#: src/platforms/platform-register.vala:90
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
-#: src/platforms/platform-register.vala:106
+#: src/platforms/platform-register.vala:98
 msgid "Game Boy"
 msgstr "Game Boy"
 
-#: src/platforms/platform-register.vala:114
+#: src/platforms/platform-register.vala:106
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
-#: src/platforms/platform-register.vala:123
+#: src/platforms/platform-register.vala:115
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
-#: src/platforms/platform-register.vala:131
+#: src/platforms/platform-register.vala:123
 msgid "Nintendo GameCube"
 msgstr "Nintendo GameCube"
 
-#: src/platforms/platform-register.vala:141
+#: src/platforms/platform-register.vala:133
 msgid "Game Gear"
 msgstr "Game Gear"
 
-#: src/platforms/platform-register.vala:149
+#: src/platforms/platform-register.vala:141
 msgid "Arcade"
 msgstr "Salon gier"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
-#: src/platforms/platform-register.vala:160
+#: src/platforms/platform-register.vala:152
 msgid "Master System"
 msgstr "Master System"
 
-#: src/platforms/platform-register.vala:168
+#: src/platforms/platform-register.vala:160
 msgid "MS-DOS"
 msgstr "MS-DOS"
 
-#: src/platforms/platform-register.vala:178
+#: src/platforms/platform-register.vala:170
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
-#: src/platforms/platform-register.vala:186
+#: src/platforms/platform-register.vala:178
 msgid "Neo Geo Pocket Color"
 msgstr "Neo Geo Pocket Color"
 
-#: src/platforms/platform-register.vala:195
+#: src/platforms/platform-register.vala:187
 msgid "Nintendo 3DS"
 msgstr "Nintendo 3DS"
 
-#: src/platforms/platform-register.vala:205
+#: src/platforms/platform-register.vala:197
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
-#: src/platforms/platform-register.vala:215
+#: src/platforms/platform-register.vala:207
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:219
 msgid "Nintendo Entertainment System"
 msgstr "NES"
 
-#: src/platforms/platform-register.vala:235
+#: src/platforms/platform-register.vala:227
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:246
+#: src/platforms/platform-register.vala:238
 msgid "Sega CD"
 msgstr "Mega-CD"
 
 #. translators: known as "Mega-CD 32X" in most of the world
-#: src/platforms/platform-register.vala:257
+#: src/platforms/platform-register.vala:249
 msgid "Sega CD 32X"
 msgstr "Mega-CD 32X"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:268
+#: src/platforms/platform-register.vala:260
 msgid "Genesis 32X"
 msgstr "Mega Drive 32X"
 
 #. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:269
 msgid "Sega Genesis"
 msgstr "Mega Drive"
 
-#: src/platforms/platform-register.vala:285
+#: src/platforms/platform-register.vala:277
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:287
 msgid "Sega Pico"
 msgstr "Sega Pico"
 
-#: src/platforms/platform-register.vala:303
+#: src/platforms/platform-register.vala:295
 msgid "SG-1000"
 msgstr "SG-1000"
 
 #. translators: known as "Super Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:312
+#: src/platforms/platform-register.vala:304
 msgid "Super Nintendo Entertainment System"
 msgstr "SNES"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/platform-register.vala:321
+#: src/platforms/platform-register.vala:313
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:330
+#: src/platforms/platform-register.vala:322
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: src/platforms/platform-register.vala:340
+#: src/platforms/platform-register.vala:332
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:349
+#: src/platforms/platform-register.vala:341
 msgid "Wii"
 msgstr "Wii"
 
-#: src/platforms/platform-register.vala:358
+#: src/platforms/platform-register.vala:350
 msgid "WiiWare"
 msgstr "WiiWare"
 
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:358
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/platforms/platform-register.vala:374
+#: src/platforms/platform-register.vala:366
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
@@ -482,6 +478,14 @@ msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Przywróć"
 
+#: src/preferences/preferences-subpage-keyboard.ui:15
+msgid "Testing Keyboard"
+msgstr "Testowanie klawiatury"
+
+#: src/preferences/preferences-subpage-keyboard.ui:59
+msgid "Configuring Keyboard"
+msgstr "Konfigurowanie klawiatury"
+
 #: src/preferences/preferences-window.ui:5
 msgid "Preferences"
 msgstr "Preferencje"
@@ -588,34 +592,34 @@ msgstr "Nie można wyeksportować danych zapisu: %s"
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Wystąpił nieoczekiwany błąd podczas uruchamiania „%s”"
 
-#: src/ui/application.vala:332
+#: src/ui/application.vala:328
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Nie można odnaleźć gry o UID „%s”."
 
-#: src/ui/application.vala:409
+#: src/ui/application.vala:405
 msgid "Couldn't find Tracker, automatic game discovery may not work."
 msgstr ""
 "Nie można odnaleźć usługi Tracker, automatyczne wykrywanie gier może nie "
 "działać."
 
-#: src/ui/application.vala:534
+#: src/ui/application.vala:517
 msgid "A video game player for GNOME"
 msgstr "Uruchamianie gier w środowisku GNOME"
 
-#: src/ui/application.vala:538
+#: src/ui/application.vala:521
 msgid "Learn more about Highscore"
 msgstr "Więcej informacji o programie Highscore"
 
-#: src/ui/application.vala:545
+#: src/ui/application.vala:528
 msgid "translator-credits"
 msgstr ""
-"Piotr Drąg <piotrdrag@gmail.com>, 2016-2021\n"
-"Aviary.pl <community-poland@mozilla.org>, 2016-2021"
+"Piotr Drąg <piotrdrag@gmail.com>, 2016-2022\n"
+"Aviary.pl <community-poland@mozilla.org>, 2016-2022"
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Highscore is running
-#: src/ui/application-window.vala:216 src/ui/application-window.vala:235
+#: src/ui/application-window.vala:214 src/ui/application-window.vala:233
 msgid "Playing a game"
 msgstr "W trakcie gry"
 
@@ -628,7 +632,7 @@ msgstr "Dodanie do kolekcji"
 msgid "Search"
 msgstr "Wyszukaj"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:628
+#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Brak kolekcji"
 
@@ -657,11 +661,11 @@ msgstr "Nazwa kolekcji"
 msgid "C_reate"
 msgstr "_Utwórz"
 
-#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:489
+#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:506
 msgid "Collection name cannot be empty"
 msgstr "Nazwa kolekcji nie może być pusta"
 
-#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:493
+#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:510
 msgid "A collection with this name already exists"
 msgstr "Kolekcja o tej nazwie już istnieje"
 
@@ -707,8 +711,8 @@ msgstr "Wybiera gry"
 msgid "Rename Collection"
 msgstr "Zmiana nazwy kolekcji"
 
-#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:408
-#: src/ui/snapshot-row.ui:99 src/ui/snapshots-list.ui:82
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:79
 msgid "_Rename"
 msgstr "_Zmień nazwę"
 
@@ -721,7 +725,7 @@ msgid "Try a different search."
 msgstr "Proszę spróbować innych słów."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:630
+#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Brak gier"
 
@@ -733,55 +737,55 @@ msgstr ""
 "Należy zainstalować gry lub dodać katalogi zawierające gry do źródeł "
 "wyszukiwania."
 
-#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:592
+#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Gry"
 
-#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:597
+#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Kolekcje"
 
-#: src/ui/collection-view.ui:318
-msgid "Loading"
-msgstr "Wczytywanie"
-
-#: src/ui/collection-view.ui:366
+#: src/ui/collection-view.ui:325
 msgid "_Import Save Data…"
 msgstr "Zai_mportuj dane zapisu…"
 
-#: src/ui/collection-view.ui:370
+#: src/ui/collection-view.ui:329
 msgid "E_xport Save Data…"
 msgstr "Wy_eksportuj dane zapisu…"
 
-#: src/ui/collection-view.ui:376
+#: src/ui/collection-view.ui:335
 msgid "Pr_eferences"
 msgstr "_Preferencje"
 
-#: src/ui/collection-view.ui:380
+#: src/ui/collection-view.ui:339
 msgid "_Keyboard Shortcuts"
 msgstr "_Skróty klawiszowe"
 
-#: src/ui/collection-view.ui:384
+#: src/ui/collection-view.ui:343
 msgid "_Help"
 msgstr "Pomo_c"
 
-#: src/ui/collection-view.ui:388
+#: src/ui/collection-view.ui:347
 msgid "_About Highscore"
 msgstr "_O programie"
 
-#: src/ui/collection-view.ui:396
+#: src/ui/collection-view.ui:355
 msgid "Select All"
 msgstr "Zaznacz wszystko"
 
-#: src/ui/collection-view.ui:400
+#: src/ui/collection-view.ui:359
 msgid "Select None"
 msgstr "Odznacz wszystko"
 
-#: src/ui/collection-view.ui:412
+#: src/ui/collection-view.ui:371
 msgid "R_emove"
 msgstr "_Usuń"
 
-#: src/ui/collection-view.vala:541
+#: src/ui/collection-view.vala:431
+msgid "_Undo"
+msgstr "_Cofnij"
+
+#: src/ui/collection-view.vala:558
 #, c-format
 msgid "Selected %d item"
 msgid_plural "Selected %d items"
@@ -789,7 +793,7 @@ msgstr[0] "Zaznaczono %d element"
 msgstr[1] "Zaznaczono %d elementy"
 msgstr[2] "Zaznaczono %d elementów"
 
-#: src/ui/collection-view.vala:543
+#: src/ui/collection-view.vala:560
 msgid "Click on items to select them"
 msgstr "Kliknięcie elementów zaznacza je"
 
@@ -1096,7 +1100,7 @@ msgstr "Usuwa zaznaczone gry z ulubionych"
 msgid "Add selected games to favorites"
 msgstr "Dodaje zaznaczone gry do ulubionych"
 
-#: src/ui/snapshot-row.ui:77
+#: src/ui/snapshot-row.ui:78
 msgid "Name"
 msgstr "Nazwa"
 
@@ -1151,17 +1155,13 @@ msgstr "Nieprawidłowa nazwa"
 msgid "A snapshot with this name already exists"
 msgstr "Zapis stanu o tej nazwie już istnieje"
 
-#: src/ui/snapshots-list.ui:57
+#: src/ui/snapshots-list.ui:54
 msgid "Create new snapshot"
 msgstr "Nowy zapis stanu"
 
-#: src/ui/snapshots-list.ui:89
+#: src/ui/snapshots-list.ui:86
 msgid "_Delete"
 msgstr "_Usuń"
-
-#: src/ui/undo-notification.ui:23
-msgid "_Undo"
-msgstr "_Cofnij"
 
 #: src/utils/file-operations.vala:27
 #, c-format
