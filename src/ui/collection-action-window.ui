@@ -8,7 +8,7 @@
     <property name="content">
       <object class="AdwLeaflet" id="leaflet">
         <property name="can-unfold">False</property>
-        <property name="can-swipe-back" bind-source="HighscoreCollectionActionWindow" bind-property="create-collection-page-only" bind-flags="invert-boolean|sync-create"/>
+        <property name="can-navigate-back" bind-source="HighscoreCollectionActionWindow" bind-property="create-collection-page-only" bind-flags="invert-boolean|sync-create"/>
         <signal name="notify::visible-child" handler="on_visible_child_changed"/>
         <child>
           <object class="GtkBox" id="add_to_collection_page">

@@ -57,7 +57,7 @@ private class Highscore.CollectionsPage : Adw.Bin {
 	public bool is_selection_mode { get; set; }
 	public bool is_showing_user_collection { get; set; }
 	public bool is_search_empty { get; set; }
-	public bool can_swipe_back { get; set; }
+	public bool can_navigate_back { get; set; }
 	public string collection_title { get; set; }
 	public string removed_notification_title { get; set; }
 
@@ -73,7 +73,7 @@ private class Highscore.CollectionsPage : Adw.Bin {
 		collections_main_page.selected_items_changed.connect (() => {
 			selected_items_changed ();
 		});
-		update_can_swipe_back ();
+		update_can_navigate_back ();
 	}
 
 	public void select_all () {
@@ -243,7 +243,7 @@ private class Highscore.CollectionsPage : Adw.Bin {
 	}
 
 	[GtkCallback]
-	private void update_can_swipe_back () {
-		can_swipe_back = !is_search_mode && !is_selection_mode;
+	private void update_can_navigate_back () {
+		can_navigate_back = !is_search_mode && !is_selection_mode;
 	}
 }

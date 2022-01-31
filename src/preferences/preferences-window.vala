@@ -6,7 +6,7 @@ private class Highscore.PreferencesWindow : Adw.PreferencesWindow {
 
 	public void open_subpage (PreferencesSubpage subpage) {
 		swipe_back_binding = subpage.bind_property (
-			"allow-back", this, "can-swipe-back", BindingFlags.SYNC_CREATE);
+			"allow-back", this, "can-navigate-back", BindingFlags.SYNC_CREATE);
 
 		subpage.back.connect (() => {
 			swipe_back_binding.unbind ();
