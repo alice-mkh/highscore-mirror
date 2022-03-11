@@ -2,14 +2,14 @@
 # Copyright (C) 2016 gnome-games's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-games package.
 #
-# Marek Černocký <marek@manet.cz>, 2016, 2017, 2018, 2019, 2020, 2021.
+# Marek Černocký <marek@manet.cz>, 2016, 2017, 2018, 2019, 2020, 2021, 2022.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2021-08-16 10:39+0000\n"
-"PO-Revision-Date: 2021-09-06 07:47+0200\n"
+"POT-Creation-Date: 2022-01-17 21:48+0000\n"
+"PO-Revision-Date: 2022-03-11 10:12+0100\n"
 "Last-Translator: Marek Černocký <marek@manet.cz>\n"
 "Language-Team: Czech <gnome-cs-list@gnome.org>\n"
 "Language: cs\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:530 src/ui/collection-view.ui:26
+#: src/ui/application.vala:515 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Vysoké skóre"
 
@@ -476,6 +476,14 @@ msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "Tová_rní nastavení"
 
+#: src/preferences/preferences-subpage-keyboard.ui:15
+msgid "Testing Keyboard"
+msgstr "Testování klávesnice"
+
+#: src/preferences/preferences-subpage-keyboard.ui:59
+msgid "Configuring Keyboard"
+msgstr "Nastavení klávesnice"
+
 #: src/preferences/preferences-window.ui:5
 msgid "Preferences"
 msgstr "Předvolby"
@@ -582,32 +590,32 @@ msgstr "Nezdařilo se vyexportovat uložená data: %s"
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Vyskytla se neočekávaná chyba při pokusu o spuštění %s"
 
-#: src/ui/application.vala:330
+#: src/ui/application.vala:328
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Nezdařilo se najít hru s UID „%s“."
 
-#: src/ui/application.vala:407
+#: src/ui/application.vala:405
 msgid "Couldn't find Tracker, automatic game discovery may not work."
 msgstr ""
 "Nezdařilo se najít Tracker, proto nemusí fungovat automatické vyhledávání "
 "her."
 
-#: src/ui/application.vala:532
+#: src/ui/application.vala:517
 msgid "A video game player for GNOME"
 msgstr "Hraní videoher pro GNOME"
 
-#: src/ui/application.vala:536
+#: src/ui/application.vala:521
 msgid "Learn more about Highscore"
 msgstr "Zjistěte si více o Vysokém skóre"
 
-#: src/ui/application.vala:543
+#: src/ui/application.vala:528
 msgid "translator-credits"
 msgstr "Marek Černocký <marek@manet.cz>"
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Highscore is running
-#: src/ui/application-window.vala:216 src/ui/application-window.vala:235
+#: src/ui/application-window.vala:214 src/ui/application-window.vala:233
 msgid "Playing a game"
 msgstr "Hraje se hra"
 
@@ -620,7 +628,7 @@ msgstr "Přidání do sbírky"
 msgid "Search"
 msgstr "Hledat"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:628
+#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Nebyla nalezena žádná sbírka"
 
@@ -649,11 +657,11 @@ msgstr "Zadejte název sbírky"
 msgid "C_reate"
 msgstr "_Vytvořit"
 
-#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:489
+#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:506
 msgid "Collection name cannot be empty"
 msgstr "Název sbírky nemůže být prázdný"
 
-#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:493
+#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:510
 msgid "A collection with this name already exists"
 msgstr "Sbírka s tímto názvem již existuje."
 
@@ -699,8 +707,8 @@ msgstr "Vybrat hry"
 msgid "Rename Collection"
 msgstr "Přejmenování sbírky"
 
-#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:408
-#: src/ui/snapshot-row.ui:99 src/ui/snapshots-list.ui:82
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:79
 msgid "_Rename"
 msgstr "_Přejmenovat"
 
@@ -713,7 +721,7 @@ msgid "Try a different search."
 msgstr "Zkuste hledat něco jiného."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:630
+#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Nebyla nalezena žádná hra"
 
@@ -725,55 +733,55 @@ msgstr ""
 "Nainstalujte hry nebo přidejte do prohledávaných zdrojů složky obsahující "
 "hry."
 
-#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:592
+#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Hry"
 
-#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:597
+#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Sbírky"
 
-#: src/ui/collection-view.ui:318
-msgid "Loading"
-msgstr "Načítá se"
-
-#: src/ui/collection-view.ui:366
+#: src/ui/collection-view.ui:325
 msgid "_Import Save Data…"
 msgstr "_Import uložených dat…"
 
-#: src/ui/collection-view.ui:370
+#: src/ui/collection-view.ui:329
 msgid "E_xport Save Data…"
 msgstr "E_xport uložených dat…"
 
-#: src/ui/collection-view.ui:376
+#: src/ui/collection-view.ui:335
 msgid "Pr_eferences"
 msgstr "Př_edvolby"
 
-#: src/ui/collection-view.ui:380
+#: src/ui/collection-view.ui:339
 msgid "_Keyboard Shortcuts"
 msgstr "_Klávesové zkratky"
 
-#: src/ui/collection-view.ui:384
+#: src/ui/collection-view.ui:343
 msgid "_Help"
 msgstr "Nápo_věda"
 
-#: src/ui/collection-view.ui:388
+#: src/ui/collection-view.ui:347
 msgid "_About Highscore"
 msgstr "O _aplikaci Vysoké skóre"
 
-#: src/ui/collection-view.ui:396
+#: src/ui/collection-view.ui:355
 msgid "Select All"
 msgstr "Vybrat vše"
 
-#: src/ui/collection-view.ui:400
+#: src/ui/collection-view.ui:359
 msgid "Select None"
 msgstr "Zrušit výběr"
 
-#: src/ui/collection-view.ui:412
+#: src/ui/collection-view.ui:371
 msgid "R_emove"
 msgstr "Od_ebrat"
 
-#: src/ui/collection-view.vala:541
+#: src/ui/collection-view.vala:431
+msgid "_Undo"
+msgstr "_Zpět"
+
+#: src/ui/collection-view.vala:558
 #, c-format
 msgid "Selected %d item"
 msgid_plural "Selected %d items"
@@ -781,7 +789,7 @@ msgstr[0] "Vybrána %d položka"
 msgstr[1] "Vybrány %d položky"
 msgstr[2] "Vybráno %d položek"
 
-#: src/ui/collection-view.vala:543
+#: src/ui/collection-view.vala:560
 msgid "Click on items to select them"
 msgstr "Kliknutím na položky je vyberte"
 
@@ -1088,7 +1096,7 @@ msgstr "Odebrat vybrané hry z oblíbených"
 msgid "Add selected games to favorites"
 msgstr "Přidat vybrané hry do oblíbených"
 
-#: src/ui/snapshot-row.ui:77
+#: src/ui/snapshot-row.ui:78
 msgid "Name"
 msgstr "Název"
 
@@ -1143,17 +1151,13 @@ msgstr "Neplatný název"
 msgid "A snapshot with this name already exists"
 msgstr "Uložený stav s tímto názvem již existuje."
 
-#: src/ui/snapshots-list.ui:57
+#: src/ui/snapshots-list.ui:54
 msgid "Create new snapshot"
 msgstr "Vytvořit nový uložený stav"
 
-#: src/ui/snapshots-list.ui:89
+#: src/ui/snapshots-list.ui:86
 msgid "_Delete"
 msgstr "_Smazat"
-
-#: src/ui/undo-notification.ui:23
-msgid "_Undo"
-msgstr "_Zpět"
 
 #: src/utils/file-operations.vala:27
 #, c-format
@@ -1164,4 +1168,3 @@ msgstr "Chyba: %s (%d)"
 #, c-format
 msgid "Error writing “%s”: %s (%d)"
 msgstr "Chyba při zápisu „%s“: %s (%d)"
-
