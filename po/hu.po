@@ -1,16 +1,16 @@
 # Hungarian translation for gnome-games.
-# Copyright (C) 2016, 2017, 2018, 2019, 2020, 2021 Free Software Foundation, Inc.
+# Copyright (C) 2016, 2017, 2018, 2019, 2020, 2021, 2022 Free Software Foundation, Inc.
 # This file is distributed under the same license as the gnome-games package.
 #
-# Balázs Úr <ur.balazs at fsf dot hu>, 2016, 2017, 2018, 2019, 2020, 2021.
+# Balázs Úr <ur.balazs at fsf dot hu>, 2016, 2017, 2018, 2019, 2020, 2021, 2022.
 # Gabor Kelemen <kelemeng at ubuntu dot com>, 2017.
 # Balázs Meskó <mesko.balazs at fsf dot hu>, 2019, 2021.
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2021-08-16 10:39+0000\n"
-"PO-Revision-Date: 2021-09-14 02:24+0200\n"
+"POT-Creation-Date: 2022-01-17 21:48+0000\n"
+"PO-Revision-Date: 2022-03-13 01:44+0100\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
 "Language: hu\n"
@@ -22,13 +22,12 @@ msgstr ""
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:530 src/ui/collection-view.ui:26
+#: src/ui/application.vala:515 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Dicsőségtábla"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:8
 #: data/org.gnome.World.Highscore.desktop.in.in:5
-#| msgid "A video game player for GNOME"
 msgid "Retro game player for GNOME"
 msgstr "Egy régimódijáték-lejátszó a GNOME-hoz"
 
@@ -38,19 +37,15 @@ msgstr ""
 "A Dicsőségtábla egy régimódijáték-alkalmazás a GNOME asztali környezethez."
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:15
-#| msgid ""
-#| "You want to install Games if you just want a very simple and comfortable "
-#| "way to play your games and you don’t need advanced features such as "
-#| "speedrunning tools or video game development tools."
 msgid ""
 "You want to install Highscore if you need a painless way to browse and play "
 "your retro games library, without bothering with advanced features such as "
 "speedrunning tools or video game development tools."
 msgstr ""
-"Akkor kell telepítenie a Dicsőségtáblát, ha fájdalommentes módszert szeretne"
-" a régimódi játékok könyvtárának böngészéséhez és elindításához, és nincs"
-" szüksége olyan speciális funkciókra, mint például gyors végigjátszást segítő"
-" eszközök vagy videojáték fejlesztői eszközök."
+"Akkor kell telepítenie a Dicsőségtáblát, ha fájdalommentes módszert szeretne "
+"a régimódi játékok könyvtárának böngészéséhez és elindításához, és nincs "
+"szüksége olyan speciális funkciókra, mint például gyors végigjátszást segítő "
+"eszközök vagy videojáték fejlesztői eszközök."
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:20
 msgid "Features:"
@@ -77,13 +72,11 @@ msgid "The GNOME Project"
 msgstr "A GNOME projekt"
 
 #: data/org.gnome.World.Highscore.desktop.in.in:4
-#| msgid "Video game player"
 msgid "Retro game player"
 msgstr "Régimódijáték-lejátszó"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.World.Highscore.desktop.in.in:7
-#| msgid "game;videogame;video game;player;"
 msgid "game;videogame;video game;player;retro;"
 msgstr "játék;videojáték;videó játék;lejátszó;retro;régimódi;"
 
@@ -201,13 +194,11 @@ msgid "Controller Expansion"
 msgstr "Játékvezérlő kiegészítő"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:86
-#, fuzzy
 #| msgid "Controllers"
 msgid "Controller Pak"
-msgstr "Vezérlő Pak"
+msgstr "Controller Pak"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:90
-#, fuzzy
 msgid "Rumble Pak"
 msgstr "Rumble Pak"
 
@@ -405,7 +396,6 @@ msgid "Video"
 msgstr "Videó"
 
 #: src/preferences/preferences-page-video.ui:9
-#| msgid "Collection"
 msgid "Resolution"
 msgstr "Felbontás"
 
@@ -489,6 +479,16 @@ msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Visszaállítás"
 
+#: src/preferences/preferences-subpage-keyboard.ui:15
+#| msgid "Keyboard"
+msgid "Testing Keyboard"
+msgstr "Billentyűzet tesztelése"
+
+#: src/preferences/preferences-subpage-keyboard.ui:59
+#| msgid "Configuring %s"
+msgid "Configuring Keyboard"
+msgstr "Billentyűzet beállítása"
+
 #: src/preferences/preferences-window.ui:5
 msgid "Preferences"
 msgstr "Beállítások"
@@ -557,14 +557,10 @@ msgid "_Add"
 msgstr "_Hozzáadás"
 
 #: src/ui/application.vala:201
-#| msgid "Import save data"
 msgid "Import save data?"
 msgstr "Importálja a mentési adatokat?"
 
 #: src/ui/application.vala:204
-#| msgid ""
-#| "Import save data for games from existing backup. This will replace "
-#| "existing saves and cannot be undone."
 msgid "This will replace existing saves and cannot be undone."
 msgstr "Ez lecseréli a meglévő mentéseket, és nem vonható vissza."
 
@@ -599,27 +595,26 @@ msgstr "Nem sikerült exportálni a mentési adatokat: %s"
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Váratlan hiba történt a(z) %s futtatásának kísérletekor"
 
-#: src/ui/application.vala:330
+#: src/ui/application.vala:328
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Nem található „%s” UID azonosítójú játék."
 
-#: src/ui/application.vala:407
+#: src/ui/application.vala:405
 msgid "Couldn't find Tracker, automatic game discovery may not work."
 msgstr ""
 "Nem található a Tracker, az automatikus játékfelfedezés valószínűleg nem fog "
 "működni."
 
-#: src/ui/application.vala:532
+#: src/ui/application.vala:517
 msgid "A video game player for GNOME"
 msgstr "Egy videojáték-lejátszó a GNOME-hoz"
 
-#: src/ui/application.vala:536
-#| msgid "Learn more about GNOME Games"
+#: src/ui/application.vala:521
 msgid "Learn more about Highscore"
 msgstr "Tudjon meg többet a Dicsőségtábláról"
 
-#: src/ui/application.vala:543
+#: src/ui/application.vala:528
 msgid "translator-credits"
 msgstr ""
 "Meskó Balázs <mesko.balazs at fsf dot hu>\n"
@@ -627,7 +622,7 @@ msgstr ""
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Highscore is running
-#: src/ui/application-window.vala:216 src/ui/application-window.vala:235
+#: src/ui/application-window.vala:214 src/ui/application-window.vala:233
 msgid "Playing a game"
 msgstr "Játék elindítása"
 
@@ -640,7 +635,7 @@ msgstr "Hozzáadás a gyűjteményhez"
 msgid "Search"
 msgstr "Keresés"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:628
+#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Nem találhatók gyűjtemények"
 
@@ -669,11 +664,11 @@ msgstr "Adja meg a gyűjtemény nevét"
 msgid "C_reate"
 msgstr "_Létrehozás"
 
-#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:489
+#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:506
 msgid "Collection name cannot be empty"
 msgstr "A gyűjtemény neve nem lehet üres"
 
-#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:493
+#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:510
 msgid "A collection with this name already exists"
 msgstr "Már létezik ilyen nevű gyűjtemény"
 
@@ -718,8 +713,8 @@ msgstr "Játékok kiválasztása"
 msgid "Rename Collection"
 msgstr "Gyűjtemény átnevezése"
 
-#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:408
-#: src/ui/snapshot-row.ui:99 src/ui/snapshots-list.ui:82
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:79
 msgid "_Rename"
 msgstr "Át_nevezés"
 
@@ -732,7 +727,7 @@ msgid "Try a different search."
 msgstr "Próbáljon másfajta keresést."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:630
+#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Nem találhatók játékok"
 
@@ -744,64 +739,62 @@ msgstr ""
 "Telepítsen játékokat, vagy adjon hozzá játékokat tartalmazó könyvtárakat a "
 "keresési forrásokhoz."
 
-#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:592
+#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Játékok"
 
-#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:597
+#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Gyűjtemények"
 
-#: src/ui/collection-view.ui:318
-msgid "Loading"
-msgstr "Betöltés"
-
-#: src/ui/collection-view.ui:366
-#| msgid "Import save data"
+#: src/ui/collection-view.ui:325
 msgid "_Import Save Data…"
 msgstr "Mentési adatok _importálása…"
 
-#: src/ui/collection-view.ui:370
-#| msgid "Export save data"
+#: src/ui/collection-view.ui:329
 msgid "E_xport Save Data…"
 msgstr "Mentési adatok e_xportálása…"
 
-#: src/ui/collection-view.ui:376
+#: src/ui/collection-view.ui:335
 msgid "Pr_eferences"
 msgstr "_Beállítások"
 
-#: src/ui/collection-view.ui:380
+#: src/ui/collection-view.ui:339
 msgid "_Keyboard Shortcuts"
 msgstr "_Gyorsbillentyűk"
 
-#: src/ui/collection-view.ui:384
+#: src/ui/collection-view.ui:343
 msgid "_Help"
 msgstr "_Súgó"
 
-#: src/ui/collection-view.ui:388
+#: src/ui/collection-view.ui:347
 msgid "_About Highscore"
 msgstr "A Dicsőségtábla _névjegye"
 
-#: src/ui/collection-view.ui:396
+#: src/ui/collection-view.ui:355
 msgid "Select All"
 msgstr "Összes kijelölése"
 
-#: src/ui/collection-view.ui:400
+#: src/ui/collection-view.ui:359
 msgid "Select None"
 msgstr "Kijelölés megszüntetése"
 
-#: src/ui/collection-view.ui:412
+#: src/ui/collection-view.ui:371
 msgid "R_emove"
 msgstr "_Eltávolítás"
 
-#: src/ui/collection-view.vala:541
+#: src/ui/collection-view.vala:431
+msgid "_Undo"
+msgstr "_Visszavonás"
+
+#: src/ui/collection-view.vala:558
 #, c-format
 msgid "Selected %d item"
 msgid_plural "Selected %d items"
 msgstr[0] "%d elem kiválasztva"
 msgstr[1] "%d elem kiválasztva"
 
-#: src/ui/collection-view.vala:543
+#: src/ui/collection-view.vala:560
 msgid "Click on items to select them"
 msgstr "Kattintson az elemekre a kiválasztásukhoz"
 
@@ -1110,7 +1103,7 @@ msgstr "Kiválasztott játékok eltávolítása a kedvencekből"
 msgid "Add selected games to favorites"
 msgstr "Kiválasztott játékok hozzáadása a kedvencekhez"
 
-#: src/ui/snapshot-row.ui:77
+#: src/ui/snapshot-row.ui:78
 msgid "Name"
 msgstr "Név"
 
@@ -1165,17 +1158,13 @@ msgstr "Érvénytelen név"
 msgid "A snapshot with this name already exists"
 msgstr "Már létezik ilyen nevű pillanatkép"
 
-#: src/ui/snapshots-list.ui:57
+#: src/ui/snapshots-list.ui:54
 msgid "Create new snapshot"
 msgstr "Új pillanatkép létrehozása"
 
-#: src/ui/snapshots-list.ui:89
+#: src/ui/snapshots-list.ui:86
 msgid "_Delete"
 msgstr "_Törlés"
-
-#: src/ui/undo-notification.ui:23
-msgid "_Undo"
-msgstr "_Visszavonás"
 
 #: src/utils/file-operations.vala:27
 #, c-format
