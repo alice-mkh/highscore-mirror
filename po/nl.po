@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2021-08-16 10:39+0000\n"
+"POT-Creation-Date: 2022-01-17 21:48+0000\n"
 "PO-Revision-Date: 2021-09-07 23:08+0200\n"
 "Last-Translator: Nathan Follens <nfollens@gnome.org>\n"
 "Language-Team: Dutch <gnome-nl-list@gnome.org>\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:530 src/ui/collection-view.ui:26
+#: src/ui/application.vala:515 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Highscore"
 
@@ -480,6 +480,14 @@ msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Opnieuw instellen"
 
+#: src/preferences/preferences-subpage-keyboard.ui:15
+msgid "Testing Keyboard"
+msgstr "Toetsenbord testen"
+
+#: src/preferences/preferences-subpage-keyboard.ui:59
+msgid "Configuring Keyboard"
+msgstr "Toetsenbord configureren"
+
 #: src/preferences/preferences-window.ui:5
 msgid "Preferences"
 msgstr "Voorkeuren"
@@ -588,26 +596,26 @@ msgstr "Kon opslaggegevens niet exporteren: %s"
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Er is een onverwachte fout opgetreden bij het uitvoeren van %s"
 
-#: src/ui/application.vala:330
+#: src/ui/application.vala:328
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Kan spel met UID ‘%s’ niet vinden."
 
-#: src/ui/application.vala:407
+#: src/ui/application.vala:405
 msgid "Couldn't find Tracker, automatic game discovery may not work."
 msgstr ""
 "Kon Tracker niet vinden, automatische spelontdekking zal mogelijk niet "
 "werken."
 
-#: src/ui/application.vala:532
+#: src/ui/application.vala:517
 msgid "A video game player for GNOME"
 msgstr "Een videospelspeler voor Gnome"
 
-#: src/ui/application.vala:536
+#: src/ui/application.vala:521
 msgid "Learn more about Highscore"
 msgstr "Kom meer te weten over Highscore"
 
-#: src/ui/application.vala:543
+#: src/ui/application.vala:528
 msgid "translator-credits"
 msgstr ""
 "Nathan Follens <nfollens@gnome.org>\n"
@@ -616,7 +624,7 @@ msgstr ""
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Highscore is running
-#: src/ui/application-window.vala:216 src/ui/application-window.vala:235
+#: src/ui/application-window.vala:214 src/ui/application-window.vala:233
 msgid "Playing a game"
 msgstr "Er wordt een spel gespeeld"
 
@@ -629,7 +637,7 @@ msgstr "Toevoegen aan verzameling"
 msgid "Search"
 msgstr "Zoeken"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:628
+#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Geen verzamelingen gevonden"
 
@@ -658,11 +666,11 @@ msgstr "Voer een naam voor de verzameling in"
 msgid "C_reate"
 msgstr "_Aanmaken"
 
-#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:489
+#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:506
 msgid "Collection name cannot be empty"
 msgstr "Verzamelingsnaam kan niet leeg zijn"
 
-#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:493
+#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:510
 msgid "A collection with this name already exists"
 msgstr "Er bestaat al een verzameling met deze naam"
 
@@ -707,8 +715,8 @@ msgstr "Spellen selecteren"
 msgid "Rename Collection"
 msgstr "Verzameling hernoemen"
 
-#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:408
-#: src/ui/snapshot-row.ui:99 src/ui/snapshots-list.ui:82
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:79
 msgid "_Rename"
 msgstr "He_rnoemen"
 
@@ -721,7 +729,7 @@ msgid "Try a different search."
 msgstr "Probeer een andere zoekopdracht."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:630
+#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Geen spellen gevonden"
 
@@ -731,62 +739,62 @@ msgid ""
 "Install games or add directories containing games to your search sources."
 msgstr "Installeer spellen, of voeg mappen met spellen toe aan uw zoekbronnen."
 
-#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:592
+#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Spellen"
 
-#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:597
+#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Verzamelingen"
 
-#: src/ui/collection-view.ui:318
-msgid "Loading"
-msgstr "Bezig met laden"
-
-#: src/ui/collection-view.ui:366
+#: src/ui/collection-view.ui:325
 msgid "_Import Save Data…"
 msgstr "Opslaggegevens _importeren…"
 
-#: src/ui/collection-view.ui:370
+#: src/ui/collection-view.ui:329
 msgid "E_xport Save Data…"
 msgstr "Opslaggegevens e_xporteren…"
 
-#: src/ui/collection-view.ui:376
+#: src/ui/collection-view.ui:335
 msgid "Pr_eferences"
 msgstr "_Voorkeuren"
 
-#: src/ui/collection-view.ui:380
+#: src/ui/collection-view.ui:339
 msgid "_Keyboard Shortcuts"
 msgstr "Snel_toetsen"
 
-#: src/ui/collection-view.ui:384
+#: src/ui/collection-view.ui:343
 msgid "_Help"
 msgstr "_Hulp"
 
-#: src/ui/collection-view.ui:388
+#: src/ui/collection-view.ui:347
 msgid "_About Highscore"
 msgstr "_Over Highscore"
 
-#: src/ui/collection-view.ui:396
+#: src/ui/collection-view.ui:355
 msgid "Select All"
 msgstr "Alles selecteren"
 
-#: src/ui/collection-view.ui:400
+#: src/ui/collection-view.ui:359
 msgid "Select None"
 msgstr "Niets selecteren"
 
-#: src/ui/collection-view.ui:412
+#: src/ui/collection-view.ui:371
 msgid "R_emove"
 msgstr "V_erwijderen"
 
-#: src/ui/collection-view.vala:541
+#: src/ui/collection-view.vala:431
+msgid "_Undo"
+msgstr "_Ongedaan maken"
+
+#: src/ui/collection-view.vala:558
 #, c-format
 msgid "Selected %d item"
 msgid_plural "Selected %d items"
 msgstr[0] "%d item geselecteerd"
 msgstr[1] "%d items geselecteerd"
 
-#: src/ui/collection-view.vala:543
+#: src/ui/collection-view.vala:560
 msgid "Click on items to select them"
 msgstr "Klik op items om ze te selecteren"
 
@@ -1093,7 +1101,7 @@ msgstr "Geselecteerde spellen uit favorieten verwijderen"
 msgid "Add selected games to favorites"
 msgstr "Geselecteerde spellen toevoegen aan favorieten"
 
-#: src/ui/snapshot-row.ui:77
+#: src/ui/snapshot-row.ui:78
 msgid "Name"
 msgstr "Naam"
 
@@ -1148,17 +1156,13 @@ msgstr "Ongeldige naam"
 msgid "A snapshot with this name already exists"
 msgstr "Er bestaat al een momentopname met deze naam"
 
-#: src/ui/snapshots-list.ui:57
+#: src/ui/snapshots-list.ui:54
 msgid "Create new snapshot"
 msgstr "Nieuwe momentopname maken"
 
-#: src/ui/snapshots-list.ui:89
+#: src/ui/snapshots-list.ui:86
 msgid "_Delete"
 msgstr "Verwij_deren"
-
-#: src/ui/undo-notification.ui:23
-msgid "_Undo"
-msgstr "_Ongedaan maken"
 
 #: src/utils/file-operations.vala:27
 #, c-format
@@ -1169,6 +1173,9 @@ msgstr "Fout: %s (%d)"
 #, c-format
 msgid "Error writing “%s”: %s (%d)"
 msgstr "Fout bij schrijven van ‘%s’: %s (%d)"
+
+#~ msgid "Loading"
+#~ msgstr "Bezig met laden"
 
 #~ msgid "Simple game launcher for GNOME"
 #~ msgstr "Eenvoudige spelstarter voor Gnome"
@@ -1398,12 +1405,6 @@ msgstr "Fout bij schrijven van ‘%s’: %s (%d)"
 
 #~ msgid "No runner found"
 #~ msgstr "Geen runner gevonden"
-
-#~ msgid "Testing Keyboard"
-#~ msgstr "Toetsenbord testen"
-
-#~ msgid "Configuring Keyboard"
-#~ msgstr "Toetsenbord configureren"
 
 #~ msgid "“%s” doesn’t have a track for index %u."
 #~ msgstr "‘%s’ heeft geen spoor voor index %u."
