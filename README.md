@@ -15,7 +15,7 @@ speedrunning tools or video game development tools.
 - Matrix room:  https://matrix.to/#/#highscore:gnome.org
 
 ## Contribution guide
-https://gitlab.gnome.org/World/highscore/blob/master/HACKING.md
+https://gitlab.gnome.org/World/highscore/blob/main/HACKING.md
 
 ## Developing
 We support development using Flatpak via GNOME Builder. At the Builder
