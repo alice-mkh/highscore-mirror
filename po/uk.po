@@ -2,13 +2,13 @@
 # Copyright (C) 2020 gnome-games's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-games package.
 #
-# Yuri Chornoivan <yurchor@ukr.net>, 2020.
+# Yuri Chornoivan <yurchor@ukr.net>, 2020, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-games/issues\n"
-"POT-Creation-Date: 2020-12-29 12:43+0000\n"
-"PO-Revision-Date: 2020-12-30 09:03+0200\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
+"POT-Creation-Date: 2022-07-09 10:56+0000\n"
+"PO-Revision-Date: 2022-07-09 18:30+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Lokalize 20.11.70\n"
+"X-Generator: Lokalize 20.12.0\n"
 
 #: data/org.gnome.Games.appdata.xml.in.in:7
 #: data/org.gnome.Games.desktop.in.in:3 src/ui/application.vala:49
@@ -71,7 +71,7 @@ msgstr "Можливість запустити гру"
 msgid "Resume your game to where you left it"
 msgstr "Відновлення ігрового процесу з моменту, на якому ви зупинилися"
 
-#: data/org.gnome.Games.appdata.xml.in.in:368
+#: data/org.gnome.Games.appdata.xml.in.in:262
 msgid "The GNOME Project"
 msgstr "Проєкт GNOME"
 
@@ -86,7 +86,8 @@ msgstr "Перегляд і гра у ігри з вашої збірки"
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Games.desktop.in.in:7
 msgid "game;videogame;video game;player;"
-msgstr "game;videogame;video game;player;гра;відеогра;відео;гравець;програвач;"
+msgstr ""
+"game;videogame;video game;player;гра;відеогра;відео;гравець;програвач;"
 
 #: data/org.gnome.Games.gschema.xml:10 src/ui/display-view.ui:105
 msgid "Fullscreen"
@@ -424,6 +425,16 @@ msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "С_кинути"
 
+#: src/preferences/preferences-subpage-keyboard.ui:22
+#| msgid "Keyboard"
+msgid "Testing Keyboard"
+msgstr "Тестуємо клавіатуру"
+
+#: src/preferences/preferences-subpage-keyboard.ui:97
+#| msgid "Configuring %s"
+msgid "Configuring Keyboard"
+msgstr "Налаштовуємо клавіатуру"
+
 #: src/preferences/preferences-window.ui:5
 #: src/preferences/preferences-window.ui:21
 msgid "Preferences"
@@ -445,18 +456,18 @@ msgstr "Платформи"
 msgid "Import & Export"
 msgstr "Імпортування та експортування"
 
-#: src/retro/retro-runner.vala:124
+#: src/retro/retro-runner.vala:125
 #, c-format
 msgid "The system “%s” isn’t supported yet, but full support is planned."
 msgstr ""
 "Підтримку системи «%s» ще не реалізовано, але ми плануємо реалізувати повну "
 "підтримку."
 
-#: src/retro/retro-runner.vala:126
+#: src/retro/retro-runner.vala:127
 msgid "The system isn’t supported yet, but full support is planned."
 msgstr "Підтримку системи ще не реалізовано, але ми її запланували."
 
-#: src/retro/retro-runner.vala:485
+#: src/retro/retro-runner.vala:503
 msgid "Unknown platform"
 msgstr "Невідома платформа"
 
@@ -823,53 +834,52 @@ msgstr "Відновити"
 msgid "_Load"
 msgstr "_Завантажити"
 
-#: src/ui/display-view.ui:240
+#: src/ui/display-view.ui:244
 msgid "_Restart"
 msgstr "_Перезапустити"
 
-#: src/ui/display-view.ui:246
+#: src/ui/display-view.ui:250
 msgid "_Snapshots"
 msgstr "З_німки вікон"
 
 #: src/ui/display-view.vala:390
-#| msgid "Oops! The game “%s” crashed unexpectedly"
 msgid "Oops! The game crashed unexpectedly"
 msgstr "Оце тобі! Неочікуване аварійне завершення гри"
 
-#: src/ui/display-view.vala:427
+#: src/ui/display-view.vala:429
 msgid "Oops! Unable to run the game"
 msgstr "Оце тобі! Не вдалося запустити гру"
 
-#: src/ui/display-view.vala:447 src/ui/display-view.vala:497
+#: src/ui/display-view.vala:449 src/ui/display-view.vala:499
 msgid "Resume last game?"
 msgstr "Поновити останню гру?"
 
-#: src/ui/display-view.vala:450 src/ui/display-view.vala:711
+#: src/ui/display-view.vala:452 src/ui/display-view.vala:713
 msgid "Restart"
 msgstr "Перезапустити"
 
-#: src/ui/display-view.vala:451
+#: src/ui/display-view.vala:453
 msgid "Resume"
 msgstr "Продовжити"
 
-#: src/ui/display-view.vala:500
+#: src/ui/display-view.vala:502
 msgctxt "Resuming a game failed dialog"
 msgid "Reset"
 msgstr "Скинути"
 
-#: src/ui/display-view.vala:579
+#: src/ui/display-view.vala:581
 msgid "Are you sure you want to quit?"
 msgstr "Ви дійсно хочете вийти?"
 
-#: src/ui/display-view.vala:582 src/ui/display-view.vala:709
+#: src/ui/display-view.vala:584 src/ui/display-view.vala:711
 msgid "All unsaved progress will be lost."
 msgstr "Усі незбережені дані щодо поступу буде втрачено."
 
-#: src/ui/display-view.vala:584
+#: src/ui/display-view.vala:586
 msgid "Quit"
 msgstr "Вийти"
 
-#: src/ui/display-view.vala:706
+#: src/ui/display-view.vala:708
 msgid "Are you sure you want to restart?"
 msgstr "Ви справді хочете перезапустити програму?"
 
