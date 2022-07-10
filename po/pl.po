@@ -1,15 +1,15 @@
 # Polish translation for gnome-games.
-# Copyright © 2016-2021 the gnome-games authors.
+# Copyright © 2016-2022 the gnome-games authors.
 # This file is distributed under the same license as the gnome-games package.
-# Piotr Drąg <piotrdrag@gmail.com>, 2016-2021.
-# Aviary.pl <community-poland@mozilla.org>, 2016-2021.
+# Piotr Drąg <piotrdrag@gmail.com>, 2016-2022.
+# Aviary.pl <community-poland@mozilla.org>, 2016-2022.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-games/issues\n"
-"POT-Creation-Date: 2020-12-29 12:43+0000\n"
-"PO-Revision-Date: 2021-01-10 18:02+0100\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
+"POT-Creation-Date: 2022-07-09 15:31+0000\n"
+"PO-Revision-Date: 2022-07-10 13:08+0200\n"
 "Last-Translator: Piotr Drąg <piotrdrag@gmail.com>\n"
 "Language-Team: Polish <community-poland@mozilla.org>\n"
 "Language: pl\n"
@@ -69,7 +69,7 @@ msgstr "Uruchamianie gier"
 msgid "Resume your game to where you left it"
 msgstr "Wstrzymywanie i wznawianie gier"
 
-#: data/org.gnome.Games.appdata.xml.in.in:368
+#: data/org.gnome.Games.appdata.xml.in.in:262
 msgid "The GNOME Project"
 msgstr "Projekt GNOME"
 
@@ -426,6 +426,14 @@ msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Przywróć"
 
+#: src/preferences/preferences-subpage-keyboard.ui:22
+msgid "Testing Keyboard"
+msgstr "Testowanie klawiatury"
+
+#: src/preferences/preferences-subpage-keyboard.ui:97
+msgid "Configuring Keyboard"
+msgstr "Konfigurowanie klawiatury"
+
 #: src/preferences/preferences-window.ui:5
 #: src/preferences/preferences-window.ui:21
 msgid "Preferences"
@@ -447,16 +455,16 @@ msgstr "Platformy"
 msgid "Import & Export"
 msgstr "Importowanie i eksportowanie"
 
-#: src/retro/retro-runner.vala:124
+#: src/retro/retro-runner.vala:125
 #, c-format
 msgid "The system “%s” isn’t supported yet, but full support is planned."
 msgstr "Konsola „%s” nie jest jeszcze obsługiwana, ale jest w planach."
 
-#: src/retro/retro-runner.vala:126
+#: src/retro/retro-runner.vala:127
 msgid "The system isn’t supported yet, but full support is planned."
 msgstr "Konsola nie jest jeszcze obsługiwana, ale jest w planach."
 
-#: src/retro/retro-runner.vala:485
+#: src/retro/retro-runner.vala:503
 msgid "Unknown platform"
 msgstr "Nieznana platforma"
 
@@ -647,8 +655,8 @@ msgstr "Więcej informacji o Grach GNOME"
 #: src/ui/application.vala:512
 msgid "translator-credits"
 msgstr ""
-"Piotr Drąg <piotrdrag@gmail.com>, 2016-2021\n"
-"Aviary.pl <community-poland@mozilla.org>, 2016-2021"
+"Piotr Drąg <piotrdrag@gmail.com>, 2016-2022\n"
+"Aviary.pl <community-poland@mozilla.org>, 2016-2022"
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Games is running
@@ -824,11 +832,11 @@ msgstr "Przywróć"
 msgid "_Load"
 msgstr "_Wczytaj"
 
-#: src/ui/display-view.ui:240
+#: src/ui/display-view.ui:244
 msgid "_Restart"
 msgstr "_Uruchom ponownie"
 
-#: src/ui/display-view.ui:246
+#: src/ui/display-view.ui:250
 msgid "_Snapshots"
 msgstr "_Zapisy stanu"
 
@@ -836,40 +844,40 @@ msgstr "_Zapisy stanu"
 msgid "Oops! The game crashed unexpectedly"
 msgstr "Gra nieoczekiwanie uległa awarii"
 
-#: src/ui/display-view.vala:427
+#: src/ui/display-view.vala:429
 msgid "Oops! Unable to run the game"
 msgstr "Nie można uruchomić gry"
 
-#: src/ui/display-view.vala:447 src/ui/display-view.vala:497
+#: src/ui/display-view.vala:449 src/ui/display-view.vala:499
 msgid "Resume last game?"
 msgstr "Wznowić ostatnią grę?"
 
-#: src/ui/display-view.vala:450 src/ui/display-view.vala:711
+#: src/ui/display-view.vala:452 src/ui/display-view.vala:713
 msgid "Restart"
 msgstr "Uruchom ponownie"
 
-#: src/ui/display-view.vala:451
+#: src/ui/display-view.vala:453
 msgid "Resume"
 msgstr "Wznów"
 
-#: src/ui/display-view.vala:500
+#: src/ui/display-view.vala:502
 msgctxt "Resuming a game failed dialog"
 msgid "Reset"
 msgstr "Uruchom ponownie"
 
-#: src/ui/display-view.vala:579
+#: src/ui/display-view.vala:581
 msgid "Are you sure you want to quit?"
 msgstr "Na pewno zakończyć?"
 
-#: src/ui/display-view.vala:582 src/ui/display-view.vala:709
+#: src/ui/display-view.vala:584 src/ui/display-view.vala:711
 msgid "All unsaved progress will be lost."
 msgstr "Niezapisane postępy zostaną utracone."
 
-#: src/ui/display-view.vala:584
+#: src/ui/display-view.vala:586
 msgid "Quit"
 msgstr "Zakończ"
 
-#: src/ui/display-view.vala:706
+#: src/ui/display-view.vala:708
 msgid "Are you sure you want to restart?"
 msgstr "Na pewno uruchomić ponownie?"
 
