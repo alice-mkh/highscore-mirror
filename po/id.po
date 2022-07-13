@@ -2,21 +2,21 @@
 # Copyright (C) 2016 gnome-games's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-games package.
 # Lorenz Adam Damara <lorenzadam@resolution-consulting.co.id>, 2016.
-# Kukuh Syafaat <kukuhsyafaat@gnome.org>, 2017-2021.
+# Kukuh Syafaat <kukuhsyafaat@gnome.org>, 2017-2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games gnome-3-26\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-games/issues\n"
-"POT-Creation-Date: 2021-02-18 19:01+0000\n"
-"PO-Revision-Date: 2021-03-05 19:14+0700\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
+"POT-Creation-Date: 2022-07-09 09:48+0000\n"
+"PO-Revision-Date: 2022-07-13 20:00+0700\n"
 "Last-Translator: Kukuh Syafaat <kukuhsyafaat@gnome.org>\n"
 "Language-Team: Indonesian <gnome-l10n-id@googlegroups.com>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.4.2\n"
 "Plural-Forms: nplurals=2; plural= n!=1;\n"
+"X-Generator: Poedit 3.1.1\n"
 
 #: data/org.gnome.Games.appdata.xml.in.in:7
 #: data/org.gnome.Games.desktop.in.in:3 src/ui/application.vala:49
@@ -70,7 +70,7 @@ msgstr "Mainkan permainan"
 msgid "Resume your game to where you left it"
 msgstr "Lanjutkan permainan Anda dimana Anda meninggalkannya"
 
-#: data/org.gnome.Games.appdata.xml.in.in:368
+#: data/org.gnome.Games.appdata.xml.in.in:262
 msgid "The GNOME Project"
 msgstr "Proyek GNOME"
 
@@ -423,6 +423,14 @@ msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Reset"
 
+#: src/preferences/preferences-subpage-keyboard.ui:22
+msgid "Testing Keyboard"
+msgstr "Menguji Papan Tik"
+
+#: src/preferences/preferences-subpage-keyboard.ui:97
+msgid "Configuring Keyboard"
+msgstr "Mengkonfigurasi Papan Tik"
+
 #: src/preferences/preferences-window.ui:5
 #: src/preferences/preferences-window.ui:21
 msgid "Preferences"
@@ -444,16 +452,16 @@ msgstr "Platform"
 msgid "Import & Export"
 msgstr "Impor & Ekspor"
 
-#: src/retro/retro-runner.vala:124
+#: src/retro/retro-runner.vala:125
 #, c-format
 msgid "The system “%s” isn’t supported yet, but full support is planned."
 msgstr "Sistem \"%s\" tidak didukung, tapi dukungan penuh direncanakan."
 
-#: src/retro/retro-runner.vala:126
+#: src/retro/retro-runner.vala:127
 msgid "The system isn’t supported yet, but full support is planned."
 msgstr "Sistem ini belum didukung, tetapi dukungan penuh direncanakan."
 
-#: src/retro/retro-runner.vala:485
+#: src/retro/retro-runner.vala:503
 msgid "Unknown platform"
 msgstr "Platform tidak dikenal"
 
@@ -645,7 +653,7 @@ msgstr "Pelajari lebih lanjut mengenai Permainan GNOME"
 msgid "translator-credits"
 msgstr ""
 "Lorenz Adam Damara <lorenzadam@resolution-consulting.co.id>, 2016.\n"
-"Kukuh Syafaat <kukuhsyafaat@gnome.org>, 2017-2021.\n"
+"Kukuh Syafaat <kukuhsyafaat@gnome.org>, 2017-2022.\n"
 "Andika Triwidada <andika@gmail.com>, 2017, 2020."
 
 #. Translators: This is displayed if the user tries to log out of his
@@ -832,40 +840,40 @@ msgstr "_Cuplikan"
 msgid "Oops! The game crashed unexpectedly"
 msgstr "Ups! Permainan mogok tiba-tiba"
 
-#: src/ui/display-view.vala:427
+#: src/ui/display-view.vala:429
 msgid "Oops! Unable to run the game"
 msgstr "Ups! Tidak dapat menjalankan permainan"
 
-#: src/ui/display-view.vala:447 src/ui/display-view.vala:497
+#: src/ui/display-view.vala:449 src/ui/display-view.vala:499
 msgid "Resume last game?"
 msgstr "Lanjutkan permainan sebelumnya?"
 
-#: src/ui/display-view.vala:450 src/ui/display-view.vala:711
+#: src/ui/display-view.vala:452 src/ui/display-view.vala:713
 msgid "Restart"
 msgstr "Mulai ulang"
 
-#: src/ui/display-view.vala:451
+#: src/ui/display-view.vala:453
 msgid "Resume"
 msgstr "Lanjutkan"
 
-#: src/ui/display-view.vala:500
+#: src/ui/display-view.vala:502
 msgctxt "Resuming a game failed dialog"
 msgid "Reset"
 msgstr "Mulai Ulang"
 
-#: src/ui/display-view.vala:579
+#: src/ui/display-view.vala:581
 msgid "Are you sure you want to quit?"
 msgstr "Anda yakin ingin keluar?"
 
-#: src/ui/display-view.vala:582 src/ui/display-view.vala:709
+#: src/ui/display-view.vala:584 src/ui/display-view.vala:711
 msgid "All unsaved progress will be lost."
 msgstr "Semua hal yang belum disimpan akan hilang."
 
-#: src/ui/display-view.vala:584
+#: src/ui/display-view.vala:586
 msgid "Quit"
 msgstr "Keluar"
 
-#: src/ui/display-view.vala:706
+#: src/ui/display-view.vala:708
 msgid "Are you sure you want to restart?"
 msgstr "Anda yakin ingin memulai ulang?"
 
