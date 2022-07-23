@@ -87,8 +87,9 @@
                               <object class="GtkListBox" id="list_box">
                                 <property name="activate-on-single-click">True</property>
                                 <property name="selection-mode">none</property>
+                                <property name="valign">start</property>
                                 <style>
-                                  <class name="content"/>
+                                  <class name="boxed-list"/>
                                 </style>
                               </object>
                             </property>
