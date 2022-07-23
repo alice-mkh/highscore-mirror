@@ -149,13 +149,3 @@ flap.titlebar-box shadow {
   min-width: 0;
   min-height: 0;
 }
-
-headerbar.selection-mode {
-  background: @yellow_5;
-  color: @accent_fg_color;
-}
-
-headerbar.selection-mode:backdrop {
-  background: mix(@theme_bg_color, @yellow_5 ,.9);
-  color: @accent_fg_color;
-}
