@@ -43,7 +43,7 @@ desktop_conf = configuration_data()
 desktop_conf.set('appid', application_id)
 desktop_conf.set('icon', application_id)
 desktop_conf.set('mimetypes', ';'.join(mime_types) + ';')
-desktop_file = i18n.merge_file ('desktop-file',
+desktop_file = i18n.merge_file(
   type: 'desktop',
   input: configure_file(
     input: files('org.gnome.World.Highscore.desktop.in.in'),
@@ -69,7 +69,7 @@ endif
 
 metainfo_conf = configuration_data()
 metainfo_conf.set('appid', application_id)
-metainfo_file = i18n.merge_file ('metainfo-file',
+metainfo_file = i18n.merge_file (
   input: configure_file(
     input: files('org.gnome.World.Highscore.metainfo.xml.in.in'),
     output: 'org.gnome.World.Highscore.metainfo.xml.in',
