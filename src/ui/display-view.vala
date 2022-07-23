@@ -130,10 +130,10 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 	private Cancellable run_game_cancellable;
 	private Cancellable quit_game_cancellable;
 
-	private Gtk.MessageDialog resume_dialog;
-	private Gtk.MessageDialog resume_failed_dialog;
-	private Gtk.MessageDialog quit_dialog;
-	private Gtk.MessageDialog restart_dialog;
+	private Adw.MessageDialog resume_dialog;
+	private Adw.MessageDialog resume_failed_dialog;
+	private Adw.MessageDialog quit_dialog;
+	private Adw.MessageDialog restart_dialog;
 
 	private ulong extra_widget_notify_popover_visible_id;
 
@@ -239,16 +239,16 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 
 	public bool gamepad_button_press_event (Manette.Event event) {
 		if (resume_dialog != null)
-			return handle_dialog_gamepad_button_press_event (resume_dialog, event);
+			return handle_dialog_gamepad_button_press_event (resume_dialog, event, "restart", "resume");
 
 		if (resume_failed_dialog != null)
-			return handle_dialog_gamepad_button_press_event (resume_failed_dialog, event);
+			return handle_dialog_gamepad_button_press_event (resume_failed_dialog, event, "quit", "reset");
 
 		if (quit_dialog != null)
-			return handle_dialog_gamepad_button_press_event (quit_dialog, event);
+			return handle_dialog_gamepad_button_press_event (quit_dialog, event, "cancel", "quit");
 
 		if (restart_dialog != null)
-			return handle_dialog_gamepad_button_press_event (restart_dialog, event);
+			return handle_dialog_gamepad_button_press_event (restart_dialog, event, "cancel", "restart");
 
 		if (!window.is_active || !window.get_mapped ())
 			return false;
@@ -359,12 +359,12 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 			return;
 		}
 
-		var response = yield prompt_resume_with_cancellable (cancellable);
-
-		if (response == Gtk.ResponseType.NONE)
+		if (resume_dialog != null)
 			return;
 
-		if (!start_or_resume (runner, response == Gtk.ResponseType.ACCEPT))
+		bool should_resume = yield prompt_resume_with_cancellable (cancellable);
+
+		if (!start_or_resume (runner, should_resume))
 			yield prompt_resume_fail_with_cancellable (runner, cancellable);
 	}
 
@@ -392,38 +392,30 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		return runner;
 	}
 
-	private async Gtk.ResponseType prompt_resume_with_cancellable (Cancellable cancellable) {
-		if (resume_dialog != null)
-			return Gtk.ResponseType.NONE;
-
-		resume_dialog = new Gtk.MessageDialog (
+	private async bool prompt_resume_with_cancellable (Cancellable cancellable) {
+		resume_dialog = new Adw.MessageDialog (
 			window,
-			Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
-			Gtk.MessageType.QUESTION,
-			Gtk.ButtonsType.NONE,
-			"%s",
-			_("Resume last game?")
+			_("Resume last game?"),
+			null
 		);
 
-		resume_dialog.add_button (_("Restart"), Gtk.ResponseType.CANCEL);
-		resume_dialog.add_button (_("Resume"), Gtk.ResponseType.ACCEPT);
-		resume_dialog.set_default_response (Gtk.ResponseType.ACCEPT);
+		resume_dialog.add_response ("restart", _("_Restart"));
+		resume_dialog.add_response ("resume", _("Re_sume"));
+		resume_dialog.default_response = "resume";
+		resume_dialog.close_response = "resume";
+
+		resume_dialog.set_response_appearance ("resume", SUGGESTED);
 
 		cancellable.cancelled.connect (() => {
 			resume_dialog.destroy ();
 			resume_dialog = null;
 		});
 
-		var response = yield DialogUtils.run_async (resume_dialog);
+		var response = yield DialogUtils.run_message_async (resume_dialog);
 
-		// The null check is necessary because the dialog could already
-		// be canceled by this point
-		if (resume_dialog != null) {
-			resume_dialog.destroy ();
-			resume_dialog = null;
-		}
+		resume_dialog = null;
 
-		return (Gtk.ResponseType) response;
+		return response == "resume";
 	}
 
 	private bool start_or_resume (Runner runner, bool resume) {
@@ -446,31 +438,32 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		if (resume_failed_dialog != null)
 			return;
 
-		resume_failed_dialog = new Gtk.MessageDialog (
+		resume_failed_dialog = new Adw.MessageDialog (
 			window,
-			Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
-			Gtk.MessageType.QUESTION,
-			Gtk.ButtonsType.CANCEL,
-			"%s",
-			_("Resume last game?")
+			_("Resuming failed"),
+			_("Do you want to restart the game?")
 		);
 
-		resume_failed_dialog.add_button (C_("Resuming a game failed dialog", "Reset"), Gtk.ResponseType.ACCEPT);
+		resume_failed_dialog.add_response ("quit", _("_Quit"));
+		resume_failed_dialog.add_response ("reset", C_("Resuming a game failed dialog", "_Reset"));
+		resume_failed_dialog.default_response = "quit";
+		resume_failed_dialog.close_response = "quit";
+
+		resume_failed_dialog.set_response_appearance ("reset", DESTRUCTIVE);
 
 		cancellable.cancelled.connect (() => {
 			resume_failed_dialog.destroy ();
 			resume_failed_dialog = null;
 		});
 
-		var response = yield DialogUtils.run_async (resume_failed_dialog);
+		var response = yield DialogUtils.run_message_async (resume_failed_dialog);
 
-		resume_failed_dialog.destroy ();
 		resume_failed_dialog = null;
 
 		if (cancellable.is_cancelled ())
-			response = Gtk.ResponseType.CANCEL;
+			response = "quit";
 
-		if (response == Gtk.ResponseType.CANCEL) {
+		if (response == "quit") {
 			runner = null;
 			back ();
 
@@ -521,38 +514,31 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		if (quit_dialog != null)
 			return false;
 
-		quit_dialog = new Gtk.MessageDialog (
+		quit_dialog = new Adw.MessageDialog (
 			window,
-			Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
-			Gtk.MessageType.QUESTION,
-			Gtk.ButtonsType.CANCEL,
-			"%s",
-			_("Are you sure you want to quit?")
+			_("Are you sure you want to quit?"),
+			_("All unsaved progress will be lost.")
 		);
 
-		quit_dialog.format_secondary_text ("%s", _("All unsaved progress will be lost."));
-
-		var button = quit_dialog.add_button (_("Quit"), Gtk.ResponseType.ACCEPT);
-		button.add_css_class ("destructive-action");
+		quit_dialog.add_response ("cancel", _("_cancel"));
+		quit_dialog.add_response ("quit", _("_Quit"));
+		quit_dialog.default_response = "cancel";
+		quit_dialog.close_response = "cancel";
+		quit_dialog.set_response_appearance ("quit", DESTRUCTIVE);
 
 		cancellable.cancelled.connect (() => {
 			quit_dialog.destroy ();
 			quit_dialog = null;
 		});
 
-		var response = yield DialogUtils.run_async (quit_dialog);
+		var response = yield DialogUtils.run_message_async (quit_dialog);
 
-		// The null check is necessary because the dialog could already
-		// be canceled by this point
-		if (quit_dialog != null) {
-			quit_dialog.destroy ();
-			quit_dialog = null;
-		}
+		quit_dialog = null;
 
 		if (cancellable.is_cancelled ())
 			return cancel_quitting_game ();
 
-		if (response == Gtk.ResponseType.ACCEPT)
+		if (response == "quit")
 			return true;
 
 		return cancel_quitting_game ();
@@ -668,26 +654,23 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		runner.pause ();
 
 		if (runner.try_create_snapshot (true) == null) {
-			restart_dialog = new Gtk.MessageDialog (
+			restart_dialog = new Adw.MessageDialog (
 				window,
-				Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
-				Gtk.MessageType.QUESTION,
-				Gtk.ButtonsType.CANCEL,
-				"%s",
-				_("Are you sure you want to restart?")
+				_("Are you sure you want to restart?"),
+				_("All unsaved progress will be lost.")
 			);
 
-			restart_dialog.format_secondary_text ("%s", _("All unsaved progress will be lost."));
+			restart_dialog.add_response ("cancel", _("_Cancel"));
+			restart_dialog.add_response ("restart", _("_Restart"));
+			restart_dialog.default_response = "cancel";
+			restart_dialog.close_response = "cancel";
+			restart_dialog.set_response_appearance ("restart", DESTRUCTIVE);
 
-			var button = restart_dialog.add_button (_("Restart"), Gtk.ResponseType.ACCEPT);
-			button.add_css_class ("destructive-action");
+			var response = yield DialogUtils.run_message_async (restart_dialog);
 
-			var response = yield DialogUtils.run_async (restart_dialog);
-
-			restart_dialog.destroy ();
 			restart_dialog = null;
 
-			if (response == Gtk.ResponseType.CANCEL || response == Gtk.ResponseType.DELETE_EVENT) {
+			if (response == "cancel") {
 				runner.resume ();
 
 				return;
@@ -756,7 +739,7 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 		is_fullscreen = false;
 	}
 
-	private bool handle_dialog_gamepad_button_press_event (Gtk.Dialog dialog, Manette.Event event) {
+	private bool handle_dialog_gamepad_button_press_event (Adw.MessageDialog dialog, Manette.Event event, string negative_response, string positive_response) {
 		if (!visible)
 			return false;
 
@@ -769,11 +752,11 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 
 		switch (button) {
 		case EventCode.BTN_A:
-			dialog.response (Gtk.ResponseType.ACCEPT);
+			dialog.response (positive_response);
 
 			return true;
 		case EventCode.BTN_B:
-			dialog.response (Gtk.ResponseType.CANCEL);
+			dialog.response (negative_response);
 
 			return true;
 		default:

@@ -138,32 +138,20 @@ private class Highscore.PreferencesSubpageGamepad : Adw.Bin, PreferencesSubpage 
 	}
 
 	private void reset_mapping () {
-		var dialog = new Gtk.MessageDialog (
+		var dialog = new Adw.MessageDialog (
 			get_root () as Gtk.Window,
-			Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
-			Gtk.MessageType.QUESTION,
-			Gtk.ButtonsType.CANCEL,
-			"%s",
-			_("Factory reset mapping for this controller?")
+			_("Factory reset mapping for this controller?"),
+			_("Your mapping will be lost")
 		);
 
-		dialog.format_secondary_text ("%s", _("Your mapping will be lost"));
+		dialog.add_response ("cancel", _("_Cancel"));
+		dialog.add_response ("reset", C_("Confirm controller configuration factory reset", "_Reset"));
 
-		var button = dialog.add_button (C_("Confirm controller configuration factory reset", "_Reset"), Gtk.ResponseType.ACCEPT);
-		button.add_css_class ("destructive-action");
+		dialog.set_response_appearance ("reset", DESTRUCTIVE);
 
-		dialog.response.connect ((response) => {
-			switch (response) {
-				case Gtk.ResponseType.ACCEPT:
-					device.remove_user_mapping ();
-					reset_button.sensitive = false;
-
-					break;
-				default:
-					break;
-			}
-
-			dialog.destroy ();
+		dialog.response["reset"].connect (() => {
+			device.remove_user_mapping ();
+			reset_button.sensitive = false;
 		});
 
 		dialog.present ();

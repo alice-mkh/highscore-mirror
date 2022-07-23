@@ -193,25 +193,20 @@ public class Highscore.Application : Adw.Application {
 	}
 
 	private async void import_saves_async () {
-		var dialog = new Gtk.MessageDialog (
+		var dialog = new Adw.MessageDialog (
 			window,
-			Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
-			Gtk.MessageType.WARNING,
-			Gtk.ButtonsType.CANCEL,
-			_("Import save data?")
+			_("Import save data?"),
+			_("This will replace existing saves and cannot be undone.")
 		);
 
-		dialog.format_secondary_text (_("This will replace existing saves and cannot be undone."));
-		dialog.show ();
+		dialog.add_response ("cancel", _("_Cancel"));
+		dialog.add_response ("import", _("_Import"));
 
-		var btn = dialog.add_button (_("_Import"), Gtk.ResponseType.ACCEPT);
-		btn.add_css_class ("destructive-action");
+		dialog.set_response_appearance ("import", DESTRUCTIVE);
 
-		var response = yield DialogUtils.run_async (dialog);
+		var response = yield DialogUtils.run_message_async (dialog);
 
-		dialog.destroy ();
-
-		if (response != Gtk.ResponseType.ACCEPT)
+		if (response != "import")
 			return;
 
 		var chooser = new Gtk.FileChooserNative (
@@ -222,9 +217,9 @@ public class Highscore.Application : Adw.Application {
 			_("_Cancel")
 		);
 
-		response = yield DialogUtils.run_native_async (chooser);
+		var chooser_response = yield DialogUtils.run_native_async (chooser);
 
-		if (response == Gtk.ResponseType.ACCEPT) {
+		if (chooser_response == Gtk.ResponseType.ACCEPT) {
 			var archive_name = chooser.get_file ();
 
 			try {
