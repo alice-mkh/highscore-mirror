@@ -105,7 +105,8 @@
                 "-Denable-grl-net=true",
                 "-Denable-grl-pls=false",
                 "-Denable-gtk-doc=false",
-                "-Denable-test-ui=false"
+                "-Denable-test-ui=false",
+                "-Dsoup3=false"
             ],
             "sources" : [
                 {
