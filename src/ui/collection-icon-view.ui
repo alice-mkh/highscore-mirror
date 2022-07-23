@@ -24,7 +24,7 @@
                     <property name="valign">end</property>
                     <property name="active" bind-source="HighscoreCollectionIconView" bind-property="checked" bind-flags="bidirectional"/>
                     <style>
-                      <class name="check"/>
+                      <class name="selection-mode"/>
                     </style>
                   </object>
                 </property>
