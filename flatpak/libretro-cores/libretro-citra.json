@@ -1,42 +1,23 @@
         {
             "name": "libretro-citra",
-            "buildsystem": "cmake",
-            "builddir": true,
-            "config-opts": [
-                "-DENABLE_LIBRETRO=1",
-                "-DLIBRETRO_STATIC=1",
-                "-DENABLE_SDL2=0",
-                "-DENABLE_QT=0",
-                "-DCMAKE_BUILD_TYPE=Release",
-                "-DENABLE_WEB_SERVICE=0"
-            ],
+            "no-autogen": true,
+            "no-make-install": true,
             "make-args": [
-                "citra_libretro"
+                "HAVE_FFMPEG=0"
             ],
             "post-install": [
                 "mkdir -p /app/lib/libretro/",
-                "install -m644 -p src/citra_libretro/citra_libretro.so /app/lib/libretro/"
+                "install -m644 -p citra_libretro.so /app/lib/libretro/",
+                "install -m644 -p citra.libretro /app/lib/libretro/"
             ],
             "sources": [
                 {
                     "type": "git",
                     "url": "https://github.com/libretro/citra.git"
-                }
-            ],
-            "modules" : [
+                },
                 {
-                    "name" : "libretro-citra-descriptor",
-                    "buildsystem": "simple",
-                    "build-commands" : [
-                        "mkdir -p /app/lib/libretro/",
-                        "install -m644 -p citra.libretro /app/lib/libretro/"
-                    ],
-                    "sources" : [
-                        {
-                            "type": "file",
-                            "path": "citra.libretro"
-                        }
-                    ]
+                    "type": "file",
+                    "path": "citra.libretro"
                 }
             ]
         }
