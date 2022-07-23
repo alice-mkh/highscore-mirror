@@ -520,7 +520,7 @@ private class Highscore.DisplayView : Adw.Bin, UiView {
 			_("All unsaved progress will be lost.")
 		);
 
-		quit_dialog.add_response ("cancel", _("_cancel"));
+		quit_dialog.add_response ("cancel", _("_Cancel"));
 		quit_dialog.add_response ("quit", _("_Quit"));
 		quit_dialog.default_response = "cancel";
 		quit_dialog.close_response = "cancel";
