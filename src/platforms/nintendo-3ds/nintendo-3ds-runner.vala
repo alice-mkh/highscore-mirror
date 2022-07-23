@@ -100,4 +100,31 @@ private class Highscore.Nintendo3DsRunner : Runner {
 
 		return true;
 	}
+
+	protected override void save_to_snapshot (Snapshot snapshot) throws Error {
+		base.save_to_snapshot (snapshot);
+
+		assert (snapshot is Nintendo3DsSnapshot);
+
+		var ds_snapshot = snapshot as Nintendo3DsSnapshot;
+		ds_snapshot.screen_layout = screen_layout;
+		ds_snapshot.view_bottom_screen = view_bottom_screen;
+	}
+
+	protected override void load_from_snapshot (Snapshot snapshot) throws Error {
+		base.load_from_snapshot (snapshot);
+
+		assert (snapshot is Nintendo3DsSnapshot);
+
+		var ds_snapshot = snapshot as Nintendo3DsSnapshot;
+		screen_layout = ds_snapshot.screen_layout;
+		view_bottom_screen = ds_snapshot.view_bottom_screen;
+	}
+
+	protected override void reset_with_snapshot (Snapshot last_snapshot) throws Error {
+		base.reset_with_snapshot (last_snapshot);
+
+		screen_layout = ScreenLayout.TOP_BOTTOM;
+		view_bottom_screen = false;
+	}
 }

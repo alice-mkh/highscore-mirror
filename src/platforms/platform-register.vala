@@ -189,6 +189,7 @@ private class Highscore.PlatformRegister : Object {
 			"application/x-nintendo-3ds-rom",
 			"nintendo-3ds"
 		);
+		platform.snapshot_type = typeof (Nintendo3DsSnapshot);
 		platform.runner_type = typeof (Nintendo3DsRunner);
 		add_platform (platform);
 
