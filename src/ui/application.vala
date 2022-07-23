@@ -507,27 +507,22 @@ public class Highscore.Application : Adw.Application {
 	}
 
 	private void about () {
-		Gtk.AboutDialog dialog = new Gtk.AboutDialog ();
-		dialog.destroy_with_parent = true;
-		dialog.transient_for = window;
-		dialog.modal = true;
+		var about = new Adw.AboutWindow () {
+			transient_for = window,
+			application_name = _("Highscore"),
+			application_icon = Config.APPLICATION_ID,
+			developer_name = _("Highscore developers"),
+			version = Config.VERSION,
+			website = "https://wiki.gnome.org/Apps/Games",
+			issue_url = "https://gitlab.gnome.org/World/highscore/-/issues/new",
+			developers = Credits.DEVELOPERS,
+			designers = Credits.DESIGNERS,
+			documenters = Credits.DOCUMENTERS,
+			translator_credits = _("translator-credits"),
+			license_type = Gtk.License.GPL_3_0
+		};
 
-		dialog.program_name = _("Highscore") + Config.NAME_SUFFIX;
-		dialog.logo_icon_name = Config.APPLICATION_ID;
-		dialog.comments = _("A video game player for GNOME");
-		dialog.version = Config.VERSION;
-
-		dialog.website = "https://wiki.gnome.org/Apps/Games";
-		dialog.website_label = _("Learn more about Highscore");
-
-		dialog.license_type = Gtk.License.GPL_3_0;
-
-		dialog.authors = Credits.AUTHORS;
-		dialog.artists = Credits.ARTISTS;
-		dialog.documenters = Credits.DOCUMENTERS;
-		dialog.translator_credits = _("translator-credits");
-
-		dialog.present ();
+		about.present ();
 	}
 
 	private void quit_application () {

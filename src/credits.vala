@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 namespace Highscore.Credits {
-	private const string[] AUTHORS = {
+	private const string[] DEVELOPERS = {
 		"Abhinav Singh <theawless@gmail.com>",
 		"Adrien Plazas <kekun.plazas@laposte.net>",
 		"Alexander Mikhaylenko <alexm@gnome.org>",
@@ -14,7 +14,7 @@ namespace Highscore.Credits {
 		null
 	};
 
-	private const string[] ARTISTS = {
+	private const string[] DESIGNERS = {
 		"Adrien Plazas <kekun.plazas@laposte.net>",
 		"Jakub Steiner <jimmac@gmail.com>",
 		"Tobias Bernard <tbernard@gnome.org>",
