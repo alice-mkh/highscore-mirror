@@ -14,10 +14,6 @@ private class Highscore.SnapshotsList : Gtk.Box {
 	public Runner runner { get; set; }
 	public bool has_snapshot_selected { get; set; default = false; }
 
-	construct {
-		list_box.set_header_func (update_header);
-	}
-
 	static construct {
 		install_action ("snapshots.delete", null, widget => {
 			var self = widget as SnapshotsList;
@@ -153,13 +149,6 @@ private class Highscore.SnapshotsList : Gtk.Box {
 		scrolled_window.kinetic_scrolling = false;
 		scrolled_window.vadjustment.clamp_page (y, y + height);
 		scrolled_window.kinetic_scrolling = true;
-	}
-
-	private void update_header (Gtk.ListBoxRow row, Gtk.ListBoxRow? before) {
-		if (before != null && row.get_header () == null) {
-			var separator = new Gtk.Separator (Gtk.Orientation.HORIZONTAL);
-			row.set_header (separator);
-		}
 	}
 
 	private void select_snapshot_row (Gtk.ListBoxRow? row) {
