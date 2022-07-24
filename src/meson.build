@@ -63,9 +63,6 @@ vala_sources = [
   'gamepad/gamepad-mapping-builder.vala',
   'gamepad/gamepad-tester.vala',
 
-  'grilo/grilo-cover.vala',
-  'grilo/grilo-media.vala',
-
   'keyboard/keyboard-mapper.vala',
   'keyboard/keyboard-mapping-builder.vala',
   'keyboard/keyboard-mapping-manager.vala',

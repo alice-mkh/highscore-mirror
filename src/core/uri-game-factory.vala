@@ -128,10 +128,8 @@ public class Highscore.UriGameFactory : Object {
 		else
 			title = parser.get_title ();
 
-		var media = new GriloMedia (title, platform.get_presentation_mime_type ());
 		var cover = new CompositeCover ({
 			new LocalCover (parser.uri),
-			new GriloCover (media, uid),
 			parser.get_cover ()}
 		);
 
