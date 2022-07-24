@@ -223,7 +223,6 @@ dependencies = [
   archive_dep,
   gio_dep,
   glib_dep,
-  grilo_dep,
   gtk_dep,
   libadwaita_dep,
   m_dep,

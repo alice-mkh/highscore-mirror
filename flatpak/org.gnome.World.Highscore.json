@@ -45,7 +45,6 @@
         "/share/gir-1.0"
     ],
     "modules" : [
-        "shared-modules/lua5.3/lua-5.3.5.json",
         "shared-modules/SDL/SDL-1.2.15.json",
         "shared-modules/SDL/SDL_net-1.2.8.json",
         "libretro-cores/libretro-blastem.json",
@@ -96,64 +95,6 @@
                     "url" : "https://gitlab.gnome.org/GNOME/tracker.git",
                     "branch" : "tracker-2.3"
                 }
-            ]
-        },
-        {
-            "name" : "grilo",
-            "buildsystem" : "meson",
-            "config-opts" : [
-                "-Denable-grl-net=true",
-                "-Denable-grl-pls=false",
-                "-Denable-gtk-doc=false",
-                "-Denable-test-ui=false",
-                "-Dsoup3=false"
-            ],
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/grilo.git"
-                }
-            ],
-            "cleanup" : [
-                "/include",
-                "/bin"
-            ]
-        },
-        {
-            "name" : "grilo-plugins",
-            "buildsystem" : "meson",
-            "config-opts" : [
-                "-Denable-filesystem=no",
-                "-Denable-optical-media=no",
-                "-Denable-youtube=no",
-                "-Denable-bookmarks=no",
-                "-Denable-metadata-store=no",
-                "-Denable-tracker=no",
-                "-Denable-local-metadata=no",
-                "-Denable-dleyna=no",
-                "-Denable-thetvdb=no",
-                "-Denable-tmdb=no",
-                "-Denable-freebox=no",
-                "-Denable-opensubtitles=no",
-                "-Denable-gravatar=no",
-                "-Denable-raitv=no",
-                "-Denable-magnatune=no",
-                "-Denable-shoutcast=no",
-                "-Denable-dmap=no",
-                "-Denable-flickr=no",
-                "-Denable-podcasts=no",
-                "-Denable-chromaprint=no",
-                "-Denable-lua-factory=yes",
-                "--wrap-mode=nodownload"
-            ],
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/grilo-plugins.git"
-                }
-            ],
-            "cleanup" : [
-                "/include"
             ]
         },
         {

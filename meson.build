@@ -37,7 +37,6 @@ retro_gtk_min_version = '1.0.0'
 archive_dep = dependency ('libarchive')
 gio_dep = dependency ('gio-2.0', version: '>=' + glib_min_version)
 glib_dep = dependency ('glib-2.0', version: '>=' + glib_min_version)
-grilo_dep = dependency ('grilo-0.3')
 gtk_dep = dependency ('gtk4')
 libadwaita_dep = dependency ('libadwaita-1')
 m_dep = cc.find_library('m', required : false)

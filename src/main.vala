@@ -5,18 +5,11 @@ int main (string[] args) {
 	Intl.bind_textdomain_codeset (Config.GETTEXT_PACKAGE, "UTF-8");
 	Intl.textdomain (Config.GETTEXT_PACKAGE);
 
-	string[] empty_args = {};
-	unowned string[] unowned_args = empty_args;
-
-	Grl.init (ref unowned_args);
-
 	// Needed for shortcuts window
 	typeof (ThemedIcon).ensure ();
 
 	var app = new Highscore.Application ();
 	var result = app.run (args);
-
-	Grl.deinit ();
 
 	return result;
 }
