@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-01-17 21:48+0000\n"
-"PO-Revision-Date: 2022-01-23 12:38+0100\n"
+"POT-Creation-Date: 2022-07-23 10:31+0000\n"
+"PO-Revision-Date: 2022-07-24 16:05+0200\n"
 "Last-Translator: Piotr Drąg <piotrdrag@gmail.com>\n"
 "Language-Team: Polish <community-poland@mozilla.org>\n"
 "Language: pl\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:515 src/ui/collection-view.ui:26
+#: src/ui/application.vala:507 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Highscore"
 
@@ -276,87 +276,87 @@ msgstr "Neo Geo Pocket Color"
 msgid "Nintendo 3DS"
 msgstr "Nintendo 3DS"
 
-#: src/platforms/platform-register.vala:197
+#: src/platforms/platform-register.vala:198
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
-#: src/platforms/platform-register.vala:207
+#: src/platforms/platform-register.vala:208
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:219
+#: src/platforms/platform-register.vala:220
 msgid "Nintendo Entertainment System"
 msgstr "NES"
 
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:228
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:238
+#: src/platforms/platform-register.vala:239
 msgid "Sega CD"
 msgstr "Mega-CD"
 
 #. translators: known as "Mega-CD 32X" in most of the world
-#: src/platforms/platform-register.vala:249
+#: src/platforms/platform-register.vala:250
 msgid "Sega CD 32X"
 msgstr "Mega-CD 32X"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:260
+#: src/platforms/platform-register.vala:261
 msgid "Genesis 32X"
 msgstr "Mega Drive 32X"
 
 #. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:269
+#: src/platforms/platform-register.vala:270
 msgid "Sega Genesis"
 msgstr "Mega Drive"
 
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:278
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: src/platforms/platform-register.vala:287
+#: src/platforms/platform-register.vala:288
 msgid "Sega Pico"
 msgstr "Sega Pico"
 
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:296
 msgid "SG-1000"
 msgstr "SG-1000"
 
 #. translators: known as "Super Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:305
 msgid "Super Nintendo Entertainment System"
 msgstr "SNES"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/platform-register.vala:313
+#: src/platforms/platform-register.vala:314
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:322
+#: src/platforms/platform-register.vala:323
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: src/platforms/platform-register.vala:332
+#: src/platforms/platform-register.vala:333
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:341
+#: src/platforms/platform-register.vala:342
 msgid "Wii"
 msgstr "Wii"
 
-#: src/platforms/platform-register.vala:350
+#: src/platforms/platform-register.vala:351
 msgid "WiiWare"
 msgstr "WiiWare"
 
-#: src/platforms/platform-register.vala:358
+#: src/platforms/platform-register.vala:359
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:367
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
@@ -424,7 +424,7 @@ msgstr "Monitor kineskopowy"
 
 #: src/preferences/preferences-subpage-gamepad.ui:19
 #: src/preferences/preferences-subpage-keyboard.ui:21
-#: src/ui/collection-action-window.ui:139 src/ui/collection-view.ui:148
+#: src/ui/collection-action-window.ui:140 src/ui/collection-view.ui:148
 #: src/ui/display-view.ui:28 src/ui/display-view.ui:83
 msgid "Back"
 msgstr "Wstecz"
@@ -462,18 +462,27 @@ msgstr "Testowanie „%s”"
 msgid "Configuring %s"
 msgstr "Konfigurowanie „%s”"
 
-#: src/preferences/preferences-subpage-gamepad.vala:147
-#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/preferences/preferences-subpage-gamepad.vala:143
+#: src/preferences/preferences-subpage-keyboard.vala:125
 msgid "Factory reset mapping for this controller?"
 msgstr "Przywrócić ten kontroler do ustawień fabrycznych?"
 
-#: src/preferences/preferences-subpage-gamepad.vala:150
-#: src/preferences/preferences-subpage-keyboard.vala:132
+#: src/preferences/preferences-subpage-gamepad.vala:144
+#: src/preferences/preferences-subpage-keyboard.vala:126
 msgid "Your mapping will be lost"
 msgstr "Ustawienia przycisków zostaną utracone"
 
-#: src/preferences/preferences-subpage-gamepad.vala:152
-#: src/preferences/preferences-subpage-keyboard.vala:134
+#: src/preferences/preferences-subpage-gamepad.vala:147
+#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/ui/application.vala:165 src/ui/application.vala:202
+#: src/ui/application.vala:217 src/ui/application.vala:247
+#: src/ui/collection-action-window.ui:26 src/ui/collection-view.ui:194
+#: src/ui/display-view.vala:523 src/ui/display-view.vala:663
+msgid "_Cancel"
+msgstr "_Anuluj"
+
+#: src/preferences/preferences-subpage-gamepad.vala:148
+#: src/preferences/preferences-subpage-keyboard.vala:130
 msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Przywróć"
@@ -543,75 +552,65 @@ msgstr "Uruchamia grę według jej UID"
 msgid "Select game files"
 msgstr "Wybór plików gry"
 
-#: src/ui/application.vala:165 src/ui/application.vala:222
-#: src/ui/application.vala:252 src/ui/collection-action-window.ui:26
-#: src/ui/collection-view.ui:194
-msgid "_Cancel"
-msgstr "_Anuluj"
-
 #: src/ui/application.vala:166 src/ui/collection-action-window.ui:33
 msgid "_Add"
 msgstr "_Dodaj"
 
-#: src/ui/application.vala:201
+#: src/ui/application.vala:198
 msgid "Import save data?"
 msgstr "Zaimportować dane zapisu?"
 
-#: src/ui/application.vala:204
+#: src/ui/application.vala:199
 msgid "This will replace existing saves and cannot be undone."
 msgstr "Zastąpi to istniejące zapisy i nie może zostać cofnięte."
 
-#: src/ui/application.vala:207 src/ui/application.vala:221
+#: src/ui/application.vala:203 src/ui/application.vala:216
 msgid "_Import"
 msgstr "Zai_mportuj"
 
-#: src/ui/application.vala:218
+#: src/ui/application.vala:213
 msgid "Import save data"
 msgstr "Import danych zapisu"
 
-#: src/ui/application.vala:234
+#: src/ui/application.vala:229
 #, c-format
 msgid "Couldn’t import save data: %s"
 msgstr "Nie można zaimportować danych zapisu: %s"
 
-#: src/ui/application.vala:248
+#: src/ui/application.vala:243
 msgid "Export save data"
 msgstr "Eksport danych zapisu"
 
-#: src/ui/application.vala:251
+#: src/ui/application.vala:246
 msgid "_Export"
 msgstr "Wy_eksportuj"
 
-#: src/ui/application.vala:270
+#: src/ui/application.vala:265
 #, c-format
 msgid "Couldn’t export save data: %s"
 msgstr "Nie można wyeksportować danych zapisu: %s"
 
-#: src/ui/application.vala:304
+#: src/ui/application.vala:299
 #, c-format
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Wystąpił nieoczekiwany błąd podczas uruchamiania „%s”"
 
-#: src/ui/application.vala:328
+#: src/ui/application.vala:323
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Nie można odnaleźć gry o UID „%s”."
 
-#: src/ui/application.vala:405
+#: src/ui/application.vala:400
 msgid "Couldn't find Tracker, automatic game discovery may not work."
 msgstr ""
 "Nie można odnaleźć usługi Tracker, automatyczne wykrywanie gier może nie "
 "działać."
 
-#: src/ui/application.vala:517
-msgid "A video game player for GNOME"
-msgstr "Uruchamianie gier w środowisku GNOME"
+#: src/ui/application.vala:509
+msgid "Highscore developers"
+msgstr "Programiści Highscore"
 
-#: src/ui/application.vala:521
-msgid "Learn more about Highscore"
-msgstr "Więcej informacji o programie Highscore"
-
-#: src/ui/application.vala:528
+#: src/ui/application.vala:516
 msgid "translator-credits"
 msgstr ""
 "Piotr Drąg <piotrdrag@gmail.com>, 2016-2022\n"
@@ -632,32 +631,32 @@ msgstr "Dodanie do kolekcji"
 msgid "Search"
 msgstr "Wyszukaj"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:640
+#: src/ui/collection-action-window.ui:105 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Brak kolekcji"
 
-#: src/ui/collection-action-window.ui:105
+#: src/ui/collection-action-window.ui:106
 msgid "Add a new collection to add games to it."
 msgstr "Należy dodać nową kolekcję, aby dodać do niej gry."
 
-#: src/ui/collection-action-window.ui:108
+#: src/ui/collection-action-window.ui:109
 msgid "Create Collection"
 msgstr "Utwórz kolekcję"
 
-#: src/ui/collection-action-window.ui:109
-#: src/ui/collection-action-window.ui:173
+#: src/ui/collection-action-window.ui:110
+#: src/ui/collection-action-window.ui:174
 msgid "Create a collection"
 msgstr "Utwórz kolekcję"
 
-#: src/ui/collection-action-window.ui:132
+#: src/ui/collection-action-window.ui:133
 msgid "Add a Collection"
 msgstr "Dodanie kolekcji"
 
-#: src/ui/collection-action-window.ui:148
+#: src/ui/collection-action-window.ui:149
 msgid "Enter a collection name"
 msgstr "Nazwa kolekcji"
 
-#: src/ui/collection-action-window.ui:172
+#: src/ui/collection-action-window.ui:173
 msgid "C_reate"
 msgstr "_Utwórz"
 
@@ -712,7 +711,7 @@ msgid "Rename Collection"
 msgstr "Zmiana nazwy kolekcji"
 
 #: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
-#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:79
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:77
 msgid "_Rename"
 msgstr "_Zmień nazwę"
 
@@ -805,7 +804,8 @@ msgstr "Przywróć"
 msgid "_Load"
 msgstr "_Wczytaj"
 
-#: src/ui/display-view.ui:160
+#: src/ui/display-view.ui:160 src/ui/display-view.vala:402
+#: src/ui/display-view.vala:664
 msgid "_Restart"
 msgstr "_Uruchom ponownie"
 
@@ -821,36 +821,40 @@ msgstr "Gra nieoczekiwanie uległa awarii"
 msgid "Oops! Unable to run the game"
 msgstr "Nie można uruchomić gry"
 
-#: src/ui/display-view.vala:405 src/ui/display-view.vala:455
+#: src/ui/display-view.vala:398
 msgid "Resume last game?"
 msgstr "Wznowić ostatnią grę?"
 
-#: src/ui/display-view.vala:408 src/ui/display-view.vala:682
-msgid "Restart"
-msgstr "Uruchom ponownie"
+#: src/ui/display-view.vala:403
+msgid "Re_sume"
+msgstr "_Wznów"
 
-#: src/ui/display-view.vala:409
-msgid "Resume"
-msgstr "Wznów"
+#: src/ui/display-view.vala:443
+msgid "Resuming failed"
+msgstr "Wznowienie się nie powiodło"
 
-#: src/ui/display-view.vala:458
+#: src/ui/display-view.vala:444
+msgid "Do you want to restart the game?"
+msgstr "Uruchomić grę ponownie?"
+
+#: src/ui/display-view.vala:447 src/ui/display-view.vala:524
+msgid "_Quit"
+msgstr "Za_kończ"
+
+#: src/ui/display-view.vala:448
 msgctxt "Resuming a game failed dialog"
-msgid "Reset"
-msgstr "Uruchom ponownie"
+msgid "_Reset"
+msgstr "_Uruchom ponownie"
 
-#: src/ui/display-view.vala:530
+#: src/ui/display-view.vala:519
 msgid "Are you sure you want to quit?"
 msgstr "Na pewno zakończyć?"
 
-#: src/ui/display-view.vala:533 src/ui/display-view.vala:680
+#: src/ui/display-view.vala:520 src/ui/display-view.vala:660
 msgid "All unsaved progress will be lost."
 msgstr "Niezapisane postępy zostaną utracone."
 
-#: src/ui/display-view.vala:535
-msgid "Quit"
-msgstr "Zakończ"
-
-#: src/ui/display-view.vala:677
+#: src/ui/display-view.vala:659
 msgid "Are you sure you want to restart?"
 msgstr "Na pewno uruchomić ponownie?"
 
@@ -1155,11 +1159,11 @@ msgstr "Nieprawidłowa nazwa"
 msgid "A snapshot with this name already exists"
 msgstr "Zapis stanu o tej nazwie już istnieje"
 
-#: src/ui/snapshots-list.ui:54
+#: src/ui/snapshots-list.ui:55
 msgid "Create new snapshot"
 msgstr "Nowy zapis stanu"
 
-#: src/ui/snapshots-list.ui:86
+#: src/ui/snapshots-list.ui:84
 msgid "_Delete"
 msgstr "_Usuń"
 
