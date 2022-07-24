@@ -229,7 +229,6 @@ dependencies = [
   manette_dep,
   retro_gtk_dep,
   rsvg_dep,
-  soup_dep,
   sqlite_dep,
   tracker_sparql_dep,
   xml_dep,
