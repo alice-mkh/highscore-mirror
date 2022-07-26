@@ -1,15 +1,15 @@
 # Swedish translation for highscore.
-# Copyright © 2016-2021 highscore's COPYRIGHT HOLDER
+# Copyright © 2016-2022 highscore's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-games package.
-# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2016, 2017, 2018, 2019, 2020, 2021.
+# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2016, 2017, 2018, 2019, 2020, 2021, 2022.
 # Josef Andersson <l10nl18nsweja@gmail.com>, 2016, 2017.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2021-08-01 17:18+0000\n"
-"PO-Revision-Date: 2021-08-04 22:47+0200\n"
+"POT-Creation-Date: 2022-07-23 10:31+0000\n"
+"PO-Revision-Date: 2022-07-26 11:04+0200\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 2.4.2\n"
+"X-Generator: Poedit 3.1.1\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:532 src/ui/collection-view.ui:26
+#: src/ui/application.vala:507 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Highscore"
 
@@ -63,7 +63,7 @@ msgstr "Spela dina spel"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:25
 msgid "Resume your game to where you left it"
-msgstr "Återuppta ditt spel där du lämnade det"
+msgstr "Fortsätt ditt spel där du lämnade det"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:261
 msgid "The GNOME Project"
@@ -221,144 +221,140 @@ msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #: src/platforms/platform-register.vala:79
-msgid "DOOM"
-msgstr "DOOM"
-
-#: src/platforms/platform-register.vala:87
 msgid "Dreamcast"
 msgstr "Dreamcast"
 
 #. translators: only released in eastern Asia
-#: src/platforms/platform-register.vala:98
+#: src/platforms/platform-register.vala:90
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
-#: src/platforms/platform-register.vala:106
+#: src/platforms/platform-register.vala:98
 msgid "Game Boy"
 msgstr "Game Boy"
 
-#: src/platforms/platform-register.vala:114
+#: src/platforms/platform-register.vala:106
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
-#: src/platforms/platform-register.vala:123
+#: src/platforms/platform-register.vala:115
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
-#: src/platforms/platform-register.vala:131
+#: src/platforms/platform-register.vala:123
 msgid "Nintendo GameCube"
 msgstr "Nintendo GameCube"
 
-#: src/platforms/platform-register.vala:141
+#: src/platforms/platform-register.vala:133
 msgid "Game Gear"
 msgstr "Game Gear"
 
-#: src/platforms/platform-register.vala:149
+#: src/platforms/platform-register.vala:141
 msgid "Arcade"
 msgstr "Arkad"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
-#: src/platforms/platform-register.vala:160
+#: src/platforms/platform-register.vala:152
 msgid "Master System"
 msgstr "Master System"
 
-#: src/platforms/platform-register.vala:168
+#: src/platforms/platform-register.vala:160
 msgid "MS-DOS"
 msgstr "MS-DOS"
 
-#: src/platforms/platform-register.vala:178
+#: src/platforms/platform-register.vala:170
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
-#: src/platforms/platform-register.vala:186
+#: src/platforms/platform-register.vala:178
 msgid "Neo Geo Pocket Color"
 msgstr "Neo Geo Pocket Color"
 
-#: src/platforms/platform-register.vala:195
+#: src/platforms/platform-register.vala:187
 msgid "Nintendo 3DS"
 msgstr "Nintendo 3DS"
 
-#: src/platforms/platform-register.vala:205
+#: src/platforms/platform-register.vala:198
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
-#: src/platforms/platform-register.vala:215
+#: src/platforms/platform-register.vala:208
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:220
 msgid "Nintendo Entertainment System"
 msgstr "Nintendo Entertainment System"
 
-#: src/platforms/platform-register.vala:235
+#: src/platforms/platform-register.vala:228
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:246
+#: src/platforms/platform-register.vala:239
 msgid "Sega CD"
 msgstr "Mega-CD"
 
 #. translators: known as "Mega-CD 32X" in most of the world
-#: src/platforms/platform-register.vala:257
+#: src/platforms/platform-register.vala:250
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:268
+#: src/platforms/platform-register.vala:261
 msgid "Genesis 32X"
 msgstr "Mega Drive 32X"
 
 #. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:270
 msgid "Sega Genesis"
 msgstr "Mega Drive"
 
-#: src/platforms/platform-register.vala:285
+#: src/platforms/platform-register.vala:278
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:288
 msgid "Sega Pico"
 msgstr "Sega Pico"
 
-#: src/platforms/platform-register.vala:303
+#: src/platforms/platform-register.vala:296
 msgid "SG-1000"
 msgstr "SG-1000"
 
 #. translators: known as "Super Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:312
+#: src/platforms/platform-register.vala:305
 msgid "Super Nintendo Entertainment System"
 msgstr "Super Nintendo Entertainment System"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/platform-register.vala:321
+#: src/platforms/platform-register.vala:314
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:330
+#: src/platforms/platform-register.vala:323
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: src/platforms/platform-register.vala:340
+#: src/platforms/platform-register.vala:333
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:349
+#: src/platforms/platform-register.vala:342
 msgid "Wii"
 msgstr "Wii"
 
-#: src/platforms/platform-register.vala:358
+#: src/platforms/platform-register.vala:351
 msgid "WiiWare"
 msgstr "WiiWare"
 
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:359
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/platforms/platform-register.vala:374
+#: src/platforms/platform-register.vala:367
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
@@ -426,7 +422,7 @@ msgstr "CRT"
 
 #: src/preferences/preferences-subpage-gamepad.ui:19
 #: src/preferences/preferences-subpage-keyboard.ui:21
-#: src/ui/collection-action-window.ui:139 src/ui/collection-view.ui:148
+#: src/ui/collection-action-window.ui:140 src/ui/collection-view.ui:148
 #: src/ui/display-view.ui:28 src/ui/display-view.ui:83
 msgid "Back"
 msgstr "Bakåt"
@@ -464,21 +460,38 @@ msgstr "Testar %s"
 msgid "Configuring %s"
 msgstr "Konfigurerar %s"
 
-#: src/preferences/preferences-subpage-gamepad.vala:147
-#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/preferences/preferences-subpage-gamepad.vala:143
+#: src/preferences/preferences-subpage-keyboard.vala:125
 msgid "Factory reset mapping for this controller?"
 msgstr "Fabriksåterställning av mappning för denna handkontroll?"
 
-#: src/preferences/preferences-subpage-gamepad.vala:150
-#: src/preferences/preferences-subpage-keyboard.vala:132
+#: src/preferences/preferences-subpage-gamepad.vala:144
+#: src/preferences/preferences-subpage-keyboard.vala:126
 msgid "Your mapping will be lost"
 msgstr "Din mappning kommer gå förlorad"
 
-#: src/preferences/preferences-subpage-gamepad.vala:152
-#: src/preferences/preferences-subpage-keyboard.vala:134
+#: src/preferences/preferences-subpage-gamepad.vala:147
+#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/ui/application.vala:165 src/ui/application.vala:202
+#: src/ui/application.vala:217 src/ui/application.vala:247
+#: src/ui/collection-action-window.ui:26 src/ui/collection-view.ui:194
+#: src/ui/display-view.vala:523 src/ui/display-view.vala:663
+msgid "_Cancel"
+msgstr "_Avbryt"
+
+#: src/preferences/preferences-subpage-gamepad.vala:148
+#: src/preferences/preferences-subpage-keyboard.vala:130
 msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "Å_terställ"
+
+#: src/preferences/preferences-subpage-keyboard.ui:15
+msgid "Testing Keyboard"
+msgstr "Testar tangentbord"
+
+#: src/preferences/preferences-subpage-keyboard.ui:59
+msgid "Configuring Keyboard"
+msgstr "Konfigurerar tangentbord"
 
 #: src/preferences/preferences-window.ui:5
 msgid "Preferences"
@@ -537,75 +550,65 @@ msgstr "Kör ett spel enligt uid"
 msgid "Select game files"
 msgstr "Välj spelfiler"
 
-#: src/ui/application.vala:165 src/ui/application.vala:222
-#: src/ui/application.vala:252 src/ui/collection-action-window.ui:26
-#: src/ui/collection-view.ui:194
-msgid "_Cancel"
-msgstr "_Avbryt"
-
 #: src/ui/application.vala:166 src/ui/collection-action-window.ui:33
 msgid "_Add"
 msgstr "_Lägg till"
 
-#: src/ui/application.vala:201
+#: src/ui/application.vala:198
 msgid "Import save data?"
 msgstr "Importera sparningsdata?"
 
-#: src/ui/application.vala:204
+#: src/ui/application.vala:199
 msgid "This will replace existing saves and cannot be undone."
 msgstr "Detta kommer att ersätta befintliga sparningar och kan inte ångras."
 
-#: src/ui/application.vala:207 src/ui/application.vala:221
+#: src/ui/application.vala:203 src/ui/application.vala:216
 msgid "_Import"
 msgstr "_Importera"
 
-#: src/ui/application.vala:218
+#: src/ui/application.vala:213
 msgid "Import save data"
 msgstr "Importera sparningsdata"
 
-#: src/ui/application.vala:234
+#: src/ui/application.vala:229
 #, c-format
 msgid "Couldn’t import save data: %s"
 msgstr "Det gick inte att importera sparningsdata: %s"
 
-#: src/ui/application.vala:248
+#: src/ui/application.vala:243
 msgid "Export save data"
 msgstr "Exportera sparningsdata"
 
-#: src/ui/application.vala:251
+#: src/ui/application.vala:246
 msgid "_Export"
 msgstr "_Exportera"
 
-#: src/ui/application.vala:270
+#: src/ui/application.vala:265
 #, c-format
 msgid "Couldn’t export save data: %s"
 msgstr "Det gick inte att exportera sparningsdata: %s"
 
-#: src/ui/application.vala:304
+#: src/ui/application.vala:299
 #, c-format
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Ett oväntat fel inträffade vid försök att köra %s"
 
-#: src/ui/application.vala:332
+#: src/ui/application.vala:323
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Hittade inget spel med UID ”%s”."
 
-#: src/ui/application.vala:409
+#: src/ui/application.vala:400
 msgid "Couldn't find Tracker, automatic game discovery may not work."
 msgstr ""
 "Kunde inte hitta Tracker, automatisk upptäckt av spel kommer kanske inte att "
 "fungera."
 
-#: src/ui/application.vala:534
-msgid "A video game player for GNOME"
-msgstr "En spelarkad för GNOME"
+#: src/ui/application.vala:509
+msgid "Highscore developers"
+msgstr "Highscores utvecklare"
 
-#: src/ui/application.vala:538
-msgid "Learn more about Highscore"
-msgstr "Lär dig mer om Highscore"
-
-#: src/ui/application.vala:545
+#: src/ui/application.vala:516
 msgid "translator-credits"
 msgstr ""
 "Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
@@ -614,7 +617,7 @@ msgstr ""
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Highscore is running
-#: src/ui/application-window.vala:216 src/ui/application-window.vala:235
+#: src/ui/application-window.vala:214 src/ui/application-window.vala:233
 msgid "Playing a game"
 msgstr "Spela"
 
@@ -627,40 +630,40 @@ msgstr "Lägg till i samling"
 msgid "Search"
 msgstr "Sök"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:628
+#: src/ui/collection-action-window.ui:105 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Inga samlingar hittades"
 
-#: src/ui/collection-action-window.ui:105
+#: src/ui/collection-action-window.ui:106
 msgid "Add a new collection to add games to it."
 msgstr "Lägg till en ny samling för att lägga till spel i den."
 
-#: src/ui/collection-action-window.ui:108
+#: src/ui/collection-action-window.ui:109
 msgid "Create Collection"
 msgstr "Skapa samling"
 
-#: src/ui/collection-action-window.ui:109
-#: src/ui/collection-action-window.ui:173
+#: src/ui/collection-action-window.ui:110
+#: src/ui/collection-action-window.ui:174
 msgid "Create a collection"
 msgstr "Skapa en samling"
 
-#: src/ui/collection-action-window.ui:132
+#: src/ui/collection-action-window.ui:133
 msgid "Add a Collection"
 msgstr "Lägg till en samling"
 
-#: src/ui/collection-action-window.ui:148
+#: src/ui/collection-action-window.ui:149
 msgid "Enter a collection name"
 msgstr "Ange ett samlingsnamn"
 
-#: src/ui/collection-action-window.ui:172
+#: src/ui/collection-action-window.ui:173
 msgid "C_reate"
 msgstr "S_kapa"
 
-#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:489
+#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:506
 msgid "Collection name cannot be empty"
 msgstr "Samlingsnamn kan inte vara tomt"
 
-#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:493
+#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:510
 msgid "A collection with this name already exists"
 msgstr "Det finns redan en samling med detta namn"
 
@@ -705,8 +708,8 @@ msgstr "Välj spel"
 msgid "Rename Collection"
 msgstr "Byt namn på samling"
 
-#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:408
-#: src/ui/snapshot-row.ui:99 src/ui/snapshots-list.ui:82
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:77
 msgid "_Rename"
 msgstr "_Byt namn"
 
@@ -719,7 +722,7 @@ msgid "Try a different search."
 msgstr "Försök med en annan sökning."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:630
+#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Inga spel hittades"
 
@@ -731,62 +734,62 @@ msgstr ""
 "Installera spel eller lägg till kataloger som innehåller spel till dina "
 "sökkällor."
 
-#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:592
+#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Spel"
 
-#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:597
+#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Samlingar"
 
-#: src/ui/collection-view.ui:318
-msgid "Loading"
-msgstr "Läser in"
-
-#: src/ui/collection-view.ui:366
+#: src/ui/collection-view.ui:325
 msgid "_Import Save Data…"
 msgstr "_Importera sparningsdata…"
 
-#: src/ui/collection-view.ui:370
+#: src/ui/collection-view.ui:329
 msgid "E_xport Save Data…"
 msgstr "E_xportera sparningsdata…"
 
-#: src/ui/collection-view.ui:376
+#: src/ui/collection-view.ui:335
 msgid "Pr_eferences"
 msgstr "I_nställningar"
 
-#: src/ui/collection-view.ui:380
+#: src/ui/collection-view.ui:339
 msgid "_Keyboard Shortcuts"
 msgstr "_Tangentbordsgenvägar"
 
-#: src/ui/collection-view.ui:384
+#: src/ui/collection-view.ui:343
 msgid "_Help"
 msgstr "_Hjälp"
 
-#: src/ui/collection-view.ui:388
+#: src/ui/collection-view.ui:347
 msgid "_About Highscore"
 msgstr "_Om Highscore"
 
-#: src/ui/collection-view.ui:396
+#: src/ui/collection-view.ui:355
 msgid "Select All"
 msgstr "Markera alla"
 
-#: src/ui/collection-view.ui:400
+#: src/ui/collection-view.ui:359
 msgid "Select None"
 msgstr "Markera inget"
 
-#: src/ui/collection-view.ui:412
+#: src/ui/collection-view.ui:371
 msgid "R_emove"
 msgstr "_Ta bort"
 
-#: src/ui/collection-view.vala:541
+#: src/ui/collection-view.vala:431
+msgid "_Undo"
+msgstr "Å_ngra"
+
+#: src/ui/collection-view.vala:558
 #, c-format
 msgid "Selected %d item"
 msgid_plural "Selected %d items"
 msgstr[0] "%d objekt markerat"
 msgstr[1] "%d objekt markerade"
 
-#: src/ui/collection-view.vala:543
+#: src/ui/collection-view.vala:560
 msgid "Click on items to select them"
 msgstr "Klicka på objekt för att markera dem"
 
@@ -798,7 +801,8 @@ msgstr "Återställ"
 msgid "_Load"
 msgstr "_Läs in"
 
-#: src/ui/display-view.ui:160
+#: src/ui/display-view.ui:160 src/ui/display-view.vala:402
+#: src/ui/display-view.vala:664
 msgid "_Restart"
 msgstr "Sta_rta om"
 
@@ -814,36 +818,40 @@ msgstr "Hoppsan! Spelet kraschade oväntat"
 msgid "Oops! Unable to run the game"
 msgstr "Ojdå! Kunde inte köra spelet"
 
-#: src/ui/display-view.vala:405 src/ui/display-view.vala:455
+#: src/ui/display-view.vala:398
 msgid "Resume last game?"
-msgstr "Återuppta senaste spel?"
+msgstr "Fortsätt senaste spel?"
 
-#: src/ui/display-view.vala:408 src/ui/display-view.vala:682
-msgid "Restart"
-msgstr "Starta om"
+#: src/ui/display-view.vala:403
+msgid "Re_sume"
+msgstr "Fort_sätt"
 
-#: src/ui/display-view.vala:409
-msgid "Resume"
-msgstr "Återuppta"
+#: src/ui/display-view.vala:443
+msgid "Resuming failed"
+msgstr "Kunde inte fortsätta"
 
-#: src/ui/display-view.vala:458
+#: src/ui/display-view.vala:444
+msgid "Do you want to restart the game?"
+msgstr "Vill du starta om spelet?"
+
+#: src/ui/display-view.vala:447 src/ui/display-view.vala:524
+msgid "_Quit"
+msgstr "A_vsluta"
+
+#: src/ui/display-view.vala:448
 msgctxt "Resuming a game failed dialog"
-msgid "Reset"
-msgstr "Återställ"
+msgid "_Reset"
+msgstr "Å_terställ"
 
-#: src/ui/display-view.vala:530
+#: src/ui/display-view.vala:519
 msgid "Are you sure you want to quit?"
 msgstr "Är du säker på att du vill avsluta?"
 
-#: src/ui/display-view.vala:533 src/ui/display-view.vala:680
+#: src/ui/display-view.vala:520 src/ui/display-view.vala:660
 msgid "All unsaved progress will be lost."
 msgstr "Alla osparade framsteg kommer gå förlorade."
 
-#: src/ui/display-view.vala:535
-msgid "Quit"
-msgstr "Avsluta"
-
-#: src/ui/display-view.vala:677
+#: src/ui/display-view.vala:659
 msgid "Are you sure you want to restart?"
 msgstr "Är du säker på att du vill starta om?"
 
@@ -1093,7 +1101,7 @@ msgstr "Ta bort markerade spel från favoriter"
 msgid "Add selected games to favorites"
 msgstr "Lägg till markerade spel till favoriter"
 
-#: src/ui/snapshot-row.ui:77
+#: src/ui/snapshot-row.ui:78
 msgid "Name"
 msgstr "Namn"
 
@@ -1148,17 +1156,13 @@ msgstr "Ogiltigt namn"
 msgid "A snapshot with this name already exists"
 msgstr "Det finns redan en ögonblicksbild med detta namn"
 
-#: src/ui/snapshots-list.ui:57
+#: src/ui/snapshots-list.ui:55
 msgid "Create new snapshot"
 msgstr "Skapa ny ögonblicksbild"
 
-#: src/ui/snapshots-list.ui:89
+#: src/ui/snapshots-list.ui:84
 msgid "_Delete"
 msgstr "_Ta bort"
-
-#: src/ui/undo-notification.ui:23
-msgid "_Undo"
-msgstr "Å_ngra"
 
 #: src/utils/file-operations.vala:27
 #, c-format
@@ -1169,6 +1173,28 @@ msgstr "Fel: %s (%d)"
 #, c-format
 msgid "Error writing “%s”: %s (%d)"
 msgstr "Fel vid skrivning av ”%s”: %s (%d)"
+
+#~ msgid "DOOM"
+#~ msgstr "DOOM"
+
+#~ msgid "A video game player for GNOME"
+#~ msgstr "En spelarkad för GNOME"
+
+#~ msgid "Learn more about Highscore"
+#~ msgstr "Lär dig mer om Highscore"
+
+#~ msgid "Loading"
+#~ msgstr "Läser in"
+
+#~ msgid "Restart"
+#~ msgstr "Starta om"
+
+#~ msgctxt "Resuming a game failed dialog"
+#~ msgid "Reset"
+#~ msgstr "Återställ"
+
+#~ msgid "Quit"
+#~ msgstr "Avsluta"
 
 #~ msgid "Simple game launcher for GNOME"
 #~ msgstr "Enkel spelstartare för GNOME"
@@ -1233,9 +1259,6 @@ msgstr "Fel vid skrivning av ”%s”: %s (%d)"
 #~ msgid "You have to use its own window to play it."
 #~ msgstr "Du måste använda dess eget fönster för att spela det."
 
-#~ msgid "Resuming failed. Do you want to restart the game?"
-#~ msgstr "Misslyckades med att återuppta. Vill du starta om spelet?"
-
 #~ msgid "Bottom to the right"
 #~ msgstr "Nedre till höger"
 
@@ -1244,12 +1267,6 @@ msgstr "Fel vid skrivning av ”%s”: %s (%d)"
 
 #~ msgid "Add/Remove games to favorite"
 #~ msgstr "Lägg till / ta bort spel från favoriter"
-
-#~ msgid "Testing Keyboard"
-#~ msgstr "Testar tangentbord"
-
-#~ msgid "Configuring Keyboard"
-#~ msgstr "Konfigurerar tangentbord"
 
 #~ msgid "Invalid command “%s”."
 #~ msgstr "Ogiltigt kommando ”%s”."
@@ -1515,9 +1532,6 @@ msgstr "Fel vid skrivning av ”%s”: %s (%d)"
 
 #~ msgid "_Preferences"
 #~ msgstr "_Inställningar"
-
-#~ msgid "_Quit"
-#~ msgstr "A_vsluta"
 
 #~ msgid "Plugins"
 #~ msgstr "Insticksmoduler"
