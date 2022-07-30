@@ -7,7 +7,7 @@ public class Highscore.Platform : Object {
 	private string presentation_mime_type;
 	private string prefix;
 
-	public bool autodiscovery { get; set; }
+	public bool autodiscovery { get; set; default = true; }
 	public Type snapshot_type { get; set; default = typeof (Snapshot); }
 	public Type runner_type { get; set; default = typeof (Runner); }
 	public Type parser_type { get; set; default = typeof (GameParser); }
