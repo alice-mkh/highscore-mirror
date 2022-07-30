@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-07-23 10:31+0000\n"
-"PO-Revision-Date: 2022-07-24 09:16+0300\n"
+"POT-Creation-Date: 2022-07-30 16:10+0000\n"
+"PO-Revision-Date: 2022-07-30 22:27+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -20,8 +20,8 @@ msgstr ""
 "X-Generator: Lokalize 20.12.0\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
-#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:507 src/ui/collection-view.ui:26
+#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:46
+#: src/ui/application.vala:517 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Highscore"
 
@@ -81,30 +81,38 @@ msgstr ""
 "game;videogame;video game;player;retro;гра;відеогра;відео;гравець;програвач;"
 "ретро;застарілі;"
 
-#: data/org.gnome.World.Highscore.gschema.xml:10 src/ui/display-view.ui:58
+#: data/org.gnome.World.Highscore.gschema.xml:10
+msgid "Library Paths"
+msgstr "Шляхи до бібліотек"
+
+#: data/org.gnome.World.Highscore.gschema.xml:11
+msgid "The list of the game library paths."
+msgstr "Список шляхів до бібліотек із іграми."
+
+#: data/org.gnome.World.Highscore.gschema.xml:15 src/ui/display-view.ui:58
 msgid "Fullscreen"
 msgstr "На весь екран"
 
-#: data/org.gnome.World.Highscore.gschema.xml:11
+#: data/org.gnome.World.Highscore.gschema.xml:16
 msgid "Whether the games should be displayed in full screen or not."
 msgstr "Чи має вікно гри бути показаним на увесь екран."
 
-#: data/org.gnome.World.Highscore.gschema.xml:15
+#: data/org.gnome.World.Highscore.gschema.xml:20
 #: src/preferences/preferences-page-video.ui:12
 msgid "High-definition"
 msgstr "Висока роздільність"
 
-#: data/org.gnome.World.Highscore.gschema.xml:16
+#: data/org.gnome.World.Highscore.gschema.xml:21
 msgid "Whether to use a high-definition internal resolution when possible."
 msgstr ""
 "Визначає, чи слід використовувати внутрішню високу роздільність, якщо "
 "можливо."
 
-#: data/org.gnome.World.Highscore.gschema.xml:20
+#: data/org.gnome.World.Highscore.gschema.xml:25
 msgid "Video filter"
 msgstr "Відеофільтр"
 
-#: data/org.gnome.World.Highscore.gschema.xml:21
+#: data/org.gnome.World.Highscore.gschema.xml:26
 msgid ""
 "Filter for the game video output. Allowed values are: “smooth” (blurry "
 "pixels), “sharp” (blocky pixels), “crt” (CRT emulation)."
@@ -112,27 +120,27 @@ msgstr ""
 "Фільтр виведення відео для ігор. Можливі значення: «smooth» (розмиті "
 "пікселі), «sharp» (блоки пікселів), «crt» (імітація кінескопа)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:25
+#: data/org.gnome.World.Highscore.gschema.xml:30
 msgid "Window maximized"
 msgstr "Вікно розгорнуто"
 
-#: data/org.gnome.World.Highscore.gschema.xml:26
+#: data/org.gnome.World.Highscore.gschema.xml:31
 msgid "Window maximized state."
 msgstr "Стан розгорнутого вікна."
 
-#: data/org.gnome.World.Highscore.gschema.xml:30
+#: data/org.gnome.World.Highscore.gschema.xml:35
 msgid "Window size"
 msgstr "Розмір вікна"
 
-#: data/org.gnome.World.Highscore.gschema.xml:31
+#: data/org.gnome.World.Highscore.gschema.xml:36
 msgid "Window size (width and height)."
 msgstr "Розмір вікна (ширина і висота)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:37
+#: data/org.gnome.World.Highscore.gschema.xml:42
 msgid "Preferred core"
 msgstr "Бажане ядро"
 
-#: data/org.gnome.World.Highscore.gschema.xml:38
+#: data/org.gnome.World.Highscore.gschema.xml:43
 msgid ""
 "Preferred Libretro core to be used for running games. A different core may "
 "be used if the preferred core is missing firmware."
@@ -477,10 +485,11 @@ msgstr "Ваші прив'язки клавіш буде втрачено"
 
 #: src/preferences/preferences-subpage-gamepad.vala:147
 #: src/preferences/preferences-subpage-keyboard.vala:129
-#: src/ui/application.vala:165 src/ui/application.vala:202
-#: src/ui/application.vala:217 src/ui/application.vala:247
-#: src/ui/collection-action-window.ui:26 src/ui/collection-view.ui:194
-#: src/ui/display-view.vala:523 src/ui/display-view.vala:663
+#: src/ui/application.vala:163 src/ui/application.vala:200
+#: src/ui/application.vala:215 src/ui/application.vala:245
+#: src/ui/application.vala:376 src/ui/collection-action-window.ui:26
+#: src/ui/collection-view.ui:194 src/ui/display-view.vala:523
+#: src/ui/display-view.vala:663
 msgid "_Cancel"
 msgstr "_Скасувати"
 
@@ -543,79 +552,78 @@ msgstr "Обабіч, для шульги"
 msgid "Single screen"
 msgstr "Один екран"
 
-#: src/ui/application.vala:35
+#: src/ui/application.vala:33
 msgid "Search term"
 msgstr "Ключове слово"
 
-#: src/ui/application.vala:36
+#: src/ui/application.vala:34
 msgid "Run a game by uid"
 msgstr "Запустити гру за ідентифікатором"
 
-#: src/ui/application.vala:162
+#: src/ui/application.vala:160
 msgid "Select game files"
 msgstr "Виберіть файли гри"
 
-#: src/ui/application.vala:166 src/ui/collection-action-window.ui:33
+#: src/ui/application.vala:164 src/ui/application.vala:375
+#: src/ui/collection-action-window.ui:33
 msgid "_Add"
 msgstr "_Додати"
 
-#: src/ui/application.vala:198
+#: src/ui/application.vala:196
 msgid "Import save data?"
 msgstr "Імпортувати збережені дані?"
 
-#: src/ui/application.vala:199
+#: src/ui/application.vala:197
 msgid "This will replace existing saves and cannot be undone."
 msgstr ""
 "Імпортовані дані замінять наявні збережені ігри — скасувати імпортування "
 "неможливо."
 
-#: src/ui/application.vala:203 src/ui/application.vala:216
+#: src/ui/application.vala:201 src/ui/application.vala:214
 msgid "_Import"
 msgstr "_Імпортувати"
 
-#: src/ui/application.vala:213
+#: src/ui/application.vala:211
 msgid "Import save data"
 msgstr "Імпортувати збережені дані"
 
-#: src/ui/application.vala:229
+#: src/ui/application.vala:227
 #, c-format
 msgid "Couldn’t import save data: %s"
 msgstr "Не вдалося імпортувати збережені дані: %s"
 
-#: src/ui/application.vala:243
+#: src/ui/application.vala:241
 msgid "Export save data"
 msgstr "Експортувати збережені дані"
 
-#: src/ui/application.vala:246
+#: src/ui/application.vala:244
 msgid "_Export"
 msgstr "_Експортувати"
 
-#: src/ui/application.vala:265
+#: src/ui/application.vala:263
 #, c-format
 msgid "Couldn’t export save data: %s"
 msgstr "Не вдалося експортувати збережені дані: %s"
 
-#: src/ui/application.vala:299
+#: src/ui/application.vala:297
 #, c-format
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Під час спроби запустити %s сталася неочікувана помилка"
 
-#: src/ui/application.vala:323
+#: src/ui/application.vala:321
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Не вдалося знайти гру з UID «%s»."
 
-#: src/ui/application.vala:400
-msgid "Couldn't find Tracker, automatic game discovery may not work."
-msgstr ""
-"Не вдалося знайти Tracker, автоматичне виявлення ігор може не спрацювати."
+#: src/ui/application.vala:372
+msgid "Add Library Folder"
+msgstr "Додати теку бібліотеки"
 
-#: src/ui/application.vala:509
-#| msgid "Highscore"
+#: src/ui/application.vala:519
 msgid "Highscore developers"
 msgstr "Розробники «Highscore»"
 
-#: src/ui/application.vala:516
+#: src/ui/application.vala:526
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 
@@ -831,7 +839,6 @@ msgid "Resume last game?"
 msgstr "Поновити останню гру?"
 
 #: src/ui/display-view.vala:403
-#| msgid "Resume"
 msgid "Re_sume"
 msgstr "Продов_жити"
 
@@ -840,18 +847,14 @@ msgid "Resuming failed"
 msgstr "Не вдалося продовжити"
 
 #: src/ui/display-view.vala:444
-#| msgid "Resuming failed. Do you want to restart the game?"
 msgid "Do you want to restart the game?"
 msgstr "Хочете перезапустити гру?"
 
 #: src/ui/display-view.vala:447 src/ui/display-view.vala:524
-#| msgid "Quit"
 msgid "_Quit"
 msgstr "Ви_йти"
 
 #: src/ui/display-view.vala:448
-#| msgctxt "Confirm controller configuration factory reset"
-#| msgid "_Reset"
 msgctxt "Resuming a game failed dialog"
 msgid "_Reset"
 msgstr "С_кинути"
@@ -1186,6 +1189,10 @@ msgstr "Помилка: %s (%d)"
 #, c-format
 msgid "Error writing “%s”: %s (%d)"
 msgstr "Помилка під час спроби записати «%s»: %s (%d)"
+
+#~ msgid "Couldn't find Tracker, automatic game discovery may not work."
+#~ msgstr ""
+#~ "Не вдалося знайти Tracker, автоматичне виявлення ігор може не спрацювати."
 
 #~ msgid "A video game player for GNOME"
 #~ msgstr "Програвач відеоігор для GNOME"
