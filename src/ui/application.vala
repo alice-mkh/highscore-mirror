@@ -2,7 +2,6 @@
 
 public class Highscore.Application : Adw.Application {
 	const string HELP_URI = "https://wiki.gnome.org/Apps/Games/Documentation";
-	const string TEST_QUERY = "SELECT nie:url(?f) WHERE { ?f fts:match 'test query to check tracker' }";
 
 	private Database database;
 
@@ -18,7 +17,6 @@ public class Highscore.Application : Adw.Application {
 
 	private Manette.Monitor manette_monitor;
 
-	private bool tracker_failed;
 	private bool initialized;
 
 	private const ActionEntry[] action_entries = {
@@ -365,7 +363,33 @@ public class Highscore.Application : Adw.Application {
 		return 0;
 	}
 
-	protected override void activate () {
+	private async void activate_do () {
+		var settings = new Settings ("org.gnome.World.Highscore");
+		var library_paths = settings.get_strv ("library-paths");
+
+		if (library_paths.length == 0) {
+			var chooser = new Gtk.FileChooserNative (
+				_("Add Library Folder"),
+				window,
+				Gtk.FileChooserAction.SELECT_FOLDER,
+				_("_Add"),
+				_("_Cancel")
+			);
+
+			var response = yield DialogUtils.run_native_async (chooser);
+
+			if (response == Gtk.ResponseType.ACCEPT) {
+				var path = chooser.get_file ().get_path ();
+
+				library_paths += path;
+				settings.set_strv ("library-paths", library_paths);
+			} else {
+				quit ();
+			}
+
+			chooser.destroy ();
+		}
+
 		if (!initialized) {
 			init_game_sources ();
 
@@ -396,10 +420,13 @@ public class Highscore.Application : Adw.Application {
 
 		window.present ();
 
-		if (tracker_failed) {
-			string error_msg = _("Couldn't find Tracker, automatic game discovery may not work.");
-			window.show_error (error_msg);
-		}
+		release ();
+	}
+
+	protected override void activate () {
+		hold ();
+
+		activate_do.begin ();
 	}
 
 	private void init_game_sources () {
@@ -412,39 +439,22 @@ public class Highscore.Application : Adw.Application {
 		Migrator.apply_migration_if_necessary (database);
 		database.prepare_statements ();
 
-		TrackerUriSource tracker_uri_source = null;
-		try {
-			var connection = Tracker.Sparql.Connection.@get ();
-			connection.query (TEST_QUERY);
-			tracker_uri_source = new TrackerUriSource (connection);
-		}
-		catch (Error e) {
-			tracker_failed = true;
-			critical ("Couldn't find Tracker: %s", e.message);
-		}
-
 		game_collection = new GameCollection (database);
 
-		if (tracker_uri_source != null)
-			game_collection.add_source (tracker_uri_source);
+		var settings = new Settings ("org.gnome.World.Highscore");
+		var library_paths = settings.get_strv ("library-paths");
+
+		foreach (var path in library_paths) {
+			var source = new LibrarySource (path);
+
+			game_collection.add_source (source);
+		}
 
 		var platform_register = PlatformRegister.get_register ();
-		var mime_types = new GenericSet<string> (str_hash, str_equal);
 
 		foreach (var platform in platform_register.get_all_platforms ()) {
 			var factory = new UriGameFactory (platform);
 			game_collection.add_factory (factory);
-
-			if (platform.autodiscovery && tracker_uri_source != null) {
-				foreach (var mime_type in platform.get_mime_types ()) {
-					if (mime_types.contains (mime_type))
-						continue;
-
-					mime_types.add (mime_type);
-					var query = new MimeTypeTrackerUriQuery (mime_type);
-					tracker_uri_source.add_query (query);
-				}
-			}
 		}
 	}
 

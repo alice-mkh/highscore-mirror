@@ -19,6 +19,9 @@ vala_sources = [
   'collection/recently-played-collection.vala',
   'collection/user-collection.vala',
 
+  'core/library/library-iterator.vala',
+  'core/library/library-source.vala',
+
   'core/runner/input-manager.vala',
   'core/runner/runner.vala',
   'core/runner/runner-error.vala',
@@ -142,12 +145,6 @@ vala_sources = [
   'screen-layout/screen-layout-item.vala',
   'screen-layout/screen-layout-switcher.vala',
 
-  'tracker/mime-type-tracker-uri-query.vala',
-  'tracker/tracker-error.vala',
-  'tracker/tracker-uri-iterator.vala',
-  'tracker/tracker-uri-query.vala',
-  'tracker/tracker-uri-source.vala',
-
   'ui/application.vala',
   'ui/application-window.vala',
   'ui/checkmark-item.vala',
@@ -230,7 +227,6 @@ dependencies = [
   retro_gtk_dep,
   rsvg_dep,
   sqlite_dep,
-  tracker_sparql_dep,
   xml_dep,
 
   valac.find_library ('linux'),

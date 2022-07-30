@@ -44,7 +44,6 @@ manette_dep = dependency ('manette-0.2', version: '>=' + manette_min_version)
 retro_gtk_dep = dependency ('retro-gtk-2', version: '>=' + retro_gtk_min_version)
 rsvg_dep = dependency ('librsvg-2.0')
 sqlite_dep = dependency ('sqlite3')
-tracker_sparql_dep = dependency ('tracker-sparql-2.0')
 xml_dep = dependency ('libxml-2.0')
 
 srcdir = meson.source_root () / 'src'

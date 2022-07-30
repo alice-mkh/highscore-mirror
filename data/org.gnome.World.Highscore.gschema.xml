@@ -5,6 +5,11 @@
     <value nick="crt" value="2"/>
   </enum>
   <schema path="/org/gnome/World/Highscore/" id="org.gnome.World.Highscore" gettext-domain="highscore">
+    <key name='library-paths' type='as'>
+      <default>[]</default>
+      <summary>Library Paths</summary>
+      <description>The list of the game library paths.</description>
+    </key>
     <key name='fullscreen' type='b'>
       <default>false</default>
       <summary>Fullscreen</summary>
