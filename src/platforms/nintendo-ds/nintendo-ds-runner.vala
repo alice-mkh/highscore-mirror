@@ -31,6 +31,8 @@ private class Highscore.NintendoDsRunner : Runner {
 		}
 	}
 
+	private string game_code = null;
+
 	static construct {
 		layouts = new HashTable<uint, ScreenLayout?> (direct_hash, direct_equal);
 
@@ -76,20 +78,21 @@ private class Highscore.NintendoDsRunner : Runner {
 	}
 
 	private string get_screen_gap_width () {
-		try {
-			assert (media_set.get_size () == 1);
-			var uris = media_set.get_media (0).get_uris ();
-			var file = uris[0].to_file ();
-			var stream = new StringInputStream (file);
-			string game_code = stream.read_string_for_size (HEADER_GAME_CODE_OFFSET, HEADER_GAME_CODE_SIZE);
-
-			return gap_overrides[game_code] ?? SCREENS_GAP_DEFAULT;
+		if (game_code == null) {
+			try {
+				assert (media_set.get_size () == 1);
+				var uris = media_set.get_media (0).get_uris ();
+				var file = uris[0].to_file ();
+				var stream = new StringInputStream (file);
+				game_code = stream.read_string_for_size (HEADER_GAME_CODE_OFFSET, HEADER_GAME_CODE_SIZE);
+			}
+			catch (Error e) {
+				critical ("Couldn't read the header: %s", e.message);
+				return SCREENS_GAP_DEFAULT;
+			}
 		}
-		catch (Error e) {
-			critical ("Couldn't read the header: %s", e.message);
 
-			return SCREENS_GAP_DEFAULT;
-		}
+		return gap_overrides[game_code] ?? SCREENS_GAP_DEFAULT;
 	}
 
 	private void update_screen_layout () {
