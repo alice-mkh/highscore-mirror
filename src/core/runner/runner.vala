@@ -247,9 +247,9 @@ public class Highscore.Runner : Object {
 
 			prepare_core ();
 
-			if (snapshot != null) {
-				reset_with_snapshot (snapshot);
+			reset (snapshot);
 
+			if (snapshot != null) {
 				preview_snapshot (snapshot);
 			} else {
 				var path = get_fallback_save_directory_path ();
@@ -567,7 +567,10 @@ public class Highscore.Runner : Object {
 			media_set.selected_media_number = snapshot.get_media_data ();
 	}
 
-	protected virtual void reset_with_snapshot (Snapshot last_snapshot) throws Error {
+	protected virtual void reset (Snapshot? last_snapshot) throws Error {
+		if (last_snapshot == null)
+			return;
+
 		load_save_ram (last_snapshot.get_save_ram_path ());
 
 		if (last_snapshot.has_media_data ())

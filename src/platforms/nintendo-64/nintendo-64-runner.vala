@@ -112,8 +112,8 @@ private class Highscore.Nintendo64Runner : Runner {
 		pak4 = n64_snapshot.pak4;
 	}
 
-	protected override void reset_with_snapshot (Snapshot last_snapshot) throws Error {
-		base.reset_with_snapshot (last_snapshot);
+	protected override void reset (Snapshot? last_snapshot) throws Error {
+		base.reset (last_snapshot);
 
 		if (last_snapshot == null) {
 			pak1 = Nintendo64Pak.MEMORY;

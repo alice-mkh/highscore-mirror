@@ -172,8 +172,8 @@ private class Highscore.NintendoDsRunner : Runner {
 		view_bottom_screen = ds_snapshot.view_bottom_screen;
 	}
 
-	protected override void reset_with_snapshot (Snapshot last_snapshot) throws Error {
-		base.reset_with_snapshot (last_snapshot);
+	protected override void reset (Snapshot? last_snapshot) throws Error {
+		base.reset (last_snapshot);
 
 		screen_layout = ScreenLayout.TOP_BOTTOM;
 		view_bottom_screen = false;
