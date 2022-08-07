@@ -2,22 +2,24 @@
 # Copyright © 2016 gnome-games's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-games package.
 # Translators:
-# Мирослав Николић <miroslavnikolic@rocketmail.com>, 2016—2021.
+# Мирослав Николић <miroslavnikolić@rocketmail.com>, 2016—2022.
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-games/issues\n"
-"POT-Creation-Date: 2021-01-14 20:23+0000\n"
-"PO-Revision-Date: 2021-01-20 10:24+0200\n"
-"Last-Translator: Мирослав Николић <miroslavnikolic@rocketmail.com>\n"
-"Language-Team: српски <gnome-sr@googlegroups.org>\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
+"POT-Creation-Date: 2022-07-13 13:00+0000\n"
+"PO-Revision-Date: 2022-08-07 15:18+0200\n"
+"Last-Translator: Мирослав Николић <miroslavnikolić@rocketmail.com>\n"
+"Language-Team: Serbian <српски <gnome-sr@googlegroups.org>>\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n==1? 3 : n%10==1 && n%100!=11 ? 0 : n"
-"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2\n"
 "X-Project-Style: gnome\n"
+"X-Generator: Gtranslator 3.36.0\n"
 
 #: data/org.gnome.Games.appdata.xml.in.in:7
 #: data/org.gnome.Games.desktop.in.in:3 src/ui/application.vala:49
@@ -69,7 +71,7 @@ msgstr "Игра ваше игре"
 msgid "Resume your game to where you left it"
 msgstr "Наставља са вашом игром од места где сте је напустили"
 
-#: data/org.gnome.Games.appdata.xml.in.in:368
+#: data/org.gnome.Games.appdata.xml.in.in:262
 msgid "The GNOME Project"
 msgstr "Гномов пројекат"
 
@@ -412,17 +414,24 @@ msgstr "Да вратим фабричко мапирање за овај кон
 
 #: src/preferences/preferences-subpage-gamepad.vala:148
 #: src/preferences/preferences-subpage-keyboard.vala:130
-#| msgid "Your mapping will be lost."
 msgid "Your mapping will be lost"
 msgstr "Ваше мапирање биће изгубљено"
 
 #: src/preferences/preferences-subpage-gamepad.vala:150
 #: src/preferences/preferences-subpage-keyboard.vala:132
-#| msgctxt "Confirm controller configuration factory reset"
-#| msgid "Reset"
 msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Врати"
+
+#: src/preferences/preferences-subpage-keyboard.ui:22
+#| msgid "Keyboard"
+msgid "Testing Keyboard"
+msgstr "Тестирам тастатуру"
+
+#: src/preferences/preferences-subpage-keyboard.ui:97
+#| msgid "Configuring %s"
+msgid "Configuring Keyboard"
+msgstr "Подешавам тастатуру"
 
 #: src/preferences/preferences-window.ui:5
 #: src/preferences/preferences-window.ui:21
@@ -445,16 +454,16 @@ msgstr "Платформе"
 msgid "Import & Export"
 msgstr "Увоз и извоз"
 
-#: src/retro/retro-runner.vala:124
+#: src/retro/retro-runner.vala:125
 #, c-format
 msgid "The system “%s” isn’t supported yet, but full support is planned."
 msgstr "Систем „%s“ још није подржан, али се планира пуна подршка."
 
-#: src/retro/retro-runner.vala:126
+#: src/retro/retro-runner.vala:127
 msgid "The system isn’t supported yet, but full support is planned."
 msgstr "Систем још није подржан, али се планира пуна подршка."
 
-#: src/retro/retro-runner.vala:485
+#: src/retro/retro-runner.vala:503
 msgid "Unknown platform"
 msgstr "Непозната платформа"
 
@@ -579,7 +588,6 @@ msgstr "Усправно"
 #. * (which is the touch screen) is displayed to the right of the top
 #. * screen, making it comfortable for right-handed persons.
 #: src/screen-layout/screen-layout.vala:42
-#| msgid "Side by side"
 msgid "Side by side, right-handed"
 msgstr "Једно уз друго, за дешњаке"
 
@@ -589,7 +597,6 @@ msgstr "Једно уз друго, за дешњаке"
 #. * (which is the touch screen) is displayed to the left of the top
 #. * screen, making it comfortable for left-handed persons.
 #: src/screen-layout/screen-layout.vala:50
-#| msgid "Side by side"
 msgid "Side by side, left-handed"
 msgstr "Једно уз друго, за леваке"
 
@@ -831,44 +838,43 @@ msgid "_Snapshots"
 msgstr "Снимци _стања"
 
 #: src/ui/display-view.vala:390
-#| msgid "Oops! The game “%s” crashed unexpectedly"
 msgid "Oops! The game crashed unexpectedly"
 msgstr "Уупс! Игра се неочекивано урушила"
 
-#: src/ui/display-view.vala:427
+#: src/ui/display-view.vala:429
 msgid "Oops! Unable to run the game"
 msgstr "Упсс! Не могу да покренем игру"
 
-#: src/ui/display-view.vala:447 src/ui/display-view.vala:497
+#: src/ui/display-view.vala:449 src/ui/display-view.vala:499
 msgid "Resume last game?"
 msgstr "Да наставим са последњом игром?"
 
-#: src/ui/display-view.vala:450 src/ui/display-view.vala:711
+#: src/ui/display-view.vala:452 src/ui/display-view.vala:713
 msgid "Restart"
 msgstr "Поново покрени"
 
-#: src/ui/display-view.vala:451
+#: src/ui/display-view.vala:453
 msgid "Resume"
 msgstr "Настави"
 
-#: src/ui/display-view.vala:500
+#: src/ui/display-view.vala:502
 msgctxt "Resuming a game failed dialog"
 msgid "Reset"
 msgstr "Врати"
 
-#: src/ui/display-view.vala:579
+#: src/ui/display-view.vala:581
 msgid "Are you sure you want to quit?"
 msgstr "Да ли сигурно желите да изађете?"
 
-#: src/ui/display-view.vala:582 src/ui/display-view.vala:709
+#: src/ui/display-view.vala:584 src/ui/display-view.vala:711
 msgid "All unsaved progress will be lost."
 msgstr "Све што сте до сада урадили биће изгубљено."
 
-#: src/ui/display-view.vala:584
+#: src/ui/display-view.vala:586
 msgid "Quit"
 msgstr "Изађи"
 
-#: src/ui/display-view.vala:706
+#: src/ui/display-view.vala:708
 msgid "Are you sure you want to restart?"
 msgstr "Да ли сигурно желите поново да покренете?"
 
@@ -999,7 +1005,6 @@ msgid "Right action button"
 msgstr "Десно дугме радње"
 
 #: src/ui/help-overlay.ui:171
-#| msgid "Nintendo 3DS"
 msgid "Nintendo DS and 3DS"
 msgstr "Нинтендо ДС и 3ДС"
 
