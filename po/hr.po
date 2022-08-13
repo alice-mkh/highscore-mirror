@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
 "POT-Creation-Date: 2022-07-30 16:10+0000\n"
-"PO-Revision-Date: 2022-08-13 19:32+0200\n"
+"PO-Revision-Date: 2022-08-13 19:33+0200\n"
 "Last-Translator: gogo <trebelnik2@gmail.com>\n"
 "Language-Team: Croatian <hr@li.org>\n"
 "Language: hr\n"
@@ -32,7 +32,7 @@ msgstr "Retro pokretač video igara za GNOME"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:11
 msgid "Highscore is a retro gaming application for the GNOME desktop."
-msgstr "Highscore je aplikacija za retro igre za GNOME radno okruženje."
+msgstr "Highscore je aplikacija za retro igre u GNOME radnom okruženju."
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:15
 msgid ""
@@ -834,7 +834,7 @@ msgstr "Na_stavi"
 
 #: src/ui/display-view.vala:443
 msgid "Resuming failed"
-msgstr "Nastavljanje neuspjelo."
+msgstr "Nastavljanje neuspjelo"
 
 #: src/ui/display-view.vala:444
 msgid "Do you want to restart the game?"
