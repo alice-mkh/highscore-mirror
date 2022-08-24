@@ -12,3 +12,6 @@ MimeType=application/x-gamegear-rom;
 
 [Platform:MasterSystem]
 MimeType=application/x-sms-rom;
+
+[Platform:SG1000]
+MimeType=application/x-sg1000-rom;
