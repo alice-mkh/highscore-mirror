@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-01-17 21:48+0000\n"
-"PO-Revision-Date: 2022-03-13 01:44+0100\n"
+"POT-Creation-Date: 2022-08-24 02:17+0000\n"
+"PO-Revision-Date: 2022-08-30 01:09+0200\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
 "Language: hu\n"
@@ -21,8 +21,8 @@ msgstr ""
 "X-Generator: Lokalize 19.12.3\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
-#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:515 src/ui/collection-view.ui:26
+#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:46
+#: src/ui/application.vala:517 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Dicsőségtábla"
 
@@ -80,28 +80,36 @@ msgstr "Régimódijáték-lejátszó"
 msgid "game;videogame;video game;player;retro;"
 msgstr "játék;videojáték;videó játék;lejátszó;retro;régimódi;"
 
-#: data/org.gnome.World.Highscore.gschema.xml:10 src/ui/display-view.ui:58
+#: data/org.gnome.World.Highscore.gschema.xml:10
+msgid "Library Paths"
+msgstr "Könyvtárútvonalak"
+
+#: data/org.gnome.World.Highscore.gschema.xml:11
+msgid "The list of the game library paths."
+msgstr "A játékkönyvtár-útvonalak listája."
+
+#: data/org.gnome.World.Highscore.gschema.xml:15 src/ui/display-view.ui:58
 msgid "Fullscreen"
 msgstr "Teljes képernyő"
 
-#: data/org.gnome.World.Highscore.gschema.xml:11
+#: data/org.gnome.World.Highscore.gschema.xml:16
 msgid "Whether the games should be displayed in full screen or not."
 msgstr "A játékok teljes képernyősek legyenek-e vagy sem."
 
-#: data/org.gnome.World.Highscore.gschema.xml:15
+#: data/org.gnome.World.Highscore.gschema.xml:20
 #: src/preferences/preferences-page-video.ui:12
 msgid "High-definition"
 msgstr "Nagy felbontású"
 
-#: data/org.gnome.World.Highscore.gschema.xml:16
+#: data/org.gnome.World.Highscore.gschema.xml:21
 msgid "Whether to use a high-definition internal resolution when possible."
 msgstr "Használjon-e nagy felbontású belső felbontást, ha lehetséges."
 
-#: data/org.gnome.World.Highscore.gschema.xml:20
+#: data/org.gnome.World.Highscore.gschema.xml:25
 msgid "Video filter"
 msgstr "Videoszűrő"
 
-#: data/org.gnome.World.Highscore.gschema.xml:21
+#: data/org.gnome.World.Highscore.gschema.xml:26
 msgid ""
 "Filter for the game video output. Allowed values are: “smooth” (blurry "
 "pixels), “sharp” (blocky pixels), “crt” (CRT emulation)."
@@ -109,27 +117,27 @@ msgstr ""
 "A játék videokimenetének szűrése. Lehetséges értékek: „smooth” (homályos "
 "pixelek), „sharp” (kockás pixelek), „crt” (CRT emuláció)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:25
+#: data/org.gnome.World.Highscore.gschema.xml:30
 msgid "Window maximized"
 msgstr "Teljes méretű ablak"
 
-#: data/org.gnome.World.Highscore.gschema.xml:26
+#: data/org.gnome.World.Highscore.gschema.xml:31
 msgid "Window maximized state."
 msgstr "Az ablak maximalizált állapota."
 
-#: data/org.gnome.World.Highscore.gschema.xml:30
+#: data/org.gnome.World.Highscore.gschema.xml:35
 msgid "Window size"
 msgstr "Ablakméret"
 
-#: data/org.gnome.World.Highscore.gschema.xml:31
+#: data/org.gnome.World.Highscore.gschema.xml:36
 msgid "Window size (width and height)."
 msgstr "Ablakméret (szélesség és magasság)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:37
+#: data/org.gnome.World.Highscore.gschema.xml:42
 msgid "Preferred core"
 msgstr "Előnyben részesített központi összetevő"
 
-#: data/org.gnome.World.Highscore.gschema.xml:38
+#: data/org.gnome.World.Highscore.gschema.xml:43
 msgid ""
 "Preferred Libretro core to be used for running games. A different core may "
 "be used if the preferred core is missing firmware."
@@ -194,7 +202,6 @@ msgid "Controller Expansion"
 msgstr "Játékvezérlő kiegészítő"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:86
-#| msgid "Controllers"
 msgid "Controller Pak"
 msgstr "Controller Pak"
 
@@ -277,87 +284,87 @@ msgstr "Neo Geo Pocket Color"
 msgid "Nintendo 3DS"
 msgstr "Nintendo 3DS"
 
-#: src/platforms/platform-register.vala:197
+#: src/platforms/platform-register.vala:198
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
-#: src/platforms/platform-register.vala:207
+#: src/platforms/platform-register.vala:208
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:219
+#: src/platforms/platform-register.vala:220
 msgid "Nintendo Entertainment System"
 msgstr "Nintendo Entertainment System"
 
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:228
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:238
+#: src/platforms/platform-register.vala:239
 msgid "Sega CD"
 msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" in most of the world
-#: src/platforms/platform-register.vala:249
+#: src/platforms/platform-register.vala:250
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:260
+#: src/platforms/platform-register.vala:261
 msgid "Genesis 32X"
 msgstr "Genesis 32X"
 
 #. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:269
+#: src/platforms/platform-register.vala:270
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:278
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: src/platforms/platform-register.vala:287
+#: src/platforms/platform-register.vala:288
 msgid "Sega Pico"
 msgstr "Sega Pico"
 
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:296
 msgid "SG-1000"
 msgstr "SG-1000"
 
 #. translators: known as "Super Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:305
 msgid "Super Nintendo Entertainment System"
 msgstr "Super Nintendo Entertainment System"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/platform-register.vala:313
+#: src/platforms/platform-register.vala:314
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:322
+#: src/platforms/platform-register.vala:323
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: src/platforms/platform-register.vala:332
+#: src/platforms/platform-register.vala:333
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:341
+#: src/platforms/platform-register.vala:342
 msgid "Wii"
 msgstr "Wii"
 
-#: src/platforms/platform-register.vala:350
+#: src/platforms/platform-register.vala:351
 msgid "WiiWare"
 msgstr "WiiWare"
 
-#: src/platforms/platform-register.vala:358
+#: src/platforms/platform-register.vala:359
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:367
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
@@ -425,7 +432,7 @@ msgstr "CRT"
 
 #: src/preferences/preferences-subpage-gamepad.ui:19
 #: src/preferences/preferences-subpage-keyboard.ui:21
-#: src/ui/collection-action-window.ui:139 src/ui/collection-view.ui:148
+#: src/ui/collection-action-window.ui:140 src/ui/collection-view.ui:148
 #: src/ui/display-view.ui:28 src/ui/display-view.ui:83
 msgid "Back"
 msgstr "Vissza"
@@ -463,29 +470,37 @@ msgstr "%s tesztelése"
 msgid "Configuring %s"
 msgstr "%s beállítása"
 
-#: src/preferences/preferences-subpage-gamepad.vala:147
-#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/preferences/preferences-subpage-gamepad.vala:143
+#: src/preferences/preferences-subpage-keyboard.vala:125
 msgid "Factory reset mapping for this controller?"
 msgstr "Visszaállítja a gyári hozzárendelést ennél az irányítónál?"
 
-#: src/preferences/preferences-subpage-gamepad.vala:150
-#: src/preferences/preferences-subpage-keyboard.vala:132
+#: src/preferences/preferences-subpage-gamepad.vala:144
+#: src/preferences/preferences-subpage-keyboard.vala:126
 msgid "Your mapping will be lost"
 msgstr "A hozzárendelés el fog veszni"
 
-#: src/preferences/preferences-subpage-gamepad.vala:152
-#: src/preferences/preferences-subpage-keyboard.vala:134
+#: src/preferences/preferences-subpage-gamepad.vala:147
+#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/ui/application.vala:163 src/ui/application.vala:200
+#: src/ui/application.vala:215 src/ui/application.vala:245
+#: src/ui/application.vala:376 src/ui/collection-action-window.ui:26
+#: src/ui/collection-view.ui:194 src/ui/display-view.vala:523
+#: src/ui/display-view.vala:663
+msgid "_Cancel"
+msgstr "_Mégse"
+
+#: src/preferences/preferences-subpage-gamepad.vala:148
+#: src/preferences/preferences-subpage-keyboard.vala:130
 msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Visszaállítás"
 
 #: src/preferences/preferences-subpage-keyboard.ui:15
-#| msgid "Keyboard"
 msgid "Testing Keyboard"
 msgstr "Billentyűzet tesztelése"
 
 #: src/preferences/preferences-subpage-keyboard.ui:59
-#| msgid "Configuring %s"
 msgid "Configuring Keyboard"
 msgstr "Billentyűzet beállítása"
 
@@ -534,87 +549,77 @@ msgstr "Egymás mellett, balkezes"
 msgid "Single screen"
 msgstr "Egy képernyő"
 
-#: src/ui/application.vala:35
+#: src/ui/application.vala:33
 msgid "Search term"
 msgstr "Keresési kifejezés"
 
-#: src/ui/application.vala:36
+#: src/ui/application.vala:34
 msgid "Run a game by uid"
 msgstr "Játék futtatása UID alapján"
 
-#: src/ui/application.vala:162
+#: src/ui/application.vala:160
 msgid "Select game files"
 msgstr "Játékfájlok kiválasztása"
 
-#: src/ui/application.vala:165 src/ui/application.vala:222
-#: src/ui/application.vala:252 src/ui/collection-action-window.ui:26
-#: src/ui/collection-view.ui:194
-msgid "_Cancel"
-msgstr "_Mégse"
-
-#: src/ui/application.vala:166 src/ui/collection-action-window.ui:33
+#: src/ui/application.vala:164 src/ui/application.vala:375
+#: src/ui/collection-action-window.ui:33
 msgid "_Add"
 msgstr "_Hozzáadás"
 
-#: src/ui/application.vala:201
+#: src/ui/application.vala:196
 msgid "Import save data?"
 msgstr "Importálja a mentési adatokat?"
 
-#: src/ui/application.vala:204
+#: src/ui/application.vala:197
 msgid "This will replace existing saves and cannot be undone."
 msgstr "Ez lecseréli a meglévő mentéseket, és nem vonható vissza."
 
-#: src/ui/application.vala:207 src/ui/application.vala:221
+#: src/ui/application.vala:201 src/ui/application.vala:214
 msgid "_Import"
 msgstr "_Importálás"
 
-#: src/ui/application.vala:218
+#: src/ui/application.vala:211
 msgid "Import save data"
 msgstr "Mentési adatok importálása"
 
-#: src/ui/application.vala:234
+#: src/ui/application.vala:227
 #, c-format
 msgid "Couldn’t import save data: %s"
 msgstr "Nem sikerült importálni a mentési adatokat: %s"
 
-#: src/ui/application.vala:248
+#: src/ui/application.vala:241
 msgid "Export save data"
 msgstr "Mentési adatok exportálása"
 
-#: src/ui/application.vala:251
+#: src/ui/application.vala:244
 msgid "_Export"
 msgstr "_Exportálás"
 
-#: src/ui/application.vala:270
+#: src/ui/application.vala:263
 #, c-format
 msgid "Couldn’t export save data: %s"
 msgstr "Nem sikerült exportálni a mentési adatokat: %s"
 
-#: src/ui/application.vala:304
+#: src/ui/application.vala:297
 #, c-format
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Váratlan hiba történt a(z) %s futtatásának kísérletekor"
 
-#: src/ui/application.vala:328
+#: src/ui/application.vala:321
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Nem található „%s” UID azonosítójú játék."
 
-#: src/ui/application.vala:405
-msgid "Couldn't find Tracker, automatic game discovery may not work."
-msgstr ""
-"Nem található a Tracker, az automatikus játékfelfedezés valószínűleg nem fog "
-"működni."
+#: src/ui/application.vala:372
+msgid "Add Library Folder"
+msgstr "Könyvtármappa hozzáadása"
 
-#: src/ui/application.vala:517
-msgid "A video game player for GNOME"
-msgstr "Egy videojáték-lejátszó a GNOME-hoz"
+#: src/ui/application.vala:519
+#| msgid "Highscore"
+msgid "Highscore developers"
+msgstr "A Dicsőségtábla fejlesztői"
 
-#: src/ui/application.vala:521
-msgid "Learn more about Highscore"
-msgstr "Tudjon meg többet a Dicsőségtábláról"
-
-#: src/ui/application.vala:528
+#: src/ui/application.vala:526
 msgid "translator-credits"
 msgstr ""
 "Meskó Balázs <mesko.balazs at fsf dot hu>\n"
@@ -635,32 +640,32 @@ msgstr "Hozzáadás a gyűjteményhez"
 msgid "Search"
 msgstr "Keresés"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:640
+#: src/ui/collection-action-window.ui:105 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Nem találhatók gyűjtemények"
 
-#: src/ui/collection-action-window.ui:105
+#: src/ui/collection-action-window.ui:106
 msgid "Add a new collection to add games to it."
 msgstr "Adjon hozzá egy új gyűjteményt, hogy játékokat adhasson hozzá."
 
-#: src/ui/collection-action-window.ui:108
+#: src/ui/collection-action-window.ui:109
 msgid "Create Collection"
 msgstr "Gyűjtemény létrehozása"
 
-#: src/ui/collection-action-window.ui:109
-#: src/ui/collection-action-window.ui:173
+#: src/ui/collection-action-window.ui:110
+#: src/ui/collection-action-window.ui:174
 msgid "Create a collection"
 msgstr "Gyűjtemény létrehozása"
 
-#: src/ui/collection-action-window.ui:132
+#: src/ui/collection-action-window.ui:133
 msgid "Add a Collection"
 msgstr "Gyűjtemény hozzáadása"
 
-#: src/ui/collection-action-window.ui:148
+#: src/ui/collection-action-window.ui:149
 msgid "Enter a collection name"
 msgstr "Adja meg a gyűjtemény nevét"
 
-#: src/ui/collection-action-window.ui:172
+#: src/ui/collection-action-window.ui:173
 msgid "C_reate"
 msgstr "_Létrehozás"
 
@@ -714,7 +719,7 @@ msgid "Rename Collection"
 msgstr "Gyűjtemény átnevezése"
 
 #: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
-#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:79
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:77
 msgid "_Rename"
 msgstr "Át_nevezés"
 
@@ -806,7 +811,8 @@ msgstr "Helyreállítás"
 msgid "_Load"
 msgstr "_Betöltés"
 
-#: src/ui/display-view.ui:160
+#: src/ui/display-view.ui:160 src/ui/display-view.vala:402
+#: src/ui/display-view.vala:664
 msgid "_Restart"
 msgstr "Új_raindítás"
 
@@ -822,36 +828,45 @@ msgstr "Hoppá! A játék váratlanul összeomlott"
 msgid "Oops! Unable to run the game"
 msgstr "Hoppá! A játék nem futtatható"
 
-#: src/ui/display-view.vala:405 src/ui/display-view.vala:455
+#: src/ui/display-view.vala:398
 msgid "Resume last game?"
 msgstr "Folytatja a legutóbbi játékot?"
 
-#: src/ui/display-view.vala:408 src/ui/display-view.vala:682
-msgid "Restart"
-msgstr "Újraindítás"
+#: src/ui/display-view.vala:403
+#| msgid "Resume"
+msgid "Re_sume"
+msgstr "_Folytatás"
 
-#: src/ui/display-view.vala:409
-msgid "Resume"
-msgstr "Folytatás"
+#: src/ui/display-view.vala:443
+msgid "Resuming failed"
+msgstr "A folytatás nem sikerült"
 
-#: src/ui/display-view.vala:458
+#: src/ui/display-view.vala:444
+#| msgid "Are you sure you want to restart?"
+msgid "Do you want to restart the game?"
+msgstr "Újra szeretné indítani a játékot?"
+
+#: src/ui/display-view.vala:447 src/ui/display-view.vala:524
+#| msgid "Quit"
+msgid "_Quit"
+msgstr "_Kilépés"
+
+#: src/ui/display-view.vala:448
+#| msgctxt "Confirm controller configuration factory reset"
+#| msgid "_Reset"
 msgctxt "Resuming a game failed dialog"
-msgid "Reset"
-msgstr "Visszaállítás"
+msgid "_Reset"
+msgstr "_Visszaállítás"
 
-#: src/ui/display-view.vala:530
+#: src/ui/display-view.vala:519
 msgid "Are you sure you want to quit?"
 msgstr "Biztos, hogy ki szeretne lépni?"
 
-#: src/ui/display-view.vala:533 src/ui/display-view.vala:680
+#: src/ui/display-view.vala:520 src/ui/display-view.vala:660
 msgid "All unsaved progress will be lost."
 msgstr "Az összes nem mentett folyamat el fog veszni."
 
-#: src/ui/display-view.vala:535
-msgid "Quit"
-msgstr "Kilépés"
-
-#: src/ui/display-view.vala:677
+#: src/ui/display-view.vala:659
 msgid "Are you sure you want to restart?"
 msgstr "Biztosan újra szeretné indítani?"
 
@@ -1158,11 +1173,11 @@ msgstr "Érvénytelen név"
 msgid "A snapshot with this name already exists"
 msgstr "Már létezik ilyen nevű pillanatkép"
 
-#: src/ui/snapshots-list.ui:54
+#: src/ui/snapshots-list.ui:55
 msgid "Create new snapshot"
 msgstr "Új pillanatkép létrehozása"
 
-#: src/ui/snapshots-list.ui:86
+#: src/ui/snapshots-list.ui:84
 msgid "_Delete"
 msgstr "_Törlés"
 
