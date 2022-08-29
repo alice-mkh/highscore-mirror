@@ -1,16 +1,16 @@
 # Hungarian translation for gnome-games.
-# Copyright (C) 2016, 2017, 2018, 2019, 2020, 2021 Free Software Foundation, Inc.
+# Copyright (C) 2016, 2017, 2018, 2019, 2020, 2021, 2022 Free Software Foundation, Inc.
 # This file is distributed under the same license as the gnome-games package.
 #
-# Balázs Úr <ur.balazs at fsf dot hu>, 2016, 2017, 2018, 2019, 2020, 2021.
+# Balázs Úr <ur.balazs at fsf dot hu>, 2016, 2017, 2018, 2019, 2020, 2021, 2022.
 # Gabor Kelemen <kelemeng at ubuntu dot com>, 2017.
 # Balázs Meskó <mesko.balazs at fsf dot hu>, 2019, 2021.
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-games/issues\n"
-"POT-Creation-Date: 2021-02-18 19:01+0000\n"
-"PO-Revision-Date: 2021-02-18 23:09+0100\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
+"POT-Creation-Date: 2022-08-22 11:47+0000\n"
+"PO-Revision-Date: 2022-08-30 01:03+0200\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
 "Language: hu\n"
@@ -71,7 +71,7 @@ msgstr "Játékok elindítása"
 msgid "Resume your game to where you left it"
 msgstr "Játék folytatása, ahol abbahagyta"
 
-#: data/org.gnome.Games.appdata.xml.in.in:368
+#: data/org.gnome.Games.appdata.xml.in.in:262
 msgid "The GNOME Project"
 msgstr "A GNOME projekt"
 
@@ -166,7 +166,6 @@ msgid "MS-DOS"
 msgstr "MS-DOS"
 
 #: plugins/nintendo-3ds/src/nintendo-3ds-plugin.vala:7
-#| msgid "Nintendo DS"
 msgid "Nintendo 3DS"
 msgstr "Nintendo 3DS"
 
@@ -417,17 +416,24 @@ msgstr "Visszaállítja a gyári hozzárendelést ennél az irányítónál?"
 
 #: src/preferences/preferences-subpage-gamepad.vala:148
 #: src/preferences/preferences-subpage-keyboard.vala:130
-#| msgid "Your mapping will be lost."
 msgid "Your mapping will be lost"
 msgstr "A hozzárendelés el fog veszni"
 
 #: src/preferences/preferences-subpage-gamepad.vala:150
 #: src/preferences/preferences-subpage-keyboard.vala:132
-#| msgctxt "Confirm controller configuration factory reset"
-#| msgid "Reset"
 msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Visszaállítás"
+
+#: src/preferences/preferences-subpage-keyboard.ui:22
+#| msgid "Keyboard"
+msgid "Testing Keyboard"
+msgstr "Billentyűzet tesztelése"
+
+#: src/preferences/preferences-subpage-keyboard.ui:97
+#| msgid "Configuring %s"
+msgid "Configuring Keyboard"
+msgstr "Billentyűzet beállítása"
 
 #: src/preferences/preferences-window.ui:5
 #: src/preferences/preferences-window.ui:21
@@ -450,17 +456,17 @@ msgstr "Platformok"
 msgid "Import & Export"
 msgstr "Importálás és exportálás"
 
-#: src/retro/retro-runner.vala:124
+#: src/retro/retro-runner.vala:125
 #, c-format
 msgid "The system “%s” isn’t supported yet, but full support is planned."
 msgstr ""
 "A(z) „%s” rendszer még nem támogatott, de a teljes támogatás tervezett."
 
-#: src/retro/retro-runner.vala:126
+#: src/retro/retro-runner.vala:127
 msgid "The system isn’t supported yet, but full support is planned."
 msgstr "A rendszer még nem támogatott, de a teljes támogatás tervezett."
 
-#: src/retro/retro-runner.vala:485
+#: src/retro/retro-runner.vala:503
 msgid "Unknown platform"
 msgstr "Ismeretlen platform"
 
@@ -585,7 +591,6 @@ msgstr "Függőleges"
 #. * (which is the touch screen) is displayed to the right of the top
 #. * screen, making it comfortable for right-handed persons.
 #: src/screen-layout/screen-layout.vala:42
-#| msgid "Side by side"
 msgid "Side by side, right-handed"
 msgstr "Egymás mellett, jobbkezes"
 
@@ -595,7 +600,6 @@ msgstr "Egymás mellett, jobbkezes"
 #. * (which is the touch screen) is displayed to the left of the top
 #. * screen, making it comfortable for left-handed persons.
 #: src/screen-layout/screen-layout.vala:50
-#| msgid "Side by side"
 msgid "Side by side, left-handed"
 msgstr "Egymás mellett, balkezes"
 
@@ -837,44 +841,43 @@ msgid "_Snapshots"
 msgstr "_Pillanatképek"
 
 #: src/ui/display-view.vala:390
-#| msgid "Oops! The game “%s” crashed unexpectedly"
 msgid "Oops! The game crashed unexpectedly"
 msgstr "Hoppá! A játék váratlanul összeomlott"
 
-#: src/ui/display-view.vala:427
+#: src/ui/display-view.vala:429
 msgid "Oops! Unable to run the game"
 msgstr "Hoppá! A játék nem futtatható"
 
-#: src/ui/display-view.vala:447 src/ui/display-view.vala:497
+#: src/ui/display-view.vala:449 src/ui/display-view.vala:499
 msgid "Resume last game?"
 msgstr "Folytatja a legutóbbi játékot?"
 
-#: src/ui/display-view.vala:450 src/ui/display-view.vala:711
+#: src/ui/display-view.vala:452 src/ui/display-view.vala:713
 msgid "Restart"
 msgstr "Újraindítás"
 
-#: src/ui/display-view.vala:451
+#: src/ui/display-view.vala:453
 msgid "Resume"
 msgstr "Folytatás"
 
-#: src/ui/display-view.vala:500
+#: src/ui/display-view.vala:502
 msgctxt "Resuming a game failed dialog"
 msgid "Reset"
 msgstr "Visszaállítás"
 
-#: src/ui/display-view.vala:579
+#: src/ui/display-view.vala:581
 msgid "Are you sure you want to quit?"
 msgstr "Biztos, hogy ki szeretne lépni?"
 
-#: src/ui/display-view.vala:582 src/ui/display-view.vala:709
+#: src/ui/display-view.vala:584 src/ui/display-view.vala:711
 msgid "All unsaved progress will be lost."
 msgstr "Az összes nem mentett folyamat el fog veszni."
 
-#: src/ui/display-view.vala:584
+#: src/ui/display-view.vala:586
 msgid "Quit"
 msgstr "Kilépés"
 
-#: src/ui/display-view.vala:706
+#: src/ui/display-view.vala:708
 msgid "Are you sure you want to restart?"
 msgstr "Biztosan újra szeretné indítani?"
 
@@ -1005,7 +1008,6 @@ msgid "Right action button"
 msgstr "Jobb műveleti gomb"
 
 #: src/ui/help-overlay.ui:171
-#| msgid "Nintendo DS"
 msgid "Nintendo DS and 3DS"
 msgstr "Nintendo DS és 3DS"
 
