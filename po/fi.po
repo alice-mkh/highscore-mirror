@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2021-08-16 10:39+0000\n"
-"PO-Revision-Date: 2021-09-04 15:35+0300\n"
+"POT-Creation-Date: 2022-08-29 23:10+0000\n"
+"PO-Revision-Date: 2022-08-30 20:16+0300\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos+l10n@iki.fi>\n"
 "Language-Team: suomi <lokalisointi-lista@googlegroups.com>\n"
 "Language: fi\n"
@@ -16,11 +16,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.0\n"
+"X-Generator: Poedit 3.1.1\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
-#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:530 src/ui/collection-view.ui:26
+#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:46
+#: src/ui/application.vala:517 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Highscore"
 
@@ -73,32 +73,39 @@ msgstr "Retropelitoistin"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.World.Highscore.desktop.in.in:7
-#| msgid "game;videogame;video game;player;"
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;videogame;video game;player;retro;videopeli;"
 
-#: data/org.gnome.World.Highscore.gschema.xml:10 src/ui/display-view.ui:58
+#: data/org.gnome.World.Highscore.gschema.xml:10
+msgid "Library Paths"
+msgstr "Kirjastopolut"
+
+#: data/org.gnome.World.Highscore.gschema.xml:11
+msgid "The list of the game library paths."
+msgstr "Luettelo pelikirjastojen poluista."
+
+#: data/org.gnome.World.Highscore.gschema.xml:15 src/ui/display-view.ui:58
 msgid "Fullscreen"
 msgstr "Koko näyttö"
 
-#: data/org.gnome.World.Highscore.gschema.xml:11
+#: data/org.gnome.World.Highscore.gschema.xml:16
 msgid "Whether the games should be displayed in full screen or not."
 msgstr "Esitetäänkö pelit koko näytön tilassa vai ei."
 
-#: data/org.gnome.World.Highscore.gschema.xml:15
+#: data/org.gnome.World.Highscore.gschema.xml:20
 #: src/preferences/preferences-page-video.ui:12
 msgid "High-definition"
 msgstr "Korkea tarkkuus"
 
-#: data/org.gnome.World.Highscore.gschema.xml:16
+#: data/org.gnome.World.Highscore.gschema.xml:21
 msgid "Whether to use a high-definition internal resolution when possible."
 msgstr "Käytetäänkö sisäistä korkean tarkkuuden resoluutiota kun mahdollista."
 
-#: data/org.gnome.World.Highscore.gschema.xml:20
+#: data/org.gnome.World.Highscore.gschema.xml:25
 msgid "Video filter"
 msgstr "Videosuodatin"
 
-#: data/org.gnome.World.Highscore.gschema.xml:21
+#: data/org.gnome.World.Highscore.gschema.xml:26
 msgid ""
 "Filter for the game video output. Allowed values are: “smooth” (blurry "
 "pixels), “sharp” (blocky pixels), “crt” (CRT emulation)."
@@ -106,27 +113,27 @@ msgstr ""
 "Pelivideon ulostulon suodatin. Sallitut arvot: “smooth” (sumeat pikselit), "
 "“sharp” (lohkomaiset pikselit), “crt” (CRT-emulaatio)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:25
+#: data/org.gnome.World.Highscore.gschema.xml:30
 msgid "Window maximized"
 msgstr "Ikkuna suurennettu"
 
-#: data/org.gnome.World.Highscore.gschema.xml:26
+#: data/org.gnome.World.Highscore.gschema.xml:31
 msgid "Window maximized state."
 msgstr "Ikkunan suurentamisen tila."
 
-#: data/org.gnome.World.Highscore.gschema.xml:30
+#: data/org.gnome.World.Highscore.gschema.xml:35
 msgid "Window size"
 msgstr "Ikkunan koko"
 
-#: data/org.gnome.World.Highscore.gschema.xml:31
+#: data/org.gnome.World.Highscore.gschema.xml:36
 msgid "Window size (width and height)."
 msgstr "Ikkunan koko (leveys ja korkeus)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:37
+#: data/org.gnome.World.Highscore.gschema.xml:42
 msgid "Preferred core"
 msgstr "Ensisijainen ydin"
 
-#: data/org.gnome.World.Highscore.gschema.xml:38
+#: data/org.gnome.World.Highscore.gschema.xml:43
 msgid ""
 "Preferred Libretro core to be used for running games. A different core may "
 "be used if the preferred core is missing firmware."
@@ -272,87 +279,87 @@ msgstr "Neo Geo Pocket Color"
 msgid "Nintendo 3DS"
 msgstr "Nintendo 3DS"
 
-#: src/platforms/platform-register.vala:197
+#: src/platforms/platform-register.vala:198
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
-#: src/platforms/platform-register.vala:207
+#: src/platforms/platform-register.vala:208
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:219
+#: src/platforms/platform-register.vala:220
 msgid "Nintendo Entertainment System"
 msgstr "Nintendo Entertainment System"
 
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:228
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:238
+#: src/platforms/platform-register.vala:239
 msgid "Sega CD"
 msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" in most of the world
-#: src/platforms/platform-register.vala:249
+#: src/platforms/platform-register.vala:250
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:260
+#: src/platforms/platform-register.vala:261
 msgid "Genesis 32X"
 msgstr "Genesis 32X"
 
 #. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:269
+#: src/platforms/platform-register.vala:270
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:278
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: src/platforms/platform-register.vala:287
+#: src/platforms/platform-register.vala:288
 msgid "Sega Pico"
 msgstr "Sega Pico"
 
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:296
 msgid "SG-1000"
 msgstr "SG-1000"
 
 #. translators: known as "Super Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:305
 msgid "Super Nintendo Entertainment System"
 msgstr "Super Nintendo Entertainment System"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/platform-register.vala:313
+#: src/platforms/platform-register.vala:314
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:322
+#: src/platforms/platform-register.vala:323
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: src/platforms/platform-register.vala:332
+#: src/platforms/platform-register.vala:333
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:341
+#: src/platforms/platform-register.vala:342
 msgid "Wii"
 msgstr "Wii"
 
-#: src/platforms/platform-register.vala:350
+#: src/platforms/platform-register.vala:351
 msgid "WiiWare"
 msgstr "WiiWare"
 
-#: src/platforms/platform-register.vala:358
+#: src/platforms/platform-register.vala:359
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:367
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
@@ -420,7 +427,7 @@ msgstr "Kuvaputki (CRT)"
 
 #: src/preferences/preferences-subpage-gamepad.ui:19
 #: src/preferences/preferences-subpage-keyboard.ui:21
-#: src/ui/collection-action-window.ui:139 src/ui/collection-view.ui:148
+#: src/ui/collection-action-window.ui:140 src/ui/collection-view.ui:148
 #: src/ui/display-view.ui:28 src/ui/display-view.ui:83
 msgid "Back"
 msgstr "Takaisin"
@@ -458,21 +465,39 @@ msgstr "Testataan %s"
 msgid "Configuring %s"
 msgstr "Määritetään %s"
 
-#: src/preferences/preferences-subpage-gamepad.vala:147
-#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/preferences/preferences-subpage-gamepad.vala:143
+#: src/preferences/preferences-subpage-keyboard.vala:125
 msgid "Factory reset mapping for this controller?"
 msgstr "Palautetaanko tämän ohjaimen asetukset tehdasasetuksille?"
 
-#: src/preferences/preferences-subpage-gamepad.vala:150
-#: src/preferences/preferences-subpage-keyboard.vala:132
+#: src/preferences/preferences-subpage-gamepad.vala:144
+#: src/preferences/preferences-subpage-keyboard.vala:126
 msgid "Your mapping will be lost"
 msgstr "Ohjaimen asetukset nollataan"
 
-#: src/preferences/preferences-subpage-gamepad.vala:152
-#: src/preferences/preferences-subpage-keyboard.vala:134
+#: src/preferences/preferences-subpage-gamepad.vala:147
+#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/ui/application.vala:163 src/ui/application.vala:200
+#: src/ui/application.vala:215 src/ui/application.vala:245
+#: src/ui/application.vala:376 src/ui/collection-action-window.ui:26
+#: src/ui/collection-view.ui:194 src/ui/display-view.vala:523
+#: src/ui/display-view.vala:663
+msgid "_Cancel"
+msgstr "_Peru"
+
+#: src/preferences/preferences-subpage-gamepad.vala:148
+#: src/preferences/preferences-subpage-keyboard.vala:130
 msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Nollaa"
+
+#: src/preferences/preferences-subpage-keyboard.ui:15
+msgid "Testing Keyboard"
+msgstr "Testataan näppäimistöä"
+
+#: src/preferences/preferences-subpage-keyboard.ui:59
+msgid "Configuring Keyboard"
+msgstr "Määritetään näppäimistöä"
 
 #: src/preferences/preferences-window.ui:5
 msgid "Preferences"
@@ -519,93 +544,83 @@ msgstr "Vierekkäin, vasenkätinen"
 msgid "Single screen"
 msgstr "Yksi näyttö"
 
-#: src/ui/application.vala:35
+#: src/ui/application.vala:33
 msgid "Search term"
 msgstr "Hakuehto"
 
-#: src/ui/application.vala:36
+#: src/ui/application.vala:34
 msgid "Run a game by uid"
 msgstr "Suorita peli uid:n perusteella"
 
-#: src/ui/application.vala:162
+#: src/ui/application.vala:160
 msgid "Select game files"
 msgstr "Valitse pelitiedostot"
 
-#: src/ui/application.vala:165 src/ui/application.vala:222
-#: src/ui/application.vala:252 src/ui/collection-action-window.ui:26
-#: src/ui/collection-view.ui:194
-msgid "_Cancel"
-msgstr "_Peru"
-
-#: src/ui/application.vala:166 src/ui/collection-action-window.ui:33
+#: src/ui/application.vala:164 src/ui/application.vala:375
+#: src/ui/collection-action-window.ui:33
 msgid "_Add"
 msgstr "_Lisää"
 
-#: src/ui/application.vala:201
+#: src/ui/application.vala:196
 msgid "Import save data?"
 msgstr "Tuodaanko tallennustiedot?"
 
-#: src/ui/application.vala:204
+#: src/ui/application.vala:197
 msgid "This will replace existing saves and cannot be undone."
 msgstr ""
 "Tämä korvaa olemassa olevat tallennukset, eikä toimenpidettä voi perua."
 
-#: src/ui/application.vala:207 src/ui/application.vala:221
+#: src/ui/application.vala:201 src/ui/application.vala:214
 msgid "_Import"
 msgstr "_Tuo"
 
-#: src/ui/application.vala:218
+#: src/ui/application.vala:211
 msgid "Import save data"
 msgstr "Tuo pelitiedot"
 
-#: src/ui/application.vala:234
+#: src/ui/application.vala:227
 #, c-format
 msgid "Couldn’t import save data: %s"
 msgstr "Tallennustietoja ei voitu tuoda: %s"
 
-#: src/ui/application.vala:248
+#: src/ui/application.vala:241
 msgid "Export save data"
 msgstr "Vie pelitiedot"
 
-#: src/ui/application.vala:251
+#: src/ui/application.vala:244
 msgid "_Export"
 msgstr "_Vie"
 
-#: src/ui/application.vala:270
+#: src/ui/application.vala:263
 #, c-format
 msgid "Couldn’t export save data: %s"
 msgstr "Tallennustietoja ei voitu viedä: %s"
 
-#: src/ui/application.vala:304
+#: src/ui/application.vala:297
 #, c-format
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Tapahtui odottamaton virhe, kun yritettiin suorittaa %s"
 
-#: src/ui/application.vala:330
+#: src/ui/application.vala:321
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Peliä UID:llä “%s” ei löydy."
 
-#: src/ui/application.vala:407
-msgid "Couldn't find Tracker, automatic game discovery may not work."
-msgstr ""
-"Trackeria ei löytynyt, pelien automaattinen löytäminen ei välttämättä toimi."
+#: src/ui/application.vala:372
+msgid "Add Library Folder"
+msgstr "Lisää kirjastokansio"
 
-#: src/ui/application.vala:532
-msgid "A video game player for GNOME"
-msgstr "Videopelitoistin Gnomelle"
+#: src/ui/application.vala:519
+msgid "Highscore developers"
+msgstr "Highscoren kehittäjät"
 
-#: src/ui/application.vala:536
-msgid "Learn more about Highscore"
-msgstr "Lisätietoja Highscoresta"
-
-#: src/ui/application.vala:543
+#: src/ui/application.vala:526
 msgid "translator-credits"
 msgstr "Jiri Grönroos"
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Highscore is running
-#: src/ui/application-window.vala:216 src/ui/application-window.vala:235
+#: src/ui/application-window.vala:214 src/ui/application-window.vala:233
 msgid "Playing a game"
 msgstr "Peli meneillään"
 
@@ -618,40 +633,40 @@ msgstr "Lisää kokoelmaan"
 msgid "Search"
 msgstr "Etsi"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:628
+#: src/ui/collection-action-window.ui:105 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Kokoelmia ei löytynyt"
 
-#: src/ui/collection-action-window.ui:105
+#: src/ui/collection-action-window.ui:106
 msgid "Add a new collection to add games to it."
 msgstr "Lisää uusi kokoelma ja lisää pelejä siihen."
 
-#: src/ui/collection-action-window.ui:108
+#: src/ui/collection-action-window.ui:109
 msgid "Create Collection"
 msgstr "Luo kokoelma"
 
-#: src/ui/collection-action-window.ui:109
-#: src/ui/collection-action-window.ui:173
+#: src/ui/collection-action-window.ui:110
+#: src/ui/collection-action-window.ui:174
 msgid "Create a collection"
 msgstr "Luo kokoelma"
 
-#: src/ui/collection-action-window.ui:132
+#: src/ui/collection-action-window.ui:133
 msgid "Add a Collection"
 msgstr "Lisää kokoelma"
 
-#: src/ui/collection-action-window.ui:148
+#: src/ui/collection-action-window.ui:149
 msgid "Enter a collection name"
 msgstr "Anna nimi kokoelmalle"
 
-#: src/ui/collection-action-window.ui:172
+#: src/ui/collection-action-window.ui:173
 msgid "C_reate"
 msgstr "_Luo"
 
-#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:489
+#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:506
 msgid "Collection name cannot be empty"
 msgstr "Kokoelman nimi ei voi olla tyhjä"
 
-#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:493
+#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:510
 msgid "A collection with this name already exists"
 msgstr "Kokoelma samalla nimellä on jo olemassa"
 
@@ -696,8 +711,8 @@ msgstr "Valitse pelit"
 msgid "Rename Collection"
 msgstr "Nimeä kokoelma uudelleen"
 
-#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:408
-#: src/ui/snapshot-row.ui:99 src/ui/snapshots-list.ui:82
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:77
 msgid "_Rename"
 msgstr "_Nimeä uudelleen"
 
@@ -710,7 +725,7 @@ msgid "Try a different search."
 msgstr "Kokeile eri hakuehtoja."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:630
+#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Pelejä ei löytynyt"
 
@@ -720,64 +735,62 @@ msgid ""
 "Install games or add directories containing games to your search sources."
 msgstr "Asenna pelejä tai lisää pelejä sisältäviä kansioita hakulähteisiin."
 
-#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:592
+#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Pelit"
 
-#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:597
+#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Kokoelmat"
 
-#: src/ui/collection-view.ui:318
-msgid "Loading"
-msgstr "Ladataan"
-
-#: src/ui/collection-view.ui:366
-#| msgid "Import save data"
+#: src/ui/collection-view.ui:325
 msgid "_Import Save Data…"
 msgstr "_Tuo tallennustiedot…"
 
-#: src/ui/collection-view.ui:370
-#| msgid "Export save data"
+#: src/ui/collection-view.ui:329
 msgid "E_xport Save Data…"
 msgstr "_Vie tallennustiedot…"
 
-#: src/ui/collection-view.ui:376
+#: src/ui/collection-view.ui:335
 msgid "Pr_eferences"
 msgstr "_Asetukset"
 
-#: src/ui/collection-view.ui:380
+#: src/ui/collection-view.ui:339
 msgid "_Keyboard Shortcuts"
 msgstr "_Pikanäppäimet"
 
-#: src/ui/collection-view.ui:384
+#: src/ui/collection-view.ui:343
 msgid "_Help"
 msgstr "_Ohje"
 
-#: src/ui/collection-view.ui:388
+#: src/ui/collection-view.ui:347
 msgid "_About Highscore"
 msgstr "_Tietoja - Highscore"
 
-#: src/ui/collection-view.ui:396
+#: src/ui/collection-view.ui:355
 msgid "Select All"
 msgstr "Valitse kaikki"
 
-#: src/ui/collection-view.ui:400
+#: src/ui/collection-view.ui:359
 msgid "Select None"
 msgstr "Älä valitse mitään"
 
-#: src/ui/collection-view.ui:412
+#: src/ui/collection-view.ui:371
 msgid "R_emove"
 msgstr "P_oista"
 
-#: src/ui/collection-view.vala:541
+#: src/ui/collection-view.vala:431
+msgid "_Undo"
+msgstr "_Kumoa"
+
+#: src/ui/collection-view.vala:558
 #, c-format
 msgid "Selected %d item"
 msgid_plural "Selected %d items"
 msgstr[0] "Valittu %d kohde"
 msgstr[1] "Valittu %d kohdetta"
 
-#: src/ui/collection-view.vala:543
+#: src/ui/collection-view.vala:560
 msgid "Click on items to select them"
 msgstr "Napsauta kohteita valitaksesi ne"
 
@@ -789,7 +802,8 @@ msgstr "Palauta"
 msgid "_Load"
 msgstr "_Lataa"
 
-#: src/ui/display-view.ui:160
+#: src/ui/display-view.ui:160 src/ui/display-view.vala:402
+#: src/ui/display-view.vala:664
 msgid "_Restart"
 msgstr "_Käynnistä uudelleen"
 
@@ -805,36 +819,40 @@ msgstr "Voi ei! Peli kaatui yllättäen"
 msgid "Oops! Unable to run the game"
 msgstr "Hups! Pelin käynnistäminen ei onnistu"
 
-#: src/ui/display-view.vala:405 src/ui/display-view.vala:455
+#: src/ui/display-view.vala:398
 msgid "Resume last game?"
 msgstr "Jatketaanko viimeisintä peliä?"
 
-#: src/ui/display-view.vala:408 src/ui/display-view.vala:682
-msgid "Restart"
-msgstr "Aloita uudelleen"
+#: src/ui/display-view.vala:403
+msgid "Re_sume"
+msgstr "_Jatka"
 
-#: src/ui/display-view.vala:409
-msgid "Resume"
-msgstr "Jatka"
+#: src/ui/display-view.vala:443
+msgid "Resuming failed"
+msgstr "Jatkaminen epäonnistui"
 
-#: src/ui/display-view.vala:458
+#: src/ui/display-view.vala:444
+msgid "Do you want to restart the game?"
+msgstr "Haluatko käynnistää pelin uudelleen?"
+
+#: src/ui/display-view.vala:447 src/ui/display-view.vala:524
+msgid "_Quit"
+msgstr "_Lopeta"
+
+#: src/ui/display-view.vala:448
 msgctxt "Resuming a game failed dialog"
-msgid "Reset"
-msgstr "Nollaa"
+msgid "_Reset"
+msgstr "_Nollaa"
 
-#: src/ui/display-view.vala:530
+#: src/ui/display-view.vala:519
 msgid "Are you sure you want to quit?"
 msgstr "Haluatko varmasti lopettaa?"
 
-#: src/ui/display-view.vala:533 src/ui/display-view.vala:680
+#: src/ui/display-view.vala:520 src/ui/display-view.vala:660
 msgid "All unsaved progress will be lost."
 msgstr "Kaikki tallentamattomat tiedot katoavat."
 
-#: src/ui/display-view.vala:535
-msgid "Quit"
-msgstr "Lopeta"
-
-#: src/ui/display-view.vala:677
+#: src/ui/display-view.vala:659
 msgid "Are you sure you want to restart?"
 msgstr "Haluatko varmasti aloittaa uudelleen?"
 
@@ -1084,7 +1102,7 @@ msgstr "Poista valitut pelit suosikeista"
 msgid "Add selected games to favorites"
 msgstr "Lisää valitut pelit suosikkeihin"
 
-#: src/ui/snapshot-row.ui:77
+#: src/ui/snapshot-row.ui:78
 msgid "Name"
 msgstr "Nimi"
 
@@ -1139,17 +1157,13 @@ msgstr "Virheellinen nimi"
 msgid "A snapshot with this name already exists"
 msgstr "Tilannevedos samalla nimellä on jo olemassa"
 
-#: src/ui/snapshots-list.ui:57
+#: src/ui/snapshots-list.ui:55
 msgid "Create new snapshot"
 msgstr "Luo uusi tilannevedos"
 
-#: src/ui/snapshots-list.ui:89
+#: src/ui/snapshots-list.ui:84
 msgid "_Delete"
 msgstr "_Poista"
-
-#: src/ui/undo-notification.ui:23
-msgid "_Undo"
-msgstr "_Kumoa"
 
 #: src/utils/file-operations.vala:27
 #, c-format
@@ -1160,6 +1174,30 @@ msgstr "Virhe: %s (%d)"
 #, c-format
 msgid "Error writing “%s”: %s (%d)"
 msgstr "Virhe kirjoittaessa “%s”: %s (%d)"
+
+#~ msgid "Couldn't find Tracker, automatic game discovery may not work."
+#~ msgstr ""
+#~ "Trackeria ei löytynyt, pelien automaattinen löytäminen ei välttämättä "
+#~ "toimi."
+
+#~ msgid "A video game player for GNOME"
+#~ msgstr "Videopelitoistin Gnomelle"
+
+#~ msgid "Learn more about Highscore"
+#~ msgstr "Lisätietoja Highscoresta"
+
+#~ msgid "Loading"
+#~ msgstr "Ladataan"
+
+#~ msgid "Restart"
+#~ msgstr "Aloita uudelleen"
+
+#~ msgctxt "Resuming a game failed dialog"
+#~ msgid "Reset"
+#~ msgstr "Nollaa"
+
+#~ msgid "Quit"
+#~ msgstr "Lopeta"
 
 #~ msgid "Simple game launcher for GNOME"
 #~ msgstr "Yksinkertainen pelikäynnistin Gnomelle"
@@ -1223,9 +1261,6 @@ msgstr "Virhe kirjoittaessa “%s”: %s (%d)"
 
 #~ msgid "You have to use its own window to play it."
 #~ msgstr "Käytä pelin omaa ikkunaa pelaamiseen."
-
-#~ msgid "Resuming failed. Do you want to restart the game?"
-#~ msgstr "Palauttaminen epäonnistui. Haluatko käynnistää pelin uudelleen?"
 
 #~ msgid "Bottom to the right"
 #~ msgstr "Alempi oikealle"
@@ -1348,12 +1383,6 @@ msgstr "Virhe kirjoittaessa “%s”: %s (%d)"
 #~ msgid "No runner found"
 #~ msgstr "Pelejä ei löytynyt"
 
-#~ msgid "Testing Keyboard"
-#~ msgstr "Testataan näppäimistöä"
-
-#~ msgid "Configuring Keyboard"
-#~ msgstr "Määritetään näppäimistöä"
-
 #~ msgid "_Savestates"
 #~ msgstr "_Tallennustilanteet"
 
@@ -1417,9 +1446,6 @@ msgstr "Virhe kirjoittaessa “%s”: %s (%d)"
 
 #~ msgid "_Preferences"
 #~ msgstr "_Asetukset"
-
-#~ msgid "_Quit"
-#~ msgstr "_Lopeta"
 
 #~ msgid "Plugins"
 #~ msgstr "Liitännäiset"
