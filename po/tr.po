@@ -12,22 +12,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-04-18 18:22+0000\n"
-"PO-Revision-Date: 2022-06-14 21:09+0300\n"
-"Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
+"POT-Creation-Date: 2022-08-29 23:10+0000\n"
+"PO-Revision-Date: 2022-09-02 13:05+0300\n"
+"Last-Translator: Sabri Ünal <libreajans@gmail.com>\n"
 "Language-Team: Turkish <gnometurk@gnome.org>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 3.1.1\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
-#: data/org.gnome.World.Highscore.desktop.in.in:3
-#: src/ui/application.vala:48
-#: src/ui/application.vala:515
-#: src/ui/collection-view.ui:26
+#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:46
+#: src/ui/application.vala:517 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Yüksek Skor"
 
@@ -41,8 +39,14 @@ msgid "Highscore is a retro gaming application for the GNOME desktop."
 msgstr "Yüksek Skor, GNOME masaüstü için retro oyun uygulamasıdır."
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:15
-msgid "You want to install Highscore if you need a painless way to browse and play your retro games library, without bothering with advanced features such as speedrunning tools or video game development tools."
-msgstr "Hızlı bitirme veya video oyun geliştirme araçları gibi gelişmiş özelliklerle uğraşmadan retro oyun kitaplığınıza göz atmanın ve oynamanın sorunsuz bir yoluna gereksiniyorsanız Yüksek Skor’u kurmak istersiniz."
+msgid ""
+"You want to install Highscore if you need a painless way to browse and play "
+"your retro games library, without bothering with advanced features such as "
+"speedrunning tools or video game development tools."
+msgstr ""
+"Hızlı bitirme veya video oyun geliştirme araçları gibi gelişmiş özelliklerle "
+"uğraşmadan retro oyun kitaplığınıza göz atmanın ve oynamanın sorunsuz bir "
+"yoluna gereksiniyorsanız Yüksek Skor’u kurmak istersiniz."
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:20
 msgid "Features:"
@@ -75,57 +79,76 @@ msgstr "Retro oyun oynatıcı"
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.World.Highscore.desktop.in.in:7
 msgid "game;videogame;video game;player;retro;"
-msgstr "highscore;oyun;videooyun;vidyo oyun;video oyun;oynatıcı;videogame;video game;retro;eski oyun;eski;"
+msgstr ""
+"highscore;oyun;videooyun;vidyo oyun;video oyun;oynatıcı;videogame;video game;"
+"retro;eski oyun;eski;"
 
 #: data/org.gnome.World.Highscore.gschema.xml:10
-#: src/ui/display-view.ui:58
+msgid "Library Paths"
+msgstr "Kitaplık Yolları"
+
+#: data/org.gnome.World.Highscore.gschema.xml:11
+msgid "The list of the game library paths."
+msgstr "Oyun kitaplık yollarının listesi."
+
+#: data/org.gnome.World.Highscore.gschema.xml:15 src/ui/display-view.ui:58
 msgid "Fullscreen"
 msgstr "Tam ekran"
 
-#: data/org.gnome.World.Highscore.gschema.xml:11
+#: data/org.gnome.World.Highscore.gschema.xml:16
 msgid "Whether the games should be displayed in full screen or not."
 msgstr "Oyunların tam ekranda gösterilip gösterilmeyeceği."
 
-#: data/org.gnome.World.Highscore.gschema.xml:15
+#: data/org.gnome.World.Highscore.gschema.xml:20
 #: src/preferences/preferences-page-video.ui:12
 msgid "High-definition"
 msgstr "Yüksek çözünürlük"
 
-#: data/org.gnome.World.Highscore.gschema.xml:16
+#: data/org.gnome.World.Highscore.gschema.xml:21
 msgid "Whether to use a high-definition internal resolution when possible."
-msgstr "Olabildiğince yüksek çözünürlüklü iç çözünürlüğün kullanılıp kullanılmayacağı."
+msgstr ""
+"Olabildiğince yüksek çözünürlüklü iç çözünürlüğün kullanılıp "
+"kullanılmayacağı."
 
-#: data/org.gnome.World.Highscore.gschema.xml:20
+#: data/org.gnome.World.Highscore.gschema.xml:25
 msgid "Video filter"
 msgstr "Video süzgeci"
 
-#: data/org.gnome.World.Highscore.gschema.xml:21
-msgid "Filter for the game video output. Allowed values are: “smooth” (blurry pixels), “sharp” (blocky pixels), “crt” (CRT emulation)."
-msgstr "Oyun video çıktısı için süzgeç. İzin verilen değerler: “smooth” (bulanık pikseller), “sharp” (bodur pikseller), “crt” (CRT öykünümü)."
+#: data/org.gnome.World.Highscore.gschema.xml:26
+msgid ""
+"Filter for the game video output. Allowed values are: “smooth” (blurry "
+"pixels), “sharp” (blocky pixels), “crt” (CRT emulation)."
+msgstr ""
+"Oyun video çıktısı için süzgeç. İzin verilen değerler: “smooth” (bulanık "
+"pikseller), “sharp” (bodur pikseller), “crt” (CRT öykünümü)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:25
+#: data/org.gnome.World.Highscore.gschema.xml:30
 msgid "Window maximized"
 msgstr "Pencere büyültüldü"
 
-#: data/org.gnome.World.Highscore.gschema.xml:26
+#: data/org.gnome.World.Highscore.gschema.xml:31
 msgid "Window maximized state."
 msgstr "Pencere büyültülme durumu."
 
-#: data/org.gnome.World.Highscore.gschema.xml:30
+#: data/org.gnome.World.Highscore.gschema.xml:35
 msgid "Window size"
 msgstr "Pencere boyutu"
 
-#: data/org.gnome.World.Highscore.gschema.xml:31
+#: data/org.gnome.World.Highscore.gschema.xml:36
 msgid "Window size (width and height)."
 msgstr "Pencere boyutu (genişlik ve yükseklik)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:37
+#: data/org.gnome.World.Highscore.gschema.xml:42
 msgid "Preferred core"
 msgstr "Yeğlenen çekirdek"
 
-#: data/org.gnome.World.Highscore.gschema.xml:38
-msgid "Preferred Libretro core to be used for running games. A different core may be used if the preferred core is missing firmware."
-msgstr "Oyun çalıştırmak için yeğlenen Libretro çekirdeği. Yeğlenen çekirdek donanım yazılımı eksikse, başka çekirdek kullanılabilir."
+#: data/org.gnome.World.Highscore.gschema.xml:43
+msgid ""
+"Preferred Libretro core to be used for running games. A different core may "
+"be used if the preferred core is missing firmware."
+msgstr ""
+"Oyun çalıştırmak için yeğlenen Libretro çekirdeği. Yeğlenen çekirdek donanım "
+"yazılımı eksikse, başka çekirdek kullanılabilir."
 
 #: src/collection/dummy-add-collection.vala:9
 msgid "Add Collection"
@@ -152,8 +175,7 @@ msgstr "Sistem henüz desteklenmiyor ancak tam destek planlanmaktadır."
 msgid "Unknown platform"
 msgstr "Bilinmeyen platform"
 
-#: src/core/snapshot-manager.vala:85
-#: src/core/snapshot-manager.vala:110
+#: src/core/snapshot-manager.vala:85 src/core/snapshot-manager.vala:110
 #, c-format
 msgid "New snapshot %s"
 msgstr "Yeni anlık görüntü %s"
@@ -265,87 +287,87 @@ msgstr "Neo Geo Pocket Color"
 msgid "Nintendo 3DS"
 msgstr "Nintendo 3DS"
 
-#: src/platforms/platform-register.vala:197
+#: src/platforms/platform-register.vala:198
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
-#: src/platforms/platform-register.vala:207
+#: src/platforms/platform-register.vala:208
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:219
+#: src/platforms/platform-register.vala:220
 msgid "Nintendo Entertainment System"
 msgstr "Nintendo Entertainment System"
 
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:228
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:238
+#: src/platforms/platform-register.vala:239
 msgid "Sega CD"
 msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" in most of the world
-#: src/platforms/platform-register.vala:249
+#: src/platforms/platform-register.vala:250
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:260
+#: src/platforms/platform-register.vala:261
 msgid "Genesis 32X"
 msgstr "Genesis 32X"
 
 #. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:269
+#: src/platforms/platform-register.vala:270
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:278
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: src/platforms/platform-register.vala:287
+#: src/platforms/platform-register.vala:288
 msgid "Sega Pico"
 msgstr "Sega Pico"
 
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:296
 msgid "SG-1000"
 msgstr "SG-1000"
 
 #. translators: known as "Super Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:305
 msgid "Super Nintendo Entertainment System"
 msgstr "Super Nintendo Entertainment System"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/platform-register.vala:313
+#: src/platforms/platform-register.vala:314
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:322
+#: src/platforms/platform-register.vala:323
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: src/platforms/platform-register.vala:332
+#: src/platforms/platform-register.vala:333
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:341
+#: src/platforms/platform-register.vala:342
 msgid "Wii"
 msgstr "Wii"
 
-#: src/platforms/platform-register.vala:350
+#: src/platforms/platform-register.vala:351
 msgid "WiiWare"
 msgstr "WiiWare"
 
-#: src/platforms/platform-register.vala:358
+#: src/platforms/platform-register.vala:359
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:367
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
@@ -413,10 +435,8 @@ msgstr "CRT"
 
 #: src/preferences/preferences-subpage-gamepad.ui:19
 #: src/preferences/preferences-subpage-keyboard.ui:21
-#: src/ui/collection-action-window.ui:139
-#: src/ui/collection-view.ui:148
-#: src/ui/display-view.ui:28
-#: src/ui/display-view.ui:83
+#: src/ui/collection-action-window.ui:140 src/ui/collection-view.ui:148
+#: src/ui/display-view.ui:28 src/ui/display-view.ui:83
 msgid "Back"
 msgstr "Geri"
 
@@ -453,18 +473,28 @@ msgstr "%s Sınama"
 msgid "Configuring %s"
 msgstr "%s Yapılandırma"
 
-#: src/preferences/preferences-subpage-gamepad.vala:147
-#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/preferences/preferences-subpage-gamepad.vala:143
+#: src/preferences/preferences-subpage-keyboard.vala:125
 msgid "Factory reset mapping for this controller?"
 msgstr "Bu denetleyici için tuş eşlemeleri sıfırlansın mı?"
 
-#: src/preferences/preferences-subpage-gamepad.vala:150
-#: src/preferences/preferences-subpage-keyboard.vala:132
+#: src/preferences/preferences-subpage-gamepad.vala:144
+#: src/preferences/preferences-subpage-keyboard.vala:126
 msgid "Your mapping will be lost"
 msgstr "Tuş eşlemeniz kaybolacak"
 
-#: src/preferences/preferences-subpage-gamepad.vala:152
-#: src/preferences/preferences-subpage-keyboard.vala:134
+#: src/preferences/preferences-subpage-gamepad.vala:147
+#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/ui/application.vala:163 src/ui/application.vala:200
+#: src/ui/application.vala:215 src/ui/application.vala:245
+#: src/ui/application.vala:376 src/ui/collection-action-window.ui:26
+#: src/ui/collection-view.ui:194 src/ui/display-view.vala:523
+#: src/ui/display-view.vala:663
+msgid "_Cancel"
+msgstr "_İptal"
+
+#: src/preferences/preferences-subpage-gamepad.vala:148
+#: src/preferences/preferences-subpage-keyboard.vala:130
 msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Sıfırla"
@@ -486,8 +516,7 @@ msgid "Change Screen"
 msgstr "Ekranı Değiştir"
 
 #. Translators: This is displayed in the shortcuts window. This corresponds to the screens layout for the Nintendo DS and 3DS.
-#: src/screen-layout/screen-layout-switcher.ui:20
-#: src/ui/help-overlay.ui:153
+#: src/screen-layout/screen-layout-switcher.ui:20 src/ui/help-overlay.ui:153
 msgid "Screen Layout"
 msgstr "Ekran Düzeni"
 
@@ -523,90 +552,77 @@ msgstr "Yan yana, sol elle"
 msgid "Single screen"
 msgstr "Tek ekran"
 
-#: src/ui/application.vala:35
+#: src/ui/application.vala:33
 msgid "Search term"
 msgstr "Arama terimi"
 
-#: src/ui/application.vala:36
+#: src/ui/application.vala:34
 msgid "Run a game by uid"
 msgstr "Kimliğe göre oyun çalıştır"
 
-#: src/ui/application.vala:162
+#: src/ui/application.vala:160
 msgid "Select game files"
 msgstr "Oyun dosyaları seç"
 
-#: src/ui/application.vala:165
-#: src/ui/application.vala:222
-#: src/ui/application.vala:252
-#: src/ui/collection-action-window.ui:26
-#: src/ui/collection-view.ui:194
-msgid "_Cancel"
-msgstr "_İptal"
-
-#: src/ui/application.vala:166
+#: src/ui/application.vala:164 src/ui/application.vala:375
 #: src/ui/collection-action-window.ui:33
 msgid "_Add"
 msgstr "_Ekle"
 
-#: src/ui/application.vala:201
+#: src/ui/application.vala:196
 msgid "Import save data?"
 msgstr "Kaydetme verisi içe aktarılsın mı?"
 
-#: src/ui/application.vala:204
+#: src/ui/application.vala:197
 msgid "This will replace existing saves and cannot be undone."
 msgstr "Bu, var olan kaydetmelerin yerine geçer ve geri alınamaz."
 
-#: src/ui/application.vala:207
-#: src/ui/application.vala:221
+#: src/ui/application.vala:201 src/ui/application.vala:214
 msgid "_Import"
 msgstr "İçe _Aktar"
 
-#: src/ui/application.vala:218
+#: src/ui/application.vala:211
 msgid "Import save data"
 msgstr "Kaydetme verisini içe aktar"
 
-#: src/ui/application.vala:234
+#: src/ui/application.vala:227
 #, c-format
 msgid "Couldn’t import save data: %s"
 msgstr "Kayıt verisi içe aktarılamadı: %s"
 
-#: src/ui/application.vala:248
+#: src/ui/application.vala:241
 msgid "Export save data"
 msgstr "Kaydetme verisini dışa aktar"
 
-#: src/ui/application.vala:251
+#: src/ui/application.vala:244
 msgid "_Export"
 msgstr "Dışa _Aktar"
 
-#: src/ui/application.vala:270
+#: src/ui/application.vala:263
 #, c-format
 msgid "Couldn’t export save data: %s"
 msgstr "Kayıt verisi dışa aktarılamadı: %s"
 
-#: src/ui/application.vala:304
+#: src/ui/application.vala:297
 #, c-format
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "%s çalıştırılırken beklenmeyen hata oluştu"
 
-#: src/ui/application.vala:328
+#: src/ui/application.vala:321
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "“%s” kimlikli oyun bulunamadı"
 
-#: src/ui/application.vala:405
-msgid "Couldn't find Tracker, automatic game discovery may not work."
-msgstr "Tracker bulunamadı, kendiliğinden oyun keşfi çalışmayabilir."
+#: src/ui/application.vala:372
+msgid "Add Library Folder"
+msgstr "Kitaplık Klasörü Ekle"
 
-#: src/ui/application.vala:517
-msgid "A video game player for GNOME"
-msgstr "GNOME için video oyun oynatıcı"
-
-#: src/ui/application.vala:521
-msgid "Learn more about Highscore"
-msgstr "Yüksek Skor hakkında daha çok öğren"
+#: src/ui/application.vala:519
+msgid "Highscore developers"
+msgstr "Yüksek skor geliştiricileri"
 
 # Header bilgisinden güncellemeyi unutmayın.
-#: src/ui/application.vala:528
+#: src/ui/application.vala:526
 msgid "translator-credits"
 msgstr ""
 "Ertan Kurt <ertank@gmail.com>\n"
@@ -616,60 +632,53 @@ msgstr ""
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Highscore is running
-#: src/ui/application-window.vala:214
-#: src/ui/application-window.vala:233
+#: src/ui/application-window.vala:214 src/ui/application-window.vala:233
 msgid "Playing a game"
 msgstr "Oyun oynama"
 
-#: src/ui/collection-action-window.ui:5
-#: src/ui/collection-action-window.ui:21
+#: src/ui/collection-action-window.ui:5 src/ui/collection-action-window.ui:21
 msgid "Add to Collection"
 msgstr "Derlemeye Ekle"
 
-#: src/ui/collection-action-window.ui:45
-#: src/ui/collection-view.ui:66
-#: src/ui/collection-view.ui:172
-#: src/ui/collection-view.ui:202
+#: src/ui/collection-action-window.ui:45 src/ui/collection-view.ui:66
+#: src/ui/collection-view.ui:172 src/ui/collection-view.ui:202
 msgid "Search"
 msgstr "Ara"
 
-#: src/ui/collection-action-window.ui:104
-#: src/ui/collection-view.vala:640
+#: src/ui/collection-action-window.ui:105 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Derleme bulunamadı"
 
-#: src/ui/collection-action-window.ui:105
+#: src/ui/collection-action-window.ui:106
 msgid "Add a new collection to add games to it."
 msgstr "Oyun eklemek için yeni derleme ekle."
 
-#: src/ui/collection-action-window.ui:108
+#: src/ui/collection-action-window.ui:109
 msgid "Create Collection"
 msgstr "Derleme Oluştur"
 
-#: src/ui/collection-action-window.ui:109
-#: src/ui/collection-action-window.ui:173
+#: src/ui/collection-action-window.ui:110
+#: src/ui/collection-action-window.ui:174
 msgid "Create a collection"
 msgstr "Derleme oluştur"
 
-#: src/ui/collection-action-window.ui:132
+#: src/ui/collection-action-window.ui:133
 msgid "Add a Collection"
 msgstr "Derleme Ekle"
 
-#: src/ui/collection-action-window.ui:148
+#: src/ui/collection-action-window.ui:149
 msgid "Enter a collection name"
 msgstr "Derleme adı gir"
 
-#: src/ui/collection-action-window.ui:172
+#: src/ui/collection-action-window.ui:173
 msgid "C_reate"
 msgstr "Oluştu_r"
 
-#: src/ui/collection-action-window.vala:249
-#: src/ui/collection-view.vala:506
+#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:506
 msgid "Collection name cannot be empty"
 msgstr "Derleme adı boş olamaz"
 
-#: src/ui/collection-action-window.vala:256
-#: src/ui/collection-view.vala:510
+#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:510
 msgid "A collection with this name already exists"
 msgstr "Bu adda bir derleme zaten var."
 
@@ -701,13 +710,11 @@ msgid "Add game files…"
 msgstr "Oyun dosyaları ekle…"
 
 #. Translators: tooltip for the application menu button
-#: src/ui/collection-view.ui:52
-#: src/ui/display-view.ui:44
+#: src/ui/collection-view.ui:52 src/ui/display-view.ui:44
 msgid "Menu"
 msgstr "Menü"
 
-#: src/ui/collection-view.ui:61
-#: src/ui/collection-view.ui:165
+#: src/ui/collection-view.ui:61 src/ui/collection-view.ui:165
 msgid "Select games"
 msgstr "Oyunları seç"
 
@@ -715,10 +722,8 @@ msgstr "Oyunları seç"
 msgid "Rename Collection"
 msgstr "Derlemeyi Yeniden Adlandır"
 
-#: src/ui/collection-view.ui:112
-#: src/ui/collection-view.ui:367
-#: src/ui/snapshot-row.ui:100
-#: src/ui/snapshots-list.ui:79
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:77
 msgid "_Rename"
 msgstr "Yeniden _Adlandır"
 
@@ -731,23 +736,22 @@ msgid "Try a different search."
 msgstr "Başka arama deneyin."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242
-#: src/ui/collection-view.vala:642
+#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Oyun bulunamadı"
 
 #. Translators: This is displayed when the games library is empty.
 #: src/ui/collection-view.ui:243
-msgid "Install games or add directories containing games to your search sources."
-msgstr "Oyun kurun veya arama kaynaklarınız için oyunları içeren dizinleri ekleyin."
+msgid ""
+"Install games or add directories containing games to your search sources."
+msgstr ""
+"Oyun kurun veya arama kaynaklarınız için oyunları içeren dizinleri ekleyin."
 
-#: src/ui/collection-view.ui:254
-#: src/ui/collection-view.vala:604
+#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Oyunlar"
 
-#: src/ui/collection-view.ui:284
-#: src/ui/collection-view.vala:609
+#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Derlemeler"
 
@@ -809,7 +813,8 @@ msgstr "Geri Yükle"
 msgid "_Load"
 msgstr "Yük_le"
 
-#: src/ui/display-view.ui:160
+#: src/ui/display-view.ui:160 src/ui/display-view.vala:402
+#: src/ui/display-view.vala:664
 msgid "_Restart"
 msgstr "_Yeniden Başlat"
 
@@ -825,39 +830,40 @@ msgstr "Hata! Oyun beklenmedik biçimde çöktü"
 msgid "Oops! Unable to run the game"
 msgstr "Hayda! Oyun çalıştırılamıyor"
 
-#: src/ui/display-view.vala:405
-#: src/ui/display-view.vala:455
+#: src/ui/display-view.vala:398
 msgid "Resume last game?"
 msgstr "Son oyunu sürdür?"
 
-#: src/ui/display-view.vala:408
-#: src/ui/display-view.vala:682
-msgid "Restart"
-msgstr "Yeniden Başlat"
+#: src/ui/display-view.vala:403
+msgid "Re_sume"
+msgstr "_Sürdür"
 
-#: src/ui/display-view.vala:409
-msgid "Resume"
-msgstr "Sürdür"
+#: src/ui/display-view.vala:443
+msgid "Resuming failed"
+msgstr "Sürdürülemedi"
 
-#: src/ui/display-view.vala:458
+#: src/ui/display-view.vala:444
+msgid "Do you want to restart the game?"
+msgstr "Oyunu yeniden başlatmak ister misiniz?"
+
+#: src/ui/display-view.vala:447 src/ui/display-view.vala:524
+msgid "_Quit"
+msgstr "_Çık"
+
+#: src/ui/display-view.vala:448
 msgctxt "Resuming a game failed dialog"
-msgid "Reset"
-msgstr "Sıfırla"
+msgid "_Reset"
+msgstr "_Sıfırla"
 
-#: src/ui/display-view.vala:530
+#: src/ui/display-view.vala:519
 msgid "Are you sure you want to quit?"
 msgstr "Çıkmak istediğinize emin misiniz?"
 
-#: src/ui/display-view.vala:533
-#: src/ui/display-view.vala:680
+#: src/ui/display-view.vala:520 src/ui/display-view.vala:660
 msgid "All unsaved progress will be lost."
 msgstr "Tüm kaydedilmemiş ilerleme kaybolacak."
 
-#: src/ui/display-view.vala:535
-msgid "Quit"
-msgstr "Çık"
-
-#: src/ui/display-view.vala:677
+#: src/ui/display-view.vala:659
 msgid "Are you sure you want to restart?"
 msgstr "Yeniden başlatmak istediğinize emin misiniz?"
 
@@ -879,8 +885,7 @@ msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Çık"
 
-#: src/ui/help-overlay.ui:30
-#: src/ui/help-overlay.ui:216
+#: src/ui/help-overlay.ui:30 src/ui/help-overlay.ui:216
 msgid "Collection"
 msgstr "Derleme"
 
@@ -894,8 +899,7 @@ msgctxt "shortcut window"
 msgid "Show Shortcuts"
 msgstr "Kısayolları göster"
 
-#: src/ui/help-overlay.ui:47
-#: src/ui/help-overlay.ui:55
+#: src/ui/help-overlay.ui:47 src/ui/help-overlay.ui:55
 msgctxt "shortcut window"
 msgid "Navigate"
 msgstr "Dolaş"
@@ -920,8 +924,7 @@ msgctxt "shortcut window"
 msgid "Front shoulder buttons"
 msgstr "Ön omuz düğmeleri"
 
-#: src/ui/help-overlay.ui:71
-#: src/ui/help-overlay.ui:79
+#: src/ui/help-overlay.ui:71 src/ui/help-overlay.ui:79
 msgctxt "shortcut window"
 msgid "Start game"
 msgstr "Oyunu başlat"
@@ -931,8 +934,7 @@ msgctxt "shortcut window"
 msgid "Start button"
 msgstr "Başlat düğmesi"
 
-#: src/ui/help-overlay.ui:80
-#: src/ui/help-overlay.ui:131
+#: src/ui/help-overlay.ui:80 src/ui/help-overlay.ui:131
 msgctxt "shortcut window"
 msgid "Bottom action button"
 msgstr "Orta eylem düğmesi"
@@ -1003,8 +1005,7 @@ msgstr "Dikey"
 
 #. Translators: This describes the layout for the Nintendo DS and 3DS emulators. This setting means the two screens are displayed side by side
 #. Translators: This describes the Nintendo DS and 3DS screens layout, side by side
-#: src/ui/help-overlay.ui:162
-#: src/ui/help-overlay.ui:169
+#: src/ui/help-overlay.ui:162 src/ui/help-overlay.ui:169
 msgctxt "shortcut window"
 msgid "Side by side"
 msgstr "Yan yana"
@@ -1092,8 +1093,7 @@ msgstr "Derlemeye _Ekle"
 msgid "Add selected games to a collection"
 msgstr "Seçilen oyunları derlemeye ekle"
 
-#: src/ui/selection-action-bar.ui:70
-#: src/ui/selection-action-bar.ui:82
+#: src/ui/selection-action-bar.ui:70 src/ui/selection-action-bar.ui:82
 msgid "_Remove"
 msgstr "_Kaldır"
 
@@ -1117,8 +1117,7 @@ msgstr "Seçili oyunları gözdelere ekle"
 msgid "Name"
 msgstr "Ad"
 
-#: src/ui/snapshot-row.vala:31
-#: src/ui/snapshot-row.vala:121
+#: src/ui/snapshot-row.vala:31 src/ui/snapshot-row.vala:121
 msgid "Autosave"
 msgstr "Kendiliğinden Kaydet"
 
@@ -1169,11 +1168,11 @@ msgstr "Geçersiz ad"
 msgid "A snapshot with this name already exists"
 msgstr "Bu adda bir anlık görüntü zaten var."
 
-#: src/ui/snapshots-list.ui:54
+#: src/ui/snapshots-list.ui:55
 msgid "Create new snapshot"
 msgstr "Yeni anlık görüntü oluştur"
 
-#: src/ui/snapshots-list.ui:86
+#: src/ui/snapshots-list.ui:84
 msgid "_Delete"
 msgstr "_Sil"
 
@@ -1186,284 +1185,3 @@ msgstr "Hata: %s (%d)"
 #, c-format
 msgid "Error writing “%s”: %s (%d)"
 msgstr "“%s” yazılırken hata: %s (%d)"
-
-#~ msgid "Simple game launcher for GNOME"
-#~ msgstr "GNOME için basit oyun başlatıcısı"
-
-#~ msgid ""
-#~ "Games is a GNOME 3 application to browse your video games library and to "
-#~ "easily pick and play a game from it. It aims to do for games what Music "
-#~ "already does for your music library."
-#~ msgstr ""
-#~ "Oyunlar, video oyun kitaplığınıza göz atabileceğiniz ve kolayca oyun "
-#~ "seçip oynayabileceğiniz bir GNOME 3 uygulamasıdır. Müzik, müzik "
-#~ "kitaplığınız için ne yapıyorsa aynısını oyunlar için yapmayı hedefliyor."
-
-#~ msgid "View and play your video games collection"
-#~ msgstr "Video oyun derleminizi görün ve oynayın"
-
-#~ msgid "Desktop"
-#~ msgstr "Masaüstü"
-
-#~ msgid "Libretro"
-#~ msgstr "Libretro"
-
-#~ msgid "LÖVE"
-#~ msgstr "LÖVE"
-
-#~ msgid "Steam"
-#~ msgstr "Steam"
-
-#~ msgid "Use the game’s own window to play it"
-#~ msgstr "Oynamak için oyunun kendi penceresini kullan"
-
-#~ msgid "This game isn’t integrated with GNOME Games."
-#~ msgstr "Bu oyun GNOME Oyunlar ile tümleşmemiş."
-
-#~ msgid "Unknown"
-#~ msgstr "Bilinmeyen"
-
-#~ msgid ""
-#~ "Export save states and in-game saves. This can be used for moving the "
-#~ "data to another device or for restoring it later. Desktop, Steam and LÖVE "
-#~ "games cannot be exported."
-#~ msgstr ""
-#~ "Yedekleme durumları ve oyun içi kaydetmeleri dışa aktarır. Bu işlem, "
-#~ "verileri başka bir aygıta taşımak veya daha sonra geri yüklemek için "
-#~ "kullanılabilir. Masaüstü, Steam ve LÖVE oyunları dışa aktarılamaz."
-
-#~ msgid "Import & Export"
-#~ msgstr "İçeriye / Dışarıya Aktar"
-
-#~ msgid "DOOM"
-#~ msgstr "DOOM"
-
-#~ msgid "GNOME Games"
-#~ msgstr "GNOME Oyunlar"
-
-#~ msgid "Loading"
-#~ msgstr "Yükleniyor"
-
-#~ msgid "_About Games"
-#~ msgstr "Oyunlar _Hakkında"
-
-#~ msgid "You have to use its own window to play it."
-#~ msgstr "Oynamak için kendi penceresini kullanmalısınız."
-
-#~ msgid "Resuming failed. Do you want to restart the game?"
-#~ msgstr "Sürdürme başarısız. Oyunu yeniden başlatmak ister misiniz?"
-
-#~ msgid "Bottom to the right"
-#~ msgstr "Alttan sağa"
-
-#~ msgid "Bottom to the left"
-#~ msgstr "Alttan sola"
-
-#~ msgid "Oops! Unable to run “%s”"
-#~ msgstr "Hayda! “%s” çalıştırılamıyor"
-
-#~ msgid "Invalid command “%s”."
-#~ msgstr "Geçersiz komut “%s”."
-
-#~ msgid "Tracker listed file not found: “%s”."
-#~ msgstr "Tracker tarafından listelenen dosya bulunamadı: “%s”."
-
-#~ msgid "Couldn’t parse desktop entry “%s”."
-#~ msgstr "“%s” masaüstü girdisi ayrıştırılamadı."
-
-#~ msgid "“%s” shouldn’t be displayed."
-#~ msgstr "“%s” görüntülenmemeli."
-
-#~ msgid "“%s” is hidden."
-#~ msgstr "“%s” gizli."
-
-#~ msgid "“%s” has blacklisted category “%s”."
-#~ msgstr "“%s”, karalisteli “%s” kategorisinde."
-
-#~ msgid "“%s” has blacklisted executable “%s”."
-#~ msgstr "“%s”, karalisteli “%s” çalıştırılabilir listesinde."
-
-#~ msgid "“%s” is blacklisted."
-#~ msgstr "“%s” karalistede."
-
-#~ msgid "The file doesn’t have a Dreamcast header."
-#~ msgstr "Dosyanın Dreamcast başlığı yok."
-
-#~ msgid "The file doesn’t have a Game Cube header."
-#~ msgstr "Dosyanın Game Cube başlığı yok."
-
-#~ msgid "This doesn’t represent a valid LÖVE package: “%s”."
-#~ msgstr "Bu geçerli bir LÖVE paketini temsil etmiyor: “%s”."
-
-#~ msgid "Invalid MAME game id “%s” for “%s”."
-#~ msgstr "“%2$s” için geçersiz MAME oyun kimliği “%1$s”."
-
-#~ msgid "Not a PlayStation disc: “%s”."
-#~ msgstr "PlayStation diski değil: “%s”."
-
-#~ msgid "Invalid PlayStation header: disc ID not found in “%s”."
-#~ msgstr "Geçersiz PlayStation başlığı: “%s” içinde disk kimliği bulunamadı."
-
-#~ msgid "The file doesn’t have a Genesis/Sega 32X/Sega CD/Sega Pico header."
-#~ msgstr "Dosyanın Genesis/Sega 32X/Sega CD/Sega Pico başlığı yok."
-
-#~ msgid "The file “%s” doesn’t have a track."
-#~ msgstr "“%s” dosyasının izi yok."
-
-#~ msgid "The file “%s” doesn’t have a valid binary file format."
-#~ msgstr "“%s” dosyasının geçerli ikili dosya biçimi yok."
-
-#~ msgid "The file “%s” doesn’t have a valid track mode for track %d."
-#~ msgstr "“%s” dosyasının %d izi için geçerli iz kipi yok."
-
-#~ msgid "The file doesn’t have a Sega Saturn header."
-#~ msgstr "Dosyanın Sega Saturn başlığı yok."
-
-#~ msgid "The file “%s” doesn’t have a valid Sega Saturn binary file."
-#~ msgstr "“%s” dosyasının geçerli Sega Saturn ikili dosyası yok."
-
-#~ msgid "File “%s” doesn’t exist."
-#~ msgstr "“%s” dosyası yok."
-
-#~ msgid "Unexpected token '{'."
-#~ msgstr "Beklenmeyen işaret '{'."
-
-#~ msgid "Unexpected end of tokens."
-#~ msgstr "Beklenmeyen işaret sonu."
-
-#~ msgid "Unexpected token '}'."
-#~ msgstr "Beklenmeyen işaret '{'."
-
-#~ msgid "The file is too short."
-#~ msgstr "Dosya çok kısa."
-
-#~ msgid "Invalid Virtual Boy ROM header size: %s"
-#~ msgstr "Geçersiz Virtual Boy ROM başlık boyutu: %s"
-
-#~ msgid "Invalid Virtual Boy ROM header size."
-#~ msgstr "Geçersiz Virtual Boy ROM başlık boyutu."
-
-#~ msgid "The file doesn’t have a Virtual Boy ROM header."
-#~ msgstr "Dosyanın Virtual Boy ROM başlığı yok."
-
-#~ msgid "Couldn’t get file size: %s"
-#~ msgstr "Dosya boyutu alınamadı: %s"
-
-#~ msgid "Couldn’t read file: %s"
-#~ msgstr "Dosya okunamadı: %s"
-
-#~ msgid "Invalid Wii header size: %s"
-#~ msgstr "Geçersiz Wii başlık boyutu: %s"
-
-#~ msgid "The file doesn’t have a Wii header."
-#~ msgstr "Dosyanın Wii başlığı yok."
-
-#~ msgid "The game doesn’t have a valid command."
-#~ msgstr "Oyunun geçerli komutu yok."
-
-#~ msgid "Couldn’t run “%s”: execution failed."
-#~ msgstr "“%s” çalıştırılamadı: çalıştırma başarısız."
-
-#~ msgid "Invalid media index %u."
-#~ msgstr "Geçersiz ortam indeksi %u."
-
-#~ msgid "Invalid plugin descriptor: %s"
-#~ msgstr "Geçersiz eklenti açıklayıcı: %s"
-
-#~ msgid "Couldn’t create a new instance of plugin in “%s”."
-#~ msgstr "“%s” içinde eklentinin yeni örneği oluşturulamadı."
-
-#~ msgid "No game title found for disc ID “%s”."
-#~ msgstr "“%s” disk kimliği için oyun başlığı bulunamadı."
-
-#~ msgid "No disc title found for disc ID “%s”."
-#~ msgstr "“%s” disk kimliği için disk başlığı bulunamadı."
-
-#~ msgid "No disc set ID found for disc ID “%s”."
-#~ msgstr "“%s” disk kimliği için takım kimliği bulunamadı."
-
-#~ msgid "No disc found for disc ID “%s”."
-#~ msgstr "“%s” disk kimliği için disk bulunamadı."
-
-#~ msgid "No module found for platform “%s” and MIME types [ “%s” ]."
-#~ msgstr "“%s” platformu ve [ “%s” ] MIME türleri için modül bulunamadı."
-
-#~ msgid "”, “"
-#~ msgstr "”, “"
-
-#~ msgid "This game requires the %s firmware file to run."
-#~ msgstr "Bu oyun çalışmak için %s donanım yazılımı dosyası gerektiriyor."
-
-#~ msgid ""
-#~ "This game requires the %s firmware file with a MD5 fingerprint of %s to "
-#~ "run."
-#~ msgstr ""
-#~ "Bu oyun çalışmak için %2$s MD5 parmak izli %1$s donanım yazılımı dosyası "
-#~ "gerektiriyor."
-
-#~ msgid ""
-#~ "This game requires the %s firmware file with a SHA-512 fingerprint of %s "
-#~ "to run."
-#~ msgstr ""
-#~ "Bu oyun çalışmak için %2$s SHA-512 parmak izli %1$s donanım yazılımı "
-#~ "dosyası gerektiriyor."
-
-#~ msgid "No module found for “%s”."
-#~ msgstr "“%s” için modül bulunamadı."
-
-#~ msgid "No runner found"
-#~ msgstr "Koşucu bulunamadı"
-
-#~ msgid "“%s” doesn’t have a track for index %u."
-#~ msgstr "“%s”, %u indeksi için ize sahip değil."
-
-#~ msgid ""
-#~ "%s:%lu: Invalid file format %s, expected a valid file format or none."
-#~ msgstr ""
-#~ "%s:%lu: Geçersiz dosya biçimi %s, geçerli bir dosya biçimi veya hiçbir "
-#~ "şey beklendi."
-
-#~ msgid "%s:%lu: Unexpected token TRACK before a FILE token."
-#~ msgstr "%s:%lu: FILE jetonundan önce beklenmedik TRACK jetonu."
-
-#~ msgid ""
-#~ "%s:%lu: Invalid track number %s, expected a number in the 1-99 range."
-#~ msgstr "%s:%lu: Geçersiz iz sayısı %s, 1-99 arası sayı beklendi."
-
-#~ msgid "%s:%lu: Invalid track mode %s, expected a valid track mode."
-#~ msgstr "%s:%lu: Geçersiz iz kipi %s, geçerli bir iz kipi beklendi."
-
-#~ msgid "%s:%lu: Unexpected end of file, expected %s."
-#~ msgstr "%s:%lu: Beklenmedik dosya sonu, %s beklendi."
-
-#~ msgid "%s:%lu: Unexpected token %s, expected %s."
-#~ msgstr "%s:%lu: Beklenmedik jeton %s, %s beklendi."
-
-#~ msgid "%s:%lu: Unexpected end of file, expected a token."
-#~ msgstr "%s:%lu: Beklenmedik dosya sonu, jeton beklendi."
-
-#~ msgid "%s:%lu: Unexpected end of line, expected a token."
-#~ msgstr "%s:%lu: Beklenmedik satır sonu, jeton beklendi."
-
-#~ msgid "%s:%lu: Unexpected token %s, expected end of line."
-#~ msgstr "%s:%lu: Beklenmedik jeton %s, satır sonu beklendi."
-
-#~ msgid "_Savestates"
-#~ msgstr "_Kayıtverileri"
-
-#~ msgid "This is a dummy game display"
-#~ msgstr "Bu bir sahte oyun görüntüsüdür"
-
-#~ msgid "If you see this, this is a bug. Please contact the developers."
-#~ msgstr ""
-#~ "Eğer bunu görüyorsanız bu bir hatadır. Lütfen geliştiricilerle iletişime "
-#~ "geçin."
-
-#~ msgid "Back up save data"
-#~ msgstr "Kaydetme verisini yedekle"
-
-#~ msgid "_Back Up"
-#~ msgstr "_Yedekle"
-
-#~ msgid "_Restore"
-#~ msgstr "_Geri Yükle"
