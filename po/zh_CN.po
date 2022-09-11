@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-01-17 21:48+0000\n"
-"PO-Revision-Date: 2022-04-18 18:57+0800\n"
+"POT-Creation-Date: 2022-08-29 23:10+0000\n"
+"PO-Revision-Date: 2022-09-10 18:59+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese - China <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -22,8 +22,8 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
-#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:515 src/ui/collection-view.ui:26
+#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:46
+#: src/ui/application.vala:517 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "高分数"
 
@@ -78,28 +78,36 @@ msgstr "复古游戏机"
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;videogame;video game;player;retro;游戏;视频游戏;播放器;复古;"
 
-#: data/org.gnome.World.Highscore.gschema.xml:10 src/ui/display-view.ui:58
+#: data/org.gnome.World.Highscore.gschema.xml:10
+msgid "Library Paths"
+msgstr "游戏库路径"
+
+#: data/org.gnome.World.Highscore.gschema.xml:11
+msgid "The list of the game library paths."
+msgstr "游戏库路径的列表。"
+
+#: data/org.gnome.World.Highscore.gschema.xml:15 src/ui/display-view.ui:58
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: data/org.gnome.World.Highscore.gschema.xml:11
+#: data/org.gnome.World.Highscore.gschema.xml:16
 msgid "Whether the games should be displayed in full screen or not."
 msgstr "游戏是否要全屏显示。"
 
-#: data/org.gnome.World.Highscore.gschema.xml:15
+#: data/org.gnome.World.Highscore.gschema.xml:20
 #: src/preferences/preferences-page-video.ui:12
 msgid "High-definition"
 msgstr "高清晰度"
 
-#: data/org.gnome.World.Highscore.gschema.xml:16
+#: data/org.gnome.World.Highscore.gschema.xml:21
 msgid "Whether to use a high-definition internal resolution when possible."
 msgstr "可用时是否使用高清晰度内部分辨率。"
 
-#: data/org.gnome.World.Highscore.gschema.xml:20
+#: data/org.gnome.World.Highscore.gschema.xml:25
 msgid "Video filter"
 msgstr "视频滤镜"
 
-#: data/org.gnome.World.Highscore.gschema.xml:21
+#: data/org.gnome.World.Highscore.gschema.xml:26
 msgid ""
 "Filter for the game video output. Allowed values are: “smooth” (blurry "
 "pixels), “sharp” (blocky pixels), “crt” (CRT emulation)."
@@ -107,27 +115,27 @@ msgstr ""
 "游戏视频输出的滤镜。允许的值包括：“smooth”(模糊像素)、“sharp”(块状像"
 "素)、“crt”(模拟 CRT)。"
 
-#: data/org.gnome.World.Highscore.gschema.xml:25
+#: data/org.gnome.World.Highscore.gschema.xml:30
 msgid "Window maximized"
 msgstr "窗口最大化"
 
-#: data/org.gnome.World.Highscore.gschema.xml:26
+#: data/org.gnome.World.Highscore.gschema.xml:31
 msgid "Window maximized state."
 msgstr "窗口最大化状态。"
 
-#: data/org.gnome.World.Highscore.gschema.xml:30
+#: data/org.gnome.World.Highscore.gschema.xml:35
 msgid "Window size"
 msgstr "窗口大小"
 
-#: data/org.gnome.World.Highscore.gschema.xml:31
+#: data/org.gnome.World.Highscore.gschema.xml:36
 msgid "Window size (width and height)."
 msgstr "窗口大小（宽度和高度）。"
 
-#: data/org.gnome.World.Highscore.gschema.xml:37
+#: data/org.gnome.World.Highscore.gschema.xml:42
 msgid "Preferred core"
 msgstr "首选核心"
 
-#: data/org.gnome.World.Highscore.gschema.xml:38
+#: data/org.gnome.World.Highscore.gschema.xml:43
 msgid ""
 "Preferred Libretro core to be used for running games. A different core may "
 "be used if the preferred core is missing firmware."
@@ -272,87 +280,87 @@ msgstr "Neo Geo Pocket Color"
 msgid "Nintendo 3DS"
 msgstr "任天堂 3DS"
 
-#: src/platforms/platform-register.vala:197
+#: src/platforms/platform-register.vala:198
 msgid "Nintendo 64"
 msgstr "任天堂 64"
 
-#: src/platforms/platform-register.vala:207
+#: src/platforms/platform-register.vala:208
 msgid "Nintendo DS"
 msgstr "任天堂 DS"
 
 #. translators: known as "Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:219
+#: src/platforms/platform-register.vala:220
 msgid "Nintendo Entertainment System"
 msgstr "任天堂娱乐系统"
 
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:228
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:238
+#: src/platforms/platform-register.vala:239
 msgid "Sega CD"
 msgstr "世嘉 CD"
 
 #. translators: known as "Mega-CD 32X" in most of the world
-#: src/platforms/platform-register.vala:249
+#: src/platforms/platform-register.vala:250
 msgid "Sega CD 32X"
 msgstr "世嘉 CD 32X"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:260
+#: src/platforms/platform-register.vala:261
 msgid "Genesis 32X"
 msgstr "Genesis 32X"
 
 #. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:269
+#: src/platforms/platform-register.vala:270
 msgid "Sega Genesis"
 msgstr "世嘉 Genesis"
 
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:278
 msgid "Sega Saturn"
 msgstr "世嘉土星"
 
-#: src/platforms/platform-register.vala:287
+#: src/platforms/platform-register.vala:288
 msgid "Sega Pico"
 msgstr "世嘉 Pico"
 
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:296
 msgid "SG-1000"
 msgstr "SG-1000"
 
 #. translators: known as "Super Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:305
 msgid "Super Nintendo Entertainment System"
 msgstr "超级任天堂娱乐系统"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/platform-register.vala:313
+#: src/platforms/platform-register.vala:314
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:322
+#: src/platforms/platform-register.vala:323
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: src/platforms/platform-register.vala:332
+#: src/platforms/platform-register.vala:333
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:341
+#: src/platforms/platform-register.vala:342
 msgid "Wii"
 msgstr "Wii"
 
-#: src/platforms/platform-register.vala:350
+#: src/platforms/platform-register.vala:351
 msgid "WiiWare"
 msgstr "WiiWare"
 
-#: src/platforms/platform-register.vala:358
+#: src/platforms/platform-register.vala:359
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:367
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
@@ -420,7 +428,7 @@ msgstr "CRT"
 
 #: src/preferences/preferences-subpage-gamepad.ui:19
 #: src/preferences/preferences-subpage-keyboard.ui:21
-#: src/ui/collection-action-window.ui:139 src/ui/collection-view.ui:148
+#: src/ui/collection-action-window.ui:140 src/ui/collection-view.ui:148
 #: src/ui/display-view.ui:28 src/ui/display-view.ui:83
 msgid "Back"
 msgstr "返回"
@@ -458,18 +466,28 @@ msgstr "测试 %s"
 msgid "Configuring %s"
 msgstr "配置 %s"
 
-#: src/preferences/preferences-subpage-gamepad.vala:147
-#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/preferences/preferences-subpage-gamepad.vala:143
+#: src/preferences/preferences-subpage-keyboard.vala:125
 msgid "Factory reset mapping for this controller?"
 msgstr "将此控制器的映射重置为出厂设置？"
 
-#: src/preferences/preferences-subpage-gamepad.vala:150
-#: src/preferences/preferences-subpage-keyboard.vala:132
+#: src/preferences/preferences-subpage-gamepad.vala:144
+#: src/preferences/preferences-subpage-keyboard.vala:126
 msgid "Your mapping will be lost"
 msgstr "您的映射将会丢失"
 
-#: src/preferences/preferences-subpage-gamepad.vala:152
-#: src/preferences/preferences-subpage-keyboard.vala:134
+#: src/preferences/preferences-subpage-gamepad.vala:147
+#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/ui/application.vala:163 src/ui/application.vala:200
+#: src/ui/application.vala:215 src/ui/application.vala:245
+#: src/ui/application.vala:376 src/ui/collection-action-window.ui:26
+#: src/ui/collection-view.ui:194 src/ui/display-view.vala:523
+#: src/ui/display-view.vala:663
+msgid "_Cancel"
+msgstr "取消(_C)"
+
+#: src/preferences/preferences-subpage-gamepad.vala:148
+#: src/preferences/preferences-subpage-keyboard.vala:130
 msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "重置(_R)"
@@ -527,85 +545,76 @@ msgstr "并排，惯用左手"
 msgid "Single screen"
 msgstr "单屏幕"
 
-#: src/ui/application.vala:35
+#: src/ui/application.vala:33
 msgid "Search term"
 msgstr "搜索词"
 
-#: src/ui/application.vala:36
+#: src/ui/application.vala:34
 msgid "Run a game by uid"
 msgstr "按 uid 运行游戏"
 
-#: src/ui/application.vala:162
+#: src/ui/application.vala:160
 msgid "Select game files"
 msgstr "选择游戏文件"
 
-#: src/ui/application.vala:165 src/ui/application.vala:222
-#: src/ui/application.vala:252 src/ui/collection-action-window.ui:26
-#: src/ui/collection-view.ui:194
-msgid "_Cancel"
-msgstr "取消(_C)"
-
-#: src/ui/application.vala:166 src/ui/collection-action-window.ui:33
+#: src/ui/application.vala:164 src/ui/application.vala:375
+#: src/ui/collection-action-window.ui:33
 msgid "_Add"
 msgstr "添加(_A)"
 
-#: src/ui/application.vala:201
+#: src/ui/application.vala:196
 msgid "Import save data?"
 msgstr "导入存档数据吗？"
 
-#: src/ui/application.vala:204
+#: src/ui/application.vala:197
 msgid "This will replace existing saves and cannot be undone."
 msgstr "这将替换现有存档且无法撤销。"
 
-#: src/ui/application.vala:207 src/ui/application.vala:221
+#: src/ui/application.vala:201 src/ui/application.vala:214
 msgid "_Import"
 msgstr "导入(_I)"
 
-#: src/ui/application.vala:218
+#: src/ui/application.vala:211
 msgid "Import save data"
 msgstr "导入保存的数据"
 
-#: src/ui/application.vala:234
+#: src/ui/application.vala:227
 #, c-format
 msgid "Couldn’t import save data: %s"
 msgstr "无法导入保存的数据：%s"
 
-#: src/ui/application.vala:248
+#: src/ui/application.vala:241
 msgid "Export save data"
 msgstr "导出保存的数据"
 
-#: src/ui/application.vala:251
+#: src/ui/application.vala:244
 msgid "_Export"
 msgstr "导出(_E)"
 
-#: src/ui/application.vala:270
+#: src/ui/application.vala:263
 #, c-format
 msgid "Couldn’t export save data: %s"
 msgstr "无法导出保存的数据：%s"
 
-#: src/ui/application.vala:304
+#: src/ui/application.vala:297
 #, c-format
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "尝试运行 %s 时发生了意外错误"
 
-#: src/ui/application.vala:328
+#: src/ui/application.vala:321
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "找不到 UID 为“%s”的游戏。"
 
-#: src/ui/application.vala:405
-msgid "Couldn't find Tracker, automatic game discovery may not work."
-msgstr "找不到 Tracker 程序，自动游戏发现可能无法使用。"
+#: src/ui/application.vala:372
+msgid "Add Library Folder"
+msgstr "添加游戏库文件夹"
 
-#: src/ui/application.vala:517
-msgid "A video game player for GNOME"
-msgstr "GNOME 的电子游戏程序"
+#: src/ui/application.vala:519
+msgid "Highscore developers"
+msgstr "高分数开发者们"
 
-#: src/ui/application.vala:521
-msgid "Learn more about Highscore"
-msgstr "了解关于高分数的更多信息"
-
-#: src/ui/application.vala:528
+#: src/ui/application.vala:526
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
@@ -628,32 +637,32 @@ msgstr "添加到游戏集"
 msgid "Search"
 msgstr "搜索"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:640
+#: src/ui/collection-action-window.ui:105 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "未找到游戏集"
 
-#: src/ui/collection-action-window.ui:105
+#: src/ui/collection-action-window.ui:106
 msgid "Add a new collection to add games to it."
 msgstr "添加一个新的游戏集，以在其中添加游戏。"
 
-#: src/ui/collection-action-window.ui:108
+#: src/ui/collection-action-window.ui:109
 msgid "Create Collection"
 msgstr "创建游戏集"
 
-#: src/ui/collection-action-window.ui:109
-#: src/ui/collection-action-window.ui:173
+#: src/ui/collection-action-window.ui:110
+#: src/ui/collection-action-window.ui:174
 msgid "Create a collection"
 msgstr "创建游戏集"
 
-#: src/ui/collection-action-window.ui:132
+#: src/ui/collection-action-window.ui:133
 msgid "Add a Collection"
 msgstr "添加游戏集"
 
-#: src/ui/collection-action-window.ui:148
+#: src/ui/collection-action-window.ui:149
 msgid "Enter a collection name"
 msgstr "输入游戏集名称"
 
-#: src/ui/collection-action-window.ui:172
+#: src/ui/collection-action-window.ui:173
 msgid "C_reate"
 msgstr "创建(_R)"
 
@@ -706,7 +715,7 @@ msgid "Rename Collection"
 msgstr "重命名游戏集"
 
 #: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
-#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:79
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:77
 msgid "_Rename"
 msgstr "重命名(_R)"
 
@@ -795,7 +804,8 @@ msgstr "还原"
 msgid "_Load"
 msgstr "载入(_L)"
 
-#: src/ui/display-view.ui:160
+#: src/ui/display-view.ui:160 src/ui/display-view.vala:402
+#: src/ui/display-view.vala:664
 msgid "_Restart"
 msgstr "重启(_R)"
 
@@ -811,36 +821,40 @@ msgstr "哎呀！游戏意外崩溃了"
 msgid "Oops! Unable to run the game"
 msgstr "哎呀！无法运行游戏"
 
-#: src/ui/display-view.vala:405 src/ui/display-view.vala:455
+#: src/ui/display-view.vala:398
 msgid "Resume last game?"
 msgstr "恢复上次游戏？"
 
-#: src/ui/display-view.vala:408 src/ui/display-view.vala:682
-msgid "Restart"
-msgstr "重启"
+#: src/ui/display-view.vala:403
+msgid "Re_sume"
+msgstr "恢复(_S)"
 
-#: src/ui/display-view.vala:409
-msgid "Resume"
-msgstr "恢复"
+#: src/ui/display-view.vala:443
+msgid "Resuming failed"
+msgstr "恢复失败"
 
-#: src/ui/display-view.vala:458
+#: src/ui/display-view.vala:444
+msgid "Do you want to restart the game?"
+msgstr "您想要重新启动游戏吗？"
+
+#: src/ui/display-view.vala:447 src/ui/display-view.vala:524
+msgid "_Quit"
+msgstr "退出(_Q)"
+
+#: src/ui/display-view.vala:448
 msgctxt "Resuming a game failed dialog"
-msgid "Reset"
-msgstr "重置"
+msgid "_Reset"
+msgstr "重置(_R)"
 
-#: src/ui/display-view.vala:530
+#: src/ui/display-view.vala:519
 msgid "Are you sure you want to quit?"
 msgstr "您确实要退出吗？"
 
-#: src/ui/display-view.vala:533 src/ui/display-view.vala:680
+#: src/ui/display-view.vala:520 src/ui/display-view.vala:660
 msgid "All unsaved progress will be lost."
 msgstr "所有未保存的进度将会丢失。"
 
-#: src/ui/display-view.vala:535
-msgid "Quit"
-msgstr "退出"
-
-#: src/ui/display-view.vala:677
+#: src/ui/display-view.vala:659
 msgid "Are you sure you want to restart?"
 msgstr "您确实要重新启动吗？"
 
@@ -1145,11 +1159,11 @@ msgstr "名称无效"
 msgid "A snapshot with this name already exists"
 msgstr "具有该名称的快照已存在"
 
-#: src/ui/snapshots-list.ui:54
+#: src/ui/snapshots-list.ui:55
 msgid "Create new snapshot"
 msgstr "创建新快照"
 
-#: src/ui/snapshots-list.ui:86
+#: src/ui/snapshots-list.ui:84
 msgid "_Delete"
 msgstr "删除(_D)"
 
@@ -1162,6 +1176,25 @@ msgstr "错误：%s (%d)"
 #, c-format
 msgid "Error writing “%s”: %s (%d)"
 msgstr "写入“%s”时出错：%s (%d)"
+
+#~ msgid "Couldn't find Tracker, automatic game discovery may not work."
+#~ msgstr "找不到 Tracker 程序，自动游戏发现可能无法使用。"
+
+#~ msgid "A video game player for GNOME"
+#~ msgstr "GNOME 的电子游戏程序"
+
+#~ msgid "Learn more about Highscore"
+#~ msgstr "了解关于高分数的更多信息"
+
+#~ msgid "Restart"
+#~ msgstr "重启"
+
+#~ msgctxt "Resuming a game failed dialog"
+#~ msgid "Reset"
+#~ msgstr "重置"
+
+#~ msgid "Quit"
+#~ msgstr "退出"
 
 #~ msgid "Simple game launcher for GNOME"
 #~ msgstr "GNOME 的简易游戏启动器"
@@ -1230,9 +1263,6 @@ msgstr "写入“%s”时出错：%s (%d)"
 #~ msgid "Oops! Unable to run “%s”"
 #~ msgstr "哎呀！无法运行 “%s”"
 
-#~ msgid "Resuming failed. Do you want to restart the game?"
-#~ msgstr "恢复失败。您希望重新启动游戏吗？"
-
 #~ msgid "Bottom to the right"
 #~ msgstr "底部屏幕在右侧显示"
 
@@ -1241,9 +1271,6 @@ msgstr "写入“%s”时出错：%s (%d)"
 
 #~ msgid "_Preferences"
 #~ msgstr "首选项(_P)"
-
-#~ msgid "_Quit"
-#~ msgstr "离开(_Q)"
 
 #~ msgid "<b><span size=\"large\">This is a dummy game display</span></b>"
 #~ msgstr "<b><span size=\"large\">这是一个虚拟游戏展示</span></b>"
