@@ -1,34 +1,33 @@
 # Brazilian Portuguese translation for highscore.
 # Copyright (C) 2021 highscore's COPYRIGHT HOLDER
 # This file is distributed under the same license as the highscore package.
-# Enrico Nicoletto <liverig@gmail.com>, 2016, 2020.
 # Rafael Fontenelle <rafaelff@gnome.org>, 2016-2021.
+# Enrico Nicoletto <hiko@duck.com>, 2016, 2020, 2022.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2021-08-01 17:18+0000\n"
-"PO-Revision-Date: 2021-08-02 17:31-0300\n"
-"Last-Translator: Rafael Fontenelle <rafaelff@gnome.org>\n"
+"POT-Creation-Date: 2022-08-29 23:10+0000\n"
+"PO-Revision-Date: 2022-09-13 21:09-0300\n"
+"Last-Translator: Enrico Nicoletto <hiko@duck.com>\n"
 "Language-Team: Brazilian Portuguese <gnome-pt_br-list@gnome.org>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n > 1)\n"
-"X-Generator: Gtranslator 40.0\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Poedit 3.0.1\n"
 "X-Project-Style: gnome\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
-#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:532 src/ui/collection-view.ui:26
+#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:46
+#: src/ui/application.vala:517 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Highscore"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:8
 #: data/org.gnome.World.Highscore.desktop.in.in:5
-#| msgid "A video game player for GNOME"
 msgid "Retro game player for GNOME"
 msgstr "Um executor de jogos retrô para o GNOME"
 
@@ -37,10 +36,6 @@ msgid "Highscore is a retro gaming application for the GNOME desktop."
 msgstr "Highscore é um aplicativo de jogos retrô para o ambiente GNOME."
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:15
-#| msgid ""
-#| "You want to install Games if you just want a very simple and comfortable "
-#| "way to play your games and you don’t need advanced features such as "
-#| "speedrunning tools or video game development tools."
 msgid ""
 "You want to install Highscore if you need a painless way to browse and play "
 "your retro games library, without bothering with advanced features such as "
@@ -77,38 +72,44 @@ msgid "The GNOME Project"
 msgstr "O Projeto GNOME"
 
 #: data/org.gnome.World.Highscore.desktop.in.in:4
-#| msgid "Video game player"
 msgid "Retro game player"
 msgstr "Executor de jogos retrô"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.World.Highscore.desktop.in.in:7
-#| msgid "game;videogame;video game;player;"
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;videogame;video game;player;retro;jogos;executor;vídeo game;"
 
-#: data/org.gnome.World.Highscore.gschema.xml:10 src/ui/display-view.ui:58
+#: data/org.gnome.World.Highscore.gschema.xml:10
+msgid "Library Paths"
+msgstr "Caminhos da biblioteca"
+
+#: data/org.gnome.World.Highscore.gschema.xml:11
+msgid "The list of the game library paths."
+msgstr "A lista dos caminhos da biblioteca do jogo."
+
+#: data/org.gnome.World.Highscore.gschema.xml:15 src/ui/display-view.ui:58
 msgid "Fullscreen"
 msgstr "Tela cheia"
 
-#: data/org.gnome.World.Highscore.gschema.xml:11
+#: data/org.gnome.World.Highscore.gschema.xml:16
 msgid "Whether the games should be displayed in full screen or not."
 msgstr "Se os jogos devem ser exibidos em tela cheia ou não."
 
-#: data/org.gnome.World.Highscore.gschema.xml:15
+#: data/org.gnome.World.Highscore.gschema.xml:20
 #: src/preferences/preferences-page-video.ui:12
 msgid "High-definition"
 msgstr "Alta definição"
 
-#: data/org.gnome.World.Highscore.gschema.xml:16
+#: data/org.gnome.World.Highscore.gschema.xml:21
 msgid "Whether to use a high-definition internal resolution when possible."
 msgstr "Se deve usar uma resolução interna de alta definição quando possível."
 
-#: data/org.gnome.World.Highscore.gschema.xml:20
+#: data/org.gnome.World.Highscore.gschema.xml:25
 msgid "Video filter"
 msgstr "Filtro de vídeo"
 
-#: data/org.gnome.World.Highscore.gschema.xml:21
+#: data/org.gnome.World.Highscore.gschema.xml:26
 msgid ""
 "Filter for the game video output. Allowed values are: “smooth” (blurry "
 "pixels), “sharp” (blocky pixels), “crt” (CRT emulation)."
@@ -117,27 +118,27 @@ msgstr ""
 "“smooth” (pixels embaçados), “sharp” (pixels em blocos), “crt” (emulação de "
 "CRT)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:25
+#: data/org.gnome.World.Highscore.gschema.xml:30
 msgid "Window maximized"
 msgstr "Janela maximizada"
 
-#: data/org.gnome.World.Highscore.gschema.xml:26
+#: data/org.gnome.World.Highscore.gschema.xml:31
 msgid "Window maximized state."
 msgstr "Estado de janela maximizada."
 
-#: data/org.gnome.World.Highscore.gschema.xml:30
+#: data/org.gnome.World.Highscore.gschema.xml:35
 msgid "Window size"
 msgstr "Tamanho da janela"
 
-#: data/org.gnome.World.Highscore.gschema.xml:31
+#: data/org.gnome.World.Highscore.gschema.xml:36
 msgid "Window size (width and height)."
 msgstr "Tamanho da janela (largura e altura)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:37
+#: data/org.gnome.World.Highscore.gschema.xml:42
 msgid "Preferred core"
 msgstr "Núcleo preferido"
 
-#: data/org.gnome.World.Highscore.gschema.xml:38
+#: data/org.gnome.World.Highscore.gschema.xml:43
 msgid ""
 "Preferred Libretro core to be used for running games. A different core may "
 "be used if the preferred core is missing firmware."
@@ -201,7 +202,6 @@ msgid "Controller Expansion"
 msgstr "Expansão de controle"
 
 #: src/platforms/nintendo-64/nintendo-64-pak-switcher.vala:86
-#| msgid "Controllers"
 msgid "Controller Pak"
 msgstr "Controller Pak"
 
@@ -231,144 +231,140 @@ msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #: src/platforms/platform-register.vala:79
-msgid "DOOM"
-msgstr "DOOM"
-
-#: src/platforms/platform-register.vala:87
 msgid "Dreamcast"
 msgstr "Dreamcast"
 
 #. translators: only released in eastern Asia
-#: src/platforms/platform-register.vala:98
+#: src/platforms/platform-register.vala:90
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
-#: src/platforms/platform-register.vala:106
+#: src/platforms/platform-register.vala:98
 msgid "Game Boy"
 msgstr "Game Boy"
 
-#: src/platforms/platform-register.vala:114
+#: src/platforms/platform-register.vala:106
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
-#: src/platforms/platform-register.vala:123
+#: src/platforms/platform-register.vala:115
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
-#: src/platforms/platform-register.vala:131
+#: src/platforms/platform-register.vala:123
 msgid "Nintendo GameCube"
 msgstr "Nintendo GameCube"
 
-#: src/platforms/platform-register.vala:141
+#: src/platforms/platform-register.vala:133
 msgid "Game Gear"
 msgstr "Game Gear"
 
-#: src/platforms/platform-register.vala:149
+#: src/platforms/platform-register.vala:141
 msgid "Arcade"
 msgstr "Arcade"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
-#: src/platforms/platform-register.vala:160
+#: src/platforms/platform-register.vala:152
 msgid "Master System"
 msgstr "Master System"
 
-#: src/platforms/platform-register.vala:168
+#: src/platforms/platform-register.vala:160
 msgid "MS-DOS"
 msgstr "MS-DOS"
 
-#: src/platforms/platform-register.vala:178
+#: src/platforms/platform-register.vala:170
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
-#: src/platforms/platform-register.vala:186
+#: src/platforms/platform-register.vala:178
 msgid "Neo Geo Pocket Color"
 msgstr "Neo Geo Pocket Color"
 
-#: src/platforms/platform-register.vala:195
+#: src/platforms/platform-register.vala:187
 msgid "Nintendo 3DS"
 msgstr "Nintendo 3DS"
 
-#: src/platforms/platform-register.vala:205
+#: src/platforms/platform-register.vala:198
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
-#: src/platforms/platform-register.vala:215
+#: src/platforms/platform-register.vala:208
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:220
 msgid "Nintendo Entertainment System"
 msgstr "Nintendo Entertainment System"
 
-#: src/platforms/platform-register.vala:235
+#: src/platforms/platform-register.vala:228
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:246
+#: src/platforms/platform-register.vala:239
 msgid "Sega CD"
 msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" in most of the world
-#: src/platforms/platform-register.vala:257
+#: src/platforms/platform-register.vala:250
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:268
+#: src/platforms/platform-register.vala:261
 msgid "Genesis 32X"
 msgstr "Genesis 32X"
 
 #. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:270
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
-#: src/platforms/platform-register.vala:285
+#: src/platforms/platform-register.vala:278
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:288
 msgid "Sega Pico"
 msgstr "Sega Pico"
 
-#: src/platforms/platform-register.vala:303
+#: src/platforms/platform-register.vala:296
 msgid "SG-1000"
 msgstr "SG-1000"
 
 #. translators: known as "Super Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:312
+#: src/platforms/platform-register.vala:305
 msgid "Super Nintendo Entertainment System"
 msgstr "Super Nintendo Entertainment System"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/platform-register.vala:321
+#: src/platforms/platform-register.vala:314
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:330
+#: src/platforms/platform-register.vala:323
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: src/platforms/platform-register.vala:340
+#: src/platforms/platform-register.vala:333
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:349
+#: src/platforms/platform-register.vala:342
 msgid "Wii"
 msgstr "Wii"
 
-#: src/platforms/platform-register.vala:358
+#: src/platforms/platform-register.vala:351
 msgid "WiiWare"
 msgstr "WiiWare"
 
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:359
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/platforms/platform-register.vala:374
+#: src/platforms/platform-register.vala:367
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
@@ -407,7 +403,6 @@ msgid "Video"
 msgstr "Vídeo"
 
 #: src/preferences/preferences-page-video.ui:9
-#| msgid "Collection"
 msgid "Resolution"
 msgstr "Resolução"
 
@@ -437,7 +432,7 @@ msgstr "CRT"
 
 #: src/preferences/preferences-subpage-gamepad.ui:19
 #: src/preferences/preferences-subpage-keyboard.ui:21
-#: src/ui/collection-action-window.ui:139 src/ui/collection-view.ui:148
+#: src/ui/collection-action-window.ui:140 src/ui/collection-view.ui:148
 #: src/ui/display-view.ui:28 src/ui/display-view.ui:83
 msgid "Back"
 msgstr "Voltar"
@@ -475,21 +470,39 @@ msgstr "Testando %s"
 msgid "Configuring %s"
 msgstr "Configurando %s"
 
-#: src/preferences/preferences-subpage-gamepad.vala:147
-#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/preferences/preferences-subpage-gamepad.vala:143
+#: src/preferences/preferences-subpage-keyboard.vala:125
 msgid "Factory reset mapping for this controller?"
 msgstr "Redefinir mapeamento deste controle?"
 
-#: src/preferences/preferences-subpage-gamepad.vala:150
-#: src/preferences/preferences-subpage-keyboard.vala:132
+#: src/preferences/preferences-subpage-gamepad.vala:144
+#: src/preferences/preferences-subpage-keyboard.vala:126
 msgid "Your mapping will be lost"
 msgstr "Seu mapeamento será perdido"
 
-#: src/preferences/preferences-subpage-gamepad.vala:152
-#: src/preferences/preferences-subpage-keyboard.vala:134
+#: src/preferences/preferences-subpage-gamepad.vala:147
+#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/ui/application.vala:163 src/ui/application.vala:200
+#: src/ui/application.vala:215 src/ui/application.vala:245
+#: src/ui/application.vala:376 src/ui/collection-action-window.ui:26
+#: src/ui/collection-view.ui:194 src/ui/display-view.vala:523
+#: src/ui/display-view.vala:663
+msgid "_Cancel"
+msgstr "_Cancelar"
+
+#: src/preferences/preferences-subpage-gamepad.vala:148
+#: src/preferences/preferences-subpage-keyboard.vala:130
 msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Redefinir"
+
+#: src/preferences/preferences-subpage-keyboard.ui:15
+msgid "Testing Keyboard"
+msgstr "Testando teclado"
+
+#: src/preferences/preferences-subpage-keyboard.ui:59
+msgid "Configuring Keyboard"
+msgstr "Configurando teclado"
 
 #: src/preferences/preferences-window.ui:5
 msgid "Preferences"
@@ -536,100 +549,84 @@ msgstr "Lado a lado, canhoto(a)"
 msgid "Single screen"
 msgstr "Tela única"
 
-#: src/ui/application.vala:35
+#: src/ui/application.vala:33
 msgid "Search term"
 msgstr "Termo da pesquisa"
 
-#: src/ui/application.vala:36
+#: src/ui/application.vala:34
 msgid "Run a game by uid"
 msgstr "Jogue um jogo por uid"
 
-#: src/ui/application.vala:162
+#: src/ui/application.vala:160
 msgid "Select game files"
 msgstr "Selecione arquivos de jogos"
 
-#: src/ui/application.vala:165 src/ui/application.vala:222
-#: src/ui/application.vala:252 src/ui/collection-action-window.ui:26
-#: src/ui/collection-view.ui:194
-msgid "_Cancel"
-msgstr "_Cancelar"
-
-#: src/ui/application.vala:166 src/ui/collection-action-window.ui:33
+#: src/ui/application.vala:164 src/ui/application.vala:375
+#: src/ui/collection-action-window.ui:33
 msgid "_Add"
 msgstr "_Adicionar"
 
-#: src/ui/application.vala:201
-#| msgid "Import save data"
+#: src/ui/application.vala:196
 msgid "Import save data?"
 msgstr "Importar dados salvos?"
 
-#: src/ui/application.vala:204
-#| msgid ""
-#| "Import save data for games from existing backup. This will replace "
-#| "existing saves and cannot be undone."
+#: src/ui/application.vala:197
 msgid "This will replace existing saves and cannot be undone."
 msgstr "Isso vai substituir salvamentos existentes e não pode ser desfeito."
 
-#: src/ui/application.vala:207 src/ui/application.vala:221
+#: src/ui/application.vala:201 src/ui/application.vala:214
 msgid "_Import"
 msgstr "_Importar"
 
-#: src/ui/application.vala:218
+#: src/ui/application.vala:211
 msgid "Import save data"
 msgstr "Importar dados salvos"
 
-#: src/ui/application.vala:234
+#: src/ui/application.vala:227
 #, c-format
 msgid "Couldn’t import save data: %s"
 msgstr "Não foi possível importar dados salvos: %s"
 
-#: src/ui/application.vala:248
+#: src/ui/application.vala:241
 msgid "Export save data"
 msgstr "Exportar dados salvos"
 
-#: src/ui/application.vala:251
+#: src/ui/application.vala:244
 msgid "_Export"
 msgstr "_Exportar"
 
-#: src/ui/application.vala:270
+#: src/ui/application.vala:263
 #, c-format
 msgid "Couldn’t export save data: %s"
 msgstr "Não foi possível exportar dados salvos: %s"
 
-#: src/ui/application.vala:304
+#: src/ui/application.vala:297
 #, c-format
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Ocorreu um erro inesperado ao tentar executar %s"
 
-#: src/ui/application.vala:332
+#: src/ui/application.vala:321
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Não foi possível encontrar um jogo com o UID “%s”."
 
-#: src/ui/application.vala:409
-msgid "Couldn't find Tracker, automatic game discovery may not work."
-msgstr ""
-"Não foi possível localizar o Tracker, então a descoberta automática de jogos "
-"pode não funcionar."
+#: src/ui/application.vala:372
+msgid "Add Library Folder"
+msgstr "Adicionar pasta de biblioteca"
 
-#: src/ui/application.vala:534
-msgid "A video game player for GNOME"
-msgstr "Um executor de video game para o GNOME"
+#: src/ui/application.vala:519
+msgid "Highscore developers"
+msgstr "Os desenvolvedores do Highscore"
 
-#: src/ui/application.vala:538
-#| msgid "Learn more about GNOME Games"
-msgid "Learn more about Highscore"
-msgstr "Aprenda mais sobre o Highscore"
-
-#: src/ui/application.vala:545
+#: src/ui/application.vala:526
 msgid "translator-credits"
 msgstr ""
-"Enrico Nicoletto <liverig@gmail.com>\n"
+"Enrico Nicoletto <hiko@duck.com>\n"
 "Rafael Fontenelle <rafaelff@gnome.org>"
 
 #. Translators: This is displayed if the user tries to log out of his
 #. * GNOME session, shutdown, or reboot while Highscore is running
-#: src/ui/application-window.vala:216 src/ui/application-window.vala:235
+#: src/ui/application-window.vala:214 src/ui/application-window.vala:233
 msgid "Playing a game"
 msgstr "Jogar um jogo"
 
@@ -642,40 +639,40 @@ msgstr "Adicionar à coleção"
 msgid "Search"
 msgstr "Pesquisar"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:628
+#: src/ui/collection-action-window.ui:105 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Nenhuma coleção localizada"
 
-#: src/ui/collection-action-window.ui:105
+#: src/ui/collection-action-window.ui:106
 msgid "Add a new collection to add games to it."
 msgstr "Adicione uma nova coleção para adicionar os jogos a ele."
 
-#: src/ui/collection-action-window.ui:108
+#: src/ui/collection-action-window.ui:109
 msgid "Create Collection"
 msgstr "Criar coleção"
 
-#: src/ui/collection-action-window.ui:109
-#: src/ui/collection-action-window.ui:173
+#: src/ui/collection-action-window.ui:110
+#: src/ui/collection-action-window.ui:174
 msgid "Create a collection"
 msgstr "Criar uma coleção"
 
-#: src/ui/collection-action-window.ui:132
+#: src/ui/collection-action-window.ui:133
 msgid "Add a Collection"
 msgstr "Adicionar uma coleção"
 
-#: src/ui/collection-action-window.ui:148
+#: src/ui/collection-action-window.ui:149
 msgid "Enter a collection name"
 msgstr "Digite um nome de coleção"
 
-#: src/ui/collection-action-window.ui:172
+#: src/ui/collection-action-window.ui:173
 msgid "C_reate"
 msgstr "C_riar"
 
-#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:489
+#: src/ui/collection-action-window.vala:249 src/ui/collection-view.vala:506
 msgid "Collection name cannot be empty"
 msgstr "O nome da coleção não pode estar vazio"
 
-#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:493
+#: src/ui/collection-action-window.vala:256 src/ui/collection-view.vala:510
 msgid "A collection with this name already exists"
 msgstr "Uma coleção com este nome já existe"
 
@@ -720,8 +717,8 @@ msgstr "Selecionar jogos"
 msgid "Rename Collection"
 msgstr "Renomear coleção"
 
-#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:408
-#: src/ui/snapshot-row.ui:99 src/ui/snapshots-list.ui:82
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:77
 msgid "_Rename"
 msgstr "_Renomear"
 
@@ -734,7 +731,7 @@ msgid "Try a different search."
 msgstr "Tente uma pesquisa diferente."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:630
+#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Nenhum jogo localizado"
 
@@ -746,64 +743,62 @@ msgstr ""
 "Instale jogos ou adicione diretórios que contenham jogos às suas fontes de "
 "pesquisa."
 
-#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:592
+#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Jogos"
 
-#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:597
+#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Coleções"
 
-#: src/ui/collection-view.ui:318
-msgid "Loading"
-msgstr "Carregando"
-
-#: src/ui/collection-view.ui:366
-#| msgid "Import save data"
+#: src/ui/collection-view.ui:325
 msgid "_Import Save Data…"
 msgstr "_Importar dados salvos…"
 
-#: src/ui/collection-view.ui:370
-#| msgid "Export save data"
+#: src/ui/collection-view.ui:329
 msgid "E_xport Save Data…"
 msgstr "E_xportar dados salvos…"
 
-#: src/ui/collection-view.ui:376
+#: src/ui/collection-view.ui:335
 msgid "Pr_eferences"
 msgstr "Pr_eferências"
 
-#: src/ui/collection-view.ui:380
+#: src/ui/collection-view.ui:339
 msgid "_Keyboard Shortcuts"
 msgstr "Atalhos de _teclado"
 
-#: src/ui/collection-view.ui:384
+#: src/ui/collection-view.ui:343
 msgid "_Help"
 msgstr "Aj_uda"
 
-#: src/ui/collection-view.ui:388
+#: src/ui/collection-view.ui:347
 msgid "_About Highscore"
 msgstr "_Sobre o Highscore"
 
-#: src/ui/collection-view.ui:396
+#: src/ui/collection-view.ui:355
 msgid "Select All"
 msgstr "Selecionar todos"
 
-#: src/ui/collection-view.ui:400
+#: src/ui/collection-view.ui:359
 msgid "Select None"
 msgstr "Selecionar nenhum"
 
-#: src/ui/collection-view.ui:412
+#: src/ui/collection-view.ui:371
 msgid "R_emove"
 msgstr "R_emover"
 
-#: src/ui/collection-view.vala:541
+#: src/ui/collection-view.vala:431
+msgid "_Undo"
+msgstr "_Desfazer"
+
+#: src/ui/collection-view.vala:558
 #, c-format
 msgid "Selected %d item"
 msgid_plural "Selected %d items"
 msgstr[0] "%d item selecionado"
 msgstr[1] "%d itens selecionados"
 
-#: src/ui/collection-view.vala:543
+#: src/ui/collection-view.vala:560
 msgid "Click on items to select them"
 msgstr "Clique nos itens para selecioná-los"
 
@@ -815,7 +810,8 @@ msgstr "Restaurar"
 msgid "_Load"
 msgstr "_Carregar"
 
-#: src/ui/display-view.ui:160
+#: src/ui/display-view.ui:160 src/ui/display-view.vala:402
+#: src/ui/display-view.vala:664
 msgid "_Restart"
 msgstr "_Reiniciar"
 
@@ -831,36 +827,40 @@ msgstr "Ops! O jogo foi encerrado inesperadamente"
 msgid "Oops! Unable to run the game"
 msgstr "Ops! Não foi possível jogar o jogo"
 
-#: src/ui/display-view.vala:405 src/ui/display-view.vala:455
+#: src/ui/display-view.vala:398
 msgid "Resume last game?"
 msgstr "Continuar último jogo?"
 
-#: src/ui/display-view.vala:408 src/ui/display-view.vala:682
-msgid "Restart"
-msgstr "Reiniciar"
+#: src/ui/display-view.vala:403
+msgid "Re_sume"
+msgstr "Con_tinuar"
 
-#: src/ui/display-view.vala:409
-msgid "Resume"
-msgstr "Continuar"
+#: src/ui/display-view.vala:443
+msgid "Resuming failed"
+msgstr "Falha ao continuar"
 
-#: src/ui/display-view.vala:458
+#: src/ui/display-view.vala:444
+msgid "Do you want to restart the game?"
+msgstr "Você deseja reiniciar o jogo?"
+
+#: src/ui/display-view.vala:447 src/ui/display-view.vala:524
+msgid "_Quit"
+msgstr "Sa_ir"
+
+#: src/ui/display-view.vala:448
 msgctxt "Resuming a game failed dialog"
-msgid "Reset"
-msgstr "Reiniciar"
+msgid "_Reset"
+msgstr "_Redefinir"
 
-#: src/ui/display-view.vala:530
+#: src/ui/display-view.vala:519
 msgid "Are you sure you want to quit?"
 msgstr "Você tem certeza de que deseja sair?"
 
-#: src/ui/display-view.vala:533 src/ui/display-view.vala:680
+#: src/ui/display-view.vala:520 src/ui/display-view.vala:660
 msgid "All unsaved progress will be lost."
 msgstr "Todo o progresso não salvo será perdido."
 
-#: src/ui/display-view.vala:535
-msgid "Quit"
-msgstr "Sair"
-
-#: src/ui/display-view.vala:677
+#: src/ui/display-view.vala:659
 msgid "Are you sure you want to restart?"
 msgstr "Você tem certeza de que deseja reiniciar?"
 
@@ -1110,7 +1110,7 @@ msgstr "Remover os jogos selecionados dos favoritos"
 msgid "Add selected games to favorites"
 msgstr "Adicionar os jogos selecionados aos favoritos"
 
-#: src/ui/snapshot-row.ui:77
+#: src/ui/snapshot-row.ui:78
 msgid "Name"
 msgstr "Nome"
 
@@ -1165,17 +1165,13 @@ msgstr "Nome inválido"
 msgid "A snapshot with this name already exists"
 msgstr "Um snapshot com esse nome já existe"
 
-#: src/ui/snapshots-list.ui:57
+#: src/ui/snapshots-list.ui:55
 msgid "Create new snapshot"
 msgstr "Criar novo snapshot"
 
-#: src/ui/snapshots-list.ui:89
+#: src/ui/snapshots-list.ui:84
 msgid "_Delete"
 msgstr "_Excluir"
-
-#: src/ui/undo-notification.ui:23
-msgid "_Undo"
-msgstr "_Desfazer"
 
 #: src/utils/file-operations.vala:27
 #, c-format
@@ -1186,459 +1182,3 @@ msgstr "Erro: %s (%d)"
 #, c-format
 msgid "Error writing “%s”: %s (%d)"
 msgstr "Erro de escrita “%s”: %s (%d)"
-
-#~ msgid "Simple game launcher for GNOME"
-#~ msgstr "Um simples lançador de jogos para o GNOME"
-
-#~ msgid ""
-#~ "Games is a GNOME 3 application to browse your video games library and to "
-#~ "easily pick and play a game from it. It aims to do for games what Music "
-#~ "already does for your music library."
-#~ msgstr ""
-#~ "O GNOME Jogos é um aplicativo do GNOME 3 para que você navegue por sua "
-#~ "biblioteca de vídeo games, facilmente escolhendo e rodando um jogo a "
-#~ "partir de lá. O objetivo é o de fazer do GNOME Jogos o que o GNOME Música "
-#~ "já faz por sua biblioteca de músicas."
-
-#~ msgid "View and play your video games collection"
-#~ msgstr "Veja e rode sua coleção de jogos eletrônicos"
-
-#~ msgid "Desktop"
-#~ msgstr "Área de trabalho"
-
-#~ msgid "Libretro"
-#~ msgstr "Libretro"
-
-#~ msgid "LÖVE"
-#~ msgstr "LÖVE"
-
-#~ msgid "Steam"
-#~ msgstr "Steam"
-
-#~ msgid "Use the game’s own window to play it"
-#~ msgstr "Usar a janela do próprio jogo para jogá-lo"
-
-#~ msgid "This game isn’t integrated with GNOME Games."
-#~ msgstr "Este jogo não está integrado com o GNOME Jogos."
-
-#~ msgid "Unknown"
-#~ msgstr "Desconhecido"
-
-#~ msgid ""
-#~ "Export save states and in-game saves. This can be used for moving the "
-#~ "data to another device or for restoring it later. Desktop, Steam and LÖVE "
-#~ "games cannot be exported."
-#~ msgstr ""
-#~ "Exporta estados salvos e salvamentos nos jogos. Isso pode ser usado para "
-#~ "mover os dados para outro dispositivo ou para restaurá-lo posteriormente. "
-#~ "Não é possível fazer backup de jogos de desktop, Steam e LÖVE."
-
-#~ msgid "Import & Export"
-#~ msgstr "Importar & exportar"
-
-#~ msgid "GNOME Games"
-#~ msgstr "GNOME Jogos"
-
-#~ msgid "_About Games"
-#~ msgstr "_Sobre o Jogos"
-
-#~ msgid "Create collection"
-#~ msgstr "Criar coleção"
-
-#~ msgid "Oops! Unable to run “%s”"
-#~ msgstr "Ops! Não foi possível jogar “%s”"
-
-#~ msgid "You have to use its own window to play it."
-#~ msgstr "Para jogá-lo você precisa usar a própria janela dele."
-
-#~ msgid "Resuming failed. Do you want to restart the game?"
-#~ msgstr "Falha ao continuar. Você deseja reiniciar o jogo?"
-
-#~ msgid "Bottom to the right"
-#~ msgstr "Parte inferior para a direita"
-
-#~ msgid "Bottom to the left"
-#~ msgstr "Parte inferior para a esquerda"
-
-#~ msgid "Add/Remove games to favorite"
-#~ msgstr "Adicionar/Remover jogos aos favoritos"
-
-#~ msgid "Invalid command “%s”."
-#~ msgstr "Comando inválido “%s”."
-
-#~ msgid "Tracker listed file not found: “%s”."
-#~ msgstr "Arquivo listado do rastreador não localizado: “%s”."
-
-#~ msgid "Couldn’t parse desktop entry “%s”."
-#~ msgstr "Não foi possível analisar a entrada desktop “%s”."
-
-#~ msgid "“%s” shouldn’t be displayed."
-#~ msgstr "“%s” não deveria ser exibido."
-
-#~ msgid "“%s” is hidden."
-#~ msgstr "“%s” está oculto."
-
-#~ msgid "“%s” has blacklisted category “%s”."
-#~ msgstr "“%s” acrescentou à lista negra a categoria “%s”."
-
-#~ msgid "“%s” has blacklisted executable “%s”."
-#~ msgstr "“%s” acrescentou à lista negra o executável “%s”."
-
-#~ msgid "“%s” is blacklisted."
-#~ msgstr "“%s” está na lista negra."
-
-#~ msgid "The file doesn’t have a Dreamcast header."
-#~ msgstr "O arquivo não possui um cabeçalho de Dreamcast."
-
-#~ msgid "The file doesn’t have a Game Cube header."
-#~ msgstr "O arquivo não possui um cabeçalho de Game Cube."
-
-#~ msgid "This doesn’t represent a valid LÖVE package: “%s”."
-#~ msgstr "Isso não representa um pacote LÖVE válido: “%s”."
-
-#~ msgid "Invalid MAME game id “%s” for “%s”."
-#~ msgstr "Jogo MAME inválido com id “%s” para “%s”."
-
-#~ msgid "Not a PlayStation disc: “%s”."
-#~ msgstr "Não é um disco de Playstation: “%s”."
-
-#~ msgid "Invalid PlayStation header: disc ID not found in “%s”."
-#~ msgstr ""
-#~ "Cabeçalho de PlayStation inválido: ID de disco não localizado em “%s”."
-
-#~ msgid "The file doesn’t have a Genesis/Sega 32X/Sega CD/Sega Pico header."
-#~ msgstr ""
-#~ "O arquivo não possui um cabeçalho Genesis/Sega 32X/Sega CD/Sega Pico."
-
-#~ msgid "The file “%s” doesn’t have a track."
-#~ msgstr "O arquivo “%s” não possui uma trilha."
-
-#~ msgid "The file “%s” doesn’t have a valid binary file format."
-#~ msgstr "O arquivo “%s” não possui um formato de arquivo binário válido."
-
-#~ msgid "The file “%s” doesn’t have a valid track mode for track %d."
-#~ msgstr ""
-#~ "O arquivo “%s” não possui um modo de trilha válido para a trilha %d."
-
-#~ msgid "The file doesn’t have a Sega Saturn header."
-#~ msgstr "O arquivo não possui um cabeçalho de Sega Saturn."
-
-#~ msgid "The file “%s” doesn’t have a valid Sega Saturn binary file."
-#~ msgstr "O arquivo “%s” não possui um arquivo binário de Sega Saturn válido."
-
-#~ msgid "File “%s” doesn’t exist."
-#~ msgstr "O arquivo “%s” não existe."
-
-#~ msgid "Unexpected token '{'."
-#~ msgstr "Token inesperado “{”."
-
-#~ msgid "Unexpected end of tokens."
-#~ msgstr "Fim de tokens inesperado."
-
-#~ msgid "Unexpected token '}'."
-#~ msgstr "Token inesperado “}”."
-
-#~ msgid "The file is too short."
-#~ msgstr "O arquivo é pequeno demais."
-
-#~ msgid "Invalid Virtual Boy ROM header size: %s"
-#~ msgstr "Tamanho de cabeçalho de ROM de Virtual Boy inválido: %s"
-
-#~ msgid "Invalid Virtual Boy ROM header size."
-#~ msgstr "Tamanho de cabeçalho de ROM de Virtual Boy inválido."
-
-#~ msgid "The file doesn’t have a Virtual Boy ROM header."
-#~ msgstr "O arquivo não possui um cabeçalho de ROM de Virtual Boy."
-
-#~ msgid "Couldn’t get file size: %s"
-#~ msgstr "Não foi possível obter tamanho de arquivo: %s"
-
-#~ msgid "Couldn’t read file: %s"
-#~ msgstr "Não foi possível ler arquivo: %s"
-
-#~ msgid "Invalid Wii header size: %s"
-#~ msgstr "Tamanho de cabeçalho inválido: %s"
-
-#~ msgid "The file doesn’t have a Wii header."
-#~ msgstr "O arquivo não possui um cabeçalho de Wii."
-
-#~ msgid "The game doesn’t have a valid command."
-#~ msgstr "O jogo não possui um comando válido."
-
-#~ msgid "Couldn’t run “%s”: execution failed."
-#~ msgstr "Não foi possível executar “%s”: execução falhou."
-
-#~ msgid "Invalid media index %u."
-#~ msgstr "Índice de mídia %u inválido."
-
-#~ msgid "Invalid plugin descriptor: %s"
-#~ msgstr "Descritor de plug-in inválido: %s"
-
-#~ msgid "Couldn’t create a new instance of plugin in “%s”."
-#~ msgstr "Não foi possível criar uma nova instância de plug-in em “%s”."
-
-#~ msgid "No game title found for disc ID “%s”."
-#~ msgstr "Nenhum título de jogo localizado para o ID de disco “%s”."
-
-#~ msgid "No disc title found for disc ID “%s”."
-#~ msgstr "Nenhum título de disco localizado para o ID de disco “%s”."
-
-#~ msgid "No disc set ID found for disc ID “%s”."
-#~ msgstr "Nenhum ID de conjunto de disco localizado para o ID de disco “%s”."
-
-#~ msgid "No disc found for disc ID “%s”."
-#~ msgstr "Nenhum disco localizado para o ID de disco “%s”."
-
-#~ msgid "No module found for platform “%s” and MIME types [ “%s” ]."
-#~ msgstr ""
-#~ "Nenhum módulo localizado para a plataforma “%s” e tipos MIME [ “%s” ]."
-
-#~ msgid "”, “"
-#~ msgstr "”, “"
-
-#~ msgid "This game requires the %s firmware file to run."
-#~ msgstr "Esse jogo requer o arquivo de firmware de %s para jogar."
-
-#~ msgid ""
-#~ "This game requires the %s firmware file with a MD5 fingerprint of %s to "
-#~ "run."
-#~ msgstr ""
-#~ "Esse jogo requer o arquivo de firmware de %s com uma impressão digital "
-#~ "MD5 de %s para jogar."
-
-#~ msgid ""
-#~ "This game requires the %s firmware file with a SHA-512 fingerprint of %s "
-#~ "to run."
-#~ msgstr ""
-#~ "Esse jogo requer o arquivo de firmware de %s com uma impressão digital "
-#~ "SHA-512 de %s para jogar."
-
-#~ msgid "No module found for “%s”."
-#~ msgstr "Nenhum módulo localizado para “%s”."
-
-#~ msgid "No runner found"
-#~ msgstr "Nenhum runner encontrado"
-
-#~ msgid "Testing Keyboard"
-#~ msgstr "Testando teclado"
-
-#~ msgid "Configuring Keyboard"
-#~ msgstr "Configurando teclado"
-
-#~ msgid "“%s” doesn’t have a track for index %u."
-#~ msgstr "“%s” não possui uma trilha para o índice %u."
-
-#~ msgid ""
-#~ "%s:%lu: Invalid file format %s, expected a valid file format or none."
-#~ msgstr ""
-#~ "%s:%lu: Formato de arquivo %s inválido, esperava um formato de arquivo "
-#~ "válido ou nada."
-
-#~ msgid "%s:%lu: Unexpected token TRACK before a FILE token."
-#~ msgstr "%s:%lu: Token TRACK inesperado antes de um token FILE."
-
-#~ msgid ""
-#~ "%s:%lu: Invalid track number %s, expected a number in the 1-99 range."
-#~ msgstr ""
-#~ "%s:%lu: Número de trilha %s inválido, esperava um número no intervalo de "
-#~ "1-99."
-
-#~ msgid "%s:%lu: Invalid track mode %s, expected a valid track mode."
-#~ msgstr ""
-#~ "%s:%lu: Modo de trilha %s inválido, esperava um modo de trilha válido."
-
-#~ msgid "%s:%lu: Unexpected end of file, expected %s."
-#~ msgstr "%s:%lu: Fim de arquivo inesperado, esperava %s."
-
-#~ msgid "%s:%lu: Unexpected token %s, expected %s."
-#~ msgstr "%s:%lu: Token %s inesperado, esperava %s."
-
-#~ msgid "%s:%lu: Unexpected end of file, expected a token."
-#~ msgstr "%s:%lu: Fim de arquivo inesperado, esperava um token."
-
-#~ msgid "%s:%lu: Unexpected end of line, expected a token."
-#~ msgstr "%s:%lu: Fim de linha inesperado, esperava um token."
-
-#~ msgid "%s:%lu: Unexpected token %s, expected end of line."
-#~ msgstr "%s:%lu: Token %s inesperado, esperava fim de linha."
-
-#~ msgid "_Savestates"
-#~ msgstr "Estados _salvos"
-
-#~ msgid "This is a dummy game display"
-#~ msgstr "Isto é uma exibição de amostra de jogo"
-
-#~ msgid "If you see this, this is a bug. Please contact the developers."
-#~ msgstr "Se você vê isto, é um erro. Por favor, contate os desenvolvedores."
-
-#~ msgid "Back up save data"
-#~ msgstr "Fazer backup de dados salvos"
-
-#~ msgid "_Back Up"
-#~ msgstr "Fazer _backup"
-
-#~ msgid "_Restore"
-#~ msgstr "_Restaurar"
-
-#~ msgctxt "shortcut window"
-#~ msgid "Create new savestate"
-#~ msgstr "Cria um novo estado salvo"
-
-#~ msgid "Back Up & Restore"
-#~ msgstr "Backup & restauração"
-
-#~ msgid "Couldn’t back up: %s"
-#~ msgstr "Não foi possível fazer backup: %s"
-
-#~ msgid "Couldn’t get Steam appid from manifest “%s”."
-#~ msgstr "Não foi possível obter appid da Steam a partir do manifesto “%s”."
-
-#~ msgid "Couldn’t get name from Steam registry."
-#~ msgstr "Não foi possível obter o nome a partir do registro da Steam."
-
-#~ msgid "Single-player"
-#~ msgstr "Um jogador"
-
-#~ msgid "Multi-player"
-#~ msgstr "Multijogador"
-
-#~ msgid "An unexpected error occurred."
-#~ msgstr "Ocorreu um erro inesperado."
-
-#~ msgid "Screen layout"
-#~ msgstr "Layout da tela"
-
-#~ msgid ""
-#~ "Screen layout for Nintendo DS games. Allowed values are: “top/bottom”, "
-#~ "“left/right”, “right/left” and “quick switch”."
-#~ msgstr ""
-#~ "Layout da tela para jogos do Nintendo DS. Valores permitidos são: “top/"
-#~ "bottom”, “left/right”, “right/left” e “quick switch”."
-
-#~ msgid "View bottom screen"
-#~ msgstr "Ver tela de baixo"
-
-#~ msgid "Whether to view top or bottom screen in quick switch mode."
-#~ msgstr ""
-#~ "Se deve exibir a tela de cima ou de baixo no modo de alternância rápida "
-#~ "(“quick switch”)."
-
-#~ msgid "Developers"
-#~ msgstr "Desenvolvedores"
-
-#~ msgid "Please contact the developers."
-#~ msgstr "Por gentileza, entre em contato com os desenvolvedores."
-
-#~ msgid "@icon@"
-#~ msgstr "@icon@"
-
-#~ msgid "Extensions"
-#~ msgstr "Extensões"
-
-#~ msgid "About"
-#~ msgstr "Sobre"
-
-#~ msgctxt "Gamepad configuration factory reset"
-#~ msgid "Reset"
-#~ msgstr "Redefinir"
-
-#~ msgid "No description available."
-#~ msgstr "Sem descrição disponível."
-
-#~ msgid "Not available"
-#~ msgstr "Não disponível"
-
-#~ msgid "Publisher not available."
-#~ msgstr "Publicadora não está disponível."
-
-#~ msgid "org.gnome.Games"
-#~ msgstr "org.gnome.Games"
-
-#~ msgid "Plugins"
-#~ msgstr "Plug-ins"
-
-#~ msgid "Atari 5200"
-#~ msgstr "Atari 5200"
-
-#~ msgid "MAME"
-#~ msgstr "MAME"
-
-#~ msgid "PlayStation 2"
-#~ msgstr "PlayStation 2"
-
-#~ msgid "PlayStation 3"
-#~ msgstr "PlayStation 3"
-
-#~ msgid "PlayStation 4"
-#~ msgstr "PlayStation 4"
-
-#~ msgid "PlayStation Portable"
-#~ msgstr "PlayStation Portable"
-
-#~ msgid "PlayStation Vita"
-#~ msgstr "PlayStation Vita"
-
-#~ msgid "Wii U"
-#~ msgstr "Wii U"
-
-#~ msgid "_Preferences"
-#~ msgstr "_Preferências"
-
-#~ msgid "_Quit"
-#~ msgstr "Sa_ir"
-
-#~ msgctxt "Confirm gamepad configuration factory reset"
-#~ msgid "Reset"
-#~ msgstr "Redefinir"
-
-#~ msgid "The mapping string can’t be null."
-#~ msgstr "A string de mapeamento não pode ser nula."
-
-#~ msgid "The mapping string can’t be empty."
-#~ msgstr "A string de mapeamento não pode estar vazia."
-
-#~ msgid "Unable to open file “%s”: %s"
-#~ msgstr "Não foi possível abrir o arquivo “%s”: %s"
-
-#~ msgid "Evdev is unable to open “%s”: %s"
-#~ msgstr "Evdev não é capaz de abrir “%s”: %s"
-
-#~ msgid "No game file found for media “%s”."
-#~ msgstr "Nenhum arquivo de jogo localizado para a mídia “%s”."
-
-#~ msgid "The file doesn’t have a Master System header."
-#~ msgstr "O arquivo não possui um cabeçalho de Master System."
-
-#~ msgid "Disc with disc_id %s is unknown"
-#~ msgstr "O disco com disc_id %s é desconhecido"
-
-#~ msgid ""
-#~ "<b><span size=\"large\">Use the game's own window to play it</span></b>"
-#~ msgstr ""
-#~ "<b><span size=\"large\">Usar a própria janela do jogo para jogá-lo</"
-#~ "span></b>"
-
-#~ msgid "Invalid command: it doesn't have any argument."
-#~ msgstr "Comando inválido: ele não possui um argumento."
-
-#~ msgid "Couldn't run game: module '%s' not found."
-#~ msgstr "Não foi possível rodar o jogo: módulo “%s” não localizado."
-
-#~ msgid ""
-#~ "Couldn't run game: module '%s' not found and no module found for MIME "
-#~ "types %s."
-#~ msgstr ""
-#~ "Não foi possível rodar o jogo: o módulo “%s” não foi localizado e nenhum "
-#~ "módulo encontrado para os tipos MIME %s."
-
-#~ msgid "The file doesn't have a Game Boy header."
-#~ msgstr "O arquivo não possui um cabeçalho de Game Boy."
-
-#~ msgid "Couldn't write snapshot."
-#~ msgstr "Não foi possível gravar o snapshot."
-
-#~ msgid "PlayStation header not found in '%s'."
-#~ msgstr "Cabeçalho de PlayStation não localizado em \"%s\"."
-
-#~ msgid "Couldn't load snapshot."
-#~ msgstr "Não foi possível carregar o snapshot."
