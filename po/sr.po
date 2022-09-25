@@ -7,21 +7,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-01-17 21:48+0000\n"
-"PO-Revision-Date: 2022-03-04 06:02+0200\n"
-"Last-Translator: Мирослав Николић <miroslavnikolic@rocketmail.com>\n"
-"Language-Team: Serbian <(nothing)>\n"
+"POT-Creation-Date: 2022-08-29 23:10+0000\n"
+"PO-Revision-Date: 2022-09-21 10:46+0200\n"
+"Last-Translator: Miroslav Nikolic <miroslavnikolic@rocketmail.com>\n"
+"Language-Team: Serbian\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n==1? 3 : n%10==1 && n%100!=11 ? 0 : n"
-"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2\n"
 "X-Project-Style: gnome\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
-#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:48
-#: src/ui/application.vala:515 src/ui/collection-view.ui:26
+#: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:46
+#: src/ui/application.vala:517 src/ui/collection-view.ui:26
 msgid "Highscore"
 msgstr "Најбољи резултат"
 
@@ -80,29 +80,37 @@ msgstr "Ретро програм за играње видео игара"
 msgid "game;videogame;video game;player;retro;"
 msgstr "игра;видеоигра;видео игра;играч;играње;ретро;"
 
-#: data/org.gnome.World.Highscore.gschema.xml:10 src/ui/display-view.ui:58
+#: data/org.gnome.World.Highscore.gschema.xml:10
+msgid "Library Paths"
+msgstr "Путање библиотеке"
+
+#: data/org.gnome.World.Highscore.gschema.xml:11
+msgid "The list of the game library paths."
+msgstr "Списак путања библиотеке игре."
+
+#: data/org.gnome.World.Highscore.gschema.xml:15 src/ui/display-view.ui:58
 msgid "Fullscreen"
 msgstr "Преко целог екрана"
 
-#: data/org.gnome.World.Highscore.gschema.xml:11
+#: data/org.gnome.World.Highscore.gschema.xml:16
 msgid "Whether the games should be displayed in full screen or not."
 msgstr "Да ли ће се игре приказивати преко целог екрана или не."
 
-#: data/org.gnome.World.Highscore.gschema.xml:15
+#: data/org.gnome.World.Highscore.gschema.xml:20
 #: src/preferences/preferences-page-video.ui:12
 msgid "High-definition"
 msgstr "Висока дефиниција"
 
-#: data/org.gnome.World.Highscore.gschema.xml:16
+#: data/org.gnome.World.Highscore.gschema.xml:21
 msgid "Whether to use a high-definition internal resolution when possible."
 msgstr ""
 "Да ли ће користити унутрашњу резолуцију високе дефиниције када је могуће."
 
-#: data/org.gnome.World.Highscore.gschema.xml:20
+#: data/org.gnome.World.Highscore.gschema.xml:25
 msgid "Video filter"
 msgstr "Филтер снимка"
 
-#: data/org.gnome.World.Highscore.gschema.xml:21
+#: data/org.gnome.World.Highscore.gschema.xml:26
 msgid ""
 "Filter for the game video output. Allowed values are: “smooth” (blurry "
 "pixels), “sharp” (blocky pixels), “crt” (CRT emulation)."
@@ -110,27 +118,27 @@ msgstr ""
 "Филтер за излаз снимка игре. Допуштене вредности су: „smooth“ (мутни "
 "пиксели), „sharp“ (четвртасти пиксели), „crt“ (CRT опонашање)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:25
+#: data/org.gnome.World.Highscore.gschema.xml:30
 msgid "Window maximized"
 msgstr "Увећање прозора"
 
-#: data/org.gnome.World.Highscore.gschema.xml:26
+#: data/org.gnome.World.Highscore.gschema.xml:31
 msgid "Window maximized state."
 msgstr "Стање увећаног прозора."
 
-#: data/org.gnome.World.Highscore.gschema.xml:30
+#: data/org.gnome.World.Highscore.gschema.xml:35
 msgid "Window size"
 msgstr "Величина прозора"
 
-#: data/org.gnome.World.Highscore.gschema.xml:31
+#: data/org.gnome.World.Highscore.gschema.xml:36
 msgid "Window size (width and height)."
 msgstr "Величина прозора (ширина и висина)."
 
-#: data/org.gnome.World.Highscore.gschema.xml:37
+#: data/org.gnome.World.Highscore.gschema.xml:42
 msgid "Preferred core"
 msgstr "Жељени погон"
 
-#: data/org.gnome.World.Highscore.gschema.xml:38
+#: data/org.gnome.World.Highscore.gschema.xml:43
 msgid ""
 "Preferred Libretro core to be used for running games. A different core may "
 "be used if the preferred core is missing firmware."
@@ -275,87 +283,87 @@ msgstr "Нео Гео Покет боје"
 msgid "Nintendo 3DS"
 msgstr "Нинтендо 3ДС"
 
-#: src/platforms/platform-register.vala:197
+#: src/platforms/platform-register.vala:198
 msgid "Nintendo 64"
 msgstr "Нинтендо 64"
 
-#: src/platforms/platform-register.vala:207
+#: src/platforms/platform-register.vala:208
 msgid "Nintendo DS"
 msgstr "Нинтендо ДС"
 
 #. translators: known as "Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:219
+#: src/platforms/platform-register.vala:220
 msgid "Nintendo Entertainment System"
 msgstr "Нинтендов систем за забаву"
 
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:228
 msgid "PlayStation"
 msgstr "ПлејСтејшн"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:238
+#: src/platforms/platform-register.vala:239
 msgid "Sega CD"
 msgstr "Сега ЦД"
 
 #. translators: known as "Mega-CD 32X" in most of the world
-#: src/platforms/platform-register.vala:249
+#: src/platforms/platform-register.vala:250
 msgid "Sega CD 32X"
 msgstr "Сега ЦД 32X"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:260
+#: src/platforms/platform-register.vala:261
 msgid "Genesis 32X"
 msgstr "Џенезис 32Икс"
 
 #. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:269
+#: src/platforms/platform-register.vala:270
 msgid "Sega Genesis"
 msgstr "Сега Џенезис"
 
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:278
 msgid "Sega Saturn"
 msgstr "Сега Сатурн"
 
-#: src/platforms/platform-register.vala:287
+#: src/platforms/platform-register.vala:288
 msgid "Sega Pico"
 msgstr "Сега Пико"
 
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:296
 msgid "SG-1000"
 msgstr "СГ-1000"
 
 #. translators: known as "Super Famicom" in eastern Asia
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:305
 msgid "Super Nintendo Entertainment System"
 msgstr "Супер Нинтендов систем за забаву"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/platform-register.vala:313
+#: src/platforms/platform-register.vala:314
 msgid "TurboGrafx-16"
 msgstr "Турбо Графикс-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:322
+#: src/platforms/platform-register.vala:323
 msgid "TurboGrafx-CD"
 msgstr "Турбо Графикс-ЦД"
 
-#: src/platforms/platform-register.vala:332
+#: src/platforms/platform-register.vala:333
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:341
+#: src/platforms/platform-register.vala:342
 msgid "Wii"
 msgstr "Wii"
 
-#: src/platforms/platform-register.vala:350
+#: src/platforms/platform-register.vala:351
 msgid "WiiWare"
 msgstr "ВииВер"
 
-#: src/platforms/platform-register.vala:358
+#: src/platforms/platform-register.vala:359
 msgid "WonderSwan"
 msgstr "Вондер сван"
 
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:367
 msgid "WonderSwan Color"
 msgstr "Вондер сван боја"
 
@@ -423,7 +431,7 @@ msgstr "CRT"
 
 #: src/preferences/preferences-subpage-gamepad.ui:19
 #: src/preferences/preferences-subpage-keyboard.ui:21
-#: src/ui/collection-action-window.ui:139 src/ui/collection-view.ui:148
+#: src/ui/collection-action-window.ui:140 src/ui/collection-view.ui:148
 #: src/ui/display-view.ui:28 src/ui/display-view.ui:83
 msgid "Back"
 msgstr "Назад"
@@ -461,29 +469,37 @@ msgstr "Тестирам „%s“"
 msgid "Configuring %s"
 msgstr "Подешавам „%s“"
 
-#: src/preferences/preferences-subpage-gamepad.vala:147
-#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/preferences/preferences-subpage-gamepad.vala:143
+#: src/preferences/preferences-subpage-keyboard.vala:125
 msgid "Factory reset mapping for this controller?"
 msgstr "Да вратим фабричко мапирање за овај контролер?"
 
-#: src/preferences/preferences-subpage-gamepad.vala:150
-#: src/preferences/preferences-subpage-keyboard.vala:132
+#: src/preferences/preferences-subpage-gamepad.vala:144
+#: src/preferences/preferences-subpage-keyboard.vala:126
 msgid "Your mapping will be lost"
 msgstr "Ваше мапирање биће изгубљено"
 
-#: src/preferences/preferences-subpage-gamepad.vala:152
-#: src/preferences/preferences-subpage-keyboard.vala:134
+#: src/preferences/preferences-subpage-gamepad.vala:147
+#: src/preferences/preferences-subpage-keyboard.vala:129
+#: src/ui/application.vala:163 src/ui/application.vala:200
+#: src/ui/application.vala:215 src/ui/application.vala:245
+#: src/ui/application.vala:376 src/ui/collection-action-window.ui:26
+#: src/ui/collection-view.ui:194 src/ui/display-view.vala:523
+#: src/ui/display-view.vala:663
+msgid "_Cancel"
+msgstr "_Откажи"
+
+#: src/preferences/preferences-subpage-gamepad.vala:148
+#: src/preferences/preferences-subpage-keyboard.vala:130
 msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Врати"
 
 #: src/preferences/preferences-subpage-keyboard.ui:15
-#| msgid "Keyboard"
 msgid "Testing Keyboard"
 msgstr "Испробавам тастатуру"
 
 #: src/preferences/preferences-subpage-keyboard.ui:59
-#| msgid "Configuring %s"
 msgid "Configuring Keyboard"
 msgstr "Подешавам тастатуру"
 
@@ -532,85 +548,77 @@ msgstr "Једно уз друго, за леваке"
 msgid "Single screen"
 msgstr "Један екран"
 
-#: src/ui/application.vala:35
+#: src/ui/application.vala:33
 msgid "Search term"
 msgstr "Појам претраге"
 
-#: src/ui/application.vala:36
+#: src/ui/application.vala:34
 msgid "Run a game by uid"
 msgstr "Покрените игру по уиб-у"
 
-#: src/ui/application.vala:162
+#: src/ui/application.vala:160
 msgid "Select game files"
 msgstr "Изаберите датотеке игре"
 
-#: src/ui/application.vala:165 src/ui/application.vala:222
-#: src/ui/application.vala:252 src/ui/collection-action-window.ui:26
-#: src/ui/collection-view.ui:194
-msgid "_Cancel"
-msgstr "_Откажи"
-
-#: src/ui/application.vala:166 src/ui/collection-action-window.ui:33
+#: src/ui/application.vala:164 src/ui/application.vala:375
+#: src/ui/collection-action-window.ui:33
 msgid "_Add"
 msgstr "_Додај"
 
-#: src/ui/application.vala:201
+#: src/ui/application.vala:196
 msgid "Import save data?"
 msgstr "Да увезем податке чувања?"
 
-#: src/ui/application.vala:204
+#: src/ui/application.vala:197
 msgid "This will replace existing saves and cannot be undone."
 msgstr "Ово ће заменити постојећа чувања и не може се опозвати."
 
-#: src/ui/application.vala:207 src/ui/application.vala:221
+#: src/ui/application.vala:201 src/ui/application.vala:214
 msgid "_Import"
 msgstr "_Увези"
 
-#: src/ui/application.vala:218
+#: src/ui/application.vala:211
 msgid "Import save data"
 msgstr "Увезите податке чувања"
 
-#: src/ui/application.vala:234
+#: src/ui/application.vala:227
 #, c-format
 msgid "Couldn’t import save data: %s"
 msgstr "Не могу да увезем податке чувања: %s"
 
-#: src/ui/application.vala:248
+#: src/ui/application.vala:241
 msgid "Export save data"
 msgstr "Извезите податке чувања"
 
-#: src/ui/application.vala:251
+#: src/ui/application.vala:244
 msgid "_Export"
 msgstr "_Извези"
 
-#: src/ui/application.vala:270
+#: src/ui/application.vala:263
 #, c-format
 msgid "Couldn’t export save data: %s"
 msgstr "Не могу да извезем податке чувања: %s"
 
-#: src/ui/application.vala:304
+#: src/ui/application.vala:297
 #, c-format
 msgid "An unexpected error occurred while trying to run %s"
 msgstr "Дошло је до неочекиване грешке при покушају покретања „%s“"
 
-#: src/ui/application.vala:328
+#: src/ui/application.vala:321
 #, c-format
 msgid "Cannot find game with UID “%s”."
 msgstr "Не могу да нађем игру са УИБ-ом „%s“."
 
-#: src/ui/application.vala:405
-msgid "Couldn't find Tracker, automatic game discovery may not work."
-msgstr "Не могу да нађем Пратиоца, аутоматско откривање игара не може да ради."
+#: src/ui/application.vala:372
+msgid "Add Library Folder"
+msgstr "Додај фасциклу библиотеке"
 
-#: src/ui/application.vala:517
-msgid "A video game player for GNOME"
-msgstr "Програм за играње видео игара за Гном"
+#: src/ui/application.vala:519
+#| msgid "Highscore"
+msgid "Highscore developers"
+msgstr "Програмери Најбољег резултата"
 
-#: src/ui/application.vala:521
-msgid "Learn more about Highscore"
-msgstr "Сазнајте више о Најбољем резултату"
-
-#: src/ui/application.vala:528
+#: src/ui/application.vala:526
 msgid "translator-credits"
 msgstr "Мирослав Николић <miroslavnikolic@rocketmail.com>"
 
@@ -629,32 +637,32 @@ msgstr "Додај у збирку"
 msgid "Search"
 msgstr "Потражи"
 
-#: src/ui/collection-action-window.ui:104 src/ui/collection-view.vala:640
+#: src/ui/collection-action-window.ui:105 src/ui/collection-view.vala:640
 msgid "No collections found"
 msgstr "Нисам нашао збирке"
 
-#: src/ui/collection-action-window.ui:105
+#: src/ui/collection-action-window.ui:106
 msgid "Add a new collection to add games to it."
 msgstr "Додајте нову збирку да додате игре у њу."
 
-#: src/ui/collection-action-window.ui:108
+#: src/ui/collection-action-window.ui:109
 msgid "Create Collection"
 msgstr "Направи збирку"
 
-#: src/ui/collection-action-window.ui:109
-#: src/ui/collection-action-window.ui:173
+#: src/ui/collection-action-window.ui:110
+#: src/ui/collection-action-window.ui:174
 msgid "Create a collection"
 msgstr "Направите збирку"
 
-#: src/ui/collection-action-window.ui:132
+#: src/ui/collection-action-window.ui:133
 msgid "Add a Collection"
 msgstr "Додајте збирку"
 
-#: src/ui/collection-action-window.ui:148
+#: src/ui/collection-action-window.ui:149
 msgid "Enter a collection name"
 msgstr "Упишите назив збирке"
 
-#: src/ui/collection-action-window.ui:172
+#: src/ui/collection-action-window.ui:173
 msgid "C_reate"
 msgstr "_Направи"
 
@@ -710,7 +718,7 @@ msgid "Rename Collection"
 msgstr "Преименуј збирку"
 
 #: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
-#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:79
+#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:77
 msgid "_Rename"
 msgstr "_Преименуј"
 
@@ -804,7 +812,8 @@ msgstr "Врати"
 msgid "_Load"
 msgstr "_Учитај"
 
-#: src/ui/display-view.ui:160
+#: src/ui/display-view.ui:160 src/ui/display-view.vala:402
+#: src/ui/display-view.vala:664
 msgid "_Restart"
 msgstr "_Поново покрени"
 
@@ -820,36 +829,44 @@ msgstr "Уупс! Игра се неочекивано урушила"
 msgid "Oops! Unable to run the game"
 msgstr "Упсс! Не могу да покренем игру"
 
-#: src/ui/display-view.vala:405 src/ui/display-view.vala:455
+#: src/ui/display-view.vala:398
 msgid "Resume last game?"
 msgstr "Да наставим са последњом игром?"
 
-#: src/ui/display-view.vala:408 src/ui/display-view.vala:682
-msgid "Restart"
-msgstr "Поново покрени"
+#: src/ui/display-view.vala:403
+#| msgid "Resume"
+msgid "Re_sume"
+msgstr "На_стави"
 
-#: src/ui/display-view.vala:409
-msgid "Resume"
-msgstr "Настави"
+#: src/ui/display-view.vala:443
+msgid "Resuming failed"
+msgstr "Наставак није успео"
 
-#: src/ui/display-view.vala:458
+#: src/ui/display-view.vala:444
+#| msgid "Resuming failed. Do you want to restart the game?"
+msgid "Do you want to restart the game?"
+msgstr "Да ли желите поново да покренете игру?"
+
+#: src/ui/display-view.vala:447 src/ui/display-view.vala:524
+msgid "_Quit"
+msgstr "_Изађи"
+
+#: src/ui/display-view.vala:448
+#| msgctxt "Confirm controller configuration factory reset"
+#| msgid "_Reset"
 msgctxt "Resuming a game failed dialog"
-msgid "Reset"
-msgstr "Врати"
+msgid "_Reset"
+msgstr "_Врати"
 
-#: src/ui/display-view.vala:530
+#: src/ui/display-view.vala:519
 msgid "Are you sure you want to quit?"
 msgstr "Да ли сигурно желите да изађете?"
 
-#: src/ui/display-view.vala:533 src/ui/display-view.vala:680
+#: src/ui/display-view.vala:520 src/ui/display-view.vala:660
 msgid "All unsaved progress will be lost."
 msgstr "Све што сте до сада урадили биће изгубљено."
 
-#: src/ui/display-view.vala:535
-msgid "Quit"
-msgstr "Изађи"
-
-#: src/ui/display-view.vala:677
+#: src/ui/display-view.vala:659
 msgid "Are you sure you want to restart?"
 msgstr "Да ли сигурно желите поново да покренете?"
 
@@ -1154,11 +1171,11 @@ msgstr "Неисправан назив"
 msgid "A snapshot with this name already exists"
 msgstr "Снимак стања са овим називом већ постоји"
 
-#: src/ui/snapshots-list.ui:54
+#: src/ui/snapshots-list.ui:55
 msgid "Create new snapshot"
 msgstr "Направите нови снимак стања"
 
-#: src/ui/snapshots-list.ui:86
+#: src/ui/snapshots-list.ui:84
 msgid "_Delete"
 msgstr "_Обриши"
 
@@ -1171,6 +1188,26 @@ msgstr "Грешка: %s (%d)"
 #, c-format
 msgid "Error writing “%s”: %s (%d)"
 msgstr "Грешка писања „%s“: %s (%d)"
+
+#~ msgid "Couldn't find Tracker, automatic game discovery may not work."
+#~ msgstr ""
+#~ "Не могу да нађем Пратиоца, аутоматско откривање игара не може да ради."
+
+#~ msgid "A video game player for GNOME"
+#~ msgstr "Програм за играње видео игара за Гном"
+
+#~ msgid "Learn more about Highscore"
+#~ msgstr "Сазнајте више о Најбољем резултату"
+
+#~ msgid "Restart"
+#~ msgstr "Поново покрени"
+
+#~ msgctxt "Resuming a game failed dialog"
+#~ msgid "Reset"
+#~ msgstr "Врати"
+
+#~ msgid "Quit"
+#~ msgstr "Изађи"
 
 #~ msgid "Loading"
 #~ msgstr "Учитавам"
@@ -1238,9 +1275,6 @@ msgstr "Грешка писања „%s“: %s (%d)"
 #~ msgid "You have to use its own window to play it."
 #~ msgstr "Морате да користите њен сопствени прозор да је играте."
 
-#~ msgid "Resuming failed. Do you want to restart the game?"
-#~ msgstr "Настављање није успело. Да ли желите поново да покренете игру?"
-
 #~ msgid "Bottom to the right"
 #~ msgstr "Одоздо на десно"
 
@@ -1252,9 +1286,6 @@ msgstr "Грешка писања „%s“: %s (%d)"
 
 #~ msgid "_Preferences"
 #~ msgstr "_Поставке"
-
-#~ msgid "_Quit"
-#~ msgstr "_Изађи"
 
 #~ msgid "This is a dummy game display"
 #~ msgstr "Ово је макетни приказ игре"
