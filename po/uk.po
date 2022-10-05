@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-07-30 16:10+0000\n"
-"PO-Revision-Date: 2022-07-30 22:27+0300\n"
+"POT-Creation-Date: 2022-10-04 22:35+0000\n"
+"PO-Revision-Date: 2022-10-05 23:01+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -67,8 +67,9 @@ msgid "Resume your game to where you left it"
 msgstr "Відновлення ігрового процесу з моменту, на якому ви зупинилися"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:261
-msgid "The GNOME Project"
-msgstr "Проєкт GNOME"
+#| msgid "The GNOME Project"
+msgid "The Highscore Project"
+msgstr "Проєкт Highscore"
 
 #: data/org.gnome.World.Highscore.desktop.in.in:4
 msgid "Retro game player"
