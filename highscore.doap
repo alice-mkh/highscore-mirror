@@ -12,7 +12,6 @@
   </description>
   <homepage rdf:resource="https://wiki.gnome.org/Apps/Games" />
   <bug-database rdf:resource="https://gitlab.gnome.org/World/highscore/issues" />
-  <category rdf:resource="http://api.gnome.org/doap-extensions#apps" />
   <programming-language>Vala</programming-language>
 
   <maintainer>
