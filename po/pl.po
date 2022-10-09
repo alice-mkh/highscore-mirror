@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-07-30 16:10+0000\n"
+"POT-Creation-Date: 2022-10-04 22:35+0000\n"
 "PO-Revision-Date: 2022-07-31 15:00+0200\n"
 "Last-Translator: Piotr Drąg <piotrdrag@gmail.com>\n"
 "Language-Team: Polish <community-poland@mozilla.org>\n"
@@ -65,8 +65,8 @@ msgid "Resume your game to where you left it"
 msgstr "Wstrzymywanie i wznawianie gier"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:261
-msgid "The GNOME Project"
-msgstr "Projekt GNOME"
+msgid "The Highscore Project"
+msgstr "Projekt Highscore"
 
 #: data/org.gnome.World.Highscore.desktop.in.in:4
 msgid "Retro game player"
