@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-08-29 23:10+0000\n"
-"PO-Revision-Date: 2022-09-10 18:59+0800\n"
+"POT-Creation-Date: 2022-10-04 22:35+0000\n"
+"PO-Revision-Date: 2022-10-12 10:43+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese - China <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -66,8 +66,8 @@ msgid "Resume your game to where you left it"
 msgstr "将游戏恢复到您上次离开的位置"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:261
-msgid "The GNOME Project"
-msgstr "GNOME 项目"
+msgid "The Highscore Project"
+msgstr "高分数项目"
 
 #: data/org.gnome.World.Highscore.desktop.in.in:4
 msgid "Retro game player"
