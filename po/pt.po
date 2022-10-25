@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-07-09 09:48+0000\n"
-"PO-Revision-Date: 2022-10-25 16:34+0100\n"
+"POT-Creation-Date: 2022-10-25 15:36+0000\n"
+"PO-Revision-Date: 2022-10-25 16:48+0100\n"
 "Last-Translator: Hugo Carvalho <hugokarvalho@hotmail.com>\n"
 "Language-Team: Portuguese <hugokarvalho@hotmail.com>\n"
 "Language: pt\n"
@@ -48,19 +48,19 @@ msgid ""
 "to play your games and you don’t need advanced features such as speedrunning "
 "tools or video game development tools."
 msgstr ""
-"Você deve instalar o GNOME Jogos apenas se você deseja uma forma muito "
-"simples e confortável de rodar seus jogos, sendo que você não precisa de "
-"recursos avançados como ferramentas de speedrunning ou ferramentas de "
-"desenvolvimento de vídeo games."
+"Deve instalar o GNOME Jogos apenas se deseja uma forma muito simples e "
+"confortável de executar seus jogos, sendo que não precisa de recursos "
+"avançados como ferramentas de speedrunning ou ferramentas de desenvolvimento "
+"de jogos de vídeo."
 
 #: data/org.gnome.Games.appdata.xml.in.in:21
 msgid "Features:"
-msgstr "Recursos:"
+msgstr "Funcionalidades:"
 
 #: data/org.gnome.Games.appdata.xml.in.in:23
 msgid "List your installed games, your Steam games, your game ROMs…"
 msgstr ""
-"Listar os seus jogos instalados, seus jogos do Steam, suas ROMs de jogos…"
+"Listar os seus jogos instalados, os seus jogos do Steam, suas ROMs de jogos…"
 
 #: data/org.gnome.Games.appdata.xml.in.in:24
 msgid "Search in your games collection"
@@ -80,20 +80,20 @@ msgstr "O Projeto GNOME"
 
 #: data/org.gnome.Games.desktop.in.in:4
 msgid "Video game player"
-msgstr "Executor de jogos"
+msgstr "Jogador de jogos de vídeo"
 
 #: data/org.gnome.Games.desktop.in.in:5
 msgid "View and play your video games collection"
-msgstr "Veja e execute a sua coleção de jogos eletrónicos"
+msgstr "Ver e jogar a sua coleção de jogos"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Games.desktop.in.in:7
 msgid "game;videogame;video game;player;"
-msgstr "jogo;jogos;game;videogame;videogame;player;executor;jogo;"
+msgstr "jogo;jogos;game;videogame;player;jogador;"
 
 #: data/org.gnome.Games.gschema.xml:10 src/ui/display-view.ui:105
 msgid "Fullscreen"
-msgstr "Ecrã cheio"
+msgstr "Ecrã inteiro"
 
 #: data/org.gnome.Games.gschema.xml:11
 msgid "Whether the games should be displayed in full screen or not."
@@ -179,7 +179,7 @@ msgstr "Jogador %u"
 
 #: plugins/nintendo-64/src/nintendo-64-pak-switcher.ui:14
 msgid "Controller Expansion"
-msgstr "Expansão de controle"
+msgstr "Expansão de controlador"
 
 #: plugins/nintendo-64/src/nintendo-64-plugin.vala:6
 msgid "Nintendo 64"
@@ -260,15 +260,15 @@ msgstr "Disco %d"
 
 #: src/gamepad/gamepad-mapper.vala:168
 msgid "Press suitable button on your gamepad"
-msgstr "Pressione o botão adequado em seu gamepad"
+msgstr "Prima o botão adequado no seu controlador"
 
 #: src/gamepad/gamepad-mapper.vala:173
 msgid "Move suitable axis left/right on your gamepad"
-msgstr "Mova o eixo adequado para esquerdo/direito em seu gamepad"
+msgstr "Mova o eixo adequado para esquerdo/direito no seu controlador"
 
 #: src/gamepad/gamepad-mapper.vala:175
 msgid "Move suitable axis up/down on your gamepad"
-msgstr "Mova o eixo adequado para cima/baixo em seu gamepad"
+msgstr "Mova o eixo adequado para cima/baixo no seu controlador"
 
 #. translators: This message is displayed at the bottom of the window
 #. * when the user maps keyboard keys to controller buttons. To see it,
@@ -276,11 +276,11 @@ msgstr "Mova o eixo adequado para cima/baixo em seu gamepad"
 #. * keyboard, and click on the "configure" button
 #: src/keyboard/keyboard-mapper.vala:31
 msgid "Press suitable key on your keyboard"
-msgstr "Pressione a tecla adequada em seu teclado"
+msgstr "Prima a tecla adequada no seu teclado"
 
 #: src/preferences/preferences-page-controllers.ui:9
 msgid "Gamepads"
-msgstr "Gamepads"
+msgstr "Controladores"
 
 #: src/preferences/preferences-page-controllers.ui:15
 #: src/preferences/preferences-page-controllers.vala:60
@@ -293,14 +293,14 @@ msgid ""
 "to another device or for restoring it later. Desktop, Steam and LÖVE games "
 "cannot be exported."
 msgstr ""
-"Exporta estados salvos e salvamentos nos jogos. Isso pode ser usado para "
+"Exporta estados guardados e gravações nos jogos. Isto pode ser usado para "
 "mover os dados para outro dispositivo ou para restaurá-lo posteriormente. "
-"Não é possível fazer backup de jogos de desktop, Steam e LÖVE."
+"Não é possível exportar jogos de Computador, Steam e LÖVE."
 
 #: src/preferences/preferences-page-import-export.ui:13
 #: src/preferences/preferences-page-import-export.vala:30
 msgid "Export save data"
-msgstr "Exportar dados salvos"
+msgstr "Exportar dados guardados"
 
 #: src/preferences/preferences-page-import-export.ui:20
 #: src/preferences/preferences-page-import-export.vala:32
@@ -312,13 +312,13 @@ msgid ""
 "Import save data for games from existing backup. This will replace existing "
 "saves and cannot be undone."
 msgstr ""
-"Importa os dados salvos para jogos de backups existentes. Isso vai "
-"substituir salvamentos existentes e não pode ser desfeito."
+"Importa os dados guardados para jogos de cópias de segurança existentes. "
+"Isto vai gravações existentes e não pode ser anulado."
 
 #: src/preferences/preferences-page-import-export.ui:35
 #: src/preferences/preferences-page-import-export.vala:8
 msgid "Import save data"
-msgstr "Importar dados salvos"
+msgstr "Importar dados guardados"
 
 #: src/preferences/preferences-page-import-export.ui:41
 #: src/preferences/preferences-page-import-export.vala:10
@@ -335,20 +335,19 @@ msgstr "_Cancelar"
 #: src/preferences/preferences-page-import-export.vala:19
 #, c-format
 msgid "Couldn’t import save data: %s"
-msgstr "Não foi possível importar dados salvos: %s"
+msgstr "Não foi possível importar dados guardados: %s"
 
 #: src/preferences/preferences-page-import-export.vala:49
 #, c-format
 msgid "Couldn’t export save data: %s"
-msgstr "Não foi possível exportar dados salvos: %s"
+msgstr "Não foi possível exportar dados guardados: %s"
 
 #. Translators: This is displayed under the platform name when no
 #. * core is available for this platform. To see this message, click
 #. * on the hamburger menu, click on Preferences, then on Platforms
 #: src/preferences/preferences-page-platforms-retro-row.vala:18
-#, fuzzy
 msgid "None"
-msgstr "NENHUM"
+msgstr "Nenhum"
 
 #: src/preferences/preferences-page-video.ui:9
 msgid "Filter"
@@ -360,7 +359,7 @@ msgstr "Filtro"
 #. * emulates an old TV
 #: src/preferences/preferences-page-video.vala:26
 msgid "Smooth"
-msgstr "Margem suave"
+msgstr "Suave"
 
 #: src/preferences/preferences-page-video.vala:26
 msgid "Sharp"
@@ -398,43 +397,43 @@ msgstr "Cancelar"
 #: src/preferences/preferences-subpage-gamepad.ui:119
 #: src/preferences/preferences-subpage-keyboard.ui:122
 msgid "Skip"
-msgstr "Saltar"
+msgstr "Ignorar"
 
 #. translators: testing a gamepad, %s is its name
 #: src/preferences/preferences-subpage-gamepad.vala:99
 #, c-format
 msgid "Testing %s"
-msgstr "Testando %s"
+msgstr "A testar %s"
 
 #. translators: configuring a gamepad, %s is its name
 #: src/preferences/preferences-subpage-gamepad.vala:101
 #, c-format
 msgid "Configuring %s"
-msgstr "Configurando %s"
+msgstr "A configurar %s"
 
 #: src/preferences/preferences-subpage-gamepad.vala:145
 #: src/preferences/preferences-subpage-keyboard.vala:127
 msgid "Factory reset mapping for this controller?"
-msgstr "Redefinir mapeamento deste controle?"
+msgstr "Repor mapeamento deste controlador?"
 
 #: src/preferences/preferences-subpage-gamepad.vala:148
 #: src/preferences/preferences-subpage-keyboard.vala:130
 msgid "Your mapping will be lost"
-msgstr "Seu mapeamento será perdido"
+msgstr "O seu mapeamento será perdido"
 
 #: src/preferences/preferences-subpage-gamepad.vala:150
 #: src/preferences/preferences-subpage-keyboard.vala:132
 msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
-msgstr "Repôr"
+msgstr "_Repor"
 
 #: src/preferences/preferences-subpage-keyboard.ui:22
 msgid "Testing Keyboard"
-msgstr "Testando teclado"
+msgstr "A testar teclado"
 
 #: src/preferences/preferences-subpage-keyboard.ui:97
 msgid "Configuring Keyboard"
-msgstr "Configurando teclado"
+msgstr "A configurar teclado"
 
 #: src/preferences/preferences-window.ui:5
 #: src/preferences/preferences-window.ui:21
@@ -447,7 +446,7 @@ msgstr "Vídeo"
 
 #: src/preferences/preferences-window.ui:56
 msgid "Controllers"
-msgstr "Controles"
+msgstr "Controladores"
 
 #: src/preferences/preferences-window.ui:66 src/ui/collection-view.ui:469
 msgid "Platforms"
@@ -455,13 +454,13 @@ msgstr "Plataformas"
 
 #: src/preferences/preferences-window.ui:76
 msgid "Import & Export"
-msgstr "Importar & exportar"
+msgstr "Importar e Exportar"
 
 #: src/retro/retro-runner.vala:125
 #, c-format
 msgid "The system “%s” isn’t supported yet, but full support is planned."
 msgstr ""
-"Não há suporte ao sistema “%s” ainda, mas suporte complete está nos planos."
+"Não há suporte ao sistema “%s” ainda, mas suporte completo está nos planos."
 
 #: src/retro/retro-runner.vala:127
 msgid "The system isn’t supported yet, but full support is planned."
@@ -905,11 +904,9 @@ msgid "Collection"
 msgstr "Coleção"
 
 #: src/ui/help-overlay.ui:39
-#, fuzzy
-#| msgid "Search"
 msgctxt "shortcut window"
 msgid "Search"
-msgstr "procura"
+msgstr "Pesquisar"
 
 #: src/ui/help-overlay.ui:46
 msgctxt "shortcut window"
@@ -1150,9 +1147,9 @@ msgstr "Ontem %X"
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
 #: src/ui/snapshot-row.vala:86
-#, fuzzy, no-c-format
+#, no-c-format
 msgid "%a %X"
-msgstr "_X:"
+msgstr "%a %X"
 
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
@@ -1179,7 +1176,6 @@ msgid "_Delete"
 msgstr "_Limpar"
 
 #: src/ui/snapshots-list.ui:138
-#, fuzzy
 msgid "Name"
 msgstr "Nome"
 
