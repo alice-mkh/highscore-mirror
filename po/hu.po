@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-08-24 02:17+0000\n"
-"PO-Revision-Date: 2022-08-30 01:09+0200\n"
+"POT-Creation-Date: 2022-10-25 15:49+0000\n"
+"PO-Revision-Date: 2022-11-05 19:47+0100\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
 "Language: hu\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 19.12.3\n"
+"X-Generator: Lokalize 22.08.2\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:46
@@ -68,8 +68,9 @@ msgid "Resume your game to where you left it"
 msgstr "Játék folytatása, ahol abbahagyta"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:261
-msgid "The GNOME Project"
-msgstr "A GNOME projekt"
+#| msgid "The GNOME Project"
+msgid "The Highscore Project"
+msgstr "A Dicsőségtábla projekt"
 
 #: data/org.gnome.World.Highscore.desktop.in.in:4
 msgid "Retro game player"
@@ -615,7 +616,6 @@ msgid "Add Library Folder"
 msgstr "Könyvtármappa hozzáadása"
 
 #: src/ui/application.vala:519
-#| msgid "Highscore"
 msgid "Highscore developers"
 msgstr "A Dicsőségtábla fejlesztői"
 
@@ -833,7 +833,6 @@ msgid "Resume last game?"
 msgstr "Folytatja a legutóbbi játékot?"
 
 #: src/ui/display-view.vala:403
-#| msgid "Resume"
 msgid "Re_sume"
 msgstr "_Folytatás"
 
@@ -842,18 +841,14 @@ msgid "Resuming failed"
 msgstr "A folytatás nem sikerült"
 
 #: src/ui/display-view.vala:444
-#| msgid "Are you sure you want to restart?"
 msgid "Do you want to restart the game?"
 msgstr "Újra szeretné indítani a játékot?"
 
 #: src/ui/display-view.vala:447 src/ui/display-view.vala:524
-#| msgid "Quit"
 msgid "_Quit"
 msgstr "_Kilépés"
 
 #: src/ui/display-view.vala:448
-#| msgctxt "Confirm controller configuration factory reset"
-#| msgid "_Reset"
 msgctxt "Resuming a game failed dialog"
 msgid "_Reset"
 msgstr "_Visszaállítás"
