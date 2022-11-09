@@ -47,7 +47,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 	[GtkChild]
 	private unowned Gtk.Label collection_rename_error_label;
 	[GtkChild]
-	private unowned Gtk.MenuButton selection_mode_menu_button;
+	private unowned Gtk.Label selection_mode_menu_label;
 	[GtkChild]
 	private unowned Adw.ToastOverlay toast_overlay;
 
@@ -559,7 +559,7 @@ private class Highscore.CollectionView : Gtk.Box, UiView {
 		else
 			label = _("Click on items to select them");
 
-		selection_mode_menu_button.label = label;
+		selection_mode_menu_label.label = label;
 	}
 
 	[GtkCallback]

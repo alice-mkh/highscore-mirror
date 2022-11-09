@@ -180,10 +180,16 @@
           <object class="GtkHeaderBar" id="selection_mode_header_bar">
             <property name="show-title-buttons">False</property>
             <property name="title-widget">
-              <object class="GtkMenuButton" id="selection_mode_menu_button">
+              <object class="GtkMenuButton">
                 <property name="menu-model">selection-menu</property>
                 <property name="has-frame">False</property>
-                <property name="label">Click on items to select them</property>
+                <property name="always-show-arrow">True</property>
+                <property name="child">
+                  <object class="GtkLabel" id="selection_mode_menu_label">
+                    <property name="label" translatable="yes">Click on items to select them</property>
+                    <property name="ellipsize">end</property>
+                  </object>
+                </property>
                 <style>
                   <class name="numeric"/>
                 </style>
