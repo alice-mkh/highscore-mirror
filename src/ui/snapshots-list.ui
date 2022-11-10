@@ -57,6 +57,8 @@
                             <property name="margin-end">3</property>
                             <property name="label" translatable="yes">Create new snapshot</property>
                             <property name="wrap">True</property>
+                            <property name="hexpand">True</property>
+                            <property name="xalign">0</property>
                             <style>
                               <class name="snapshot-name"/>
                             </style>
