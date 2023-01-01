@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-08-29 23:10+0000\n"
-"PO-Revision-Date: 2022-09-11 18:55+0200\n"
+"POT-Creation-Date: 2022-10-25 15:49+0000\n"
+"PO-Revision-Date: 2023-01-01 15:48+0100\n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
 "Language: da\n"
@@ -64,8 +64,8 @@ msgid "Resume your game to where you left it"
 msgstr "Genoptag dit spil hvor du slap det"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:261
-msgid "The GNOME Project"
-msgstr "GNOME-projektet"
+msgid "The Highscore Project"
+msgstr "Highscore-projektet"
 
 #: data/org.gnome.World.Highscore.desktop.in.in:4
 msgid "Retro game player"
