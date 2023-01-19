@@ -2,22 +2,22 @@
 # Copyright (C) 2021 highscore's COPYRIGHT HOLDER
 # This file is distributed under the same license as the highscore package.
 # Rafael Fontenelle <rafaelff@gnome.org>, 2016-2021.
-# Enrico Nicoletto <hiko@duck.com>, 2016, 2020, 2022.
+# Enrico Nicoletto <hiko@duck.com>, 2016, 2020, 2022-2023.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-08-29 23:10+0000\n"
-"PO-Revision-Date: 2022-09-13 21:09-0300\n"
+"POT-Creation-Date: 2022-10-25 15:49+0000\n"
+"PO-Revision-Date: 2023-01-18 21:12-0300\n"
 "Last-Translator: Enrico Nicoletto <hiko@duck.com>\n"
-"Language-Team: Brazilian Portuguese <gnome-pt_br-list@gnome.org>\n"
+"Language-Team: Brazilian Portuguese <https://l10n.gnome.org/teams/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 3.2.2\n"
 "X-Project-Style: gnome\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
@@ -68,8 +68,8 @@ msgid "Resume your game to where you left it"
 msgstr "Continuar seu jogo de onde você parou"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:261
-msgid "The GNOME Project"
-msgstr "O Projeto GNOME"
+msgid "The Highscore Project"
+msgstr "O Projeto Highscore"
 
 #: data/org.gnome.World.Highscore.desktop.in.in:4
 msgid "Retro game player"
