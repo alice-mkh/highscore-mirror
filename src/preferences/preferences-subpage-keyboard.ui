@@ -12,7 +12,7 @@
               <object class="GtkHeaderBar" id="tester_header_bar">
                 <property name="title-widget">
                   <object class="AdwWindowTitle">
-                    <property name="title" translatable="true">Testing Keyboard</property>
+                    <property name="title" translatable="yes">Testing Keyboard</property>
                   </object>
                 </property>
                 <child type="start">
@@ -56,7 +56,7 @@
                 <property name="show-title-buttons">False</property>
                 <property name="title-widget">
                   <object class="AdwWindowTitle">
-                    <property name="title" translatable="true">Configuring Keyboard</property>
+                    <property name="title" translatable="yes">Configuring Keyboard</property>
                   </object>
                 </property>
                 <style>
