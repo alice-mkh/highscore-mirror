@@ -194,10 +194,8 @@ public class Highscore.FileOperations {
 		var src_type = src.query_file_type (FileQueryInfoFlags.NONE);
 
 		if (src_type == FileType.DIRECTORY) {
-			if (!dest.query_exists () || !merge_flag) {
+			if (!dest.query_exists () || !merge_flag)
 				dest.make_directory_with_parents ();
-				src.copy_attributes (dest, FileCopyFlags.NONE);
-			}
 
 			var src_path = src.get_path ();
 			var dest_path = dest.get_path ();
