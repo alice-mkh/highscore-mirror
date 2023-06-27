@@ -1,0 +1,24 @@
+From cd95f3be1bdf92cda066aeb580eaac433670fe59 Mon Sep 17 00:00:00 2001
+From: Alice Mikhaylenko <alicem@gnome.org>
+Date: Tue, 27 Jun 2023 17:46:34 +0400
+Subject: [PATCH] citra: Add a missing include
+
+---
+ src/core/frontend/mic.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/core/frontend/mic.cpp b/src/core/frontend/mic.cpp
+index c9dbc9cc7..1c4cea632 100644
+--- a/src/core/frontend/mic.cpp
++++ b/src/core/frontend/mic.cpp
+@@ -3,6 +3,7 @@
+ // Refer to the license.txt file included.
+ 
+ #include <array>
++#include <string>
+ #include "core/frontend/mic.h"
+ 
+ #ifdef HAVE_CUBEB
+-- 
+2.40.1
+

@@ -16,6 +16,10 @@
                     "url": "https://github.com/libretro/citra.git"
                 },
                 {
+                    "type": "patch",
+                    "path": "0001-citra-Add-a-missing-include.patch"
+                },
+                {
                     "type": "file",
                     "path": "citra.libretro"
                 }
