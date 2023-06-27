@@ -3,6 +3,9 @@
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "master",
     "sdk" : "org.gnome.Sdk",
+    "sdk-extensions" : [
+        "org.freedesktop.Sdk.Extension.vala-nightly"
+    ],
     "command" : "org.gnome.World.Highscore.Devel",
     "tags" : [
         "devel",
@@ -19,6 +22,10 @@
         "--device=all",
         "--filesystem=host:ro"
     ],
+    "build-options" : {
+        "append-path" : "/usr/lib/sdk/vala-nightly/bin",
+        "prepend-ld-library-path" : "/usr/lib/sdk/vala-nightly/lib"
+    },
     "add-extensions": {
         "org.gnome.World.Highscore.LibretroPlugin": {
             "version": "stable",
