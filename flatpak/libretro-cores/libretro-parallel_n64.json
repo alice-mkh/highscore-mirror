@@ -17,6 +17,10 @@
                     "url": "https://github.com/libretro/parallel-n64"
                 },
                 {
+                    "type": "patch",
+                    "path": "0001-parallel-n64-Add-a-missing-include.patch"
+                },
+                {
                     "type": "file",
                     "path": "parallel_n64.libretro"
                 }
