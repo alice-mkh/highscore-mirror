@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=highscore
+Exec=highscore
+Icon=org.gnome.World.Highscore2
+Terminal=false
+Type=Application
+Categories=GTK;
+StartupNotify=true

@@ -1,0 +1,93 @@
+{
+    "app-id" : "org.gnome.World.Highscore2.Devel",
+    "runtime" : "org.gnome.Platform",
+    "runtime-version" : "master",
+    "sdk" : "org.gnome.Sdk",
+    "sdk-extensions" : [
+        "org.freedesktop.Sdk.Extension.vala-nightly"
+    ],
+    "command" : "highscore",
+    "finish-args" : [
+        "--share=network",
+        "--share=ipc",
+        "--socket=fallback-x11",
+        "--device=dri",
+        "--socket=wayland"
+    ],
+    "build-options" : {
+        "append-path" : "/usr/lib/sdk/vala-nightly/bin",
+        "prepend-ld-library-path" : "/usr/lib/sdk/vala-nightly/lib"
+    },
+    "cleanup" : [
+        "/include",
+        "/lib/pkgconfig",
+        "/man",
+        "/share/doc",
+        "/share/gtk-doc",
+        "/share/man",
+        "/share/pkgconfig",
+        "/share/vala",
+        "*.la",
+        "*.a"
+    ],
+    "modules" : [
+        {
+            "name" : "libhighscore",
+            "buildsystem" : "meson",
+            "sources" : [
+                {
+                    "type" : "dir",
+                    "path" : "../libhighscore"
+                }
+            ]
+        },
+        {
+            "name" : "mgba",
+            "buildsystem" : "cmake",
+            "config-opts": [
+                "-DUSE_DEBUGGERS=OFF",
+                "-DUSE_EDITLINE=OFF",
+                "-DUSE_GDB_STUB=OFF",
+                "-DUSE_ZLIB=OFF",
+                "-DUSE_MINIZIP=OFF",
+                "-DUSE_PNG=OFF",
+                "-DUSE_LIBZIP=OFF",
+                "-DUSE_SQLITE3=OFF",
+                "-DUSE_ELF=OFF",
+                "-DUSE_LUA=OFF",
+                "-DUSE_JSON_C=OFF",
+                "-DUSE_LZMA=OFF",
+                "-DUSE_DISCORD_RPC=OFF",
+                "-DENABLE_SCRIPTING=OFF",
+                "-DBUILD_QT=OFF",
+                "-DBUILD_SDL=OFF",
+                "-DBUILD_HIGHSCORE=ON",
+                "-DSKIP_LIBRARY=ON",
+                "-DCMAKE_BUILD_TYPE=Release"
+            ],
+            "cleanup" : [
+                "/share/doc/mGBA"
+            ],
+            "sources" : [
+                {
+                    "type" : "dir",
+                    "path" : "../mgba"
+                }
+            ]
+        },
+        {
+            "name" : "highscore",
+            "builddir" : true,
+            "buildsystem" : "meson",
+            "config-opts" : [
+                "-Dprofile=development"
+            ],
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "file:///home/alice/Projects"
+                }
+            ]
+        }
+    ]
+}

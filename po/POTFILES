@@ -1,0 +1,6 @@
+data/org.gnome.World.Highscore2.desktop.in
+data/org.gnome.World.Highscore2.appdata.xml.in
+data/org.gnome.World.Highscore2.gschema.xml
+src/main.vala
+src/window.vala
+src/window.ui

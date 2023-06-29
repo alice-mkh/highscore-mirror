@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="highscore">
+	<schema id="org.gnome.World.Highscore2" path="/org/gnome/World/Highscore2/">
+	</schema>
+</schemalist>
