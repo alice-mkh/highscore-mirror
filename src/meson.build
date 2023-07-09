@@ -5,7 +5,10 @@ highscore_sources = [
   'core-register-iterator.vala',
   'core-registrar.vala',
   'core-view.vala',
+  'filename.vala',
+  'fingerprint.vala',
   'frame-source.vala',
+  'pa-player.vala',
   'window.vala',
 ]
 
@@ -18,6 +21,9 @@ highscore_deps = [
   gtk,
   libadwaita,
   libhighscore,
+  libmanette,
+  dependency('libpulse-simple'),
+  dependency('samplerate'),
 ]
 
 highscore_sources += gnome.compile_resources('highscore-resources',
@@ -30,9 +36,15 @@ highscore_c_args = [
   '-DG_LOG_DOMAIN="Highscore"',
 ]
 
+highscore_vala_args = [
+  '--vapidir=@0@'.format(vapidir),
+  '--disable-since-check',
+]
+
 executable('highscore', highscore_sources,
   dependencies: highscore_deps,
   include_directories: confinc,
   c_args: highscore_c_args,
+  vala_args: highscore_vala_args,
   install: true,
 )

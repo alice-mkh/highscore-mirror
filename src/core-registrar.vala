@@ -10,7 +10,6 @@ private class Highscore.CoreRegistrar : TypeModule {
     private bool loaded;
 
     private Type type;
-    private Hs.Core? core;
 
     private delegate Type GetCoreTypeFunc ();
 
@@ -38,26 +37,15 @@ private class Highscore.CoreRegistrar : TypeModule {
         loaded = false;
     }
 
-    public Hs.Core get_core () throws CoreError {
-        if (core == null)
-            core = init_core ();
-
-        return core;
-    }
-
-    private Hs.Core init_core () throws CoreError {
+    public Hs.Core get_core (Hs.Platform platform) throws CoreError {
         if (!loaded)
             load ();
 
-        var object = Object.new (type);
-        if (object == null)
+        var object = Object.new (type, platform: platform);
+        if (!(object is Hs.Core))
             throw new CoreError.NOT_A_CORE ("Couldn’t create a new instance of core in “%s”.", module_path);
 
-        var core = object as Hs.Core;
-        if (core == null)
-            throw new CoreError.NOT_A_CORE ("Couldn’t create a new instance of core in “%s”.", module_path);
-
-        return core;
+        return object as Hs.Core;
     }
 
     public override bool load () {

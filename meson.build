@@ -26,7 +26,6 @@ endif
 cc = meson.get_compiler('c')
 valac = meson.get_compiler('vala')
 
-
 prefix = get_option('prefix')
 bindir = prefix / get_option('bindir')
 libdir = prefix / get_option('libdir')
@@ -34,6 +33,7 @@ datadir = prefix / get_option('datadir')
 localedir = prefix / get_option ('localedir')
 
 srcdir = meson.project_source_root () / 'src'
+vapidir = meson.project_source_root () / 'vapi'
 
 config_h = configuration_data()
 config_h.set_quoted('APPLICATION_ID', application_id)
@@ -56,6 +56,7 @@ gmodule = dependency ('gmodule-2.0')
 gtk = dependency('gtk4')
 libadwaita = dependency('libadwaita-1', version: '>= 1.4.alpha')
 libhighscore = dependency('highscore-1')
+libmanette = dependency ('manette-0.2', version: '>= 0.2.0')
 
 subdir('data')
 subdir('src')
