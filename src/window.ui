@@ -8,8 +8,9 @@
     <property name="title" translatable="yes">Highscore</property>
     <child>
       <object class="AdwToolbarView" id="toolbar_view">
+        <property name="top-bar-style">raised</property>
         <child type="top">
-          <object class="AdwHeaderBar" id="header_bar">
+          <object class="AdwHeaderBar">
             <child type="start">
               <object class="GtkButton">
                 <property name="action-name">game.open</property>

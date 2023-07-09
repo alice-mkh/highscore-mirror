@@ -1,6 +1,7 @@
 highscore_sources = [
   'main.vala',
   'application.vala',
+  'core.vala',
   'core-register.vala',
   'core-register-iterator.vala',
   'core-registrar.vala',

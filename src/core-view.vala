@@ -1,46 +1,28 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.CoreView : Gtk.Widget {
-    private File rom;
-    private Hs.Core core;
-    private uint main_loop;
+    private weak Core _core;
+    public weak Core core {
+        get { return _core; }
+        set {
+//            if (core != null)
+//                core.redraw.disconnect (queue_draw);
 
-    private uint width;
-    private uint height;
-    private uint rowstride;
-    private Hs.PixelFormat format;
-    private PaPlayer player;
+            _core = value;
 
-    private uint8[] frame_buffer;
-
-    public CoreView (string core_name, Hs.Platform platform) {
-        focusable = true;
-
-        try {
-            var register = CoreRegister.get_register ();
-            var registrar = register.get_core_registrar (core_name);
-
-            core = registrar.get_core (platform);
-        } catch (Error e) {
-            error ("Couldn't get core: %s", e.message);
+            if (core != null)
+                core.redraw.connect (queue_draw);
         }
+    }
 
-        core.request_framebuffer.connect ((width, height, rowstride, format) => {
-            this.width = width;
-            this.height = height;
-            this.rowstride = rowstride;
-            this.format = format;
-
-            frame_buffer = new uint8[height * rowstride];
-
-            return frame_buffer;
-        });
-
-        player = new PaPlayer ();
-        core.play_samples.connect (player.add_samples);
+    public CoreView () {
+        focusable = true;
 
         var controller = new Gtk.EventControllerKey ();
         controller.key_pressed.connect ((keyval, keycode, state) => {
+            if (core == null)
+                return Gdk.EVENT_PROPAGATE;
+
             keyval = Gdk.keyval_to_lower (keyval);
 
             int button = map_button (keyval);
@@ -53,6 +35,9 @@ public class Highscore.CoreView : Gtk.Widget {
             return Gdk.EVENT_PROPAGATE;
         });
         controller.key_released.connect ((keyval, keycode, state) => {
+            if (core == null)
+                return;
+
             keyval = Gdk.keyval_to_lower (keyval);
 
             int button = map_button (keyval);
@@ -63,96 +48,68 @@ public class Highscore.CoreView : Gtk.Widget {
         add_controller (controller);
     }
 
-    ~CoreView () {
-        stop ();
+    static construct {
+        set_css_name ("core-view");
     }
 
     private int map_button (uint keyval) {
-        if (core.platform == GB || core.platform == GBC) {
+        var base_platform = core.platform.get_base_platform ();
+
+        if (base_platform == GAME_BOY) {
             switch (keyval) {
             case Gdk.Key.Up:
-                return Hs.GBButton.UP;
+                return Hs.GameBoyButton.UP;
             case Gdk.Key.Down:
-                return Hs.GBButton.DOWN;
+                return Hs.GameBoyButton.DOWN;
             case Gdk.Key.Left:
-                return Hs.GBButton.LEFT;
+                return Hs.GameBoyButton.LEFT;
             case Gdk.Key.Right:
-                return Hs.GBButton.RIGHT;
+                return Hs.GameBoyButton.RIGHT;
             case Gdk.Key.d:
-                return Hs.GBButton.A;
+                return Hs.GameBoyButton.A;
             case Gdk.Key.s:
-                return Hs.GBButton.B;
+                return Hs.GameBoyButton.B;
             case Gdk.Key.Return:
-                return Hs.GBButton.START;
+                return Hs.GameBoyButton.START;
             case Gdk.Key.BackSpace:
-                return Hs.GBButton.SELECT;
+                return Hs.GameBoyButton.SELECT;
             }
         }
 
-        if (core.platform == GBA) {
+        if (base_platform == GAME_BOY_ADVANCE) {
             switch (keyval) {
             case Gdk.Key.Up:
-                return Hs.GBAButton.UP;
+                return Hs.GameBoyAdvanceButton.UP;
             case Gdk.Key.Down:
-                return Hs.GBAButton.DOWN;
+                return Hs.GameBoyAdvanceButton.DOWN;
             case Gdk.Key.Left:
-                return Hs.GBAButton.LEFT;
+                return Hs.GameBoyAdvanceButton.LEFT;
             case Gdk.Key.Right:
-                return Hs.GBAButton.RIGHT;
+                return Hs.GameBoyAdvanceButton.RIGHT;
             case Gdk.Key.d:
-                return Hs.GBAButton.A;
+                return Hs.GameBoyAdvanceButton.A;
             case Gdk.Key.s:
-                return Hs.GBAButton.B;
+                return Hs.GameBoyAdvanceButton.B;
             case Gdk.Key.q:
-                return Hs.GBAButton.L;
+                return Hs.GameBoyAdvanceButton.L;
             case Gdk.Key.e:
-                return Hs.GBAButton.R;
+                return Hs.GameBoyAdvanceButton.R;
             case Gdk.Key.Return:
-                return Hs.GBAButton.START;
+                return Hs.GameBoyAdvanceButton.START;
             case Gdk.Key.BackSpace:
-                return Hs.GBAButton.SELECT;
+                return Hs.GameBoyAdvanceButton.SELECT;
             }
         }
 
         return -1;
     }
 
-    static construct {
-        set_layout_manager_type (typeof (Gtk.BinLayout));
-        set_css_name ("core-view");
-    }
-
-    private Gdk.Texture get_texture () {
-        Hs.Rectangle screen_rect = {};
-
-        if (!core.get_screen_rect (out screen_rect))
-            screen_rect.init (0, 0, (int) width, (int) height);
-
-        var bytes = new Bytes (frame_buffer);
-
-        if (screen_rect.x != 0 || screen_rect.y != 0  ||
-            screen_rect.width != width || screen_rect.height != height) {
-            int pixel_size = format.get_pixel_size ();
-            size_t offset = screen_rect.y * rowstride + screen_rect.x * pixel_size;
-            size_t size = rowstride * (screen_rect.height - 1) + screen_rect.width * pixel_size;
-            bytes = new Bytes.from_bytes (bytes, offset, size);
-        }
-
-        return new Gdk.MemoryTexture (
-            screen_rect.width,
-            screen_rect.height,
-            R8G8B8A8_PREMULTIPLIED,
-            bytes,
-            rowstride
-        );
-    }
-
     protected override void snapshot (Gtk.Snapshot snapshot) {
-        if (frame_buffer == null)
+        if (core == null)
             return;
 
         double aspect_ratio = core.get_aspect_ratio ();
-        var texture = get_texture ();
+        var texture = core.get_texture ();
 
         int widget_width = get_width ();
         int widget_height = get_height ();
@@ -172,167 +129,6 @@ public class Highscore.CoreView : Gtk.Widget {
             rect.size.width = widget_width;
         }
 
-        if (widget_width < width || widget_height < height)
-            snapshot.append_scaled_texture (texture, TRILINEAR, rect);
-        else
-            snapshot.append_scaled_texture (texture, NEAREST, rect);
-    }
-
-    public void load_rom (File rom) {
-        var data_dir = Environment.get_user_data_dir ();
-        var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
-        var save_file_path = "";
-
-        this.rom = rom;
-
-        try {
-            var save_dir_file = File.new_for_path (save_dir_path);
-
-            if (!save_dir_file.query_exists ())
-                save_dir_file.make_directory_with_parents ();
-
-            string platform_str;
-            switch (core.platform) {
-                case GB:
-                    platform_str = "gb";
-                    break;
-                case GBC:
-                    platform_str = "gbc";
-                    break;
-                case GBA:
-                    platform_str = "gba";
-                    break;
-                default:
-                    assert_not_reached ();
-            }
-
-            var save_filename = Fingerprint.get_uid (rom, platform_str);
-            var save_file = save_dir_file.get_child (save_filename);
-            save_file_path = save_file.get_path ();
-            save_file_path = @"$save_file_path.sav";
-        } catch (Error e) {
-            critical ("Cannot create save directory: %s", e.message);
-        }
-
-        try {
-            core.load_rom (rom.get_path ());
-        } catch (Error e) {
-            assert_not_reached ();
-        }
-
-        core.set_save_location (save_file_path);
-    }
-
-    public void start () {
-        player.sample_rate = core.get_sample_rate ();
-
-        var source = new FrameSource (core.get_frame_rate ());
-        source.set_callback (run_frame);
-
-        main_loop = source.attach ();
-    }
-
-    public void stop () {
-        core.reset ();
-
-        if (main_loop > 0) {
-            Source.remove (main_loop);
-            main_loop = 0;
-        }
-    }
-
-    public void reset () {
-        core.reset ();
-    }
-
-    private bool run_frame () {
-        if (main_loop == 0)
-            return false;
-
-        core.run_frame ();
-        player.run_frame ();
-
-        queue_draw ();
-
-        return true;
-    }
-
-    public void save_state () {
-        var data_dir = Environment.get_user_data_dir ();
-        var save_dir_path = Path.build_filename (data_dir, "highscore", "savestates");
-        var save_file_path = "";
-
-        try {
-            var save_dir_file = File.new_for_path (save_dir_path);
-
-            if (!save_dir_file.query_exists ())
-                save_dir_file.make_directory_with_parents ();
-
-            string platform_str;
-            switch (core.platform) {
-                case GB:
-                    platform_str = "gb";
-                    break;
-                case GBC:
-                    platform_str = "gbc";
-                    break;
-                case GBA:
-                    platform_str = "gba";
-                    break;
-                default:
-                    assert_not_reached ();
-            }
-
-            var save_filename = Fingerprint.get_uid (rom, platform_str);
-            save_filename = @"$save_filename.savestate";
-
-            var save_file = save_dir_file.get_child (save_filename);
-            save_file_path = save_file.get_path ();
-
-            core.save_state (save_file_path);
-        } catch (Error e) {
-            warning ("Couldn't save state: %s", e.message);
-        }
-    }
-
-    public void load_state () {
-        var data_dir = Environment.get_user_data_dir ();
-        var save_dir_path = Path.build_filename (data_dir, "highscore", "savestates");
-        var save_file_path = "";
-
-        try {
-            var save_dir_file = File.new_for_path (save_dir_path);
-
-            if (!save_dir_file.query_exists ())
-                save_dir_file.make_directory_with_parents ();
-
-            string platform_str;
-            switch (core.platform) {
-                case GB:
-                    platform_str = "gb";
-                    break;
-                case GBC:
-                    platform_str = "gbc";
-                    break;
-                case GBA:
-                    platform_str = "gba";
-                    break;
-                default:
-                    assert_not_reached ();
-            }
-
-            var save_filename = Fingerprint.get_uid (rom, platform_str);
-            save_filename = @"$save_filename.savestate";
-
-            var save_file = save_dir_file.get_child (save_filename);
-            if (!save_file.query_exists ())
-                return;
-
-            save_file_path = save_file.get_path ();
-
-            core.load_state (save_file_path);
-        } catch (Error e) {
-            warning ("Couldn't save state: %s", e.message);
-        }
+        snapshot.append_scaled_texture (texture, NEAREST, rect);
     }
 }

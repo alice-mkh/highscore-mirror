@@ -4,9 +4,8 @@
 public class Highscore.Window : Adw.ApplicationWindow {
     [GtkChild]
     private unowned Adw.ToolbarView toolbar_view;
-    [GtkChild]
-    private unowned Adw.HeaderBar header_bar;
 
+    private Core core;
     private CoreView view;
 
     public Window (Gtk.Application app) {
@@ -14,7 +13,12 @@ public class Highscore.Window : Adw.ApplicationWindow {
     }
 
     construct {
+        view = new CoreView ();
+        toolbar_view.content = view;
+
         action_set_enabled ("game.reset", false);
+        action_set_enabled ("game.save-state", false);
+        action_set_enabled ("game.load-state", false);
     }
 
     static construct {
@@ -27,19 +31,19 @@ public class Highscore.Window : Adw.ApplicationWindow {
         install_action ("game.reset", null, widget => {
             var self = widget as Window;
 
-            self.view.reset ();
+            self.core.reset ();
         });
 
         install_action ("game.save-state", null, widget => {
             var self = widget as Window;
 
-            self.view.save_state ();
+            self.core.save_state ();
         });
 
         install_action ("game.load-state", null, widget => {
             var self = widget as Window;
 
-            self.view.load_state ();
+            self.core.load_state ();
         });
     }
 
@@ -58,11 +62,10 @@ public class Highscore.Window : Adw.ApplicationWindow {
         if (file == null)
             return;
 
-        if (view != null) {
-            view.save_state ();
-            view.stop ();
-            view = null;
-            toolbar_view.content = null;
+        if (core != null) {
+            core.save_state ();
+            core.stop ();
+            core = null;
         }
 
         title = Filename.get_title (file);
@@ -84,32 +87,31 @@ public class Highscore.Window : Adw.ApplicationWindow {
         Hs.Platform platform;
 
         if (mime_type == "application/x-gba-rom")
-            platform = Hs.Platform.GBA;
+            platform = GAME_BOY_ADVANCE;
         else if (mime_type == "application/x-gameboy-color-rom")
-            platform = Hs.Platform.GBC;
+            platform = GAME_BOY_COLOR;
         else if (mime_type == "application/x-gameboy-rom")
-            platform = Hs.Platform.GB;
+            platform = GAME_BOY;
         else
             platform = Hs.Platform.UNKNOWN;
 
-        view = new CoreView ("mgba", platform);
-        toolbar_view.content = view;
-        toolbar_view.top_bar_style = RAISED;
-        header_bar.show_title = true;
+        core = new Core ("mgba", platform);
+        view.core = core;
 
-        view.load_rom (file);
-        view.start ();
-
-        view.load_state ();
+        core.load_rom (file);
+        core.start ();
+        core.load_state ();
 
         view.grab_focus ();
 
         action_set_enabled ("game.reset", true);
+        action_set_enabled ("game.save-state", true);
+        action_set_enabled ("game.load-state", true);
     }
 
     protected override bool close_request () {
-        if (view != null)
-            view.save_state ();
+        if (core != null)
+            core.save_state ();
 
         return Gdk.EVENT_PROPAGATE;
     }
