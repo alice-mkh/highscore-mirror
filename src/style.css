@@ -1,3 +1,9 @@
 core-view {
   background: black;
 }
+
+.disk-switcher button {
+  min-width: 34px;
+  padding-left: 0px;
+  padding-right: 0px;
+}

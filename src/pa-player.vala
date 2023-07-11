@@ -1,17 +1,4 @@
 public class Highscore.PaPlayer : Object {
-    private double _sample_rate;
-    public double sample_rate {
-        get { return _sample_rate; }
-        set {
-            if (sample_rate == value)
-                return;
-
-            _sample_rate = value;
-
-            refresh_player ();
-        }
-    }
-
     private PulseAudio.Simple simple;
     private Samplerate.SRC src;
 
@@ -30,13 +17,13 @@ public class Highscore.PaPlayer : Object {
         buffer = new Array<int16> ();
     }
 
-    private void refresh_player () {
+    public void setup (uint8 channels, uint32 sample_rate) {
         int error;
 
         var sample_spec = PulseAudio.SampleSpec() {
             format = S16NE,
-            rate = (uint32) sample_rate,
-            channels = 2,
+            rate = sample_rate,
+            channels = channels,
         };
 
         simple = new PulseAudio.Simple (null, null, PLAYBACK, null, "",

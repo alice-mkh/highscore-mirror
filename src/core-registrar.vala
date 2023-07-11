@@ -2,7 +2,7 @@
 
 private class Highscore.CoreRegistrar : TypeModule {
     public string name { get; private set; }
-    public string[] authors { get; private set; }
+    public string[] copyright { get; private set; }
     public string license { get; private set; }
 
     private string module_path;
@@ -27,7 +27,7 @@ private class Highscore.CoreRegistrar : TypeModule {
             var module_name = keyfile.get_string ("Highscore", "Module");
             module_path = Path.build_filename (Config.CORES_DIR, module_name);
             name = keyfile.get_string ("Highscore", "Name");
-            authors = keyfile.get_string_list ("Highscore", "Authors");
+            copyright = keyfile.get_string_list ("Highscore", "Copyright");
             license = keyfile.get_string ("Highscore", "License");
         }
         catch (Error e) {

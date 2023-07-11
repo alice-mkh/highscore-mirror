@@ -19,6 +19,8 @@ public class Highscore.Core : Gtk.Widget {
 
     private uint8[] frame_buffer;
 
+    private bool running;
+
     public Core (string core_name, Hs.Platform platform) {
         try {
             var register = CoreRegister.get_register ();
@@ -42,6 +44,8 @@ public class Highscore.Core : Gtk.Widget {
 
         player = new PaPlayer ();
         core.play_samples.connect (player.add_samples);
+
+        setup_platform ();
     }
 
     ~Core () {
@@ -53,54 +57,61 @@ public class Highscore.Core : Gtk.Widget {
         set_css_name ("core-view");
     }
 
-    public void load_rom (File rom) {
-        var data_dir = Environment.get_user_data_dir ();
-        var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
-        var save_file_path = "";
+    public void setup_platform () {
+        if (core.platform == FAMICOM_DISK_SYSTEM) {
+            var fds_core = core as Hs.FdsCore;
+
+            fds_core.get_fds_bios_path.connect (() => {
+                var data_dir = Environment.get_user_data_dir ();
+                var bios_path = Path.build_filename (data_dir, "highscore", "bios", "disksys.rom");
+                var bios_file = File.new_for_path (bios_path);
+
+                if (bios_file.query_exists ())
+                    return bios_file.get_path ();
+
+                return "";
+            });
+        }
+    }
+
+    public void start (File rom) {
+        assert (!running);
 
         this.rom = rom;
 
         try {
-            var save_dir_file = File.new_for_path (save_dir_path);
+            var save_location = get_save_location ();
 
-            if (!save_dir_file.query_exists ())
-                save_dir_file.make_directory_with_parents ();
-
-            string platform_str = core.platform.get_prefix ();
-
-            var save_filename = Fingerprint.get_uid (rom, platform_str);
-            save_filename = @"$save_filename.sav";
-            var save_file = save_dir_file.get_child (save_filename);
-            save_file_path = save_file.get_path ();
-        } catch (Error e) {
-            critical ("Cannot create save directory: %s", e.message);
-        }
-
-        try {
-            core.load_rom (rom.get_path ());
+            core.start (rom.get_path (), save_location.get_path ());
         } catch (Error e) {
             assert_not_reached ();
         }
 
-        core.set_save_location (save_file_path);
-    }
-
-    public void start () {
-        player.sample_rate = core.get_sample_rate ();
+        player.setup (
+            (uint8) core.get_channels (),
+            (uint32) core.get_sample_rate ()
+        );
 
         var source = new FrameSource (core.get_frame_rate ());
         source.set_callback (run_frame);
 
         main_loop = source.attach ();
+
+        running = true;
     }
 
     public void stop () {
-        core.reset ();
+        if (!running)
+            return;
+
+        core.stop ();
 
         if (main_loop > 0) {
             Source.remove (main_loop);
             main_loop = 0;
         }
+
+        running = false;
     }
 
     public void reset () {
@@ -121,7 +132,7 @@ public class Highscore.Core : Gtk.Widget {
 
     private File get_savestate_file () throws Error {
         var data_dir = Environment.get_user_data_dir ();
-        var save_dir_path = Path.build_filename (data_dir, "highscore", "savestates");
+        var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
         var save_dir_file = File.new_for_path (save_dir_path);
 
         if (!save_dir_file.query_exists ())
@@ -135,6 +146,46 @@ public class Highscore.Core : Gtk.Widget {
         return save_dir_file.get_child (save_filename);
     }
 
+    private File get_screenshot_file () throws Error {
+        var data_dir = Environment.get_user_data_dir ();
+        var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
+        var save_dir_file = File.new_for_path (save_dir_path);
+
+        if (!save_dir_file.query_exists ())
+            save_dir_file.make_directory_with_parents ();
+
+        string platform_str = core.platform.get_prefix ();
+
+        var save_filename = Fingerprint.get_uid (rom, platform_str);
+        save_filename = @"$save_filename.png";
+
+        return save_dir_file.get_child (save_filename);
+    }
+
+    private File get_save_location () throws Error {
+        var data_dir = Environment.get_user_data_dir ();
+        var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
+        var save_dir_file = File.new_for_path (save_dir_path);
+
+        if (!save_dir_file.query_exists ())
+            save_dir_file.make_directory_with_parents ();
+
+        string platform_str = core.platform.get_prefix ();
+
+        var save_filename = Fingerprint.get_uid (rom, platform_str);
+        save_filename = @"$save_filename.save";
+
+        return save_dir_file.get_child (save_filename);
+    }
+
+    public void save_data () {
+        try {
+            core.save_data ();
+        } catch (Error e) {
+            warning ("Couldn't save data: %s", e.message);
+        }
+    }
+
     public void save_state () {
         try {
             var save_file = get_savestate_file ();
@@ -142,6 +193,33 @@ public class Highscore.Core : Gtk.Widget {
             core.save_state (save_file.get_path ());
         } catch (Error e) {
             warning ("Couldn't save state: %s", e.message);
+        }
+    }
+
+    public void save_screenshot () {
+        try {
+            var save_file = get_screenshot_file ();
+
+            var texture = get_texture ();
+            var downloader = new Gdk.TextureDownloader (texture);
+            downloader.set_format (R8G8B8);
+
+            size_t stride;
+            var bytes = downloader.download_bytes (out stride);
+
+            var pixbuf = new Gdk.Pixbuf.from_data (
+                bytes.get_data (),
+                RGB,
+                false,
+                8,
+                texture.get_width (),
+                texture.get_height (),
+                (int) stride
+            );
+
+            pixbuf.save (save_file.get_path (), "png", null);
+        } catch (Error e) {
+            warning ("Couldn't save screenshot: %s", e.message);
         }
     }
 
@@ -181,10 +259,23 @@ public class Highscore.Core : Gtk.Widget {
             bytes = new Bytes.from_bytes (bytes, offset, size);
         }
 
+        Gdk.MemoryFormat gdk_format;
+
+        switch (format) {
+            case XRGB8888:
+                gdk_format = R8G8B8A8_PREMULTIPLIED;
+                break;
+            case XRGB8888_REV:
+                gdk_format = B8G8R8A8_PREMULTIPLIED;
+                break;
+            default:
+                assert_not_reached ();
+        }
+
         return new Gdk.MemoryTexture (
             screen_rect.width,
             screen_rect.height,
-            R8G8B8A8_PREMULTIPLIED,
+            gdk_format,
             bytes,
             rowstride
         );
@@ -192,5 +283,9 @@ public class Highscore.Core : Gtk.Widget {
 
     public double get_aspect_ratio () {
         return core.get_aspect_ratio ();
+    }
+
+    public Hs.Core get_core () {
+        return core;
     }
 }

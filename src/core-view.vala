@@ -5,9 +5,6 @@ public class Highscore.CoreView : Gtk.Widget {
     public weak Core core {
         get { return _core; }
         set {
-//            if (core != null)
-//                core.redraw.disconnect (queue_draw);
-
             _core = value;
 
             if (core != null)
@@ -101,6 +98,27 @@ public class Highscore.CoreView : Gtk.Widget {
             }
         }
 
+        if (base_platform == NES) {
+            switch (keyval) {
+            case Gdk.Key.Up:
+                return Hs.NesButton.UP;
+            case Gdk.Key.Down:
+                return Hs.NesButton.DOWN;
+            case Gdk.Key.Left:
+                return Hs.NesButton.LEFT;
+            case Gdk.Key.Right:
+                return Hs.NesButton.RIGHT;
+            case Gdk.Key.d:
+                return Hs.NesButton.A;
+            case Gdk.Key.s:
+                return Hs.NesButton.B;
+            case Gdk.Key.Return:
+                return Hs.NesButton.START;
+            case Gdk.Key.BackSpace:
+                return Hs.NesButton.SELECT;
+            }
+        }
+
         return -1;
     }
 
@@ -130,5 +148,9 @@ public class Highscore.CoreView : Gtk.Widget {
         }
 
         snapshot.append_scaled_texture (texture, NEAREST, rect);
+    }
+
+    public void save_screenshot () {
+
     }
 }

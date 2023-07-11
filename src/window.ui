@@ -29,6 +29,11 @@
                 <property name="menu-model">primary_menu</property>
               </object>
             </child>
+            <child type="end">
+              <object class="AdwBin" id="platform_area">
+                <property name="visible">False</property>
+              </object>
+            </child>
           </object>
         </child>
       </object>
