@@ -13,7 +13,6 @@ public class Highscore.Core : Gtk.Widget {
 
     private uint width;
     private uint height;
-    private uint rowstride;
     private Hs.PixelFormat format;
     private PaPlayer player;
 
@@ -31,13 +30,12 @@ public class Highscore.Core : Gtk.Widget {
             error ("Couldn't get core: %s", e.message);
         }
 
-        core.request_framebuffer.connect ((width, height, rowstride, format) => {
+        core.request_framebuffer.connect ((width, height, format) => {
             this.width = width;
             this.height = height;
-            this.rowstride = rowstride;
             this.format = format;
 
-            frame_buffer = new uint8[height * rowstride];
+            frame_buffer = new uint8[height * width * format.get_pixel_size ()];
 
             return frame_buffer;
         });
@@ -84,7 +82,9 @@ public class Highscore.Core : Gtk.Widget {
 
             core.start (rom.get_path (), save_location.get_path ());
         } catch (Error e) {
-            assert_not_reached ();
+            critical ("Error starting core: %s", e.message);
+            core = null;
+            return;
         }
 
         player.setup (
@@ -245,6 +245,7 @@ public class Highscore.Core : Gtk.Widget {
 
     public Gdk.Texture get_texture () {
         Hs.Rectangle screen_rect = {};
+        size_t rowstride = core.get_row_stride ();
 
         if (!core.get_screen_rect (out screen_rect))
             screen_rect.init (0, 0, (int) width, (int) height);
@@ -262,6 +263,9 @@ public class Highscore.Core : Gtk.Widget {
         Gdk.MemoryFormat gdk_format;
 
         switch (format) {
+            case RGB888:
+                gdk_format = R8G8B8;
+                break;
             case XRGB8888:
                 gdk_format = R8G8B8A8_PREMULTIPLIED;
                 break;

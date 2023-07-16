@@ -58,6 +58,18 @@
             ]
         },
         {
+            "name" : "gearsystem",
+            "buildsystem" : "meson",
+            "subdir" : "platforms/highscore",
+            "sources" : [
+                {
+                    "type" : "git",
+                    "path" : "../Gearsystem",
+                    "branch" : "highscore"
+                }
+            ]
+        },
+        {
             "name" : "mgba",
             "buildsystem" : "cmake",
             "config-opts": [
@@ -87,7 +99,8 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "path" : "../mgba"
+                    "path" : "../mgba",
+                    "branch" : "highscore"
                 }
             ]
         },
@@ -102,8 +115,9 @@
             ],
             "sources" : [
                 {
-                    "type" : "dir",
-                    "path" : "../nestopia"
+                    "type" : "git",
+                    "path" : "../nestopia",
+                    "branch" : "highscore"
                 }
             ]
         },

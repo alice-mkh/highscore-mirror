@@ -119,6 +119,63 @@ public class Highscore.CoreView : Gtk.Widget {
             }
         }
 
+        if (base_platform == GAME_GEAR) {
+            switch (keyval) {
+            case Gdk.Key.Up:
+                return Hs.GameGearButton.UP;
+            case Gdk.Key.Down:
+                return Hs.GameGearButton.DOWN;
+            case Gdk.Key.Left:
+                return Hs.GameGearButton.LEFT;
+            case Gdk.Key.Right:
+                return Hs.GameGearButton.RIGHT;
+            case Gdk.Key.d:
+                return Hs.GameGearButton.TWO;
+            case Gdk.Key.s:
+                return Hs.GameGearButton.ONE;
+            case Gdk.Key.Return:
+                return Hs.GameGearButton.START;
+            }
+        }
+
+        if (base_platform == MASTER_SYSTEM) {
+            switch (keyval) {
+            case Gdk.Key.Up:
+                return Hs.MasterSystemButton.UP;
+            case Gdk.Key.Down:
+                return Hs.MasterSystemButton.DOWN;
+            case Gdk.Key.Left:
+                return Hs.MasterSystemButton.LEFT;
+            case Gdk.Key.Right:
+                return Hs.MasterSystemButton.RIGHT;
+            case Gdk.Key.d:
+                return Hs.MasterSystemButton.TWO;
+            case Gdk.Key.s:
+                return Hs.MasterSystemButton.ONE;
+            case Gdk.Key.Return:
+                return Hs.MasterSystemButton.START;
+            }
+        }
+
+        if (base_platform == SG1000) {
+            switch (keyval) {
+            case Gdk.Key.Up:
+                return Hs.Sg1000Button.UP;
+            case Gdk.Key.Down:
+                return Hs.Sg1000Button.DOWN;
+            case Gdk.Key.Left:
+                return Hs.Sg1000Button.LEFT;
+            case Gdk.Key.Right:
+                return Hs.Sg1000Button.RIGHT;
+            case Gdk.Key.d:
+                return Hs.Sg1000Button.TWO;
+            case Gdk.Key.s:
+                return Hs.Sg1000Button.ONE;
+            case Gdk.Key.Return:
+                return Hs.Sg1000Button.START;
+            }
+        }
+
         return -1;
     }
 
@@ -136,21 +193,56 @@ public class Highscore.CoreView : Gtk.Widget {
         Graphene.Rect rect = {};
 
         if (widget_aspect_ratio > aspect_ratio) {
-            rect.size.width = widget_height * (float) aspect_ratio;
-            rect.origin.x = (widget_width - rect.size.width) / 2;
+            rect.size.width = Math.ceilf (widget_height * (float) aspect_ratio);
+            rect.origin.x = Math.floorf ((widget_width - rect.size.width) / 2);
             rect.origin.y = 0;
             rect.size.height = widget_height;
         } else {
-            rect.size.height = widget_width / (float) aspect_ratio;
+            rect.size.height = Math.ceilf (widget_width / (float) aspect_ratio);
             rect.origin.x = 0;
-            rect.origin.y = (widget_height - rect.size.height) / 2;
+            rect.origin.y = Math.floorf ((widget_height - rect.size.height) / 2);
             rect.size.width = widget_width;
         }
 
-        snapshot.append_scaled_texture (texture, NEAREST, rect);
-    }
+        if (rect.size.width > texture.width || rect.size.height > texture.height) {
+            float lower_scale = float.max (1, Math.ceilf (float.min (
+                widget_width / texture.width,
+                widget_height / texture.height
+            )));
 
-    public void save_screenshot () {
+            float upper_scale = float.max (1, 1 + Math.ceilf (float.min (
+                widget_width / texture.width,
+                widget_height / texture.height
+            )));
 
+            Graphene.Rect intermediate_rect = {};
+
+            double upscale_amount_x = rect.size.width / (texture.width * lower_scale) - 1;
+            double upscale_amount_y = rect.size.height / (texture.height * lower_scale) - 1;
+            double downscale_amount_x = 1 - rect.size.width / (texture.width * upper_scale);
+            double downscale_amount_y = 1 - rect.size.height / (texture.height * upper_scale);
+
+            intermediate_rect.origin.x = 0;
+            intermediate_rect.origin.y = 0;
+
+            if (upscale_amount_x < downscale_amount_x)
+                intermediate_rect.size.width = texture.width * lower_scale;
+            else
+                intermediate_rect.size.width = texture.width * upper_scale;
+
+            if (upscale_amount_y < downscale_amount_y)
+                intermediate_rect.size.height = texture.height * lower_scale;
+            else
+                intermediate_rect.size.height = texture.height * upper_scale;
+
+            snapshot.translate ({ rect.origin.x, rect.origin.y });
+            snapshot.scale (
+                rect.size.width / intermediate_rect.size.width,
+                rect.size.height / intermediate_rect.size.height
+            );
+            snapshot.append_scaled_texture (texture, NEAREST, intermediate_rect);
+        } else {
+            snapshot.append_scaled_texture (texture, TRILINEAR, rect);
+        }
     }
 }

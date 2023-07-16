@@ -143,6 +143,20 @@ public class Highscore.Window : Adw.ApplicationWindow {
         var dialog = new Gtk.FileDialog ();
         File? file = null;
 
+        var filters = new ListStore (typeof (Gtk.FileFilter));
+        var filter = new Gtk.FileFilter ();
+        filter.add_mime_type ("application/x-fds-disk");
+        filter.add_mime_type ("application/x-gameboy-rom");
+        filter.add_mime_type ("application/x-gameboy-color-rom");
+        filter.add_mime_type ("application/x-gba-rom");
+        filter.add_mime_type ("application/x-gamegear-rom");
+        filter.add_mime_type ("application/x-sms-rom");
+        filter.add_mime_type ("application/x-nes-rom");
+        filter.add_mime_type ("application/x-sg1000-rom");
+        filter.name = _("Games");
+        filters.append (filter);
+        dialog.filters = filters;
+
         try {
             file = yield dialog.open (this, null);
         } catch (Gtk.DialogError e) {
@@ -180,16 +194,22 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
         Hs.Platform platform;
 
-        if (mime_type == "application/x-gba-rom")
+        if (mime_type == "application/x-fds-disk")
+            platform = FAMICOM_DISK_SYSTEM;
+        else if (mime_type == "application/x-gameboy-rom")
+            platform = GAME_BOY;
+        else if (mime_type == "application/x-gba-rom")
             platform = GAME_BOY_ADVANCE;
         else if (mime_type == "application/x-gameboy-color-rom")
             platform = GAME_BOY_COLOR;
-        else if (mime_type == "application/x-gameboy-rom")
-            platform = GAME_BOY;
+        else if (mime_type == "application/x-gamegear-rom")
+            platform = GAME_GEAR;
+        else if (mime_type == "application/x-sms-rom")
+            platform = MASTER_SYSTEM;
         else if (mime_type == "application/x-nes-rom")
             platform = NES;
-        else if (mime_type == "application/x-fds-disk")
-            platform = FAMICOM_DISK_SYSTEM;
+        else if (mime_type == "application/x-sg1000-rom")
+            platform = SG1000;
         else
             platform = Hs.Platform.UNKNOWN;
 
@@ -204,6 +224,11 @@ public class Highscore.Window : Adw.ApplicationWindow {
         case NES:
         case FAMICOM_DISK_SYSTEM:
             core_name = "nestopia";
+            break;
+        case GAME_GEAR:
+        case MASTER_SYSTEM:
+        case SG1000:
+            core_name = "gearsystem";
             break;
         case UNKNOWN:
         default:
