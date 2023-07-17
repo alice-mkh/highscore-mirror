@@ -78,7 +78,6 @@ private class Highscore.PlatformRegister : Object {
 			"Dreamcast",
 			_("Dreamcast"),
 			{ "application/x-gd-rom-cue", "application/x-discjuggler-cd-image" },
-			"application/x-dreamcast-rom",
 			"dreamcast"
 		);
 		platform.parser_type = typeof (DreamcastParser);
@@ -140,7 +139,6 @@ private class Highscore.PlatformRegister : Object {
 			"MAME",
 			_("Arcade"),
 			{ "application/zip" },
-			"application/x-mame-rom",
 			"mame"
 		);
 		platform.parser_type = typeof (MameParser);
@@ -186,7 +184,6 @@ private class Highscore.PlatformRegister : Object {
 			"Nintendo3DS",
 			_("Nintendo 3DS"),
 			{ "application/x-nintendo-3ds-rom", "application/x-nintendo-3ds-executable" },
-			"application/x-nintendo-3ds-rom",
 			"nintendo-3ds"
 		);
 		platform.snapshot_type = typeof (Nintendo3DsSnapshot);
@@ -227,7 +224,6 @@ private class Highscore.PlatformRegister : Object {
 			"PlayStation",
 			_("PlayStation"),
 			{ "application/x-cue" },
-			"application/x-playstation-rom",
 			"playstation"
 		);
 		platform.parser_type = typeof (PlayStationParser);
@@ -238,7 +234,6 @@ private class Highscore.PlatformRegister : Object {
 			/* translators: known as "Mega-CD" in most of the world */
 			_("Sega CD"),
 			{ "application/x-cue", "application/x-sega-cd-rom" },
-			"application/x-sega-cd-rom",
 			"mega-cd"
 		);
 		platform.parser_type = typeof (SegaCDParser);
@@ -249,7 +244,6 @@ private class Highscore.PlatformRegister : Object {
 			/* translators: known as "Mega-CD 32X" in most of the world */
 			_("Sega CD 32X"),
 			{ "application/x-cue", "application/x-sega-cd-rom", "application/x-genesis-32x-rom" },
-			"application/x-sega-cd-rom",
 			"mega-cd"
 		);
 		platform.parser_type = typeof (SegaCDParser);
@@ -277,7 +271,6 @@ private class Highscore.PlatformRegister : Object {
 			"SegaSaturn",
 			_("Sega Saturn"),
 			{ "application/x-cue", "application/x-saturn-rom" },
-			"application/x-saturn-rom",
 			"sega-saturn"
 		);
 		platform.parser_type = typeof (SegaSaturnParser);
@@ -322,7 +315,6 @@ private class Highscore.PlatformRegister : Object {
 			/* translators: known as "CD-ROM²" in eastern Asia and France */
 			_("TurboGrafx-CD"),
 			{ "application/x-cue" },
-			"application/x-pc-engine-cd-rom",
 			"pc-engine"
 		);
 		platform.parser_type = typeof (TurboGrafxCDParser);

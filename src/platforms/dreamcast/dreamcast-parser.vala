@@ -3,6 +3,7 @@
 public class Highscore.DreamcastParser : GameParser {
 	private const string GDI_MIME_TYPE = "application/x-gd-rom-cue";
 	private const string CDI_MIME_TYPE = "application/x-discjuggler-cd-image";
+	private const string ROM_MIME_TYPE = "application/x-dreamcast-rom";
 
 	private string uid;
 
@@ -18,7 +19,7 @@ public class Highscore.DreamcastParser : GameParser {
 		var file = track.file;
 
 		var file_info = file.query_info ("*", FileQueryInfoFlags.NONE);
-		if (file_info.get_content_type () != platform.get_presentation_mime_type ())
+		if (file_info.get_content_type () != ROM_MIME_TYPE)
 			throw new DreamcastError.INVALID_FILE_TYPE ("The file “%s” doesn’t have a valid Dreamcast binary file.", gdi.file.get_uri ());
 
 		return file;
