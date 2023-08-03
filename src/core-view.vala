@@ -186,8 +186,8 @@ public class Highscore.CoreView : Gtk.Widget {
         double aspect_ratio = core.get_aspect_ratio ();
         var texture = core.get_texture ();
 
-        int widget_width = get_width ();
-        int widget_height = get_height ();
+        int widget_width = get_width () * scale_factor;
+        int widget_height = get_height () * scale_factor;
         double widget_aspect_ratio = widget_width / (double) widget_height;
 
         Graphene.Rect rect = {};
@@ -203,6 +203,8 @@ public class Highscore.CoreView : Gtk.Widget {
             rect.origin.y = Math.floorf ((widget_height - rect.size.height) / 2);
             rect.size.width = widget_width;
         }
+
+        snapshot.scale (1.0f / scale_factor, 1.0f / scale_factor);
 
         if (rect.size.width > texture.width || rect.size.height > texture.height) {
             float lower_scale = float.max (1, Math.ceilf (float.min (
