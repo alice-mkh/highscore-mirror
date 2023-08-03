@@ -54,7 +54,7 @@ gnome = import('gnome')
 gio = dependency('gio-2.0')
 gmodule = dependency ('gmodule-2.0')
 gtk = dependency('gtk4')
-libadwaita = dependency('libadwaita-1', version: '>= 1.4.alpha')
+libadwaita = dependency('libadwaita-1', version: '>= 1.4.beta')
 libhighscore = dependency('highscore-1')
 libmanette = dependency ('manette-0.2', version: '>= 0.2.0')
 
