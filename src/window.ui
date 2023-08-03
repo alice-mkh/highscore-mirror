@@ -6,9 +6,9 @@
     <property name="default-width">800</property>
     <property name="default-height">600</property>
     <property name="title" translatable="yes">Highscore</property>
-    <child>
+    <property name="content">
       <object class="AdwToolbarView" id="toolbar_view">
-        <property name="top-bar-style">raised</property>
+        <property name="top-bar-style">raised-border</property>
         <child type="top">
           <object class="AdwHeaderBar">
             <child type="start">
@@ -37,7 +37,7 @@
           </object>
         </child>
       </object>
-    </child>
+    </property>
   </template>
   <menu id="primary_menu">
     <section>
