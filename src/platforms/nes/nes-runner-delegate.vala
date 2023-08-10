@@ -28,8 +28,10 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     }
 
     public override bool key_pressed (int keycode) {
+        var nes_core = runner.core as Hs.NesCore;
+
         if (keycode in key_mapping) {
-            runner.core.button_pressed (1, key_mapping[keycode]);
+            nes_core.button_pressed (0, key_mapping[keycode]);
             return true;
         }
 
@@ -37,8 +39,10 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
+        var nes_core = runner.core as Hs.NesCore;
+
         if (keycode in key_mapping)
-            runner.core.button_released (1, key_mapping[keycode]);
+            nes_core.button_released (0, key_mapping[keycode]);
     }
 
     public override bool drag_begin (double x, double y) {

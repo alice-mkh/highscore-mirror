@@ -11,12 +11,18 @@ public class Highscore.Sg1000RunnerDelegate : RunnerDelegate {
         key_mapping[Linux.Input.KEY_RIGHT] = Hs.Sg1000Button.RIGHT;
         key_mapping[Linux.Input.KEY_S]     = Hs.Sg1000Button.ONE;
         key_mapping[Linux.Input.KEY_D]     = Hs.Sg1000Button.TWO;
-        key_mapping[Linux.Input.KEY_ENTER] = Hs.Sg1000Button.START;
     }
 
     public override bool key_pressed (int keycode) {
+        var sg1000_core = runner.core as Hs.Sg1000Core;
+
         if (keycode in key_mapping) {
-            runner.core.button_pressed (1, key_mapping[keycode]);
+            sg1000_core.button_pressed (0, key_mapping[keycode]);
+            return true;
+        }
+
+        if (keycode == Linux.Input.KEY_ENTER) {
+            sg1000_core.pause_pressed ();
             return true;
         }
 
@@ -24,7 +30,14 @@ public class Highscore.Sg1000RunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
-        if (keycode in key_mapping)
-            runner.core.button_released (1, key_mapping[keycode]);
+        var sg1000_core = runner.core as Hs.Sg1000Core;
+
+        if (keycode in key_mapping) {
+            sg1000_core.button_released (0, key_mapping[keycode]);
+            return;
+        }
+
+        if (keycode == Linux.Input.KEY_ENTER)
+            sg1000_core.pause_released ();
     }
 }

@@ -11,12 +11,18 @@ public class Highscore.MasterSystemRunnerDelegate : RunnerDelegate {
         key_mapping[Linux.Input.KEY_RIGHT] = Hs.MasterSystemButton.RIGHT;
         key_mapping[Linux.Input.KEY_S]     = Hs.MasterSystemButton.ONE;
         key_mapping[Linux.Input.KEY_D]     = Hs.MasterSystemButton.TWO;
-        key_mapping[Linux.Input.KEY_ENTER] = Hs.MasterSystemButton.START;
     }
 
     public override bool key_pressed (int keycode) {
+        var ms_core = runner.core as Hs.MasterSystemCore;
+
         if (keycode in key_mapping) {
-            runner.core.button_pressed (1, key_mapping[keycode]);
+            ms_core.button_pressed (0, key_mapping[keycode]);
+            return true;
+        }
+
+        if (keycode == Linux.Input.KEY_ENTER) {
+            ms_core.pause_pressed ();
             return true;
         }
 
@@ -24,7 +30,14 @@ public class Highscore.MasterSystemRunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
-        if (keycode in key_mapping)
-            runner.core.button_released (1, key_mapping[keycode]);
+        var ms_core = runner.core as Hs.MasterSystemCore;
+
+        if (keycode in key_mapping) {
+            ms_core.button_released (0, key_mapping[keycode]);
+            return;
+        }
+
+        if (keycode == Linux.Input.KEY_ENTER)
+            ms_core.pause_released ();
     }
 }

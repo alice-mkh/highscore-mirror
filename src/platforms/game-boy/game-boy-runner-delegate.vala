@@ -16,8 +16,10 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
     }
 
     public override bool key_pressed (int keycode) {
+        var gb_core = runner.core as Hs.GameBoyCore;
+
         if (keycode in key_mapping) {
-            runner.core.button_pressed (1, key_mapping[keycode]);
+            gb_core.button_pressed (key_mapping[keycode]);
             return true;
         }
 
@@ -25,7 +27,9 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
+        var gb_core = runner.core as Hs.GameBoyCore;
+
         if (keycode in key_mapping)
-            runner.core.button_released (1, key_mapping[keycode]);
+            gb_core.button_released (key_mapping[keycode]);
     }
 }

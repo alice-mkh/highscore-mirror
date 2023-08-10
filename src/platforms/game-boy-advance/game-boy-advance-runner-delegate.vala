@@ -18,8 +18,10 @@ public class Highscore.GameBoyAdvanceRunnerDelegate : RunnerDelegate {
     }
 
     public override bool key_pressed (int keycode) {
+        var gba_core = runner.core as Hs.GameBoyAdvanceCore;
+
         if (keycode in key_mapping) {
-            runner.core.button_pressed (1, key_mapping[keycode]);
+            gba_core.button_pressed (key_mapping[keycode]);
             return true;
         }
 
@@ -27,7 +29,9 @@ public class Highscore.GameBoyAdvanceRunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
+        var gba_core = runner.core as Hs.GameBoyAdvanceCore;
+
         if (keycode in key_mapping)
-            runner.core.button_released (1, key_mapping[keycode]);
+            gba_core.button_released (key_mapping[keycode]);
     }
 }
