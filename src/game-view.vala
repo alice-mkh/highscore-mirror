@@ -6,6 +6,8 @@ public class Highscore.GameView : Gtk.Widget {
         get { return _runner; }
         set {
             if (runner != null) {
+                runner.weak_unref (runner_weak_notify_cb);
+
                 if (uses_pointer) {
                     disconnect_pointer ();
                     uses_pointer = false;
@@ -16,8 +18,6 @@ public class Highscore.GameView : Gtk.Widget {
 
                 runner.disconnect (redraw_id);
                 redraw_id = 0;
-
-                runner.weak_unref (runner_weak_notify_cb);
             }
 
             _runner = value;
@@ -51,7 +51,7 @@ public class Highscore.GameView : Gtk.Widget {
     private ulong cursor_id;
     private Gtk.GestureDrag? drag_gesture;
 
-    public GameView () {
+    construct {
         focusable = true;
 
         var controller = new Gtk.EventControllerKey ();
@@ -68,6 +68,11 @@ public class Highscore.GameView : Gtk.Widget {
             runner.key_released ((int) keycode - 8);
         });
         add_controller (controller);
+    }
+
+    ~GameView () {
+        if (runner != null)
+            runner.weak_unref (runner_weak_notify_cb);
     }
 
     static construct {

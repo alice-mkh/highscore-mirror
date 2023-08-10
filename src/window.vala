@@ -3,20 +3,22 @@
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/window.ui")]
 public class Highscore.Window : Adw.ApplicationWindow {
     [GtkChild]
-    private unowned Adw.ToolbarView toolbar_view;
+    private unowned Gtk.Stack stack;
+    [GtkChild]
+    private unowned Adw.StatusPage empty_page;
+    [GtkChild]
+    private unowned GameView view;
     [GtkChild]
     private unowned Adw.Bin platform_area;
 
     private Runner runner;
-    private GameView view;
 
     public Window (Gtk.Application app) {
         Object (application: app);
     }
 
     construct {
-        view = new GameView ();
-        toolbar_view.content = view;
+        empty_page.icon_name = @"$(Config.APPLICATION_ID)-symbolic";
 
         action_set_enabled ("game.reset", false);
         action_set_enabled ("game.save-state", false);
@@ -176,6 +178,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         platform_area.child = runner.create_header_widget ();
         platform_area.visible = platform_area.child != null;
 
+        stack.visible_child_name = "game";
         view.grab_focus ();
 
         action_set_enabled ("game.reset", true);

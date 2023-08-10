@@ -7,36 +7,88 @@
     <property name="default-height">600</property>
     <property name="title" translatable="yes">Highscore</property>
     <property name="content">
-      <object class="AdwToolbarView" id="toolbar_view">
-        <property name="top-bar-style">raised-border</property>
-        <child type="top">
-          <object class="AdwHeaderBar">
-            <child type="start">
-              <object class="GtkButton">
-                <property name="action-name">game.open</property>
-                <property name="can-focus">False</property>
-                <property name="child">
-                  <object class="AdwButtonContent">
-                    <property name="icon-name">document-open-symbolic</property>
-                    <property name="label" translatable="yes">_Open</property>
-                    <property name="use-underline">True</property>
+      <object class="GtkStack" id="stack">
+        <property name="transition-type">crossfade</property>
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">empty</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar">
+                    <property name="show-title">False</property>
+                    <child type="end">
+                      <object class="GtkMenuButton">
+                        <property name="primary">True</property>
+                        <property name="icon-name">open-menu-symbolic</property>
+                        <property name="menu-model">primary_menu</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <property name="content">
+                  <object class="AdwStatusPage" id="empty_page">
+                    <property name="title">Highscore</property>
+                    <property name="description">Open a game ROM to start</property>
+                    <property name="child">
+                      <object class="GtkButton">
+                        <property name="halign">center</property>
+                        <property name="action-name">game.open</property>
+                        <property name="label" translatable="yes">_Open Game</property>
+                        <property name="use-underline">True</property>
+                        <style>
+                          <class name="pill"/>
+                          <class name="suggested-action"/>"
+                        </style>
+                      </object>
+                    </property>
                   </object>
                 </property>
               </object>
-            </child>
-            <child type="end">
-              <object class="GtkMenuButton">
-                <property name="can-focus">False</property>
-                <property name="icon-name">open-menu-symbolic</property>
-                <property name="menu-model">primary_menu</property>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">game</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <property name="top-bar-style">raised-border</property>
+                <child type="top">
+                  <object class="AdwHeaderBar">
+                    <child type="start">
+                      <object class="GtkButton">
+                        <property name="action-name">game.open</property>
+                        <property name="can-focus">False</property>
+                        <property name="child">
+                          <object class="AdwButtonContent">
+                            <property name="icon-name">document-open-symbolic</property>
+                            <property name="label" translatable="yes">_Open</property>
+                            <property name="use-underline">True</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                    <child type="end">
+                      <object class="GtkMenuButton">
+                        <property name="can-focus">False</property>
+                        <property name="icon-name">open-menu-symbolic</property>
+                        <property name="menu-model">primary_menu</property>
+                      </object>
+                    </child>
+                    <child type="end">
+                      <object class="AdwBin" id="platform_area">
+                        <property name="visible">False</property>
+                        <property name="can-focus">False</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <property name="content">
+                  <object class="HighscoreGameView" id="view"/>
+                </property>
               </object>
-            </child>
-            <child type="end">
-              <object class="AdwBin" id="platform_area">
-                <property name="visible">False</property>
-                <property name="can-focus">False</property>
-              </object>
-            </child>
+            </property>
           </object>
         </child>
       </object>
