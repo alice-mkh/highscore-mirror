@@ -21,7 +21,7 @@ public class Highscore.GameView : Gtk.Widget {
     public bool uses_pointer { get; private set; }
 
     private ulong uses_pointer_id;
-    private Binding? cursor_binding;
+    private ulong cursor_id;
     private Gtk.GestureDrag? drag_gesture;
 
     public GameView () {
@@ -73,13 +73,25 @@ public class Highscore.GameView : Gtk.Widget {
         });
     }
 
+    private Gdk.Cursor? create_cursor () {
+        switch (runner.cursor) {
+            case DEFAULT:
+                return null;
+            case CROSSHAIR:
+                return new Gdk.Cursor.from_name ("crosshair", null);
+            default:
+                assert_not_reached ();
+        }
+    }
+
     private void connect_pointer () {
         if (uses_pointer)
             return;
 
-        cursor_binding = runner.bind_property (
-            "cursor", this, "cursor", SYNC_CREATE
-        );
+        cursor = create_cursor ();
+        cursor_id = runner.notify["cursor"].connect (() => {
+            cursor = create_cursor ();
+        });
 
         drag_gesture = new Gtk.GestureDrag ();
         drag_gesture.drag_begin.connect ((x, y) => {
@@ -124,8 +136,8 @@ public class Highscore.GameView : Gtk.Widget {
         remove_controller (drag_gesture);
         drag_gesture = null;
 
-        cursor_binding.unbind ();
-        cursor_binding = null;
+        runner.disconnect (cursor_id);
+        cursor_id = 0;
         cursor = null;
     }
 

@@ -1,6 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.Runner : Object {
+    public enum CursorType {
+        DEFAULT,
+        CROSSHAIR,
+    }
+
     public signal void redraw ();
 
     private Hs.Core _core;
@@ -11,8 +16,8 @@ public class Highscore.Runner : Object {
     public Hs.Platform platform { get; construct; }
 
     public bool running { get; private set; }
-    public bool uses_pointer { get; private set; }
-    public Gdk.Cursor? cursor { get; private set; }
+    public bool uses_pointer { get; set; }
+    public CursorType cursor { get; set; default = DEFAULT; }
 
     private File rom;
     private uint main_loop;
@@ -44,17 +49,6 @@ public class Highscore.Runner : Object {
         core.play_samples.connect (player.add_samples);
 
         delegate = create_delegate ();
-
-        uses_pointer = delegate.uses_pointer;
-        delegate.notify["uses-pointer"].connect (() => {
-            uses_pointer = delegate.uses_pointer;
-        });
-
-        cursor = delegate.cursor;
-        delegate.notify["cursor"].connect (() => {
-            cursor = delegate.cursor;
-        });
-
         delegate.setup ();
     }
 

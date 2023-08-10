@@ -1,21 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.NesRunnerDelegate : RunnerDelegate {
-    public override bool uses_pointer {
-        get { return accessory == ZAPPER; }
-    }
-
-    private Gdk.Cursor? _cursor;
-    private Hs.NesAccessory accessory;
-    public override Gdk.Cursor? cursor {
-        get { return _cursor; }
-    }
-
     private HashTable<int, Hs.NesButton> key_mapping;
+    private Hs.NesAccessory accessory;
 
     construct {
-        _cursor = new Gdk.Cursor.from_name ("cell", null);
-
         key_mapping = new HashTable<int, Hs.NesButton> (direct_hash, direct_equal);
         key_mapping[Linux.Input.KEY_UP]        = Hs.NesButton.UP;
         key_mapping[Linux.Input.KEY_DOWN]      = Hs.NesButton.DOWN;
@@ -32,7 +21,10 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
 
         accessory = nes_core.get_accessory ();
 
-        notify_property ("uses-pointer");
+        if (accessory == ZAPPER) {
+            runner.uses_pointer = true;
+            runner.cursor = CROSSHAIR;
+        }
     }
 
     public override bool key_pressed (int keycode) {

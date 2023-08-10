@@ -3,9 +3,6 @@
 public class Highscore.RunnerDelegate : Object {
     public unowned Runner runner { get; construct; }
 
-    public virtual bool uses_pointer { get; }
-    public virtual Gdk.Cursor? cursor { get; }
-
     protected override void constructed () {
         base.constructed ();
 
