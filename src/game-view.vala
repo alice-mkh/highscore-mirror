@@ -5,16 +5,13 @@ public class Highscore.GameView : Gtk.Widget {
     public Runner runner {
         get { return _runner; }
         set {
-            if (runner != null) {
-                disconnect_runner_delegate ();
-                runner_delegate = null;
-            }
+            if (runner != null)
+                disconnect_runner ();
 
             _runner = value;
 
             if (runner != null) {
-                runner_delegate = RunnerDelegate.create (runner);
-                connect_runner_delegate ();
+                connect_runner ();
 
                 runner.redraw.connect (queue_draw);
             }
@@ -23,8 +20,6 @@ public class Highscore.GameView : Gtk.Widget {
 
     public bool uses_pointer { get; private set; }
 
-    private RunnerDelegate? runner_delegate;
-    private ulong running_id;
     private ulong uses_pointer_id;
     private Binding? cursor_binding;
     private Gtk.GestureDrag? drag_gesture;
@@ -37,23 +32,13 @@ public class Highscore.GameView : Gtk.Widget {
             if (runner == null)
                 return Gdk.EVENT_PROPAGATE;
 
-            int button = runner_delegate.map_key_to_button ((int) keycode - 8);
-
-            if (button >= 0) {
-                runner.core.button_pressed (1, button);
-                return Gdk.EVENT_STOP;
-            }
-
-            return Gdk.EVENT_PROPAGATE;
+            return runner.key_pressed ((int) keycode - 8);
         });
         controller.key_released.connect ((keyval, keycode, state) => {
             if (runner == null)
                 return;
 
-            int button = runner_delegate.map_key_to_button ((int) keycode - 8);
-
-            if (button >= 0)
-                runner.core.button_released (1, button);
+            runner.key_released ((int) keycode - 8);
         });
         add_controller (controller);
     }
@@ -62,40 +47,29 @@ public class Highscore.GameView : Gtk.Widget {
         set_css_name ("core-view");
     }
 
-    private void disconnect_runner_delegate () {
+    private void disconnect_runner () {
         if (uses_pointer) {
             disconnect_pointer ();
             uses_pointer = false;
         }
 
-        runner.disconnect (running_id);
-        running_id = 0;
-
-        runner_delegate.disconnect (uses_pointer_id);
+        runner.disconnect (uses_pointer_id);
         uses_pointer_id = 0;
     }
 
-    private void connect_runner_delegate () {
-        running_id = runner.notify["running"].connect (() => {
-            if (runner.running)
-                runner_delegate.start ();
-        });
-
-        if (runner.running)
-            runner_delegate.start ();
-
-        if (runner_delegate.uses_pointer) {
+    private void connect_runner () {
+        if (runner.uses_pointer) {
             connect_pointer ();
             uses_pointer = true;
         }
 
-        uses_pointer_id = runner_delegate.notify["uses-pointer"].connect (() => {
-            if (runner_delegate.uses_pointer)
+        uses_pointer_id = runner.notify["uses-pointer"].connect (() => {
+            if (runner.uses_pointer)
                 connect_pointer ();
             else
                 disconnect_pointer ();
 
-            uses_pointer = runner_delegate.uses_pointer;
+            uses_pointer = runner.uses_pointer;
         });
     }
 
@@ -103,7 +77,7 @@ public class Highscore.GameView : Gtk.Widget {
         if (uses_pointer)
             return;
 
-        cursor_binding = runner_delegate.bind_property (
+        cursor_binding = runner.bind_property (
             "cursor", this, "cursor", SYNC_CREATE
         );
 
@@ -111,7 +85,7 @@ public class Highscore.GameView : Gtk.Widget {
         drag_gesture.drag_begin.connect ((x, y) => {
             transform_coords (x, y, out x, out y);
 
-            if (runner_delegate.drag_begin (x, y))
+            if (runner.drag_begin (x, y))
                 drag_gesture.set_state (CLAIMED);
             else
                 drag_gesture.set_state (DENIED);
@@ -126,7 +100,7 @@ public class Highscore.GameView : Gtk.Widget {
 
             transform_coords (x, y, out x, out y);
 
-            runner_delegate.drag_update (x, y);
+            runner.drag_update (x, y);
         });
         drag_gesture.drag_end.connect ((x, y) => {
             double start_x, start_y;
@@ -138,7 +112,7 @@ public class Highscore.GameView : Gtk.Widget {
 
             transform_coords (x, y, out x, out y);
 
-            runner_delegate.drag_end (x, y);
+            runner.drag_end (x, y);
         });
         add_controller (drag_gesture);
     }

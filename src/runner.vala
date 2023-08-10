@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.Runner : Gtk.Widget {
+public class Highscore.Runner : Object {
     public signal void redraw ();
 
     private Hs.Core _core;
@@ -11,6 +11,8 @@ public class Highscore.Runner : Gtk.Widget {
     public Hs.Platform platform { get; construct; }
 
     public bool running { get; private set; }
+    public bool uses_pointer { get; private set; }
+    public Gdk.Cursor? cursor { get; private set; }
 
     private File rom;
     private uint main_loop;
@@ -19,6 +21,7 @@ public class Highscore.Runner : Gtk.Widget {
     private uint height;
     private Hs.PixelFormat format;
     private PaPlayer player;
+    private RunnerDelegate delegate;
 
     private uint8[] frame_buffer;
 
@@ -40,6 +43,18 @@ public class Highscore.Runner : Gtk.Widget {
         player = new PaPlayer ();
         core.play_samples.connect (player.add_samples);
 
+        delegate = create_delegate ();
+
+        uses_pointer = delegate.uses_pointer;
+        delegate.notify["uses-pointer"].connect (() => {
+            uses_pointer = delegate.uses_pointer;
+        });
+
+        cursor = delegate.cursor;
+        delegate.notify["cursor"].connect (() => {
+            cursor = delegate.cursor;
+        });
+
         setup_platform ();
     }
 
@@ -47,9 +62,22 @@ public class Highscore.Runner : Gtk.Widget {
         stop ();
     }
 
-    static construct {
-        set_layout_manager_type (typeof (Gtk.BinLayout));
-        set_css_name ("core-view");
+    private RunnerDelegate create_delegate () {
+        var platform_object = PlatformRegister.get_register ().get_platform (platform);
+        var type = platform_object.runner_delegate_type;
+
+        if (type == Type.NONE) {
+            platform_object = PlatformRegister.get_register ().get_platform (
+                platform.get_base_platform ()
+            );
+
+            type = platform_object.runner_delegate_type;
+        }
+
+        if (type == Type.NONE)
+            type = typeof (RunnerDelegate);
+
+        return Object.new (type, runner: this) as RunnerDelegate;
     }
 
     public void setup_platform () {
@@ -88,6 +116,8 @@ public class Highscore.Runner : Gtk.Widget {
             (uint8) core.get_channels (),
             (uint32) core.get_sample_rate ()
         );
+
+        delegate.start ();
 
         var source = new FrameSource (core.get_frame_rate ());
         source.set_callback (run_frame);
@@ -276,5 +306,35 @@ public class Highscore.Runner : Gtk.Widget {
 
     public double get_aspect_ratio () {
         return core.get_aspect_ratio ();
+    }
+
+    public bool drag_begin (double x, double y) {
+        return delegate.drag_begin (x, y);
+    }
+
+    public void drag_update (double x, double y) {
+        delegate.drag_update (x, y);
+    }
+
+    public void drag_end (double x, double y) {
+        delegate.drag_end (x, y);
+    }
+
+    public bool key_pressed (int keycode) {
+        int button = delegate.map_key_to_button (keycode);
+
+        if (button >= 0) {
+            core.button_pressed (1, button);
+            return Gdk.EVENT_STOP;
+        }
+
+        return Gdk.EVENT_PROPAGATE;
+    }
+
+    public void key_released (int keycode) {
+        int button = delegate.map_key_to_button (keycode);
+
+        if (button >= 0)
+            core.button_released (1, button);
     }
 }

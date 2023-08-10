@@ -25,22 +25,4 @@ public class Highscore.RunnerDelegate : Object {
 
     public virtual void drag_update (double x, double y) {}
     public virtual void drag_end (double x, double y) {}
-
-    public static RunnerDelegate create (Runner runner) {
-        var platform = PlatformRegister.get_register ().get_platform (runner.platform);
-        var type = platform.runner_delegate_type;
-
-        if (type == Type.NONE) {
-            platform = PlatformRegister.get_register ().get_platform (
-                runner.platform.get_base_platform ()
-            );
-
-            type = platform.runner_delegate_type;
-        }
-
-        if (type == Type.NONE)
-            type = typeof (RunnerDelegate);
-
-        return Object.new (type, runner: runner) as RunnerDelegate;
-    }
 }
