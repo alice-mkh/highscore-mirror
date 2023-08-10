@@ -12,8 +12,9 @@ public class Highscore.RunnerDelegate : Object {
         assert (runner != null);
     }
 
-    public virtual void start () {
-    }
+    public virtual void setup () {}
+
+    public virtual void start () {}
 
     public virtual int map_key_to_button (int keycode) {
         return -1;

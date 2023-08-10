@@ -49,6 +49,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-fds-disk",
             "fds"
         );
+        platform.runner_delegate_type = typeof (FdsRunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (

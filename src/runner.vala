@@ -55,7 +55,7 @@ public class Highscore.Runner : Object {
             cursor = delegate.cursor;
         });
 
-        setup_platform ();
+        delegate.setup ();
     }
 
     ~Runner () {
@@ -78,23 +78,6 @@ public class Highscore.Runner : Object {
             type = typeof (RunnerDelegate);
 
         return Object.new (type, runner: this) as RunnerDelegate;
-    }
-
-    public void setup_platform () {
-        if (core.platform == FAMICOM_DISK_SYSTEM) {
-            var fds_core = core as Hs.FdsCore;
-
-            fds_core.get_fds_bios_path.connect (() => {
-                var data_dir = Environment.get_user_data_dir ();
-                var bios_path = Path.build_filename (data_dir, "highscore", "bios", "disksys.rom");
-                var bios_file = File.new_for_path (bios_path);
-
-                if (bios_file.query_exists ())
-                    return bios_file.get_path ();
-
-                return "";
-            });
-        }
     }
 
     public void start (File rom) {

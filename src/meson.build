@@ -1,4 +1,5 @@
 highscore_sources = [
+  'platforms/fds/fds-runner-delegate.vala',
   'platforms/game-boy/game-boy-runner-delegate.vala',
   'platforms/game-boy-advance/game-boy-advance-runner-delegate.vala',
   'platforms/game-gear/game-gear-runner-delegate.vala',
