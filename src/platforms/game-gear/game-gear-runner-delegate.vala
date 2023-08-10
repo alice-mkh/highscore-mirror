@@ -1,24 +1,30 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameGearRunnerDelegate : RunnerDelegate {
-    public override int map_key_to_button (int keycode) {
-        switch (keycode) {
-        case Linux.Input.KEY_UP:
-            return Hs.GameGearButton.UP;
-        case Linux.Input.KEY_DOWN:
-            return Hs.GameGearButton.DOWN;
-        case Linux.Input.KEY_LEFT:
-            return Hs.GameGearButton.LEFT;
-        case Linux.Input.KEY_RIGHT:
-            return Hs.GameGearButton.RIGHT;
-        case Linux.Input.KEY_D:
-            return Hs.GameGearButton.TWO;
-        case Linux.Input.KEY_S:
-            return Hs.GameGearButton.ONE;
-        case Linux.Input.KEY_ENTER:
-            return Hs.GameGearButton.START;
+    private HashTable<int, Hs.GameGearButton> key_mapping;
+
+    construct {
+        key_mapping = new HashTable<int, Hs.GameGearButton> (direct_hash, direct_equal);
+        key_mapping[Linux.Input.KEY_UP]    = Hs.GameGearButton.UP;
+        key_mapping[Linux.Input.KEY_DOWN]  = Hs.GameGearButton.DOWN;
+        key_mapping[Linux.Input.KEY_LEFT]  = Hs.GameGearButton.LEFT;
+        key_mapping[Linux.Input.KEY_RIGHT] = Hs.GameGearButton.RIGHT;
+        key_mapping[Linux.Input.KEY_S]     = Hs.GameGearButton.ONE;
+        key_mapping[Linux.Input.KEY_D]     = Hs.GameGearButton.TWO;
+        key_mapping[Linux.Input.KEY_ENTER] = Hs.GameGearButton.START;
+    }
+
+    public override bool key_pressed (int keycode) {
+        if (keycode in key_mapping) {
+            runner.core.button_pressed (1, key_mapping[keycode]);
+            return true;
         }
 
-        return -1;
+        return false;
+    }
+
+    public override void key_released (int keycode) {
+        if (keycode in key_mapping)
+            runner.core.button_released (1, key_mapping[keycode]);
     }
 }

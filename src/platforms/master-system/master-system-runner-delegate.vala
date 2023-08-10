@@ -1,24 +1,30 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.MasterSystemRunnerDelegate : RunnerDelegate {
-    public override int map_key_to_button (int keycode) {
-        switch (keycode) {
-        case Linux.Input.KEY_UP:
-            return Hs.MasterSystemButton.UP;
-        case Linux.Input.KEY_DOWN:
-            return Hs.MasterSystemButton.DOWN;
-        case Linux.Input.KEY_LEFT:
-            return Hs.MasterSystemButton.LEFT;
-        case Linux.Input.KEY_RIGHT:
-            return Hs.MasterSystemButton.RIGHT;
-        case Linux.Input.KEY_D:
-            return Hs.MasterSystemButton.TWO;
-        case Linux.Input.KEY_S:
-            return Hs.MasterSystemButton.ONE;
-        case Linux.Input.KEY_ENTER:
-            return Hs.MasterSystemButton.START;
+    private HashTable<int, Hs.MasterSystemButton> key_mapping;
+
+    construct {
+        key_mapping = new HashTable<int, Hs.MasterSystemButton> (direct_hash, direct_equal);
+        key_mapping[Linux.Input.KEY_UP]    = Hs.MasterSystemButton.UP;
+        key_mapping[Linux.Input.KEY_DOWN]  = Hs.MasterSystemButton.DOWN;
+        key_mapping[Linux.Input.KEY_LEFT]  = Hs.MasterSystemButton.LEFT;
+        key_mapping[Linux.Input.KEY_RIGHT] = Hs.MasterSystemButton.RIGHT;
+        key_mapping[Linux.Input.KEY_S]     = Hs.MasterSystemButton.ONE;
+        key_mapping[Linux.Input.KEY_D]     = Hs.MasterSystemButton.TWO;
+        key_mapping[Linux.Input.KEY_ENTER] = Hs.MasterSystemButton.START;
+    }
+
+    public override bool key_pressed (int keycode) {
+        if (keycode in key_mapping) {
+            runner.core.button_pressed (1, key_mapping[keycode]);
+            return true;
         }
 
-        return -1;
+        return false;
+    }
+
+    public override void key_released (int keycode) {
+        if (keycode in key_mapping)
+            runner.core.button_released (1, key_mapping[keycode]);
     }
 }

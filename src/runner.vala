@@ -304,21 +304,11 @@ public class Highscore.Runner : Object {
     }
 
     public bool key_pressed (int keycode) {
-        int button = delegate.map_key_to_button (keycode);
-
-        if (button >= 0) {
-            core.button_pressed (1, button);
-            return Gdk.EVENT_STOP;
-        }
-
-        return Gdk.EVENT_PROPAGATE;
+        return delegate.key_pressed (keycode);
     }
 
     public void key_released (int keycode) {
-        int button = delegate.map_key_to_button (keycode);
-
-        if (button >= 0)
-            core.button_released (1, button);
+        delegate.key_released (keycode);
     }
 
     public Gtk.Widget? create_header_widget () {

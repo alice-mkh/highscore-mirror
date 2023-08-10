@@ -1,26 +1,33 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameBoyAdvanceRunnerDelegate : RunnerDelegate {
-    public override int map_key_to_button (int keycode) {
-        switch (keycode) {
-        case Linux.Input.KEY_UP:
-            return Hs.GameBoyButton.UP;
-        case Linux.Input.KEY_DOWN:
-            return Hs.GameBoyButton.DOWN;
-        case Linux.Input.KEY_LEFT:
-            return Hs.GameBoyButton.LEFT;
-        case Linux.Input.KEY_RIGHT:
-            return Hs.GameBoyButton.RIGHT;
-        case Linux.Input.KEY_D:
-            return Hs.GameBoyButton.A;
-        case Linux.Input.KEY_S:
-            return Hs.GameBoyButton.B;
-        case Linux.Input.KEY_ENTER:
-            return Hs.GameBoyButton.START;
-        case Linux.Input.KEY_BACKSPACE:
-            return Hs.GameBoyButton.SELECT;
+    private HashTable<int, Hs.GameBoyAdvanceButton> key_mapping;
+
+    construct {
+        key_mapping = new HashTable<int, Hs.GameBoyAdvanceButton> (direct_hash, direct_equal);
+        key_mapping[Linux.Input.KEY_UP]        = Hs.GameBoyAdvanceButton.UP;
+        key_mapping[Linux.Input.KEY_DOWN]      = Hs.GameBoyAdvanceButton.DOWN;
+        key_mapping[Linux.Input.KEY_LEFT]      = Hs.GameBoyAdvanceButton.LEFT;
+        key_mapping[Linux.Input.KEY_RIGHT]     = Hs.GameBoyAdvanceButton.RIGHT;
+        key_mapping[Linux.Input.KEY_S]         = Hs.GameBoyAdvanceButton.B;
+        key_mapping[Linux.Input.KEY_D]         = Hs.GameBoyAdvanceButton.A;
+        key_mapping[Linux.Input.KEY_Q]         = Hs.GameBoyAdvanceButton.L;
+        key_mapping[Linux.Input.KEY_E]         = Hs.GameBoyAdvanceButton.R;
+        key_mapping[Linux.Input.KEY_ENTER]     = Hs.GameBoyAdvanceButton.START;
+        key_mapping[Linux.Input.KEY_BACKSPACE] = Hs.GameBoyAdvanceButton.SELECT;
+    }
+
+    public override bool key_pressed (int keycode) {
+        if (keycode in key_mapping) {
+            runner.core.button_pressed (1, key_mapping[keycode]);
+            return true;
         }
 
-        return -1;
+        return false;
+    }
+
+    public override void key_released (int keycode) {
+        if (keycode in key_mapping)
+            runner.core.button_released (1, key_mapping[keycode]);
     }
 }

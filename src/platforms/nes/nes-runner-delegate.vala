@@ -11,8 +11,20 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
         get { return _cursor; }
     }
 
+    private HashTable<int, Hs.NesButton> key_mapping;
+
     construct {
         _cursor = new Gdk.Cursor.from_name ("cell", null);
+
+        key_mapping = new HashTable<int, Hs.NesButton> (direct_hash, direct_equal);
+        key_mapping[Linux.Input.KEY_UP]        = Hs.NesButton.UP;
+        key_mapping[Linux.Input.KEY_DOWN]      = Hs.NesButton.DOWN;
+        key_mapping[Linux.Input.KEY_LEFT]      = Hs.NesButton.LEFT;
+        key_mapping[Linux.Input.KEY_RIGHT]     = Hs.NesButton.RIGHT;
+        key_mapping[Linux.Input.KEY_S]         = Hs.NesButton.B;
+        key_mapping[Linux.Input.KEY_D]         = Hs.NesButton.A;
+        key_mapping[Linux.Input.KEY_ENTER]     = Hs.NesButton.START;
+        key_mapping[Linux.Input.KEY_BACKSPACE] = Hs.NesButton.SELECT;
     }
 
     public override void start () {
@@ -23,27 +35,18 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
         notify_property ("uses-pointer");
     }
 
-    public override int map_key_to_button (int keycode) {
-        switch (keycode) {
-        case Linux.Input.KEY_UP:
-            return Hs.NesButton.UP;
-        case Linux.Input.KEY_DOWN:
-            return Hs.NesButton.DOWN;
-        case Linux.Input.KEY_LEFT:
-            return Hs.NesButton.LEFT;
-        case Linux.Input.KEY_RIGHT:
-            return Hs.NesButton.RIGHT;
-        case Linux.Input.KEY_D:
-            return Hs.NesButton.A;
-        case Linux.Input.KEY_S:
-            return Hs.NesButton.B;
-        case Linux.Input.KEY_ENTER:
-            return Hs.NesButton.START;
-        case Linux.Input.KEY_BACKSPACE:
-            return Hs.NesButton.SELECT;
+    public override bool key_pressed (int keycode) {
+        if (keycode in key_mapping) {
+            runner.core.button_pressed (1, key_mapping[keycode]);
+            return true;
         }
 
-        return -1;
+        return false;
+    }
+
+    public override void key_released (int keycode) {
+        if (keycode in key_mapping)
+            runner.core.button_released (1, key_mapping[keycode]);
     }
 
     public override bool drag_begin (double x, double y) {

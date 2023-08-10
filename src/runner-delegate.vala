@@ -16,9 +16,11 @@ public class Highscore.RunnerDelegate : Object {
 
     public virtual void start () {}
 
-    public virtual int map_key_to_button (int keycode) {
-        return -1;
+    public virtual bool key_pressed (int keycode) {
+        return false;
     }
+
+    public virtual void key_released (int keycode) {}
 
     public virtual bool drag_begin (double x, double y) {
         return false;
