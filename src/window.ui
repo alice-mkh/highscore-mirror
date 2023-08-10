@@ -14,6 +14,7 @@
             <child type="start">
               <object class="GtkButton">
                 <property name="action-name">game.open</property>
+                <property name="can-focus">False</property>
                 <property name="child">
                   <object class="AdwButtonContent">
                     <property name="icon-name">document-open-symbolic</property>
@@ -25,6 +26,7 @@
             </child>
             <child type="end">
               <object class="GtkMenuButton">
+                <property name="can-focus">False</property>
                 <property name="icon-name">open-menu-symbolic</property>
                 <property name="menu-model">primary_menu</property>
               </object>
@@ -32,6 +34,7 @@
             <child type="end">
               <object class="AdwBin" id="platform_area">
                 <property name="visible">False</property>
+                <property name="can-focus">False</property>
               </object>
             </child>
           </object>

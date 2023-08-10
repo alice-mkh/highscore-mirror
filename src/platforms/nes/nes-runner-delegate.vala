@@ -71,4 +71,21 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
             assert_not_reached ();
         }
     }
+
+    public override Gtk.Widget? create_header_widget () {
+        var button = new Gtk.ToggleButton () {
+            icon_name = "audio-input-microphone-symbolic",
+        };
+
+        button.notify["active"].connect (() => {
+            var nes_core = runner.core as Hs.NesCore;
+
+            if (button.active)
+                nes_core.set_mic_level (LOUD);
+            else
+                nes_core.set_mic_level (QUIET);
+        });
+
+        return button;
+    }
 }

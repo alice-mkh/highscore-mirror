@@ -320,4 +320,8 @@ public class Highscore.Runner : Object {
         if (button >= 0)
             core.button_released (1, button);
     }
+
+    public Gtk.Widget? create_header_widget () {
+        return delegate.create_header_widget ();
+    }
 }
