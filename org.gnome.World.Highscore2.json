@@ -52,7 +52,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "path" : "../libhighscore",
+                    "url" : "https://gitlab.gnome.org/alicem/libhighscore.git",
                     "branch" : "main"
                 }
             ]
@@ -64,7 +64,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "path" : "../Gearsystem",
+                    "url" : "https://github.com/alice-mkh/Gearsystem.git",
                     "branch" : "highscore"
                 }
             ]
@@ -99,7 +99,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "path" : "../mgba",
+                    "url" : "https://github.com/alice-mkh/mgba.git",
                     "branch" : "highscore"
                 }
             ]
@@ -116,7 +116,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "path" : "../nestopia",
+                    "url" : "https://gitlab.com/alice-m/nestopia.git",
                     "branch" : "highscore"
                 }
             ]
@@ -130,8 +130,8 @@
             ],
             "sources" : [
                 {
-                    "type" : "git",
-                    "url" : "file:///home/alice/Projects"
+                    "type" : "dir",
+                    "path" : "."
                 }
             ]
         }
