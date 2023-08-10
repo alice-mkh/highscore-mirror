@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.CoreView : Gtk.Widget {
+public class Highscore.GameView : Gtk.Widget {
     private Runner _runner;
     public Runner runner {
         get { return _runner; }
@@ -29,7 +29,7 @@ public class Highscore.CoreView : Gtk.Widget {
     private Binding? cursor_binding;
     private Gtk.GestureDrag? drag_gesture;
 
-    public CoreView () {
+    public GameView () {
         focusable = true;
 
         var controller = new Gtk.EventControllerKey ();

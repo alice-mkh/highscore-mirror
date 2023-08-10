@@ -8,14 +8,14 @@ public class Highscore.Window : Adw.ApplicationWindow {
     private unowned Adw.Bin platform_area;
 
     private Runner runner;
-    private CoreView view;
+    private GameView view;
 
     public Window (Gtk.Application app) {
         Object (application: app);
     }
 
     construct {
-        view = new CoreView ();
+        view = new GameView ();
         toolbar_view.content = view;
 
         action_set_enabled ("game.reset", false);
