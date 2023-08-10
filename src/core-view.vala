@@ -5,12 +5,26 @@ public class Highscore.CoreView : Gtk.Widget {
     public weak Core core {
         get { return _core; }
         set {
+            if (core != null)
+                input_handler = null;
+
             _core = value;
 
-            if (core != null)
+            if (core != null) {
+                input_handler = create_input_handler (core.platform);
+
+                if (input_handler == null)
+                    input_handler = create_input_handler (core.platform.get_base_platform ());
+
+                if (input_handler == null)
+                    input_handler = new InputHandler ();
+
                 core.redraw.connect (queue_draw);
+            }
         }
     }
+
+    private InputHandler input_handler;
 
     public CoreView () {
         focusable = true;
@@ -20,9 +34,7 @@ public class Highscore.CoreView : Gtk.Widget {
             if (core == null)
                 return Gdk.EVENT_PROPAGATE;
 
-            keyval = Gdk.keyval_to_lower (keyval);
-
-            int button = map_button (keyval);
+            int button = input_handler.map_key_to_button ((int) keycode - 8);
 
             if (button >= 0) {
                 core.button_pressed (1, button);
@@ -35,9 +47,7 @@ public class Highscore.CoreView : Gtk.Widget {
             if (core == null)
                 return;
 
-            keyval = Gdk.keyval_to_lower (keyval);
-
-            int button = map_button (keyval);
+            int button = input_handler.map_key_to_button ((int) keycode - 8);
 
             if (button >= 0)
                 core.button_released (1, button);
@@ -49,134 +59,10 @@ public class Highscore.CoreView : Gtk.Widget {
         set_css_name ("core-view");
     }
 
-    private int map_button (uint keyval) {
-        var base_platform = core.platform.get_base_platform ();
+    private InputHandler? create_input_handler (Hs.Platform hs_platform) {
+        var platform = PlatformRegister.get_register ().get_platform (hs_platform);
 
-        if (base_platform == GAME_BOY) {
-            switch (keyval) {
-            case Gdk.Key.Up:
-                return Hs.GameBoyButton.UP;
-            case Gdk.Key.Down:
-                return Hs.GameBoyButton.DOWN;
-            case Gdk.Key.Left:
-                return Hs.GameBoyButton.LEFT;
-            case Gdk.Key.Right:
-                return Hs.GameBoyButton.RIGHT;
-            case Gdk.Key.d:
-                return Hs.GameBoyButton.A;
-            case Gdk.Key.s:
-                return Hs.GameBoyButton.B;
-            case Gdk.Key.Return:
-                return Hs.GameBoyButton.START;
-            case Gdk.Key.BackSpace:
-                return Hs.GameBoyButton.SELECT;
-            }
-        }
-
-        if (base_platform == GAME_BOY_ADVANCE) {
-            switch (keyval) {
-            case Gdk.Key.Up:
-                return Hs.GameBoyAdvanceButton.UP;
-            case Gdk.Key.Down:
-                return Hs.GameBoyAdvanceButton.DOWN;
-            case Gdk.Key.Left:
-                return Hs.GameBoyAdvanceButton.LEFT;
-            case Gdk.Key.Right:
-                return Hs.GameBoyAdvanceButton.RIGHT;
-            case Gdk.Key.d:
-                return Hs.GameBoyAdvanceButton.A;
-            case Gdk.Key.s:
-                return Hs.GameBoyAdvanceButton.B;
-            case Gdk.Key.q:
-                return Hs.GameBoyAdvanceButton.L;
-            case Gdk.Key.e:
-                return Hs.GameBoyAdvanceButton.R;
-            case Gdk.Key.Return:
-                return Hs.GameBoyAdvanceButton.START;
-            case Gdk.Key.BackSpace:
-                return Hs.GameBoyAdvanceButton.SELECT;
-            }
-        }
-
-        if (base_platform == NES) {
-            switch (keyval) {
-            case Gdk.Key.Up:
-                return Hs.NesButton.UP;
-            case Gdk.Key.Down:
-                return Hs.NesButton.DOWN;
-            case Gdk.Key.Left:
-                return Hs.NesButton.LEFT;
-            case Gdk.Key.Right:
-                return Hs.NesButton.RIGHT;
-            case Gdk.Key.d:
-                return Hs.NesButton.A;
-            case Gdk.Key.s:
-                return Hs.NesButton.B;
-            case Gdk.Key.Return:
-                return Hs.NesButton.START;
-            case Gdk.Key.BackSpace:
-                return Hs.NesButton.SELECT;
-            }
-        }
-
-        if (base_platform == GAME_GEAR) {
-            switch (keyval) {
-            case Gdk.Key.Up:
-                return Hs.GameGearButton.UP;
-            case Gdk.Key.Down:
-                return Hs.GameGearButton.DOWN;
-            case Gdk.Key.Left:
-                return Hs.GameGearButton.LEFT;
-            case Gdk.Key.Right:
-                return Hs.GameGearButton.RIGHT;
-            case Gdk.Key.d:
-                return Hs.GameGearButton.TWO;
-            case Gdk.Key.s:
-                return Hs.GameGearButton.ONE;
-            case Gdk.Key.Return:
-                return Hs.GameGearButton.START;
-            }
-        }
-
-        if (base_platform == MASTER_SYSTEM) {
-            switch (keyval) {
-            case Gdk.Key.Up:
-                return Hs.MasterSystemButton.UP;
-            case Gdk.Key.Down:
-                return Hs.MasterSystemButton.DOWN;
-            case Gdk.Key.Left:
-                return Hs.MasterSystemButton.LEFT;
-            case Gdk.Key.Right:
-                return Hs.MasterSystemButton.RIGHT;
-            case Gdk.Key.d:
-                return Hs.MasterSystemButton.TWO;
-            case Gdk.Key.s:
-                return Hs.MasterSystemButton.ONE;
-            case Gdk.Key.Return:
-                return Hs.MasterSystemButton.START;
-            }
-        }
-
-        if (base_platform == SG1000) {
-            switch (keyval) {
-            case Gdk.Key.Up:
-                return Hs.Sg1000Button.UP;
-            case Gdk.Key.Down:
-                return Hs.Sg1000Button.DOWN;
-            case Gdk.Key.Left:
-                return Hs.Sg1000Button.LEFT;
-            case Gdk.Key.Right:
-                return Hs.Sg1000Button.RIGHT;
-            case Gdk.Key.d:
-                return Hs.Sg1000Button.TWO;
-            case Gdk.Key.s:
-                return Hs.Sg1000Button.ONE;
-            case Gdk.Key.Return:
-                return Hs.Sg1000Button.START;
-            }
-        }
-
-        return -1;
+        return platform.create_input_handler ();
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {

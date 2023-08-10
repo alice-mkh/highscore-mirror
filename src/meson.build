@@ -1,5 +1,14 @@
 highscore_sources = [
-  'main.vala',
+  'platforms/game-boy/game-boy-input-handler.vala',
+  'platforms/game-boy-advance/game-boy-advance-input-handler.vala',
+  'platforms/game-gear/game-gear-input-handler.vala',
+  'platforms/master-system/master-system-input-handler.vala',
+  'platforms/nes/nes-input-handler.vala',
+  'platforms/sg1000/sg1000-input-handler.vala',
+
+  'platforms/platform.vala',
+  'platforms/platform-register.vala',
+
   'application.vala',
   'core.vala',
   'core-register.vala',
@@ -9,8 +18,11 @@ highscore_sources = [
   'filename.vala',
   'fingerprint.vala',
   'frame-source.vala',
+  'input-handler.vala',
   'pa-player.vala',
   'window.vala',
+
+  'main.vala',
 ]
 
 highscore_deps = [
@@ -25,6 +37,8 @@ highscore_deps = [
   libmanette,
   dependency('libpulse-simple'),
   dependency('samplerate'),
+
+  valac.find_library('linux'),
 ]
 
 highscore_sources += gnome.compile_resources('highscore-resources',

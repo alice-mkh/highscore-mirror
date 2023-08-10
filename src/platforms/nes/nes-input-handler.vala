@@ -1,0 +1,26 @@
+// This file is part of Highscore. License: GPL-3.0+.
+
+public class Highscore.NesInputHandler : InputHandler {
+    public override int map_key_to_button (int keycode) {
+        switch (keycode) {
+        case Linux.Input.KEY_UP:
+            return Hs.NesButton.UP;
+        case Linux.Input.KEY_DOWN:
+            return Hs.NesButton.DOWN;
+        case Linux.Input.KEY_LEFT:
+            return Hs.NesButton.LEFT;
+        case Linux.Input.KEY_RIGHT:
+            return Hs.NesButton.RIGHT;
+        case Linux.Input.KEY_D:
+            return Hs.NesButton.A;
+        case Linux.Input.KEY_S:
+            return Hs.NesButton.B;
+        case Linux.Input.KEY_ENTER:
+            return Hs.NesButton.START;
+        case Linux.Input.KEY_BACKSPACE:
+            return Hs.NesButton.SELECT;
+        }
+
+        return -1;
+    }
+}
