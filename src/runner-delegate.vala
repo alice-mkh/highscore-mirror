@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.RunnerDelegate : Object {
-    public Runner runner { get; construct; }
+    public unowned Runner runner { get; construct; }
 
     public virtual bool uses_pointer { get; }
     public virtual Gdk.Cursor? cursor { get; }
