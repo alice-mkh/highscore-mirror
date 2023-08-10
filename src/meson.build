@@ -1,10 +1,10 @@
 highscore_sources = [
-  'platforms/game-boy/game-boy-input-handler.vala',
-  'platforms/game-boy-advance/game-boy-advance-input-handler.vala',
-  'platforms/game-gear/game-gear-input-handler.vala',
-  'platforms/master-system/master-system-input-handler.vala',
-  'platforms/nes/nes-input-handler.vala',
-  'platforms/sg1000/sg1000-input-handler.vala',
+  'platforms/game-boy/game-boy-runner-delegate.vala',
+  'platforms/game-boy-advance/game-boy-advance-runner-delegate.vala',
+  'platforms/game-gear/game-gear-runner-delegate.vala',
+  'platforms/master-system/master-system-runner-delegate.vala',
+  'platforms/nes/nes-runner-delegate.vala',
+  'platforms/sg1000/sg1000-runner-delegate.vala',
 
   'platforms/platform.vala',
   'platforms/platform-register.vala',
@@ -17,8 +17,8 @@ highscore_sources = [
   'fingerprint.vala',
   'frame-source.vala',
   'game-view.vala',
-  'input-handler.vala',
   'runner.vala',
+  'runner-delegate.vala',
   'pa-player.vala',
   'window.vala',
 

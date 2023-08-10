@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.InputHandler : Object {
+public class Highscore.RunnerDelegate : Object {
     public Hs.Core core { get; construct; }
 
     public virtual bool uses_pointer { get; }
@@ -26,7 +26,7 @@ public class Highscore.InputHandler : Object {
     public virtual void drag_update (double x, double y) {}
     public virtual void drag_end (double x, double y) {}
 
-    public static InputHandler create (Runner runner) {
+    public static RunnerDelegate create (Runner runner) {
         var platform = PlatformRegister.get_register ().get_platform (runner.platform);
         var type = platform.input_handler_type;
 
@@ -39,8 +39,8 @@ public class Highscore.InputHandler : Object {
         }
 
         if (type == Type.NONE)
-            type = typeof (InputHandler);
+            type = typeof (RunnerDelegate);
 
-        return Object.new (type, core: runner.core) as InputHandler;
+        return Object.new (type, core: runner.core) as RunnerDelegate;
     }
 }

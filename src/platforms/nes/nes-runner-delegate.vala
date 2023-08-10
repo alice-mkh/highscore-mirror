@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.NesInputHandler : InputHandler {
+public class Highscore.NesRunnerDelegate : RunnerDelegate {
     public override bool uses_pointer {
         get { return accessory == ZAPPER; }
     }

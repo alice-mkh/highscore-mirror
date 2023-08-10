@@ -57,7 +57,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-gameboy-rom",
             "game-boy"
         );
-        platform.input_handler_type = typeof (GameBoyInputHandler);
+        platform.runner_delegate_type = typeof (GameBoyRunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -74,7 +74,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-gba-rom",
             "game-boy-advance"
         );
-        platform.input_handler_type = typeof (GameBoyAdvanceInputHandler);
+        platform.runner_delegate_type = typeof (GameBoyAdvanceRunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -83,7 +83,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-gamegear-rom",
             "game-gear"
         );
-        platform.input_handler_type = typeof (GameGearInputHandler);
+        platform.runner_delegate_type = typeof (GameGearRunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -93,7 +93,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-sms-rom",
             "master-system"
         );
-        platform.input_handler_type = typeof (MasterSystemInputHandler);
+        platform.runner_delegate_type = typeof (MasterSystemRunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -103,7 +103,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-nes-rom",
             "nes"
         );
-        platform.input_handler_type = typeof (NesInputHandler);
+        platform.runner_delegate_type = typeof (NesRunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -112,7 +112,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-sg1000-rom",
             "sg-1000"
         );
-        platform.input_handler_type = typeof (Sg1000InputHandler);
+        platform.runner_delegate_type = typeof (Sg1000RunnerDelegate);
         add_platform (platform);
     }
 }

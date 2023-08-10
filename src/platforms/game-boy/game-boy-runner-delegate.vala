@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.GameBoyInputHandler : InputHandler {
+public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
     public override int map_key_to_button (int keycode) {
         switch (keycode) {
         case Linux.Input.KEY_UP:
