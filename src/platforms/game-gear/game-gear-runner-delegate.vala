@@ -5,12 +5,12 @@ public class Highscore.GameGearRunnerDelegate : RunnerDelegate {
 
     construct {
         key_mapping = new HashTable<int, Hs.GameGearButton> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_UP]    = Hs.GameGearButton.UP;
-        key_mapping[Linux.Input.KEY_DOWN]  = Hs.GameGearButton.DOWN;
-        key_mapping[Linux.Input.KEY_LEFT]  = Hs.GameGearButton.LEFT;
+        key_mapping[Linux.Input.KEY_UP] = Hs.GameGearButton.UP;
+        key_mapping[Linux.Input.KEY_DOWN] = Hs.GameGearButton.DOWN;
+        key_mapping[Linux.Input.KEY_LEFT] = Hs.GameGearButton.LEFT;
         key_mapping[Linux.Input.KEY_RIGHT] = Hs.GameGearButton.RIGHT;
-        key_mapping[Linux.Input.KEY_S]     = Hs.GameGearButton.ONE;
-        key_mapping[Linux.Input.KEY_D]     = Hs.GameGearButton.TWO;
+        key_mapping[Linux.Input.KEY_S] = Hs.GameGearButton.ONE;
+        key_mapping[Linux.Input.KEY_D] = Hs.GameGearButton.TWO;
         key_mapping[Linux.Input.KEY_ENTER] = Hs.GameGearButton.START;
     }
 

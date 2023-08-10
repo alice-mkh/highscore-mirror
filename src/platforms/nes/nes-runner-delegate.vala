@@ -6,13 +6,13 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
 
     construct {
         key_mapping = new HashTable<int, Hs.NesButton> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_UP]        = Hs.NesButton.UP;
-        key_mapping[Linux.Input.KEY_DOWN]      = Hs.NesButton.DOWN;
-        key_mapping[Linux.Input.KEY_LEFT]      = Hs.NesButton.LEFT;
-        key_mapping[Linux.Input.KEY_RIGHT]     = Hs.NesButton.RIGHT;
-        key_mapping[Linux.Input.KEY_S]         = Hs.NesButton.B;
-        key_mapping[Linux.Input.KEY_D]         = Hs.NesButton.A;
-        key_mapping[Linux.Input.KEY_ENTER]     = Hs.NesButton.START;
+        key_mapping[Linux.Input.KEY_UP] = Hs.NesButton.UP;
+        key_mapping[Linux.Input.KEY_DOWN] = Hs.NesButton.DOWN;
+        key_mapping[Linux.Input.KEY_LEFT] = Hs.NesButton.LEFT;
+        key_mapping[Linux.Input.KEY_RIGHT] = Hs.NesButton.RIGHT;
+        key_mapping[Linux.Input.KEY_S] = Hs.NesButton.B;
+        key_mapping[Linux.Input.KEY_D] = Hs.NesButton.A;
+        key_mapping[Linux.Input.KEY_ENTER] = Hs.NesButton.START;
         key_mapping[Linux.Input.KEY_BACKSPACE] = Hs.NesButton.SELECT;
     }
 

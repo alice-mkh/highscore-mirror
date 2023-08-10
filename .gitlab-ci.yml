@@ -1,0 +1,22 @@
+include:
+  - project: 'gnome/citemplates'
+    file: 'flatpak/flatpak_ci_initiative.yml'
+
+variables:
+  MANIFEST_PATH: 'org.gnome.World.Highscore2.json'
+  RUNTIME_REPO: 'https://nightly.gnome.org/gnome-nightly.flatpakrepo'
+  FLATPAK_MODULE: 'highscore'
+  APP_ID: 'org.gnome.World.Highscore2.Devel'
+  BUNDLE: 'org.gnome.World.Highscore2.Devel.flatpak'
+
+flatpak:
+  extends: '.flatpak'
+
+flatpak-aarch64:
+  extends: '.flatpak@aarch64'
+  stage: test
+
+lint:
+  image: "valalang/lint:latest"
+  script:
+    - io.elementary.vala-lint src

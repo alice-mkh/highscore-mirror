@@ -5,13 +5,13 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
 
     construct {
         key_mapping = new HashTable<int, Hs.GameBoyButton> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_UP]        = Hs.GameBoyButton.UP;
-        key_mapping[Linux.Input.KEY_DOWN]      = Hs.GameBoyButton.DOWN;
-        key_mapping[Linux.Input.KEY_LEFT]      = Hs.GameBoyButton.LEFT;
-        key_mapping[Linux.Input.KEY_RIGHT]     = Hs.GameBoyButton.RIGHT;
-        key_mapping[Linux.Input.KEY_S]         = Hs.GameBoyButton.B;
-        key_mapping[Linux.Input.KEY_D]         = Hs.GameBoyButton.A;
-        key_mapping[Linux.Input.KEY_ENTER]     = Hs.GameBoyButton.START;
+        key_mapping[Linux.Input.KEY_UP] = Hs.GameBoyButton.UP;
+        key_mapping[Linux.Input.KEY_DOWN] = Hs.GameBoyButton.DOWN;
+        key_mapping[Linux.Input.KEY_LEFT] = Hs.GameBoyButton.LEFT;
+        key_mapping[Linux.Input.KEY_RIGHT] = Hs.GameBoyButton.RIGHT;
+        key_mapping[Linux.Input.KEY_S] = Hs.GameBoyButton.B;
+        key_mapping[Linux.Input.KEY_D] = Hs.GameBoyButton.A;
+        key_mapping[Linux.Input.KEY_ENTER] = Hs.GameBoyButton.START;
         key_mapping[Linux.Input.KEY_BACKSPACE] = Hs.GameBoyButton.SELECT;
     }
 
