@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.RunnerDelegate : Object {
-    public Hs.Core core { get; construct; }
+    public Runner runner { get; construct; }
 
     public virtual bool uses_pointer { get; }
     public virtual Gdk.Cursor? cursor { get; }
@@ -9,7 +9,7 @@ public class Highscore.RunnerDelegate : Object {
     protected override void constructed () {
         base.constructed ();
 
-        assert (core != null);
+        assert (runner != null);
     }
 
     public virtual void start () {
@@ -41,6 +41,6 @@ public class Highscore.RunnerDelegate : Object {
         if (type == Type.NONE)
             type = typeof (RunnerDelegate);
 
-        return Object.new (type, core: runner.core) as RunnerDelegate;
+        return Object.new (type, runner: runner) as RunnerDelegate;
     }
 }

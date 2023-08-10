@@ -16,7 +16,7 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     }
 
     public override void start () {
-        var nes_core = core as Hs.NesCore;
+        var nes_core = runner.core as Hs.NesCore;
 
         accessory = nes_core.get_accessory ();
 
@@ -47,7 +47,7 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     }
 
     public override bool drag_begin (double x, double y) {
-        var nes_core = core as Hs.NesCore;
+        var nes_core = runner.core as Hs.NesCore;
 
         switch (accessory) {
         case ZAPPER:
@@ -61,7 +61,7 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     }
 
     public override void drag_end (double x, double y) {
-        var nes_core = core as Hs.NesCore;
+        var nes_core = runner.core as Hs.NesCore;
 
         switch (accessory) {
         case ZAPPER:
