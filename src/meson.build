@@ -10,7 +10,6 @@ highscore_sources = [
   'platforms/platform-register.vala',
 
   'application.vala',
-  'core.vala',
   'core-register.vala',
   'core-register-iterator.vala',
   'core-registrar.vala',
@@ -19,6 +18,7 @@ highscore_sources = [
   'fingerprint.vala',
   'frame-source.vala',
   'input-handler.vala',
+  'runner.vala',
   'pa-player.vala',
   'window.vala',
 

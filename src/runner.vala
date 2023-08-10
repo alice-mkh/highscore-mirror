@@ -1,16 +1,18 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.Core : Gtk.Widget {
+public class Highscore.Runner : Gtk.Widget {
     public signal void redraw ();
 
-    public Hs.Platform platform {
-        get { return core.platform; }
+    private Hs.Core _core;
+    public Hs.Core core {
+        get { return _core; }
     }
+
+    public Hs.Platform platform { get; construct; }
 
     public bool running { get; private set; }
 
     private File rom;
-    private Hs.Core core;
     private uint main_loop;
 
     private uint width;
@@ -20,15 +22,10 @@ public class Highscore.Core : Gtk.Widget {
 
     private uint8[] frame_buffer;
 
-    public Core (string core_name, Hs.Platform platform) {
-        try {
-            var register = CoreRegister.get_register ();
-            var registrar = register.get_core_registrar (core_name);
+    public Runner (Hs.Core core, Hs.Platform platform) {
+        Object (platform: platform);
 
-            core = registrar.get_core (platform);
-        } catch (Error e) {
-            error ("Couldn't get core: %s", e.message);
-        }
+        _core = core;
 
         core.request_framebuffer.connect ((width, height, format) => {
             this.width = width;
@@ -46,7 +43,7 @@ public class Highscore.Core : Gtk.Widget {
         setup_platform ();
     }
 
-    ~Core () {
+    ~Runner () {
         stop ();
     }
 
@@ -83,7 +80,7 @@ public class Highscore.Core : Gtk.Widget {
             core.start (rom.get_path (), save_location.get_path ());
         } catch (Error e) {
             critical ("Error starting core: %s", e.message);
-            core = null;
+            _core = null;
             return;
         }
 
@@ -235,14 +232,6 @@ public class Highscore.Core : Gtk.Widget {
         }
     }
 
-    public void button_pressed (int player, int button) {
-        core.button_pressed (player, button);
-    }
-
-    public void button_released (int player, int button) {
-        core.button_released (player, button);
-    }
-
     public Gdk.Texture get_texture () {
         Hs.Rectangle screen_rect = {};
         size_t rowstride = core.get_row_stride ();
@@ -287,9 +276,5 @@ public class Highscore.Core : Gtk.Widget {
 
     public double get_aspect_ratio () {
         return core.get_aspect_ratio ();
-    }
-
-    public Hs.Core get_core () {
-        return core;
     }
 }

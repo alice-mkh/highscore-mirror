@@ -7,7 +7,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
     [GtkChild]
     private unowned Adw.Bin platform_area;
 
-    private Core core;
+    private Runner runner;
     private CoreView view;
 
     public Window (Gtk.Application app) {
@@ -33,9 +33,9 @@ public class Highscore.Window : Adw.ApplicationWindow {
         install_action ("game.reset", null, widget => {
             var self = widget as Window;
 
-            self.core.reset ();
+            self.runner.reset ();
 
-            self.platform_area.child = self.create_platform_widget (self.core.platform);
+            self.platform_area.child = self.create_platform_widget (self.runner.platform);
             self.platform_area.visible = self.platform_area.child != null;
 
             self.view.grab_focus ();
@@ -44,19 +44,19 @@ public class Highscore.Window : Adw.ApplicationWindow {
         install_action ("game.save-state", null, widget => {
             var self = widget as Window;
 
-            self.core.save_data ();
-            self.core.save_state ();
-            self.core.save_screenshot ();
+            self.runner.save_data ();
+            self.runner.save_state ();
+            self.runner.save_screenshot ();
             self.view.grab_focus ();
         });
 
         install_action ("game.load-state", null, widget => {
             var self = widget as Window;
 
-            self.core.load_state ();
+            self.runner.load_state ();
             self.view.grab_focus ();
 
-            self.platform_area.child = self.create_platform_widget (self.core.platform);
+            self.platform_area.child = self.create_platform_widget (self.runner.platform);
             self.platform_area.visible = self.platform_area.child != null;
         });
     }
@@ -68,7 +68,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             };
 
             button.notify["active"].connect (() => {
-                var nes_core = core.get_core () as Hs.NesCore;
+                var nes_core = runner.core as Hs.NesCore;
 
                 if (button.active)
                     nes_core.set_mic_level (LOUD);
@@ -82,7 +82,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         }
 
         if (platform == FAMICOM_DISK_SYSTEM) {
-            var fds_core = core.get_core () as Hs.FdsCore;
+            var fds_core = runner.core as Hs.FdsCore;
 
             var box = new Gtk.Box (HORIZONTAL, 6);
 
@@ -168,12 +168,12 @@ public class Highscore.Window : Adw.ApplicationWindow {
         if (file == null)
             return;
 
-        if (core != null) {
-            core.save_data ();
-            core.save_state ();
-            core.save_screenshot ();
-            core.stop ();
-            core = null;
+        if (runner != null) {
+            runner.save_data ();
+            runner.save_state ();
+            runner.save_screenshot ();
+            runner.stop ();
+            runner = null;
         }
 
         title = Filename.get_title (file);
@@ -235,13 +235,23 @@ public class Highscore.Window : Adw.ApplicationWindow {
             assert_not_reached ();
         }
 
-        core = new Core (core_name, platform);
-        view.core = core;
+        Hs.Core core = null;
+        try {
+            var register = CoreRegister.get_register ();
+            var registrar = register.get_core_registrar (core_name);
 
-        core.start (file);
-        core.load_state ();
+            core = registrar.get_core (platform);
+        } catch (Error e) {
+            error ("Couldn't get core: %s", e.message);
+        }
 
-        platform_area.child = create_platform_widget (core.platform);
+        runner = new Runner (core, platform);
+        view.runner = runner;
+
+        runner.start (file);
+        runner.load_state ();
+
+        platform_area.child = create_platform_widget (platform);
         platform_area.visible = platform_area.child != null;
 
         view.grab_focus ();
@@ -252,11 +262,11 @@ public class Highscore.Window : Adw.ApplicationWindow {
     }
 
     protected override bool close_request () {
-        if (core != null) {
-            core.save_data ();
-            core.save_state ();
-            core.save_screenshot ();
-            core.stop ();
+        if (runner != null) {
+            runner.save_data ();
+            runner.save_state ();
+            runner.save_screenshot ();
+            runner.stop ();
         }
 
         return Gdk.EVENT_PROPAGATE;

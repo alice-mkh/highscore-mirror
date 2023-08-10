@@ -1,22 +1,22 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.CoreView : Gtk.Widget {
-    private Core _core;
-    public Core core {
-        get { return _core; }
+    private Runner _runner;
+    public Runner runner {
+        get { return _runner; }
         set {
-            if (core != null) {
+            if (runner != null) {
                 disconnect_input_handler ();
                 input_handler = null;
             }
 
-            _core = value;
+            _runner = value;
 
-            if (core != null) {
-                input_handler = InputHandler.create (core);
+            if (runner != null) {
+                input_handler = InputHandler.create (runner);
                 connect_input_handler ();
 
-                core.redraw.connect (queue_draw);
+                runner.redraw.connect (queue_draw);
             }
         }
     }
@@ -34,26 +34,26 @@ public class Highscore.CoreView : Gtk.Widget {
 
         var controller = new Gtk.EventControllerKey ();
         controller.key_pressed.connect ((keyval, keycode, state) => {
-            if (core == null)
+            if (runner == null)
                 return Gdk.EVENT_PROPAGATE;
 
             int button = input_handler.map_key_to_button ((int) keycode - 8);
 
             if (button >= 0) {
-                core.button_pressed (1, button);
+                runner.core.button_pressed (1, button);
                 return Gdk.EVENT_STOP;
             }
 
             return Gdk.EVENT_PROPAGATE;
         });
         controller.key_released.connect ((keyval, keycode, state) => {
-            if (core == null)
+            if (runner == null)
                 return;
 
             int button = input_handler.map_key_to_button ((int) keycode - 8);
 
             if (button >= 0)
-                core.button_released (1, button);
+                runner.core.button_released (1, button);
         });
         add_controller (controller);
     }
@@ -68,7 +68,7 @@ public class Highscore.CoreView : Gtk.Widget {
             uses_pointer = false;
         }
 
-        core.disconnect (running_id);
+        runner.disconnect (running_id);
         running_id = 0;
 
         input_handler.disconnect (uses_pointer_id);
@@ -76,12 +76,12 @@ public class Highscore.CoreView : Gtk.Widget {
     }
 
     private void connect_input_handler () {
-        running_id = core.notify["running"].connect (() => {
-            if (core.running)
+        running_id = runner.notify["running"].connect (() => {
+            if (runner.running)
                 input_handler.start ();
         });
 
-        if (core.running)
+        if (runner.running)
             input_handler.start ();
 
         if (input_handler.uses_pointer) {
@@ -156,7 +156,7 @@ public class Highscore.CoreView : Gtk.Widget {
     }
 
     private Graphene.Rect get_game_rect () {
-        double aspect_ratio = core.get_aspect_ratio ();
+        double aspect_ratio = runner.get_aspect_ratio ();
 
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
@@ -180,10 +180,10 @@ public class Highscore.CoreView : Gtk.Widget {
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
-        if (core == null)
+        if (runner == null)
             return;
 
-        var texture = core.get_texture ();
+        var texture = runner.get_texture ();
 
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;

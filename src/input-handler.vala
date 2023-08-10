@@ -26,14 +26,13 @@ public class Highscore.InputHandler : Object {
     public virtual void drag_update (double x, double y) {}
     public virtual void drag_end (double x, double y) {}
 
-    public static InputHandler create (Core core) {
-        var hs_core = core.get_core ();
-        var platform = PlatformRegister.get_register ().get_platform (hs_core.platform);
+    public static InputHandler create (Runner runner) {
+        var platform = PlatformRegister.get_register ().get_platform (runner.platform);
         var type = platform.input_handler_type;
 
         if (type == Type.NONE) {
             platform = PlatformRegister.get_register ().get_platform (
-                hs_core.platform.get_base_platform ()
+                runner.platform.get_base_platform ()
             );
 
             type = platform.input_handler_type;
@@ -42,6 +41,6 @@ public class Highscore.InputHandler : Object {
         if (type == Type.NONE)
             type = typeof (InputHandler);
 
-        return Object.new (type, core: hs_core) as InputHandler;
+        return Object.new (type, core: runner.core) as InputHandler;
     }
 }
