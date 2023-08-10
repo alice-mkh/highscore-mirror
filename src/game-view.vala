@@ -1,25 +1,52 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameView : Gtk.Widget {
-    private Runner _runner;
-    public Runner runner {
+    private unowned Runner _runner;
+    public unowned Runner runner {
         get { return _runner; }
         set {
-            if (runner != null)
-                disconnect_runner ();
+            if (runner != null) {
+                if (uses_pointer) {
+                    disconnect_pointer ();
+                    uses_pointer = false;
+                }
+
+                runner.disconnect (uses_pointer_id);
+                uses_pointer_id = 0;
+
+                runner.disconnect (redraw_id);
+                redraw_id = 0;
+
+                runner.weak_unref (runner_weak_notify_cb);
+            }
 
             _runner = value;
 
             if (runner != null) {
-                connect_runner ();
+                runner.weak_ref (runner_weak_notify_cb);
 
-                runner.redraw.connect (queue_draw);
+                if (runner.uses_pointer) {
+                    connect_pointer ();
+                    uses_pointer = true;
+                }
+
+                uses_pointer_id = runner.notify["uses-pointer"].connect (() => {
+                    if (runner.uses_pointer)
+                        connect_pointer ();
+                    else
+                        disconnect_pointer ();
+
+                    uses_pointer = runner.uses_pointer;
+                });
+
+                redraw_id = runner.redraw.connect (queue_draw);
             }
         }
     }
 
     public bool uses_pointer { get; private set; }
 
+    private ulong redraw_id;
     private ulong uses_pointer_id;
     private ulong cursor_id;
     private Gtk.GestureDrag? drag_gesture;
@@ -44,33 +71,12 @@ public class Highscore.GameView : Gtk.Widget {
     }
 
     static construct {
-        set_css_name ("core-view");
+        set_css_name ("game-view");
     }
 
-    private void disconnect_runner () {
-        if (uses_pointer) {
-            disconnect_pointer ();
-            uses_pointer = false;
-        }
-
-        runner.disconnect (uses_pointer_id);
-        uses_pointer_id = 0;
-    }
-
-    private void connect_runner () {
-        if (runner.uses_pointer) {
-            connect_pointer ();
-            uses_pointer = true;
-        }
-
-        uses_pointer_id = runner.notify["uses-pointer"].connect (() => {
-            if (runner.uses_pointer)
-                connect_pointer ();
-            else
-                disconnect_pointer ();
-
-            uses_pointer = runner.uses_pointer;
-        });
+    private void runner_weak_notify_cb () {
+        _runner = null;
+        notify_property ("runner");
     }
 
     private Gdk.Cursor? create_cursor () {
