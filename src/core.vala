@@ -7,6 +7,8 @@ public class Highscore.Core : Gtk.Widget {
         get { return core.platform; }
     }
 
+    public bool running { get; private set; }
+
     private File rom;
     private Hs.Core core;
     private uint main_loop;
@@ -17,8 +19,6 @@ public class Highscore.Core : Gtk.Widget {
     private PaPlayer player;
 
     private uint8[] frame_buffer;
-
-    private bool running;
 
     public Core (string core_name, Hs.Platform platform) {
         try {

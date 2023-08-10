@@ -1,30 +1,33 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.CoreView : Gtk.Widget {
-    private weak Core _core;
-    public weak Core core {
+    private Core _core;
+    public Core core {
         get { return _core; }
         set {
-            if (core != null)
+            if (core != null) {
+                disconnect_input_handler ();
                 input_handler = null;
+            }
 
             _core = value;
 
             if (core != null) {
-                input_handler = create_input_handler (core.platform);
-
-                if (input_handler == null)
-                    input_handler = create_input_handler (core.platform.get_base_platform ());
-
-                if (input_handler == null)
-                    input_handler = new InputHandler ();
+                input_handler = InputHandler.create (core);
+                connect_input_handler ();
 
                 core.redraw.connect (queue_draw);
             }
         }
     }
 
-    private InputHandler input_handler;
+    public bool uses_pointer { get; private set; }
+
+    private InputHandler? input_handler;
+    private ulong running_id;
+    private ulong uses_pointer_id;
+    private Binding? cursor_binding;
+    private Gtk.GestureDrag? drag_gesture;
 
     public CoreView () {
         focusable = true;
@@ -59,18 +62,101 @@ public class Highscore.CoreView : Gtk.Widget {
         set_css_name ("core-view");
     }
 
-    private InputHandler? create_input_handler (Hs.Platform hs_platform) {
-        var platform = PlatformRegister.get_register ().get_platform (hs_platform);
+    private void disconnect_input_handler () {
+        if (uses_pointer) {
+            disconnect_pointer ();
+            uses_pointer = false;
+        }
 
-        return platform.create_input_handler ();
+        core.disconnect (running_id);
+        running_id = 0;
+
+        input_handler.disconnect (uses_pointer_id);
+        uses_pointer_id = 0;
     }
 
-    protected override void snapshot (Gtk.Snapshot snapshot) {
-        if (core == null)
+    private void connect_input_handler () {
+        running_id = core.notify["running"].connect (() => {
+            if (core.running)
+                input_handler.start ();
+        });
+
+        if (core.running)
+            input_handler.start ();
+
+        if (input_handler.uses_pointer) {
+            connect_pointer ();
+            uses_pointer = true;
+        }
+
+        uses_pointer_id = input_handler.notify["uses-pointer"].connect (() => {
+            if (input_handler.uses_pointer)
+                connect_pointer ();
+            else
+                disconnect_pointer ();
+
+            uses_pointer = input_handler.uses_pointer;
+        });
+    }
+
+    private void connect_pointer () {
+        if (uses_pointer)
             return;
 
+        cursor_binding = input_handler.bind_property (
+            "cursor", this, "cursor", SYNC_CREATE
+        );
+
+        drag_gesture = new Gtk.GestureDrag ();
+        drag_gesture.drag_begin.connect ((x, y) => {
+            transform_coords (x, y, out x, out y);
+
+            if (input_handler.drag_begin (x, y))
+                drag_gesture.set_state (CLAIMED);
+            else
+                drag_gesture.set_state (DENIED);
+        });
+        drag_gesture.drag_update.connect ((x, y) => {
+            double start_x, start_y;
+
+            if (drag_gesture.get_start_point (out start_x, out start_y)) {
+                x += start_x;
+                y += start_y;
+            }
+
+            transform_coords (x, y, out x, out y);
+
+            input_handler.drag_update (x, y);
+        });
+        drag_gesture.drag_end.connect ((x, y) => {
+            double start_x, start_y;
+
+            if (drag_gesture.get_start_point (out start_x, out start_y)) {
+                x += start_x;
+                y += start_y;
+            }
+
+            transform_coords (x, y, out x, out y);
+
+            input_handler.drag_end (x, y);
+        });
+        add_controller (drag_gesture);
+    }
+
+    private void disconnect_pointer () {
+        if (!uses_pointer)
+            return;
+
+        remove_controller (drag_gesture);
+        drag_gesture = null;
+
+        cursor_binding.unbind ();
+        cursor_binding = null;
+        cursor = null;
+    }
+
+    private Graphene.Rect get_game_rect () {
         double aspect_ratio = core.get_aspect_ratio ();
-        var texture = core.get_texture ();
 
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
@@ -89,6 +175,20 @@ public class Highscore.CoreView : Gtk.Widget {
             rect.origin.y = Math.floorf ((widget_height - rect.size.height) / 2);
             rect.size.width = widget_width;
         }
+
+        return rect;
+    }
+
+    protected override void snapshot (Gtk.Snapshot snapshot) {
+        if (core == null)
+            return;
+
+        var texture = core.get_texture ();
+
+        int widget_width = get_width () * scale_factor;
+        int widget_height = get_height () * scale_factor;
+
+        Graphene.Rect rect = get_game_rect ();
 
         snapshot.scale (1.0f / scale_factor, 1.0f / scale_factor);
 
@@ -132,5 +232,19 @@ public class Highscore.CoreView : Gtk.Widget {
         } else {
             snapshot.append_scaled_texture (texture, TRILINEAR, rect);
         }
+    }
+
+    private inline double inverse_lerp (double a, double b, double t) {
+        return (t - a) / (b - a);
+    }
+
+    private void transform_coords (double in_x, double in_y, out double out_x, out double out_y) {
+        Graphene.Rect rect = get_game_rect ();
+
+        out_x = inverse_lerp (rect.origin.x, rect.origin.x + rect.size.width,  in_x);
+        out_y = inverse_lerp (rect.origin.y, rect.origin.y + rect.size.height, in_y);
+
+        out_x = out_x.clamp (0, 1);
+        out_y = out_y.clamp (0, 1);
     }
 }

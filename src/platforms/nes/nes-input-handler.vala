@@ -1,6 +1,28 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.NesInputHandler : InputHandler {
+    public override bool uses_pointer {
+        get { return accessory == ZAPPER; }
+    }
+
+    private Gdk.Cursor? _cursor;
+    private Hs.NesAccessory accessory;
+    public override Gdk.Cursor? cursor {
+        get { return _cursor; }
+    }
+
+    construct {
+        _cursor = new Gdk.Cursor.from_name ("cell", null);
+    }
+
+    public override void start () {
+        var nes_core = core as Hs.NesCore;
+
+        accessory = nes_core.get_accessory ();
+
+        notify_property ("uses-pointer");
+    }
+
     public override int map_key_to_button (int keycode) {
         switch (keycode) {
         case Linux.Input.KEY_UP:
@@ -22,5 +44,31 @@ public class Highscore.NesInputHandler : InputHandler {
         }
 
         return -1;
+    }
+
+    public override bool drag_begin (double x, double y) {
+        var nes_core = core as Hs.NesCore;
+
+        switch (accessory) {
+        case ZAPPER:
+            nes_core.zapper_pressed (x, y);
+            break;
+        default:
+            assert_not_reached ();
+        }
+
+        return true;
+    }
+
+    public override void drag_end (double x, double y) {
+        var nes_core = core as Hs.NesCore;
+
+        switch (accessory) {
+        case ZAPPER:
+            nes_core.zapper_released ();
+            break;
+        default:
+            assert_not_reached ();
+        }
     }
 }

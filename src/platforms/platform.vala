@@ -36,11 +36,4 @@ public class Highscore.Platform : Object {
     public static int compare (Platform a, Platform b) {
         return a.name.collate (b.name);
     }
-
-    public InputHandler? create_input_handler () {
-        if (input_handler_type == Type.NONE)
-            return null;
-
-        return Object.new (input_handler_type) as InputHandler;
-    }
 }
