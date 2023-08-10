@@ -17,7 +17,7 @@ public class Highscore.Filename : Object {
 
         try {
             if (filename_ext_regex == null)
-                filename_ext_regex = /\.\w+$/;;
+                filename_ext_regex = /\.\w+$/;
 
             name = filename_ext_regex.replace (name, name.length, 0, "");
         } catch (RegexError e) {

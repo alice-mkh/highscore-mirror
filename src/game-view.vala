@@ -238,7 +238,7 @@ public class Highscore.GameView : Gtk.Widget {
     private void transform_coords (double in_x, double in_y, out double out_x, out double out_y) {
         Graphene.Rect rect = get_game_rect ();
 
-        out_x = inverse_lerp (rect.origin.x, rect.origin.x + rect.size.width,  in_x);
+        out_x = inverse_lerp (rect.origin.x, rect.origin.x + rect.size.width, in_x);
         out_y = inverse_lerp (rect.origin.y, rect.origin.y + rect.size.height, in_y);
 
         out_x = out_x.clamp (0, 1);

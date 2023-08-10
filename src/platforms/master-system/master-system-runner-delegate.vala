@@ -5,12 +5,12 @@ public class Highscore.MasterSystemRunnerDelegate : RunnerDelegate {
 
     construct {
         key_mapping = new HashTable<int, Hs.MasterSystemButton> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_UP]    = Hs.MasterSystemButton.UP;
-        key_mapping[Linux.Input.KEY_DOWN]  = Hs.MasterSystemButton.DOWN;
-        key_mapping[Linux.Input.KEY_LEFT]  = Hs.MasterSystemButton.LEFT;
+        key_mapping[Linux.Input.KEY_UP] = Hs.MasterSystemButton.UP;
+        key_mapping[Linux.Input.KEY_DOWN] = Hs.MasterSystemButton.DOWN;
+        key_mapping[Linux.Input.KEY_LEFT] = Hs.MasterSystemButton.LEFT;
         key_mapping[Linux.Input.KEY_RIGHT] = Hs.MasterSystemButton.RIGHT;
-        key_mapping[Linux.Input.KEY_S]     = Hs.MasterSystemButton.ONE;
-        key_mapping[Linux.Input.KEY_D]     = Hs.MasterSystemButton.TWO;
+        key_mapping[Linux.Input.KEY_S] = Hs.MasterSystemButton.ONE;
+        key_mapping[Linux.Input.KEY_D] = Hs.MasterSystemButton.TWO;
     }
 
     public override bool key_pressed (int keycode) {

@@ -20,7 +20,7 @@ public class Highscore.PaPlayer : Object {
     public void setup (uint8 channels, uint32 sample_rate) {
         int error;
 
-        var sample_spec = PulseAudio.SampleSpec() {
+        var sample_spec = PulseAudio.SampleSpec () {
             format = S16NE,
             rate = sample_rate,
             channels = channels,

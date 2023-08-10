@@ -75,4 +75,3 @@ private errordomain Highscore.CoreError {
     INVALID_CORE_DESCRIPTOR,
     NOT_A_CORE,
 }
-

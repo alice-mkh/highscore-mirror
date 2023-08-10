@@ -248,7 +248,7 @@ public class Highscore.Runner : Object {
 
         var bytes = new Bytes (frame_buffer);
 
-        if (screen_rect.x != 0 || screen_rect.y != 0  ||
+        if (screen_rect.x != 0 || screen_rect.y != 0 ||
             screen_rect.width != width || screen_rect.height != height) {
             int pixel_size = format.get_pixel_size ();
             size_t offset = screen_rect.y * rowstride + screen_rect.x * pixel_size;
