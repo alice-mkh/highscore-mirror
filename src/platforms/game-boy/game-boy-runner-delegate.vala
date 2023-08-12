@@ -15,6 +15,12 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
         key_mapping[Linux.Input.KEY_BACKSPACE] = Hs.GameBoyButton.SELECT;
     }
 
+    public override void setup () {
+        var gb_core = runner.core as Hs.GameBoyCore;
+
+        gb_core.set_model (AUTO_PREFER_GBC);
+    }
+
     public override bool key_pressed (int keycode) {
         var gb_core = runner.core as Hs.GameBoyCore;
 
