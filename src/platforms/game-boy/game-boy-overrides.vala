@@ -105,7 +105,7 @@ namespace Highscore.GameBoyOverrides {
         { "YOSSY NO COOKIE",   { 0x06, 4 }}, // Yoshi no Cookie
         { "YOSSY NO PANEPON",  { 0x05, 4 }}, // Yoshi no Panepon
         { "YOSSY NO TAMAGO",   { 0x05, 3 }}, // Yoshi / Yoshi no Tamago
-        { "ZELDA",             { 0x11, 5 }}, // Legend of Zalda, The - Link's Awakening / Zelda no Densetsu - Yume o Miru Shima
+        { "ZELDA",             { 0x11, 5 }}, // Legend of Zelda, The - Link's Awakening / Zelda no Densetsu - Yume o Miru Shima
     };
 
     private struct SgbColorOverride {
@@ -142,18 +142,18 @@ namespace Highscore.GameBoyOverrides {
         { "YOSHI'S COOKIE",   "1-D" }, // Yoshi's Cookie
         { "YOSSY NO COOKIE",  "1-D" }, // Yoshi no Cookie
         { "YOSSY NO TAMAGO",  "2-D" }, // Yoshi / Yoshi no Tamago
-        { "ZELDA",            "1-E" }, // Legend of Zalda, The - Link's Awakening / Zelda no Densetsu - Yume o Miru Shima
+        { "ZELDA",            "1-E" }, // Legend of Zelda, The - Link's Awakening / Zelda no Densetsu - Yume o Miru Shima
     };
 
     private const string[] gba_enhanced_games = {
-        "SHANTAE",
-        "WENDY",
-        "ZELDA DIN",
-        "ZELDA NAYRU",
+        "SHANTAE",     // Shantae
+        "WENDY",       // Wendy - Every Witch Way
+        "ZELDA DIN",   // Legend of Zelda, The - Oracle of Seasons / Zelda no Densetsu - Fushigi no Kinomi - Daichi no Shou
+        "ZELDA NAYRU", // Legend of Zelda, The - Oracle of Ages / Zelda no Densetsu - Fushigi no Kinomi - Jikuu no Shou
     };
 
     private const string[] sgb2_enhanced_games = {
-        "TETRIS DX",
+        "TETRIS DX", // Tetris DX
     };
 
     private inline GbcColorOverride? find_gbc_palette_override (string title) {

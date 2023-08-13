@@ -2,21 +2,11 @@
 // vala-lint=skip-file
 
 namespace Highscore.GameBoyPalette {
-    public const int[] GRAYSCALE = {
-        0xF8F8F8, 0xA8A8A8, 0x505050, 0x000000,
-    };
-
-    public const int[] GAME_BOY = {
-        0x88A048, 0x486830, 0x284020, 0x182808,
-    };
-
-    public const int[] GAME_BOY_POCKET = {
-        0xA0B0A0, 0x809880, 0x486050, 0x182820,
-    };
-
-    public const int[] GAME_BOY_LIGHT = {
-        0x78F0F8, 0x58E0E0, 0x18B0A8, 0xC80800,
-    };
+    // Values copied from mGBA
+    public const int[] GRAYSCALE       = { 0xF8F8F8, 0xA8A8A8, 0x505050, 0x000000 };
+    public const int[] GAME_BOY        = { 0x88A048, 0x486830, 0x284020, 0x182808 };
+    public const int[] GAME_BOY_POCKET = { 0xA0B0A0, 0x809880, 0x486050, 0x182820 };
+    public const int[] GAME_BOY_LIGHT  = { 0x78F0F8, 0x58E0E0, 0x18B0A8, 0xC80800 };
 
     private const int[] SGB_PALETTES = {
         0xF8E8C8, 0xD89048, 0xA82820, 0x301850, // 1-A
@@ -206,6 +196,7 @@ namespace Highscore.GameBoyPalette {
         int preview_fg_color;
     }
 
+    // Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
     private const ManualGbcPaletteInfo[] MANUAL_GBC_PALETTE_INFO = {
         { N_("Up"),      { 0x12, 0 }, 0xF7C5A5, 0x843100 },
         { N_("Up+A"),    { 0x10, 5 }, 0xFF8484, 0xE60000 },
