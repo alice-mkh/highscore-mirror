@@ -17,6 +17,8 @@ highscore_sources = [
   'filename.vala',
   'fingerprint.vala',
   'frame-source.vala',
+  'game.vala',
+  'game-parser.vala',
   'game-view.vala',
   'runner.vala',
   'runner-delegate.vala',

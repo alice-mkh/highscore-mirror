@@ -5,6 +5,7 @@ public class Highscore.Platform : Object {
     public string name { get; construct; }
     public string prefix { get; construct; }
 
+    public Type parser_type { get; set; default = Type.NONE; }
     public Type runner_delegate_type { get; set; default = Type.NONE; }
 
     private string[] mime_types;

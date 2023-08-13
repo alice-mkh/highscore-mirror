@@ -13,13 +13,12 @@ public class Highscore.Runner : Object {
         get { return _core; }
     }
 
-    public Hs.Platform platform { get; construct; }
+    public Game game { get; construct; }
 
     public bool running { get; private set; }
     public bool uses_pointer { get; set; }
     public CursorType cursor { get; set; default = DEFAULT; }
 
-    private File rom;
     private uint main_loop;
 
     private uint width;
@@ -30,8 +29,8 @@ public class Highscore.Runner : Object {
 
     private uint8[] frame_buffer;
 
-    public Runner (Hs.Core core, Hs.Platform platform) {
-        Object (platform: platform);
+    public Runner (Hs.Core core, Game game) {
+        Object (game: game);
 
         _core = core;
 
@@ -57,12 +56,12 @@ public class Highscore.Runner : Object {
     }
 
     private RunnerDelegate create_delegate () {
-        var platform_object = PlatformRegister.get_register ().get_platform (platform);
+        var platform_object = game.platform;
         var type = platform_object.runner_delegate_type;
 
         if (type == Type.NONE) {
             platform_object = PlatformRegister.get_register ().get_platform (
-                platform.get_base_platform ()
+                platform_object.platform.get_base_platform ()
             );
 
             type = platform_object.runner_delegate_type;
@@ -74,15 +73,13 @@ public class Highscore.Runner : Object {
         return Object.new (type, runner: this) as RunnerDelegate;
     }
 
-    public void start (File rom) {
+    public void start () {
         assert (!running);
-
-        this.rom = rom;
 
         try {
             var save_location = get_save_location ();
 
-            core.start (rom.get_path (), save_location.get_path ());
+            core.start (game.file.get_path (), save_location.get_path ());
         } catch (Error e) {
             critical ("Error starting core: %s", e.message);
             _core = null;
@@ -142,10 +139,7 @@ public class Highscore.Runner : Object {
         if (!save_dir_file.query_exists ())
             save_dir_file.make_directory_with_parents ();
 
-        string platform_str = core.platform.get_prefix ();
-
-        var save_filename = Fingerprint.get_uid (rom, platform_str);
-        save_filename = @"$save_filename.savestate";
+        var save_filename = @"$(game.uid).savestate";
 
         return save_dir_file.get_child (save_filename);
     }
@@ -158,10 +152,7 @@ public class Highscore.Runner : Object {
         if (!save_dir_file.query_exists ())
             save_dir_file.make_directory_with_parents ();
 
-        string platform_str = core.platform.get_prefix ();
-
-        var save_filename = Fingerprint.get_uid (rom, platform_str);
-        save_filename = @"$save_filename.png";
+        var save_filename = @"$(game.uid).png";
 
         return save_dir_file.get_child (save_filename);
     }
@@ -174,10 +165,7 @@ public class Highscore.Runner : Object {
         if (!save_dir_file.query_exists ())
             save_dir_file.make_directory_with_parents ();
 
-        string platform_str = core.platform.get_prefix ();
-
-        var save_filename = Fingerprint.get_uid (rom, platform_str);
-        save_filename = @"$save_filename.save";
+        var save_filename = @"$(game.uid).save";
 
         return save_dir_file.get_child (save_filename);
     }

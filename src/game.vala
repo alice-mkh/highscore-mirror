@@ -1,0 +1,44 @@
+// This file is part of Highscore. License: GPL-3.0+.
+
+public class Highscore.Game : Object {
+    public string title { get; construct; }
+    public string uid { get; construct; }
+    public File file { get; construct; }
+    public Platform platform { get; construct; }
+
+    public Game (File file, Platform platform, string uid, string title) {
+        Object (file: file, platform: platform, uid: uid, title: title);
+    }
+
+    public bool matches_search_terms (string[] search_terms) {
+        if (search_terms.length != 0)
+            foreach (var term in search_terms)
+                if (!(term.casefold () in title.casefold ()))
+                    return false;
+
+        return true;
+    }
+
+    public static uint hash (Game key) {
+        return str_hash (key.uid);
+    }
+
+    public static bool equal (Game a, Game b) {
+        if (direct_equal (a, b))
+            return true;
+
+        return str_equal (a.uid, b.uid);
+    }
+
+    public static int compare (Game a, Game b) {
+        var ret = a.title.collate (b.title);
+        if (ret != 0)
+            return ret;
+
+        ret = Platform.compare (a.platform, b.platform);
+        if (ret != 0)
+            return ret;
+
+        return a.uid.collate (b.uid);
+    }
+}

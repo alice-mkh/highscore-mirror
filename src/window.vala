@@ -100,8 +100,6 @@ public class Highscore.Window : Adw.ApplicationWindow {
             runner = null;
         }
 
-        title = Filename.get_title (file);
-
         string mime_type = null;
 
         try {
@@ -159,6 +157,22 @@ public class Highscore.Window : Adw.ApplicationWindow {
             assert_not_reached ();
         }
 
+        var platform_obj = PlatformRegister.get_register ().get_platform (platform);
+
+        Game game;
+        try {
+            var parser = GameParser.create (platform_obj, file);
+
+            parser.parse ();
+
+            game = parser.create_game ();
+        } catch (Error e) {
+            critical ("Couldn't parse game: %s", e.message);
+            return;
+        }
+
+        title = game.title;
+
         Hs.Core core = null;
         try {
             var register = CoreRegister.get_register ();
@@ -169,10 +183,10 @@ public class Highscore.Window : Adw.ApplicationWindow {
             error ("Couldn't get core: %s", e.message);
         }
 
-        runner = new Runner (core, platform);
+        runner = new Runner (core, game);
         view.runner = runner;
 
-        runner.start (file);
+        runner.start ();
         runner.load_state ();
 
         platform_area.child = runner.create_header_widget ();
