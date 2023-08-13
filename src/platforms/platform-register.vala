@@ -58,6 +58,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-gameboy-rom",
             "game-boy"
         );
+        platform.parser_type = typeof (GameBoyParser);
         platform.runner_delegate_type = typeof (GameBoyRunnerDelegate);
         add_platform (platform);
 
@@ -67,6 +68,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-gameboy-color-rom",
             "game-boy-color"
         );
+        platform.parser_type = typeof (GameBoyParser);
         add_platform (platform);
 
         platform = new Platform (

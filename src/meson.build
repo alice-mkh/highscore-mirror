@@ -1,6 +1,13 @@
 highscore_sources = [
   'platforms/fds/fds-runner-delegate.vala',
+
+  'platforms/game-boy/game-boy-header.vala',
+  'platforms/game-boy/game-boy-game.vala',
+  'platforms/game-boy/game-boy-overrides.vala',
+  'platforms/game-boy/game-boy-palette.vala',
+  'platforms/game-boy/game-boy-parser.vala',
   'platforms/game-boy/game-boy-runner-delegate.vala',
+
   'platforms/game-boy-advance/game-boy-advance-runner-delegate.vala',
   'platforms/game-gear/game-gear-runner-delegate.vala',
   'platforms/master-system/master-system-runner-delegate.vala',
