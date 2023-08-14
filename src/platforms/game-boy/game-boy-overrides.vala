@@ -7,7 +7,7 @@ namespace Highscore.GameBoyOverrides {
     }
 
     // Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM#Assigned_Palette_Configurations
-    private const GbcColorOverride[] gbc_palette_overrides = {
+    private const GbcColorOverride[] GBC_PALETTE_OVERRIDES = {
         { "ALLEY WAY",         { 0x08, 0 }}, // Alleyway
         { "ASTEROIDS/MISCMD",  { 0x0E, 3 }}, // Arcade Classic No. 1 - Asteroids & Missile Command
         { "BA.TOSHINDEN",      { 0x0F, 5 }}, // Battle Arena Toshinden
@@ -114,7 +114,7 @@ namespace Highscore.GameBoyOverrides {
 
     // Originally in CP1251, see BALLôôN KID
     // Documentation: https://tcrf.net/Notes:Super_Game_Boy#Game_Boy_Internal_Name_Table
-    private const SgbColorOverride[] sgb_palette_overrides = {
+    private const SgbColorOverride[] SGB_PALETTE_OVERRIDES = {
         { "ALLEY WAY",        3_F }, // Alleyway
         { "BALLôôN KID",      1_A }, // Balloon Kid (the title is misspelled)
         { "BASEBALL",         2_G }, // Baseball
@@ -144,22 +144,22 @@ namespace Highscore.GameBoyOverrides {
         { "ZELDA",            1_E }, // Legend of Zelda, The - Link's Awakening / Zelda no Densetsu - Yume o Miru Shima
     };
 
-    private const string[] gba_enhanced_games = {
+    private const string[] GBA_ENHANCED_GAMES = {
         "SHANTAE",     // Shantae
         "WENDY",       // Wendy - Every Witch Way
         "ZELDA DIN",   // Legend of Zelda, The - Oracle of Seasons / Zelda no Densetsu - Fushigi no Kinomi - Daichi no Shou
         "ZELDA NAYRU", // Legend of Zelda, The - Oracle of Ages / Zelda no Densetsu - Fushigi no Kinomi - Jikuu no Shou
     };
 
-    private const string[] sgb2_enhanced_games = {
+    private const string[] SGB2_ENHANCED_GAMES = {
         "TETRIS DX", // Tetris DX
     };
 
     private inline GbcColorOverride? find_gbc_palette_override (string title) {
         void *ret = Posix.bsearch (
             title,
-            gbc_palette_overrides,
-            gbc_palette_overrides.length,
+            GBC_PALETTE_OVERRIDES,
+            GBC_PALETTE_OVERRIDES.length,
             sizeof (GbcColorOverride),
             (a, b) => {
                 var needle = (string) a;
@@ -171,14 +171,14 @@ namespace Highscore.GameBoyOverrides {
         if (ret == null)
             return null;
 
-        return *((GbcColorOverride *) ret);
+        return * ((GbcColorOverride *) ret);
     }
 
     private inline SgbColorOverride? find_sgb_palette_override (string title) {
         void *ret = Posix.bsearch (
             title,
-            sgb_palette_overrides,
-            sgb_palette_overrides.length,
+            SGB_PALETTE_OVERRIDES,
+            SGB_PALETTE_OVERRIDES.length,
             sizeof (SgbColorOverride),
             (a, b) => {
                 var needle = (string) a;
@@ -190,7 +190,7 @@ namespace Highscore.GameBoyOverrides {
         if (ret == null)
             return null;
 
-        return *((SgbColorOverride *) ret);
+        return * ((SgbColorOverride *) ret);
     }
 
     public GameBoyPalette.GbcPalette? find_gbc_palette (string title) {
@@ -202,10 +202,10 @@ namespace Highscore.GameBoyOverrides {
     }
 
     public bool is_gba_enhanced (string title) {
-        return title in gba_enhanced_games;
+        return title in GBA_ENHANCED_GAMES;
     }
 
     public bool is_sgb2_enhanced (string title) {
-        return title in sgb2_enhanced_games;
+        return title in SGB2_ENHANCED_GAMES;
     }
 }
