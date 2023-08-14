@@ -7,7 +7,7 @@ public class Highscore.GameBoyGame : Game {
         Object (file: file, platform: platform, uid: uid, title: title, header: header);
     }
 
-    public int[]? get_special_gbc_palette () {
+    public GameBoyPalette.GbcPalette? get_special_gbc_palette () {
         if (!header.is_nintendo)
             return null;
 
@@ -17,7 +17,7 @@ public class Highscore.GameBoyGame : Game {
         return GameBoyOverrides.find_gbc_palette (header.title);
     }
 
-    public int[]? get_special_sgb_palette () {
+    public GameBoyPalette.SgbPalette? get_special_sgb_palette () {
         if (!header.is_nintendo)
             return null;
 

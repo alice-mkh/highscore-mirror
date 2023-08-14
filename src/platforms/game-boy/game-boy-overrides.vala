@@ -4,7 +4,7 @@
 namespace Highscore.GameBoyOverrides {
     private struct GbcColorOverride {
         string title;
-        GameBoyPalette.GbcPointer palette_pointer;
+        GameBoyPalette.GbcPalette palette;
     }
 
     // Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM#Assigned_Palette_Configurations
@@ -110,39 +110,39 @@ namespace Highscore.GameBoyOverrides {
 
     private struct SgbColorOverride {
         string title;
-        string palette_name;
+        GameBoyPalette.SgbPalette palette;
     }
 
     // Originally in CP1251, see BALLôôN KID
     // Documentation: https://tcrf.net/Notes:Super_Game_Boy#Game_Boy_Internal_Name_Table
     private const SgbColorOverride[] sgb_palette_overrides = {
-        { "ALLEY WAY",        "3-F" }, // Alleyway
-        { "BALLôôN KID",      "1-A" }, // Balloon Kid (the title is misspelled)
-        { "BASEBALL",         "2-G" }, // Baseball
-        { "DR.MARIO",         "3-B" }, // Dr. Mario
-        { "F1RACE",           "4-F" }, // F-1 Race
-        { "GBWARS",           "3-E" }, // Game Boy Wars
-        { "GOLF",             "3-H" }, // Golf
-        { "HOSHINOKA-BI",     "2-C" }, // Hoshi no Kirby
-        { "KAERUNOTAMENI",    "2-A" }, // Kaeru no Tame ni Kane wa Naru
-        { "KID ICARUS",       "2-F" }, // Kid Icarus - Of Myths and Monsters
-        { "KIRBY DREAM LAND", "2-C" }, // Kirby's Dream Land
-        { "KIRBY'S PINBALL",  "1-C" }, // Kirby's Pinball / Kirby no Pinball
-        { "MARIO & YOSHI",    "2-D" }, // Mario & Yoshi
-        { "MARIOLAND2",       "3-D" }, // Super Mario Land 2 - 6 Golden Coins / Super Mario Land 2 - 6-tsu no Kinka
-        { "METROID2",         "4-G" }, // Metroid II - Return of Samus
-        { "QIX",              "4-A" }, // Qix
-        { "SOLARSTRIKER",     "1-G" }, // Solar Striker
-        { "SUPER MARIOLAND",  "1-F" }, // Super Mario Land
-        { "SUPERMARIOLAND3",  "1-B" }, // Wario Land - Super Mario Land 3
-        { "TENNIS",           "3-G" }, // Tennis
-        { "TETRIS",           "3-A" }, // Tetris
-        { "X",                "4-D" }, // X
-        { "YAKUMAN",          "3-C" }, // Yakuman
-        { "YOSHI'S COOKIE",   "1-D" }, // Yoshi's Cookie
-        { "YOSSY NO COOKIE",  "1-D" }, // Yoshi no Cookie
-        { "YOSSY NO TAMAGO",  "2-D" }, // Yoshi / Yoshi no Tamago
-        { "ZELDA",            "1-E" }, // Legend of Zelda, The - Link's Awakening / Zelda no Densetsu - Yume o Miru Shima
+        { "ALLEY WAY",        3_F }, // Alleyway
+        { "BALLôôN KID",      1_A }, // Balloon Kid (the title is misspelled)
+        { "BASEBALL",         2_G }, // Baseball
+        { "DR.MARIO",         3_B }, // Dr. Mario
+        { "F1RACE",           4_F }, // F-1 Race
+        { "GBWARS",           3_E }, // Game Boy Wars
+        { "GOLF",             3_H }, // Golf
+        { "HOSHINOKA-BI",     2_C }, // Hoshi no Kirby
+        { "KAERUNOTAMENI",    2_A }, // Kaeru no Tame ni Kane wa Naru
+        { "KID ICARUS",       2_F }, // Kid Icarus - Of Myths and Monsters
+        { "KIRBY DREAM LAND", 2_C }, // Kirby's Dream Land
+        { "KIRBY'S PINBALL",  1_C }, // Kirby's Pinball / Kirby no Pinball
+        { "MARIO & YOSHI",    2_D }, // Mario & Yoshi
+        { "MARIOLAND2",       3_D }, // Super Mario Land 2 - 6 Golden Coins / Super Mario Land 2 - 6-tsu no Kinka
+        { "METROID2",         4_G }, // Metroid II - Return of Samus
+        { "QIX",              4_A }, // Qix
+        { "SOLARSTRIKER",     1_G }, // Solar Striker
+        { "SUPER MARIOLAND",  1_F }, // Super Mario Land
+        { "SUPERMARIOLAND3",  1_B }, // Wario Land - Super Mario Land 3
+        { "TENNIS",           3_G }, // Tennis
+        { "TETRIS",           3_A }, // Tetris
+        { "X",                4_D }, // X
+        { "YAKUMAN",          3_C }, // Yakuman
+        { "YOSHI'S COOKIE",   1_D }, // Yoshi's Cookie
+        { "YOSSY NO COOKIE",  1_D }, // Yoshi no Cookie
+        { "YOSSY NO TAMAGO",  2_D }, // Yoshi / Yoshi no Tamago
+        { "ZELDA",            1_E }, // Legend of Zelda, The - Link's Awakening / Zelda no Densetsu - Yume o Miru Shima
     };
 
     private const string[] gba_enhanced_games = {
@@ -194,22 +194,12 @@ namespace Highscore.GameBoyOverrides {
         return *((SgbColorOverride *) ret);
     }
 
-    public int[]? find_gbc_palette (string title) {
-        var override = find_gbc_palette_override (title);
-
-        if (override == null)
-            return null;
-
-        return GameBoyPalette.get_gbc_palette (override.palette_pointer);
+    public GameBoyPalette.GbcPalette? find_gbc_palette (string title) {
+        return find_gbc_palette_override (title)?.palette;
     }
 
-    public int[]? find_sgb_palette (string title) {
-        var override = find_sgb_palette_override (title);
-
-        if (override == null)
-            return null;
-
-        return GameBoyPalette.get_sgb_palette_by_name (override.palette_name);
+    public GameBoyPalette.SgbPalette? find_sgb_palette (string title) {
+        return find_sgb_palette_override (title)?.palette;
     }
 
     public bool is_gba_enhanced (string title) {

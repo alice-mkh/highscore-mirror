@@ -6,7 +6,7 @@ namespace Highscore.GameBoyPalette {
     public const int[] GRAYSCALE       = { 0xF8F8F8, 0xA8A8A8, 0x505050, 0x000000 };
     public const int[] GAME_BOY        = { 0x88A048, 0x486830, 0x284020, 0x182808 };
     public const int[] GAME_BOY_POCKET = { 0xA0B0A0, 0x809880, 0x486050, 0x182820 };
-    public const int[] GAME_BOY_LIGHT  = { 0x78F0F8, 0x58E0E0, 0x18B0A8, 0xC80800 };
+    public const int[] GAME_BOY_LIGHT  = { 0x78F0F8, 0x58E0E0, 0x18B0A8, 0x007870 };
 
     private const int[] SGB_PALETTES = {
         0xF8E8C8, 0xD89048, 0xA82820, 0x301850, // 1-A
@@ -46,8 +46,32 @@ namespace Highscore.GameBoyPalette {
         0xF8F8C8, 0xB8C058, 0x808840, 0x405028, // 4-H
     };
 
-    public const int N_SGB_PALETTES = 32;
-    private const int DEFAULT_SGB_PALETTE = 0;
+    public enum SgbPalette {
+        1_A, 1_B, 1_C, 1_D, 1_E, 1_F, 1_G, 1_H,
+        2_A, 2_B, 2_C, 2_D, 2_E, 2_F, 2_G, 2_H,
+        3_A, 3_B, 3_C, 3_D, 3_E, 3_F, 3_G, 3_H,
+        4_A, 4_B, 4_C, 4_D, 4_E, 4_F, 4_G, 4_H;
+
+        public int[] get_colors () {
+            return {
+                SGB_PALETTES[(int) this * 4],
+                SGB_PALETTES[(int) this * 4 + 1],
+                SGB_PALETTES[(int) this * 4 + 2],
+                SGB_PALETTES[(int) this * 4 + 3]
+            };
+        }
+
+        public static SgbPalette[] all () {
+            return {
+                1_A, 1_B, 1_C, 1_D, 1_E, 1_F, 1_G, 1_H,
+                2_A, 2_B, 2_C, 2_D, 2_E, 2_F, 2_G, 2_H,
+                3_A, 3_B, 3_C, 3_D, 3_E, 3_F, 3_G, 3_H,
+                4_A, 4_B, 4_C, 4_D, 4_E, 4_F, 4_G, 4_H,
+            };
+        }
+    }
+
+    public const SgbPalette DEFAULT_SGB_PALETTE = 1_A;
 
     // Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
     private const int[] GBC_PALETTES = {
@@ -169,123 +193,100 @@ namespace Highscore.GameBoyPalette {
         0xFFFFFF, 0x63A5FF, 0x0000FF, 0x000000, // OBJ1
     };
 
-    public struct GbcPointer {
+    public struct GbcPalette {
         uint8 entry;
         uint8 shuffle_flags;
+
+        public int[] get_colors () {
+            int entry_start = entry * 12;
+
+            if (shuffle_flags == 0) {
+                return {
+                    GBC_PALETTES[entry_start],
+                    GBC_PALETTES[entry_start + 1],
+                    GBC_PALETTES[entry_start + 2],
+                    GBC_PALETTES[entry_start + 3],
+                };
+            }
+
+            // Always use the first row for background,
+            // and vary the rest depending on the shuffle flags
+            int bg_index = entry_start;
+            int obj0_index = entry_start + (shuffle_flags &  1) * 4;
+            int obj1_index = entry_start + (shuffle_flags >> 1) * 4;
+
+            return {
+                GBC_PALETTES[bg_index],
+                GBC_PALETTES[bg_index + 1],
+                GBC_PALETTES[bg_index + 2],
+                GBC_PALETTES[bg_index + 3],
+
+                GBC_PALETTES[obj0_index],
+                GBC_PALETTES[obj0_index + 1],
+                GBC_PALETTES[obj0_index + 2],
+                GBC_PALETTES[obj0_index + 3],
+
+                GBC_PALETTES[obj1_index],
+                GBC_PALETTES[obj1_index + 1],
+                GBC_PALETTES[obj1_index + 2],
+                GBC_PALETTES[obj1_index + 3],
+            };
+        }
     }
 
     public enum ManualGbcPalette {
-        UP,
-        UP_A,
-        UP_B,
-        DOWN,
-        DOWN_A,
-        DOWN_B,
-        LEFT,
-        A_LEFT,
-        B_LEFT,
-        RIGHT,
-        A_RIGHT,
-        B_RIGHT,
+        UP,    UP_A,    UP_B,
+        LEFT,  LEFT_A,  LEFT_B,
+        DOWN,  DOWN_A,  DOWN_B,
+        RIGHT, RIGHT_A, RIGHT_B;
+
+        public GbcPalette get_palette () {
+            return MANUAL_GBC_PALETTE_INFO[this].palette;
+        }
+
+        public int[] get_colors () {
+            return get_palette ().get_colors ();
+        }
+
+        public int get_preview_bg_color () {
+            return MANUAL_GBC_PALETTE_INFO[this].preview_bg_color;
+        }
+
+        public int get_preview_fg_color () {
+            return MANUAL_GBC_PALETTE_INFO[this].preview_fg_color;
+        }
+
+        public static ManualGbcPalette[] all () {
+            return {
+                UP,    UP_A,    UP_B,
+                LEFT,  LEFT_A,  LEFT_B,
+                DOWN,  DOWN_A,  DOWN_B,
+                RIGHT, RIGHT_A, RIGHT_B
+            };
+        }
     }
 
     private struct ManualGbcPaletteInfo {
-        string display_name;
-        GbcPointer pointer;
+        GbcPalette palette;
         int preview_bg_color;
         int preview_fg_color;
     }
 
     // Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
     private const ManualGbcPaletteInfo[] MANUAL_GBC_PALETTE_INFO = {
-        { N_("Up"),      { 0x12, 0 }, 0xF7C5A5, 0x843100 },
-        { N_("Up+A"),    { 0x10, 5 }, 0xFF8484, 0xE60000 },
-        { N_("Up+B"),    { 0x19, 3 }, 0xA58452, 0x6B5231 },
-        { N_("Left"),    { 0x18, 5 }, 0x63A5FF, 0x0000FF },
-        { N_("Left+A"),  { 0x0D, 5 }, 0x8C8CDE, 0x52528C },
-        { N_("Left+B"),  { 0x16, 0 }, 0x949494, 0x000000 },
-        { N_("Down"),    { 0x17, 0 }, 0xFFFFA5, 0xFF00FF },
-        { N_("Down+A"),  { 0x07, 0 }, 0xFFFF00, 0xFF0000 },
-        { N_("Down+B"),  { 0x1A, 5 }, 0xFFFF3A, 0x3A2900 },
-        { N_("Right"),   { 0x05, 0 }, 0x7BFF31, 0xFF0000 },
-        { N_("Right+A"), { 0x1C, 3 }, 0x7BFF31, 0x0000FF },
-        { N_("Right+B"), { 0x13, 0 }, 0x000000, 0xFFFF00 },
+        {{ 0x12, 0 }, 0xF7C5A5, 0x843100 }, // UP
+        {{ 0x10, 5 }, 0xFF8484, 0xE60000 }, // UP_A
+        {{ 0x19, 3 }, 0xA58452, 0x6B5231 }, // UP_B
+        {{ 0x18, 5 }, 0x63A5FF, 0x0000FF }, // LEFT
+        {{ 0x0D, 5 }, 0x8C8CDE, 0x52528C }, // LEFT_A
+        {{ 0x16, 0 }, 0x949494, 0x000000 }, // LEFT_B
+        {{ 0x17, 0 }, 0xFFFFA5, 0xFF00FF }, // DOWN
+        {{ 0x07, 0 }, 0xFFFF00, 0xFF0000 }, // DOWN_A
+        {{ 0x1A, 5 }, 0xFFFF3A, 0x3A2900 }, // DOWN_B
+        {{ 0x05, 0 }, 0x7BFF31, 0xFF0000 }, // RIGHT
+        {{ 0x1C, 3 }, 0x7BFF31, 0x0000FF }, // RIGHT_A
+        {{ 0x13, 0 }, 0x000000, 0xFFFF00 }, // RIGHT_B
     };
 
-    private const GbcPointer DEFAULT_GBC_PALETTE = { 0x1C, 3 };
-
-    public string get_sgb_palette_name (int index) {
-        int row = index / 8;
-        int col = index % 8;
-
-        return "%d-%c".printf (row + 1, 'A' + (char) col);
-    }
-
-    public int[] get_sgb_palette (int index) {
-        return {
-            SGB_PALETTES[index * 4],
-            SGB_PALETTES[index * 4 + 1],
-            SGB_PALETTES[index * 4 + 2],
-            SGB_PALETTES[index * 4 + 3]
-        };
-    }
-
-    public int[] get_sgb_palette_by_name (string name) {
-        int index = (name[0] - '0' - 1) * 8 + (name[2] - 'A');
-
-        return get_sgb_palette (index);
-    }
-
-    public int[] get_default_sgb_palette () {
-        return get_sgb_palette (DEFAULT_SGB_PALETTE);
-    }
-
-    public int[] get_gbc_palette (GbcPointer pointer) {
-        int entry_start = pointer.entry * 12;
-
-        // Always use the first row for background,
-        // and vary the rest depending on the shuffle flags
-        int bg_index = entry_start;
-        int obj0_index = entry_start + (pointer.shuffle_flags &  1) * 4;
-        int obj1_index = entry_start + (pointer.shuffle_flags >> 1) * 4;
-
-        return {
-            GBC_PALETTES[bg_index],
-            GBC_PALETTES[bg_index + 1],
-            GBC_PALETTES[bg_index + 2],
-            GBC_PALETTES[bg_index + 3],
-
-            GBC_PALETTES[obj0_index],
-            GBC_PALETTES[obj0_index + 1],
-            GBC_PALETTES[obj0_index + 2],
-            GBC_PALETTES[obj0_index + 3],
-
-            GBC_PALETTES[obj1_index],
-            GBC_PALETTES[obj1_index + 1],
-            GBC_PALETTES[obj1_index + 2],
-            GBC_PALETTES[obj1_index + 3],
-        };
-    }
-
-    public int[] get_default_gbc_palette () {
-        return get_gbc_palette (DEFAULT_GBC_PALETTE);
-    }
-
-    public int[] get_manual_gbc_palette (ManualGbcPalette palette) {
-        var pointer = MANUAL_GBC_PALETTE_INFO[palette].pointer;
-
-        return get_gbc_palette (pointer);
-    }
-
-    public string get_manual_gbc_palette_name (ManualGbcPalette palette) {
-        return _(MANUAL_GBC_PALETTE_INFO[palette].display_name);
-    }
-
-    public int get_manual_palette_get_preview_bg_color (ManualGbcPalette palette) {
-        return MANUAL_GBC_PALETTE_INFO[palette].preview_bg_color;
-    }
-
-    public int get_manual_palette_get_preview_fg_color (ManualGbcPalette palette) {
-        return MANUAL_GBC_PALETTE_INFO[palette].preview_fg_color;
-    }
+    public const ManualGbcPalette DEFAULT_GBC_PALETTE = RIGHT_A;
 }
