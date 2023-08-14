@@ -11,7 +11,7 @@ public class Highscore.GameBoyGame : Game {
         if (!header.is_nintendo)
             return null;
 
-        if (header.supports_gbc)
+        if (header.requires_gbc)
             return null;
 
         return GameBoyOverrides.find_gbc_palette (header.title);
@@ -19,9 +19,6 @@ public class Highscore.GameBoyGame : Game {
 
     public GameBoyPalette.SgbPalette? get_special_sgb_palette () {
         if (!header.is_nintendo)
-            return null;
-
-        if (header.supports_sgb)
             return null;
 
         return GameBoyOverrides.find_sgb_palette (header.title);
