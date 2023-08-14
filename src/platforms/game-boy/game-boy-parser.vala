@@ -35,7 +35,9 @@ public class Highscore.GameBoyParser : GameParser {
         uint8 gbc_features = title_buffer[0xF];
 
         if (gbc_features == GBC_SUPPORTED || gbc_features == GBC_REQUIRED)
-            title_buffer[0xB] = 0;
+            title_buffer[0xF] = 0;
+
+        print ((string) title_buffer);
 
         var new_licensee = new uint8[NEW_LICENSEE_LENGTH];
         stream.read (new_licensee);
