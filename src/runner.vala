@@ -117,6 +117,8 @@ public class Highscore.Runner : Object {
 
     public void reset () {
         core.reset ();
+
+        delegate.reset ();
     }
 
     private bool run_frame () {
@@ -131,67 +133,36 @@ public class Highscore.Runner : Object {
         return true;
     }
 
-    private File get_savestate_file () throws Error {
+    public File get_save_dir () {
         var data_dir = Environment.get_user_data_dir ();
         var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
         var save_dir_file = File.new_for_path (save_dir_path);
 
-        if (!save_dir_file.query_exists ())
-            save_dir_file.make_directory_with_parents ();
-
-        var save_filename = @"$(game.uid).savestate";
-
-        return save_dir_file.get_child (save_filename);
-    }
-
-    private File get_screenshot_file () throws Error {
-        var data_dir = Environment.get_user_data_dir ();
-        var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
-        var save_dir_file = File.new_for_path (save_dir_path);
-
-        if (!save_dir_file.query_exists ())
-            save_dir_file.make_directory_with_parents ();
-
-        var save_filename = @"$(game.uid).png";
-
-        return save_dir_file.get_child (save_filename);
+        return save_dir_file;
     }
 
     private File get_save_location () throws Error {
-        var data_dir = Environment.get_user_data_dir ();
-        var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
-        var save_dir_file = File.new_for_path (save_dir_path);
+        var save_dir = get_save_dir ();
+        if (!save_dir.query_exists ())
+            save_dir.make_directory_with_parents ();
 
-        if (!save_dir_file.query_exists ())
-            save_dir_file.make_directory_with_parents ();
-
-        var save_filename = @"$(game.uid).save";
-
-        return save_dir_file.get_child (save_filename);
-    }
-
-    public void save_data () {
-        try {
-            core.save_data ();
-        } catch (Error e) {
-            warning ("Couldn't save data: %s", e.message);
-        }
+        return save_dir.get_child (@"$(game.uid).save");
     }
 
     public void save_state () {
         try {
-            var save_file = get_savestate_file ();
+            var save_dir = get_save_dir ();
+            if (!save_dir.query_exists ())
+                save_dir.make_directory_with_parents ();
 
-            core.save_state (save_file.get_path ());
-        } catch (Error e) {
-            warning ("Couldn't save state: %s", e.message);
-        }
-    }
+            // Save
+            core.save_data ();
 
-    public void save_screenshot () {
-        try {
-            var save_file = get_screenshot_file ();
+            // Savestate
+            var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
+            core.save_state (savestate_file.get_path ());
 
+            // Screenshot
             var texture = get_texture ();
             var downloader = new Gdk.TextureDownloader (texture);
             downloader.set_format (R8G8B8);
@@ -209,7 +180,10 @@ public class Highscore.Runner : Object {
                 (int) stride
             );
 
-            pixbuf.save (save_file.get_path (), "png", null);
+            var screenshot_file = save_dir.get_child (@"$(game.uid).png");
+            pixbuf.save (screenshot_file.get_path (), "png", null);
+
+            delegate.save_state ();
         } catch (Error e) {
             warning ("Couldn't save screenshot: %s", e.message);
         }
@@ -217,11 +191,17 @@ public class Highscore.Runner : Object {
 
     public void load_state () {
         try {
-            var save_file = get_savestate_file ();
-            if (!save_file.query_exists ())
+            var save_dir = get_save_dir ();
+            if (!save_dir.query_exists ())
                 return;
 
-            core.load_state (save_file.get_path ());
+            var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
+            if (!savestate_file.query_exists ())
+                return;
+
+            core.load_state (savestate_file.get_path ());
+
+            delegate.load_state ();
         } catch (Error e) {
             warning ("Couldn't save state: %s", e.message);
         }
@@ -293,7 +273,7 @@ public class Highscore.Runner : Object {
         delegate.key_released (keycode);
     }
 
-    public Gtk.Widget? create_header_widget () {
-        return delegate.create_header_widget ();
+    public Gtk.Widget? get_header_widget () {
+        return delegate.get_header_widget ();
     }
 }

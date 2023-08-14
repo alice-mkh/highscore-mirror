@@ -37,18 +37,13 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
             self.runner.reset ();
 
-            self.platform_area.child = self.runner.create_header_widget ();
-            self.platform_area.visible = self.platform_area.child != null;
-
             self.view.grab_focus ();
         });
 
         install_action ("game.save-state", null, widget => {
             var self = widget as Window;
 
-            self.runner.save_data ();
             self.runner.save_state ();
-            self.runner.save_screenshot ();
             self.view.grab_focus ();
         });
 
@@ -57,9 +52,6 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
             self.runner.load_state ();
             self.view.grab_focus ();
-
-            self.platform_area.child = self.runner.create_header_widget ();
-            self.platform_area.visible = self.platform_area.child != null;
         });
     }
 
@@ -93,9 +85,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             return;
 
         if (runner != null) {
-            runner.save_data ();
             runner.save_state ();
-            runner.save_screenshot ();
             runner.stop ();
             runner = null;
         }
@@ -189,7 +179,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         runner.start ();
         runner.load_state ();
 
-        platform_area.child = runner.create_header_widget ();
+        platform_area.child = runner.get_header_widget ();
         platform_area.visible = platform_area.child != null;
 
         stack.visible_child_name = "game";
@@ -202,9 +192,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
     protected override bool close_request () {
         if (runner != null) {
-            runner.save_data ();
             runner.save_state ();
-            runner.save_screenshot ();
             runner.stop ();
         }
 

@@ -1,6 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
+    private Gtk.Widget header_widget;
+    private FdsDiskSwitcher disk_switcher;
+
+    construct {
+        disk_switcher = new FdsDiskSwitcher ();
+    }
+
     public override void setup () {
         base.setup ();
 
@@ -14,56 +21,38 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
             fds_core.set_bios_path (bios_file.get_path ());
     }
 
-    public override Gtk.Widget? create_header_widget () {
+    public override void start () {
+        base.start ();
+
         var fds_core = runner.core as Hs.FdsCore;
 
-        var box = new Gtk.Box (HORIZONTAL, 6);
+        disk_switcher.n_sides = fds_core.get_n_sides ();
+    }
 
-        var sides_box = new Gtk.Box (HORIZONTAL, 0);
-        sides_box.add_css_class ("linked");
-        sides_box.add_css_class ("disk-switcher");
-        box.append (sides_box);
+    public override void reset () {
+        base.reset ();
 
-        uint n_sides = fds_core.get_n_sides ();
+        disk_switcher.side = 0;
+    }
 
-        if (n_sides > 1) {
-            uint current_side = fds_core.get_side ();
-            Gtk.ToggleButton first_button = null;
+    public override void load_state () {
+        base.load_state ();
 
-            for (uint i = 0; i < n_sides; i++) {
-                var label = "";
+        var fds_core = runner.core as Hs.FdsCore;
 
-                if (n_sides == 2)
-                    label = i == 0 ? "A" : "B";
-                else
-                    label = "%u%s".printf ((i / 2) + 1, (i % 2 == 0) ? "A" : "B");
+        disk_switcher.side = fds_core.get_side ();
+    }
 
-                var button = new Gtk.ToggleButton.with_label (label);
+    public override Gtk.Widget? get_header_widget () {
+        if (header_widget == null) {
+            var box = new Gtk.Box (HORIZONTAL, 6);
 
-                if (i == 0)
-                    first_button = button;
-                else
-                    button.group = first_button;
+            box.append (disk_switcher);
+            box.append (base.get_header_widget ());
 
-                if (i == current_side)
-                    button.active = true;
-
-                button.set_data ("side", i);
-
-                button.notify["active"].connect (() => {
-                    if (!button.active)
-                        return;
-
-                    uint side = button.get_data ("side");
-                    fds_core.set_side (side);
-                });
-
-                sides_box.append (button);
-            }
+            header_widget = box;
         }
 
-        box.append (base.create_header_widget ());
-
-        return box;
+        return header_widget;
     }
 }

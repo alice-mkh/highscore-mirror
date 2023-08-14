@@ -10,8 +10,10 @@ public class Highscore.RunnerDelegate : Object {
     }
 
     public virtual void setup () {}
-
     public virtual void start () {}
+    public virtual void reset () {}
+    public virtual void load_state () {}
+    public virtual void save_state () {}
 
     public virtual bool key_pressed (int keycode) {
         return false;
@@ -26,7 +28,7 @@ public class Highscore.RunnerDelegate : Object {
     public virtual void drag_update (double x, double y) {}
     public virtual void drag_end (double x, double y) {}
 
-    public virtual Gtk.Widget? create_header_widget () {
+    public virtual Gtk.Widget? get_header_widget () {
         return null;
     }
 }

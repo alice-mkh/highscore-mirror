@@ -4,6 +4,8 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     private HashTable<int, Hs.NesButton> key_mapping;
     private Hs.NesAccessory accessory;
 
+    private Gtk.ToggleButton mic_button;
+
     construct {
         key_mapping = new HashTable<int, Hs.NesButton> (direct_hash, direct_equal);
         key_mapping[Linux.Input.KEY_UP] = Hs.NesButton.UP;
@@ -14,6 +16,19 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
         key_mapping[Linux.Input.KEY_D] = Hs.NesButton.A;
         key_mapping[Linux.Input.KEY_ENTER] = Hs.NesButton.START;
         key_mapping[Linux.Input.KEY_BACKSPACE] = Hs.NesButton.SELECT;
+
+        mic_button = new Gtk.ToggleButton () {
+            icon_name = "audio-input-microphone-symbolic",
+        };
+
+        mic_button.notify["active"].connect (() => {
+            var nes_core = runner.core as Hs.NesCore;
+
+            if (mic_button.active)
+                nes_core.set_mic_level (LOUD);
+            else
+                nes_core.set_mic_level (QUIET);
+        });
     }
 
     public override void start () {
@@ -25,6 +40,14 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
             runner.uses_pointer = true;
             runner.cursor = CROSSHAIR;
         }
+    }
+
+    public override void reset () {
+        mic_button.active = false;
+    }
+
+    public override void load_state () {
+        mic_button.active = false;
     }
 
     public override bool key_pressed (int keycode) {
@@ -71,20 +94,7 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
         }
     }
 
-    public override Gtk.Widget? create_header_widget () {
-        var button = new Gtk.ToggleButton () {
-            icon_name = "audio-input-microphone-symbolic",
-        };
-
-        button.notify["active"].connect (() => {
-            var nes_core = runner.core as Hs.NesCore;
-
-            if (button.active)
-                nes_core.set_mic_level (LOUD);
-            else
-                nes_core.set_mic_level (QUIET);
-        });
-
-        return button;
+    public override Gtk.Widget? get_header_widget () {
+        return mic_button;
     }
 }
