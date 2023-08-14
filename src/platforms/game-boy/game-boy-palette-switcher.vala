@@ -200,7 +200,7 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
         if (gbc_palette != null) {
             special_flowbox.append (gbc_special = new PaletteCard (
                 "gbc-special",
-                _("GBC Special"),
+                _("Game Boy Color"),
                 gbc_palette.get_colors ()
             ));
         }
@@ -211,7 +211,7 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
 
             special_flowbox.append (sgb_special = new PaletteCard (
                 "sgb-special",
-                _("SGB Special (%d-%c)").printf (row, column),
+                _("Super Game Boy (%d-%c)").printf (row, column),
                 sgb_palette.get_colors ()
             ));
         }
@@ -219,17 +219,17 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
         special_flowbox.visible = gbc_palette != null || sgb_palette != null;
 
         foreach (var palette in GameBoyPalette.ManualGbcPalette.all ()) {
-            string[] directions_name = { "Down", "Left", "Up", "Right" };
+            string[] directions_name = { _("Down"), _("Left"), _("Up"), _("Right") };
             string[] buttons_name = { "", "+A", "+B" };
 
             string[] directions_id = { "down", "left", "up", "right" };
             string[] buttons_id = { "", "-a", "-b" };
 
-            var name = "GBC %s%s".printf (directions_name[palette % 4], buttons_name[palette / 4]);
+            var name = "%s%s".printf (directions_name[palette % 4], buttons_name[palette / 4]);
             var id = "gbc(%s%s)".printf (directions_id[palette % 4], buttons_id[palette / 4]);
 
             if (gbc_palette == null && palette == GameBoyPalette.DEFAULT_GBC_PALETTE)
-                name = @"$name (Default)";
+                name = _("%s (Default)").printf (name);
 
             gbc[id] = new PaletteCard (id, name, palette.get_colors ());
 
@@ -240,11 +240,11 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
             char column = 'A' + (char) palette % 8;
             int row = palette / 8 + 1;
 
-            string id = @"sgb($row-$column)";
-            string name = @"SGB $row-$column";
+            string name = @"$row-$column";
+            string id = @"sgb($name)";
 
             if (sgb_palette == null && palette == GameBoyPalette.DEFAULT_SGB_PALETTE)
-                name = @"$name (Default)";
+                name = _("%s (Default)").printf (name);
 
             sgb[id] = new PaletteCard (id, name, palette.get_colors ());
 
