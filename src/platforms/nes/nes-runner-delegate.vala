@@ -46,7 +46,7 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
         mic_button.active = false;
     }
 
-    public override void load_state () {
+    public override void load_state (KeyFile metadata) throws Error {
         mic_button.active = false;
     }
 

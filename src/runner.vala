@@ -183,27 +183,55 @@ public class Highscore.Runner : Object {
             var screenshot_file = save_dir.get_child (@"$(game.uid).png");
             pixbuf.save (screenshot_file.get_path (), "png", null);
 
-            delegate.save_state ();
+            // Metadata
+            var metadata_file = save_dir.get_child (@"$(game.uid).metadata");
+            if (metadata_file.query_exists ())
+                metadata_file.@delete ();
+
+            var keyfile = new KeyFile ();
+
+            keyfile.set_string ("Metadata", "Creation Date", new DateTime.now ().to_string ());
+            keyfile.set_string ("Metadata", "Platform", game.platform.prefix);
+//            keyfile.set_string ("Metadata", "Core", core.name);
+
+            keyfile.set_double ("Screenshot", "Aspect Ratio", get_aspect_ratio ());
+
+            delegate.save_state (keyfile);
+
+            keyfile.save_to_file (metadata_file.get_path ());
         } catch (Error e) {
             warning ("Couldn't save screenshot: %s", e.message);
         }
     }
 
-    public void load_state () {
+    public bool load_state () {
         try {
             var save_dir = get_save_dir ();
             if (!save_dir.query_exists ())
-                return;
+                return false;
 
             var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
             if (!savestate_file.query_exists ())
-                return;
+                return false;
 
+            var metadata_file = save_dir.get_child (@"$(game.uid).metadata");
+            if (!metadata_file.query_exists ())
+                return false;
+
+            // Savestate
             core.load_state (savestate_file.get_path ());
 
-            delegate.load_state ();
+            // Metadata
+            var keyfile = new KeyFile ();
+            keyfile.load_from_file (metadata_file.get_path (), KeyFileFlags.NONE);
+
+            delegate.load_state (keyfile);
+
+            return true;
         } catch (Error e) {
-            warning ("Couldn't save state: %s", e.message);
+            warning ("Couldn't load state: %s", e.message);
+
+            return false;
         }
     }
 

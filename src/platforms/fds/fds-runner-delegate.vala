@@ -35,8 +35,8 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
         disk_switcher.side = 0;
     }
 
-    public override void load_state () {
-        base.load_state ();
+    public override void load_state (KeyFile metadata) throws Error {
+        base.load_state (metadata);
 
         var fds_core = runner.core as Hs.FdsCore;
 

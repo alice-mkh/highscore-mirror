@@ -177,7 +177,8 @@ public class Highscore.Window : Adw.ApplicationWindow {
         view.runner = runner;
 
         runner.start ();
-        runner.load_state ();
+        if (!runner.load_state ())
+            runner.reset ();
 
         platform_area.child = runner.get_header_widget ();
         platform_area.visible = platform_area.child != null;
