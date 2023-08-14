@@ -1,5 +1,4 @@
 // This file is part of Highscore. License: GPL-3.0+.
-// vala-lint=skip-file
 
 namespace Highscore.GameBoyPalette {
     // Values copied from mGBA

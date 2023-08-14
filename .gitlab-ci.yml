@@ -19,4 +19,4 @@ flatpak-aarch64:
 lint:
   image: "valalang/lint:latest"
   script:
-    - io.elementary.vala-lint src
+    - io.elementary.vala-lint src -c .gitlab-ci/vala-lint.conf
