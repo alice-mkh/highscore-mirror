@@ -3,6 +3,9 @@
 public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
     private HashTable<int, Hs.GameBoyButton> key_mapping;
 
+    private Hs.GameBoyModel model;
+    private GameBoyPaletteSwitcher? switcher;
+
     construct {
         key_mapping = new HashTable<int, Hs.GameBoyButton> (direct_hash, direct_equal);
         key_mapping[Linux.Input.KEY_UP] = Hs.GameBoyButton.UP;
@@ -13,14 +16,21 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
         key_mapping[Linux.Input.KEY_D] = Hs.GameBoyButton.A;
         key_mapping[Linux.Input.KEY_ENTER] = Hs.GameBoyButton.START;
         key_mapping[Linux.Input.KEY_BACKSPACE] = Hs.GameBoyButton.SELECT;
+
+        var gb_game = runner.game as GameBoyGame;
+
+        switcher = new GameBoyPaletteSwitcher (gb_game);
+
+        switcher.notify["palette"].connect (() => {
+            var gb_core = runner.core as Hs.GameBoyCore;
+
+            gb_core.set_palette (switcher.get_colors ());
+        });
     }
 
     public override void setup () {
         var gb_core = runner.core as Hs.GameBoyCore;
         var gb_game = runner.game as GameBoyGame;
-
-        Hs.GameBoyModel model;
-        int[] palette;
 
         if (gb_game.header.supports_gbc) {
             if (gb_game.is_gba_enhanced ())
@@ -28,30 +38,99 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
             else
                 model = GAME_BOY_COLOR;
 
-            palette = GameBoyPalette.DEFAULT_GBC_PALETTE.get_colors ();
+            gb_core.set_palette (GameBoyPalette.DEFAULT_GBC_PALETTE.get_colors ());
+
+            switcher.visible = false;
         } else if (gb_game.header.supports_sgb) {
             if (gb_game.is_sgb2_enhanced ())
                 model = SUPER_GAME_BOY_2;
             else
                 model = SUPER_GAME_BOY;
 
-            palette = GameBoyPalette.DEFAULT_SGB_PALETTE.get_colors ();
+            gb_core.set_palette (GameBoyPalette.DEFAULT_SGB_PALETTE.get_colors ());
+
+            switcher.visible = false;
         } else {
             model = GAME_BOY;
 
             var gbc_palette = gb_game.get_special_gbc_palette ();
             var sgb_palette = gb_game.get_special_sgb_palette ();
+            string palette;
 
             if (gbc_palette != null)
-                palette = gbc_palette.get_colors ();
+                palette = "gbc-special";
             else if (sgb_palette != null)
-                palette = sgb_palette.get_colors ();
+                palette = "sgb-special";
             else
-                palette = GameBoyPalette.GRAYSCALE;
+                palette = "grayscale";
+
+            switcher.palette = palette;
+            switcher.visible = true;
         }
 
         gb_core.set_model (model);
-        gb_core.set_palette (palette);
+    }
+
+    public override void save_state (KeyFile metadata) throws Error {
+        switch (model) {
+            case GAME_BOY:
+                metadata.set_string ("Game Boy", "Model", "Game Boy");
+                break;
+            case GAME_BOY_POCKET:
+                metadata.set_string ("Game Boy", "Model", "Game Boy Pocket");
+                break;
+            case GAME_BOY_COLOR:
+                metadata.set_string ("Game Boy", "Model", "Game Boy Color");
+                break;
+            case GAME_BOY_ADVANCE:
+                metadata.set_string ("Game Boy", "Model", "Game Boy Advance");
+                break;
+            case SUPER_GAME_BOY:
+                metadata.set_string ("Game Boy", "Model", "Super Game Boy");
+                break;
+            case SUPER_GAME_BOY_2:
+                metadata.set_string ("Game Boy", "Model", "Super Game Boy 2");
+                break;
+        }
+
+        if (model == GAME_BOY || model == GAME_BOY_POCKET)
+            metadata.set_string ("Game Boy", "Palette", switcher.palette);
+    }
+
+    public override void load_state (KeyFile metadata) throws Error {
+        var gb_core = runner.core as Hs.GameBoyCore;
+        var model_str = metadata.get_string ("Game Boy", "Model");
+
+        if (model_str == "Game Boy") {
+            model = GAME_BOY;
+        } else if (model_str == "Game Boy Pocket") {
+            model = GAME_BOY_POCKET;
+        } else if (model_str == "Game Boy Color") {
+            model = GAME_BOY_COLOR;
+        } else if (model_str == "Game Boy Advance") {
+            model = GAME_BOY_ADVANCE;
+        } else if (model_str == "Super Game Boy") {
+            model = SUPER_GAME_BOY;
+        } else if (model_str == "Super Game Boy 2") {
+            model = SUPER_GAME_BOY_2;
+        } else {
+            model = GAME_BOY;
+            critical ("Unknown Game Boy model: %s", model_str);
+        }
+
+        gb_core.set_model (model);
+
+        if (model == GAME_BOY || model == GAME_BOY_POCKET) {
+            var palette = "grayscale";
+
+            if (metadata.has_key ("Game Boy", "Palette"))
+                palette = metadata.get_string ("Game Boy", "Palette");
+
+            switcher.palette = palette;
+            switcher.visible = true;
+        } else {
+            switcher.visible = false;
+        }
     }
 
     public override bool key_pressed (int keycode) {
@@ -70,5 +149,9 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
 
         if (keycode in key_mapping)
             gb_core.button_released (key_mapping[keycode]);
+    }
+
+    public override Gtk.Widget? get_header_widget () {
+        return switcher;
     }
 }

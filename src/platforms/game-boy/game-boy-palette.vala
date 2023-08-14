@@ -193,6 +193,9 @@ namespace Highscore.GameBoyPalette {
         0xFFFFFF, 0x63A5FF, 0x0000FF, 0x000000, // OBJ1
     };
 
+    public const uint8 MAX_GBC_ENTRY = 0x1C;
+    public const uint8 MAX_GBC_FLAGS = 5;
+
     public struct GbcPalette {
         uint8 entry;
         uint8 shuffle_flags;
@@ -235,10 +238,9 @@ namespace Highscore.GameBoyPalette {
     }
 
     public enum ManualGbcPalette {
-        UP,    UP_A,    UP_B,
-        LEFT,  LEFT_A,  LEFT_B,
-        DOWN,  DOWN_A,  DOWN_B,
-        RIGHT, RIGHT_A, RIGHT_B;
+        UP,   LEFT,   DOWN,   RIGHT,
+        UP_A, LEFT_A, DOWN_A, RIGHT_A,
+        UP_B, LEFT_B, DOWN_B, RIGHT_B;
 
         public GbcPalette get_palette () {
             return MANUAL_GBC_PALETTE_INFO[this].palette;
@@ -258,10 +260,9 @@ namespace Highscore.GameBoyPalette {
 
         public static ManualGbcPalette[] all () {
             return {
-                UP,    UP_A,    UP_B,
-                LEFT,  LEFT_A,  LEFT_B,
-                DOWN,  DOWN_A,  DOWN_B,
-                RIGHT, RIGHT_A, RIGHT_B
+                UP,   LEFT,   DOWN,   RIGHT,
+                UP_A, LEFT_A, DOWN_A, RIGHT_A,
+                UP_B, LEFT_B, DOWN_B, RIGHT_B
             };
         }
     }
@@ -275,16 +276,16 @@ namespace Highscore.GameBoyPalette {
     // Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
     private const ManualGbcPaletteInfo[] MANUAL_GBC_PALETTE_INFO = {
         {{ 0x12, 0 }, 0xF7C5A5, 0x843100 }, // UP
-        {{ 0x10, 5 }, 0xFF8484, 0xE60000 }, // UP_A
-        {{ 0x19, 3 }, 0xA58452, 0x6B5231 }, // UP_B
         {{ 0x18, 5 }, 0x63A5FF, 0x0000FF }, // LEFT
-        {{ 0x0D, 5 }, 0x8C8CDE, 0x52528C }, // LEFT_A
-        {{ 0x16, 0 }, 0x949494, 0x000000 }, // LEFT_B
         {{ 0x17, 0 }, 0xFFFFA5, 0xFF00FF }, // DOWN
-        {{ 0x07, 0 }, 0xFFFF00, 0xFF0000 }, // DOWN_A
-        {{ 0x1A, 5 }, 0xFFFF3A, 0x3A2900 }, // DOWN_B
         {{ 0x05, 0 }, 0x7BFF31, 0xFF0000 }, // RIGHT
+        {{ 0x10, 5 }, 0xFF8484, 0xE60000 }, // UP_A
+        {{ 0x0D, 5 }, 0x8C8CDE, 0x52528C }, // LEFT_A
+        {{ 0x07, 0 }, 0xFFFF00, 0xFF0000 }, // DOWN_A
         {{ 0x1C, 3 }, 0x7BFF31, 0x0000FF }, // RIGHT_A
+        {{ 0x19, 3 }, 0xA58452, 0x6B5231 }, // UP_B
+        {{ 0x16, 0 }, 0x949494, 0x000000 }, // LEFT_B
+        {{ 0x1A, 5 }, 0xFFFF3A, 0x3A2900 }, // DOWN_B
         {{ 0x13, 0 }, 0x000000, 0xFFFF00 }, // RIGHT_B
     };
 

@@ -7,3 +7,21 @@ game-view {
   padding-left: 0px;
   padding-right: 0px;
 }
+
+.palettes-box {
+  margin: 12px;
+}
+
+.palettes-box > .heading {
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.palettes-box > flowbox > flowboxchild {
+  border-radius: 6px;
+  padding: 0;
+}
+
+.palettes-box > flowbox > flowboxchild:selected {
+  box-shadow: 0 0 0 4px @accent_color, 0 0 0 1px @popover_bg_color;
+}
