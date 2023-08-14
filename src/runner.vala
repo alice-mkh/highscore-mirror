@@ -135,6 +135,28 @@ public class Highscore.Runner : Object {
         return true;
     }
 
+    public void pause () {
+        if (!running || main_loop == 0)
+            return;
+
+        Source.remove (main_loop);
+        main_loop = 0;
+
+        delegate.pause ();
+    }
+
+    public void resume () {
+        if (!running || main_loop > 0)
+            return;
+
+        delegate.resume ();
+
+        var source = new FrameSource (core.get_frame_rate ());
+        source.set_callback (run_frame);
+
+        main_loop = source.attach ();
+    }
+
     public File get_save_dir () {
         var data_dir = Environment.get_user_data_dir ();
         var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
