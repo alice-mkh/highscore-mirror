@@ -29,8 +29,8 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
         disk_switcher.n_sides = fds_core.get_n_sides ();
     }
 
-    public override void reset () {
-        base.reset ();
+    public override void after_reset () {
+        base.after_reset ();
 
         disk_switcher.side = 0;
     }

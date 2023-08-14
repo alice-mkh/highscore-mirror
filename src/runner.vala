@@ -116,9 +116,11 @@ public class Highscore.Runner : Object {
     }
 
     public void reset () {
+        delegate.before_reset ();
+
         core.reset ();
 
-        delegate.reset ();
+        delegate.after_reset ();
     }
 
     private bool run_frame () {

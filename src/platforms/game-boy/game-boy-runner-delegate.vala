@@ -28,7 +28,7 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
         });
     }
 
-    public override void setup () {
+    public override void before_reset () {
         var gb_core = runner.core as Hs.GameBoyCore;
         var gb_game = runner.game as GameBoyGame;
 
@@ -47,7 +47,11 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
             else
                 model = SUPER_GAME_BOY;
 
-            gb_core.set_palette (GameBoyPalette.DEFAULT_SGB_PALETTE.get_colors ());
+            var sgb_palette = gb_game.get_special_sgb_palette ();
+            if (sgb_palette == null)
+                sgb_palette = GameBoyPalette.DEFAULT_SGB_PALETTE;
+
+            gb_core.set_palette (sgb_palette.get_colors ());
 
             switcher.visible = false;
         } else {
@@ -98,6 +102,7 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
     }
 
     public override void load_state (KeyFile metadata) throws Error {
+        var gb_game = runner.game as GameBoyGame;
         var gb_core = runner.core as Hs.GameBoyCore;
         var model_str = metadata.get_string ("Game Boy", "Model");
 
@@ -119,6 +124,17 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
         }
 
         gb_core.set_model (model);
+
+        if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2) {
+            var sgb_palette = gb_game.get_special_sgb_palette ();
+            if (sgb_palette == null)
+                sgb_palette = GameBoyPalette.DEFAULT_SGB_PALETTE;
+
+            gb_core.set_palette (sgb_palette.get_colors ());
+        }
+
+        if (model == GAME_BOY_COLOR || model == GAME_BOY_ADVANCE)
+            gb_core.set_palette (GameBoyPalette.DEFAULT_GBC_PALETTE.get_colors ());
 
         if (model == GAME_BOY || model == GAME_BOY_POCKET) {
             var palette = "grayscale";

@@ -42,7 +42,7 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
         }
     }
 
-    public override void reset () {
+    public override void after_reset () {
         mic_button.active = false;
     }
 

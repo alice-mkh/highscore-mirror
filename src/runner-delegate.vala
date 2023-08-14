@@ -11,7 +11,8 @@ public class Highscore.RunnerDelegate : Object {
 
     public virtual void setup () {}
     public virtual void start () {}
-    public virtual void reset () {}
+    public virtual void before_reset () {}
+    public virtual void after_reset () {}
     public virtual void load_state (KeyFile metadata) throws Error {}
     public virtual void save_state (KeyFile metadata) throws Error {}
 
