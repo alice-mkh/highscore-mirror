@@ -6,6 +6,12 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
 
     construct {
         disk_switcher = new FdsDiskSwitcher ();
+
+        disk_switcher.notify["side"].connect (() => {
+            var fds_core = runner.core as Hs.FdsCore;
+
+            fds_core.set_side (disk_switcher.side);
+        });
     }
 
     public override void setup () {
