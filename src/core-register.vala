@@ -47,6 +47,22 @@ private class Highscore.CoreRegister : Object {
         return result.to_array ();
     }
 
+    public CoreRegistrar[] find_registrars_for_platform (Hs.Platform platform) {
+        var values = core_registrars.get_values ();
+        var result = new Gee.ArrayList<CoreRegistrar> ();
+
+        foreach (var registrar in values) {
+            var platforms = registrar.get_platforms ();
+
+            if (platform in platforms)
+                result.add (registrar);
+        }
+
+        result.sort (CoreRegistrar.compare);
+
+        return result.to_array ();
+    }
+
     public CoreRegistrar get_core_registrar (string descriptor_filename) throws Error {
         if (core_registrars.contains (descriptor_filename))
             return core_registrars[descriptor_filename];

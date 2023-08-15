@@ -122,36 +122,16 @@ public class Highscore.Window : Adw.ApplicationWindow {
         if (game == null)
             error ("No matching platform found");
 
-        string core_name = "";
+        var cores = CoreRegister.get_register ().find_registrars_for_platform (
+            game.platform.platform
+        );
 
-
-        switch (game.platform.platform) {
-        case GAME_BOY:
-        case GAME_BOY_ADVANCE:
-            core_name = "mgba";
-            break;
-        case NES:
-        case FAMICOM_DISK_SYSTEM:
-            core_name = "nestopia";
-            break;
-        case GAME_GEAR:
-        case MASTER_SYSTEM:
-        case SG1000:
-            core_name = "gearsystem";
-            break;
-        case UNKNOWN:
-        default:
-            assert_not_reached ();
-        }
-
-        title = game.title;
+        if (cores.length == 0)
+            error ("No matching core found");
 
         Hs.Core core = null;
         try {
-            var register = CoreRegister.get_register ();
-            var registrar = register.get_core_registrar (core_name);
-
-            core = registrar.get_core (game.platform.platform);
+            core = cores[0].get_core (game.platform.platform);
         } catch (Error e) {
             error ("Couldn't get core: %s", e.message);
         }
@@ -165,6 +145,8 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
         platform_area.child = runner.get_header_widget ();
         platform_area.visible = platform_area.child != null;
+
+        title = game.title;
 
         stack.visible_child_name = "game";
         view.grab_focus ();
