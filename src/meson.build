@@ -21,7 +21,6 @@ highscore_sources = [
 
   'application.vala',
   'core-register.vala',
-  'core-register-iterator.vala',
   'core-registrar.vala',
   'filename.vala',
   'fingerprint.vala',

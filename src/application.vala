@@ -85,12 +85,9 @@ public class Highscore.Application : Adw.Application {
             license_type = GPL_3_0,
         };
 
-        var register = CoreRegister.get_register ();
-        var iterator = register.iterator ();
+        var cores = CoreRegister.get_register ().get_registrars ();
 
-        while (iterator.next ()) {
-            var core = iterator.get ();
-
+        foreach (var core in cores) {
             about.add_legal_section (
                 core.name,
                 string.joinv ("\n", core.copyright),

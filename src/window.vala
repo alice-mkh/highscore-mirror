@@ -124,6 +124,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
         string core_name = "";
 
+
         switch (game.platform.platform) {
         case GAME_BOY:
         case GAME_BOY_ADVANCE:

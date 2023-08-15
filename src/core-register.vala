@@ -6,6 +6,26 @@ private class Highscore.CoreRegister : Object {
 
     private CoreRegister () {
         core_registrars = new HashTable<string, CoreRegistrar> (str_hash, str_equal);
+
+        try {
+            var directory = File.new_for_path (Config.CORES_DIR);
+            var enumerator = directory.enumerate_children (FileAttribute.STANDARD_NAME, 0);
+
+            FileInfo info;
+            while ((info = enumerator.next_file ()) != null) {
+                var name = info.get_name ();
+                if (!name.has_suffix (".highscore"))
+                    continue;
+
+                // Remove the ".highscore" suffix
+                name = name.substring (0, name.length - 10);
+
+                core_registrars[name] = new CoreRegistrar (name);
+            }
+        }
+        catch (Error e) {
+            debug (e.message);
+        }
     }
 
     public static CoreRegister get_register () {
@@ -15,8 +35,16 @@ private class Highscore.CoreRegister : Object {
         return instance;
     }
 
-    public CoreRegisterIterator iterator () {
-        return new CoreRegisterIterator (this);
+    public CoreRegistrar[] get_registrars () {
+        var values = core_registrars.get_values ();
+        var result = new Gee.ArrayList<CoreRegistrar> ();
+
+        foreach (var registrar in values)
+            result.add (registrar);
+
+        result.sort (CoreRegistrar.compare);
+
+        return result.to_array ();
     }
 
     public CoreRegistrar get_core_registrar (string descriptor_filename) throws Error {

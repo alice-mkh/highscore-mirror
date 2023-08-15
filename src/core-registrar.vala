@@ -4,12 +4,12 @@ private class Highscore.CoreRegistrar : TypeModule {
     public string name { get; private set; }
     public string[] copyright { get; private set; }
     public string license { get; private set; }
-
     private string module_path;
     private Module module;
     private bool loaded;
 
     private Type type;
+    private Hs.Platform[] platforms;
 
     private delegate Type GetCoreTypeFunc ();
 
@@ -29,6 +29,12 @@ private class Highscore.CoreRegistrar : TypeModule {
             name = keyfile.get_string ("Highscore", "Name");
             copyright = keyfile.get_string_list ("Highscore", "Copyright");
             license = keyfile.get_string ("Highscore", "License");
+            var platform_names = keyfile.get_string_list ("Highscore", "Platforms");
+
+            platforms = {};
+
+            foreach (var platform_name in platform_names)
+                platforms += Hs.Platform.get_from_name (platform_name);
         }
         catch (Error e) {
             throw new CoreError.INVALID_CORE_DESCRIPTOR ("Invalid core descriptor: %s", e.message);
@@ -46,6 +52,10 @@ private class Highscore.CoreRegistrar : TypeModule {
             throw new CoreError.NOT_A_CORE ("Couldn’t create a new instance of core in “%s”.", module_path);
 
         return object as Hs.Core;
+    }
+
+    public Hs.Platform[] get_platforms () {
+        return platforms;
     }
 
     public override bool load () {
@@ -68,6 +78,10 @@ private class Highscore.CoreRegistrar : TypeModule {
         type = get_core_type ();
 
         return true;
+    }
+
+    public static int compare (CoreRegistrar a, CoreRegistrar b) {
+        return a.name.collate (b.name);
     }
 }
 
