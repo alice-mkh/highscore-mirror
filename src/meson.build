@@ -44,6 +44,7 @@ highscore_deps = [
   gio,
   gmodule,
   gtk,
+  gee,
   libadwaita,
   libhighscore,
   libmanette,

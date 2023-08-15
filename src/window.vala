@@ -61,14 +61,11 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
         var filters = new ListStore (typeof (Gtk.FileFilter));
         var filter = new Gtk.FileFilter ();
-        filter.add_mime_type ("application/x-fds-disk");
-        filter.add_mime_type ("application/x-gameboy-rom");
-        filter.add_mime_type ("application/x-gameboy-color-rom");
-        filter.add_mime_type ("application/x-gba-rom");
-        filter.add_mime_type ("application/x-gamegear-rom");
-        filter.add_mime_type ("application/x-sms-rom");
-        filter.add_mime_type ("application/x-nes-rom");
-        filter.add_mime_type ("application/x-sg1000-rom");
+
+        var mime_types = PlatformRegister.get_register ().list_mime_types ();
+        foreach (var mime_type in mime_types)
+            filter.add_mime_type (mime_type);
+
         filter.name = _("Games");
         filters.append (filter);
         dialog.filters = filters;

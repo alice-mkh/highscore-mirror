@@ -55,6 +55,19 @@ private class Highscore.PlatformRegister : Object {
         return result;
     }
 
+    public string[] list_mime_types () {
+        var values = platforms.get_values ();
+        var ret = new Gee.TreeSet<string> ();
+
+        foreach (var platform in values) {
+            var mime_types = platform.get_mime_types ();
+
+            ret.add_all_array (mime_types);
+        }
+
+        return ret.to_array ();
+    }
+
     private void init_platforms () {
         var platform = new Platform (
             GAME_BOY,
