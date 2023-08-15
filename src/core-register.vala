@@ -62,14 +62,4 @@ private class Highscore.CoreRegister : Object {
 
         return result.to_array ();
     }
-
-    public CoreRegistrar get_core_registrar (string descriptor_filename) throws Error {
-        if (core_registrars.contains (descriptor_filename))
-            return core_registrars[descriptor_filename];
-
-        var registrar = new CoreRegistrar (descriptor_filename);
-        core_registrars[descriptor_filename] = registrar;
-
-        return registrar;
-    }
 }
