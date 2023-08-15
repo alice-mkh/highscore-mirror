@@ -56,16 +56,10 @@ public class Highscore.Runner : Object {
     }
 
     private RunnerDelegate create_delegate () {
-        var platform_object = game.platform;
-        var type = platform_object.runner_delegate_type;
+        var type = game.platform.runner_delegate_type;
 
-        if (type == Type.NONE) {
-            platform_object = PlatformRegister.get_register ().get_platform (
-                platform_object.platform.get_base_platform ()
-            );
-
-            type = platform_object.runner_delegate_type;
-        }
+        if (type == Type.NONE && game.platform.parent != null)
+            type = game.platform.parent.runner_delegate_type;
 
         if (type == Type.NONE)
             type = typeof (RunnerDelegate);

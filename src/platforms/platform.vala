@@ -8,6 +8,8 @@ public class Highscore.Platform : Object {
     public Type parser_type { get; set; default = Type.NONE; }
     public Type runner_delegate_type { get; set; default = Type.NONE; }
 
+    public Platform parent { get; set; }
+
     private string[] mime_types;
 
     public Platform (Hs.Platform platform, string name, string mime_type, string prefix) {

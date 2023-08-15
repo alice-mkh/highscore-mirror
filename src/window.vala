@@ -104,32 +104,31 @@ public class Highscore.Window : Adw.ApplicationWindow {
             critical ("Couldn't query MIME type: %s", e.message);
         }
 
-        Hs.Platform platform;
+        var platforms = PlatformRegister.get_register ().list_platforms_for_mime_type (mime_type);
+        Game game = null;
 
-        if (mime_type == "application/x-fds-disk")
-            platform = FAMICOM_DISK_SYSTEM;
-        else if (mime_type == "application/x-gameboy-rom")
-            platform = GAME_BOY;
-        else if (mime_type == "application/x-gba-rom")
-            platform = GAME_BOY_ADVANCE;
-        else if (mime_type == "application/x-gameboy-color-rom")
-            platform = GAME_BOY_COLOR;
-        else if (mime_type == "application/x-gamegear-rom")
-            platform = GAME_GEAR;
-        else if (mime_type == "application/x-sms-rom")
-            platform = MASTER_SYSTEM;
-        else if (mime_type == "application/x-nes-rom")
-            platform = NES;
-        else if (mime_type == "application/x-sg1000-rom")
-            platform = SG1000;
-        else
-            platform = Hs.Platform.UNKNOWN;
+        foreach (var platform in platforms) {
+            try {
+                var parser = GameParser.create (platform, file);
+
+                parser.parse ();
+
+                game = parser.create_game ();
+            } catch (GameParserError.NOT_A_GAME e) {
+                // Nothing to do here, simply wrong platform
+                debug ("Blah");
+            } catch (Error e) {
+                critical ("Couldn't parse game: %s", e.message);
+            }
+        }
+
+        if (game == null)
+            error ("No matching platform found");
 
         string core_name = "";
 
-        switch (platform) {
+        switch (game.platform.platform) {
         case GAME_BOY:
-        case GAME_BOY_COLOR:
         case GAME_BOY_ADVANCE:
             core_name = "mgba";
             break;
@@ -147,20 +146,6 @@ public class Highscore.Window : Adw.ApplicationWindow {
             assert_not_reached ();
         }
 
-        var platform_obj = PlatformRegister.get_register ().get_platform (platform);
-
-        Game game;
-        try {
-            var parser = GameParser.create (platform_obj, file);
-
-            parser.parse ();
-
-            game = parser.create_game ();
-        } catch (Error e) {
-            critical ("Couldn't parse game: %s", e.message);
-            return;
-        }
-
         title = game.title;
 
         Hs.Core core = null;
@@ -168,7 +153,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             var register = CoreRegister.get_register ();
             var registrar = register.get_core_registrar (core_name);
 
-            core = registrar.get_core (platform);
+            core = registrar.get_core (game.platform.platform);
         } catch (Error e) {
             error ("Couldn't get core: %s", e.message);
         }

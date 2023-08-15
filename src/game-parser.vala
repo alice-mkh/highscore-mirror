@@ -29,16 +29,16 @@ public class Highscore.GameParser : Object {
     public static GameParser create (Platform platform, File file) {
         var type = platform.parser_type;
 
-        if (type == Type.NONE) {
-            var base_platform = platform.platform.get_base_platform ();
-            var base_platform_object = PlatformRegister.get_register ().get_platform (base_platform);
-
-            type = base_platform_object.parser_type;
-        }
+        if (type == Type.NONE && platform.parent != null)
+            type = platform.parent.parser_type;
 
         if (type == Type.NONE)
             type = typeof (GameParser);
 
         return Object.new (type, platform: platform, file: file) as GameParser;
     }
+}
+
+public errordomain Highscore.GameParserError {
+    NOT_A_GAME
 }
