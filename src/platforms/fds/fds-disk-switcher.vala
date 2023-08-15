@@ -27,7 +27,7 @@ public class Highscore.FdsDiskSwitcher : Adw.Bin {
 
         side_buttons = {};
 
-        if (n_sides == 0) {
+        if (n_sides < 2) {
             visible = false;
 
             return;
