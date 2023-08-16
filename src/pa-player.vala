@@ -53,6 +53,6 @@ public class Highscore.PaPlayer : Object {
         var data = buffer.steal ();
 
         size_t length = data.length * sizeof (int16);
-        simple.write (data.steal (), length, null);
+        simple.write (data, length, null);
     }
 }
