@@ -9,7 +9,6 @@ public class Highscore.RunnerDelegate : Object {
         assert (runner != null);
     }
 
-    public virtual void setup () {}
     public virtual void start () {}
     public virtual void before_reset () {}
     public virtual void after_reset () {}

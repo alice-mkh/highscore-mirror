@@ -48,7 +48,6 @@ public class Highscore.Runner : Object {
         core.play_samples.connect (player.add_samples);
 
         delegate = create_delegate ();
-        delegate.setup ();
     }
 
     ~Runner () {

@@ -5,18 +5,6 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
     private FdsDiskSwitcher disk_switcher;
 
     construct {
-        disk_switcher = new FdsDiskSwitcher ();
-
-        disk_switcher.notify["side"].connect (() => {
-            var fds_core = runner.core as Hs.FdsCore;
-
-            fds_core.set_side (disk_switcher.side);
-        });
-    }
-
-    public override void setup () {
-        base.setup ();
-
         var fds_core = runner.core as Hs.FdsCore;
 
         var data_dir = Environment.get_user_data_dir ();
@@ -25,6 +13,12 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
 
         if (bios_file.query_exists ())
             fds_core.set_bios_path (bios_file.get_path ());
+
+        disk_switcher = new FdsDiskSwitcher ();
+
+        disk_switcher.notify["side"].connect (() => {
+            fds_core.set_side (disk_switcher.side);
+        });
     }
 
     public override void start () {
