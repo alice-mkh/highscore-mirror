@@ -49,7 +49,10 @@ public class Highscore.PaPlayer : Object {
         if (simple == null)
             return;
 
-        size_t length = buffer.length * sizeof (int16);
-        simple.write (buffer.steal (), length, null);
+        // This variable is necessary, otherwise the stolen data is leaked
+        var data = buffer.steal ();
+
+        size_t length = data.length * sizeof (int16);
+        simple.write (data.steal (), length, null);
     }
 }
