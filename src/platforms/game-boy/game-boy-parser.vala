@@ -37,7 +37,6 @@ public class Highscore.GameBoyParser : GameParser {
         var title_buffer = new uint8[TITLE_LENGTH];
         stream.read (title_buffer);
 
-
         // The last 5 bytes of the title can also be used for other purposes:
         // GBC feature and manufacturer code. If possible, we want to exclude
         // them from the title
