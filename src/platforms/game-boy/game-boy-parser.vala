@@ -18,6 +18,11 @@ public class Highscore.GameBoyParser : GameParser {
     private const uint8 OLD_LICENSEE_POST_SGB = 0x33;
     private const uint8 OLD_LICENSEE_NINTENDO = 0x01;
 
+    private const uint8[] MANUFACTURER_CODE_PREFIXES = { 'A', 'B', 'K', 'V' };
+    private const uint8[] MANUFACTURER_CODE_SUFFIXES = {
+        'D', 'E', 'F', 'H', 'I', 'J', 'K', 'P', 'S', 'X', 'Y'
+    };
+
     private GameBoyHeader header;
 
     public GameBoyParser (Platform platform, File file) {
@@ -32,10 +37,22 @@ public class Highscore.GameBoyParser : GameParser {
         var title_buffer = new uint8[TITLE_LENGTH];
         stream.read (title_buffer);
 
-        uint8 gbc_features = title_buffer[0xF];
 
-        if (gbc_features == GBC_SUPPORTED || gbc_features == GBC_REQUIRED)
-            title_buffer[0xF] = 0;
+        // The last 5 bytes of the title can also be used for other purposes:
+        // GBC feature and manufacturer code. If possible, we want to exclude
+        // them from the title
+        uint8 gbc_features = title_buffer[0xF];
+        if (gbc_features == GBC_SUPPORTED || gbc_features == GBC_REQUIRED) {
+            // Try our best to guess if the last 4 bytes are the manufacturer
+            // code rather than a part of the title, and cut it off
+            if (title_buffer[TITLE_LENGTH - 5] in MANUFACTURER_CODE_PREFIXES &&
+                title_buffer[TITLE_LENGTH - 2] in MANUFACTURER_CODE_SUFFIXES) {
+                title_buffer[TITLE_LENGTH - 5] = 0;
+            } else {
+                // Otherwise, just cut off the GBC features byte
+                title_buffer[TITLE_LENGTH - 1] = 0;
+            }
+        }
 
         var new_licensee = new uint8[NEW_LICENSEE_LENGTH];
         stream.read (new_licensee);
@@ -52,7 +69,7 @@ public class Highscore.GameBoyParser : GameParser {
         ) == 0;
 
         header = {
-            game_boy_title: (string) title_buffer,
+            title: (string) title_buffer,
             supports_sgb: sgb_features == SGB_SUPPORTED &&
                           old_licensee == OLD_LICENSEE_POST_SGB,
             supports_gbc: gbc_features == GBC_SUPPORTED ||
