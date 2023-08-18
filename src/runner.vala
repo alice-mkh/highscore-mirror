@@ -121,6 +121,12 @@ public class Highscore.Runner : Object {
             return false;
 
         core.run_frame ();
+
+        player.setup (
+            (uint8) core.get_channels (),
+            (uint32) core.get_sample_rate ()
+        );
+
         player.run_frame ();
 
         redraw ();
