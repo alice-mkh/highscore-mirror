@@ -1,15 +1,15 @@
 # Swedish translation for highscore.
-# Copyright © 2016-2022 highscore's COPYRIGHT HOLDER
+# Copyright © 2016-2023 highscore's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-games package.
-# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2016, 2017, 2018, 2019, 2020, 2021, 2022.
+# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023.
 # Josef Andersson <l10nl18nsweja@gmail.com>, 2016, 2017.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-10-04 22:35+0000\n"
-"PO-Revision-Date: 2022-10-05 01:16+0200\n"
+"POT-Creation-Date: 2023-04-06 08:57+0000\n"
+"PO-Revision-Date: 2023-08-21 12:27+0200\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.3.2\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:46
@@ -392,7 +392,7 @@ msgid "None"
 msgstr "Ingen"
 
 #: src/preferences/preferences-page-platforms.ui:5
-#: src/ui/collection-view.ui:269
+#: src/ui/collection-view.ui:275
 msgid "Platforms"
 msgstr "Plattformar"
 
@@ -483,7 +483,7 @@ msgstr "Din mappning kommer gå förlorad"
 #: src/ui/application.vala:163 src/ui/application.vala:200
 #: src/ui/application.vala:215 src/ui/application.vala:245
 #: src/ui/application.vala:376 src/ui/collection-action-window.ui:26
-#: src/ui/collection-view.ui:194 src/ui/display-view.vala:523
+#: src/ui/collection-view.ui:200 src/ui/display-view.vala:523
 #: src/ui/display-view.vala:663
 msgid "_Cancel"
 msgstr "_Avbryt"
@@ -634,7 +634,7 @@ msgid "Add to Collection"
 msgstr "Lägg till i samling"
 
 #: src/ui/collection-action-window.ui:45 src/ui/collection-view.ui:66
-#: src/ui/collection-view.ui:172 src/ui/collection-view.ui:202
+#: src/ui/collection-view.ui:172 src/ui/collection-view.ui:208
 msgid "Search"
 msgstr "Sök"
 
@@ -716,8 +716,8 @@ msgstr "Välj spel"
 msgid "Rename Collection"
 msgstr "Byt namn på samling"
 
-#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
-#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:77
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:373
+#: src/ui/snapshot-row.ui:102 src/ui/snapshots-list.ui:82
 msgid "_Rename"
 msgstr "_Byt namn"
 
@@ -725,64 +725,68 @@ msgstr "_Byt namn"
 msgid "Collection menu"
 msgstr "Samlingsmeny"
 
-#: src/ui/collection-view.ui:236
+#: src/ui/collection-view.ui:189 src/ui/collection-view.vala:560
+msgid "Click on items to select them"
+msgstr "Klicka på objekt för att markera dem"
+
+#: src/ui/collection-view.ui:242
 msgid "Try a different search."
 msgstr "Försök med en annan sökning."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
+#: src/ui/collection-view.ui:248 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Inga spel hittades"
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:243
+#: src/ui/collection-view.ui:249
 msgid ""
 "Install games or add directories containing games to your search sources."
 msgstr ""
 "Installera spel eller lägg till kataloger som innehåller spel till dina "
 "sökkällor."
 
-#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
+#: src/ui/collection-view.ui:260 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Spel"
 
-#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
+#: src/ui/collection-view.ui:290 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Samlingar"
 
-#: src/ui/collection-view.ui:325
+#: src/ui/collection-view.ui:331
 msgid "_Import Save Data…"
 msgstr "_Importera sparningsdata…"
 
-#: src/ui/collection-view.ui:329
+#: src/ui/collection-view.ui:335
 msgid "E_xport Save Data…"
 msgstr "E_xportera sparningsdata…"
 
-#: src/ui/collection-view.ui:335
+#: src/ui/collection-view.ui:341
 msgid "Pr_eferences"
 msgstr "I_nställningar"
 
-#: src/ui/collection-view.ui:339
+#: src/ui/collection-view.ui:345
 msgid "_Keyboard Shortcuts"
 msgstr "_Tangentbordsgenvägar"
 
-#: src/ui/collection-view.ui:343
+#: src/ui/collection-view.ui:349
 msgid "_Help"
 msgstr "_Hjälp"
 
-#: src/ui/collection-view.ui:347
+#: src/ui/collection-view.ui:353
 msgid "_About Highscore"
 msgstr "_Om Highscore"
 
-#: src/ui/collection-view.ui:355
+#: src/ui/collection-view.ui:361
 msgid "Select All"
 msgstr "Markera alla"
 
-#: src/ui/collection-view.ui:359
+#: src/ui/collection-view.ui:365
 msgid "Select None"
 msgstr "Markera inget"
 
-#: src/ui/collection-view.ui:371
+#: src/ui/collection-view.ui:377
 msgid "R_emove"
 msgstr "_Ta bort"
 
@@ -796,10 +800,6 @@ msgid "Selected %d item"
 msgid_plural "Selected %d items"
 msgstr[0] "%d objekt markerat"
 msgstr[1] "%d objekt markerade"
-
-#: src/ui/collection-view.vala:560
-msgid "Click on items to select them"
-msgstr "Klicka på objekt för att markera dem"
 
 #: src/ui/display-view.ui:36
 msgid "Restore"
@@ -1109,7 +1109,7 @@ msgstr "Ta bort markerade spel från favoriter"
 msgid "Add selected games to favorites"
 msgstr "Lägg till markerade spel till favoriter"
 
-#: src/ui/snapshot-row.ui:78
+#: src/ui/snapshot-row.ui:80
 msgid "Name"
 msgstr "Namn"
 
@@ -1128,7 +1128,7 @@ msgstr "%X"
 #: src/ui/snapshot-row.vala:83
 #, no-c-format
 msgid "Yesterday %X"
-msgstr "Igår %X"
+msgstr "I går %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
@@ -1164,11 +1164,11 @@ msgstr "Ogiltigt namn"
 msgid "A snapshot with this name already exists"
 msgstr "Det finns redan en ögonblicksbild med detta namn"
 
-#: src/ui/snapshots-list.ui:55
+#: src/ui/snapshots-list.ui:58
 msgid "Create new snapshot"
 msgstr "Skapa ny ögonblicksbild"
 
-#: src/ui/snapshots-list.ui:84
+#: src/ui/snapshots-list.ui:89
 msgid "_Delete"
 msgstr "_Ta bort"
 
