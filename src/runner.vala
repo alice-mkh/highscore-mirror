@@ -19,35 +19,51 @@ public class Highscore.Runner : Object {
     public bool uses_pointer { get; set; }
     public CursorType cursor { get; set; default = DEFAULT; }
 
+    public Gdk.Texture texture { get; private set; }
+    public bool flipped { get; private set; }
+
     private uint main_loop;
 
-    private uint width;
-    private uint height;
-    private Hs.PixelFormat format;
+    private Renderer? renderer;
     private PaPlayer player;
     private RunnerDelegate delegate;
-
-    private uint8[] frame_buffer;
 
     public Runner (Hs.Core core, Game game) {
         Object (game: game);
 
         _core = core;
 
-        core.request_framebuffer.connect ((width, height, format) => {
-            this.width = width;
-            this.height = height;
-            this.format = format;
+        core.create_software_context.connect ((width, height, format) => {
+            if (renderer != null)
+                return null;
 
-            frame_buffer = new uint8[height * width * format.get_pixel_size ()];
+            renderer = new SoftwareRenderer (width, height, format);
+            renderer.invalidated.connect (renderer_invalidated_cb);
 
-            return frame_buffer;
+            return renderer as Hs.SoftwareContext;
+        });
+
+        core.create_gl_context.connect ((profile, major_version, minor_version, flags) => {
+            if (renderer != null)
+                return null;
+
+            renderer = new OpenGLRenderer (profile, major_version, minor_version, flags);
+            renderer.invalidated.connect (renderer_invalidated_cb);
+
+            return renderer as Hs.GLContext;
         });
 
         player = new PaPlayer ();
         core.play_samples.connect (player.add_samples);
 
         delegate = create_delegate ();
+    }
+
+    private void renderer_invalidated_cb () {
+        texture = renderer.get_texture ();
+        flipped = renderer.is_flipped ();
+
+        redraw ();
     }
 
     ~Runner () {
@@ -122,14 +138,15 @@ public class Highscore.Runner : Object {
 
         core.run_frame ();
 
+        if (renderer != null)
+            renderer.run_frame ();
+
         player.setup (
             (uint8) core.get_channels (),
             (uint32) core.get_sample_rate ()
         );
 
         player.run_frame ();
-
-        redraw ();
 
         return true;
     }
@@ -190,12 +207,11 @@ public class Highscore.Runner : Object {
             core.save_state (savestate_file.get_path ());
 
             // Screenshot
-            var texture = get_texture ();
             var downloader = new Gdk.TextureDownloader (texture);
             downloader.set_format (R8G8B8);
 
-            size_t stride;
-            var bytes = downloader.download_bytes (out stride);
+            size_t rowstride;
+            var bytes = downloader.download_bytes (out rowstride);
 
             var pixbuf = new Gdk.Pixbuf.from_data (
                 bytes.get_data (),
@@ -204,7 +220,7 @@ public class Highscore.Runner : Object {
                 8,
                 texture.get_width (),
                 texture.get_height (),
-                (int) stride
+                (int) rowstride
             );
 
             var screenshot_file = save_dir.get_child (@"$(game.uid).png");
@@ -221,6 +237,7 @@ public class Highscore.Runner : Object {
             keyfile.set_string ("Metadata", "Platform", game.platform.prefix);
 //            keyfile.set_string ("Metadata", "Core", core.name);
 
+            keyfile.set_boolean ("Screenshot", "Flipped", flipped);
             keyfile.set_double ("Screenshot", "Aspect Ratio", get_aspect_ratio ());
 
             delegate.save_state (keyfile);
@@ -260,48 +277,6 @@ public class Highscore.Runner : Object {
 
             return false;
         }
-    }
-
-    public Gdk.Texture get_texture () {
-        Hs.Rectangle screen_rect = {};
-        size_t rowstride = core.get_row_stride ();
-
-        if (!core.get_screen_rect (out screen_rect))
-            screen_rect.init (0, 0, (int) width, (int) height);
-
-        var bytes = new Bytes (frame_buffer);
-
-        if (screen_rect.x != 0 || screen_rect.y != 0 ||
-            screen_rect.width != width || screen_rect.height != height) {
-            int pixel_size = format.get_pixel_size ();
-            size_t offset = screen_rect.y * rowstride + screen_rect.x * pixel_size;
-            size_t size = rowstride * (screen_rect.height - 1) + screen_rect.width * pixel_size;
-            bytes = new Bytes.from_bytes (bytes, offset, size);
-        }
-
-        Gdk.MemoryFormat gdk_format;
-
-        switch (format) {
-            case RGB888:
-                gdk_format = R8G8B8;
-                break;
-            case XRGB8888:
-                gdk_format = R8G8B8A8_PREMULTIPLIED;
-                break;
-            case XRGB8888_REV:
-                gdk_format = B8G8R8A8_PREMULTIPLIED;
-                break;
-            default:
-                assert_not_reached ();
-        }
-
-        return new Gdk.MemoryTexture (
-            screen_rect.width,
-            screen_rect.height,
-            gdk_format,
-            bytes,
-            rowstride
-        );
     }
 
     public double get_aspect_ratio () {

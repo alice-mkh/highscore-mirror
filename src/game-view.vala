@@ -180,7 +180,10 @@ public class Highscore.GameView : Gtk.Widget {
         if (runner == null)
             return;
 
-        var texture = runner.get_texture ();
+        var texture = runner.texture;
+
+        if (texture == null)
+            return;
 
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
@@ -188,6 +191,11 @@ public class Highscore.GameView : Gtk.Widget {
         Graphene.Rect rect = get_game_rect ();
 
         snapshot.scale (1.0f / scale_factor, 1.0f / scale_factor);
+
+        if (runner.flipped) {
+            snapshot.translate ({ 0, widget_height });
+            snapshot.scale (1.0f, -1.0f);
+        }
 
         if (rect.size.width > texture.width || rect.size.height > texture.height) {
             float lower_scale = float.max (1, Math.ceilf (float.min (

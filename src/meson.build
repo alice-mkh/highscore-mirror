@@ -28,9 +28,12 @@ highscore_sources = [
   'game.vala',
   'game-parser.vala',
   'game-view.vala',
+  'opengl-renderer.vala',
+  'pa-player.vala',
+  'renderer.vala',
   'runner.vala',
   'runner-delegate.vala',
-  'pa-player.vala',
+  'software-renderer.vala',
   'window.vala',
 
   'main.vala',
@@ -38,19 +41,19 @@ highscore_sources = [
 
 highscore_deps = [
   config_dep,
-
-  cc.find_library('m', required : false),
+  gee,
   gio,
   gmodule,
   gtk,
-  gee,
   libadwaita,
   libhighscore,
   libmanette,
+  dependency('gl'),
   dependency('libpulse-simple'),
   dependency('samplerate'),
-
+  dependency('sdl2'),
   valac.find_library('linux'),
+  cc.find_library('m', required : false),
 ]
 
 highscore_sources += gnome.compile_resources('highscore-resources',
