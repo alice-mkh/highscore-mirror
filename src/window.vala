@@ -23,6 +23,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         action_set_enabled ("game.reset", false);
         action_set_enabled ("game.save-state", false);
         action_set_enabled ("game.load-state", false);
+        action_set_enabled ("game.screenshot", false);
     }
 
     static construct {
@@ -52,6 +53,12 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
             self.runner.load_state ();
             self.view.grab_focus ();
+        });
+
+        install_action ("game.screenshot", null, widget => {
+            var self = widget as Window;
+
+            self.take_screenshot.begin ();
         });
     }
 
@@ -89,6 +96,8 @@ public class Highscore.Window : Adw.ApplicationWindow {
         filter.name = _("Games");
         filters.append (filter);
         dialog.filters = filters;
+
+        dialog.title = _("Open Game");
 
         try {
             file = yield dialog.open (this, null);
@@ -177,5 +186,68 @@ public class Highscore.Window : Adw.ApplicationWindow {
         action_set_enabled ("game.reset", true);
         action_set_enabled ("game.save-state", true);
         action_set_enabled ("game.load-state", true);
+        action_set_enabled ("game.screenshot", true);
+    }
+
+    private async void take_screenshot () {
+        var texture = runner.texture;
+        bool flipped = runner.flipped;
+
+        var dialog = new Gtk.FileDialog ();
+        File? file = null;
+
+        dialog.title = _("Save Screenshot");
+        dialog.initial_name = "screenshot.png";
+
+        try {
+            file = yield dialog.save (this, null);
+        } catch (Gtk.DialogError e) {
+            return;
+        } catch (Error e) {
+            critical ("Couldn't save screenshot: %s", e.message);
+        }
+
+        if (file == null)
+            return;
+
+        // Screenshot
+        var downloader = new Gdk.TextureDownloader (texture);
+        downloader.set_format (R8G8B8);
+
+        size_t rowstride;
+        var bytes = downloader.download_bytes (out rowstride);
+
+        if (flipped) {
+            size_t height = texture.get_height ();
+            size_t size = height * rowstride;
+
+            var flipped_pixels = new uint8[size];
+
+            for (size_t line = 0; line < height; line++) {
+                Posix.memcpy (
+                    &flipped_pixels[line * rowstride],
+                    &bytes.get_data ()[(height - line - 1) * rowstride],
+                    rowstride
+                );
+            }
+
+            bytes = new Bytes (flipped_pixels);
+        }
+
+        var pixbuf = new Gdk.Pixbuf.from_data (
+            bytes.get_data (),
+            RGB,
+            false,
+            8,
+            texture.get_width (),
+            texture.get_height (),
+            (int) rowstride
+        );
+
+        try {
+            pixbuf.save (file.get_path (), "png", null);
+        } catch (Error e) {
+            critical ("Failed to save screenshot: %s", e.message);
+        }
     }
 }
