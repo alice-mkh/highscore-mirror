@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.Runner : Object {
+public class Highscore.Runner : Object, Hs.Frontend {
     public enum CursorType {
         DEFAULT,
         CROSSHAIR,
@@ -32,31 +32,34 @@ public class Highscore.Runner : Object {
         Object (game: game);
 
         _core = core;
-
-        core.create_software_context.connect ((width, height, format) => {
-            if (renderer != null)
-                return null;
-
-            renderer = new SoftwareRenderer (width, height, format);
-            renderer.invalidated.connect (renderer_invalidated_cb);
-
-            return renderer as Hs.SoftwareContext;
-        });
-
-        core.create_gl_context.connect ((profile, major_version, minor_version, flags) => {
-            if (renderer != null)
-                return null;
-
-            renderer = new OpenGLRenderer (profile, major_version, minor_version, flags);
-            renderer.invalidated.connect (renderer_invalidated_cb);
-
-            return renderer as Hs.GLContext;
-        });
+        core.frontend = this;
 
         player = new PaPlayer ();
-        core.play_samples.connect (player.add_samples);
-
         delegate = create_delegate ();
+    }
+
+    public void play_samples (int16[] samples) {
+        player.add_samples (samples);
+    }
+
+    public Hs.SoftwareContext? create_software_context (uint width, uint height, Hs.PixelFormat format) {
+        if (renderer != null)
+            return null;
+
+        renderer = new SoftwareRenderer (width, height, format);
+        renderer.invalidated.connect (renderer_invalidated_cb);
+
+        return renderer as Hs.SoftwareContext;
+    }
+
+    public Hs.GLContext? create_gl_context (Hs.GLProfile profile, int major_version, int minor_version, Hs.GLFlags flags) {
+        if (renderer != null)
+            return null;
+
+        renderer = new OpenGLRenderer (profile, major_version, minor_version, flags);
+        renderer.invalidated.connect (renderer_invalidated_cb);
+
+        return renderer as Hs.GLContext;
     }
 
     private void renderer_invalidated_cb () {
