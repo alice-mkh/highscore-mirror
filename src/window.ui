@@ -6,6 +6,7 @@
     <property name="default-width">800</property>
     <property name="default-height">600</property>
     <property name="title" translatable="yes">Highscore</property>
+    <signal name="notify::is-active" handler="notify_active_cb"/>
     <property name="content">
       <object class="GtkStack" id="stack">
         <property name="transition-type">crossfade</property>

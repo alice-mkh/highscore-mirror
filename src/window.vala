@@ -55,6 +55,26 @@ public class Highscore.Window : Adw.ApplicationWindow {
         });
     }
 
+    protected override bool close_request () {
+        if (runner != null) {
+            runner.save_state ();
+            runner.stop ();
+        }
+
+        return Gdk.EVENT_PROPAGATE;
+    }
+
+    [GtkCallback]
+    private void notify_active_cb () {
+        if (runner == null)
+            return;
+
+        if (is_active)
+            runner.resume ();
+        else
+            runner.pause ();
+    }
+
     private async void open_game () {
         var dialog = new Gtk.FileDialog ();
         File? file = null;
@@ -143,6 +163,9 @@ public class Highscore.Window : Adw.ApplicationWindow {
         if (!runner.load_state ())
             runner.reset ();
 
+        if (!is_active)
+            runner.pause ();
+
         platform_area.child = runner.get_header_widget ();
         platform_area.visible = platform_area.child != null;
 
@@ -154,14 +177,5 @@ public class Highscore.Window : Adw.ApplicationWindow {
         action_set_enabled ("game.reset", true);
         action_set_enabled ("game.save-state", true);
         action_set_enabled ("game.load-state", true);
-    }
-
-    protected override bool close_request () {
-        if (runner != null) {
-            runner.save_state ();
-            runner.stop ();
-        }
-
-        return Gdk.EVENT_PROPAGATE;
     }
 }
