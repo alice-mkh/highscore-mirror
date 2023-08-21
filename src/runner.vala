@@ -62,6 +62,15 @@ public class Highscore.Runner : Object, Hs.Frontend {
         return renderer as Hs.GLContext;
     }
 
+    public string get_cache_path () {
+        return Path.build_filename (
+            Environment.get_user_cache_dir (),
+            "highscore",
+            core.name,
+            null
+        );
+    }
+
     private void renderer_invalidated_cb () {
         texture = renderer.get_texture ();
         flipped = renderer.is_flipped ();

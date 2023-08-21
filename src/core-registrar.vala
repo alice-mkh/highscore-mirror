@@ -47,7 +47,12 @@ private class Highscore.CoreRegistrar : TypeModule {
         if (!loaded)
             load ();
 
-        var object = Object.new (type, platform: platform);
+        var object = Object.new (
+            type,
+            name: name,
+            platform: platform
+        );
+
         if (!(object is Hs.Core))
             throw new CoreError.NOT_A_CORE ("Couldn’t create a new instance of core in “%s”.", module_path);
 
