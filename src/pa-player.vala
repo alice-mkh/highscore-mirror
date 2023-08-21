@@ -20,7 +20,6 @@ public class Highscore.PaPlayer : Object {
         }
 
         buffer = new Array<int16> ();
-        buffer_mutex = Mutex ();
     }
 
     public void setup (uint8 channels, uint32 sample_rate) {
@@ -71,10 +70,12 @@ public class Highscore.PaPlayer : Object {
         if (buffer.length == 0)
             return;
 
+        buffer_mutex.lock ();
         size_t length = buffer.length * sizeof (int16);
 
         // This variable is necessary, otherwise the stolen data is leaked
         var data = buffer.steal ();
         simple.write (data, length, null);
+        buffer_mutex.unlock ();
     }
 }
