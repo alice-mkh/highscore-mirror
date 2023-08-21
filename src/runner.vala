@@ -2,7 +2,7 @@
 
 public class Highscore.Runner : Object {
     private class Frontend : Object, Hs.Frontend {
-        private Runner runner;
+        private weak Runner runner;
 
         public Frontend (Runner runner) {
             this.runner = runner;
