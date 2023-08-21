@@ -204,9 +204,8 @@ public class Highscore.Runner : Object {
     public File get_save_dir () {
         var data_dir = Environment.get_user_data_dir ();
         var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
-        var save_dir_file = File.new_for_path (save_dir_path);
 
-        return save_dir_file;
+        return File.new_for_path (save_dir_path);
     }
 
     private File get_save_location () throws Error {
@@ -259,7 +258,7 @@ public class Highscore.Runner : Object {
 
             keyfile.set_string ("Metadata", "Creation Date", new DateTime.now ().to_string ());
             keyfile.set_string ("Metadata", "Platform", game.platform.prefix);
-//            keyfile.set_string ("Metadata", "Core", core.name);
+            keyfile.set_string ("Metadata", "Core", core.name);
 
             keyfile.set_boolean ("Screenshot", "Flipped", flipped);
             keyfile.set_double ("Screenshot", "Aspect Ratio", get_aspect_ratio ());
