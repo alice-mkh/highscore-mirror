@@ -141,6 +141,8 @@ public class Highscore.Runner : Object {
         Source.remove (main_loop);
         main_loop = 0;
 
+        core.pause ();
+
         delegate.pause ();
     }
 
@@ -154,6 +156,8 @@ public class Highscore.Runner : Object {
         source.set_callback (run_frame);
 
         main_loop = source.attach ();
+
+        core.resume ();
     }
 
     public File get_save_dir () {
