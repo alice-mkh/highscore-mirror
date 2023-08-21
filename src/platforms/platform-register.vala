@@ -128,6 +128,15 @@ private class Highscore.PlatformRegister : Object {
         add_platform (platform);
 
         platform = new Platform (
+            NINTENDO_64,
+            _("Nintendo 64"),
+            "application/x-n64-rom",
+            "nintendo-64"
+        );
+        platform.runner_delegate_type = typeof (Nintendo64RunnerDelegate);
+        add_platform (platform);
+
+        platform = new Platform (
             FAMICOM_DISK_SYSTEM,
             /* translators: only released in eastern Asia */
             _("Famicom Disk System"),
