@@ -1,6 +1,47 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.Runner : Object, Hs.Frontend {
+public class Highscore.Runner : Object {
+    private class Frontend : Object, Hs.Frontend {
+        private Runner runner;
+
+        public Frontend (Runner runner) {
+            this.runner = runner;
+        }
+
+        public void play_samples (int16[] samples) {
+            runner.player.add_samples (samples);
+        }
+
+        public Hs.SoftwareContext? create_software_context (uint width, uint height, Hs.PixelFormat format) {
+            if (runner.renderer != null)
+                return null;
+
+            runner.renderer = new SoftwareRenderer (width, height, format);
+            runner.renderer.invalidated.connect (runner.renderer_invalidated_cb);
+
+            return runner.renderer as Hs.SoftwareContext;
+        }
+
+        public Hs.GLContext? create_gl_context (Hs.GLProfile profile, int major_version, int minor_version, Hs.GLFlags flags) {
+            if (runner.renderer != null)
+                return null;
+
+            runner.renderer = new OpenGLRenderer (profile, major_version, minor_version, flags);
+            runner.renderer.invalidated.connect (runner.renderer_invalidated_cb);
+
+            return runner.renderer as Hs.GLContext;
+        }
+
+        public string get_cache_path () {
+            return Path.build_filename (
+                Environment.get_user_cache_dir (),
+                "highscore",
+                runner.core.name,
+                null
+            );
+        }
+    }
+
     public enum CursorType {
         DEFAULT,
         CROSSHAIR,
@@ -26,49 +67,20 @@ public class Highscore.Runner : Object, Hs.Frontend {
 
     private Renderer? renderer;
     private PaPlayer player;
+    private Frontend frontend;
     private RunnerDelegate delegate;
 
     public Runner (Hs.Core core, Game game) {
         Object (game: game);
 
         _core = core;
-        core.frontend = this;
+
+        frontend = new Frontend (this);
+        core.frontend = frontend;
 
         player = new PaPlayer ();
+
         delegate = create_delegate ();
-    }
-
-    public void play_samples (int16[] samples) {
-        player.add_samples (samples);
-    }
-
-    public Hs.SoftwareContext? create_software_context (uint width, uint height, Hs.PixelFormat format) {
-        if (renderer != null)
-            return null;
-
-        renderer = new SoftwareRenderer (width, height, format);
-        renderer.invalidated.connect (renderer_invalidated_cb);
-
-        return renderer as Hs.SoftwareContext;
-    }
-
-    public Hs.GLContext? create_gl_context (Hs.GLProfile profile, int major_version, int minor_version, Hs.GLFlags flags) {
-        if (renderer != null)
-            return null;
-
-        renderer = new OpenGLRenderer (profile, major_version, minor_version, flags);
-        renderer.invalidated.connect (renderer_invalidated_cb);
-
-        return renderer as Hs.GLContext;
-    }
-
-    public string get_cache_path () {
-        return Path.build_filename (
-            Environment.get_user_cache_dir (),
-            "highscore",
-            core.name,
-            null
-        );
     }
 
     private void renderer_invalidated_cb () {
