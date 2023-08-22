@@ -33,6 +33,7 @@
         "*.a"
     ],
     "modules" : [
+        "flatpak/glu-9.json",
         {
             "name" : "manette",
             "buildsystem" : "meson",
@@ -100,6 +101,17 @@
                 {
                     "type" : "git",
                     "url" : "https://github.com/alice-mkh/mgba.git",
+                    "branch" : "highscore"
+                }
+            ]
+        },
+        {
+            "name" : "mupen64plus",
+            "buildsystem" : "meson",
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://github.com/alice-mkh/mupen64plus-highscore.git",
                     "branch" : "highscore"
                 }
             ]
