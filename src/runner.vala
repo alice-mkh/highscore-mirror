@@ -216,7 +216,7 @@ public class Highscore.Runner : Object {
         return save_dir.get_child (@"$(game.uid).save");
     }
 
-    public void save_state () {
+    public async void save_state () {
         try {
             var save_dir = get_save_dir ();
             if (!save_dir.query_exists ())
@@ -227,7 +227,7 @@ public class Highscore.Runner : Object {
 
             // Savestate
             var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
-            core.save_state (savestate_file.get_path ());
+            yield core.save_state (savestate_file.get_path (), null);
 
             // Screenshot
             var downloader = new Gdk.TextureDownloader (texture);
@@ -271,7 +271,7 @@ public class Highscore.Runner : Object {
         }
     }
 
-    public bool load_state () {
+    public async bool load_state () {
         try {
             var save_dir = get_save_dir ();
             if (!save_dir.query_exists ())
@@ -286,7 +286,7 @@ public class Highscore.Runner : Object {
                 return false;
 
             // Savestate
-            core.load_state (savestate_file.get_path ());
+            yield core.load_state (savestate_file.get_path (), null);
 
             // Metadata
             var keyfile = new KeyFile ();

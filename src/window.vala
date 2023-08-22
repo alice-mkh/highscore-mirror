@@ -26,6 +26,22 @@ public class Highscore.Window : Adw.ApplicationWindow {
         action_set_enabled ("game.screenshot", false);
     }
 
+    private async void save_and_reset () {
+        yield runner.save_state ();
+        runner.reset ();
+        view.grab_focus ();
+    }
+
+    private async void save () {
+        yield runner.save_state ();
+        view.grab_focus ();
+    }
+
+    private async void load () {
+        yield runner.load_state ();
+        view.grab_focus ();
+    }
+
     static construct {
         install_action ("game.open", null, widget => {
             var self = widget as Window;
@@ -36,23 +52,19 @@ public class Highscore.Window : Adw.ApplicationWindow {
         install_action ("game.reset", null, widget => {
             var self = widget as Window;
 
-            self.runner.reset ();
-
-            self.view.grab_focus ();
+            self.save_and_reset.begin ();
         });
 
         install_action ("game.save-state", null, widget => {
             var self = widget as Window;
 
-            self.runner.save_state ();
-            self.view.grab_focus ();
+            self.save.begin ();
         });
 
         install_action ("game.load-state", null, widget => {
             var self = widget as Window;
 
-            self.runner.load_state ();
-            self.view.grab_focus ();
+            self.load.begin ();
         });
 
         install_action ("game.screenshot", null, widget => {
@@ -63,12 +75,16 @@ public class Highscore.Window : Adw.ApplicationWindow {
     }
 
     protected override bool close_request () {
-        if (runner != null) {
-            runner.save_state ();
-            runner.stop ();
-        }
+        if (runner == null)
+            return Gdk.EVENT_PROPAGATE;
 
-        return Gdk.EVENT_PROPAGATE;
+        runner.save_state.begin (() => {
+            runner.stop ();
+            runner = null;
+            close ();
+        });
+
+        return Gdk.EVENT_STOP;
     }
 
     [GtkCallback]
@@ -111,7 +127,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             return;
 
         if (runner != null) {
-            runner.save_state ();
+            yield runner.save_state ();
             runner.stop ();
             runner = null;
         }
@@ -169,7 +185,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         view.runner = runner;
 
         runner.start ();
-        if (!runner.load_state ())
+        if (!yield runner.load_state ())
             runner.reset ();
 
         if (!is_active)
