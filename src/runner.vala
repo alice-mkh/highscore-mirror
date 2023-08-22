@@ -293,7 +293,7 @@ public class Highscore.Runner : Object {
 
             keyfile.save_to_file (metadata_file.get_path ());
         } catch (Error e) {
-            warning ("Couldn't save screenshot: %s", e.message);
+            warning ("Couldn't save state: %s", e.message);
         }
     }
 
