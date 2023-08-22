@@ -40,6 +40,32 @@ public class Highscore.Runner : Object {
                 null
             );
         }
+
+        public void log (Hs.LogLevel level, string message) {
+            LogLevelFlags flags;
+
+            switch (level) {
+                case DEBUG:
+                    flags = LEVEL_DEBUG;
+                    break;
+                case INFO:
+                    flags = LEVEL_INFO;
+                    break;
+                case MESSAGE:
+                    flags = LEVEL_MESSAGE;
+                    break;
+                case WARNING:
+                    flags = LEVEL_WARNING;
+                    break;
+                case CRITICAL:
+                    flags = LEVEL_CRITICAL;
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+
+            GLib.log (runner.core.name, flags, message);
+        }
     }
 
     public enum CursorType {
