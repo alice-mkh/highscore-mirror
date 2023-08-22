@@ -1,0 +1,11 @@
+{
+    "name" : "mupen64plus",
+    "buildsystem" : "meson",
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://github.com/alice-mkh/mupen64plus-highscore.git",
+            "branch" : "highscore"
+        }
+    ]
+}

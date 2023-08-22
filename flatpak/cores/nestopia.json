@@ -1,0 +1,17 @@
+{
+    "name" : "nestopia",
+    "no-autogen" : true,
+    "no-make-install" : true,
+    "post-install" : [
+        "mkdir -p /app/lib/highscore/cores",
+        "install -m644 -p nestopia-highscore.so /app/lib/highscore/cores/",
+        "install -m644 -p nestopia.highscore /app/lib/highscore/cores/"
+    ],
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://gitlab.com/alice-m/nestopia.git",
+            "branch" : "highscore"
+        }
+    ]
+}

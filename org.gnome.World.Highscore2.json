@@ -35,19 +35,6 @@
     "modules" : [
         "flatpak/glu-9.json",
         {
-            "name" : "manette",
-            "buildsystem" : "meson",
-            "config-opts" : [
-                "-Dgudev=disabled"
-            ],
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/libmanette.git"
-                }
-            ]
-        },
-        {
             "name" : "libhighscore",
             "buildsystem" : "meson",
             "sources" : [
@@ -58,78 +45,20 @@
                 }
             ]
         },
+        "flatpak/cores/gearsystem.json",
+        "flatpak/cores/mgba.json",
+        "flatpak/cores/mupen64plus.json",
+        "flatpak/cores/nestopia.json",
         {
-            "name" : "gearsystem",
+            "name" : "manette",
             "buildsystem" : "meson",
-            "subdir" : "platforms/highscore",
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://github.com/alice-mkh/Gearsystem.git",
-                    "branch" : "highscore"
-                }
-            ]
-        },
-        {
-            "name" : "mgba",
-            "buildsystem" : "cmake",
-            "config-opts": [
-                "-DUSE_DEBUGGERS=OFF",
-                "-DUSE_EDITLINE=OFF",
-                "-DUSE_GDB_STUB=OFF",
-                "-DUSE_ZLIB=OFF",
-                "-DUSE_MINIZIP=OFF",
-                "-DUSE_PNG=OFF",
-                "-DUSE_LIBZIP=OFF",
-                "-DUSE_SQLITE3=OFF",
-                "-DUSE_ELF=OFF",
-                "-DUSE_LUA=OFF",
-                "-DUSE_JSON_C=OFF",
-                "-DUSE_LZMA=OFF",
-                "-DUSE_DISCORD_RPC=OFF",
-                "-DENABLE_SCRIPTING=OFF",
-                "-DBUILD_QT=OFF",
-                "-DBUILD_SDL=OFF",
-                "-DBUILD_HIGHSCORE=ON",
-                "-DSKIP_LIBRARY=ON",
-                "-DCMAKE_BUILD_TYPE=Release"
-            ],
-            "cleanup" : [
-                "/share/doc/mGBA"
+            "config-opts" : [
+                "-Dgudev=disabled"
             ],
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://github.com/alice-mkh/mgba.git",
-                    "branch" : "highscore"
-                }
-            ]
-        },
-        {
-            "name" : "mupen64plus",
-            "buildsystem" : "meson",
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://github.com/alice-mkh/mupen64plus-highscore.git",
-                    "branch" : "highscore"
-                }
-            ]
-        },
-        {
-            "name" : "nestopia",
-            "no-autogen" : true,
-            "no-make-install" : true,
-            "post-install" : [
-                "mkdir -p /app/lib/highscore/cores",
-                "install -m644 -p nestopia-highscore.so /app/lib/highscore/cores/",
-                "install -m644 -p nestopia.highscore /app/lib/highscore/cores/"
-            ],
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://gitlab.com/alice-m/nestopia.git",
-                    "branch" : "highscore"
+                    "url" : "https://gitlab.gnome.org/GNOME/libmanette.git"
                 }
             ]
         },

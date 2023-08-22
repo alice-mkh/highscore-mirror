@@ -1,0 +1,12 @@
+{
+    "name" : "gearsystem",
+    "buildsystem" : "meson",
+    "subdir" : "platforms/highscore",
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://github.com/alice-mkh/Gearsystem.git",
+            "branch" : "highscore"
+        }
+    ]
+}
