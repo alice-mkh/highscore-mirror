@@ -10,12 +10,12 @@ public class Highscore.Application : Adw.Application {
 
     construct {
         ActionEntry[] action_entries = {
-            { "about", this.on_about_action },
-            { "preferences", this.on_preferences_action },
-            { "quit", this.quit }
+            { "about", on_about_action },
+            { "preferences", on_preferences_action },
+            { "quit", quit }
         };
-        this.add_action_entries (action_entries, this);
-        this.set_accels_for_action ("app.quit", {"<primary>q"});
+        add_action_entries (action_entries, this);
+        set_accels_for_action ("app.quit", {"<primary>q"});
     }
 
     protected override void startup () {
@@ -29,7 +29,7 @@ public class Highscore.Application : Adw.Application {
     protected override void activate () {
         base.activate ();
 
-        var win = this.active_window ?? new Highscore.Window (this);
+        var win = active_window ?? new Highscore.Window (this);
 
         win.present ();
     }
@@ -100,6 +100,6 @@ public class Highscore.Application : Adw.Application {
     }
 
     private void on_preferences_action () {
-        message ("app.preferences action activated");
+        new PreferencesWindow (active_window).present ();
     }
 }

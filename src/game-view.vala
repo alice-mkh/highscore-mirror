@@ -18,6 +18,9 @@ public class Highscore.GameView : Gtk.Widget {
 
                 runner.disconnect (redraw_id);
                 redraw_id = 0;
+
+                current_frame = null;
+                last_frame = null;
             }
 
             _runner = value;
@@ -39,17 +42,46 @@ public class Highscore.GameView : Gtk.Widget {
                     uses_pointer = runner.uses_pointer;
                 });
 
-                redraw_id = runner.redraw.connect (queue_draw);
+                redraw_id = runner.redraw.connect (() => {
+                    last_frame = current_frame;
+                    current_frame = {
+                        runner.texture,
+                        runner.get_aspect_ratio (),
+                        runner.flipped,
+                    };
+
+                    queue_draw ();
+                });
+
+                current_frame = {
+                    runner.texture,
+                    runner.get_aspect_ratio (),
+                    runner.flipped,
+                };
             }
         }
     }
 
     public bool uses_pointer { get; private set; }
 
+    private struct FrameInfo {
+        Gdk.Texture? texture;
+        double aspect_ratio;
+        bool flipped;
+    }
+
+    private FrameInfo? current_frame;
+    private FrameInfo? last_frame;
+
     private ulong redraw_id;
     private ulong uses_pointer_id;
     private ulong cursor_id;
     private Gtk.GestureDrag? drag_gesture;
+
+    private Settings settings;
+
+    public bool bilinear_filtering { get; set; }
+    public bool interframe_blending { get; set; }
 
     construct {
         focusable = true;
@@ -68,6 +100,14 @@ public class Highscore.GameView : Gtk.Widget {
             runner.key_released ((int) keycode - 8);
         });
         add_controller (controller);
+
+        settings = new Settings ("org.gnome.World.Highscore2");
+
+        settings.bind ("bilinear-filtering", this, "bilinear-filtering", GET);
+        settings.bind ("interframe-blending", this, "interframe-blending", GET);
+
+        notify["bilinear-filtering"].connect (queue_draw);
+        notify["interframe-blending"].connect (queue_draw);
     }
 
     ~GameView () {
@@ -152,22 +192,20 @@ public class Highscore.GameView : Gtk.Widget {
         cursor = null;
     }
 
-    private Graphene.Rect get_game_rect () {
-        double aspect_ratio = runner.get_aspect_ratio ();
-
+    private Graphene.Rect get_game_rect (FrameInfo frame) {
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
         double widget_aspect_ratio = widget_width / (double) widget_height;
 
         Graphene.Rect rect = {};
 
-        if (widget_aspect_ratio > aspect_ratio) {
-            rect.size.width = Math.ceilf (widget_height * (float) aspect_ratio);
+        if (widget_aspect_ratio > frame.aspect_ratio) {
+            rect.size.width = Math.ceilf (widget_height * (float) frame.aspect_ratio);
             rect.origin.x = Math.floorf ((widget_width - rect.size.width) / 2);
             rect.origin.y = 0;
             rect.size.height = widget_height;
         } else {
-            rect.size.height = Math.ceilf (widget_width / (float) aspect_ratio);
+            rect.size.height = Math.ceilf (widget_width / (float) frame.aspect_ratio);
             rect.origin.x = 0;
             rect.origin.y = Math.floorf ((widget_height - rect.size.height) / 2);
             rect.size.width = widget_width;
@@ -176,67 +214,82 @@ public class Highscore.GameView : Gtk.Widget {
         return rect;
     }
 
+
     protected override void snapshot (Gtk.Snapshot snapshot) {
-        if (runner == null)
+        if (current_frame == null)
             return;
 
-        var texture = runner.texture;
+        if (last_frame != null && interframe_blending) {
+            snapshot.push_cross_fade (0.5);
+            snapshot_frame (last_frame, snapshot);
+            snapshot.pop ();
+            snapshot_frame (current_frame, snapshot);
+            snapshot.pop ();
+        } else {
+            snapshot_frame (current_frame, snapshot);
+        }
+    }
 
-        if (texture == null)
+    private void snapshot_frame (FrameInfo frame, Gtk.Snapshot snapshot) {
+        if (frame.texture == null)
             return;
 
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
 
-        Graphene.Rect rect = get_game_rect ();
+        Graphene.Rect rect = get_game_rect (frame);
+
+        snapshot.save ();
 
         snapshot.scale (1.0f / scale_factor, 1.0f / scale_factor);
 
-        if (runner.flipped) {
+        if (frame.flipped) {
             snapshot.translate ({ 0, widget_height });
             snapshot.scale (1.0f, -1.0f);
         }
 
-        if (rect.size.width > texture.width || rect.size.height > texture.height) {
+        if (!bilinear_filtering && (rect.size.width > frame.texture.width || rect.size.height > frame.texture.height)) {
             float lower_scale = float.max (1, Math.ceilf (float.min (
-                widget_width / texture.width,
-                widget_height / texture.height
+                widget_width / frame.texture.width,
+                widget_height / frame.texture.height
             )));
 
             float upper_scale = float.max (1, 1 + Math.ceilf (float.min (
-                widget_width / texture.width,
-                widget_height / texture.height
+                widget_width / frame.texture.width,
+                widget_height / frame.texture.height
             )));
 
             Graphene.Rect intermediate_rect = {};
 
-            double upscale_amount_x = rect.size.width / (texture.width * lower_scale) - 1;
-            double upscale_amount_y = rect.size.height / (texture.height * lower_scale) - 1;
-            double downscale_amount_x = 1 - rect.size.width / (texture.width * upper_scale);
-            double downscale_amount_y = 1 - rect.size.height / (texture.height * upper_scale);
+            double upscale_amount_x = rect.size.width / (frame.texture.width * lower_scale) - 1;
+            double upscale_amount_y = rect.size.height / (frame.texture.height * lower_scale) - 1;
+            double downscale_amount_x = 1 - rect.size.width / (frame.texture.width * upper_scale);
+            double downscale_amount_y = 1 - rect.size.height / (frame.texture.height * upper_scale);
 
             intermediate_rect.origin.x = 0;
             intermediate_rect.origin.y = 0;
 
             if (upscale_amount_x < downscale_amount_x)
-                intermediate_rect.size.width = texture.width * lower_scale;
+                intermediate_rect.size.width = frame.texture.width * lower_scale;
             else
-                intermediate_rect.size.width = texture.width * upper_scale;
+                intermediate_rect.size.width = frame.texture.width * upper_scale;
 
             if (upscale_amount_y < downscale_amount_y)
-                intermediate_rect.size.height = texture.height * lower_scale;
+                intermediate_rect.size.height = frame.texture.height * lower_scale;
             else
-                intermediate_rect.size.height = texture.height * upper_scale;
+                intermediate_rect.size.height = frame.texture.height * upper_scale;
 
             snapshot.translate ({ rect.origin.x, rect.origin.y });
             snapshot.scale (
                 rect.size.width / intermediate_rect.size.width,
                 rect.size.height / intermediate_rect.size.height
             );
-            snapshot.append_scaled_texture (texture, NEAREST, intermediate_rect);
+            snapshot.append_scaled_texture (frame.texture, NEAREST, intermediate_rect);
         } else {
-            snapshot.append_scaled_texture (texture, TRILINEAR, rect);
+            snapshot.append_scaled_texture (frame.texture, TRILINEAR, rect);
         }
+
+        snapshot.restore ();
     }
 
     private inline double inverse_lerp (double a, double b, double t) {
@@ -244,7 +297,9 @@ public class Highscore.GameView : Gtk.Widget {
     }
 
     private void transform_coords (double in_x, double in_y, out double out_x, out double out_y) {
-        Graphene.Rect rect = get_game_rect ();
+        assert (current_frame != null);
+
+        Graphene.Rect rect = get_game_rect (current_frame);
 
         out_x = inverse_lerp (rect.origin.x, rect.origin.x + rect.size.width, in_x);
         out_y = inverse_lerp (rect.origin.y, rect.origin.y + rect.size.height, in_y);

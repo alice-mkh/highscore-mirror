@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscorePreferencesWindow" parent="AdwPreferencesWindow">
+    <property name="default-height">-1</property>
+    <child>
+      <object class="AdwPreferencesPage">
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Video</property>
+            <child>
+              <object class="AdwSwitchRow">
+                <property name="title" translatable="yes">Bilinear Filtering</property>
+                <property name="active" bind-source="HighscorePreferencesWindow" bind-property="bilinear-filtering" bind-flags="bidirectional"/>
+              </object>
+            </child>
+            <child>
+              <object class="AdwSwitchRow">
+                <property name="title" translatable="yes">Interframe Blending</property>
+                <property name="active" bind-source="HighscorePreferencesWindow" bind-property="interframe-blending" bind-flags="bidirectional"/>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

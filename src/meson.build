@@ -31,6 +31,7 @@ highscore_sources = [
   'game-view.vala',
   'opengl-renderer.vala',
   'pa-player.vala',
+  'preferences-window.vala',
   'renderer.vala',
   'runner.vala',
   'runner-delegate.vala',

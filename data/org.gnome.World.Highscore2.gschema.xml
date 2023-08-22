@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
 	<schema id="org.gnome.World.Highscore2" path="/org/gnome/World/Highscore2/">
+    <key name="bilinear-filtering" type="b">
+      <default>false</default>
+      <summary>Bilinear Filtering</summary>
+      <description>Whether to smooth the game view.</description>
+    </key>
+    <key name="interframe-blending" type="b">
+      <default>false</default>
+      <summary>Interframe Blending</summary>
+      <description>Whether to simulate screen ghosting for games that rely on it.</description>
+    </key>
 	</schema>
 </schemalist>
