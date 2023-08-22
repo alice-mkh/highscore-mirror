@@ -64,7 +64,7 @@ public class Highscore.Runner : Object {
                     assert_not_reached ();
             }
 
-            GLib.log (runner.core.name, flags, message);
+            log_structured (runner.core.name, flags, "MESSAGE", message);
         }
     }
 
