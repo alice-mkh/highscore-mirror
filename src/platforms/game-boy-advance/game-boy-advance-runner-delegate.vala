@@ -18,16 +18,16 @@ public class Highscore.GameBoyAdvanceRunnerDelegate : RunnerDelegate {
         key_mapping[Linux.Input.KEY_BACKSPACE] = SELECT;
 
         button_mapping = new HashTable<Gamepad.Button, Hs.GameBoyAdvanceButton> (direct_hash, direct_equal);
-        button_mapping[Gamepad.Button.DPAD_UP]     = UP;
-        button_mapping[Gamepad.Button.DPAD_DOWN]   = DOWN;
-        button_mapping[Gamepad.Button.DPAD_LEFT]   = LEFT;
-        button_mapping[Gamepad.Button.DPAD_RIGHT]  = RIGHT;
-        button_mapping[Gamepad.Button.FACE_BOTTOM] = B;
-        button_mapping[Gamepad.Button.FACE_RIGHT]  = A;
-        button_mapping[Gamepad.Button.L]           = L;
-        button_mapping[Gamepad.Button.R]           = R;
-        button_mapping[Gamepad.Button.START]       = START;
-        button_mapping[Gamepad.Button.SELECT]      = SELECT;
+        button_mapping[Gamepad.Button.UP]     = UP;
+        button_mapping[Gamepad.Button.DOWN]   = DOWN;
+        button_mapping[Gamepad.Button.LEFT]   = LEFT;
+        button_mapping[Gamepad.Button.RIGHT]  = RIGHT;
+        button_mapping[Gamepad.Button.SOUTH]  = B;
+        button_mapping[Gamepad.Button.EAST]   = A;
+        button_mapping[Gamepad.Button.L]      = L;
+        button_mapping[Gamepad.Button.R]      = R;
+        button_mapping[Gamepad.Button.START]  = START;
+        button_mapping[Gamepad.Button.SELECT] = SELECT;
     }
 
     public override bool key_pressed (int keycode) {

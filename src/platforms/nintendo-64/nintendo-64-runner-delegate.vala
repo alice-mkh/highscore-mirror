@@ -30,22 +30,22 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
         key_mapping[Linux.Input.KEY_ENTER]      = START;
 
         button_mapping = new HashTable<Gamepad.Button, Hs.Nintendo64Button> (direct_hash, direct_equal);
-        button_mapping[Gamepad.Button.DPAD_UP]     = UP;
-        button_mapping[Gamepad.Button.DPAD_DOWN]   = DOWN;
-        button_mapping[Gamepad.Button.DPAD_LEFT]   = LEFT;
-        button_mapping[Gamepad.Button.DPAD_RIGHT]  = RIGHT;
-        button_mapping[Gamepad.Button.FACE_BOTTOM] = A;
-        button_mapping[Gamepad.Button.FACE_LEFT]   = B;
-        button_mapping[Gamepad.Button.L]           = L;
-        button_mapping[Gamepad.Button.R]           = R;
-        button_mapping[Gamepad.Button.L2]          = Z;
-        button_mapping[Gamepad.Button.START]       = START;
+        button_mapping[Gamepad.Button.UP]    = UP;
+        button_mapping[Gamepad.Button.DOWN]  = DOWN;
+        button_mapping[Gamepad.Button.LEFT]  = LEFT;
+        button_mapping[Gamepad.Button.RIGHT] = RIGHT;
+        button_mapping[Gamepad.Button.SOUTH] = A;
+        button_mapping[Gamepad.Button.WEST]  = B;
+        button_mapping[Gamepad.Button.L]     = L;
+        button_mapping[Gamepad.Button.R]     = R;
+        button_mapping[Gamepad.Button.L2]    = Z;
+        button_mapping[Gamepad.Button.START] = START;
 
         c_button_mapping = new HashTable<Gamepad.Button, Hs.Nintendo64Button> (direct_hash, direct_equal);
-        c_button_mapping[Gamepad.Button.FACE_TOP]    = C_UP;
-        c_button_mapping[Gamepad.Button.FACE_BOTTOM] = C_DOWN;
-        c_button_mapping[Gamepad.Button.FACE_LEFT]   = C_LEFT;
-        c_button_mapping[Gamepad.Button.FACE_RIGHT]  = C_RIGHT;
+        c_button_mapping[Gamepad.Button.NORTH] = C_UP;
+        c_button_mapping[Gamepad.Button.SOUTH] = C_DOWN;
+        c_button_mapping[Gamepad.Button.WEST]  = C_LEFT;
+        c_button_mapping[Gamepad.Button.EAST]  = C_RIGHT;
 
         buttons_pressed = new bool[(Hs.Nintendo64Button.START + 1) * 4];
     }

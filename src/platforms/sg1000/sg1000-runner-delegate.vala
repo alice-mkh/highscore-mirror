@@ -14,12 +14,12 @@ public class Highscore.Sg1000RunnerDelegate : RunnerDelegate {
         key_mapping[Linux.Input.KEY_D] = Hs.Sg1000Button.TWO;
 
         button_mapping = new HashTable<Gamepad.Button, Hs.Sg1000Button> (direct_hash, direct_equal);
-        button_mapping[Gamepad.Button.DPAD_UP]     = UP;
-        button_mapping[Gamepad.Button.DPAD_DOWN]   = DOWN;
-        button_mapping[Gamepad.Button.DPAD_LEFT]   = LEFT;
-        button_mapping[Gamepad.Button.DPAD_RIGHT]  = RIGHT;
-        button_mapping[Gamepad.Button.FACE_BOTTOM] = ONE;
-        button_mapping[Gamepad.Button.FACE_RIGHT]  = TWO;
+        button_mapping[Gamepad.Button.UP]     = UP;
+        button_mapping[Gamepad.Button.DOWN]   = DOWN;
+        button_mapping[Gamepad.Button.LEFT]   = LEFT;
+        button_mapping[Gamepad.Button.RIGHT]  = RIGHT;
+        button_mapping[Gamepad.Button.SOUTH] = ONE;
+        button_mapping[Gamepad.Button.EAST]  = TWO;
     }
 
     public override bool key_pressed (int keycode) {

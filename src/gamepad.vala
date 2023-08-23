@@ -6,8 +6,7 @@ public class Highscore.Gamepad : Object {
     public signal void analog_moved (Analog analog, double x, double y);
 
     public enum Button {
-        DPAD_UP, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT,
-        FACE_TOP, FACE_BOTTOM, FACE_LEFT, FACE_RIGHT,
+        UP, DOWN, LEFT, RIGHT, NORTH, SOUTH, WEST, EAST,
         SELECT, START, L, R, L2, R2, L3, R3;
 
         public int get_code () {
@@ -16,8 +15,7 @@ public class Highscore.Gamepad : Object {
 
         public Button[] all () {
             return {
-                DPAD_UP, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT,
-                FACE_TOP, FACE_BOTTOM, FACE_LEFT, FACE_RIGHT,
+                UP, DOWN, LEFT, RIGHT, NORTH, SOUTH, WEST, EAST,
                 SELECT, START, L, R, L2, R2, L3, R3,
             };
         }
@@ -72,14 +70,14 @@ public class Highscore.Gamepad : Object {
 
     construct {
         button_mapping = new HashTable<int, Button> (direct_hash, direct_equal);
-        button_mapping[Linux.Input.BTN_DPAD_UP]    = DPAD_UP;
-        button_mapping[Linux.Input.BTN_DPAD_DOWN]  = DPAD_DOWN;
-        button_mapping[Linux.Input.BTN_DPAD_LEFT]  = DPAD_LEFT;
-        button_mapping[Linux.Input.BTN_DPAD_RIGHT] = DPAD_RIGHT;
-        button_mapping[Linux.Input.BTN_X]          = FACE_TOP;
-        button_mapping[Linux.Input.BTN_A]          = FACE_BOTTOM;
-        button_mapping[Linux.Input.BTN_Y]          = FACE_LEFT;
-        button_mapping[Linux.Input.BTN_B]          = FACE_RIGHT;
+        button_mapping[Linux.Input.BTN_DPAD_UP]    = UP;
+        button_mapping[Linux.Input.BTN_DPAD_DOWN]  = DOWN;
+        button_mapping[Linux.Input.BTN_DPAD_LEFT]  = LEFT;
+        button_mapping[Linux.Input.BTN_DPAD_RIGHT] = RIGHT;
+        button_mapping[Linux.Input.BTN_X]          = NORTH;
+        button_mapping[Linux.Input.BTN_A]          = SOUTH;
+        button_mapping[Linux.Input.BTN_Y]          = WEST;
+        button_mapping[Linux.Input.BTN_B]          = EAST;
         button_mapping[Linux.Input.BTN_SELECT]     = SELECT;
         button_mapping[Linux.Input.BTN_START]      = START;
         button_mapping[Linux.Input.BTN_TL]         = L;
