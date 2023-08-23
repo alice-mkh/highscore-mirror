@@ -54,7 +54,6 @@ highscore_deps = [
   libmanette,
   dependency('gl'),
   dependency('libpulse-simple'),
-  dependency('samplerate'),
   dependency('sdl2'),
   valac.find_library('linux'),
   cc.find_library('m', required : false),
