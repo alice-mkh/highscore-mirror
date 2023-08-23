@@ -7,7 +7,7 @@ public class Highscore.Gamepad : Object {
 
     public enum Button {
         UP, DOWN, LEFT, RIGHT, NORTH, SOUTH, WEST, EAST,
-        SELECT, START, L, R, L2, R2, L3, R3;
+        SELECT, START, L, R, L2, R2, L3, R3, HOME;
 
         public int get_code () {
             return BUTTON_CODES[this];
@@ -16,7 +16,7 @@ public class Highscore.Gamepad : Object {
         public Button[] all () {
             return {
                 UP, DOWN, LEFT, RIGHT, NORTH, SOUTH, WEST, EAST,
-                SELECT, START, L, R, L2, R2, L3, R3,
+                SELECT, START, L, R, L2, R2, L3, R3, HOME,
             };
         }
     }
@@ -30,6 +30,7 @@ public class Highscore.Gamepad : Object {
         Linux.Input.BTN_TL,        Linux.Input.BTN_TR,
         Linux.Input.BTN_TL2,       Linux.Input.BTN_TR2,
         Linux.Input.BTN_THUMBL,    Linux.Input.BTN_THUMBR,
+        Linux.Input.BTN_MODE,
     };
 
     public const int N_BUTTONS = 16;
@@ -86,6 +87,7 @@ public class Highscore.Gamepad : Object {
         button_mapping[Linux.Input.BTN_TR2]        = R2;
         button_mapping[Linux.Input.BTN_THUMBL]     = L3;
         button_mapping[Linux.Input.BTN_THUMBR]     = R3;
+        button_mapping[Linux.Input.BTN_MODE]       = HOME;
 
         buttons = new bool[N_BUTTONS];
         axes = new double[N_ANALOGS * 2];
@@ -117,6 +119,9 @@ public class Highscore.Gamepad : Object {
         if (!event.get_button (out button_code))
             return;
 
+        if (!(button_code in button_mapping))
+            return;
+
         var button = button_mapping[button_code];
 
         buttons[button] = true;
@@ -128,6 +133,9 @@ public class Highscore.Gamepad : Object {
         uint16 button_code;
 
         if (!event.get_button (out button_code))
+            return;
+
+        if (!(button_code in button_mapping))
             return;
 
         var button = button_mapping[button_code];
