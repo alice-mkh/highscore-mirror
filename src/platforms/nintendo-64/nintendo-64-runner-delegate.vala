@@ -50,6 +50,12 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
         buttons_pressed = new bool[(Hs.Nintendo64Button.START + 1) * 4];
     }
 
+    public override void start () {
+        var n64_core = runner.core as Hs.Nintendo64Core;
+
+        n64_core.set_controller_present (0, true);
+    }
+
     public override bool key_pressed (int keycode) {
         var n64_core = runner.core as Hs.Nintendo64Core;
 
