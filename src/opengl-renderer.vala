@@ -12,11 +12,8 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     private int width;
     private int height;
 
-    private Gdk.Texture? next_texture;
     private Gdk.Texture? texture;
     private Mutex texture_mutex;
-
-    private uint texture_cb;
 
     public OpenGLRenderer (Hs.GLProfile profile, int major_version, int minor_version, Hs.GLFlags flags) {
         this.profile = profile;
@@ -84,11 +81,6 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void unrealize () {
-        if (texture_cb > 0) {
-            Source.remove (texture_cb);
-            texture_cb = 0;
-        }
-
         window.destroy ();
         window = null;
         context = null;
@@ -124,35 +116,18 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         var bytes = new Bytes (pixels);
 
         texture_mutex.lock ();
-        next_texture = new Gdk.MemoryTexture (width, height, R8G8B8A8, bytes, rowstride);
+        texture = new Gdk.MemoryTexture (width, height, R8G8B8A8, bytes, rowstride);
         texture_mutex.unlock ();
 
         SDL.Video.GL.swap_window (window);
-
-        texture_cb = Idle.add (() => {
-            texture_cb = 0;
-
-            texture_mutex.lock ();
-
-            if (next_texture == null) {
-                texture_mutex.unlock ();
-                return Source.REMOVE;
-            }
-
-            texture = next_texture;
-            next_texture = null;
-
-            texture_mutex.unlock ();
-
-            invalidated ();
-            return Source.REMOVE;
-        });
     }
 
-    public void run_frame () {}
+    public Gdk.Texture run_frame () {
+        texture_mutex.lock ();
+        var ret = texture;
+        texture_mutex.unlock ();
 
-    public Gdk.Texture get_texture () {
-        return texture;
+        return ret;
     }
 
     public bool is_flipped () {

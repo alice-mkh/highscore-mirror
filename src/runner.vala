@@ -16,20 +16,18 @@ public class Highscore.Runner : Object {
             if (runner.renderer != null)
                 return null;
 
-            runner.renderer = new SoftwareRenderer (width, height, format);
-            runner.renderer.invalidated.connect (runner.renderer_invalidated_cb);
-
-            return runner.renderer as Hs.SoftwareContext;
+            var renderer = new SoftwareRenderer (width, height, format);
+            runner.renderer = renderer;
+            return renderer;
         }
 
         public Hs.GLContext? create_gl_context (Hs.GLProfile profile, int major_version, int minor_version, Hs.GLFlags flags) {
             if (runner.renderer != null)
                 return null;
 
-            runner.renderer = new OpenGLRenderer (profile, major_version, minor_version, flags);
-            runner.renderer.invalidated.connect (runner.renderer_invalidated_cb);
-
-            return runner.renderer as Hs.GLContext;
+            var renderer = new OpenGLRenderer (profile, major_version, minor_version, flags);
+            runner.renderer = renderer;
+            return renderer;
         }
 
         public string get_cache_path () {
@@ -109,13 +107,6 @@ public class Highscore.Runner : Object {
         delegate = create_delegate ();
     }
 
-    private void renderer_invalidated_cb () {
-        texture = renderer.get_texture ();
-        flipped = renderer.is_flipped ();
-
-        redraw ();
-    }
-
     ~Runner () {
         stop ();
     }
@@ -188,8 +179,12 @@ public class Highscore.Runner : Object {
 
         core.run_frame ();
 
-        if (renderer != null)
-            renderer.run_frame ();
+        if (renderer != null) {
+            texture = renderer.run_frame ();
+            flipped = renderer.is_flipped ();
+
+            redraw ();
+        }
 
         player.setup (
             (uint8) core.get_channels (),

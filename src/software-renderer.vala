@@ -10,8 +10,6 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
 
     private uint8[] frame_buffer;
 
-    private Gdk.Texture? texture;
-
     public SoftwareRenderer (uint width, uint height, Hs.PixelFormat format) {
         this.width = width;
         this.height = height;
@@ -35,7 +33,7 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         return frame_buffer;
     }
 
-    public void run_frame () {
+    public Gdk.Texture? run_frame () {
         var bytes = new Bytes (frame_buffer);
 
         if (area.x != 0 || area.y != 0 || area.width != width || area.height != height) {
@@ -61,19 +59,13 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
                 assert_not_reached ();
         }
 
-        texture = new Gdk.MemoryTexture (
+        return new Gdk.MemoryTexture (
             (int) area.width,
             (int) area.height,
             gdk_format,
             bytes,
             row_stride
         );
-
-        invalidated ();
-    }
-
-    public Gdk.Texture get_texture () {
-        return texture;
     }
 
     public bool is_flipped () {
