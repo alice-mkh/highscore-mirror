@@ -11,7 +11,7 @@ public class Highscore.Gamepad : Object {
         SELECT, START, L, R, L2, R2, L3, R3;
 
         public int get_code () {
-            return button_codes[this];
+            return BUTTON_CODES[this];
         }
 
         public Button[] all () {
@@ -23,7 +23,7 @@ public class Highscore.Gamepad : Object {
         }
     }
 
-    private const int[] button_codes = {
+    private const int[] BUTTON_CODES = {
         Linux.Input.BTN_DPAD_UP,   Linux.Input.BTN_DPAD_DOWN,
         Linux.Input.BTN_DPAD_LEFT, Linux.Input.BTN_DPAD_RIGHT,
         Linux.Input.BTN_X,         Linux.Input.BTN_A,
@@ -40,11 +40,11 @@ public class Highscore.Gamepad : Object {
         LEFT, RIGHT;
 
         public int get_x_code () {
-            return axis_codes[this * 2];
+            return AXIS_CODES[this * 2];
         }
 
         public int get_y_code () {
-            return axis_codes[this * 2 + 1];
+            return AXIS_CODES[this * 2 + 1];
         }
 
         public Analog[] all () {
@@ -52,7 +52,7 @@ public class Highscore.Gamepad : Object {
         }
     }
 
-    private const int[] axis_codes = {
+    private const int[] AXIS_CODES = {
         Linux.Input.ABS_X,  Linux.Input.ABS_Y,
         Linux.Input.ABS_RX, Linux.Input.ABS_RY,
     };

@@ -21,7 +21,12 @@ public class Highscore.Runner : Object {
             return renderer;
         }
 
-        public Hs.GLContext? create_gl_context (Hs.GLProfile profile, int major_version, int minor_version, Hs.GLFlags flags) {
+        public Hs.GLContext? create_gl_context (
+            Hs.GLProfile profile,
+            int major_version,
+            int minor_version,
+            Hs.GLFlags flags
+        ) {
             if (runner.renderer != null)
                 return null;
 
