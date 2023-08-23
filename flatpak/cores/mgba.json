@@ -1,6 +1,6 @@
 {
     "name" : "mgba",
-    "buildsystem" : "cmake",
+    "buildsystem" : "cmake-ninja",
     "config-opts": [
         "-DUSE_DEBUGGERS=OFF",
         "-DUSE_EDITLINE=OFF",
