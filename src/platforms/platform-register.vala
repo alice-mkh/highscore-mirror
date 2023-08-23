@@ -69,24 +69,14 @@ private class Highscore.PlatformRegister : Object {
     }
 
     private void init_platforms () {
-        var platform = new Platform (
+        var platform = new Platform.with_mime_types (
             GAME_BOY,
             _("Game Boy"),
-            "application/x-gameboy-rom",
+            { "application/x-gameboy-rom", "application/x-gameboy-color-rom" },
             "game-boy"
         );
         platform.parser_type = typeof (GameBoyParser);
         platform.runner_delegate_type = typeof (GameBoyRunnerDelegate);
-        add_platform (platform);
-
-        platform = new Platform (
-            GAME_BOY,
-            _("Game Boy Color"),
-            "application/x-gameboy-color-rom",
-            "game-boy-color"
-        );
-        platform.parser_type = typeof (GameBoyParser);
-        platform.parent = get_platform ("game-boy");
         add_platform (platform);
 
         platform = new Platform (
