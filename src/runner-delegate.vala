@@ -17,6 +17,10 @@ public class Highscore.RunnerDelegate : Object {
     public virtual void pause () {}
     public virtual void resume () {}
 
+    public virtual void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {}
+    public virtual void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {}
+    public virtual void gamepad_analog_moved (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {}
+
     public virtual bool key_pressed (int keycode) {
         return false;
     }

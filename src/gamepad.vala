@@ -1,0 +1,181 @@
+// This file is part of Highscore. License: GPL-3.0+.
+
+public class Highscore.Gamepad : Object {
+    public signal void button_pressed (Button button);
+    public signal void button_released (Button button);
+    public signal void analog_moved (Analog analog, double x, double y);
+
+    public enum Button {
+        DPAD_UP, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT,
+        FACE_TOP, FACE_BOTTOM, FACE_LEFT, FACE_RIGHT,
+        SELECT, START, L, R, L2, R2, L3, R3;
+
+        public int get_code () {
+            return button_codes[this];
+        }
+
+        public Button[] all () {
+            return {
+                DPAD_UP, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT,
+                FACE_TOP, FACE_BOTTOM, FACE_LEFT, FACE_RIGHT,
+                SELECT, START, L, R, L2, R2, L3, R3,
+            };
+        }
+    }
+
+    private const int[] button_codes = {
+        Linux.Input.BTN_DPAD_UP,   Linux.Input.BTN_DPAD_DOWN,
+        Linux.Input.BTN_DPAD_LEFT, Linux.Input.BTN_DPAD_RIGHT,
+        Linux.Input.BTN_X,         Linux.Input.BTN_A,
+        Linux.Input.BTN_Y,         Linux.Input.BTN_B,
+        Linux.Input.BTN_SELECT,    Linux.Input.BTN_START,
+        Linux.Input.BTN_TL,        Linux.Input.BTN_TR,
+        Linux.Input.BTN_TL2,       Linux.Input.BTN_TR2,
+        Linux.Input.BTN_THUMBL,    Linux.Input.BTN_THUMBR,
+    };
+
+    public const int N_BUTTONS = 16;
+
+    public enum Analog {
+        LEFT, RIGHT;
+
+        public int get_x_code () {
+            return axis_codes[this * 2];
+        }
+
+        public int get_y_code () {
+            return axis_codes[this * 2 + 1];
+        }
+
+        public Analog[] all () {
+            return { LEFT, RIGHT };
+        }
+    }
+
+    private const int[] axis_codes = {
+        Linux.Input.ABS_X,  Linux.Input.ABS_Y,
+        Linux.Input.ABS_RX, Linux.Input.ABS_RY,
+    };
+
+    public const int N_ANALOGS = 2;
+
+    public Manette.Device device { get; construct; }
+
+    private bool[] buttons;
+    private double[] axes;
+
+    private HashTable<int, Button> button_mapping;
+
+    public Gamepad (Manette.Device device) {
+        Object (device: device);
+    }
+
+    construct {
+        button_mapping = new HashTable<int, Button> (direct_hash, direct_equal);
+        button_mapping[Linux.Input.BTN_DPAD_UP]    = DPAD_UP;
+        button_mapping[Linux.Input.BTN_DPAD_DOWN]  = DPAD_DOWN;
+        button_mapping[Linux.Input.BTN_DPAD_LEFT]  = DPAD_LEFT;
+        button_mapping[Linux.Input.BTN_DPAD_RIGHT] = DPAD_RIGHT;
+        button_mapping[Linux.Input.BTN_X]          = FACE_TOP;
+        button_mapping[Linux.Input.BTN_A]          = FACE_BOTTOM;
+        button_mapping[Linux.Input.BTN_Y]          = FACE_LEFT;
+        button_mapping[Linux.Input.BTN_B]          = FACE_RIGHT;
+        button_mapping[Linux.Input.BTN_SELECT]     = SELECT;
+        button_mapping[Linux.Input.BTN_START]      = START;
+        button_mapping[Linux.Input.BTN_TL]         = L;
+        button_mapping[Linux.Input.BTN_TR]         = R;
+        button_mapping[Linux.Input.BTN_TL2]        = L2;
+        button_mapping[Linux.Input.BTN_TR2]        = R2;
+        button_mapping[Linux.Input.BTN_THUMBL]     = L3;
+        button_mapping[Linux.Input.BTN_THUMBR]     = R3;
+
+        buttons = new bool[N_BUTTONS];
+        axes = new double[N_ANALOGS * 2];
+
+        device.button_press_event.connect (button_pressed_cb);
+        device.button_release_event.connect (button_released_cb);
+        device.absolute_axis_event.connect (absolute_axis_cb);
+    }
+
+    public bool get_button_pressed (Button button) {
+        return buttons[button];
+    }
+
+    public double get_analog_x (Analog analog) {
+        return axes[analog * 2];
+    }
+
+    public double get_analog_y (Analog analog) {
+        return axes[analog * 2 + 1];
+    }
+
+    public bool get_supports_rumble () {
+        return device.has_rumble ();
+    }
+
+    private void button_pressed_cb (Manette.Event event) {
+        uint16 button_code;
+
+        if (!event.get_button (out button_code))
+            return;
+
+        var button = button_mapping[button_code];
+
+        buttons[button] = true;
+
+        button_pressed (button);
+    }
+
+    private void button_released_cb (Manette.Event event) {
+        uint16 button_code;
+
+        if (!event.get_button (out button_code))
+            return;
+
+        var button = button_mapping[button_code];
+
+        buttons[button] = false;
+
+        button_released (button);
+    }
+
+    private void absolute_axis_cb (Manette.Event event) {
+        int axis;
+        double value;
+
+        if (!event.get_absolute (out axis, out value))
+            return;
+
+        Analog analog;
+        bool y;
+
+        switch (axis) {
+            case Linux.Input.ABS_X:
+                analog = LEFT;
+                y = false;
+                break;
+            case Linux.Input.ABS_Y:
+                analog = LEFT;
+                y = true;
+                break;
+            case Linux.Input.ABS_RX:
+                analog = RIGHT;
+                y = false;
+                break;
+            case Linux.Input.ABS_RY:
+                analog = RIGHT;
+                y = true;
+                break;
+            default:
+                return;
+        }
+
+        axes[analog * 2 + (y ? 1 : 0)] = value;
+
+        // 0 -> 0, 1
+        // 1 -> 0, 1
+        // 2 -> 2, 3
+        // 3 -> 2, 3
+        analog_moved (analog, axes[analog * 2], axes[analog * 2 + 1]);
+    }
+}

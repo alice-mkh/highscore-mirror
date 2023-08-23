@@ -2,20 +2,31 @@
 
 public class Highscore.NesRunnerDelegate : RunnerDelegate {
     private HashTable<int, Hs.NesButton> key_mapping;
+    private HashTable<Gamepad.Button, Hs.NesButton> button_mapping;
     private Hs.NesAccessory accessory;
 
     private Gtk.ToggleButton mic_button;
 
     construct {
-        key_mapping = new HashTable<int, Hs.NesButton> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_UP] = Hs.NesButton.UP;
-        key_mapping[Linux.Input.KEY_DOWN] = Hs.NesButton.DOWN;
-        key_mapping[Linux.Input.KEY_LEFT] = Hs.NesButton.LEFT;
-        key_mapping[Linux.Input.KEY_RIGHT] = Hs.NesButton.RIGHT;
-        key_mapping[Linux.Input.KEY_S] = Hs.NesButton.B;
-        key_mapping[Linux.Input.KEY_D] = Hs.NesButton.A;
-        key_mapping[Linux.Input.KEY_ENTER] = Hs.NesButton.START;
-        key_mapping[Linux.Input.KEY_BACKSPACE] = Hs.NesButton.SELECT;
+        key_mapping = new HashTable<Gamepad.Button, Hs.NesButton> (direct_hash, direct_equal);
+        key_mapping[Linux.Input.KEY_UP]        = UP;
+        key_mapping[Linux.Input.KEY_DOWN]      = DOWN;
+        key_mapping[Linux.Input.KEY_LEFT]      = LEFT;
+        key_mapping[Linux.Input.KEY_RIGHT]     = RIGHT;
+        key_mapping[Linux.Input.KEY_S]         = B;
+        key_mapping[Linux.Input.KEY_D]         = A;
+        key_mapping[Linux.Input.KEY_ENTER]     = START;
+        key_mapping[Linux.Input.KEY_BACKSPACE] = SELECT;
+
+        button_mapping = new HashTable<int, Hs.NesButton> (direct_hash, direct_equal);
+        button_mapping[Gamepad.Button.DPAD_UP]     = UP;
+        button_mapping[Gamepad.Button.DPAD_DOWN]   = DOWN;
+        button_mapping[Gamepad.Button.DPAD_LEFT]   = LEFT;
+        button_mapping[Gamepad.Button.DPAD_RIGHT]  = RIGHT;
+        button_mapping[Gamepad.Button.FACE_BOTTOM] = B;
+        button_mapping[Gamepad.Button.FACE_RIGHT]  = A;
+        button_mapping[Gamepad.Button.START]       = START;
+        button_mapping[Gamepad.Button.SELECT]      = SELECT;
 
         mic_button = new Gtk.ToggleButton () {
             icon_name = "audio-input-microphone-symbolic",
@@ -66,6 +77,20 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
 
         if (keycode in key_mapping)
             nes_core.button_released (0, key_mapping[keycode]);
+    }
+
+    public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
+        var nes_core = runner.core as Hs.NesCore;
+
+        if (button in button_mapping)
+            nes_core.button_pressed (0, button_mapping[button]);
+    }
+
+    public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
+        var nes_core = runner.core as Hs.NesCore;
+
+        if (button in button_mapping)
+            nes_core.button_released (0, button_mapping[button]);
     }
 
     public override bool drag_begin (double x, double y) {

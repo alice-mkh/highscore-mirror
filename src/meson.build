@@ -29,6 +29,8 @@ highscore_sources = [
   'game.vala',
   'game-parser.vala',
   'game-view.vala',
+  'gamepad.vala',
+  'gamepad-manager.vala',
   'opengl-renderer.vala',
   'pa-player.vala',
   'preferences-window.vala',

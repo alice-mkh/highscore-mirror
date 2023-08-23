@@ -2,6 +2,10 @@
 
 public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
     private HashTable<int, Hs.Nintendo64Button> key_mapping;
+    private HashTable<Gamepad.Button, Hs.Nintendo64Button> button_mapping;
+    private HashTable<Gamepad.Button, Hs.Nintendo64Button> c_button_mapping;
+
+    private bool[] buttons_pressed;
 
     private bool up_pressed;
     private bool down_pressed;
@@ -10,20 +14,40 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
 
     construct {
         key_mapping = new HashTable<int, Hs.Nintendo64Button> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_I] = Hs.Nintendo64Button.UP;
-        key_mapping[Linux.Input.KEY_K] = Hs.Nintendo64Button.DOWN;
-        key_mapping[Linux.Input.KEY_J] = Hs.Nintendo64Button.LEFT;
-        key_mapping[Linux.Input.KEY_L] = Hs.Nintendo64Button.RIGHT;
-        key_mapping[Linux.Input.KEY_W] = Hs.Nintendo64Button.C_UP;
-        key_mapping[Linux.Input.KEY_S] = Hs.Nintendo64Button.C_DOWN;
-        key_mapping[Linux.Input.KEY_A] = Hs.Nintendo64Button.C_LEFT;
-        key_mapping[Linux.Input.KEY_D] = Hs.Nintendo64Button.C_RIGHT;
-        key_mapping[Linux.Input.KEY_X] = Hs.Nintendo64Button.A;
-        key_mapping[Linux.Input.KEY_Z] = Hs.Nintendo64Button.B;
-        key_mapping[Linux.Input.KEY_LEFTCTRL] = Hs.Nintendo64Button.L;
-        key_mapping[Linux.Input.KEY_RIGHTSHIFT] = Hs.Nintendo64Button.R;
-        key_mapping[Linux.Input.KEY_LEFTSHIFT] = Hs.Nintendo64Button.Z;
-        key_mapping[Linux.Input.KEY_ENTER] = Hs.Nintendo64Button.START;
+        key_mapping[Linux.Input.KEY_I]          = UP;
+        key_mapping[Linux.Input.KEY_K]          = DOWN;
+        key_mapping[Linux.Input.KEY_J]          = LEFT;
+        key_mapping[Linux.Input.KEY_L]          = RIGHT;
+        key_mapping[Linux.Input.KEY_W]          = C_UP;
+        key_mapping[Linux.Input.KEY_S]          = C_DOWN;
+        key_mapping[Linux.Input.KEY_A]          = C_LEFT;
+        key_mapping[Linux.Input.KEY_D]          = C_RIGHT;
+        key_mapping[Linux.Input.KEY_X]          = A;
+        key_mapping[Linux.Input.KEY_Z]          = B;
+        key_mapping[Linux.Input.KEY_LEFTCTRL]   = L;
+        key_mapping[Linux.Input.KEY_RIGHTSHIFT] = R;
+        key_mapping[Linux.Input.KEY_LEFTSHIFT]  = Z;
+        key_mapping[Linux.Input.KEY_ENTER]      = START;
+
+        button_mapping = new HashTable<Gamepad.Button, Hs.Nintendo64Button> (direct_hash, direct_equal);
+        button_mapping[Gamepad.Button.DPAD_UP]     = UP;
+        button_mapping[Gamepad.Button.DPAD_DOWN]   = DOWN;
+        button_mapping[Gamepad.Button.DPAD_LEFT]   = LEFT;
+        button_mapping[Gamepad.Button.DPAD_RIGHT]  = RIGHT;
+        button_mapping[Gamepad.Button.FACE_BOTTOM] = A;
+        button_mapping[Gamepad.Button.FACE_LEFT]   = B;
+        button_mapping[Gamepad.Button.L]           = L;
+        button_mapping[Gamepad.Button.R]           = R;
+        button_mapping[Gamepad.Button.L2]          = Z;
+        button_mapping[Gamepad.Button.START]       = START;
+
+        c_button_mapping = new HashTable<Gamepad.Button, Hs.Nintendo64Button> (direct_hash, direct_equal);
+        c_button_mapping[Gamepad.Button.FACE_TOP]    = C_UP;
+        c_button_mapping[Gamepad.Button.FACE_BOTTOM] = C_DOWN;
+        c_button_mapping[Gamepad.Button.FACE_LEFT]   = C_LEFT;
+        c_button_mapping[Gamepad.Button.FACE_RIGHT]  = C_RIGHT;
+
+        buttons_pressed = new bool[(Hs.Nintendo64Button.START + 1) * 4];
     }
 
     public override bool key_pressed (int keycode) {
@@ -47,7 +71,7 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
             else if (keycode == Linux.Input.KEY_RIGHT)
                 right_pressed = true;
 
-            update_control_stick ();
+            update_control_stick_keys ();
             return true;
         }
 
@@ -73,11 +97,11 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
             else if (keycode == Linux.Input.KEY_RIGHT)
                 right_pressed = false;
 
-            update_control_stick ();
+            update_control_stick_keys ();
         }
     }
 
-    private void update_control_stick () {
+    private void update_control_stick_keys () {
         var n64_core = runner.core as Hs.Nintendo64Core;
         double x = 0, y = 0;
 
@@ -89,7 +113,7 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
         }
 
         if (up_pressed != down_pressed) {
-            if (down_pressed)
+            if (up_pressed)
                 y = -1;
             else
                 y = 1;
@@ -101,5 +125,46 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
         }
 
         n64_core.control_stick_moved (0, x, y);
+    }
+
+    public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
+        if (button in c_button_mapping && gamepad.get_button_pressed (R2)) {
+            set_gamepad_button_state (0, c_button_mapping[button], true);
+            return;
+        }
+
+        if (button in button_mapping)
+            set_gamepad_button_state (0, button_mapping[button], true);
+    }
+
+    public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
+        if (button in c_button_mapping)
+            set_gamepad_button_state (0, c_button_mapping[button], false);
+
+        if (button in button_mapping)
+            set_gamepad_button_state (0, button_mapping[button], false);
+    }
+
+    private void set_gamepad_button_state (int port, Hs.Nintendo64Button button, bool pressed) {
+        int index = button + (Hs.Nintendo64Button.START + 1) * port;
+
+        if (buttons_pressed[index] == pressed)
+            return;
+
+        buttons_pressed[index] = pressed;
+
+        var n64_core = runner.core as Hs.Nintendo64Core;
+
+        if (pressed)
+            n64_core.button_pressed (port, button);
+        else
+            n64_core.button_released (port, button);
+    }
+
+    public override void gamepad_analog_moved (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
+        var n64_core = runner.core as Hs.Nintendo64Core;
+
+        if (analog == LEFT)
+            n64_core.control_stick_moved (0, x, y);
     }
 }

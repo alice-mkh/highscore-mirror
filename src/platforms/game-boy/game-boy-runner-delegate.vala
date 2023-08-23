@@ -2,20 +2,31 @@
 
 public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
     private HashTable<int, Hs.GameBoyButton> key_mapping;
+    private HashTable<Gamepad.Button, Hs.GameBoyButton> button_mapping;
 
     private Hs.GameBoyModel model;
     private GameBoyPaletteSwitcher? switcher;
 
     construct {
         key_mapping = new HashTable<int, Hs.GameBoyButton> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_UP] = Hs.GameBoyButton.UP;
-        key_mapping[Linux.Input.KEY_DOWN] = Hs.GameBoyButton.DOWN;
-        key_mapping[Linux.Input.KEY_LEFT] = Hs.GameBoyButton.LEFT;
-        key_mapping[Linux.Input.KEY_RIGHT] = Hs.GameBoyButton.RIGHT;
-        key_mapping[Linux.Input.KEY_S] = Hs.GameBoyButton.B;
-        key_mapping[Linux.Input.KEY_D] = Hs.GameBoyButton.A;
-        key_mapping[Linux.Input.KEY_ENTER] = Hs.GameBoyButton.START;
-        key_mapping[Linux.Input.KEY_BACKSPACE] = Hs.GameBoyButton.SELECT;
+        key_mapping[Linux.Input.KEY_UP]        = UP;
+        key_mapping[Linux.Input.KEY_DOWN]      = DOWN;
+        key_mapping[Linux.Input.KEY_LEFT]      = LEFT;
+        key_mapping[Linux.Input.KEY_RIGHT]     = RIGHT;
+        key_mapping[Linux.Input.KEY_S]         = B;
+        key_mapping[Linux.Input.KEY_D]         = A;
+        key_mapping[Linux.Input.KEY_ENTER]     = START;
+        key_mapping[Linux.Input.KEY_BACKSPACE] = SELECT;
+
+        button_mapping = new HashTable<Gamepad.Button, Hs.GameBoyButton> (direct_hash, direct_equal);
+        button_mapping[Gamepad.Button.DPAD_UP]     = UP;
+        button_mapping[Gamepad.Button.DPAD_DOWN]   = DOWN;
+        button_mapping[Gamepad.Button.DPAD_LEFT]   = LEFT;
+        button_mapping[Gamepad.Button.DPAD_RIGHT]  = RIGHT;
+        button_mapping[Gamepad.Button.FACE_BOTTOM] = B;
+        button_mapping[Gamepad.Button.FACE_RIGHT]  = A;
+        button_mapping[Gamepad.Button.START]       = START;
+        button_mapping[Gamepad.Button.SELECT]      = SELECT;
 
         var gb_game = runner.game as GameBoyGame;
 
@@ -165,6 +176,20 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
 
         if (keycode in key_mapping)
             gb_core.button_released (key_mapping[keycode]);
+    }
+
+    public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
+        var gb_core = runner.core as Hs.GameBoyCore;
+
+        if (button in button_mapping)
+            gb_core.button_pressed (button_mapping[button]);
+    }
+
+    public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
+        var gb_core = runner.core as Hs.GameBoyCore;
+
+        if (button in button_mapping)
+            gb_core.button_released (button_mapping[button]);
     }
 
     public override Gtk.Widget? get_header_widget () {

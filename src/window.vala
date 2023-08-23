@@ -24,6 +24,9 @@ public class Highscore.Window : Adw.ApplicationWindow {
         action_set_enabled ("game.save-state", false);
         action_set_enabled ("game.load-state", false);
         action_set_enabled ("game.screenshot", false);
+
+        var gamepad_manager = GamepadManager.get_instance ();
+        gamepad_manager.gamepad_added.connect (connect_gamepad);
     }
 
     private async void save_and_reset () {
@@ -184,6 +187,10 @@ public class Highscore.Window : Adw.ApplicationWindow {
         runner = new Runner (core, game);
         view.runner = runner;
 
+        var gamepad_manager = GamepadManager.get_instance ();
+        foreach (var gamepad in gamepad_manager.get_gamepads ())
+            connect_gamepad (gamepad);
+
         runner.start ();
         if (!yield runner.load_state ())
             runner.reset ();
@@ -265,5 +272,14 @@ public class Highscore.Window : Adw.ApplicationWindow {
         } catch (Error e) {
             critical ("Failed to save screenshot: %s", e.message);
         }
+    }
+
+    private void connect_gamepad (Gamepad gamepad) {
+        if (runner == null)
+            return;
+
+        gamepad.button_pressed.connect (runner.gamepad_button_pressed);
+        gamepad.button_released.connect (runner.gamepad_button_released);
+        gamepad.analog_moved.connect (runner.gamepad_analog_moved);
     }
 }
