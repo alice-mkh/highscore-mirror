@@ -128,6 +128,20 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
     }
 
     public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
+        if (button == R2) {
+            foreach (var btn in c_button_mapping.get_keys ()) {
+                if (!gamepad.get_button_pressed (btn))
+                    continue;
+
+                set_gamepad_button_state (0, c_button_mapping[btn], true);
+
+                if (btn in button_mapping)
+                    set_gamepad_button_state (0, button_mapping[btn], false);
+            }
+
+            return;
+        }
+
         if (button in c_button_mapping && gamepad.get_button_pressed (R2)) {
             set_gamepad_button_state (0, c_button_mapping[button], true);
             return;
@@ -138,6 +152,20 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
     }
 
     public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
+        if (button == R2) {
+            foreach (var btn in c_button_mapping.get_keys ()) {
+                if (!gamepad.get_button_pressed (btn))
+                    continue;
+
+                set_gamepad_button_state (0, c_button_mapping[btn], false);
+
+                if (btn in button_mapping)
+                    set_gamepad_button_state (0, button_mapping[btn], true);
+            }
+
+            return;
+        }
+
         if (button in c_button_mapping)
             set_gamepad_button_state (0, c_button_mapping[button], false);
 
