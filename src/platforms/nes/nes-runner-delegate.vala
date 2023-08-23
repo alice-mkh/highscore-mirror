@@ -51,6 +51,8 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
             runner.uses_pointer = true;
             runner.cursor = CROSSHAIR;
         }
+
+        mic_button.visible = nes_core.get_has_mic ();
     }
 
     public override void after_reset () {
