@@ -178,10 +178,6 @@ public class Highscore.Gamepad : Object {
 
         axes[analog * 2 + (y ? 1 : 0)] = value;
 
-        // 0 -> 0, 1
-        // 1 -> 0, 1
-        // 2 -> 2, 3
-        // 3 -> 2, 3
         analog_moved (analog, axes[analog * 2], axes[analog * 2 + 1]);
     }
 }
