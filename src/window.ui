@@ -102,26 +102,31 @@
       <item>
         <attribute name="label" translatable="yes">_Close</attribute>
         <attribute name="action">game.close</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
       </item>
       <item>
         <attribute name="label" translatable="yes">_Reset</attribute>
         <attribute name="action">game.reset</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>
     <section>
       <item>
         <attribute name="label" translatable="yes">_Save State</attribute>
         <attribute name="action">game.save-state</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
       </item>
       <item>
         <attribute name="label" translatable="yes">_Load State</attribute>
         <attribute name="action">game.load-state</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>
     <section>
       <item>
         <attribute name="label" translatable="yes">_Screenshot</attribute>
         <attribute name="action">game.screenshot</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>
     <section>
