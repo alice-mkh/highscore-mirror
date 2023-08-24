@@ -62,10 +62,9 @@ public class Highscore.PaPlayer : Object {
 
         buffer_mutex.lock ();
         size_t length = buffer.length * sizeof (int16);
-
-        // This variable is necessary, otherwise the stolen data is leaked
         var data = buffer.steal ();
-        simple.write (data, length, null);
         buffer_mutex.unlock ();
+
+        simple.write (data, length, null);
     }
 }
