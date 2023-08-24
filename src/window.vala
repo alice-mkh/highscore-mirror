@@ -12,6 +12,8 @@ public class Highscore.Window : Adw.ApplicationWindow {
     private unowned Adw.Bin platform_area;
     [GtkChild]
     private unowned Adw.WindowTitle game_title;
+    [GtkChild]
+    private unowned Adw.StatusPage error_page;
 
     private Runner runner;
     private Binding title_binding;
@@ -45,8 +47,23 @@ public class Highscore.Window : Adw.ApplicationWindow {
                     "title", this, "title", SYNC_CREATE
                 );
             }
-        } else {
+        } else if (page == "empty") {
             stack.visible_child_name = "empty";
+
+            action_set_enabled ("game.close", false);
+            action_set_enabled ("game.reset", false);
+            action_set_enabled ("game.save-state", false);
+            action_set_enabled ("game.load-state", false);
+            action_set_enabled ("game.screenshot", false);
+
+            if (title_binding != null) {
+                title_binding.unbind ();
+                title_binding = null;
+            }
+
+            title = _("Highscore");
+        } else if (page == "error") {
+            stack.visible_child_name = "error";
 
             action_set_enabled ("game.close", false);
             action_set_enabled ("game.reset", false);
@@ -64,25 +81,46 @@ public class Highscore.Window : Adw.ApplicationWindow {
     }
 
     private async void save_and_close () {
-        yield runner.save_state ();
+        try {
+            yield runner.save_state ();
+        } catch (Error e) {
+            critical ("Failed to save state: %s", e.message);
+        }
+
         runner.stop ();
         runner = null;
     }
 
     private async void save_and_reset () {
-        yield runner.save_state ();
-        runner.stop ();
+        try {
+            yield runner.save_state ();
+        } catch (Error e) {
+            critical ("Failed to save state: %s", e.message);
+        }
+
+        runner.reset ();
         view.grab_focus ();
     }
 
     private async void save () {
-        yield runner.save_state ();
+        try {
+            yield runner.save_state ();
+        } catch (Error e) {
+            critical ("Failed to save state: %s", e.message);
+        }
+
         view.grab_focus ();
     }
 
     private async void load () {
-        yield runner.load_state ();
-        view.grab_focus ();
+        try {
+            yield runner.load_state ();
+            view.grab_focus ();
+        } catch (Error e) {
+            error_page.description = _("Failed to load state: %s").printf (e.message);
+            set_page ("error");
+            runner = null;
+        }
     }
 
     static construct {
@@ -167,16 +205,22 @@ public class Highscore.Window : Adw.ApplicationWindow {
         } catch (Gtk.DialogError e) {
             return;
         } catch (Error e) {
-            critical ("Couldn't open file: %s", e.message);
+            error_page.description = _("Failed to open file: %s").printf (e.message);
+            set_page ("error");
+            return;
         }
 
         if (file == null)
             return;
 
         if (runner != null) {
-            yield runner.save_state ();
-            runner.stop ();
-            runner = null;
+            try {
+                yield runner.save_state ();
+                runner.stop ();
+                runner = null;
+            } catch (Error e) {
+
+            }
         }
 
         string mime_type = null;
@@ -190,7 +234,9 @@ public class Highscore.Window : Adw.ApplicationWindow {
             var content_type = info.get_content_type ();
             mime_type = ContentType.get_mime_type (content_type);
         } catch (Error e) {
-            critical ("Couldn't query MIME type: %s", e.message);
+            error_page.description = _("Failed to query MIME type: %s").printf (e.message);
+            set_page ("error");
+            return;
         }
 
         var platforms = PlatformRegister.get_register ().list_platforms_for_mime_type (mime_type);
@@ -207,25 +253,35 @@ public class Highscore.Window : Adw.ApplicationWindow {
                 // Nothing to do here, simply wrong platform
                 debug ("Blah");
             } catch (Error e) {
-                critical ("Couldn't parse game: %s", e.message);
+                error_page.description = _("Failed to parse the game: %s").printf (e.message);
+                set_page ("error");
+                return;
             }
         }
 
-        if (game == null)
-            error ("No matching platform found");
+        if (game == null) {
+            error_page.description = _("No matching platform found");
+            set_page ("error");
+            return;
+        }
 
         var cores = CoreRegister.get_register ().find_registrars_for_platform (
             game.platform.platform
         );
 
-        if (cores.length == 0)
-            error ("No matching core found");
+        if (cores.length == 0) {
+            error_page.description = _("No matching core found");
+            set_page ("error");
+            return;
+        }
 
         Hs.Core core = null;
         try {
             core = cores[0].get_core (game.platform.platform);
         } catch (Error e) {
-            error ("Couldn't get core: %s", e.message);
+            error_page.description = _("Failed to instantiate the core: %s").printf (e.message);
+            set_page ("error");
+            return;
         }
 
         runner = new Runner (core, game);
@@ -235,9 +291,25 @@ public class Highscore.Window : Adw.ApplicationWindow {
         foreach (var gamepad in gamepad_manager.get_gamepads ())
             connect_gamepad (gamepad);
 
-        runner.start ();
-        if (!yield runner.load_state ())
-            runner.reset ();
+        try {
+            runner.start ();
+        } catch (Error e) {
+            error_page.description = _("Failed to start the game: %s").printf (e.message);
+            set_page ("error");
+            runner = null;
+            return;
+        }
+
+        try {
+            if (!yield runner.load_state ())
+                runner.reset ();
+        } catch (Error e) {
+            error_page.description = _("Failed to load state: %s").printf (e.message);
+            set_page ("error");
+            runner.stop ();
+            runner = null;
+            return;
+        }
 
         if (!is_active)
             runner.pause ();

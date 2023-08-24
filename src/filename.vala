@@ -3,17 +3,11 @@
 public class Highscore.Filename : Object {
     private static Regex filename_ext_regex = null;
 
-    public static string get_title (File file) {
-        string name;
-        try {
-            var fileinfo = file.query_info (FileAttribute.STANDARD_DISPLAY_NAME,
-                                            FileQueryInfoFlags.NONE,
-                                            null);
-            name = fileinfo.get_display_name ();
-        } catch (Error e) {
-            critical ("Couldn't retrieve filename: %s", e.message);
-            name = file.get_basename ();
-        }
+    public static string get_title (File file) throws Error {
+        var fileinfo = file.query_info (FileAttribute.STANDARD_DISPLAY_NAME,
+                                        FileQueryInfoFlags.NONE,
+                                        null);
+        var name = fileinfo.get_display_name ();
 
         try {
             if (filename_ext_regex == null)

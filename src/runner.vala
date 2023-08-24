@@ -128,18 +128,12 @@ public class Highscore.Runner : Object {
         return Object.new (type, runner: this) as RunnerDelegate;
     }
 
-    public void start () {
+    public void start () throws Error {
         assert (!running);
 
-        try {
-            var save_location = get_save_location ();
+        var save_location = get_save_location ();
 
-            core.start (game.file.get_path (), save_location.get_path ());
-        } catch (Error e) {
-            critical ("Error starting core: %s", e.message);
-            _core = null;
-            return;
-        }
+        core.start (game.file.get_path (), save_location.get_path ());
 
         player.setup (
             (uint8) core.get_channels (),
@@ -242,90 +236,80 @@ public class Highscore.Runner : Object {
         return save_dir.get_child (@"$(game.uid).save");
     }
 
-    public async void save_state () {
-        try {
-            var save_dir = get_save_dir ();
-            if (!save_dir.query_exists ())
-                save_dir.make_directory_with_parents ();
+    public async void save_state () throws Error {
+        var save_dir = get_save_dir ();
+        if (!save_dir.query_exists ())
+            save_dir.make_directory_with_parents ();
 
-            // Save
-            core.save_data ();
+        // Save
+        core.save_data ();
 
-            // Savestate
-            var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
-            yield core.save_state (savestate_file.get_path (), null);
+        // Savestate
+        var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
+        yield core.save_state (savestate_file.get_path (), null);
 
-            // Screenshot
-            var downloader = new Gdk.TextureDownloader (texture);
-            downloader.set_format (R8G8B8);
+        // Screenshot
+        var downloader = new Gdk.TextureDownloader (texture);
+        downloader.set_format (R8G8B8);
 
-            size_t rowstride;
-            var bytes = downloader.download_bytes (out rowstride);
+        size_t rowstride;
+        var bytes = downloader.download_bytes (out rowstride);
 
-            var pixbuf = new Gdk.Pixbuf.from_data (
-                bytes.get_data (),
-                RGB,
-                false,
-                8,
-                texture.get_width (),
-                texture.get_height (),
-                (int) rowstride
-            );
+        var pixbuf = new Gdk.Pixbuf.from_data (
+            bytes.get_data (),
+            RGB,
+            false,
+            8,
+            texture.get_width (),
+            texture.get_height (),
+            (int) rowstride
+        );
 
-            var screenshot_file = save_dir.get_child (@"$(game.uid).png");
-            pixbuf.save (screenshot_file.get_path (), "png", null);
+        var screenshot_file = save_dir.get_child (@"$(game.uid).png");
+        pixbuf.save (screenshot_file.get_path (), "png", null);
 
-            // Metadata
-            var metadata_file = save_dir.get_child (@"$(game.uid).metadata");
-            if (metadata_file.query_exists ())
-                metadata_file.@delete ();
+        // Metadata
+        var metadata_file = save_dir.get_child (@"$(game.uid).metadata");
+        if (metadata_file.query_exists ())
+            metadata_file.@delete ();
 
-            var keyfile = new KeyFile ();
+        var keyfile = new KeyFile ();
 
-            keyfile.set_string ("Metadata", "Creation Date", new DateTime.now ().to_string ());
-            keyfile.set_string ("Metadata", "Platform", game.platform.prefix);
-            keyfile.set_string ("Metadata", "Core", core.name);
+        keyfile.set_string ("Metadata", "Creation Date", new DateTime.now ().to_string ());
+        keyfile.set_string ("Metadata", "Platform", game.platform.prefix);
+        keyfile.set_string ("Metadata", "Core", core.name);
 
-            keyfile.set_boolean ("Screenshot", "Flipped", flipped);
-            keyfile.set_double ("Screenshot", "Aspect Ratio", get_aspect_ratio ());
+        keyfile.set_boolean ("Screenshot", "Flipped", flipped);
+        keyfile.set_double ("Screenshot", "Aspect Ratio", get_aspect_ratio ());
 
-            delegate.save_state (keyfile);
+        delegate.save_state (keyfile);
 
-            keyfile.save_to_file (metadata_file.get_path ());
-        } catch (Error e) {
-            warning ("Couldn't save state: %s", e.message);
-        }
+        keyfile.save_to_file (metadata_file.get_path ());
     }
 
-    public async bool load_state () {
-        try {
-            var save_dir = get_save_dir ();
-            if (!save_dir.query_exists ())
-                return false;
-
-            var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
-            if (!savestate_file.query_exists ())
-                return false;
-
-            var metadata_file = save_dir.get_child (@"$(game.uid).metadata");
-            if (!metadata_file.query_exists ())
-                return false;
-
-            // Savestate
-            yield core.load_state (savestate_file.get_path (), null);
-
-            // Metadata
-            var keyfile = new KeyFile ();
-            keyfile.load_from_file (metadata_file.get_path (), KeyFileFlags.NONE);
-
-            delegate.load_state (keyfile);
-
-            return true;
-        } catch (Error e) {
-            warning ("Couldn't load state: %s", e.message);
-
+    public async bool load_state () throws Error {
+        var save_dir = get_save_dir ();
+        if (!save_dir.query_exists ())
             return false;
-        }
+
+        var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
+        if (!savestate_file.query_exists ())
+            return false;
+
+        var metadata_file = save_dir.get_child (@"$(game.uid).metadata");
+        if (!metadata_file.query_exists ())
+            return false;
+
+        // Savestate
+        yield core.load_state (savestate_file.get_path (), null);
+
+        // Metadata
+        var keyfile = new KeyFile ();
+        keyfile.load_from_file (metadata_file.get_path (), KeyFileFlags.NONE);
+
+        delegate.load_state (keyfile);
+
+        return true;
     }
 
     public double get_aspect_ratio () {

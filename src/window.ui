@@ -94,6 +94,45 @@
             </property>
           </object>
         </child>
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">error</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar">
+                    <property name="show-title">False</property>
+                    <child type="end">
+                      <object class="GtkMenuButton">
+                        <property name="primary">True</property>
+                        <property name="icon-name">open-menu-symbolic</property>
+                        <property name="menu-model">primary_menu</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <property name="content">
+                  <object class="AdwStatusPage" id="error_page">
+                    <property name="icon-name">dialog-error-symbolic</property>
+                    <property name="title">Unable to run the game</property>
+                    <property name="child">
+                      <object class="GtkButton">
+                        <property name="halign">center</property>
+                        <property name="action-name">game.open</property>
+                        <property name="label" translatable="yes">_Open Another Game</property>
+                        <property name="use-underline">True</property>
+                        <style>
+                          <class name="pill"/>
+                          <class name="suggested-action"/>"
+                        </style>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </child>
       </object>
     </property>
   </template>
