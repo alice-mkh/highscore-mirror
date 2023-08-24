@@ -5,7 +5,6 @@
   <template class="HighscoreWindow" parent="AdwApplicationWindow">
     <property name="default-width">800</property>
     <property name="default-height">600</property>
-    <property name="title" translatable="yes">Highscore</property>
     <signal name="notify::is-active" handler="notify_active_cb"/>
     <property name="content">
       <object class="GtkStack" id="stack">
@@ -57,6 +56,9 @@
                 <property name="top-bar-style">raised-border</property>
                 <child type="top">
                   <object class="AdwHeaderBar">
+                    <property name="title-widget">
+                      <object class="AdwWindowTitle" id="game_title"/>
+                    </property>
                     <child type="start">
                       <object class="GtkButton">
                         <property name="action-name">game.open</property>
@@ -98,9 +100,15 @@
   <menu id="primary_menu">
     <section>
       <item>
+        <attribute name="label" translatable="yes">_Close</attribute>
+        <attribute name="action">game.close</attribute>
+      </item>
+      <item>
         <attribute name="label" translatable="yes">_Reset</attribute>
         <attribute name="action">game.reset</attribute>
       </item>
+    </section>
+    <section>
       <item>
         <attribute name="label" translatable="yes">_Save State</attribute>
         <attribute name="action">game.save-state</attribute>

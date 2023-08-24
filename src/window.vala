@@ -10,8 +10,11 @@ public class Highscore.Window : Adw.ApplicationWindow {
     private unowned GameView view;
     [GtkChild]
     private unowned Adw.Bin platform_area;
+    [GtkChild]
+    private unowned Adw.WindowTitle game_title;
 
     private Runner runner;
+    private Binding title_binding;
 
     public Window (Gtk.Application app) {
         Object (application: app);
@@ -20,18 +23,55 @@ public class Highscore.Window : Adw.ApplicationWindow {
     construct {
         empty_page.icon_name = @"$(Config.APPLICATION_ID)-symbolic";
 
-        action_set_enabled ("game.reset", false);
-        action_set_enabled ("game.save-state", false);
-        action_set_enabled ("game.load-state", false);
-        action_set_enabled ("game.screenshot", false);
+        set_page ("empty");
 
         var gamepad_manager = GamepadManager.get_instance ();
         gamepad_manager.gamepad_added.connect (connect_gamepad);
     }
 
+    private void set_page (string page) {
+        if (page == "game") {
+            stack.visible_child_name = "game";
+            view.grab_focus ();
+
+            action_set_enabled ("game.close", true);
+            action_set_enabled ("game.reset", true);
+            action_set_enabled ("game.save-state", true);
+            action_set_enabled ("game.load-state", true);
+            action_set_enabled ("game.screenshot", true);
+
+            if (title_binding == null) {
+                title_binding = game_title.bind_property (
+                    "title", this, "title", SYNC_CREATE
+                );
+            }
+        } else {
+            stack.visible_child_name = "empty";
+
+            action_set_enabled ("game.close", false);
+            action_set_enabled ("game.reset", false);
+            action_set_enabled ("game.save-state", false);
+            action_set_enabled ("game.load-state", false);
+            action_set_enabled ("game.screenshot", false);
+
+            if (title_binding != null) {
+                title_binding.unbind ();
+                title_binding = null;
+            }
+
+            title = _("Highscore");
+        }
+    }
+
+    private async void save_and_close () {
+        yield runner.save_state ();
+        runner.stop ();
+        runner = null;
+    }
+
     private async void save_and_reset () {
         yield runner.save_state ();
-        runner.reset ();
+        runner.stop ();
         view.grab_focus ();
     }
 
@@ -50,6 +90,14 @@ public class Highscore.Window : Adw.ApplicationWindow {
             var self = widget as Window;
 
             self.open_game.begin ();
+        });
+
+        install_action ("game.close", null, widget => {
+            var self = widget as Window;
+
+            self.save_and_close.begin (() => {
+                self.set_page ("empty");
+            });
         });
 
         install_action ("game.reset", null, widget => {
@@ -81,11 +129,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         if (runner == null)
             return Gdk.EVENT_PROPAGATE;
 
-        runner.save_state.begin (() => {
-            runner.stop ();
-            runner = null;
-            close ();
-        });
+        save_and_close.begin (close);
 
         return Gdk.EVENT_STOP;
     }
@@ -201,15 +245,9 @@ public class Highscore.Window : Adw.ApplicationWindow {
         platform_area.child = runner.get_header_widget ();
         platform_area.visible = platform_area.child != null;
 
-        title = game.title;
+        game_title.title = game.title;
 
-        stack.visible_child_name = "game";
-        view.grab_focus ();
-
-        action_set_enabled ("game.reset", true);
-        action_set_enabled ("game.save-state", true);
-        action_set_enabled ("game.load-state", true);
-        action_set_enabled ("game.screenshot", true);
+        set_page ("game");
     }
 
     private async void take_screenshot () {
