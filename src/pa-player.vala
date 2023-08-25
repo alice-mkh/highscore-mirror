@@ -1,4 +1,6 @@
 public class Highscore.PaPlayer : Object {
+    private const int MAX_QUEUE_LENGTH = 10;
+
     private PulseAudio.Simple simple;
     private Mutex player_mutex;
 
@@ -19,17 +21,45 @@ public class Highscore.PaPlayer : Object {
 
     private void run_audio_thread () {
         while (true) {
+            // Some games produce samples faster than we can play them. In that
+            // case, play them all at once before continuing
+            if (batch_queue.length () > MAX_QUEUE_LENGTH) {
+                batch_queue.lock ();
+
+                while (batch_queue.length_unlocked () > 0) {
+                    var batch = batch_queue.pop_unlocked ();
+
+                    if (play_batch (batch)) {
+                        batch_queue.unlock ();
+                        return;
+                    }
+                }
+
+                batch_queue.unlock ();
+                continue;
+            }
+
             var batch = batch_queue.pop ();
 
-            if (batch.stop)
-                break;
-
-            player_mutex.lock ();
-            simple.write (batch.samples, batch.samples.length * sizeof (int16), null);
-            player_mutex.unlock ();
+            if (play_batch (batch))
+                return;
         }
     }
 
+    private bool play_batch (AudioBatch batch) {
+        if (batch.stop)
+            return true;
+
+        player_mutex.lock ();
+        simple.write (
+            batch.samples,
+            batch.samples.length * sizeof (int16),
+            null
+        );
+        player_mutex.unlock ();
+
+        return false;
+    }
 
     public void start () {
         thread = new Thread<void> (null, run_audio_thread);
