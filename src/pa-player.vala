@@ -1,20 +1,53 @@
 public class Highscore.PaPlayer : Object {
     private PulseAudio.Simple simple;
-
-    private Array<int16> buffer;
+    private Mutex player_mutex;
 
     private uint8 channels;
     private uint32 sample_rate;
 
-    private Mutex buffer_mutex;
+    private struct AudioBatch {
+        int16[] samples;
+        bool stop;
+    }
+
+    private Thread<void> thread;
+    private AsyncQueue<AudioBatch?> batch_queue;
 
     public PaPlayer () {
-        buffer = new Array<int16> ();
+        batch_queue = new AsyncQueue<AudioBatch?> ();
+    }
+
+    private void run_audio_thread () {
+        while (true) {
+            var batch = batch_queue.pop ();
+
+            if (batch.stop)
+                break;
+
+            player_mutex.lock ();
+            simple.write (batch.samples, batch.samples.length * sizeof (int16), null);
+            player_mutex.unlock ();
+        }
+    }
+
+
+    public void start () {
+        thread = new Thread<void> (null, run_audio_thread);
+    }
+
+    public void stop () {
+        AudioBatch batch = { null, true };
+
+        batch_queue.push (batch);
+
+        thread.join ();
     }
 
     public void setup (uint8 channels, uint32 sample_rate) {
         if (channels == this.channels && sample_rate == this.sample_rate)
             return;
+
+        player_mutex.lock ();
 
         if (simple != null) {
             simple.drain ();
@@ -42,29 +75,13 @@ public class Highscore.PaPlayer : Object {
                 critical ("Failed to create audio player: %s",
                           PulseAudio.strerror (error));
         }
+
+        player_mutex.unlock ();
     }
 
     public void add_samples (int16[] samples) {
-        if (simple == null)
-            return;
+        AudioBatch batch = { samples, false };
 
-        buffer_mutex.lock ();
-        buffer.append_vals (samples, samples.length);
-        buffer_mutex.unlock ();
-    }
-
-    public void run_frame () {
-        if (simple == null)
-            return;
-
-        if (buffer.length == 0)
-            return;
-
-        buffer_mutex.lock ();
-        size_t length = buffer.length * sizeof (int16);
-        var data = buffer.steal ();
-        buffer_mutex.unlock ();
-
-        simple.write (data, length, null);
+        batch_queue.push (batch);
     }
 }

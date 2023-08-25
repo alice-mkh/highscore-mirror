@@ -131,6 +131,8 @@ public class Highscore.Runner : Object {
     public void start () throws Error {
         assert (!running);
 
+        player.start ();
+
         var save_location = get_save_location ();
 
         core.start (game.file.get_path (), save_location.get_path ());
@@ -161,6 +163,8 @@ public class Highscore.Runner : Object {
             main_loop = 0;
         }
 
+        player.stop ();
+
         running = false;
     }
 
@@ -189,8 +193,6 @@ public class Highscore.Runner : Object {
             (uint8) core.get_channels (),
             (uint32) core.get_sample_rate ()
         );
-
-        player.run_frame ();
 
         return true;
     }
