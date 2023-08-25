@@ -74,9 +74,6 @@ public class Highscore.PaPlayer : Object {
     }
 
     public void setup (uint8 channels, uint32 sample_rate) {
-        if (channels == this.channels && sample_rate == this.sample_rate)
-            return;
-
         player_mutex.lock ();
 
         if (simple != null) {

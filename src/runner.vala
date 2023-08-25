@@ -95,7 +95,11 @@ public class Highscore.Runner : Object {
     private uint main_loop;
 
     private Renderer? renderer;
+
     private PaPlayer player;
+    private uint32 sample_rate;
+    private uint8 channels;
+
     private Frontend frontend;
     private RunnerDelegate delegate;
 
@@ -137,10 +141,9 @@ public class Highscore.Runner : Object {
 
         core.start (game.file.get_path (), save_location.get_path ());
 
-        player.setup (
-            (uint8) core.get_channels (),
-            (uint32) core.get_sample_rate ()
-        );
+        channels = (uint8) core.get_channels ();
+        sample_rate = (uint32) core.get_sample_rate ();
+        player.setup (channels, sample_rate);
 
         delegate.start ();
 
@@ -189,10 +192,14 @@ public class Highscore.Runner : Object {
             redraw ();
         }
 
-        player.setup (
-            (uint8) core.get_channels (),
-            (uint32) core.get_sample_rate ()
-        );
+        uint8 channels = (uint8) core.get_channels ();
+        uint32 sample_rate = (uint32) core.get_sample_rate ();
+
+        if (channels != this.channels || sample_rate != this.sample_rate) {
+            this.channels = channels;
+            this.sample_rate = sample_rate;
+            player.setup (channels, sample_rate);
+        }
 
         return true;
     }
