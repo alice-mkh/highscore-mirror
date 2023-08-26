@@ -322,7 +322,7 @@ public class Highscore.Runner : Object {
     }
 
     public double get_aspect_ratio () {
-        return core.get_aspect_ratio ();
+        return delegate.get_aspect_ratio ();
     }
 
     public void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
@@ -355,6 +355,10 @@ public class Highscore.Runner : Object {
 
     public void drag_end (double x, double y) {
         delegate.drag_end (x, y);
+    }
+
+    public void snapshot_frame (Gtk.Snapshot snapshot, Gdk.Texture texture, Gsk.ScalingFilter filter, Graphene.Rect rect) {
+        delegate.snapshot_frame (snapshot, texture, filter, rect);
     }
 
     public Gtk.Widget? get_header_widget () {

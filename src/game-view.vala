@@ -284,9 +284,10 @@ public class Highscore.GameView : Gtk.Widget {
                 rect.size.width / intermediate_rect.size.width,
                 rect.size.height / intermediate_rect.size.height
             );
-            snapshot.append_scaled_texture (frame.texture, NEAREST, intermediate_rect);
+
+            runner.snapshot_frame (snapshot, frame.texture, NEAREST, intermediate_rect);
         } else {
-            snapshot.append_scaled_texture (frame.texture, TRILINEAR, rect);
+            runner.snapshot_frame (snapshot, frame.texture, TRILINEAR, rect);
         }
 
         snapshot.restore ();

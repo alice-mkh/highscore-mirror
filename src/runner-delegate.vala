@@ -34,6 +34,14 @@ public class Highscore.RunnerDelegate : Object {
     public virtual void drag_update (double x, double y) {}
     public virtual void drag_end (double x, double y) {}
 
+    public virtual void snapshot_frame (Gtk.Snapshot snapshot, Gdk.Texture texture, Gsk.ScalingFilter filter, Graphene.Rect rect) {
+        snapshot.append_scaled_texture (texture, filter, rect);
+    }
+
+    public virtual double get_aspect_ratio () {
+        return runner.core.get_aspect_ratio ();
+    }
+
     public virtual Gtk.Widget? get_header_widget () {
         return null;
     }
