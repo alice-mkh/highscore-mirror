@@ -17,6 +17,10 @@ highscore_sources = [
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
   'platforms/sg1000/sg1000-runner-delegate.vala',
 
+  'platforms/virtual-boy/virtual-boy-parser.vala',
+  'platforms/virtual-boy/virtual-boy-runner-delegate.vala',
+  'platforms/virtual-boy/virtual-boy-stereo-switcher.vala',
+
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 

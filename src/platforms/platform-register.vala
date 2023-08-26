@@ -145,5 +145,15 @@ private class Highscore.PlatformRegister : Object {
         );
         platform.runner_delegate_type = typeof (Sg1000RunnerDelegate);
         add_platform (platform);
+
+        platform = new Platform (
+            VIRTUAL_BOY,
+            _("Virtual Boy"),
+            "application/x-virtual-boy-rom",
+            "virtual-boy"
+        );
+        platform.parser_type = typeof (VirtualBoyParser);
+        platform.runner_delegate_type = typeof (VirtualBoyRunnerDelegate);
+        add_platform (platform);
     }
 }

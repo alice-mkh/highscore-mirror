@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreVirtualBoyStereoSwitcher" parent="AdwBin">
+    <property name="child">
+      <object class="GtkMenuButton">
+        <property name="icon-name">anaglyph-symbolic</property>
+        <property name="always-show-arrow">True</property>
+        <property name="tooltip-text" translatable="yes">Stereoscopic Mode</property>
+        <property name="menu-model">menu</property>
+      </object>
+    </property>
+  </template>
+  <menu id="menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Left Only</attribute>
+        <attribute name="action">vb.stereo-mode</attribute>
+        <attribute name="target">left-only</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Right Only</attribute>
+        <attribute name="action">vb.stereo-mode</attribute>
+        <attribute name="target">right-only</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Red &amp; Blue</attribute>
+        <attribute name="action">vb.stereo-mode</attribute>
+        <attribute name="target">red-blue</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Red &amp; Cyan</attribute>
+        <attribute name="action">vb.stereo-mode</attribute>
+        <attribute name="target">red-cyan</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Side by Side</attribute>
+        <attribute name="action">vb.stereo-mode</attribute>
+        <attribute name="target">side-by-side</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>
