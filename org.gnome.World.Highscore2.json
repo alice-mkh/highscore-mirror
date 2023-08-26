@@ -40,12 +40,13 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://gitlab.gnome.org/alicem/libhighscore.git",
+                    "path" : "../libhighscore",
                     "branch" : "main"
                 }
             ]
         },
         "flatpak/cores/gearsystem.json",
+        "flatpak/cores/mednafen.json",
         "flatpak/cores/mgba.json",
         "flatpak/cores/mupen64plus.json",
         "flatpak/cores/nestopia.json",
