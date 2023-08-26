@@ -122,7 +122,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         SDL.Video.GL.swap_window (window);
     }
 
-    public Gdk.Texture run_frame () {
+    public Gdk.Texture? run_frame () {
         texture_mutex.lock ();
         var ret = texture;
         texture_mutex.unlock ();
