@@ -21,7 +21,7 @@ public class Highscore.VirtualBoyStereoSwitcher : Adw.Bin {
                 var str = variant.get_string ();
 
                 if (str == "left-only")
-                    value = StereoMode.RIGHT_ONLY;
+                    value = StereoMode.LEFT_ONLY;
                 else if (str == "right-only")
                     value = StereoMode.RIGHT_ONLY;
                 else if (str == "red-blue")
