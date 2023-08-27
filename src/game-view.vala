@@ -231,7 +231,7 @@ public class Highscore.GameView : Gtk.Widget {
     }
 
     private void snapshot_frame (FrameInfo frame, Gtk.Snapshot snapshot) {
-        if (frame.texture == null)
+        if (runner == null || frame.texture == null)
             return;
 
         int widget_width = get_width () * scale_factor;
