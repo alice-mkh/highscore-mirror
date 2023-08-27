@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2022-08-29 23:10+0000\n"
-"PO-Revision-Date: 2022-08-30 20:16+0300\n"
+"POT-Creation-Date: 2023-04-06 08:57+0000\n"
+"PO-Revision-Date: 2023-08-27 19:55+0300\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos+l10n@iki.fi>\n"
 "Language-Team: suomi <lokalisointi-lista@googlegroups.com>\n"
 "Language: fi\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.3.2\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:46
@@ -64,8 +64,8 @@ msgid "Resume your game to where you left it"
 msgstr "Jatka peliä siitä, mihin jäit"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:261
-msgid "The GNOME Project"
-msgstr "Gnome-projekti"
+msgid "The Highscore Project"
+msgstr "Highscore-projekti"
 
 #: data/org.gnome.World.Highscore.desktop.in.in:4
 msgid "Retro game player"
@@ -389,7 +389,7 @@ msgid "None"
 msgstr "Ei mitään"
 
 #: src/preferences/preferences-page-platforms.ui:5
-#: src/ui/collection-view.ui:269
+#: src/ui/collection-view.ui:275
 msgid "Platforms"
 msgstr "Alustat"
 
@@ -480,7 +480,7 @@ msgstr "Ohjaimen asetukset nollataan"
 #: src/ui/application.vala:163 src/ui/application.vala:200
 #: src/ui/application.vala:215 src/ui/application.vala:245
 #: src/ui/application.vala:376 src/ui/collection-action-window.ui:26
-#: src/ui/collection-view.ui:194 src/ui/display-view.vala:523
+#: src/ui/collection-view.ui:200 src/ui/display-view.vala:523
 #: src/ui/display-view.vala:663
 msgid "_Cancel"
 msgstr "_Peru"
@@ -629,7 +629,7 @@ msgid "Add to Collection"
 msgstr "Lisää kokoelmaan"
 
 #: src/ui/collection-action-window.ui:45 src/ui/collection-view.ui:66
-#: src/ui/collection-view.ui:172 src/ui/collection-view.ui:202
+#: src/ui/collection-view.ui:172 src/ui/collection-view.ui:208
 msgid "Search"
 msgstr "Etsi"
 
@@ -711,8 +711,8 @@ msgstr "Valitse pelit"
 msgid "Rename Collection"
 msgstr "Nimeä kokoelma uudelleen"
 
-#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:367
-#: src/ui/snapshot-row.ui:100 src/ui/snapshots-list.ui:77
+#: src/ui/collection-view.ui:112 src/ui/collection-view.ui:373
+#: src/ui/snapshot-row.ui:102 src/ui/snapshots-list.ui:82
 msgid "_Rename"
 msgstr "_Nimeä uudelleen"
 
@@ -720,62 +720,66 @@ msgstr "_Nimeä uudelleen"
 msgid "Collection menu"
 msgstr "Kokoelmavalikko"
 
-#: src/ui/collection-view.ui:236
+#: src/ui/collection-view.ui:189 src/ui/collection-view.vala:560
+msgid "Click on items to select them"
+msgstr "Napsauta kohteita valitaksesi ne"
+
+#: src/ui/collection-view.ui:242
 msgid "Try a different search."
 msgstr "Kokeile eri hakuehtoja."
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:242 src/ui/collection-view.vala:642
+#: src/ui/collection-view.ui:248 src/ui/collection-view.vala:642
 msgid "No games found"
 msgstr "Pelejä ei löytynyt"
 
 #. Translators: This is displayed when the games library is empty.
-#: src/ui/collection-view.ui:243
+#: src/ui/collection-view.ui:249
 msgid ""
 "Install games or add directories containing games to your search sources."
 msgstr "Asenna pelejä tai lisää pelejä sisältäviä kansioita hakulähteisiin."
 
-#: src/ui/collection-view.ui:254 src/ui/collection-view.vala:604
+#: src/ui/collection-view.ui:260 src/ui/collection-view.vala:604
 msgid "Games"
 msgstr "Pelit"
 
-#: src/ui/collection-view.ui:284 src/ui/collection-view.vala:609
+#: src/ui/collection-view.ui:290 src/ui/collection-view.vala:609
 msgid "Collections"
 msgstr "Kokoelmat"
 
-#: src/ui/collection-view.ui:325
+#: src/ui/collection-view.ui:331
 msgid "_Import Save Data…"
 msgstr "_Tuo tallennustiedot…"
 
-#: src/ui/collection-view.ui:329
+#: src/ui/collection-view.ui:335
 msgid "E_xport Save Data…"
 msgstr "_Vie tallennustiedot…"
 
-#: src/ui/collection-view.ui:335
+#: src/ui/collection-view.ui:341
 msgid "Pr_eferences"
 msgstr "_Asetukset"
 
-#: src/ui/collection-view.ui:339
+#: src/ui/collection-view.ui:345
 msgid "_Keyboard Shortcuts"
 msgstr "_Pikanäppäimet"
 
-#: src/ui/collection-view.ui:343
+#: src/ui/collection-view.ui:349
 msgid "_Help"
 msgstr "_Ohje"
 
-#: src/ui/collection-view.ui:347
+#: src/ui/collection-view.ui:353
 msgid "_About Highscore"
 msgstr "_Tietoja - Highscore"
 
-#: src/ui/collection-view.ui:355
+#: src/ui/collection-view.ui:361
 msgid "Select All"
 msgstr "Valitse kaikki"
 
-#: src/ui/collection-view.ui:359
+#: src/ui/collection-view.ui:365
 msgid "Select None"
 msgstr "Älä valitse mitään"
 
-#: src/ui/collection-view.ui:371
+#: src/ui/collection-view.ui:377
 msgid "R_emove"
 msgstr "P_oista"
 
@@ -789,10 +793,6 @@ msgid "Selected %d item"
 msgid_plural "Selected %d items"
 msgstr[0] "Valittu %d kohde"
 msgstr[1] "Valittu %d kohdetta"
-
-#: src/ui/collection-view.vala:560
-msgid "Click on items to select them"
-msgstr "Napsauta kohteita valitaksesi ne"
 
 #: src/ui/display-view.ui:36
 msgid "Restore"
@@ -1102,7 +1102,7 @@ msgstr "Poista valitut pelit suosikeista"
 msgid "Add selected games to favorites"
 msgstr "Lisää valitut pelit suosikkeihin"
 
-#: src/ui/snapshot-row.ui:78
+#: src/ui/snapshot-row.ui:80
 msgid "Name"
 msgstr "Nimi"
 
@@ -1157,11 +1157,11 @@ msgstr "Virheellinen nimi"
 msgid "A snapshot with this name already exists"
 msgstr "Tilannevedos samalla nimellä on jo olemassa"
 
-#: src/ui/snapshots-list.ui:55
+#: src/ui/snapshots-list.ui:58
 msgid "Create new snapshot"
 msgstr "Luo uusi tilannevedos"
 
-#: src/ui/snapshots-list.ui:84
+#: src/ui/snapshots-list.ui:89
 msgid "_Delete"
 msgstr "_Poista"
 
