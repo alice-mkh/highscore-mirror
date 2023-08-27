@@ -139,13 +139,15 @@ public class Highscore.Runner : Object {
 
         var save_location = get_save_location ();
 
-        core.start (game.file.get_path (), save_location.get_path ());
+        core.load_rom (game.file.get_path (), save_location.get_path ());
+
+        delegate.start ();
+
+        core.start ();
 
         channels = (uint8) core.get_channels ();
         sample_rate = (uint32) core.get_sample_rate ();
         player.setup (channels, sample_rate);
-
-        delegate.start ();
 
         var source = new FrameSource (core.get_frame_rate ());
         source.set_callback (run_frame);
