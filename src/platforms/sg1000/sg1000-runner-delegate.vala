@@ -6,18 +6,18 @@ public class Highscore.Sg1000RunnerDelegate : RunnerDelegate {
 
     construct {
         key_mapping = new HashTable<int, Hs.Sg1000Button> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_UP] = Hs.Sg1000Button.UP;
-        key_mapping[Linux.Input.KEY_DOWN] = Hs.Sg1000Button.DOWN;
-        key_mapping[Linux.Input.KEY_LEFT] = Hs.Sg1000Button.LEFT;
-        key_mapping[Linux.Input.KEY_RIGHT] = Hs.Sg1000Button.RIGHT;
-        key_mapping[Linux.Input.KEY_S] = Hs.Sg1000Button.ONE;
-        key_mapping[Linux.Input.KEY_D] = Hs.Sg1000Button.TWO;
+        key_mapping[Linux.Input.KEY_UP]    = UP;
+        key_mapping[Linux.Input.KEY_DOWN]  = DOWN;
+        key_mapping[Linux.Input.KEY_LEFT]  = LEFT;
+        key_mapping[Linux.Input.KEY_RIGHT] = RIGHT;
+        key_mapping[Linux.Input.KEY_S]     = ONE;
+        key_mapping[Linux.Input.KEY_D]     = TWO;
 
         button_mapping = new HashTable<Gamepad.Button, Hs.Sg1000Button> (direct_hash, direct_equal);
-        button_mapping[Gamepad.Button.UP]     = UP;
-        button_mapping[Gamepad.Button.DOWN]   = DOWN;
-        button_mapping[Gamepad.Button.LEFT]   = LEFT;
-        button_mapping[Gamepad.Button.RIGHT]  = RIGHT;
+        button_mapping[Gamepad.Button.UP]    = UP;
+        button_mapping[Gamepad.Button.DOWN]  = DOWN;
+        button_mapping[Gamepad.Button.LEFT]  = LEFT;
+        button_mapping[Gamepad.Button.RIGHT] = RIGHT;
         button_mapping[Gamepad.Button.SOUTH] = ONE;
         button_mapping[Gamepad.Button.EAST]  = TWO;
     }
