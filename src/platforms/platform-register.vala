@@ -107,6 +107,18 @@ private class Highscore.PlatformRegister : Object {
         platform.runner_delegate_type = typeof (MasterSystemRunnerDelegate);
         add_platform (platform);
 
+        platform = new Platform.with_mime_types (
+            NEO_GEO_POCKET,
+            _("Neo Geo Pocket"),
+            {
+                "application/x-neo-geo-pocket-rom",
+                "application/x-neo-geo-pocket-color-rom"
+            },
+            "neo-geo-pocket"
+        );
+        platform.runner_delegate_type = typeof (NeoGeoPocketRunnerDelegate);
+        add_platform (platform);
+
         platform = new Platform (
             NES,
             /* translators: known as "Famicom" in eastern Asia */

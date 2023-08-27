@@ -13,6 +13,7 @@ highscore_sources = [
   'platforms/game-boy-advance/game-boy-advance-runner-delegate.vala',
   'platforms/game-gear/game-gear-runner-delegate.vala',
   'platforms/master-system/master-system-runner-delegate.vala',
+  'platforms/neo-geo-pocket/neo-geo-pocket-runner-delegate.vala',
   'platforms/nes/nes-runner-delegate.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
   'platforms/sg1000/sg1000-runner-delegate.vala',
