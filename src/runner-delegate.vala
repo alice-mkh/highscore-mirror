@@ -38,8 +38,12 @@ public class Highscore.RunnerDelegate : Object {
         snapshot.append_scaled_texture (texture, filter, rect);
     }
 
-    public virtual double get_aspect_ratio () {
-        return runner.core.get_aspect_ratio ();
+    public virtual float get_texture_width_multiplier () {
+        return 1;
+    }
+
+    public virtual float get_texture_height_multiplier () {
+        return 1;
     }
 
     public virtual Gtk.Widget? get_header_widget () {

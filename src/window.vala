@@ -326,6 +326,20 @@ public class Highscore.Window : Adw.ApplicationWindow {
         var texture = runner.texture;
         bool flipped = runner.flipped;
 
+        var renderer = get_native ().get_renderer ();
+        var snapshot = new Gtk.Snapshot ();
+        if (flipped)
+            snapshot.scale (1, -1);
+        runner.snapshot_frame (
+            snapshot, texture, NEAREST,
+            {{ 0, 0 }, {
+                (float) (texture.width * runner.get_texture_width_multiplier ()),
+                (float) (texture.height * runner.get_texture_height_multiplier ())
+            }}
+        );
+        var node = snapshot.free_to_node ();
+        var texture2 = renderer.render_texture (node, null);
+
         var dialog = new Gtk.FileDialog ();
         File? file = null;
 
@@ -344,36 +358,19 @@ public class Highscore.Window : Adw.ApplicationWindow {
             return;
 
         // Screenshot
-        var downloader = new Gdk.TextureDownloader (texture);
+        var downloader = new Gdk.TextureDownloader (texture2);
         downloader.set_format (R8G8B8);
 
         size_t rowstride;
         var bytes = downloader.download_bytes (out rowstride);
-
-        if (flipped) {
-            size_t height = texture.get_height ();
-            size_t size = height * rowstride;
-
-            var flipped_pixels = new uint8[size];
-
-            for (size_t line = 0; line < height; line++) {
-                Posix.memcpy (
-                    &flipped_pixels[line * rowstride],
-                    &bytes.get_data ()[(height - line - 1) * rowstride],
-                    rowstride
-                );
-            }
-
-            bytes = new Bytes (flipped_pixels);
-        }
 
         var pixbuf = new Gdk.Pixbuf.from_data (
             bytes.get_data (),
             RGB,
             false,
             8,
-            texture.get_width (),
-            texture.get_height (),
+            texture2.get_width (),
+            texture2.get_height (),
             (int) rowstride
         );
 

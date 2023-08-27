@@ -44,8 +44,18 @@ public class Highscore.GameView : Gtk.Widget {
 
                 redraw_id = runner.redraw.connect (() => {
                     last_frame = current_frame;
+
+                    var texture = runner.texture;
+                    float width = 0, height = 0;
+
+                    if (texture != null) {
+                        width = texture.width * runner.get_texture_width_multiplier ();
+                        height = texture.height * runner.get_texture_height_multiplier ();
+                    }
+
                     current_frame = {
-                        runner.texture,
+                        texture,
+                        width, height,
                         runner.get_aspect_ratio (),
                         runner.flipped,
                     };
@@ -53,8 +63,17 @@ public class Highscore.GameView : Gtk.Widget {
                     queue_draw ();
                 });
 
+                var texture = runner.texture;
+                float width = 0, height = 0;
+
+                if (texture != null) {
+                    width = texture.width * runner.get_texture_width_multiplier ();
+                    height = texture.height * runner.get_texture_height_multiplier ();
+                }
+
                 current_frame = {
-                    runner.texture,
+                    texture,
+                    width, height,
                     runner.get_aspect_ratio (),
                     runner.flipped,
                 };
@@ -66,6 +85,8 @@ public class Highscore.GameView : Gtk.Widget {
 
     private struct FrameInfo {
         Gdk.Texture? texture;
+        float width;
+        float height;
         double aspect_ratio;
         bool flipped;
     }
@@ -248,36 +269,36 @@ public class Highscore.GameView : Gtk.Widget {
             snapshot.scale (1.0f, -1.0f);
         }
 
-        if (!bilinear_filtering && (rect.size.width > frame.texture.width || rect.size.height > frame.texture.height)) {
+        if (!bilinear_filtering && (rect.size.width > frame.width || rect.size.height > frame.height)) {
             float lower_scale = float.max (1, Math.ceilf (float.min (
-                widget_width / frame.texture.width,
-                widget_height / frame.texture.height
+                widget_width / frame.width,
+                widget_height / frame.height
             )));
 
             float upper_scale = float.max (1, 1 + Math.ceilf (float.min (
-                widget_width / frame.texture.width,
-                widget_height / frame.texture.height
+                widget_width / frame.width,
+                widget_height / frame.height
             )));
 
             Graphene.Rect intermediate_rect = {};
 
-            double upscale_amount_x = rect.size.width / (frame.texture.width * lower_scale) - 1;
-            double upscale_amount_y = rect.size.height / (frame.texture.height * lower_scale) - 1;
-            double downscale_amount_x = 1 - rect.size.width / (frame.texture.width * upper_scale);
-            double downscale_amount_y = 1 - rect.size.height / (frame.texture.height * upper_scale);
+            double upscale_amount_x = rect.size.width / (frame.width * lower_scale) - 1;
+            double upscale_amount_y = rect.size.height / (frame.height * lower_scale) - 1;
+            double downscale_amount_x = 1 - rect.size.width / (frame.width * upper_scale);
+            double downscale_amount_y = 1 - rect.size.height / (frame.height * upper_scale);
 
             intermediate_rect.origin.x = 0;
             intermediate_rect.origin.y = 0;
 
             if (upscale_amount_x < downscale_amount_x)
-                intermediate_rect.size.width = frame.texture.width * lower_scale;
+                intermediate_rect.size.width = frame.width * lower_scale;
             else
-                intermediate_rect.size.width = frame.texture.width * upper_scale;
+                intermediate_rect.size.width = frame.width * upper_scale;
 
             if (upscale_amount_y < downscale_amount_y)
-                intermediate_rect.size.height = frame.texture.height * lower_scale;
+                intermediate_rect.size.height = frame.height * lower_scale;
             else
-                intermediate_rect.size.height = frame.texture.height * upper_scale;
+                intermediate_rect.size.height = frame.height * upper_scale;
 
             snapshot.translate ({ rect.origin.x, rect.origin.y });
             snapshot.scale (

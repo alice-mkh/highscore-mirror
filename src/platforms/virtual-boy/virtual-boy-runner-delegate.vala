@@ -46,11 +46,11 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
         });
     }
 
-    public override double get_aspect_ratio () {
+    public override float get_texture_width_multiplier () {
         if (stereo_mode == SIDE_BY_SIDE)
-            return base.get_aspect_ratio () * 2;
+            return 2;
 
-            return base.get_aspect_ratio ();
+        return 1;
     }
 
     public override void snapshot_frame (Gtk.Snapshot snapshot, Gdk.Texture texture, Gsk.ScalingFilter filter, Graphene.Rect rect) {

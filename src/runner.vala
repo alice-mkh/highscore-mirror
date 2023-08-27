@@ -322,7 +322,15 @@ public class Highscore.Runner : Object {
     }
 
     public double get_aspect_ratio () {
-        return delegate.get_aspect_ratio ();
+        return core.get_aspect_ratio () * get_texture_width_multiplier () / get_texture_height_multiplier ();
+    }
+
+    public float get_texture_width_multiplier () {
+        return delegate.get_texture_width_multiplier ();
+    }
+
+    public float get_texture_height_multiplier () {
+        return delegate.get_texture_height_multiplier ();
     }
 
     public void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
