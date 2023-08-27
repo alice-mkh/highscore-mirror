@@ -16,6 +16,7 @@ highscore_sources = [
   'platforms/neo-geo-pocket/neo-geo-pocket-runner-delegate.vala',
   'platforms/nes/nes-runner-delegate.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
+  'platforms/pc-engine/pc-engine-runner-delegate.vala',
   'platforms/sg1000/sg1000-runner-delegate.vala',
 
   'platforms/virtual-boy/virtual-boy-parser.vala',

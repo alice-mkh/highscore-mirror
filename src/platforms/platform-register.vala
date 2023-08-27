@@ -139,14 +139,13 @@ private class Highscore.PlatformRegister : Object {
         add_platform (platform);
 
         platform = new Platform (
-            FAMICOM_DISK_SYSTEM,
-            /* translators: only released in eastern Asia */
-            _("Famicom Disk System"),
-            "application/x-fds-disk",
-            "fds"
+            PC_ENGINE,
+            /* translators: known as "PC Engine" in eastern Asia and France */
+            _("TurboGrafx-16"),
+            "application/x-pc-engine-rom",
+            "pc-engine"
         );
-        platform.runner_delegate_type = typeof (FdsRunnerDelegate);
-        platform.parent = get_platform ("nes");
+        platform.runner_delegate_type = typeof (PcEngineRunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -166,6 +165,19 @@ private class Highscore.PlatformRegister : Object {
         );
         platform.parser_type = typeof (VirtualBoyParser);
         platform.runner_delegate_type = typeof (VirtualBoyRunnerDelegate);
+        add_platform (platform);
+
+        // Set up add-on platforms
+
+        platform = new Platform (
+            FAMICOM_DISK_SYSTEM,
+            /* translators: only released in eastern Asia */
+            _("Famicom Disk System"),
+            "application/x-fds-disk",
+            "fds"
+        );
+        platform.runner_delegate_type = typeof (FdsRunnerDelegate);
+        platform.parent = get_platform ("nes");
         add_platform (platform);
     }
 }
