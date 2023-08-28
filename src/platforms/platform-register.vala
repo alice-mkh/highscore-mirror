@@ -179,5 +179,17 @@ private class Highscore.PlatformRegister : Object {
         platform.runner_delegate_type = typeof (FdsRunnerDelegate);
         platform.parent = get_platform ("nes");
         add_platform (platform);
+
+        platform = new Platform.with_mime_types (
+            PC_ENGINE_CD,
+            /* translators: known as "CD-ROM²" in eastern Asia and France */
+            _("TurboGrafx-CD"),
+            { "application/x-cue" },
+            "pc-engine-cd"
+        );
+        platform.parser_type = typeof (PcEngineCdParser);
+        platform.runner_delegate_type = typeof (PcEngineCdRunnerDelegate);
+        platform.parent = get_platform ("pc-engine");
+        add_platform (platform);
     }
 }

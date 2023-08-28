@@ -17,6 +17,10 @@ highscore_sources = [
   'platforms/nes/nes-runner-delegate.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
   'platforms/pc-engine/pc-engine-runner-delegate.vala',
+
+  'platforms/pc-engine-cd/pc-engine-cd-parser.vala',
+  'platforms/pc-engine-cd/pc-engine-cd-runner-delegate.vala',
+
   'platforms/sg1000/sg1000-runner-delegate.vala',
 
   'platforms/virtual-boy/virtual-boy-parser.vala',
@@ -25,6 +29,10 @@ highscore_sources = [
 
   'platforms/platform.vala',
   'platforms/platform-register.vala',
+
+  'utils/cue-sheet.vala',
+  'utils/grep.vala',
+  'utils/unicode.vala',
 
   'application.vala',
   'core-register.vala',
