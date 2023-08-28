@@ -31,14 +31,14 @@ highscore_sources = [
   'platforms/platform-register.vala',
 
   'utils/cue-sheet.vala',
+  'utils/filename.vala',
+  'utils/fingerprint.vala',
   'utils/grep.vala',
   'utils/unicode.vala',
 
   'application.vala',
   'core-register.vala',
   'core-registrar.vala',
-  'filename.vala',
-  'fingerprint.vala',
   'frame-source.vala',
   'game.vala',
   'game-parser.vala',
