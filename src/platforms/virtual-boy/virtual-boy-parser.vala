@@ -56,8 +56,8 @@ public class Highscore.VirtualBoyParser : GameParser {
 }
 
 errordomain Highscore.VirtualBoyError {
-	CANT_READ_FILE,
-	INVALID_FILE,
-	INVALID_SIZE,
-	INVALID_HEADER,
+    CANT_READ_FILE,
+    INVALID_FILE,
+    INVALID_SIZE,
+    INVALID_HEADER,
 }

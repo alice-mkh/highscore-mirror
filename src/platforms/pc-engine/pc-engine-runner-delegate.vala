@@ -99,10 +99,10 @@ public class Highscore.PcEngineRunnerDelegate : RunnerDelegate {
 
             switch (mode) {
                 case TWO_BUTTONS:
-                    metadata.set_integer ("PC Engine", @"Pad Mode $(i+1)", 2);
+                    metadata.set_integer ("PC Engine", @"Pad Mode $(i + 1)", 2);
                     break;
                 case SIX_BUTTONS:
-                    metadata.set_integer ("PC Engine", @"Pad Mode $(i+1)", 6);
+                    metadata.set_integer ("PC Engine", @"Pad Mode $(i + 1)", 6);
                     break;
                 default:
                     assert_not_reached ();
@@ -117,7 +117,7 @@ public class Highscore.PcEngineRunnerDelegate : RunnerDelegate {
             int buttons;
 
             try {
-                buttons = metadata.get_integer ("PC Engine", @"Pad Mode $(i+1)");
+                buttons = metadata.get_integer ("PC Engine", @"Pad Mode $(i + 1)");
             } catch (KeyFileError e) {
                 buttons = 2;
             }

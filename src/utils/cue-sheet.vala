@@ -1,4 +1,5 @@
 // This file is part of Highscore. License: GPL-3.0+.
+// vala-lint=skip-file
 
 public class Highscore.CueSheet : Object {
     private const string NEW_LINE = "\n";
@@ -36,7 +37,7 @@ public class Highscore.CueSheet : Object {
         string? line;
         while ((line = data_stream.read_line_utf8 ()) != null)
             foreach (var token in tokenize_line (line))
-	            tokens += token;
+                tokens += token;
 
         return tokens;
     }

@@ -34,7 +34,12 @@ public class Highscore.RunnerDelegate : Object {
     public virtual void drag_update (double x, double y) {}
     public virtual void drag_end (double x, double y) {}
 
-    public virtual void snapshot_frame (Gtk.Snapshot snapshot, Gdk.Texture texture, Gsk.ScalingFilter filter, Graphene.Rect rect) {
+    public virtual void snapshot_frame (
+        Gtk.Snapshot snapshot,
+        Gdk.Texture texture,
+        Gsk.ScalingFilter filter,
+        Graphene.Rect rect
+    ) {
         snapshot.append_scaled_texture (texture, filter, rect);
     }
 

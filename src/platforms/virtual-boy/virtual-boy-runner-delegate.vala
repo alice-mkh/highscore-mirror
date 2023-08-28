@@ -53,7 +53,12 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
         return 1;
     }
 
-    public override void snapshot_frame (Gtk.Snapshot snapshot, Gdk.Texture texture, Gsk.ScalingFilter filter, Graphene.Rect rect) {
+    public override void snapshot_frame (
+        Gtk.Snapshot snapshot,
+        Gdk.Texture texture,
+        Gsk.ScalingFilter filter,
+        Graphene.Rect rect
+    ) {
         Graphene.Vec4 vec = {};
         vec.init_from_float ({ 0, 0, 0, 1 });
 

@@ -367,7 +367,12 @@ public class Highscore.Runner : Object {
         delegate.drag_end (x, y);
     }
 
-    public void snapshot_frame (Gtk.Snapshot snapshot, Gdk.Texture texture, Gsk.ScalingFilter filter, Graphene.Rect rect) {
+    public void snapshot_frame (
+        Gtk.Snapshot snapshot,
+        Gdk.Texture texture,
+        Gsk.ScalingFilter filter,
+        Graphene.Rect rect
+    ) {
         delegate.snapshot_frame (snapshot, texture, filter, rect);
     }
 
