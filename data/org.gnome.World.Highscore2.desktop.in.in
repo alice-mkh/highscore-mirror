@@ -1,7 +1,7 @@
 [Desktop Entry]
-Name=highscore
+Name=Highscore
 Exec=highscore
-Icon=org.gnome.World.Highscore2
+Icon=@appid@
 Terminal=false
 Type=Application
 Categories=GTK;
