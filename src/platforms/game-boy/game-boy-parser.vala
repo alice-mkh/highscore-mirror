@@ -29,7 +29,7 @@ public class Highscore.GameBoyParser : GameParser {
         base (platform, file);
     }
 
-    public override void parse () throws Error {
+    public override bool parse () throws Error {
         var stream = new DataInputStream (file.read ());
 
         stream.seek (TITLE_OFFSET, SET);
@@ -77,6 +77,8 @@ public class Highscore.GameBoyParser : GameParser {
             is_nintendo: old_licensee == OLD_LICENSEE_NINTENDO ||
                          new_licensee_is_nintendo
         };
+
+        return true;
     }
 
     public override Game create_game () throws Error {

@@ -8,7 +8,8 @@ public class Highscore.GameParser : Object {
         Object (platform: platform, file: file);
     }
 
-    public virtual void parse () throws Error {
+    public virtual bool parse () throws Error {
+        return true;
     }
 
     public virtual string get_uid () throws Error {
@@ -37,8 +38,4 @@ public class Highscore.GameParser : Object {
 
         return Object.new (type, platform: platform, file: file) as GameParser;
     }
-}
-
-public errordomain Highscore.GameParserError {
-    NOT_A_GAME
 }

@@ -246,12 +246,10 @@ public class Highscore.Window : Adw.ApplicationWindow {
             try {
                 var parser = GameParser.create (platform, file);
 
-                parser.parse ();
-
-                game = parser.create_game ();
-            } catch (GameParserError.NOT_A_GAME e) {
-                // Nothing to do here, simply wrong platform
-                debug ("Blah");
+                if (parser.parse ()) {
+                    game = parser.create_game ();
+                    break;
+                }
             } catch (Error e) {
                 error_page.description = _("Failed to parse the game: %s").printf (e.message);
                 set_page ("error");

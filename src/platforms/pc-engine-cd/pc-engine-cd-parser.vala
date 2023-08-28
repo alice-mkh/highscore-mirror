@@ -8,12 +8,7 @@ public class Highscore.PcEngineCdParser : GameParser {
         base (platform, file);
     }
 
-    public override void parse () throws Error {
-        if (!is_valid_disc ())
-            throw new GameParserError.NOT_A_GAME ("“%s” isn’t a valid TurboGrafx-CD disc.", file.get_path ());
-    }
-
-    private bool is_valid_disc () throws Error {
+    public override bool parse () throws Error {
         var file_info = file.query_info (FileAttribute.STANDARD_CONTENT_TYPE, FileQueryInfoFlags.NONE);
         var mime_type = file_info.get_content_type ();
 

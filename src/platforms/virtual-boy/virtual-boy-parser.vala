@@ -9,55 +9,29 @@ public class Highscore.VirtualBoyParser : GameParser {
         base (platform, file);
     }
 
-    private int64 get_file_size () throws VirtualBoyError {
-        try {
-            var info = file.query_info (FileAttribute.STANDARD_SIZE, FileQueryInfoFlags.NONE);
-            return info.get_size ();
-        }
-        catch (Error e) {
-            throw new VirtualBoyError.CANT_READ_FILE ("Couldn’t get file size: %s", e.message);
-        }
-    }
+    public override bool parse () throws Error {
+        FileInputStream stream = file.read ();
 
-    public override void parse () throws Error {
-        FileInputStream stream;
-        try {
-            stream = file.read ();
-        } catch (Error e) {
-            throw new VirtualBoyError.CANT_READ_FILE ("Couldn’t read file: %s", e.message);
-        }
+        var info = file.query_info (FileAttribute.STANDARD_SIZE, FileQueryInfoFlags.NONE);
+        int64 size = info.get_size ();
 
-        var size = get_file_size ();
         ssize_t read = 0;
 
         if (size < MAGIC_OFFSET)
-            throw new VirtualBoyError.INVALID_FILE ("The file is too short.");
+            return false;
 
-        try {
-            stream.seek (size - MAGIC_OFFSET, SeekType.SET);
-        } catch (Error e) {
-            throw new VirtualBoyError.INVALID_SIZE ("Invalid Virtual Boy ROM header size: %s", e.message);
-        }
+        stream.seek (size - MAGIC_OFFSET, SeekType.SET);
 
         var buffer = new uint8[MAGIC_VALUE.length];
-        try {
-            read = stream.read (buffer);
-        } catch (Error e) {
-            throw new VirtualBoyError.INVALID_SIZE (e.message);
-        }
+        read = stream.read (buffer);
 
         if (read < MAGIC_VALUE.length)
-            throw new VirtualBoyError.INVALID_SIZE ("Invalid Virtual Boy ROM header size.");
+            return false;
 
         for (var i = 0; i < MAGIC_VALUE.length; i++)
             if (buffer[i] != MAGIC_VALUE[i])
-                throw new VirtualBoyError.INVALID_HEADER ("The file doesn’t have a Virtual Boy ROM header.");
-    }
-}
+                return false;
 
-errordomain Highscore.VirtualBoyError {
-    CANT_READ_FILE,
-    INVALID_FILE,
-    INVALID_SIZE,
-    INVALID_HEADER,
+        return true;
+    }
 }
