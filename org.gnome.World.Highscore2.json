@@ -14,7 +14,8 @@
         "--device=dri",
         "--socket=wayland",
         "--socket=pulseaudio",
-        "--device=all"
+        "--device=all",
+        "--filesystem=home"
     ],
     "build-options" : {
         "append-path" : "/usr/lib/sdk/vala-nightly/bin",
