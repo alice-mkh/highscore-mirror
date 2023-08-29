@@ -139,136 +139,30 @@ public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
     public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
         var button_mapping = get_current_button_mapping ();
 
-        if (!(button in button_mapping))
-            return;
-
-        var btn = button_mapping[button];
-
-        if (!portrait && (btn == X1 || btn == X2 || btn == X3 || btn == X4)) {
-            update_x_state (gamepad);
-            return;
-        }
-
-        if (portrait && (btn == Y1 || btn == Y2 || btn == Y3 || btn == Y4)) {
-            update_y_state (gamepad);
-            return;
-        }
-
-        set_button_state (btn, true);
+        if (button in button_mapping)
+            set_button_state (button_mapping[button], true);
     }
 
     public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
         var button_mapping = get_current_button_mapping ();
 
-        if (!(button in button_mapping))
-            return;
-
-        var btn = button_mapping[button];
-
-        if (!portrait && (btn == X1 || btn == X2 || btn == X3 || btn == X4)) {
-            update_x_state (gamepad);
-            return;
-        }
-
-        if (portrait && (btn == Y1 || btn == Y2 || btn == Y3 || btn == Y4)) {
-            update_y_state (gamepad);
-            return;
-        }
-
-        set_button_state (btn, false);
+        if (button in button_mapping)
+            set_button_state (button_mapping[button], false);
     }
 
     public override void gamepad_analog_moved (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
-        if (analog == LEFT) {
-            if (portrait)
-                update_y_state (gamepad);
-            else
-                update_x_state (gamepad);
-            return;
-        }
-
-        if (analog == RIGHT) {
-            if (portrait)
-                update_x_state (gamepad);
-            else
-                update_y_state (gamepad);
-            return;
-        }
-    }
-
-    private void update_x_state (Gamepad gamepad) {
-        double x, y;
-
-        if (portrait) {
-            x = gamepad.get_analog_x (RIGHT);
-            y = gamepad.get_analog_y (RIGHT);
-        } else {
-            x = gamepad.get_analog_x (LEFT);
-            y = gamepad.get_analog_y (LEFT);
-        }
-
-        bool up_pressed = false;
-        bool down_pressed = false;
-        bool left_pressed = false;
-        bool right_pressed = false;
-
-        if (!portrait) {
-            up_pressed = gamepad.get_button_pressed (UP);
-            down_pressed = gamepad.get_button_pressed (DOWN);
-            left_pressed = gamepad.get_button_pressed (LEFT);
-            right_pressed = gamepad.get_button_pressed (RIGHT);
-        }
-
-        if (Math.sqrt (x * x + y * y) > 0.5) {
-            double angle = Math.atan2 (y, x);
-            up_pressed    |= (angle >= -Math.PI * 5 / 6) && (angle < -Math.PI     / 6);
-            down_pressed  |= (angle >=  Math.PI     / 6) && (angle <  Math.PI * 5 / 6);
-            left_pressed  |= (angle >=  Math.PI * 2 / 3) || (angle < -Math.PI * 2 / 3);
-            right_pressed |= (angle >= -Math.PI     / 3) && (angle <  Math.PI     / 3);
-        }
-
-        Hs.WonderSwanButton up_button, down_button, left_button, right_button;
-
-        if (portrait) {
-            left_button  = X1;
-            up_button    = X2;
-            right_button = X3;
-            down_button  = X4;
-        } else {
-            up_button    = X1;
-            right_button = X2;
-            down_button  = X3;
-            left_button  = X4;
-        }
-
-        set_button_state (up_button,    up_pressed);
-        set_button_state (down_button,  down_pressed);
-        set_button_state (left_button,  left_pressed);
-        set_button_state (right_button, right_pressed);
+        if (analog == LEFT && !portrait)
+            update_y_state (gamepad);
     }
 
     private void update_y_state (Gamepad gamepad) {
-        double x, y;
-
-        if (portrait) {
-            x = gamepad.get_analog_x (LEFT);
-            y = gamepad.get_analog_y (LEFT);
-        } else {
-            x = gamepad.get_analog_x (RIGHT);
-            y = gamepad.get_analog_y (RIGHT);
-        }
+        double x = gamepad.get_analog_x (LEFT);
+        double y = gamepad.get_analog_y (LEFT);
 
         bool up_pressed = false;
         bool down_pressed = false;
         bool left_pressed = false;
         bool right_pressed = false;
-
-        if (portrait) {
-            up_pressed = gamepad.get_button_pressed (UP);
-            down_pressed = gamepad.get_button_pressed (DOWN);
-            left_pressed = gamepad.get_button_pressed (LEFT);
-            right_pressed = gamepad.get_button_pressed (RIGHT);
-        }
 
         if (Math.sqrt (x * x + y * y) > 0.5) {
             double angle = Math.atan2 (y, x);
@@ -278,24 +172,10 @@ public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
             right_pressed |= (angle >= -Math.PI     / 3) && (angle <  Math.PI     / 3);
         }
 
-        Hs.WonderSwanButton up_button, down_button, left_button, right_button;
-
-        if (portrait) {
-            left_button  = Y1;
-            up_button    = Y2;
-            right_button = Y3;
-            down_button  = Y4;
-        } else {
-            up_button    = Y1;
-            right_button = Y2;
-            down_button  = Y3;
-            left_button  = Y4;
-        }
-
-        set_button_state (up_button,    up_pressed);
-        set_button_state (down_button,  down_pressed);
-        set_button_state (left_button,  left_pressed);
-        set_button_state (right_button, right_pressed);
+        set_button_state (Y1, up_pressed);
+        set_button_state (Y3, down_pressed);
+        set_button_state (Y4, left_pressed);
+        set_button_state (Y2, right_pressed);
     }
 
     private void release_all_buttons () {
