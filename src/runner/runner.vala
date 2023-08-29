@@ -76,7 +76,19 @@ public class Highscore.Runner : Object {
         CROSSHAIR,
     }
 
+    public enum Rotation {
+        0_DEG,
+        90_DEG,
+        180_DEG,
+        270_DEG;
+
+        public float get_angle () {
+            return (int) this * 90;
+        }
+    }
+
     public signal void redraw ();
+    public signal void rotated (bool animate);
 
     private Hs.Core _core;
     public Hs.Core core {
@@ -88,6 +100,7 @@ public class Highscore.Runner : Object {
     public bool running { get; private set; }
     public bool uses_pointer { get; set; }
     public CursorType cursor { get; set; default = DEFAULT; }
+    public Rotation rotation { get; private set; default = 0_DEG; }
 
     public Gdk.Texture texture { get; private set; }
     public bool flipped { get; private set; }
@@ -321,6 +334,12 @@ public class Highscore.Runner : Object {
         delegate.load_state (keyfile);
 
         return true;
+    }
+
+    public void rotate (Rotation rotation, bool animate) {
+        this.rotation = rotation;
+
+        rotated (animate);
     }
 
     public double get_aspect_ratio () {

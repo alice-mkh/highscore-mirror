@@ -16,8 +16,13 @@ public class Highscore.GameView : Gtk.Widget {
                 runner.disconnect (uses_pointer_id);
                 uses_pointer_id = 0;
 
+                runner.disconnect (rotation_id);
+                rotation_id = 0;
+
                 runner.disconnect (redraw_id);
                 redraw_id = 0;
+
+                rotate (0_DEG, false);
 
                 current_frame = null;
                 last_frame = null;
@@ -40,6 +45,12 @@ public class Highscore.GameView : Gtk.Widget {
                         disconnect_pointer ();
 
                     uses_pointer = runner.uses_pointer;
+                });
+
+                rotate (runner.rotation, false);
+
+                rotation_id = runner.rotated.connect (animate => {
+                    rotate (runner.rotation, animate);
                 });
 
                 redraw_id = runner.redraw.connect (() => {
@@ -94,7 +105,11 @@ public class Highscore.GameView : Gtk.Widget {
     private FrameInfo? current_frame;
     private FrameInfo? last_frame;
 
+    private Adw.SpringAnimation rotate_animation;
+    private float angle;
+
     private ulong redraw_id;
+    private ulong rotation_id;
     private ulong uses_pointer_id;
     private ulong cursor_id;
     private Gtk.GestureDrag? drag_gesture;
@@ -129,6 +144,25 @@ public class Highscore.GameView : Gtk.Widget {
 
         notify["bilinear-filtering"].connect (queue_draw);
         notify["interframe-blending"].connect (queue_draw);
+
+        rotate_animation = new Adw.SpringAnimation (
+            this, 0, 0,
+            new Adw.SpringParams (0.8, 1, 300),
+            new Adw.CallbackAnimationTarget (value => {
+                angle = (float) value;
+
+                if (angle < 0)
+                    angle += 360;
+
+                if (angle > 360)
+                    angle -= 360;
+
+                queue_draw ();
+
+                // FIXME: If the drag gesture is active, runner needs a notify
+            })
+        );
+        rotate_animation.epsilon = 0.0001;
     }
 
     ~GameView () {
@@ -213,28 +247,79 @@ public class Highscore.GameView : Gtk.Widget {
         cursor = null;
     }
 
-    private Graphene.Rect get_game_rect (FrameInfo frame) {
+    private void rotate (Runner.Rotation rotation, bool animate) {
+        double target_angle = rotation.get_angle ();
+
+        if (target_angle - angle > 180)
+            target_angle -= 360;
+        else if (target_angle - angle < -180)
+            target_angle += 360;
+
+        if (!animate) {
+            angle = (float) target_angle;
+            queue_draw ();
+            return;
+        }
+
+        rotate_animation.value_from = angle;
+        rotate_animation.value_to = target_angle;
+        rotate_animation.play ();
+    }
+
+    private Graphene.Rect get_game_rect_for_rotation (FrameInfo frame, bool rotated) {
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
+
         double widget_aspect_ratio = widget_width / (double) widget_height;
 
         Graphene.Rect rect = {};
 
-        if (widget_aspect_ratio > frame.aspect_ratio) {
-            rect.size.width = Math.ceilf (widget_height * (float) frame.aspect_ratio);
-            rect.origin.x = Math.floorf ((widget_width - rect.size.width) / 2);
-            rect.origin.y = 0;
-            rect.size.height = widget_height;
+        if (!rotated) {
+            if (widget_aspect_ratio > frame.aspect_ratio) {
+                rect.size.width = Math.ceilf (widget_height * (float) frame.aspect_ratio);
+                rect.size.height = widget_height;
+            } else {
+                rect.size.height = Math.ceilf (widget_width / (float) frame.aspect_ratio);
+                rect.size.width = widget_width;
+            }
         } else {
-            rect.size.height = Math.ceilf (widget_width / (float) frame.aspect_ratio);
-            rect.origin.x = 0;
-            rect.origin.y = Math.floorf ((widget_height - rect.size.height) / 2);
-            rect.size.width = widget_width;
+            if (widget_aspect_ratio > 1 / frame.aspect_ratio) {
+                rect.size.height = Math.ceilf (widget_height / (float) frame.aspect_ratio);
+                rect.size.width = widget_height;
+            } else {
+                rect.size.width = Math.ceilf (widget_width * (float) frame.aspect_ratio);
+                rect.size.height = widget_width;
+            }
         }
+
+        rect.origin.x = Math.floorf ((widget_width - rect.size.width) / 2);
+        rect.origin.y = Math.floorf ((widget_height - rect.size.height) / 2);
 
         return rect;
     }
 
+    private Graphene.Rect get_game_rect (FrameInfo frame) {
+        double angle = Math.fmod (this.angle, 180);
+
+        if (angle < 0)
+            angle += 180;
+
+        int lower = (int) Math.floor (angle / 90);
+        int upper = (int) Math.ceil (angle / 90);
+
+        if (lower == upper)
+            return get_game_rect_for_rotation (frame, lower % 2 != 0);
+
+        var rect = get_game_rect_for_rotation (frame, false);
+        var rotated_rect = get_game_rect_for_rotation (frame, true);
+
+        double factor = angle / 90 - lower;
+
+        if (angle > 90)
+            factor = 1 - factor;
+
+        return rect.interpolate (rotated_rect, factor);
+    }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
         if (current_frame == null)
@@ -263,6 +348,10 @@ public class Highscore.GameView : Gtk.Widget {
         snapshot.save ();
 
         snapshot.scale (1.0f / scale_factor, 1.0f / scale_factor);
+
+        snapshot.translate ({ widget_width / 2.0f, widget_height / 2.0f });
+        snapshot.rotate (angle);
+        snapshot.translate ({ -widget_width / 2.0f, -widget_height / 2.0f });
 
         if (frame.flipped) {
             snapshot.translate ({ 0, widget_height });
@@ -314,19 +403,28 @@ public class Highscore.GameView : Gtk.Widget {
         snapshot.restore ();
     }
 
-    private inline double inverse_lerp (double a, double b, double t) {
-        return (t - a) / (b - a);
-    }
-
     private void transform_coords (double in_x, double in_y, out double out_x, out double out_y) {
         assert (current_frame != null);
 
+        int widget_width = get_width () * scale_factor;
+        int widget_height = get_height () * scale_factor;
+
         Graphene.Rect rect = get_game_rect (current_frame);
 
-        out_x = inverse_lerp (rect.origin.x, rect.origin.x + rect.size.width, in_x);
-        out_y = inverse_lerp (rect.origin.y, rect.origin.y + rect.size.height, in_y);
+        var transform = new Gsk.Transform ();
 
-        out_x = out_x.clamp (0, 1);
-        out_y = out_y.clamp (0, 1);
+        transform = transform.scale (1 / rect.size.width, 1 / rect.size.height);
+        transform = transform.translate ({ -rect.origin.x, -rect.origin.y });
+
+        transform = transform.translate ({ widget_width / 2.0f, widget_height / 2.0f });
+        transform = transform.rotate (-angle);
+        transform = transform.translate ({ -widget_width / 2.0f, -widget_height / 2.0f });
+
+        transform = transform.scale (scale_factor, scale_factor);
+
+        var point = transform.transform_point ({ (float) in_x, (float) in_y });
+
+        out_x = point.x.clamp (0, 1);
+        out_y = point.y.clamp (0, 1);
     }
 }
