@@ -25,3 +25,11 @@ game-view {
 .palettes-box > flowbox > flowboxchild:selected {
   box-shadow: 0 0 0 4px @accent_color, 0 0 0 1px @popover_bg_color;
 }
+
+button.orientation > image {
+  transition: transform 250ms ease;
+}
+
+button.orientation.rotated > image {
+  transform: rotate(90deg);
+}

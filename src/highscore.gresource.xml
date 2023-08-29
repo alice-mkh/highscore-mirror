@@ -3,6 +3,7 @@
   <gresource prefix="/org/gnome/World/Highscore2">
     <file preprocess="xml-stripblanks">icons/scalable/actions/anaglyph-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/palettes-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/wonderswan-portrait-symbolic.svg</file>
 
     <file preprocess="xml-stripblanks">platforms/game-boy/game-boy-palette-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>

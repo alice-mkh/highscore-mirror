@@ -167,6 +167,18 @@ private class Highscore.PlatformRegister : Object {
         platform.runner_delegate_type = typeof (VirtualBoyRunnerDelegate);
         add_platform (platform);
 
+        platform = new Platform.with_mime_types (
+            WONDERSWAN,
+            _("WonderSwan"),
+            {
+                "application/x-wonderswan-rom",
+                "application/x-wonderswan-color-rom",
+            },
+            "wonderswan"
+        );
+        platform.runner_delegate_type = typeof (WonderSwanRunnerDelegate);
+        add_platform (platform);
+
         // Set up add-on platforms
 
         platform = new Platform (
@@ -180,11 +192,11 @@ private class Highscore.PlatformRegister : Object {
         platform.parent = get_platform ("nes");
         add_platform (platform);
 
-        platform = new Platform.with_mime_types (
+        platform = new Platform (
             PC_ENGINE_CD,
             /* translators: known as "CD-ROM²" in eastern Asia and France */
             _("TurboGrafx-CD"),
-            { "application/x-cue" },
+            "application/x-cue",
             "pc-engine-cd"
         );
         platform.parser_type = typeof (PcEngineCdParser);
