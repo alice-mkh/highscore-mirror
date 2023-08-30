@@ -122,6 +122,8 @@ public class Highscore.GameView : Gtk.Widget {
     construct {
         focusable = true;
 
+        overflow = HIDDEN;
+
         var controller = new Gtk.EventControllerKey ();
         controller.key_pressed.connect ((keyval, keycode, state) => {
             if (runner == null)
