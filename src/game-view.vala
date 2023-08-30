@@ -164,7 +164,6 @@ public class Highscore.GameView : Gtk.Widget {
                 // FIXME: If the drag gesture is active, runner needs a notify
             })
         );
-        rotate_animation.epsilon = 0.0001;
     }
 
     ~GameView () {

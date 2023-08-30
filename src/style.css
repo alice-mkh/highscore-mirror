@@ -27,7 +27,7 @@ game-view {
 }
 
 button.orientation > image {
-  transition: transform 250ms ease;
+  transition: transform 239ms ease;
 }
 
 button.orientation.rotated > image {
