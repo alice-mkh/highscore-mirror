@@ -40,5 +40,11 @@
         <attribute name="target">side-by-side</attribute>
       </item>
     </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Gray Colors</attribute>
+        <attribute name="action">vb.gray-colors</attribute>
+      </item>
+    </section>
   </menu>
 </interface>

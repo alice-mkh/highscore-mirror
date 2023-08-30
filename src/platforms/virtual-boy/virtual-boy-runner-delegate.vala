@@ -6,6 +6,7 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
     private VirtualBoyStereoSwitcher? switcher;
 
     public VirtualBoyStereoSwitcher.StereoMode stereo_mode { get; set; }
+    public bool gray_colors { get; set; }
 
     private bool dpad_pressed[8];
 
@@ -40,8 +41,12 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
 
         switcher = new VirtualBoyStereoSwitcher ();
         switcher.bind_property ("stereo-mode", this, "stereo-mode", SYNC_CREATE);
+        switcher.bind_property ("gray-colors", this, "gray-colors", SYNC_CREATE);
 
         notify["stereo-mode"].connect (() => {
+            runner.redraw ();
+        });
+        notify["gray-colors"].connect (() => {
             runner.redraw ();
         });
     }
@@ -62,10 +67,14 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
         Graphene.Vec4 vec = {};
         vec.init_from_float ({ 0, 0, 0, 1 });
 
+        float r = 1;
+        float g = gray_colors ? 1 : 0;
+        float b = gray_colors ? 1 : 0;
+
         if (stereo_mode == SIDE_BY_SIDE) {
             Graphene.Matrix l_matrix = {}, r_matrix = {};
             l_matrix.init_from_float ({
-                1, 0, 0, 0,
+                r, g, b, 0,
                 0, 0, 0, 0,
                 0, 0, 0, 0,
                 0, 0, 0, 1,
@@ -73,7 +82,7 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
             r_matrix.init_from_float ({
                 0, 0, 0, 0,
                 0, 0, 0, 0,
-                1, 0, 0, 0,
+                r, g, b, 0,
                 0, 0, 0, 1,
             });
 
@@ -97,7 +106,7 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
         Graphene.Matrix matrix = {};
         if (stereo_mode == LEFT_ONLY) {
             matrix.init_from_float ({
-                1, 0, 0, 0,
+                r, g, b, 0,
                 0, 0, 0, 0,
                 0, 0, 0, 0,
                 0, 0, 0, 1,
@@ -106,7 +115,7 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
             matrix.init_from_float ({
                 0, 0, 0, 0,
                 0, 0, 0, 0,
-                1, 0, 0, 0,
+                r, g, b, 0,
                 0, 0, 0, 1,
             });
         } else if (stereo_mode == RED_BLUE) {
