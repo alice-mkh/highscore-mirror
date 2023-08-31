@@ -22,6 +22,7 @@ highscore_sources = [
   'platforms/pc-engine-cd/pc-engine-cd-runner-delegate.vala',
 
   'platforms/sg-1000/sg-1000-runner-delegate.vala',
+  'platforms/super-nes/super-nes-runner-delegate.vala',
 
   'platforms/virtual-boy/virtual-boy-parser.vala',
   'platforms/virtual-boy/virtual-boy-runner-delegate.vala',

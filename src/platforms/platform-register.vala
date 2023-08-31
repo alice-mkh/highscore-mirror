@@ -158,6 +158,16 @@ private class Highscore.PlatformRegister : Object {
         add_platform (platform);
 
         platform = new Platform (
+            SUPER_NES,
+            /* translators: known as "Super Famicom" in eastern Asia */
+            _("Super Nintendo Entertainment System"),
+            "application/vnd.nintendo.snes.rom",
+            "snes"
+        );
+        platform.runner_delegate_type = typeof (SuperNesRunnerDelegate);
+        add_platform (platform);
+
+        platform = new Platform (
             VIRTUAL_BOY,
             _("Virtual Boy"),
             "application/x-virtual-boy-rom",
