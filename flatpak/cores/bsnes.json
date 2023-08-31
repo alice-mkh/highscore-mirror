@@ -1,0 +1,16 @@
+{
+    "name" : "bsnes",
+    "buildsystem" : "simple",
+    "subdir" : "bsnes",
+    "build-commands" : [
+        "make -j $FLATPAK_BUILDER_N_JOBS target=highscore binary=library build=performance",
+        "make target=highscore binary=library build=performance libdir=$FLATPAK_DEST/lib install"
+    ],
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://github.com/alice-mkh/bsnes.git",
+            "branch" : "highscore"
+        }
+    ]
+}

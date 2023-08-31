@@ -47,6 +47,7 @@
                 }
             ]
         },
+        "flatpak/cores/bsnes.json",
         "flatpak/cores/gearsystem.json",
         "flatpak/cores/mednafen.json",
         "flatpak/cores/mgba.json",
