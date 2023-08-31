@@ -82,12 +82,14 @@ public class Highscore.GameView : Gtk.Widget {
                     height = texture.height * runner.get_texture_height_multiplier ();
                 }
 
-                current_frame = {
-                    texture,
-                    width, height,
-                    runner.get_aspect_ratio (),
-                    runner.flipped,
-                };
+                if (runner.running) {
+                    current_frame = {
+                        texture,
+                        width, height,
+                        runner.get_aspect_ratio (),
+                        runner.flipped,
+                    };
+                }
             }
         }
     }
