@@ -342,7 +342,7 @@ public class Highscore.Runner : Object {
         rotated (animate);
     }
 
-    public double get_aspect_ratio () {
+    public double get_aspect_ratio () requires (running) {
         return core.get_aspect_ratio () * get_texture_width_multiplier () / get_texture_height_multiplier ();
     }
 
