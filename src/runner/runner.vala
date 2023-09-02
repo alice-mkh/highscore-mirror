@@ -76,14 +76,14 @@ public class Highscore.Runner : Object {
     private async void start_process () throws Error {
         yield process.start ();
 
-        running = true;
-
         proxy = process.proxy;
         platform_proxy = process.platform_proxy;
         addon_proxy = process.addon_proxy;
 
         input_buffer = new SharedInputBuffer (yield proxy.get_input_buffer ());
         video_buffer = new SharedVideoBuffer (yield proxy.get_video_buffer ());
+
+        running = true;
 
         proxy.redraw.connect (handle_redraw);
 
@@ -297,35 +297,47 @@ public class Highscore.Runner : Object {
     }
 
     public void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        delegate.gamepad_button_pressed (gamepad, button);
+        if (running)
+            delegate.gamepad_button_pressed (gamepad, button);
     }
 
     public void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        delegate.gamepad_button_released (gamepad, button);
+        if (running)
+            delegate.gamepad_button_released (gamepad, button);
     }
 
     public void gamepad_analog_moved (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
-        delegate.gamepad_analog_moved (gamepad, analog, x, y);
+        if (running)
+            delegate.gamepad_analog_moved (gamepad, analog, x, y);
     }
 
     public bool key_pressed (int keycode) {
-        return delegate.key_pressed (keycode);
+        if (running)
+            return delegate.key_pressed (keycode);
+
+        return false;
     }
 
     public void key_released (int keycode) {
-        delegate.key_released (keycode);
+        if (running)
+            delegate.key_released (keycode);
     }
 
     public bool drag_begin (double x, double y) {
-        return delegate.drag_begin (x, y);
+        if (running)
+            return delegate.drag_begin (x, y);
+
+        return false;
     }
 
     public void drag_update (double x, double y) {
-        delegate.drag_update (x, y);
+        if (running)
+            delegate.drag_update (x, y);
     }
 
     public void drag_end (double x, double y) {
-        delegate.drag_end (x, y);
+        if (running)
+            delegate.drag_end (x, y);
     }
 
     public void snapshot_frame (
