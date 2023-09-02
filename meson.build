@@ -29,9 +29,11 @@ valac = meson.get_compiler('vala')
 prefix = get_option('prefix')
 bindir = prefix / get_option('bindir')
 libdir = prefix / get_option('libdir')
+libexecdir = prefix / get_option('libexecdir')
 datadir = prefix / get_option('datadir')
 localedir = prefix / get_option ('localedir')
 
+shared_dir = meson.project_source_root () / 'shared'
 srcdir = meson.project_source_root () / 'src'
 vapidir = meson.project_source_root () / 'vapi'
 
@@ -41,10 +43,11 @@ config_h.set_quoted('GETTEXT_PACKAGE', meson.project_name())
 config_h.set_quoted('GNOMELOCALEDIR', localedir)
 config_h.set_quoted('VERSION', '@0@@1@'.format (meson.project_version(), version_suffix))
 config_h.set_quoted('CORES_DIR', libdir / 'highscore' / 'cores')
+config_h.set_quoted('RUNNER_PATH', libexecdir / 'highscore-runner')
 
 configure_file(output: 'config.h', configuration: config_h)
 
-config_dep = valac.find_library('config', dirs: srcdir)
+config_dep = valac.find_library('config', dirs: shared_dir)
 
 confinc = include_directories('.')
 
@@ -53,6 +56,7 @@ gnome = import('gnome')
 
 gee = dependency ('gee-0.8')
 gio = dependency('gio-2.0')
+gio_unix = dependency('gio-unix-2.0', version: '>= 2.50')
 gmodule = dependency ('gmodule-2.0')
 gtk = dependency('gtk4')
 libadwaita = dependency('libadwaita-1', version: '>= 1.4.beta')
@@ -60,6 +64,8 @@ libhighscore = dependency('highscore-1')
 libmanette = dependency ('manette-0.2', version: '>= 0.2.0')
 
 subdir('data')
+subdir('shared')
+subdir('runner')
 subdir('src')
 subdir('po')
 

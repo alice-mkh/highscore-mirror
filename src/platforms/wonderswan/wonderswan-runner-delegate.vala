@@ -90,11 +90,11 @@ public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
         release_all_buttons ();
     }
 
-    public override void save_state (KeyFile metadata) throws Error {
+    public override async void save_state (KeyFile metadata) throws Error {
         metadata.set_boolean ("WonderSwan", "Portrait", portrait);
     }
 
-    public override void load_state (KeyFile metadata) throws Error {
+    public override async void load_state (KeyFile metadata) throws Error {
         try {
             portrait = metadata.get_boolean ("WonderSwan", "Portrait");
         } catch (KeyFileError e) {
@@ -116,6 +116,20 @@ public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
             return button_mapping_portrait;
         else
             return button_mapping_landscape;
+    }
+
+    private void set_button_state (Hs.WonderSwanButton button, bool state) {
+        if (pressed[button] == state)
+            return;
+
+        pressed[button] = state;
+
+        WonderSwanInputData* input_data = runner.input_buffer.get_input_data ();
+
+        runner.input_buffer.lock ();
+        input_data->buttons[button] = state;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
     }
 
     public override bool key_pressed (int keycode) {
@@ -181,20 +195,6 @@ public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
     private void release_all_buttons () {
         for (int btn = 0; btn <= Hs.WonderSwanButton.START; btn++)
             set_button_state (btn, false);
-    }
-
-    private void set_button_state (Hs.WonderSwanButton button, bool state) {
-        if (pressed[button] == state)
-            return;
-
-        pressed[button] = state;
-
-        var ws_core = runner.core as Hs.WonderSwanCore;
-
-        if (state)
-            ws_core.button_pressed (button);
-        else
-            ws_core.button_released (button);
     }
 
     public override Gtk.Widget? get_header_widget () {

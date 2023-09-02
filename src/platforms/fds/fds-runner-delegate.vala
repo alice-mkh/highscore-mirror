@@ -4,43 +4,45 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
     private Gtk.Widget header_widget;
     private FdsDiskSwitcher disk_switcher;
 
-    construct {
-        var fds_core = runner.core as Hs.FdsCore;
+    public override async void before_load () throws Error {
+        yield base.before_load ();
+
+        var fds_proxy = runner.addon_proxy as FdsProxy;
 
         var data_dir = Environment.get_user_data_dir ();
         var bios_path = Path.build_filename (data_dir, "highscore", "bios", "disksys.rom");
         var bios_file = File.new_for_path (bios_path);
 
         if (bios_file.query_exists ())
-            fds_core.set_bios_path (bios_file.get_path ());
+            yield fds_proxy.set_bios_path (bios_file.get_path ());
 
         disk_switcher = new FdsDiskSwitcher ();
 
         disk_switcher.notify["side"].connect (() => {
-            fds_core.set_side (disk_switcher.side);
+            fds_proxy.set_side.begin (disk_switcher.side);
         });
     }
 
-    public override void start () {
-        base.start ();
+    public override async void after_load () throws Error {
+        yield base.after_load ();
 
-        var fds_core = runner.core as Hs.FdsCore;
+        var fds_proxy = runner.addon_proxy as FdsProxy;
 
-        disk_switcher.n_sides = fds_core.get_n_sides ();
+        disk_switcher.n_sides = yield fds_proxy.get_n_sides ();
     }
 
-    public override void after_reset () {
-        base.after_reset ();
+    public override async void after_reset () throws Error {
+        yield base.after_reset ();
 
         disk_switcher.side = 0;
     }
 
-    public override void load_state (KeyFile metadata) throws Error {
-        base.load_state (metadata);
+    public override async void load_state (KeyFile metadata) throws Error {
+        yield base.load_state (metadata);
 
-        var fds_core = runner.core as Hs.FdsCore;
+        var fds_proxy = runner.addon_proxy as FdsProxy;
 
-        disk_switcher.side = fds_core.get_side ();
+        disk_switcher.side = yield fds_proxy.get_side ();
     }
 
     public override Gtk.Widget? get_header_widget () {
@@ -56,3 +58,4 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
         return header_widget;
     }
 }
+

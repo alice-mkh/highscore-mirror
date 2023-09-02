@@ -7,4 +7,5 @@ namespace Config {
     public const string GNOMELOCALEDIR;
     public const string VERSION;
     public const string CORES_DIR;
+    public const string RUNNER_PATH;
 }

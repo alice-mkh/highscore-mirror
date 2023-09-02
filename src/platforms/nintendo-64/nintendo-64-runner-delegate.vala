@@ -47,20 +47,46 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
         c_button_mapping[Gamepad.Button.WEST]  = C_LEFT;
         c_button_mapping[Gamepad.Button.EAST]  = C_RIGHT;
 
-        buttons_pressed = new bool[(Hs.Nintendo64Button.START + 1) * 4];
+        buttons_pressed = new bool[Hs.NINTENDO_64_N_BUTTONS * Hs.NINTENDO_64_MAX_PLAYERS];
     }
 
-    public override void start () {
-        var n64_core = runner.core as Hs.Nintendo64Core;
+    public override async void after_load () throws Error {
+        var n64_proxy = runner.platform_proxy as Nintendo64Proxy;
 
-        n64_core.set_controller_present (0, true);
+        yield n64_proxy.set_controller_present (0, true);
+    }
+
+    private void set_gamepad_button_state (int player, Hs.Nintendo64Button button, bool pressed) {
+        int index = button + Hs.NINTENDO_64_N_BUTTONS * player;
+
+        if (buttons_pressed[index] == pressed)
+            return;
+
+        buttons_pressed[index] = pressed;
+
+        Nintendo64InputData* input_data = runner.input_buffer.get_input_data ();
+
+        runner.input_buffer.lock ();
+        input_data->buttons[
+            input_data->get_button_index (player, button)
+        ] = pressed;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
+    }
+
+    private void move_control_stick (int player, double x, double y) {
+        Nintendo64InputData* input_data = runner.input_buffer.get_input_data ();
+
+        runner.input_buffer.lock ();
+        input_data->control_stick_x[player] = x;
+        input_data->control_stick_y[player] = y;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
     }
 
     public override bool key_pressed (int keycode) {
-        var n64_core = runner.core as Hs.Nintendo64Core;
-
         if (keycode in key_mapping) {
-            n64_core.button_pressed (0, key_mapping[keycode]);
+            set_gamepad_button_state (0, key_mapping[keycode], true);
             return true;
         }
 
@@ -85,10 +111,8 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
-        var n64_core = runner.core as Hs.Nintendo64Core;
-
         if (keycode in key_mapping)
-            n64_core.button_released (0, key_mapping[keycode]);
+            set_gamepad_button_state (0, key_mapping[keycode], false);
 
         if (keycode == Linux.Input.KEY_UP ||
             keycode == Linux.Input.KEY_DOWN ||
@@ -108,7 +132,6 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
     }
 
     private void update_control_stick_keys () {
-        var n64_core = runner.core as Hs.Nintendo64Core;
         double x = 0, y = 0;
 
         if (left_pressed != right_pressed) {
@@ -130,7 +153,7 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
             y *= Math.sin (Math.PI / 4);
         }
 
-        n64_core.control_stick_moved (0, x, y);
+        move_control_stick (0, x, y);
     }
 
     public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
@@ -179,26 +202,8 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
             set_gamepad_button_state (0, button_mapping[button], false);
     }
 
-    private void set_gamepad_button_state (int port, Hs.Nintendo64Button button, bool pressed) {
-        int index = button + (Hs.Nintendo64Button.START + 1) * port;
-
-        if (buttons_pressed[index] == pressed)
-            return;
-
-        buttons_pressed[index] = pressed;
-
-        var n64_core = runner.core as Hs.Nintendo64Core;
-
-        if (pressed)
-            n64_core.button_pressed (port, button);
-        else
-            n64_core.button_released (port, button);
-    }
-
     public override void gamepad_analog_moved (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
-        var n64_core = runner.core as Hs.Nintendo64Core;
-
         if (analog == LEFT)
-            n64_core.control_stick_moved (0, x, y);
+            move_control_stick (0, x, y);
     }
 }

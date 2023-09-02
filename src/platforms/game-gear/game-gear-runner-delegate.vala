@@ -24,11 +24,18 @@ public class Highscore.GameGearRunnerDelegate : RunnerDelegate {
         button_mapping[Gamepad.Button.START] = START;
     }
 
-    public override bool key_pressed (int keycode) {
-        var gg_core = runner.core as Hs.GameGearCore;
+    private void set_button_state (Hs.GameGearButton button, bool pressed) {
+        GameGearInputData* input_data = runner.input_buffer.get_input_data ();
 
+        runner.input_buffer.lock ();
+        input_data->buttons[button] = pressed;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
+    }
+
+    public override bool key_pressed (int keycode) {
         if (keycode in key_mapping) {
-            gg_core.button_pressed (key_mapping[keycode]);
+            set_button_state (key_mapping[keycode], true);
             return true;
         }
 
@@ -36,23 +43,17 @@ public class Highscore.GameGearRunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
-        var gg_core = runner.core as Hs.GameGearCore;
-
         if (keycode in key_mapping)
-            gg_core.button_released (key_mapping[keycode]);
+            set_button_state (key_mapping[keycode], false);
     }
 
     public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        var gg_core = runner.core as Hs.GameGearCore;
-
         if (button in button_mapping)
-            gg_core.button_pressed (button_mapping[button]);
+            set_button_state (button_mapping[button], true);
     }
 
     public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        var gg_core = runner.core as Hs.GameGearCore;
-
         if (button in button_mapping)
-            gg_core.button_released (button_mapping[button]);
+            set_button_state (button_mapping[button], false);
     }
 }

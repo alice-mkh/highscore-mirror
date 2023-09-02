@@ -33,41 +33,68 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
         };
 
         mic_button.notify["active"].connect (() => {
-            var nes_core = runner.core as Hs.NesCore;
-
             if (mic_button.active)
-                nes_core.set_mic_level (LOUD);
+                set_mic_level (LOUD);
             else
-                nes_core.set_mic_level (QUIET);
+                set_mic_level (QUIET);
         });
     }
 
-    public override void start () {
-        var nes_core = runner.core as Hs.NesCore;
+    public override async void after_load () throws Error {
+        var nes_proxy = runner.platform_proxy as NesProxy;
 
-        accessory = nes_core.get_accessory ();
+        accessory = yield nes_proxy.get_accessory ();
 
         if (accessory == ZAPPER) {
             runner.uses_pointer = true;
             runner.cursor = CROSSHAIR;
         }
 
-        mic_button.visible = nes_core.get_has_mic ();
+        mic_button.visible = yield nes_proxy.get_has_mic ();
     }
 
-    public override void after_reset () {
+    public override async void after_reset () throws Error {
         mic_button.active = false;
     }
 
-    public override void load_state (KeyFile metadata) throws Error {
+    public override async void load_state (KeyFile metadata) throws Error {
         mic_button.active = false;
+    }
+
+    private void set_button_state (uint player, Hs.NesButton button, bool pressed) {
+        NesInputData* input_data = runner.input_buffer.get_input_data ();
+
+        runner.input_buffer.lock ();
+        input_data->buttons[
+            input_data->get_button_index (player, button)
+        ] = pressed;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
+    }
+
+    private void set_mic_level (Hs.NesMicLevel mic_level) {
+        NesInputData* input_data = runner.input_buffer.get_input_data ();
+
+        runner.input_buffer.lock ();
+        input_data->mic_level = mic_level;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
+    }
+
+    private void set_zapper (bool pressed, double x, double y) {
+        NesInputData* input_data = runner.input_buffer.get_input_data ();
+
+        runner.input_buffer.lock ();
+        input_data->zapper_pressed = pressed;
+        input_data->zapper_x = x;
+        input_data->zapper_y = y;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
     }
 
     public override bool key_pressed (int keycode) {
-        var nes_core = runner.core as Hs.NesCore;
-
         if (keycode in key_mapping) {
-            nes_core.button_pressed (0, key_mapping[keycode]);
+            set_button_state (0, key_mapping[keycode], true);
             return true;
         }
 
@@ -75,32 +102,24 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
-        var nes_core = runner.core as Hs.NesCore;
-
         if (keycode in key_mapping)
-            nes_core.button_released (0, key_mapping[keycode]);
+            set_button_state (0, key_mapping[keycode], false);
     }
 
     public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        var nes_core = runner.core as Hs.NesCore;
-
         if (button in button_mapping)
-            nes_core.button_pressed (0, button_mapping[button]);
+            set_button_state (0, button_mapping[button], true);
     }
 
     public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        var nes_core = runner.core as Hs.NesCore;
-
         if (button in button_mapping)
-            nes_core.button_released (0, button_mapping[button]);
+            set_button_state (0, button_mapping[button], false);
     }
 
     public override bool drag_begin (double x, double y) {
-        var nes_core = runner.core as Hs.NesCore;
-
         switch (accessory) {
         case ZAPPER:
-            nes_core.zapper_pressed (x, y);
+            set_zapper (true, x, y);
             break;
         default:
             assert_not_reached ();
@@ -110,11 +129,9 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     }
 
     public override void drag_end (double x, double y) {
-        var nes_core = runner.core as Hs.NesCore;
-
         switch (accessory) {
         case ZAPPER:
-            nes_core.zapper_released ();
+            set_zapper (false, 0, 0);
             break;
         default:
             assert_not_reached ();

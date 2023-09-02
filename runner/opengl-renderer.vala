@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
+    private SharedVideoBuffer buffer;
+
     private Hs.GLProfile profile;
     private int major_version;
     private int minor_version;
@@ -12,10 +14,16 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     private int width;
     private int height;
 
-    private Gdk.Texture? texture;
-    private Mutex texture_mutex;
+    private int invalidated;
 
-    public OpenGLRenderer (Hs.GLProfile profile, int major_version, int minor_version, Hs.GLFlags flags) {
+    public OpenGLRenderer (
+        SharedVideoBuffer buffer,
+        Hs.GLProfile profile,
+        int major_version,
+        int minor_version,
+        Hs.GLFlags flags
+    ) {
+        this.buffer = buffer;
         this.profile = profile;
         this.major_version = major_version;
         this.minor_version = minor_version;
@@ -78,6 +86,10 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             GL.GL_DEPTH_BUFFER_BIT |
             GL.GL_STENCIL_BUFFER_BIT
         );
+
+        buffer.lock ();
+        buffer.resize (height * width * 4);
+        buffer.unlock ();
     }
 
     public void unrealize () {
@@ -98,39 +110,32 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         int width, height;
         window.get_size (out width, out height);
 
-        int rowstride = width * 4;
-        int size = height * rowstride;
-        uint8[] pixels = new uint8[size];
+        void* pixels = buffer.get_pixels ();
 
         uint read_buffer = GL.GL_FRONT;
         GL.glGetIntegerv (GL.GL_READ_BUFFER, (int*) &read_buffer);
 
         if (read_buffer == GL.GL_BACK) {
-            GL.glReadBuffer (GL.GL_BACK);
+            buffer.lock ();
             GL.glReadPixels (0, 0, width, height, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE, pixels);
-            GL.glReadBuffer (read_buffer);
+            buffer.unlock ();
+
+            AtomicInt.set (ref invalidated, 1);
         } else {
             // The game is likely displaying garbage, so just show black screen
         }
 
-        var bytes = new Bytes (pixels);
-
-        texture_mutex.lock ();
-        texture = new Gdk.MemoryTexture (width, height, R8G8B8A8, bytes, rowstride);
-        texture_mutex.unlock ();
-
         SDL.Video.GL.swap_window (window);
     }
 
-    public Gdk.Texture? run_frame () {
-        texture_mutex.lock ();
-        var ret = texture;
-        texture_mutex.unlock ();
+    public bool run_frame () {
+        bool invalidated = AtomicInt.compare_and_exchange (ref this.invalidated, 1, 0);
 
-        return ret;
-    }
+        if (invalidated) {
+            Hs.Rectangle area = { 0, 0, width, height };
+            buffer.set_frame_data (XRGB8888, area, width * 4, true);
+        }
 
-    public bool is_flipped () {
-        return true;
+        return invalidated;
     }
 }

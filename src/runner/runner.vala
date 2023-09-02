@@ -1,76 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.Runner : Object {
-    private class Frontend : Object, Hs.Frontend {
-        private weak Runner runner;
-
-        public Frontend (Runner runner) {
-            this.runner = runner;
-        }
-
-        public void play_samples (int16[] samples) {
-            runner.player.add_samples (samples);
-        }
-
-        public Hs.SoftwareContext? create_software_context (uint width, uint height, Hs.PixelFormat format) {
-            if (runner.renderer != null)
-                return null;
-
-            var renderer = new SoftwareRenderer (width, height, format);
-            runner.renderer = renderer;
-            return renderer;
-        }
-
-        public Hs.GLContext? create_gl_context (
-            Hs.GLProfile profile,
-            int major_version,
-            int minor_version,
-            Hs.GLFlags flags
-        ) {
-            if (runner.renderer != null)
-                return null;
-
-            var renderer = new OpenGLRenderer (profile, major_version, minor_version, flags);
-            runner.renderer = renderer;
-            return renderer;
-        }
-
-        public string get_cache_path () {
-            return Path.build_filename (
-                Environment.get_user_cache_dir (),
-                "highscore",
-                runner.core.name,
-                null
-            );
-        }
-
-        public void log (Hs.LogLevel level, string message) {
-            LogLevelFlags flags;
-
-            switch (level) {
-                case DEBUG:
-                    flags = LEVEL_DEBUG;
-                    break;
-                case INFO:
-                    flags = LEVEL_INFO;
-                    break;
-                case MESSAGE:
-                    flags = LEVEL_MESSAGE;
-                    break;
-                case WARNING:
-                    flags = LEVEL_WARNING;
-                    break;
-                case CRITICAL:
-                    flags = LEVEL_CRITICAL;
-                    break;
-                default:
-                    assert_not_reached ();
-            }
-
-            log_structured (runner.core.name, flags, "MESSAGE", message);
-        }
-    }
-
     public enum CursorType {
         DEFAULT,
         CROSSHAIR,
@@ -87,50 +17,48 @@ public class Highscore.Runner : Object {
         }
     }
 
+    public signal void stopped (string? error);
     public signal void redraw ();
     public signal void rotated (bool animate);
 
-    private Hs.Core _core;
-    public Hs.Core core {
-        get { return _core; }
-    }
-
     public Game game { get; construct; }
 
-    public bool running { get; private set; }
     public bool uses_pointer { get; set; }
     public CursorType cursor { get; set; default = DEFAULT; }
     public Rotation rotation { get; private set; default = 0_DEG; }
+    public bool running { get; private set; }
 
-    public Gdk.Texture texture { get; private set; }
     public bool flipped { get; private set; }
+    public Gdk.Texture? texture { get; private set; }
 
-    private uint main_loop;
+    private string core_name;
+    private RunnerProcess process;
+    private RunnerProxy proxy;
 
-    private Renderer? renderer;
+    public Object? platform_proxy { get; private set; }
+    public Object? addon_proxy { get; private set; }
+    public SharedInputBuffer input_buffer { get; private set; }
 
-    private PaPlayer player;
-    private uint32 sample_rate;
-    private uint8 channels;
-
-    private Frontend frontend;
     private RunnerDelegate delegate;
 
-    public Runner (Hs.Core core, Game game) {
+    private SharedVideoBuffer video_buffer;
+    private double aspect_ratio;
+
+    public Runner (string core_name, Game game) {
         Object (game: game);
 
-        _core = core;
+        this.core_name = core_name;
 
-        frontend = new Frontend (this);
-        core.frontend = frontend;
+        process = new RunnerProcess (
+            core_name, game.platform.platform.get_name ()
+        );
 
-        player = new PaPlayer ();
+        process.stopped.connect (error => {
+            running = false;
+            stopped (error);
+        });
 
         delegate = create_delegate ();
-    }
-
-    ~Runner () {
-        stop ();
     }
 
     private RunnerDelegate create_delegate () {
@@ -145,107 +73,119 @@ public class Highscore.Runner : Object {
         return Object.new (type, runner: this) as RunnerDelegate;
     }
 
-    public void start () throws Error {
-        assert (!running);
+    private async void start_process () throws Error {
+        yield process.start ();
 
-        player.start ();
+        running = true;
+
+        proxy = process.proxy;
+        platform_proxy = process.platform_proxy;
+        addon_proxy = process.addon_proxy;
+
+        input_buffer = new SharedInputBuffer (yield proxy.get_input_buffer ());
+        video_buffer = new SharedVideoBuffer (yield proxy.get_video_buffer ());
+
+        proxy.redraw.connect (handle_redraw);
+
+        video_buffer.lock ();
+        bool empty = video_buffer.is_empty ();
+        video_buffer.unlock ();
+
+        if (!empty)
+            handle_redraw ();
+    }
+
+    private void handle_redraw () {
+        video_buffer.lock ();
+
+        if (!video_buffer.get_invalidated ()) {
+            video_buffer.unlock ();
+            return;
+        }
+
+        aspect_ratio = video_buffer.get_aspect_ratio ();
+        flipped = video_buffer.get_flipped ();
+
+        var area = video_buffer.get_area ();
+        var row_stride = video_buffer.get_row_stride ();
+        var format = video_buffer.get_pixel_format ();
+        var pixels = video_buffer.get_pixels ();
+
+        int pixel_size = format.get_pixel_size ();
+        size_t offset = area.y * row_stride + area.x * pixel_size;
+        size_t size = row_stride * (area.height - 1) + area.width * pixel_size;
+
+        var bytes = create_bytes (pixels + offset, size);
+        video_buffer.unlock ();
+
+        Gdk.MemoryFormat gdk_format;
+
+        switch (format) {
+            case RGB888:
+                gdk_format = R8G8B8;
+                break;
+            case XRGB8888:
+                gdk_format = R8G8B8A8_PREMULTIPLIED;
+                break;
+            case XRGB8888_REV:
+                gdk_format = B8G8R8A8_PREMULTIPLIED;
+                break;
+            default:
+                assert_not_reached ();
+        }
+
+        texture = new Gdk.MemoryTexture (
+            (int) area.width,
+            (int) area.height,
+            gdk_format,
+            bytes,
+            row_stride
+        );
+
+        redraw ();
+    }
+
+    public async void start () throws Error requires (!running) {
+        yield start_process ();
+
+        yield delegate.before_load ();
 
         var save_location = get_save_location ();
 
-        core.load_rom (game.file.get_path (), save_location.get_path ());
+        yield proxy.load_rom (game.file.get_path (), save_location.get_path ());
 
-        delegate.start ();
+        yield delegate.after_load ();
 
-        core.start ();
-
-        channels = (uint8) core.get_channels ();
-        sample_rate = (uint32) core.get_sample_rate ();
-        player.setup (channels, sample_rate);
-
-        var source = new FrameSource (core.get_frame_rate ());
-        source.set_callback (run_frame);
-
-        main_loop = source.attach ();
-
-        running = true;
+        yield proxy.start ();
     }
 
-    public void stop () {
-        if (!running)
-            return;
+    public async void stop () throws Error requires (running) {
+        yield process.stop ();
+        proxy = null;
+        stopped (null);
+    }
 
-        core.stop ();
+    public async void reset () throws Error requires (running) {
+        yield delegate.before_reset ();
+        yield proxy.reset ();
+        yield delegate.after_reset ();
+    }
 
-        if (main_loop > 0) {
-            Source.remove (main_loop);
-            main_loop = 0;
+    public async void pause () throws Error requires (running) {
+        yield proxy.pause ();
+        yield delegate.pause ();
+    }
+
+    public async void resume () throws Error requires (running) {
+        try {
+            yield delegate.resume ();
+            yield proxy.resume ();
+        } catch (Error e) {
+            stopped (e.message);
         }
-
-        player.stop ();
-
-        running = false;
     }
 
-    public void reset () {
-        delegate.before_reset ();
-
-        core.reset ();
-
-        delegate.after_reset ();
-    }
-
-    private bool run_frame () {
-        if (main_loop == 0)
-            return false;
-
-        core.run_frame ();
-
-        if (renderer != null) {
-            texture = renderer.run_frame ();
-            flipped = renderer.is_flipped ();
-
-            redraw ();
-        }
-
-        uint8 channels = (uint8) core.get_channels ();
-        uint32 sample_rate = (uint32) core.get_sample_rate ();
-
-        if (channels != this.channels || sample_rate != this.sample_rate) {
-            this.channels = channels;
-            this.sample_rate = sample_rate;
-            player.setup (channels, sample_rate);
-        }
-
-        return true;
-    }
-
-    public void pause () {
-        if (!running || main_loop == 0)
-            return;
-
-        Source.remove (main_loop);
-        main_loop = 0;
-
-        core.pause ();
-
-        delegate.pause ();
-    }
-
-    public void resume () {
-        if (!running || main_loop > 0)
-            return;
-
-        delegate.resume ();
-
-        var source = new FrameSource (core.get_frame_rate ());
-        source.set_callback (run_frame);
-
-        main_loop = source.attach ();
-
-        core.resume ();
-    }
-
-    public File get_save_dir () {
+    private File get_save_dir () {
         var data_dir = Environment.get_user_data_dir ();
         var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
 
@@ -260,17 +200,42 @@ public class Highscore.Runner : Object {
         return save_dir.get_child (@"$(game.uid).save");
     }
 
-    public async void save_state () throws Error {
+    public async bool load_state () throws Error requires (running) {
+        var save_dir = get_save_dir ();
+        if (!save_dir.query_exists ())
+            return false;
+
+        var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
+        if (!savestate_file.query_exists ())
+            return false;
+
+        var metadata_file = save_dir.get_child (@"$(game.uid).metadata");
+        if (!metadata_file.query_exists ())
+            return false;
+
+        // Savestate
+        yield proxy.load_state (savestate_file.get_path ());
+
+        // Metadata
+        var keyfile = new KeyFile ();
+        keyfile.load_from_file (metadata_file.get_path (), KeyFileFlags.NONE);
+
+        yield delegate.load_state (keyfile);
+
+        return true;
+    }
+
+    public async bool save_state () throws Error requires (running) {
         var save_dir = get_save_dir ();
         if (!save_dir.query_exists ())
             save_dir.make_directory_with_parents ();
 
         // Save
-        core.save_data ();
+        yield proxy.save_data ();
 
         // Savestate
         var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
-        yield core.save_state (savestate_file.get_path (), null);
+        yield proxy.save_state (savestate_file.get_path ());
 
         // Screenshot
         var downloader = new Gdk.TextureDownloader (texture);
@@ -301,37 +266,14 @@ public class Highscore.Runner : Object {
 
         keyfile.set_string ("Metadata", "Creation Date", new DateTime.now ().to_string ());
         keyfile.set_string ("Metadata", "Platform", game.platform.prefix);
-        keyfile.set_string ("Metadata", "Core", core.name);
+        keyfile.set_string ("Metadata", "Core", core_name);
 
         keyfile.set_boolean ("Screenshot", "Flipped", flipped);
         keyfile.set_double ("Screenshot", "Aspect Ratio", get_aspect_ratio ());
 
-        delegate.save_state (keyfile);
+        yield delegate.save_state (keyfile);
 
         keyfile.save_to_file (metadata_file.get_path ());
-    }
-
-    public async bool load_state () throws Error {
-        var save_dir = get_save_dir ();
-        if (!save_dir.query_exists ())
-            return false;
-
-        var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
-        if (!savestate_file.query_exists ())
-            return false;
-
-        var metadata_file = save_dir.get_child (@"$(game.uid).metadata");
-        if (!metadata_file.query_exists ())
-            return false;
-
-        // Savestate
-        yield core.load_state (savestate_file.get_path (), null);
-
-        // Metadata
-        var keyfile = new KeyFile ();
-        keyfile.load_from_file (metadata_file.get_path (), KeyFileFlags.NONE);
-
-        delegate.load_state (keyfile);
 
         return true;
     }
@@ -343,7 +285,7 @@ public class Highscore.Runner : Object {
     }
 
     public double get_aspect_ratio () requires (running) {
-        return core.get_aspect_ratio () * get_texture_width_multiplier () / get_texture_height_multiplier ();
+        return aspect_ratio * get_texture_width_multiplier () / get_texture_height_multiplier ();
     }
 
     public float get_texture_width_multiplier () {

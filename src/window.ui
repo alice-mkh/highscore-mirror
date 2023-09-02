@@ -114,7 +114,6 @@
                 <property name="content">
                   <object class="AdwStatusPage" id="error_page">
                     <property name="icon-name">dialog-error-symbolic</property>
-                    <property name="title">Unable to run the game</property>
                     <property name="child">
                       <object class="GtkButton">
                         <property name="halign">center</property>

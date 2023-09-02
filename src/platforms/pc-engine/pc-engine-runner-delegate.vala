@@ -4,6 +4,8 @@ public class Highscore.PcEngineRunnerDelegate : RunnerDelegate {
     private HashTable<int, Hs.PcEngineButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.PcEngineButton> button_mapping;
 
+    private Hs.PcEnginePadMode[] pad_modes;
+
     construct {
         key_mapping = new HashTable<int, Hs.PcEngineButton> (direct_hash, direct_equal);
         key_mapping[Linux.Input.KEY_UP]        = UP;
@@ -32,13 +34,42 @@ public class Highscore.PcEngineRunnerDelegate : RunnerDelegate {
         button_mapping[Gamepad.Button.R]      = VI;
         button_mapping[Gamepad.Button.START]  = RUN;
         button_mapping[Gamepad.Button.SELECT] = SELECT;
+
+        pad_modes = new Hs.PcEnginePadMode [Hs.PC_ENGINE_MAX_PLAYERS];
+    }
+
+    private void set_button_state (uint player, Hs.PcEngineButton button, bool pressed) {
+        PcEngineInputData* input_data = runner.input_buffer.get_input_data ();
+
+        runner.input_buffer.lock ();
+        input_data->buttons[
+            input_data->get_button_index (player, button)
+        ] = pressed;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
+    }
+
+    private void set_pad_mode (uint player, Hs.PcEnginePadMode pad_mode) {
+        PcEngineInputData* input_data = runner.input_buffer.get_input_data ();
+
+        pad_modes[player] = pad_mode;
+
+        runner.input_buffer.lock ();
+        input_data->pad_modes[player] = pad_mode;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
+    }
+
+    private void toggle_pad_mode (uint player) {
+        if (pad_modes[player] == TWO_BUTTONS)
+            set_pad_mode (player, SIX_BUTTONS);
+        else
+            set_pad_mode (player, TWO_BUTTONS);
     }
 
     public override bool key_pressed (int keycode) {
-        var pce_core = runner.core as Hs.PcEngineCore;
-
         if (keycode in key_mapping) {
-            pce_core.button_pressed (0, key_mapping[keycode]);
+            set_button_state (0, key_mapping[keycode], true);
             return true;
         }
 
@@ -46,56 +77,36 @@ public class Highscore.PcEngineRunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
-        var pce_core = runner.core as Hs.PcEngineCore;
-
         if (keycode in key_mapping) {
-            pce_core.button_released (0, key_mapping[keycode]);
+            set_button_state (0, key_mapping[keycode], false);
             return;
         }
 
-        if (keycode == Linux.Input.KEY_M) {
-            var mode = pce_core.get_pad_mode (0);
-            if (mode == TWO_BUTTONS)
-                pce_core.set_pad_mode (0, SIX_BUTTONS);
-            else
-                pce_core.set_pad_mode (0, TWO_BUTTONS);
-        }
+        if (keycode == Linux.Input.KEY_M)
+            toggle_pad_mode (0);
     }
 
     public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        var pce_core = runner.core as Hs.PcEngineCore;
-
         if (button in button_mapping)
-            pce_core.button_pressed (0, button_mapping[button]);
+            set_button_state (0, button_mapping[button], true);
     }
 
     public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        var pce_core = runner.core as Hs.PcEngineCore;
-
         if (button in button_mapping)
-            pce_core.button_released (0, button_mapping[button]);
+            set_button_state (0, button_mapping[button], false);
 
-        if (button == L2) {
-            var mode = pce_core.get_pad_mode (0);
-            if (mode == TWO_BUTTONS)
-                pce_core.set_pad_mode (0, SIX_BUTTONS);
-            else
-                pce_core.set_pad_mode (0, TWO_BUTTONS);
-        }
+        if (button == L2)
+            toggle_pad_mode (0);
     }
 
-    public override void after_reset () {
-        var pce_core = runner.core as Hs.PcEngineCore;
-
-        for (int i = 0; i < pce_core.get_max_players (); i++)
-            pce_core.set_pad_mode (i, TWO_BUTTONS);
+    public override async void after_reset () throws Error {
+        for (int i = 0; i < Hs.PC_ENGINE_MAX_PLAYERS; i++)
+            set_pad_mode (i, TWO_BUTTONS);
     }
 
-    public override void save_state (KeyFile metadata) throws Error {
-        var pce_core = runner.core as Hs.PcEngineCore;
-
-        for (int i = 0; i < pce_core.get_max_players (); i++) {
-            var mode = pce_core.get_pad_mode (i);
+    public override async void save_state (KeyFile metadata) throws Error {
+        for (int i = 0; i < Hs.PC_ENGINE_MAX_PLAYERS; i++) {
+            var mode = pad_modes[i];
 
             switch (mode) {
                 case TWO_BUTTONS:
@@ -110,10 +121,8 @@ public class Highscore.PcEngineRunnerDelegate : RunnerDelegate {
         }
     }
 
-    public override void load_state (KeyFile metadata) throws Error {
-        var pce_core = runner.core as Hs.PcEngineCore;
-
-        for (int i = 0; i < pce_core.get_max_players (); i++) {
+    public override async void load_state (KeyFile metadata) throws Error {
+        for (int i = 0; i < Hs.PC_ENGINE_MAX_PLAYERS; i++) {
             int buttons;
 
             try {
@@ -124,10 +133,10 @@ public class Highscore.PcEngineRunnerDelegate : RunnerDelegate {
 
             switch (buttons) {
                 case 2:
-                    pce_core.set_pad_mode (i, TWO_BUTTONS);
+                    set_pad_mode (i, TWO_BUTTONS);
                     break;
                 case 6:
-                    pce_core.set_pad_mode (i, SIX_BUTTONS);
+                    set_pad_mode (i, SIX_BUTTONS);
                     break;
                 default:
                     warning ("Unsupported PC Engine pad mode: %d", buttons);

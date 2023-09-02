@@ -9,13 +9,14 @@ public class Highscore.RunnerDelegate : Object {
         assert (runner != null);
     }
 
-    public virtual void start () {}
-    public virtual void before_reset () {}
-    public virtual void after_reset () {}
-    public virtual void load_state (KeyFile metadata) throws Error {}
-    public virtual void save_state (KeyFile metadata) throws Error {}
-    public virtual void pause () {}
-    public virtual void resume () {}
+    public virtual async void before_load () throws Error {}
+    public virtual async void after_load () throws Error {}
+    public virtual async void before_reset () throws Error {}
+    public virtual async void after_reset () throws Error {}
+    public virtual async void load_state (KeyFile metadata) throws Error {}
+    public virtual async void save_state (KeyFile metadata) throws Error {}
+    public virtual async void pause () {}
+    public virtual async void resume () {}
 
     public virtual void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {}
     public virtual void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {}

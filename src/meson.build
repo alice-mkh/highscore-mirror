@@ -1,5 +1,8 @@
 highscore_sources = [
+  shared_sources,
+
   'platforms/fds/fds-disk-switcher.vala',
+  'platforms/fds/fds-proxy.vala',
   'platforms/fds/fds-runner-delegate.vala',
 
   'platforms/game-boy/game-boy-header.vala',
@@ -8,17 +11,24 @@ highscore_sources = [
   'platforms/game-boy/game-boy-palette.vala',
   'platforms/game-boy/game-boy-palette-switcher.vala',
   'platforms/game-boy/game-boy-parser.vala',
+  'platforms/game-boy/game-boy-proxy.vala',
   'platforms/game-boy/game-boy-runner-delegate.vala',
 
   'platforms/game-boy-advance/game-boy-advance-runner-delegate.vala',
   'platforms/game-gear/game-gear-runner-delegate.vala',
   'platforms/master-system/master-system-runner-delegate.vala',
   'platforms/neo-geo-pocket/neo-geo-pocket-runner-delegate.vala',
+
+  'platforms/nes/nes-proxy.vala',
   'platforms/nes/nes-runner-delegate.vala',
+
+  'platforms/nintendo-64/nintendo-64-proxy.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
+
   'platforms/pc-engine/pc-engine-runner-delegate.vala',
 
   'platforms/pc-engine-cd/pc-engine-cd-parser.vala',
+  'platforms/pc-engine-cd/pc-engine-cd-proxy.vala',
   'platforms/pc-engine-cd/pc-engine-cd-runner-delegate.vala',
 
   'platforms/sg-1000/sg-1000-runner-delegate.vala',
@@ -33,13 +43,10 @@ highscore_sources = [
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 
-  'runner/frame-source.vala',
-  'runner/opengl-renderer.vala',
-  'runner/pa-player.vala',
-  'runner/renderer.vala',
   'runner/runner.vala',
   'runner/runner-delegate.vala',
-  'runner/software-renderer.vala',
+  'runner/runner-process.vala',
+  'runner/runner-proxy.vala',
 
   'utils/cue-sheet.vala',
   'utils/filename.vala',
@@ -62,9 +69,10 @@ highscore_sources = [
 ]
 
 highscore_deps = [
-  config_dep,
+  shared_deps,
   gee,
   gio,
+  gio_unix,
   gmodule,
   gtk,
   libadwaita,
@@ -74,7 +82,6 @@ highscore_deps = [
   dependency('libpulse-simple'),
   dependency('sdl2'),
   valac.find_library('linux'),
-  cc.find_library('m', required : false),
 ]
 
 highscore_sources += gnome.compile_resources('highscore-resources',
@@ -88,6 +95,7 @@ highscore_c_args = [
 ]
 
 highscore_vala_args = [
+  '-D', 'UI_PROCESS',
   '--vapidir=@0@'.format(vapidir),
   '--disable-since-check',
 ]

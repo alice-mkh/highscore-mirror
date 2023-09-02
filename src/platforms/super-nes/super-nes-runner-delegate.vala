@@ -34,11 +34,20 @@ public class Highscore.SuperNesRunnerDelegate : RunnerDelegate {
         button_mapping[Gamepad.Button.SELECT] = SELECT;
     }
 
-    public override bool key_pressed (int keycode) {
-        var snes_core = runner.core as Hs.SuperNesCore;
+    private void set_button_state (uint player, Hs.SuperNesButton button, bool pressed) {
+        SuperNesInputData* input_data = runner.input_buffer.get_input_data ();
 
+        runner.input_buffer.lock ();
+        input_data->buttons[
+            input_data->get_button_index (player, button)
+        ] = pressed;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
+    }
+
+    public override bool key_pressed (int keycode) {
         if (keycode in key_mapping) {
-            snes_core.button_pressed (0, key_mapping[keycode]);
+            set_button_state (0, key_mapping[keycode], true);
             return true;
         }
 
@@ -46,23 +55,17 @@ public class Highscore.SuperNesRunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
-        var snes_core = runner.core as Hs.SuperNesCore;
-
         if (keycode in key_mapping)
-            snes_core.button_released (0, key_mapping[keycode]);
+            set_button_state (0, key_mapping[keycode], false);
     }
 
     public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        var snes_core = runner.core as Hs.SuperNesCore;
-
         if (button in button_mapping)
-            snes_core.button_pressed (0, button_mapping[button]);
+            set_button_state (0, button_mapping[button], true);
     }
 
     public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        var snes_core = runner.core as Hs.SuperNesCore;
-
         if (button in button_mapping)
-            snes_core.button_released (0, button_mapping[button]);
+            set_button_state (0, button_mapping[button], false);
     }
 }

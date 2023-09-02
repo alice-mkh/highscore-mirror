@@ -22,16 +22,34 @@ public class Highscore.MasterSystemRunnerDelegate : RunnerDelegate {
         button_mapping[Gamepad.Button.EAST]  = TWO;
     }
 
-    public override bool key_pressed (int keycode) {
-        var ms_core = runner.core as Hs.MasterSystemCore;
+    private void set_button_state (uint player, Hs.MasterSystemButton button, bool pressed) {
+        MasterSystemInputData* input_data = runner.input_buffer.get_input_data ();
 
+        runner.input_buffer.lock ();
+        input_data->buttons[
+            input_data->get_button_index (player, button)
+        ] = pressed;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
+    }
+
+    private void set_pause_button_state (bool pressed) {
+        MasterSystemInputData* input_data = runner.input_buffer.get_input_data ();
+
+        runner.input_buffer.lock ();
+        input_data->pause_button = pressed;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
+    }
+
+    public override bool key_pressed (int keycode) {
         if (keycode in key_mapping) {
-            ms_core.button_pressed (0, key_mapping[keycode]);
+            set_button_state (0, key_mapping[keycode], true);
             return true;
         }
 
         if (keycode == Linux.Input.KEY_ENTER) {
-            ms_core.pause_pressed ();
+            set_pause_button_state (true);
             return true;
         }
 
@@ -39,34 +57,26 @@ public class Highscore.MasterSystemRunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
-        var ms_core = runner.core as Hs.MasterSystemCore;
-
-        if (keycode in key_mapping) {
-            ms_core.button_released (0, key_mapping[keycode]);
-            return;
-        }
+        if (keycode in key_mapping)
+            set_button_state (0, key_mapping[keycode], false);
 
         if (keycode == Linux.Input.KEY_ENTER)
-            ms_core.pause_released ();
+            set_pause_button_state (false);
     }
 
     public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        var ms_core = runner.core as Hs.MasterSystemCore;
-
         if (button in button_mapping)
-            ms_core.button_pressed (0, button_mapping[button]);
+            set_button_state (0, button_mapping[button], true);
 
         if (button == START)
-            ms_core.pause_pressed ();
+            set_pause_button_state (true);
     }
 
     public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        var ms_core = runner.core as Hs.MasterSystemCore;
-
         if (button in button_mapping)
-            ms_core.button_released (0, button_mapping[button]);
+            set_button_state (0, button_mapping[button], false);
 
         if (button == START)
-            ms_core.pause_released ();
+            set_pause_button_state (false);
     }
 }

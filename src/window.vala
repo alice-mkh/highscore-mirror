@@ -83,22 +83,21 @@ public class Highscore.Window : Adw.ApplicationWindow {
     private async void save_and_close () {
         try {
             yield runner.save_state ();
+            yield runner.stop ();
+            runner = null;
         } catch (Error e) {
-            critical ("Failed to save state: %s", e.message);
+            critical ("Failed to save state and close: %s", e.message);
         }
-
-        runner.stop ();
-        runner = null;
     }
 
     private async void save_and_reset () {
         try {
             yield runner.save_state ();
+            yield runner.reset ();
         } catch (Error e) {
-            critical ("Failed to save state: %s", e.message);
+            critical ("Failed to save state and reset: %s", e.message);
         }
 
-        runner.reset ();
         view.grab_focus ();
     }
 
@@ -117,7 +116,8 @@ public class Highscore.Window : Adw.ApplicationWindow {
             yield runner.load_state ();
             view.grab_focus ();
         } catch (Error e) {
-            error_page.description = _("Failed to load state: %s").printf (e.message);
+            error_page.title = _("Failed to load save state");
+            error_page.description = e.message;
             set_page ("error");
             runner = null;
         }
@@ -174,13 +174,13 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
     [GtkCallback]
     private void notify_active_cb () {
-        if (runner == null)
+        if (runner == null || !runner.running)
             return;
 
         if (is_active)
-            runner.resume ();
+            runner.resume.begin ();
         else
-            runner.pause ();
+            runner.pause.begin ();
     }
 
     private async void open_game () {
@@ -205,6 +205,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         } catch (Gtk.DialogError e) {
             return;
         } catch (Error e) {
+            error_page.title = _("Unable to run the game");
             error_page.description = _("Failed to open file: %s").printf (e.message);
             set_page ("error");
             return;
@@ -216,10 +217,10 @@ public class Highscore.Window : Adw.ApplicationWindow {
         if (runner != null) {
             try {
                 yield runner.save_state ();
-                runner.stop ();
+                yield runner.stop ();
                 runner = null;
             } catch (Error e) {
-
+                critical ("Failed to save and close the game: %s", e.message);
             }
         }
 
@@ -234,6 +235,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             var content_type = info.get_content_type ();
             mime_type = ContentType.get_mime_type (content_type);
         } catch (Error e) {
+            error_page.title = _("Unable to run the game");
             error_page.description = _("Failed to query MIME type: %s").printf (e.message);
             set_page ("error");
             return;
@@ -251,6 +253,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
                     break;
                 }
             } catch (Error e) {
+                error_page.title = _("Unable to run the game");
                 error_page.description = _("Failed to parse the game: %s").printf (e.message);
                 set_page ("error");
                 return;
@@ -258,6 +261,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         }
 
         if (game == null) {
+            error_page.title = _("Unable to run the game");
             error_page.description = _("No matching platform found");
             set_page ("error");
             return;
@@ -268,21 +272,24 @@ public class Highscore.Window : Adw.ApplicationWindow {
         );
 
         if (cores.length == 0) {
+            error_page.title = _("Unable to run the game");
             error_page.description = _("No matching core found");
             set_page ("error");
             return;
         }
 
-        Hs.Core core = null;
-        try {
-            core = cores[0].get_core (game.platform.platform);
-        } catch (Error e) {
-            error_page.description = _("Failed to instantiate the core: %s").printf (e.message);
-            set_page ("error");
-            return;
-        }
+        runner = new Runner (cores[0].filename, game);
+        runner.stopped.connect (error => {
+            runner = null;
 
-        runner = new Runner (core, game);
+            if (error == null)
+                return;
+
+            error_page.title = _("Game Crashed");
+            error_page.description = error;
+            set_page ("error");
+        });
+
         view.runner = runner;
 
         var gamepad_manager = GamepadManager.get_instance ();
@@ -290,27 +297,42 @@ public class Highscore.Window : Adw.ApplicationWindow {
             connect_gamepad (gamepad);
 
         try {
-            runner.start ();
+            yield runner.start ();
         } catch (Error e) {
+            error_page.title = _("Unable to run the game");
             error_page.description = _("Failed to start the game: %s").printf (e.message);
             set_page ("error");
+            try {
+                yield runner.stop ();
+            } catch (Error e2) {
+                critical ("Failed to stop core: %s", e2.message);
+            }
             runner = null;
             return;
         }
 
         try {
             if (!yield runner.load_state ())
-                runner.reset ();
+                yield runner.reset ();
         } catch (Error e) {
-            error_page.description = _("Failed to load state: %s").printf (e.message);
+            error_page.title = _("Failed to load state");
+            error_page.description = e.message;
             set_page ("error");
-            runner.stop ();
+            try {
+                yield runner.stop ();
+            } catch (Error e2) {
+                critical ("Failed to stop core: %s", e2.message);
+            }
             runner = null;
             return;
         }
 
-        if (!is_active)
-            runner.pause ();
+        try {
+            if (!is_active)
+                yield runner.pause ();
+        } catch (Error e) {
+            critical ("Failed to pause the game: %s", e.message);
+        }
 
         platform_area.child = runner.get_header_widget ();
         platform_area.visible = platform_area.child != null;

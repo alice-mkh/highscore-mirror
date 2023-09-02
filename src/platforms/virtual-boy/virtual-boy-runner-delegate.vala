@@ -139,11 +139,18 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
         snapshot.pop ();
     }
 
-    public override bool key_pressed (int keycode) {
-        var vb_core = runner.core as Hs.VirtualBoyCore;
+    private void set_button_state (Hs.VirtualBoyButton button, bool pressed) {
+        VirtualBoyInputData* input_data = runner.input_buffer.get_input_data ();
 
+        runner.input_buffer.lock ();
+        input_data->buttons[button] = pressed;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
+    }
+
+    public override bool key_pressed (int keycode) {
         if (keycode in key_mapping) {
-            vb_core.button_pressed (key_mapping[keycode]);
+            set_button_state (key_mapping[keycode], true);
             return true;
         }
 
@@ -151,15 +158,11 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
-        var vb_core = runner.core as Hs.VirtualBoyCore;
-
         if (keycode in key_mapping)
-            vb_core.button_released (key_mapping[keycode]);
+            set_button_state (key_mapping[keycode], false);
     }
 
     public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        var vb_core = runner.core as Hs.VirtualBoyCore;
-
         if (!(button in button_mapping))
             return;
 
@@ -170,12 +173,10 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
             return;
         }
 
-        vb_core.button_pressed (btn);
+        set_button_state (btn, true);
     }
 
     public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        var vb_core = runner.core as Hs.VirtualBoyCore;
-
         if (!(button in button_mapping))
             return;
 
@@ -186,7 +187,7 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
             return;
         }
 
-        vb_core.button_released (btn);
+        set_button_state (btn, false);
     }
 
     public override void gamepad_analog_moved (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
@@ -202,8 +203,6 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
     }
 
     private void update_left_dpad_state (Gamepad gamepad) {
-        var vb_core = runner.core as Hs.VirtualBoyCore;
-
         double x = gamepad.get_analog_x (LEFT);
         double y = gamepad.get_analog_y (LEFT);
 
@@ -223,43 +222,29 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
         if (up_pressed != dpad_pressed[Hs.VirtualBoyButton.L_UP]) {
             dpad_pressed[Hs.VirtualBoyButton.L_UP] = up_pressed;
 
-            if (up_pressed)
-                vb_core.button_pressed (Hs.VirtualBoyButton.L_UP);
-            else
-                vb_core.button_released (Hs.VirtualBoyButton.L_UP);
+            set_button_state (Hs.VirtualBoyButton.L_UP, up_pressed);
         }
 
         if (down_pressed != dpad_pressed[Hs.VirtualBoyButton.L_DOWN]) {
             dpad_pressed[Hs.VirtualBoyButton.L_DOWN] = down_pressed;
 
-            if (down_pressed)
-                vb_core.button_pressed (Hs.VirtualBoyButton.L_DOWN);
-            else
-                vb_core.button_released (Hs.VirtualBoyButton.L_DOWN);
+            set_button_state (Hs.VirtualBoyButton.L_DOWN, down_pressed);
         }
 
         if (left_pressed != dpad_pressed[Hs.VirtualBoyButton.L_LEFT]) {
             dpad_pressed[Hs.VirtualBoyButton.L_LEFT] = left_pressed;
 
-            if (left_pressed)
-                vb_core.button_pressed (Hs.VirtualBoyButton.L_LEFT);
-            else
-                vb_core.button_released (Hs.VirtualBoyButton.L_LEFT);
+            set_button_state (Hs.VirtualBoyButton.L_LEFT, left_pressed);
         }
 
         if (right_pressed != dpad_pressed[Hs.VirtualBoyButton.L_RIGHT]) {
             dpad_pressed[Hs.VirtualBoyButton.L_RIGHT] = right_pressed;
 
-            if (right_pressed)
-                vb_core.button_pressed (Hs.VirtualBoyButton.L_RIGHT);
-            else
-                vb_core.button_released (Hs.VirtualBoyButton.L_RIGHT);
+            set_button_state (Hs.VirtualBoyButton.L_RIGHT, right_pressed);
         }
     }
 
     private void update_right_dpad_state (Gamepad gamepad) {
-        var vb_core = runner.core as Hs.VirtualBoyCore;
-
         double x = gamepad.get_analog_x (RIGHT);
         double y = gamepad.get_analog_y (RIGHT);
 
@@ -279,37 +264,25 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
         if (up_pressed != dpad_pressed[Hs.VirtualBoyButton.R_UP]) {
             dpad_pressed[Hs.VirtualBoyButton.R_UP] = up_pressed;
 
-            if (up_pressed)
-                vb_core.button_pressed (Hs.VirtualBoyButton.R_UP);
-            else
-                vb_core.button_released (Hs.VirtualBoyButton.R_UP);
+            set_button_state (Hs.VirtualBoyButton.R_UP, up_pressed);
         }
 
         if (down_pressed != dpad_pressed[Hs.VirtualBoyButton.R_DOWN]) {
             dpad_pressed[Hs.VirtualBoyButton.R_DOWN] = down_pressed;
 
-            if (down_pressed)
-                vb_core.button_pressed (Hs.VirtualBoyButton.R_DOWN);
-            else
-                vb_core.button_released (Hs.VirtualBoyButton.R_DOWN);
+            set_button_state (Hs.VirtualBoyButton.R_DOWN, down_pressed);
         }
 
         if (left_pressed != dpad_pressed[Hs.VirtualBoyButton.R_LEFT]) {
             dpad_pressed[Hs.VirtualBoyButton.R_LEFT] = left_pressed;
 
-            if (left_pressed)
-                vb_core.button_pressed (Hs.VirtualBoyButton.R_LEFT);
-            else
-                vb_core.button_released (Hs.VirtualBoyButton.R_LEFT);
+            set_button_state (Hs.VirtualBoyButton.R_LEFT, left_pressed);
         }
 
         if (right_pressed != dpad_pressed[Hs.VirtualBoyButton.R_RIGHT]) {
             dpad_pressed[Hs.VirtualBoyButton.R_RIGHT] = right_pressed;
 
-            if (right_pressed)
-                vb_core.button_pressed (Hs.VirtualBoyButton.R_RIGHT);
-            else
-                vb_core.button_released (Hs.VirtualBoyButton.R_RIGHT);
+            set_button_state (Hs.VirtualBoyButton.R_RIGHT, right_pressed);
         }
     }
 

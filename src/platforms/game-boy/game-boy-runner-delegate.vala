@@ -33,14 +33,14 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
         switcher = new GameBoyPaletteSwitcher (gb_game);
 
         switcher.notify["palette"].connect (() => {
-            var gb_core = runner.core as Hs.GameBoyCore;
+            var gb_proxy = runner.platform_proxy as GameBoyProxy;
 
-            gb_core.set_palette (switcher.get_colors ());
+            gb_proxy.set_palette.begin (switcher.get_colors ());
         });
     }
 
-    public override void before_reset () {
-        var gb_core = runner.core as Hs.GameBoyCore;
+    public override async void before_reset () throws Error {
+        var gb_proxy = runner.platform_proxy as GameBoyProxy;
         var gb_game = runner.game as GameBoyGame;
 
         if (gb_game.header.supports_gbc) {
@@ -49,7 +49,7 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
             else
                 model = GAME_BOY_COLOR;
 
-            gb_core.set_palette (GameBoyPalette.DEFAULT_GBC_PALETTE.get_colors ());
+            yield gb_proxy.set_palette (GameBoyPalette.DEFAULT_GBC_PALETTE.get_colors ());
 
             switcher.visible = false;
         } else if (gb_game.header.supports_sgb) {
@@ -62,7 +62,7 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
             if (sgb_palette == null)
                 sgb_palette = GameBoyPalette.DEFAULT_SGB_PALETTE;
 
-            gb_core.set_palette (sgb_palette.get_colors ());
+            yield gb_proxy.set_palette (sgb_palette.get_colors ());
 
             switcher.visible = false;
         } else {
@@ -83,10 +83,10 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
             switcher.visible = true;
         }
 
-        gb_core.set_model (model);
+        yield gb_proxy.set_model (model);
     }
 
-    public override void save_state (KeyFile metadata) throws Error {
+    public override async void save_state (KeyFile metadata) throws Error {
         switch (model) {
             case GAME_BOY:
                 metadata.set_string ("Game Boy", "Model", "Game Boy");
@@ -112,9 +112,9 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
             metadata.set_string ("Game Boy", "Palette", switcher.palette);
     }
 
-    public override void load_state (KeyFile metadata) throws Error {
+    public override async void load_state (KeyFile metadata) throws Error {
         var gb_game = runner.game as GameBoyGame;
-        var gb_core = runner.core as Hs.GameBoyCore;
+        var gb_proxy = runner.platform_proxy as GameBoyProxy;
         var model_str = metadata.get_string ("Game Boy", "Model");
 
         if (model_str == "Game Boy") {
@@ -134,18 +134,18 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
             critical ("Unknown Game Boy model: %s", model_str);
         }
 
-        gb_core.set_model (model);
+        yield gb_proxy.set_model (model);
 
         if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2) {
             var sgb_palette = gb_game.get_special_sgb_palette ();
             if (sgb_palette == null)
                 sgb_palette = GameBoyPalette.DEFAULT_SGB_PALETTE;
 
-            gb_core.set_palette (sgb_palette.get_colors ());
+            yield gb_proxy.set_palette (sgb_palette.get_colors ());
         }
 
         if (model == GAME_BOY_COLOR || model == GAME_BOY_ADVANCE)
-            gb_core.set_palette (GameBoyPalette.DEFAULT_GBC_PALETTE.get_colors ());
+            yield gb_proxy.set_palette (GameBoyPalette.DEFAULT_GBC_PALETTE.get_colors ());
 
         if (model == GAME_BOY || model == GAME_BOY_POCKET) {
             var palette = "grayscale";
@@ -160,11 +160,18 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
         }
     }
 
-    public override bool key_pressed (int keycode) {
-        var gb_core = runner.core as Hs.GameBoyCore;
+    private void set_button_state (Hs.GameBoyButton button, bool pressed) {
+        GameBoyInputData* input_data = runner.input_buffer.get_input_data ();
 
+        runner.input_buffer.lock ();
+        input_data->buttons[button] = pressed;
+        runner.input_buffer.invalidate ();
+        runner.input_buffer.unlock ();
+    }
+
+    public override bool key_pressed (int keycode) {
         if (keycode in key_mapping) {
-            gb_core.button_pressed (key_mapping[keycode]);
+            set_button_state (key_mapping[keycode], true);
             return true;
         }
 
@@ -172,24 +179,18 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
     }
 
     public override void key_released (int keycode) {
-        var gb_core = runner.core as Hs.GameBoyCore;
-
         if (keycode in key_mapping)
-            gb_core.button_released (key_mapping[keycode]);
+            set_button_state (key_mapping[keycode], false);
     }
 
     public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        var gb_core = runner.core as Hs.GameBoyCore;
-
         if (button in button_mapping)
-            gb_core.button_pressed (button_mapping[button]);
+            set_button_state (button_mapping[button], true);
     }
 
     public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        var gb_core = runner.core as Hs.GameBoyCore;
-
         if (button in button_mapping)
-            gb_core.button_released (button_mapping[button]);
+            set_button_state (button_mapping[button], false);
     }
 
     public override Gtk.Widget? get_header_widget () {
