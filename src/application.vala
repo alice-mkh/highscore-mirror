@@ -4,7 +4,7 @@ public class Highscore.Application : Adw.Application {
     public Application () {
         Object (
             application_id: Config.APPLICATION_ID,
-            flags: ApplicationFlags.DEFAULT_FLAGS
+            flags: ApplicationFlags.HANDLES_OPEN
         );
     }
 
@@ -32,6 +32,17 @@ public class Highscore.Application : Adw.Application {
         var win = active_window ?? new Highscore.Window (this);
 
         win.present ();
+    }
+
+    protected override void open (File[] files, string hint) {
+        var win = active_window ?? new Highscore.Window (this);
+
+        if (files.length == 0)
+            return;
+
+        var hs_win = win as Window;
+
+        hs_win.run_game.begin (files[0], win.present);
     }
 
     private Gtk.License spdx_to_license (string spdx) {

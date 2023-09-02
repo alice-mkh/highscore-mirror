@@ -214,6 +214,10 @@ public class Highscore.Window : Adw.ApplicationWindow {
         if (file == null)
             return;
 
+        yield run_game (file);
+    }
+
+    public async void run_game (File file) {
         if (runner != null) {
             try {
                 yield runner.save_state ();

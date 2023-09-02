@@ -1,5 +1,26 @@
+mime_types = [
+  'application/vnd.nintendo.snes.rom',
+  'application/x-cue',
+  'application/x-fds-disk',
+  'application/x-gameboy-rom',
+  'application/x-gameboy-color-rom',
+  'application/x-gamegear-rom',
+  'application/x-gba-rom',
+  'application/x-neo-geo-pocket-rom',
+  'application/x-neo-geo-pocket-color-rom',
+  'application/x-n64-rom',
+  'application/x-nes-rom',
+  'application/x-pc-engine-rom',
+  'application/x-sms-rom',
+  'application/x-sg1000-rom',
+  'application/x-virtual-boy-rom',
+  'application/x-wonderswan-rom',
+  'application/x-wonderswan-color-rom',
+]
+
 desktop_conf = configuration_data()
 desktop_conf.set('appid', application_id)
+desktop_conf.set('mimetypes', ';'.join(mime_types) + ';')
 desktop_file = i18n.merge_file(
   type: 'desktop',
   input: configure_file(
