@@ -58,4 +58,3 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
         return header_widget;
     }
 }
-

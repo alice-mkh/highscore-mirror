@@ -45,7 +45,7 @@ public class Highscore.RunnerProcess : Object {
 
     private async void wait_for_errors (Subprocess process) {
         bool success = false;
-        string message = null;;
+        string message = null;
 
         try {
             success = yield process.wait_check_async (cancellable);
