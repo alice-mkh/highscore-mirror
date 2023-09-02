@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Highscore
-Exec=highscore
+Exec=highscore %u
 Icon=@appid@
 Terminal=false
 Type=Application
