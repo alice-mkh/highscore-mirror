@@ -87,14 +87,14 @@ public class Highscore.PcEngineRunnerDelegate : RunnerDelegate {
     public override void after_reset () {
         var pce_core = runner.core as Hs.PcEngineCore;
 
-        for (int i = 0; i < pce_core.get_max_players (); i++)
+        for (int i = 0; i < Hs.PC_ENGINE_MAX_PLAYERS; i++)
             pce_core.set_pad_mode (i, TWO_BUTTONS);
     }
 
     public override void save_state (KeyFile metadata) throws Error {
         var pce_core = runner.core as Hs.PcEngineCore;
 
-        for (int i = 0; i < pce_core.get_max_players (); i++) {
+        for (int i = 0; i < Hs.PC_ENGINE_MAX_PLAYERS; i++) {
             var mode = pce_core.get_pad_mode (i);
 
             switch (mode) {
@@ -113,7 +113,7 @@ public class Highscore.PcEngineRunnerDelegate : RunnerDelegate {
     public override void load_state (KeyFile metadata) throws Error {
         var pce_core = runner.core as Hs.PcEngineCore;
 
-        for (int i = 0; i < pce_core.get_max_players (); i++) {
+        for (int i = 0; i < Hs.PC_ENGINE_MAX_PLAYERS; i++) {
             int buttons;
 
             try {
