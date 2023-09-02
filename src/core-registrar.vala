@@ -8,6 +8,8 @@ private class Highscore.CoreRegistrar : TypeModule {
     private Module module;
     private bool loaded;
 
+    private bool openmp_policy_hack;
+
     private Type type;
     private Hs.Platform[] platforms;
 
@@ -31,6 +33,9 @@ private class Highscore.CoreRegistrar : TypeModule {
             license = keyfile.get_string ("Highscore", "License");
             var platform_names = keyfile.get_string_list ("Highscore", "Platforms");
 
+            if (keyfile.has_group ("Hacks"))
+                openmp_policy_hack = keyfile.get_boolean ("Hacks", "OpenMPPolicyHack");
+
             platforms = {};
 
             foreach (var platform_name in platform_names)
@@ -44,8 +49,13 @@ private class Highscore.CoreRegistrar : TypeModule {
     }
 
     public Hs.Core get_core (Hs.Platform platform) throws CoreError {
-        if (!loaded)
+        if (!loaded) {
+            // See https://github.com/bsnes-emu/bsnes/issues/254
+            if (openmp_policy_hack)
+                Environment.set_variable ("OMP_WAIT_POLICY", "passive", true);
+
             load ();
+        }
 
         var object = Object.new (
             type,
