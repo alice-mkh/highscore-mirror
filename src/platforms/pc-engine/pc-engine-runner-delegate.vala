@@ -39,25 +39,20 @@ public class Highscore.PcEngineRunnerDelegate : RunnerDelegate {
     }
 
     private void set_button_state (uint player, Hs.PcEngineButton button, bool pressed) {
-        PcEngineInputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->buttons[
-            input_data->get_button_index (player, button)
-        ] = pressed;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->pc_engine.pad_buttons[player], button, pressed);
+        });
     }
 
     private void set_pad_mode (uint player, Hs.PcEnginePadMode pad_mode) {
-        PcEngineInputData* input_data = runner.input_buffer.get_input_data ();
+        if (pad_modes[player] == pad_mode)
+            return;
 
         pad_modes[player] = pad_mode;
 
-        runner.input_buffer.lock ();
-        input_data->pad_modes[player] = pad_mode;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            state->pc_engine.pad_mode[player] = pad_mode;
+        });
     }
 
     private void toggle_pad_mode (uint player) {

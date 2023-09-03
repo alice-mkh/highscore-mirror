@@ -118,18 +118,15 @@ public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
             return button_mapping_landscape;
     }
 
-    private void set_button_state (Hs.WonderSwanButton button, bool state) {
-        if (pressed[button] == state)
+    private void set_button_state (Hs.WonderSwanButton button, bool pressed_state) {
+        if (pressed[button] == pressed_state)
             return;
 
-        pressed[button] = state;
+        pressed[button] = pressed_state;
 
-        WonderSwanInputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->buttons[button] = state;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->wonderswan.buttons, button, pressed_state);
+        });
     }
 
     public override bool key_pressed (int keycode) {

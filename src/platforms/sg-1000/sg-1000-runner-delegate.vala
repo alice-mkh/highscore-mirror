@@ -23,23 +23,15 @@ public class Highscore.Sg1000RunnerDelegate : RunnerDelegate {
     }
 
     private void set_button_state (uint player, Hs.Sg1000Button button, bool pressed) {
-        Sg1000InputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->buttons[
-            input_data->get_button_index (player, button)
-        ] = pressed;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->sg1000.pad_buttons[player], button, pressed);
+        });
     }
 
     private void set_pause_button_state (bool pressed) {
-        Sg1000InputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->pause_button = pressed;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            state->sg1000.pause_button = pressed;
+        });
     }
 
     public override bool key_pressed (int keycode) {

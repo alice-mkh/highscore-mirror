@@ -13,13 +13,13 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
     }
 
     private Metadata* metadata;
-    private void* input_data;
+    private Hs.InputState* input_state;
 
 #if RUNNER_PROCESS
     public SharedInputBuffer (Hs.Platform platform) {
         fd = memfd_create ("[highscore-runner input buffer]");
 
-        resize (get_input_data_size (platform));
+        resize (sizeof (Hs.InputState));
 
         if (metadata.semaphore.init (1, 1) != 0)
             critical ("Failed to init semaphore: %s", strerror (Posix.errno));
@@ -66,7 +66,7 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
         );
 
         metadata = data;
-        input_data = &data[sizeof (Metadata)];
+        input_state = &data[sizeof (Metadata)];
 
         metadata.size = size;
     }
@@ -89,19 +89,20 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
     public bool get_invalidated () {
         return metadata.invalidated;
     }
-#endif
 
-    public void* get_input_data () {
-#if RUNNER_PROCESS
+    public Hs.InputState copy_input_state () {
         metadata.invalidated = false;
-#endif
 
-        return input_data;
+        return *input_state;
     }
+#else
+    public delegate void ModifyInputStateFunc (Hs.InputState* state);
 
-#if UI_PROCESS
-    public void invalidate () {
+    public void modify_input_state (ModifyInputStateFunc func) {
+        @lock ();
+        func (input_state);
         metadata.invalidated = true;
+        @unlock ();
     }
 #endif
 }

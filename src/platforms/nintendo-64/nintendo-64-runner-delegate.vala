@@ -64,24 +64,16 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
 
         buttons_pressed[index] = pressed;
 
-        Nintendo64InputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->buttons[
-            input_data->get_button_index (player, button)
-        ] = pressed;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->nintendo_64.pad_buttons[player], button, pressed);
+        });
     }
 
     private void move_control_stick (int player, double x, double y) {
-        Nintendo64InputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->control_stick_x[player] = x;
-        input_data->control_stick_y[player] = y;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            state->nintendo_64.pad_control_stick_x[player] = x;
+            state->nintendo_64.pad_control_stick_y[player] = y;
+        });
     }
 
     public override bool key_pressed (int keycode) {

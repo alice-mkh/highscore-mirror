@@ -23,23 +23,15 @@ public class Highscore.MasterSystemRunnerDelegate : RunnerDelegate {
     }
 
     private void set_button_state (uint player, Hs.MasterSystemButton button, bool pressed) {
-        MasterSystemInputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->buttons[
-            input_data->get_button_index (player, button)
-        ] = pressed;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->master_system.pad_buttons[player], button, pressed);
+        });
     }
 
     private void set_pause_button_state (bool pressed) {
-        MasterSystemInputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->pause_button = pressed;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            state->master_system.pause_button = pressed;
+        });
     }
 
     public override bool key_pressed (int keycode) {

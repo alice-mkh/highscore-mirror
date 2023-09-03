@@ -87,6 +87,7 @@ public class Highscore.Runner : Object {
     private uint main_loop;
 
     private SharedVideoBuffer video_buffer;
+    private SharedInputBuffer input_buffer;
     private Renderer? renderer;
 
     private PaPlayer player;
@@ -94,16 +95,14 @@ public class Highscore.Runner : Object {
     private uint8 channels;
 
     private Frontend frontend;
-    private InputHandler input_handler;
 
     public Runner (Hs.Core core, SharedVideoBuffer video_buffer, SharedInputBuffer input_buffer) {
         this.core = core;
         this.video_buffer = video_buffer;
+        this.input_buffer = input_buffer;
 
         frontend = new Frontend (this);
         core.frontend = frontend;
-
-        input_handler = InputHandler.create (core, input_buffer);
 
         player = new PaPlayer ();
     }
@@ -161,12 +160,14 @@ public class Highscore.Runner : Object {
         if (main_loop == 0)
             return false;
 
-        if (input_handler != null)
-            input_handler.poll_input ();
+        input_buffer.lock ();
+        var state = input_buffer.copy_input_state ();
+        input_buffer.unlock ();
 
         if (renderer != null)
             video_buffer.lock ();
 
+        core.poll_input (state);
         core.run_frame ();
 
         if (renderer != null) {
@@ -234,3 +235,4 @@ public class Highscore.Runner : Object {
         yield core.load_state (path, null);
     }
 }
+

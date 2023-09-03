@@ -35,14 +35,9 @@ public class Highscore.SuperNesRunnerDelegate : RunnerDelegate {
     }
 
     private void set_button_state (uint player, Hs.SuperNesButton button, bool pressed) {
-        SuperNesInputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->buttons[
-            input_data->get_button_index (player, button)
-        ] = pressed;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->super_nes.pad_buttons[player], button, pressed);
+        });
     }
 
     public override bool key_pressed (int keycode) {

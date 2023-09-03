@@ -62,34 +62,26 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     }
 
     private void set_button_state (uint player, Hs.NesButton button, bool pressed) {
-        NesInputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->buttons[
-            input_data->get_button_index (player, button)
-        ] = pressed;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->nes.pad_buttons[player], button, pressed);
+        });
     }
 
-    private void set_mic_level (Hs.NesMicLevel mic_level) {
-        NesInputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->mic_level = mic_level;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+    private void set_mic_level (Hs.NesMicLevel level) {
+        runner.input_buffer.modify_input_state (state => {
+            state->nes.mic_level = level;
+        });
     }
 
-    private void set_zapper (bool pressed, double x, double y) {
-        NesInputData* input_data = runner.input_buffer.get_input_data ();
+    private void set_zapper (bool fire, double x, double y) {
+        runner.input_buffer.modify_input_state (state => {
+            state->nes.accessory_zapper_fire = fire;
 
-        runner.input_buffer.lock ();
-        input_data->zapper_pressed = pressed;
-        input_data->zapper_x = x;
-        input_data->zapper_y = y;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+            if (fire) {
+                state->nes.accessory_zapper_x = x;
+                state->nes.accessory_zapper_y = y;
+            }
+        });
     }
 
     public override bool key_pressed (int keycode) {

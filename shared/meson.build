@@ -1,5 +1,4 @@
 shared_sources = files([
-  'input-data.vala',
   'memfd-util.c',
   'platform-server-factory.vala',
   'shared-input-buffer.vala',

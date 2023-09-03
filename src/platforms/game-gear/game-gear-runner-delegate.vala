@@ -25,12 +25,9 @@ public class Highscore.GameGearRunnerDelegate : RunnerDelegate {
     }
 
     private void set_button_state (Hs.GameGearButton button, bool pressed) {
-        GameGearInputData* input_data = runner.input_buffer.get_input_data ();
-
-        runner.input_buffer.lock ();
-        input_data->buttons[button] = pressed;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->game_gear.buttons, button, pressed);
+        });
     }
 
     public override bool key_pressed (int keycode) {

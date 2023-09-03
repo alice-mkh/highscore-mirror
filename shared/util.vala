@@ -27,4 +27,11 @@ namespace Highscore {
 
         return fd;
     }
+
+    public inline void set_bit (ref uint32 bitfield, int offset, bool value) {
+        if (value)
+            bitfield |= 1 << offset;
+        else
+            bitfield &= ~(1 << offset);
+    }
 }

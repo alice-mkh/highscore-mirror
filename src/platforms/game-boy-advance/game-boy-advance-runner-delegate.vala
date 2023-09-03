@@ -31,12 +31,10 @@ public class Highscore.GameBoyAdvanceRunnerDelegate : RunnerDelegate {
     }
 
     private void set_button_state (Hs.GameBoyAdvanceButton button, bool pressed) {
-        GameBoyAdvanceInputData* input_data = runner.input_buffer.get_input_data ();
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->game_boy_advance.buttons, button, pressed);
+        });
 
-        runner.input_buffer.lock ();
-        input_data->buttons[button] = pressed;
-        runner.input_buffer.invalidate ();
-        runner.input_buffer.unlock ();
     }
 
     public override bool key_pressed (int keycode) {
