@@ -2,4 +2,6 @@
 
 public interface Highscore.Renderer : Object {
     public abstract bool run_frame ();
+
+    public abstract bool lock_during_frame ();
 }

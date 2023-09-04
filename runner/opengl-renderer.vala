@@ -138,4 +138,8 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         return invalidated;
     }
+
+    public bool lock_during_frame () {
+        return false;
+    }
 }

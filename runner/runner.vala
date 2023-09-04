@@ -164,13 +164,16 @@ public class Highscore.Runner : Object {
         var state = input_buffer.copy_input_state ();
         input_buffer.unlock ();
 
-        if (renderer != null)
+        if (renderer != null && renderer.lock_during_frame ())
             video_buffer.lock ();
 
         core.poll_input (state);
         core.run_frame ();
 
         if (renderer != null) {
+            if (!renderer.lock_during_frame ())
+                video_buffer.lock ();
+
             bool updated = renderer.run_frame ();
 
             if (updated)

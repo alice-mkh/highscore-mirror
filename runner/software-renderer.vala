@@ -39,4 +39,8 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         buffer.set_frame_data (format, area, row_stride, false);
         return true;
     }
+
+    public bool lock_during_frame () {
+        return true;
+    }
 }
