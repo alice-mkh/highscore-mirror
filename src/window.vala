@@ -87,6 +87,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             runner = null;
         } catch (Error e) {
             critical ("Failed to save state and close: %s", e.message);
+            runner = null;
         }
     }
 

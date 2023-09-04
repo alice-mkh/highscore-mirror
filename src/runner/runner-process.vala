@@ -50,8 +50,13 @@ public class Highscore.RunnerProcess : Object {
         try {
             success = yield process.wait_check_async (cancellable);
         } catch (Error e) {
-            if (e.domain == IOError.quark () && e.code == IOError.CANCELLED)
+            if (e.domain == IOError.quark () && e.code == IOError.CANCELLED) {
+                proxy = null;
+                connection = null;
+                cancellable = null;
+                running = false;
                 return;
+            }
 
             message = e.message;
         }
@@ -122,7 +127,8 @@ public class Highscore.RunnerProcess : Object {
 
         yield proxy.stop ();
 
-        yield connection.close ();
+        if (connection != null)
+            yield connection.close ();
 
         proxy = null;
         connection = null;

@@ -159,7 +159,10 @@ public class Highscore.Runner : Object {
         yield proxy.start ();
     }
 
-    public async void stop () throws Error requires (running) {
+    public async void stop () throws Error {
+        if (!running)
+            return;
+
         yield process.stop ();
         proxy = null;
         stopped (null);
