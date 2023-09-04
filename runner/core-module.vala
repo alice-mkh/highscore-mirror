@@ -45,7 +45,8 @@ private class Highscore.CoreModule : TypeModule {
             if (openmp_policy_hack)
                 Environment.set_variable ("OMP_WAIT_POLICY", "passive", true);
 
-            load ();
+            if (!load ())
+                throw new CoreModuleError.NOT_A_CORE ("Failed to load the core module: %s", Module.error ());
         }
 
         var object = Object.new (
@@ -55,7 +56,7 @@ private class Highscore.CoreModule : TypeModule {
         );
 
         if (!(object is Hs.Core))
-            throw new CoreModuleError.NOT_A_CORE ("Couldn’t create a new instance of core in “%s”.", module_path);
+            throw new CoreModuleError.NOT_A_CORE ("Couldn’t create a new instance of core in “%s”", module_path);
 
         return object as Hs.Core;
     }
