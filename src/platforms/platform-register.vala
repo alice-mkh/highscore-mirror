@@ -139,6 +139,15 @@ private class Highscore.PlatformRegister : Object {
         add_platform (platform);
 
         platform = new Platform (
+            NINTENDO_DS,
+            _("Nintendo DS"),
+            "application/x-nintendo-ds-rom",
+            "nintendo-ds"
+        );
+        platform.runner_delegate_type = typeof (NintendoDsRunnerDelegate);
+        add_platform (platform);
+
+        platform = new Platform (
             PC_ENGINE,
             /* translators: known as "PC Engine" in eastern Asia and France */
             _("TurboGrafx-16"),
