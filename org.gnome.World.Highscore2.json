@@ -36,6 +36,7 @@
     ],
     "modules" : [
         "flatpak/glu-9.json",
+        "flatpak/pcap.json",
         {
             "name" : "libhighscore",
             "buildsystem" : "meson",
@@ -48,6 +49,7 @@
             ]
         },
         "flatpak/cores/bsnes.json",
+        "flatpak/cores/desmume.json",
         "flatpak/cores/gearsystem.json",
         "flatpak/cores/mednafen.json",
         "flatpak/cores/mgba.json",
