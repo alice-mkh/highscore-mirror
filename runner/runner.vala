@@ -13,9 +13,6 @@ public class Highscore.Runner : Object {
         }
 
         public Hs.SoftwareContext? create_software_context (uint width, uint height, Hs.PixelFormat format) {
-            if (runner.renderer != null)
-                return null;
-
             var renderer = new SoftwareRenderer (
                 runner.video_buffer, width, height, format
             );
@@ -30,9 +27,6 @@ public class Highscore.Runner : Object {
             int minor_version,
             Hs.GLFlags flags
         ) {
-            if (runner.renderer != null)
-                return null;
-
             var renderer = new OpenGLRenderer (
                 runner.video_buffer, profile, major_version, minor_version, flags
             );
