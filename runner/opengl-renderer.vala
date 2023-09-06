@@ -103,6 +103,18 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         return SDL.Video.GL.get_proc_address (name);
     }
 
+    public void* acquire_framebuffer () {
+        buffer.lock ();
+
+        return buffer.get_pixels ();
+    }
+
+    public void release_framebuffer () {
+        buffer.unlock ();
+
+        AtomicInt.set (ref invalidated, 1);
+    }
+
     public void swap_buffers () {
         if (window == null)
             return;
@@ -110,19 +122,17 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         int width, height;
         window.get_size (out width, out height);
 
-        void* pixels = buffer.get_pixels ();
+        if ((flags & Hs.GLFlags.DIRECT_FB_ACCESS) == 0) {
+            uint read_buffer = GL.GL_FRONT;
+            GL.glGetIntegerv (GL.GL_READ_BUFFER, (int*) &read_buffer);
 
-        uint read_buffer = GL.GL_FRONT;
-        GL.glGetIntegerv (GL.GL_READ_BUFFER, (int*) &read_buffer);
-
-        if (read_buffer == GL.GL_BACK) {
-            buffer.lock ();
-            GL.glReadPixels (0, 0, width, height, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE, pixels);
-            buffer.unlock ();
-
-            AtomicInt.set (ref invalidated, 1);
-        } else {
-            // The game is likely displaying garbage, so just show black screen
+            if (read_buffer == GL.GL_BACK) {
+                var buffer = acquire_framebuffer ();
+                GL.glReadPixels (0, 0, width, height, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE, buffer);
+                release_framebuffer ();
+            } else {
+                // The game is likely displaying garbage, so just show black screen
+            }
         }
 
         SDL.Video.GL.swap_window (window);
@@ -133,7 +143,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         if (invalidated) {
             Hs.Rectangle area = { 0, 0, width, height };
-            buffer.set_frame_data (XRGB8888, area, width * 4, true);
+            buffer.set_frame_data (XRGB8888, area, width * 4, (flags & Hs.GLFlags.FLIPPED) > 0);
         }
 
         return invalidated;
