@@ -29,7 +29,6 @@ desktop_file = i18n.merge_file(
     configuration: desktop_conf
   ),
   output: '@0@.desktop'.format(application_id),
-  type: 'desktop',
   po_dir: '../po',
   install: true,
   install_dir: datadir / 'applications'
