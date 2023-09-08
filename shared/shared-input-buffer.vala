@@ -73,19 +73,23 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
         return fd;
     }
 
-    public void lock () {
+    private void lock () {
         if (metadata.semaphore.wait () != 0)
             critical ("Failed to lock semaphore: %s", strerror (Posix.errno));
     }
 
-    public void unlock () {
+    private void unlock () {
         if (metadata.semaphore.post () != 0)
             critical ("Failed to unlock semaphore: %s", strerror (Posix.errno));
     }
 
 #if RUNNER_PROCESS
     public Hs.InputState copy_input_state () {
-        return *input_state;
+        @lock ();
+        var ret = *input_state;
+        @unlock ();
+
+        return ret;
     }
 #else
     public delegate void ModifyInputStateFunc (Hs.InputState* state);

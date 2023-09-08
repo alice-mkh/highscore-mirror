@@ -154,9 +154,7 @@ public class Highscore.Runner : Object {
         if (main_loop == 0)
             return false;
 
-        input_buffer.lock ();
         var state = input_buffer.copy_input_state ();
-        input_buffer.unlock ();
 
         if (renderer != null && renderer.lock_during_frame ())
             video_buffer.lock ();
@@ -232,4 +230,5 @@ public class Highscore.Runner : Object {
         yield core.load_state (path, null);
     }
 }
+
 
