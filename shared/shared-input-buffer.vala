@@ -8,8 +8,6 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
     private struct Metadata {
         PosixExt.Semaphore semaphore;
         size_t size;
-
-        bool invalidated;
     }
 
     private Metadata* metadata;
@@ -86,13 +84,7 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
     }
 
 #if RUNNER_PROCESS
-    public bool get_invalidated () {
-        return metadata.invalidated;
-    }
-
     public Hs.InputState copy_input_state () {
-        metadata.invalidated = false;
-
         return *input_state;
     }
 #else
@@ -101,7 +93,6 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
     public void modify_input_state (ModifyInputStateFunc func) {
         @lock ();
         func (input_state);
-        metadata.invalidated = true;
         @unlock ();
     }
 #endif
