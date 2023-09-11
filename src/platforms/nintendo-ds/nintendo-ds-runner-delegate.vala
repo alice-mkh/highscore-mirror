@@ -1,11 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
-    private HashTable<int, Hs.NintendoDsButton> key_mapping;
-    private HashTable<Gamepad.Button, Hs.NintendoDsButton> button_mapping;
-
     private const int MAIN_ID = 0;
     private const int TOUCH_ID = 1;
+
+    private HashTable<int, Hs.NintendoDsButton> key_mapping;
+    private HashTable<Gamepad.Button, Hs.NintendoDsButton> button_mapping;
+    private NintendoDsLayoutSwitcher? switcher;
+
+    public NintendoDsLayoutSwitcher.LayoutMode layout_mode { get; set; }
+    public bool show_bottom_screen { get; set; }
+    public bool allow_rotation { get; set; }
+    public bool rotate_clockwise { get; set; }
 
     construct {
         key_mapping = new HashTable<int, Hs.NintendoDsButton> (direct_hash, direct_equal);
@@ -44,9 +50,58 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
 
         runner.set_screens ({ top_screen, bottom_screen });
 
+        switcher = new NintendoDsLayoutSwitcher ();
+        switcher.bind_property ("layout-mode",        this, "layout-mode",        SYNC_CREATE | BIDIRECTIONAL);
+        switcher.bind_property ("show-bottom-screen", this, "show-bottom-screen", SYNC_CREATE | BIDIRECTIONAL);
+        switcher.bind_property ("allow-rotation",     this, "allow-rotation",     SYNC_CREATE | BIDIRECTIONAL);
+        switcher.bind_property ("rotate-clockwise",   this, "rotate-clockwise",   SYNC_CREATE | BIDIRECTIONAL);
+
+        notify["layout-mode"].connect (() => {
+            update_layout (true);
+        });
+        notify["show-bottom-screen"].connect (() => {
+            update_layout (true);
+        });
+        notify["allow-rotation"].connect (() => {
+            update_layout (true);
+        });
+        notify["rotate-clockwise"].connect (() => {
+            update_layout (true);
+        });
+
+        update_layout (false);
+    }
+
+    private void update_layout (bool animate) {
         var ds_game = runner.game as NintendoDsGame;
         float gap = ds_game.get_screen_gap ();
-        runner.set_screen_layout (new VerticalLayout (gap), false);
+
+        ScreenLayout layout;
+        switch (layout_mode) {
+            case VERTICAL:
+                if (allow_rotation && rotate_clockwise)
+                    layout = new VerticalLayout (gap, 90_DEG);
+                else if (allow_rotation)
+                    layout = new VerticalLayout (gap, 270_DEG);
+                else
+                    layout = new VerticalLayout (gap);
+                break;
+            case SIDE_BY_SIDE_LEFT:
+                layout = new HorizontalLayout (true);
+                break;
+            case SIDE_BY_SIDE_RIGHT:
+                layout = new HorizontalLayout (false);
+                break;
+            case SINGLE_SCREEN:
+                layout = new FocusLayout (
+                    show_bottom_screen ? TOUCH_ID : MAIN_ID, gap
+                );
+                break;
+            default:
+                assert_not_reached ();
+        }
+
+        runner.set_screen_layout (layout, animate);
     }
 
     private void set_button_state (Hs.NintendoDsButton button, bool pressed) {
@@ -69,12 +124,24 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
             return true;
         }
 
+        if (keycode == Linux.Input.KEY_SPACE &&
+            (layout_mode == SINGLE_SCREEN || layout_mode == VERTICAL)) {
+            return true;
+        }
+
         return false;
     }
 
     public override void key_released (int keycode) {
         if (keycode in key_mapping)
             set_button_state (key_mapping[keycode], false);
+
+        if (keycode == Linux.Input.KEY_SPACE) {
+            if (layout_mode == SINGLE_SCREEN)
+                show_bottom_screen = !show_bottom_screen;
+            else if (layout_mode == VERTICAL)
+                rotate_clockwise = !rotate_clockwise;
+        }
     }
 
     public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
@@ -85,6 +152,13 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
     public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
         if (button in button_mapping)
             set_button_state (button_mapping[button], false);
+
+        if (button == R3) {
+            if (layout_mode == SINGLE_SCREEN)
+                show_bottom_screen = !show_bottom_screen;
+            else if (layout_mode == VERTICAL)
+                rotate_clockwise = !rotate_clockwise;
+        }
     }
 
     public override bool drag_begin (int screen_id, double x, double y) {
@@ -101,5 +175,9 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
 
     public override void drag_end (double x, double y) {
         set_touch_state (false, 0, 0);
+    }
+
+    public override Gtk.Widget? get_header_widget () {
+        return switcher;
     }
 }

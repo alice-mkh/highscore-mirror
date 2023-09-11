@@ -2,10 +2,14 @@
 <gresources>
   <gresource prefix="/org/gnome/World/Highscore2">
     <file preprocess="xml-stripblanks">icons/scalable/actions/anaglyph-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/nintendo-ds-layouts-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/palettes-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/screen-rotate-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/toggle-screen-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/wonderswan-portrait-symbolic.svg</file>
 
     <file preprocess="xml-stripblanks">platforms/game-boy/game-boy-palette-switcher.ui</file>
+    <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>
 
     <file preprocess="xml-stripblanks">preferences-window.ui</file>

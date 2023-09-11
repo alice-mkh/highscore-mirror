@@ -27,6 +27,7 @@ highscore_sources = [
 
   'platforms/nintendo-ds/nintendo-ds-game.vala',
   'platforms/nintendo-ds/nintendo-ds-header.vala',
+  'platforms/nintendo-ds/nintendo-ds-layout-switcher.vala',
   'platforms/nintendo-ds/nintendo-ds-overrides.vala',
   'platforms/nintendo-ds/nintendo-ds-parser.vala',
   'platforms/nintendo-ds/nintendo-ds-runner-delegate.vala',

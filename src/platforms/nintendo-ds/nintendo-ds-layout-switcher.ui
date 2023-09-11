@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreNintendoDsLayoutSwitcher" parent="AdwBin">
+    <property name="child">
+      <object class="GtkBox">
+        <child>
+          <object class="GtkRevealer" id="extra_button_revealer">
+            <property name="transition-type">slide-left</property>
+            <property name="child">
+              <object class="GtkStack" id="extra_button_stack">
+                <property name="margin-end">6</property>
+                <property name="transition-type">crossfade</property>
+                <child>
+                  <object class="GtkButton" id="screen_button">
+                    <property name="icon-name">toggle-screen-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Change Screen</property>
+                    <property name="action-name">ds.toggle-screen</property>
+                    <style>
+                      <class name="toggle-screen"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="rotate_button">
+                    <property name="icon-name">screen-rotate-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Rotate</property>
+                    <property name="action-name">ds.rotate-clockwise</property>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkMenuButton">
+            <property name="icon-name">nintendo-ds-layouts-symbolic</property>
+            <property name="always-show-arrow">True</property>
+            <property name="tooltip-text" translatable="yes">Screen Layout</property>
+            <property name="menu-model">menu</property>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+  <menu id="menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Vertical</attribute>
+        <attribute name="action">ds.layout-mode</attribute>
+        <attribute name="target">vertical</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Side by Side, Left-Handed</attribute>
+        <attribute name="action">ds.layout-mode</attribute>
+        <attribute name="target">side-by-side-left</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Side by Side, Right-Handed</attribute>
+        <attribute name="action">ds.layout-mode</attribute>
+        <attribute name="target">side-by-side-right</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Single Screen</attribute>
+        <attribute name="action">ds.layout-mode</attribute>
+        <attribute name="target">single-screen</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Rotate</attribute>
+        <attribute name="action">ds.allow-rotation</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>

@@ -33,3 +33,11 @@ button.orientation > image {
 button.orientation.rotated > image {
   transform: rotate(90deg);
 }
+
+button.toggle-screen > image {
+  transition: transform 239ms ease;
+}
+
+button.toggle-screen.flipped > image {
+  transform: scaleY(-1);
+}
