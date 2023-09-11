@@ -77,16 +77,19 @@ public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
     }
 
     private void update_rotation (bool animate) {
+        ScreenLayout layout;
+
         if (portrait) {
-            runner.rotate (270_DEG, animate);
+            layout = new SingleLayout (0, 270_DEG);
             orientation_button.add_css_class ("rotated");
             orientation_button.tooltip_text = _("Rotate to Landscape");
         } else {
-            runner.rotate (0_DEG, animate);
+            layout = new SingleLayout (0);
             orientation_button.remove_css_class ("rotated");
             orientation_button.tooltip_text = _("Rotate to Portrait");
         }
 
+        runner.set_screen_layout (layout, animate);
         release_all_buttons ();
     }
 

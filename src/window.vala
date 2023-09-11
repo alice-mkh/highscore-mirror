@@ -355,15 +355,71 @@ public class Highscore.Window : Adw.ApplicationWindow {
         var snapshot = new Gtk.Snapshot ();
         if (flipped)
             snapshot.scale (1, -1);
-        runner.snapshot_frame (
-            snapshot, texture, NEAREST,
-            {{ 0, 0 }, {
-                (float) (texture.width * runner.get_texture_width_multiplier ()),
-                (float) (texture.height * runner.get_texture_height_multiplier ())
-            }}
+
+        var screens = runner.get_screens ();
+        var layout = runner.get_screen_layout ();
+
+        float screenshot_width, screenshot_height;
+
+        layout.measure (
+            texture.width, texture.height, screens,
+            out screenshot_width, out screenshot_height
         );
+
+        screenshot_width = Math.roundf (screenshot_width);
+        screenshot_height = Math.roundf (screenshot_height);
+
+        var layout_result = layout.layout (
+            screenshot_width,
+            screenshot_height,
+            texture.width / (float) texture.height,
+            screens
+        );
+
+        for (int i = 0; i < screens.length; i++) {
+            var screen = screens[i];
+            var result = layout_result[i];
+            snapshot.save ();
+
+            if (!result.visible)
+                continue;
+
+            snapshot.translate ({
+                screenshot_width / 2.0f, screenshot_height / 2.0f
+            });
+            snapshot.rotate (result.angle);
+            snapshot.translate ({
+                -screenshot_width / 2.0f, -screenshot_height / 2.0f
+            });
+
+            snapshot.transform (result.transform);
+
+            Graphene.Rect rect = {
+                { 0, 0 }, { result.width, result.height }
+            };
+            Graphene.Rect texture_rect = rect;
+
+            snapshot.push_clip (rect);
+
+            texture_rect.size.width /= screen.area.size.width;
+            texture_rect.size.height /= screen.area.size.height;
+            texture_rect.origin.x -= screen.area.origin.x * texture_rect.size.width;
+            texture_rect.origin.y -= screen.area.origin.y * texture_rect.size.height;
+
+            var snapshot_func = screen.get_snapshot_func ();
+            if (snapshot_func != null)
+                snapshot_func (snapshot, texture, NEAREST, texture_rect);
+            else
+                snapshot.append_scaled_texture (texture, NEAREST, texture_rect);
+
+            snapshot.pop ();
+            snapshot.restore ();
+        }
+
         var node = snapshot.free_to_node ();
-        var texture2 = renderer.render_texture (node, null);
+        var texture2 = renderer.render_texture (
+            node, {{ 0, 0 }, { screenshot_width, screenshot_height }}
+        );
 
         var dialog = new Gtk.FileDialog ();
         File? file = null;

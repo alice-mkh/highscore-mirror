@@ -22,35 +22,12 @@ public class Highscore.RunnerDelegate : Object {
     public virtual void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {}
     public virtual void gamepad_analog_moved (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {}
 
-    public virtual bool key_pressed (int keycode) {
-        return false;
-    }
-
+    public virtual bool key_pressed (int keycode) { return false; }
     public virtual void key_released (int keycode) {}
 
-    public virtual bool drag_begin (double x, double y) {
-        return false;
-    }
-
+    public virtual bool drag_begin (int screen_id, double x, double y) { return false; }
     public virtual void drag_update (double x, double y) {}
     public virtual void drag_end (double x, double y) {}
-
-    public virtual void snapshot_frame (
-        Gtk.Snapshot snapshot,
-        Gdk.Texture texture,
-        Gsk.ScalingFilter filter,
-        Graphene.Rect rect
-    ) {
-        snapshot.append_scaled_texture (texture, filter, rect);
-    }
-
-    public virtual float get_texture_width_multiplier () {
-        return 1;
-    }
-
-    public virtual float get_texture_height_multiplier () {
-        return 1;
-    }
 
     public virtual Gtk.Widget? get_header_widget () {
         return null;

@@ -4,6 +4,9 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
     private HashTable<int, Hs.NintendoDsButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.NintendoDsButton> button_mapping;
 
+    private const int MAIN_ID = 0;
+    private const int TOUCH_ID = 1;
+
     construct {
         key_mapping = new HashTable<int, Hs.NintendoDsButton> (direct_hash, direct_equal);
         key_mapping[Linux.Input.KEY_UP]        = UP;
@@ -34,7 +37,14 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
         button_mapping[Gamepad.Button.SELECT] = SELECT;
 
         runner.uses_pointer = true;
-        runner.cursor = CROSSHAIR;
+
+        var top_screen    = new Screen (MAIN_ID,  {{ 0, 0    }, { 1, 0.5f }});
+        var bottom_screen = new Screen (TOUCH_ID, {{ 0, 0.5f }, { 1, 0.5f }});
+        bottom_screen.cursor = CROSSHAIR;
+
+        runner.set_screens ({ top_screen, bottom_screen });
+
+        runner.set_screen_layout (new VerticalLayout (), true);
     }
 
     private void set_button_state (Hs.NintendoDsButton button, bool pressed) {
@@ -75,17 +85,16 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
             set_button_state (button_mapping[button], false);
     }
 
-    public override bool drag_begin (double x, double y) {
-        if (y < 0.5)
+    public override bool drag_begin (int screen_id, double x, double y) {
+        if (screen_id != TOUCH_ID)
             return false;
 
-        set_touch_state (true, x, (y - 0.5) * 2);
-
+        set_touch_state (true, x, y);
         return true;
     }
 
     public override void drag_update (double x, double y) {
-        set_touch_state (true, x, (y - 0.5) * 2);
+        set_touch_state (true, x, y);
     }
 
     public override void drag_end (double x, double y) {

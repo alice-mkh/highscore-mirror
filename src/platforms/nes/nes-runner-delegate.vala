@@ -45,10 +45,14 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
 
         accessory = yield nes_proxy.get_accessory ();
 
+        var screen = new Screen (0, {{ 0, 0 }, { 1, 1 }});
+
         if (accessory == ZAPPER) {
             runner.uses_pointer = true;
-            runner.cursor = CROSSHAIR;
+            screen.cursor = CROSSHAIR;
         }
+
+        runner.set_screens ({ screen });
 
         mic_button.visible = yield nes_proxy.get_has_mic ();
     }
@@ -108,7 +112,7 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
             set_button_state (0, button_mapping[button], false);
     }
 
-    public override bool drag_begin (double x, double y) {
+    public override bool drag_begin (int screen_id, double x, double y) {
         switch (accessory) {
         case ZAPPER:
             set_zapper (true, x, y);

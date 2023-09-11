@@ -44,10 +44,18 @@ highscore_sources = [
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 
+  'runner/layouts/focus-layout.vala',
+  'runner/layouts/horizontal-layout.vala',
+  'runner/layouts/single-layout.vala',
+  'runner/layouts/vertical-layout.vala',
+
+  'runner/rotation.vala',
   'runner/runner.vala',
   'runner/runner-delegate.vala',
   'runner/runner-process.vala',
   'runner/runner-proxy.vala',
+  'runner/screen.vala',
+  'runner/screen-layout.vala',
 
   'utils/cue-sheet.vala',
   'utils/filename.vala',

@@ -1,31 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.Runner : Object {
-    public enum CursorType {
-        DEFAULT,
-        CROSSHAIR,
-    }
-
-    public enum Rotation {
-        0_DEG,
-        90_DEG,
-        180_DEG,
-        270_DEG;
-
-        public float get_angle () {
-            return (int) this * 90;
-        }
-    }
-
     public signal void stopped (string? error);
     public signal void redraw ();
-    public signal void rotated (bool animate);
+    public signal void screen_layout_changed (bool animate);
 
     public Game game { get; construct; }
 
     public bool uses_pointer { get; set; }
-    public CursorType cursor { get; set; default = DEFAULT; }
-    public Rotation rotation { get; private set; default = 0_DEG; }
     public bool running { get; private set; }
 
     public bool flipped { get; private set; }
@@ -38,11 +20,13 @@ public class Highscore.Runner : Object {
     public Object? platform_proxy { get; private set; }
     public Object? addon_proxy { get; private set; }
     public SharedInputBuffer input_buffer { get; private set; }
-
-    private RunnerDelegate delegate;
+    public RunnerDelegate delegate { get; private set; }
 
     private SharedVideoBuffer video_buffer;
     private double aspect_ratio;
+    private ScreenLayout screen_layout;
+
+    private Screen[] screens;
 
     public Runner (string core_name, Game game) {
         Object (game: game);
@@ -57,6 +41,11 @@ public class Highscore.Runner : Object {
             running = false;
             stopped (error);
         });
+
+        set_screens ({
+            new Screen (0, {{ 0, 0 }, { 1, 1 }})
+        });
+        screen_layout = new SingleLayout (0);
 
         delegate = create_delegate ();
     }
@@ -281,22 +270,8 @@ public class Highscore.Runner : Object {
         return true;
     }
 
-    public void rotate (Rotation rotation, bool animate) {
-        this.rotation = rotation;
-
-        rotated (animate);
-    }
-
     public double get_aspect_ratio () requires (running) {
-        return aspect_ratio * get_texture_width_multiplier () / get_texture_height_multiplier ();
-    }
-
-    public float get_texture_width_multiplier () {
-        return delegate.get_texture_width_multiplier ();
-    }
-
-    public float get_texture_height_multiplier () {
-        return delegate.get_texture_height_multiplier ();
+        return aspect_ratio;
     }
 
     public void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
@@ -326,9 +301,9 @@ public class Highscore.Runner : Object {
             delegate.key_released (keycode);
     }
 
-    public bool drag_begin (double x, double y) {
+    public bool drag_begin (int screen_id, double x, double y) {
         if (running)
-            return delegate.drag_begin (x, y);
+            return delegate.drag_begin (screen_id, x, y);
 
         return false;
     }
@@ -343,16 +318,25 @@ public class Highscore.Runner : Object {
             delegate.drag_end (x, y);
     }
 
-    public void snapshot_frame (
-        Gtk.Snapshot snapshot,
-        Gdk.Texture texture,
-        Gsk.ScalingFilter filter,
-        Graphene.Rect rect
-    ) {
-        delegate.snapshot_frame (snapshot, texture, filter, rect);
-    }
-
     public Gtk.Widget? get_header_widget () {
         return delegate.get_header_widget ();
+    }
+
+    public ScreenLayout get_screen_layout () {
+        return screen_layout;
+    }
+
+    public void set_screen_layout (ScreenLayout layout, bool animate) {
+        screen_layout = layout;
+
+        screen_layout_changed (animate);
+    }
+
+    public void set_screens (Screen[] screens) {
+        this.screens = screens;
+    }
+
+    public Screen[] get_screens () {
+        return screens;
     }
 }

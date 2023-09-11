@@ -16,13 +16,13 @@ public class Highscore.GameView : Gtk.Widget {
                 runner.disconnect (uses_pointer_id);
                 uses_pointer_id = 0;
 
-                runner.disconnect (rotation_id);
-                rotation_id = 0;
+                runner.disconnect (screen_layout_id);
+                screen_layout_id = 0;
 
                 runner.disconnect (redraw_id);
                 redraw_id = 0;
 
-                rotate (0_DEG, false);
+                set_screen_layout (new SingleLayout (0), false);
 
                 current_frame = null;
                 last_frame = null;
@@ -47,10 +47,10 @@ public class Highscore.GameView : Gtk.Widget {
                     uses_pointer = runner.uses_pointer;
                 });
 
-                rotate (runner.rotation, false);
+                set_screen_layout (runner.get_screen_layout (), false);
 
-                rotation_id = runner.rotated.connect (animate => {
-                    rotate (runner.rotation, animate);
+                screen_layout_id = runner.screen_layout_changed.connect (animate => {
+                    set_screen_layout (runner.get_screen_layout (), animate);
                 });
 
                 redraw_id = runner.redraw.connect (() => {
@@ -60,8 +60,8 @@ public class Highscore.GameView : Gtk.Widget {
                     float width = 0, height = 0;
 
                     if (texture != null) {
-                        width = texture.width * runner.get_texture_width_multiplier ();
-                        height = texture.height * runner.get_texture_height_multiplier ();
+                        width = texture.width;
+                        height = texture.height;
                     }
 
                     current_frame = {
@@ -78,8 +78,8 @@ public class Highscore.GameView : Gtk.Widget {
                 float width = 0, height = 0;
 
                 if (texture != null) {
-                    width = texture.width * runner.get_texture_width_multiplier ();
-                    height = texture.height * runner.get_texture_height_multiplier ();
+                    width = texture.width;
+                    height = texture.height;
                 }
 
                 if (runner.running) {
@@ -91,6 +91,8 @@ public class Highscore.GameView : Gtk.Widget {
                     };
                 }
             }
+
+            queue_draw ();
         }
     }
 
@@ -107,14 +109,18 @@ public class Highscore.GameView : Gtk.Widget {
     private FrameInfo? current_frame;
     private FrameInfo? last_frame;
 
-    private Adw.SpringAnimation rotate_animation;
-    private float angle;
+    private ScreenLayout screen_layout;
+    private ScreenLayout? prev_screen_layout;
+    private Adw.SpringAnimation screen_layout_animation;
 
     private ulong redraw_id;
-    private ulong rotation_id;
+    private ulong screen_layout_id;
     private ulong uses_pointer_id;
-    private ulong cursor_id;
+
+    private Gtk.EventControllerMotion? motion_controller;
     private Gtk.GestureDrag? drag_gesture;
+    private int? active_screen_id;
+    private Screen.CursorType current_cursor;
 
     private Settings settings;
 
@@ -149,23 +155,18 @@ public class Highscore.GameView : Gtk.Widget {
         notify["bilinear-filtering"].connect (queue_draw);
         notify["interframe-blending"].connect (queue_draw);
 
-        rotate_animation = new Adw.SpringAnimation (
-            this, 0, 0,
+        screen_layout_animation = new Adw.SpringAnimation (
+            this, 0, 1,
             new Adw.SpringParams (0.8, 1, 300),
             new Adw.CallbackAnimationTarget (value => {
-                angle = (float) value;
-
-                if (angle < 0)
-                    angle += 360;
-
-                if (angle > 360)
-                    angle -= 360;
-
                 queue_draw ();
 
                 // FIXME: If the drag gesture is active, runner needs a notify
             })
         );
+        screen_layout_animation.done.connect (() => {
+            prev_screen_layout = null;
+        });
     }
 
     ~GameView () {
@@ -182,12 +183,19 @@ public class Highscore.GameView : Gtk.Widget {
         notify_property ("runner");
     }
 
-    private Gdk.Cursor? create_cursor () {
-        switch (runner.cursor) {
+    private void update_cursor (Screen.CursorType cursor) {
+        if (current_cursor == cursor)
+            return;
+
+        current_cursor = cursor;
+
+        switch (cursor) {
             case DEFAULT:
-                return null;
+                this.cursor = null;
+                break;
             case CROSSHAIR:
-                return new Gdk.Cursor.from_name ("crosshair", null);
+                this.cursor = new Gdk.Cursor.from_name ("crosshair", null);
+                break;
             default:
                 assert_not_reached ();
         }
@@ -197,21 +205,59 @@ public class Highscore.GameView : Gtk.Widget {
         if (uses_pointer)
             return;
 
-        cursor = create_cursor ();
-        cursor_id = runner.notify["cursor"].connect (() => {
-            cursor = create_cursor ();
+        motion_controller = new Gtk.EventControllerMotion ();
+        motion_controller.enter.connect ((x, y) => {
+            if (active_screen_id != null)
+                return;
+
+            var screen = find_screen (x, y);
+            if (screen != null)
+                update_cursor (screen.cursor);
+            else
+                update_cursor (DEFAULT);
         });
+        motion_controller.motion.connect ((x, y) => {
+            if (active_screen_id != null)
+                return;
+
+            var screen = find_screen (x, y);
+            if (screen != null)
+                update_cursor (screen.cursor);
+            else
+                update_cursor (DEFAULT);
+        });
+        motion_controller.leave.connect (() => {
+            if (active_screen_id != null)
+                return;
+
+            update_cursor (DEFAULT);
+        });
+
+        add_controller (motion_controller);
 
         drag_gesture = new Gtk.GestureDrag ();
         drag_gesture.drag_begin.connect ((x, y) => {
-            transform_coords (x, y, out x, out y);
+            var screen = find_screen (x, y);
 
-            if (runner.drag_begin (x, y))
-                drag_gesture.set_state (CLAIMED);
-            else
+            if (screen == null) {
                 drag_gesture.set_state (DENIED);
+                return;
+            }
+
+            transform_coords (screen.id, x, y, out x, out y);
+
+            if (runner.drag_begin (screen.id, x, y)) {
+                active_screen_id = screen.id;
+                drag_gesture.set_state (CLAIMED);
+                update_cursor (screen.cursor);
+            } else {
+                drag_gesture.set_state (DENIED);
+            }
         });
         drag_gesture.drag_update.connect ((x, y) => {
+            if (active_screen_id == null)
+                return;
+
             double start_x, start_y;
 
             if (drag_gesture.get_start_point (out start_x, out start_y)) {
@@ -219,11 +265,13 @@ public class Highscore.GameView : Gtk.Widget {
                 y += start_y;
             }
 
-            transform_coords (x, y, out x, out y);
-
+            transform_coords (active_screen_id, x, y, out x, out y);
             runner.drag_update (x, y);
         });
         drag_gesture.drag_end.connect ((x, y) => {
+            if (active_screen_id == null)
+                return;
+
             double start_x, start_y;
 
             if (drag_gesture.get_start_point (out start_x, out start_y)) {
@@ -231,9 +279,22 @@ public class Highscore.GameView : Gtk.Widget {
                 y += start_y;
             }
 
-            transform_coords (x, y, out x, out y);
+            var screen = find_screen (x, y);
+            transform_coords (active_screen_id, x, y, out x, out y);
 
             runner.drag_end (x, y);
+
+            if (screen == null || screen.id != active_screen_id)
+                update_cursor (DEFAULT);
+            active_screen_id = null;
+        });
+        drag_gesture.cancel.connect (() => {
+            if (active_screen_id == null)
+                return;
+
+            runner.drag_end (-1, -1);
+            active_screen_id = null;
+            update_cursor (DEFAULT);
         });
         add_controller (drag_gesture);
     }
@@ -242,86 +303,31 @@ public class Highscore.GameView : Gtk.Widget {
         if (!uses_pointer)
             return;
 
+        remove_controller (motion_controller);
+        motion_controller = null;
+
         remove_controller (drag_gesture);
         drag_gesture = null;
 
-        runner.disconnect (cursor_id);
-        cursor_id = 0;
-        cursor = null;
+        active_screen_id = null;
+        update_cursor (DEFAULT);
     }
 
-    private void rotate (Runner.Rotation rotation, bool animate) {
-        double target_angle = rotation.get_angle ();
-
-        if (target_angle - angle > 180)
-            target_angle -= 360;
-        else if (target_angle - angle < -180)
-            target_angle += 360;
+    private void set_screen_layout (ScreenLayout layout, bool animate) {
+        if (screen_layout_animation.state == PLAYING)
+            screen_layout_animation.skip ();
 
         if (!animate) {
-            angle = (float) target_angle;
+            screen_layout = layout;
+            prev_screen_layout = null;
             queue_draw ();
             return;
         }
 
-        rotate_animation.value_from = angle;
-        rotate_animation.value_to = target_angle;
-        rotate_animation.play ();
-    }
+        prev_screen_layout = screen_layout;
+        screen_layout = layout;
 
-    private Graphene.Rect get_game_rect_for_rotation (FrameInfo frame, bool rotated) {
-        int widget_width = get_width () * scale_factor;
-        int widget_height = get_height () * scale_factor;
-
-        double widget_aspect_ratio = widget_width / (double) widget_height;
-
-        Graphene.Rect rect = {};
-
-        if (!rotated) {
-            if (widget_aspect_ratio > frame.aspect_ratio) {
-                rect.size.width = Math.ceilf (widget_height * (float) frame.aspect_ratio);
-                rect.size.height = widget_height;
-            } else {
-                rect.size.height = Math.ceilf (widget_width / (float) frame.aspect_ratio);
-                rect.size.width = widget_width;
-            }
-        } else {
-            if (widget_aspect_ratio > 1 / frame.aspect_ratio) {
-                rect.size.height = Math.ceilf (widget_height / (float) frame.aspect_ratio);
-                rect.size.width = widget_height;
-            } else {
-                rect.size.width = Math.ceilf (widget_width * (float) frame.aspect_ratio);
-                rect.size.height = widget_width;
-            }
-        }
-
-        rect.origin.x = Math.floorf ((widget_width - rect.size.width) / 2);
-        rect.origin.y = Math.floorf ((widget_height - rect.size.height) / 2);
-
-        return rect;
-    }
-
-    private Graphene.Rect get_game_rect (FrameInfo frame) {
-        double angle = Math.fmod (this.angle, 180);
-
-        if (angle < 0)
-            angle += 180;
-
-        int lower = (int) Math.floor (angle / 90);
-        int upper = (int) Math.ceil (angle / 90);
-
-        if (lower == upper)
-            return get_game_rect_for_rotation (frame, lower % 2 != 0);
-
-        var rect = get_game_rect_for_rotation (frame, false);
-        var rotated_rect = get_game_rect_for_rotation (frame, true);
-
-        double factor = angle / 90 - lower;
-
-        if (angle > 90)
-            factor = 1 - factor;
-
-        return rect.interpolate (rotated_rect, factor);
+        screen_layout_animation.play ();
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
@@ -346,88 +352,151 @@ public class Highscore.GameView : Gtk.Widget {
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
 
-        Graphene.Rect rect = get_game_rect (frame);
+        var screens = runner.get_screens ();
+
+        double[] opacities;
+        var layout_result = ScreenLayout.interpolate (
+            prev_screen_layout,
+            screen_layout,
+            screen_layout_animation.value,
+            widget_width,
+            widget_height,
+            (float) frame.aspect_ratio,
+            screens,
+            out opacities
+        );
+
+        assert (screens.length == layout_result.length);
 
         snapshot.save ();
 
         snapshot.scale (1.0f / scale_factor, 1.0f / scale_factor);
-
-        snapshot.translate ({ widget_width / 2.0f, widget_height / 2.0f });
-        snapshot.rotate (angle);
-        snapshot.translate ({ -widget_width / 2.0f, -widget_height / 2.0f });
 
         if (frame.flipped) {
             snapshot.translate ({ 0, widget_height });
             snapshot.scale (1.0f, -1.0f);
         }
 
-        if (!bilinear_filtering && (rect.size.width > frame.width || rect.size.height > frame.height)) {
-            float lower_scale = float.max (1, Math.ceilf (float.min (
-                widget_width / frame.width,
-                widget_height / frame.height
-            )));
+        for (int i = 0; i < screens.length; i++) {
+            var screen = screens[i];
+            var result = layout_result[i];
 
-            float upper_scale = float.max (1, 1 + Math.ceilf (float.min (
-                widget_width / frame.width,
-                widget_height / frame.height
-            )));
+            if (!result.visible)
+                continue;
 
-            Graphene.Rect intermediate_rect = {};
+            snapshot.save ();
 
-            double upscale_amount_x = rect.size.width / (frame.width * lower_scale) - 1;
-            double upscale_amount_y = rect.size.height / (frame.height * lower_scale) - 1;
-            double downscale_amount_x = 1 - rect.size.width / (frame.width * upper_scale);
-            double downscale_amount_y = 1 - rect.size.height / (frame.height * upper_scale);
+            snapshot.translate ({ widget_width / 2.0f, widget_height / 2.0f });
+            snapshot.rotate (result.angle);
+            snapshot.translate ({ -widget_width / 2.0f, -widget_height / 2.0f });
 
-            intermediate_rect.origin.x = 0;
-            intermediate_rect.origin.y = 0;
+            snapshot.transform (result.transform);
 
-            if (upscale_amount_x < downscale_amount_x)
-                intermediate_rect.size.width = frame.width * lower_scale;
+            Graphene.Rect rect = {{ 0, 0 }, { result.width, result.height }};
+            Graphene.Rect texture_rect = rect;
+
+            if (opacities[i] < 1)
+                snapshot.push_opacity (opacities[i]);
+
+            snapshot.push_clip (rect);
+
+            texture_rect.size.width /= screen.area.size.width;
+            texture_rect.size.height /= screen.area.size.height;
+            texture_rect.origin.x -= screen.area.origin.x * texture_rect.size.width;
+            texture_rect.origin.y -= screen.area.origin.y * texture_rect.size.height;
+
+            Gsk.ScalingFilter filter = TRILINEAR;
+
+            if (!bilinear_filtering && (rect.size.width > frame.width || rect.size.height > frame.height))
+                filter = NEAREST;
+
+            var snapshot_func = screen.get_snapshot_func ();
+            if (snapshot_func != null)
+                snapshot_func (snapshot, frame.texture, filter, texture_rect);
             else
-                intermediate_rect.size.width = frame.width * upper_scale;
+                snapshot.append_scaled_texture (frame.texture, filter, texture_rect);
 
-            if (upscale_amount_y < downscale_amount_y)
-                intermediate_rect.size.height = frame.height * lower_scale;
-            else
-                intermediate_rect.size.height = frame.height * upper_scale;
+            snapshot.pop ();
 
-            snapshot.translate ({ rect.origin.x, rect.origin.y });
-            snapshot.scale (
-                rect.size.width / intermediate_rect.size.width,
-                rect.size.height / intermediate_rect.size.height
-            );
+            if (opacities[i] < 1)
+                snapshot.pop ();
 
-            runner.snapshot_frame (snapshot, frame.texture, NEAREST, intermediate_rect);
-        } else {
-            runner.snapshot_frame (snapshot, frame.texture, TRILINEAR, rect);
+            snapshot.restore ();
         }
 
         snapshot.restore ();
     }
 
-    private void transform_coords (double in_x, double in_y, out double out_x, out double out_y) {
-        assert (current_frame != null);
+    private void transform_coords (int screen_id, double x, double y, out double out_x, out double out_y) {
+        transform_coords_do (screen_id, x, y, null, out out_x, out out_y);
+    }
+
+    private Screen? find_screen (double x, double y) {
+        Screen? ret;
+        transform_coords_do (null, x, y, out ret, null, null);
+        return ret;
+    }
+
+    private void transform_coords_do (
+        int? screen_id,
+        double in_x,
+        double in_y,
+        out Screen? out_screen,
+        out double out_x,
+        out double out_y
+    ) {
+        if (current_frame == null) {
+            out_screen = null;
+            out_x = -1;
+            out_y = -1;
+            return;
+        }
 
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
 
-        Graphene.Rect rect = get_game_rect (current_frame);
+        var screens = runner.get_screens ();
 
-        var transform = new Gsk.Transform ();
+        var layout_info = ScreenLayout.interpolate (
+            prev_screen_layout,
+            screen_layout,
+            screen_layout_animation.value,
+            widget_width,
+            widget_height,
+            (float) current_frame.aspect_ratio,
+            screens,
+            null
+        );
 
-        transform = transform.scale (1 / rect.size.width, 1 / rect.size.height);
-        transform = transform.translate ({ -rect.origin.x, -rect.origin.y });
+        // Reverse direction since the last screen will end up drawn at the top
+        for (int i = layout_info.length - 1; i >= 0; i--) {
+            var transform = new Gsk.Transform ();
 
-        transform = transform.translate ({ widget_width / 2.0f, widget_height / 2.0f });
-        transform = transform.rotate (-angle);
-        transform = transform.translate ({ -widget_width / 2.0f, -widget_height / 2.0f });
+            if (screen_id != null && screen_id != screens[i].id)
+                continue;
 
-        transform = transform.scale (scale_factor, scale_factor);
+            transform = transform.scale (1 / layout_info[i].width, 1 / layout_info[i].height);
+            transform = transform.transform (layout_info[i].transform.invert ());
 
-        var point = transform.transform_point ({ (float) in_x, (float) in_y });
+            transform = transform.translate ({ widget_width / 2.0f, widget_height / 2.0f });
+            transform = transform.rotate (-layout_info[i].angle);
+            transform = transform.translate ({ -widget_width / 2.0f, -widget_height / 2.0f });
 
-        out_x = point.x.clamp (0, 1);
-        out_y = point.y.clamp (0, 1);
+            transform = transform.scale (scale_factor, scale_factor);
+
+            var point = transform.transform_point ({ (float) in_x, (float) in_y });
+
+            if (screen_id == null && (point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1))
+                continue;
+
+            out_screen = screens[i];
+            out_x = point.x.clamp (0, 1);
+            out_y = point.y.clamp (0, 1);
+            return;
+        }
+
+        out_screen = null;
+        out_x = -1;
+        out_y = -1;
     }
 }
