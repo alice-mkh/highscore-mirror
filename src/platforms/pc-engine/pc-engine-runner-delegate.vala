@@ -68,6 +68,9 @@ public class Highscore.PcEngineRunnerDelegate : RunnerDelegate {
             return true;
         }
 
+        if (keycode == Linux.Input.KEY_M)
+            return true;
+
         return false;
     }
 
