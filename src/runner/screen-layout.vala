@@ -99,7 +99,7 @@ public abstract class Highscore.ScreenLayout : Object {
 
                 if (b_angle - a_angle > 180)
                     b_angle -= 360;
-                else if (b_angle - a_angle < -180)
+                else if (b_angle - a_angle <= -180)
                     b_angle += 360;
 
                 w = (float) Adw.lerp (a[i].width, b[i].width, value);
