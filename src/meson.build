@@ -25,7 +25,12 @@ highscore_sources = [
   'platforms/nintendo-64/nintendo-64-proxy.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
 
+  'platforms/nintendo-ds/nintendo-ds-game.vala',
+  'platforms/nintendo-ds/nintendo-ds-header.vala',
+  'platforms/nintendo-ds/nintendo-ds-overrides.vala',
+  'platforms/nintendo-ds/nintendo-ds-parser.vala',
   'platforms/nintendo-ds/nintendo-ds-runner-delegate.vala',
+
   'platforms/pc-engine/pc-engine-runner-delegate.vala',
 
   'platforms/pc-engine-cd/pc-engine-cd-parser.vala',

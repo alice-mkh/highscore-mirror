@@ -44,7 +44,9 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
 
         runner.set_screens ({ top_screen, bottom_screen });
 
-        runner.set_screen_layout (new VerticalLayout (), true);
+        var ds_game = runner.game as NintendoDsGame;
+        float gap = ds_game.get_screen_gap ();
+        runner.set_screen_layout (new VerticalLayout (gap), false);
     }
 
     private void set_button_state (Hs.NintendoDsButton button, bool pressed) {

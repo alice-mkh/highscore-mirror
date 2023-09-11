@@ -144,6 +144,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-nintendo-ds-rom",
             "nintendo-ds"
         );
+        platform.parser_type = typeof (NintendoDsParser);
         platform.runner_delegate_type = typeof (NintendoDsRunnerDelegate);
         add_platform (platform);
 
