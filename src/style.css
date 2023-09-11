@@ -27,7 +27,7 @@ game-view {
 }
 
 button.orientation > image {
-  transition: transform 239ms ease;
+  transition: transform 250ms ease;
 }
 
 button.orientation.rotated > image {
@@ -35,7 +35,7 @@ button.orientation.rotated > image {
 }
 
 button.toggle-screen > image {
-  transition: transform 239ms ease;
+  transition: transform 250ms ease;
 }
 
 button.toggle-screen.flipped > image {

@@ -157,13 +157,14 @@ public class Highscore.GameView : Gtk.Widget {
 
         screen_layout_animation = new Adw.SpringAnimation (
             this, 0, 1,
-            new Adw.SpringParams (0.8, 1, 300),
+            new Adw.SpringParams (1, 1, 800),
             new Adw.CallbackAnimationTarget (value => {
                 queue_draw ();
 
                 // FIXME: If the drag gesture is active, runner needs a notify
             })
         );
+        screen_layout_animation.epsilon /= 10;
         screen_layout_animation.done.connect (() => {
             prev_screen_layout = null;
         });
