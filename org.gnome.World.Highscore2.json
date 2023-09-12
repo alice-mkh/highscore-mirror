@@ -55,6 +55,7 @@
         "flatpak/cores/mgba.json",
         "flatpak/cores/mupen64plus.json",
         "flatpak/cores/nestopia.json",
+        "flatpak/cores/stella.json",
         {
             "name" : "manette",
             "buildsystem" : "meson",
