@@ -9,7 +9,13 @@ public class Highscore.VerticalLayout : ScreenLayout {
         this.rotation = rotation;
     }
 
-    public override void measure (float source_width, float source_height, Screen[] screens, out float width, out float height) {
+    public override void measure (
+        float source_width,
+        float source_height,
+        Screen[] screens,
+        out float width,
+        out float height
+    ) {
         width = 0;
         height = 0;
 
@@ -19,8 +25,10 @@ public class Highscore.VerticalLayout : ScreenLayout {
 
         height = source_height * max_screen_height * (screens.length + screen_gap * (screens.length - 1));
 
-        foreach (var screen in screens)
-            width = float.max (width, source_width * screen.area.size.width * max_screen_height / screen.area.size.height);
+        foreach (var screen in screens) {
+            float screen_width = source_width * screen.area.size.width * max_screen_height / screen.area.size.height;
+            width = float.max (width, screen_width);
+        }
 
         if (rotation.is_perpendicular ()) {
             float tmp = width;

@@ -82,8 +82,8 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
         Gdk.Texture texture,
         Gsk.ScalingFilter filter,
         Graphene.Rect rect,
-        bool right_screen)
-    {
+        bool right_screen
+    ) {
         Graphene.Vec4 vec = {};
 
         float r = 1;

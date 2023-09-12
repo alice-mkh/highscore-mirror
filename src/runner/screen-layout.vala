@@ -9,7 +9,13 @@ public abstract class Highscore.ScreenLayout : Object {
         Gsk.Transform transform;
     }
 
-    public abstract void measure (float source_width, float source_heigth, Screen[] screens, out float width, out float height);
+    public abstract void measure (
+        float source_width,
+        float source_height,
+        Screen[] screens,
+        out float width,
+        out float height
+    );
 
     public abstract Result[] layout (float width, float height, float aspect_ratio, Screen[] screens);
 

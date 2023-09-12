@@ -2,8 +2,8 @@
 
 // Documentation: https://gbdev.io/pandocs/The_Cartridge_Header.html
 public class Highscore.NintendoDsParser : GameParser {
-	private const size_t GAME_CODE_OFFSET = 12;
-	private const size_t GAME_CODE_LENGTH = 4;
+    private const size_t GAME_CODE_OFFSET = 12;
+    private const size_t GAME_CODE_LENGTH = 4;
 
     private NintendoDsHeader header;
 

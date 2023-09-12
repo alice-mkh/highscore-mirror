@@ -7,7 +7,13 @@ public class Highscore.HorizontalLayout : ScreenLayout {
         this.reversed = reversed;
     }
 
-    public override void measure (float source_width, float source_height, Screen[] screens, out float width, out float height) {
+    public override void measure (
+        float source_width,
+        float source_height,
+        Screen[] screens,
+        out float width,
+        out float height
+    ) {
         float max_screen_height = 0;
         foreach (var screen in screens)
             max_screen_height = float.max (max_screen_height, screen.area.size.height);

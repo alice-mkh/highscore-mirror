@@ -18,7 +18,13 @@ public class Highscore.SingleLayout : ScreenLayout {
         return -1;
     }
 
-    public override void measure (float source_width, float source_height, Screen[] screens, out float width, out float height) {
+    public override void measure (
+        float source_width,
+        float source_height,
+        Screen[] screens,
+        out float width,
+        out float height
+    ) {
         width = 0;
         height = 0;
 

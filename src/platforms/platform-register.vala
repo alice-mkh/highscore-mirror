@@ -71,8 +71,8 @@ private class Highscore.PlatformRegister : Object {
     private void init_platforms () {
         var platform = new Platform (
             ATARI_2600,
-			_("Atari 2600"),
-			"application/x-atari-2600-rom",
+            _("Atari 2600"),
+            "application/x-atari-2600-rom",
             "atari-2600"
         );
         platform.runner_delegate_type = typeof (Atari2600RunnerDelegate);
