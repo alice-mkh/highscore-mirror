@@ -2,6 +2,7 @@ mime_types = [
   'application/vnd.nintendo.snes.rom',
   'application/x-cue',
   'application/x-fds-disk',
+  'application/x-atari-2600-rom',
   'application/x-gameboy-rom',
   'application/x-gameboy-color-rom',
   'application/x-gamegear-rom',

@@ -6,6 +6,11 @@ namespace Highscore {
         var name = platform.get_name ();
 
         switch (platform) {
+            case ATARI_2600:
+                var server = Object.new (typeof (Atari2600Server), core: core, null) as Atari2600Server;
+                return connection.register_object<Atari2600Server> (
+                    @"$path$name", server
+                );
             case FAMICOM_DISK_SYSTEM:
                 var server = Object.new (typeof (FdsServer), core: core, null) as FdsServer;
                 return connection.register_object<FdsServer> (
@@ -42,6 +47,10 @@ namespace Highscore {
         var name = platform.get_name ();
 
         switch (platform) {
+            case ATARI_2600:
+                return yield connection.get_proxy<Atari2600Proxy> (
+                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
+                );
             case FAMICOM_DISK_SYSTEM:
                 return yield connection.get_proxy<FdsProxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES

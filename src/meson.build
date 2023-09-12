@@ -1,6 +1,9 @@
 highscore_sources = [
   shared_sources,
 
+  'platforms/atari-2600/atari-2600-proxy.vala',
+  'platforms/atari-2600/atari-2600-runner-delegate.vala',
+
   'platforms/fds/fds-disk-switcher.vala',
   'platforms/fds/fds-proxy.vala',
   'platforms/fds/fds-runner-delegate.vala',

@@ -1,6 +1,7 @@
 runner_sources = [
   shared_sources,
 
+  'platforms/atari-2600.vala',
   'platforms/fds.vala',
   'platforms/game-boy.vala',
   'platforms/nes.vala',
