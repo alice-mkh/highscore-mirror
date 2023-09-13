@@ -248,14 +248,14 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
             set_tv_type (BLACK_WHITE);
 
         if (button == L)
-            set_left_difficulty (A);
+            set_left_difficulty (ADVANCED);
         if (button == L2)
-            set_left_difficulty (B);
+            set_left_difficulty (BEGINNER);
 
         if (button == R)
-            set_right_difficulty (A);
+            set_right_difficulty (ADVANCED);
         if (button == R2)
-            set_right_difficulty (B);
+            set_right_difficulty (BEGINNER);
 
         if (button == SELECT)
             set_select_switch_state (false);
