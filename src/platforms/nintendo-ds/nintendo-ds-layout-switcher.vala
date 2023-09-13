@@ -90,10 +90,13 @@ public class Highscore.NintendoDsLayoutSwitcher : Adw.Bin {
     private void update_state () {
         action_set_enabled ("ds.allow-rotation", layout_mode == VERTICAL);
 
-        extra_button_revealer.reveal_child = layout_mode == SINGLE_SCREEN || allow_rotation;
-        if (layout_mode == SINGLE_SCREEN)
+        bool show_rotate = layout_mode == VERTICAL && allow_rotation;
+        bool show_toggle = layout_mode == SINGLE_SCREEN;
+
+        extra_button_revealer.reveal_child = show_toggle || show_rotate;
+        if (show_toggle)
             extra_button_stack.visible_child = screen_button;
-        else if (allow_rotation)
+        else if (show_rotate)
             extra_button_stack.visible_child = rotate_button;
     }
 }
