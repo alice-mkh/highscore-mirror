@@ -184,6 +184,21 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
                 break;
         }
 
+        if (keycode == Linux.Input.KEY_1)
+            set_tv_type (COLOR);
+        if (keycode == Linux.Input.KEY_2)
+            set_tv_type (BLACK_WHITE);
+
+        if (keycode == Linux.Input.KEY_3)
+            set_left_difficulty (ADVANCED);
+        if (keycode == Linux.Input.KEY_4)
+            set_left_difficulty (BEGINNER);
+
+        if (keycode == Linux.Input.KEY_5)
+            set_right_difficulty (ADVANCED);
+        if (keycode == Linux.Input.KEY_6)
+            set_right_difficulty (BEGINNER);
+
         if (keycode == Linux.Input.KEY_BACKSPACE)
             set_select_switch_state (false);
         if (keycode == Linux.Input.KEY_ENTER)
