@@ -5,6 +5,8 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
     private HashTable<Gamepad.Button, Hs.Atari2600JoystickButton> button_mapping;
 
     private Hs.Atari2600Controller controllers[2];
+    private Hs.Atari2600TVType tv_type;
+    private Hs.Atari2600Difficulty difficulty[2];
 
     private bool left_pressed;
     private bool right_pressed;
@@ -33,8 +35,98 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
     public override async void after_load () throws Error {
         var atari_proxy = runner.platform_proxy as Atari2600Proxy;
 
-        controllers[0] = yield atari_proxy.get_left_controller ();
-        controllers[1] = yield atari_proxy.get_right_controller ();
+        controllers[0] = yield atari_proxy.get_controller (0);
+        controllers[1] = yield atari_proxy.get_controller (1);
+    }
+
+    public override async void after_reset () throws Error {
+        var atari_proxy = runner.platform_proxy as Atari2600Proxy;
+
+        set_tv_type (COLOR);
+        set_difficulty (0, yield atari_proxy.get_default_difficulty (0));
+        set_difficulty (1, yield atari_proxy.get_default_difficulty (1));
+    }
+
+    public override async void save_state (KeyFile metadata) throws Error {
+        var tv_type_str = "";
+
+        switch (tv_type) {
+            case COLOR:
+                tv_type_str = "Color";
+                break;
+            case BLACK_WHITE:
+                tv_type_str = "Black & White";
+                break;
+            default:
+                assert_not_reached ();
+        }
+
+        metadata.set_string ("Atari 2600", "TV Type", tv_type_str);
+
+        string[] names = { "Left", "Right" };
+        for (int i = 0; i < Hs.ATARI_2600_MAX_PLAYERS; i++) {
+            var name = names[i];
+            var diff_str = "";
+
+            switch (difficulty[0]) {
+                case ADVANCED:
+                    diff_str = "Advanced";
+                    break;
+                case BEGINNER:
+                    diff_str = "Beginner";
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+
+            metadata.set_string ("Atari 2600", @"$name Difficulty", diff_str);
+        }
+    }
+
+    public override async void load_state (KeyFile metadata) throws Error {
+        Hs.Atari2600TVType tv_type;
+        string tv_type_str;
+
+        try {
+            tv_type_str = metadata.get_string ("Atari 2600", "TV Type");
+        } catch (KeyFileError e) {
+            tv_type_str = "Color";
+        }
+
+        if (tv_type_str == "Color") {
+            tv_type = COLOR;
+        } else if (tv_type_str == "Black & White") {
+            tv_type = BLACK_WHITE;
+        } else {
+            warning ("Unsupported Atari 2600 TV type: %s", tv_type_str);
+            tv_type = COLOR;
+        }
+
+        set_tv_type (tv_type);
+
+        string[] names = { "Left", "Right" };
+        for (int i = 0; i < Hs.ATARI_2600_MAX_PLAYERS; i++) {
+            var name = names[i];
+            Hs.Atari2600Difficulty diff;
+            string diff_str;
+
+            try {
+                diff_str = metadata.get_string ("Atari 2600", @"$name Difficulty");
+            } catch (KeyFileError e) {
+                diff_str = "Advanced";
+            }
+
+            if (diff_str == "Advanced") {
+                diff = ADVANCED;
+            } else if (diff_str == "Beginner") {
+                diff = BEGINNER;
+            } else {
+                warning ("Unsupported Atari 2600 difficulty: %s", diff_str);
+                diff = ADVANCED;
+            }
+
+            set_difficulty (i, diff);
+        }
     }
 
     private void set_joystick_state (uint player, Hs.Atari2600JoystickButton button, bool pressed) {
@@ -68,20 +160,16 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
     }
 
     private void set_tv_type (Hs.Atari2600TVType type) {
+        tv_type = type;
         runner.input_buffer.modify_input_state (state => {
             state->atari_2600.tv_type = type;
         });
     }
 
-    private void set_left_difficulty (Hs.Atari2600Difficulty difficulty) {
+    private void set_difficulty (uint player, Hs.Atari2600Difficulty difficulty) {
+        this.difficulty[player] = difficulty;
         runner.input_buffer.modify_input_state (state => {
-            state->atari_2600.left_difficulty = difficulty;
-        });
-    }
-
-    private void set_right_difficulty (Hs.Atari2600Difficulty difficulty) {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_2600.right_difficulty = difficulty;
+            state->atari_2600.difficulty[player] = difficulty;
         });
     }
 
@@ -190,14 +278,14 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
             set_tv_type (BLACK_WHITE);
 
         if (keycode == Linux.Input.KEY_3)
-            set_left_difficulty (ADVANCED);
+            set_difficulty (0, ADVANCED);
         if (keycode == Linux.Input.KEY_4)
-            set_left_difficulty (BEGINNER);
+            set_difficulty (0, BEGINNER);
 
         if (keycode == Linux.Input.KEY_5)
-            set_right_difficulty (ADVANCED);
+            set_difficulty (1, ADVANCED);
         if (keycode == Linux.Input.KEY_6)
-            set_right_difficulty (BEGINNER);
+            set_difficulty (1, BEGINNER);
 
         if (keycode == Linux.Input.KEY_BACKSPACE)
             set_select_switch_state (false);
@@ -263,14 +351,14 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
             set_tv_type (BLACK_WHITE);
 
         if (button == L)
-            set_left_difficulty (ADVANCED);
+            set_difficulty (0, ADVANCED);
         if (button == L2)
-            set_left_difficulty (BEGINNER);
+            set_difficulty (0, BEGINNER);
 
         if (button == R)
-            set_right_difficulty (ADVANCED);
+            set_difficulty (1, ADVANCED);
         if (button == R2)
-            set_right_difficulty (BEGINNER);
+            set_difficulty (1, BEGINNER);
 
         if (button == SELECT)
             set_select_switch_state (false);
