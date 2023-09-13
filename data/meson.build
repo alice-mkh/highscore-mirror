@@ -3,6 +3,7 @@ mime_types = [
   'application/x-cue',
   'application/x-fds-disk',
   'application/x-atari-2600-rom',
+  'application/x-atari-7800-rom',
   'application/x-gameboy-rom',
   'application/x-gameboy-color-rom',
   'application/x-gamegear-rom',

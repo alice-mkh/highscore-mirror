@@ -78,6 +78,15 @@ private class Highscore.PlatformRegister : Object {
         platform.runner_delegate_type = typeof (Atari2600RunnerDelegate);
         add_platform (platform);
 
+        platform = new Platform (
+            ATARI_7800,
+            _("Atari 7800"),
+            "application/x-atari-7800-rom",
+            "atari-7800"
+        );
+        platform.runner_delegate_type = typeof (Atari7800RunnerDelegate);
+        add_platform (platform);
+
         platform = new Platform.with_mime_types (
             GAME_BOY,
             _("Game Boy"),
