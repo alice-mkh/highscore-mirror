@@ -1,0 +1,12 @@
+{
+    "name" : "prosystem",
+    "buildsystem" : "meson",
+    "subdir" : "highscore",
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://gitlab.com/alice-m/prosystem.git",
+            "branch" : "highscore"
+        }
+    ]
+}
