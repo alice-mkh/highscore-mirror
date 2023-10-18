@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2023-05-14 07:44+0000\n"
-"PO-Revision-Date: 2023-01-28 00:02+0300\n"
+"POT-Creation-Date: 2023-05-26 23:01+0000\n"
+"PO-Revision-Date: 2023-10-17 13:46+0300\n"
 "Last-Translator: Sabri Ünal <libreajans@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.4\n"
 
 #: data/org.gnome.World.Highscore.metainfo.xml.in.in:7
 #: data/org.gnome.World.Highscore.desktop.in.in:3 src/ui/application.vala:46
@@ -491,7 +491,7 @@ msgstr "Tuş eşlemeniz kaybolacak"
 #: src/ui/collection-view.ui:200 src/ui/display-view.vala:523
 #: src/ui/display-view.vala:663
 msgid "_Cancel"
-msgstr "_İptal"
+msgstr "İ_ptal"
 
 #: src/preferences/preferences-subpage-gamepad.vala:148
 #: src/preferences/preferences-subpage-keyboard.vala:130
