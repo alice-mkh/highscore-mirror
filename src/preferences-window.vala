@@ -2,6 +2,7 @@
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/preferences-window.ui")]
 public class Highscore.PreferencesWindow : Adw.PreferencesWindow {
+    public bool pause_when_inactive { get; set; }
     public bool bilinear_filtering { get; set; }
     public bool interframe_blending { get; set; }
 
@@ -14,6 +15,7 @@ public class Highscore.PreferencesWindow : Adw.PreferencesWindow {
     construct {
         settings = new Settings ("org.gnome.World.Highscore2");
 
+        settings.bind ("pause-when-inactive", this, "pause-when-inactive", DEFAULT);
         settings.bind ("bilinear-filtering", this, "bilinear-filtering", DEFAULT);
         settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
     }

@@ -15,6 +15,8 @@ public class Highscore.Window : Adw.ApplicationWindow {
     [GtkChild]
     private unowned Adw.StatusPage error_page;
 
+    private Settings settings;
+
     private Runner runner;
     private Binding title_binding;
 
@@ -24,6 +26,18 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
     construct {
         empty_page.icon_name = @"$(Config.APPLICATION_ID)-symbolic";
+
+        settings = new Settings ("org.gnome.World.Highscore2");
+
+        settings.changed["pause-when-inactive"].connect (() => {
+            if (is_active || runner == null || !runner.running)
+                return;
+
+            if (settings.get_boolean ("pause-when-inactive"))
+                runner.pause.begin ();
+            else
+                runner.resume.begin ();
+        });
 
         set_page ("empty");
 
@@ -175,6 +189,9 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
     [GtkCallback]
     private void notify_active_cb () {
+        if (!settings.get_boolean ("pause-when-inactive"))
+            return;
+
         if (runner == null || !runner.running)
             return;
 

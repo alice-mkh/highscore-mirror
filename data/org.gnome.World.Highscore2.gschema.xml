@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
   <schema id="org.gnome.World.Highscore2" path="/org/gnome/World/Highscore2/">
+    <key name="pause-when-inactive" type="b">
+      <default>true</default>
+      <summary>Pause When Inactive</summary>
+      <description>Whether to pause the game when the window is not focused.</description>
+    </key>
     <key name="bilinear-filtering" type="b">
       <default>false</default>
       <summary>Bilinear Filtering</summary>
