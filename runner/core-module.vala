@@ -65,9 +65,11 @@ private class Highscore.CoreModule : TypeModule {
         if (loaded)
             return true;
 
-        module = Module.open (module_path, ModuleFlags.LAZY);
-        if (module == null)
+        try {
+            module = new Module (module_path, ModuleFlags.LAZY);
+        } catch (ModuleError e) {
             return false;
+        }
 
         loaded = true;
 
