@@ -32,4 +32,6 @@ public class Highscore.RunnerDelegate : Object {
     public virtual Gtk.Widget? get_header_widget () {
         return null;
     }
+
+    public virtual void secondary_view_closed () {}
 }

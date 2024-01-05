@@ -47,11 +47,19 @@ public class Highscore.GameView : Gtk.Widget {
                     uses_pointer = runner.uses_pointer;
                 });
 
-                set_screen_layout (runner.get_screen_layout (), false);
+                if (secondary) {
+                    set_screen_layout (runner.get_secondary_screen_layout () ?? new SingleLayout (0), false);
 
-                screen_layout_id = runner.screen_layout_changed.connect (animate => {
-                    set_screen_layout (runner.get_screen_layout (), animate);
-                });
+                    screen_layout_id = runner.secondary_screen_layout_changed.connect (animate => {
+                        set_screen_layout (runner.get_secondary_screen_layout () ?? new SingleLayout (0), animate);
+                    });
+                } else {
+                    set_screen_layout (runner.get_screen_layout (), false);
+
+                    screen_layout_id = runner.screen_layout_changed.connect (animate => {
+                        set_screen_layout (runner.get_screen_layout (), animate);
+                    });
+                }
 
                 redraw_id = runner.redraw.connect (() => {
                     last_frame = current_frame;
@@ -97,6 +105,8 @@ public class Highscore.GameView : Gtk.Widget {
     }
 
     public bool uses_pointer { get; private set; }
+
+    public bool secondary { get; set; }
 
     private struct FrameInfo {
         Gdk.Texture? texture;

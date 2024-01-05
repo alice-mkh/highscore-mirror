@@ -13,6 +13,8 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
     public bool allow_rotation { get; set; }
     public bool rotate_clockwise { get; set; }
 
+    public NintendoDsLayoutSwitcher.LayoutMode last_layout_mode = VERTICAL;
+
     construct {
         key_mapping = new HashTable<int, Hs.NintendoDsButton> (direct_hash, direct_equal);
         key_mapping[Linux.Input.KEY_UP]        = UP;
@@ -77,6 +79,9 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
         float gap = ds_game.get_screen_gap ();
 
         ScreenLayout layout;
+        ScreenLayout? secondary_layout = null;
+        string name = "";
+        string secondary_name = "";
         switch (layout_mode) {
             case VERTICAL:
                 if (allow_rotation && rotate_clockwise)
@@ -97,11 +102,33 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
                     show_bottom_screen ? TOUCH_ID : MAIN_ID, gap
                 );
                 break;
+            case SEPARATE_WINDOWS:
+                layout = new FocusLayout (
+                    show_bottom_screen ? TOUCH_ID : MAIN_ID, gap
+                );
+                secondary_layout = new FocusLayout (
+                    show_bottom_screen ? MAIN_ID : TOUCH_ID, gap
+                );
+                name = show_bottom_screen ? _("Bottom Screen") : _("Top Screen");
+                secondary_name = show_bottom_screen ? _("Top Screen") : _("Bottom Screen");
+                break;
             default:
                 assert_not_reached ();
         }
 
+        runner.view_name = name;
         runner.set_screen_layout (layout, animate);
+
+        runner.secondary_view_name = secondary_name;
+        runner.set_secondary_screen_layout (secondary_layout, animate);
+
+        if (layout_mode != SEPARATE_WINDOWS)
+            last_layout_mode = layout_mode;
+    }
+
+    public override void secondary_view_closed () {
+        if (layout_mode == SEPARATE_WINDOWS)
+            layout_mode = last_layout_mode;
     }
 
     private void set_button_state (Hs.NintendoDsButton button, bool pressed) {

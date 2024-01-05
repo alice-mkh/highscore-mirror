@@ -4,6 +4,7 @@ public class Highscore.Runner : Object {
     public signal void stopped (string? error);
     public signal void redraw ();
     public signal void screen_layout_changed (bool animate);
+    public signal void secondary_screen_layout_changed (bool animate);
 
     public Game game { get; construct; }
 
@@ -21,10 +22,13 @@ public class Highscore.Runner : Object {
     public Object? addon_proxy { get; private set; }
     public SharedInputBuffer input_buffer { get; private set; }
     public RunnerDelegate delegate { get; private set; }
+    public string view_name { get; set; }
+    public string secondary_view_name { get; set; }
 
     private SharedVideoBuffer video_buffer;
     private double aspect_ratio;
     private ScreenLayout screen_layout;
+    private ScreenLayout? secondary_screen_layout;
 
     private Screen[] screens;
 
@@ -330,6 +334,20 @@ public class Highscore.Runner : Object {
         screen_layout = layout;
 
         screen_layout_changed (animate);
+    }
+
+    public ScreenLayout? get_secondary_screen_layout () {
+        return secondary_screen_layout;
+    }
+
+    public void set_secondary_screen_layout (ScreenLayout? layout, bool animate) {
+        secondary_screen_layout = layout;
+
+        secondary_screen_layout_changed (animate);
+    }
+
+    public void secondary_view_closed () {
+        delegate.secondary_view_closed ();
     }
 
     public void set_screens (Screen[] screens) {

@@ -15,9 +15,12 @@ public class Highscore.Window : Adw.ApplicationWindow {
     [GtkChild]
     private unowned Adw.StatusPage error_page;
 
+    public Runner runner { get; private set; }
+
+    private Gtk.Window? secondary_window;
+
     private Settings settings;
 
-    private Runner runner;
     private Binding title_binding;
 
     public Window (Gtk.Application app) {
@@ -30,7 +33,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         settings = new Settings ("org.gnome.World.Highscore2");
 
         settings.changed["pause-when-inactive"].connect (() => {
-            if (is_active || runner == null || !runner.running)
+            if (get_is_active () || runner == null || !runner.running)
                 return;
 
             if (settings.get_boolean ("pause-when-inactive"))
@@ -195,7 +198,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         if (runner == null || !runner.running)
             return;
 
-        if (is_active)
+        if (get_is_active ())
             runner.resume.begin ();
         else
             runner.pause.begin ();
@@ -233,6 +236,24 @@ public class Highscore.Window : Adw.ApplicationWindow {
             return;
 
         yield run_game (file);
+    }
+
+    private void spawn_secondary_window () {
+        secondary_window = new SecondaryWindow (this);
+        secondary_window.notify["is-active"].connect (notify_active_cb);
+        secondary_window.close_request.connect (() => {
+            if (runner != null)
+                runner.secondary_view_closed ();
+            secondary_window = null;
+
+            return Gdk.EVENT_PROPAGATE;
+        });
+        secondary_window.present ();
+    }
+
+    private void destroy_secondary_window () {
+        secondary_window.close ();
+        secondary_window = null;
     }
 
     public async void run_game (File file) {
@@ -312,7 +333,22 @@ public class Highscore.Window : Adw.ApplicationWindow {
             set_page ("error");
         });
 
+        runner.secondary_screen_layout_changed.connect (() => {
+            var layout = runner.get_secondary_screen_layout ();
+
+            if ((secondary_window != null) == (layout != null))
+                return;
+
+            if (layout == null)
+                destroy_secondary_window ();
+            else
+                spawn_secondary_window ();
+        });
+
         view.runner = runner;
+
+        if (runner.get_secondary_screen_layout () != null)
+            spawn_secondary_window ();
 
         var gamepad_manager = GamepadManager.get_instance ();
         foreach (var gamepad in gamepad_manager.get_gamepads ())
@@ -350,7 +386,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         }
 
         try {
-            if (!is_active && settings.get_boolean ("pause-when-inactive"))
+            if (settings.get_boolean ("pause-when-inactive") && !get_is_active ())
                 yield runner.pause ();
         } catch (Error e) {
             critical ("Failed to pause the game: %s", e.message);
@@ -360,6 +396,8 @@ public class Highscore.Window : Adw.ApplicationWindow {
         platform_area.visible = platform_area.child != null;
 
         game_title.title = game.title;
+
+        runner.bind_property ("view-name", game_title, "subtitle", SYNC_CREATE);
 
         set_page ("game");
     }
@@ -486,5 +524,15 @@ public class Highscore.Window : Adw.ApplicationWindow {
         gamepad.button_pressed.connect (runner.gamepad_button_pressed);
         gamepad.button_released.connect (runner.gamepad_button_released);
         gamepad.analog_moved.connect (runner.gamepad_analog_moved);
+    }
+
+    private bool get_is_active () {
+        if (is_active)
+            return true;
+
+        if (secondary_window != null && secondary_window.is_active)
+            return true;
+
+        return false;
     }
 }

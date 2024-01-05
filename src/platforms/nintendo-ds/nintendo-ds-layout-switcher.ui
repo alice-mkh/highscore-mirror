@@ -66,11 +66,21 @@
         <attribute name="action">ds.layout-mode</attribute>
         <attribute name="target">single-screen</attribute>
       </item>
+      <item>
+        <attribute name="label" translatable="yes">Separate Windows</attribute>
+        <attribute name="action">ds.layout-mode</attribute>
+        <attribute name="target">separate-windows</attribute>
+      </item>
     </section>
     <section>
       <item>
         <attribute name="label" translatable="yes">Rotate</attribute>
         <attribute name="action">ds.allow-rotation</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Swap Screens</attribute>
+        <attribute name="action">ds.swap-screens</attribute>
         <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>

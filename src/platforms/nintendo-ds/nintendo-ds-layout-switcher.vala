@@ -5,6 +5,7 @@ public class Highscore.NintendoDsLayoutSwitcher : Adw.Bin {
         SIDE_BY_SIDE_LEFT,
         SIDE_BY_SIDE_RIGHT,
         SINGLE_SCREEN,
+        SEPARATE_WINDOWS,
     }
 
     public LayoutMode layout_mode { get; set; }
@@ -51,6 +52,8 @@ public class Highscore.NintendoDsLayoutSwitcher : Adw.Bin {
                     value = LayoutMode.SIDE_BY_SIDE_RIGHT;
                 } else if (str == "single-screen") {
                     value = LayoutMode.SINGLE_SCREEN;
+                } else if (str == "separate-windows") {
+                    value = LayoutMode.SEPARATE_WINDOWS;
                 } else {
                     critical ("Unknown layout mode: %s", str);
                     value = LayoutMode.VERTICAL;
@@ -68,6 +71,8 @@ public class Highscore.NintendoDsLayoutSwitcher : Adw.Bin {
                         return "side-by-side-right";
                     case LayoutMode.SINGLE_SCREEN:
                         return "single-screen";
+                    case LayoutMode.SEPARATE_WINDOWS:
+                        return "separate-windows";
                     default:
                         assert_not_reached ();
                 }
@@ -85,10 +90,17 @@ public class Highscore.NintendoDsLayoutSwitcher : Adw.Bin {
         install_property_action ("ds.toggle-screen", "show-bottom-screen");
         install_property_action ("ds.allow-rotation", "allow-rotation");
         install_property_action ("ds.rotate-clockwise", "rotate-clockwise");
+
+        install_action ("ds.swap-screens", null, widget => {
+            var switcher = widget as NintendoDsLayoutSwitcher;
+
+            switcher.show_bottom_screen = !switcher.show_bottom_screen;
+        });
     }
 
     private void update_state () {
         action_set_enabled ("ds.allow-rotation", layout_mode == VERTICAL);
+        action_set_enabled ("ds.swap-screens", layout_mode == SEPARATE_WINDOWS);
 
         bool show_rotate = layout_mode == VERTICAL && allow_rotation;
         bool show_toggle = layout_mode == SINGLE_SCREEN;

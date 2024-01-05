@@ -84,6 +84,7 @@ highscore_sources = [
   'gamepad.vala',
   'gamepad-manager.vala',
   'preferences-window.vala',
+  'secondary-window.vala',
   'window.vala',
 
   'main.vala',
