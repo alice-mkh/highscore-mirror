@@ -350,7 +350,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
         }
 
         try {
-            if (!is_active)
+            if (!is_active && settings.get_boolean ("pause-when-inactive"))
                 yield runner.pause ();
         } catch (Error e) {
             critical ("Failed to pause the game: %s", e.message);
