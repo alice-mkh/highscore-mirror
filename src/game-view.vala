@@ -443,6 +443,9 @@ public class Highscore.GameView : Gtk.Widget {
     }
 
     private Screen? find_screen (double x, double y) {
+        if (runner == null)
+            return null;
+
         Screen? ret;
         transform_coords_do (null, x, y, out ret, null, null);
         return ret;
