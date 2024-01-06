@@ -103,11 +103,11 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
                 );
                 break;
             case SEPARATE_WINDOWS:
-                layout = new FocusLayout (
-                    show_bottom_screen ? TOUCH_ID : MAIN_ID, gap
+                layout = new SingleLayout (
+                    show_bottom_screen ? TOUCH_ID : MAIN_ID
                 );
-                secondary_layout = new FocusLayout (
-                    show_bottom_screen ? MAIN_ID : TOUCH_ID, gap
+                secondary_layout = new SingleLayout (
+                    show_bottom_screen ? MAIN_ID : TOUCH_ID
                 );
                 name = show_bottom_screen ? _("Bottom Screen") : _("Top Screen");
                 secondary_name = show_bottom_screen ? _("Top Screen") : _("Bottom Screen");
