@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameView : Gtk.Widget {
-    private unowned Runner _runner;
-    public unowned Runner runner {
+    private Runner _runner;
+    public Runner runner {
         get { return _runner; }
         set {
             if (runner != null) {
@@ -21,11 +21,6 @@ public class Highscore.GameView : Gtk.Widget {
 
                 runner.disconnect (redraw_id);
                 redraw_id = 0;
-
-                set_screen_layout (new SingleLayout (0), false);
-
-                current_frame = null;
-                last_frame = null;
             }
 
             _runner = value;
@@ -79,6 +74,8 @@ public class Highscore.GameView : Gtk.Widget {
                         runner.flipped,
                     };
 
+                    screens = runner.get_screens ();
+
                     queue_draw ();
                 });
 
@@ -97,6 +94,8 @@ public class Highscore.GameView : Gtk.Widget {
                         runner.get_aspect_ratio (),
                         runner.flipped,
                     };
+
+                    screens = runner.get_screens ();
                 }
             }
 
@@ -118,6 +117,7 @@ public class Highscore.GameView : Gtk.Widget {
 
     private FrameInfo? current_frame;
     private FrameInfo? last_frame;
+    private Screen[]? screens;
 
     private ScreenLayout screen_layout;
     private ScreenLayout? prev_screen_layout;
@@ -357,13 +357,11 @@ public class Highscore.GameView : Gtk.Widget {
     }
 
     private void snapshot_frame (FrameInfo frame, Gtk.Snapshot snapshot) {
-        if (runner == null || frame.texture == null)
+        if (frame.texture == null || screens == null)
             return;
 
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
-
-        var screens = runner.get_screens ();
 
         double[] opacities;
         var layout_result = ScreenLayout.interpolate (
@@ -452,7 +450,7 @@ public class Highscore.GameView : Gtk.Widget {
     }
 
     private Screen? find_screen (double x, double y) {
-        if (runner == null)
+        if (screens == null)
             return null;
 
         Screen? ret;
@@ -477,8 +475,6 @@ public class Highscore.GameView : Gtk.Widget {
 
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
-
-        var screens = runner.get_screens ();
 
         var layout_info = ScreenLayout.interpolate (
             prev_screen_layout,
@@ -521,5 +517,13 @@ public class Highscore.GameView : Gtk.Widget {
         out_screen = null;
         out_x = -1;
         out_y = -1;
+    }
+
+    public void clear () {
+        current_frame = null;
+        last_frame = null;
+        screens = null;
+
+        queue_draw ();
     }
 }

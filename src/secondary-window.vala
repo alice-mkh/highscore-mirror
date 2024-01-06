@@ -89,23 +89,28 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
 
         runner.stopped.disconnect (game_stopped);
         runner = null;
+
+        view.runner = null;
+    }
+
+    public void show_game () {
+        subtitle_binding = runner.bind_property (
+            "secondary-view-name", this, "subtitle", SYNC_CREATE
+        );
+
+        game_title.title = runner.game.title;
+
+        set_page ("game");
     }
 
     private void setup_runner () {
+        view.clear ();
+
         runner = primary_window.runner;
 
         view.runner = runner;
 
-        if (runner != null) {
-            subtitle_binding = runner.bind_property (
-                "secondary-view-name", this, "subtitle", SYNC_CREATE
-            );
-
+        if (runner != null)
             runner.stopped.connect (game_stopped);
-
-            game_title.title = runner.game.title;
-
-            set_page ("game");
-        }
     }
 }

@@ -17,7 +17,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
     public Runner runner { get; private set; }
 
-    private Gtk.Window? secondary_window;
+    private SecondaryWindow? secondary_window;
 
     private Settings settings;
 
@@ -101,10 +101,12 @@ public class Highscore.Window : Adw.ApplicationWindow {
         try {
             yield runner.save_state ();
             yield runner.stop ();
+            view.runner = null;
             runner = null;
-            destroy_secondary_window ();
+            update_secondary_window ();
         } catch (Error e) {
             critical ("Failed to save state and close: %s", e.message);
+            view.runner = null;
             runner = null;
         }
     }
@@ -138,6 +140,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             error_page.title = _("Failed to load save state");
             error_page.description = e.message;
             set_page ("error");
+            view.runner = null;
             runner = null;
         }
     }
@@ -239,28 +242,27 @@ public class Highscore.Window : Adw.ApplicationWindow {
         yield run_game (file);
     }
 
-    private void spawn_secondary_window () {
-        if (secondary_window != null)
-            return;
+    private void update_secondary_window () {
+        if (runner != null && runner.get_secondary_screen_layout () != null) {
+            if (secondary_window != null)
+                return;
 
-        secondary_window = new SecondaryWindow (this);
-        secondary_window.notify["is-active"].connect (notify_active_cb);
-        secondary_window.close_request.connect (() => {
-            if (runner != null)
-                runner.secondary_view_closed ();
+            secondary_window = new SecondaryWindow (this);
+            secondary_window.notify["is-active"].connect (notify_active_cb);
+            secondary_window.close_request.connect (() => {
+                if (runner != null)
+                    runner.secondary_view_closed ();
+                secondary_window = null;
+
+                return Gdk.EVENT_PROPAGATE;
+            });
+        } else {
+            if (secondary_window == null)
+                return;
+
+            secondary_window.close ();
             secondary_window = null;
-
-            return Gdk.EVENT_PROPAGATE;
-        });
-        secondary_window.present ();
-    }
-
-    private void destroy_secondary_window () {
-        if (secondary_window == null)
-            return;
-
-        secondary_window.close ();
-        secondary_window = null;
+        }
     }
 
     public async void run_game (File file) {
@@ -268,6 +270,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             try {
                 yield runner.save_state ();
                 yield runner.stop ();
+                view.runner = null;
                 runner = null;
             } catch (Error e) {
                 critical ("Failed to save and close the game: %s", e.message);
@@ -328,8 +331,11 @@ public class Highscore.Window : Adw.ApplicationWindow {
             return;
         }
 
+        view.clear ();
+
         runner = new Runner (cores[0].filename, game);
         runner.stopped.connect (error => {
+            view.runner = null;
             runner = null;
 
             if (error == null)
@@ -340,24 +346,11 @@ public class Highscore.Window : Adw.ApplicationWindow {
             set_page ("error");
         });
 
-        runner.secondary_screen_layout_changed.connect (() => {
-            var layout = runner.get_secondary_screen_layout ();
-
-            if ((secondary_window != null) == (layout != null))
-                return;
-
-            if (layout == null)
-                destroy_secondary_window ();
-            else
-                spawn_secondary_window ();
-        });
-
         view.runner = runner;
 
-        if (runner.get_secondary_screen_layout () != null)
-            spawn_secondary_window ();
-        else
-            destroy_secondary_window ();
+        runner.secondary_screen_layout_changed.connect (update_secondary_window);
+
+        update_secondary_window ();
 
         var gamepad_manager = GamepadManager.get_instance ();
         foreach (var gamepad in gamepad_manager.get_gamepads ())
@@ -374,6 +367,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             } catch (Error e2) {
                 critical ("Failed to stop core: %s", e2.message);
             }
+            view.runner = null;
             runner = null;
             return;
         }
@@ -390,6 +384,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             } catch (Error e2) {
                 critical ("Failed to stop core: %s", e2.message);
             }
+            view.runner = null;
             runner = null;
             return;
         }
@@ -409,6 +404,11 @@ public class Highscore.Window : Adw.ApplicationWindow {
         runner.bind_property ("view-name", game_title, "subtitle", SYNC_CREATE);
 
         set_page ("game");
+
+        if (secondary_window != null) {
+            secondary_window.show_game ();
+            secondary_window.present ();
+        }
     }
 
     private void connect_gamepad (Gamepad gamepad) {
