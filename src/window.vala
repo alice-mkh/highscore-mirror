@@ -102,6 +102,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             yield runner.save_state ();
             yield runner.stop ();
             runner = null;
+            destroy_secondary_window ();
         } catch (Error e) {
             critical ("Failed to save state and close: %s", e.message);
             runner = null;
@@ -239,6 +240,9 @@ public class Highscore.Window : Adw.ApplicationWindow {
     }
 
     private void spawn_secondary_window () {
+        if (secondary_window != null)
+            return;
+
         secondary_window = new SecondaryWindow (this);
         secondary_window.notify["is-active"].connect (notify_active_cb);
         secondary_window.close_request.connect (() => {
@@ -252,6 +256,9 @@ public class Highscore.Window : Adw.ApplicationWindow {
     }
 
     private void destroy_secondary_window () {
+        if (secondary_window == null)
+            return;
+
         secondary_window.close ();
         secondary_window = null;
     }
@@ -349,6 +356,8 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
         if (runner.get_secondary_screen_layout () != null)
             spawn_secondary_window ();
+        else
+            destroy_secondary_window ();
 
         var gamepad_manager = GamepadManager.get_instance ();
         foreach (var gamepad in gamepad_manager.get_gamepads ())
