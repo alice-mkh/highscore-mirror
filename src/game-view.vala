@@ -386,9 +386,22 @@ public class Highscore.GameView : Gtk.Widget {
             snapshot.scale (1.0f, -1.0f);
         }
 
+        int[] indices = new int[screens.length];
+        for (int i = 0; i < screens.length; i++)
+            indices[i] = i;
+
+        qsort_with_data<int> (indices, sizeof (int), (a, b) => {
+            if (opacities[a] < opacities[b])
+                return -1;
+            if (opacities[a] > opacities[b])
+                return 1;
+            return 0;
+        });
+
         for (int i = 0; i < screens.length; i++) {
-            var screen = screens[i];
-            var result = layout_result[i];
+            var screen = screens[indices[i]];
+            var result = layout_result[indices[i]];
+            double opacity = opacities[indices[i]];
 
             if (!result.visible)
                 continue;
@@ -409,8 +422,8 @@ public class Highscore.GameView : Gtk.Widget {
             snapshot.save ();
             snapshot.transform (transform);
 
-            if (opacities[i] < 1)
-                snapshot.push_opacity (opacities[i]);
+            if (opacity < 1)
+                snapshot.push_opacity (opacity);
 
             snapshot.append_color ({ 0, 0, 0, 1 }, rect);
 
@@ -436,7 +449,7 @@ public class Highscore.GameView : Gtk.Widget {
 
             snapshot.pop ();
 
-            if (opacities[i] < 1)
+            if (opacity < 1)
                 snapshot.pop ();
 
             snapshot.restore ();
