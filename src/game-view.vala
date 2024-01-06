@@ -409,10 +409,10 @@ public class Highscore.GameView : Gtk.Widget {
             snapshot.save ();
             snapshot.transform (transform);
 
-            snapshot.append_color ({ 0, 0, 0, 1 }, rect);
-
             if (opacities[i] < 1)
                 snapshot.push_opacity (opacities[i]);
+
+            snapshot.append_color ({ 0, 0, 0, 1 }, rect);
 
             Graphene.Rect texture_rect = rect;
 
