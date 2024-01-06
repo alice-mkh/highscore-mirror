@@ -348,7 +348,14 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
         view.runner = runner;
 
-        runner.secondary_screen_layout_changed.connect (update_secondary_window);
+        runner.secondary_screen_layout_changed.connect (() => {
+            update_secondary_window ();
+
+            if (secondary_window != null) {
+                secondary_window.show_game ();
+                secondary_window.present ();
+            }
+        });
 
         update_secondary_window ();
 
