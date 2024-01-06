@@ -15,6 +15,14 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         );
     }
 
+    static construct {
+        install_action ("game.screenshot", null, widget => {
+            var self = widget as SecondaryWindow;
+
+            Screenshot.take_screenshot.begin (self.view);
+        });
+    }
+
     protected override void map () {
         base.map ();
 

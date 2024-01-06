@@ -16,6 +16,13 @@
                 <property name="subtitle" bind-source="HighscoreSecondaryWindow" bind-property="subtitle" bind-flags="sync-create"/>
               </object>
             </property>
+            <child type="end">
+              <object class="GtkMenuButton">
+                <property name="primary">True</property>
+                <property name="icon-name">view-more-symbolic</property>
+                <property name="menu-model">secondary_menu</property>
+              </object>
+            </child>"
           </object>
         </child>
         <property name="content">
@@ -26,4 +33,13 @@
       </object>
     </property>
   </template>
+  <menu id="secondary_menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Screenshot</attribute>
+        <attribute name="action">game.screenshot</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+    </section>
+  </menu>
 </interface>
