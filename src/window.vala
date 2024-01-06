@@ -376,6 +376,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             }
             view.runner = null;
             runner = null;
+            update_secondary_window ();
             return;
         }
 
@@ -393,6 +394,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             }
             view.runner = null;
             runner = null;
+            update_secondary_window ();
             return;
         }
 
