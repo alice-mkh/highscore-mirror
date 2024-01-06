@@ -395,19 +395,26 @@ public class Highscore.GameView : Gtk.Widget {
             if (!result.visible)
                 continue;
 
-            snapshot.save ();
-
-            snapshot.translate ({ widget_width / 2.0f, widget_height / 2.0f });
-            snapshot.rotate (result.angle);
-            snapshot.translate ({ -widget_width / 2.0f, -widget_height / 2.0f });
-
-            snapshot.transform (result.transform);
+            var transform = new Gsk.Transform ();
+            transform = transform.translate ({ widget_width / 2.0f, widget_height / 2.0f });
+            transform = transform.rotate (result.angle);
+            transform = transform.translate ({ -widget_width / 2.0f, -widget_height / 2.0f });
+            transform = transform.transform (result.transform);
 
             Graphene.Rect rect = {{ 0, 0 }, { result.width, result.height }};
-            Graphene.Rect texture_rect = rect;
+
+            var transformed_rect = transform.transform_bounds (rect);
+
+            if (!transformed_rect.intersection ({{ 0, 0 }, { widget_width, widget_height }}, null))
+                continue;
+
+            snapshot.save ();
+            snapshot.transform (transform);
 
             if (opacities[i] < 1)
                 snapshot.push_opacity (opacities[i]);
+
+            Graphene.Rect texture_rect = rect;
 
             snapshot.push_clip (rect);
 
