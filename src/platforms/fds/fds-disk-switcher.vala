@@ -12,7 +12,7 @@ public class Highscore.Fds.DiskSwitcher : Adw.Bin {
 
         notify["n-sides"].connect (populate);
         notify["side"].connect (() => {
-            if (side >= n_sides)
+            if (side >= n_sides || n_sides < 2)
                 return;
 
             side_buttons[side].active = true;
