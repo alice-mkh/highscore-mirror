@@ -4,10 +4,12 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.VirtualBoyButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.VirtualBoyButton> button_mapping;
 
-    public StereoSwitcher.StereoMode stereo_mode { get; set; }
+    public StereoMode stereo_mode { get; set; }
     public bool gray_colors { get; set; }
 
     private bool dpad_pressed[8];
+
+    private Settings settings;
 
     construct {
         key_mapping = new HashTable<int, Hs.VirtualBoyButton> (direct_hash, direct_equal);
@@ -59,6 +61,32 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
         runner.set_screens ({ left_screen, right_screen });
 
         update_layout ();
+
+        settings = new Settings ("org.gnome.World.Highscore2.platforms.virtual-boy");
+
+        settings.bind_with_mapping (
+            "stereo-mode", this, "stereo-mode", DEFAULT,
+            (value, variant, user_data) => {
+                var str = variant.get_string ();
+                var mode = StereoMode.from_string (str);
+
+                if (mode == null) {
+                    critical ("Unknown stereo mode: %s", str);
+                    value = StereoMode.LEFT_ONLY;
+                } else {
+                    value = (StereoMode) mode;
+                }
+
+                return true;
+            },
+            (value, variant_type, user_data) => {
+                var mode = (StereoMode) value.get_enum ();
+                return mode.to_string ();
+            },
+            null, null
+        );
+
+        settings.bind ("gray-colors", this, "gray-colors", DEFAULT);
     }
 
     private void update_layout () {
@@ -275,8 +303,8 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
     public override Gtk.Widget? create_header_widget () {
         var switcher = new StereoSwitcher ();
 
-        switcher.bind_property ("stereo-mode", this, "stereo-mode", SYNC_CREATE);
-        switcher.bind_property ("gray-colors", this, "gray-colors", SYNC_CREATE);
+        bind_property ("stereo-mode", switcher, "stereo-mode", SYNC_CREATE | BIDIRECTIONAL);
+        bind_property ("gray-colors", switcher, "gray-colors", SYNC_CREATE | BIDIRECTIONAL);
 
         return switcher;
     }

@@ -36,6 +36,7 @@ highscore_sources = [
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
 
   'platforms/nintendo-ds/nintendo-ds-metadata.vala',
+  'platforms/nintendo-ds/nintendo-ds-layout-mode.vala',
   'platforms/nintendo-ds/nintendo-ds-layout-switcher.vala',
   'platforms/nintendo-ds/nintendo-ds-overrides.vala',
   'platforms/nintendo-ds/nintendo-ds-parser.vala',
@@ -54,6 +55,7 @@ highscore_sources = [
 
   'platforms/virtual-boy/virtual-boy-parser.vala',
   'platforms/virtual-boy/virtual-boy-runner-delegate.vala',
+  'platforms/virtual-boy/virtual-boy-stereo-mode.vala',
   'platforms/virtual-boy/virtual-boy-stereo-switcher.vala',
 
   'platforms/wonderswan/wonderswan-orientation-button.vala',
