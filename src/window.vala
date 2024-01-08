@@ -439,4 +439,3 @@ public class Highscore.Window : Adw.ApplicationWindow {
         return false;
     }
 }
-

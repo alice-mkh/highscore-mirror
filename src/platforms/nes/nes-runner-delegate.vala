@@ -149,4 +149,3 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         return mic_button;
     }
 }
-
