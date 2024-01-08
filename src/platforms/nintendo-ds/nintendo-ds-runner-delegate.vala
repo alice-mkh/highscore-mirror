@@ -6,7 +6,6 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
 
     private HashTable<int, Hs.NintendoDsButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.NintendoDsButton> button_mapping;
-    private NintendoDsLayoutSwitcher? switcher;
 
     public NintendoDsLayoutSwitcher.LayoutMode layout_mode { get; set; }
     public bool show_bottom_screen { get; set; }
@@ -51,12 +50,6 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
         bottom_screen.cursor = CROSSHAIR;
 
         runner.set_screens ({ top_screen, bottom_screen });
-
-        switcher = new NintendoDsLayoutSwitcher ();
-        switcher.bind_property ("layout-mode",        this, "layout-mode",        SYNC_CREATE | BIDIRECTIONAL);
-        switcher.bind_property ("show-bottom-screen", this, "show-bottom-screen", SYNC_CREATE | BIDIRECTIONAL);
-        switcher.bind_property ("allow-rotation",     this, "allow-rotation",     SYNC_CREATE | BIDIRECTIONAL);
-        switcher.bind_property ("rotate-clockwise",   this, "rotate-clockwise",   SYNC_CREATE | BIDIRECTIONAL);
 
         notify["layout-mode"].connect (() => {
             update_layout (true);
@@ -205,6 +198,21 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
     }
 
     public override Gtk.Widget? get_header_widget () {
+        var switcher = new NintendoDsLayoutSwitcher ();
+
+        switcher.bind_property (
+            "layout-mode", this, "layout-mode", SYNC_CREATE | BIDIRECTIONAL
+        );
+        switcher.bind_property (
+            "show-bottom-screen", this, "show-bottom-screen", SYNC_CREATE | BIDIRECTIONAL
+        );
+        switcher.bind_property (
+            "allow-rotation", this, "allow-rotation", SYNC_CREATE | BIDIRECTIONAL
+        );
+        switcher.bind_property (
+            "rotate-clockwise", this, "rotate-clockwise", SYNC_CREATE | BIDIRECTIONAL
+        );
+
         return switcher;
     }
 }
