@@ -8,9 +8,7 @@ public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
 
     private bool pressed[11];
 
-    private bool portrait;
-
-    private Gtk.Button orientation_button;
+    public bool portrait { get; set; }
 
     construct {
         key_mapping_landscape = new HashTable<int, Hs.WonderSwanButton> (direct_hash, direct_equal);
@@ -61,33 +59,20 @@ public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
         button_mapping_portrait[Gamepad.Button.R2]    = A;
         button_mapping_portrait[Gamepad.Button.START] = START;
 
-        orientation_button = new Gtk.Button () {
-            icon_name = "wonderswan-portrait-symbolic",
-        };
+        update_rotation (false);
 
-        orientation_button.add_css_class ("orientation");
-
-        orientation_button.clicked.connect (() => {
-            portrait = !portrait;
-
+        notify["portrait"].connect (() => {
             update_rotation (true);
         });
-
-        update_rotation (false);
     }
 
     private void update_rotation (bool animate) {
         ScreenLayout layout;
 
-        if (portrait) {
+        if (portrait)
             layout = new SingleLayout (0, 270_DEG);
-            orientation_button.add_css_class ("rotated");
-            orientation_button.tooltip_text = _("Rotate to Landscape");
-        } else {
+        else
             layout = new SingleLayout (0);
-            orientation_button.remove_css_class ("rotated");
-            orientation_button.tooltip_text = _("Rotate to Portrait");
-        }
 
         runner.set_screen_layout (layout, animate);
         release_all_buttons ();
@@ -198,6 +183,10 @@ public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
     }
 
     public override Gtk.Widget? get_header_widget () {
-        return orientation_button;
+        var button = new WonderSwanOrientationButton ();
+
+        bind_property ("portrait", button, "portrait", SYNC_CREATE | BIDIRECTIONAL);
+
+        return button;
     }
 }
