@@ -7,6 +7,34 @@ public class Highscore.Atari7800RunnerDelegate : RunnerDelegate {
     private Hs.Atari7800Controller controllers[2];
     private Hs.Atari7800Difficulty difficulty[2];
 
+    public Hs.Atari7800Difficulty left_difficulty {
+        get { return difficulty[0]; }
+        set {
+            if (left_difficulty == value)
+                return;
+
+            difficulty[0] = value;
+
+            runner.input_buffer.modify_input_state (state => {
+                state->atari_7800.difficulty[0] = left_difficulty;
+            });
+        }
+    }
+
+    public Hs.Atari7800Difficulty right_difficulty {
+        get { return difficulty[1]; }
+        set {
+            if (right_difficulty == value)
+                return;
+
+            difficulty[1] = value;
+
+            runner.input_buffer.modify_input_state (state => {
+                state->atari_7800.difficulty[1] = right_difficulty;
+            });
+        }
+    }
+
     construct {
         key_mapping = new HashTable<int, Hs.Atari7800JoystickButton> (direct_hash, direct_equal);
         key_mapping[Linux.Input.KEY_UP]    = UP;
@@ -43,8 +71,8 @@ public class Highscore.Atari7800RunnerDelegate : RunnerDelegate {
     public override async void after_reset () throws Error {
         var atari_proxy = runner.platform_proxy as Atari7800Proxy;
 
-        set_difficulty (0, yield atari_proxy.get_default_difficulty (0));
-        set_difficulty (1, yield atari_proxy.get_default_difficulty (1));
+        left_difficulty = yield atari_proxy.get_default_difficulty (0);
+        right_difficulty = yield atari_proxy.get_default_difficulty (1);
     }
 
     public override async void save_state (KeyFile metadata) throws Error {
@@ -90,20 +118,16 @@ public class Highscore.Atari7800RunnerDelegate : RunnerDelegate {
                 diff = ADVANCED;
             }
 
-            set_difficulty (i, diff);
+            if (i == 0)
+                left_difficulty = diff;
+            else
+                right_difficulty = diff;
         }
     }
 
     private void set_joystick_state (uint player, Hs.Atari7800JoystickButton button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->atari_7800.joystick[player], button, pressed);
-        });
-    }
-
-    private void set_difficulty (uint player, Hs.Atari7800Difficulty difficulty) {
-        this.difficulty[player] = difficulty;
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_7800.difficulty[player] = difficulty;
         });
     }
 
@@ -162,15 +186,9 @@ public class Highscore.Atari7800RunnerDelegate : RunnerDelegate {
             set_joystick_state (0, key_mapping[keycode], false);
 
         if (keycode == Linux.Input.KEY_1)
-            set_difficulty (0, ADVANCED);
+            toggle_left_difficulty ();
         if (keycode == Linux.Input.KEY_2)
-            set_difficulty (0, BEGINNER);
-
-        if (keycode == Linux.Input.KEY_3)
-            set_difficulty (1, ADVANCED);
-        if (keycode == Linux.Input.KEY_4)
-            set_difficulty (1, BEGINNER);
-
+            toggle_right_difficulty ();
         if (keycode == Linux.Input.KEY_W)
             set_pause_button_state (false);
         if (keycode == Linux.Input.KEY_BACKSPACE)
@@ -196,15 +214,9 @@ public class Highscore.Atari7800RunnerDelegate : RunnerDelegate {
             set_joystick_state (0, button_mapping[button], false);
 
         if (button == L)
-            set_difficulty (0, ADVANCED);
-        if (button == L2)
-            set_difficulty (0, BEGINNER);
-
+            toggle_left_difficulty ();
         if (button == R)
-            set_difficulty (1, ADVANCED);
-        if (button == R2)
-            set_difficulty (1, BEGINNER);
-
+            toggle_right_difficulty ();
         if (button == NORTH)
             set_reset_button_state (false);
         if (button == SELECT)
@@ -228,5 +240,44 @@ public class Highscore.Atari7800RunnerDelegate : RunnerDelegate {
     public override void drag_end (double x, double y) {
         if (controllers[0] == LIGHTGUN || controllers[1] == LIGHTGUN)
             set_lightgun_state (false, x, y);
+    }
+
+    public override Gtk.Widget? get_header_widget () {
+        var menu = new Atari7800SwitchMenu ();
+
+        bind_property (
+            "left-difficulty", menu, "left-difficulty", BIDIRECTIONAL | SYNC_CREATE
+        );
+        bind_property (
+            "right-difficulty", menu, "right-difficulty", BIDIRECTIONAL | SYNC_CREATE
+        );
+        menu.pause.connect (() => {
+            var atari_proxy = runner.platform_proxy as Atari7800Proxy;
+            atari_proxy.press_pause.begin ();
+        });
+        menu.select.connect (() => {
+            var atari_proxy = runner.platform_proxy as Atari7800Proxy;
+            atari_proxy.press_select.begin ();
+        });
+        menu.reset.connect (() => {
+            var atari_proxy = runner.platform_proxy as Atari7800Proxy;
+            atari_proxy.press_reset.begin ();
+        });
+
+        return menu;
+    }
+
+    private void toggle_left_difficulty () {
+         if (left_difficulty == ADVANCED)
+            left_difficulty = BEGINNER;
+        else
+            left_difficulty = ADVANCED;
+    }
+
+    private void toggle_right_difficulty () {
+         if (right_difficulty == ADVANCED)
+            right_difficulty = BEGINNER;
+        else
+            right_difficulty = ADVANCED;
     }
 }

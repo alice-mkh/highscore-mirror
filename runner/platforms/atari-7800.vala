@@ -11,4 +11,22 @@ public class Highscore.Atari7800Server : PlatformServer {
         var atari_core = core as Hs.Atari7800Core;
         return atari_core.get_default_difficulty (player);
     }
+
+    public async void press_pause () throws Error {
+        runner.schedule_adjust_input_state (state => {
+            state->atari_7800.pause_button = true;
+        });
+    }
+
+    public async void press_select () throws Error {
+        runner.schedule_adjust_input_state (state => {
+            state->atari_7800.select_button = true;
+        });
+    }
+
+    public async void press_reset () throws Error {
+        runner.schedule_adjust_input_state (state => {
+            state->atari_7800.reset_button = true;
+        });
+    }
 }
