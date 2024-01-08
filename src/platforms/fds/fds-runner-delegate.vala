@@ -1,8 +1,15 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
-    private Gtk.Widget header_widget;
-    private FdsDiskSwitcher disk_switcher;
+    public uint n_sides { get; private set; }
+    public uint side { get; set; }
+
+    construct {
+        notify["side"].connect (() => {
+            var fds_proxy = runner.addon_proxy as FdsProxy;
+            fds_proxy.set_side.begin (side);
+        });
+    }
 
     public override async void before_load () throws Error {
         yield base.before_load ();
@@ -15,12 +22,6 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
 
         if (bios_file.query_exists ())
             yield fds_proxy.set_bios_path (bios_file.get_path ());
-
-        disk_switcher = new FdsDiskSwitcher ();
-
-        disk_switcher.notify["side"].connect (() => {
-            fds_proxy.set_side.begin (disk_switcher.side);
-        });
     }
 
     public override async void after_load () throws Error {
@@ -28,13 +29,13 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
 
         var fds_proxy = runner.addon_proxy as FdsProxy;
 
-        disk_switcher.n_sides = yield fds_proxy.get_n_sides ();
+        n_sides = yield fds_proxy.get_n_sides ();
     }
 
     public override async void after_reset () throws Error {
         yield base.after_reset ();
 
-        disk_switcher.side = 0;
+        side = 0;
     }
 
     public override async void load_state (KeyFile metadata) throws Error {
@@ -42,19 +43,19 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
 
         var fds_proxy = runner.addon_proxy as FdsProxy;
 
-        disk_switcher.side = yield fds_proxy.get_side ();
+        side = yield fds_proxy.get_side ();
     }
 
     public override Gtk.Widget? get_header_widget () {
-        if (header_widget == null) {
-            var box = new Gtk.Box (HORIZONTAL, 6);
+        var disk_switcher = new FdsDiskSwitcher ();
 
-            box.append (disk_switcher);
-            box.append (base.get_header_widget ());
+        bind_property ("n-sides", disk_switcher, "n-sides", SYNC_CREATE);
+        bind_property ("side", disk_switcher, "side", SYNC_CREATE | BIDIRECTIONAL);
 
-            header_widget = box;
-        }
+        var box = new Gtk.Box (HORIZONTAL, 6);
+        box.append (disk_switcher);
+        box.append (base.get_header_widget ());
 
-        return header_widget;
+        return box;
     }
 }
