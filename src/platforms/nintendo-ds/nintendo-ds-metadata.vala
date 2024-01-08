@@ -1,0 +1,15 @@
+// This file is part of Highscore. License: GPL-3.0+.
+
+public class Highscore.NintendoDs.Metadata : Object, GameMetadata {
+    private const float SCREEN_HEIGHT = 192;
+
+    public string game_code { get; construct; }
+
+    public Metadata (string game_code) {
+        Object (game_code: game_code);
+    }
+
+    public float get_screen_gap () {
+        return Overrides.get_screen_gap (game_code) / SCREEN_HEIGHT;
+    }
+}

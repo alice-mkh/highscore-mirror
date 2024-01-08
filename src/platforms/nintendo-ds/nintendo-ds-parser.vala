@@ -5,7 +5,7 @@ public class Highscore.NintendoDs.Parser : GameParser {
     private const size_t GAME_CODE_OFFSET = 12;
     private const size_t GAME_CODE_LENGTH = 4;
 
-    private Header header;
+    private string game_code;
 
     public Parser (Platform platform, File file) {
         base (platform, file);
@@ -19,25 +19,12 @@ public class Highscore.NintendoDs.Parser : GameParser {
 
         stream.read (game_code_buffer);
 
-        header = {
-            game_code: (string) game_code_buffer,
-        };
+        game_code = (string) game_code_buffer;
 
         return true;
     }
 
-    public override Highscore.Game create_game () throws Error {
-        var uid = get_uid ();
-        var title = get_title ();
-
-        var game = new Game (
-            file,
-            platform,
-            uid,
-            title,
-            header
-        );
-
-        return game;
+    public override GameMetadata? get_metadata () throws Error {
+        return new Metadata (game_code);
     }
 }

@@ -20,11 +20,16 @@ public class Highscore.GameParser : Object {
         return Filename.get_title (file);
     }
 
-    public virtual Game create_game () throws Error {
+    public virtual GameMetadata? get_metadata () throws Error {
+        return null;
+    }
+
+    public Game create_game () throws Error {
         var uid = get_uid ();
         var title = get_title ();
+        var metadata = get_metadata ();
 
-        return new Game (file, platform, uid, title);
+        return new Game (file, platform, uid, title, metadata);
     }
 
     public static GameParser create (Platform platform, File file) {

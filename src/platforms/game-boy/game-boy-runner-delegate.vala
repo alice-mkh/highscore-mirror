@@ -32,17 +32,17 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
         notify["palette"].connect (() => {
             var gb_proxy = runner.platform_proxy as Proxy;
-            var gb_game = runner.game as Game;
+            var metadata = runner.game.metadata as Metadata;
 
-            var colors = parse_palette_with_overrides (gb_game, palette);
+            var colors = parse_palette_with_overrides (metadata, palette);
 
             gb_proxy.set_palette.begin (colors);
         });
     }
 
-    private int[] parse_palette_with_overrides (Game game, string str) {
+    private static int[] parse_palette_with_overrides (Metadata metadata, string str) {
         if (str == "gbc-special") {
-            var palette = game.get_special_gbc_palette ();
+            var palette = metadata.get_special_gbc_palette ();
 
             if (palette == null)
                 palette = Palette.DEFAULT_GBC_PALETTE.get_palette ();
@@ -51,7 +51,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         }
 
         if (str == "sgb-special") {
-            var palette = game.get_special_sgb_palette ();
+            var palette = metadata.get_special_sgb_palette ();
 
             if (palette == null)
                 palette = Palette.DEFAULT_SGB_PALETTE;
@@ -67,10 +67,10 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override async void before_reset () throws Error {
         var gb_proxy = runner.platform_proxy as Proxy;
-        var gb_game = runner.game as Game;
+        var metadata = runner.game.metadata as Metadata;
 
-        if (gb_game.header.supports_gbc) {
-            if (gb_game.is_gba_enhanced ())
+        if (metadata.supports_gbc) {
+            if (metadata.is_gba_enhanced ())
                 model = GAME_BOY_ADVANCE;
             else
                 model = GAME_BOY_COLOR;
@@ -78,13 +78,13 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             yield gb_proxy.set_palette (Palette.DEFAULT_GBC_PALETTE.get_colors ());
 
             has_palettes = false;
-        } else if (gb_game.header.supports_sgb) {
-            if (gb_game.is_sgb2_enhanced ())
+        } else if (metadata.supports_sgb) {
+            if (metadata.is_sgb2_enhanced ())
                 model = SUPER_GAME_BOY_2;
             else
                 model = SUPER_GAME_BOY;
 
-            var sgb_palette = gb_game.get_special_sgb_palette ();
+            var sgb_palette = metadata.get_special_sgb_palette ();
             if (sgb_palette == null)
                 sgb_palette = Palette.DEFAULT_SGB_PALETTE;
 
@@ -94,8 +94,8 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         } else {
             model = GAME_BOY;
 
-            var gbc_palette = gb_game.get_special_gbc_palette ();
-            var sgb_palette = gb_game.get_special_sgb_palette ();
+            var gbc_palette = metadata.get_special_gbc_palette ();
+            var sgb_palette = metadata.get_special_sgb_palette ();
 
             if (gbc_palette != null)
                 palette = "gbc-special";
@@ -137,7 +137,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void load_state (KeyFile metadata) throws Error {
-        var gb_game = runner.game as Game;
+        var game_metadata = runner.game.metadata as Metadata;
         var gb_proxy = runner.platform_proxy as Proxy;
         var model_str = metadata.get_string ("Game Boy", "Model");
 
@@ -161,7 +161,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield gb_proxy.set_model (model);
 
         if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2) {
-            var sgb_palette = gb_game.get_special_sgb_palette ();
+            var sgb_palette = game_metadata.get_special_sgb_palette ();
             if (sgb_palette == null)
                 sgb_palette = Palette.DEFAULT_SGB_PALETTE;
 
@@ -214,8 +214,8 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override Gtk.Widget? create_header_widget () {
-        var gb_game = runner.game as Game;
-        var switcher = new PaletteSwitcher (gb_game);
+        var metadata = runner.game.metadata as Metadata;
+        var switcher = new PaletteSwitcher (metadata);
 
         bind_property ("has-palettes", switcher, "visible", SYNC_CREATE);
         bind_property ("palette", switcher, "palette", SYNC_CREATE | BIDIRECTIONAL);

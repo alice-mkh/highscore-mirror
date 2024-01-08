@@ -75,7 +75,7 @@ private class Highscore.GameBoy.PaletteCard : Gtk.FlowBoxChild {
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/game-boy/game-boy-palette-switcher.ui")]
 public class Highscore.GameBoy.PaletteSwitcher : Adw.Bin {
-    public Game game { get; construct; }
+    public Metadata metadata { get; construct; }
 
     private string? _palette;
     public string? palette {
@@ -159,13 +159,13 @@ public class Highscore.GameBoy.PaletteSwitcher : Adw.Bin {
 
     private PaletteCard current_card;
 
-    public PaletteSwitcher (Game game) {
-        Object (game: game);
+    public PaletteSwitcher (Metadata metadata) {
+        Object (metadata: metadata);
     }
 
     construct {
-        var gbc_palette = game.get_special_gbc_palette ();
-        var sgb_palette = game.get_special_sgb_palette ();
+        var gbc_palette = metadata.get_special_gbc_palette ();
+        var sgb_palette = metadata.get_special_sgb_palette ();
 
         foreach (var palette in Palette.SimplePalette.all ()) {
             simple_flowbox.append (new PaletteCard (

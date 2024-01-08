@@ -13,8 +13,7 @@ highscore_sources = [
   'platforms/fds/fds-proxy.vala',
   'platforms/fds/fds-runner-delegate.vala',
 
-  'platforms/game-boy/game-boy-header.vala',
-  'platforms/game-boy/game-boy-game.vala',
+  'platforms/game-boy/game-boy-metadata.vala',
   'platforms/game-boy/game-boy-overrides.vala',
   'platforms/game-boy/game-boy-palette.vala',
   'platforms/game-boy/game-boy-palette-switcher.vala',
@@ -36,8 +35,7 @@ highscore_sources = [
   'platforms/nintendo-64/nintendo-64-proxy.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
 
-  'platforms/nintendo-ds/nintendo-ds-game.vala',
-  'platforms/nintendo-ds/nintendo-ds-header.vala',
+  'platforms/nintendo-ds/nintendo-ds-metadata.vala',
   'platforms/nintendo-ds/nintendo-ds-layout-switcher.vala',
   'platforms/nintendo-ds/nintendo-ds-overrides.vala',
   'platforms/nintendo-ds/nintendo-ds-parser.vala',
@@ -89,6 +87,7 @@ highscore_sources = [
   'core-register.vala',
   'core-registrar.vala',
   'game.vala',
+  'game-metadata.vala',
   'game-parser.vala',
   'game-view.vala',
   'gamepad.vala',

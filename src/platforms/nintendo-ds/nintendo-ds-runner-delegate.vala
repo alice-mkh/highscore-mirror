@@ -68,8 +68,8 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     private void update_layout (bool animate) {
-        var ds_game = runner.game as Game;
-        float gap = ds_game.get_screen_gap ();
+        var metadata = runner.game.metadata as Metadata;
+        float gap = metadata.get_screen_gap ();
 
         ScreenLayout layout;
         ScreenLayout? secondary_layout = null;

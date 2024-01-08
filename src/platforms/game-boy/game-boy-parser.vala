@@ -23,7 +23,11 @@ public class Highscore.GameBoy.Parser : GameParser {
         'D', 'E', 'F', 'H', 'I', 'J', 'K', 'P', 'S', 'X', 'Y'
     };
 
-    private Header header;
+    private string title;
+    private bool supports_sgb;
+    private bool supports_gbc;
+    private bool requires_gbc;
+    private bool is_nintendo;
 
     public Parser (Platform platform, File file) {
         base (platform, file);
@@ -67,32 +71,21 @@ public class Highscore.GameBoy.Parser : GameParser {
             NEW_LICENSEE_LENGTH
         ) == 0;
 
-        header = {
-            title: (string) title_buffer,
-            supports_sgb: sgb_features == SGB_SUPPORTED &&
-                          old_licensee == OLD_LICENSEE_POST_SGB,
-            supports_gbc: gbc_features == GBC_SUPPORTED ||
-                          gbc_features == GBC_REQUIRED,
-            requires_gbc: gbc_features == GBC_REQUIRED,
-            is_nintendo: old_licensee == OLD_LICENSEE_NINTENDO ||
-                         new_licensee_is_nintendo
-        };
+        title = (string) title_buffer;
+        supports_sgb = sgb_features == SGB_SUPPORTED &&
+                       old_licensee == OLD_LICENSEE_POST_SGB;
+        supports_gbc = gbc_features == GBC_SUPPORTED ||
+                       gbc_features == GBC_REQUIRED;
+        requires_gbc = gbc_features == GBC_REQUIRED;
+        is_nintendo = old_licensee == OLD_LICENSEE_NINTENDO ||
+                      new_licensee_is_nintendo;
 
         return true;
     }
 
-    public override Highscore.Game create_game () throws Error {
-        var uid = get_uid ();
-        var title = get_title ();
-
-        var game = new Game (
-            file,
-            platform,
-            uid,
-            title,
-            header
+    public override GameMetadata? get_metadata () throws Error {
+        return new Metadata (
+            title, supports_sgb, supports_gbc, requires_gbc, is_nintendo
         );
-
-        return game;
     }
 }
