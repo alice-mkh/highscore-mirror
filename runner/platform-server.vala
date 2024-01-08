@@ -2,4 +2,5 @@
 
 public abstract class Highscore.PlatformServer : Object {
     public Hs.Core core { get; construct; }
+    public Runner runner { get; construct; }
 }

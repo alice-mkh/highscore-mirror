@@ -2,42 +2,43 @@
 
 namespace Highscore {
 #if RUNNER_PROCESS
-    public uint register_platform_server (Hs.Core core, Hs.Platform platform, DBusConnection connection, string path) throws Error {
+    public uint register_platform_server (Runner runner, Hs.Platform platform, DBusConnection connection, string path) throws Error {
         var name = platform.get_name ();
+        var core = runner.core;
 
         switch (platform) {
             case ATARI_2600:
-                var server = Object.new (typeof (Atari2600Server), core: core, null) as Atari2600Server;
+                var server = Object.new (typeof (Atari2600Server), runner: runner, core: core, null) as Atari2600Server;
                 return connection.register_object<Atari2600Server> (
                     @"$path$name", server
                 );
             case ATARI_7800:
-                var server = Object.new (typeof (Atari7800Server), core: core, null) as Atari7800Server;
+                var server = Object.new (typeof (Atari7800Server), runner: runner, core: core, null) as Atari7800Server;
                 return connection.register_object<Atari7800Server> (
                     @"$path$name", server
                 );
             case FAMICOM_DISK_SYSTEM:
-                var server = Object.new (typeof (FdsServer), core: core, null) as FdsServer;
+                var server = Object.new (typeof (FdsServer), runner: runner, core: core, null) as FdsServer;
                 return connection.register_object<FdsServer> (
                     @"$path$name", server
                 );
             case GAME_BOY:
-                var server = Object.new (typeof (GameBoyServer), core: core, null) as GameBoyServer;
+                var server = Object.new (typeof (GameBoyServer), runner: runner, core: core, null) as GameBoyServer;
                 return connection.register_object<GameBoyServer> (
                     @"$path$name", server
                 );
             case NES:
-                var server = Object.new (typeof (NesServer), core: core, null) as NesServer;
+                var server = Object.new (typeof (NesServer), runner: runner, core: core, null) as NesServer;
                 return connection.register_object<NesServer> (
                     @"$path$name", server
                 );
             case NINTENDO_64:
-                var server = Object.new (typeof (Nintendo64Server), core: core, null) as Nintendo64Server;
+                var server = Object.new (typeof (Nintendo64Server), runner: runner, core: core, null) as Nintendo64Server;
                 return connection.register_object<Nintendo64Server> (
                     @"$path$name", server
                 );
             case PC_ENGINE_CD:
-                var server = Object.new (typeof (PcEngineCdServer), core: core, null) as PcEngineCdServer;
+                var server = Object.new (typeof (PcEngineCdServer), runner: runner, core: core, null) as PcEngineCdServer;
                 return connection.register_object<PcEngineCdServer> (
                     @"$path$name", server
                 );

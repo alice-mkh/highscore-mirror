@@ -36,14 +36,14 @@ public class Highscore.RunnerServer : Object {
         var platform = runner.core.platform;
 
         register_platform_server (
-            runner.core, platform, connection,
+            runner, platform, connection,
             "/org/gnome/World/Highscore2/Runner/"
         );
 
         var base_platform = platform.get_base_platform ();
         if (base_platform != platform) {
             register_platform_server (
-                runner.core, base_platform, connection,
+                runner, base_platform, connection,
                 "/org/gnome/World/Highscore2/Runner/"
             );
         }
