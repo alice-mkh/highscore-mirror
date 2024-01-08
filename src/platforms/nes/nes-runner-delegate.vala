@@ -37,9 +37,9 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var nes_proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.platform_proxy as Proxy;
 
-        accessory = yield nes_proxy.get_accessory ();
+        accessory = yield proxy.get_accessory ();
 
         var screen = new Screen (0, {{ 0, 0 }, { 1, 1 }});
 
@@ -50,7 +50,7 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
         runner.set_screens ({ screen });
 
-        has_mic = yield nes_proxy.get_has_mic ();
+        has_mic = yield proxy.get_has_mic ();
     }
 
     public override async void after_reset () throws Error {
@@ -149,3 +149,4 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         return mic_button;
     }
 }
+

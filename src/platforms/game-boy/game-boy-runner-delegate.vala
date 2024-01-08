@@ -31,12 +31,12 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         button_mapping[Gamepad.Button.SELECT] = SELECT;
 
         notify["palette"].connect (() => {
-            var gb_proxy = runner.platform_proxy as Proxy;
+            var proxy = runner.platform_proxy as Proxy;
             var metadata = runner.game.metadata as Metadata;
 
             var colors = parse_palette_with_overrides (metadata, palette);
 
-            gb_proxy.set_palette.begin (colors);
+            proxy.set_palette.begin (colors);
         });
     }
 
@@ -66,7 +66,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void before_reset () throws Error {
-        var gb_proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.platform_proxy as Proxy;
         var metadata = runner.game.metadata as Metadata;
 
         if (metadata.supports_gbc) {
@@ -75,7 +75,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             else
                 model = GAME_BOY_COLOR;
 
-            yield gb_proxy.set_palette (Palette.DEFAULT_GBC_PALETTE.get_colors ());
+            yield proxy.set_palette (Palette.DEFAULT_GBC_PALETTE.get_colors ());
 
             has_palettes = false;
         } else if (metadata.supports_sgb) {
@@ -88,7 +88,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             if (sgb_palette == null)
                 sgb_palette = Palette.DEFAULT_SGB_PALETTE;
 
-            yield gb_proxy.set_palette (sgb_palette.get_colors ());
+            yield proxy.set_palette (sgb_palette.get_colors ());
 
             has_palettes = false;
         } else {
@@ -107,7 +107,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             has_palettes = true;
         }
 
-        yield gb_proxy.set_model (model);
+        yield proxy.set_model (model);
     }
 
     public override async void save_state (KeyFile metadata) throws Error {
@@ -138,7 +138,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override async void load_state (KeyFile metadata) throws Error {
         var game_metadata = runner.game.metadata as Metadata;
-        var gb_proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.platform_proxy as Proxy;
         var model_str = metadata.get_string ("Game Boy", "Model");
 
         if (model_str == "Game Boy") {
@@ -158,18 +158,18 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             critical ("Unknown Game Boy model: %s", model_str);
         }
 
-        yield gb_proxy.set_model (model);
+        yield proxy.set_model (model);
 
         if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2) {
             var sgb_palette = game_metadata.get_special_sgb_palette ();
             if (sgb_palette == null)
                 sgb_palette = Palette.DEFAULT_SGB_PALETTE;
 
-            yield gb_proxy.set_palette (sgb_palette.get_colors ());
+            yield proxy.set_palette (sgb_palette.get_colors ());
         }
 
         if (model == GAME_BOY_COLOR || model == GAME_BOY_ADVANCE)
-            yield gb_proxy.set_palette (Palette.DEFAULT_GBC_PALETTE.get_colors ());
+            yield proxy.set_palette (Palette.DEFAULT_GBC_PALETTE.get_colors ());
 
         if (model == GAME_BOY || model == GAME_BOY_POCKET) {
             palette = "grayscale";

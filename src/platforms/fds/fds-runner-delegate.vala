@@ -6,30 +6,30 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
 
     construct {
         notify["side"].connect (() => {
-            var fds_proxy = runner.addon_proxy as Proxy;
-            fds_proxy.set_side.begin (side);
+            var proxy = runner.addon_proxy as Proxy;
+            proxy.set_side.begin (side);
         });
     }
 
     public override async void before_load () throws Error {
         yield base.before_load ();
 
-        var fds_proxy = runner.addon_proxy as Proxy;
+        var proxy = runner.addon_proxy as Proxy;
 
         var data_dir = Environment.get_user_data_dir ();
         var bios_path = Path.build_filename (data_dir, "highscore", "bios", "disksys.rom");
         var bios_file = File.new_for_path (bios_path);
 
         if (bios_file.query_exists ())
-            yield fds_proxy.set_bios_path (bios_file.get_path ());
+            yield proxy.set_bios_path (bios_file.get_path ());
     }
 
     public override async void after_load () throws Error {
         yield base.after_load ();
 
-        var fds_proxy = runner.addon_proxy as Proxy;
+        var proxy = runner.addon_proxy as Proxy;
 
-        n_sides = yield fds_proxy.get_n_sides ();
+        n_sides = yield proxy.get_n_sides ();
     }
 
     public override async void after_reset () throws Error {
@@ -41,9 +41,9 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
     public override async void load_state (KeyFile metadata) throws Error {
         yield base.load_state (metadata);
 
-        var fds_proxy = runner.addon_proxy as Proxy;
+        var proxy = runner.addon_proxy as Proxy;
 
-        side = yield fds_proxy.get_side ();
+        side = yield proxy.get_side ();
     }
 
     public override Gtk.Widget? create_header_widget () {

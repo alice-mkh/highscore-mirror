@@ -54,10 +54,10 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var atari_proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.platform_proxy as Proxy;
 
-        controllers[0] = yield atari_proxy.get_controller (0);
-        controllers[1] = yield atari_proxy.get_controller (1);
+        controllers[0] = yield proxy.get_controller (0);
+        controllers[1] = yield proxy.get_controller (1);
 
         if (controllers[0] == LIGHTGUN || controllers[1] == LIGHTGUN) {
             runner.uses_pointer = true;
@@ -69,10 +69,10 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_reset () throws Error {
-        var atari_proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.platform_proxy as Proxy;
 
-        left_difficulty = yield atari_proxy.get_default_difficulty (0);
-        right_difficulty = yield atari_proxy.get_default_difficulty (1);
+        left_difficulty = yield proxy.get_default_difficulty (0);
+        right_difficulty = yield proxy.get_default_difficulty (1);
     }
 
     public override async void save_state (KeyFile metadata) throws Error {
@@ -252,16 +252,16 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
             "right-difficulty", menu, "right-difficulty", BIDIRECTIONAL | SYNC_CREATE
         );
         menu.pause.connect (() => {
-            var atari_proxy = runner.platform_proxy as Proxy;
-            atari_proxy.press_pause.begin ();
+            var proxy = runner.platform_proxy as Proxy;
+            proxy.press_pause.begin ();
         });
         menu.select.connect (() => {
-            var atari_proxy = runner.platform_proxy as Proxy;
-            atari_proxy.press_select.begin ();
+            var proxy = runner.platform_proxy as Proxy;
+            proxy.press_select.begin ();
         });
         menu.reset.connect (() => {
-            var atari_proxy = runner.platform_proxy as Proxy;
-            atari_proxy.press_reset.begin ();
+            var proxy = runner.platform_proxy as Proxy;
+            proxy.press_reset.begin ();
         });
 
         return menu;

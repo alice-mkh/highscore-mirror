@@ -51,9 +51,9 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var n64_proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.platform_proxy as Proxy;
 
-        yield n64_proxy.set_controller_present (0, true);
+        yield proxy.set_controller_present (0, true);
     }
 
     private void set_gamepad_button_state (int player, Hs.Nintendo64Button button, bool pressed) {
