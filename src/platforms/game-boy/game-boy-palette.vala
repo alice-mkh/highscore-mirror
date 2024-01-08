@@ -1,11 +1,55 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 namespace Highscore.GameBoyPalette {
-    // Copied from mGBA
-    public const int[] GRAYSCALE       = { 0xF8F8F8, 0xA8A8A8, 0x505050, 0x000000 };
-    public const int[] GAME_BOY        = { 0x88A048, 0x486830, 0x284020, 0x182808 };
-    public const int[] GAME_BOY_POCKET = { 0xA0B0A0, 0x809880, 0x486050, 0x182820 };
-    public const int[] GAME_BOY_LIGHT  = { 0x78F0F8, 0x58E0E0, 0x18B0A8, 0x007870 };
+    private static Regex? sgb_regex = null;
+    private static Regex? gbc_regex = null;
+
+    private struct SimplePaletteInfo {
+        int colors[4];
+        string id;
+        string name;
+    }
+
+    // Values copied from mGBA
+    private const SimplePaletteInfo[] SIMPLE_PALETTES = {
+        {{ 0xF8F8F8, 0xA8A8A8, 0x505050, 0x000000 }, "grayscale", N_("Grayscale") },
+        {{ 0x88A048, 0x486830, 0x284020, 0x182808 }, "dmg",       N_("Game Boy") },
+        {{ 0xA0B0A0, 0x809880, 0x486050, 0x182820 }, "pocket",    N_("Game Boy Pocket") },
+        {{ 0x78F0F8, 0x58E0E0, 0x18B0A8, 0x007870 }, "light",     N_("Game Boy Light") },
+    };
+
+    public enum SimplePalette {
+        GRAYSCALE, GAME_BOY, GAME_BOY_POCKET, GAME_BOY_LIGHT;
+
+        public int[] get_colors () {
+            return SIMPLE_PALETTES[this].colors;
+        }
+
+        public string get_id () {
+            return SIMPLE_PALETTES[this].id;
+        }
+
+        public string get_name () {
+            return SIMPLE_PALETTES[this].name;
+        }
+
+        public static SimplePalette[] all () {
+            return {
+                GRAYSCALE, GAME_BOY, GAME_BOY_POCKET, GAME_BOY_LIGHT,
+            };
+        }
+
+        public static SimplePalette? parse (string str) {
+            for (int i = 0; i < SIMPLE_PALETTES.length; i++) {
+                var palette = SIMPLE_PALETTES[i];
+
+                if (str == palette.id)
+                    return i;
+            }
+
+            return null;
+        }
+    }
 
     // Extracted from Super Game Boy screenshots
     private const int[] SGB_PALETTES = {
@@ -61,6 +105,19 @@ namespace Highscore.GameBoyPalette {
             };
         }
 
+        public string get_id () {
+            var name = get_name ();
+
+            return @"sgb($name)";
+        }
+
+        public string get_name () {
+            char column = 'A' + (char) this % 8;
+            int row = this / 8 + 1;
+
+            return @"$row-$column";
+        }
+
         public static SgbPalette[] all () {
             return {
                 1_A, 1_B, 1_C, 1_D, 1_E, 1_F, 1_G, 1_H,
@@ -68,6 +125,29 @@ namespace Highscore.GameBoyPalette {
                 3_A, 3_B, 3_C, 3_D, 3_E, 3_F, 3_G, 3_H,
                 4_A, 4_B, 4_C, 4_D, 4_E, 4_F, 4_G, 4_H,
             };
+        }
+
+        public static SgbPalette? parse (string str) {
+            if (str == "sgb-default")
+                return 1_A;
+
+            if (sgb_regex == null) {
+                try {
+                    sgb_regex = new Regex ("sgb\\(([1-8])-([A-H])\\)");
+                } catch (Error e) {
+                    error ("Invalid regex: %s", e.message);
+                }
+            }
+
+            MatchInfo info;
+            if (sgb_regex.match (str, 0, out info)) {
+                int row = info.fetch (1)[0] - '1';
+                int column = info.fetch (2)[0] - 'A';
+
+                return row * 8 + column;
+            }
+
+            return null;
         }
     }
 
@@ -203,7 +283,7 @@ namespace Highscore.GameBoyPalette {
         public int[] get_colors () {
             if (entry > MAX_GBC_ENTRY || shuffle_flags > MAX_GBC_FLAGS) {
                 critical ("Invalid GBC palette: %u / %u", entry, shuffle_flags);
-                return GRAYSCALE;
+                return SimplePalette.GRAYSCALE.get_colors ();
             }
 
             int entry_start = entry * 12;
@@ -255,6 +335,20 @@ namespace Highscore.GameBoyPalette {
             return get_palette ().get_colors ();
         }
 
+        public string get_id () {
+            string[] directions = { "down", "left", "up", "right" };
+            string[] buttons = { "", "-a", "-b" };
+
+            return "gbc(%s%s)".printf (directions[this % 4], buttons[this / 4]);
+        }
+
+        public string get_name () {
+            string[] directions = { _("Down"), _("Left"), _("Up"), _("Right") };
+            string[] buttons = { "", "+A", "+B" };
+
+            return "%s%s".printf (directions[this % 4], buttons[this / 4]);
+        }
+
         public int get_preview_bg_color () {
             return MANUAL_GBC_PALETTE_INFO[this].preview_bg_color;
         }
@@ -269,6 +363,51 @@ namespace Highscore.GameBoyPalette {
                 UP_A, LEFT_A, DOWN_A, RIGHT_A,
                 UP_B, LEFT_B, DOWN_B, RIGHT_B
             };
+        }
+
+        public static ManualGbcPalette? parse (string str) {
+            if (str == "gbc-default")
+                return RIGHT_A;
+
+            if (gbc_regex == null) {
+                try {
+                    gbc_regex = new Regex ("gbc\\((up|left|down|right)(-[ab])?\\)");
+                } catch (Error e) {
+                    error ("Invalid regex: %s", e.message);
+                }
+            }
+
+            MatchInfo info;
+            if (gbc_regex.match (str, 0, out info)) {
+                string dir = info.fetch (1);
+                string mod = info.fetch (2);
+
+                int dir_index;
+                if (dir == "up")
+                    dir_index = 0;
+                else if (dir == "left")
+                    dir_index = 1;
+                else if (dir == "down")
+                    dir_index = 2;
+                else if (dir == "right")
+                    dir_index = 3;
+                else
+                    assert_not_reached ();
+
+                int mod_index;
+                if (mod == "")
+                    mod_index = 0;
+                else if (mod == "-a")
+                    mod_index = 1;
+                else if (mod == "-b")
+                    mod_index = 2;
+                else
+                    assert_not_reached ();
+
+                return mod_index * 4 + dir_index;
+            }
+
+            return null;
         }
     }
 
@@ -295,4 +434,38 @@ namespace Highscore.GameBoyPalette {
     };
 
     public const ManualGbcPalette DEFAULT_GBC_PALETTE = RIGHT_A;
+
+    public bool parse (
+        string str,
+        out int[]? colors = null,
+        out SimplePalette? simple = null,
+        out ManualGbcPalette? gbc = null,
+        out SgbPalette? sgb = null
+    ) {
+        simple = SimplePalette.parse (str);
+        gbc = null;
+        sgb = null;
+
+        if (simple != null) {
+            colors = simple.get_colors ();
+            return true;
+        }
+
+        gbc = ManualGbcPalette.parse (str);
+
+        if (gbc != null) {
+            colors = gbc.get_colors ();
+            return true;
+        }
+
+        sgb = SgbPalette.parse (str);
+
+        if (sgb != null) {
+            colors = sgb.get_colors ();
+            return true;
+        }
+
+        colors = SimplePalette.GRAYSCALE.get_colors ();
+        return false;
+    }
 }

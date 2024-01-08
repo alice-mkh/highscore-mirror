@@ -25,7 +25,7 @@
                       <class name="palettes-box"/>
                     </style>
                     <child>
-                      <object class="GtkFlowBox" id="main_flowbox">
+                      <object class="GtkFlowBox" id="simple_flowbox">
                         <property name="halign">start</property>
                         <property name="column-spacing">12</property>
                         <property name="row-spacing">12</property>

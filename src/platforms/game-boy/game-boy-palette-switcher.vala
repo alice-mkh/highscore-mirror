@@ -4,7 +4,11 @@ public class Highscore.PaletteCard : Gtk.FlowBoxChild {
     public string id { get; private set; }
     private int[] colors;
 
-    public PaletteCard (string id, string name, int[] colors) {
+    public PaletteCard (string id, string name, owned int[]? colors = null) {
+        if (colors == null)
+            GameBoyPalette.parse (id, out colors);
+
+        assert (colors != null);
         assert (colors.length == 4 || colors.length == 12);
 
         this.id = id;
@@ -73,30 +77,13 @@ public class Highscore.PaletteCard : Gtk.FlowBoxChild {
 public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
     public GameBoyGame game { get; construct; }
 
-    private static Regex gbc_regex;
-    private static Regex sgb_regex;
-
-    private string _palette;
-    public string palette {
+    private string? _palette;
+    public string? palette {
         get { return _palette; }
         set {
-            if (value == "grayscale") {
-                select_palette (grayscale);
-                return;
-            }
-
-            if (value == "dmg") {
-                select_palette (dmg);
-                return;
-            }
-
-            if (value == "pocket") {
-                select_palette (pocket);
-                return;
-            }
-
-            if (value == "light") {
-                select_palette (light);
+            if (value == null) {
+                _palette = value;
+                sync_selection ();
                 return;
             }
 
@@ -106,17 +93,10 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
                     return;
                 }
 
-                select_palette (gbc["gbc(right-a)"]);
-                return;
-            }
-
-            if (value == "gbc-default") {
-                select_palette (gbc["gbc(right-a)"]);
-                return;
-            }
-
-            if (value == "sgb-default") {
-                select_palette (sgb["sgb(1-A)"]);
+                var card = sgb_flowbox.get_child_at_index (
+                    GameBoyPalette.DEFAULT_GBC_PALETTE
+                ) as PaletteCard;
+                select_palette (card);
                 return;
             }
 
@@ -126,35 +106,47 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
                     return;
                 }
 
-                select_palette (sgb["sgb(1-A)"]);
+                var card = sgb_flowbox.get_child_at_index (
+                    GameBoyPalette.DEFAULT_SGB_PALETTE
+                ) as PaletteCard;
+                select_palette (card);
                 return;
             }
 
-            if (gbc_regex == null || sgb_regex == null) {
-                try {
-                    gbc_regex = new Regex ("gbc\\((up|left|down|right)(-[ab])?\\)");
-                    sgb_regex = new Regex ("sgb\\([1-8]-[A-H]\\)");
-                } catch (Error e) {
-                    error ("Invalid regex: %s", e.message);
-                }
-            }
-            if (gbc_regex.match (value, 0, null)) {
-                select_palette (gbc[value]);
+            GameBoyPalette.SimplePalette? simple;
+            GameBoyPalette.ManualGbcPalette? gbc;
+            GameBoyPalette.SgbPalette? sgb;
+
+            if (!GameBoyPalette.parse (value, null, out simple, out gbc, out sgb)) {
+                _palette = value;
+                critical ("Unknown palette ID: %s", value);
                 return;
             }
 
-            if (sgb_regex.match (value, 0, null)) {
-                select_palette (sgb[value]);
+            if (simple != null) {
+                var card = simple_flowbox.get_child_at_index (simple) as PaletteCard;
+                select_palette (card);
                 return;
             }
 
-            _palette = value;
-            critical ("Unknown palette ID: %s", value);
+            if (gbc != null) {
+                var card = gbc_flowbox.get_child_at_index (gbc) as PaletteCard;
+                select_palette (card);
+                return;
+            }
+
+            if (sgb != null) {
+                var card = sgb_flowbox.get_child_at_index (sgb) as PaletteCard;
+                select_palette (card);
+                return;
+            }
+
+            assert_not_reached ();
         }
     }
 
     [GtkChild]
-    private unowned Gtk.FlowBox main_flowbox;
+    private unowned Gtk.FlowBox simple_flowbox;
     [GtkChild]
     private unowned Gtk.FlowBox special_flowbox;
     [GtkChild]
@@ -162,14 +154,8 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
     [GtkChild]
     private unowned Gtk.FlowBox sgb_flowbox;
 
-    private PaletteCard grayscale;
-    private PaletteCard dmg;
-    private PaletteCard pocket;
-    private PaletteCard light;
     private PaletteCard gbc_special;
     private PaletteCard sgb_special;
-    private HashTable<string, PaletteCard> gbc;
-    private HashTable<string, PaletteCard> sgb;
 
     private PaletteCard current_card;
 
@@ -178,24 +164,14 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
     }
 
     construct {
-        gbc = new HashTable<string, PaletteCard> (str_hash, str_equal);
-        sgb = new HashTable<string, PaletteCard> (str_hash, str_equal);
-
         var gbc_palette = game.get_special_gbc_palette ();
         var sgb_palette = game.get_special_sgb_palette ();
 
-        main_flowbox.append (grayscale = new PaletteCard (
-            "grayscale", _("Grayscale"), GameBoyPalette.GRAYSCALE
-        ));
-        main_flowbox.append (dmg = new PaletteCard (
-            "dmg", _("Game Boy"), GameBoyPalette.GAME_BOY
-        ));
-        main_flowbox.append (pocket = new PaletteCard (
-            "pocket", _("Game Boy Pocket"), GameBoyPalette.GAME_BOY_POCKET
-        ));
-        main_flowbox.append (light = new PaletteCard (
-            "light", _("Game Boy Light"), GameBoyPalette.GAME_BOY_LIGHT
-        ));
+        foreach (var palette in GameBoyPalette.SimplePalette.all ()) {
+            simple_flowbox.append (new PaletteCard (
+                palette.get_id (), palette.get_name ()
+            ));
+        }
 
         if (gbc_palette != null) {
             special_flowbox.append (gbc_special = new PaletteCard (
@@ -219,39 +195,28 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
         special_flowbox.visible = gbc_palette != null || sgb_palette != null;
 
         foreach (var palette in GameBoyPalette.ManualGbcPalette.all ()) {
-            string[] directions_name = { _("Down"), _("Left"), _("Up"), _("Right") };
-            string[] buttons_name = { "", "+A", "+B" };
-
-            string[] directions_id = { "down", "left", "up", "right" };
-            string[] buttons_id = { "", "-a", "-b" };
-
-            var name = "%s%s".printf (directions_name[palette % 4], buttons_name[palette / 4]);
-            var id = "gbc(%s%s)".printf (directions_id[palette % 4], buttons_id[palette / 4]);
+            var name = palette.get_name ();
 
             if (gbc_palette == null && palette == GameBoyPalette.DEFAULT_GBC_PALETTE)
                 name = _("%s (Default)").printf (name);
 
-            gbc[id] = new PaletteCard (id, name, palette.get_colors ());
-
-            gbc_flowbox.append (gbc[id]);
+            gbc_flowbox.append (new PaletteCard (
+                palette.get_id (), name, palette.get_colors ()
+            ));
         }
 
         foreach (var palette in GameBoyPalette.SgbPalette.all ()) {
-            char column = 'A' + (char) palette % 8;
-            int row = palette / 8 + 1;
-
-            string name = @"$row-$column";
-            string id = @"sgb($name)";
+            string name = palette.get_name ();
 
             if (sgb_palette == null && palette == GameBoyPalette.DEFAULT_SGB_PALETTE)
                 name = _("%s (Default)").printf (name);
 
-            sgb[id] = new PaletteCard (id, name, palette.get_colors ());
-
-            sgb_flowbox.append (sgb[id]);
+            sgb_flowbox.append (new PaletteCard (
+                palette.get_id (), name, palette.get_colors ()
+            ));
         }
 
-        _palette = "grayscale";
+        palette = "grayscale";
     }
 
     [GtkCallback]
@@ -270,7 +235,7 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
 
     private void sync_selection () {
         Gtk.FlowBox[] flowboxes = {
-            main_flowbox, special_flowbox, gbc_flowbox, sgb_flowbox
+            simple_flowbox, special_flowbox, gbc_flowbox, sgb_flowbox
         };
 
         foreach (var flowbox in flowboxes) {
