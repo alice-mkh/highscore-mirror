@@ -14,13 +14,13 @@ public class Highscore.Atari2600SwitchMenu : Adw.Bin {
 
     construct {
         notify["tv-type"].connect (() => {
-            icon.set_switch_state (0, (bool) tv_type);
+            icon.set_switch_state (0, tv_type == BLACK_WHITE);
         });
         notify["left-difficulty"].connect (() => {
-            icon.set_switch_state (1, (bool) left_difficulty);
+            icon.set_switch_state (1, left_difficulty == BEGINNER);
         });
         notify["right-difficulty"].connect (() => {
-            icon.set_switch_state (2, (bool) right_difficulty);
+            icon.set_switch_state (2, right_difficulty == BEGINNER);
         });
     }
 
