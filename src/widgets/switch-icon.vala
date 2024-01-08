@@ -1,10 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.SwitchIcon : Gtk.Widget {
-    private static int SPACING = 4;
-    private static int SWITCH_WIDTH = 8;
-    private static int SWITCH_HEIGHT = 16;
-    private static int SLIDER_SIZE = 4;
+    public static int SPACING = 4;
+    public static int SWITCH_WIDTH = 8;
+    public static int SWITCH_HEIGHT = 16;
+    public static int SLIDER_SIZE = 4;
 
     public uint n_switches { get; construct; default = 2; }
 
