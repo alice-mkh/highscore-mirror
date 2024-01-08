@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.Runner : Object {
+    public delegate void AdjustInputStateFunc (Hs.InputState* state);
+
     private class Frontend : Object, Hs.Frontend {
         private weak Runner runner;
 
@@ -90,6 +92,8 @@ public class Highscore.Runner : Object {
 
     private Frontend frontend;
 
+    private List<void*> scheduled_adjusts;
+
     public Runner (Hs.Core core, SharedVideoBuffer video_buffer, SharedInputBuffer input_buffer) {
         this.core = core;
         this.video_buffer = video_buffer;
@@ -99,6 +103,8 @@ public class Highscore.Runner : Object {
         core.frontend = frontend;
 
         player = new PaPlayer ();
+
+        scheduled_adjusts = new List<void*> ();
     }
 
     ~Runner () {
@@ -155,6 +161,13 @@ public class Highscore.Runner : Object {
             return false;
 
         var state = input_buffer.copy_input_state ();
+
+        foreach (var data in scheduled_adjusts) {
+            var func = (AdjustInputStateFunc) data;
+            func (&state);
+        }
+
+        scheduled_adjusts = new List<void*> ();
 
         if (renderer != null && renderer.lock_during_frame ())
             video_buffer.lock ();
@@ -229,6 +242,8 @@ public class Highscore.Runner : Object {
     public async void load_state (string path) throws Error {
         yield core.load_state (path, null);
     }
+
+    public void schedule_adjust_input_state (AdjustInputStateFunc func) {
+        scheduled_adjusts.append ((void*) func);
+    }
 }
-
-
