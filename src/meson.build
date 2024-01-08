@@ -3,6 +3,7 @@ highscore_sources = [
 
   'platforms/atari-2600/atari-2600-proxy.vala',
   'platforms/atari-2600/atari-2600-runner-delegate.vala',
+  'platforms/atari-2600/atari-2600-switch-menu.vala',
 
   'platforms/atari-7800/atari-7800-proxy.vala',
   'platforms/atari-7800/atari-7800-runner-delegate.vala',
@@ -74,6 +75,8 @@ highscore_sources = [
   'utils/fingerprint.vala',
   'utils/grep.vala',
   'utils/unicode.vala',
+
+  'widgets/switch-icon.vala',
 
   'application.vala',
   'core-register.vala',

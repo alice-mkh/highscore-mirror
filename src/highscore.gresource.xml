@@ -8,6 +8,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/toggle-screen-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/wonderswan-portrait-symbolic.svg</file>
 
+    <file preprocess="xml-stripblanks">platforms/atari-2600/atari-2600-switch-menu.ui</file>
     <file preprocess="xml-stripblanks">platforms/game-boy/game-boy-palette-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>

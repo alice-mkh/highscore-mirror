@@ -5,8 +5,50 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
     private HashTable<Gamepad.Button, Hs.Atari2600JoystickButton> button_mapping;
 
     private Hs.Atari2600Controller controllers[2];
-    private Hs.Atari2600TVType tv_type;
     private Hs.Atari2600Difficulty difficulty[2];
+
+    private Hs.Atari2600TVType _tv_type;
+    public Hs.Atari2600TVType tv_type {
+        get { return _tv_type; }
+        set {
+            if (tv_type == value)
+                return;
+
+            _tv_type = value;
+
+            runner.input_buffer.modify_input_state (state => {
+                state->atari_2600.tv_type = tv_type;
+            });
+        }
+    }
+
+    public Hs.Atari2600Difficulty left_difficulty {
+        get { return difficulty[0]; }
+        set {
+            if (left_difficulty == value)
+                return;
+
+            difficulty[0] = value;
+
+            runner.input_buffer.modify_input_state (state => {
+                state->atari_2600.difficulty[0] = left_difficulty;
+            });
+        }
+    }
+
+    public Hs.Atari2600Difficulty right_difficulty {
+        get { return difficulty[1]; }
+        set {
+            if (right_difficulty == value)
+                return;
+
+            difficulty[1] = value;
+
+            runner.input_buffer.modify_input_state (state => {
+                state->atari_2600.difficulty[1] = right_difficulty;
+            });
+        }
+    }
 
     private bool left_pressed;
     private bool right_pressed;
@@ -42,9 +84,9 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
     public override async void after_reset () throws Error {
         var atari_proxy = runner.platform_proxy as Atari2600Proxy;
 
-        set_tv_type (COLOR);
-        set_difficulty (0, yield atari_proxy.get_default_difficulty (0));
-        set_difficulty (1, yield atari_proxy.get_default_difficulty (1));
+        tv_type = COLOR;
+        left_difficulty = yield atari_proxy.get_default_difficulty (0);
+        right_difficulty = yield atari_proxy.get_default_difficulty (1);
     }
 
     public override async void save_state (KeyFile metadata) throws Error {
@@ -68,7 +110,7 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
             var name = names[i];
             var diff_str = "";
 
-            switch (difficulty[0]) {
+            switch (difficulty[i]) {
                 case ADVANCED:
                     diff_str = "Advanced";
                     break;
@@ -84,7 +126,6 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
     }
 
     public override async void load_state (KeyFile metadata) throws Error {
-        Hs.Atari2600TVType tv_type;
         string tv_type_str;
 
         try {
@@ -101,8 +142,6 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
             warning ("Unsupported Atari 2600 TV type: %s", tv_type_str);
             tv_type = COLOR;
         }
-
-        set_tv_type (tv_type);
 
         string[] names = { "Left", "Right" };
         for (int i = 0; i < Hs.ATARI_2600_MAX_PLAYERS; i++) {
@@ -125,7 +164,10 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
                 diff = ADVANCED;
             }
 
-            set_difficulty (i, diff);
+            if (i == 0)
+                left_difficulty = diff;
+            else
+                right_difficulty = diff;
         }
     }
 
@@ -156,20 +198,6 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
     private void set_paddle_axis_state (uint player, double axis) {
         runner.input_buffer.modify_input_state (state => {
             state->atari_2600.paddle_axis[player] = axis;
-        });
-    }
-
-    private void set_tv_type (Hs.Atari2600TVType type) {
-        tv_type = type;
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_2600.tv_type = type;
-        });
-    }
-
-    private void set_difficulty (uint player, Hs.Atari2600Difficulty difficulty) {
-        this.difficulty[player] = difficulty;
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_2600.difficulty[player] = difficulty;
         });
     }
 
@@ -273,19 +301,19 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
         }
 
         if (keycode == Linux.Input.KEY_1)
-            set_tv_type (COLOR);
+            tv_type = COLOR;
         if (keycode == Linux.Input.KEY_2)
-            set_tv_type (BLACK_WHITE);
+            tv_type = BLACK_WHITE;
 
         if (keycode == Linux.Input.KEY_3)
-            set_difficulty (0, ADVANCED);
+            left_difficulty = ADVANCED;
         if (keycode == Linux.Input.KEY_4)
-            set_difficulty (0, BEGINNER);
+            left_difficulty = BEGINNER;
 
         if (keycode == Linux.Input.KEY_5)
-            set_difficulty (1, ADVANCED);
+            right_difficulty = ADVANCED;
         if (keycode == Linux.Input.KEY_6)
-            set_difficulty (1, BEGINNER);
+            right_difficulty = BEGINNER;
 
         if (keycode == Linux.Input.KEY_BACKSPACE)
             set_select_switch_state (false);
@@ -346,19 +374,19 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
         }
 
         if (button == L3)
-            set_tv_type (COLOR);
+            tv_type = COLOR;
         if (button == R3)
-            set_tv_type (BLACK_WHITE);
+            tv_type = BLACK_WHITE;
 
         if (button == L)
-            set_difficulty (0, ADVANCED);
+            left_difficulty = ADVANCED;
         if (button == L2)
-            set_difficulty (0, BEGINNER);
+            left_difficulty = BEGINNER;
 
         if (button == R)
-            set_difficulty (1, ADVANCED);
+            right_difficulty = ADVANCED;
         if (button == R2)
-            set_difficulty (1, BEGINNER);
+            right_difficulty = BEGINNER;
 
         if (button == SELECT)
             set_select_switch_state (false);
@@ -377,5 +405,29 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
                 update_axis ();
                 break;
         }
+    }
+
+    public override Gtk.Widget? get_header_widget () {
+        var menu = new Atari2600SwitchMenu ();
+
+        bind_property (
+            "tv-type", menu, "tv-type", BIDIRECTIONAL | SYNC_CREATE
+        );
+        bind_property (
+            "left-difficulty", menu, "left-difficulty", BIDIRECTIONAL | SYNC_CREATE
+        );
+        bind_property (
+            "right-difficulty", menu, "right-difficulty", BIDIRECTIONAL | SYNC_CREATE
+        );
+        menu.game_select.connect (() => {
+            var atari_proxy = runner.platform_proxy as Atari2600Proxy;
+            atari_proxy.game_select.begin ();
+        });
+        menu.game_reset.connect (() => {
+            var atari_proxy = runner.platform_proxy as Atari2600Proxy;
+            atari_proxy.game_reset.begin ();
+        });
+
+        return menu;
     }
 }
