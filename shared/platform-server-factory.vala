@@ -32,6 +32,11 @@ namespace Highscore {
                 return connection.register_object<Nes.Server> (
                     @"$path$name", server
                 );
+            case MASTER_SYSTEM:
+                var server = Object.new (typeof (MasterSystem.Server), runner: runner, core: core, null) as MasterSystem.Server;
+                return connection.register_object<MasterSystem.Server> (
+                    @"$path$name", server
+                );
             case NINTENDO_64:
                 var server = Object.new (typeof (Nintendo64.Server), runner: runner, core: core, null) as Nintendo64.Server;
                 return connection.register_object<Nintendo64.Server> (
@@ -40,6 +45,11 @@ namespace Highscore {
             case PC_ENGINE_CD:
                 var server = Object.new (typeof (PcEngineCd.Server), runner: runner, core: core, null) as PcEngineCd.Server;
                 return connection.register_object<PcEngineCd.Server> (
+                    @"$path$name", server
+                );
+            case SG1000:
+                var server = Object.new (typeof (Sg1000.Server), runner: runner, core: core, null) as Sg1000.Server;
+                return connection.register_object<Sg1000.Server> (
                     @"$path$name", server
                 );
             default:
@@ -69,6 +79,10 @@ namespace Highscore {
                 return yield connection.get_proxy<GameBoy.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
+            case MASTER_SYSTEM:
+                return yield connection.get_proxy<MasterSystem.Proxy> (
+                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
+                );
             case NES:
                 return yield connection.get_proxy<Nes.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
@@ -79,6 +93,10 @@ namespace Highscore {
                 );
             case PC_ENGINE_CD:
                 return yield connection.get_proxy<PcEngineCd.Proxy> (
+                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
+                );
+            case SG1000:
+                return yield connection.get_proxy<Sg1000.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             default:

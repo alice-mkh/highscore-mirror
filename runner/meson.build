@@ -5,9 +5,11 @@ runner_sources = [
   'platforms/atari-7800.vala',
   'platforms/fds.vala',
   'platforms/game-boy.vala',
+  'platforms/master-system.vala',
   'platforms/nes.vala',
   'platforms/nintendo-64.vala',
   'platforms/pc-engine-cd.vala',
+  'platforms/sg-1000.vala',
 
   'core-module.vala',
   'frame-source.vala',

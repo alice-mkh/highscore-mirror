@@ -24,7 +24,10 @@ highscore_sources = [
 
   'platforms/game-boy-advance/game-boy-advance-runner-delegate.vala',
   'platforms/game-gear/game-gear-runner-delegate.vala',
+
+  'platforms/master-system/master-system-proxy.vala',
   'platforms/master-system/master-system-runner-delegate.vala',
+
   'platforms/neo-geo-pocket/neo-geo-pocket-runner-delegate.vala',
 
   'platforms/nes/nes-proxy.vala',
@@ -46,7 +49,9 @@ highscore_sources = [
   'platforms/pc-engine-cd/pc-engine-cd-proxy.vala',
   'platforms/pc-engine-cd/pc-engine-cd-runner-delegate.vala',
 
+  'platforms/sg-1000/sg-1000-proxy.vala',
   'platforms/sg-1000/sg-1000-runner-delegate.vala',
+
   'platforms/super-nes/super-nes-runner-delegate.vala',
 
   'platforms/virtual-boy/virtual-boy-parser.vala',
