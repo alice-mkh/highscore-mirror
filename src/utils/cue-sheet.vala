@@ -13,7 +13,7 @@ public class Highscore.CueSheet : Object {
         get { return tracks.length; }
     }
 
-    private CueSheetTrackNode[] tracks;
+    private TrackNode[] tracks;
 
     public CueSheet (File file) throws Error {
         _file = file;
@@ -21,7 +21,7 @@ public class Highscore.CueSheet : Object {
         parse ();
     }
 
-    public CueSheetTrackNode get_track (uint i) throws Error {
+    public TrackNode get_track (uint i) throws Error {
         if (i >= tracks.length)
             throw new CueSheetError.NOT_A_TRACK ("“%s” doesn’t have a track for index %u.", file.get_uri (), i);
 
@@ -75,7 +75,7 @@ public class Highscore.CueSheet : Object {
     private void parse () throws Error {
         var tokens = tokenize ();
 
-        CueSheetFileNode? latest_file = null;
+        FileNode? latest_file = null;
 
         size_t line = 1;
         for (size_t i = 0; i < tokens.length; line++)
@@ -99,7 +99,7 @@ public class Highscore.CueSheet : Object {
             }
     }
 
-    private CueSheetFileNode parse_file_line (ref string[] tokens, ref size_t i, size_t line) throws CueSheetError {
+    private FileNode parse_file_line (ref string[] tokens, ref size_t i, size_t line) throws CueSheetError {
         is_token ("FILE", ref tokens, ref i, line);
         var file_name = get_token (ref tokens, ref i, line);
         var file_format_string = get_optional_token (ref tokens, ref i, line);
@@ -110,14 +110,14 @@ public class Highscore.CueSheet : Object {
         var dir = file.get_parent ();
         var child_file = dir.get_child (file_name);
 
-        var file_format = CueSheetFileFormat.parse_string (file_format_string);
-        if (file_format == CueSheetFileFormat.INVALID)
+        var file_format = FileFormat.parse_string (file_format_string);
+        if (file_format == FileFormat.INVALID)
             throw new CueSheetError.INVALID_FILE_FORMAT ("%s:%lu: Invalid file format %s, expected a valid file format or none.", file.get_basename (), line, file_format_string);
 
-        return new CueSheetFileNode (child_file, file_format);
+        return new FileNode (child_file, file_format);
     }
 
-    private CueSheetTrackNode parse_track_line (ref string[] tokens, ref size_t i, size_t line, CueSheetFileNode? parent_file) throws CueSheetError {
+    private TrackNode parse_track_line (ref string[] tokens, ref size_t i, size_t line, FileNode? parent_file) throws CueSheetError {
         if (parent_file == null)
             throw new CueSheetError.UNEXPECTED_TOKEN ("%s:%lu: Unexpected token TRACK before a FILE token.", file.get_basename (), line);
 
@@ -130,11 +130,11 @@ public class Highscore.CueSheet : Object {
         if (track_number < 1 || track_number > 99)
             throw new CueSheetError.INVALID_TRACK_NUMBER ("%s:%lu: Invalid track number %s, expected a number in the 1-99 range.", file.get_basename (), line, track_number_string);
 
-        var track_mode = CueSheetTrackMode.parse_string (track_mode_string);
-        if (track_mode == CueSheetTrackMode.INVALID)
+        var track_mode = TrackMode.parse_string (track_mode_string);
+        if (track_mode == TrackMode.INVALID)
             throw new CueSheetError.INVALID_TRACK_MODE ("%s:%lu: Invalid track mode %s, expected a valid track mode.", file.get_basename (), line, track_mode_string);
 
-        return new CueSheetTrackNode (parent_file, track_number, track_mode);
+        return new TrackNode (parent_file, track_number, track_mode);
     }
 
     private void is_token (string expected_token, ref string[] tokens, ref size_t i, size_t line) throws CueSheetError {
@@ -173,9 +173,107 @@ public class Highscore.CueSheet : Object {
 
         i++;
     }
+
+    public enum FileFormat {
+        INVALID,
+        AIFF,
+        BINARY,
+        MOTOROLA,
+        MP3,
+        VORBIS,
+        WAVE,
+        UNKNOWN;
+
+        public static FileFormat parse_string (string? value) {
+            switch (value) {
+            case "AIFF":
+                return FileFormat.AIFF;
+            case "BINARY":
+                return FileFormat.BINARY;
+            case "MOTOROLA":
+                return FileFormat.MOTOROLA;
+            case "MP3":
+                return FileFormat.MP3;
+            case "VORBIS":
+                return FileFormat.VORBIS;
+            case "WAVE":
+                return FileFormat.WAVE;
+            case null:
+                return FileFormat.UNKNOWN;
+            default:
+                return FileFormat.INVALID;
+            }
+        }
+    }
+
+    public class FileNode : Object {
+        public string file_name { construct; get; }
+        public FileFormat file_format { construct; get; }
+
+        public File file { construct; get; }
+
+        public FileNode (File file, FileFormat file_format) {
+            Object (file: file, file_format: file_format);
+        }
+    }
+
+    public enum TrackMode {
+        INVALID,
+        AUDIO,
+        CDG,
+        MODE1_2048,
+        MODE1_2352,
+        MODE2_2336,
+        MODE2_2352,
+        CDI_2336,
+        CDI_2352;
+
+        public static TrackMode parse_string (string value) {
+            switch (value) {
+            case "AUDIO":
+                return TrackMode.AUDIO;
+            case "CDG":
+                return TrackMode.CDG;
+            case "MODE1/2048":
+                return TrackMode.MODE1_2048;
+            case "MODE1/2352":
+                return TrackMode.MODE1_2352;
+            case "MODE2/2336":
+                return TrackMode.MODE2_2336;
+            case "MODE2/2352":
+                return TrackMode.MODE2_2352;
+            case "CDI/2336":
+                return TrackMode.CDI_2336;
+            case "CDI/2352":
+                return TrackMode.CDI_2352;
+            default:
+                return TrackMode.INVALID;
+            }
+        }
+
+        public bool is_mode1 () {
+            switch (this) {
+            case TrackMode.MODE1_2048:
+            case TrackMode.MODE1_2352:
+                return true;
+            default:
+                return false;
+            }
+        }
+    }
+
+    public class TrackNode : Object {
+        public FileNode file { construct; get; }
+        public int track_number { construct; get; }
+        public TrackMode track_mode { construct; get; }
+
+        public TrackNode (FileNode file, int track_number, TrackMode track_mode) {
+            Object (file: file, track_number: track_number, track_mode: track_mode);
+        }
+    }
 }
 
-private errordomain Highscore.CueSheetError {
+private errordomain CueSheetError {
     UNEXPECTED_TOKEN,
     UNEXPECTED_EOL,
     UNEXPECTED_EOF,
@@ -183,102 +281,4 @@ private errordomain Highscore.CueSheetError {
     INVALID_TRACK_NUMBER,
     INVALID_TRACK_MODE,
     NOT_A_TRACK,
-}
-
-public enum Highscore.CueSheetFileFormat {
-    INVALID,
-    AIFF,
-    BINARY,
-    MOTOROLA,
-    MP3,
-    VORBIS,
-    WAVE,
-    UNKNOWN;
-
-    public static CueSheetFileFormat parse_string (string? value) {
-        switch (value) {
-        case "AIFF":
-            return CueSheetFileFormat.AIFF;
-        case "BINARY":
-            return CueSheetFileFormat.BINARY;
-        case "MOTOROLA":
-            return CueSheetFileFormat.MOTOROLA;
-        case "MP3":
-            return CueSheetFileFormat.MP3;
-        case "VORBIS":
-            return CueSheetFileFormat.VORBIS;
-        case "WAVE":
-            return CueSheetFileFormat.WAVE;
-        case null:
-            return CueSheetFileFormat.UNKNOWN;
-        default:
-            return CueSheetFileFormat.INVALID;
-        }
-    }
-}
-
-public class Highscore.CueSheetFileNode : Object {
-    public string file_name { construct; get; }
-    public CueSheetFileFormat file_format { construct; get; }
-
-    public File file { construct; get; }
-
-    public CueSheetFileNode (File file, CueSheetFileFormat file_format) {
-        Object (file: file, file_format: file_format);
-    }
-}
-
-public enum Highscore.CueSheetTrackMode {
-    INVALID,
-    AUDIO,
-    CDG,
-    MODE1_2048,
-    MODE1_2352,
-    MODE2_2336,
-    MODE2_2352,
-    CDI_2336,
-    CDI_2352;
-
-    public static CueSheetTrackMode parse_string (string value) {
-        switch (value) {
-        case "AUDIO":
-            return CueSheetTrackMode.AUDIO;
-        case "CDG":
-            return CueSheetTrackMode.CDG;
-        case "MODE1/2048":
-            return CueSheetTrackMode.MODE1_2048;
-        case "MODE1/2352":
-            return CueSheetTrackMode.MODE1_2352;
-        case "MODE2/2336":
-            return CueSheetTrackMode.MODE2_2336;
-        case "MODE2/2352":
-            return CueSheetTrackMode.MODE2_2352;
-        case "CDI/2336":
-            return CueSheetTrackMode.CDI_2336;
-        case "CDI/2352":
-            return CueSheetTrackMode.CDI_2352;
-        default:
-            return CueSheetTrackMode.INVALID;
-        }
-    }
-
-    public bool is_mode1 () {
-        switch (this) {
-        case CueSheetTrackMode.MODE1_2048:
-        case CueSheetTrackMode.MODE1_2352:
-            return true;
-        default:
-            return false;
-        }
-    }
-}
-
-public class Highscore.CueSheetTrackNode : Object {
-    public CueSheetFileNode file { construct; get; }
-    public int track_number { construct; get; }
-    public CueSheetTrackMode track_mode { construct; get; }
-
-    public CueSheetTrackNode (CueSheetFileNode file, int track_number, CueSheetTrackMode track_mode) {
-        Object (file: file, track_number: track_number, track_mode: track_mode);
-    }
 }
