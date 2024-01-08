@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public struct Highscore.GameBoyHeader {
+public struct Highscore.GameBoy.Header {
     string title;
     bool supports_sgb;
     bool supports_gbc;

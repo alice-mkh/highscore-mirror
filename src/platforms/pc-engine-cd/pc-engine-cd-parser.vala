@@ -1,10 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.PcEngineCdParser : GameParser {
+public class Highscore.PcEngineCd.Parser : GameParser {
     private const string CUE_MIME_TYPE = "application/x-cue";
     private const string CD_MAGIC_VALUE = "PC Engine CD-ROM SYSTEM";
 
-    public PcEngineCdParser (Platform platform, File file) {
+    public Parser (Platform platform, File file) {
         base (platform, file);
     }
 

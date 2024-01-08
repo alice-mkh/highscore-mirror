@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.MasterSystemRunnerDelegate : RunnerDelegate {
+public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.MasterSystemButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.MasterSystemButton> button_mapping;
 

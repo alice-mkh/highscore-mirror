@@ -8,38 +8,38 @@ namespace Highscore {
 
         switch (platform) {
             case ATARI_2600:
-                var server = Object.new (typeof (Atari2600Server), runner: runner, core: core, null) as Atari2600Server;
-                return connection.register_object<Atari2600Server> (
+                var server = Object.new (typeof (Atari2600.Server), runner: runner, core: core, null) as Atari2600.Server;
+                return connection.register_object<Atari2600.Server> (
                     @"$path$name", server
                 );
             case ATARI_7800:
-                var server = Object.new (typeof (Atari7800Server), runner: runner, core: core, null) as Atari7800Server;
-                return connection.register_object<Atari7800Server> (
+                var server = Object.new (typeof (Atari7800.Server), runner: runner, core: core, null) as Atari7800.Server;
+                return connection.register_object<Atari7800.Server> (
                     @"$path$name", server
                 );
             case FAMICOM_DISK_SYSTEM:
-                var server = Object.new (typeof (FdsServer), runner: runner, core: core, null) as FdsServer;
-                return connection.register_object<FdsServer> (
+                var server = Object.new (typeof (Fds.Server), runner: runner, core: core, null) as Fds.Server;
+                return connection.register_object<Fds.Server> (
                     @"$path$name", server
                 );
             case GAME_BOY:
-                var server = Object.new (typeof (GameBoyServer), runner: runner, core: core, null) as GameBoyServer;
-                return connection.register_object<GameBoyServer> (
+                var server = Object.new (typeof (GameBoy.Server), runner: runner, core: core, null) as GameBoy.Server;
+                return connection.register_object<GameBoy.Server> (
                     @"$path$name", server
                 );
             case NES:
-                var server = Object.new (typeof (NesServer), runner: runner, core: core, null) as NesServer;
-                return connection.register_object<NesServer> (
+                var server = Object.new (typeof (Nes.Server), runner: runner, core: core, null) as Nes.Server;
+                return connection.register_object<Nes.Server> (
                     @"$path$name", server
                 );
             case NINTENDO_64:
-                var server = Object.new (typeof (Nintendo64Server), runner: runner, core: core, null) as Nintendo64Server;
-                return connection.register_object<Nintendo64Server> (
+                var server = Object.new (typeof (Nintendo64.Server), runner: runner, core: core, null) as Nintendo64.Server;
+                return connection.register_object<Nintendo64.Server> (
                     @"$path$name", server
                 );
             case PC_ENGINE_CD:
-                var server = Object.new (typeof (PcEngineCdServer), runner: runner, core: core, null) as PcEngineCdServer;
-                return connection.register_object<PcEngineCdServer> (
+                var server = Object.new (typeof (PcEngineCd.Server), runner: runner, core: core, null) as PcEngineCd.Server;
+                return connection.register_object<PcEngineCd.Server> (
                     @"$path$name", server
                 );
             default:
@@ -54,31 +54,31 @@ namespace Highscore {
 
         switch (platform) {
             case ATARI_2600:
-                return yield connection.get_proxy<Atari2600Proxy> (
+                return yield connection.get_proxy<Atari2600.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case ATARI_7800:
-                return yield connection.get_proxy<Atari7800Proxy> (
+                return yield connection.get_proxy<Atari7800.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case FAMICOM_DISK_SYSTEM:
-                return yield connection.get_proxy<FdsProxy> (
+                return yield connection.get_proxy<Fds.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case GAME_BOY:
-                return yield connection.get_proxy<GameBoyProxy> (
+                return yield connection.get_proxy<GameBoy.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case NES:
-                return yield connection.get_proxy<NesProxy> (
+                return yield connection.get_proxy<Nes.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case NINTENDO_64:
-                return yield connection.get_proxy<Nintendo64Proxy> (
+                return yield connection.get_proxy<Nintendo64.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case PC_ENGINE_CD:
-                return yield connection.get_proxy<PcEngineCdProxy> (
+                return yield connection.get_proxy<PcEngineCd.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             default:

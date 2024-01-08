@@ -1,13 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 // Documentation: https://gbdev.io/pandocs/The_Cartridge_Header.html
-public class Highscore.NintendoDsParser : GameParser {
+public class Highscore.NintendoDs.Parser : GameParser {
     private const size_t GAME_CODE_OFFSET = 12;
     private const size_t GAME_CODE_LENGTH = 4;
 
-    private NintendoDsHeader header;
+    private Header header;
 
-    public NintendoDsParser (Platform platform, File file) {
+    public Parser (Platform platform, File file) {
         base (platform, file);
     }
 
@@ -26,11 +26,11 @@ public class Highscore.NintendoDsParser : GameParser {
         return true;
     }
 
-    public override Game create_game () throws Error {
+    public override Highscore.Game create_game () throws Error {
         var uid = get_uid ();
         var title = get_title ();
 
-        var game = new NintendoDsGame (
+        var game = new Game (
             file,
             platform,
             uid,

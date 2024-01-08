@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-namespace Highscore.NintendoDsOverrides {
+namespace Highscore.NintendoDs.Overrides {
     private const int DEFAULT_SCREEN_GAP = 80;
 
     private struct ScreenGapOverride {

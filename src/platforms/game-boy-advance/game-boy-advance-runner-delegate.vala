@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.GameBoyAdvanceRunnerDelegate : RunnerDelegate {
+public class Highscore.GameBoyAdvance.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.GameBoyAdvanceButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.GameBoyAdvanceButton> button_mapping;
 

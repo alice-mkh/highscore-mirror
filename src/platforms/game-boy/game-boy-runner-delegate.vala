@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
+public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.GameBoyButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.GameBoyButton> button_mapping;
 
@@ -31,8 +31,8 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
         button_mapping[Gamepad.Button.SELECT] = SELECT;
 
         notify["palette"].connect (() => {
-            var gb_proxy = runner.platform_proxy as GameBoyProxy;
-            var gb_game = runner.game as GameBoyGame;
+            var gb_proxy = runner.platform_proxy as Proxy;
+            var gb_game = runner.game as Game;
 
             int[] colors;
 
@@ -40,18 +40,18 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
                 var palette = gb_game.get_special_gbc_palette ();
 
                 if (palette == null)
-                    palette = GameBoyPalette.DEFAULT_GBC_PALETTE.get_palette ();
+                    palette = Palette.DEFAULT_GBC_PALETTE.get_palette ();
 
                 colors = palette.get_colors ();
             } else if (palette == "sgb-special") {
                 var palette = gb_game.get_special_sgb_palette ();
 
                 if (palette == null)
-                    palette = GameBoyPalette.DEFAULT_SGB_PALETTE;
+                    palette = Palette.DEFAULT_SGB_PALETTE;
 
                 colors = palette.get_colors ();
             } else {
-                GameBoyPalette.parse (palette, out colors);
+                Palette.parse (palette, out colors);
             }
 
             gb_proxy.set_palette.begin (colors);
@@ -59,8 +59,8 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
     }
 
     public override async void before_reset () throws Error {
-        var gb_proxy = runner.platform_proxy as GameBoyProxy;
-        var gb_game = runner.game as GameBoyGame;
+        var gb_proxy = runner.platform_proxy as Proxy;
+        var gb_game = runner.game as Game;
 
         if (gb_game.header.supports_gbc) {
             if (gb_game.is_gba_enhanced ())
@@ -68,7 +68,7 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
             else
                 model = GAME_BOY_COLOR;
 
-            yield gb_proxy.set_palette (GameBoyPalette.DEFAULT_GBC_PALETTE.get_colors ());
+            yield gb_proxy.set_palette (Palette.DEFAULT_GBC_PALETTE.get_colors ());
 
             has_palettes = false;
         } else if (gb_game.header.supports_sgb) {
@@ -79,7 +79,7 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
 
             var sgb_palette = gb_game.get_special_sgb_palette ();
             if (sgb_palette == null)
-                sgb_palette = GameBoyPalette.DEFAULT_SGB_PALETTE;
+                sgb_palette = Palette.DEFAULT_SGB_PALETTE;
 
             yield gb_proxy.set_palette (sgb_palette.get_colors ());
 
@@ -130,8 +130,8 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
     }
 
     public override async void load_state (KeyFile metadata) throws Error {
-        var gb_game = runner.game as GameBoyGame;
-        var gb_proxy = runner.platform_proxy as GameBoyProxy;
+        var gb_game = runner.game as Game;
+        var gb_proxy = runner.platform_proxy as Proxy;
         var model_str = metadata.get_string ("Game Boy", "Model");
 
         if (model_str == "Game Boy") {
@@ -156,13 +156,13 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
         if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2) {
             var sgb_palette = gb_game.get_special_sgb_palette ();
             if (sgb_palette == null)
-                sgb_palette = GameBoyPalette.DEFAULT_SGB_PALETTE;
+                sgb_palette = Palette.DEFAULT_SGB_PALETTE;
 
             yield gb_proxy.set_palette (sgb_palette.get_colors ());
         }
 
         if (model == GAME_BOY_COLOR || model == GAME_BOY_ADVANCE)
-            yield gb_proxy.set_palette (GameBoyPalette.DEFAULT_GBC_PALETTE.get_colors ());
+            yield gb_proxy.set_palette (Palette.DEFAULT_GBC_PALETTE.get_colors ());
 
         if (model == GAME_BOY || model == GAME_BOY_POCKET) {
             palette = "grayscale";
@@ -207,8 +207,8 @@ public class Highscore.GameBoyRunnerDelegate : RunnerDelegate {
     }
 
     public override Gtk.Widget? get_header_widget () {
-        var gb_game = runner.game as GameBoyGame;
-        var switcher = new GameBoyPaletteSwitcher (gb_game);
+        var gb_game = runner.game as Game;
+        var switcher = new PaletteSwitcher (gb_game);
 
         bind_property ("has-palettes", switcher, "visible", SYNC_CREATE);
         bind_property ("palette", switcher, "palette", SYNC_CREATE | BIDIRECTIONAL);

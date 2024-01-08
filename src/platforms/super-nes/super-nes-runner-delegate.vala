@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.SuperNesRunnerDelegate : RunnerDelegate {
+public class Highscore.SuperNes.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.SuperNesButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.SuperNesButton> button_mapping;
 

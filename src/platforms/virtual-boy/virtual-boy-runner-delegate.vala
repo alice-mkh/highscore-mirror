@@ -1,10 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
+public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.VirtualBoyButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.VirtualBoyButton> button_mapping;
 
-    public VirtualBoyStereoSwitcher.StereoMode stereo_mode { get; set; }
+    public StereoSwitcher.StereoMode stereo_mode { get; set; }
     public bool gray_colors { get; set; }
 
     private bool dpad_pressed[8];
@@ -273,7 +273,7 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
     }
 
     public override Gtk.Widget? get_header_widget () {
-        var switcher = new VirtualBoyStereoSwitcher ();
+        var switcher = new StereoSwitcher ();
 
         switcher.bind_property ("stereo-mode", this, "stereo-mode", SYNC_CREATE);
         switcher.bind_property ("gray-colors", this, "gray-colors", SYNC_CREATE);

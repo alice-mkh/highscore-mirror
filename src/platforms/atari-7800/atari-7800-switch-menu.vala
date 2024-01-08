@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/atari-7800/atari-7800-switch-menu.ui")]
-public class Highscore.Atari7800SwitchMenu : Adw.Bin {
+public class Highscore.Atari7800.SwitchMenu : Adw.Bin {
     [GtkChild]
     private unowned SwitchIcon icon;
 
@@ -25,15 +25,15 @@ public class Highscore.Atari7800SwitchMenu : Adw.Bin {
         install_property_action ("atari7800.left-difficulty", "left-difficulty");
         install_property_action ("atari7800.right-difficulty", "right-difficulty");
         install_action ("atari7800.pause", null, widget => {
-            var self = widget as Atari7800SwitchMenu;
+            var self = widget as SwitchMenu;
             self.pause ();
         });
         install_action ("atari7800.select", null, widget => {
-            var self = widget as Atari7800SwitchMenu;
+            var self = widget as SwitchMenu;
             self.select ();
         });
         install_action ("atari7800.reset", null, widget => {
-            var self = widget as Atari7800SwitchMenu;
+            var self = widget as SwitchMenu;
             self.reset ();
         });
     }

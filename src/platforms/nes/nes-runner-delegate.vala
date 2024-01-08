@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.NesRunnerDelegate : RunnerDelegate {
+public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.NesButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.NesButton> button_mapping;
     private Hs.NesAccessory accessory;
@@ -37,7 +37,7 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var nes_proxy = runner.platform_proxy as NesProxy;
+        var nes_proxy = runner.platform_proxy as Proxy;
 
         accessory = yield nes_proxy.get_accessory ();
 

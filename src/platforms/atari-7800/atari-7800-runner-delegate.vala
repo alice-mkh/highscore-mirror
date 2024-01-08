@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.Atari7800RunnerDelegate : RunnerDelegate {
+public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.Atari7800JoystickButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.Atari7800JoystickButton> button_mapping;
 
@@ -54,7 +54,7 @@ public class Highscore.Atari7800RunnerDelegate : RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var atari_proxy = runner.platform_proxy as Atari7800Proxy;
+        var atari_proxy = runner.platform_proxy as Proxy;
 
         controllers[0] = yield atari_proxy.get_controller (0);
         controllers[1] = yield atari_proxy.get_controller (1);
@@ -69,7 +69,7 @@ public class Highscore.Atari7800RunnerDelegate : RunnerDelegate {
     }
 
     public override async void after_reset () throws Error {
-        var atari_proxy = runner.platform_proxy as Atari7800Proxy;
+        var atari_proxy = runner.platform_proxy as Proxy;
 
         left_difficulty = yield atari_proxy.get_default_difficulty (0);
         right_difficulty = yield atari_proxy.get_default_difficulty (1);
@@ -243,7 +243,7 @@ public class Highscore.Atari7800RunnerDelegate : RunnerDelegate {
     }
 
     public override Gtk.Widget? get_header_widget () {
-        var menu = new Atari7800SwitchMenu ();
+        var menu = new SwitchMenu ();
 
         bind_property (
             "left-difficulty", menu, "left-difficulty", BIDIRECTIONAL | SYNC_CREATE
@@ -252,15 +252,15 @@ public class Highscore.Atari7800RunnerDelegate : RunnerDelegate {
             "right-difficulty", menu, "right-difficulty", BIDIRECTIONAL | SYNC_CREATE
         );
         menu.pause.connect (() => {
-            var atari_proxy = runner.platform_proxy as Atari7800Proxy;
+            var atari_proxy = runner.platform_proxy as Proxy;
             atari_proxy.press_pause.begin ();
         });
         menu.select.connect (() => {
-            var atari_proxy = runner.platform_proxy as Atari7800Proxy;
+            var atari_proxy = runner.platform_proxy as Proxy;
             atari_proxy.press_select.begin ();
         });
         menu.reset.connect (() => {
-            var atari_proxy = runner.platform_proxy as Atari7800Proxy;
+            var atari_proxy = runner.platform_proxy as Proxy;
             atari_proxy.press_reset.begin ();
         });
 

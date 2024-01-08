@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.FdsDiskSwitcher : Adw.Bin {
+public class Highscore.Fds.DiskSwitcher : Adw.Bin {
     public uint n_sides { get; set; }
     public uint side { get; set; }
 

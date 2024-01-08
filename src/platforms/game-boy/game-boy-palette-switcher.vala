@@ -1,12 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.PaletteCard : Gtk.FlowBoxChild {
+private class Highscore.GameBoy.PaletteCard : Gtk.FlowBoxChild {
     public string id { get; private set; }
     private int[] colors;
 
     public PaletteCard (string id, string name, owned int[]? colors = null) {
         if (colors == null)
-            GameBoyPalette.parse (id, out colors);
+            Palette.parse (id, out colors);
 
         assert (colors != null);
         assert (colors.length == 4 || colors.length == 12);
@@ -74,8 +74,8 @@ public class Highscore.PaletteCard : Gtk.FlowBoxChild {
 }
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/game-boy/game-boy-palette-switcher.ui")]
-public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
-    public GameBoyGame game { get; construct; }
+public class Highscore.GameBoy.PaletteSwitcher : Adw.Bin {
+    public Game game { get; construct; }
 
     private string? _palette;
     public string? palette {
@@ -94,7 +94,7 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
                 }
 
                 var card = sgb_flowbox.get_child_at_index (
-                    GameBoyPalette.DEFAULT_GBC_PALETTE
+                    Palette.DEFAULT_GBC_PALETTE
                 ) as PaletteCard;
                 select_palette (card);
                 return;
@@ -107,17 +107,17 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
                 }
 
                 var card = sgb_flowbox.get_child_at_index (
-                    GameBoyPalette.DEFAULT_SGB_PALETTE
+                    Palette.DEFAULT_SGB_PALETTE
                 ) as PaletteCard;
                 select_palette (card);
                 return;
             }
 
-            GameBoyPalette.SimplePalette? simple;
-            GameBoyPalette.ManualGbcPalette? gbc;
-            GameBoyPalette.SgbPalette? sgb;
+            Palette.SimplePalette? simple;
+            Palette.ManualGbcPalette? gbc;
+            Palette.SgbPalette? sgb;
 
-            if (!GameBoyPalette.parse (value, null, out simple, out gbc, out sgb)) {
+            if (!Palette.parse (value, null, out simple, out gbc, out sgb)) {
                 _palette = value;
                 critical ("Unknown palette ID: %s", value);
                 return;
@@ -159,7 +159,7 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
 
     private PaletteCard current_card;
 
-    public GameBoyPaletteSwitcher (GameBoyGame game) {
+    public PaletteSwitcher (Game game) {
         Object (game: game);
     }
 
@@ -167,7 +167,7 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
         var gbc_palette = game.get_special_gbc_palette ();
         var sgb_palette = game.get_special_sgb_palette ();
 
-        foreach (var palette in GameBoyPalette.SimplePalette.all ()) {
+        foreach (var palette in Palette.SimplePalette.all ()) {
             simple_flowbox.append (new PaletteCard (
                 palette.get_id (), palette.get_name ()
             ));
@@ -194,10 +194,10 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
 
         special_flowbox.visible = gbc_palette != null || sgb_palette != null;
 
-        foreach (var palette in GameBoyPalette.ManualGbcPalette.all ()) {
+        foreach (var palette in Palette.ManualGbcPalette.all ()) {
             var name = palette.get_name ();
 
-            if (gbc_palette == null && palette == GameBoyPalette.DEFAULT_GBC_PALETTE)
+            if (gbc_palette == null && palette == Palette.DEFAULT_GBC_PALETTE)
                 name = _("%s (Default)").printf (name);
 
             gbc_flowbox.append (new PaletteCard (
@@ -205,10 +205,10 @@ public class Highscore.GameBoyPaletteSwitcher : Adw.Bin {
             ));
         }
 
-        foreach (var palette in GameBoyPalette.SgbPalette.all ()) {
+        foreach (var palette in Palette.SgbPalette.all ()) {
             string name = palette.get_name ();
 
-            if (sgb_palette == null && palette == GameBoyPalette.DEFAULT_SGB_PALETTE)
+            if (sgb_palette == null && palette == Palette.DEFAULT_SGB_PALETTE)
                 name = _("%s (Default)").printf (name);
 
             sgb_flowbox.append (new PaletteCard (

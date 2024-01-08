@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-namespace Highscore.GameBoyPalette {
+namespace Highscore.GameBoy.Palette {
     private static Regex? sgb_regex = null;
     private static Regex? gbc_regex = null;
 

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [DBus (name = "org.gnome.World.Highscore2.Runner")]
-public class Highscore.FdsServer : PlatformServer {
+public class Highscore.Fds.Server : PlatformServer {
     public async void set_bios_path (string path) throws Error {
         var fds_core = core as Hs.FdsCore;
         fds_core.set_bios_path (path);

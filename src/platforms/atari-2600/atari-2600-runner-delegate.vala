@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
+public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.Atari2600JoystickButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.Atari2600JoystickButton> button_mapping;
 
@@ -75,14 +75,14 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var atari_proxy = runner.platform_proxy as Atari2600Proxy;
+        var atari_proxy = runner.platform_proxy as Proxy;
 
         controllers[0] = yield atari_proxy.get_controller (0);
         controllers[1] = yield atari_proxy.get_controller (1);
     }
 
     public override async void after_reset () throws Error {
-        var atari_proxy = runner.platform_proxy as Atari2600Proxy;
+        var atari_proxy = runner.platform_proxy as Proxy;
 
         tv_type = COLOR;
         left_difficulty = yield atari_proxy.get_default_difficulty (0);
@@ -390,7 +390,7 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
     }
 
     public override Gtk.Widget? get_header_widget () {
-        var menu = new Atari2600SwitchMenu ();
+        var menu = new SwitchMenu ();
 
         bind_property (
             "tv-type", menu, "tv-type", BIDIRECTIONAL | SYNC_CREATE
@@ -402,11 +402,11 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
             "right-difficulty", menu, "right-difficulty", BIDIRECTIONAL | SYNC_CREATE
         );
         menu.select.connect (() => {
-            var atari_proxy = runner.platform_proxy as Atari2600Proxy;
+            var atari_proxy = runner.platform_proxy as Proxy;
             atari_proxy.flick_select.begin ();
         });
         menu.reset.connect (() => {
-            var atari_proxy = runner.platform_proxy as Atari2600Proxy;
+            var atari_proxy = runner.platform_proxy as Proxy;
             atari_proxy.flick_reset.begin ();
         });
 

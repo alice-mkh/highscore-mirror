@@ -1,5 +1,5 @@
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/virtual-boy/virtual-boy-stereo-switcher.ui")]
-public class Highscore.VirtualBoyStereoSwitcher : Adw.Bin {
+public class Highscore.VirtualBoy.StereoSwitcher : Adw.Bin {
     public enum StereoMode {
         LEFT_ONLY,
         RIGHT_ONLY,

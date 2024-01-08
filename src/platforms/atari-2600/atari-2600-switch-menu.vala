@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/atari-2600/atari-2600-switch-menu.ui")]
-public class Highscore.Atari2600SwitchMenu : Adw.Bin {
+public class Highscore.Atari2600.SwitchMenu : Adw.Bin {
     [GtkChild]
     private unowned SwitchIcon icon;
 
@@ -29,11 +29,11 @@ public class Highscore.Atari2600SwitchMenu : Adw.Bin {
         install_property_action ("atari2600.left-difficulty", "left-difficulty");
         install_property_action ("atari2600.right-difficulty", "right-difficulty");
         install_action ("atari2600.select", null, widget => {
-            var self = widget as Atari2600SwitchMenu;
+            var self = widget as SwitchMenu;
             self.select ();
         });
         install_action ("atari2600.reset", null, widget => {
-            var self = widget as Atari2600SwitchMenu;
+            var self = widget as SwitchMenu;
             self.reset ();
         });
     }

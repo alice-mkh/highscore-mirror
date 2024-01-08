@@ -1,5 +1,5 @@
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui")]
-public class Highscore.NintendoDsLayoutSwitcher : Adw.Bin {
+public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     public enum LayoutMode {
         VERTICAL,
         SIDE_BY_SIDE_LEFT,
@@ -92,7 +92,7 @@ public class Highscore.NintendoDsLayoutSwitcher : Adw.Bin {
         install_property_action ("ds.rotate-clockwise", "rotate-clockwise");
 
         install_action ("ds.swap-screens", null, widget => {
-            var switcher = widget as NintendoDsLayoutSwitcher;
+            var switcher = widget as LayoutSwitcher;
 
             switcher.show_bottom_screen = !switcher.show_bottom_screen;
         });

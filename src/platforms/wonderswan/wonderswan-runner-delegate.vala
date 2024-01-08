@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
+public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.WonderSwanButton> key_mapping_landscape;
     private HashTable<int, Hs.WonderSwanButton> key_mapping_portrait;
     private HashTable<Gamepad.Button, Hs.WonderSwanButton> button_mapping_landscape;
@@ -183,7 +183,7 @@ public class Highscore.WonderSwanRunnerDelegate : RunnerDelegate {
     }
 
     public override Gtk.Widget? get_header_widget () {
-        var button = new WonderSwanOrientationButton ();
+        var button = new OrientationButton ();
 
         bind_property ("portrait", button, "portrait", SYNC_CREATE | BIDIRECTIONAL);
 

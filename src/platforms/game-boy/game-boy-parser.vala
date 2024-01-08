@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 // Documentation: https://gbdev.io/pandocs/The_Cartridge_Header.html
-public class Highscore.GameBoyParser : GameParser {
+public class Highscore.GameBoy.Parser : GameParser {
     private const size_t TITLE_OFFSET = 0x134;
     private const size_t TITLE_LENGTH = 0x10;
 
@@ -23,9 +23,9 @@ public class Highscore.GameBoyParser : GameParser {
         'D', 'E', 'F', 'H', 'I', 'J', 'K', 'P', 'S', 'X', 'Y'
     };
 
-    private GameBoyHeader header;
+    private Header header;
 
-    public GameBoyParser (Platform platform, File file) {
+    public Parser (Platform platform, File file) {
         base (platform, file);
     }
 
@@ -81,11 +81,11 @@ public class Highscore.GameBoyParser : GameParser {
         return true;
     }
 
-    public override Game create_game () throws Error {
+    public override Highscore.Game create_game () throws Error {
         var uid = get_uid ();
         var title = get_title ();
 
-        var game = new GameBoyGame (
+        var game = new Game (
             file,
             platform,
             uid,

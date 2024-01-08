@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
+public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.Nintendo64Button> key_mapping;
     private HashTable<Gamepad.Button, Hs.Nintendo64Button> button_mapping;
     private HashTable<Gamepad.Button, Hs.Nintendo64Button> c_button_mapping;
@@ -51,7 +51,7 @@ public class Highscore.Nintendo64RunnerDelegate : RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var n64_proxy = runner.platform_proxy as Nintendo64Proxy;
+        var n64_proxy = runner.platform_proxy as Proxy;
 
         yield n64_proxy.set_controller_present (0, true);
     }

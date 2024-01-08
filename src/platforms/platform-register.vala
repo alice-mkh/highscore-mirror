@@ -75,7 +75,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-atari-2600-rom",
             "atari-2600"
         );
-        platform.runner_delegate_type = typeof (Atari2600RunnerDelegate);
+        platform.runner_delegate_type = typeof (Atari2600.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -84,7 +84,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-atari-7800-rom",
             "atari-7800"
         );
-        platform.runner_delegate_type = typeof (Atari7800RunnerDelegate);
+        platform.runner_delegate_type = typeof (Atari7800.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform.with_mime_types (
@@ -93,8 +93,8 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-gameboy-rom", "application/x-gameboy-color-rom" },
             "game-boy"
         );
-        platform.parser_type = typeof (GameBoyParser);
-        platform.runner_delegate_type = typeof (GameBoyRunnerDelegate);
+        platform.parser_type = typeof (GameBoy.Parser);
+        platform.runner_delegate_type = typeof (GameBoy.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -103,7 +103,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-gba-rom",
             "game-boy-advance"
         );
-        platform.runner_delegate_type = typeof (GameBoyAdvanceRunnerDelegate);
+        platform.runner_delegate_type = typeof (GameBoyAdvance.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -112,7 +112,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-gamegear-rom",
             "game-gear"
         );
-        platform.runner_delegate_type = typeof (GameGearRunnerDelegate);
+        platform.runner_delegate_type = typeof (GameGear.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -122,7 +122,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-sms-rom",
             "master-system"
         );
-        platform.runner_delegate_type = typeof (MasterSystemRunnerDelegate);
+        platform.runner_delegate_type = typeof (MasterSystem.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform.with_mime_types (
@@ -134,7 +134,7 @@ private class Highscore.PlatformRegister : Object {
             },
             "neo-geo-pocket"
         );
-        platform.runner_delegate_type = typeof (NeoGeoPocketRunnerDelegate);
+        platform.runner_delegate_type = typeof (NeoGeoPocket.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -144,7 +144,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-nes-rom",
             "nes"
         );
-        platform.runner_delegate_type = typeof (NesRunnerDelegate);
+        platform.runner_delegate_type = typeof (Nes.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -153,7 +153,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-n64-rom",
             "nintendo-64"
         );
-        platform.runner_delegate_type = typeof (Nintendo64RunnerDelegate);
+        platform.runner_delegate_type = typeof (Nintendo64.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -162,8 +162,8 @@ private class Highscore.PlatformRegister : Object {
             "application/x-nintendo-ds-rom",
             "nintendo-ds"
         );
-        platform.parser_type = typeof (NintendoDsParser);
-        platform.runner_delegate_type = typeof (NintendoDsRunnerDelegate);
+        platform.parser_type = typeof (NintendoDs.Parser);
+        platform.runner_delegate_type = typeof (NintendoDs.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -173,7 +173,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-pc-engine-rom",
             "pc-engine"
         );
-        platform.runner_delegate_type = typeof (PcEngineRunnerDelegate);
+        platform.runner_delegate_type = typeof (PcEngine.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -182,7 +182,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-sg1000-rom",
             "sg-1000"
         );
-        platform.runner_delegate_type = typeof (Sg1000RunnerDelegate);
+        platform.runner_delegate_type = typeof (Sg1000.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -192,7 +192,7 @@ private class Highscore.PlatformRegister : Object {
             "application/vnd.nintendo.snes.rom",
             "snes"
         );
-        platform.runner_delegate_type = typeof (SuperNesRunnerDelegate);
+        platform.runner_delegate_type = typeof (SuperNes.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
@@ -201,8 +201,8 @@ private class Highscore.PlatformRegister : Object {
             "application/x-virtual-boy-rom",
             "virtual-boy"
         );
-        platform.parser_type = typeof (VirtualBoyParser);
-        platform.runner_delegate_type = typeof (VirtualBoyRunnerDelegate);
+        platform.parser_type = typeof (VirtualBoy.Parser);
+        platform.runner_delegate_type = typeof (VirtualBoy.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform.with_mime_types (
@@ -214,7 +214,7 @@ private class Highscore.PlatformRegister : Object {
             },
             "wonderswan"
         );
-        platform.runner_delegate_type = typeof (WonderSwanRunnerDelegate);
+        platform.runner_delegate_type = typeof (WonderSwan.RunnerDelegate);
         add_platform (platform);
 
         // Set up add-on platforms
@@ -226,7 +226,7 @@ private class Highscore.PlatformRegister : Object {
             "application/x-fds-disk",
             "fds"
         );
-        platform.runner_delegate_type = typeof (FdsRunnerDelegate);
+        platform.runner_delegate_type = typeof (Fds.RunnerDelegate);
         platform.parent = get_platform ("nes");
         add_platform (platform);
 
@@ -237,8 +237,8 @@ private class Highscore.PlatformRegister : Object {
             "application/x-cue",
             "pc-engine-cd"
         );
-        platform.parser_type = typeof (PcEngineCdParser);
-        platform.runner_delegate_type = typeof (PcEngineCdRunnerDelegate);
+        platform.parser_type = typeof (PcEngineCd.Parser);
+        platform.runner_delegate_type = typeof (PcEngineCd.RunnerDelegate);
         platform.parent = get_platform ("pc-engine");
         add_platform (platform);
     }

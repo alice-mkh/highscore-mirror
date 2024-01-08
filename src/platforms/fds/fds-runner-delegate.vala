@@ -1,12 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
+public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
     public uint n_sides { get; private set; }
     public uint side { get; set; }
 
     construct {
         notify["side"].connect (() => {
-            var fds_proxy = runner.addon_proxy as FdsProxy;
+            var fds_proxy = runner.addon_proxy as Proxy;
             fds_proxy.set_side.begin (side);
         });
     }
@@ -14,7 +14,7 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
     public override async void before_load () throws Error {
         yield base.before_load ();
 
-        var fds_proxy = runner.addon_proxy as FdsProxy;
+        var fds_proxy = runner.addon_proxy as Proxy;
 
         var data_dir = Environment.get_user_data_dir ();
         var bios_path = Path.build_filename (data_dir, "highscore", "bios", "disksys.rom");
@@ -27,7 +27,7 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
     public override async void after_load () throws Error {
         yield base.after_load ();
 
-        var fds_proxy = runner.addon_proxy as FdsProxy;
+        var fds_proxy = runner.addon_proxy as Proxy;
 
         n_sides = yield fds_proxy.get_n_sides ();
     }
@@ -41,13 +41,13 @@ public class Highscore.FdsRunnerDelegate : NesRunnerDelegate {
     public override async void load_state (KeyFile metadata) throws Error {
         yield base.load_state (metadata);
 
-        var fds_proxy = runner.addon_proxy as FdsProxy;
+        var fds_proxy = runner.addon_proxy as Proxy;
 
         side = yield fds_proxy.get_side ();
     }
 
     public override Gtk.Widget? get_header_widget () {
-        var disk_switcher = new FdsDiskSwitcher ();
+        var disk_switcher = new DiskSwitcher ();
 
         bind_property ("n-sides", disk_switcher, "n-sides", SYNC_CREATE);
         bind_property ("side", disk_switcher, "side", SYNC_CREATE | BIDIRECTIONAL);

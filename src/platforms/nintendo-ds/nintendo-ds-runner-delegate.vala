@@ -1,18 +1,18 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
+public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     private const int MAIN_ID = 0;
     private const int TOUCH_ID = 1;
 
     private HashTable<int, Hs.NintendoDsButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.NintendoDsButton> button_mapping;
 
-    public NintendoDsLayoutSwitcher.LayoutMode layout_mode { get; set; }
+    public LayoutSwitcher.LayoutMode layout_mode { get; set; }
     public bool show_bottom_screen { get; set; }
     public bool allow_rotation { get; set; }
     public bool rotate_clockwise { get; set; }
 
-    public NintendoDsLayoutSwitcher.LayoutMode last_layout_mode = VERTICAL;
+    public LayoutSwitcher.LayoutMode last_layout_mode = VERTICAL;
 
     construct {
         key_mapping = new HashTable<int, Hs.NintendoDsButton> (direct_hash, direct_equal);
@@ -68,7 +68,7 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
     }
 
     private void update_layout (bool animate) {
-        var ds_game = runner.game as NintendoDsGame;
+        var ds_game = runner.game as Game;
         float gap = ds_game.get_screen_gap ();
 
         ScreenLayout layout;
@@ -198,7 +198,7 @@ public class Highscore.NintendoDsRunnerDelegate : RunnerDelegate {
     }
 
     public override Gtk.Widget? get_header_widget () {
-        var switcher = new NintendoDsLayoutSwitcher ();
+        var switcher = new LayoutSwitcher ();
 
         switcher.bind_property (
             "layout-mode", this, "layout-mode", SYNC_CREATE | BIDIRECTIONAL

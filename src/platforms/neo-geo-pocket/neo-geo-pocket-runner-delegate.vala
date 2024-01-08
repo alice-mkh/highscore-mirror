@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.NeoGeoPocketRunnerDelegate : RunnerDelegate {
+public class Highscore.NeoGeoPocket.RunnerDelegate : Highscore.RunnerDelegate {
     private HashTable<int, Hs.NeoGeoPocketButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.NeoGeoPocketButton> button_mapping;
 
