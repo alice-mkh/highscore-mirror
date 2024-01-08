@@ -34,28 +34,35 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             var gb_proxy = runner.platform_proxy as Proxy;
             var gb_game = runner.game as Game;
 
-            int[] colors;
-
-            if (palette == "gbc-special") {
-                var palette = gb_game.get_special_gbc_palette ();
-
-                if (palette == null)
-                    palette = Palette.DEFAULT_GBC_PALETTE.get_palette ();
-
-                colors = palette.get_colors ();
-            } else if (palette == "sgb-special") {
-                var palette = gb_game.get_special_sgb_palette ();
-
-                if (palette == null)
-                    palette = Palette.DEFAULT_SGB_PALETTE;
-
-                colors = palette.get_colors ();
-            } else {
-                Palette.parse (palette, out colors);
-            }
+            var colors = parse_palette_with_overrides (gb_game, palette);
 
             gb_proxy.set_palette.begin (colors);
         });
+    }
+
+    private int[] parse_palette_with_overrides (Game game, string str) {
+        if (str == "gbc-special") {
+            var palette = game.get_special_gbc_palette ();
+
+            if (palette == null)
+                palette = Palette.DEFAULT_GBC_PALETTE.get_palette ();
+
+            return palette.get_colors ();
+        }
+
+        if (str == "sgb-special") {
+            var palette = game.get_special_sgb_palette ();
+
+            if (palette == null)
+                palette = Palette.DEFAULT_SGB_PALETTE;
+
+            return palette.get_colors ();
+        }
+
+        int[] colors;
+        Palette.parse (str, out colors);
+
+        return colors;
     }
 
     public override async void before_reset () throws Error {
