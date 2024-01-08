@@ -72,7 +72,7 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
             set_pause_button_state (false);
     }
 
-    public override Gtk.Widget? get_header_widget () {
+    public override Gtk.Widget? create_header_widget () {
         var pause_button = new Gtk.Button () {
             icon_name = "media-playback-pause-symbolic",
             tooltip_text = _("Pause"),

@@ -242,7 +242,7 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
             set_lightgun_state (false, x, y);
     }
 
-    public override Gtk.Widget? get_header_widget () {
+    public override Gtk.Widget? create_header_widget () {
         var menu = new SwitchMenu ();
 
         bind_property (

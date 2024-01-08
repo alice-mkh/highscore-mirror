@@ -197,7 +197,7 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         set_touch_state (false, 0, 0);
     }
 
-    public override Gtk.Widget? get_header_widget () {
+    public override Gtk.Widget? create_header_widget () {
         var switcher = new LayoutSwitcher ();
 
         switcher.bind_property (

@@ -182,7 +182,7 @@ public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
             set_button_state (btn, false);
     }
 
-    public override Gtk.Widget? get_header_widget () {
+    public override Gtk.Widget? create_header_widget () {
         var button = new OrientationButton ();
 
         bind_property ("portrait", button, "portrait", SYNC_CREATE | BIDIRECTIONAL);

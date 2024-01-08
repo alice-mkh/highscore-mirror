@@ -405,7 +405,7 @@ public class Highscore.Window : Adw.ApplicationWindow {
             critical ("Failed to pause the game: %s", e.message);
         }
 
-        platform_area.child = runner.get_header_widget ();
+        platform_area.child = runner.create_header_widget ();
         platform_area.visible = platform_area.child != null;
 
         game_title.title = game.title;
@@ -439,3 +439,4 @@ public class Highscore.Window : Adw.ApplicationWindow {
         return false;
     }
 }
+

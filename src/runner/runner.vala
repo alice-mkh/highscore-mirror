@@ -322,8 +322,8 @@ public class Highscore.Runner : Object {
             delegate.drag_end (x, y);
     }
 
-    public Gtk.Widget? get_header_widget () {
-        return delegate.get_header_widget ();
+    public Gtk.Widget? create_header_widget () {
+        return delegate.create_header_widget ();
     }
 
     public ScreenLayout get_screen_layout () {

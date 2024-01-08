@@ -213,7 +213,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             set_button_state (button_mapping[button], false);
     }
 
-    public override Gtk.Widget? get_header_widget () {
+    public override Gtk.Widget? create_header_widget () {
         var gb_game = runner.game as Game;
         var switcher = new PaletteSwitcher (gb_game);
 

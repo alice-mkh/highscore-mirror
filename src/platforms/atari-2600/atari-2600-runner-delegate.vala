@@ -389,7 +389,7 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
-    public override Gtk.Widget? get_header_widget () {
+    public override Gtk.Widget? create_header_widget () {
         var menu = new SwitchMenu ();
 
         bind_property (

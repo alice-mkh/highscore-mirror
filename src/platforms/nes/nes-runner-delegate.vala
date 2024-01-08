@@ -124,7 +124,7 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
-    public override Gtk.Widget? get_header_widget () {
+    public override Gtk.Widget? create_header_widget () {
         var mic_button = new Gtk.ToggleButton () {
             icon_name = "audio-input-microphone-symbolic",
         };
