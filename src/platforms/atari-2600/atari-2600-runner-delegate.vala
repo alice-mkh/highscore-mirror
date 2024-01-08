@@ -401,13 +401,13 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
         bind_property (
             "right-difficulty", menu, "right-difficulty", BIDIRECTIONAL | SYNC_CREATE
         );
-        menu.game_select.connect (() => {
+        menu.select.connect (() => {
             var atari_proxy = runner.platform_proxy as Atari2600Proxy;
-            atari_proxy.game_select.begin ();
+            atari_proxy.flick_select.begin ();
         });
-        menu.game_reset.connect (() => {
+        menu.reset.connect (() => {
             var atari_proxy = runner.platform_proxy as Atari2600Proxy;
-            atari_proxy.game_reset.begin ();
+            atari_proxy.flick_reset.begin ();
         });
 
         return menu;

@@ -9,8 +9,8 @@ public class Highscore.Atari2600SwitchMenu : Adw.Bin {
     public Hs.Atari2600Difficulty left_difficulty { get; set; }
     public Hs.Atari2600Difficulty right_difficulty { get; set; }
 
-    public signal void game_select ();
-    public signal void game_reset ();
+    public signal void select ();
+    public signal void reset ();
 
     construct {
         notify["tv-type"].connect (() => {
@@ -28,13 +28,13 @@ public class Highscore.Atari2600SwitchMenu : Adw.Bin {
         install_property_action ("atari2600.tv-type", "tv-type");
         install_property_action ("atari2600.left-difficulty", "left-difficulty");
         install_property_action ("atari2600.right-difficulty", "right-difficulty");
-        install_action ("atari2600.game-select", null, widget => {
+        install_action ("atari2600.select", null, widget => {
             var self = widget as Atari2600SwitchMenu;
-            self.game_select ();
+            self.select ();
         });
-        install_action ("atari2600.game-reset", null, widget => {
+        install_action ("atari2600.reset", null, widget => {
             var self = widget as Atari2600SwitchMenu;
-            self.game_reset ();
+            self.reset ();
         });
     }
 }

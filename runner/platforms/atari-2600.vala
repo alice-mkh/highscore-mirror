@@ -12,13 +12,13 @@ public class Highscore.Atari2600Server : PlatformServer {
         return atari_core.get_default_difficulty (player);
     }
 
-    public async void game_select () throws Error {
+    public async void flick_select () throws Error {
         runner.schedule_adjust_input_state (state => {
             state->atari_2600.select_switch = true;
         });
     }
 
-    public async void game_reset () throws Error {
+    public async void flick_reset () throws Error {
         runner.schedule_adjust_input_state (state => {
             state->atari_2600.reset_switch = true;
         });

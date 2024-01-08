@@ -63,11 +63,11 @@
     <section>
       <item>
         <attribute name="label" translatable="yes">Game Select</attribute>
-        <attribute name="action">atari2600.game-select</attribute>
+        <attribute name="action">atari2600.select</attribute>
       </item>
       <item>
         <attribute name="label" translatable="yes">Game Reset</attribute>
-        <attribute name="action">atari2600.game-reset</attribute>
+        <attribute name="action">atari2600.reset</attribute>
       </item>
     </section>
   </menu>

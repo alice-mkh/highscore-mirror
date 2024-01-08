@@ -4,6 +4,6 @@
 public interface Highscore.Atari2600Proxy : Object {
     public abstract async Hs.Atari2600Controller get_controller (uint player) throws Error;
     public abstract async Hs.Atari2600Difficulty get_default_difficulty (uint player) throws Error;
-    public abstract async void game_select () throws Error;
-    public abstract async void game_reset () throws Error;
+    public abstract async void flick_select () throws Error;
+    public abstract async void flick_reset () throws Error;
 }
