@@ -1,9 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.Filename : Object {
-    private static Regex filename_ext_regex = null;
+namespace Highscore.Filename {
+    private Regex filename_ext_regex = null;
 
-    public static string get_title (File file) throws Error {
+    public string get_title (File file) throws Error {
         var fileinfo = file.query_info (FileAttribute.STANDARD_DISPLAY_NAME,
                                         FileQueryInfoFlags.NONE,
                                         null);
