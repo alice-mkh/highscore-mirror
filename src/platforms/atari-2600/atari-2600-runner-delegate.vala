@@ -301,20 +301,11 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
         }
 
         if (keycode == Linux.Input.KEY_1)
-            tv_type = COLOR;
+            toggle_tv_type ();
         if (keycode == Linux.Input.KEY_2)
-            tv_type = BLACK_WHITE;
-
+            toggle_left_difficulty ();
         if (keycode == Linux.Input.KEY_3)
-            left_difficulty = ADVANCED;
-        if (keycode == Linux.Input.KEY_4)
-            left_difficulty = BEGINNER;
-
-        if (keycode == Linux.Input.KEY_5)
-            right_difficulty = ADVANCED;
-        if (keycode == Linux.Input.KEY_6)
-            right_difficulty = BEGINNER;
-
+            toggle_right_difficulty ();
         if (keycode == Linux.Input.KEY_BACKSPACE)
             set_select_switch_state (false);
         if (keycode == Linux.Input.KEY_ENTER)
@@ -373,21 +364,12 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
                 break;
         }
 
-        if (button == L3)
-            tv_type = COLOR;
-        if (button == R3)
-            tv_type = BLACK_WHITE;
-
-        if (button == L)
-            left_difficulty = ADVANCED;
         if (button == L2)
-            left_difficulty = BEGINNER;
-
+            toggle_tv_type ();
+        if (button == L)
+            toggle_left_difficulty ();
         if (button == R)
-            right_difficulty = ADVANCED;
-        if (button == R2)
-            right_difficulty = BEGINNER;
-
+            toggle_right_difficulty ();
         if (button == SELECT)
             set_select_switch_state (false);
         if (button == START)
@@ -429,5 +411,26 @@ public class Highscore.Atari2600RunnerDelegate : RunnerDelegate {
         });
 
         return menu;
+    }
+
+    private void toggle_tv_type () {
+         if (tv_type == COLOR)
+            tv_type = BLACK_WHITE;
+        else
+            tv_type = COLOR;
+    }
+
+    private void toggle_left_difficulty () {
+         if (left_difficulty == ADVANCED)
+            left_difficulty = BEGINNER;
+        else
+            left_difficulty = ADVANCED;
+    }
+
+    private void toggle_right_difficulty () {
+         if (right_difficulty == ADVANCED)
+            right_difficulty = BEGINNER;
+        else
+            right_difficulty = ADVANCED;
     }
 }
