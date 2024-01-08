@@ -24,27 +24,27 @@
     <section>
       <attribute name="label" translatable="yes">Left Difficulty</attribute>
       <item>
-        <attribute name="label" translatable="yes">Advanced</attribute>
-        <attribute name="action">atari7800.left-difficulty</attribute>
-        <attribute name="target">advanced</attribute>
-      </item>
-      <item>
         <attribute name="label" translatable="yes">Beginner</attribute>
         <attribute name="action">atari7800.left-difficulty</attribute>
         <attribute name="target">beginner</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Advanced</attribute>
+        <attribute name="action">atari7800.left-difficulty</attribute>
+        <attribute name="target">advanced</attribute>
       </item>
     </section>
     <section>
       <attribute name="label" translatable="yes">Right Difficulty</attribute>
       <item>
-        <attribute name="label" translatable="yes">Advanced</attribute>
-        <attribute name="action">atari7800.right-difficulty</attribute>
-        <attribute name="target">advanced</attribute>
-      </item>
-      <item>
         <attribute name="label" translatable="yes">Beginner</attribute>
         <attribute name="action">atari7800.right-difficulty</attribute>
         <attribute name="target">beginner</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Advanced</attribute>
+        <attribute name="action">atari7800.right-difficulty</attribute>
+        <attribute name="target">advanced</attribute>
       </item>
     </section>
     <section>

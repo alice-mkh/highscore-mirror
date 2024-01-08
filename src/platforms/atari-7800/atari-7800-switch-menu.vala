@@ -14,10 +14,10 @@ public class Highscore.Atari7800SwitchMenu : Adw.Bin {
 
     construct {
         notify["left-difficulty"].connect (() => {
-            icon.set_switch_state (0, (bool) left_difficulty);
+            icon.set_switch_state (0, left_difficulty == ADVANCED);
         });
         notify["right-difficulty"].connect (() => {
-            icon.set_switch_state (1, (bool) right_difficulty);
+            icon.set_switch_state (1, right_difficulty == ADVANCED);
         });
     }
 
