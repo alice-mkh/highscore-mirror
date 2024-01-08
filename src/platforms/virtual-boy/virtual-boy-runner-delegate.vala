@@ -3,7 +3,6 @@
 public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
     private HashTable<int, Hs.VirtualBoyButton> key_mapping;
     private HashTable<Gamepad.Button, Hs.VirtualBoyButton> button_mapping;
-    private VirtualBoyStereoSwitcher? switcher;
 
     public VirtualBoyStereoSwitcher.StereoMode stereo_mode { get; set; }
     public bool gray_colors { get; set; }
@@ -38,10 +37,6 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
         button_mapping[Gamepad.Button.R]      = R;
         button_mapping[Gamepad.Button.START]  = START;
         button_mapping[Gamepad.Button.SELECT] = SELECT;
-
-        switcher = new VirtualBoyStereoSwitcher ();
-        switcher.bind_property ("stereo-mode", this, "stereo-mode", SYNC_CREATE);
-        switcher.bind_property ("gray-colors", this, "gray-colors", SYNC_CREATE);
 
         notify["stereo-mode"].connect (() => {
             update_layout ();
@@ -278,6 +273,11 @@ public class Highscore.VirtualBoyRunnerDelegate : RunnerDelegate {
     }
 
     public override Gtk.Widget? get_header_widget () {
+        var switcher = new VirtualBoyStereoSwitcher ();
+
+        switcher.bind_property ("stereo-mode", this, "stereo-mode", SYNC_CREATE);
+        switcher.bind_property ("gray-colors", this, "gray-colors", SYNC_CREATE);
+
         return switcher;
     }
 }
