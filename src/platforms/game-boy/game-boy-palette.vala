@@ -336,14 +336,14 @@ namespace Highscore.GameBoy.Palette {
         }
 
         public string get_id () {
-            string[] directions = { "down", "left", "up", "right" };
+            string[] directions = { "up", "left", "down", "right" };
             string[] buttons = { "", "-a", "-b" };
 
             return "gbc(%s%s)".printf (directions[this % 4], buttons[this / 4]);
         }
 
         public string get_name () {
-            string[] directions = { _("Down"), _("Left"), _("Up"), _("Right") };
+            string[] directions = { _("Up"), _("Left"), _("Down"), _("Right") };
             string[] buttons = { "", "+A", "+B" };
 
             return "%s%s".printf (directions[this % 4], buttons[this / 4]);
