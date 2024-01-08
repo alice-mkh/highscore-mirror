@@ -5,7 +5,8 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     private HashTable<Gamepad.Button, Hs.NesButton> button_mapping;
     private Hs.NesAccessory accessory;
 
-    private Gtk.ToggleButton mic_button;
+    public bool has_mic { get; private set; }
+    public Hs.NesMicLevel mic_level { get; set; }
 
     construct {
         key_mapping = new HashTable<Gamepad.Button, Hs.NesButton> (direct_hash, direct_equal);
@@ -28,15 +29,10 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
         button_mapping[Gamepad.Button.START]  = START;
         button_mapping[Gamepad.Button.SELECT] = SELECT;
 
-        mic_button = new Gtk.ToggleButton () {
-            icon_name = "audio-input-microphone-symbolic",
-        };
-
-        mic_button.notify["active"].connect (() => {
-            if (mic_button.active)
-                set_mic_level (LOUD);
-            else
-                set_mic_level (QUIET);
+        notify["mic-level"].connect (() => {
+            runner.input_buffer.modify_input_state (state => {
+                state->nes.mic_level = mic_level;
+            });
         });
     }
 
@@ -54,26 +50,20 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
 
         runner.set_screens ({ screen });
 
-        mic_button.visible = yield nes_proxy.get_has_mic ();
+        has_mic = yield nes_proxy.get_has_mic ();
     }
 
     public override async void after_reset () throws Error {
-        mic_button.active = false;
+        mic_level = QUIET;
     }
 
     public override async void load_state (KeyFile metadata) throws Error {
-        mic_button.active = false;
+        mic_level = QUIET;
     }
 
     private void set_button_state (uint player, Hs.NesButton button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->nes.pad_buttons[player], button, pressed);
-        });
-    }
-
-    private void set_mic_level (Hs.NesMicLevel level) {
-        runner.input_buffer.modify_input_state (state => {
-            state->nes.mic_level = level;
         });
     }
 
@@ -135,6 +125,27 @@ public class Highscore.NesRunnerDelegate : RunnerDelegate {
     }
 
     public override Gtk.Widget? get_header_widget () {
+        var mic_button = new Gtk.ToggleButton () {
+            icon_name = "audio-input-microphone-symbolic",
+        };
+
+        bind_property ("has-mic", mic_button, "visible", SYNC_CREATE);
+        bind_property (
+            "mic-level", mic_button, "active",
+            SYNC_CREATE | BIDIRECTIONAL,
+            (binding, from_value, ref to_value) => {
+                to_value = from_value == Hs.NesMicLevel.LOUD;
+                return true;
+            },
+            (binding, from_value, ref to_value) => {
+                if (from_value == true)
+                    to_value = Hs.NesMicLevel.LOUD;
+                else
+                    to_value = Hs.NesMicLevel.QUIET;
+                return true;
+            }
+        );
+
         return mic_button;
     }
 }
