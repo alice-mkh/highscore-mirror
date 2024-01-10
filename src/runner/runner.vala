@@ -17,6 +17,7 @@ public class Highscore.Runner : Object {
     private string core_name;
     private RunnerProcess process;
     private RunnerProxy proxy;
+    private InputHandler input_handler;
 
     public Object? platform_proxy { get; private set; }
     public Object? addon_proxy { get; private set; }
@@ -50,6 +51,8 @@ public class Highscore.Runner : Object {
             new Screen (0, {{ 0, 0 }, { 1, 1 }})
         });
         screen_layout = new SingleLayout (0);
+
+        input_handler = new InputHandler (this);
 
         delegate = create_delegate ();
     }
@@ -150,6 +153,8 @@ public class Highscore.Runner : Object {
         yield delegate.after_load ();
 
         yield proxy.start ();
+
+        input_handler.start ();
     }
 
     public async void stop () throws Error {
@@ -278,48 +283,52 @@ public class Highscore.Runner : Object {
         return aspect_ratio;
     }
 
+    public void set_controller_type (uint player, string? type) {
+        input_handler.set_controller_type (player, type);
+    }
+
     public void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
         if (running)
-            delegate.gamepad_button_pressed (gamepad, button);
+            input_handler.gamepad_button_pressed (gamepad, button);
     }
 
     public void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
         if (running)
-            delegate.gamepad_button_released (gamepad, button);
+            input_handler.gamepad_button_released (gamepad, button);
     }
 
     public void gamepad_analog_moved (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
         if (running)
-            delegate.gamepad_analog_moved (gamepad, analog, x, y);
+            input_handler.gamepad_analog_moved (gamepad, analog, x, y);
     }
 
     public bool key_pressed (int keycode) {
         if (running)
-            return delegate.key_pressed (keycode);
+            return input_handler.key_pressed (keycode);
 
         return false;
     }
 
     public void key_released (int keycode) {
         if (running)
-            delegate.key_released (keycode);
+            input_handler.key_released (keycode);
     }
 
     public bool drag_begin (int screen_id, double x, double y) {
         if (running)
-            return delegate.drag_begin (screen_id, x, y);
+            return input_handler.drag_begin (screen_id, x, y);
 
         return false;
     }
 
     public void drag_update (double x, double y) {
         if (running)
-            delegate.drag_update (x, y);
+            input_handler.drag_update (x, y);
     }
 
     public void drag_end (double x, double y) {
         if (running)
-            delegate.drag_end (x, y);
+            input_handler.drag_end (x, y);
     }
 
     public Gtk.Widget? create_header_widget () {

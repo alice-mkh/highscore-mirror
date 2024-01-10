@@ -1,48 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
-    private HashTable<int, Hs.PcEngineButton> key_mapping;
-    private HashTable<Gamepad.Button, Hs.PcEngineButton> button_mapping;
-
-    private Hs.PcEnginePadMode[] pad_modes;
-
-    construct {
-        key_mapping = new HashTable<int, Hs.PcEngineButton> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_UP]        = UP;
-        key_mapping[Linux.Input.KEY_DOWN]      = DOWN;
-        key_mapping[Linux.Input.KEY_LEFT]      = LEFT;
-        key_mapping[Linux.Input.KEY_RIGHT]     = RIGHT;
-        key_mapping[Linux.Input.KEY_D]         = I;
-        key_mapping[Linux.Input.KEY_S]         = II;
-        key_mapping[Linux.Input.KEY_A]         = III;
-        key_mapping[Linux.Input.KEY_Q]         = IV;
-        key_mapping[Linux.Input.KEY_W]         = V;
-        key_mapping[Linux.Input.KEY_E]         = VI;
-        key_mapping[Linux.Input.KEY_ENTER]     = RUN;
-        key_mapping[Linux.Input.KEY_BACKSPACE] = SELECT;
-
-        button_mapping = new HashTable<Gamepad.Button, Hs.PcEngineButton> (direct_hash, direct_equal);
-        button_mapping[Gamepad.Button.UP]     = UP;
-        button_mapping[Gamepad.Button.DOWN]   = DOWN;
-        button_mapping[Gamepad.Button.LEFT]   = LEFT;
-        button_mapping[Gamepad.Button.RIGHT]  = RIGHT;
-        button_mapping[Gamepad.Button.EAST]   = I;
-        button_mapping[Gamepad.Button.SOUTH]  = II;
-        button_mapping[Gamepad.Button.WEST]   = III;
-        button_mapping[Gamepad.Button.NORTH]  = IV;
-        button_mapping[Gamepad.Button.L]      = V;
-        button_mapping[Gamepad.Button.R]      = VI;
-        button_mapping[Gamepad.Button.START]  = RUN;
-        button_mapping[Gamepad.Button.SELECT] = SELECT;
-
-        pad_modes = new Hs.PcEnginePadMode [Hs.PC_ENGINE_MAX_PLAYERS];
-    }
-
-    private void set_button_state (uint player, Hs.PcEngineButton button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->pc_engine.pad_buttons[player], button, pressed);
-        });
-    }
+    private Hs.PcEnginePadMode pad_modes[Hs.PC_ENGINE_MAX_PLAYERS];
 
     private void set_pad_mode (uint player, Hs.PcEnginePadMode pad_mode) {
         if (pad_modes[player] == pad_mode)
@@ -53,48 +12,6 @@ public class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
         runner.input_buffer.modify_input_state (state => {
             state->pc_engine.pad_mode[player] = pad_mode;
         });
-    }
-
-    private void toggle_pad_mode (uint player) {
-        if (pad_modes[player] == TWO_BUTTONS)
-            set_pad_mode (player, SIX_BUTTONS);
-        else
-            set_pad_mode (player, TWO_BUTTONS);
-    }
-
-    public override bool key_pressed (int keycode) {
-        if (keycode in key_mapping) {
-            set_button_state (0, key_mapping[keycode], true);
-            return true;
-        }
-
-        if (keycode == Linux.Input.KEY_M)
-            return true;
-
-        return false;
-    }
-
-    public override void key_released (int keycode) {
-        if (keycode in key_mapping) {
-            set_button_state (0, key_mapping[keycode], false);
-            return;
-        }
-
-        if (keycode == Linux.Input.KEY_M)
-            toggle_pad_mode (0);
-    }
-
-    public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        if (button in button_mapping)
-            set_button_state (0, button_mapping[button], true);
-    }
-
-    public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        if (button in button_mapping)
-            set_button_state (0, button_mapping[button], false);
-
-        if (button == L2)
-            toggle_pad_mode (0);
     }
 
     public override async void after_reset () throws Error {
@@ -141,5 +58,12 @@ public class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
                     break;
             }
         }
+    }
+
+    public void toggle_pad_mode (uint player) {
+        if (pad_modes[player] == TWO_BUTTONS)
+            set_pad_mode (player, SIX_BUTTONS);
+        else
+            set_pad_mode (player, TWO_BUTTONS);
     }
 }

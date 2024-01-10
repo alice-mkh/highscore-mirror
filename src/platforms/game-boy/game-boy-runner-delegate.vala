@@ -1,35 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
-    private HashTable<int, Hs.GameBoyButton> key_mapping;
-    private HashTable<Gamepad.Button, Hs.GameBoyButton> button_mapping;
-
     private Hs.GameBoyModel model;
 
     public bool has_palettes { get; private set; }
     public string? palette { get; set; }
 
     construct {
-        key_mapping = new HashTable<int, Hs.GameBoyButton> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_UP]        = UP;
-        key_mapping[Linux.Input.KEY_DOWN]      = DOWN;
-        key_mapping[Linux.Input.KEY_LEFT]      = LEFT;
-        key_mapping[Linux.Input.KEY_RIGHT]     = RIGHT;
-        key_mapping[Linux.Input.KEY_S]         = B;
-        key_mapping[Linux.Input.KEY_D]         = A;
-        key_mapping[Linux.Input.KEY_ENTER]     = START;
-        key_mapping[Linux.Input.KEY_BACKSPACE] = SELECT;
-
-        button_mapping = new HashTable<Gamepad.Button, Hs.GameBoyButton> (direct_hash, direct_equal);
-        button_mapping[Gamepad.Button.UP]     = UP;
-        button_mapping[Gamepad.Button.DOWN]   = DOWN;
-        button_mapping[Gamepad.Button.LEFT]   = LEFT;
-        button_mapping[Gamepad.Button.RIGHT]  = RIGHT;
-        button_mapping[Gamepad.Button.SOUTH]  = B;
-        button_mapping[Gamepad.Button.EAST]   = A;
-        button_mapping[Gamepad.Button.START]  = START;
-        button_mapping[Gamepad.Button.SELECT] = SELECT;
-
         notify["palette"].connect (() => {
             var proxy = runner.platform_proxy as Proxy;
             var metadata = runner.game.metadata as Metadata;
@@ -181,36 +158,6 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         } else {
             has_palettes = false;
         }
-    }
-
-    private void set_button_state (Hs.GameBoyButton button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->game_boy.buttons, button, pressed);
-        });
-    }
-
-    public override bool key_pressed (int keycode) {
-        if (keycode in key_mapping) {
-            set_button_state (key_mapping[keycode], true);
-            return true;
-        }
-
-        return false;
-    }
-
-    public override void key_released (int keycode) {
-        if (keycode in key_mapping)
-            set_button_state (key_mapping[keycode], false);
-    }
-
-    public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        if (button in button_mapping)
-            set_button_state (button_mapping[button], true);
-    }
-
-    public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        if (button in button_mapping)
-            set_button_state (button_mapping[button], false);
     }
 
     public override Gtk.Widget? create_header_widget () {

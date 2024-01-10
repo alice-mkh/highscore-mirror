@@ -1,9 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
-    private HashTable<int, Hs.Atari7800JoystickButton> key_mapping;
-    private HashTable<Gamepad.Button, Hs.Atari7800JoystickButton> button_mapping;
-
     private Hs.Atari7800Controller controllers[2];
     private Hs.Atari7800Difficulty difficulty[2];
 
@@ -33,24 +30,6 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
                 state->atari_7800.difficulty[1] = right_difficulty;
             });
         }
-    }
-
-    construct {
-        key_mapping = new HashTable<int, Hs.Atari7800JoystickButton> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_UP]    = UP;
-        key_mapping[Linux.Input.KEY_DOWN]  = DOWN;
-        key_mapping[Linux.Input.KEY_LEFT]  = LEFT;
-        key_mapping[Linux.Input.KEY_RIGHT] = RIGHT;
-        key_mapping[Linux.Input.KEY_S]     = ONE;
-        key_mapping[Linux.Input.KEY_D]     = TWO;
-
-        button_mapping = new HashTable<Gamepad.Button, Hs.Atari7800JoystickButton> (direct_hash, direct_equal);
-        button_mapping[Gamepad.Button.UP]    = UP;
-        button_mapping[Gamepad.Button.DOWN]  = DOWN;
-        button_mapping[Gamepad.Button.LEFT]  = LEFT;
-        button_mapping[Gamepad.Button.RIGHT] = RIGHT;
-        button_mapping[Gamepad.Button.SOUTH] = ONE;
-        button_mapping[Gamepad.Button.EAST]  = TWO;
     }
 
     public override async void after_load () throws Error {
@@ -125,104 +104,12 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
-    private void set_joystick_state (uint player, Hs.Atari7800JoystickButton button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->atari_7800.joystick[player], button, pressed);
-        });
-    }
-
-    private void set_pause_button_state (bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_7800.pause_button = pressed;
-        });
-    }
-
-    private void set_select_button_state (bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_7800.select_button = pressed;
-        });
-    }
-
-    private void set_reset_button_state (bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_7800.reset_button = pressed;
-        });
-    }
-
     private void set_lightgun_state (bool fire, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             state->atari_7800.lightgun_fire = fire;
             state->atari_7800.lightgun_x = x;
             state->atari_7800.lightgun_y = y;
         });
-    }
-
-    public override bool key_pressed (int keycode) {
-        if (keycode in key_mapping) {
-            set_joystick_state (0, key_mapping[keycode], true);
-            return true;
-        }
-
-        if (keycode == Linux.Input.KEY_W) {
-            set_reset_button_state (true);
-            return true;
-        }
-
-        if (keycode == Linux.Input.KEY_BACKSPACE) {
-            set_select_button_state (true);
-            return true;
-        }
-
-        if (keycode == Linux.Input.KEY_ENTER) {
-            set_pause_button_state (true);
-            return true;
-        }
-
-        return false;
-    }
-
-    public override void key_released (int keycode) {
-        if (keycode in key_mapping)
-            set_joystick_state (0, key_mapping[keycode], false);
-
-        if (keycode == Linux.Input.KEY_1)
-            toggle_left_difficulty ();
-        if (keycode == Linux.Input.KEY_2)
-            toggle_right_difficulty ();
-        if (keycode == Linux.Input.KEY_W)
-            set_pause_button_state (false);
-        if (keycode == Linux.Input.KEY_BACKSPACE)
-            set_select_button_state (false);
-        if (keycode == Linux.Input.KEY_ENTER)
-            set_pause_button_state (false);
-    }
-
-    public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        if (button in button_mapping)
-            set_joystick_state (0, button_mapping[button], true);
-
-        if (button == NORTH)
-            set_reset_button_state (true);
-        if (button == SELECT)
-            set_select_button_state (true);
-        if (button == START)
-            set_pause_button_state (true);
-    }
-
-    public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        if (button in button_mapping)
-            set_joystick_state (0, button_mapping[button], false);
-
-        if (button == L)
-            toggle_left_difficulty ();
-        if (button == R)
-            toggle_right_difficulty ();
-        if (button == NORTH)
-            set_reset_button_state (false);
-        if (button == SELECT)
-            set_select_button_state (false);
-        if (button == START)
-            set_pause_button_state (false);
     }
 
     public override bool drag_begin (int screen_id, double x, double y) {
@@ -265,19 +152,5 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
         });
 
         return menu;
-    }
-
-    private void toggle_left_difficulty () {
-         if (left_difficulty == ADVANCED)
-            left_difficulty = BEGINNER;
-        else
-            left_difficulty = ADVANCED;
-    }
-
-    private void toggle_right_difficulty () {
-         if (right_difficulty == ADVANCED)
-            right_difficulty = BEGINNER;
-        else
-            right_difficulty = ADVANCED;
     }
 }

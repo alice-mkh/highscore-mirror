@@ -7,6 +7,7 @@ public class Highscore.Platform : Object {
 
     public Type parser_type { get; set; default = Type.NONE; }
     public Type runner_delegate_type { get; set; default = Type.NONE; }
+    public Type controls_type { get; set; default = Type.NONE; }
 
     public Platform parent { get; set; }
 

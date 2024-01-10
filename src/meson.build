@@ -1,10 +1,12 @@
 highscore_sources = [
   shared_sources,
 
+  'platforms/atari-2600/atari-2600-controls.vala',
   'platforms/atari-2600/atari-2600-proxy.vala',
   'platforms/atari-2600/atari-2600-runner-delegate.vala',
   'platforms/atari-2600/atari-2600-switch-menu.vala',
 
+  'platforms/atari-7800/atari-7800-controls.vala',
   'platforms/atari-7800/atari-7800-proxy.vala',
   'platforms/atari-7800/atari-7800-runner-delegate.vala',
   'platforms/atari-7800/atari-7800-switch-menu.vala',
@@ -13,6 +15,7 @@ highscore_sources = [
   'platforms/fds/fds-proxy.vala',
   'platforms/fds/fds-runner-delegate.vala',
 
+  'platforms/game-boy/game-boy-controls.vala',
   'platforms/game-boy/game-boy-metadata.vala',
   'platforms/game-boy/game-boy-overrides.vala',
   'platforms/game-boy/game-boy-palette.vala',
@@ -21,20 +24,25 @@ highscore_sources = [
   'platforms/game-boy/game-boy-proxy.vala',
   'platforms/game-boy/game-boy-runner-delegate.vala',
 
-  'platforms/game-boy-advance/game-boy-advance-runner-delegate.vala',
-  'platforms/game-gear/game-gear-runner-delegate.vala',
+  'platforms/game-boy-advance/game-boy-advance-controls.vala',
 
+  'platforms/game-gear/game-gear-controls.vala',
+
+  'platforms/master-system/master-system-controls.vala',
   'platforms/master-system/master-system-proxy.vala',
   'platforms/master-system/master-system-runner-delegate.vala',
 
-  'platforms/neo-geo-pocket/neo-geo-pocket-runner-delegate.vala',
+  'platforms/neo-geo-pocket/neo-geo-pocket-controls.vala',
 
+  'platforms/nes/nes-controls.vala',
   'platforms/nes/nes-proxy.vala',
   'platforms/nes/nes-runner-delegate.vala',
 
+  'platforms/nintendo-64/nintendo-64-controls.vala',
   'platforms/nintendo-64/nintendo-64-proxy.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
 
+  'platforms/nintendo-ds/nintendo-ds-controls.vala',
   'platforms/nintendo-ds/nintendo-ds-metadata.vala',
   'platforms/nintendo-ds/nintendo-ds-layout-mode.vala',
   'platforms/nintendo-ds/nintendo-ds-layout-switcher.vala',
@@ -42,27 +50,51 @@ highscore_sources = [
   'platforms/nintendo-ds/nintendo-ds-parser.vala',
   'platforms/nintendo-ds/nintendo-ds-runner-delegate.vala',
 
+  'platforms/pc-engine/pc-engine-controls.vala',
   'platforms/pc-engine/pc-engine-runner-delegate.vala',
 
   'platforms/pc-engine-cd/pc-engine-cd-parser.vala',
   'platforms/pc-engine-cd/pc-engine-cd-proxy.vala',
   'platforms/pc-engine-cd/pc-engine-cd-runner-delegate.vala',
 
+  'platforms/sg-1000/sg-1000-controls.vala',
   'platforms/sg-1000/sg-1000-proxy.vala',
   'platforms/sg-1000/sg-1000-runner-delegate.vala',
 
-  'platforms/super-nes/super-nes-runner-delegate.vala',
+  'platforms/super-nes/super-nes-controls.vala',
 
+  'platforms/virtual-boy/virtual-boy-controls.vala',
   'platforms/virtual-boy/virtual-boy-parser.vala',
   'platforms/virtual-boy/virtual-boy-runner-delegate.vala',
   'platforms/virtual-boy/virtual-boy-stereo-mode.vala',
   'platforms/virtual-boy/virtual-boy-stereo-switcher.vala',
 
+  'platforms/wonderswan/wonderswan-controls.vala',
   'platforms/wonderswan/wonderswan-orientation-button.vala',
   'platforms/wonderswan/wonderswan-runner-delegate.vala',
 
   'platforms/platform.vala',
   'platforms/platform-register.vala',
+
+  'runner/input/analog-control.vala',
+  'runner/input/analog-handler.vala',
+  'runner/input/analog-utils.vala',
+  'runner/input/button-control.vala',
+  'runner/input/button-handler.vala',
+  'runner/input/control.vala',
+  'runner/input/control-handler.vala',
+  'runner/input/control-helpers.vala',
+  'runner/input/dpad-control.vala',
+  'runner/input/dpad-handler.vala',
+  'runner/input/gamepad-button-pair.vala',
+  'runner/input/input-direction.vala',
+  'runner/input/input-handler.vala',
+  'runner/input/mapping-error.vala',
+  'runner/input/platform-controller.vala',
+  'runner/input/platform-controls.vala',
+  'runner/input/platform-gamepad-mapping.vala',
+  'runner/input/platform-keyboard-mapping.vala',
+  'runner/input/player-handler.vala',
 
   'runner/layouts/focus-layout.vala',
   'runner/layouts/horizontal-layout.vala',

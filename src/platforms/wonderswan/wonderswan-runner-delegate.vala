@@ -1,64 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
-    private HashTable<int, Hs.WonderSwanButton> key_mapping_landscape;
-    private HashTable<int, Hs.WonderSwanButton> key_mapping_portrait;
-    private HashTable<Gamepad.Button, Hs.WonderSwanButton> button_mapping_landscape;
-    private HashTable<Gamepad.Button, Hs.WonderSwanButton> button_mapping_portrait;
-
-    private bool pressed[11];
-
     public bool portrait { get; set; }
 
     construct {
-        key_mapping_landscape = new HashTable<int, Hs.WonderSwanButton> (direct_hash, direct_equal);
-        key_mapping_landscape[Linux.Input.KEY_UP]    = X1;
-        key_mapping_landscape[Linux.Input.KEY_RIGHT] = X2;
-        key_mapping_landscape[Linux.Input.KEY_DOWN]  = X3;
-        key_mapping_landscape[Linux.Input.KEY_LEFT]  = X4;
-        key_mapping_landscape[Linux.Input.KEY_W]     = Y1;
-        key_mapping_landscape[Linux.Input.KEY_D]     = Y2;
-        key_mapping_landscape[Linux.Input.KEY_S]     = Y3;
-        key_mapping_landscape[Linux.Input.KEY_A]     = Y4;
-        key_mapping_landscape[Linux.Input.KEY_Z]     = B;
-        key_mapping_landscape[Linux.Input.KEY_X]     = A;
-        key_mapping_landscape[Linux.Input.KEY_ENTER] = START;
-
-        key_mapping_portrait = new HashTable<int, Hs.WonderSwanButton> (direct_hash, direct_equal);
-        key_mapping_portrait[Linux.Input.KEY_UP]    = Y2;
-        key_mapping_portrait[Linux.Input.KEY_RIGHT] = Y3;
-        key_mapping_portrait[Linux.Input.KEY_DOWN]  = Y4;
-        key_mapping_portrait[Linux.Input.KEY_LEFT]  = Y1;
-        key_mapping_portrait[Linux.Input.KEY_W]     = X2;
-        key_mapping_portrait[Linux.Input.KEY_D]     = X3;
-        key_mapping_portrait[Linux.Input.KEY_S]     = X4;
-        key_mapping_portrait[Linux.Input.KEY_A]     = X1;
-        key_mapping_portrait[Linux.Input.KEY_Z]     = B;
-        key_mapping_portrait[Linux.Input.KEY_X]     = A;
-        key_mapping_portrait[Linux.Input.KEY_ENTER] = START;
-
-        button_mapping_landscape = new HashTable<Gamepad.Button, Hs.WonderSwanButton> (direct_hash, direct_equal);
-        button_mapping_landscape[Gamepad.Button.UP]    = X1;
-        button_mapping_landscape[Gamepad.Button.RIGHT] = X2;
-        button_mapping_landscape[Gamepad.Button.DOWN]  = X3;
-        button_mapping_landscape[Gamepad.Button.LEFT]  = X4;
-        button_mapping_landscape[Gamepad.Button.SOUTH] = B;
-        button_mapping_landscape[Gamepad.Button.EAST]  = A;
-        button_mapping_landscape[Gamepad.Button.START] = START;
-
-        button_mapping_portrait = new HashTable<Gamepad.Button, Hs.WonderSwanButton> (direct_hash, direct_equal);
-        button_mapping_portrait[Gamepad.Button.UP]    = Y2;
-        button_mapping_portrait[Gamepad.Button.RIGHT] = Y3;
-        button_mapping_portrait[Gamepad.Button.DOWN]  = Y4;
-        button_mapping_portrait[Gamepad.Button.LEFT]  = Y1;
-        button_mapping_portrait[Gamepad.Button.NORTH] = X2;
-        button_mapping_portrait[Gamepad.Button.EAST]  = X3;
-        button_mapping_portrait[Gamepad.Button.SOUTH] = X4;
-        button_mapping_portrait[Gamepad.Button.WEST]  = X1;
-        button_mapping_portrait[Gamepad.Button.R]     = B;
-        button_mapping_portrait[Gamepad.Button.R2]    = A;
-        button_mapping_portrait[Gamepad.Button.START] = START;
-
         update_rotation (false);
 
         notify["portrait"].connect (() => {
@@ -75,7 +20,9 @@ public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
             layout = new SingleLayout (0);
 
         runner.set_screen_layout (layout, animate);
-        release_all_buttons ();
+        runner.set_controller_type (
+            0, portrait ? "wswan-portrait" : "wswan-landscape"
+        );
     }
 
     public override async void save_state (KeyFile metadata) throws Error {
@@ -90,96 +37,6 @@ public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
         }
 
         update_rotation (false);
-    }
-
-    private inline HashTable<int, Hs.WonderSwanButton> get_current_key_mapping () {
-        if (portrait)
-            return key_mapping_portrait;
-        else
-            return key_mapping_landscape;
-    }
-
-    private inline HashTable<Gamepad.Button, Hs.WonderSwanButton> get_current_button_mapping () {
-        if (portrait)
-            return button_mapping_portrait;
-        else
-            return button_mapping_landscape;
-    }
-
-    private void set_button_state (Hs.WonderSwanButton button, bool pressed_state) {
-        if (pressed[button] == pressed_state)
-            return;
-
-        pressed[button] = pressed_state;
-
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->wonderswan.buttons, button, pressed_state);
-        });
-    }
-
-    public override bool key_pressed (int keycode) {
-        var key_mapping = get_current_key_mapping ();
-
-        if (keycode in key_mapping) {
-            set_button_state (key_mapping[keycode], true);
-            return true;
-        }
-
-        return false;
-    }
-
-    public override void key_released (int keycode) {
-        var key_mapping = get_current_key_mapping ();
-
-        if (keycode in key_mapping)
-            set_button_state (key_mapping[keycode], false);
-    }
-
-    public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        var button_mapping = get_current_button_mapping ();
-
-        if (button in button_mapping)
-            set_button_state (button_mapping[button], true);
-    }
-
-    public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        var button_mapping = get_current_button_mapping ();
-
-        if (button in button_mapping)
-            set_button_state (button_mapping[button], false);
-    }
-
-    public override void gamepad_analog_moved (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
-        if (analog == LEFT && !portrait)
-            update_y_state (gamepad);
-    }
-
-    private void update_y_state (Gamepad gamepad) {
-        double x = gamepad.get_analog_x (LEFT);
-        double y = gamepad.get_analog_y (LEFT);
-
-        bool up_pressed = false;
-        bool down_pressed = false;
-        bool left_pressed = false;
-        bool right_pressed = false;
-
-        if (Math.sqrt (x * x + y * y) > 0.5) {
-            double angle = Math.atan2 (y, x);
-            up_pressed    |= (angle >= -Math.PI * 5 / 6) && (angle < -Math.PI     / 6);
-            down_pressed  |= (angle >=  Math.PI     / 6) && (angle <  Math.PI * 5 / 6);
-            left_pressed  |= (angle >=  Math.PI * 2 / 3) || (angle < -Math.PI * 2 / 3);
-            right_pressed |= (angle >= -Math.PI     / 3) && (angle <  Math.PI     / 3);
-        }
-
-        set_button_state (Y1, up_pressed);
-        set_button_state (Y3, down_pressed);
-        set_button_state (Y4, left_pressed);
-        set_button_state (Y2, right_pressed);
-    }
-
-    private void release_all_buttons () {
-        for (int btn = 0; btn <= Hs.WonderSwanButton.START; btn++)
-            set_button_state (btn, false);
     }
 
     public override Gtk.Widget? create_header_widget () {

@@ -1,34 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
-    private HashTable<int, Hs.NesButton> key_mapping;
-    private HashTable<Gamepad.Button, Hs.NesButton> button_mapping;
     private Hs.NesAccessory accessory;
 
     public bool has_mic { get; private set; }
     public Hs.NesMicLevel mic_level { get; set; }
 
     construct {
-        key_mapping = new HashTable<Gamepad.Button, Hs.NesButton> (direct_hash, direct_equal);
-        key_mapping[Linux.Input.KEY_UP]        = UP;
-        key_mapping[Linux.Input.KEY_DOWN]      = DOWN;
-        key_mapping[Linux.Input.KEY_LEFT]      = LEFT;
-        key_mapping[Linux.Input.KEY_RIGHT]     = RIGHT;
-        key_mapping[Linux.Input.KEY_S]         = B;
-        key_mapping[Linux.Input.KEY_D]         = A;
-        key_mapping[Linux.Input.KEY_ENTER]     = START;
-        key_mapping[Linux.Input.KEY_BACKSPACE] = SELECT;
-
-        button_mapping = new HashTable<int, Hs.NesButton> (direct_hash, direct_equal);
-        button_mapping[Gamepad.Button.UP]     = UP;
-        button_mapping[Gamepad.Button.DOWN]   = DOWN;
-        button_mapping[Gamepad.Button.LEFT]   = LEFT;
-        button_mapping[Gamepad.Button.RIGHT]  = RIGHT;
-        button_mapping[Gamepad.Button.SOUTH]  = B;
-        button_mapping[Gamepad.Button.EAST]   = A;
-        button_mapping[Gamepad.Button.START]  = START;
-        button_mapping[Gamepad.Button.SELECT] = SELECT;
-
         notify["mic-level"].connect (() => {
             runner.input_buffer.modify_input_state (state => {
                 state->nes.mic_level = mic_level;
@@ -61,12 +39,6 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         mic_level = QUIET;
     }
 
-    private void set_button_state (uint player, Hs.NesButton button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->nes.pad_buttons[player], button, pressed);
-        });
-    }
-
     private void set_zapper (bool fire, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             state->nes.accessory_zapper_fire = fire;
@@ -76,30 +48,6 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
                 state->nes.accessory_zapper_y = y;
             }
         });
-    }
-
-    public override bool key_pressed (int keycode) {
-        if (keycode in key_mapping) {
-            set_button_state (0, key_mapping[keycode], true);
-            return true;
-        }
-
-        return false;
-    }
-
-    public override void key_released (int keycode) {
-        if (keycode in key_mapping)
-            set_button_state (0, key_mapping[keycode], false);
-    }
-
-    public override void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        if (button in button_mapping)
-            set_button_state (0, button_mapping[button], true);
-    }
-
-    public override void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        if (button in button_mapping)
-            set_button_state (0, button_mapping[button], false);
     }
 
     public override bool drag_begin (int screen_id, double x, double y) {
