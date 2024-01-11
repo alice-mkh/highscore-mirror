@@ -1,6 +1,15 @@
 highscore_sources = [
   shared_sources,
 
+  'library/database.vala',
+  'library/database-error.vala',
+  'library/database-utils.vala',
+  'library/game-scanner.vala',
+  'library/library.vala',
+  'library/library-model.vala',
+  'library/library-utils.vala',
+  'library/library-view.vala',
+
   'platforms/atari-2600/atari-2600-controls.vala',
   'platforms/atari-2600/atari-2600-proxy.vala',
   'platforms/atari-2600/atari-2600-runner-delegate.vala',
@@ -114,6 +123,7 @@ highscore_sources = [
   'utils/fingerprint.vala',
   'utils/grep.vala',
   'utils/unicode.vala',
+  'utils/widget-utils.vala',
 
   'widgets/switch-icon.vala',
 
@@ -128,8 +138,11 @@ highscore_sources = [
   'gamepad.vala',
   'gamepad-manager.vala',
   'preferences-window.vala',
-  'secondary-window.vala',
+  'runner-window.vala',
   'screenshot.vala',
+  'secondary-window.vala',
+  'standalone-window.vala',
+  'welcome-dialog.vala',
   'window.vala',
 
   'main.vala',
@@ -145,6 +158,7 @@ highscore_deps = [
   libadwaita,
   libhighscore,
   libmanette,
+  sqlite,
   dependency('gl'),
   dependency('libpulse-simple'),
   dependency('sdl2'),

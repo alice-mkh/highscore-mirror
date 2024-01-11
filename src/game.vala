@@ -25,10 +25,17 @@ public class Highscore.Game : Object {
     }
 
     public static bool equal (Game a, Game b) {
-        if (direct_equal (a, b))
+        if (a == b)
             return true;
 
         return str_equal (a.uid, b.uid);
+    }
+
+    public static int compare_id (Game a, Game b) {
+        if (a == b)
+            return 0;
+
+        return strcmp (a.uid, b.uid);
     }
 
     public static int compare (Game a, Game b) {
@@ -40,6 +47,6 @@ public class Highscore.Game : Object {
         if (ret != 0)
             return ret;
 
-        return a.uid.collate (b.uid);
+        return compare_id (a, b);
     }
 }

@@ -1,6 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Application : Adw.Application {
+    private bool games_loaded;
+
+    public weak Window main_window;
+
     public Application () {
         Object (
             application_id: Config.APPLICATION_ID,
@@ -10,6 +14,7 @@ public class Highscore.Application : Adw.Application {
 
     construct {
         ActionEntry[] action_entries = {
+            { "open", on_open_action },
             { "about", on_about_action },
             { "preferences", on_preferences_action },
             { "quit", quit }
@@ -29,20 +34,158 @@ public class Highscore.Application : Adw.Application {
     protected override void activate () {
         base.activate ();
 
-        var win = active_window ?? new Highscore.Window (this);
+        if (main_window == null) {
+            var win = new Window (this);
+            main_window = win;
+        }
 
-        win.present ();
+        main_window.present ();
+
+        load_games.begin (() => {
+            main_window.show_games ();
+        });
+    }
+
+    public async void load_games () {
+        if (games_loaded)
+            return;
+
+        if (!LibraryUtils.has_library_dir ()) {
+            var dialog = new WelcomeDialog () {
+                transient_for = main_window,
+            };
+
+            dialog.present ();
+
+            dialog.closed.connect (() => {
+                load_games.callback ();
+            });
+
+            yield;
+        } else {
+            var library = Library.get_instance ();
+
+            yield library.load_games ();
+        }
+
+        games_loaded = true;
     }
 
     protected override void open (File[] files, string hint) {
-        var win = active_window ?? new Highscore.Window (this);
+        foreach (var file in files)
+            run_file.begin (file);
+    }
 
-        if (files.length == 0)
+    private void on_open_action () {
+        open_action_do.begin ();
+    }
+
+    private async void open_action_do () {
+        var dialog = new Gtk.FileDialog ();
+        File? file = null;
+
+        var filters = new ListStore (typeof (Gtk.FileFilter));
+        var filter = new Gtk.FileFilter ();
+
+        var mime_types = PlatformRegister.get_register ().list_mime_types ();
+        foreach (var mime_type in mime_types)
+            filter.add_mime_type (mime_type);
+
+        filter.name = _("Games");
+        filters.append (filter);
+        dialog.filters = filters;
+
+        dialog.title = _("Open Game");
+
+        try {
+            file = yield dialog.open (active_window, null);
+        } catch (Gtk.DialogError e) {
+            return;
+        } catch (Error e) {
+            var window = new StandaloneWindow (this);
+            window.show_error (_("Failed to open file: %s").printf (e.message));
+            window.present ();
+            return;
+        }
+
+        if (file == null)
             return;
 
-        var hs_win = win as Window;
+        yield run_file (file);
+    }
 
-        hs_win.run_game.begin (files[0], win.present);
+    public bool try_focus_existing_window (Game game) {
+        foreach (var window in get_windows ()) {
+            if (!(window is RunnerWindow))
+                continue;
+
+            var runner_window = window as RunnerWindow;
+            var running_game = runner_window.running_game;
+
+            if (running_game == null)
+                continue;
+
+            if (running_game.uid == game.uid) {
+                runner_window.present ();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private async void run_file (File file) {
+        Game game = null;
+
+        try {
+            game = yield create_game_from_file (file);
+        } catch (Error e) {
+            var window = new StandaloneWindow (this);
+            window.show_error (e.message);
+            window.present ();
+            return;
+        }
+
+        if (game == null) {
+            var window = new StandaloneWindow (this);
+            window.show_error (_("No matching platform found"));
+            window.present ();
+            return;
+        }
+
+        if (try_focus_existing_window (game))
+            return;
+
+        var window = new StandaloneWindow (this);
+
+        window.run_game (game);
+        window.present ();
+    }
+
+    public async Game create_game_from_file (File file) throws Error {
+        string mime_type = null;
+
+        var info = yield file.query_info_async (
+            FileAttribute.STANDARD_CONTENT_TYPE,
+            NONE
+        );
+
+        var content_type = info.get_content_type ();
+        mime_type = ContentType.get_mime_type (content_type);
+
+        var platforms = PlatformRegister.get_register ().list_platforms_for_mime_type (mime_type);
+        Game game = null;
+
+        foreach (var platform in platforms) {
+            var parser = GameParser.create (platform, file);
+
+            if (parser.parse ()) {
+                game = parser.create_game ();
+                break;
+            }
+        }
+
+        return game;
     }
 
     private Gtk.License spdx_to_license (string spdx) {

@@ -16,6 +16,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
     public string window_title { get; private set; }
     public string subtitle { get; set; }
     public bool is_toplevel_active { get; set; }
+    public bool primary { get; set; }
 
     private SecondaryWindow? secondary_window;
 

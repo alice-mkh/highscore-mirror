@@ -37,3 +37,49 @@ button.toggle-screen > image {
 button.toggle-screen.flipped > image {
   transform: scaleY(-1);
 }
+
+.library-grid {
+  background: none;
+  color: inherit;
+  padding: 12px;
+  padding-top: 0;
+}
+
+.library-grid > child {
+  margin: 12px;
+  margin-top: 6px;
+  margin-bottom: 0;
+  background: none;
+  outline: none;
+}
+
+.game-cover {
+  min-width: 192px;
+  min-height: 192px;
+  border-radius: 12px;
+  background: alpha(currentColor, .05);
+}
+
+.game-cover .empty {
+  -gtk-icon-size: 32px;
+  color: alpha(currentColor, .25);
+}
+
+.library-grid.compact .game-cover {
+  min-width: 128px;
+  min-height: 128px;
+}
+
+.library-grid .game-cover {
+  transition-property: outline, outline-width, outline-offset, outline-color;
+  transition-duration: 300ms;
+  animation-timing-function: ease-in-out;
+  border-radius: 12px;
+
+  outline: 0 solid transparent;
+  outline-offset: 1px;
+}
+
+.library-grid > child:focus .game-cover {
+  outline: 5px solid alpha(@accent_color, .3);
+}

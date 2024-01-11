@@ -16,8 +16,16 @@
                   <object class="AdwHeaderBar">
                     <child type="end">
                       <object class="GtkMenuButton">
+                        <property name="visible" bind-source="HighscoreDisplayView" bind-property="primary" bind-flags="sync-create"/>
+                        <property name="icon-name">open-menu-symbolic</property>
+                        <property name="menu-model">primary_menu</property>
+                      </object>
+                    </child>
+                    <child type="end">
+                      <object class="GtkMenuButton">
+                        <property name="visible" bind-source="HighscoreDisplayView" bind-property="primary" bind-flags="sync-create|invert-boolean"/>
                         <property name="icon-name">view-more-symbolic</property>
-                        <property name="menu-model">menu</property>
+                        <property name="menu-model">secondary_menu</property>
                       </object>
                     </child>
                   </object>
@@ -61,8 +69,16 @@
                     </property>
                     <child type="end">
                       <object class="GtkMenuButton">
+                        <property name="visible" bind-source="HighscoreDisplayView" bind-property="primary" bind-flags="sync-create"/>
+                        <property name="icon-name">open-menu-symbolic</property>
+                        <property name="menu-model">primary_menu</property>
+                      </object>
+                    </child>
+                    <child type="end">
+                      <object class="GtkMenuButton">
+                        <property name="visible" bind-source="HighscoreDisplayView" bind-property="primary" bind-flags="sync-create|invert-boolean"/>
                         <property name="icon-name">view-more-symbolic</property>
-                        <property name="menu-model">menu</property>
+                        <property name="menu-model">secondary_menu</property>
                       </object>
                     </child>
                     <child type="end">
@@ -88,6 +104,13 @@
                 <child type="top">
                   <object class="AdwHeaderBar">
                     <property name="show-title">False</property>
+                    <child type="end">
+                      <object class="GtkMenuButton">
+                        <property name="visible" bind-source="HighscoreDisplayView" bind-property="primary" bind-flags="sync-create"/>
+                        <property name="icon-name">open-menu-symbolic</property>
+                        <property name="menu-model">primary_menu</property>
+                      </object>
+                    </child>
                   </object>
                 </child>
                 <property name="content">
@@ -102,27 +125,79 @@
       </object>
     </property>
   </template>
-  <menu id="menu">
+  <menu id="secondary_menu">
     <section>
       <item>
         <attribute name="label" translatable="yes">_Reset</attribute>
         <attribute name="action">game.reset</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>
     <section>
       <item>
         <attribute name="label" translatable="yes">_Save State</attribute>
         <attribute name="action">game.save-state</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
       </item>
       <item>
         <attribute name="label" translatable="yes">_Load State</attribute>
         <attribute name="action">game.load-state</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>
     <section>
       <item>
         <attribute name="label" translatable="yes">_Screenshot</attribute>
         <attribute name="action">game.screenshot</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+    </section>
+  </menu>
+  <menu id="primary_menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Reset</attribute>
+        <attribute name="action">game.reset</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Save State</attribute>
+        <attribute name="action">game.save-state</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Load State</attribute>
+        <attribute name="action">game.load-state</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Screenshot</attribute>
+        <attribute name="action">game.screenshot</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Open Game</attribute>
+        <attribute name="action">app.open</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Preferences</attribute>
+        <attribute name="action">app.preferences</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+        <attribute name="action">win.show-help-overlay</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_About Highscore2</attribute>
+        <attribute name="action">app.about</attribute>
       </item>
     </section>
   </menu>

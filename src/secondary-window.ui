@@ -29,7 +29,7 @@
                         <property name="icon-name">view-more-symbolic</property>
                         <property name="menu-model">secondary_menu</property>
                       </object>
-                    </child>"
+                    </child>
                   </object>
                 </child>
                 <property name="content">
@@ -59,7 +59,7 @@
               </object>
             </property>
           </object>
-        </child>"
+        </child>
       </object>
     </property>
   </template>
