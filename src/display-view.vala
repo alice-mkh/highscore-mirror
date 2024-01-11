@@ -48,6 +48,16 @@ public class Highscore.DisplayView : Adw.NavigationPage {
         title = game.title;
     }
 
+    protected override void hiding () {
+        if (runner != null)
+            runner.pause.begin ();
+    }
+
+    protected override void shown () {
+        if (runner != null)
+            runner.resume.begin ();
+    }
+
     protected override void hidden () {
         if (runner != null)
             save_and_close.begin ();
