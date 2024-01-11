@@ -1,0 +1,307 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+[GtkTemplate (ui = "/org/gnome/World/Highscore2/display-view.ui")]
+public class Highscore.DisplayView : Adw.NavigationPage {
+    [GtkChild]
+    private unowned Gtk.Stack stack;
+    [GtkChild]
+    private unowned GameView view;
+    [GtkChild]
+    private unowned Adw.Bin platform_area;
+    [GtkChild]
+    private unowned Adw.WindowTitle game_title;
+    [GtkChild]
+    private unowned Adw.StatusPage error_page;
+
+    public Game game { get; construct; }
+    public Runner runner { get; private set; }
+    public bool is_toplevel_active { get; set; }
+
+    private SecondaryWindow? secondary_window;
+
+    private Settings settings;
+
+    public DisplayView (Game game) {
+        Object (game: game);
+    }
+
+    construct {
+        settings = new Settings ("org.gnome.World.Highscore2");
+
+        settings.changed["pause-when-inactive"].connect (() => {
+            if (get_is_active () || runner == null || !runner.running)
+                return;
+
+            if (settings.get_boolean ("pause-when-inactive"))
+                runner.pause.begin ();
+            else
+                runner.resume.begin ();
+        });
+
+        notify["is-toplevel-active"].connect (update_active);
+
+        set_page ("loading");
+
+        title = game.title;
+    }
+
+    protected override void hidden () {
+        if (runner != null)
+            save_and_close.begin ();
+        else
+            update_secondary_window ();
+    }
+
+    private void set_page (string page) {
+        if (page == "game") {
+            stack.visible_child_name = "game";
+            view.grab_focus ();
+
+            action_set_enabled ("game.reset", true);
+            action_set_enabled ("game.save-state", true);
+            action_set_enabled ("game.load-state", true);
+            action_set_enabled ("game.screenshot", true);
+        } else if (page == "loading") {
+            stack.visible_child_name = "loading";
+
+            action_set_enabled ("game.reset", false);
+            action_set_enabled ("game.save-state", false);
+            action_set_enabled ("game.load-state", false);
+            action_set_enabled ("game.screenshot", false);
+        } else if (page == "error") {
+            stack.visible_child_name = "error";
+
+            action_set_enabled ("game.reset", false);
+            action_set_enabled ("game.save-state", false);
+            action_set_enabled ("game.load-state", false);
+            action_set_enabled ("game.screenshot", false);
+        }
+    }
+
+    public async void save_and_close () {
+        try {
+            yield runner.save_state ();
+            yield runner.stop ();
+            view.runner = null;
+            runner = null;
+            update_secondary_window ();
+        } catch (Error e) {
+            critical ("Failed to save state and close: %s", e.message);
+            view.runner = null;
+            runner = null;
+        }
+    }
+
+    private async void save_and_reset () {
+        try {
+            yield runner.save_state ();
+            yield runner.reset ();
+        } catch (Error e) {
+            critical ("Failed to save state and reset: %s", e.message);
+        }
+
+        view.grab_focus ();
+    }
+
+    private async void save () {
+        try {
+            yield runner.save_state ();
+        } catch (Error e) {
+            critical ("Failed to save state: %s", e.message);
+        }
+
+        view.grab_focus ();
+    }
+
+    private async void load () {
+        try {
+            yield runner.load_state ();
+            view.grab_focus ();
+        } catch (Error e) {
+            error_page.title = _("Failed to load save state");
+            error_page.description = e.message;
+            set_page ("error");
+            view.runner = null;
+            runner = null;
+        }
+    }
+
+    static construct {
+        install_action ("game.reset", null, widget => {
+            var self = widget as DisplayView;
+
+            self.save_and_reset.begin ();
+        });
+
+        install_action ("game.save-state", null, widget => {
+            var self = widget as DisplayView;
+
+            self.save.begin ();
+        });
+
+        install_action ("game.load-state", null, widget => {
+            var self = widget as DisplayView;
+
+            self.load.begin ();
+        });
+
+        install_action ("game.screenshot", null, widget => {
+            var self = widget as DisplayView;
+
+            Screenshot.take_screenshot.begin (self.view);
+        });
+    }
+
+    private void update_secondary_window () {
+        if (runner != null && runner.get_secondary_screen_layout () != null) {
+            if (secondary_window != null)
+                return;
+
+            secondary_window = new SecondaryWindow (runner);
+            secondary_window.notify["is-active"].connect (update_active);
+            secondary_window.close_request.connect (() => {
+                if (runner != null)
+                    runner.secondary_view_closed ();
+                secondary_window = null;
+
+                return Gdk.EVENT_PROPAGATE;
+            });
+        } else {
+            if (secondary_window == null)
+                return;
+
+            secondary_window.close ();
+            secondary_window = null;
+        }
+    }
+
+    public async void start_game () {
+        var cores = CoreRegister.get_register ().find_registrars_for_platform (
+            game.platform.platform
+        );
+
+        if (cores.length == 0) {
+            error_page.title = _("Unable to run the game");
+            error_page.description = _("No matching core found");
+            set_page ("error");
+            return;
+        }
+
+        view.clear ();
+
+        runner = new Runner (cores[0].filename, game);
+        runner.stopped.connect (error => {
+            view.runner = null;
+            runner = null;
+
+            if (error == null)
+                return;
+
+            error_page.title = _("Game Crashed");
+            error_page.description = error;
+            set_page ("error");
+        });
+
+        view.runner = runner;
+
+        runner.secondary_screen_layout_changed.connect (() => {
+            update_secondary_window ();
+
+            if (secondary_window != null) {
+                secondary_window.show_game ();
+                secondary_window.present ();
+            }
+        });
+
+        update_secondary_window ();
+
+        try {
+            yield runner.start ();
+        } catch (Error e) {
+            error_page.title = _("Unable to run the game");
+            error_page.description = _("Failed to start the game: %s").printf (e.message);
+            set_page ("error");
+            try {
+                yield runner.stop ();
+            } catch (Error e2) {
+                critical ("Failed to stop core: %s", e2.message);
+            }
+            view.runner = null;
+            runner = null;
+            update_secondary_window ();
+            return;
+        }
+
+        try {
+            if (!yield runner.load_state ())
+                yield runner.reset ();
+        } catch (Error e) {
+            error_page.title = _("Failed to load state");
+            error_page.description = e.message;
+            set_page ("error");
+            try {
+                yield runner.stop ();
+            } catch (Error e2) {
+                critical ("Failed to stop core: %s", e2.message);
+            }
+            view.runner = null;
+            runner = null;
+            update_secondary_window ();
+            return;
+        }
+
+        try {
+            if (settings.get_boolean ("pause-when-inactive") && !get_is_active ())
+                yield runner.pause ();
+        } catch (Error e) {
+            critical ("Failed to pause the game: %s", e.message);
+        }
+
+        platform_area.child = runner.create_header_widget ();
+        platform_area.visible = platform_area.child != null;
+
+        runner.bind_property ("view-name", game_title, "subtitle", SYNC_CREATE);
+
+        set_page ("game");
+
+        if (secondary_window != null) {
+            secondary_window.show_game ();
+            secondary_window.present ();
+        }
+    }
+
+    private void update_active () {
+        if (!settings.get_boolean ("pause-when-inactive"))
+            return;
+
+        if (runner == null || !runner.running)
+            return;
+
+        if (get_is_active ())
+            runner.resume.begin ();
+        else
+            runner.pause.begin ();
+    }
+
+    private bool get_is_active () {
+        if (is_toplevel_active  )
+            return true;
+
+        if (secondary_window != null && secondary_window.is_active)
+            return true;
+
+        return false;
+    }
+
+    [GtkCallback]
+    private void spinner_map_cb (Gtk.Widget widget) {
+        var spinner = widget as Gtk.Spinner;
+        spinner.spinning = true;
+    }
+
+    [GtkCallback]
+    private void spinner_unmap_cb (Gtk.Widget widget) {
+        var spinner = widget as Gtk.Spinner;
+        spinner.spinning = false;
+    }
+}

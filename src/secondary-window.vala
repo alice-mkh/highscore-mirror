@@ -11,30 +11,23 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     [GtkChild]
     private unowned Adw.StatusPage error_page;
 
-    public Window primary_window { get; construct; }
+    public Runner runner { get; construct; }
     public string subtitle { get; set; }
 
     private Binding? title_binding;
     private Binding? subtitle_binding;
 
-    private Runner? runner;
-
-    public SecondaryWindow (Window primary_window) {
-        Object (
-            primary_window: primary_window,
-            application: primary_window.application
-        );
+    public SecondaryWindow (Runner runner) {
+        Object (runner: runner);
     }
 
     construct {
-        setup_runner ();
+        view.clear ();
 
-        primary_window.notify["runner"].connect (() => {
-            if (primary_window.runner == null)
-                return;
+        view.runner = runner;
 
-            setup_runner ();
-        });
+        if (runner != null)
+            runner.stopped.connect (game_stopped);
     }
 
     static construct {
@@ -88,7 +81,6 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         subtitle_binding = null;
 
         runner.stopped.disconnect (game_stopped);
-        runner = null;
 
         view.runner = null;
     }
@@ -101,16 +93,5 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         game_title.title = runner.game.title;
 
         set_page ("game");
-    }
-
-    private void setup_runner () {
-        view.clear ();
-
-        runner = primary_window.runner;
-
-        view.runner = runner;
-
-        if (runner != null)
-            runner.stopped.connect (game_stopped);
     }
 }

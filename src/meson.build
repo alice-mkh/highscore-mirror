@@ -120,6 +120,7 @@ highscore_sources = [
   'application.vala',
   'core-register.vala',
   'core-registrar.vala',
+  'display-view.vala',
   'game.vala',
   'game-metadata.vala',
   'game-parser.vala',
