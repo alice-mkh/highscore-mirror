@@ -41,10 +41,11 @@ namespace Highscore.Screenshot {
         for (int i = 0; i < screens.length; i++) {
             var screen = screens[i];
             var result = layout_result[i];
-            snapshot.save ();
 
             if (!result.visible)
                 continue;
+
+            snapshot.save ();
 
             snapshot.translate ({
                 screenshot_width / 2.0f, screenshot_height / 2.0f
