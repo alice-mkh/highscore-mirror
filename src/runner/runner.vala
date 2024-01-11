@@ -287,21 +287,6 @@ public class Highscore.Runner : Object {
         input_handler.set_controller_type (player, type);
     }
 
-    public void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
-        if (running)
-            input_handler.gamepad_button_pressed (gamepad, button);
-    }
-
-    public void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
-        if (running)
-            input_handler.gamepad_button_released (gamepad, button);
-    }
-
-    public void gamepad_analog_moved (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
-        if (running)
-            input_handler.gamepad_analog_moved (gamepad, analog, x, y);
-    }
-
     public bool key_pressed (int keycode) {
         if (running)
             return input_handler.key_pressed (keycode);

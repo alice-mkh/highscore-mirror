@@ -43,9 +43,6 @@ public class Highscore.Window : Adw.ApplicationWindow {
         });
 
         set_page ("empty");
-
-        var gamepad_manager = GamepadManager.get_instance ();
-        gamepad_manager.gamepad_added.connect (connect_gamepad);
     }
 
     private void set_page (string page) {
@@ -359,10 +356,6 @@ public class Highscore.Window : Adw.ApplicationWindow {
 
         update_secondary_window ();
 
-        var gamepad_manager = GamepadManager.get_instance ();
-        foreach (var gamepad in gamepad_manager.get_gamepads ())
-            connect_gamepad (gamepad);
-
         try {
             yield runner.start ();
         } catch (Error e) {
@@ -418,15 +411,6 @@ public class Highscore.Window : Adw.ApplicationWindow {
             secondary_window.show_game ();
             secondary_window.present ();
         }
-    }
-
-    private void connect_gamepad (Gamepad gamepad) {
-        if (runner == null)
-            return;
-
-        gamepad.button_pressed.connect (runner.gamepad_button_pressed);
-        gamepad.button_released.connect (runner.gamepad_button_released);
-        gamepad.analog_moved.connect (runner.gamepad_analog_moved);
     }
 
     private bool get_is_active () {

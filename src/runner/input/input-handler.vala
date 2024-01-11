@@ -28,6 +28,9 @@ public class Highscore.InputHandler : Object {
         controls = PlatformControls.create (runner.game.platform);
 
         set_controller_type (0, controls.default_controller);
+
+        if (gamepad != null)
+            connect_gamepad (gamepad);
     }
 
     public void set_controller_type (uint player, string? type) {
@@ -52,7 +55,13 @@ public class Highscore.InputHandler : Object {
             handler.ensure_pressed ();
     }
 
-    public void gamepad_button_pressed (Gamepad gamepad, Gamepad.Button button) {
+    private void connect_gamepad (Gamepad gamepad) {
+        gamepad.button_pressed.connect (gamepad_button_pressed_cb);
+        gamepad.button_released.connect (gamepad_button_released_cb);
+        gamepad.analog_moved.connect (gamepad_analog_moved_cb);
+    }
+
+    private void gamepad_button_pressed_cb (Gamepad gamepad, Gamepad.Button button) {
         if (!running)
             return;
 
@@ -60,7 +69,7 @@ public class Highscore.InputHandler : Object {
         handler.button_pressed (button);
     }
 
-    public void gamepad_button_released (Gamepad gamepad, Gamepad.Button button) {
+    private void gamepad_button_released_cb (Gamepad gamepad, Gamepad.Button button) {
         if (!running)
             return;
 
@@ -68,7 +77,7 @@ public class Highscore.InputHandler : Object {
         handler.button_released (button);
     }
 
-    public void gamepad_analog_moved (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
+    private void gamepad_analog_moved_cb (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
         if (!running)
             return;
 
