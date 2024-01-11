@@ -204,9 +204,9 @@ public class Highscore.Atari2600.Controls : PlatformControls {
     }
 
     private void driving_moved_cb (Runner runner, uint player, double x, double y) {
-        var delegate = runner.delegate as RunnerDelegate;
-
-        delegate.driving_turned (player, x);
+        runner.input_buffer.modify_input_state (state => {
+            state->atari_2600.driving_axis[player] = x;
+        });
     }
 
     private void driving_fire_cb (Runner runner, uint player, bool pressed) {

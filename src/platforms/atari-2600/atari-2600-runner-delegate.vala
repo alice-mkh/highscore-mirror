@@ -208,10 +208,4 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
             state->atari_2600.paddle_axis[player] = paddle_position[player];
         });
     }
-
-    public void driving_turned (uint player, double value) {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_2600.driving_axis[player] = value;
-        });
-    }
 }
