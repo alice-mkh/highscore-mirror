@@ -47,8 +47,12 @@ public class Highscore.AnalogHandler : ControlHandler {
             return false;
 
         if (pressed_buttons == null) {
-            pressed_buttons = new Gee.HashSet<GamepadButtonPair> (GamepadButtonPair.hash, GamepadButtonPair.equal);
-            button_directions = new HashTable<GamepadButtonPair, InputDirection> (GamepadButtonPair.hash, GamepadButtonPair.equal);
+            pressed_buttons = new Gee.HashSet<GamepadButtonPair> (
+                GamepadButtonPair.hash, GamepadButtonPair.equal
+            );
+            button_directions = new HashTable<GamepadButtonPair, InputDirection> (
+                GamepadButtonPair.hash, GamepadButtonPair.equal
+            );
         }
 
         button_directions[pair] = direction;

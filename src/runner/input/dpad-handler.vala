@@ -80,11 +80,21 @@ public class Highscore.DpadHandler : ControlHandler {
             return false;
 
         if (up_buttons == null) {
-            up_buttons = new Gee.HashSet<GamepadButtonPair> (GamepadButtonPair.hash, GamepadButtonPair.equal);
-            down_buttons = new Gee.HashSet<GamepadButtonPair> (GamepadButtonPair.hash, GamepadButtonPair.equal);
-            left_buttons = new Gee.HashSet<GamepadButtonPair> (GamepadButtonPair.hash, GamepadButtonPair.equal);
-            right_buttons = new Gee.HashSet<GamepadButtonPair> (GamepadButtonPair.hash, GamepadButtonPair.equal);
-            button_directions = new HashTable<GamepadButtonPair, InputDirection> (GamepadButtonPair.hash, GamepadButtonPair.equal);
+            up_buttons = new Gee.HashSet<GamepadButtonPair> (
+                GamepadButtonPair.hash, GamepadButtonPair.equal
+            );
+            down_buttons = new Gee.HashSet<GamepadButtonPair> (
+                GamepadButtonPair.hash, GamepadButtonPair.equal
+            );
+            left_buttons = new Gee.HashSet<GamepadButtonPair> (
+                GamepadButtonPair.hash, GamepadButtonPair.equal
+            );
+            right_buttons = new Gee.HashSet<GamepadButtonPair> (
+                GamepadButtonPair.hash, GamepadButtonPair.equal
+            );
+            button_directions = new HashTable<GamepadButtonPair, InputDirection> (
+                GamepadButtonPair.hash, GamepadButtonPair.equal
+            );
         }
 
         button_directions[pair] = direction;

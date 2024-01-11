@@ -78,4 +78,3 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         delegate.toggle_pad_mode (player);
     }
 }
-

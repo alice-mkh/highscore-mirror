@@ -13,7 +13,7 @@ public class Highscore.GamepadButtonPair {
         var button_id = button.get_id ();
 
         if (modifier == null)
-            return @"$button_id";
+            return button_id;
 
         var modifier_id = modifier.get_id ();
 

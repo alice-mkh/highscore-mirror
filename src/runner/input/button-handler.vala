@@ -42,8 +42,11 @@ public class Highscore.ButtonHandler : ControlHandler {
         if (qualifier != null)
             return false;
 
-        if (pressed_buttons == null)
-            pressed_buttons = new Gee.HashSet<GamepadButtonPair> (GamepadButtonPair.hash, GamepadButtonPair.equal);
+        if (pressed_buttons == null) {
+            pressed_buttons = new Gee.HashSet<GamepadButtonPair> (
+                GamepadButtonPair.hash, GamepadButtonPair.equal
+            );
+        }
 
         return true;
     }

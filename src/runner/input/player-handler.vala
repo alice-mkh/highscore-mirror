@@ -135,21 +135,33 @@ public class Highscore.PlayerHandler {
             if (key.keycode in key_handlers) {
                 var control1 = key_handlers[key.keycode].get_id ();
                 var control2 = parts[0];
-                throw new MappingError.DUPLICATE_MAPPING ("Key %d cannot be mapped to both '%s' and '%s'", key.keycode, control1, control2);
+                throw new MappingError.DUPLICATE_MAPPING (
+                    "Key %d cannot be mapped to both '%s' and '%s'",
+                    key.keycode, control1, control2
+                );
             }
 
             var control = controller.get_control (parts[0]);
             var qualifier = parts.length > 1 ? parts[1] : null;
 
-            if (control == null)
-                throw new MappingError.INVALID_CONTROL ("No such control: '%s'", key.control);
+            if (control == null) {
+                throw new MappingError.INVALID_CONTROL (
+                    "No such control: '%s'", key.control
+                );
+            }
 
             var handler = ensure_handler (control);
             if (!handler.add_key (key.keycode, qualifier)) {
-                if (qualifier == null)
-                    throw new MappingError.INVALID_QUALIFIER ("'%s' needs a qualifier", handler.get_id ());
-                else
-                    throw new MappingError.INVALID_QUALIFIER ("Qualifier '%s' is not valid for '%s'", qualifier, handler.get_id ());
+                if (qualifier == null) {
+                    throw new MappingError.INVALID_QUALIFIER (
+                        "'%s' needs a qualifier", handler.get_id ()
+                    );
+                } else {
+                    throw new MappingError.INVALID_QUALIFIER (
+                        "Qualifier '%s' is not valid for '%s'",
+                        qualifier, handler.get_id ()
+                    );
+                }
             }
 
             key_handlers[key.keycode] = handler;
@@ -171,14 +183,20 @@ public class Highscore.PlayerHandler {
                 var analog_id = analog.analog.get_id ();
                 var control1 = analog_data[analog.analog].to_string ();
                 var control2 = analog.control;
-                throw new MappingError.DUPLICATE_MAPPING ("Analog '%s' cannot be mapped to both '%s' and '%s'", analog_id, control1, control2);
+                throw new MappingError.DUPLICATE_MAPPING (
+                    "Analog '%s' cannot be mapped to both '%s' and '%s'",
+                    analog_id, control1, control2
+                );
             }
 
             var mapping_parts = analog.control.split ("|");
 
             if (mapping_parts.length != 1 && mapping_parts.length != InputDirection.N_DIRECTIONS) {
                 var analog_id = analog.analog.get_id ();
-                throw new MappingError.INVALID_MAPPING ("Analog %s can only be mapped to a single analog, single d-pad or %d buttons", analog_id, InputDirection.N_DIRECTIONS);
+                throw new MappingError.INVALID_MAPPING (
+                    "Analog %s can only be mapped to a single analog, single d-pad or %d buttons",
+                    analog_id, InputDirection.N_DIRECTIONS
+                );
             }
 
             if (mapping_parts.length == 1)
@@ -188,24 +206,37 @@ public class Highscore.PlayerHandler {
         }
     }
 
-    private void load_button_mapping (PlatformController controller, GamepadButtonPair pair, string dest) throws MappingError {
+    private void load_button_mapping (
+        PlatformController controller,
+        GamepadButtonPair pair,
+        string dest
+    ) throws MappingError {
         var parts = dest.split (":", 2);
 
         var control = controller.get_control (parts[0]);
         var qualifier = parts.length > 1 ? parts[1] : null;
 
-        if (control == null)
-            throw new MappingError.INVALID_CONTROL ("No such control: '%s'", parts[0]);
+        if (control == null) {
+            throw new MappingError.INVALID_CONTROL (
+                "No such control: '%s'", parts[0]
+            );
+        }
 
         var button = pair.button;
         var modifier = pair.modifier;
 
         var handler = ensure_handler (control);
         if (!handler.add_button (pair, qualifier)) {
-            if (qualifier == null)
-                throw new MappingError.INVALID_QUALIFIER ("'%s' needs a qualifier", handler.get_id ());
-            else
-                throw new MappingError.INVALID_QUALIFIER ("Qualifier '%s' is not valid for '%s'", qualifier, handler.get_id ());
+            if (qualifier == null) {
+                throw new MappingError.INVALID_QUALIFIER (
+                    "'%s' needs a qualifier", handler.get_id ()
+                );
+            } else {
+                throw new MappingError.INVALID_QUALIFIER (
+                    "Qualifier '%s' is not valid for '%s'",
+                    qualifier, handler.get_id ()
+                );
+            }
         }
 
         if (button in button_data) {
@@ -215,13 +246,19 @@ public class Highscore.PlayerHandler {
                 var button_id = button.get_id ();
                 var control1 = data.handler.get_id ();
                 var control2 = handler.get_id ();
-                throw new MappingError.DUPLICATE_MAPPING ("Button '%s' cannot be mapped to both '%s' and '%s'", button_id, control1, control2);
+                throw new MappingError.DUPLICATE_MAPPING (
+                    "Button '%s' cannot be mapped to both '%s' and '%s'",
+                    button_id, control1, control2
+                );
             } else if (data.modifiers != null && modifier in data.modifiers) {
                 var button_id = button.get_id ();
                 var modifier_id = modifier.get_id ();
                 var control1 = data.handler.get_id ();
                 var control2 = handler.get_id ();
-                throw new MappingError.DUPLICATE_MAPPING ("Combo '%s' + '%s' cannot be mapped to both '%s' and '%s'", modifier_id, button_id, control1, control2);
+                throw new MappingError.DUPLICATE_MAPPING (
+                    "Combo '%s' + '%s' cannot be mapped to both '%s' and '%s'",
+                    modifier_id, button_id, control1, control2
+                );
             }
         } else {
             button_data[button] = new ButtonData ();
@@ -229,12 +266,17 @@ public class Highscore.PlayerHandler {
 
         if (modifier != null && modifier in button_data) {
             var modifier_id = modifier.get_id ();
-            throw new MappingError.INVALID_MAPPING ("Button '%s' is already in use and cannot be a modifier", modifier_id);
+            throw new MappingError.INVALID_MAPPING (
+                "Button '%s' is already in use and cannot be a modifier",
+                modifier_id
+            );
         }
 
         if (button in modifier_buttons) {
             var button_id = button.get_id ();
-            throw new MappingError.INVALID_MAPPING ("Button '%s' is already used as a modifier", button_id);
+            throw new MappingError.INVALID_MAPPING (
+                "Button '%s' is already used as a modifier", button_id
+            );
         }
 
         var data = button_data[button];
@@ -242,34 +284,52 @@ public class Highscore.PlayerHandler {
         if (modifier == null) {
             data.handler = handler;
         } else {
-            if (data.modifiers == null)
-                data.modifiers = new HashTable<Gamepad.Button, ControlHandler> (direct_hash, direct_equal);
+            if (data.modifiers == null) {
+                data.modifiers = new HashTable<Gamepad.Button, ControlHandler> (
+                    direct_hash, direct_equal
+                );
+            }
             data.modifiers[modifier] = handler;
 
             modifier_buttons[modifier] = button;
         }
     }
 
-    private void load_analog_to_single_control_mapping (PlatformController controller, Gamepad.Analog analog, string dest) throws MappingError {
+    private void load_analog_to_single_control_mapping (
+        PlatformController controller,
+        Gamepad.Analog analog,
+        string dest
+    ) throws MappingError {
         var parts = dest.split (":", 2);
 
         var control = controller.get_control (parts[0]);
         var qualifier = parts.length > 1 ? parts[1] : null;
 
-        if (control == null)
-            throw new MappingError.INVALID_CONTROL ("No such control: '%s'", parts[0]);
+        if (control == null) {
+            throw new MappingError.INVALID_CONTROL (
+                "No such control: '%s'", parts[0]
+            );
+        }
 
         if (control.get_control_type () == BUTTON) {
             var analog_id = analog.get_id ();
-            throw new MappingError.INVALID_MAPPING ("Analog %s cannot be mapped to a single button", analog_id);
+            throw new MappingError.INVALID_MAPPING (
+                "Analog %s cannot be mapped to a single button", analog_id
+            );
         }
 
         var handler = ensure_handler (control);
         if (!handler.add_analog (analog, null, qualifier)) {
-            if (qualifier == null)
-                throw new MappingError.INVALID_QUALIFIER ("'%s' needs a qualifier", handler.get_id ());
-            else
-                throw new MappingError.INVALID_QUALIFIER ("Qualifier '%s' is not valid for '%s'", qualifier, handler.get_id ());
+            if (qualifier == null) {
+                throw new MappingError.INVALID_QUALIFIER (
+                    "'%s' needs a qualifier", handler.get_id ()
+                );
+            } else {
+                throw new MappingError.INVALID_QUALIFIER (
+                    "Qualifier '%s' is not valid for '%s'",
+                    qualifier, handler.get_id ()
+                );
+            }
         }
 
         AnalogData data = new AnalogData ();
@@ -278,7 +338,11 @@ public class Highscore.PlayerHandler {
         analog_data[analog] = data;
     }
 
-    private void load_analog_to_buttons_mapping (PlatformController controller, Gamepad.Analog analog, string[] dest) throws MappingError {
+    private void load_analog_to_buttons_mapping (
+        PlatformController controller,
+        Gamepad.Analog analog,
+        string[] dest
+    ) throws MappingError {
         assert (dest.length == InputDirection.N_DIRECTIONS);
 
         AnalogData data = new AnalogData ();
@@ -294,15 +358,24 @@ public class Highscore.PlayerHandler {
             var control = controller.get_control (parts[0]);
             var qualifier = parts.length > 1 ? parts[1] : null;
 
-            if (control == null)
-                throw new MappingError.INVALID_CONTROL ("No such control: '%s'", parts[0]);
+            if (control == null) {
+                throw new MappingError.INVALID_CONTROL (
+                    "No such control: '%s'", parts[0]
+                );
+            }
 
             var handler = ensure_handler (control);
             if (!handler.add_analog (analog, i, qualifier)) {
-                if (qualifier == null)
-                    throw new MappingError.INVALID_QUALIFIER ("'%s' needs a qualifier", handler.get_id ());
-                else
-                    throw new MappingError.INVALID_QUALIFIER ("Qualifier '%s' is not valid for '%s'", qualifier, handler.get_id ());
+                if (qualifier == null) {
+                    throw new MappingError.INVALID_QUALIFIER (
+                        "'%s' needs a qualifier", handler.get_id ()
+                    );
+                } else {
+                    throw new MappingError.INVALID_QUALIFIER (
+                        "Qualifier '%s' is not valid for '%s'",
+                        qualifier, handler.get_id ()
+                    );
+                }
             }
 
             data.direction_handlers[i] = handler;

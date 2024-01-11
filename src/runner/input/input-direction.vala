@@ -78,7 +78,7 @@ public enum Highscore.InputDirection {
         }
     }
 
-    public static InputDirection[] all() {
+    public static InputDirection[] all () {
         return { UP, DOWN, LEFT, RIGHT };
     }
 }

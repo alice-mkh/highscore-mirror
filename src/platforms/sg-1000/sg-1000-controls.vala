@@ -69,4 +69,3 @@ public class Highscore.Sg1000.Controls : PlatformControls {
         });
     }
 }
-
