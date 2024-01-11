@@ -5,6 +5,7 @@
   <template class="HighscoreWindow" parent="AdwApplicationWindow">
     <property name="default-width">800</property>
     <property name="default-height">600</property>
+    <property name="title" translatable="yes">Highscore</property>
     <property name="content">
       <object class="AdwNavigationView" id="nav_view">
         <child>

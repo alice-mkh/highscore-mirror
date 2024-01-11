@@ -9,12 +9,12 @@ public class Highscore.DisplayView : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.Bin platform_area;
     [GtkChild]
-    private unowned Adw.WindowTitle game_title;
-    [GtkChild]
     private unowned Adw.StatusPage error_page;
 
     public Game game { get; construct; }
     public Runner runner { get; private set; }
+    public string window_title { get; private set; }
+    public string subtitle { get; set; }
     public bool is_toplevel_active { get; set; }
 
     private SecondaryWindow? secondary_window;
@@ -39,6 +39,9 @@ public class Highscore.DisplayView : Adw.NavigationPage {
         });
 
         notify["is-toplevel-active"].connect (update_active);
+
+        notify["title"].connect (update_title);
+        notify["subtitle"].connect (update_title);
 
         set_page ("loading");
 
@@ -207,10 +210,8 @@ public class Highscore.DisplayView : Adw.NavigationPage {
         runner.secondary_screen_layout_changed.connect (() => {
             update_secondary_window ();
 
-            if (secondary_window != null) {
-                secondary_window.show_game ();
+            if (secondary_window != null)
                 secondary_window.present ();
-            }
         });
 
         update_secondary_window ();
@@ -260,14 +261,12 @@ public class Highscore.DisplayView : Adw.NavigationPage {
         platform_area.child = runner.create_header_widget ();
         platform_area.visible = platform_area.child != null;
 
-        runner.bind_property ("view-name", game_title, "subtitle", SYNC_CREATE);
+        runner.bind_property ("view-name", this, "subtitle", SYNC_CREATE);
 
         set_page ("game");
 
-        if (secondary_window != null) {
-            secondary_window.show_game ();
+        if (secondary_window != null)
             secondary_window.present ();
-        }
     }
 
     private void update_active () {
@@ -303,5 +302,12 @@ public class Highscore.DisplayView : Adw.NavigationPage {
     private void spinner_unmap_cb (Gtk.Widget widget) {
         var spinner = widget as Gtk.Spinner;
         spinner.spinning = false;
+    }
+
+    private void update_title () {
+        if (subtitle == null || subtitle == "")
+            window_title = title;
+        else
+            window_title = _("%s (%s)").printf (title, subtitle);
     }
 }

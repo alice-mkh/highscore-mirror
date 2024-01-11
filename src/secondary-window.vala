@@ -7,15 +7,11 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     [GtkChild]
     private unowned GameView view;
     [GtkChild]
-    private unowned Adw.WindowTitle game_title;
-    [GtkChild]
     private unowned Adw.StatusPage error_page;
 
     public Runner runner { get; construct; }
+    public string view_title { get; set; }
     public string subtitle { get; set; }
-
-    private Binding? title_binding;
-    private Binding? subtitle_binding;
 
     public SecondaryWindow (Runner runner) {
         Object (runner: runner);
@@ -28,6 +24,21 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
 
         if (runner != null)
             runner.stopped.connect (game_stopped);
+
+        view_title = runner.game.title;
+
+        runner.notify["secondary-view-name"].connect (update_title);
+
+        update_title ();
+    }
+
+    private void update_title () {
+        subtitle = runner.secondary_view_name;
+
+        if (subtitle == null || subtitle == "")
+            title = view_title;
+        else
+            title = _("%s (%s)").printf (view_title, subtitle);
     }
 
     static construct {
@@ -36,32 +47,6 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
 
             Screenshot.take_screenshot.begin (self.view);
         });
-    }
-
-    private void set_page (string page) {
-        if (page == "game") {
-            stack.visible_child_name = "game";
-            view.grab_focus ();
-
-            action_set_enabled ("game.screenshot", true);
-
-            if (title_binding == null) {
-                title_binding = game_title.bind_property (
-                    "title", this, "title", SYNC_CREATE
-                );
-            }
-        } else if (page == "error") {
-            stack.visible_child_name = "error";
-
-            action_set_enabled ("game.screenshot", false);
-
-            if (title_binding != null) {
-                title_binding.unbind ();
-                title_binding = null;
-            }
-
-            title = _("Highscore");
-        }
     }
 
     protected override void map () {
@@ -74,24 +59,11 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         if (error != null) {
             error_page.title = _("Game Crashed");
             error_page.description = error;
-            set_page ("error");
+            stack.visible_child_name = "error";
         }
-
-        subtitle_binding.unbind ();
-        subtitle_binding = null;
 
         runner.stopped.disconnect (game_stopped);
 
         view.runner = null;
-    }
-
-    public void show_game () {
-        subtitle_binding = runner.bind_property (
-            "secondary-view-name", this, "subtitle", SYNC_CREATE
-        );
-
-        game_title.title = runner.game.title;
-
-        set_page ("game");
     }
 }

@@ -45,6 +45,7 @@
                     <property name="title-widget">
                       <object class="AdwWindowTitle" id="game_title">
                         <property name="title" bind-source="HighscoreDisplayView" bind-property="title" bind-flags="sync-create"/>
+                        <property name="subtitle" bind-source="HighscoreDisplayView" bind-property="subtitle" bind-flags="sync-create"/>
                       </object>
                     </property>
                     <child type="end">

@@ -122,11 +122,15 @@ public class Highscore.Window : Adw.ApplicationWindow {
         display_view = new DisplayView (game);
         display_view.hidden.connect (() => {
             display_view = null;
+            title = _("Highscore");
         });
 
         bind_property ("is-active", display_view, "is-toplevel-active", SYNC_CREATE);
+        display_view.bind_property ("window-title", this, "title", SYNC_CREATE);
 
         nav_view.push (display_view);
+
+        stack.visible_child_name = "empty";
 
         display_view.start_game.begin ();
     }

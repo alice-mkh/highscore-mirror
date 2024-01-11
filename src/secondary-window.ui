@@ -18,6 +18,7 @@
                   <object class="AdwHeaderBar">
                     <property name="title-widget">
                       <object class="AdwWindowTitle" id="game_title">
+                        <property name="title" bind-source="HighscoreSecondaryWindow" bind-property="view-title" bind-flags="sync-create"/>
                         <property name="subtitle" bind-source="HighscoreSecondaryWindow" bind-property="subtitle" bind-flags="sync-create"/>
                       </object>
                     </property>
@@ -66,7 +67,6 @@
       <item>
         <attribute name="label" translatable="yes">_Screenshot</attribute>
         <attribute name="action">game.screenshot</attribute>
-        <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>
   </menu>
