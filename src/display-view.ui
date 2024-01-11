@@ -11,6 +11,9 @@
             <property name="name">loading</property>
             <property name="child">
               <object class="AdwToolbarView">
+                <style>
+                  <class name="game-loading-view"/>
+                </style>
                 <child type="top">
                   <object class="AdwHeaderBar">
                     <property name="show-title">False</property>

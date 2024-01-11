@@ -1,3 +1,4 @@
-game-view {
+game-view,
+.game-loading-view {
   background: black;
 }
