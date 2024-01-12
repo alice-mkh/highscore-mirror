@@ -170,7 +170,12 @@ public class Highscore.DisplayView : Adw.NavigationPage {
             if (secondary_window != null)
                 return;
 
-            secondary_window = new SecondaryWindow (runner);
+            var window = root as Gtk.Window;
+
+            secondary_window = new SecondaryWindow (runner) {
+                default_width = window.default_width,
+                default_height = window.default_height,
+            };
             secondary_window.notify["is-active"].connect (update_active);
             secondary_window.close_request.connect (() => {
                 if (runner != null)
