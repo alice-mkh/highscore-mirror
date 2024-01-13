@@ -71,7 +71,7 @@ public class Highscore.GameBoy.Parser : GameParser {
             NEW_LICENSEE_LENGTH
         ) == 0;
 
-        title = (string) title_buffer;
+        title = ((string) title_buffer).dup ();
         supports_sgb = sgb_features == SGB_SUPPORTED &&
                        old_licensee == OLD_LICENSEE_POST_SGB;
         supports_gbc = gbc_features == GBC_SUPPORTED ||
