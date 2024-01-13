@@ -11,23 +11,33 @@
             <property name="name">loading</property>
             <property name="child">
               <object class="AdwToolbarView">
-                <style>
-                  <class name="game-loading-view"/>
-                </style>
+                <property name="top-bar-style">raised-border</property>
                 <child type="top">
                   <object class="AdwHeaderBar">
-                    <property name="show-title">False</property>
+                    <child type="end">
+                      <object class="GtkMenuButton">
+                        <property name="icon-name">view-more-symbolic</property>
+                        <property name="menu-model">menu</property>
+                      </object>
+                    </child>
                   </object>
                 </child>
                 <property name="content">
-                  <object class="GtkSpinner">
-                    <property name="halign">center</property>
-                    <property name="valign">center</property>
-                    <property name="width-request">32</property>
-                    <property name="height-request">32</property>
-                    <property name="spinning">False</property>
-                    <signal name="map" handler="spinner_map_cb"/>
-                    <signal name="unmap" handler="spinner_unmap_cb"/>
+                  <object class="AdwBin">
+                    <style>
+                      <class name="game-loading-view"/>
+                    </style>
+                    <property name="child">
+                      <object class="GtkSpinner">
+                        <property name="halign">center</property>
+                        <property name="valign">center</property>
+                        <property name="width-request">32</property>
+                        <property name="height-request">32</property>
+                        <property name="spinning">False</property>
+                        <signal name="map" handler="spinner_map_cb"/>
+                        <signal name="unmap" handler="spinner_unmap_cb"/>
+                      </object>
+                    </property>
                   </object>
                 </property>
               </object>
@@ -44,7 +54,7 @@
                   <object class="AdwHeaderBar">
                     <property name="can-focus">False</property>
                     <property name="title-widget">
-                      <object class="AdwWindowTitle" id="game_title">
+                      <object class="AdwWindowTitle">
                         <property name="title" bind-source="HighscoreDisplayView" bind-property="title" bind-flags="sync-create"/>
                         <property name="subtitle" bind-source="HighscoreDisplayView" bind-property="subtitle" bind-flags="sync-create"/>
                       </object>
