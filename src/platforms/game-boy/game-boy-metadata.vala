@@ -1,11 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameBoy.Metadata : Object, GameMetadata {
-    public string title { get; construct; }
-    public bool supports_sgb { get; construct; }
-    public bool supports_gbc { get; construct; }
-    public bool requires_gbc { get; construct; }
-    public bool is_nintendo { get; construct; }
+    public string title { get; set; }
+    public bool supports_sgb { get; set; }
+    public bool supports_gbc { get; set; }
+    public bool requires_gbc { get; set; }
+    public bool is_nintendo { get; set; }
 
     public Metadata (
         string title,
@@ -52,5 +52,33 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
             return false;
 
         return Overrides.is_sgb2_enhanced (title);
+    }
+
+    protected VariantType serialize_type () {
+        return new VariantType.tuple ({
+            VariantType.BYTESTRING,
+            VariantType.BOOLEAN,
+            VariantType.BOOLEAN,
+            VariantType.BOOLEAN,
+            VariantType.BOOLEAN
+        });
+    }
+
+    protected Variant serialize () {
+        return new Variant.tuple ({
+            new Variant.bytestring (title),
+            supports_sgb,
+            supports_gbc,
+            requires_gbc,
+            is_nintendo,
+        });
+    }
+
+    protected void deserialize (Variant variant) {
+        title = variant.get_child_value (0).get_bytestring ();
+        supports_sgb = variant.get_child_value (1).get_boolean ();
+        supports_gbc = variant.get_child_value (2).get_boolean ();
+        requires_gbc = variant.get_child_value (3).get_boolean ();
+        is_nintendo = variant.get_child_value (4).get_boolean ();
     }
 }

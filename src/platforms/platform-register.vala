@@ -101,6 +101,7 @@ private class Highscore.PlatformRegister : Object {
         platform.controls_type = typeof (GameBoy.Controls);
         platform.parser_type = typeof (GameBoy.Parser);
         platform.runner_delegate_type = typeof (GameBoy.RunnerDelegate);
+        platform.metadata_type = typeof (GameBoy.Metadata);
         add_platform (platform);
 
         platform = new Platform (
@@ -174,6 +175,7 @@ private class Highscore.PlatformRegister : Object {
         platform.controls_type = typeof (NintendoDs.Controls);
         platform.parser_type = typeof (NintendoDs.Parser);
         platform.runner_delegate_type = typeof (NintendoDs.RunnerDelegate);
+        platform.metadata_type = typeof (NintendoDs.Metadata);
         add_platform (platform);
 
         platform = new Platform (
