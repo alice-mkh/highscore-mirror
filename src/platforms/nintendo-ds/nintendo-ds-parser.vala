@@ -19,7 +19,7 @@ public class Highscore.NintendoDs.Parser : GameParser {
 
         stream.read (game_code_buffer);
 
-        game_code = (string) game_code_buffer;
+        game_code = ((string) game_code_buffer).dup ();
 
         return true;
     }
