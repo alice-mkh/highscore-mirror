@@ -13,7 +13,7 @@ public class Highscore.GameParser : Object {
     }
 
     public virtual string get_uid () throws Error {
-        return Fingerprint.get_uid (file, platform.prefix);
+        return Fingerprint.get_uid (file, platform.id);
     }
 
     public virtual string get_title () throws Error {

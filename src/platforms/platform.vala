@@ -2,8 +2,8 @@
 
 public class Highscore.Platform : Object {
     public Hs.Platform platform { get; construct; }
+    public string id { get; construct; }
     public string name { get; construct; }
-    public string prefix { get; construct; }
 
     public Type parser_type { get; set; default = Type.NONE; }
     public Type runner_delegate_type { get; set; default = Type.NONE; }
@@ -13,14 +13,14 @@ public class Highscore.Platform : Object {
 
     private string[] mime_types;
 
-    public Platform (Hs.Platform platform, string name, string mime_type, string prefix) {
-        Object (platform: platform, name: name, prefix: prefix);
+    public Platform (Hs.Platform platform, string id, string name, string mime_type) {
+        Object (platform: platform, id: id, name: name);
 
         mime_types = { mime_type };
     }
 
-    public Platform.with_mime_types (Hs.Platform platform, string name, string[] mime_types, string prefix) {
-        Object (platform: platform, name: name, prefix: prefix);
+    public Platform.with_mime_types (Hs.Platform platform, string id, string name, string[] mime_types) {
+        Object (platform: platform, id: id, name: name);
 
         this.mime_types = mime_types;
     }

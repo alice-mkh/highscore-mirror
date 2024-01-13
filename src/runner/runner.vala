@@ -266,7 +266,7 @@ public class Highscore.Runner : Object {
         var keyfile = new KeyFile ();
 
         keyfile.set_string ("Metadata", "Creation Date", new DateTime.now ().to_string ());
-        keyfile.set_string ("Metadata", "Platform", game.platform.prefix);
+        keyfile.set_string ("Metadata", "Platform", game.platform.id);
         keyfile.set_string ("Metadata", "Core", core_name);
 
         keyfile.set_boolean ("Screenshot", "Flipped", flipped);
