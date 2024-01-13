@@ -59,10 +59,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
     }
 
     protected override void hidden () {
-        if (runner != null)
-            save_and_close.begin ();
-        else
-            update_secondary_window ();
+        save_and_close.begin ();
     }
 
     private void set_page (string page) {
@@ -92,6 +89,11 @@ public class Highscore.DisplayView : Adw.NavigationPage {
     }
 
     public async void save_and_close () {
+        if (runner == null) {
+            update_secondary_window ();
+            return;
+        }
+
         try {
             yield runner.save_state ();
             yield runner.stop ();
