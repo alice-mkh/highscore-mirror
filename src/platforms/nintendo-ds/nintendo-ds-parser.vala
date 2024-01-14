@@ -15,12 +15,15 @@ public class Highscore.NintendoDs.Parser : GameParser {
         var stream = new DataInputStream (file.read ());
 
         stream.seek (GAME_CODE_OFFSET, SET);
-        var game_code_buffer = new uint8[GAME_CODE_LENGTH + 1];
+        var game_code_buffer = new uint8[GAME_CODE_LENGTH];
 
         stream.read (game_code_buffer);
-        game_code_buffer[GAME_CODE_LENGTH] = 0;
 
-        game_code = ((string) game_code_buffer).dup ();
+        var game_code_builder = new StringBuilder ();
+        game_code_builder.append_len (
+            (string) game_code_buffer, (ssize_t) GAME_CODE_LENGTH
+        );
+        game_code = game_code_builder.free_and_steal ();
 
         return true;
     }

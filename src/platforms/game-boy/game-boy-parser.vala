@@ -38,9 +38,8 @@ public class Highscore.GameBoy.Parser : GameParser {
 
         stream.seek (TITLE_OFFSET, SET);
 
-        var title_buffer = new uint8[TITLE_LENGTH + 1];
+        var title_buffer = new uint8[TITLE_LENGTH];
         stream.read (title_buffer);
-        title_buffer[TITLE_LENGTH] = 0;
 
         // The last 5 bytes of the title can also be used for other purposes:
         // GBC feature and manufacturer code. If possible, we want to exclude
@@ -72,7 +71,10 @@ public class Highscore.GameBoy.Parser : GameParser {
             NEW_LICENSEE_LENGTH
         ) == 0;
 
-        title = ((string) title_buffer).dup ();
+        var title_builder = new StringBuilder ();
+        title_builder.append_len ((string) title_buffer, (ssize_t) TITLE_LENGTH);
+        title = title_builder.free_and_steal ();
+
         supports_sgb = sgb_features == SGB_SUPPORTED &&
                        old_licensee == OLD_LICENSEE_POST_SGB;
         supports_gbc = gbc_features == GBC_SUPPORTED ||
