@@ -15,9 +15,10 @@ public class Highscore.NintendoDs.Parser : GameParser {
         var stream = new DataInputStream (file.read ());
 
         stream.seek (GAME_CODE_OFFSET, SET);
-        var game_code_buffer = new uint8[GAME_CODE_LENGTH];
+        var game_code_buffer = new uint8[GAME_CODE_LENGTH + 1];
 
         stream.read (game_code_buffer);
+        game_code_buffer[GAME_CODE_LENGTH] = 0;
 
         game_code = ((string) game_code_buffer).dup ();
 
