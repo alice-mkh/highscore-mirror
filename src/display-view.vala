@@ -95,6 +95,8 @@ public class Highscore.DisplayView : Adw.NavigationPage {
         }
 
         try {
+            if (game.platform.platform == NINTENDO_64)
+                yield runner.resume (); // TODO: fix the core
             yield runner.save_state ();
             yield runner.stop ();
             view.runner = null;
