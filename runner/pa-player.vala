@@ -7,6 +7,8 @@ public class Highscore.PaPlayer : Object {
     private uint8 channels;
     private uint32 sample_rate;
 
+    public bool paused { get; set; }
+
     private struct AudioBatch {
         int16[] samples;
         bool stop;
@@ -107,6 +109,9 @@ public class Highscore.PaPlayer : Object {
     }
 
     public void add_samples (int16[] samples) {
+        if (paused)
+            return;
+
         AudioBatch batch = { samples, false };
 
         batch_queue.push (batch);

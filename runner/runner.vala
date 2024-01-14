@@ -210,6 +210,8 @@ public class Highscore.Runner : Object {
         main_loop = 0;
 
         core.pause ();
+
+        player.paused = true;
     }
 
     public void resume () {
@@ -220,6 +222,8 @@ public class Highscore.Runner : Object {
         source.set_callback (run_frame);
 
         main_loop = source.attach ();
+
+        player.paused = false;
 
         core.resume ();
     }
