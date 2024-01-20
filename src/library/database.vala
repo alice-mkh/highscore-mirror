@@ -180,8 +180,6 @@ private class Highscore.Database : Object {
     private void remove_game_by_uid (string uid) throws DatabaseError {
         remove_game_query.reset ();
 
-        print ("Removing game: %s\n", uid);
-
         DatabaseUtils.bind_text (remove_game_query, "$UID", uid);
 
         var result = remove_game_query.step ();
