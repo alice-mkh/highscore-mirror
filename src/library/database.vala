@@ -12,6 +12,7 @@ private class Highscore.Database : Object {
             title TEXT NOT NULL,
             platform TEXT NOT NULL,
             path TEXT NOT NULL,
+            extra_paths TEXT NULL,
             metadata TEXT NULL
         );
     """;
@@ -26,9 +27,9 @@ private class Highscore.Database : Object {
 
     private const string ADD_GAME_QUERY = """
         INSERT INTO games (
-            uid, title, platform, path, metadata
+            uid, title, platform, path, extra_paths, metadata
         ) VALUES (
-            $UID, $TITLE, $PLATFORM, $PATH, $METADATA
+            $UID, $TITLE, $PLATFORM, $PATH, $EXTRA_PATHS, $METADATA
         );
     """;
 
@@ -37,6 +38,7 @@ private class Highscore.Database : Object {
             title = $TITLE,
             platform = $PLATFORM,
             path = $PATH,
+            extra_paths = $EXTRA_PATHS,
             metadata = $METADATA
         WHERE uid = $UID;
     """;
@@ -46,7 +48,7 @@ private class Highscore.Database : Object {
     """;
 
     private const string LIST_GAMES_QUERY = """
-        SELECT uid, title, platform, path, metadata
+        SELECT uid, title, platform, path, extra_paths, metadata
         FROM games
         ORDER BY uid;
     """;
@@ -70,29 +72,81 @@ private class Highscore.Database : Object {
         list_games_query = DatabaseUtils.prepare (database, LIST_GAMES_QUERY);
     }
 
+    private string? serialize_extra_paths (Game game) {
+        var paths = game.extra_paths;
+
+        if (paths == null)
+            return null;
+
+        return new Variant.bytestring_array (paths).print (false);
+    }
+
+    private string? serialize_metadata (Game game) {
+        if (game.metadata == null)
+            return null;
+
+        var variant = game.metadata.serialize ();
+
+        if (variant == null)
+            return null;
+
+        return variant.print (false);
+    }
+
+    private string[]? deserialize_extra_paths (string? str) throws DatabaseError {
+        if (str == null)
+            return null;
+
+        Variant variant;
+
+        try {
+            variant = Variant.parse (VariantType.BYTESTRING_ARRAY, str);
+         } catch (VariantParseError e) {
+            throw new DatabaseError.INVALID_GAME (
+                "Failed to parse extra paths '%s': %s", str, e.message
+            );
+        }
+
+        if (variant == null)
+            return null;
+
+        return variant.get_bytestring_array ();
+    }
+
+    private GameMetadata? deserialize_metadata (Platform platform, string? str) throws DatabaseError {
+        var metadata = GameMetadata.create (platform);
+        if (metadata != null) {
+            Variant variant;
+
+            try {
+                var type = metadata.serialize_type ();
+                variant = Variant.parse (type, str);
+            } catch (VariantParseError e) {
+                throw new DatabaseError.INVALID_GAME (
+                    "Failed to parse metadata '%s': %s", str, e.message
+                );
+            }
+
+            metadata.deserialize (variant);
+        }
+
+        return metadata;
+    }
+
     public bool add_game (Game game) throws DatabaseError {
         var uid = game.uid;
         var title = game.title;
         var platform = game.platform.id;
         var path = game.file.get_path ();
-        string? metadata;
-
-        if (game.metadata != null) {
-            var variant = game.metadata.serialize ();
-
-            if (variant != null)
-                metadata = variant.print (false);
-            else
-                metadata = null;
-        } else {
-            metadata = null;
-        }
+        var extra_paths = serialize_extra_paths (game);
+        var metadata = serialize_metadata (game);
 
         add_game_query.reset ();
         DatabaseUtils.bind_text (add_game_query, "$UID", uid);
         DatabaseUtils.bind_text (add_game_query, "$TITLE", title);
         DatabaseUtils.bind_text (add_game_query, "$PLATFORM", platform);
         DatabaseUtils.bind_text (add_game_query, "$PATH", path);
+        DatabaseUtils.bind_text (add_game_query, "$EXTRA_PATHS", extra_paths);
         DatabaseUtils.bind_text (add_game_query, "$METADATA", metadata);
 
         var result = add_game_query.step ();
@@ -102,8 +156,8 @@ private class Highscore.Database : Object {
 
         if (result != Sqlite.DONE) {
             throw new DatabaseError.EXECUTION_FAILED (
-                "Couldn't add game (%s, %s, %s, %s, %s)",
-                uid, title, platform, path, metadata
+                "Couldn't add game (%s, %s, %s, %s, %s, %s)",
+                uid, title, platform, path, extra_paths, metadata
             );
         }
 
@@ -115,30 +169,21 @@ private class Highscore.Database : Object {
         var title = game.title;
         var platform = game.platform.id;
         var path = game.file.get_path ();
-        string? metadata;
-
-        if (game.metadata != null) {
-            var variant = game.metadata.serialize ();
-
-            if (variant != null)
-                metadata = variant.print (false);
-            else
-                metadata = null;
-        } else {
-            metadata = null;
-        }
+        var extra_paths = serialize_extra_paths (game);
+        var metadata = serialize_metadata (game);
 
         update_game_query.reset ();
         DatabaseUtils.bind_text (update_game_query, "$UID", uid);
         DatabaseUtils.bind_text (update_game_query, "$TITLE", title);
         DatabaseUtils.bind_text (update_game_query, "$PLATFORM", platform);
         DatabaseUtils.bind_text (update_game_query, "$PATH", path);
+        DatabaseUtils.bind_text (update_game_query, "$EXTRA_PATHS", extra_paths);
         DatabaseUtils.bind_text (update_game_query, "$METADATA", metadata);
 
         if (update_game_query.step () != Sqlite.DONE) {
             throw new DatabaseError.EXECUTION_FAILED (
-                "Couldn't update game (%s, %s, %s, %s, %s)",
-                uid, title, platform, path, metadata
+                "Couldn't update game (%s, %s, %s, %s, %s, %s)",
+                uid, title, platform, path, extra_paths, metadata
             );
         }
     }
@@ -159,11 +204,12 @@ private class Highscore.Database : Object {
             var title = list_games_query.column_text (1);
             var platform_id = list_games_query.column_text (2);
             var path = list_games_query.column_text (3);
-            var metadata = list_games_query.column_text (4);
+            var extra_paths = list_games_query.column_text (4);
+            var metadata = list_games_query.column_text (5);
 
             try {
                 var game = create_game (
-                    uid, title, platform_id, path, metadata
+                    uid, title, platform_id, path, extra_paths, metadata
                 );
 
                 game_callback (game);
@@ -195,6 +241,7 @@ private class Highscore.Database : Object {
         string title,
         string platform_id,
         string path,
+        string? extra_paths_str,
         string? metadata_str
     ) throws DatabaseError {
         var platform = PlatformRegister.get_register ().get_platform (platform_id);
@@ -205,22 +252,16 @@ private class Highscore.Database : Object {
         if (!file.query_exists ())
             throw new DatabaseError.INVALID_GAME ("File doesn't exist %s", path);
 
-        var metadata = GameMetadata.create (platform);
-        if (metadata != null) {
-            Variant variant;
+        var extra_paths = deserialize_extra_paths (extra_paths_str);
 
-            try {
-                var type = metadata.serialize_type ();
-                variant = Variant.parse (type, metadata_str);
-            } catch (VariantParseError e) {
-                throw new DatabaseError.INVALID_GAME (
-                    "Failed to parse metadata '%s': %s", metadata_str, e.message
-                );
-            }
-
-            metadata.deserialize (variant);
+        foreach (var extra_path in extra_paths) {
+            var extra_file = File.new_for_path (extra_path);
+            if (!extra_file.query_exists ())
+                throw new DatabaseError.INVALID_GAME ("Extra file doesn't exist %s", path);
         }
 
-        return new Game (file, platform, uid, title, metadata);
+        var metadata = deserialize_metadata (platform, metadata_str);
+
+        return new Game (file, platform, uid, title, metadata, extra_paths);
     }
 }

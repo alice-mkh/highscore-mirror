@@ -6,9 +6,24 @@ public class Highscore.Game : Object {
     public File file { get; construct; }
     public Platform platform { get; construct; }
     public GameMetadata? metadata { get; construct; }
+    public string[] extra_paths { get; construct; }
 
-    public Game (File file, Platform platform, string uid, string title, GameMetadata? metadata) {
-        Object (file: file, platform: platform, uid: uid, title: title, metadata: metadata);
+    public Game (
+        File file,
+        Platform platform,
+        string uid,
+        string title,
+        GameMetadata? metadata,
+        string[]? extra_paths
+    ) {
+        Object (
+            file: file,
+            platform: platform,
+            uid: uid,
+            title: title,
+            metadata: metadata,
+            extra_paths: extra_paths
+        );
     }
 
     public bool matches_search_terms (string[] search_terms) {

@@ -24,12 +24,17 @@ public class Highscore.GameParser : Object {
         return null;
     }
 
+    public virtual string[]? get_extra_paths () throws Error {
+        return null;
+    }
+
     public Game create_game () throws Error {
         var uid = get_uid ();
         var title = get_title ();
         var metadata = get_metadata ();
+        var extra_paths = get_extra_paths ();
 
-        return new Game (file, platform, uid, title, metadata);
+        return new Game (file, platform, uid, title, metadata, extra_paths);
     }
 
     public static GameParser create (Platform platform, File file) {

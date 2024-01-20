@@ -1,8 +1,14 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
+public errordomain Highscore.PcEngineCd.ParserError {
+    MISSING_BIN,
+}
+
 public class Highscore.PcEngineCd.Parser : GameParser {
     private const string CUE_MIME_TYPE = "application/x-cue";
     private const string CD_MAGIC_VALUE = "PC Engine CD-ROM SYSTEM";
+
+    private string bin_path;
 
     public Parser (Platform platform, File file) {
         base (platform, file);
@@ -31,9 +37,17 @@ public class Highscore.PcEngineCd.Parser : GameParser {
             return false;
         }
 
-        var path = bin_file.get_path ();
-        var offsets = Grep.get_offsets (path, CD_MAGIC_VALUE);
+        bin_path = bin_file.get_path ();
+
+        if (!bin_file.query_exists ())
+            throw new ParserError.MISSING_BIN ("Missing the binary file '%s'", bin_file.get_path ());
+
+        var offsets = Grep.get_offsets (bin_path, CD_MAGIC_VALUE);
 
         return offsets.length > 0;
+    }
+
+    public override string[] get_extra_paths () {
+        return { bin_path };
     }
 }
