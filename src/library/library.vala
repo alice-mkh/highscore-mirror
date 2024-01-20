@@ -98,6 +98,7 @@ public class Highscore.Library : Object {
                     var old_game = games.get_item (i) as Game;
 
                     if (j >= new_games.get_n_items ()) {
+                        i++;
                         try {
                             database.remove_game (old_game);
                         } catch (DatabaseError e) {
