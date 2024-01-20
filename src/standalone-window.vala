@@ -22,6 +22,14 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         Object (application: app);
     }
 
+    construct {
+        var settings = new Settings ("org.gnome.World.Highscore2");
+
+        settings.bind ("window-maximized", this, "maximized", DEFAULT);
+        settings.bind ("window-width", this, "default-width", DEFAULT);
+        settings.bind ("window-height", this, "default-height", DEFAULT);
+    }
+
     public void show_error (string message) {
         error_page.title = _("Unable to run the game");
         error_page.description = message;

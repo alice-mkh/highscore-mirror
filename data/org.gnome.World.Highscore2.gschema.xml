@@ -21,6 +21,36 @@
       <summary>Interframe Blending</summary>
       <description>Whether to simulate screen ghosting for games that rely on it.</description>
     </key>
+    <key name="window-maximized" type="b">
+      <default>false</default>
+      <summary>Window maximized</summary>
+      <description>Last window maximized state.</description>
+    </key>
+    <key name="window-width" type="i">
+      <default>1200</default>
+      <summary>Window width</summary>
+      <description>Last window width.</description>
+    </key>
+    <key name="window-height" type="i">
+      <default>900</default>
+      <summary>Window height</summary>
+      <description>Last window height.</description>
+    </key>
+    <key name="secondary-window-maximized" type="b">
+      <default>false</default>
+      <summary>Window maximized</summary>
+      <description>Last window maximized state.</description>
+    </key>
+    <key name="secondary-window-width" type="i">
+      <default>800</default>
+      <summary>Window width</summary>
+      <description>Last window width.</description>
+    </key>
+    <key name="secondary-window-height" type="i">
+      <default>600</default>
+      <summary>Window height</summary>
+      <description>Last window height.</description>
+    </key>
   </schema>
 
   <enum id="org.gnome.World.Highscore.platforms.virtual-boy.stereo-mode">

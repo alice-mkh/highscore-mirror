@@ -24,6 +24,12 @@ public class Highscore.Window : Adw.ApplicationWindow, RunnerWindow {
 
     construct {
         title = library_view.title;
+
+        var settings = new Settings ("org.gnome.World.Highscore2");
+
+        settings.bind ("window-maximized", this, "maximized", DEFAULT);
+        settings.bind ("window-width", this, "default-width", DEFAULT);
+        settings.bind ("window-height", this, "default-height", DEFAULT);
     }
 
     protected override bool close_request () {

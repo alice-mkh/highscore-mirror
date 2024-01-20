@@ -18,6 +18,12 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     }
 
     construct {
+        var settings = new Settings ("org.gnome.World.Highscore2");
+
+        settings.bind ("secondary-window-maximized", this, "maximized", DEFAULT);
+        settings.bind ("secondary-window-width", this, "default-width", DEFAULT);
+        settings.bind ("secondary-window-height", this, "default-height", DEFAULT);
+
         view.clear ();
 
         view.runner = runner;
