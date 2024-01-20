@@ -153,6 +153,10 @@ public class Highscore.Application : Adw.Application {
             return;
         }
 
+        run_game_standalone (game);
+    }
+
+    public void run_game_standalone (Game game) {
         if (try_focus_existing_window (game))
             return;
 
@@ -162,7 +166,7 @@ public class Highscore.Application : Adw.Application {
         window.present ();
     }
 
-    public async Game create_game_from_file (File file) throws Error {
+    private async Game create_game_from_file (File file) throws Error {
         string mime_type = null;
 
         var info = yield file.query_info_async (
