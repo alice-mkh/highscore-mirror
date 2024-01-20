@@ -145,4 +145,62 @@ public class Highscore.Library : Object {
 
         return game in games_set;
     }
+
+    public async void import_game (Game game) throws Error {
+        var settings = new Settings ("org.gnome.World.Highscore2");
+        var library_path = settings.get_string ("library-dir");
+
+        var library_dir = File.new_for_path (library_path);
+
+        var imports_dir = FileUtils.get_directory_safely (library_dir, "Imports");
+        var platform_dir = FileUtils.get_directory_safely (imports_dir, game.platform.name);
+
+        File dest;
+        string[]? extra_paths = null;
+
+        if (game.extra_paths != null) {
+            var game_dir = FileUtils.get_directory_safely (platform_dir, game.title);
+
+            if (!game_dir.query_exists ())
+                game_dir.make_directory_with_parents ();
+
+            extra_paths = {};
+
+            foreach (var extra_path in game.extra_paths) {
+                var extra_file = File.new_for_path (extra_path);
+                var extra_dest = game_dir.get_child (extra_file.get_basename ());
+
+                yield extra_file.copy_async (extra_dest, NONE);
+
+                extra_paths += extra_dest.get_path ();
+            }
+
+            dest = game_dir.get_child (game.file.get_basename ());
+            yield game.file.copy_async (dest, NONE);
+        } else {
+            if (!platform_dir.query_exists ())
+                platform_dir.make_directory_with_parents ();
+
+            var rom_name = game.file.get_basename ();
+            dest = FileUtils.get_file_with_unique_name (platform_dir, rom_name);
+
+            yield game.file.copy_async (dest, NONE);
+        }
+
+        var imported_game = new Game (
+            dest,
+            game.platform,
+            game.uid,
+            game.title,
+            game.metadata,
+            extra_paths
+        );
+
+        database.add_game (imported_game);
+
+        uint pos = games.insert_sorted (imported_game, (CompareDataFunc<Object>) Game.compare_id);
+        games_set.add (imported_game);
+
+        model.items_changed (pos, 0, 1);
+    }
 }

@@ -162,8 +162,7 @@ public class Highscore.Application : Adw.Application {
 
         var window = new StandaloneWindow (this);
 
-        window.run_game (game);
-        window.present ();
+        window.run_game.begin (game, window.present);
     }
 
     private Game create_game_from_file (File file) throws Error {

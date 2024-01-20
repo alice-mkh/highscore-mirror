@@ -120,6 +120,7 @@ highscore_sources = [
 
   'utils/cue-sheet.vala',
   'utils/filename.vala',
+  'utils/file-utils.vala',
   'utils/fingerprint.vala',
   'utils/grep.vala',
   'utils/unicode.vala',

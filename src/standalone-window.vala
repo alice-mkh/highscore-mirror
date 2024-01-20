@@ -3,6 +3,8 @@
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/standalone-window.ui")]
 public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
+    private unowned Adw.ToastOverlay toast_overlay;
+    [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
     private unowned Adw.StatusPage error_page;
@@ -28,6 +30,16 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         settings.bind ("window-maximized", this, "maximized", DEFAULT);
         settings.bind ("window-width", this, "default-width", DEFAULT);
         settings.bind ("window-height", this, "default-height", DEFAULT);
+
+        action_set_enabled ("game.add-to-library", false);
+    }
+
+    static construct {
+        install_action ("game.add-to-library", null, widget => {
+            var self = widget as StandaloneWindow;
+
+            self.add_to_library.begin ();
+        });
     }
 
     public void show_error (string message) {
@@ -36,7 +48,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         stack.visible_child_name = "error";
     }
 
-    public void run_game (Game game) {
+    public async void run_game (Game game) requires (display_view == null) {
         display_view = new DisplayView (game) {
             primary = true
         };
@@ -46,6 +58,15 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
 
         stack.add_child (display_view);
         stack.visible_child = display_view;
+
+        if (LibraryUtils.has_library_dir ()) {
+            var app = application as Application;
+            var library = Library.get_instance ();
+
+            yield app.load_games ();
+
+            action_set_enabled ("game.add-to-library", !library.has_game (game));
+        }
 
         display_view.start_game.begin ();
     }
@@ -60,5 +81,22 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         }
 
         return Gdk.EVENT_PROPAGATE;
+    }
+
+    private async void add_to_library () {
+        var library = Library.get_instance ();
+
+        try {
+            yield library.import_game (running_game);
+        } catch (Error e) {
+            toast_overlay.add_toast (
+                new Adw.Toast.format (_("Failed to add game: %s"), e.message)
+            );
+            return;
+        }
+
+        action_set_enabled ("game.add-to-library", !library.has_game (running_game));
+
+        toast_overlay.add_toast (new Adw.Toast (_("Game Added")));
     }
 }
