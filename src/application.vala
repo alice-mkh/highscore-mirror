@@ -73,7 +73,7 @@ public class Highscore.Application : Adw.Application {
 
     protected override void open (File[] files, string hint) {
         foreach (var file in files)
-            run_file.begin (file);
+            run_file (file);
     }
 
     private void on_open_action () {
@@ -111,7 +111,7 @@ public class Highscore.Application : Adw.Application {
         if (file == null)
             return;
 
-        yield run_file (file);
+        run_file (file);
     }
 
     public bool try_focus_existing_window (Game game) {
@@ -134,11 +134,11 @@ public class Highscore.Application : Adw.Application {
         return false;
     }
 
-    private async void run_file (File file) {
+    private void run_file (File file) {
         Game game = null;
 
         try {
-            game = yield create_game_from_file (file);
+            game = create_game_from_file (file);
         } catch (Error e) {
             var window = new StandaloneWindow (this);
             window.show_error (e.message);
@@ -166,10 +166,10 @@ public class Highscore.Application : Adw.Application {
         window.present ();
     }
 
-    private async Game create_game_from_file (File file) throws Error {
+    private Game create_game_from_file (File file) throws Error {
         string mime_type = null;
 
-        var info = yield file.query_info_async (
+        var info = file.query_info (
             FileAttribute.STANDARD_CONTENT_TYPE,
             NONE
         );
