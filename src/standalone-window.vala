@@ -44,8 +44,11 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
 
     protected override bool close_request () {
         if (display_view != null) {
-            display_view.hiding ();
-            display_view.hidden ();
+            display_view.save_and_close.begin (() => {
+                display_view = null;
+                close ();
+            });
+            return Gdk.EVENT_STOP;
         }
 
         return Gdk.EVENT_PROPAGATE;
