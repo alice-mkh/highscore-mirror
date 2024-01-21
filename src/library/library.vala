@@ -71,7 +71,7 @@ public class Highscore.Library : Object {
                 new_games_set.add (game);
 
                 try {
-                    if (game in games_set || !database.add_game (game))
+                    if (has_game (game) || !database.add_game (game))
                         database.update_game (game);
                 } catch (DatabaseError e) {
                     critical ("Failed to add game: %s", e.message);
