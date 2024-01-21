@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
-  <template class="HighscoreLibraryGridItem" parent="AdwBin">
+  <template class="HighscoreLibraryGridItem" parent="HighscoreContextMenuBin">
+    <property name="focusable">True</property>
+    <property name="menu-model">context_menu</property>
     <property name="child">
       <object class="GtkBox">
         <property name="orientation">vertical</property>
@@ -37,4 +39,12 @@
       </object>
     </property>
   </template>
+  <menu id="context_menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Open in New Window</attribute>
+        <attribute name="action">game.open-in-new-window</attribute>
+      </item>
+    </section>
+  </menu>
 </interface>

@@ -50,7 +50,6 @@ button.toggle-screen.flipped > image {
   margin-top: 6px;
   margin-bottom: 0;
   background: none;
-  outline: none;
 }
 
 .game-cover {
@@ -70,7 +69,7 @@ button.toggle-screen.flipped > image {
   min-height: 128px;
 }
 
-.library-grid .game-cover {
+.game-cover {
   transition-property: outline, outline-width, outline-offset, outline-color;
   transition-duration: 300ms;
   animation-timing-function: ease-in-out;
@@ -80,6 +79,6 @@ button.toggle-screen.flipped > image {
   outline-offset: 1px;
 }
 
-.library-grid > child:focus .game-cover {
+library-grid-item:focus .game-cover {
   outline: 5px solid alpha(@accent_color, .3);
 }
