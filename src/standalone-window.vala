@@ -27,9 +27,9 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     construct {
         var settings = new Settings ("org.gnome.World.Highscore2");
 
-        settings.bind ("window-maximized", this, "maximized", DEFAULT);
-        settings.bind ("window-width", this, "default-width", DEFAULT);
-        settings.bind ("window-height", this, "default-height", DEFAULT);
+        settings.bind ("window-maximized", this, "maximized",      GET | SET | GET_NO_CHANGES);
+        settings.bind ("window-width",     this, "default-width",  GET | SET | GET_NO_CHANGES);
+        settings.bind ("window-height",    this, "default-height", GET | SET | GET_NO_CHANGES);
 
         action_set_enabled ("game.add-to-library", false);
     }
