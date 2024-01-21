@@ -8,19 +8,10 @@
         <property name="orientation">vertical</property>
         <property name="spacing">6</property>
         <child>
-          <object class="GtkStack">
-            <property name="halign">center</property>
-            <style>
-              <class name="game-cover"/>
-            </style>
-            <child>
-              <object class="GtkImage">
-                <property name="icon-name">game-symbolic</property>
-                <style>
-                  <class name="empty"/>
-                </style>
-              </object>
-            </child>
+          <object class="HighscoreGameCover">
+            <binding name="game">
+              <lookup name="game">HighscoreLibraryGridItem</lookup>
+            </binding>
           </object>
         </child>
         <child>

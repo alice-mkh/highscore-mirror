@@ -52,24 +52,24 @@ button.toggle-screen.flipped > image {
   background: none;
 }
 
-.game-cover {
+game-cover {
   min-width: 192px;
   min-height: 192px;
   border-radius: 12px;
   background: alpha(currentColor, .05);
 }
 
-.game-cover .empty {
+game-cover .empty {
   -gtk-icon-size: 32px;
   color: alpha(currentColor, .25);
 }
 
-.library-grid.compact .game-cover {
+.library-grid.compact game-cover {
   min-width: 128px;
   min-height: 128px;
 }
 
-.game-cover {
+game-cover {
   transition-property: outline, outline-width, outline-offset, outline-color;
   transition-duration: 300ms;
   animation-timing-function: ease-in-out;
