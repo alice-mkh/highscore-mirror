@@ -2,7 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
-  <template class="HighscoreWindow" parent="AdwApplicationWindow">
+  <template class="HighscoreMainWindow" parent="AdwApplicationWindow">
     <property name="content">
       <object class="AdwNavigationView" id="nav_view">
         <child>

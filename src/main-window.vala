@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/window.ui")]
-public class Highscore.Window : Adw.ApplicationWindow, RunnerWindow {
+[GtkTemplate (ui = "/org/gnome/World/Highscore2/main-window.ui")]
+public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned Adw.NavigationView nav_view;
     [GtkChild]
@@ -18,7 +18,7 @@ public class Highscore.Window : Adw.ApplicationWindow, RunnerWindow {
         }
     }
 
-    public Window (Gtk.Application app) {
+    public MainWindow (Gtk.Application app) {
         Object (application: app);
     }
 

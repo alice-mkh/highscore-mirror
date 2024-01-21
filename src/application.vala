@@ -3,7 +3,7 @@
 public class Highscore.Application : Adw.Application {
     private bool games_loaded;
 
-    public weak Window main_window;
+    public weak MainWindow main_window;
 
     public Application () {
         Object (
@@ -35,7 +35,7 @@ public class Highscore.Application : Adw.Application {
         base.activate ();
 
         if (main_window == null) {
-            var win = new Window (this);
+            var win = new MainWindow (this);
             main_window = win;
         }
 

@@ -138,13 +138,13 @@ highscore_sources = [
   'game-view.vala',
   'gamepad.vala',
   'gamepad-manager.vala',
+  'main-window.vala',
   'preferences-window.vala',
   'runner-window.vala',
   'screenshot.vala',
   'secondary-window.vala',
   'standalone-window.vala',
   'welcome-dialog.vala',
-  'window.vala',
 
   'main.vala',
 ]
