@@ -1,6 +1,11 @@
 highscore_sources = [
   shared_sources,
 
+  'display/display-view.vala',
+  'display/game-view.vala',
+  'display/screenshot.vala',
+  'display/secondary-window.vala',
+
   'library/database.vala',
   'library/database-error.vala',
   'library/database-utils.vala',
@@ -131,18 +136,14 @@ highscore_sources = [
   'application.vala',
   'core-register.vala',
   'core-registrar.vala',
-  'display-view.vala',
   'game.vala',
   'game-metadata.vala',
   'game-parser.vala',
-  'game-view.vala',
   'gamepad.vala',
   'gamepad-manager.vala',
   'main-window.vala',
   'preferences-window.vala',
   'runner-window.vala',
-  'screenshot.vala',
-  'secondary-window.vala',
   'standalone-window.vala',
   'welcome-dialog.vala',
 

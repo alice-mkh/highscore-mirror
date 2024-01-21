@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/secondary-window.ui")]
+[GtkTemplate (ui = "/org/gnome/World/Highscore2/display/secondary-window.ui")]
 public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     [GtkChild]
     private unowned Gtk.Stack stack;

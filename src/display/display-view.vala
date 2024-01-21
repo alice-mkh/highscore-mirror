@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/display-view.ui")]
+[GtkTemplate (ui = "/org/gnome/World/Highscore2/display/display-view.ui")]
 public class Highscore.DisplayView : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Stack stack;

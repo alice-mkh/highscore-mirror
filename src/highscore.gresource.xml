@@ -9,6 +9,9 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/toggle-screen-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/wonderswan-portrait-symbolic.svg</file>
 
+    <file preprocess="xml-stripblanks">display/display-view.ui</file>
+    <file preprocess="xml-stripblanks">display/secondary-window.ui</file>
+
     <file preprocess="xml-stripblanks">library/library-view.ui</file>
 
     <file preprocess="xml-stripblanks">platforms/atari-2600/atari-2600-switch-menu.ui</file>
@@ -17,10 +20,8 @@
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>
 
-    <file preprocess="xml-stripblanks">display-view.ui</file>
     <file preprocess="xml-stripblanks">main-window.ui</file>
     <file preprocess="xml-stripblanks">preferences-window.ui</file>
-    <file preprocess="xml-stripblanks">secondary-window.ui</file>
     <file preprocess="xml-stripblanks">standalone-window.ui</file>
     <file preprocess="xml-stripblanks">welcome-dialog.ui</file>
     <file preprocess="xml-stripblanks">gtk/help-overlay.ui</file>
