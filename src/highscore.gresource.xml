@@ -12,6 +12,7 @@
     <file preprocess="xml-stripblanks">display/display-view.ui</file>
     <file preprocess="xml-stripblanks">display/secondary-window.ui</file>
 
+    <file preprocess="xml-stripblanks">library/library-grid-item.ui</file>
     <file preprocess="xml-stripblanks">library/library-view.ui</file>
 
     <file preprocess="xml-stripblanks">platforms/atari-2600/atari-2600-switch-menu.ui</file>

@@ -11,6 +11,7 @@ highscore_sources = [
   'library/database-utils.vala',
   'library/game-scanner.vala',
   'library/library.vala',
+  'library/library-grid-item.vala',
   'library/library-model.vala',
   'library/library-utils.vala',
   'library/library-view.vala',

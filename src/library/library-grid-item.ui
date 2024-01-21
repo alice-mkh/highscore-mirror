@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="HighscoreLibraryGridItem" parent="AdwBin">
+    <property name="child">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">6</property>
+        <child>
+          <object class="GtkStack">
+            <property name="halign">center</property>
+            <style>
+              <class name="game-cover"/>
+            </style>
+            <child>
+              <object class="GtkImage">
+                <property name="icon-name">game-symbolic</property>
+                <style>
+                  <class name="empty"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkInscription">
+            <property name="xalign">0.5</property>
+            <property name="yalign">0</property>
+            <property name="text-overflow">ellipsize-end</property>
+            <property name="min-lines">2</property>
+            <binding name="text">
+              <lookup name="title" type="HighscoreGame">
+                <lookup name="game">HighscoreLibraryGridItem</lookup>
+              </lookup>
+            </binding>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>
