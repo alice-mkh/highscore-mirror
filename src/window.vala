@@ -25,11 +25,11 @@ public class Highscore.Window : Adw.ApplicationWindow, RunnerWindow {
     construct {
         title = library_view.title;
 
-        var settings = new Settings ("org.gnome.World.Highscore2");
+        var settings = new Settings ("org.gnome.World.Highscore2.state");
 
-        settings.bind ("window-maximized", this, "maximized",      GET | SET | GET_NO_CHANGES);
-        settings.bind ("window-width",     this, "default-width",  GET | SET | GET_NO_CHANGES);
-        settings.bind ("window-height",    this, "default-height", GET | SET | GET_NO_CHANGES);
+        settings.bind ("main-window-maximized", this, "maximized",      GET | SET | GET_NO_CHANGES);
+        settings.bind ("main-window-width",     this, "default-width",  GET | SET | GET_NO_CHANGES);
+        settings.bind ("main-window-height",    this, "default-height", GET | SET | GET_NO_CHANGES);
     }
 
     protected override bool close_request () {

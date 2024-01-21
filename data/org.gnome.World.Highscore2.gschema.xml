@@ -21,35 +21,52 @@
       <summary>Interframe Blending</summary>
       <description>Whether to simulate screen ghosting for games that rely on it.</description>
     </key>
-    <key name="window-maximized" type="b">
+  </schema>
+  <schema id="org.gnome.World.Highscore2.state" path="/org/gnome/World/Highscore2/state/">
+    <key name="main-window-maximized" type="b">
       <default>false</default>
-      <summary>Window maximized</summary>
-      <description>Last window maximized state.</description>
+      <summary>Main window maximized</summary>
+      <description>Last maximized state the main window.</description>
     </key>
-    <key name="window-width" type="i">
+    <key name="main-window-width" type="i">
       <default>1200</default>
-      <summary>Window width</summary>
-      <description>Last window width.</description>
+      <summary>Main window width</summary>
+      <description>Last width the main window.</description>
     </key>
-    <key name="window-height" type="i">
+    <key name="main-window-height" type="i">
       <default>900</default>
-      <summary>Window height</summary>
-      <description>Last window height.</description>
+      <summary>Main window height</summary>
+      <description>Last height for the main window.</description>
     </key>
     <key name="secondary-window-maximized" type="b">
       <default>false</default>
-      <summary>Window maximized</summary>
-      <description>Last window maximized state.</description>
+      <summary>Secondary window maximized</summary>
+      <description>Last maximized state for secondary windows.</description>
     </key>
     <key name="secondary-window-width" type="i">
       <default>800</default>
-      <summary>Window width</summary>
-      <description>Last window width.</description>
+      <summary>Secondary window width</summary>
+      <description>Last width for secondary windows.</description>
     </key>
     <key name="secondary-window-height" type="i">
       <default>600</default>
-      <summary>Window height</summary>
-      <description>Last window height.</description>
+      <summary>Secondary window height</summary>
+      <description>Last height for secondary windows.</description>
+    </key>
+    <key name="standalone-window-maximized" type="b">
+      <default>false</default>
+      <summary>Standalone window maximized</summary>
+      <description>Last maximized state for standalone windows.</description>
+    </key>
+    <key name="standalone-window-width" type="i">
+      <default>800</default>
+      <summary>Standalone window width</summary>
+      <description>Last width for standalone windows.</description>
+    </key>
+    <key name="standalone-window-height" type="i">
+      <default>600</default>
+      <summary>Standalone window height</summary>
+      <description>Last height for standalone windows.</description>
     </key>
   </schema>
 
