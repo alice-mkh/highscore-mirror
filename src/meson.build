@@ -132,6 +132,7 @@ highscore_sources = [
   'utils/unicode.vala',
   'utils/widget-utils.vala',
 
+  'widgets/context-menu-bin.vala',
   'widgets/switch-icon.vala',
 
   'application.vala',
