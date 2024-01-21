@@ -37,5 +37,11 @@
         <attribute name="action">game.open-in-new-window</attribute>
       </item>
     </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Properties</attribute>
+        <attribute name="action">game.properties</attribute>
+      </item>
+    </section>
   </menu>
 </interface>
