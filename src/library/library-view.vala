@@ -32,8 +32,13 @@ public class Highscore.LibraryView : Adw.NavigationPage {
 
     public bool compact { get; set; }
 
+    private LibraryModel model;
+
     private Platform? current_platform;
     private bool can_type_to_search;
+
+    private ulong model_items_changed_id;
+    private ulong model_notify_empty_id;
 
     construct {
         empty_page.icon_name = @"$(Config.APPLICATION_ID)-symbolic";
@@ -174,7 +179,17 @@ public class Highscore.LibraryView : Adw.NavigationPage {
 
         yield WidgetUtils.change_stack_child_by_name (stack, "loading");
 
+        if (model_items_changed_id > 0) {
+            model.disconnect (model_items_changed_id);
+            model_items_changed_id = 0;
+        }
+        if (model_notify_empty_id > 0) {
+            model.disconnect (model_notify_empty_id);
+            model_notify_empty_id = 0;
+        }
+
         grid_view.model = null;
+        model = null;
 
         yield library.rescan (update_scan_progress);
 
@@ -187,7 +202,7 @@ public class Highscore.LibraryView : Adw.NavigationPage {
 
         var sorter = new Gtk.CustomSorter ((CompareDataFunc<Object>) Game.compare);
 
-        var model = Library.get_instance ().model;
+        model = Library.get_instance ().model;
         var sort_model = new Gtk.SortListModel (model, sorter);
         var multi_filter = new Gtk.EveryFilter ();
         multi_filter.append (platform_filter);
@@ -197,7 +212,7 @@ public class Highscore.LibraryView : Adw.NavigationPage {
 
         update_visibility (model);
 
-        model.items_changed.connect (() => {
+        model_items_changed_id = model.items_changed.connect (() => {
             update_visibility (model);
         });
 
@@ -209,7 +224,7 @@ public class Highscore.LibraryView : Adw.NavigationPage {
 
         stack.visible_child_name = model.empty ? "empty" : "content";
 
-        model.notify["empty"].connect (() => {
+        model_notify_empty_id = model.notify["empty"].connect (() => {
             stack.visible_child_name = model.empty ? "empty" : "content";
         });
     }
