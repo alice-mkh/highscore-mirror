@@ -23,8 +23,6 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     construct {
-        title = library_view.title;
-
         var settings = new Settings ("org.gnome.World.Highscore2.state");
 
         settings.bind ("main-window-maximized", this, "maximized",      GET | SET | GET_NO_CHANGES);
@@ -53,7 +51,7 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
         display_view = new DisplayView (game);
         display_view.hidden.connect (() => {
             display_view = null;
-            title = library_view.title;
+            title = _("Highscore");
         });
 
         bind_property ("is-active", display_view, "is-toplevel-active", SYNC_CREATE);

@@ -3,6 +3,7 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="HighscoreLibraryView" parent="AdwNavigationPage">
+    <property name="title" translatable="yes">Library</property>
     <property name="child">
       <object class="AdwBreakpointBin">
         <property name="width-request">360</property>
@@ -74,6 +75,7 @@
                   <object class="AdwToolbarView">
                     <child type="top">
                       <object class="AdwHeaderBar">
+                        <property name="show-title">False</property>
                         <child type="end">
                           <object class="GtkMenuButton">
                             <property name="primary">True</property>
@@ -114,6 +116,11 @@
                       <object class="AdwToolbarView">
                         <child type="top">
                           <object class="AdwHeaderBar">
+                            <property name="title-widget">
+                              <object class="AdwWindowTitle">
+                                <property name="title" translatable="yes">Highscore</property>
+                              </object>
+                            </property>
                             <child type="end">
                               <object class="GtkMenuButton" id="sidebar_menu_button">
                                 <property name="primary">True</property>

@@ -3,12 +3,12 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="HighscoreMainWindow" parent="AdwApplicationWindow">
+    <property name="title" translatable="yes">Highscore</property>
     <property name="content">
       <object class="AdwNavigationView" id="nav_view">
         <child>
           <object class="HighscoreLibraryView" id="library_view">
             <property name="tag">library</property>
-            <property name="title" translatable="yes">Highscore</property>
             <signal name="game-activated" handler="game_activated_cb"/>
           </object>
         </child>
