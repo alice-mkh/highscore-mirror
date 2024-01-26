@@ -10,7 +10,7 @@
         <property name="height-request">200</property>
         <child>
           <object class="AdwBreakpoint">
-            <condition>max-width: 800px</condition>
+            <condition>max-width: 850px</condition>
             <setter object="HighscoreLibraryView" property="compact">True</setter>
           </object>
         </child>
@@ -215,6 +215,8 @@
                                     <property name="hscrollbar-policy">never</property>
                                     <property name="child">
                                       <object class="GtkGridView" id="grid_view">
+                                        <property name="vscroll-policy">natural</property>
+                                        <property name="min-columns">2</property>
                                         <property name="max-columns">999</property>
                                         <property name="single-click-activate">True</property>
                                         <signal name="activate" handler="grid_activate_cb"/>

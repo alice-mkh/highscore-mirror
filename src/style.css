@@ -53,10 +53,13 @@ button.toggle-screen.flipped > image {
 }
 
 game-cover {
-  min-width: 192px;
-  min-height: 192px;
+  min-width: 160px;
   border-radius: 12px;
   background: alpha(currentColor, .05);
+}
+
+game-cover.properties {
+  min-height: 160px;
 }
 
 game-cover .empty {
@@ -66,7 +69,6 @@ game-cover .empty {
 
 .library-grid.compact game-cover {
   min-width: 128px;
-  min-height: 128px;
 }
 
 game-cover {

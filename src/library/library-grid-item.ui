@@ -9,7 +9,6 @@
         <property name="spacing">6</property>
         <child>
           <object class="HighscoreGameCover">
-            <property name="halign">center</property>
             <binding name="game">
               <lookup name="game">HighscoreLibraryGridItem</lookup>
             </binding>
