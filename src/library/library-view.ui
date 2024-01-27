@@ -184,7 +184,7 @@
                                 <property name="maximum-size">400</property>
                                 <property name="child">
                                   <object class="GtkSearchEntry" id="search_entry">
-                                    <property name="placeholder-text" translatable="yes">Search Games…</property>
+                                    <property name="placeholder-text" translatable="yes">Search games</property>
                                     <property name="hexpand">True</property>
                                     <signal name="search-changed" handler="search_changed_cb"/>
                                   </object>
