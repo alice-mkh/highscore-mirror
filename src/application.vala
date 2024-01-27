@@ -231,8 +231,7 @@ public class Highscore.Application : Adw.Application {
 
     private void on_about_action () {
         string[] developers = { "Alice" };
-        var about = new Adw.AboutWindow () {
-            transient_for = this.active_window,
+        var about = new Adw.AboutDialog () {
             application_name = "highscore",
             application_icon = Config.APPLICATION_ID,
             developer_name = "Alice",
@@ -253,7 +252,7 @@ public class Highscore.Application : Adw.Application {
             );
         }
 
-        about.present ();
+        about.present (active_window);
     }
 
     private void on_preferences_action () {
