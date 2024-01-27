@@ -25,12 +25,6 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
     }
 
     private void open_properties () {
-        var window = get_root () as Gtk.Window;
-
-        var props = new PropertiesDialog (game) {
-            transient_for = window,
-        };
-
-        props.present ();
+        new PropertiesDialog (game).present (this);
     }
 }

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/properties-dialog.ui")]
-public class Highscore.PropertiesDialog : Adw.Window {
+public class Highscore.PropertiesDialog : Adw.Dialog {
     public Game game { get; construct; }
 
     [GtkChild]
@@ -19,7 +19,10 @@ public class Highscore.PropertiesDialog : Adw.Window {
     }
 
     private async void edit_title () {
-        var dialog = new Adw.MessageDialog (this, _("Edit Title"), _("Enter a new title for this game"));
+        var dialog = new Adw.AlertDialog (
+            _("Edit Title"),
+            _("Enter a new title for this game")
+        );
 
         dialog.add_response ("cancel", _("_Cancel"));
         dialog.add_response ("reset", _("Reset"));
@@ -50,7 +53,7 @@ public class Highscore.PropertiesDialog : Adw.Window {
 
         dialog.extra_child = entry;
 
-        var response = yield dialog.choose (null);
+        var response = yield dialog.choose (this, null);
 
         if (response == "rename") {
             var text = entry.text;
