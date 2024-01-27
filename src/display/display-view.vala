@@ -15,7 +15,6 @@ public class Highscore.DisplayView : Adw.NavigationPage {
     public Runner runner { get; private set; }
     public string window_title { get; private set; }
     public string subtitle { get; set; }
-    public bool is_toplevel_active { get; set; }
     public bool primary { get; set; }
 
     private SecondaryWindow? secondary_window;
@@ -39,8 +38,6 @@ public class Highscore.DisplayView : Adw.NavigationPage {
                 runner.resume.begin ();
         });
 
-        notify["is-toplevel-active"].connect (update_active);
-
         notify["title"].connect (update_title);
         notify["subtitle"].connect (update_title);
 
@@ -61,6 +58,24 @@ public class Highscore.DisplayView : Adw.NavigationPage {
 
     protected override void hidden () {
         save_and_close.begin ();
+    }
+
+    protected override void map () {
+        base.map ();
+
+        var window = get_root () as Gtk.Window;
+
+        window.notify["is-active"].connect (update_active);
+        window.notify["visible-dialog"].connect (update_active);
+    }
+
+    protected override void unmap () {
+        var window = get_root () as Gtk.Window;
+
+        window.notify["is-active"].disconnect (update_active);
+        window.notify["visible-dialog"].disconnect (update_active);
+
+        base.unmap ();
     }
 
     private void set_page (string page) {
@@ -177,6 +192,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
 
             secondary_window = new SecondaryWindow (runner);
             secondary_window.notify["is-active"].connect (update_active);
+            secondary_window.notify["visible-dialog"].connect (update_active);
             secondary_window.close_request.connect (() => {
                 if (runner != null)
                     runner.secondary_view_closed ();
@@ -298,11 +314,18 @@ public class Highscore.DisplayView : Adw.NavigationPage {
     }
 
     private bool get_is_active () {
-        if (is_toplevel_active  )
+        assert (get_root () is Adw.ApplicationWindow);
+
+        var root = get_root () as Adw.ApplicationWindow;
+
+        if (root.is_active && root.visible_dialog == null)
             return true;
 
-        if (secondary_window != null && secondary_window.is_active)
+        if (secondary_window != null &&
+            secondary_window.is_active &&
+            secondary_window.visible_dialog == null) {
             return true;
+        }
 
         return false;
     }

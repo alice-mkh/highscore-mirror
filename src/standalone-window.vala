@@ -53,7 +53,6 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
             primary = true
         };
 
-        bind_property ("is-active", display_view, "is-toplevel-active", SYNC_CREATE);
         display_view.bind_property ("window-title", this, "title", SYNC_CREATE);
 
         stack.add_child (display_view);

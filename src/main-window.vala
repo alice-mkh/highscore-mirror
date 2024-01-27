@@ -54,7 +54,6 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
             title = _("Highscore");
         });
 
-        bind_property ("is-active", display_view, "is-toplevel-active", SYNC_CREATE);
         display_view.bind_property ("window-title", this, "title", SYNC_CREATE);
 
         nav_view.push (display_view);
