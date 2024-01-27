@@ -22,7 +22,7 @@
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>
 
     <file preprocess="xml-stripblanks">main-window.ui</file>
-    <file preprocess="xml-stripblanks">preferences-window.ui</file>
+    <file preprocess="xml-stripblanks">preferences-dialog.ui</file>
     <file preprocess="xml-stripblanks">properties-dialog.ui</file>
     <file preprocess="xml-stripblanks">standalone-window.ui</file>
     <file preprocess="xml-stripblanks">welcome-dialog.ui</file>

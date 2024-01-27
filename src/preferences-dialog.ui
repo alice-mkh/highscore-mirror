@@ -2,8 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
-  <template class="HighscorePreferencesWindow" parent="AdwPreferencesWindow">
-    <property name="default-height">-1</property>
+  <template class="HighscorePreferencesDialog" parent="AdwPreferencesDialog">
     <child>
       <object class="AdwPreferencesPage">
         <child>
@@ -12,7 +11,7 @@
             <child>
               <object class="AdwActionRow">
                 <property name="title" translatable="yes">Library Folder</property>
-                <property name="subtitle" bind-source="HighscorePreferencesWindow" bind-property="library-dir"/>
+                <property name="subtitle" bind-source="HighscorePreferencesDialog" bind-property="library-dir"/>
                 <property name="tooltip-text" translatable="yes">Browse…</property>
                 <property name="activatable">True</property>
                 <property name="action-name">preferences.select-library-folder</property>
@@ -28,7 +27,7 @@
             <child>
               <object class="AdwSwitchRow">
                 <property name="title" translatable="yes">Pause When Inactive</property>
-                <property name="active" bind-source="HighscorePreferencesWindow" bind-property="pause-when-inactive" bind-flags="bidirectional"/>
+                <property name="active" bind-source="HighscorePreferencesDialog" bind-property="pause-when-inactive" bind-flags="bidirectional"/>
               </object>
             </child>
           </object>
@@ -39,13 +38,13 @@
             <child>
               <object class="AdwSwitchRow">
                 <property name="title" translatable="yes">Bilinear Filtering</property>
-                <property name="active" bind-source="HighscorePreferencesWindow" bind-property="bilinear-filtering" bind-flags="bidirectional"/>
+                <property name="active" bind-source="HighscorePreferencesDialog" bind-property="bilinear-filtering" bind-flags="bidirectional"/>
               </object>
             </child>
             <child>
               <object class="AdwSwitchRow">
                 <property name="title" translatable="yes">Interframe Blending</property>
-                <property name="active" bind-source="HighscorePreferencesWindow" bind-property="interframe-blending" bind-flags="bidirectional"/>
+                <property name="active" bind-source="HighscorePreferencesDialog" bind-property="interframe-blending" bind-flags="bidirectional"/>
               </object>
             </child>
           </object>

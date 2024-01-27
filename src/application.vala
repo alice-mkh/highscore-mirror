@@ -257,6 +257,6 @@ public class Highscore.Application : Adw.Application {
     }
 
     private void on_preferences_action () {
-        new PreferencesWindow (active_window).present ();
+        new PreferencesDialog ().present (active_window);
     }
 }

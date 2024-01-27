@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/preferences-window.ui")]
-public class Highscore.PreferencesWindow : Adw.PreferencesWindow {
+[GtkTemplate (ui = "/org/gnome/World/Highscore2/preferences-dialog.ui")]
+public class Highscore.PreferencesDialog: Adw.PreferencesDialog {
     public string library_dir { get; set; }
     public bool pause_when_inactive { get; set; }
 
@@ -9,10 +9,6 @@ public class Highscore.PreferencesWindow : Adw.PreferencesWindow {
     public bool interframe_blending { get; set; }
 
     private Settings settings;
-
-    public PreferencesWindow (Gtk.Window parent_window) {
-        Object (transient_for: parent_window);
-    }
 
     construct {
         settings = new Settings ("org.gnome.World.Highscore2");
@@ -26,7 +22,7 @@ public class Highscore.PreferencesWindow : Adw.PreferencesWindow {
 
     static construct {
         install_action ("preferences.select-library-folder", null, widget => {
-            var self = widget as PreferencesWindow;
+            var self = widget as PreferencesDialog;
 
             self.select_library_folder.begin ();
         });
@@ -41,7 +37,7 @@ public class Highscore.PreferencesWindow : Adw.PreferencesWindow {
         File folder = null;
 
         try {
-            folder = yield dialog.select_folder (this, null);
+            folder = yield dialog.select_folder (get_root () as Gtk.Window, null);
         } catch (Gtk.DialogError e) {
             return;
         } catch (Error e) {
