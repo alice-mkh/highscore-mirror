@@ -31,7 +31,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         if (runner != null)
             runner.stopped.connect (game_stopped);
 
-        view_title = runner.game.title;
+        runner.game.bind_property ("title", this, "view-title", SYNC_CREATE);
 
         runner.notify["secondary-view-name"].connect (update_title);
 

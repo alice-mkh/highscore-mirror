@@ -46,7 +46,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
 
         set_page ("loading");
 
-        title = game.title;
+        game.bind_property ("title", this, "title", SYNC_CREATE);
     }
 
     protected override void hiding () {
