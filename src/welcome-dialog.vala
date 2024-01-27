@@ -1,9 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/welcome-dialog.ui")]
-public class Highscore.WelcomeDialog : Adw.Window {
-    public signal void closed ();
-
+public class Highscore.WelcomeDialog : Adw.Dialog {
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
@@ -25,8 +23,10 @@ public class Highscore.WelcomeDialog : Adw.Window {
 
         File folder = null;
 
+        var window = get_root () as Gtk.Window;
+
         try {
-            folder = yield dialog.select_folder (this, null);
+            folder = yield dialog.select_folder (window, null);
         } catch (Gtk.DialogError e) {
             return;
         } catch (Error e) {
@@ -47,7 +47,6 @@ public class Highscore.WelcomeDialog : Adw.Window {
         yield library.rescan (update_scan_progress);
 
         close ();
-        closed ();
     }
 
     private void update_scan_progress (uint n_games) {

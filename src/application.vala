@@ -51,15 +51,13 @@ public class Highscore.Application : Adw.Application {
             return;
 
         if (!LibraryUtils.has_library_dir ()) {
-            var dialog = new WelcomeDialog () {
-                transient_for = main_window,
-            };
-
-            dialog.present ();
+            var dialog = new WelcomeDialog ();
 
             dialog.closed.connect (() => {
                 load_games.callback ();
             });
+
+            dialog.present (main_window);
 
             yield;
         } else {
