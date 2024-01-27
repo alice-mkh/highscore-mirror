@@ -87,6 +87,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
             action_set_enabled ("game.save-state", true);
             action_set_enabled ("game.load-state", true);
             action_set_enabled ("game.screenshot", true);
+            action_set_enabled ("game.properties", true);
         } else if (page == "loading") {
             stack.visible_child_name = "loading";
 
@@ -94,6 +95,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
             action_set_enabled ("game.save-state", false);
             action_set_enabled ("game.load-state", false);
             action_set_enabled ("game.screenshot", false);
+            action_set_enabled ("game.properties", false);
         } else if (page == "error") {
             stack.visible_child_name = "error";
 
@@ -101,6 +103,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
             action_set_enabled ("game.save-state", false);
             action_set_enabled ("game.load-state", false);
             action_set_enabled ("game.screenshot", false);
+            action_set_enabled ("game.properties", false);
         }
     }
 
@@ -182,6 +185,12 @@ public class Highscore.DisplayView : Adw.NavigationPage {
             var self = widget as DisplayView;
 
             Screenshot.take_screenshot.begin (self.view);
+        });
+
+        install_action ("game.properties", null, widget => {
+            var self = widget as DisplayView;
+
+            new PropertiesDialog (self.game).present (self);
         });
     }
 

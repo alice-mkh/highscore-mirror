@@ -179,6 +179,13 @@
         <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Properties</attribute>
+        <attribute name="action">game.properties</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+    </section>
   </menu>
   <menu id="primary_menu">
     <section>
@@ -204,6 +211,13 @@
       <item>
         <attribute name="label" translatable="yes">_Screenshot</attribute>
         <attribute name="action">game.screenshot</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Properties</attribute>
+        <attribute name="action">game.properties</attribute>
         <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>
