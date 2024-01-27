@@ -3,6 +3,8 @@
 public class Highscore.Library : Object {
     public delegate void ScanProgressCallback (uint n_games);
 
+    public signal void game_renamed (Game game);
+
     private static Library instance;
 
     private Database database;
@@ -112,6 +114,10 @@ public class Highscore.Library : Object {
                     if (old_game.uid == new_game.uid) {
                         i++;
                         j++;
+
+                        if (old_game.title != old_game.default_title)
+                            new_game.title = old_game.title;
+
                         continue;
                     }
 
@@ -192,6 +198,7 @@ public class Highscore.Library : Object {
             game.platform,
             game.uid,
             game.title,
+            game.default_title,
             game.metadata,
             extra_paths
         );
@@ -202,5 +209,19 @@ public class Highscore.Library : Object {
         games_set.add (imported_game);
 
         model.items_changed (pos, 0, 1);
+    }
+
+    public void rename_game (Game game, string? title) throws Error {
+        if (title == null)
+            title = game.default_title;
+
+        if (title == game.default_title)
+            database.reset_game_title (game);
+        else
+            database.rename_game (game, title);
+
+        game.title = title;
+
+        game_renamed (game);
     }
 }

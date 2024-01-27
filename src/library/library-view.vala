@@ -29,6 +29,7 @@ public class Highscore.LibraryView : Adw.NavigationPage {
 
     private Gtk.StringFilter search_filter;
     private Gtk.CustomFilter platform_filter;
+    private Gtk.CustomSorter game_sorter;
 
     public bool compact { get; set; }
 
@@ -60,6 +61,8 @@ public class Highscore.LibraryView : Adw.NavigationPage {
             return current_platform == null || game.platform == current_platform;
         });
 
+        game_sorter = new Gtk.CustomSorter ((CompareDataFunc<Object>) Game.compare);
+
         all_games_row = make_sidebar_row (null);
         sidebar.append (all_games_row);
 
@@ -81,6 +84,10 @@ public class Highscore.LibraryView : Adw.NavigationPage {
 
         sidebar.select_row (all_games_row);
         sidebar_row_activated_cb (all_games_row);
+
+        Library.get_instance ().game_renamed.connect (() => {
+            game_sorter.changed (DIFFERENT);
+        });
     }
 
     static construct {
@@ -200,10 +207,8 @@ public class Highscore.LibraryView : Adw.NavigationPage {
         if (grid_view.model != null)
             return;
 
-        var sorter = new Gtk.CustomSorter ((CompareDataFunc<Object>) Game.compare);
-
         model = Library.get_instance ().model;
-        var sort_model = new Gtk.SortListModel (model, sorter);
+        var sort_model = new Gtk.SortListModel (model, game_sorter);
         var multi_filter = new Gtk.EveryFilter ();
         multi_filter.append (platform_filter);
         multi_filter.append (search_filter);

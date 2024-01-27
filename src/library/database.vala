@@ -17,12 +17,20 @@ private class Highscore.Database : Object {
         );
     """;
 
-    private const string CREATE_UID_INDEX_QUERY = """
+    private const string CREATE_TITLES_TABLE_QUERY = """
+        CREATE TABLE IF NOT EXISTS titles (
+            id INTEGER PRIMARY KEY NOT NULL,
+            uid TEXT NOT NULL UNIQUE,
+            title TEXT NOT NULL
+        );
+    """;
+
+    private const string CREATE_GAMES_UID_INDEX_QUERY = """
         CREATE UNIQUE INDEX IF NOT EXISTS idx_games_uid ON games (uid);
     """;
 
-    private const string CREATE_TITLE_INDEX_QUERY = """
-        CREATE INDEX IF NOT EXISTS idx_games_title ON games (title, platform, uid);
+    private const string CREATE_TITLES_UID_INDEX_QUERY = """
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_titles_uid ON titles (uid);
     """;
 
     private const string ADD_GAME_QUERY = """
@@ -48,28 +56,55 @@ private class Highscore.Database : Object {
     """;
 
     private const string LIST_GAMES_QUERY = """
-        SELECT uid, title, platform, path, extra_paths, metadata
-        FROM games
-        ORDER BY uid;
+        SELECT
+            games.uid,
+            titles.title,
+            games.title,
+            platform,
+            path,
+            extra_paths,
+            metadata
+        FROM games LEFT JOIN titles ON games.uid == titles.uid
+        ORDER BY games.uid;
+    """;
+
+    private const string ADD_TITLE_QUERY = """
+        INSERT INTO titles (uid, title) VALUES ($UID, $TITLE);
+    """;
+
+    private const string UPDATE_TITLE_QUERY = """
+        UPDATE titles SET title = $TITLE WHERE uid = $UID;
+    """;
+
+    private const string REMOVE_TITLE_QUERY = """
+        DELETE FROM titles WHERE uid = $UID;
     """;
 
     private Sqlite.Statement add_game_query;
     private Sqlite.Statement update_game_query;
     private Sqlite.Statement remove_game_query;
     private Sqlite.Statement list_games_query;
+    private Sqlite.Statement add_title_query;
+    private Sqlite.Statement update_title_query;
+    private Sqlite.Statement remove_title_query;
 
     public Database (string path) throws DatabaseError {
         if (Sqlite.Database.open (path, out database) != Sqlite.OK)
             throw new DatabaseError.COULDNT_OPEN ("Couldn’t open the database for “%s”.", path);
 
         DatabaseUtils.exec (database, CREATE_GAMES_TABLE_QUERY, null);
-        DatabaseUtils.exec (database, CREATE_UID_INDEX_QUERY, null);
-        DatabaseUtils.exec (database, CREATE_TITLE_INDEX_QUERY, null);
+        DatabaseUtils.exec (database, CREATE_GAMES_UID_INDEX_QUERY, null);
+
+        DatabaseUtils.exec (database, CREATE_TITLES_TABLE_QUERY, null);
+        DatabaseUtils.exec (database, CREATE_TITLES_UID_INDEX_QUERY, null);
 
         add_game_query = DatabaseUtils.prepare (database, ADD_GAME_QUERY);
         update_game_query = DatabaseUtils.prepare (database, UPDATE_GAME_QUERY);
         remove_game_query = DatabaseUtils.prepare (database, REMOVE_GAME_QUERY);
         list_games_query = DatabaseUtils.prepare (database, LIST_GAMES_QUERY);
+        add_title_query = DatabaseUtils.prepare (database, ADD_TITLE_QUERY);
+        update_title_query = DatabaseUtils.prepare (database, UPDATE_TITLE_QUERY);
+        remove_title_query = DatabaseUtils.prepare (database, REMOVE_TITLE_QUERY);
     }
 
     private string? serialize_extra_paths (Game game) {
@@ -135,7 +170,7 @@ private class Highscore.Database : Object {
 
     public bool add_game (Game game) throws DatabaseError {
         var uid = game.uid;
-        var title = game.title;
+        var default_title = game.default_title;
         var platform = game.platform.id;
         var path = game.file.get_path ();
         var extra_paths = serialize_extra_paths (game);
@@ -143,7 +178,7 @@ private class Highscore.Database : Object {
 
         add_game_query.reset ();
         DatabaseUtils.bind_text (add_game_query, "$UID", uid);
-        DatabaseUtils.bind_text (add_game_query, "$TITLE", title);
+        DatabaseUtils.bind_text (add_game_query, "$TITLE", default_title);
         DatabaseUtils.bind_text (add_game_query, "$PLATFORM", platform);
         DatabaseUtils.bind_text (add_game_query, "$PATH", path);
         DatabaseUtils.bind_text (add_game_query, "$EXTRA_PATHS", extra_paths);
@@ -157,7 +192,7 @@ private class Highscore.Database : Object {
         if (result != Sqlite.DONE) {
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't add game (%s, %s, %s, %s, %s, %s)",
-                uid, title, platform, path, extra_paths, metadata
+                uid, default_title, platform, path, extra_paths, metadata
             );
         }
 
@@ -166,7 +201,7 @@ private class Highscore.Database : Object {
 
     public void update_game (Game game) throws DatabaseError {
         var uid = game.uid;
-        var title = game.title;
+        var default_title = game.default_title;
         var platform = game.platform.id;
         var path = game.file.get_path ();
         var extra_paths = serialize_extra_paths (game);
@@ -174,7 +209,7 @@ private class Highscore.Database : Object {
 
         update_game_query.reset ();
         DatabaseUtils.bind_text (update_game_query, "$UID", uid);
-        DatabaseUtils.bind_text (update_game_query, "$TITLE", title);
+        DatabaseUtils.bind_text (update_game_query, "$TITLE", default_title);
         DatabaseUtils.bind_text (update_game_query, "$PLATFORM", platform);
         DatabaseUtils.bind_text (update_game_query, "$PATH", path);
         DatabaseUtils.bind_text (update_game_query, "$EXTRA_PATHS", extra_paths);
@@ -183,7 +218,7 @@ private class Highscore.Database : Object {
         if (update_game_query.step () != Sqlite.DONE) {
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't update game (%s, %s, %s, %s, %s, %s)",
-                uid, title, platform, path, extra_paths, metadata
+                uid, default_title, platform, path, extra_paths, metadata
             );
         }
     }
@@ -202,14 +237,19 @@ private class Highscore.Database : Object {
         while (list_games_query.step () == Sqlite.ROW) {
             var uid = list_games_query.column_text (0);
             var title = list_games_query.column_text (1);
-            var platform_id = list_games_query.column_text (2);
-            var path = list_games_query.column_text (3);
-            var extra_paths = list_games_query.column_text (4);
-            var metadata = list_games_query.column_text (5);
+            var default_title = list_games_query.column_text (2);
+            var platform_id = list_games_query.column_text (3);
+            var path = list_games_query.column_text (4);
+            var extra_paths = list_games_query.column_text (5);
+            var metadata = list_games_query.column_text (6);
+
+            if (title == null)
+                title = default_title;
 
             try {
                 var game = create_game (
-                    uid, title, platform_id, path, extra_paths, metadata
+                    uid, title, default_title, platform_id,
+                    path, extra_paths, metadata
                 );
 
                 game_callback (game);
@@ -239,6 +279,7 @@ private class Highscore.Database : Object {
     private Game create_game (
         string uid,
         string title,
+        string default_title,
         string platform_id,
         string path,
         string? extra_paths_str,
@@ -262,6 +303,50 @@ private class Highscore.Database : Object {
 
         var metadata = deserialize_metadata (platform, metadata_str);
 
-        return new Game (file, platform, uid, title, metadata, extra_paths);
+        return new Game (file, platform, uid, title, default_title, metadata, extra_paths);
+    }
+
+    public void rename_game (Game game, string title) throws DatabaseError {
+        add_title_query.reset ();
+        DatabaseUtils.bind_text (add_title_query, "$UID", game.uid);
+        DatabaseUtils.bind_text (add_title_query, "$TITLE", title);
+
+        var result = add_title_query.step ();
+
+        if (result == Sqlite.CONSTRAINT) {
+            update_title_query.reset ();
+            DatabaseUtils.bind_text (update_title_query, "$UID", game.uid);
+            DatabaseUtils.bind_text (update_title_query, "$TITLE", title);
+
+            result = update_title_query.step ();
+
+            if (result != Sqlite.DONE) {
+                throw new DatabaseError.EXECUTION_FAILED (
+                    "Couldn't rename game '%s' to '%s'",
+                    game.title, title
+                );
+            }
+
+            return;
+        }
+
+        if (result != Sqlite.DONE) {
+            throw new DatabaseError.EXECUTION_FAILED (
+                "Couldn't rename game '%s' to '%s'",
+                game.title, title
+            );
+        }
+    }
+
+    public void reset_game_title (Game game) throws DatabaseError {
+        remove_title_query.reset ();
+        DatabaseUtils.bind_text (remove_title_query, "$UID", game.uid);
+
+        if (remove_title_query.step () != Sqlite.DONE) {
+            throw new DatabaseError.EXECUTION_FAILED (
+                "Couldn't reset title for the game '%s'",
+                game.title
+            );
+        }
     }
 }

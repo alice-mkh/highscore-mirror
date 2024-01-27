@@ -1,7 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.Game : Object {
-    public string title { get; construct; }
+    public string title { get; construct set; }
+    public string default_title { get; construct; }
     public string uid { get; construct; }
     public File file { get; construct; }
     public Platform platform { get; construct; }
@@ -13,6 +14,7 @@ public class Highscore.Game : Object {
         Platform platform,
         string uid,
         string title,
+        string default_title,
         GameMetadata? metadata,
         string[]? extra_paths
     ) {
@@ -21,6 +23,7 @@ public class Highscore.Game : Object {
             platform: platform,
             uid: uid,
             title: title,
+            default_title: default_title,
             metadata: metadata,
             extra_paths: extra_paths
         );

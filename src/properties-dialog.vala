@@ -4,7 +4,76 @@
 public class Highscore.PropertiesDialog : Adw.Window {
     public Game game { get; construct; }
 
+    [GtkChild]
+    private unowned Adw.ToastOverlay toast_overlay;
+
     public PropertiesDialog (Game game) {
         Object (game: game);
+    }
+
+    static construct {
+        install_action ("game.edit-title", null, widget => {
+            var self = widget as PropertiesDialog;
+            self.edit_title.begin ();
+        });
+    }
+
+    private async void edit_title () {
+        var dialog = new Adw.MessageDialog (this, _("Edit Title"), _("Enter a new title for this game"));
+
+        dialog.add_response ("cancel", _("_Cancel"));
+        dialog.add_response ("reset", _("Reset"));
+        dialog.add_response ("rename", _("_Rename"));
+
+        dialog.set_response_appearance ("rename", SUGGESTED);
+        dialog.set_response_appearance ("reset", DESTRUCTIVE);
+
+        dialog.default_response = "rename";
+
+        var initial_title = game.title;
+        var entry = new Gtk.Entry () {
+            placeholder_text = _("Enter Name"),
+            activates_default = true,
+            text = initial_title,
+        };
+
+        dialog.set_response_enabled ("rename", false);
+
+        if (game.title == game.default_title)
+            dialog.remove_response ("reset");
+
+        entry.notify["text"].connect (() => {
+            dialog.set_response_enabled (
+                "rename", entry.text != "" && entry.text != initial_title
+            );
+        });
+
+        dialog.extra_child = entry;
+
+        var response = yield dialog.choose (null);
+
+        if (response == "rename") {
+            var text = entry.text;
+
+            try {
+                var library = Library.get_instance ();
+                library.rename_game (game, text);
+            } catch (Error e) {
+                toast_overlay.add_toast (new Adw.Toast.format (
+                    _("Failed to rename game: %s"), e.message
+                ));
+            }
+        }
+
+        if (response == "reset") {
+            try {
+                var library = Library.get_instance ();
+                library.rename_game (game, null);
+            } catch (Error e) {
+                toast_overlay.add_toast (new Adw.Toast.format (
+                    _("Failed to rename game: %s"), e.message
+                ));
+            }
+        }
     }
 }
