@@ -1,0 +1,18 @@
+platform_settings = [
+  'nintendo-ds',
+  'virtual-boy',
+]
+
+foreach platform : platform_settings
+  install_data(platform + '.gschema.xml',
+    rename: 'org.gnome.World.Highscore2.' + platform + '.gschema.xml',
+    install_dir: datadir / 'glib-2.0'/ 'schemas'
+  )
+endforeach
+
+if compile_schemas.found()
+  test('Validate platform schema files',
+    compile_schemas,
+    args: ['--strict', '--dry-run', meson.current_source_dir()]
+  )
+endif

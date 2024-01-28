@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="highscore">
+  <enum id="org.gnome.World.Highscore.platforms.virtual-boy.stereo-mode">
+    <value nick="left-only" value="0"/>
+    <value nick="right-only" value="1"/>
+    <value nick="red-blue" value="2"/>
+    <value nick="red-cyan" value="3"/>
+    <value nick="side-by-side" value="4"/>
+  </enum>
+  <schema id="org.gnome.World.Highscore2.platforms.virtual-boy" path="/org/gnome/World/Highscore2/platforms/virtual-boy/">
+    <key name="stereo-mode" enum="org.gnome.World.Highscore.platforms.virtual-boy.stereo-mode">
+      <default>'left-only'</default>
+      <summary>Stereo Mode</summary>
+      <description>Determines how to present the two Virtual Boy screens.</description>
+    </key>
+    <key name="gray-colors" type="b">
+      <default>false</default>
+      <summary>Gray Colors</summary>
+      <description>Use gray instead of red when using left only, right only or side by side modes.</description>
+    </key>
+  </schema>
+</schemalist>
