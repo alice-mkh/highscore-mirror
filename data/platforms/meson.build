@@ -1,4 +1,5 @@
 platform_settings = [
+  'game-boy',
   'nintendo-ds',
   'virtual-boy',
 ]

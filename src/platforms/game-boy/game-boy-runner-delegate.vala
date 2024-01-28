@@ -15,6 +15,13 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
             proxy.set_palette.begin (colors);
         });
+
+        var settings = new GameSettings (runner.game).get_platform ();
+
+        if (settings.get_user_value ("model") == null) {
+            var model = Model.get_auto_for_game (runner.game);
+            settings.set_string ("model", Model.to_string (model));
+        }
     }
 
     private static int[] parse_palette_with_overrides (Metadata metadata, string str) {
@@ -46,68 +53,59 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         var proxy = runner.platform_proxy as Proxy;
         var metadata = runner.game.metadata as Metadata;
 
-        if (metadata.supports_gbc) {
-            if (metadata.is_gba_enhanced ())
-                model = GAME_BOY_ADVANCE;
-            else
-                model = GAME_BOY_COLOR;
+        var settings = new GameSettings (runner.game).get_platform ();
+        bool model_set = settings.get_user_value ("model") != null;
 
-            yield proxy.set_palette (Palette.DEFAULT_GBC_PALETTE.get_colors ());
-
-            has_palettes = false;
-        } else if (metadata.supports_sgb) {
-            if (metadata.is_sgb2_enhanced ())
-                model = SUPER_GAME_BOY_2;
-            else
-                model = SUPER_GAME_BOY;
-
-            var sgb_palette = metadata.get_special_sgb_palette ();
-            if (sgb_palette == null)
-                sgb_palette = Palette.DEFAULT_SGB_PALETTE;
-
-            yield proxy.set_palette (sgb_palette.get_colors ());
-
-            has_palettes = false;
+        if (model_set) {
+            var model_str = settings.get_string ("model");
+            model = Model.from_string (model_str);
         } else {
-            model = GAME_BOY;
+            model = Model.get_auto_for_game (runner.game);
+        }
 
-            var gbc_palette = metadata.get_special_gbc_palette ();
-            var sgb_palette = metadata.get_special_sgb_palette ();
+        switch (model) {
+            case GAME_BOY:
+            case GAME_BOY_POCKET:
+                var gbc_palette = metadata.get_special_gbc_palette ();
+                var sgb_palette = metadata.get_special_sgb_palette ();
 
-            if (gbc_palette != null)
-                palette = "gbc-special";
-            else if (sgb_palette != null)
-                palette = "sgb-special";
-            else
-                palette = "grayscale";
+                if (gbc_palette != null)
+                    palette = "gbc-special";
+                else if (sgb_palette != null)
+                    palette = "sgb-special";
+                else
+                    palette = "grayscale";
 
-            has_palettes = true;
+                break;
+            case GAME_BOY_COLOR:
+            case GAME_BOY_ADVANCE:
+                yield proxy.set_palette (
+                    Palette.DEFAULT_GBC_PALETTE.get_colors ()
+                );
+
+                has_palettes = false;
+
+                break;
+            case SUPER_GAME_BOY:
+            case SUPER_GAME_BOY_2:
+                var sgb_palette = metadata.get_special_sgb_palette ();
+                if (sgb_palette == null)
+                    sgb_palette = Palette.DEFAULT_SGB_PALETTE;
+
+                yield proxy.set_palette (sgb_palette.get_colors ());
+
+                has_palettes = false;
+
+                break;
+            default:
+                assert_not_reached ();
         }
 
         yield proxy.set_model (model);
     }
 
     public override async void save_state (KeyFile metadata) throws Error {
-        switch (model) {
-            case GAME_BOY:
-                metadata.set_string ("Game Boy", "Model", "Game Boy");
-                break;
-            case GAME_BOY_POCKET:
-                metadata.set_string ("Game Boy", "Model", "Game Boy Pocket");
-                break;
-            case GAME_BOY_COLOR:
-                metadata.set_string ("Game Boy", "Model", "Game Boy Color");
-                break;
-            case GAME_BOY_ADVANCE:
-                metadata.set_string ("Game Boy", "Model", "Game Boy Advance");
-                break;
-            case SUPER_GAME_BOY:
-                metadata.set_string ("Game Boy", "Model", "Super Game Boy");
-                break;
-            case SUPER_GAME_BOY_2:
-                metadata.set_string ("Game Boy", "Model", "Super Game Boy 2");
-                break;
-        }
+        metadata.set_string ("Game Boy", "Model", Model.to_string (model));
 
         if (model == GAME_BOY || model == GAME_BOY_POCKET)
             metadata.set_string ("Game Boy", "Palette", palette);
@@ -118,23 +116,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         var proxy = runner.platform_proxy as Proxy;
         var model_str = metadata.get_string ("Game Boy", "Model");
 
-        if (model_str == "Game Boy") {
-            model = GAME_BOY;
-        } else if (model_str == "Game Boy Pocket") {
-            model = GAME_BOY_POCKET;
-        } else if (model_str == "Game Boy Color") {
-            model = GAME_BOY_COLOR;
-        } else if (model_str == "Game Boy Advance") {
-            model = GAME_BOY_ADVANCE;
-        } else if (model_str == "Super Game Boy") {
-            model = SUPER_GAME_BOY;
-        } else if (model_str == "Super Game Boy 2") {
-            model = SUPER_GAME_BOY_2;
-        } else {
-            model = GAME_BOY;
-            critical ("Unknown Game Boy model: %s", model_str);
-        }
-
+        model = Model.from_string (model_str);
         yield proxy.set_model (model);
 
         if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2) {
