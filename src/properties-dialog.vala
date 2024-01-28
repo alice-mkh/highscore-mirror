@@ -6,9 +6,18 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
 
     [GtkChild]
     private unowned Adw.ToastOverlay toast_overlay;
+    [GtkChild]
+    private unowned Gtk.Box main_box;
 
     public PropertiesDialog (Game game) {
         Object (game: game);
+    }
+
+    construct {
+        var platform_props = create_platform_properties ();
+
+        if (platform_props != null)
+            main_box.append (platform_props);
     }
 
     static construct {
@@ -78,5 +87,18 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
                 ));
             }
         }
+    }
+
+    private PlatformProperties? create_platform_properties () {
+        var platform = game.platform;
+        var type = platform.properties_type;
+
+        if (type == Type.NONE && platform.parent != null)
+            type = platform.parent.properties_type;
+
+        if (type == Type.NONE)
+            return null;
+
+        return Object.new (type, game: game) as PlatformProperties;
     }
 }
