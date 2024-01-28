@@ -20,5 +20,10 @@
       <summary>Palette</summary>
       <description>Determines the game's palette.</description>
     </key>
+    <key name="sgb-border" type="b">
+      <default>true</default>
+      <summary>Super Game Boy border</summary>
+      <description>Determines whether to show SGB border (only in SGB and SGB2 modes)</description>
+    </key>
   </schema>
 </schemalist>

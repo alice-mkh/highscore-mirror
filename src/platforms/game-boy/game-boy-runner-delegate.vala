@@ -5,6 +5,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
     public bool has_palettes { get; private set; }
     public string palette { get; set; }
+    public bool sgb_border { get; set; }
 
     private Settings settings;
 
@@ -23,6 +24,12 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             else
                 Settings.unbind (this, "palette");
         });
+        notify["sgb-border"].connect (() => {
+            var proxy = runner.platform_proxy as Proxy;
+
+            if (proxy != null)
+                proxy.set_show_sgb_borders.begin (sgb_border);
+        });
 
         settings = new GameSettings (runner.game).get_platform ();
 
@@ -30,6 +37,8 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             var model = Model.get_auto_for_game (runner.game);
             settings.set_string ("model", Model.to_string (model));
         }
+
+        settings.bind ("sgb-border", this, "sgb-border", DEFAULT);
     }
 
     private static int[] parse_palette_with_overrides (Metadata metadata, string str) {
@@ -55,6 +64,12 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         Palette.parse (str, out colors);
 
         return colors;
+    }
+
+    public override async void after_load () throws Error {
+        var proxy = runner.platform_proxy as Proxy;
+
+        proxy.set_show_sgb_borders.begin (sgb_border);
     }
 
     public override async void before_reset () throws Error {
