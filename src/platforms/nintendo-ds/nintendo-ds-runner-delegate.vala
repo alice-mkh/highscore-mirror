@@ -37,7 +37,9 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
 
         update_layout (false);
 
-        settings = new Settings ("org.gnome.World.Highscore2.platforms.nintendo-ds");
+        var game_settings = new GameSettings (runner.game);
+
+        settings = game_settings.get_platform ();
 
         settings.bind_with_mapping (
             "layout-mode", this, "layout-mode", DEFAULT,

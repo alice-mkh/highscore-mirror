@@ -7,7 +7,8 @@
     <value nick="single-screen" value="3"/>
     <value nick="separate-windows" value="4"/>
   </enum>
-  <schema id="org.gnome.World.Highscore2.platforms.nintendo-ds" path="/org/gnome/World/Highscore2/platforms/nintendo-ds/">
+
+  <schema id="org.gnome.World.Highscore2.game.platforms.nintendo-ds" path="/org/gnome/World/Highscore2/game/platforms/nintendo-ds/">
     <key name="layout-mode" enum="org.gnome.World.Highscore.platforms.nintendo-ds.layout-mode">
       <default>'vertical'</default>
       <summary>Layout Mode</summary>
