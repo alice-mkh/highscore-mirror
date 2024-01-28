@@ -81,4 +81,28 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         requires_gbc = variant.get_child_value (3).get_boolean ();
         is_nintendo = variant.get_child_value (4).get_boolean ();
     }
+
+    public Hs.GameBoyModel[] get_supported_models () {
+        Hs.GameBoyModel[] models = {};
+
+        if (!requires_gbc)
+            models += Hs.GameBoyModel.GAME_BOY;
+
+        if (supports_gbc) {
+            models += Hs.GameBoyModel.GAME_BOY_COLOR;
+
+            if (is_gba_enhanced ())
+                models += Hs.GameBoyModel.GAME_BOY_ADVANCE;
+        }
+
+        if (supports_sgb) {
+            models += Hs.GameBoyModel.SUPER_GAME_BOY;
+
+            if (is_sgb2_enhanced ()) {
+                models += Hs.GameBoyModel.SUPER_GAME_BOY_2;
+            }
+        }
+
+        return models;
+    }
 }

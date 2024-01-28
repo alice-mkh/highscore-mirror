@@ -38,6 +38,25 @@ namespace Highscore.GameBoy.Model {
         }
     }
 
+    public string to_display_name (Hs.GameBoyModel model) {
+        switch (model) {
+            case GAME_BOY:
+                return _("Game Boy");
+            case GAME_BOY_POCKET:
+                return _("Game Boy Pocket");
+            case GAME_BOY_COLOR:
+                return _("Game Boy Color");
+            case GAME_BOY_ADVANCE:
+                return _("Game Boy Advance");
+            case SUPER_GAME_BOY:
+                return _("Super Game Boy");
+            case SUPER_GAME_BOY_2:
+                return _("Super Game Boy 2");
+            default:
+                assert_not_reached ();
+        }
+    }
+
     public Hs.GameBoyModel get_auto_for_game (Game game) {
         var metadata = game.metadata as Metadata;
 

@@ -38,6 +38,7 @@ highscore_sources = [
   'platforms/game-boy/game-boy-palette.vala',
   'platforms/game-boy/game-boy-palette-switcher.vala',
   'platforms/game-boy/game-boy-parser.vala',
+  'platforms/game-boy/game-boy-properties.vala',
   'platforms/game-boy/game-boy-proxy.vala',
   'platforms/game-boy/game-boy-runner-delegate.vala',
 
