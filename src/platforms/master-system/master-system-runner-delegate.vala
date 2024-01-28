@@ -6,7 +6,9 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
     public override async void before_reset () throws Error {
         yield base.before_reset ();
 
-        enable_fm_audio = true;
+        var settings = new GameSettings (runner.game).get_platform ();
+
+        enable_fm_audio = settings.get_boolean ("fm-audio");
 
         var proxy = runner.platform_proxy as Proxy;
         yield proxy.set_enable_fm_audio (enable_fm_audio);
