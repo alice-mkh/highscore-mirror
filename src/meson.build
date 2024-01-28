@@ -47,6 +47,7 @@ highscore_sources = [
   'platforms/game-gear/game-gear-controls.vala',
 
   'platforms/master-system/master-system-controls.vala',
+  'platforms/master-system/master-system-properties.vala',
   'platforms/master-system/master-system-proxy.vala',
   'platforms/master-system/master-system-runner-delegate.vala',
 

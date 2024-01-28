@@ -132,6 +132,7 @@ private class Highscore.PlatformRegister : Object {
         );
         platform.controls_type = typeof (MasterSystem.Controls);
         platform.runner_delegate_type = typeof (MasterSystem.RunnerDelegate);
+        platform.properties_type = typeof (MasterSystem.Properties);
         add_platform (platform);
 
         platform = new Platform.with_mime_types (

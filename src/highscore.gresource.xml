@@ -19,6 +19,7 @@
     <file preprocess="xml-stripblanks">platforms/atari-7800/atari-7800-switch-menu.ui</file>
     <file preprocess="xml-stripblanks">platforms/game-boy/game-boy-palette-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/game-boy/game-boy-properties.ui</file>
+    <file preprocess="xml-stripblanks">platforms/master-system/master-system-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>
 
