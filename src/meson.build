@@ -142,6 +142,7 @@ highscore_sources = [
   'game.vala',
   'game-metadata.vala',
   'game-parser.vala',
+  'game-settings.vala',
   'gamepad.vala',
   'gamepad-manager.vala',
   'main-window.vala',
