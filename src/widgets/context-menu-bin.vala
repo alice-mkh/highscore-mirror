@@ -28,7 +28,7 @@ public class Highscore.ContextMenuBin : Adw.Bin {
         add_binding_action (Gdk.Key.F10, Gdk.ModifierType.SHIFT_MASK, "menu.popup", null);
         add_binding_action (Gdk.Key.Menu, 0, "menu.popup", null);
 
-        set_css_name ("context-menu-item");
+        set_css_name ("context-menu-bin");
     }
 
     private void open_context_menu (double x, double y) {
