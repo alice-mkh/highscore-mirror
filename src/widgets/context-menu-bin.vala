@@ -65,25 +65,25 @@ public class Highscore.ContextMenuBin : Adw.Bin {
     }
 
     private void right_click_pressed_cb (Gtk.GestureClick gesture, int n_click, double x, double y) {
-      if (!contains (x, y)) {
-        gesture.set_state (DENIED);
-        return;
-      }
+        if (!contains (x, y)) {
+            gesture.set_state (DENIED);
+            return;
+        }
 
-      open_context_menu (x, y);
+        open_context_menu (x, y);
 
-      gesture.set_state (CLAIMED);
+        gesture.set_state (CLAIMED);
     }
 
     [GtkCallback]
     private void long_pressed_cb (Gtk.GestureLongPress gesture, double x, double y) {
-      if (!contains (x, y)) {
-        gesture.set_state (DENIED);
-        return;
-      }
+        if (!contains (x, y)) {
+            gesture.set_state (DENIED);
+            return;
+        }
 
-      open_context_menu (x, y);
+        open_context_menu (x, y);
 
-      gesture.set_state (CLAIMED);
+        gesture.set_state (CLAIMED);
     }
 }
