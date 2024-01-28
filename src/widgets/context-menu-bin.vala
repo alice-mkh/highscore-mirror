@@ -5,6 +5,8 @@ public class Highscore.ContextMenuBin : Adw.Bin {
 
     public MenuModel? menu_model { get; set; }
 
+    public signal void setup_menu ();
+
     construct {
         var click_gesture = new Gtk.GestureClick () {
             button = 0,
@@ -60,6 +62,8 @@ public class Highscore.ContextMenuBin : Adw.Bin {
             popover.halign = END;
         else
             popover.halign = START;
+
+        setup_menu ();
 
         popover.popup ();
     }
