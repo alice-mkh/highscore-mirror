@@ -7,7 +7,7 @@ public class Highscore.ContextMenuBin : Adw.Bin {
 
     construct {
         var click_gesture = new Gtk.GestureClick () {
-            button = Gdk.BUTTON_SECONDARY,
+            button = 0,
         };
         click_gesture.pressed.connect (right_click_pressed_cb);
         add_controller (click_gesture);
@@ -65,6 +65,13 @@ public class Highscore.ContextMenuBin : Adw.Bin {
     }
 
     private void right_click_pressed_cb (Gtk.GestureClick gesture, int n_click, double x, double y) {
+        var event = gesture.get_current_event ();
+
+        if (!event.triggers_context_menu ()) {
+            gesture.set_state (DENIED);
+            return;
+        }
+
         if (!contains (x, y)) {
             gesture.set_state (DENIED);
             return;
