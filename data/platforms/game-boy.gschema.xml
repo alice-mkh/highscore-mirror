@@ -15,5 +15,10 @@
       <summary>Model</summary>
       <description>Determines which Game Boy model to use for this game.</description>
     </key>
+    <key name="palette" type="s">
+      <default>'grayscale'</default>
+      <summary>Palette</summary>
+      <description>Determines the game's palette.</description>
+    </key>
   </schema>
 </schemalist>

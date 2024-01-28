@@ -4,7 +4,9 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     private Hs.GameBoyModel model;
 
     public bool has_palettes { get; private set; }
-    public string? palette { get; set; }
+    public string palette { get; set; }
+
+    private Settings settings;
 
     construct {
         notify["palette"].connect (() => {
@@ -15,8 +17,14 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
             proxy.set_palette.begin (colors);
         });
+        notify["has-palettes"].connect (() => {
+            if (has_palettes)
+                settings.bind ("palette", this, "palette", DEFAULT);
+            else
+                Settings.unbind (this, "palette");
+        });
 
-        var settings = new GameSettings (runner.game).get_platform ();
+        settings = new GameSettings (runner.game).get_platform ();
 
         if (settings.get_user_value ("model") == null) {
             var model = Model.get_auto_for_game (runner.game);
@@ -51,7 +59,6 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override async void before_reset () throws Error {
         var proxy = runner.platform_proxy as Proxy;
-        var metadata = runner.game.metadata as Metadata;
 
         var settings = new GameSettings (runner.game).get_platform ();
         bool model_set = settings.get_user_value ("model") != null;
@@ -63,18 +70,54 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             model = Model.get_auto_for_game (runner.game);
         }
 
+        yield update_palette ();
+        yield proxy.set_model (model);
+    }
+
+    public override async void save_state (KeyFile metadata) throws Error {
+        metadata.set_string ("Game Boy", "Model", Model.to_string (model));
+    }
+
+    public override async void load_state (KeyFile metadata) throws Error {
+        var proxy = runner.platform_proxy as Proxy;
+        var model_str = metadata.get_string ("Game Boy", "Model");
+
+        model = Model.from_string (model_str);
+
+        yield update_palette ();
+        yield proxy.set_model (model);
+    }
+
+    public override Gtk.Widget? create_header_widget () {
+        var metadata = runner.game.metadata as Metadata;
+        var switcher = new PaletteSwitcher (metadata);
+
+        bind_property ("has-palettes", switcher, "visible", SYNC_CREATE);
+        bind_property ("palette", switcher, "palette", SYNC_CREATE | BIDIRECTIONAL);
+
+        return switcher;
+    }
+
+    private async void update_palette () throws Error {
+        var proxy = runner.platform_proxy as Proxy;
+        var metadata = runner.game.metadata as Metadata;
+
         switch (model) {
             case GAME_BOY:
             case GAME_BOY_POCKET:
                 var gbc_palette = metadata.get_special_gbc_palette ();
                 var sgb_palette = metadata.get_special_sgb_palette ();
 
-                if (gbc_palette != null)
-                    palette = "gbc-special";
-                else if (sgb_palette != null)
-                    palette = "sgb-special";
-                else
-                    palette = "grayscale";
+                if (settings.get_user_value ("palette") == null) {
+                    if (gbc_palette != null)
+                        settings.set_string ("palette", "gbc-special");
+                    else if (sgb_palette != null)
+                        settings.set_string ("palette", "sgb-special");
+                    else
+                        settings.set_string ("palette", "grayscale");
+                }
+
+                has_palettes = true;
 
                 break;
             case GAME_BOY_COLOR:
@@ -100,55 +143,5 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             default:
                 assert_not_reached ();
         }
-
-        yield proxy.set_model (model);
-    }
-
-    public override async void save_state (KeyFile metadata) throws Error {
-        metadata.set_string ("Game Boy", "Model", Model.to_string (model));
-
-        if (model == GAME_BOY || model == GAME_BOY_POCKET)
-            metadata.set_string ("Game Boy", "Palette", palette);
-    }
-
-    public override async void load_state (KeyFile metadata) throws Error {
-        var game_metadata = runner.game.metadata as Metadata;
-        var proxy = runner.platform_proxy as Proxy;
-        var model_str = metadata.get_string ("Game Boy", "Model");
-
-        model = Model.from_string (model_str);
-        yield proxy.set_model (model);
-
-        if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2) {
-            var sgb_palette = game_metadata.get_special_sgb_palette ();
-            if (sgb_palette == null)
-                sgb_palette = Palette.DEFAULT_SGB_PALETTE;
-
-            yield proxy.set_palette (sgb_palette.get_colors ());
-        }
-
-        if (model == GAME_BOY_COLOR || model == GAME_BOY_ADVANCE)
-            yield proxy.set_palette (Palette.DEFAULT_GBC_PALETTE.get_colors ());
-
-        if (model == GAME_BOY || model == GAME_BOY_POCKET) {
-            palette = "grayscale";
-
-            if (metadata.has_key ("Game Boy", "Palette"))
-                palette = metadata.get_string ("Game Boy", "Palette");
-
-            has_palettes = true;
-        } else {
-            has_palettes = false;
-        }
-    }
-
-    public override Gtk.Widget? create_header_widget () {
-        var metadata = runner.game.metadata as Metadata;
-        var switcher = new PaletteSwitcher (metadata);
-
-        bind_property ("has-palettes", switcher, "visible", SYNC_CREATE);
-        bind_property ("palette", switcher, "palette", SYNC_CREATE | BIDIRECTIONAL);
-
-        return switcher;
     }
 }
