@@ -29,6 +29,13 @@
                     <property name="action-name">ds.rotate-clockwise</property>
                   </object>
                 </child>
+                <child>
+                  <object class="GtkButton" id="swap_button">
+                    <property name="icon-name">object-flip-horizontal-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Swap Screens</property>
+                    <property name="action-name">ds.bottom-screen-left</property>
+                  </object>
+                </child>
               </object>
             </property>
           </object>
@@ -52,14 +59,9 @@
         <attribute name="target">vertical</attribute>
       </item>
       <item>
-        <attribute name="label" translatable="yes">Side by Side, Left-Handed</attribute>
+        <attribute name="label" translatable="yes">Side by Side</attribute>
         <attribute name="action">ds.layout-mode</attribute>
-        <attribute name="target">side-by-side-left</attribute>
-      </item>
-      <item>
-        <attribute name="label" translatable="yes">Side by Side, Right-Handed</attribute>
-        <attribute name="action">ds.layout-mode</attribute>
-        <attribute name="target">side-by-side-right</attribute>
+        <attribute name="target">side-by-side</attribute>
       </item>
       <item>
         <attribute name="label" translatable="yes">Single Screen</attribute>

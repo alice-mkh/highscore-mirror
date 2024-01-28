@@ -3,6 +3,7 @@
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui")]
 public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     public LayoutMode layout_mode { get; set; }
+    public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
     public bool allow_rotation { get; set; }
     public bool rotate_clockwise { get; set; }
@@ -15,6 +16,8 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     private unowned Gtk.Button screen_button;
     [GtkChild]
     private unowned Gtk.Button rotate_button;
+    [GtkChild]
+    private unowned Gtk.Button swap_button;
 
     construct {
         update_state ();
@@ -32,6 +35,7 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
 
     static construct {
         install_property_action ("ds.layout-mode", "layout-mode");
+        install_property_action ("ds.bottom-screen-left", "bottom-screen-left");
         install_property_action ("ds.toggle-screen", "show-bottom-screen");
         install_property_action ("ds.allow-rotation", "allow-rotation");
         install_property_action ("ds.rotate-clockwise", "rotate-clockwise");
@@ -49,11 +53,14 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
 
         bool show_rotate = layout_mode == VERTICAL && allow_rotation;
         bool show_toggle = layout_mode == SINGLE_SCREEN;
+        bool show_swap = layout_mode == SIDE_BY_SIDE;
 
-        extra_button_revealer.reveal_child = show_toggle || show_rotate;
+        extra_button_revealer.reveal_child = show_toggle || show_rotate || show_swap;
         if (show_toggle)
             extra_button_stack.visible_child = screen_button;
         else if (show_rotate)
             extra_button_stack.visible_child = rotate_button;
+        else if (show_swap)
+            extra_button_stack.visible_child = swap_button;
     }
 }

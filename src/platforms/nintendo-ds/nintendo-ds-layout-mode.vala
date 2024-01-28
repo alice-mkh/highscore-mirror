@@ -2,8 +2,7 @@
 
 public enum Highscore.NintendoDs.LayoutMode {
     VERTICAL,
-    SIDE_BY_SIDE_LEFT,
-    SIDE_BY_SIDE_RIGHT,
+    SIDE_BY_SIDE,
     SINGLE_SCREEN,
     SEPARATE_WINDOWS;
 
@@ -11,10 +10,8 @@ public enum Highscore.NintendoDs.LayoutMode {
         switch (this) {
             case VERTICAL:
                 return "vertical";
-            case SIDE_BY_SIDE_LEFT:
-                return "side-by-side-left";
-            case SIDE_BY_SIDE_RIGHT:
-                return "side-by-side-right";
+            case SIDE_BY_SIDE:
+                return "side-by-side";
             case SINGLE_SCREEN:
                 return "single-screen";
             case SEPARATE_WINDOWS:
@@ -27,10 +24,8 @@ public enum Highscore.NintendoDs.LayoutMode {
     public static LayoutMode? from_string (string str) {
         if (str == "vertical")
             return VERTICAL;
-        if (str == "side-by-side-left")
-            return SIDE_BY_SIDE_LEFT;
-        if (str == "side-by-side-right")
-            return SIDE_BY_SIDE_RIGHT;
+        if (str == "side-by-side")
+            return SIDE_BY_SIDE;
         if (str == "single-screen")
             return SINGLE_SCREEN;
         if (str == "separate-windows")

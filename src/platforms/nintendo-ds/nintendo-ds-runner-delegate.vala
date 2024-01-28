@@ -5,6 +5,7 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     public const int TOUCH_ID = 1;
 
     public LayoutMode layout_mode { get; set; }
+    public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
     public bool allow_rotation { get; set; }
     public bool rotate_clockwise { get; set; }
@@ -23,6 +24,9 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         runner.set_screens ({ top_screen, bottom_screen });
 
         notify["layout-mode"].connect (() => {
+            update_layout (true);
+        });
+        notify["bottom-screen-left"].connect (() => {
             update_layout (true);
         });
         notify["show-bottom-screen"].connect (() => {
@@ -63,6 +67,7 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
             null, null
         );
 
+        settings.bind ("bottom-screen-left", this, "bottom-screen-left", DEFAULT);
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", DEFAULT);
         settings.bind ("allow-rotation",     this, "allow-rotation",     DEFAULT);
         settings.bind ("rotate-clockwise",   this, "rotate-clockwise",   DEFAULT);
@@ -85,11 +90,8 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
                 else
                     layout = new VerticalLayout (gap);
                 break;
-            case SIDE_BY_SIDE_LEFT:
-                layout = new HorizontalLayout (true);
-                break;
-            case SIDE_BY_SIDE_RIGHT:
-                layout = new HorizontalLayout (false);
+            case SIDE_BY_SIDE:
+                layout = new HorizontalLayout (bottom_screen_left);
                 break;
             case SINGLE_SCREEN:
                 layout = new FocusLayout (
@@ -156,6 +158,9 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
             "layout-mode", switcher, "layout-mode", SYNC_CREATE | BIDIRECTIONAL
         );
         bind_property (
+            "bottom-screen-left", switcher, "bottom-screen-left", SYNC_CREATE | BIDIRECTIONAL
+        );
+        bind_property (
             "show-bottom-screen", switcher, "show-bottom-screen", SYNC_CREATE | BIDIRECTIONAL
         );
         bind_property (
@@ -171,6 +176,9 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     public void swap_screens () {
         if (layout_mode == VERTICAL && allow_rotation)
             rotate_clockwise = !rotate_clockwise;
+
+        if (layout_mode == SIDE_BY_SIDE)
+            bottom_screen_left = !bottom_screen_left;
 
         if (layout_mode == SINGLE_SCREEN)
             show_bottom_screen = !show_bottom_screen;
