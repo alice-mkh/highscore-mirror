@@ -67,7 +67,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
                 model_buttons[m] = radio;
             }
         } else {
-            model_group.visible = false;
+            visible = false;
         }
     }
 }
