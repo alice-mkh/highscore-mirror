@@ -89,6 +89,15 @@ private class Highscore.Database : Object {
     private Sqlite.Statement remove_title_query;
 
     public Database (string path) throws DatabaseError {
+        var db_file = File.new_for_path (path);
+
+        try {
+            db_file.get_parent ().make_directory_with_parents ();
+        } catch (IOError.EXISTS e) {
+        } catch (Error e) {
+            throw new DatabaseError.COULDNT_OPEN ("Failed to create the directory: %s", e.message);
+        }
+
         if (Sqlite.Database.open (path, out database) != Sqlite.OK)
             throw new DatabaseError.COULDNT_OPEN ("Couldn’t open the database for “%s”.", path);
 
