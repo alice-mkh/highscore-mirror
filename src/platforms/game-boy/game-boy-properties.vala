@@ -7,7 +7,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
     [GtkChild]
     private unowned Adw.PreferencesGroup sgb_group;
 
-    private Gtk.CheckButton[] model_buttons;
     private Settings settings;
 
     public Hs.GameBoyModel model { get; set; }
@@ -41,8 +40,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
         Gtk.CheckButton first_button = null;
 
-        model_buttons = new Gtk.CheckButton[Hs.GameBoyModel.SUPER_GAME_BOY_2 + 1];
-
         if (models.length > 1) {
             foreach (var m in models) {
                 var radio = new Gtk.CheckButton () {
@@ -63,8 +60,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
                 row.add_prefix (radio);
 
                 model_group.add (row);
-
-                model_buttons[m] = radio;
             }
         } else {
             visible = false;
