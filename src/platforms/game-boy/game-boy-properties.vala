@@ -38,8 +38,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         var metadata = game.metadata as Metadata;
         var models = metadata.get_supported_models ();
 
-        Gtk.CheckButton first_button = null;
-
         if (models.length > 1) {
             foreach (var m in models) {
                 var radio = new Gtk.CheckButton () {
@@ -48,15 +46,11 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
                     action_target = new Variant.string (Model.to_string (m)),
                 };
 
-                if (first_button == null)
-                    first_button = radio;
-                else
-                    radio.group = first_button;
-
                 var row = new Adw.ActionRow () {
                     title = Model.to_display_name (m),
                     activatable_widget = radio,
                 };
+
                 row.add_prefix (radio);
 
                 model_group.add (row);
