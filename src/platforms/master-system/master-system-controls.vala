@@ -13,8 +13,8 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "one",    _("One"),   Hs.MasterSystemButton.ONE,
-            "two",    _("Two"),   Hs.MasterSystemButton.TWO,
+            "one",    _("One / Start"), Hs.MasterSystemButton.ONE,
+            "two",    _("Two"),         Hs.MasterSystemButton.TWO,
             null
         );
 
