@@ -5,6 +5,8 @@ public class Highscore.Platform : Object {
     public string id { get; construct; }
     public string name { get; construct; }
 
+    public string icon_name { get; set; }
+
     public Type parser_type { get; set; default = Type.NONE; }
     public Type runner_delegate_type { get; set; default = Type.NONE; }
     public Type controls_type { get; set; default = Type.NONE; }
@@ -18,12 +20,14 @@ public class Highscore.Platform : Object {
     public Platform (Hs.Platform platform, string id, string name, string mime_type) {
         Object (platform: platform, id: id, name: name);
 
+        icon_name = @"platform-$id-symbolic";
         mime_types = { mime_type };
     }
 
     public Platform.with_mime_types (Hs.Platform platform, string id, string name, string[] mime_types) {
         Object (platform: platform, id: id, name: name);
 
+        icon_name = @"platform-$id-symbolic";
         this.mime_types = mime_types;
     }
 

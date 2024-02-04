@@ -35,6 +35,9 @@
                               <object class="HighscoreGameCover">
                                 <property name="halign">center</property>
                                 <property name="width-for-height">True</property>
+                                <binding name="game">
+                                  <lookup name="game">HighscorePropertiesDialog</lookup>
+                                </binding>
                                 <style>
                                   <class name="properties"/>
                                 </style>

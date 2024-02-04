@@ -123,23 +123,35 @@ public class Highscore.LibraryView : Adw.NavigationPage {
     }
 
     private Gtk.ListBoxRow make_sidebar_row (Platform? platform) {
-        string name;
+        string name, icon_name;
 
-        if (platform != null)
+        if (platform != null) {
             name = platform.name;
-        else
+            icon_name = platform.icon_name;
+        } else {
             name = _("All Games");
+            icon_name = "all-games-symbolic";
+        }
+
+        var icon = new Gtk.Image.from_icon_name (icon_name) {
+            pixel_size = 24,
+        };
+        icon.add_css_class ("sidebar-icon");
 
         var label = new Gtk.Label (name) {
             xalign = 0,
             ellipsize = END,
-            margin_start = 6,
+        };
+
+        var box = new Gtk.Box (HORIZONTAL, 12) {
             margin_top = 6,
             margin_bottom = 6,
         };
+        box.append (icon);
+        box.append (label);
 
         return new Gtk.ListBoxRow () {
-            child = label,
+            child = box,
         };
     }
 

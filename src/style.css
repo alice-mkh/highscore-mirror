@@ -63,12 +63,16 @@ game-cover.properties {
 }
 
 game-cover .empty {
-  -gtk-icon-size: 32px;
-  color: alpha(currentColor, .25);
+  -gtk-icon-size: 48px;
+  color: alpha(currentColor, .15);
 }
 
 .library-grid.compact game-cover {
   min-width: 128px;
+}
+
+.sidebar-icon:disabled {
+  opacity: .385;
 }
 
 game-cover {

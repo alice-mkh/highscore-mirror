@@ -4,12 +4,20 @@ private class Highscore.GameCover : Gtk.Widget {
     public Game game { get; set; }
     public bool width_for_height { get; set; }
 
-    private Gtk.Widget image;
+    private Gtk.Image image;
 
     construct {
-        image = new Gtk.Image.from_icon_name ("game-symbolic");
+        image = new Gtk.Image () {
+            halign = CENTER,
+            valign = CENTER,
+        };
         image.add_css_class ("empty");
         image.set_parent (this);
+
+        notify["game"].connect (() => {
+            if (game != null)
+                image.icon_name = game.platform.icon_name;
+        });
 
         notify["width-for-height"].connect (queue_resize);
     }

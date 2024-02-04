@@ -154,6 +154,11 @@ private class Highscore.PlatformRegister : Object {
             _("Nintendo Entertainment System"),
             "application/x-nes-rom"
         );
+        /* translators: "NES" is known as "Famicom" in eastern Asia. This string
+           must be *exactly* "nes" or "famicom" depending on which name you use
+           elsewhere. This string selects an icon and only those two values are
+           allowed. */
+        platform.icon_name = "platform-%s-symbolic".printf (_("nes"));
         platform.controls_type = typeof (Nes.Controls);
         platform.runner_delegate_type = typeof (Nes.RunnerDelegate);
         add_platform (platform);
@@ -187,6 +192,12 @@ private class Highscore.PlatformRegister : Object {
             _("TurboGrafx-16"),
             "application/x-pc-engine-rom"
         );
+        /* translators: "TurboGrafx-16" is known as "PC Engine" in eastern Asia
+           and France. This string must be *exactly* "turbografx-16" or
+           "pc-engine" depending on which name you use elsewhere. This string
+           selects an icon and only those two values are allowed. */
+        var tg16_icon_name = _("turbografx-16");
+        platform.icon_name = "platform-%s-symbolic".printf (tg16_icon_name);
         platform.controls_type = typeof (PcEngine.Controls);
         platform.runner_delegate_type = typeof (PcEngine.RunnerDelegate);
         add_platform (platform);
@@ -255,6 +266,8 @@ private class Highscore.PlatformRegister : Object {
             _("TurboGrafx-CD"),
             "application/x-cue"
         );
+        /* translators: TODO */
+        platform.icon_name = "platform-%s-cd-symbolic".printf (tg16_icon_name);
         platform.parser_type = typeof (PcEngineCd.Parser);
         platform.runner_delegate_type = typeof (PcEngineCd.RunnerDelegate);
         platform.parent = get_platform ("pc-engine");
