@@ -144,8 +144,9 @@ public class Highscore.LibraryView : Adw.NavigationPage {
         };
 
         var box = new Gtk.Box (HORIZONTAL, 12) {
-            margin_top = 6,
-            margin_bottom = 6,
+            margin_start = 3,
+            margin_top = 9,
+            margin_bottom = 9,
         };
         box.append (icon);
         box.append (label);
