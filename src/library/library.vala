@@ -224,4 +224,8 @@ public class Highscore.Library : Object {
 
         game_renamed (game);
     }
+
+    public string? find_title (Game game) throws Error {
+        return database.find_game_title (game);
+    }
 }

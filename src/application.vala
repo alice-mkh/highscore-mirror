@@ -186,6 +186,9 @@ public class Highscore.Application : Adw.Application {
             }
         }
 
+        var library = Library.get_instance ();
+        game.title = library.find_title (game) ?? game.default_title;
+
         return game;
     }
 

@@ -80,6 +80,10 @@ private class Highscore.Database : Object {
         DELETE FROM titles WHERE uid = $UID;
     """;
 
+    private const string FIND_TITLE_QUERY = """
+        SELECT title FROM titles WHERE uid = $UID;
+    """;
+
     private Sqlite.Statement add_game_query;
     private Sqlite.Statement update_game_query;
     private Sqlite.Statement remove_game_query;
@@ -87,6 +91,7 @@ private class Highscore.Database : Object {
     private Sqlite.Statement add_title_query;
     private Sqlite.Statement update_title_query;
     private Sqlite.Statement remove_title_query;
+    private Sqlite.Statement find_title_query;
 
     public Database (string path) throws DatabaseError {
         var db_file = File.new_for_path (path);
@@ -114,6 +119,7 @@ private class Highscore.Database : Object {
         add_title_query = DatabaseUtils.prepare (database, ADD_TITLE_QUERY);
         update_title_query = DatabaseUtils.prepare (database, UPDATE_TITLE_QUERY);
         remove_title_query = DatabaseUtils.prepare (database, REMOVE_TITLE_QUERY);
+        find_title_query = DatabaseUtils.prepare (database, FIND_TITLE_QUERY);
     }
 
     private string? serialize_extra_paths (Game game) {
@@ -357,5 +363,15 @@ private class Highscore.Database : Object {
                 game.title
             );
         }
+    }
+
+    public string? find_game_title (Game game) throws Error {
+        find_title_query.reset ();
+        DatabaseUtils.bind_text (find_title_query, "$UID", game.uid);
+
+        if (find_title_query.step () == Sqlite.ROW)
+            return find_title_query.column_text (0);
+
+        return null;
     }
 }
