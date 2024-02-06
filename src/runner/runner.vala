@@ -142,11 +142,14 @@ public class Highscore.Runner : Object {
     }
 
     public async void start () throws Error requires (!running) {
+        var snapshot = new Snapshot (game);
+        snapshot.ensure_dir ();
+
         yield start_process ();
 
         yield delegate.before_load ();
 
-        var save_location = get_save_location ();
+        var save_location = snapshot.get_save_location ();
 
         yield proxy.load_rom (game.file.get_path (), save_location.get_path ());
 
@@ -186,83 +189,36 @@ public class Highscore.Runner : Object {
         }
     }
 
-    private File get_save_dir () {
-        var data_dir = Environment.get_user_data_dir ();
-        var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
-
-        return File.new_for_path (save_dir_path);
-    }
-
-    private File get_save_location () throws Error {
-        var save_dir = get_save_dir ();
-        if (!save_dir.query_exists ())
-            save_dir.make_directory_with_parents ();
-
-        return save_dir.get_child (@"$(game.uid).save");
-    }
-
     public async bool load_state () throws Error requires (running) {
-        var save_dir = get_save_dir ();
-        if (!save_dir.query_exists ())
+        var snapshot = new Snapshot (game);
+
+        if (!snapshot.is_valid ())
             return false;
 
-        var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
-        if (!savestate_file.query_exists ())
-            return false;
+        var savestate_path = snapshot.get_savestate_path ();
+        yield proxy.load_state (savestate_path);
 
-        var metadata_file = save_dir.get_child (@"$(game.uid).metadata");
-        if (!metadata_file.query_exists ())
-            return false;
-
-        // Savestate
-        yield proxy.load_state (savestate_file.get_path ());
-
-        // Metadata
-        var keyfile = new KeyFile ();
-        keyfile.load_from_file (metadata_file.get_path (), KeyFileFlags.NONE);
-
-        yield delegate.load_state (keyfile);
+        var metadata = snapshot.get_metadata ();
+        yield delegate.load_state (metadata);
 
         return true;
     }
 
     public async bool save_state () throws Error requires (running) {
-        var save_dir = get_save_dir ();
-        if (!save_dir.query_exists ())
-            save_dir.make_directory_with_parents ();
+        var snapshot = new Snapshot (game);
+        snapshot.ensure_dir ();
 
         // Save
         yield proxy.save_data ();
 
         // Savestate
-        var savestate_file = save_dir.get_child (@"$(game.uid).savestate");
-        yield proxy.save_state (savestate_file.get_path ());
+        var savestate_path = snapshot.get_savestate_path ();
+        yield proxy.save_state (savestate_path);
 
         // Screenshot
-        var downloader = new Gdk.TextureDownloader (texture);
-        downloader.set_format (R8G8B8);
-
-        size_t rowstride;
-        var bytes = downloader.download_bytes (out rowstride);
-
-        var pixbuf = new Gdk.Pixbuf.from_data (
-            bytes.get_data (),
-            RGB,
-            false,
-            8,
-            texture.get_width (),
-            texture.get_height (),
-            (int) rowstride
-        );
-
-        var screenshot_file = save_dir.get_child (@"$(game.uid).png");
-        pixbuf.save (screenshot_file.get_path (), "png", null);
+        snapshot.save_screenshot (texture);
 
         // Metadata
-        var metadata_file = save_dir.get_child (@"$(game.uid).metadata");
-        if (metadata_file.query_exists ())
-            metadata_file.@delete ();
-
         var keyfile = new KeyFile ();
 
         keyfile.set_string ("Metadata", "Creation Date", new DateTime.now ().to_string ());
@@ -274,7 +230,7 @@ public class Highscore.Runner : Object {
 
         yield delegate.save_state (keyfile);
 
-        keyfile.save_to_file (metadata_file.get_path ());
+        snapshot.save_metadata (keyfile);
 
         return true;
     }
