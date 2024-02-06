@@ -116,7 +116,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
         try {
             if (game.platform.platform == NINTENDO_64)
                 yield runner.resume (); // TODO: fix the core
-            yield runner.save_state ();
+            yield runner.save_snapshot ();
             yield runner.stop ();
             view.runner = null;
             runner = null;
@@ -130,7 +130,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
 
     private async void save_and_reset () {
         try {
-            yield runner.save_state ();
+            yield runner.save_snapshot ();
             yield runner.reset ();
         } catch (Error e) {
             critical ("Failed to save state and reset: %s", e.message);
@@ -141,7 +141,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
 
     private async void save () {
         try {
-            yield runner.save_state ();
+            yield runner.save_snapshot ();
         } catch (Error e) {
             critical ("Failed to save state: %s", e.message);
         }
@@ -151,7 +151,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
 
     private async void load () {
         try {
-            yield runner.load_state ();
+            yield runner.load_snapshot ();
             view.grab_focus ();
         } catch (Error e) {
             error_page.title = _("Failed to load save state");
@@ -274,7 +274,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
         }
 
         try {
-            if (!yield runner.load_state ())
+            if (!yield runner.load_snapshot ())
                 yield runner.reset ();
         } catch (Error e) {
             error_page.title = _("Failed to load state");

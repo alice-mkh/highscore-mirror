@@ -189,7 +189,7 @@ public class Highscore.Runner : Object {
         }
     }
 
-    public async bool load_state () throws Error requires (running) {
+    public async bool load_snapshot () throws Error requires (running) {
         var snapshot = new Snapshot (game);
 
         if (!snapshot.is_valid ())
@@ -204,7 +204,7 @@ public class Highscore.Runner : Object {
         return true;
     }
 
-    public async void save_state () throws Error requires (running) {
+    public async void save_snapshot () throws Error requires (running) {
         var snapshot = new Snapshot (game);
         snapshot.ensure_dir ();
 
