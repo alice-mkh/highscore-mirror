@@ -47,7 +47,7 @@ public class Highscore.PcEngineCd.Parser : GameParser {
         return offsets.length > 0;
     }
 
-    public override string[] get_extra_paths () {
+    public override string[]? get_extra_paths () {
         return { bin_path };
     }
 }
