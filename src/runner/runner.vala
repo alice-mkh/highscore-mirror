@@ -204,7 +204,7 @@ public class Highscore.Runner : Object {
         return true;
     }
 
-    public async bool save_state () throws Error requires (running) {
+    public async void save_state () throws Error requires (running) {
         var snapshot = new Snapshot (game);
         snapshot.ensure_dir ();
 
@@ -231,8 +231,6 @@ public class Highscore.Runner : Object {
         yield delegate.save_state (keyfile);
 
         snapshot.save_metadata (keyfile);
-
-        return true;
     }
 
     public double get_aspect_ratio () requires (running) {
