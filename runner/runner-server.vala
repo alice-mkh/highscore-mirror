@@ -81,8 +81,12 @@ public class Highscore.RunnerServer : Object {
         runner.resume ();
     }
 
-    public async void save_data () throws Error {
-        runner.save_data ();
+    public async void reload_save (string path) throws Error {
+        runner.reload_save (path);
+    }
+
+    public async void sync_save () throws Error {
+        runner.sync_save ();
     }
 
     public async void save_state (string path) throws Error {

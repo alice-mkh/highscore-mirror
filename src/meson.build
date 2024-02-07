@@ -123,6 +123,7 @@ highscore_sources = [
   'runner/rotation.vala',
   'runner/runner.vala',
   'runner/runner-delegate.vala',
+  'runner/runner-error.vala',
   'runner/runner-process.vala',
   'runner/runner-proxy.vala',
   'runner/snapshot.vala',

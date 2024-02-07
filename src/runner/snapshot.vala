@@ -14,6 +14,10 @@ public class Highscore.Snapshot : Object {
         save_dir = File.new_for_path (save_dir_path);
     }
 
+    private File get_save_location () {
+        return save_dir.get_child (@"$(game.uid).save");
+    }
+
     public File get_savestate_file () {
         return save_dir.get_child (@"$(game.uid).savestate");
     }
@@ -51,8 +55,26 @@ public class Highscore.Snapshot : Object {
         return get_savestate_file ().get_path ();
     }
 
-    public File get_save_location () {
-        return save_dir.get_child (@"$(game.uid).save");
+    public async void save_data (File location) throws Error {
+        if (!location.query_exists ())
+            return;
+
+        var file = get_save_location ();
+
+        if (file.query_exists ())
+            yield FileUtils.delete_recursively (file);
+
+        yield FileUtils.copy_recursively (location, file);
+    }
+
+    public async void load_data (File location) throws Error {
+        var file = get_save_location ();
+
+        if (location.query_exists ())
+            yield FileUtils.delete_recursively (location);
+
+        if (file.query_exists ())
+            yield FileUtils.copy_recursively (file, location);
     }
 
     public Gdk.Texture get_screenshot () throws Error {

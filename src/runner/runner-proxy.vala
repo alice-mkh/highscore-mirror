@@ -12,7 +12,8 @@ public interface Highscore.RunnerProxy : Object {
     public abstract async void pause () throws Error;
     public abstract async void resume () throws Error;
 
-    public abstract async void save_data () throws Error;
+    public abstract async void reload_save (string path) throws Error;
+    public abstract async void sync_save () throws Error;
     public abstract async void save_state (string path) throws Error;
     public abstract async void load_state (string path) throws Error;
 

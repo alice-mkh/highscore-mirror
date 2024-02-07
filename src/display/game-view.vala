@@ -21,6 +21,9 @@ public class Highscore.GameView : Gtk.Widget {
 
                 runner.disconnect (redraw_id);
                 redraw_id = 0;
+
+                runner.disconnect (load_id);
+                load_id = 0;
             }
 
             _runner = value;
@@ -79,6 +82,10 @@ public class Highscore.GameView : Gtk.Widget {
                     queue_draw ();
                 });
 
+                load_id = runner.loading_snapshot.connect (snapshot => {
+                    show_snapshot (snapshot);
+                });
+
                 var texture = runner.texture;
                 float width = 0, height = 0;
 
@@ -94,9 +101,9 @@ public class Highscore.GameView : Gtk.Widget {
                         runner.get_aspect_ratio (),
                         runner.flipped,
                     };
-
-                    screens = runner.get_screens ();
                 }
+
+                screens = runner.get_screens ();
             }
 
             queue_draw ();
@@ -124,6 +131,7 @@ public class Highscore.GameView : Gtk.Widget {
     private Adw.SpringAnimation screen_layout_animation;
 
     private ulong redraw_id;
+    private ulong load_id;
     private ulong screen_layout_id;
     private ulong uses_pointer_id;
 
@@ -538,5 +546,33 @@ public class Highscore.GameView : Gtk.Widget {
         screens = null;
 
         queue_draw ();
+    }
+
+    public void show_snapshot (Snapshot snapshot) {
+        try {
+            var texture = snapshot.get_screenshot ();
+            var metadata = snapshot.get_metadata ();
+
+            double aspect_ratio = metadata.get_double (
+                "Screenshot", "Aspect Ratio"
+            );
+            bool flipped = metadata.get_boolean (
+                "Screenshot", "Flipped"
+            );
+
+            current_frame = {
+                texture,
+                texture.width,
+                texture.height,
+                aspect_ratio,
+                flipped
+            };
+
+            last_frame = null;
+
+            queue_draw ();
+        } catch (Error e) {
+            critical ("Failed to show snapshot: %s", e.message);
+        }
     }
 }

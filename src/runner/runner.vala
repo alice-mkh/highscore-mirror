@@ -3,6 +3,7 @@
 public class Highscore.Runner : Object {
     public signal void stopped (string? error);
     public signal void redraw ();
+    public signal void loading_snapshot (Snapshot snapshot);
     public signal void screen_layout_changed (bool animate);
     public signal void secondary_screen_layout_changed (bool animate);
 
@@ -30,6 +31,9 @@ public class Highscore.Runner : Object {
     private double aspect_ratio;
     private ScreenLayout screen_layout;
     private ScreenLayout? secondary_screen_layout;
+
+    private File save_location;
+    private bool loading_state;
 
     private Screen[] screens;
 
@@ -92,6 +96,9 @@ public class Highscore.Runner : Object {
     }
 
     private void handle_redraw () {
+        if (loading_state)
+            return;
+
         video_buffer.lock ();
 
         if (!video_buffer.get_invalidated ()) {
@@ -141,15 +148,21 @@ public class Highscore.Runner : Object {
         redraw ();
     }
 
-    public async void start () throws Error requires (!running) {
-        var snapshot = new Snapshot (game);
-        snapshot.ensure_dir ();
+    private async File create_save_location () throws Error {
+        var tmp_dir = yield File.new_tmp_dir_async ("highscore_save_XXXXXX");
 
+        return tmp_dir.get_child ("save");
+    }
+
+    public async void start (Snapshot? initial_snapshot) throws Error requires (!running) {
         yield start_process ();
 
         yield delegate.before_load ();
 
-        var save_location = snapshot.get_save_location ();
+        save_location = yield create_save_location ();
+
+        if (initial_snapshot != null)
+            yield initial_snapshot.load_data (save_location);
 
         yield proxy.load_rom (game.file.get_path (), save_location.get_path ());
 
@@ -189,11 +202,20 @@ public class Highscore.Runner : Object {
         }
     }
 
-    public async bool load_snapshot () throws Error requires (running) {
-        var snapshot = new Snapshot (game);
-
+    public async bool load_snapshot (Snapshot snapshot, bool reload_data) throws Error requires (running) {
         if (!snapshot.is_valid ())
             return false;
+
+        loading_state = true;
+
+        loading_snapshot (snapshot);
+
+        if (reload_data) {
+            save_location = yield create_save_location ();
+            yield proxy.reload_save (save_location.get_path ());
+        }
+
+        yield snapshot.load_data (save_location);
 
         var savestate_path = snapshot.get_savestate_path ();
         yield proxy.load_state (savestate_path);
@@ -201,15 +223,18 @@ public class Highscore.Runner : Object {
         var metadata = snapshot.get_metadata ();
         yield delegate.load_state (metadata);
 
+        loading_state = false;
+
         return true;
     }
 
-    public async void save_snapshot () throws Error requires (running) {
+    public async Snapshot save_snapshot () throws Error requires (running) {
         var snapshot = new Snapshot (game);
         snapshot.ensure_dir ();
 
         // Save
-        yield proxy.save_data ();
+        yield proxy.sync_save ();
+        yield snapshot.save_data (save_location);
 
         // Savestate
         var savestate_path = snapshot.get_savestate_path ();
@@ -231,6 +256,8 @@ public class Highscore.Runner : Object {
         yield delegate.save_state (keyfile);
 
         snapshot.save_metadata (keyfile);
+
+        return snapshot;
     }
 
     public double get_aspect_ratio () requires (running) {

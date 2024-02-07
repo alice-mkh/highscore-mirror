@@ -59,4 +59,46 @@ namespace Highscore.FileUtils {
             i++;
         }
     }
+
+    public async void copy_recursively (File src, File dest) throws Error {
+        var src_type = src.query_file_type (FileQueryInfoFlags.NONE);
+
+        if (src_type == FileType.DIRECTORY) {
+            if (!dest.query_exists ())
+                dest.make_directory_with_parents ();
+
+            var enumerator = yield src.enumerate_children_async (
+                FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+            );
+
+            for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
+                var child_name = info.get_name ();
+                var src_child = src.get_child (child_name);
+                var dest_child = dest.get_child (child_name);
+
+                yield copy_recursively (src_child, dest_child);
+            }
+        } else {
+            yield src.copy_async (dest, FileCopyFlags.NONE);
+        }
+    }
+
+    public async void delete_recursively (File file) throws Error {
+        var src_type = file.query_file_type (FileQueryInfoFlags.NONE);
+
+        if (src_type == FileType.DIRECTORY) {
+            var enumerator = yield file.enumerate_children_async (
+                FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+            );
+
+            for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
+                var child_name = info.get_name ();
+                var child = file.get_child (child_name);
+
+                yield delete_recursively (child);
+            }
+        } else {
+            yield file.delete_async ();
+        }
+    }
 }

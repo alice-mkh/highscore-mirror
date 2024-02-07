@@ -235,8 +235,12 @@ public class Highscore.Runner : Object {
         return File.new_for_path (save_dir_path);
     }
 
-    public void save_data () throws Error {
-        core.save_data ();
+    public void reload_save (string path) throws Error {
+        core.reload_save (path);
+    }
+
+    public void sync_save () throws Error {
+        core.sync_save ();
     }
 
     public async void save_state (string path) throws Error {

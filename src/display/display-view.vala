@@ -150,8 +150,10 @@ public class Highscore.DisplayView : Adw.NavigationPage {
     }
 
     private async void load () {
+        var snapshot = new Snapshot (game);
+
         try {
-            yield runner.load_snapshot ();
+            yield runner.load_snapshot (snapshot, true);
             view.grab_focus ();
         } catch (Error e) {
             error_page.title = _("Failed to load save state");
@@ -247,6 +249,8 @@ public class Highscore.DisplayView : Adw.NavigationPage {
 
         view.runner = runner;
 
+        var snapshot = new Snapshot (game);
+
         runner.secondary_screen_layout_changed.connect (() => {
             update_secondary_window ();
 
@@ -257,7 +261,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
         update_secondary_window ();
 
         try {
-            yield runner.start ();
+            yield runner.start (snapshot);
         } catch (Error e) {
             error_page.title = _("Unable to run the game");
             error_page.description = _("Failed to start the game: %s").printf (e.message);
@@ -274,7 +278,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
         }
 
         try {
-            if (!yield runner.load_snapshot ())
+            if (!yield runner.load_snapshot (snapshot, false))
                 yield runner.reset ();
         } catch (Error e) {
             error_page.title = _("Failed to load state");
