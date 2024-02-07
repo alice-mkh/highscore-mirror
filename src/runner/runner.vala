@@ -180,6 +180,11 @@ public class Highscore.Runner : Object {
         yield process.stop ();
         proxy = null;
         stopped (null);
+
+        if (save_location != null) {
+            yield FileUtils.delete_recursively (save_location.get_parent ());
+            save_location = null;
+        }
     }
 
     public async void reset () throws Error requires (running) {
@@ -211,8 +216,12 @@ public class Highscore.Runner : Object {
         loading_snapshot (snapshot);
 
         if (reload_data) {
+            var old_save_location = save_location;
+
             save_location = yield create_save_location ();
             yield proxy.reload_save (save_location.get_path ());
+
+            yield FileUtils.delete_recursively (old_save_location.get_parent ());
         }
 
         yield snapshot.load_data (save_location);

@@ -97,8 +97,8 @@ namespace Highscore.FileUtils {
 
                 yield delete_recursively (child);
             }
-        } else {
-            yield file.delete_async ();
         }
+
+        yield file.delete_async ();
     }
 }
