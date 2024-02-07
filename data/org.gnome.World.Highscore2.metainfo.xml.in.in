@@ -4,10 +4,29 @@
 	<metadata_license>CC0-1.0</metadata_license>
 	<project_license>GPL-3.0-or-later</project_license>
   <launchable type="desktop-id">@appid@.desktop</launchable>
+  <developer_name>Alice Mikhaylenko</developer_name>
+
   <name>Highscore</name>
-  <summary>TODO</summary>
+  <summary>Play retro games</summary>
 
 	<description>
 	  <p>No description</p>
 	</description>
+
+  <url type="homepage">https://gitlab.gnome.org/alicem/highscore2</url>
+  <url type="bugtracker">https://gitlab.gnome.org/alicem/highscore2/-/issues</url>
+
+  <content_rating type="oars-1.1"/>
+  <translation type="gettext">highscore</translation>
+
+  <recommends>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+    <control>gamepad</control>
+  </recommends>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
 </component>

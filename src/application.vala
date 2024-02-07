@@ -233,14 +233,18 @@ public class Highscore.Application : Adw.Application {
     }
 
     private void on_about_action () {
-        string[] developers = { "Alice" };
+        string[] developers = { _("Alice Mikhaylenko") };
+
         var about = new Adw.AboutDialog () {
-            application_name = "highscore",
+            application_name = "Highscore",
             application_icon = Config.APPLICATION_ID,
-            developer_name = "Alice",
-            version = "0.1.0",
+            developer_name = _("Alice Mikhaylenko"),
+            version = Config.VERSION,
+            website = "https://gitlab.gnome.org/alicem/highscore2",
+            issue_url = "https://gitlab.gnome.org/alicem/highscore2/-/issues/new",
             developers = developers,
-            copyright = "© 2023 Alice",
+            copyright = "© 2023 Alice Mikhaylenko",
+            translator_credits = _("translator-credits"),
             license_type = GPL_3_0,
         };
 

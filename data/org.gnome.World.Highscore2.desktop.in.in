@@ -1,5 +1,9 @@
 [Desktop Entry]
 Name=Highscore
+GenericName=Retro game player
+Comment=Play retro games
+# Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+Keywords=game;videogame;video game;player;retro;
 Exec=highscore %u
 Icon=@appid@
 Terminal=false
@@ -7,4 +11,5 @@ Type=Application
 Categories=GTK;
 StartupNotify=true
 DBusActivatable=true
+Categories=GNOME;GTK;Player;Game;
 MimeType=@mimetypes@
