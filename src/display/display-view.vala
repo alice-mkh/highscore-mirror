@@ -46,20 +46,6 @@ public class Highscore.DisplayView : Adw.NavigationPage {
         game.bind_property ("title", this, "title", SYNC_CREATE);
     }
 
-    protected override void hiding () {
-        if (runner != null)
-            runner.pause.begin ();
-    }
-
-    protected override void shown () {
-        if (runner != null)
-            runner.resume.begin ();
-    }
-
-    protected override void hidden () {
-        save_and_close.begin ();
-    }
-
     protected override void map () {
         base.map ();
 
@@ -105,6 +91,12 @@ public class Highscore.DisplayView : Adw.NavigationPage {
             action_set_enabled ("game.screenshot", false);
             action_set_enabled ("game.properties", false);
         }
+    }
+
+    private async void save_and_pop () {
+        yield save_and_close ();
+
+        activate_action ("navigation.pop", null);
     }
 
     public async void save_and_close () {
@@ -165,6 +157,12 @@ public class Highscore.DisplayView : Adw.NavigationPage {
     }
 
     static construct {
+        install_action ("game.exit", null, widget => {
+            var self = widget as DisplayView;
+
+            self.save_and_pop.begin ();
+        });
+
         install_action ("game.reset", null, widget => {
             var self = widget as DisplayView;
 

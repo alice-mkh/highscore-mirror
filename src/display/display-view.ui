@@ -3,6 +3,7 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="HighscoreDisplayView" parent="AdwNavigationPage">
+    <property name="can-pop">False</property>
     <property name="child">
       <object class="GtkStack" id="stack">
         <property name="transition-type">crossfade</property>
@@ -14,6 +15,17 @@
                 <property name="top-bar-style">raised-border</property>
                 <child type="top">
                   <object class="AdwHeaderBar">
+                    <child type="start">
+                      <object class="GtkButton" id="back_button_loading">
+                        <property name="visible" bind-source="back_button" bind-property="sensitive" bind-flags="sync-create"/>
+                        <property name="icon-name">go-previous-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Library</property>
+                        <property name="sensitive">False</property>
+                        <accessibility>
+                          <property name="label" translatable="yes">Back</property>
+                        </accessibility>
+                      </object>
+                    </child>
                     <child type="start">
                       <object class="GtkButton" id="library_add_button_loading">
                         <property name="visible" bind-source="library_add_button_loading" bind-property="sensitive" bind-flags="sync-create"/>
@@ -76,6 +88,17 @@
                   <object class="AdwHeaderBar">
                     <property name="can-focus">False</property>
                     <child type="start">
+                      <object class="GtkButton" id="back_button">
+                        <property name="visible" bind-source="back_button" bind-property="sensitive" bind-flags="sync-create"/>
+                        <property name="icon-name">go-previous-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Library</property>
+                        <property name="action-name">game.exit</property>
+                        <accessibility>
+                          <property name="label" translatable="yes">Back</property>
+                        </accessibility>
+                      </object>
+                    </child>
+                    <child type="start">
                       <object class="GtkButton" id="library_add_button">
                         <property name="visible" bind-source="library_add_button" bind-property="sensitive" bind-flags="sync-create"/>
                         <property name="action-name">game.add-to-library</property>
@@ -131,6 +154,17 @@
                 <child type="top">
                   <object class="AdwHeaderBar">
                     <property name="show-title">False</property>
+                    <child type="start">
+                      <object class="GtkButton" id="back_button_error">
+                        <property name="visible" bind-source="back_button_error" bind-property="sensitive" bind-flags="sync-create"/>
+                        <property name="icon-name">go-previous-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Library</property>
+                        <property name="action-name">game.exit</property>
+                        <accessibility>
+                          <property name="label" translatable="yes">Back</property>
+                        </accessibility>
+                      </object>
+                    </child>
                     <child type="end">
                       <object class="GtkMenuButton">
                         <property name="visible" bind-source="HighscoreDisplayView" bind-property="primary" bind-flags="sync-create"/>
