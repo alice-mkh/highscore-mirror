@@ -33,6 +33,9 @@ print_backtrace_on_crash_cb (int        sig,
   case SIGABRT:
     g_critical ("Received signal SIGABRT, abnormal termination:");
     break;
+  case SIGILL:
+    g_critical ("Received signal SIGILL, illegal instruction:");
+    break;
   case SIGSEGV:
     g_critical ("Received signal SIGSEGV, segmentation fault:");
     break;
@@ -54,6 +57,9 @@ highscore_enable_print_backtrace_on_crash (void)
   sa.sa_flags = SA_SIGINFO;
   sigemptyset (&sa.sa_mask);
   sa.sa_sigaction = print_backtrace_on_crash_cb;
+
+  if (G_UNLIKELY (sigaction (SIGILL, &sa, NULL) == -1))
+    g_critical ("Couldn't set a SIGILL handler.");
 
   if (G_UNLIKELY (sigaction (SIGSEGV, &sa, NULL) == -1))
     g_critical ("Couldn't set a SIGSEGV handler.");
