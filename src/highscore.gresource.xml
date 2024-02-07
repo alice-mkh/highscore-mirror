@@ -2,7 +2,6 @@
 <gresources>
   <gresource prefix="/org/gnome/World/Highscore2">
     <file preprocess="xml-stripblanks">icons/scalable/actions/anaglyph-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/game-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/nintendo-ds-layouts-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/palettes-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/screen-rotate-symbolic.svg</file>
