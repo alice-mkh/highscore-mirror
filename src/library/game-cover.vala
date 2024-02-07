@@ -50,12 +50,14 @@ private class Highscore.GameCover : Gtk.Widget {
         out int minimum_baseline,
         out int natural_baseline
     ) {
-        minimum = 64;
+        image.measure (orientation, for_size, out minimum, null, null, null);
+
+        minimum = int.max (minimum, 64);
 
         if ((orientation == HORIZONTAL) == width_for_height)
             natural = for_size >= 0 ? for_size : 64;
         else
-            natural = 64;
+            natural = int.min (minimum, 64);
 
         minimum_baseline = natural_baseline = -1;
     }
