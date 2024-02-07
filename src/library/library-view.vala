@@ -32,6 +32,7 @@ public class Highscore.LibraryView : Adw.NavigationPage {
     private Gtk.CustomSorter game_sorter;
 
     public bool compact { get; set; }
+    public bool search_mode { get; set; }
 
     private LibraryModel model;
 
@@ -100,6 +101,12 @@ public class Highscore.LibraryView : Adw.NavigationPage {
             var self = widget as LibraryView;
             self.rescan.begin ();
         });
+
+        install_property_action ("library.search", "search-mode");
+
+        add_binding_action (
+            Gdk.Key.F, Gdk.ModifierType.CONTROL_MASK, "library.search", null
+        );
     }
 
     protected override void map () {

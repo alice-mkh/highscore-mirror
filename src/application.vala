@@ -20,7 +20,9 @@ public class Highscore.Application : Adw.Application {
             { "quit", quit }
         };
         add_action_entries (action_entries, this);
-        set_accels_for_action ("app.quit", {"<primary>q"});
+        set_accels_for_action ("app.open",        {"<primary>o"});
+        set_accels_for_action ("app.preferences", {"<primary>comma"});
+        set_accels_for_action ("app.quit",        {"<primary>q"});
     }
 
     protected override void startup () {
