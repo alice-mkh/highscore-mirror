@@ -53,6 +53,8 @@ public class Highscore.DisplayView : Adw.NavigationPage {
 
         window.notify["is-active"].connect (update_active);
         window.notify["visible-dialog"].connect (update_active);
+
+        action_set_enabled ("game.exit", window is MainWindow);
     }
 
     protected override void unmap () {
@@ -60,6 +62,8 @@ public class Highscore.DisplayView : Adw.NavigationPage {
 
         window.notify["is-active"].disconnect (update_active);
         window.notify["visible-dialog"].disconnect (update_active);
+
+        action_set_enabled ("game.exit", false);
 
         base.unmap ();
     }
