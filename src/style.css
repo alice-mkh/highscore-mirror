@@ -85,6 +85,6 @@ game-cover {
   outline-offset: 1px;
 }
 
-library-grid-item:focus .game-cover {
+library-grid-item:focus game-cover {
   outline: 5px solid alpha(@accent_color, .3);
 }
