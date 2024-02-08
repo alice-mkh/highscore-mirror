@@ -135,6 +135,7 @@ highscore_sources = [
   'utils/file-utils.vala',
   'utils/fingerprint.vala',
   'utils/grep.vala',
+  'utils/license-utils.vala',
   'utils/unicode.vala',
   'utils/widget-utils.vala',
 
