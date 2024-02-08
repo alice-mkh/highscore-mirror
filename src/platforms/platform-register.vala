@@ -150,8 +150,10 @@ private class Highscore.PlatformRegister : Object {
         platform = new Platform (
             NES,
             "nes",
-            /* translators: known as "Famicom" in eastern Asia */
-            _("Nintendo Entertainment System"),
+            /* translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
+               is used instead of "Nintendo Entertainment System" because the
+               full name doesn't fit into the sidebar */
+            _("Nintendo (NES)"),
             "application/x-nes-rom"
         );
         /* translators: "NES" is known as "Famicom" in eastern Asia. This string
@@ -215,8 +217,11 @@ private class Highscore.PlatformRegister : Object {
         platform = new Platform (
             SUPER_NES,
             "snes",
-            /* translators: known as "Super Famicom" in eastern Asia */
-            _("Super Nintendo Entertainment System"),
+            /* translators: known as "Super Famicom" in eastern Asia.
+               "Super Nintendo (SNES)" is used instead of
+               "Super Nintendo Entertainment System" because the full name
+               doesn't fit into the sidebar */
+            _("Super Nintendo (SNES)"),
             "application/vnd.nintendo.snes.rom"
         );
         platform.controls_type = typeof (SuperNes.Controls);
