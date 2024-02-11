@@ -2,7 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
-  <template class="HighscoreDisplayView" parent="AdwNavigationPage">
+  <template class="HighscoreDisplayPage" parent="AdwNavigationPage">
     <property name="can-pop">False</property>
     <property name="child">
       <object class="GtkStack" id="stack">
@@ -42,14 +42,14 @@
                     </child>
                     <child type="end">
                       <object class="GtkMenuButton">
-                        <property name="visible" bind-source="HighscoreDisplayView" bind-property="primary" bind-flags="sync-create"/>
+                        <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create"/>
                         <property name="icon-name">open-menu-symbolic</property>
                         <property name="menu-model">primary_menu</property>
                       </object>
                     </child>
                     <child type="end">
                       <object class="GtkMenuButton">
-                        <property name="visible" bind-source="HighscoreDisplayView" bind-property="primary" bind-flags="sync-create|invert-boolean"/>
+                        <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create|invert-boolean"/>
                         <property name="icon-name">view-more-symbolic</property>
                         <property name="menu-model">secondary_menu</property>
                       </object>
@@ -113,20 +113,20 @@
                     </child>
                     <property name="title-widget">
                       <object class="AdwWindowTitle">
-                        <property name="title" bind-source="HighscoreDisplayView" bind-property="title" bind-flags="sync-create"/>
-                        <property name="subtitle" bind-source="HighscoreDisplayView" bind-property="subtitle" bind-flags="sync-create"/>
+                        <property name="title" bind-source="HighscoreDisplayPage" bind-property="title" bind-flags="sync-create"/>
+                        <property name="subtitle" bind-source="HighscoreDisplayPage" bind-property="subtitle" bind-flags="sync-create"/>
                       </object>
                     </property>
                     <child type="end">
                       <object class="GtkMenuButton">
-                        <property name="visible" bind-source="HighscoreDisplayView" bind-property="primary" bind-flags="sync-create"/>
+                        <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create"/>
                         <property name="icon-name">open-menu-symbolic</property>
                         <property name="menu-model">primary_menu</property>
                       </object>
                     </child>
                     <child type="end">
                       <object class="GtkMenuButton">
-                        <property name="visible" bind-source="HighscoreDisplayView" bind-property="primary" bind-flags="sync-create|invert-boolean"/>
+                        <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create|invert-boolean"/>
                         <property name="icon-name">view-more-symbolic</property>
                         <property name="menu-model">secondary_menu</property>
                       </object>
@@ -167,7 +167,7 @@
                     </child>
                     <child type="end">
                       <object class="GtkMenuButton">
-                        <property name="visible" bind-source="HighscoreDisplayView" bind-property="primary" bind-flags="sync-create"/>
+                        <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create"/>
                         <property name="icon-name">open-menu-symbolic</property>
                         <property name="menu-model">primary_menu</property>
                       </object>

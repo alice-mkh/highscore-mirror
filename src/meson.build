@@ -1,7 +1,7 @@
 highscore_sources = [
   shared_sources,
 
-  'display/display-view.vala',
+  'display/display-page.vala',
   'display/game-view.vala',
   'display/screenshot.vala',
   'display/secondary-window.vala',

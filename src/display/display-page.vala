@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/display/display-view.ui")]
-public class Highscore.DisplayView : Adw.NavigationPage {
+[GtkTemplate (ui = "/org/gnome/World/Highscore2/display/display-page.ui")]
+public class Highscore.DisplayPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
@@ -21,7 +21,7 @@ public class Highscore.DisplayView : Adw.NavigationPage {
 
     private Settings settings;
 
-    public DisplayView (Game game) {
+    public DisplayPage (Game game) {
         Object (game: game);
     }
 
@@ -162,37 +162,37 @@ public class Highscore.DisplayView : Adw.NavigationPage {
 
     static construct {
         install_action ("game.exit", null, widget => {
-            var self = widget as DisplayView;
+            var self = widget as DisplayPage;
 
             self.save_and_pop.begin ();
         });
 
         install_action ("game.reset", null, widget => {
-            var self = widget as DisplayView;
+            var self = widget as DisplayPage;
 
             self.save_and_reset.begin ();
         });
 
         install_action ("game.save-state", null, widget => {
-            var self = widget as DisplayView;
+            var self = widget as DisplayPage;
 
             self.save.begin ();
         });
 
         install_action ("game.load-state", null, widget => {
-            var self = widget as DisplayView;
+            var self = widget as DisplayPage;
 
             self.load.begin ();
         });
 
         install_action ("game.screenshot", null, widget => {
-            var self = widget as DisplayView;
+            var self = widget as DisplayPage;
 
             Screenshot.take_screenshot.begin (self.view);
         });
 
         install_action ("game.properties", null, widget => {
-            var self = widget as DisplayView;
+            var self = widget as DisplayPage;
 
             new PropertiesDialog (self.game).present (self);
         });

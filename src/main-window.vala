@@ -7,12 +7,12 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned LibraryPage library_page;
 
-    private DisplayView? display_view;
+    private DisplayPage? display_page;
 
     public Game? running_game {
         get {
-            if (display_view != null)
-                return display_view.game;
+            if (display_page != null)
+                return display_page.game;
 
             return null;
         }
@@ -31,9 +31,9 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     protected override bool close_request () {
-        if (display_view != null) {
-            display_view.save_and_close.begin (() => {
-                display_view = null;
+        if (display_page != null) {
+            display_page.save_and_close.begin (() => {
+                display_page = null;
                 close ();
             });
             return Gdk.EVENT_STOP;
@@ -48,17 +48,17 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
         if (app.try_focus_existing_window (game))
             return;
 
-        display_view = new DisplayView (game);
-        display_view.hidden.connect (() => {
-            display_view = null;
+        display_page = new DisplayPage (game);
+        display_page.hidden.connect (() => {
+            display_page = null;
             title = _("Highscore");
         });
 
-        display_view.bind_property ("window-title", this, "title", SYNC_CREATE);
+        display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 
-        nav_view.push (display_view);
+        nav_view.push (display_page);
 
-        display_view.start_game.begin ();
+        display_page.start_game.begin ();
     }
 
     public void show_games () {

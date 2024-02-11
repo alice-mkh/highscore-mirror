@@ -9,12 +9,12 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned Adw.StatusPage error_page;
 
-    private DisplayView? display_view;
+    private DisplayPage? display_page;
 
     public Game? running_game {
         get {
-            if (display_view != null)
-                return display_view.game;
+            if (display_page != null)
+                return display_page.game;
 
             return null;
         }
@@ -48,15 +48,15 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         stack.visible_child_name = "error";
     }
 
-    public async void run_game (Game game) requires (display_view == null) {
-        display_view = new DisplayView (game) {
+    public async void run_game (Game game) requires (display_page == null) {
+        display_page = new DisplayPage (game) {
             primary = true
         };
 
-        display_view.bind_property ("window-title", this, "title", SYNC_CREATE);
+        display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 
-        stack.add_child (display_view);
-        stack.visible_child = display_view;
+        stack.add_child (display_page);
+        stack.visible_child = display_page;
 
         if (LibraryUtils.has_library_dir ()) {
             var app = application as Application;
@@ -67,13 +67,13 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
             action_set_enabled ("game.add-to-library", !library.has_game (game));
         }
 
-        display_view.start_game.begin ();
+        display_page.start_game.begin ();
     }
 
     protected override bool close_request () {
-        if (display_view != null) {
-            display_view.save_and_close.begin (() => {
-                display_view = null;
+        if (display_page != null) {
+            display_page.save_and_close.begin (() => {
+                display_page = null;
                 close ();
             });
             return Gdk.EVENT_STOP;
