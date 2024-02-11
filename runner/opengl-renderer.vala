@@ -1,5 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
+using GL;
+
 public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     private SharedVideoBuffer buffer;
 
@@ -80,11 +82,11 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         this.width = (int) width;
         this.height = (int) height;
 
-        GL.glClearColor (0, 0, 0, 1);
-        GL.glClear (
-            GL.GL_COLOR_BUFFER_BIT |
-            GL.GL_DEPTH_BUFFER_BIT |
-            GL.GL_STENCIL_BUFFER_BIT
+        glClearColor (0, 0, 0, 1);
+        glClear (
+            GL_COLOR_BUFFER_BIT |
+            GL_DEPTH_BUFFER_BIT |
+            GL_STENCIL_BUFFER_BIT
         );
 
         buffer.lock ();
@@ -123,12 +125,12 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         window.get_size (out width, out height);
 
         if ((flags & Hs.GLFlags.DIRECT_FB_ACCESS) == 0) {
-            uint read_buffer = GL.GL_FRONT;
-            GL.glGetIntegerv (GL.GL_READ_BUFFER, (int*) &read_buffer);
+            uint read_buffer = GL_FRONT;
+            glGetIntegerv (GL_READ_BUFFER, (GLint[]) &read_buffer);
 
-            if (read_buffer == GL.GL_BACK) {
+            if (read_buffer == GL_BACK) {
                 var buffer = acquire_framebuffer ();
-                GL.glReadPixels (0, 0, width, height, GL.GL_RGBA, GL.GL_UNSIGNED_BYTE, buffer);
+                glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) buffer);
                 release_framebuffer ();
             } else {
                 // The game is likely displaying garbage, so just show black screen
