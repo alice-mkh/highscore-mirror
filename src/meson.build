@@ -3,6 +3,7 @@ highscore_sources = [
 
   'display/display-page.vala',
   'display/game-view.vala',
+  'display/gsk-display.vala',
   'display/screenshot.vala',
   'display/secondary-window.vala',
 
