@@ -2,7 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
-  <template class="HighscoreLibraryView" parent="AdwNavigationPage">
+  <template class="HighscoreLibraryPage" parent="AdwNavigationPage">
     <property name="title" translatable="yes">Library</property>
     <property name="child">
       <object class="AdwBreakpointBin">
@@ -11,7 +11,7 @@
         <child>
           <object class="AdwBreakpoint">
             <condition>max-width: 850px</condition>
-            <setter object="HighscoreLibraryView" property="compact">True</setter>
+            <setter object="HighscoreLibraryPage" property="compact">True</setter>
           </object>
         </child>
         <child>
@@ -21,7 +21,7 @@
             <setter object="sidebar_button" property="visible">True</setter>
             <setter object="sidebar_menu_button" property="visible">False</setter>
             <setter object="content_menu_button" property="visible">True</setter>
-            <setter object="HighscoreLibraryView" property="compact">True</setter>
+            <setter object="HighscoreLibraryPage" property="compact">True</setter>
           </object>
         </child>
         <property name="child">
@@ -172,14 +172,14 @@
                               <object class="GtkToggleButton">
                                 <property name="icon-name">edit-find-symbolic</property>
                                 <property name="tooltip-text" translatable="yes">Search</property>
-                                <property name="active" bind-source="HighscoreLibraryView" bind-property="search-mode" bind-flags="bidirectional"/>
+                                <property name="active" bind-source="HighscoreLibraryPage" bind-property="search-mode" bind-flags="bidirectional"/>
                               </object>
                             </child>
                           </object>
                         </child>
                         <child type="top">
                           <object class="GtkSearchBar" id="search_bar">
-                            <property name="search-mode-enabled" bind-source="HighscoreLibraryView" bind-property="search-mode" bind-flags="bidirectional"/>
+                            <property name="search-mode-enabled" bind-source="HighscoreLibraryPage" bind-property="search-mode" bind-flags="bidirectional"/>
                             <property name="child">
                               <object class="AdwClamp">
                                 <property name="maximum-size">400</property>

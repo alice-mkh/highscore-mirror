@@ -5,7 +5,7 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned Adw.NavigationView nav_view;
     [GtkChild]
-    private unowned LibraryView library_view;
+    private unowned LibraryPage library_page;
 
     private DisplayView? display_view;
 
@@ -62,6 +62,6 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     public void show_games () {
-        library_view.show_games ();
+        library_page.show_games ();
     }
 }

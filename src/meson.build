@@ -14,8 +14,8 @@ highscore_sources = [
   'library/library.vala',
   'library/library-grid-item.vala',
   'library/library-model.vala',
+  'library/library-page.vala',
   'library/library-utils.vala',
-  'library/library-view.vala',
 
   'platforms/atari-2600/atari-2600-controls.vala',
   'platforms/atari-2600/atari-2600-proxy.vala',

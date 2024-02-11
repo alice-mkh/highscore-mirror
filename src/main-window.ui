@@ -7,7 +7,7 @@
     <property name="content">
       <object class="AdwNavigationView" id="nav_view">
         <child>
-          <object class="HighscoreLibraryView" id="library_view">
+          <object class="HighscoreLibraryPage" id="library_page">
             <property name="tag">library</property>
             <signal name="game-activated" handler="game_activated_cb"/>
           </object>

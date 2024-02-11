@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/library/library-view.ui")]
-public class Highscore.LibraryView : Adw.NavigationPage {
+[GtkTemplate (ui = "/org/gnome/World/Highscore2/library/library-page.ui")]
+public class Highscore.LibraryPage : Adw.NavigationPage {
     public signal void game_activated (Game game);
 
     [GtkChild]
@@ -93,12 +93,12 @@ public class Highscore.LibraryView : Adw.NavigationPage {
 
     static construct {
         install_action ("library.open-folder", null, widget => {
-            var self = widget as LibraryView;
+            var self = widget as LibraryPage;
             self.open_library_folder ();
         });
 
         install_action ("library.rescan", null, widget => {
-            var self = widget as LibraryView;
+            var self = widget as LibraryPage;
             self.rescan.begin ();
         });
 
