@@ -319,6 +319,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             for (int i = 0; i < screens.length; i++) {
                 var screen = screens[i];
+                var result = layout_result[i];
+
+                if (!result.visible)
+                    continue;
 
                 int w = (int) Math.ceil (last_width * screen.area.size.width);
                 int h = (int) Math.ceil (last_height * screen.area.size.height);
@@ -644,3 +648,4 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         );
     }
 }
+
