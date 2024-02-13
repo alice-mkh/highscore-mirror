@@ -408,7 +408,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 shader.set_uniform_int_array ("u_textures", { 0, 0 });
             }
 
-            glViewport (0, 0, get_width (), get_height ());
+            glViewport (0, 0, widget_width, widget_height);
 
             shader.set_uniform_matrix ("u_mvp", mvp);
             shader.set_uniform_vec2 ("u_textureSize", texture_size);
