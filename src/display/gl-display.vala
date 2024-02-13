@@ -396,12 +396,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             bool blend_frames = has_last_frame && interframe_blending;
 
             GLUtils.set_active_texture (0);
-            framebuffers[i].bind_texture ();
+            framebuffers[indices[i]].bind_texture ();
             shader.set_uniform_int ("u_nTextures", blend_frames ? 2 : 1);
 
             if (blend_frames) {
                 GLUtils.set_active_texture (1);
-                last_framebuffers[i].bind_texture ();
+                last_framebuffers[indices[i]].bind_texture ();
 
                 shader.set_uniform_int_array ("u_textures", { 0, 1 });
             } else {
@@ -418,11 +418,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             if (blend_frames) {
                 GLUtils.set_active_texture (1);
-                last_framebuffers[i].unbind_texture ();
+                last_framebuffers[indices[i]].unbind_texture ();
             }
 
             GLUtils.set_active_texture (0);
-            framebuffers[i].unbind_texture ();
+            framebuffers[indices[i]].unbind_texture ();
         }
 
         shader.unbind ();
