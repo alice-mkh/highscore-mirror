@@ -648,4 +648,3 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         );
     }
 }
-
