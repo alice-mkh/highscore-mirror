@@ -184,3 +184,4 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
             show_bottom_screen = !show_bottom_screen;
     }
 }
+

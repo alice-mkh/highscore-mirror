@@ -13,6 +13,8 @@ public class Highscore.Platform : Object {
     public Type metadata_type { get; set; default = Type.NONE; }
     public Type properties_type { get; set; default = Type.NONE; }
 
+    public string? shader_path { get; set; }
+
     public Platform parent { get; set; }
 
     private string[] mime_types;

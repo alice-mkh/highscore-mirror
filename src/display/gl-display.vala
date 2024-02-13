@@ -1,0 +1,646 @@
+// This file is part of Highscore. License: GPL-3.0+.
+
+using GL;
+
+public class Highscore.GLDisplay : Gtk.GLArea {
+    public bool secondary { get; set; }
+
+    private Runner _runner;
+    public Runner runner {
+        get { return _runner; }
+        set {
+            if (runner != null) {
+                runner.weak_unref (runner_weak_notify_cb);
+
+                runner.disconnect (screen_layout_id);
+                screen_layout_id = 0;
+
+                runner.disconnect (redraw_id);
+                redraw_id = 0;
+
+                runner.disconnect (load_id);
+                load_id = 0;
+            }
+
+            _runner = value;
+
+            if (runner != null) {
+                runner.weak_ref (runner_weak_notify_cb);
+
+                if (secondary) {
+                    set_screen_layout (runner.get_secondary_screen_layout () ?? new SingleLayout (0), false);
+
+                    screen_layout_id = runner.secondary_screen_layout_changed.connect (animate => {
+                        set_screen_layout (runner.get_secondary_screen_layout () ?? new SingleLayout (0), animate);
+                    });
+                } else {
+                    set_screen_layout (runner.get_screen_layout (), false);
+
+                    screen_layout_id = runner.screen_layout_changed.connect (animate => {
+                        set_screen_layout (runner.get_screen_layout (), animate);
+                    });
+                }
+
+                redraw_id = runner.redraw.connect (() => {
+                    if (current_frame != null)
+                        has_last_frame = true;
+
+                    aspect_ratio = runner.get_aspect_ratio ();
+                    flipped = runner.flipped;
+                    current_frame = runner.texture;
+                    screens = runner.get_screens ();
+
+                    queue_draw ();
+                });
+
+                load_id = runner.loading_snapshot.connect (snapshot => {
+                    show_snapshot (snapshot);
+                });
+
+                if (runner.running) {
+                    aspect_ratio = runner.get_aspect_ratio ();
+                    flipped = runner.flipped;
+                    current_frame = runner.texture;
+                }
+
+                screens = runner.get_screens ();
+            }
+
+            queue_draw ();
+        }
+    }
+
+    private Gdk.Texture? current_frame;
+    private Gdk.Texture? last_frame;
+    private Screen[]? screens;
+
+    private double aspect_ratio;
+    private bool flipped;
+
+    private int last_width;
+    private int last_height;
+    private double last_aspect_ratio;
+
+    private GLVertexArray vertex_array;
+    private GLVertexBuffer vertex_buffer;
+    private GLElementBuffer element_buffer;
+    private GLShader platform_shader;
+    private GLShader shader;
+    private GLTexture texture;
+    private GLFramebuffer[] framebuffers;
+    private GLFramebuffer[] last_framebuffers;
+
+    private bool has_last_frame;
+
+    private ScreenLayout screen_layout;
+    private ScreenLayout? prev_screen_layout;
+    private Adw.SpringAnimation screen_layout_animation;
+
+    private ulong redraw_id;
+    private ulong load_id;
+    private ulong screen_layout_id;
+
+    private Settings settings;
+
+    private bool last_bilinear_filtering;
+
+    public bool bilinear_filtering { get; set; }
+    public bool interframe_blending { get; set; }
+
+    construct {
+        settings = new Settings ("org.gnome.World.Highscore2");
+
+        settings.bind ("bilinear-filtering", this, "bilinear-filtering", GET);
+        settings.bind ("interframe-blending", this, "interframe-blending", GET);
+
+        notify["bilinear-filtering"].connect (queue_draw);
+        notify["interframe-blending"].connect (queue_draw);
+
+        screen_layout_animation = new Adw.SpringAnimation (
+            this, 0, 1,
+            new Adw.SpringParams (1, 1, 800),
+            new Adw.CallbackAnimationTarget (value => {
+                queue_draw ();
+
+                // FIXME: If the drag gesture is active, runner needs a notify
+            })
+        );
+        screen_layout_animation.epsilon /= 10;
+        screen_layout_animation.done.connect (() => {
+            prev_screen_layout = null;
+        });
+    }
+
+    ~GLDisplay () {
+        if (runner != null)
+            runner.weak_unref (runner_weak_notify_cb);
+    }
+
+    private void runner_weak_notify_cb () {
+        _runner = null;
+        notify_property ("runner");
+    }
+
+    private void set_screen_layout (ScreenLayout layout, bool animate) {
+        if (screen_layout_animation.state == PLAYING)
+            screen_layout_animation.skip ();
+
+        if (!animate) {
+            screen_layout = layout;
+            prev_screen_layout = null;
+            queue_draw ();
+            return;
+        }
+
+        prev_screen_layout = screen_layout;
+        screen_layout = layout;
+
+        screen_layout_animation.play ();
+    }
+
+    public override void realize () {
+        base.realize ();
+
+        make_current ();
+
+        if (get_error () != null)
+            return;
+
+        vertex_array = new GLVertexArray ();
+        vertex_array.bind ();
+
+        vertex_buffer = new GLVertexBuffer ();
+        vertex_buffer.bind ();
+        vertex_buffer.set_data ({
+             0,  1,
+             1,  1,
+             1,  0,
+             0,  0,
+        });
+
+        element_buffer = new GLElementBuffer ();
+        element_buffer.bind ();
+        element_buffer.set_data ({
+            0, 1, 2,
+            2, 3, 0
+        });
+
+        texture = new GLTexture ();
+        texture.bind ();
+
+        update_filter ();
+        create_platform_shader ();
+
+        framebuffers = {};
+        last_framebuffers = {};
+        for (int i = 0; i < screens.length; i++) {
+            framebuffers[i] = new GLFramebuffer ();
+            last_framebuffers[i] = new GLFramebuffer ();
+        }
+    }
+
+    public override void unrealize () {
+        make_current ();
+
+        if (get_error () != null)
+            return;
+
+        vertex_array = null;
+        vertex_buffer = null;
+        element_buffer = null;
+        shader = null;
+        platform_shader = null;
+        texture = null;
+        framebuffers = null;
+        last_framebuffers = null;
+
+        base.unrealize ();
+    }
+
+    public override bool render (Gdk.GLContext context) {
+        var error = get_error ();
+        if (error != null)
+            critical (error.message);
+
+        if (bilinear_filtering != last_bilinear_filtering) {
+            update_filter ();
+            last_bilinear_filtering = bilinear_filtering;
+        }
+
+        glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
+        glClear (GL_COLOR_BUFFER_BIT);
+
+        draw_frame ();
+
+        glFlush ();
+
+        return Gdk.EVENT_STOP;
+    }
+
+    private void draw_frame () {
+        bool frame_changed = current_frame != last_frame;
+        last_frame = current_frame;
+
+        int widget_width = get_width () * scale_factor;
+        int widget_height = get_height () * scale_factor;
+
+        if (current_frame.width != last_width ||
+            current_frame.height != last_height ||
+            aspect_ratio != last_aspect_ratio) {
+            last_width = current_frame.width;
+            last_height = current_frame.height;
+            last_aspect_ratio = aspect_ratio;
+
+            for (int i = 0; i < screens.length; i++) {
+                var screen = screens[i];
+
+                int w = (int) Math.ceil (last_width * screen.area.size.width);
+                int h = (int) Math.ceil (last_height * screen.area.size.height);
+
+                framebuffers[i].bind ();
+                framebuffers[i].create_texture (w, h);
+                framebuffers[i].unbind ();
+
+                last_framebuffers[i].bind ();
+                last_framebuffers[i].create_texture (w, h);
+                last_framebuffers[i].unbind ();
+            }
+
+            attach_buffers ();
+
+            has_last_frame = false;
+        }
+
+        double[] opacities;
+        var layout_result = ScreenLayout.interpolate (
+            prev_screen_layout,
+            screen_layout,
+            screen_layout_animation.value,
+            widget_width,
+            widget_height,
+            (float) aspect_ratio,
+            screens,
+            out opacities
+        );
+
+        assert (screens.length == layout_result.length);
+
+        int[] indices = new int[screens.length];
+        for (int i = 0; i < screens.length; i++)
+            indices[i] = i;
+
+        qsort_with_data<int> (indices, sizeof (int), (a, b) => {
+            if (opacities[a] < opacities[b])
+                return -1;
+            if (opacities[a] > opacities[b])
+                return 1;
+            return 0;
+        });
+
+        if (frame_changed) {
+            if (has_last_frame) {
+                for (int i = 0; i < screens.length; i++) {
+                    var tmp = last_framebuffers[i];
+                    last_framebuffers[i] = framebuffers[i];
+                    framebuffers[i] = tmp;
+                }
+            }
+
+            texture.bind ();
+            texture.upload (current_frame);
+
+            platform_shader.bind ();
+            platform_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
+            platform_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
+
+            GLUtils.set_active_texture (0);
+            texture.set_params (GL_NEAREST, GL_NEAREST, GL_CLAMP_TO_EDGE);
+            platform_shader.set_uniform_int ("u_texture", 0);
+
+            for (int i = 0; i < screens.length; i++) {
+                var screen = screens[i];
+
+                int w = (int) Math.ceil (last_width * screen.area.size.width);
+                int h = (int) Math.ceil (last_height * screen.area.size.height);
+
+                Graphene.Vec2 position = {}, size = {};
+                position.init (screen.area.origin.x, screen.area.origin.y);
+                size.init (screen.area.size.width, screen.area.size.height);
+
+                platform_shader.set_uniform_vec2 ("u_screenPosition", position);
+                platform_shader.set_uniform_vec2 ("u_screenSize", size);
+                platform_shader.set_uniform_bool ("u_flipped", flipped);
+
+                if (runner != null)
+                    runner.delegate.setup_shader (platform_shader, screen.id);
+
+                framebuffers[i].bind (GL_DRAW_FRAMEBUFFER);
+                glViewport (0, 0, w, h);
+
+                glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
+                glClear (GL_COLOR_BUFFER_BIT);
+
+                element_buffer.draw ();
+
+                framebuffers[i].unbind (GL_DRAW_FRAMEBUFFER);
+            }
+
+            platform_shader.unbind ();
+            texture.unbind ();
+
+            attach_buffers ();
+        }
+
+        shader.bind ();
+        shader.set_attribute_pointer ("position", 2, GL_FLOAT);
+        shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
+
+        for (int i = 0; i < screens.length; i++) {
+            var screen = screens[indices[i]];
+            var result = layout_result[indices[i]];
+            double opacity = opacities[indices[i]];
+
+            if (!result.visible)
+                continue;
+
+            var transform = new Gsk.Transform ();
+            transform = transform.translate ({ -1, 1 });
+            transform = transform.scale (2, -2);
+            transform = transform.scale (1.0f / widget_width, 1.0f / widget_height);
+
+            transform = transform.translate ({ widget_width / 2.0f, widget_height / 2.0f });
+            transform = transform.rotate (result.angle);
+            transform = transform.translate ({ -widget_width / 2.0f, -widget_height / 2.0f });
+
+            transform = transform.transform (result.transform);
+            transform = transform.scale (result.width, result.height);
+
+            Graphene.Rect rect = {{ 0, 0 }, { 1, 1 }};
+            var transformed_rect = transform.transform_bounds (rect);
+
+            if (!transformed_rect.intersection ({{ -1, -1 }, { 2, 2 }}, null))
+                continue;
+
+            var mvp = transform.to_matrix ();
+
+            Graphene.Vec2 texture_size = {};
+            texture_size.init (
+                last_width * screen.area.size.width,
+                last_height * screen.area.size.height
+            );
+
+            bool blend_frames = has_last_frame && interframe_blending;
+
+            GLUtils.set_active_texture (0);
+            framebuffers[i].bind_texture ();
+            shader.set_uniform_int ("u_nTextures", blend_frames ? 2 : 1);
+
+            if (blend_frames) {
+                GLUtils.set_active_texture (1);
+                last_framebuffers[i].bind_texture ();
+
+                shader.set_uniform_int_array ("u_textures", { 0, 1 });
+            } else {
+                shader.set_uniform_int_array ("u_textures", { 0, 0 });
+            }
+
+            glViewport (0, 0, get_width (), get_height ());
+
+            shader.set_uniform_matrix ("u_mvp", mvp);
+            shader.set_uniform_vec2 ("u_textureSize", texture_size);
+            shader.set_uniform_float ("u_opacity", (float) opacity);
+
+            element_buffer.draw ();
+
+            if (blend_frames) {
+                GLUtils.set_active_texture (1);
+                last_framebuffers[i].unbind_texture ();
+            }
+
+            GLUtils.set_active_texture (0);
+            framebuffers[i].unbind_texture ();
+        }
+
+        shader.unbind ();
+    }
+
+    private void transform_coords_do (
+        int? screen_id,
+        double in_x,
+        double in_y,
+        out Screen? out_screen,
+        out double out_x,
+        out double out_y
+    ) {
+        if (current_frame == null) {
+            out_screen = null;
+            out_x = -1;
+            out_y = -1;
+            return;
+        }
+
+        int widget_width = get_width () * scale_factor;
+        int widget_height = get_height () * scale_factor;
+
+        var layout_info = ScreenLayout.interpolate (
+            prev_screen_layout,
+            screen_layout,
+            screen_layout_animation.value,
+            widget_width,
+            widget_height,
+            (float) aspect_ratio,
+            screens,
+            null
+        );
+
+        // Reverse direction since the last screen will end up drawn at the top
+        for (int i = layout_info.length - 1; i >= 0; i--) {
+            var transform = new Gsk.Transform ();
+
+            if (screen_id != null && screen_id != screens[i].id)
+                continue;
+
+            transform = transform.scale (1 / layout_info[i].width, 1 / layout_info[i].height);
+            transform = transform.transform (layout_info[i].transform.invert ());
+
+            transform = transform.translate ({ widget_width / 2.0f, widget_height / 2.0f });
+            transform = transform.rotate (-layout_info[i].angle);
+            transform = transform.translate ({ -widget_width / 2.0f, -widget_height / 2.0f });
+
+            transform = transform.scale (scale_factor, scale_factor);
+
+            var point = transform.transform_point ({ (float) in_x, (float) in_y });
+
+            if (screen_id == null && (point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1))
+                continue;
+
+            out_screen = screens[i];
+            out_x = point.x.clamp (0, 1);
+            out_y = point.y.clamp (0, 1);
+            return;
+        }
+
+        out_screen = null;
+        out_x = -1;
+        out_y = -1;
+    }
+
+    public Screen? find_screen (double x, double y) {
+        if (screens == null)
+            return null;
+
+        Screen? ret;
+        transform_coords_do (null, x, y, out ret, null, null);
+        return ret;
+    }
+
+    public void transform_coords (int screen_id, double x, double y, out double out_x, out double out_y) {
+        transform_coords_do (screen_id, x, y, null, out out_x, out out_y);
+    }
+
+    public void show_snapshot (Snapshot snapshot) {
+        try {
+            var metadata = snapshot.get_metadata ();
+
+            aspect_ratio = metadata.get_double (
+                "Screenshot", "Aspect Ratio"
+            );
+            flipped = metadata.get_boolean (
+                "Screenshot", "Flipped"
+            );
+
+            current_frame = snapshot.get_screenshot ();
+            has_last_frame = false;
+
+            queue_draw ();
+        } catch (Error e) {
+            critical ("Failed to show snapshot: %s", e.message);
+        }
+    }
+
+    private void update_filter () {
+        var context = get_context ();
+
+        string path = null;
+        string dir = "/org/gnome/World/Highscore2/display/glsl/filters";
+
+        if (bilinear_filtering)
+            path = @"$dir/smooth.glsl";
+        else
+            path = @"$dir/sharp.glsl";
+
+        var shared = ResourceUtils.load_to_string (
+            @"$dir/shared.glsl"
+        );
+
+        var main = ResourceUtils.load_to_string (path);
+
+        shader = new GLShader (context, @"$shared\n\n$main");
+    }
+
+    private string? get_platform_shader_path () {
+        if (runner.game.platform.shader_path != null)
+            return runner.game.platform.shader_path;
+
+        if (runner.game.platform.parent != null)
+            return runner.game.platform.parent.shader_path;
+
+        return null;
+    }
+
+    private void create_platform_shader () {
+        var shared_path = "/org/gnome/World/Highscore2/display/glsl/platform/shared.glsl";
+        var default_path = "/org/gnome/World/Highscore2/display/glsl/platform/default.glsl";
+        var platform_path = get_platform_shader_path ();
+
+        var shared = ResourceUtils.load_to_string (shared_path);
+        var main = ResourceUtils.load_to_string (platform_path ?? default_path);
+
+        platform_shader = new GLShader (context, @"$shared\n\n$main");
+    }
+
+    private Gdk.Texture get_screen_texture (Screen screen) {
+        int index = -1;
+
+        for (int i = 0; i < screens.length; i++) {
+            if (screens[i] == screen) {
+                index = i;
+                break;
+            }
+        }
+
+        assert (index >= 0);
+
+        var builder = new Gdk.GLTextureBuilder ();
+        builder.context = context;
+        builder.format = R8G8B8A8_PREMULTIPLIED;
+        builder.width = (int) Math.ceil (last_width * screen.area.size.width);
+        builder.height = (int) Math.ceil (last_height * screen.area.size.height);
+        builder.id = framebuffers[index].get_texture_id ();
+
+        return builder.build (null, null);
+    }
+
+    public Gdk.Texture take_screenshot () {
+        var renderer = get_native ().get_renderer ();
+        var snapshot = new Gtk.Snapshot ();
+
+        var screens = runner.get_screens ();
+
+        float screenshot_width, screenshot_height;
+
+        screen_layout.measure (
+            runner.texture.width, runner.texture.height, screens,
+            out screenshot_width, out screenshot_height
+        );
+
+        screenshot_width = Math.roundf (screenshot_width);
+        screenshot_height = Math.roundf (screenshot_height);
+
+        var layout_result = screen_layout.layout (
+            screenshot_width,
+            screenshot_height,
+            runner.texture.width / (float) runner.texture.height,
+            screens
+        );
+
+        for (int i = 0; i < screens.length; i++) {
+            var screen = screens[i];
+            var result = layout_result[i];
+
+            if (!result.visible)
+                continue;
+
+            var texture = get_screen_texture (screen);
+
+            snapshot.save ();
+
+            snapshot.translate ({
+                screenshot_width / 2.0f, screenshot_height / 2.0f
+            });
+            snapshot.rotate (result.angle);
+            snapshot.translate ({
+                -screenshot_width / 2.0f, -screenshot_height / 2.0f
+            });
+
+            snapshot.transform (result.transform);
+
+            snapshot.scale (1, -1);
+            snapshot.translate ({ 0, -texture.height });
+
+            Graphene.Rect rect = {
+                { 0, 0 }, { result.width, result.height }
+            };
+
+            snapshot.append_texture (texture, rect);
+
+            snapshot.restore ();
+        }
+
+        var node = snapshot.free_to_node ();
+
+        return renderer.render_texture (
+            node, {{ 0, 0 }, { screenshot_width, screenshot_height }}
+        );
+    }
+}

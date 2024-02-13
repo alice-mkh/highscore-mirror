@@ -234,8 +234,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             return;
         }
 
-        view.clear ();
-
         runner = new Runner (cores[0].filename, game);
         runner.stopped.connect (error => {
             view.runner = null;

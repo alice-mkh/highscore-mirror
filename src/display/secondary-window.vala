@@ -24,8 +24,6 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         settings.bind ("secondary-window-width",     this, "default-width",  GET | SET | GET_NO_CHANGES);
         settings.bind ("secondary-window-height",    this, "default-height", GET | SET | GET_NO_CHANGES);
 
-        view.clear ();
-
         view.runner = runner;
 
         if (runner != null)

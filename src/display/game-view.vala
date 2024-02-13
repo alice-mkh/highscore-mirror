@@ -42,7 +42,7 @@ public class Highscore.GameView : Adw.Bin {
         }
     }
 
-    private GskDisplay display;
+    private GLDisplay display;
 
     private ulong uses_pointer_id;
 
@@ -56,7 +56,7 @@ public class Highscore.GameView : Adw.Bin {
 
         overflow = HIDDEN;
 
-        display = new GskDisplay ();
+        display = new GLDisplay ();
         bind_property ("runner",    display, "runner",    SYNC_CREATE);
         bind_property ("secondary", display, "secondary", SYNC_CREATE);
 
@@ -222,11 +222,11 @@ public class Highscore.GameView : Adw.Bin {
         update_cursor (DEFAULT);
     }
 
-    public void clear () {
-        display.clear ();
-    }
-
     public void show_snapshot (Snapshot snapshot) {
         display.show_snapshot (snapshot);
+    }
+
+    public Gdk.Texture take_screenshot () {
+        return display.take_screenshot ();
     }
 }

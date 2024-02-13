@@ -1,9 +1,17 @@
 highscore_sources = [
   shared_sources,
 
+  'display/gl/gl-element-buffer.vala',
+  'display/gl/gl-framebuffer.vala',
+  'display/gl/gl-shader.vala',
+  'display/gl/gl-texture.vala',
+  'display/gl/gl-utils.vala',
+  'display/gl/gl-vertex-array.vala',
+  'display/gl/gl-vertex-buffer.vala',
+
   'display/display-page.vala',
   'display/game-view.vala',
-  'display/gsk-display.vala',
+  'display/gl-display.vala',
   'display/screenshot.vala',
   'display/secondary-window.vala',
 
@@ -137,6 +145,7 @@ highscore_sources = [
   'utils/fingerprint.vala',
   'utils/grep.vala',
   'utils/license-utils.vala',
+  'utils/resource-utils.vala',
   'utils/unicode.vala',
   'utils/widget-utils.vala',
 

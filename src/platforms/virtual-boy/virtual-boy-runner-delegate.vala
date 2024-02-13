@@ -1,6 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
+    public const int LEFT_ID = 0;
+    public const int RIGHT_ID = 1;
+
     public StereoMode stereo_mode { get; set; }
     public bool gray_colors { get; set; }
 
@@ -15,15 +18,8 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
             runner.redraw ();
         });
 
-        var left_screen  = new Screen (0, {{ 0, 0 }, { 1, 1 }});
-        left_screen.set_snapshot_func ((snapshot, texture, filter, rect) => {
-            snapshot_screen (snapshot, texture, filter, rect, false);
-        });
-
-        var right_screen = new Screen (1, {{ 0, 0 }, { 1, 1 }});
-        right_screen.set_snapshot_func ((snapshot, texture, filter, rect) => {
-            snapshot_screen (snapshot, texture, filter, rect, true);
-        });
+        var left_screen  = new Screen (LEFT_ID,  {{ 0, 0 }, { 1, 1 }});
+        var right_screen = new Screen (RIGHT_ID, {{ 0, 0 }, { 1, 1 }});
 
         runner.set_screens ({ left_screen, right_screen });
 
@@ -67,23 +63,14 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
         runner.set_screen_layout (layout, false);
     }
 
-    private void snapshot_screen (
-        Gtk.Snapshot snapshot,
-        Gdk.Texture texture,
-        Gsk.ScalingFilter filter,
-        Graphene.Rect rect,
-        bool right_screen
-    ) {
-        Graphene.Vec4 vec = {};
+    private Graphene.Matrix get_color_matrix (bool right_screen) {
+        Graphene.Matrix matrix = {};
 
         float r = 1;
         float g = gray_colors ? 1 : 0;
         float b = gray_colors ? 1 : 0;
 
-        vec.init_from_float ({ 0, 0, 0, 1 });
-
         float r1 = 0, g1 = 0, b1 = 0, r2 = 0, g2 = 0, b2 = 0;
-        Graphene.Matrix matrix = {};
         if (stereo_mode == LEFT_ONLY) {
             r1 = r;
             g1 = g;
@@ -118,9 +105,13 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
             0,  0,  0,  1,
         });
 
-        snapshot.push_color_matrix (matrix, vec);
-        snapshot.append_scaled_texture (texture, filter, rect);
-        snapshot.pop ();
+        return matrix;
+    }
+
+    public override void setup_shader (GLShader shader, int screen_id) {
+        var matrix = get_color_matrix (screen_id == RIGHT_ID);
+
+        shader.set_uniform_matrix ("u_colorMatrix", matrix);
     }
 
     public override Gtk.Widget? create_header_widget () {

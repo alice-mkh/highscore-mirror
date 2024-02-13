@@ -30,6 +30,14 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-virtual-boy-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-symbolic.svg</file>
 
+    <file>display/glsl/filters/crt-simple.glsl</file>
+    <file>display/glsl/filters/shared.glsl</file>
+    <file>display/glsl/filters/sharp.glsl</file>
+    <file>display/glsl/filters/smooth.glsl</file>
+
+    <file>display/glsl/platform/default.glsl</file>
+    <file>display/glsl/platform/shared.glsl</file>
+
     <file preprocess="xml-stripblanks">display/display-page.ui</file>
     <file preprocess="xml-stripblanks">display/secondary-window.ui</file>
 
@@ -43,6 +51,7 @@
     <file preprocess="xml-stripblanks">platforms/master-system/master-system-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>
+    <file>platforms/virtual-boy/virtual-boy.glsl</file>
 
     <file preprocess="xml-stripblanks">main-window.ui</file>
     <file preprocess="xml-stripblanks">preferences-dialog.ui</file>

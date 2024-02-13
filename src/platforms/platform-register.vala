@@ -236,6 +236,7 @@ private class Highscore.PlatformRegister : Object {
         platform.controls_type = typeof (VirtualBoy.Controls);
         platform.parser_type = typeof (VirtualBoy.Parser);
         platform.runner_delegate_type = typeof (VirtualBoy.RunnerDelegate);
+        platform.shader_path = "/org/gnome/World/Highscore2/platforms/virtual-boy/virtual-boy.glsl";
         add_platform (platform);
 
         platform = new Platform.with_mime_types (
