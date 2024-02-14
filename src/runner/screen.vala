@@ -14,4 +14,3 @@ public class Highscore.Screen : Object {
         Object (id: id, area: area);
     }
 }
-

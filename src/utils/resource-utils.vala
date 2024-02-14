@@ -5,7 +5,7 @@ namespace Highscore.ResourceUtils {
         try {
             var bytes = resources_lookup_data (path, NONE);
 
-            return (string) bytes.get_data();
+            return (string) bytes.get_data ();
         } catch (Error e) {
             error ("Can't load resource '%s': %s", path, e.message);
         }
