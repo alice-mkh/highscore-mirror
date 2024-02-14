@@ -1,17 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
-    private Hs.GameBoyModel model;
-
-    public bool has_palettes { get; private set; }
-    public string palette { get; set; }
-    public bool sgb_border { get; set; }
-
-    private Settings settings;
-
-    private Graphene.Vec3 shader_colors[12];
-
-    private static Graphene.Vec3[] SOURCE_PALETTE = {
+    private static Graphene.Vec3[] source_palette = {
         ColorUtils.rgb_to_vec3 (0xFFFFFF),
         ColorUtils.rgb_to_vec3 (0xC6C6C6),
         ColorUtils.rgb_to_vec3 (0x848484),
@@ -27,6 +17,16 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         ColorUtils.rgb_to_vec3 (0x008400),
         ColorUtils.rgb_to_vec3 (0x004200),
     };
+
+    private Hs.GameBoyModel model;
+
+    public bool has_palettes { get; private set; }
+    public string palette { get; set; }
+    public bool sgb_border { get; set; }
+
+    private Settings settings;
+
+    private Graphene.Vec3 shader_colors[12];
 
     construct {
         notify["palette"].connect (() => {
@@ -135,7 +135,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override void setup_shader (GLShader shader, int screen_id) {
         shader.set_uniform_bool ("u_recolor", has_palettes);
-        shader.set_uniform_vec3_array ("u_sourcePalette", SOURCE_PALETTE);
+        shader.set_uniform_vec3_array ("u_sourcePalette", source_palette);
         shader.set_uniform_vec3_array ("u_targetPalette", shader_colors);
     }
 
@@ -172,7 +172,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
                 int[] colors = {};
 
-                foreach (var vec in SOURCE_PALETTE)
+                foreach (var vec in source_palette)
                     colors += ColorUtils.vec3_to_rgb (vec);
 
                 proxy.set_palette.begin (colors);
