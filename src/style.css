@@ -95,17 +95,16 @@ library-grid-item:focus game-cover {
 }
 
 .display .top-bar.raised {
-  background: alpha(#1f1f1f, .9);
+  background: alpha(#181818, .9);
   color: white;
 }
 
 .display .top-bar.raised:backdrop {
-  background: alpha(#1f1f1f, .9);
-  color: white;
+  background: alpha(#111111, .9);
 }
 
 .display popover contents,
 .display popover arrow {
-  background: alpha(#1f1f1f, .9);
+  background: alpha(#181818, .9);
   color: white;
 }

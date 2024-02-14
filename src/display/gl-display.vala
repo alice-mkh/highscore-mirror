@@ -120,6 +120,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         notify["bilinear-filtering"].connect (queue_draw);
         notify["interframe-blending"].connect (queue_draw);
+        notify["top-inset"].connect (queue_draw);
+        notify["bottom-inset"].connect (queue_draw);
+        notify["left-inset"].connect (queue_draw);
+        notify["right-inset"].connect (queue_draw);
 
         screen_layout_animation = new Adw.SpringAnimation (
             this, 0, 1,
