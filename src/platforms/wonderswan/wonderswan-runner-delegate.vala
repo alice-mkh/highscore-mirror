@@ -6,26 +6,16 @@ public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings settings;
 
     construct {
-        update_rotation (false);
+        update_rotation ();
 
-        notify["rotated"].connect (() => {
-            update_rotation (true);
-        });
+        notify["rotated"].connect (update_rotation);
 
         settings = new GameSettings (runner.game).get_platform ();
 
         settings.bind ("rotated", this, "rotated", DEFAULT);
     }
 
-    private void update_rotation (bool animate) {
-        ScreenLayout layout;
-
-        if (rotated)
-            layout = new SingleLayout (0, 270_DEG);
-        else
-            layout = new SingleLayout (0);
-
-        runner.set_screen_layout (layout, animate);
+    private void update_rotation () {
         runner.set_controller_type (
             0, rotated ? "wswan-portrait" : "wswan-landscape"
         );

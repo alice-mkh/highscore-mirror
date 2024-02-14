@@ -79,6 +79,7 @@ highscore_sources = [
   'platforms/nintendo-ds/nintendo-ds-overrides.vala',
   'platforms/nintendo-ds/nintendo-ds-parser.vala',
   'platforms/nintendo-ds/nintendo-ds-runner-delegate.vala',
+  'platforms/nintendo-ds/nintendo-ds-screen-set.vala',
 
   'platforms/pc-engine/pc-engine-controls.vala',
   'platforms/pc-engine/pc-engine-runner-delegate.vala',
@@ -97,12 +98,14 @@ highscore_sources = [
   'platforms/virtual-boy/virtual-boy-filter.vala',
   'platforms/virtual-boy/virtual-boy-parser.vala',
   'platforms/virtual-boy/virtual-boy-runner-delegate.vala',
+  'platforms/virtual-boy/virtual-boy-screen-set.vala',
   'platforms/virtual-boy/virtual-boy-stereo-mode.vala',
   'platforms/virtual-boy/virtual-boy-stereo-switcher.vala',
 
   'platforms/wonderswan/wonderswan-controls.vala',
   'platforms/wonderswan/wonderswan-orientation-button.vala',
   'platforms/wonderswan/wonderswan-runner-delegate.vala',
+  'platforms/wonderswan/wonderswan-screen-set.vala',
 
   'platforms/platform.vala',
   'platforms/platform-register.vala',
@@ -140,8 +143,10 @@ highscore_sources = [
   'runner/runner-proxy.vala',
   'runner/screen.vala',
   'runner/screen-layout.vala',
+  'runner/screen-set.vala',
 
   'snapshot/snapshot.vala',
+#  'snapshot/snapshot-thumbnail.vala',
 
   'utils/color-utils.vala',
   'utils/cue-sheet.vala',

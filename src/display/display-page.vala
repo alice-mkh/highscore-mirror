@@ -199,7 +199,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     private void update_secondary_window () {
-        if (runner != null && runner.get_secondary_screen_layout () != null) {
+        if (runner != null && runner.screen_set.secondary_layout != null) {
             if (secondary_window != null)
                 return;
 
@@ -251,7 +251,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         var snapshot = new Snapshot (game);
 
-        runner.secondary_screen_layout_changed.connect (() => {
+        runner.screen_set.secondary_layout_changed.connect (() => {
             update_secondary_window ();
 
             if (secondary_window != null)

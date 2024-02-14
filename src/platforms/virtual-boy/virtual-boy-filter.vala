@@ -68,7 +68,7 @@ public class Highscore.VirtualBoy.Filter : PlatformFilter {
             g2 = 1;
             b2 = 1;
        } else {
-            if (screen_id == RunnerDelegate.RIGHT_ID) {
+            if (screen_id == ScreenSet.RIGHT_ID) {
                 r2 = r;
                 g2 = g;
                 b2 = b;

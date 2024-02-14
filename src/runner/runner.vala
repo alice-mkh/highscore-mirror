@@ -1,8 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.Runner : Object {
-    public const int DEFAULT_SCREEN = 0;
-
     public enum CursorType {
         DEFAULT,
         CROSSHAIR,
@@ -11,13 +9,12 @@ public class Highscore.Runner : Object {
     public signal void stopped (string? error);
     public signal void redraw (bool update_prev_frames);
     public signal void loading_snapshot (Snapshot snapshot);
-    public signal void screen_layout_changed (bool animate);
-    public signal void secondary_screen_layout_changed (bool animate);
 
     public Game game { get; construct; }
 
     public bool uses_pointer { get; set; }
     public bool running { get; private set; }
+    public ScreenSet screen_set { get; private set; }
 
     public bool flipped { get; private set; }
     public Gdk.Texture? texture { get; private set; }
@@ -36,8 +33,6 @@ public class Highscore.Runner : Object {
 
     private SharedVideoBuffer video_buffer;
     private double aspect_ratio;
-    private ScreenLayout screen_layout;
-    private ScreenLayout? secondary_screen_layout;
 
     private File save_location;
     private bool loading_state;
@@ -59,10 +54,13 @@ public class Highscore.Runner : Object {
             stopped (error);
         });
 
-        set_screens ({
-            new Screen (DEFAULT_SCREEN, {{ 0, 0 }, { 1, 1 }})
-        });
-        screen_layout = new SingleLayout (DEFAULT_SCREEN);
+        screen_set = ScreenSet.create (game);
+
+        screens = screen_set.get_screens ();
+
+        screen_cursors = {};
+        foreach (var screen in screens)
+            screen_cursors += CursorType.DEFAULT;
 
         input_handler = new InputHandler (this);
 
@@ -318,40 +316,8 @@ public class Highscore.Runner : Object {
         return delegate.create_header_widget ();
     }
 
-    public ScreenLayout get_screen_layout () {
-        return screen_layout;
-    }
-
-    public void set_screen_layout (ScreenLayout layout, bool animate) {
-        screen_layout = layout;
-
-        screen_layout_changed (animate);
-    }
-
-    public ScreenLayout? get_secondary_screen_layout () {
-        return secondary_screen_layout;
-    }
-
-    public void set_secondary_screen_layout (ScreenLayout? layout, bool animate) {
-        secondary_screen_layout = layout;
-
-        secondary_screen_layout_changed (animate);
-    }
-
     public void secondary_view_closed () {
         delegate.secondary_view_closed ();
-    }
-
-    public void set_screens (Screen[] screens) {
-        this.screens = screens;
-
-        screen_cursors = {};
-        foreach (var screen in screens)
-            screen_cursors += CursorType.DEFAULT;
-    }
-
-    public Screen[] get_screens () {
-        return screens;
     }
 
     public CursorType get_cursor (Screen screen) {

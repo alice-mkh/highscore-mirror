@@ -1,9 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
-    public const int MAIN_ID = 0;
-    public const int TOUCH_ID = 1;
-
     public LayoutMode layout_mode { get; set; }
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
@@ -16,30 +13,15 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
 
     construct {
         runner.uses_pointer = true;
-
-        var top_screen    = new Screen (MAIN_ID,  {{ 0, 0    }, { 1, 0.5f }});
-        var bottom_screen = new Screen (TOUCH_ID, {{ 0, 0.5f }, { 1, 0.5f }});
-
-        runner.set_screens ({ top_screen, bottom_screen });
-        runner.set_cursor (TOUCH_ID, CROSSHAIR);
+        runner.set_cursor (ScreenSet.TOUCH_ID, CROSSHAIR);
 
         notify["layout-mode"].connect (() => {
-            update_layout (true);
-        });
-        notify["bottom-screen-left"].connect (() => {
-            update_layout (true);
-        });
-        notify["show-bottom-screen"].connect (() => {
-            update_layout (true);
-        });
-        notify["allow-rotation"].connect (() => {
-            update_layout (true);
-        });
-        notify["rotate-clockwise"].connect (() => {
-            update_layout (true);
-        });
+            update_view_names ();
 
-        update_layout (false);
+            if (layout_mode != SEPARATE_WINDOWS)
+                last_layout_mode = layout_mode;
+        });
+        notify["show-bottom-screen"].connect (update_view_names);
 
         var game_settings = new GameSettings (runner.game);
 
@@ -73,53 +55,18 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         settings.bind ("rotate-clockwise",   this, "rotate-clockwise",   DEFAULT);
     }
 
-    private void update_layout (bool animate) {
-        var metadata = runner.game.metadata as Metadata;
-        float gap = metadata.get_screen_gap ();
+    private void update_view_names () {
+        string name, secondary_name;
 
-        ScreenLayout layout;
-        ScreenLayout? secondary_layout = null;
-        string name = "";
-        string secondary_name = "";
-        switch (layout_mode) {
-            case VERTICAL:
-                if (allow_rotation && rotate_clockwise)
-                    layout = new VerticalLayout (gap, 90_DEG);
-                else if (allow_rotation)
-                    layout = new VerticalLayout (gap, 270_DEG);
-                else
-                    layout = new VerticalLayout (gap);
-                break;
-            case SIDE_BY_SIDE:
-                layout = new HorizontalLayout (bottom_screen_left);
-                break;
-            case SINGLE_SCREEN:
-                layout = new FocusLayout (
-                    show_bottom_screen ? TOUCH_ID : MAIN_ID, gap
-                );
-                break;
-            case SEPARATE_WINDOWS:
-                layout = new SingleLayout (
-                    show_bottom_screen ? TOUCH_ID : MAIN_ID
-                );
-                secondary_layout = new SingleLayout (
-                    show_bottom_screen ? MAIN_ID : TOUCH_ID
-                );
-                name = show_bottom_screen ? _("Bottom Screen") : _("Top Screen");
-                secondary_name = show_bottom_screen ? _("Top Screen") : _("Bottom Screen");
-                break;
-            default:
-                assert_not_reached ();
+        if (layout_mode == SEPARATE_WINDOWS) {
+            name = show_bottom_screen ? _("Bottom Screen") : _("Top Screen");
+            secondary_name = show_bottom_screen ? _("Top Screen") : _("Bottom Screen");
+        } else {
+            name = secondary_name = "";
         }
 
         runner.view_name = name;
-        runner.set_screen_layout (layout, animate);
-
         runner.secondary_view_name = secondary_name;
-        runner.set_secondary_screen_layout (secondary_layout, animate);
-
-        if (layout_mode != SEPARATE_WINDOWS)
-            last_layout_mode = layout_mode;
     }
 
     public override void secondary_view_closed () {
@@ -136,7 +83,7 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override bool drag_begin (int screen_id, double x, double y) {
-        if (screen_id != TOUCH_ID)
+        if (screen_id != ScreenSet.TOUCH_ID)
             return false;
 
         set_touch_state (true, x, y);

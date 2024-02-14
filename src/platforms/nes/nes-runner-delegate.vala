@@ -21,7 +21,7 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
         if (accessory == ZAPPER) {
             runner.uses_pointer = true;
-            runner.set_cursor (Runner.DEFAULT_SCREEN, CROSSHAIR);
+            runner.set_cursor (ScreenSet.DEFAULT_SCREEN, CROSSHAIR);
         }
 
         has_mic = yield proxy.get_has_mic ();

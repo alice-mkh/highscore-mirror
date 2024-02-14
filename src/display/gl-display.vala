@@ -17,9 +17,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (runner != null) {
                 runner.weak_unref (runner_weak_notify_cb);
 
-                runner.disconnect (screen_layout_id);
-                screen_layout_id = 0;
-
                 runner.disconnect (redraw_id);
                 redraw_id = 0;
 
@@ -32,25 +29,33 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (runner != null) {
                 runner.weak_ref (runner_weak_notify_cb);
 
-                if (secondary) {
-                    set_screen_layout (runner.get_secondary_screen_layout () ?? new SingleLayout (0), false);
+                if (screen_set != null) {
+                    screen_set.disconnect (screen_layout_id);
+                    screen_layout_id = 0;
+                }
 
-                    screen_layout_id = runner.secondary_screen_layout_changed.connect (animate => {
-                        set_screen_layout (runner.get_secondary_screen_layout () ?? new SingleLayout (0), animate);
+                screen_set = runner.screen_set;
+
+                if (secondary) {
+                    set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), false);
+
+                    screen_layout_id = screen_set.secondary_layout_changed.connect (animate => {
+                        set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), animate);
                     });
                 } else {
-                    set_screen_layout (runner.get_screen_layout (), false);
+                    set_screen_layout (screen_set.layout, false);
 
-                    screen_layout_id = runner.screen_layout_changed.connect (animate => {
-                        set_screen_layout (runner.get_screen_layout (), animate);
+                    screen_layout_id = screen_set.layout_changed.connect (animate => {
+                        set_screen_layout (screen_set.layout, animate);
                     });
                 }
+
+                screens = screen_set.get_screens ();
 
                 redraw_id = runner.redraw.connect (update_prev_frames => {
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
                     current_frame = runner.texture;
-                    screens = runner.get_screens ();
 
                     if (update_prev_frames)
                         this.update_prev_frames = true;
@@ -66,7 +71,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     current_frame = runner.texture;
                 }
 
-                screens = runner.get_screens ();
                 platform_filter = PlatformFilter.create_from_runner (runner);
             }
 
@@ -78,6 +82,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private Gdk.Texture? current_frame;
     private Gdk.Texture? last_frame;
+
+    private ScreenSet screen_set;
     private Screen[]? screens;
 
     private double aspect_ratio;
@@ -110,7 +116,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private Settings settings;
 
-    private bool last_bilinear_filtering;
+    private bool filter_changed;
 
     public bool bilinear_filtering { get; set; }
     public bool interframe_blending { get; set; }
@@ -121,7 +127,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings.bind ("bilinear-filtering", this, "bilinear-filtering", GET);
         settings.bind ("interframe-blending", this, "interframe-blending", GET);
 
-        notify["bilinear-filtering"].connect (queue_draw);
+        notify["bilinear-filtering"].connect (() => {
+            filter_changed = true;
+            queue_draw ();
+        });
         notify["interframe-blending"].connect (queue_draw);
         notify["top-inset"].connect (queue_draw);
         notify["bottom-inset"].connect (queue_draw);
@@ -235,9 +244,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (error != null)
             critical (error.message);
 
-        if (bilinear_filtering != last_bilinear_filtering) {
+        if (filter_changed) {
             update_filter ();
-            last_bilinear_filtering = bilinear_filtering;
+            filter_changed = false;
         }
 
         glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
@@ -649,8 +658,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public Gdk.Texture take_screenshot () {
         var renderer = get_native ().get_renderer ();
         var snapshot = new Gtk.Snapshot ();
-
-        var screens = runner.get_screens ();
 
         float screenshot_width, screenshot_height;
 
