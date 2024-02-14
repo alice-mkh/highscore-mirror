@@ -247,6 +247,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void draw_frame () {
+        if (current_frame == null)
+            return;
+
         bool frame_changed = current_frame != last_frame;
         last_frame = current_frame;
 
