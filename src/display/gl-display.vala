@@ -387,11 +387,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             var mvp = transform.to_matrix ();
 
-            Graphene.Vec2 texture_size = {};
+            Graphene.Vec2 texture_size = {}, target_size = {};
             texture_size.init (
                 last_width * screen.area.size.width,
                 last_height * screen.area.size.height
             );
+            target_size.init (result.width, result.height);
 
             bool blend_frames = has_last_frame && interframe_blending;
 
@@ -412,6 +413,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             shader.set_uniform_matrix ("u_mvp", mvp);
             shader.set_uniform_vec2 ("u_textureSize", texture_size);
+            shader.set_uniform_vec2 ("u_targetSize", target_size);
             shader.set_uniform_float ("u_opacity", (float) opacity);
 
             element_buffer.draw ();

@@ -8,7 +8,7 @@ void hs_main() {
   one = 1.0 / u_textureSize;
 
   // Resulting X pixel-coordinate of the pixel we're drawing.
-  mod_factor = uv.x * u_textureSize.x;
+  mod_factor = uv.x * u_targetSize.x;
 }
 
 #else // GRAGMENT
