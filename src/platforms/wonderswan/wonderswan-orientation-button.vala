@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.WonderSwan.OrientationButton : Adw.Bin {
-    public bool portrait { get; set; }
+    public bool rotated { get; set; }
 
     private Gtk.Button button;
 
@@ -13,18 +13,18 @@ public class Highscore.WonderSwan.OrientationButton : Adw.Bin {
         button.add_css_class ("orientation");
 
         button.clicked.connect (() => {
-            portrait = !portrait;
+            rotated = !rotated;
         });
 
         child = button;
 
         update_button ();
 
-        notify["portrait"].connect (update_button);
+        notify["rotated"].connect (update_button);
     }
 
     private void update_button () {
-        if (portrait) {
+        if (rotated) {
             button.add_css_class ("rotated");
             button.tooltip_text = _("Rotate to Landscape");
         } else {

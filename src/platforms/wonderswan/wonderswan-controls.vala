@@ -124,6 +124,6 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
             return;
 
         var delegate = runner.delegate as RunnerDelegate;
-        delegate.portrait = !delegate.portrait;
+        delegate.rotated = !delegate.rotated;
     }
 }

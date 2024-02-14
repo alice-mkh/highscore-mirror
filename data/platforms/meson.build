@@ -3,6 +3,7 @@ platform_settings = [
   'master-system',
   'nintendo-ds',
   'virtual-boy',
+  'wonderswan',
 ]
 
 foreach platform : platform_settings
