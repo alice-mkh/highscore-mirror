@@ -4,6 +4,11 @@ public class Highscore.GameView : Adw.Bin {
     public bool secondary { get; set; }
     public bool uses_pointer { get; private set; }
 
+    public int top_inset { get; set; }
+    public int bottom_inset { get; set; }
+    public int left_inset { get; set; }
+    public int right_inset { get; set; }
+
     private Runner _runner;
     public Runner runner {
         get { return _runner; }
@@ -57,8 +62,12 @@ public class Highscore.GameView : Adw.Bin {
         overflow = HIDDEN;
 
         display = new GLDisplay ();
-        bind_property ("runner",    display, "runner",    SYNC_CREATE);
-        bind_property ("secondary", display, "secondary", SYNC_CREATE);
+        bind_property ("runner",       display, "runner",       SYNC_CREATE);
+        bind_property ("secondary",    display, "secondary",    SYNC_CREATE);
+        bind_property ("top-inset",    display, "top-inset",    SYNC_CREATE);
+        bind_property ("bottom-inset", display, "bottom-inset", SYNC_CREATE);
+        bind_property ("left-inset",   display, "left-inset",   SYNC_CREATE);
+        bind_property ("right-inset",  display, "right-inset",  SYNC_CREATE);
 
         child = display;
 

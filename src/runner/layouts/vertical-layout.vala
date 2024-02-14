@@ -37,7 +37,10 @@ public class Highscore.VerticalLayout : ScreenLayout {
         }
     }
 
-    public override Result[] layout (float width, float height, float aspect_ratio, Screen[] screens) {
+    public override Result[] layout (ViewDimensions dimensions, float aspect_ratio, Screen[] screens) {
+        float width = dimensions.width - dimensions.left_inset - dimensions.right_inset;
+        float height = dimensions.height - dimensions.top_inset - dimensions.bottom_inset;
+
         float view_aspect_ratio = width / height;
         Result[] ret = {};
 
@@ -85,6 +88,10 @@ public class Highscore.VerticalLayout : ScreenLayout {
             float screen_height = Math.ceilf (screen_size);
 
             var transform = new Gsk.Transform ();
+
+            transform = transform.translate ({
+                dimensions.left_inset, dimensions.top_inset
+            });
 
             transform = transform.translate ({
                 Math.floorf ((width - screen_width) / 2),

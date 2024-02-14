@@ -71,7 +71,14 @@ public class Highscore.FocusLayout : ScreenLayout {
         return result;
     }
 
-    public override Result[] layout (float width, float height, float aspect_ratio, Screen[] screens) {
+    public override Result[] layout (ViewDimensions dimensions, float aspect_ratio, Screen[] screens) {
+        float top_inset = dimensions.top_inset;
+        float bottom_inset = dimensions.bottom_inset;
+        float left_inset = dimensions.left_inset;
+        float right_inset = dimensions.right_inset;
+        float width = dimensions.width - left_inset - right_inset;
+        float height = dimensions.height - top_inset - bottom_inset;
+
         var focused_screen_index = find_focused_screen_index (screens);
         if (focused_screen_index < 0)
             return {};
@@ -83,13 +90,16 @@ public class Highscore.FocusLayout : ScreenLayout {
         );
         float empty_area = (height - focused_result.height) / 2;
         focused_result.transform = focused_result.transform.translate ({
-            0, Math.floorf (empty_area)
+            left_inset, Math.floorf (empty_area) + top_inset
         });
 
-        float gap_size = screen_gap * focused_result.height; //float.max (0, screen_gap - empty_area);
+        float gap_size = float.max (
+            screen_gap * focused_result.height,
+            empty_area + float.max (top_inset, bottom_inset)
+        );
 
         Result[] prev_results = {};
-        float pos = float.min (empty_area, gap_size);
+        float pos = empty_area;
         for (int i = focused_screen_index - 1; i >= 0; i--) {
             var res = layout_screen (
                 screens[i], width, height, aspect_ratio
@@ -97,18 +107,22 @@ public class Highscore.FocusLayout : ScreenLayout {
 
             pos -= res.height + gap_size;
 
-            res.transform = res.transform.translate ({ 0, Math.floorf (pos) });
+            res.transform = res.transform.translate ({
+                left_inset, Math.floorf (pos) + top_inset
+            });
             prev_results += res;
         }
 
         Result[] next_results = {};
-        pos = height + float.max (0, gap_size - empty_area);
+        pos = height - empty_area + gap_size;
         for (int i = focused_screen_index + 1; i < screens.length; i++) {
             var res = layout_screen (
                 screens[i], width, height, aspect_ratio
             );
 
-            res.transform = res.transform.translate ({ 0, Math.floorf (pos) });
+            res.transform = res.transform.translate ({
+                left_inset, Math.floorf (pos) + top_inset
+            });
             next_results += res;
 
             pos += res.height + gap_size;

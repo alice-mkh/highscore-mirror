@@ -88,3 +88,24 @@ game-cover {
 library-grid-item:focus game-cover {
   outline: 5px solid alpha(@accent_color, .3);
 }
+
+.display {
+  background: black;
+  color: #f2f2f2;
+}
+
+.display .top-bar.raised {
+  background: alpha(#1f1f1f, .9);
+  color: white;
+}
+
+.display .top-bar.raised:backdrop {
+  background: alpha(#1f1f1f, .9);
+  color: white;
+}
+
+.display popover contents,
+.display popover arrow {
+  background: alpha(#1f1f1f, .9);
+  color: white;
+}

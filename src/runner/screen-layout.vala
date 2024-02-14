@@ -9,6 +9,15 @@ public abstract class Highscore.ScreenLayout : Object {
         Gsk.Transform transform;
     }
 
+    public struct ViewDimensions {
+        float width;
+        float height;
+        float top_inset;
+        float bottom_inset;
+        float left_inset;
+        float right_inset;
+    }
+
     public abstract void measure (
         float source_width,
         float source_height,
@@ -17,7 +26,7 @@ public abstract class Highscore.ScreenLayout : Object {
         out float height
     );
 
-    public abstract Result[] layout (float width, float height, float aspect_ratio, Screen[] screens);
+    public abstract Result[] layout (ViewDimensions dimensions, float aspect_ratio, Screen[] screens);
 
     private static Gsk.Transform interpolate_transform (Gsk.Transform a, Gsk.Transform b, double value) {
         var transform = new Gsk.Transform ();
@@ -57,8 +66,7 @@ public abstract class Highscore.ScreenLayout : Object {
         ScreenLayout? a_layout,
         ScreenLayout? b_layout,
         double value,
-        float width,
-        float height,
+        ViewDimensions dimensions,
         float aspect_ratio,
         Screen[] screens,
         out double[] opacities
@@ -68,7 +76,7 @@ public abstract class Highscore.ScreenLayout : Object {
         double[] ret_opacities = {};
 
         if (a_layout == null) {
-            var ret = b_layout.layout (width, height, aspect_ratio, screens);
+            var ret = b_layout.layout (dimensions, aspect_ratio, screens);
 
             foreach (var res in ret)
                 ret_opacities += res.visible ? 1 : 0;
@@ -78,7 +86,7 @@ public abstract class Highscore.ScreenLayout : Object {
         }
 
         if (b_layout == null) {
-            var ret = a_layout.layout (width, height, aspect_ratio, screens);
+            var ret = a_layout.layout (dimensions, aspect_ratio, screens);
 
             foreach (var res in ret)
                 ret_opacities += res.visible ? 1 : 0;
@@ -87,8 +95,8 @@ public abstract class Highscore.ScreenLayout : Object {
             return ret;
         }
 
-        var a = a_layout.layout (width, height, aspect_ratio, screens);
-        var b = b_layout.layout (width, height, aspect_ratio, screens);
+        var a = a_layout.layout (dimensions, aspect_ratio, screens);
+        var b = b_layout.layout (dimensions, aspect_ratio, screens);
 
         assert (a.length == b.length);
 

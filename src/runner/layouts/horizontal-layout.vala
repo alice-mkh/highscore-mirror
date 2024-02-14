@@ -26,7 +26,10 @@ public class Highscore.HorizontalLayout : ScreenLayout {
         height = source_height * max_screen_height;
     }
 
-    public override Result[] layout (float width, float height, float aspect_ratio, Screen[] screens) {
+    public override Result[] layout (ViewDimensions dimensions, float aspect_ratio, Screen[] screens) {
+        float width = dimensions.width - dimensions.left_inset - dimensions.right_inset;
+        float height = dimensions.height - dimensions.top_inset - dimensions.bottom_inset;
+
         float view_aspect_ratio = width / height;
         Result[] ret = {};
 
@@ -59,6 +62,10 @@ public class Highscore.HorizontalLayout : ScreenLayout {
 
             if (reversed)
                 pos -= screen_width;
+
+            transform = transform.translate ({
+                dimensions.left_inset, dimensions.top_inset
+            });
 
             transform = transform.translate ({
                 Math.floorf (pos),
