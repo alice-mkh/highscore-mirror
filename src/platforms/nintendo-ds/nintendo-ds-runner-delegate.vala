@@ -19,9 +19,9 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
 
         var top_screen    = new Screen (MAIN_ID,  {{ 0, 0    }, { 1, 0.5f }});
         var bottom_screen = new Screen (TOUCH_ID, {{ 0, 0.5f }, { 1, 0.5f }});
-        bottom_screen.cursor = CROSSHAIR;
 
         runner.set_screens ({ top_screen, bottom_screen });
+        runner.set_cursor (TOUCH_ID, CROSSHAIR);
 
         notify["layout-mode"].connect (() => {
             update_layout (true);

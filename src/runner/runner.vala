@@ -1,6 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.Runner : Object {
+    public const int DEFAULT_SCREEN = 0;
+
+    public enum CursorType {
+        DEFAULT,
+        CROSSHAIR,
+    }
+
     public signal void stopped (string? error);
     public signal void redraw (bool update_prev_frames);
     public signal void loading_snapshot (Snapshot snapshot);
@@ -36,6 +43,7 @@ public class Highscore.Runner : Object {
     private bool loading_state;
 
     private Screen[] screens;
+    private CursorType[] screen_cursors;
 
     public Runner (string core_name, Game game) {
         Object (game: game);
@@ -52,9 +60,9 @@ public class Highscore.Runner : Object {
         });
 
         set_screens ({
-            new Screen (0, {{ 0, 0 }, { 1, 1 }})
+            new Screen (DEFAULT_SCREEN, {{ 0, 0 }, { 1, 1 }})
         });
-        screen_layout = new SingleLayout (0);
+        screen_layout = new SingleLayout (DEFAULT_SCREEN);
 
         input_handler = new InputHandler (this);
 
@@ -336,9 +344,41 @@ public class Highscore.Runner : Object {
 
     public void set_screens (Screen[] screens) {
         this.screens = screens;
+
+        screen_cursors = {};
+        foreach (var screen in screens)
+            screen_cursors += CursorType.DEFAULT;
     }
 
     public Screen[] get_screens () {
         return screens;
+    }
+
+    public CursorType get_cursor (Screen screen) {
+        int index = -1;
+
+        for (int i = 0; i < screens.length; i++) {
+            if (screens[i] == screen) {
+                index = i;
+                break;
+            }
+        }
+
+        return screen_cursors[index];
+    }
+
+    public void set_cursor (int screen_id, CursorType cursor) {
+        int index = -1;
+
+        for (int i = 0; i < screens.length; i++) {
+            if (screens[i].id == screen_id) {
+                index = i;
+                break;
+            }
+        }
+
+        assert (index >= 0);
+
+        screen_cursors[index] = cursor;
     }
 }

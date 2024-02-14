@@ -54,7 +54,7 @@ public class Highscore.GameView : Adw.Bin {
     private Gtk.EventControllerMotion? motion_controller;
     private Gtk.GestureDrag? drag_gesture;
     private int? active_screen_id;
-    private Screen.CursorType current_cursor;
+    private Runner.CursorType current_cursor;
 
     construct {
         focusable = true;
@@ -101,7 +101,7 @@ public class Highscore.GameView : Adw.Bin {
         notify_property ("runner");
     }
 
-    private void update_cursor (Screen.CursorType cursor) {
+    private void update_cursor (Runner.CursorType cursor) {
         if (current_cursor == cursor)
             return;
 
@@ -130,7 +130,7 @@ public class Highscore.GameView : Adw.Bin {
 
             var screen = display.find_screen (x, y);
             if (screen != null)
-                update_cursor (screen.cursor);
+                update_cursor (runner.get_cursor (screen));
             else
                 update_cursor (DEFAULT);
         });
@@ -140,7 +140,7 @@ public class Highscore.GameView : Adw.Bin {
 
             var screen = display.find_screen (x, y);
             if (screen != null)
-                update_cursor (screen.cursor);
+                update_cursor (runner.get_cursor (screen));
             else
                 update_cursor (DEFAULT);
         });
@@ -167,7 +167,7 @@ public class Highscore.GameView : Adw.Bin {
             if (runner.drag_begin (screen.id, x, y)) {
                 active_screen_id = screen.id;
                 drag_gesture.set_state (CLAIMED);
-                update_cursor (screen.cursor);
+                update_cursor (runner.get_cursor (screen));
             } else {
                 drag_gesture.set_state (DENIED);
             }

@@ -19,14 +19,10 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
         accessory = yield proxy.get_accessory ();
 
-        var screen = new Screen (0, {{ 0, 0 }, { 1, 1 }});
-
         if (accessory == ZAPPER) {
             runner.uses_pointer = true;
-            screen.cursor = CROSSHAIR;
+            runner.set_cursor (Runner.DEFAULT_SCREEN, CROSSHAIR);
         }
-
-        runner.set_screens ({ screen });
 
         has_mic = yield proxy.get_has_mic ();
     }

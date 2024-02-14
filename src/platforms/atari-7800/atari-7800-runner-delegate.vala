@@ -40,10 +40,7 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
 
         if (controllers[0] == LIGHTGUN || controllers[1] == LIGHTGUN) {
             runner.uses_pointer = true;
-
-            var screen = new Screen (0, {{ 0, 0 }, { 1, 1 }});
-            screen.cursor = CROSSHAIR;
-            runner.set_screens ({ screen });
+            runner.set_cursor (Runner.DEFAULT_SCREEN, CROSSHAIR);
         }
     }
 
