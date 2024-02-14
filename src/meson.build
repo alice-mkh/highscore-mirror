@@ -138,9 +138,10 @@ highscore_sources = [
   'runner/runner-error.vala',
   'runner/runner-process.vala',
   'runner/runner-proxy.vala',
-  'runner/snapshot.vala',
   'runner/screen.vala',
   'runner/screen-layout.vala',
+
+  'snapshot/snapshot.vala',
 
   'utils/color-utils.vala',
   'utils/cue-sheet.vala',
