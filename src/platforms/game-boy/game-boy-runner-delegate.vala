@@ -9,6 +9,25 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
     private Settings settings;
 
+    private Graphene.Vec3 shader_colors[12];
+
+    private static Graphene.Vec3[] SOURCE_PALETTE = {
+        ColorUtils.rgb_to_vec3 (0xFFFFFF),
+        ColorUtils.rgb_to_vec3 (0xC6C6C6),
+        ColorUtils.rgb_to_vec3 (0x848484),
+        ColorUtils.rgb_to_vec3 (0x424242),
+
+        ColorUtils.rgb_to_vec3 (0xFF0000),
+        ColorUtils.rgb_to_vec3 (0xC60000),
+        ColorUtils.rgb_to_vec3 (0x840000),
+        ColorUtils.rgb_to_vec3 (0x420000),
+
+        ColorUtils.rgb_to_vec3 (0x00FF00),
+        ColorUtils.rgb_to_vec3 (0x00C600),
+        ColorUtils.rgb_to_vec3 (0x008400),
+        ColorUtils.rgb_to_vec3 (0x004200),
+    };
+
     construct {
         notify["palette"].connect (() => {
             var proxy = runner.platform_proxy as Proxy;
@@ -16,7 +35,18 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
             var colors = parse_palette_with_overrides (metadata, palette);
 
-            proxy.set_palette.begin (colors);
+            for (int i = 0; i < colors.length; i++) {
+                var vec = ColorUtils.rgb_to_vec3 (colors[i]);
+
+                shader_colors[i] = vec;
+
+                if (colors.length == 4) {
+                    shader_colors[i + 4] = vec;
+                    shader_colors[i + 8] = vec;
+                }
+            }
+
+            runner.redraw ();
         });
         notify["has-palettes"].connect (() => {
             if (has_palettes)
@@ -103,6 +133,12 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_model (model);
     }
 
+    public override void setup_shader (GLShader shader, int screen_id) {
+        shader.set_uniform_bool ("u_recolor", has_palettes);
+        shader.set_uniform_vec3_array ("u_sourcePalette", SOURCE_PALETTE);
+        shader.set_uniform_vec3_array ("u_targetPalette", shader_colors);
+    }
+
     public override Gtk.Widget? create_header_widget () {
         var metadata = runner.game.metadata as Metadata;
         var switcher = new PaletteSwitcher (metadata);
@@ -133,6 +169,13 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
                 }
 
                 has_palettes = true;
+
+                int[] colors = {};
+
+                foreach (var vec in SOURCE_PALETTE)
+                    colors += ColorUtils.vec3_to_rgb (vec);
+
+                proxy.set_palette.begin (colors);
 
                 break;
             case GAME_BOY_COLOR:

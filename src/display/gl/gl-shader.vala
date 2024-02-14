@@ -166,6 +166,25 @@ public class Highscore.GLShader : Object {
         );
     }
 
+    public void set_uniform_vec3_array (string name, Graphene.Vec3[] value) {
+        var location = glGetUniformLocation (program, name);
+
+        if (location < 0)
+            return;
+
+        float[] values = {};
+
+        foreach (var vec in value) {
+            values += vec.get_x ();
+            values += vec.get_y ();
+            values += vec.get_z ();
+        }
+
+        glProgramUniform3fv (
+            program, location, values.length, values
+        );
+    }
+
     public void set_uniform_vec4 (string name, Graphene.Vec4 value) {
         var location = glGetUniformLocation (program, name);
 

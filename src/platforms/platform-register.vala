@@ -103,6 +103,7 @@ private class Highscore.PlatformRegister : Object {
         platform.runner_delegate_type = typeof (GameBoy.RunnerDelegate);
         platform.metadata_type = typeof (GameBoy.Metadata);
         platform.properties_type = typeof (GameBoy.Properties);
+        platform.shader_path = "/org/gnome/World/Highscore2/platforms/game-boy/game-boy.glsl";
         add_platform (platform);
 
         platform = new Platform (
