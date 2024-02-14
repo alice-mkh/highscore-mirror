@@ -46,7 +46,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
                 }
             }
 
-            runner.redraw ();
+            runner.redraw (true);
         });
         notify["has-palettes"].connect (() => {
             if (has_palettes)

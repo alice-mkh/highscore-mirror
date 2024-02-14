@@ -12,10 +12,10 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
     construct {
         notify["stereo-mode"].connect (() => {
             update_layout ();
-            runner.redraw ();
+            runner.redraw (true);
         });
         notify["gray-colors"].connect (() => {
-            runner.redraw ();
+            runner.redraw (true);
         });
 
         var left_screen  = new Screen (LEFT_ID,  {{ 0, 0 }, { 1, 1 }});

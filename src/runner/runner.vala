@@ -2,7 +2,7 @@
 
 public class Highscore.Runner : Object {
     public signal void stopped (string? error);
-    public signal void redraw ();
+    public signal void redraw (bool update_prev_frames);
     public signal void loading_snapshot (Snapshot snapshot);
     public signal void screen_layout_changed (bool animate);
     public signal void secondary_screen_layout_changed (bool animate);
@@ -145,7 +145,7 @@ public class Highscore.Runner : Object {
             row_stride
         );
 
-        redraw ();
+        redraw (false);
     }
 
     private async File create_save_location () throws Error {
