@@ -103,7 +103,7 @@ private class Highscore.PlatformRegister : Object {
         platform.runner_delegate_type = typeof (GameBoy.RunnerDelegate);
         platform.metadata_type = typeof (GameBoy.Metadata);
         platform.properties_type = typeof (GameBoy.Properties);
-        platform.shader_path = "/org/gnome/World/Highscore2/platforms/game-boy/game-boy.glsl";
+        platform.filter_type = typeof (GameBoy.Filter);
         add_platform (platform);
 
         platform = new Platform (
@@ -237,7 +237,7 @@ private class Highscore.PlatformRegister : Object {
         platform.controls_type = typeof (VirtualBoy.Controls);
         platform.parser_type = typeof (VirtualBoy.Parser);
         platform.runner_delegate_type = typeof (VirtualBoy.RunnerDelegate);
-        platform.shader_path = "/org/gnome/World/Highscore2/platforms/virtual-boy/virtual-boy.glsl";
+        platform.filter_type = typeof (VirtualBoy.Filter);
         add_platform (platform);
 
         platform = new Platform.with_mime_types (

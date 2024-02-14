@@ -26,7 +26,5 @@ public class Highscore.RunnerDelegate : Object {
         return null;
     }
 
-    public virtual void setup_shader (GLShader shader, int screen_id) {}
-
     public virtual void secondary_view_closed () {}
 }

@@ -63,57 +63,6 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
         runner.set_screen_layout (layout, false);
     }
 
-    private Graphene.Matrix get_color_matrix (bool right_screen) {
-        Graphene.Matrix matrix = {};
-
-        float r = 1;
-        float g = gray_colors ? 1 : 0;
-        float b = gray_colors ? 1 : 0;
-
-        float r1 = 0, g1 = 0, b1 = 0, r2 = 0, g2 = 0, b2 = 0;
-        if (stereo_mode == LEFT_ONLY) {
-            r1 = r;
-            g1 = g;
-            b1 = b;
-        } else if (stereo_mode == RIGHT_ONLY) {
-            r2 = r;
-            g2 = g;
-            b2 = b;
-        } else if (stereo_mode == RED_BLUE) {
-            r1 = 1;
-            b2 = 1;
-        } else if (stereo_mode == RED_CYAN) {
-            r1 = 1;
-            g2 = 1;
-            b2 = 1;
-       } else {
-            if (right_screen) {
-                r2 = r;
-                g2 = g;
-                b2 = b;
-            } else {
-                r1 = r;
-                g1 = g;
-                b1 = b;
-            }
-        }
-
-        matrix.init_from_float ({
-            r1, g1, b1, 0,
-            0,  0,  0,  0,
-            r2, g2, b2, 0,
-            0,  0,  0,  1,
-        });
-
-        return matrix;
-    }
-
-    public override void setup_shader (GLShader shader, int screen_id) {
-        var matrix = get_color_matrix (screen_id == RIGHT_ID);
-
-        shader.set_uniform_matrix ("u_colorMatrix", matrix);
-    }
-
     public override Gtk.Widget? create_header_widget () {
         var switcher = new StereoSwitcher ();
 

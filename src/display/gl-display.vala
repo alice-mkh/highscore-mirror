@@ -67,11 +67,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 }
 
                 screens = runner.get_screens ();
+                platform_filter = PlatformFilter.create_from_runner (runner);
             }
 
             queue_draw ();
         }
     }
+
+    private PlatformFilter? platform_filter;
 
     private Gdk.Texture? current_frame;
     private Gdk.Texture? last_frame;
@@ -198,7 +201,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         last_texture = new GLTexture ();
 
         update_filter ();
-        create_platform_shader ();
+        create_platform_filter ();
 
         framebuffers = {};
         last_framebuffers = {};
@@ -281,8 +284,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             platform_shader.set_uniform_vec2 ("u_screenSize", size);
             platform_shader.set_uniform_bool ("u_flipped", flipped);
 
-            if (runner != null)
-                runner.delegate.setup_shader (platform_shader, screen.id);
+            if (platform_filter != null)
+                platform_filter.setup (platform_shader, screen.id);
 
             framebuffers[i].bind (GL_DRAW_FRAMEBUFFER);
             glViewport (0, 0, w, h);
@@ -606,23 +609,17 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         shader = new GLShader (context, @"$shared\n\n$main");
     }
 
-    private string? get_platform_shader_path () {
-        if (runner.game.platform.shader_path != null)
-            return runner.game.platform.shader_path;
-
-        if (runner.game.platform.parent != null)
-            return runner.game.platform.parent.shader_path;
-
-        return null;
-    }
-
-    private void create_platform_shader () {
+    private void create_platform_filter () {
         var shared_path = "/org/gnome/World/Highscore2/display/glsl/platform/shared.glsl";
-        var default_path = "/org/gnome/World/Highscore2/display/glsl/platform/default.glsl";
-        var platform_path = get_platform_shader_path ();
+        string main_path;
+
+        if (platform_filter == null)
+            main_path = "/org/gnome/World/Highscore2/display/glsl/platform/default.glsl";
+        else
+            main_path = platform_filter.get_path ();
 
         var shared = ResourceUtils.load_to_string (shared_path);
-        var main = ResourceUtils.load_to_string (platform_path ?? default_path);
+        var main = ResourceUtils.load_to_string (main_path);
 
         platform_shader = new GLShader (context, @"$shared\n\n$main");
     }
