@@ -7,6 +7,13 @@ public class Highscore.VirtualBoy.Filter : PlatformFilter {
     private Settings settings;
 
     construct {
+        notify["stereo-mode"].connect (() => {
+            changed ();
+        });
+        notify["gray-colors"].connect (() => {
+            changed ();
+        });
+
         settings = new Settings ("org.gnome.World.Highscore2.platforms.virtual-boy");
 
         settings.bind_with_mapping (

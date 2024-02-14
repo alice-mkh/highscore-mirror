@@ -10,9 +10,6 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings settings;
 
     construct {
-        notify["palette"].connect (() => {
-            runner.redraw (true);
-        });
         notify["has-palettes"].connect (() => {
             if (has_palettes)
                 settings.bind ("palette", this, "palette", DEFAULT);
@@ -137,3 +134,4 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 }
+

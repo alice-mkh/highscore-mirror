@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public abstract class Highscore.PlatformFilter : Object {
+    public signal void changed ();
+
     public Game game { get; construct; }
     public Runner? runner { get; construct; }
     public Snapshot? snapshot { get; construct; }

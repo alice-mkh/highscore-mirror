@@ -7,13 +7,6 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings settings;
 
     construct {
-        notify["stereo-mode"].connect (() => {
-            runner.redraw (true);
-        });
-        notify["gray-colors"].connect (() => {
-            runner.redraw (true);
-        });
-
         settings = new Settings ("org.gnome.World.Highscore2.platforms.virtual-boy");
 
         settings.bind_with_mapping (

@@ -41,6 +41,8 @@ public class Highscore.GameBoy.Filter : PlatformFilter {
                     shader_colors[i + 8] = vec;
                 }
             }
+
+            changed ();
         });
 
         if (runner != null) {

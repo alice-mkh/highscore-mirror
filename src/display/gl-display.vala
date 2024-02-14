@@ -52,13 +52,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                 screens = screen_set.get_screens ();
 
-                redraw_id = runner.redraw.connect (update_prev_frames => {
+                redraw_id = runner.redraw.connect (() => {
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
                     current_frame = runner.texture;
-
-                    if (update_prev_frames)
-                        this.update_prev_frames = true;
 
                     queue_draw ();
                 });
@@ -72,6 +69,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 }
 
                 platform_filter = PlatformFilter.create_from_runner (runner);
+
+                if (platform_filter != null) {
+                    platform_filter.changed.connect (() => {
+                        platform_filter_changed = true;
+
+                        queue_draw ();
+                    });
+                }
             }
 
             queue_draw ();
@@ -103,7 +108,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private GLFramebuffer[] framebuffers;
     private GLFramebuffer[] last_framebuffers;
 
-    private bool update_prev_frames;
     private bool skip_blend;
 
     private ScreenLayout screen_layout;
@@ -117,6 +121,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private Settings settings;
 
     private bool filter_changed;
+    private bool platform_filter_changed;
 
     public bool bilinear_filtering { get; set; }
     public bool interframe_blending { get; set; }
@@ -387,13 +392,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         draw_first_pass (texture, framebuffers, screens, layout_result);
 
-        if (update_prev_frames && last_texture != null) {
+        if (platform_filter_changed && last_texture != null) {
             draw_first_pass (
                 last_texture, last_framebuffers, screens, layout_result
             );
         }
 
-        update_prev_frames = false;
+        platform_filter_changed = false;
 
         attach_buffers ();
 
