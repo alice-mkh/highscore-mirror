@@ -25,7 +25,7 @@ public class Highscore.GameBoy.Filter : PlatformFilter {
     private Graphene.Vec3 shader_colors[12];
 
     construct {
-        settings = new GameSettings (runner.game).get_platform ();
+        settings = new GameSettings (game).get_platform ();
 
         notify["palette"].connect (() => {
             var metadata = game.metadata as Metadata;
@@ -71,7 +71,7 @@ public class Highscore.GameBoy.Filter : PlatformFilter {
                 var model_str = settings.get_string ("model");
                 model = Model.from_string (model_str);
             } else {
-                model = Model.get_auto_for_game (runner.game);
+                model = Model.get_auto_for_game (game);
             }
 
             has_palettes = model == GAME_BOY || model == GAME_BOY_POCKET;
