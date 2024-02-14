@@ -97,6 +97,7 @@ library-grid-item:focus game-cover {
 .display .top-bar.raised {
   background: alpha(#181818, .9);
   color: white;
+  box-shadow: 0 1px alpha(black, .9);
 }
 
 .display .top-bar.raised:backdrop {
