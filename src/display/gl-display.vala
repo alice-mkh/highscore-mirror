@@ -289,6 +289,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             int w = (int) Math.ceil (last_width * screen.area.size.width);
             int h = (int) Math.ceil (last_height * screen.area.size.height);
 
+            Graphene.Matrix mvp = {};
+            mvp.init_identity ();
+            mvp.scale (2, 2, 1);
+            mvp.translate ({ -1, -1, 0 });
+
             Graphene.Vec2 position = {}, size = {};
             position.init (screen.area.origin.x, screen.area.origin.y);
             size.init (screen.area.size.width, screen.area.size.height);
@@ -296,6 +301,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             platform_shader.set_uniform_vec2 ("u_screenPosition", position);
             platform_shader.set_uniform_vec2 ("u_screenSize", size);
             platform_shader.set_uniform_bool ("u_flipped", flipped);
+            platform_shader.set_uniform_matrix ("u_mvp", mvp);
 
             if (platform_filter != null)
                 platform_filter.setup (platform_shader, screen.id);

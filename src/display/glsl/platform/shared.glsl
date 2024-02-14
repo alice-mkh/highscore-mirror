@@ -28,6 +28,7 @@ _OUT_ vec2 screenUv;
 uniform vec2 u_screenPosition;
 uniform vec2 u_screenSize;
 uniform bool u_flipped;
+uniform mat4 u_mvp;
 
 void hs_main();
 
@@ -39,7 +40,7 @@ void main() {
 
   uv = u_screenPosition + uv * u_screenSize;
 
-  gl_Position = vec4(position * vec2(2, 2) - vec2(1, 1), 0, 1);
+  gl_Position = u_mvp * vec4(position, 0, 1);
 
   hs_main();
 }
