@@ -1,3 +1,6 @@
+// Adapted from https://github.com/hizzlekizzle/quark-shaders/tree/master/CRT-Simple.shader
+// License: GPL-2.0+
+
 #ifdef VERTEX
 
 _OUT_ vec2 one;

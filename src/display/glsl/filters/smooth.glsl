@@ -1,3 +1,6 @@
+// Adapted from https://github.com/hizzlekizzle/quark-shaders/tree/master/Bicubic.shader
+// License: GPL-2.0+
+
 #ifdef VERTEX
 
 void hs_main() {
