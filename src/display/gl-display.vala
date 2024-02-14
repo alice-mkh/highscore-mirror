@@ -96,7 +96,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private int last_width;
     private int last_height;
-    private double last_aspect_ratio;
 
     private GLVertexArray vertex_array;
     private GLVertexBuffer vertex_buffer;
@@ -328,11 +327,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int widget_height = get_height () * scale_factor;
 
         if (current_frame.width != last_width ||
-            current_frame.height != last_height ||
-            aspect_ratio != last_aspect_ratio) {
+            current_frame.height != last_height) {
             last_width = current_frame.width;
             last_height = current_frame.height;
-            last_aspect_ratio = aspect_ratio;
 
             for (int i = 0; i < screens.length; i++) {
                 var screen = screens[i];
