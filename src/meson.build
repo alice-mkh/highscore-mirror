@@ -146,7 +146,7 @@ highscore_sources = [
   'runner/screen-set.vala',
 
   'snapshot/snapshot.vala',
-#  'snapshot/snapshot-thumbnail.vala',
+  'snapshot/snapshot-thumbnail.vala',
 
   'utils/color-utils.vala',
   'utils/cue-sheet.vala',
