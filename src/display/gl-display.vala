@@ -344,11 +344,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 int h = (int) Math.ceil (last_height * screen.area.size.height);
 
                 framebuffers[i].bind ();
-                framebuffers[i].create_texture (w, h);
+                framebuffers[i].create_texture (
+                    w, h, GL_NEAREST, GL_NEAREST, GL_CLAMP_TO_BORDER
+                );
                 framebuffers[i].unbind ();
 
                 last_framebuffers[i].bind ();
-                last_framebuffers[i].create_texture (w, h);
+                last_framebuffers[i].create_texture (
+                    w, h, GL_NEAREST, GL_NEAREST, GL_CLAMP_TO_BORDER
+                );
                 last_framebuffers[i].unbind ();
             }
 

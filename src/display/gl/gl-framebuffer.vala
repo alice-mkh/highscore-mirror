@@ -45,7 +45,13 @@ public class Highscore.GLFramebuffer : Object {
         return texture;
     }
 
-    public void create_texture (int width, int height) {
+    public void create_texture (
+        int width,
+        int height,
+        GLenum min_filter,
+        GLenum mag_filter,
+        GLenum wrap
+    ) {
         if (texture > 0)
             glDeleteTextures (1, (GLuint[]) &texture);
 
@@ -57,10 +63,10 @@ public class Highscore.GLFramebuffer : Object {
             GL_RGBA, GL_UNSIGNED_BYTE, null
         );
 
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_BORDER);
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_BORDER);
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, (GLint) min_filter);
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, (GLint) mag_filter);
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, (GLint) wrap);
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, (GLint) wrap);
 
         glFramebufferTexture2D (
             GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0
