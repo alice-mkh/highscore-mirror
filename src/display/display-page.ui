@@ -27,7 +27,7 @@
                           <object class="AdwHeaderBar">
                             <child type="start">
                               <object class="GtkButton" id="back_button_loading">
-                                <property name="visible" bind-source="back_button" bind-property="sensitive" bind-flags="sync-create"/>
+                                <property name="visible" bind-source="back_button" bind-property="visible" bind-flags="sync-create"/>
                                 <property name="icon-name">go-previous-symbolic</property>
                                 <property name="tooltip-text" translatable="yes">Library</property>
                                 <property name="sensitive">False</property>
@@ -38,8 +38,8 @@
                             </child>
                             <child type="start">
                               <object class="GtkButton" id="library_add_button_loading">
-                                <property name="visible" bind-source="library_add_button_loading" bind-property="sensitive" bind-flags="sync-create"/>
-                                <property name="action-name">game.add-to-library</property>
+                                <property name="visible" bind-source="library_add_button" bind-property="visible" bind-flags="sync-create"/>
+                                <property name="sensitive">False</property>
                                 <property name="child">
                                   <object class="AdwButtonContent">
                                     <property name="icon-name">list-add-symbolic</property>

@@ -65,7 +65,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         window.notify["is-active"].connect (update_active);
         window.notify["visible-dialog"].connect (update_active);
 
-        update_actions ();
+        action_set_enabled ("game.exit", window is MainWindow);
     }
 
     protected override void unmap () {
@@ -76,21 +76,17 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         base.unmap ();
 
-        update_actions ();
+        action_set_enabled ("game.exit", false);
     }
 
     private void update_actions () {
-        var root = get_root ();
-
         bool error = stack.visible_child_name == "error";
-        bool main_window = root != null && root is MainWindow;
 
         action_set_enabled ("game.reset",      !loading && !error);
         action_set_enabled ("game.save-state", !loading && !error);
         action_set_enabled ("game.load-state", !loading && !error);
         action_set_enabled ("game.screenshot", !loading && !error);
         action_set_enabled ("game.properties", !loading && !error);
-        action_set_enabled ("game.exit",       !loading && main_window);
     }
 
     private void set_page (string page) {
@@ -170,6 +166,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     static construct {
         install_action ("game.exit", null, widget => {
             var self = widget as DisplayPage;
+
+            if (self.loading)
+                return;
 
             self.save_and_pop.begin ();
         });
