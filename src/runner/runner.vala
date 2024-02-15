@@ -324,7 +324,7 @@ public class Highscore.Runner : Object {
         int index = -1;
 
         for (int i = 0; i < screens.length; i++) {
-            if (screens[i] == screen) {
+            if (screens[i].id == screen.id) {
                 index = i;
                 break;
             }
