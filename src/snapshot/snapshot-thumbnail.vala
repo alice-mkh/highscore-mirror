@@ -47,8 +47,14 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
                 platform_filter = PlatformFilter.create_from_snapshot (snapshot);
 
-                if (platform_filter != null)
-                    platform_filter.changed.connect (queue_draw);
+                if (platform_filter != null) {
+                    platform_filter.changed.connect (() => {
+                        platform_filter_changed = true;
+                        queue_draw ();
+                    });
+                }
+
+                platform_filter_changed = true;
             }
 
             queue_draw ();
@@ -56,6 +62,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     }
 
     private PlatformFilter? platform_filter;
+    private bool platform_filter_changed;
 
     private Gdk.Texture? current_frame;
     private Gdk.Texture? last_frame;
@@ -68,6 +75,9 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     private int layout_width;
     private int layout_height;
 
+    private int last_layout_width;
+    private int last_layout_height;
+
     private double aspect_ratio;
     private bool flipped;
 
@@ -78,6 +88,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     private GLShader shader;
     private GLTexture texture;
     private GLFramebuffer framebuffer;
+
+    static construct {
+        set_css_name ("snapshot-thumbnail");
+    }
 
     private void set_screen_layout (ScreenLayout layout) {
         screen_layout = layout;
@@ -163,8 +177,6 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         int widget_height = get_height () * scale_factor;
 
         if (screen_layout_changed) {
-            screen_layout_changed = false;
-
             float w, h;
             screen_layout.measure (
                 current_frame.width, current_frame.height, screens, out w, out h
@@ -173,14 +185,20 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             layout_width = (int) Math.ceil (w);
             layout_height = (int) Math.ceil (h);
 
-            framebuffer.bind ();
-            framebuffer.create_texture (
-                layout_width, layout_height,
-                GL_LINEAR, GL_LINEAR, GL_CLAMP_TO_BORDER
-            );
-            framebuffer.unbind ();
+            if (last_layout_width != layout_width ||
+                last_layout_height != layout_height) {
+                framebuffer.bind ();
+                framebuffer.create_texture (
+                    layout_width, layout_height,
+                    GL_LINEAR, GL_LINEAR, GL_CLAMP_TO_BORDER
+                );
+                framebuffer.unbind ();
 
-            attach_buffers ();
+                attach_buffers ();
+
+                last_layout_width = layout_width;
+                last_layout_height = layout_height;
+            }
         }
 
         bool frame_changed = current_frame != last_frame;
@@ -205,70 +223,72 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             texture.unbind ();
         }
 
-        framebuffer.bind (GL_DRAW_FRAMEBUFFER);
+        if (frame_changed || screen_layout_changed || platform_filter_changed) {
+            framebuffer.bind (GL_DRAW_FRAMEBUFFER);
 
-        glViewport (0, 0, layout_width, layout_height);
+            glViewport (0, 0, layout_width, layout_height);
 
-        glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
-        glClear (GL_COLOR_BUFFER_BIT);
+            glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
+            glClear (GL_COLOR_BUFFER_BIT);
 
-        platform_shader.bind ();
-        platform_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
-        platform_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
+            platform_shader.bind ();
+            platform_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
+            platform_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
 
-        texture.bind ();
+            texture.bind ();
 
-        GLUtils.set_active_texture (0);
-        texture.set_params (GL_NEAREST, GL_NEAREST, GL_CLAMP_TO_EDGE);
-        platform_shader.set_uniform_int ("u_texture", 0);
+            GLUtils.set_active_texture (0);
+            texture.set_params (GL_NEAREST, GL_NEAREST, GL_CLAMP_TO_EDGE);
+            platform_shader.set_uniform_int ("u_texture", 0);
 
-        for (int i = 0; i < screens.length; i++) {
-            var screen = screens[i];
-            var result = layout_result[i];
+            for (int i = 0; i < screens.length; i++) {
+                var screen = screens[i];
+                var result = layout_result[i];
 
-            if (!result.visible)
-                continue;
+                if (!result.visible)
+                    continue;
 
-            var transform = new Gsk.Transform ();
-            transform = transform.translate ({ -1, 1 });
-            transform = transform.scale (2, -2);
-            transform = transform.scale (1.0f / layout_width, 1.0f / layout_height);
+                var transform = new Gsk.Transform ();
+                transform = transform.translate ({ -1, 1 });
+                transform = transform.scale (2, -2);
+                transform = transform.scale (1.0f / layout_width, 1.0f / layout_height);
 
-            transform = transform.translate ({ layout_width / 2.0f, layout_height / 2.0f });
-            transform = transform.rotate (result.angle);
-            transform = transform.translate ({ -layout_width / 2.0f, -layout_height / 2.0f });
+                transform = transform.translate ({ layout_width / 2.0f, layout_height / 2.0f });
+                transform = transform.rotate (result.angle);
+                transform = transform.translate ({ -layout_width / 2.0f, -layout_height / 2.0f });
 
-            transform = transform.transform (result.transform);
-            transform = transform.scale (result.width, result.height);
+                transform = transform.transform (result.transform);
+                transform = transform.scale (result.width, result.height);
 
-            Graphene.Rect rect = {{ 0, 0 }, { 1, 1 }};
-            var transformed_rect = transform.transform_bounds (rect);
+                Graphene.Rect rect = {{ 0, 0 }, { 1, 1 }};
+                var transformed_rect = transform.transform_bounds (rect);
 
-            if (!transformed_rect.intersection ({{ -1, -1 }, { 2, 2 }}, null))
-                continue;
+                if (!transformed_rect.intersection ({{ -1, -1 }, { 2, 2 }}, null))
+                    continue;
 
-            var mvp = transform.to_matrix ();
+                var mvp = transform.to_matrix ();
 
-            Graphene.Vec2 position = {}, size = {};
-            position.init (screen.area.origin.x, screen.area.origin.y);
-            size.init (screen.area.size.width, screen.area.size.height);
+                Graphene.Vec2 position = {}, size = {};
+                position.init (screen.area.origin.x, screen.area.origin.y);
+                size.init (screen.area.size.width, screen.area.size.height);
 
-            platform_shader.set_uniform_vec2 ("u_screenPosition", position);
-            platform_shader.set_uniform_vec2 ("u_screenSize", size);
-            platform_shader.set_uniform_bool ("u_flipped", !flipped);
-            platform_shader.set_uniform_matrix ("u_mvp", mvp);
+                platform_shader.set_uniform_vec2 ("u_screenPosition", position);
+                platform_shader.set_uniform_vec2 ("u_screenSize", size);
+                platform_shader.set_uniform_bool ("u_flipped", !flipped);
+                platform_shader.set_uniform_matrix ("u_mvp", mvp);
 
-            if (platform_filter != null)
-                platform_filter.setup (platform_shader, screen.id);
+                if (platform_filter != null)
+                    platform_filter.setup (platform_shader, screen.id);
 
-            element_buffer.draw ();
+                element_buffer.draw ();
+            }
+
+            texture.unbind ();
+            platform_shader.unbind ();
+            framebuffer.unbind (GL_DRAW_FRAMEBUFFER);
+
+            attach_buffers ();
         }
-
-        texture.unbind ();
-        platform_shader.unbind ();
-        framebuffer.unbind (GL_DRAW_FRAMEBUFFER);
-
-        attach_buffers ();
 
         glViewport (0, 0, widget_width, widget_height);
 
@@ -310,6 +330,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         framebuffer.unbind_texture ();
         shader.unbind ();
+
+        screen_layout_changed = false;
     }
 
     private void create_platform_filter () {
