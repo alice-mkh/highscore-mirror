@@ -51,6 +51,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 }
 
                 screens = screen_set.get_screens ();
+                screens_changed = true;
 
                 redraw_id = runner.redraw.connect (() => {
                     aspect_ratio = runner.get_aspect_ratio ();
@@ -77,6 +78,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                         queue_draw ();
                     });
                 }
+
+                platform_filter_recreated = true;
             }
 
             queue_draw ();
@@ -90,6 +93,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private ScreenSet screen_set;
     private Screen[]? screens;
+
+    private bool screens_changed;
 
     private double aspect_ratio;
     private bool flipped;
@@ -121,6 +126,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private bool filter_changed;
     private bool platform_filter_changed;
+    private bool platform_filter_recreated;
 
     public bool bilinear_filtering { get; set; }
     public bool interframe_blending { get; set; }
@@ -214,14 +220,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         last_texture = new GLTexture ();
 
         update_filter ();
-        create_platform_filter ();
 
         framebuffers = {};
         last_framebuffers = {};
-        for (int i = 0; i < screens.length; i++) {
-            framebuffers[i] = new GLFramebuffer ();
-            last_framebuffers[i] = new GLFramebuffer ();
-        }
     }
 
     public override void unrealize () {
@@ -237,8 +238,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         platform_shader = null;
         texture = null;
         last_texture = null;
-        framebuffers = null;
-        last_framebuffers = null;
+        framebuffers = {};
+        last_framebuffers = {};
 
         base.unrealize ();
     }
@@ -332,8 +333,24 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
 
+        if (screens_changed && screens != null && framebuffers.length != screens.length) {
+            framebuffers = {};
+            last_framebuffers = {};
+
+            for (int i = 0; i < screens.length; i++) {
+                framebuffers += new GLFramebuffer ();
+                last_framebuffers += new GLFramebuffer ();
+            }
+        }
+
+        if (platform_filter_recreated) {
+            create_platform_filter ();
+            platform_filter_recreated = false;
+        }
+
         if (current_frame.width != last_width ||
-            current_frame.height != last_height) {
+            current_frame.height != last_height ||
+            screens_changed) {
             last_width = current_frame.width;
             last_height = current_frame.height;
 
@@ -399,13 +416,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         draw_first_pass (texture, framebuffers, screens, layout_result);
 
-        if (platform_filter_changed && last_texture != null) {
+        if ((screens_changed || platform_filter_changed) && last_frame != null) {
             draw_first_pass (
                 last_texture, last_framebuffers, screens, layout_result
             );
         }
-
-        platform_filter_changed = false;
 
         attach_buffers ();
 
@@ -454,7 +469,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             );
             target_size.init (result.width, result.height);
 
-            bool blend_frames = last_texture != null && interframe_blending && !skip_blend;
+            bool blend_frames = last_frame != null && interframe_blending && !skip_blend;
 
             GLUtils.set_active_texture (0);
             framebuffers[indices[i]].bind_texture ();
@@ -502,6 +517,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
 
         skip_blend = false;
+        screens_changed = false;
+        platform_filter_changed = false;
     }
 
     private void transform_coords_do (
@@ -603,11 +620,43 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             current_frame = snapshot.get_screenshot ();
             skip_blend = true;
-
-            queue_draw ();
         } catch (Error e) {
             critical ("Failed to show snapshot: %s", e.message);
         }
+
+        if (runner == null) {
+            screen_set = ScreenSet.create (snapshot.game);
+            screens = screen_set.get_screens ();
+            screens_changed = true;
+
+            if (secondary) {
+                set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), false);
+
+                screen_layout_id = screen_set.secondary_layout_changed.connect (animate => {
+                    set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), animate);
+                });
+            } else {
+                set_screen_layout (screen_set.layout, false);
+
+                screen_layout_id = screen_set.layout_changed.connect (animate => {
+                    set_screen_layout (screen_set.layout, animate);
+                });
+            }
+
+            platform_filter = PlatformFilter.create_from_snapshot (snapshot);
+
+            if (platform_filter != null) {
+                platform_filter.changed.connect (() => {
+                    platform_filter_changed = true;
+
+                    queue_draw ();
+                });
+            }
+
+            platform_filter_recreated = true;
+        }
+
+        queue_draw ();
     }
 
     private void update_filter () {

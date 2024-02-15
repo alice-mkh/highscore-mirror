@@ -5,6 +5,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
+    private unowned Gtk.Stack header_stack;
+    [GtkChild]
+    private unowned Gtk.Revealer loading_revealer;
+    [GtkChild]
     private unowned GameView view;
     [GtkChild]
     private unowned Adw.Bin platform_area;
@@ -16,6 +20,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     public string window_title { get; private set; }
     public string subtitle { get; set; }
     public bool primary { get; set; }
+
+    public bool loading { get; set; }
 
     private SecondaryWindow? secondary_window;
 
@@ -40,8 +46,13 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         notify["title"].connect (update_title);
         notify["subtitle"].connect (update_title);
+        notify["loading"].connect (() => {
+            header_stack.visible_child_name = loading ? "loading" : "game";
+            loading_revealer.reveal_child = loading;
+            update_actions ();
+        });;
 
-        set_page ("loading");
+        loading = true;
 
         game.bind_property ("title", this, "title", SYNC_CREATE);
     }
@@ -54,7 +65,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         window.notify["is-active"].connect (update_active);
         window.notify["visible-dialog"].connect (update_active);
 
-        action_set_enabled ("game.exit", window is MainWindow);
+        update_actions ();
     }
 
     protected override void unmap () {
@@ -63,38 +74,34 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         window.notify["is-active"].disconnect (update_active);
         window.notify["visible-dialog"].disconnect (update_active);
 
-        action_set_enabled ("game.exit", false);
-
         base.unmap ();
+
+        update_actions ();
+    }
+
+    private void update_actions () {
+        var root = get_root ();
+
+        bool error = stack.visible_child_name == "error";
+        bool main_window = root != null && root is MainWindow;
+
+        action_set_enabled ("game.reset",      !loading && !error);
+        action_set_enabled ("game.save-state", !loading && !error);
+        action_set_enabled ("game.load-state", !loading && !error);
+        action_set_enabled ("game.screenshot", !loading && !error);
+        action_set_enabled ("game.properties", !loading && !error);
+        action_set_enabled ("game.exit",       !loading && main_window);
     }
 
     private void set_page (string page) {
         if (page == "game") {
             stack.visible_child_name = "game";
             view.grab_focus ();
-
-            action_set_enabled ("game.reset", true);
-            action_set_enabled ("game.save-state", true);
-            action_set_enabled ("game.load-state", true);
-            action_set_enabled ("game.screenshot", true);
-            action_set_enabled ("game.properties", true);
-        } else if (page == "loading") {
-            stack.visible_child_name = "loading";
-
-            action_set_enabled ("game.reset", false);
-            action_set_enabled ("game.save-state", false);
-            action_set_enabled ("game.load-state", false);
-            action_set_enabled ("game.screenshot", false);
-            action_set_enabled ("game.properties", false);
         } else if (page == "error") {
             stack.visible_child_name = "error";
-
-            action_set_enabled ("game.reset", false);
-            action_set_enabled ("game.save-state", false);
-            action_set_enabled ("game.load-state", false);
-            action_set_enabled ("game.screenshot", false);
-            action_set_enabled ("game.properties", false);
         }
+
+        update_actions ();
     }
 
     private async void save_and_pop () {
@@ -223,6 +230,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     public async void start_game () {
+        var snapshot = new Snapshot (game);
+        if (snapshot.is_valid ())
+            view.show_snapshot (snapshot);
+
         var cores = CoreRegister.get_register ().find_registrars_for_platform (
             game.platform.platform
         );
@@ -248,8 +259,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         });
 
         view.runner = runner;
-
-        var snapshot = new Snapshot (game);
+        view.grab_focus ();
 
         runner.screen_set.secondary_layout_changed.connect (() => {
             update_secondary_window ();
@@ -307,7 +317,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         runner.bind_property ("view-name", this, "subtitle", SYNC_CREATE);
 
-        set_page ("game");
+        loading = false;
 
         if (secondary_window != null)
             secondary_window.present ();
@@ -362,3 +372,4 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             window_title = _("%s (%s)").printf (title, subtitle);
     }
 }
+

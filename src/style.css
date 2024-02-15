@@ -109,3 +109,7 @@ library-grid-item:focus game-cover {
   background: alpha(#181818, .9);
   color: white;
 }
+
+.loading {
+  background: alpha(black, .5);
+}
