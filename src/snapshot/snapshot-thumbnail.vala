@@ -193,7 +193,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 layout_height,
                 0, 0, 0, 0,
             },
-            (float) aspect_ratio,
+            (float) current_frame.width / current_frame.height,
             screens
         );
 
@@ -285,6 +285,9 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         float widget_aspect_ratio = (float) widget_width / widget_height;
         float layout_aspect_ratio = (float) layout_width / layout_height;
+
+        layout_aspect_ratio *= (float) aspect_ratio;
+        layout_aspect_ratio /= (float) current_frame.width / current_frame.height;
 
         float w = 1, h = 1;
 
