@@ -7,6 +7,8 @@ private class Highscore.GameCover : Gtk.Widget {
     private Gtk.Image image;
 
     construct {
+        overflow = HIDDEN;
+
         image = new Gtk.Image () {
             halign = CENTER,
             valign = CENTER,
@@ -18,7 +20,19 @@ private class Highscore.GameCover : Gtk.Widget {
             if (game != null)
                 image.icon_name = game.platform.icon_name;
         });
+/*
+        image = new SnapshotThumbnail ();
+        image.set_parent (this);
 
+        notify["game"].connect (() => {
+            var thumb = image as SnapshotThumbnail;
+
+            if (game != null)
+                thumb.snapshot = new Snapshot (game);
+            else
+                thumb.snapshot = null;
+        });
+*/
         notify["width-for-height"].connect (queue_resize);
     }
 

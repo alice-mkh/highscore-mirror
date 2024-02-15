@@ -134,4 +134,3 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 }
-

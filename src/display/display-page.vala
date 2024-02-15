@@ -50,7 +50,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             header_stack.visible_child_name = loading ? "loading" : "game";
             loading_revealer.reveal_child = loading;
             update_actions ();
-        });;
+        });
 
         loading = true;
 
@@ -372,4 +372,3 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             window_title = _("%s (%s)").printf (title, subtitle);
     }
 }
-
