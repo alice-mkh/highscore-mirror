@@ -23,20 +23,46 @@ public class Highscore.GLTexture : Object {
 
     public void upload (Gdk.Texture texture) {
         var downloader = new Gdk.TextureDownloader (texture);
-        downloader.set_format (R8G8B8A8_PREMULTIPLIED);
+
+        var format = texture.get_format ();
+
+        int pixel_size;
+        GLenum gl_format, internal_format;
+
+        switch (format) {
+            case R8G8B8:
+                pixel_size = 3;
+                gl_format = GL_RGB;
+                internal_format = GL_RGB;
+                break;
+            case R8G8B8A8_PREMULTIPLIED:
+                pixel_size = 4;
+                gl_format = GL_RGBA;
+                internal_format = GL_RGBA;
+                break;
+            case B8G8R8A8_PREMULTIPLIED:
+                pixel_size = 4;
+                gl_format = GL_BGRA;
+                internal_format = GL_RGBA;
+                break;
+            default:
+                error ("Unknown texture format: %d", format);
+        }
+
+        downloader.set_format (format);
 
         size_t stride;
         var bytes = downloader.download_bytes (out stride);
 
-        glPixelStorei (GL_UNPACK_ROW_LENGTH, (GLint) stride / 4);
+        glPixelStorei (GL_UNPACK_ROW_LENGTH, (GLint) stride / pixel_size);
         glTexImage2D (
             GL_TEXTURE_2D,
             0,
-            GL_RGBA,
+            (GLint) internal_format,
             texture.width,
             texture.height,
             0,
-            GL_RGBA,
+            gl_format,
             GL_UNSIGNED_BYTE,
             (GLvoid[]) bytes.get_data ()
         );
