@@ -45,6 +45,10 @@ public class Highscore.GameBoy.Filter : PlatformFilter {
             changed ();
         });
 
+        notify["has-palettes"].connect (() => {
+            changed ();
+        });
+
         if (runner != null) {
             var delegate = runner.delegate as RunnerDelegate;
 
