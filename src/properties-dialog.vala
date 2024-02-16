@@ -99,6 +99,12 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
         if (type == Type.NONE)
             return null;
 
-        return Object.new (type, game: game) as PlatformProperties;
+        return Object.new (
+            type, dialog: this, game: game
+        ) as PlatformProperties;
+    }
+
+    public void reset_height () {
+        content_height = -1;
     }
 }

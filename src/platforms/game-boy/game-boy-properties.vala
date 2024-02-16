@@ -24,6 +24,8 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
         notify["model"].connect (() => {
             sgb_group.visible = model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2;
+
+            dialog.reset_height ();
         });
 
         settings.bind ("model", this, "model", DEFAULT);
@@ -32,6 +34,12 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
     static construct {
         install_property_action ("gb.model", "model");
+    }
+
+    protected override void map () {
+        base.map ();
+
+        dialog.reset_height ();
     }
 
     private void setup_model_group () {
