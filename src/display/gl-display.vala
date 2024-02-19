@@ -170,6 +170,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (screen_layout_animation.state == PLAYING)
             screen_layout_animation.skip ();
 
+        screens_changed = true;
+
         if (!animate) {
             screen_layout = layout;
             prev_screen_layout = null;
