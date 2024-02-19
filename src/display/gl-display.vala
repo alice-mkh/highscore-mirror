@@ -384,10 +384,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             {
                 widget_width,
                 widget_height,
-                top_inset,
-                bottom_inset,
-                left_inset,
-                right_inset,
+                top_inset * scale_factor,
+                bottom_inset * scale_factor,
+                left_inset * scale_factor,
+                right_inset * scale_factor,
             },
             (float) aspect_ratio,
             screens,
@@ -441,14 +441,19 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             transform = transform.scale (2, -2);
             transform = transform.scale (1.0f / widget_width, 1.0f / widget_height);
 
+            float top = top_inset * scale_factor;
+            float bottom = bottom_inset * scale_factor;
+            float left = left_inset * scale_factor;
+            float right = right_inset * scale_factor;
+
             transform = transform.translate ({
-                left_inset + (widget_width - left_inset - right_inset) / 2.0f,
-                top_inset + (widget_height - top_inset - bottom_inset) / 2.0f
+                left + (widget_width - left - right) / 2.0f,
+                top + (widget_height - top - bottom) / 2.0f
             });
             transform = transform.rotate (result.angle);
             transform = transform.translate ({
-                -left_inset - (widget_width - left_inset - right_inset) / 2.0f,
-                -top_inset - (widget_height - top_inset - bottom_inset) / 2.0f
+                -left - (widget_width - left - right) / 2.0f,
+                -top - (widget_height - top - bottom) / 2.0f
             });
 
             transform = transform.transform (result.transform);
