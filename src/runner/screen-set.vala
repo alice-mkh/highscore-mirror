@@ -5,8 +5,11 @@ public class Highscore.ScreenSet : Object {
 
     public signal void layout_changed (bool animate);
     public signal void secondary_layout_changed (bool animate);
+    public signal void filter_changed ();
 
     public Game game { get; construct; }
+    public Runner? runner { get; construct; }
+    public Snapshot? snapshot { get; construct; }
 
     public ScreenLayout layout { get; set; }
     public ScreenLayout? secondary_layout { get; set; }
@@ -21,15 +24,36 @@ public class Highscore.ScreenSet : Object {
         };
     }
 
-    public static ScreenSet? create (Game game) {
+    public virtual string? get_filter_path () {
+        return null;
+    }
+
+    public virtual void setup_filter (GLShader shader, int screen_id) {
+    }
+
+    private static ScreenSet? create (
+        Game game,
+        Runner? runner,
+        Snapshot? snapshot
+    ) {
         var type = game.platform.screen_set_type;
 
         if (type == Type.NONE && game.platform.parent != null)
             type = game.platform.parent.screen_set_type;
 
         if (type == Type.NONE)
-            return new ScreenSet ();
+            type = typeof (ScreenSet);
 
-        return Object.new (type, game: game) as ScreenSet;
+        return Object.new (
+            type, game: game, runner: runner, snapshot: snapshot
+        ) as ScreenSet;
+    }
+
+    public static ScreenSet? create_from_runner (Runner runner) {
+        return create (runner.game, runner, null);
+    }
+
+    public static ScreenSet? create_from_snapshot (Snapshot snapshot) {
+        return create (snapshot.game, null, snapshot);
     }
 }

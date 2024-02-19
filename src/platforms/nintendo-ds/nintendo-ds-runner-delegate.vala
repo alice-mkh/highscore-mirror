@@ -12,9 +12,6 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings settings;
 
     construct {
-        runner.uses_pointer = true;
-        runner.set_cursor (ScreenSet.TOUCH_ID, CROSSHAIR);
-
         notify["layout-mode"].connect (() => {
             update_view_names ();
 
@@ -53,6 +50,11 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", DEFAULT);
         settings.bind ("allow-rotation",     this, "allow-rotation",     DEFAULT);
         settings.bind ("rotate-clockwise",   this, "rotate-clockwise",   DEFAULT);
+    }
+
+    public override async void before_load () throws Error {
+        runner.uses_pointer = true;
+        runner.set_cursor (ScreenSet.TOUCH_ID, CROSSHAIR);
     }
 
     private void update_view_names () {

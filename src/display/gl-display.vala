@@ -69,15 +69,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     current_frame = runner.texture;
                 }
 
-                platform_filter = PlatformFilter.create_from_runner (runner);
+                screen_set.filter_changed.connect (() => {
+                    platform_filter_changed = true;
 
-                if (platform_filter != null) {
-                    platform_filter.changed.connect (() => {
-                        platform_filter_changed = true;
-
-                        queue_draw ();
-                    });
-                }
+                    queue_draw ();
+                });
 
                 platform_filter_recreated = true;
             }
@@ -85,8 +81,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             queue_draw ();
         }
     }
-
-    private PlatformFilter? platform_filter;
 
     private Gdk.Texture? current_frame;
     private Gdk.Texture? last_frame;
@@ -304,8 +298,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             platform_shader.set_uniform_bool ("u_flipped", flipped);
             platform_shader.set_uniform_matrix ("u_mvp", mvp);
 
-            if (platform_filter != null)
-                platform_filter.setup (platform_shader, screen.id);
+            screen_set.setup_filter (platform_shader, screen.id);
 
             framebuffers[i].bind (GL_DRAW_FRAMEBUFFER);
             glViewport (0, 0, w, h);
@@ -630,7 +623,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
 
         if (runner == null) {
-            screen_set = ScreenSet.create (snapshot.game);
+            screen_set = ScreenSet.create_from_snapshot (snapshot);
             screens = screen_set.get_screens ();
             screens_changed = true;
 
@@ -648,15 +641,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 });
             }
 
-            platform_filter = PlatformFilter.create_from_snapshot (snapshot);
+            screen_set.filter_changed.connect (() => {
+                platform_filter_changed = true;
 
-            if (platform_filter != null) {
-                platform_filter.changed.connect (() => {
-                    platform_filter_changed = true;
-
-                    queue_draw ();
-                });
-            }
+                queue_draw ();
+            });
 
             platform_filter_recreated = true;
         }
@@ -688,10 +677,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         var shared_path = "/org/gnome/World/Highscore2/display/glsl/platform/shared.glsl";
         string main_path;
 
-        if (platform_filter == null)
+        main_path = screen_set.get_filter_path ();
+
+        if (main_path == null)
             main_path = "/org/gnome/World/Highscore2/display/glsl/platform/default.glsl";
-        else
-            main_path = platform_filter.get_path ();
 
         var shared = ResourceUtils.load_to_string (shared_path);
         var main = ResourceUtils.load_to_string (main_path);

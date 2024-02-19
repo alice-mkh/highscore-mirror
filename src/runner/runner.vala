@@ -54,17 +54,17 @@ public class Highscore.Runner : Object {
             stopped (error);
         });
 
-        screen_set = ScreenSet.create (game);
+        input_handler = new InputHandler (this);
+
+        delegate = create_delegate ();
+
+        screen_set = ScreenSet.create_from_runner (this);
 
         screens = screen_set.get_screens ();
 
         screen_cursors = {};
         foreach (var screen in screens)
             screen_cursors += CursorType.DEFAULT;
-
-        input_handler = new InputHandler (this);
-
-        delegate = create_delegate ();
     }
 
     private RunnerDelegate create_delegate () {

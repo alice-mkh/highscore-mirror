@@ -101,7 +101,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
                 has_palettes = true;
 
-                proxy.set_palette.begin (Filter.SOURCE_PALETTE);
+                proxy.set_palette.begin (ScreenSet.SOURCE_PALETTE);
 
                 break;
             case GAME_BOY_COLOR:

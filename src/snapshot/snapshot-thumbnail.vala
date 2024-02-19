@@ -12,7 +12,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             _snapshot = value;
 
             if (snapshot != null) {
-                screen_set = ScreenSet.create (snapshot.game);
+                screen_set = ScreenSet.create_from_snapshot (snapshot);
 
                 if (secondary) {
                     set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0));
@@ -45,14 +45,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                     critical ("Failed to show snapshot: %s", e.message);
                 }
 
-                platform_filter = PlatformFilter.create_from_snapshot (snapshot);
-
-                if (platform_filter != null) {
-                    platform_filter.changed.connect (() => {
-                        platform_filter_changed = true;
-                        queue_draw ();
-                    });
-                }
+                screen_set.filter_changed.connect (() => {
+                    platform_filter_changed = true;
+                    queue_draw ();
+                });
 
                 platform_filter_changed = true;
             }
@@ -61,7 +57,6 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         }
     }
 
-    private PlatformFilter? platform_filter;
     private bool platform_filter_changed;
 
     private Gdk.Texture? current_frame;
@@ -277,8 +272,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 platform_shader.set_uniform_bool ("u_flipped", !flipped);
                 platform_shader.set_uniform_matrix ("u_mvp", mvp);
 
-                if (platform_filter != null)
-                    platform_filter.setup (platform_shader, screen.id);
+                screen_set.setup_filter (platform_shader, screen.id);
 
                 element_buffer.draw ();
             }
@@ -338,10 +332,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         var shared_path = "/org/gnome/World/Highscore2/display/glsl/platform/shared.glsl";
         string main_path;
 
-        if (platform_filter == null)
+        main_path = screen_set.get_filter_path ();
+
+        if (main_path == null)
             main_path = "/org/gnome/World/Highscore2/display/glsl/platform/default.glsl";
-        else
-            main_path = platform_filter.get_path ();
 
         var shared = ResourceUtils.load_to_string (shared_path);
         var main = ResourceUtils.load_to_string (main_path);

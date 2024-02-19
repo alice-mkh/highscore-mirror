@@ -12,7 +12,6 @@ highscore_sources = [
   'display/display-page.vala',
   'display/game-view.vala',
   'display/gl-display.vala',
-  'display/platform-filter.vala',
   'display/screenshot.vala',
   'display/secondary-window.vala',
 
@@ -42,7 +41,6 @@ highscore_sources = [
   'platforms/fds/fds-runner-delegate.vala',
 
   'platforms/game-boy/game-boy-controls.vala',
-  'platforms/game-boy/game-boy-filter.vala',
   'platforms/game-boy/game-boy-metadata.vala',
   'platforms/game-boy/game-boy-model.vala',
   'platforms/game-boy/game-boy-overrides.vala',
@@ -52,6 +50,7 @@ highscore_sources = [
   'platforms/game-boy/game-boy-properties.vala',
   'platforms/game-boy/game-boy-proxy.vala',
   'platforms/game-boy/game-boy-runner-delegate.vala',
+  'platforms/game-boy/game-boy-screen-set.vala',
 
   'platforms/game-boy-advance/game-boy-advance-controls.vala',
 
@@ -95,7 +94,6 @@ highscore_sources = [
   'platforms/super-nes/super-nes-controls.vala',
 
   'platforms/virtual-boy/virtual-boy-controls.vala',
-  'platforms/virtual-boy/virtual-boy-filter.vala',
   'platforms/virtual-boy/virtual-boy-parser.vala',
   'platforms/virtual-boy/virtual-boy-runner-delegate.vala',
   'platforms/virtual-boy/virtual-boy-screen-set.vala',
