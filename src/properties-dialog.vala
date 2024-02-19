@@ -9,6 +9,10 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
     [GtkChild]
     private unowned Gtk.Box main_box;
 
+    public bool interframe_blending { get; set; }
+
+    private Settings settings;
+
     public PropertiesDialog (Game game) {
         Object (game: game);
     }
@@ -18,6 +22,10 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
 
         if (platform_props != null)
             main_box.append (platform_props);
+
+        settings = new GameSettings (game).get_common ();
+
+        settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
     }
 
     static construct {

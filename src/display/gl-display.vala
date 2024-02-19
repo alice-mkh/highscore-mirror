@@ -22,6 +22,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                 runner.disconnect (load_id);
                 load_id = 0;
+
+                game_settings = null;
             }
 
             _runner = value;
@@ -76,6 +78,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 });
 
                 platform_filter_recreated = true;
+
+                game_settings = new GameSettings (runner.game).get_common ();
+                game_settings.bind ("interframe-blending", this, "interframe-blending", GET);
             }
 
             queue_draw ();
@@ -117,6 +122,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private ulong screen_layout_id;
 
     private Settings settings;
+    private Settings game_settings;
 
     private bool filter_changed;
     private bool platform_filter_changed;
@@ -129,7 +135,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings = new Settings ("org.gnome.World.Highscore2");
 
         settings.bind ("bilinear-filtering", this, "bilinear-filtering", GET);
-        settings.bind ("interframe-blending", this, "interframe-blending", GET);
 
         notify["bilinear-filtering"].connect (() => {
             filter_changed = true;

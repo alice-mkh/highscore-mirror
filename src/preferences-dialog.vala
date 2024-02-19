@@ -6,7 +6,6 @@ public class Highscore.PreferencesDialog: Adw.PreferencesDialog {
     public bool pause_when_inactive { get; set; }
 
     public bool bilinear_filtering { get; set; }
-    public bool interframe_blending { get; set; }
 
     private Settings settings;
 
@@ -17,7 +16,6 @@ public class Highscore.PreferencesDialog: Adw.PreferencesDialog {
         settings.bind ("pause-when-inactive", this, "pause-when-inactive", DEFAULT);
 
         settings.bind ("bilinear-filtering", this, "bilinear-filtering", DEFAULT);
-        settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
     }
 
     static construct {

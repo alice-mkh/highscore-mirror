@@ -41,12 +41,6 @@
                 <property name="active" bind-source="HighscorePreferencesDialog" bind-property="bilinear-filtering" bind-flags="bidirectional"/>
               </object>
             </child>
-            <child>
-              <object class="AdwSwitchRow">
-                <property name="title" translatable="yes">Interframe Blending</property>
-                <property name="active" bind-source="HighscorePreferencesDialog" bind-property="interframe-blending" bind-flags="bidirectional"/>
-              </object>
-            </child>
           </object>
         </child>
       </object>
