@@ -1,11 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
-    private Hs.GameBoyModel model;
-
-    public bool has_palettes { get; private set; }
+    public Hs.GameBoyModel model { get; private set; }
     public string palette { get; set; }
-    public bool sgb_border { get; set; }
+    public bool has_palettes { get; private set; }
 
     private Settings settings;
 
@@ -16,12 +14,6 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             else
                 Settings.unbind (this, "palette");
         });
-        notify["sgb-border"].connect (() => {
-            var proxy = runner.platform_proxy as Proxy;
-
-            if (proxy != null)
-                proxy.set_show_sgb_borders.begin (sgb_border);
-        });
 
         settings = new GameSettings (runner.game).get_platform ();
 
@@ -29,14 +21,6 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             var model = Model.get_auto_for_game (runner.game);
             settings.set_string ("model", Model.to_string (model));
         }
-
-        settings.bind ("sgb-border", this, "sgb-border", DEFAULT);
-    }
-
-    public override async void after_load () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
-
-        proxy.set_show_sgb_borders.begin (sgb_border);
     }
 
     public override async void before_reset () throws Error {
