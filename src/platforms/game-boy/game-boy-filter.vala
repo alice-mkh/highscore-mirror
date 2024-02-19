@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameBoy.Filter : PlatformFilter {
-    public static int[] source_palette = {
+    public const int[] SOURCE_PALETTE = {
         0xFFFFFF, 0xC6C6C6, 0x848484, 0x424242,
         0xFF0000, 0xC60000, 0x840000, 0x420000,
         0x00FF00, 0x00C600, 0x008400, 0x004200,
