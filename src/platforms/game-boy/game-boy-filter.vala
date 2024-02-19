@@ -1,21 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameBoy.Filter : PlatformFilter {
-    public static Graphene.Vec3[] source_palette = {
-        ColorUtils.rgb_to_vec3 (0xFFFFFF),
-        ColorUtils.rgb_to_vec3 (0xC6C6C6),
-        ColorUtils.rgb_to_vec3 (0x848484),
-        ColorUtils.rgb_to_vec3 (0x424242),
-
-        ColorUtils.rgb_to_vec3 (0xFF0000),
-        ColorUtils.rgb_to_vec3 (0xC60000),
-        ColorUtils.rgb_to_vec3 (0x840000),
-        ColorUtils.rgb_to_vec3 (0x420000),
-
-        ColorUtils.rgb_to_vec3 (0x00FF00),
-        ColorUtils.rgb_to_vec3 (0x00C600),
-        ColorUtils.rgb_to_vec3 (0x008400),
-        ColorUtils.rgb_to_vec3 (0x004200),
+    public static int[] source_palette = {
+        0xFFFFFF, 0xC6C6C6, 0x848484, 0x424242,
+        0xFF0000, 0xC60000, 0x840000, 0x420000,
+        0x00FF00, 0x00C600, 0x008400, 0x004200,
     };
 
     public string palette { get; set; }
@@ -90,8 +79,7 @@ public class Highscore.GameBoy.Filter : PlatformFilter {
 
     public override void setup (GLShader shader, int screen_id) {
         shader.set_uniform_bool ("u_recolor", has_palettes);
-        shader.set_uniform_vec3_array ("u_sourcePalette", source_palette);
-        shader.set_uniform_vec3_array ("u_targetPalette", shader_colors);
+        shader.set_uniform_vec3_array ("u_palette", shader_colors);
     }
 
     private static int[] parse_palette_with_overrides (Metadata metadata, string str) {

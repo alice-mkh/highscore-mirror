@@ -6,8 +6,7 @@ void hs_main() {
 #else // FRAGMENT
 
 uniform bool u_recolor;
-uniform vec3 u_sourcePalette[12];
-uniform vec3 u_targetPalette[12];
+uniform vec3 u_palette[12];
 
 vec4 hs_main() {
   if (!u_recolor)
@@ -15,12 +14,37 @@ vec4 hs_main() {
 
   vec3 rgb = hs_texture(uv).rgb;
 
-  for (int i = 0; i < 12; i++) {
-    if (rgb == u_sourcePalette[i])
-      return vec4(u_targetPalette[i], 1);
-  }
+  int r = int(rgb.r * 255.0);
+  int g = int(rgb.g * 255.0);
+  int b = int(rgb.b * 255.0);
 
-  return vec4(rgb, 1);
+  int layer, brightness;
+
+  if (b > 0)
+    layer = 0;
+  else if (r > 0)
+    layer = 1;
+  else if (g > 0)
+    layer = 2;
+
+  if (layer == 2)
+    brightness = g;
+  else
+    brightness = r;
+
+  if (brightness == 0xFF)
+    return vec4(u_palette[layer * 4], 1);
+
+  if (brightness == 0xC6)
+    return vec4(u_palette[layer * 4 + 1], 1);
+
+  if (brightness == 0x84)
+    return vec4(u_palette[layer * 4 + 2], 1);
+
+  if (brightness == 0x42)
+    return vec4(u_palette[layer * 4 + 3], 1);
+
+  return vec4(1, 0, 1, 1);
 }
 
 #endif

@@ -101,12 +101,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
                 has_palettes = true;
 
-                int[] colors = {};
-
-                foreach (var vec in Filter.source_palette)
-                    colors += ColorUtils.vec3_to_rgb (vec);
-
-                proxy.set_palette.begin (colors);
+                proxy.set_palette.begin (Filter.source_palette);
 
                 break;
             case GAME_BOY_COLOR:
