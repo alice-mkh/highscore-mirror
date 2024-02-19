@@ -5,6 +5,8 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
     [GtkChild]
     private unowned Adw.PreferencesGroup model_group;
     [GtkChild]
+    private unowned Adw.PreferencesGroup gb_group;
+    [GtkChild]
     private unowned Adw.PreferencesGroup sgb_group;
 
     private Settings settings;
@@ -28,6 +30,11 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
     static construct {
         install_property_action ("gb.model", "model");
+        install_action ("gb.palette", null, widget => {
+            var self = widget as Properties;
+
+            self.dialog.push_page (new PalettePage (self.game));
+        });
     }
 
     protected override void map () {
@@ -55,11 +62,17 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
                 model_group.add (row);
 
+                if (m == GAME_BOY || m == GAME_BOY_POCKET)
+                    gb_group.visible = true;
+
                 if (m == SUPER_GAME_BOY || m == SUPER_GAME_BOY_2)
                     sgb_group.visible = true;
             }
         } else {
             var m = models[0];
+
+            if (m == GAME_BOY || m == GAME_BOY_POCKET)
+                gb_group.visible = true;
 
             if (m == SUPER_GAME_BOY || m == SUPER_GAME_BOY_2)
                 sgb_group.visible = true;
@@ -67,6 +80,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
             model_group.visible = false;
         }
 
-        visible = model_group.visible || sgb_group.visible;
+        visible = model_group.visible || gb_group.visible || sgb_group.visible;
     }
 }

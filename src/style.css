@@ -8,24 +8,6 @@
   padding-right: 0px;
 }
 
-.palettes-box {
-  margin: 12px;
-}
-
-.palettes-box > .heading {
-  margin-top: 12px;
-  margin-bottom: 6px;
-}
-
-.palettes-box > flowbox > flowboxchild {
-  border-radius: 6px;
-  padding: 0;
-}
-
-.palettes-box > flowbox > flowboxchild:selected {
-  box-shadow: 0 0 0 4px var(--accent-color), 0 0 0 1px var(--popover-bg-color);
-}
-
 button.orientation > image {
   transition: transform 250ms ease;
 }
@@ -218,4 +200,22 @@ rumble-indicator {
   -gtk-icon-size: 120px;
   min-width: 128px;
   min-height: 128px;
+}
+
+row.palette {
+  min-height: 42px;
+  padding: 6px;
+  padding-left: 12px;
+}
+
+row.palette > box {
+  border-spacing: 6px;
+}
+
+palette-preview {
+  border-radius: 6px;
+}
+
+snapshot-thumbnail.palette {
+  background: none;
 }

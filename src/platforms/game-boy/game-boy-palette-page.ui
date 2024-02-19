@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreGameBoyPalettePage" parent="AdwNavigationPage">
+    <property name="title" translatable="yes">Palette</property>
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+        <child type="top">
+          <object class="AdwBin" id="thumbnail_bar">
+            <style>
+              <class name="toolbar"/>
+            </style>
+            <property name="child">
+              <object class="HighscoreSnapshotThumbnail" id="thumbnail">
+                <property name="width-request">160</property>
+                <property name="height-request">144</property>
+                <property name="halign">center</property>
+                <style>
+                  <class name="palette"/>
+                  <class name="card"/>
+                </style>
+              </object>
+            </property>
+          </object>
+        </child>
+        <property name="content">
+          <object class="AdwPreferencesPage">
+            <child>
+              <object class="AdwPreferencesGroup">
+                <child>
+                  <object class="GtkListBox" id="simple_list">
+                    <property name="selection-mode">none</property>
+                    <style>
+                      <class name="boxed-list"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup" id="special_group">
+                <property name="visible">False</property>
+                <property name="title" translatable="yes">Special</property>
+                <child>
+                  <object class="GtkListBox" id="special_list">
+                    <property name="selection-mode">none</property>
+                    <style>
+                      <class name="boxed-list"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <property name="title" translatable="yes">Game Boy Color</property>
+                <child>
+                  <object class="GtkListBox" id="gbc_list">
+                    <property name="selection-mode">none</property>
+                    <style>
+                      <class name="boxed-list"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <property name="title" translatable="yes">Super Game Boy</property>
+                <child>
+                  <object class="GtkListBox" id="sgb_list">
+                    <property name="selection-mode">none</property>
+                    <style>
+                      <class name="boxed-list"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

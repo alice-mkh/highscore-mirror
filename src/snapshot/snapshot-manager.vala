@@ -4,13 +4,14 @@ public class Highscore.SnapshotManager : Object {
     private const uint MAX_AUTOSAVES = 5;
 
     public Game game { get; construct; }
+    public bool readonly { get; construct; }
 
     private ListStore snapshots;
 
     private static Regex new_snapshot_regex = null;
 
-    public SnapshotManager (Game game) {
-        Object (game: game);
+    public SnapshotManager (Game game, bool readonly = false) {
+        Object (game: game, readonly: readonly);
     }
 
     private File get_save_dir () {
@@ -60,12 +61,6 @@ public class Highscore.SnapshotManager : Object {
         } catch (Error e) {
             critical ("Failed to enumerate snapshots: %s", e.message);
         }
-
-        try {
-            yield trim_autosaves ();
-        } catch (Error e) {
-            critical ("Failed to trim autosaves: %s", e.message);
-        }
     }
 
     public Snapshot? get_latest () {
@@ -96,7 +91,7 @@ public class Highscore.SnapshotManager : Object {
         return snapshot;
     }
 
-    public async Snapshot save_snapshot (Runner runner, bool automatic) throws Error {
+    public async Snapshot save_snapshot (Runner runner, bool automatic) throws Error requires (!readonly) {
         var snapshot = create_snapshot ();
 
         string? name = null;
@@ -113,6 +108,9 @@ public class Highscore.SnapshotManager : Object {
     }
 
     public async void trim_autosaves () throws Error {
+        if (readonly)
+            return;
+
         uint n = snapshots.get_n_items ();
         uint n_autosaves = MAX_AUTOSAVES;
 
@@ -134,7 +132,7 @@ public class Highscore.SnapshotManager : Object {
 
     }
 
-    public async void delete_snapshot (Snapshot snapshot) throws Error {
+    public async void delete_snapshot (Snapshot snapshot) throws Error requires (!readonly) {
          uint index;
          if (!snapshots.find (snapshot, out index)) {
              critical ("Trying to delete a nonexistent snapshot");

@@ -47,18 +47,6 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_model (model);
     }
 
-    public override Gtk.Widget? create_header_widget (FullscreenView view) {
-        var metadata = runner.game.metadata as Metadata;
-        var switcher = new PaletteSwitcher (metadata);
-
-        switcher.track_fullscreen (view);
-
-        bind_property ("has-palettes", switcher, "visible", SYNC_CREATE);
-        bind_property ("palette", switcher, "palette", SYNC_CREATE | BIDIRECTIONAL);
-
-        return switcher;
-    }
-
     private async void reset_model () throws Error {
         var proxy = runner.platform_proxy as Proxy;
 

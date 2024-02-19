@@ -8,6 +8,8 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
     private unowned Adw.ToastOverlay toast_overlay;
     [GtkChild]
     private unowned Gtk.Box main_box;
+    [GtkChild]
+    private unowned Adw.NavigationView nav_view;
 
     public bool interframe_blending { get; set; }
 
@@ -48,6 +50,10 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
             var self = widget as PropertiesDialog;
             self.remove_custom_cover.begin ();
         });
+    }
+
+    public void push_page (Adw.NavigationPage page) {
+        nav_view.push (page);
     }
 
     private async void edit_title () {
