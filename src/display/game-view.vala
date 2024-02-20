@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameView : Adw.Bin {
+    private const int CURSOR_HIDE_TIMEOUT = 1000;
+
     public bool secondary { get; set; }
     public bool uses_pointer { get; private set; }
 
@@ -56,6 +58,8 @@ public class Highscore.GameView : Adw.Bin {
     private int? active_screen_id;
     private Runner.CursorType current_cursor;
 
+    private uint cursor_timeout_id;
+
     construct {
         focusable = true;
 
@@ -85,9 +89,48 @@ public class Highscore.GameView : Adw.Bin {
             runner.key_released ((int) keycode - 8);
         });
         add_controller (controller);
+
+        motion_controller = new Gtk.EventControllerMotion ();
+        motion_controller.enter.connect ((x, y) => {
+            if (uses_pointer && active_screen_id == null) {
+                var screen = display.find_screen (x, y);
+                if (screen != null)
+                    update_cursor (runner.get_cursor (screen));
+                else
+                    update_cursor (DEFAULT);
+            }
+
+            if (current_cursor == DEFAULT)
+                cursor_moved ();
+        });
+        motion_controller.motion.connect ((x, y) => {
+            if (uses_pointer && active_screen_id == null) {
+                var screen = display.find_screen (x, y);
+                if (screen != null)
+                    update_cursor (runner.get_cursor (screen));
+                else
+                    update_cursor (DEFAULT);
+            }
+
+            if (current_cursor == DEFAULT)
+                cursor_moved ();
+        });
+        motion_controller.leave.connect (() => {
+            if (uses_pointer && active_screen_id == null) {
+                update_cursor (DEFAULT);
+            }
+
+            if (current_cursor == DEFAULT)
+                display.cursor = null;
+        });
+
+        add_controller (motion_controller);
     }
 
     ~GameView () {
+        if (cursor_timeout_id > 0)
+            Source.remove (cursor_timeout_id);
+
         if (runner != null)
             runner.weak_unref (runner_weak_notify_cb);
     }
@@ -113,45 +156,36 @@ public class Highscore.GameView : Adw.Bin {
                 break;
             case CROSSHAIR:
                 display.cursor = new Gdk.Cursor.from_name ("crosshair", null);
+
+                if (cursor_timeout_id > 0) {
+                    Source.remove (cursor_timeout_id);
+                    cursor_timeout_id = 0;
+                }
+
                 break;
             default:
                 assert_not_reached ();
         }
     }
 
+    private void cursor_moved () {
+        if (current_cursor != DEFAULT)
+            return;
+
+        display.cursor = null;
+
+        if (cursor_timeout_id > 0)
+            Source.remove (cursor_timeout_id);
+
+        cursor_timeout_id = Timeout.add_once (CURSOR_HIDE_TIMEOUT, () => {
+            display.cursor = new Gdk.Cursor.from_name ("none", null);
+            cursor_timeout_id = 0;
+        });
+    }
+
     private void connect_pointer () {
         if (uses_pointer)
             return;
-
-        motion_controller = new Gtk.EventControllerMotion ();
-        motion_controller.enter.connect ((x, y) => {
-            if (active_screen_id != null)
-                return;
-
-            var screen = display.find_screen (x, y);
-            if (screen != null)
-                update_cursor (runner.get_cursor (screen));
-            else
-                update_cursor (DEFAULT);
-        });
-        motion_controller.motion.connect ((x, y) => {
-            if (active_screen_id != null)
-                return;
-
-            var screen = display.find_screen (x, y);
-            if (screen != null)
-                update_cursor (runner.get_cursor (screen));
-            else
-                update_cursor (DEFAULT);
-        });
-        motion_controller.leave.connect (() => {
-            if (active_screen_id != null)
-                return;
-
-            update_cursor (DEFAULT);
-        });
-
-        add_controller (motion_controller);
 
         drag_gesture = new Gtk.GestureDrag ();
         drag_gesture.drag_begin.connect ((x, y) => {
@@ -220,9 +254,6 @@ public class Highscore.GameView : Adw.Bin {
     private void disconnect_pointer () {
         if (!uses_pointer)
             return;
-
-        remove_controller (motion_controller);
-        motion_controller = null;
 
         remove_controller (drag_gesture);
         drag_gesture = null;
