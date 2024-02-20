@@ -31,11 +31,16 @@ public class Highscore.ScreenSet : Object {
     public virtual void setup_filter (GLShader shader, int screen_id) {
     }
 
-    private static ScreenSet? create (
-        Game game,
+    public static ScreenSet? create (
         Runner? runner,
         Snapshot? snapshot
-    ) {
+    ) requires (runner != null || snapshot != null) {
+        Game game;
+        if (runner != null)
+            game = runner.game;
+        else
+            game = snapshot.game;
+
         var type = game.platform.screen_set_type;
 
         if (type == Type.NONE && game.platform.parent != null)
@@ -47,13 +52,5 @@ public class Highscore.ScreenSet : Object {
         return Object.new (
             type, game: game, runner: runner, snapshot: snapshot
         ) as ScreenSet;
-    }
-
-    public static ScreenSet? create_from_runner (Runner runner) {
-        return create (runner.game, runner, null);
-    }
-
-    public static ScreenSet? create_from_snapshot (Snapshot snapshot) {
-        return create (snapshot.game, null, snapshot);
     }
 }

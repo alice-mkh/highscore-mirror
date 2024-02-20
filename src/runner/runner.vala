@@ -10,6 +10,8 @@ public class Highscore.Runner : Object {
     public signal void redraw ();
     public signal void loading_snapshot (Snapshot snapshot);
 
+    public bool block_redraw { get; set; }
+
     public Game game { get; construct; }
 
     public bool uses_pointer { get; set; }
@@ -40,7 +42,9 @@ public class Highscore.Runner : Object {
     private Screen[] screens;
     private CursorType[] screen_cursors;
 
-    public Runner (string core_name, Game game) {
+    private Snapshot? initial_snapshot;
+
+    public Runner (string core_name, Game game, Snapshot? initial_snapshot) {
         Object (game: game);
 
         this.core_name = core_name;
@@ -58,7 +62,7 @@ public class Highscore.Runner : Object {
 
         delegate = create_delegate ();
 
-        screen_set = ScreenSet.create_from_runner (this);
+        screen_set = ScreenSet.create (this, initial_snapshot);
 
         screens = screen_set.get_screens ();
 
@@ -151,7 +155,8 @@ public class Highscore.Runner : Object {
             row_stride
         );
 
-        redraw ();
+        if (!block_redraw)
+            redraw ();
     }
 
     private async File create_save_location () throws Error {
@@ -160,7 +165,7 @@ public class Highscore.Runner : Object {
         return tmp_dir.get_child ("save");
     }
 
-    public async void start (Snapshot? initial_snapshot) throws Error requires (!running) {
+    public async void start () throws Error requires (!running) {
         yield start_process ();
 
         yield delegate.before_load ();
@@ -219,7 +224,8 @@ public class Highscore.Runner : Object {
 
         loading_state = true;
 
-        loading_snapshot (snapshot);
+        if (!block_redraw)
+            loading_snapshot (snapshot);
 
         if (reload_data) {
             var old_save_location = save_location;

@@ -56,19 +56,27 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 screens_changed = true;
 
                 redraw_id = runner.redraw.connect (() => {
+                    last_frame = current_frame;
+
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
                     current_frame = runner.texture;
+
+                    frame_changed = true;
 
                     queue_draw ();
                 });
 
                 load_id = runner.loading_snapshot.connect (show_snapshot);
 
-                if (runner.running) {
+                if (runner.texture != null) {
+                    last_frame = current_frame;
+
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
                     current_frame = runner.texture;
+
+                    frame_changed = true;
                 }
 
                 screen_set.filter_changed.connect (() => {
@@ -111,7 +119,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private GLFramebuffer[] framebuffers;
     private GLFramebuffer[] last_framebuffers;
 
-    private bool skip_blend;
+    private bool frame_changed;
 
     private ScreenLayout screen_layout;
     private ScreenLayout? prev_screen_layout;
@@ -326,10 +334,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (current_frame == null)
             return;
 
-        bool frame_changed = current_frame != last_frame;
-
-        last_frame = current_frame;
-
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
 
@@ -474,7 +478,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             );
             target_size.init (result.width, result.height);
 
-            bool blend_frames = last_frame != null && interframe_blending && !skip_blend;
+            bool blend_frames = last_frame != null && interframe_blending;
 
             GLUtils.set_active_texture (0);
             framebuffers[indices[i]].bind_texture ();
@@ -509,7 +513,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         shader.unbind ();
 
-        if (frame_changed && last_texture != null) {
+        if (frame_changed && last_frame != null) {
             for (int i = 0; i < screens.length; i++) {
                 var tmp = last_framebuffers[i];
                 last_framebuffers[i] = framebuffers[i];
@@ -521,7 +525,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             texture = tmp;
         }
 
-        skip_blend = false;
+        frame_changed = false;
         screens_changed = false;
         platform_filter_changed = false;
     }
@@ -624,13 +628,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             );
 
             current_frame = snapshot.get_screenshot ();
-            skip_blend = true;
+            last_frame = null;
+
+            frame_changed = true;
         } catch (Error e) {
             critical ("Failed to show snapshot: %s", e.message);
         }
 
         if (runner == null) {
-            screen_set = ScreenSet.create_from_snapshot (snapshot);
+            screen_set = ScreenSet.create (null, snapshot);
             screens = screen_set.get_screens ();
             screens_changed = true;
 

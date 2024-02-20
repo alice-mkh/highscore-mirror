@@ -54,11 +54,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         settings.bind ("palette", this, "palette", GET);
         settings.bind ("sgb-border", this, "sgb-border", GET);
 
-        if (runner != null) {
-            var delegate = runner.delegate as RunnerDelegate;
-
-            delegate.bind_property ("model", this, "model", SYNC_CREATE);
-        } else if (snapshot != null) {
+        if (snapshot != null) {
             try {
                 var metadata = snapshot.get_metadata ();
                 var model_str = metadata.get_string ("Game Boy", "Model");
@@ -68,13 +64,16 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
                 critical ("Failed to parse GB model from snapshot");
                 model = GAME_BOY;
             }
-        } else {
-            if (settings.get_user_value ("model") != null) {
-                var model_str = settings.get_string ("model");
-                model = Model.from_string (model_str);
-            } else {
-                model = Model.get_auto_for_game (game);
+
+            if (runner != null) {
+                var delegate = runner.delegate as RunnerDelegate;
+
+                delegate.bind_property ("model", this, "model", DEFAULT);
             }
+        } else if (runner != null) {
+            var delegate = runner.delegate as RunnerDelegate;
+
+            delegate.bind_property ("model", this, "model", SYNC_CREATE);
         }
     }
 

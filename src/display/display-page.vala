@@ -244,7 +244,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             return;
         }
 
-        runner = new Runner (cores[0].filename, game);
+        runner = new Runner (cores[0].filename, game, snapshot);
         runner.stopped.connect (error => {
             view.runner = null;
             runner = null;
@@ -270,7 +270,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         update_secondary_window ();
 
         try {
-            yield runner.start (snapshot);
+            yield runner.start ();
         } catch (Error e) {
             error_page.title = _("Unable to run the game");
             error_page.description = _("Failed to start the game: %s").printf (e.message);
@@ -315,6 +315,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         platform_area.visible = platform_area.child != null;
 
         runner.bind_property ("view-name", this, "subtitle", SYNC_CREATE);
+
+        runner.block_redraw = false;
 
         loading = false;
 
