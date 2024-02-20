@@ -16,6 +16,8 @@
       <summary>Bilinear Filtering</summary>
       <description>Whether to smooth the game view.</description>
     </key>
+  </schema>
+  <schema id="org.gnome.World.Highscore2.game" path="/org/gnome/World/Highscore2/game/">
     <key name="interframe-blending" type="b">
       <default>false</default>
       <summary>Interframe Blending</summary>
