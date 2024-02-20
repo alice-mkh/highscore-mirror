@@ -86,6 +86,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 });
 
                 platform_filter_recreated = true;
+                platform_filter_changed = true;
 
                 game_settings = new GameSettings (runner.game).get_common ();
                 game_settings.bind ("interframe-blending", this, "interframe-blending", GET);
@@ -347,10 +348,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             }
         }
 
-        if (platform_filter_recreated) {
+        if (platform_filter_recreated)
             create_platform_filter ();
-            platform_filter_recreated = false;
-        }
 
         if (current_frame.width != last_width ||
             current_frame.height != last_height ||
@@ -413,6 +412,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         });
 
         if (frame_changed) {
+            if (last_frame != null) {
+                for (int i = 0; i < screens.length; i++) {
+                    var tmp = last_framebuffers[i];
+                    last_framebuffers[i] = framebuffers[i];
+                    framebuffers[i] = tmp;
+                }
+
+                var tmp = last_texture;
+                last_texture = texture;
+                texture = tmp;
+            }
+
             texture.bind ();
             texture.upload (current_frame);
             texture.unbind ();
@@ -513,21 +524,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         shader.unbind ();
 
-        if (frame_changed && last_frame != null) {
-            for (int i = 0; i < screens.length; i++) {
-                var tmp = last_framebuffers[i];
-                last_framebuffers[i] = framebuffers[i];
-                framebuffers[i] = tmp;
-            }
-
-            var tmp = last_texture;
-            last_texture = texture;
-            texture = tmp;
-        }
-
         frame_changed = false;
         screens_changed = false;
         platform_filter_changed = false;
+        platform_filter_recreated = false;
     }
 
     private void transform_coords_do (
