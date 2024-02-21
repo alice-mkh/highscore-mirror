@@ -41,6 +41,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                     );
 
                     current_frame = snapshot.get_screenshot ();
+                    frame_changed = true;
                 } catch (Error e) {
                     critical ("Failed to show snapshot: %s", e.message);
                 }
@@ -60,7 +61,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     private bool platform_filter_changed;
 
     private Gdk.Texture? current_frame;
-    private Gdk.Texture? last_frame;
+    private bool frame_changed;
 
     private ScreenSet screen_set;
     private Screen[]? screens;
@@ -75,6 +76,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
     private double aspect_ratio;
     private bool flipped;
+
+    private bool context_recreated;
 
     private GLVertexArray vertex_array;
     private GLVertexBuffer vertex_buffer;
@@ -130,13 +133,17 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         shader = new GLShader (get_context (), shader_src);
 
         framebuffer = new GLFramebuffer ();
+
+        context_recreated = true;
     }
 
     public override void unrealize () {
         make_current ();
 
-        if (get_error () != null)
+        if (get_error () != null) {
+            base.unrealize ();
             return;
+        }
 
         vertex_array = null;
         vertex_buffer = null;
@@ -171,7 +178,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
 
-        if (screen_layout_changed) {
+        if (screen_layout_changed || context_recreated) {
             float w, h;
             screen_layout.measure (
                 current_frame.width, current_frame.height, screens, out w, out h
@@ -181,7 +188,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             layout_height = (int) Math.ceil (h);
 
             if (last_layout_width != layout_width ||
-                last_layout_height != layout_height) {
+                last_layout_height != layout_height ||
+                context_recreated) {
                 framebuffer.bind ();
                 framebuffer.create_texture (
                     layout_width, layout_height,
@@ -196,10 +204,6 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             }
         }
 
-        bool frame_changed = current_frame != last_frame;
-
-        last_frame = current_frame;
-
         var layout_result = screen_layout.layout (
             {
                 layout_width,
@@ -212,13 +216,16 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         assert (screens.length == layout_result.length);
 
-        if (frame_changed) {
+        if (frame_changed || context_recreated) {
             texture.bind ();
             texture.upload (current_frame);
             texture.unbind ();
         }
 
-        if (frame_changed || screen_layout_changed || platform_filter_changed) {
+        if (frame_changed ||
+            screen_layout_changed ||
+            platform_filter_changed ||
+            context_recreated) {
             framebuffer.bind (GL_DRAW_FRAMEBUFFER);
 
             glViewport (0, 0, layout_width, layout_height);
@@ -325,7 +332,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         framebuffer.unbind_texture ();
         shader.unbind ();
 
+        frame_changed = false;
         screen_layout_changed = false;
+        platform_filter_changed = false;
+        context_recreated = false;
     }
 
     private void create_platform_filter () {
