@@ -101,6 +101,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     private async void save_and_pop () {
+        if (loading && stack.visible_child_name == "game")
+            return;
+
         yield save_and_close ();
 
         activate_action ("navigation.pop", null);
@@ -166,9 +169,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     static construct {
         install_action ("game.exit", null, widget => {
             var self = widget as DisplayPage;
-
-            if (self.loading)
-                return;
 
             self.save_and_pop.begin ();
         });
