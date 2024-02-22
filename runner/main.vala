@@ -1,5 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+using Highscore;
+
 int main (string[] args) {
     Intl.bindtextdomain (Config.GETTEXT_PACKAGE, Config.GNOMELOCALEDIR);
     Intl.bind_textdomain_codeset (Config.GETTEXT_PACKAGE, "UTF-8");
@@ -10,12 +12,12 @@ int main (string[] args) {
     Environment.set_variable ("PULSE_PROP_media.role", "game", true);
     Environment.set_variable ("PULSE_PROP_application.icon_name", Config.APPLICATION_ID, true);
 
-    Highscore.ProcessUtils.set_parent_death_signal (Posix.Signal.TERM);
+    ProcessUtils.set_parent_death_signal (Posix.Signal.TERM);
 
-    Highscore.Debug.parse (true);
+    Debug.parse (true);
 
-    if (BACKTRACE in Highscore.Debug.get_flags ())
-        Highscore.ProcessUtils.enable_print_backtrace_on_crash ();
+    if (BACKTRACE in Debug.get_flags ())
+        ProcessUtils.enable_print_backtrace_on_crash ();
 
     debug ("Starting runner process");
 
@@ -40,7 +42,7 @@ int main (string[] args) {
         connection.exit_on_close = false;
         connection.on_closed.connect (loop.quit);
 
-        var server = new Highscore.RunnerServer (args[1], args[2]);
+        var server = new RunnerServer (args[1], args[2]);
 
         connection.register_object ("/org/gnome/World/Highscore2/Runner", server);
 
