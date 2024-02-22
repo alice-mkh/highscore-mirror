@@ -63,7 +63,7 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
         return ({ left_screen, right_screen });
     }
 
-    public override string get_filter_path () {
+    public override string? get_filter_path () {
         return "/org/gnome/World/Highscore2/platforms/virtual-boy/virtual-boy.glsl";
     }
 

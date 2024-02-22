@@ -101,7 +101,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         return ({ whole_screen, small_screen });
     }
 
-    public override string get_filter_path () {
+    public override string? get_filter_path () {
         return "/org/gnome/World/Highscore2/platforms/game-boy/game-boy.glsl";
     }
 
@@ -137,3 +137,4 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         return colors;
     }
 }
+
