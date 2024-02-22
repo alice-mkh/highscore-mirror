@@ -44,6 +44,8 @@ public class Highscore.Runner : Object {
 
     private Snapshot? initial_snapshot;
 
+    private uint redraw_idle_id;
+
     public Runner (string core_name, Game game, Snapshot? initial_snapshot) {
         Object (game: game);
 
@@ -71,6 +73,11 @@ public class Highscore.Runner : Object {
             screen_cursors += CursorType.DEFAULT;
     }
 
+    ~Runner () {
+        if (redraw_idle_id > 0)
+            Source.remove (redraw_idle_id);
+    }
+
     private RunnerDelegate create_delegate () {
         var type = game.platform.runner_delegate_type;
 
@@ -95,7 +102,12 @@ public class Highscore.Runner : Object {
 
         running = true;
 
-        proxy.redraw.connect (handle_redraw);
+        proxy.redraw.connect (() => {
+            if (redraw_idle_id > 0)
+                return;
+
+            redraw_idle_id = Idle.add_once (handle_redraw);
+        });
 
         video_buffer.lock ();
         bool empty = video_buffer.is_empty ();
@@ -106,6 +118,8 @@ public class Highscore.Runner : Object {
     }
 
     private void handle_redraw () {
+        redraw_idle_id = 0;
+
         if (loading_state)
             return;
 
