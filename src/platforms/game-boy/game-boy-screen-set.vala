@@ -137,4 +137,3 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         return colors;
     }
 }
-
