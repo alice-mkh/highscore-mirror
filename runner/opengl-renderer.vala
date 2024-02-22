@@ -124,7 +124,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         int width, height;
         window.get_size (out width, out height);
 
-        if ((flags & Hs.GLFlags.DIRECT_FB_ACCESS) == 0) {
+        if (!(DIRECT_FB_ACCESS in flags)) {
             uint read_buffer = GL_FRONT;
             glGetIntegerv (GL_READ_BUFFER, (GLint[]) &read_buffer);
 
@@ -145,7 +145,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         if (invalidated) {
             Hs.Rectangle area = { 0, 0, width, height };
-            buffer.set_frame_data (XRGB8888, area, width * 4, (flags & Hs.GLFlags.FLIPPED) > 0);
+            buffer.set_frame_data (XRGB8888, area, width * 4, FLIPPED in flags);
         }
 
         return invalidated;
