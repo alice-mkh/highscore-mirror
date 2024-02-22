@@ -10,12 +10,12 @@ int main (string[] args) {
     Environment.set_variable ("PULSE_PROP_media.role", "game", true);
     Environment.set_variable ("PULSE_PROP_application.icon_name", Config.APPLICATION_ID, true);
 
-    Highscore.set_parent_death_signal (Posix.Signal.TERM);
+    Highscore.ProcessUtils.set_parent_death_signal (Posix.Signal.TERM);
 
     Highscore.Debug.parse (true);
 
     if (BACKTRACE in Highscore.Debug.get_flags ())
-        Highscore.enable_print_backtrace_on_crash ();
+        Highscore.ProcessUtils.enable_print_backtrace_on_crash ();
 
     debug ("Starting runner process");
 

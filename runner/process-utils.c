@@ -13,7 +13,7 @@
 #endif
 
 void
-highscore_set_parent_death_signal (int signal)
+highscore_process_utils_set_parent_death_signal (int signal)
 {
 #ifdef __linux__
   prctl (PR_SET_PDEATHSIG, signal);
@@ -50,7 +50,7 @@ print_backtrace_on_crash_cb (int        sig,
 }
 
 void
-highscore_enable_print_backtrace_on_crash (void)
+highscore_process_utils_enable_print_backtrace_on_crash (void)
 {
   struct sigaction sa;
 
