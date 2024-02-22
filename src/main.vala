@@ -5,6 +5,8 @@ int main (string[] args) {
     Intl.bind_textdomain_codeset (Config.GETTEXT_PACKAGE, "UTF-8");
     Intl.textdomain (Config.GETTEXT_PACKAGE);
 
+    Highscore.Debug.parse (false);
+
     var app = new Highscore.Application ();
 
     return app.run (args);

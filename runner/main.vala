@@ -12,7 +12,9 @@ int main (string[] args) {
 
     Highscore.set_parent_death_signal (Posix.Signal.TERM);
 
-    if (Environment.get_variable ("HIGHSCORE_DEBUG") == "1")
+    Highscore.Debug.parse (true);
+
+    if (BACKTRACE in Highscore.Debug.get_flags ())
         Highscore.enable_print_backtrace_on_crash ();
 
     debug ("Starting runner process");
