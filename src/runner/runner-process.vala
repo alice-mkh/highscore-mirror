@@ -79,7 +79,16 @@ public class Highscore.RunnerProcess : Object {
 
         var path = runner_path_override ?? Config.RUNNER_PATH;
 
-        var process = launcher.spawn (path, filename, platform_name);
+        string[] args = {};
+
+        if (VALGRIND in Debug.get_flags ())
+            args += "valgrind";
+
+        args += path;
+        args += filename;
+        args += platform_name;
+
+        var process = launcher.spawnv (args);
 
         connection = yield new DBusConnection (
             conn, null,
