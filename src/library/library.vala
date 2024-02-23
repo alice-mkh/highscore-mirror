@@ -158,39 +158,60 @@ public class Highscore.Library : Object {
 
         var library_dir = File.new_for_path (library_path);
 
-        var imports_dir = FileUtils.get_directory_safely (library_dir, "Imports");
-        var platform_dir = FileUtils.get_directory_safely (imports_dir, game.platform.name);
+        bool needs_copy = false;
+
+        if (!game.file.has_prefix (library_dir))
+            needs_copy = true;
+
+        if (!needs_copy && game.extra_paths != null) {
+            foreach (var extra_path in game.extra_paths) {
+                var extra_file = File.new_for_path (extra_path);
+
+                if (!extra_file.has_prefix (library_dir)) {
+                    needs_copy = true;
+                    break;
+                }
+            }
+        }
 
         File dest;
         string[]? extra_paths = null;
 
-        if (game.extra_paths != null) {
-            var game_dir = FileUtils.get_directory_safely (platform_dir, game.title);
+        if (needs_copy) {
+            var imports_dir = FileUtils.get_directory_safely (library_dir, "Imports");
+            var platform_dir = FileUtils.get_directory_safely (imports_dir, game.platform.name);
 
-            if (!game_dir.query_exists ())
-                game_dir.make_directory_with_parents ();
+            if (game.extra_paths != null) {
+                var game_dir = FileUtils.get_directory_safely (platform_dir, game.title);
 
-            extra_paths = {};
+                if (!game_dir.query_exists ())
+                    game_dir.make_directory_with_parents ();
 
-            foreach (var extra_path in game.extra_paths) {
-                var extra_file = File.new_for_path (extra_path);
-                var extra_dest = game_dir.get_child (extra_file.get_basename ());
+                extra_paths = {};
 
-                yield extra_file.copy_async (extra_dest, NONE);
+                foreach (var extra_path in game.extra_paths) {
+                    var extra_file = File.new_for_path (extra_path);
+                    var extra_dest = game_dir.get_child (extra_file.get_basename ());
 
-                extra_paths += extra_dest.get_path ();
+                    yield extra_file.copy_async (extra_dest, NONE);
+
+                    extra_paths += extra_dest.get_path ();
+                }
+
+                dest = game_dir.get_child (game.file.get_basename ());
+                yield game.file.copy_async (dest, NONE);
+            } else {
+                if (!platform_dir.query_exists ())
+                    platform_dir.make_directory_with_parents ();
+
+                var rom_name = game.file.get_basename ();
+                dest = FileUtils.get_file_with_unique_name (platform_dir, rom_name);
+
+                yield game.file.copy_async (dest, NONE);
             }
-
-            dest = game_dir.get_child (game.file.get_basename ());
-            yield game.file.copy_async (dest, NONE);
         } else {
-            if (!platform_dir.query_exists ())
-                platform_dir.make_directory_with_parents ();
-
-            var rom_name = game.file.get_basename ();
-            dest = FileUtils.get_file_with_unique_name (platform_dir, rom_name);
-
-            yield game.file.copy_async (dest, NONE);
+            dest = game.file;
+            extra_paths = game.extra_paths;
         }
 
         var imported_game = new Game (
