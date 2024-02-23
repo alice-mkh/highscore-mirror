@@ -229,8 +229,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     public async void start_game () {
+        bool load_state = settings.get_boolean ("load-state-on-startup");
+
         var snapshot = new Snapshot (game);
-        if (snapshot.is_valid ())
+        if (snapshot.is_valid () && load_state)
             view.show_snapshot (snapshot);
 
         var cores = CoreRegister.get_register ().find_registrars_for_platform (
@@ -287,10 +289,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         }
 
         try {
-            if (!yield runner.load_snapshot (snapshot, false))
+            if (!load_state || !yield runner.load_snapshot (snapshot, false))
                 yield runner.reset ();
         } catch (Error e) {
-            error_page.title = _("Failed to load state");
+            if (load_state && snapshot.is_valid ())
+                error_page.title = _("Failed to load state");
+            else
+                error_page.title = _("Failed to reset game");
+
             error_page.description = e.message;
             set_page ("error");
             try {

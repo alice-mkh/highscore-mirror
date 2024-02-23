@@ -30,6 +30,12 @@
                 <property name="active" bind-source="HighscorePreferencesDialog" bind-property="pause-when-inactive" bind-flags="bidirectional"/>
               </object>
             </child>
+            <child>
+              <object class="AdwSwitchRow">
+                <property name="title" translatable="yes">Load State on Startup</property>
+                <property name="active" bind-source="HighscorePreferencesDialog" bind-property="load-state-on-startup" bind-flags="bidirectional"/>
+              </object>
+            </child>
           </object>
         </child>
         <child>

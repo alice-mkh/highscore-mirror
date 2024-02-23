@@ -4,6 +4,7 @@
 public class Highscore.PreferencesDialog: Adw.PreferencesDialog {
     public string library_dir { get; set; }
     public bool pause_when_inactive { get; set; }
+    public bool load_state_on_startup { get; set; }
 
     public bool bilinear_filtering { get; set; }
 
@@ -14,6 +15,7 @@ public class Highscore.PreferencesDialog: Adw.PreferencesDialog {
 
         settings.bind ("library-dir", this, "library-dir", DEFAULT);
         settings.bind ("pause-when-inactive", this, "pause-when-inactive", DEFAULT);
+        settings.bind ("load-state-on-startup", this, "load-state-on-startup", DEFAULT);
 
         settings.bind ("bilinear-filtering", this, "bilinear-filtering", DEFAULT);
     }
