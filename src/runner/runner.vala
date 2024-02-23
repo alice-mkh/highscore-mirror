@@ -50,6 +50,7 @@ public class Highscore.Runner : Object {
         Object (game: game);
 
         this.core_name = core_name;
+        this.initial_snapshot = initial_snapshot;
 
         process = new RunnerProcess (
             core_name, game.platform.platform.get_name ()
