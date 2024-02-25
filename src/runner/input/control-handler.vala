@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public abstract class Highscore.ControlHandler {
-    protected Runner runner;
+    protected unowned Runner runner;
     protected uint player;
     protected Control control;
 

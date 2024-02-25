@@ -16,7 +16,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private unowned Adw.StatusPage error_page;
 
     public Game game { get; construct; }
-    public Runner runner { get; private set; }
+    public unowned Runner runner { get; private set; }
     public string window_title { get; private set; }
     public string subtitle { get; set; }
     public bool primary { get; set; }
@@ -246,10 +246,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             return;
         }
 
-        runner = new Runner (cores[0].filename, game, snapshot);
+        var runner = new Runner (cores[0].filename, game, snapshot);
         runner.stopped.connect (error => {
             view.runner = null;
-            runner = null;
+            this.runner = null;
 
             if (error == null)
                 return;
@@ -259,6 +259,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             set_page ("error");
         });
 
+        this.runner = runner;
         view.runner = runner;
         view.grab_focus ();
 
@@ -283,7 +284,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 critical ("Failed to stop core: %s", e2.message);
             }
             view.runner = null;
-            runner = null;
+            this.runner = null;
             update_secondary_window ();
             return;
         }
@@ -305,7 +306,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 critical ("Failed to stop core: %s", e2.message);
             }
             view.runner = null;
-            runner = null;
+            this.runner = null;
             update_secondary_window ();
             return;
         }

@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.PlayerHandler {
-    private InputHandler input_handler;
-    private Runner runner;
+    private unowned InputHandler input_handler;
+    private unowned Runner runner;
     private PlatformControls controls;
     private uint player;
     private string controller_type;

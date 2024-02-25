@@ -8,7 +8,7 @@ public class Highscore.ScreenSet : Object {
     public signal void filter_changed ();
 
     public Game game { get; construct; }
-    public Runner? runner { get; construct; }
+    public unowned Runner? runner { get; construct; }
     public Snapshot? snapshot { get; construct; }
 
     public ScreenLayout layout { get; set; }

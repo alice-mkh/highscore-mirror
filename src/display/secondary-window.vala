@@ -9,7 +9,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     [GtkChild]
     private unowned Adw.StatusPage error_page;
 
-    public Runner runner { get; construct; }
+    public unowned Runner runner { get; construct; }
     public string view_title { get; set; }
     public string subtitle { get; set; }
 
@@ -51,6 +51,12 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
 
             Screenshot.take_screenshot.begin (self.view);
         });
+    }
+
+    protected override bool close_request () {
+        view.runner = null;
+
+        return base.close_request ();
     }
 
     protected override void map () {

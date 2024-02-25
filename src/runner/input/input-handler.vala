@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.InputHandler : Object {
-    public Runner runner { get; construct; }
+    public unowned Runner runner { get; construct; }
 
     private Gee.HashSet<int> pressed_keys;
 
