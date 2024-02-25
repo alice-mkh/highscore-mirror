@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscorePcEngineProperties" parent="HighscorePlatformProperties">
+    <property name="child">
+      <object class="AdwPreferencesGroup">
+        <property name="title" translatable="yes">TurboGrafx-16</property>
+        <child>
+          <object class="AdwSwitchRow">
+            <property name="title" translatable="yes">Use 6 Button Controller</property>
+            <property name="active" bind-source="HighscorePcEngineProperties" bind-property="six-button-controller" bind-flags="bidirectional"/>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

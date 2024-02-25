@@ -51,6 +51,7 @@
     <file>platforms/game-boy/game-boy.glsl</file>
     <file preprocess="xml-stripblanks">platforms/master-system/master-system-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
+    <file preprocess="xml-stripblanks">platforms/pc-engine/pc-engine-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>
     <file>platforms/virtual-boy/virtual-boy.glsl</file>
 

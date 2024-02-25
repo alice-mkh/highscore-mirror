@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="highscore">
+  <schema id="org.gnome.World.Highscore2.game.platforms.pc-engine" path="/org/gnome/World/Highscore2/game/platforms/pc-engine/">
+    <key name="six-button-controller" type="b">
+      <default>false</default>
+      <summary>Use 6 Button Controller</summary>
+      <description>Whether to use 6 button or 2 button controller</description>
+    </key>
+  </schema>
+</schemalist>

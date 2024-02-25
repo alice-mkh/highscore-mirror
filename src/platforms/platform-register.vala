@@ -1,4 +1,4 @@
-    // This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0+.
 
 private class Highscore.PlatformRegister : Object {
     private static PlatformRegister instance;
@@ -203,6 +203,7 @@ private class Highscore.PlatformRegister : Object {
         var tg16_icon_name = _("turbografx-16");
         platform.icon_name = "platform-%s-symbolic".printf (tg16_icon_name);
         platform.controls_type = typeof (PcEngine.Controls);
+        platform.properties_type = typeof (PcEngine.Properties);
         platform.runner_delegate_type = typeof (PcEngine.RunnerDelegate);
         add_platform (platform);
 

@@ -24,10 +24,6 @@ public class Highscore.PcEngine.Controls : PlatformControls {
             null
         );
 
-        var pad_mode_switch = new ButtonControl ("pad-mode", _("Pad Mode"));
-        pad_mode_switch.activate.connect (pad_mode_activate_cb);
-        controller.add_control (pad_mode_switch);
-
         var kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
         kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
@@ -41,7 +37,6 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         kbd_mapping.map (Linux.Input.KEY_E,         "vi");
         kbd_mapping.map (Linux.Input.KEY_ENTER,     "run");
         kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_M,         "pad-mode");
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
@@ -57,7 +52,6 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         gamepad_mapping.map_button (R,      "vi");
         gamepad_mapping.map_button (START,  "run");
         gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (L2,     "pad-mode");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);
@@ -68,13 +62,5 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->pc_engine.pad_buttons[player], button, pressed);
         });
-    }
-
-    private static void pad_mode_activate_cb (Runner runner, uint player, bool pressed) {
-        if (!pressed)
-            return;
-
-        var delegate = runner.delegate as RunnerDelegate;
-        delegate.toggle_pad_mode (player);
     }
 }
