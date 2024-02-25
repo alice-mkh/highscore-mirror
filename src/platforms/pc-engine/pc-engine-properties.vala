@@ -7,7 +7,7 @@ public class Highscore.PcEngine.Properties : PlatformProperties {
     public bool six_button_controller { get; set; }
 
     construct {
-        settings = new GameSettings (game).get_base_platform ();
+        settings = new GameSettings (game).get_platform ();
 
         settings.bind ("six-button-controller", this, "six-button-controller", DEFAULT);
     }

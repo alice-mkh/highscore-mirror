@@ -42,19 +42,22 @@ public class Highscore.GameSettings : Object {
     }
 
     public Settings? get_platform () {
-        var id = game.platform.id;
-        var schema = @"org.gnome.World.Highscore2.game.platforms.$id";
-
-        return new Settings.with_backend (schema, backend);
-    }
-
-    public Settings? get_base_platform () {
         var platform = game.platform;
 
         if (platform.parent != null)
             platform = platform.parent;
 
         var id = platform.id;
+        var schema = @"org.gnome.World.Highscore2.game.platforms.$id";
+
+        return new Settings.with_backend (schema, backend);
+    }
+
+    public Settings? get_addon_platform () {
+        if (game.platform.parent == null)
+            return null;
+
+        var id = game.platform.id;
         var schema = @"org.gnome.World.Highscore2.game.platforms.$id";
 
         return new Settings.with_backend (schema, backend);

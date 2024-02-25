@@ -6,7 +6,7 @@ public class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings settings;
 
     construct {
-        settings = new GameSettings (runner.game).get_base_platform ();
+        settings = new GameSettings (runner.game).get_platform ();
 
         settings.bind ("six-button-controller", this, "six-button-controller", GET);
 
