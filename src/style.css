@@ -113,3 +113,7 @@ library-grid-item:focus game-cover {
 .loading {
   background: alpha(black, .5);
 }
+
+snapshot-thumbnail {
+  background: black;
+}

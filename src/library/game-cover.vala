@@ -5,6 +5,7 @@ private class Highscore.GameCover : Gtk.Widget {
     public bool width_for_height { get; set; }
 
     private Gtk.Image image;
+    private SnapshotThumbnail thumbnail;
 
     construct {
         overflow = HIDDEN;
@@ -16,23 +17,26 @@ private class Highscore.GameCover : Gtk.Widget {
         image.add_css_class ("empty");
         image.set_parent (this);
 
+        thumbnail = new SnapshotThumbnail ();
+        thumbnail.set_parent (this);
+        thumbnail.visible = false;
+
         notify["game"].connect (() => {
-            if (game != null)
+            Snapshot snapshot = null;
+            if (game != null) {
                 image.icon_name = game.platform.icon_name;
-        });
-/*
-        image = new SnapshotThumbnail ();
-        image.set_parent (this);
 
-        notify["game"].connect (() => {
-            var thumb = image as SnapshotThumbnail;
+                snapshot = new Snapshot (game);
 
-            if (game != null)
-                thumb.snapshot = new Snapshot (game);
-            else
-                thumb.snapshot = null;
+                if (!snapshot.is_valid ())
+                    snapshot = null;
+            }
+
+            thumbnail.snapshot = snapshot;
+            thumbnail.visible = snapshot != null;
+            image.visible = snapshot == null;
         });
-*/
+
         notify["width-for-height"].connect (queue_resize);
     }
 
@@ -44,6 +48,11 @@ private class Highscore.GameCover : Gtk.Widget {
         if (image != null) {
             image.unparent ();
             image = null;
+        }
+
+        if (thumbnail != null) {
+            thumbnail.unparent ();
+            thumbnail = null;
         }
 
         base.dispose ();
@@ -64,7 +73,12 @@ private class Highscore.GameCover : Gtk.Widget {
         out int minimum_baseline,
         out int natural_baseline
     ) {
-        image.measure (orientation, for_size, out minimum, null, null, null);
+        if (image.visible)
+            image.measure (orientation, for_size, out minimum, null, null, null);
+        else if (thumbnail.visible)
+            thumbnail.measure (orientation, for_size, out minimum, null, null, null);
+        else
+            assert_not_reached ();
 
         minimum = int.max (minimum, 64);
 
@@ -77,6 +91,10 @@ private class Highscore.GameCover : Gtk.Widget {
     }
 
     protected override void size_allocate (int width, int height, int baseline) {
-        image.allocate (width, height, baseline, null);
-    }
+        if (image.visible)
+            image.allocate (width, height, baseline, null);
+
+         if (thumbnail.visible)
+            thumbnail.allocate (width, height, baseline, null);
+   }
 }
