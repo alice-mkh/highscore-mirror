@@ -19,6 +19,12 @@ public class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
         if (six_button_controller)
             pad_mode = SIX_BUTTONS;
 
+        for (int i = 0; i < Hs.PC_ENGINE_MAX_PLAYERS; i++) {
+            runner.set_controller_type (
+                0, six_button_controller ? "six-button-pad" : "pad"
+            );
+        }
+
         runner.input_buffer.modify_input_state (state => {
             for (int i = 0; i < Hs.PC_ENGINE_MAX_PLAYERS; i++)
                 state->pc_engine.pad_mode[i] = pad_mode;
