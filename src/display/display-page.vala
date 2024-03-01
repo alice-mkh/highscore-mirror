@@ -93,8 +93,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         if (page == "game") {
             stack.visible_child_name = "game";
             view.grab_focus ();
+            can_pop = false;
         } else if (page == "error") {
             stack.visible_child_name = "error";
+            can_pop = true;
         }
 
         update_actions ();
