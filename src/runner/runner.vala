@@ -16,6 +16,7 @@ public class Highscore.Runner : Object {
 
     public bool uses_pointer { get; set; }
     public bool running { get; private set; }
+    public bool paused { get; private set; }
     public ScreenSet screen_set { get; private set; }
 
     public bool flipped { get; private set; }
@@ -220,6 +221,7 @@ public class Highscore.Runner : Object {
     }
 
     public async void pause () throws Error requires (running) {
+        paused = true;
         yield proxy.pause ();
         yield delegate.pause ();
     }
@@ -228,6 +230,7 @@ public class Highscore.Runner : Object {
         try {
             yield delegate.resume ();
             yield proxy.resume ();
+            paused = false;
         } catch (Error e) {
             stopped (e.message);
         }

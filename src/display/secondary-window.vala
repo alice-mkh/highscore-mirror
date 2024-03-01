@@ -32,12 +32,27 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         runner.game.bind_property ("title", this, "view-title", SYNC_CREATE);
 
         runner.notify["secondary-view-name"].connect (update_title);
+        runner.notify["paused"].connect (update_title);
 
         update_title ();
     }
 
+    private string make_subtitle () {
+        string view_name = runner.secondary_view_name;
+        bool paused = runner.paused;
+
+        if (paused) {
+            if (view_name != null && view_name != "")
+                return _("%s – Paused").printf (view_name);
+
+            return _("Paused");
+        }
+
+        return view_name;
+    }
+
     private void update_title () {
-        subtitle = runner.secondary_view_name;
+        subtitle = make_subtitle ();
 
         if (subtitle == null || subtitle == "")
             title = view_title;

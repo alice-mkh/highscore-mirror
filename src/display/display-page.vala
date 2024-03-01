@@ -323,7 +323,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         platform_area.child = runner.create_header_widget ();
         platform_area.visible = platform_area.child != null;
 
-        runner.bind_property ("view-name", this, "subtitle", SYNC_CREATE);
+        runner.notify["paused"].connect (update_subtitle);
+        runner.notify["view-name"].connect (update_subtitle);
+
+        update_subtitle ();
 
         runner.block_redraw = false;
 
@@ -373,6 +376,24 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private void spinner_unmap_cb (Gtk.Widget widget) {
         var spinner = widget as Gtk.Spinner;
         spinner.spinning = false;
+    }
+
+    private string make_subtitle () {
+        string view_name = runner.view_name;
+        bool paused = runner.paused;
+
+        if (paused) {
+            if (view_name != null && view_name != "")
+                return _("%s – Paused").printf (view_name);
+
+            return _("Paused");
+        }
+
+        return view_name;
+    }
+
+    private void update_subtitle () {
+        subtitle = make_subtitle ();
     }
 
     private void update_title () {
