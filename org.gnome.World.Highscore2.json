@@ -58,19 +58,6 @@
         "flatpak/cores/prosystem.json",
         "flatpak/cores/stella.json",
         {
-            "name" : "manette",
-            "buildsystem" : "meson",
-            "config-opts" : [
-                "-Dgudev=disabled"
-            ],
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/libmanette.git"
-                }
-            ]
-        },
-        {
             "name" : "highscore",
             "builddir" : true,
             "buildsystem" : "meson",
