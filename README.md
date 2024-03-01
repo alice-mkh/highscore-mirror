@@ -1,3 +1,5 @@
-# highscore2
+# Highscore
 
-A description of this project.
+This is a rewrite of Highscore, formerly gnome-games.
+
+See the `pre-rewrite` branch for the old codebase.
