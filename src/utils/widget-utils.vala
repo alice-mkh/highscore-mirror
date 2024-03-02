@@ -33,4 +33,20 @@ namespace Highscore.WidgetUtils {
 
         yield change_stack_child (stack, child);
     }
+
+    public Adw.Dialog? get_visible_dialog (Gtk.Window window) {
+        if (window is Adw.ApplicationWindow) {
+            var w = window as Adw.ApplicationWindow;
+
+            return w.visible_dialog;
+        }
+
+        if (window is Adw.Window) {
+            var w = window as Adw.Window;
+
+            return w.visible_dialog;
+        }
+
+        return null;
+    }
 }

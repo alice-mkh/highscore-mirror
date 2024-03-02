@@ -17,7 +17,7 @@ public class Highscore.Application : Adw.Application {
             { "open", on_open_action },
             { "about", on_about_action },
             { "preferences", on_preferences_action },
-            { "quit", quit }
+            { "quit", on_quit_action }
         };
         add_action_entries (action_entries, this);
         set_accels_for_action ("app.open",        {"<primary>o"});
@@ -226,5 +226,26 @@ public class Highscore.Application : Adw.Application {
 
     private void on_preferences_action () {
         new PreferencesDialog ().present (active_window);
+    }
+
+    private void on_quit_action () {
+        if (WidgetUtils.get_visible_dialog (active_window) != null)
+            return;
+
+        var windows = get_windows ().copy ();
+
+        foreach (var w in windows) {
+            while (true) {
+                var dialog = WidgetUtils.get_visible_dialog (w);
+
+                if (dialog == null)
+                    break;
+
+                if (!dialog.close ())
+                    return;
+            }
+
+            w.close ();
+        }
     }
 }
