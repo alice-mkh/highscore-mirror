@@ -33,12 +33,12 @@
     <key name="main-window-maximized" type="b">
       <default>false</default>
       <summary>Main window maximized</summary>
-      <description>Last maximized state the main window.</description>
+      <description>Last maximized state for the main window.</description>
     </key>
     <key name="main-window-width" type="i">
       <default>1200</default>
       <summary>Main window width</summary>
-      <description>Last width the main window.</description>
+      <description>Last width for the main window.</description>
     </key>
     <key name="main-window-height" type="i">
       <default>900</default>
