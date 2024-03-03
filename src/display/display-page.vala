@@ -47,6 +47,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         notify["title"].connect (update_title);
         notify["subtitle"].connect (update_title);
         notify["loading"].connect (() => {
+            if (loading)
+                loading_revealer.visible = true;
+
             header_stack.visible_child_name = loading ? "loading" : "game";
             loading_revealer.reveal_child = loading;
             update_actions ();
@@ -401,5 +404,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             window_title = title;
         else
             window_title = _("%s (%s)").printf (title, subtitle);
+    }
+
+    [GtkCallback]
+    private void spinner_revealed_cb () {
+        if (!loading_revealer.child_revealed)
+            loading_revealer.visible = false;
     }
 }
