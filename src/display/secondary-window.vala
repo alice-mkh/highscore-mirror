@@ -5,6 +5,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
+    private unowned FullscreenView fullscreen_view;
+    [GtkChild]
     private unowned GameView view;
     [GtkChild]
     private unowned Adw.StatusPage error_page;
@@ -12,6 +14,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     public unowned Runner runner { get; construct; }
     public string view_title { get; set; }
     public string subtitle { get; set; }
+
+    private Binding top_inset_binding;
 
     public SecondaryWindow (Runner runner) {
         Object (runner: runner);
@@ -35,6 +39,10 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         runner.notify["paused"].connect (update_title);
 
         update_title ();
+
+        notify["fullscreened"].connect (update_fullscreen);
+
+        update_fullscreen ();
     }
 
     private string make_subtitle () {
@@ -66,6 +74,12 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
 
             Screenshot.take_screenshot.begin (self.view);
         });
+
+        install_action ("game.toggle-fullscreen", null, widget => {
+            var self = widget as SecondaryWindow;
+
+            self.fullscreened = !self.fullscreened;
+        });
     }
 
     protected override bool close_request () {
@@ -85,10 +99,33 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
             error_page.title = _("Game Crashed");
             error_page.description = error;
             stack.visible_child_name = "error";
+
+            fullscreened = false;
+
+            action_set_enabled ("game.screenshot", false);
+            action_set_enabled ("game.toggle-fullscreen", false);
         }
 
         runner.stopped.disconnect (game_stopped);
 
         view.runner = null;
+    }
+
+    private void update_fullscreen () {
+        if (fullscreened) {
+            if (top_inset_binding != null) {
+                top_inset_binding.unbind ();
+                top_inset_binding = null;
+            }
+
+            view.top_inset = 0;
+            return;
+        }
+
+        if (top_inset_binding == null) {
+            top_inset_binding = fullscreen_view.bind_property (
+                "top-bar-height", view, "top-inset", SYNC_CREATE
+            );
+        }
     }
 }

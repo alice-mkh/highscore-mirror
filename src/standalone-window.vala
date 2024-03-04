@@ -58,6 +58,9 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         stack.add_child (display_page);
         stack.visible_child = display_page;
 
+        display_page.showing ();
+        display_page.shown ();
+
         if (LibraryUtils.has_library_dir ()) {
             var app = application as Application;
             var library = Library.get_instance ();
@@ -73,6 +76,8 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     protected override bool close_request () {
         if (display_page != null) {
             display_page.save_and_close.begin (() => {
+                display_page.hiding ();
+                display_page.hidden ();
                 display_page = null;
                 close ();
             });

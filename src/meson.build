@@ -10,6 +10,7 @@ highscore_sources = [
   'display/gl/gl-vertex-buffer.vala',
 
   'display/display-page.vala',
+  'display/fullscreen-view.vala',
   'display/game-view.vala',
   'display/gl-display.vala',
   'display/screenshot.vala',

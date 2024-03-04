@@ -14,9 +14,8 @@
           <object class="GtkStackPage">
             <property name="name">game</property>
             <property name="child">
-              <object class="AdwToolbarView" id="toolbar_view">
-                <property name="top-bar-style">raised-border</property>
-                <property name="extend-content-to-top-edge">True</property>
+              <object class="HighscoreFullscreenView" id="fullscreen_view">
+                <property name="fullscreen" bind-source="HighscoreDisplayPage" bind-property="fullscreen" bind-flags="sync-create|bidirectional"/>
                 <child type="top">
                   <object class="GtkStack" id="header_stack">
                     <property name="transition-type">crossfade</property>
@@ -26,6 +25,8 @@
                         <property name="child">
                           <object class="AdwHeaderBar">
                             <property name="show-back-button">False</property>
+                            <property name="show-start-title-buttons" bind-source="HighscoreDisplayPage" bind-property="fullscreen" bind-flags="sync-create|invert-boolean"/>
+                            <property name="show-end-title-buttons" bind-source="HighscoreDisplayPage" bind-property="fullscreen" bind-flags="sync-create|invert-boolean"/>
                             <child type="start">
                               <object class="GtkButton" id="back_button_loading">
                                 <property name="visible" bind-source="back_button" bind-property="visible" bind-flags="sync-create"/>
@@ -52,6 +53,14 @@
                               </object>
                             </child>
                             <child type="end">
+                              <object class="GtkButton">
+                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="fullscreen" bind-flags="sync-create"/>
+                                <property name="icon-name">view-restore-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Restore</property>
+                                <property name="action-name">game.toggle-fullscreen</property>
+                              </object>
+                            </child>
+                            <child type="end">
                               <object class="GtkMenuButton">
                                 <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create"/>
                                 <property name="icon-name">open-menu-symbolic</property>
@@ -61,6 +70,14 @@
                               <object class="GtkMenuButton">
                                 <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create|invert-boolean"/>
                                 <property name="icon-name">view-more-symbolic</property>
+                              </object>
+                            </child>
+                            <child type="end">
+                              <object class="GtkButton">
+                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="fullscreen" bind-flags="sync-create|invert-boolean"/>
+                                <property name="icon-name">view-fullscreen-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Fullscreen</property>
+                                <property name="action-name">game.toggle-fullscreen</property>
                               </object>
                             </child>
                           </object>
@@ -74,6 +91,8 @@
                           <object class="AdwHeaderBar">
                             <property name="can-focus">False</property>
                             <property name="show-back-button">False</property>
+                            <property name="show-start-title-buttons" bind-source="HighscoreDisplayPage" bind-property="fullscreen" bind-flags="sync-create|invert-boolean"/>
+                            <property name="show-end-title-buttons" bind-source="HighscoreDisplayPage" bind-property="fullscreen" bind-flags="sync-create|invert-boolean"/>
                             <child type="start">
                               <object class="GtkButton" id="back_button">
                                 <property name="visible" bind-source="back_button" bind-property="sensitive" bind-flags="sync-create"/>
@@ -105,6 +124,14 @@
                               </object>
                             </property>
                             <child type="end">
+                              <object class="GtkButton">
+                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="fullscreen" bind-flags="sync-create"/>
+                                <property name="icon-name">view-restore-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Restore</property>
+                                <property name="action-name">game.toggle-fullscreen</property>
+                              </object>
+                            </child>
+                            <child type="end">
                               <object class="GtkMenuButton">
                                 <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create"/>
                                 <property name="icon-name">open-menu-symbolic</property>
@@ -116,6 +143,14 @@
                                 <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create|invert-boolean"/>
                                 <property name="icon-name">view-more-symbolic</property>
                                 <property name="menu-model">secondary_menu</property>
+                              </object>
+                            </child>
+                            <child type="end">
+                              <object class="GtkButton">
+                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="fullscreen" bind-flags="sync-create|invert-boolean"/>
+                                <property name="icon-name">view-fullscreen-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Fullscreen</property>
+                                <property name="action-name">game.toggle-fullscreen</property>
                               </object>
                             </child>
                             <child type="end">
@@ -133,16 +168,14 @@
                 <property name="content">
                   <object class="GtkOverlay">
                     <property name="child">
-                      <object class="HighscoreGameView" id="view">
-                        <property name="top-inset" bind-source="toolbar_view" bind-property="top-bar-height"/>
-                      </object>
+                      <object class="HighscoreGameView" id="view"/>
                     </property>
                     <child type="overlay">
                       <object class="GtkRevealer" id="loading_revealer">
                         <property name="can-target">False</property>
                         <property name="transition-type">crossfade</property>
                         <property name="transition-duration">200</property>
-                        <property name="margin-top" bind-source="toolbar_view" bind-property="top-bar-height"/>
+                        <property name="margin-top" bind-source="fullscreen_view" bind-property="top-bar-height"/>
                         <signal name="notify::child-revealed" handler="spinner_revealed_cb"/>
                         <property name="child">
                           <object class="AdwBin">

@@ -9,6 +9,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Revealer loading_revealer;
     [GtkChild]
+    private unowned FullscreenView fullscreen_view;
+    [GtkChild]
     private unowned GameView view;
     [GtkChild]
     private unowned Adw.Bin platform_area;
@@ -20,12 +22,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     public string window_title { get; private set; }
     public string subtitle { get; set; }
     public bool primary { get; set; }
+    public bool fullscreen { get; set; }
 
     public bool loading { get; set; }
 
     private SecondaryWindow? secondary_window;
 
     private Settings settings;
+    private Binding fullscreen_binding;
+    private Binding top_inset_binding;
 
     private uint inhibit_cookie;
     private Gtk.ApplicationInhibitFlags inhibit_flags;
@@ -58,6 +63,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             update_actions ();
         });
 
+        notify["fullscreen"].connect (update_fullscreen);
+
+        update_fullscreen ();
+
         loading = true;
 
         game.bind_property ("title", this, "title", SYNC_CREATE);
@@ -71,7 +80,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         window.notify["is-active"].connect (update_active);
         window.notify["visible-dialog"].connect (update_active);
 
-        action_set_enabled ("game.exit", window is MainWindow);
+        action_set_enabled ("game.exit", window is MainWindow && !fullscreen);
     }
 
     protected override void unmap () {
@@ -85,6 +94,24 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         action_set_enabled ("game.exit", false);
     }
 
+    public override void showing () {
+        var window = get_root () as Gtk.Window;
+
+        fullscreen_binding = bind_property (
+            "fullscreen", window,
+            "fullscreened", SYNC_CREATE | BIDIRECTIONAL
+        );
+    }
+
+    public override void hiding () {
+        var window = get_root () as Gtk.Window;
+
+        fullscreen_binding.unbind ();
+        fullscreen_binding = null;
+
+        window.unfullscreen ();
+    }
+
     private void update_actions () {
         bool error = stack.visible_child_name == "error";
 
@@ -93,6 +120,28 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         action_set_enabled ("game.load-state", !loading && !error);
         action_set_enabled ("game.screenshot", !loading && !error);
         action_set_enabled ("game.properties", !loading && !error);
+        action_set_enabled ("game.toggle-fullscreen", !loading && !error);
+    }
+
+    private void update_fullscreen () {
+        var window = get_root () as Gtk.Window;
+        action_set_enabled ("game.exit", window is MainWindow && !fullscreen);
+
+        if (fullscreen) {
+            if (top_inset_binding != null) {
+                top_inset_binding.unbind ();
+                top_inset_binding = null;
+            }
+
+            view.top_inset = 0;
+            return;
+        }
+
+        if (top_inset_binding == null) {
+            top_inset_binding = fullscreen_view.bind_property (
+                "top-bar-height", view, "top-inset", SYNC_CREATE
+            );
+        }
     }
 
     private void set_page (string page) {
@@ -103,6 +152,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         } else if (page == "error") {
             stack.visible_child_name = "error";
             can_pop = true;
+            fullscreen = false;
         }
 
         update_actions ();
@@ -209,6 +259,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             var self = widget as DisplayPage;
 
             new PropertiesDialog (self.game).present (self);
+        });
+
+        install_action ("game.toggle-fullscreen", null, widget => {
+            var self = widget as DisplayPage;
+
+            self.fullscreen = !self.fullscreen;
         });
     }
 
