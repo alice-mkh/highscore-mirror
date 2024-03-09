@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-03-03 22:02+0000\n"
-"PO-Revision-Date: 2024-03-04 15:52+0200\n"
+"POT-Creation-Date: 2024-03-09 13:15+0000\n"
+"PO-Revision-Date: 2024-03-09 22:01+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -209,7 +209,6 @@ msgid "Main window maximized"
 msgstr "Головне вікно розгорнуто"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:36
-#| msgid "Last maximized state the main window."
 msgid "Last maximized state for the main window."
 msgstr "Останній максимізований стан головного вікна."
 
@@ -218,7 +217,6 @@ msgid "Main window width"
 msgstr "Ширина головного вікна"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:41
-#| msgid "Last width the main window."
 msgid "Last width for the main window."
 msgstr "Остання ширина основного вікна."
 
@@ -342,49 +340,58 @@ msgstr "_Клавіатурні скорочення"
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
 
-#: src/display/display-page.vala:166
+#: src/display/display-page.vala:169
 msgid "Failed to load save state"
 msgstr "Не вдалося завантажити збережений стан"
 
-#: src/display/display-page.vala:248 src/display/display-page.vala:283
+#: src/display/display-page.vala:251 src/display/display-page.vala:288
 #: src/standalone-window.vala:46
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:249
+#: src/display/display-page.vala:252
 msgid "No matching core found"
 msgstr "Не знайдено відповідного ядра"
 
-#: src/display/display-page.vala:262 src/display/secondary-window.vala:85
+#: src/display/display-page.vala:267 src/display/secondary-window.vala:85
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:284
+#: src/display/display-page.vala:289
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:302
+#: src/display/display-page.vala:307
 msgid "Failed to load state"
 msgstr "Не вдалося завантажити стан"
 
-#: src/display/display-page.vala:304
+#: src/display/display-page.vala:309
 msgid "Failed to reset game"
 msgstr "Не вдалося скинути гру"
 
-#: src/display/display-page.vala:390 src/display/secondary-window.vala:46
+#: src/display/display-page.vala:397 src/display/secondary-window.vala:46
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:392 src/display/secondary-window.vala:48
+#: src/display/display-page.vala:399 src/display/secondary-window.vala:48
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:406 src/display/secondary-window.vala:60
+#: src/display/display-page.vala:422 src/display/secondary-window.vala:60
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
+
+#. Translators: This is displayed if the user tries to log out,
+#. * shutdown, or reboot while a game is running, %s is the game's
+#. * title
+#: src/display/display-page.vala:451
+#, c-format
+#| msgid "Playing a game"
+msgid "Playing %s"
+msgstr "Граємо у гру %s"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
@@ -1490,9 +1497,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 
 #~ msgid "Learn more about GNOME Games"
 #~ msgstr "Докладніше про «Ігри» GNOME"
-
-#~ msgid "Playing a game"
-#~ msgstr "Граємо у гру"
 
 #~ msgid "Add to Collection"
 #~ msgstr "Додати до збірки"
