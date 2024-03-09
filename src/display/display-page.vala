@@ -27,6 +27,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     private Settings settings;
 
+    private uint inhibit_cookie;
+    private Gtk.ApplicationInhibitFlags inhibit_flags;
+
     public DisplayPage (Game game) {
         Object (game: game);
     }
@@ -253,6 +256,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         var runner = new Runner (cores[0].filename, game, snapshot);
         runner.stopped.connect (error => {
+            uninhibit (LOGOUT);
+
             view.runner = null;
             this.runner = null;
 
@@ -326,10 +331,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         platform_area.child = runner.create_header_widget ();
         platform_area.visible = platform_area.child != null;
 
-        runner.notify["paused"].connect (update_subtitle);
+        runner.notify["paused"].connect (update_paused);
         runner.notify["view-name"].connect (update_subtitle);
 
-        update_subtitle ();
+        update_paused ();
 
         runner.block_redraw = false;
 
@@ -337,6 +342,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         if (secondary_window != null)
             secondary_window.present ();
+
+        inhibit (LOGOUT);
     }
 
     private void update_active () {
@@ -395,6 +402,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         return view_name;
     }
 
+    private void update_paused () {
+        if (runner.paused)
+            inhibit (IDLE);
+        else
+            uninhibit (IDLE);
+
+        update_subtitle ();
+    }
+
     private void update_subtitle () {
         subtitle = make_subtitle ();
     }
@@ -410,5 +426,35 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private void spinner_revealed_cb () {
         if (!loading_revealer.child_revealed)
             loading_revealer.visible = false;
+    }
+
+    private void inhibit (Gtk.ApplicationInhibitFlags flags) {
+        set_inhibit_flags (inhibit_flags | flags);
+    }
+
+    private void uninhibit (Gtk.ApplicationInhibitFlags flags) {
+        set_inhibit_flags (inhibit_flags & ~flags);
+    }
+
+    private void set_inhibit_flags (Gtk.ApplicationInhibitFlags new_flags) {
+        if (new_flags == inhibit_flags)
+            return;
+
+        var window = get_root () as Gtk.Window;
+        var app = window.application;
+
+        uint new_cookie = app.inhibit (
+            window, new_flags,
+            /* Translators: This is displayed if the user tries to log out,
+             * shutdown, or reboot while a game is running, %s is the game's
+             * title */
+            _("Playing %s").printf (game.title)
+        );
+
+        if (inhibit_cookie != 0)
+            app.uninhibit (inhibit_cookie);
+
+        inhibit_cookie = new_cookie;
+        inhibit_flags = new_flags;
     }
 }
