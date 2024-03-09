@@ -94,7 +94,12 @@ public class Highscore.Runner : Object {
 
     private List<void*> scheduled_adjusts;
 
-    public Runner (Hs.Core core, SharedVideoBuffer video_buffer, SharedInputBuffer input_buffer) {
+    public Runner (
+        Hs.Core core,
+        SharedVideoBuffer video_buffer,
+        SharedInputBuffer input_buffer,
+        string game_title
+    ) {
         this.core = core;
         this.video_buffer = video_buffer;
         this.input_buffer = input_buffer;
@@ -102,7 +107,7 @@ public class Highscore.Runner : Object {
         frontend = new Frontend (this);
         core.frontend = frontend;
 
-        player = new PaPlayer ();
+        player = new PaPlayer (game_title);
 
         scheduled_adjusts = new List<void*> ();
     }

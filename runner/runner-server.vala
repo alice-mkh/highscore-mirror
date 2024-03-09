@@ -10,7 +10,7 @@ public class Highscore.RunnerServer : Object {
 
     private CoreModule module;
 
-    public RunnerServer (string core_name, string platform_name) {
+    public RunnerServer (string game_title, string core_name, string platform_name) {
         var platform = Hs.Platform.get_from_name (platform_name);
 
         Hs.Core core = null;
@@ -25,7 +25,7 @@ public class Highscore.RunnerServer : Object {
         video_buffer = new SharedVideoBuffer ();
         input_buffer = new SharedInputBuffer (platform);
 
-        runner = new Runner (core, video_buffer, input_buffer);
+        runner = new Runner (core, video_buffer, input_buffer, game_title);
 
         runner.redraw.connect (() => {
             redraw ();

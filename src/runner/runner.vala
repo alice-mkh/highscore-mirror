@@ -54,7 +54,7 @@ public class Highscore.Runner : Object {
         this.initial_snapshot = initial_snapshot;
 
         process = new RunnerProcess (
-            core_name, game.platform.platform.get_name ()
+            game.title, core_name, game.platform.platform.get_name ()
         );
 
         process.stopped.connect (error => {

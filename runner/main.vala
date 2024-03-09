@@ -42,7 +42,7 @@ int main (string[] args) {
         connection.exit_on_close = false;
         connection.on_closed.connect (loop.quit);
 
-        var server = new RunnerServer (args[1], args[2]);
+        var server = new RunnerServer (args[1], args[2], args[3]);
 
         connection.register_object ("/org/gnome/World/Highscore2/Runner", server);
 

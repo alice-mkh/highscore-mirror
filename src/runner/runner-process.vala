@@ -14,8 +14,10 @@ public class Highscore.RunnerProcess : Object {
     private Cancellable cancellable;
     private string filename;
     private string platform_name;
+    private string game_title;
 
-    public RunnerProcess (string filename, string platform_name) {
+    public RunnerProcess (string game_title, string filename, string platform_name) {
+        this.game_title = game_title;
         this.filename = filename;
         this.platform_name = platform_name;
     }
@@ -85,6 +87,7 @@ public class Highscore.RunnerProcess : Object {
             args += "valgrind";
 
         args += path;
+        args += game_title;
         args += filename;
         args += platform_name;
 

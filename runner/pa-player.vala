@@ -1,6 +1,8 @@
 public class Highscore.PaPlayer : Object {
     private const int MAX_QUEUE_LENGTH = 10;
 
+    private string game_title;
+
     private PulseAudio.Simple simple;
     private Mutex player_mutex;
 
@@ -17,7 +19,9 @@ public class Highscore.PaPlayer : Object {
     private Thread<void> thread;
     private AsyncQueue<AudioBatch?> batch_queue;
 
-    public PaPlayer () {
+    public PaPlayer (string game_title) {
+        this.game_title = game_title;
+
         batch_queue = new AsyncQueue<AudioBatch?> ();
     }
 
@@ -94,7 +98,7 @@ public class Highscore.PaPlayer : Object {
             channels = channels,
         };
 
-        simple = new PulseAudio.Simple (null, null, PLAYBACK, null, "",
+        simple = new PulseAudio.Simple (null, null, PLAYBACK, null, game_title,
                                         sample_spec, null, null, out error);
 
         if (simple == null) {
