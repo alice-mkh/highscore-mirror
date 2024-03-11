@@ -17,6 +17,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-game-boy-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-game-gear-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-master-system-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-mega-drive-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-neo-geo-pocket-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-nes-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-nintendo-64-symbolic.svg</file>

@@ -208,6 +208,16 @@ private class Highscore.PlatformRegister : Object {
         add_platform (platform);
 
         platform = new Platform (
+            SEGA_GENESIS,
+            "mega-drive",
+            /* translators: known as "Mega Drive" in most of the world */
+            _("Sega Genesis"),
+            "application/x-genesis-rom"
+        );
+        platform.controls_type = typeof (SegaGenesis.Controls);
+        add_platform (platform);
+
+        platform = new Platform (
             SG1000,
             "sg-1000",
             _("SG-1000"),

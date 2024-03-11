@@ -88,6 +88,8 @@ highscore_sources = [
   'platforms/pc-engine-cd/pc-engine-cd-proxy.vala',
   'platforms/pc-engine-cd/pc-engine-cd-runner-delegate.vala',
 
+  'platforms/sega-genesis/sega-genesis-controls.vala',
+
   'platforms/sg-1000/sg-1000-controls.vala',
   'platforms/sg-1000/sg-1000-proxy.vala',
   'platforms/sg-1000/sg-1000-runner-delegate.vala',
