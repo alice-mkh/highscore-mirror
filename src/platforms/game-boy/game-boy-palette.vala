@@ -336,17 +336,11 @@ namespace Highscore.GameBoy.Palette {
         }
 
         public string get_id () {
-            string[] directions = { "up", "left", "down", "right" };
-            string[] buttons = { "", "-a", "-b" };
-
-            return "gbc(%s%s)".printf (directions[this % 4], buttons[this / 4]);
+            return MANUAL_GBC_PALETTE_INFO[this].id;
         }
 
         public string get_name () {
-            string[] directions = { _("Up"), _("Left"), _("Down"), _("Right") };
-            string[] buttons = { "", "+A", "+B" };
-
-            return "%s%s".printf (directions[this % 4], buttons[this / 4]);
+            return MANUAL_GBC_PALETTE_INFO[this].name;
         }
 
         public int get_preview_bg_color () {
@@ -367,7 +361,14 @@ namespace Highscore.GameBoy.Palette {
 
         public static ManualGbcPalette? parse (string str) {
             if (str == "gbc-default")
-                return RIGHT_A;
+                return DEFAULT_GBC_PALETTE;
+
+            for (int i = 0; i < MANUAL_GBC_PALETTE_INFO.length; i++) {
+                var palette = MANUAL_GBC_PALETTE_INFO[i];
+
+                if (str == palette.id)
+                    return i;
+            }
 
             if (gbc_regex == null) {
                 try {
@@ -415,22 +416,24 @@ namespace Highscore.GameBoy.Palette {
         GbcPalette palette;
         int preview_bg_color;
         int preview_fg_color;
+        string id;
+        string name;
     }
 
     // Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
     private const ManualGbcPaletteInfo[] MANUAL_GBC_PALETTE_INFO = {
-        {{ 0x12, 0 }, 0xF7C5A5, 0x843100 }, // UP
-        {{ 0x18, 5 }, 0x63A5FF, 0x0000FF }, // LEFT
-        {{ 0x17, 0 }, 0xFFFFA5, 0xFF00FF }, // DOWN
-        {{ 0x05, 0 }, 0x7BFF31, 0xFF0000 }, // RIGHT
-        {{ 0x10, 5 }, 0xFF8484, 0xE60000 }, // UP_A
-        {{ 0x0D, 5 }, 0x8C8CDE, 0x52528C }, // LEFT_A
-        {{ 0x07, 0 }, 0xFFFF00, 0xFF0000 }, // DOWN_A
-        {{ 0x1C, 3 }, 0x7BFF31, 0x0000FF }, // RIGHT_A
-        {{ 0x19, 3 }, 0xA58452, 0x6B5231 }, // UP_B
-        {{ 0x16, 0 }, 0x949494, 0x000000 }, // LEFT_B
-        {{ 0x1A, 5 }, 0xFFFF3A, 0x3A2900 }, // DOWN_B
-        {{ 0x13, 0 }, 0x000000, 0xFFFF00 }, // RIGHT_B
+        {{ 0x12, 0 }, 0xF7C5A5, 0x843100, "brown",       N_("Brown")       }, // UP
+        {{ 0x18, 5 }, 0x63A5FF, 0x0000FF, "blue",        N_("Blue")        }, // LEFT
+        {{ 0x17, 0 }, 0xFFFFA5, 0xFF00FF, "pale-yellow", N_("Pale yellow") }, // DOWN
+        {{ 0x05, 0 }, 0x7BFF31, 0xFF0000, "green",       N_("Green"),      }, // RIGHT
+        {{ 0x10, 5 }, 0xFF8484, 0xE60000, "red",         N_("Red"),        }, // UP_A
+        {{ 0x0D, 5 }, 0x8C8CDE, 0x52528C, "dark-blue",   N_("Dark blue")   }, // LEFT_A
+        {{ 0x07, 0 }, 0xFFFF00, 0xFF0000, "orange",      N_("Orange"),     }, // DOWN_A
+        {{ 0x1C, 3 }, 0x7BFF31, 0x0000FF, "dark-green",  N_("Dark green")  }, // RIGHT_A
+        {{ 0x19, 3 }, 0xA58452, 0x6B5231, "dark-brown",  N_("Dark brown")  }, // UP_B
+        {{ 0x16, 0 }, 0x949494, 0x000000, "gray",        N_("Gray")        }, // LEFT_B
+        {{ 0x1A, 5 }, 0xFFFF3A, 0x3A2900, "yellow",      N_("Yellow")      }, // DOWN_B
+        {{ 0x13, 0 }, 0x000000, 0xFFFF00, "reverse",     N_("Reverse")     }, // RIGHT_B
     };
 
     public const ManualGbcPalette DEFAULT_GBC_PALETTE = RIGHT_A;
