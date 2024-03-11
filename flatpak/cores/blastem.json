@@ -1,0 +1,16 @@
+{
+    "name" : "blastem",
+    "skip-arches": [
+        "aarch64",
+        "arm"
+    ],
+    "buildsystem" : "meson",
+    "subdir" : "highscore",
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://github.com/alice-mkh/blastem-highscore.git",
+            "branch" : "highscore"
+        }
+    ]
+}

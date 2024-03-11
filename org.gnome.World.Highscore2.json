@@ -49,6 +49,7 @@
                 }
             ]
         },
+        "flatpak/cores/blastem.json",
         "flatpak/cores/bsnes.json",
         "flatpak/cores/desmume.json",
         "flatpak/cores/gearsystem.json",
