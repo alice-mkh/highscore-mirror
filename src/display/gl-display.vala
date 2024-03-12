@@ -359,6 +359,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (platform_filter_recreated || context_recreated)
             create_platform_filter ();
 
+        bool framebuffers_recreated = false;
+
         if (current_frame.width != last_width ||
             current_frame.height != last_height ||
             screens_changed ||
@@ -386,6 +388,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             }
 
             attach_buffers ();
+
+            framebuffers_recreated = true;
         }
 
         double[] opacities;
@@ -446,7 +450,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         draw_first_pass (texture, framebuffers, screens, layout_result);
 
-        if ((screens_changed || platform_filter_changed || context_recreated) &&
+        if ((screens_changed ||
+             platform_filter_changed ||
+             context_recreated ||
+             framebuffers_recreated) &&
             last_frame != null) {
             draw_first_pass (
                 last_texture, last_framebuffers, screens, layout_result
