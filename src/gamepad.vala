@@ -22,7 +22,7 @@ public class Highscore.Gamepad : Object {
             return BUTTON_DATA[this].code;
         }
 
-        public Button[] all () {
+        public static Button[] all () {
             return {
                 UP, DOWN, LEFT, RIGHT, NORTH, SOUTH, WEST, EAST,
                 SELECT, START, L, R, L2, R2, L3, R3, HOME,
@@ -73,7 +73,7 @@ public class Highscore.Gamepad : Object {
             return ANALOG_DATA[this].y_code;
         }
 
-        public Analog[] all () {
+        public static Analog[] all () {
             return { LEFT, RIGHT };
         }
     }
@@ -98,23 +98,9 @@ public class Highscore.Gamepad : Object {
 
     construct {
         button_mapping = new HashTable<int, Button> (direct_hash, direct_equal);
-        button_mapping[Linux.Input.BTN_DPAD_UP]    = UP;
-        button_mapping[Linux.Input.BTN_DPAD_DOWN]  = DOWN;
-        button_mapping[Linux.Input.BTN_DPAD_LEFT]  = LEFT;
-        button_mapping[Linux.Input.BTN_DPAD_RIGHT] = RIGHT;
-        button_mapping[Linux.Input.BTN_X]          = NORTH;
-        button_mapping[Linux.Input.BTN_A]          = SOUTH;
-        button_mapping[Linux.Input.BTN_Y]          = WEST;
-        button_mapping[Linux.Input.BTN_B]          = EAST;
-        button_mapping[Linux.Input.BTN_SELECT]     = SELECT;
-        button_mapping[Linux.Input.BTN_START]      = START;
-        button_mapping[Linux.Input.BTN_TL]         = L;
-        button_mapping[Linux.Input.BTN_TR]         = R;
-        button_mapping[Linux.Input.BTN_TL2]        = L2;
-        button_mapping[Linux.Input.BTN_TR2]        = R2;
-        button_mapping[Linux.Input.BTN_THUMBL]     = L3;
-        button_mapping[Linux.Input.BTN_THUMBR]     = R3;
-        button_mapping[Linux.Input.BTN_MODE]       = HOME;
+
+        foreach (var button in Button.all ())
+            button_mapping[button.get_code ()] = button;
 
         buttons = new bool[N_BUTTONS];
         axes = new double[N_ANALOGS * 2];
@@ -179,29 +165,22 @@ public class Highscore.Gamepad : Object {
         if (!event.get_absolute (out axis, out value))
             return;
 
-        Analog analog;
-        bool y;
+        Analog? analog = null;
+        bool y = false;
 
-        switch (axis) {
-            case Linux.Input.ABS_X:
-                analog = LEFT;
-                y = false;
+        foreach (var a in Analog.all ()) {
+            var x_code = a.get_x_code ();
+            var y_code = a.get_y_code ();
+
+            if (axis == x_code || axis == y_code) {
+                analog = a;
+                y = axis == y_code;
                 break;
-            case Linux.Input.ABS_Y:
-                analog = LEFT;
-                y = true;
-                break;
-            case Linux.Input.ABS_RX:
-                analog = RIGHT;
-                y = false;
-                break;
-            case Linux.Input.ABS_RY:
-                analog = RIGHT;
-                y = true;
-                break;
-            default:
-                return;
+            }
         }
+
+        if (analog == null)
+            return;
 
         axes[analog * 2 + (y ? 1 : 0)] = value;
 
