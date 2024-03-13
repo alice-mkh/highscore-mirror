@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-03-09 13:15+0000\n"
-"PO-Revision-Date: 2024-03-09 22:01+0200\n"
+"POT-Creation-Date: 2024-03-11 22:56+0000\n"
+"PO-Revision-Date: 2024-03-13 22:01+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -139,7 +139,7 @@ msgid "Whether to show the game in portrait orientation"
 msgstr "Визначає, чи слід показувати гру у книжковій орієнтації"
 
 #: data/org.gnome.World.Highscore2.desktop.in.in:3
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:9 runner/main.vala:11
+#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:11 runner/main.vala:11
 #: src/library/library-page.ui:121 src/main-window.ui:6 src/main-window.vala:54
 #: src/standalone-window.ui:6
 msgid "Highscore"
@@ -150,7 +150,7 @@ msgid "Retro game player"
 msgstr "Програвач застарілих ігор"
 
 #: data/org.gnome.World.Highscore2.desktop.in.in:5
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:10
+#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:12
 msgid "Play retro games"
 msgstr "Гра у давні ігри"
 
@@ -276,12 +276,7 @@ msgstr "Висота окремого вікна"
 msgid "Last height for standalone windows."
 msgstr "Остання висота для окремих вікон."
 
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:7
-#: src/application.vala:198 src/application.vala:203
-msgid "Alice Mikhaylenko"
-msgstr "Еліс Михайленко"
-
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:13
+#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:15
 msgid "No description"
 msgstr "Немає опису"
 
@@ -389,7 +384,6 @@ msgstr "%s (%s)"
 #. * title
 #: src/display/display-page.vala:451
 #, c-format
-#| msgid "Playing a game"
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
@@ -698,21 +692,67 @@ msgstr "Відтінки сірого"
 msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
-#: src/platforms/game-boy/game-boy-palette.vala:346
-msgid "Up"
-msgstr "Вгору"
+#. Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
+#: src/platforms/game-boy/game-boy-palette.vala:425
+msgid "Brown"
+msgstr "Коричневий"
 
-#: src/platforms/game-boy/game-boy-palette.vala:346
-msgid "Left"
-msgstr "Ліворуч"
+#. UP
+#: src/platforms/game-boy/game-boy-palette.vala:426
+msgid "Blue"
+msgstr "Синій"
 
-#: src/platforms/game-boy/game-boy-palette.vala:346
-msgid "Down"
-msgstr "Вниз"
+#. LEFT
+#: src/platforms/game-boy/game-boy-palette.vala:427
+msgid "Pale yellow"
+msgstr "Блідо-жовтий"
 
-#: src/platforms/game-boy/game-boy-palette.vala:346
-msgid "Right"
-msgstr "Праворуч"
+#. DOWN
+#: src/platforms/game-boy/game-boy-palette.vala:428
+msgid "Green"
+msgstr "Зелений"
+
+#. RIGHT
+#: src/platforms/game-boy/game-boy-palette.vala:429
+#| msgid "Rotated"
+msgid "Red"
+msgstr "Червоний"
+
+#. UP_A
+#: src/platforms/game-boy/game-boy-palette.vala:430
+msgid "Dark blue"
+msgstr "Темно-синій"
+
+#. LEFT_A
+#: src/platforms/game-boy/game-boy-palette.vala:431
+msgid "Orange"
+msgstr "Помаранчевий"
+
+#. DOWN_A
+#: src/platforms/game-boy/game-boy-palette.vala:432
+msgid "Dark green"
+msgstr "Темно-зелений"
+
+#. RIGHT_A
+#: src/platforms/game-boy/game-boy-palette.vala:433
+msgid "Dark brown"
+msgstr "Темно-коричневий"
+
+#. UP_B
+#: src/platforms/game-boy/game-boy-palette.vala:434
+#| msgid "Grayscale"
+msgid "Gray"
+msgstr "Сірий"
+
+#. LEFT_B
+#: src/platforms/game-boy/game-boy-palette.vala:435
+msgid "Yellow"
+msgstr "Жовтий"
+
+#. DOWN_B
+#: src/platforms/game-boy/game-boy-palette.vala:436
+msgid "Reverse"
+msgstr "Інверсія"
 
 #: src/platforms/game-boy/game-boy-palette-switcher.ui:10
 msgid "Palettes"
@@ -1032,7 +1072,12 @@ msgstr "Nintendo DS"
 msgid "turbografx-16"
 msgstr "turbografx-16"
 
-#: src/platforms/platform-register.vala:213
+#. translators: known as "Mega Drive" in most of the world
+#: src/platforms/platform-register.vala:214
+msgid "Sega Genesis"
+msgstr "Sega Genesis"
+
+#: src/platforms/platform-register.vala:223
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -1040,25 +1085,25 @@ msgstr "SG-1000"
 #. "Super Nintendo (SNES)" is used instead of
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:237
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
-#: src/platforms/platform-register.vala:236
+#: src/platforms/platform-register.vala:246
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:248
+#: src/platforms/platform-register.vala:258
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
 #. translators: only released in eastern Asia
-#: src/platforms/platform-register.vala:265
+#: src/platforms/platform-register.vala:275
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:276
+#: src/platforms/platform-register.vala:286
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
@@ -1078,6 +1123,10 @@ msgstr "Не вдалося відкрити файл: %s"
 #: src/application.vala:151
 msgid "No matching platform found"
 msgstr "Не знайдено відповідної платформи"
+
+#: src/application.vala:198 src/application.vala:203
+msgid "Alice Mikhaylenko"
+msgstr "Еліс Михайленко"
 
 #: src/application.vala:209
 msgid "translator-credits"
@@ -1161,6 +1210,18 @@ msgstr "Вибір теки бібліотеки"
 #: src/welcome-dialog.ui:18
 msgid "Select a library folder to continue"
 msgstr "Виберіть теку бібліотеки, щоб продовжити"
+
+#~ msgid "Up"
+#~ msgstr "Вгору"
+
+#~ msgid "Left"
+#~ msgstr "Ліворуч"
+
+#~ msgid "Down"
+#~ msgstr "Вниз"
+
+#~ msgid "Right"
+#~ msgstr "Праворуч"
 
 #~ msgid "Simple game launcher for GNOME"
 #~ msgstr "Проста програма для запуску ігор для GNOME"
@@ -1443,9 +1504,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 
 #~ msgid "Genesis 32X"
 #~ msgstr "Genesis 32X"
-
-#~ msgid "Sega Genesis"
-#~ msgstr "Sega Genesis"
 
 #~ msgid "Sega Pico"
 #~ msgstr "Sega Pico"
