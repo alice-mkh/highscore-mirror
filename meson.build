@@ -64,6 +64,9 @@ libhighscore = dependency('highscore-1')
 libmanette = dependency('manette-0.2', version: '>= 0.2.0')
 sqlite = dependency('sqlite3')
 
+# FIXME: Remove this once meson is fixed
+add_global_arguments('-w', language: 'c')
+
 subdir('data')
 subdir('shared')
 subdir('runner')
