@@ -12,9 +12,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-03-05 21:29+0000\n"
-"PO-Revision-Date: 2024-03-07 08:00+0300\n"
-"Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
+"POT-Creation-Date: 2024-03-12 14:22+0000\n"
+"PO-Revision-Date: 2024-03-12 17:31+0300\n"
+"Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
 "Language-Team: Türkçe <takim@gnome.org.tr>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
@@ -30,7 +30,7 @@ msgstr "Model"
 
 #: data/platforms/game-boy.gschema.xml:16
 msgid "Determines which Game Boy model to use for this game."
-msgstr ""
+msgstr "Bu oyun için hangi Game Boy modelinin kullanılacağını belirler."
 
 #: data/platforms/game-boy.gschema.xml:20
 msgid "Palette"
@@ -38,7 +38,7 @@ msgstr "Palet"
 
 #: data/platforms/game-boy.gschema.xml:21
 msgid "Determines the game's palette."
-msgstr ""
+msgstr "Oyun paletini belirler."
 
 #: data/platforms/game-boy.gschema.xml:25
 msgid "Super Game Boy border"
@@ -47,6 +47,8 @@ msgstr "Süper Game Boy sınırı"
 #: data/platforms/game-boy.gschema.xml:26
 msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
 msgstr ""
+"SGB kenarlığının gösterilme durumunu belirler (yalnızca SGB ve SGB2 "
+"kiplerinde)"
 
 #: data/platforms/master-system.gschema.xml:6
 #: src/platforms/master-system/master-system-properties.ui:11
@@ -63,7 +65,7 @@ msgstr "Düzen Kipi"
 
 #: data/platforms/nintendo-ds.gschema.xml:14
 msgid "Determines how to present the two Nintendo DS screens."
-msgstr ""
+msgstr "İki Nintendo DS ekranının nasıl gösterileceğini belirler."
 
 #: data/platforms/nintendo-ds.gschema.xml:18
 msgid "Bottom Screen on the Left"
@@ -71,7 +73,7 @@ msgstr "Alt Ekran Solda"
 
 #: data/platforms/nintendo-ds.gschema.xml:19
 msgid "Show bottom screen on the left in side-by-side mode."
-msgstr ""
+msgstr "Yan yana kipinde alttaki ekranı solda göster."
 
 #: data/platforms/nintendo-ds.gschema.xml:23
 msgid "Show Bottom Screen"
@@ -80,7 +82,7 @@ msgstr "Alt Ekranı Göster"
 #: data/platforms/nintendo-ds.gschema.xml:24
 msgid ""
 "Show bottom screen instead of the top one when using single screen mode."
-msgstr ""
+msgstr "Tek ekran kipini kullanırken üst ekran yerine alt ekranı göster."
 
 #: data/platforms/nintendo-ds.gschema.xml:28
 msgid "Allow Rotation"
@@ -88,7 +90,7 @@ msgstr "Döndürmeye İzin Ver"
 
 #: data/platforms/nintendo-ds.gschema.xml:29
 msgid "Rotate the screens when using vertical screens mode."
-msgstr ""
+msgstr "Dikey ekran kipini kullanırken ekranları döndür."
 
 #: data/platforms/nintendo-ds.gschema.xml:33
 msgid "Rotate Clockwise"
@@ -99,6 +101,8 @@ msgid ""
 "Rotate the screens clockwise instead of counterclockwise when using vertical "
 "screens mode with rotation enabled."
 msgstr ""
+"Döndürme etkinken ve dikey ekran kipini kullanırken ekranları saat yönünde "
+"döndür, saat yönünün tersine döndürme."
 
 #: data/platforms/pc-engine.gschema.xml:6
 #: src/platforms/pc-engine/pc-engine-properties.ui:11
@@ -107,7 +111,7 @@ msgstr "6 Düğmeli Denetçi Kullan"
 
 #: data/platforms/pc-engine.gschema.xml:7
 msgid "Whether to use 6 button or 2 button controller"
-msgstr ""
+msgstr "6 düğmeli ya da 2 düğmeli denetçinin kullanılma durumu"
 
 #: data/platforms/virtual-boy.gschema.xml:13
 msgid "Stereo Mode"
@@ -115,7 +119,7 @@ msgstr "Stereo Kipi"
 
 #: data/platforms/virtual-boy.gschema.xml:14
 msgid "Determines how to present the two Virtual Boy screens."
-msgstr ""
+msgstr "İki Virtual Boy ekranının nasıl gösterileceğini belirler."
 
 #: data/platforms/virtual-boy.gschema.xml:18
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
@@ -127,6 +131,8 @@ msgid ""
 "Use gray instead of red when using left only, right only or side by side "
 "modes."
 msgstr ""
+"Yalnızca sol, yalnızca sağ ya da yan yana kiplerini kullanırken kırmızı "
+"yerine gri kullan."
 
 #: data/platforms/wonderswan.gschema.xml:6
 msgid "Rotated"
@@ -134,10 +140,10 @@ msgstr "Döndürüldü"
 
 #: data/platforms/wonderswan.gschema.xml:7
 msgid "Whether to show the game in portrait orientation"
-msgstr ""
+msgstr "Oyunun dikey yönelimde gösterilme durumu"
 
 #: data/org.gnome.World.Highscore2.desktop.in.in:3
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:9 runner/main.vala:11
+#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:11 runner/main.vala:11
 #: src/library/library-page.ui:121 src/main-window.ui:6 src/main-window.vala:54
 #: src/standalone-window.ui:6
 msgid "Highscore"
@@ -148,7 +154,7 @@ msgid "Retro game player"
 msgstr "Retro oyun oynatıcı"
 
 #: data/org.gnome.World.Highscore2.desktop.in.in:5
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:10
+#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:12
 msgid "Play retro games"
 msgstr "Retro oyunlar oynayın"
 
@@ -171,7 +177,7 @@ msgstr "Etkin Değilken Duraklat"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:12
 msgid "Whether to pause the game when the window is not focused."
-msgstr ""
+msgstr "Pencere odaklanmadığında oyunun duraklatılma durumu."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:16 src/preferences-dialog.ui:35
 msgid "Load State on Startup"
@@ -179,7 +185,7 @@ msgstr "Başlangıçta Durumu Yükle"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:17
 msgid "Whether to load the last save state when starting a game."
-msgstr ""
+msgstr "Oyuna başlarken son kayıt durumunun yüklenme durumu."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:21 src/preferences-dialog.ui:46
 msgid "Bilinear Filtering"
@@ -195,7 +201,7 @@ msgstr "Kareler Arası Karıştırma"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:29
 msgid "Whether to simulate screen ghosting for games that rely on it."
-msgstr ""
+msgstr "Buna güvenen oyunlar için ekran gölgelenmesinin öykünülme durumu."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:35
 msgid "Main window maximized"
@@ -269,12 +275,7 @@ msgstr "Bağımsız pencere yüksekliği"
 msgid "Last height for standalone windows."
 msgstr "Bağımsız pencerelerin son yüksekliği."
 
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:7
-#: src/application.vala:198 src/application.vala:203
-msgid "Alice Mikhaylenko"
-msgstr "Alice Mikhaylenko"
-
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:13
+#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:15
 msgid "No description"
 msgstr "Açıklama yok"
 
@@ -333,49 +334,57 @@ msgstr "Klavye _Kısayolları"
 msgid "_About Highscore"
 msgstr "Highscore _Hakkında"
 
-#: src/display/display-page.vala:166
+#: src/display/display-page.vala:169
 msgid "Failed to load save state"
 msgstr "Durum kaydı yüklenemedi"
 
-#: src/display/display-page.vala:248 src/display/display-page.vala:283
+#: src/display/display-page.vala:251 src/display/display-page.vala:288
 #: src/standalone-window.vala:46
 msgid "Unable to run the game"
 msgstr "Oyun çalıştırılamadı"
 
-#: src/display/display-page.vala:249
+#: src/display/display-page.vala:252
 msgid "No matching core found"
 msgstr "Eşleşen çekirdek yok"
 
-#: src/display/display-page.vala:262 src/display/secondary-window.vala:85
+#: src/display/display-page.vala:267 src/display/secondary-window.vala:85
 msgid "Game Crashed"
 msgstr "Oyun Çöktü"
 
-#: src/display/display-page.vala:284
+#: src/display/display-page.vala:289
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Oyun başlatılamadı: %s"
 
-#: src/display/display-page.vala:302
+#: src/display/display-page.vala:307
 msgid "Failed to load state"
 msgstr "Durum yüklenemedi"
 
-#: src/display/display-page.vala:304
+#: src/display/display-page.vala:309
 msgid "Failed to reset game"
 msgstr "Oyun sıfırlanamadı"
 
-#: src/display/display-page.vala:390 src/display/secondary-window.vala:46
+#: src/display/display-page.vala:397 src/display/secondary-window.vala:46
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Duraklatıldı"
 
-#: src/display/display-page.vala:392 src/display/secondary-window.vala:48
+#: src/display/display-page.vala:399 src/display/secondary-window.vala:48
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: src/display/display-page.vala:406 src/display/secondary-window.vala:60
+#: src/display/display-page.vala:422 src/display/secondary-window.vala:60
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
+
+#. Translators: This is displayed if the user tries to log out,
+#. * shutdown, or reboot while a game is running, %s is the game's
+#. * title
+#: src/display/display-page.vala:451
+#, c-format
+msgid "Playing %s"
+msgstr "%s oynatılıyor"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
@@ -551,7 +560,7 @@ msgstr "Gelişmiş"
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:27
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:40
 msgid "Beginner"
-msgstr "Toy"
+msgstr "Acemi"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:65
 msgid "Game Select"
@@ -574,7 +583,7 @@ msgstr "Bir"
 msgid "Two"
 msgstr "İki"
 
-# Işık Silahı da olabilir. 
+# Işık Silahı da olabilir.
 #. lightgun
 #: src/platforms/atari-7800/atari-7800-controls.vala:44
 msgid "Light Gun"
@@ -680,21 +689,65 @@ msgstr "Gri Tonlamalı"
 msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
-#: src/platforms/game-boy/game-boy-palette.vala:346
-msgid "Up"
-msgstr "Yukarı"
+#. Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
+#: src/platforms/game-boy/game-boy-palette.vala:425
+msgid "Brown"
+msgstr "Kahverengi"
 
-#: src/platforms/game-boy/game-boy-palette.vala:346
-msgid "Left"
-msgstr "Sol"
+#. UP
+#: src/platforms/game-boy/game-boy-palette.vala:426
+msgid "Blue"
+msgstr "Mavi"
 
-#: src/platforms/game-boy/game-boy-palette.vala:346
-msgid "Down"
-msgstr "Aşağı"
+#. LEFT
+#: src/platforms/game-boy/game-boy-palette.vala:427
+msgid "Pale yellow"
+msgstr "Soluk sarı"
 
-#: src/platforms/game-boy/game-boy-palette.vala:346
-msgid "Right"
-msgstr "Sağ"
+#. DOWN
+#: src/platforms/game-boy/game-boy-palette.vala:428
+msgid "Green"
+msgstr "Yeşil"
+
+#. RIGHT
+#: src/platforms/game-boy/game-boy-palette.vala:429
+msgid "Red"
+msgstr "Kırmızı"
+
+#. UP_A
+#: src/platforms/game-boy/game-boy-palette.vala:430
+msgid "Dark blue"
+msgstr "Koyu mavi"
+
+#. LEFT_A
+#: src/platforms/game-boy/game-boy-palette.vala:431
+msgid "Orange"
+msgstr "Turuncu"
+
+#. DOWN_A
+#: src/platforms/game-boy/game-boy-palette.vala:432
+msgid "Dark green"
+msgstr "Koyu yeşil"
+
+#. RIGHT_A
+#: src/platforms/game-boy/game-boy-palette.vala:433
+msgid "Dark brown"
+msgstr "Koyu kahverengi"
+
+#. UP_B
+#: src/platforms/game-boy/game-boy-palette.vala:434
+msgid "Gray"
+msgstr "Gri"
+
+#. LEFT_B
+#: src/platforms/game-boy/game-boy-palette.vala:435
+msgid "Yellow"
+msgstr "Sarı"
+
+#. DOWN_B
+#: src/platforms/game-boy/game-boy-palette.vala:436
+msgid "Reverse"
+msgstr "Ters"
 
 #: src/platforms/game-boy/game-boy-palette-switcher.ui:10
 msgid "Palettes"
@@ -1017,7 +1070,12 @@ msgstr "Nintendo DS"
 msgid "turbografx-16"
 msgstr "turbografx-16"
 
-#: src/platforms/platform-register.vala:213
+#. translators: known as "Mega Drive" in most of the world
+#: src/platforms/platform-register.vala:214
+msgid "Sega Genesis"
+msgstr "Sega Genesis"
+
+#: src/platforms/platform-register.vala:223
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -1025,25 +1083,25 @@ msgstr "SG-1000"
 #. "Super Nintendo (SNES)" is used instead of
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
-#: src/platforms/platform-register.vala:227
+#: src/platforms/platform-register.vala:237
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
-#: src/platforms/platform-register.vala:236
+#: src/platforms/platform-register.vala:246
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: src/platforms/platform-register.vala:248
+#: src/platforms/platform-register.vala:258
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
 #. translators: only released in eastern Asia
-#: src/platforms/platform-register.vala:265
+#: src/platforms/platform-register.vala:275
 msgid "Famicom Disk System"
 msgstr "Famicom Disk Sistemi"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:276
+#: src/platforms/platform-register.vala:286
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
@@ -1063,6 +1121,10 @@ msgstr "Dosya açılamadı: %s"
 #: src/application.vala:151
 msgid "No matching platform found"
 msgstr "Eşleşen platform bulunamadı"
+
+#: src/application.vala:198 src/application.vala:203
+msgid "Alice Mikhaylenko"
+msgstr "Alice Mikhaylenko"
 
 # Header bilgisinden güncellemeyi unutmayın.
 #: src/application.vala:209
@@ -1149,3 +1211,15 @@ msgstr "Kitaplık Klasörü Ayarla"
 #: src/welcome-dialog.ui:18
 msgid "Select a library folder to continue"
 msgstr "Sürdürmek için kitaplık klasörü seç"
+
+#~ msgid "Up"
+#~ msgstr "Yukarı"
+
+#~ msgid "Left"
+#~ msgstr "Sol"
+
+#~ msgid "Down"
+#~ msgstr "Aşağı"
+
+#~ msgid "Right"
+#~ msgstr "Sağ"
