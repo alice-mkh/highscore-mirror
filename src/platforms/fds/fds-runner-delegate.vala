@@ -11,19 +11,6 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
         });
     }
 
-    public override async void before_load () throws Error {
-        yield base.before_load ();
-
-        var proxy = runner.addon_proxy as Proxy;
-
-        var data_dir = Environment.get_user_data_dir ();
-        var bios_path = Path.build_filename (data_dir, "highscore", "bios", "disksys.rom");
-        var bios_file = File.new_for_path (bios_path);
-
-        if (bios_file.query_exists ())
-            yield proxy.set_bios_path (bios_file.get_path ());
-    }
-
     public override async void after_load () throws Error {
         yield base.after_load ();
 

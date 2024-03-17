@@ -37,6 +37,7 @@ highscore_sources = [
   'platforms/atari-7800/atari-7800-switch-menu.vala',
 
   'platforms/fds/fds-disk-switcher.vala',
+  'platforms/fds/fds-firmware-list.vala',
   'platforms/fds/fds-proxy.vala',
   'platforms/fds/fds-runner-delegate.vala',
 
@@ -84,9 +85,9 @@ highscore_sources = [
   'platforms/pc-engine/pc-engine-properties.vala',
   'platforms/pc-engine/pc-engine-runner-delegate.vala',
 
+  'platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala',
   'platforms/pc-engine-cd/pc-engine-cd-parser.vala',
   'platforms/pc-engine-cd/pc-engine-cd-proxy.vala',
-  'platforms/pc-engine-cd/pc-engine-cd-runner-delegate.vala',
 
   'platforms/sega-genesis/sega-genesis-controls.vala',
 
@@ -166,6 +167,8 @@ highscore_sources = [
   'application.vala',
   'core-register.vala',
   'core-registrar.vala',
+  'firmware.vala',
+  'firmware-list.vala',
   'game.vala',
   'game-metadata.vala',
   'game-parser.vala',

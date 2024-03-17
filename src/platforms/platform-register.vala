@@ -275,6 +275,7 @@ private class Highscore.PlatformRegister : Object {
             _("Famicom Disk System"),
             "application/x-fds-disk"
         );
+        platform.firmware_list_type = typeof (Fds.FirmwareList);
         platform.runner_delegate_type = typeof (Fds.RunnerDelegate);
         platform.parent = get_platform ("nes");
         add_platform (platform);
@@ -288,8 +289,8 @@ private class Highscore.PlatformRegister : Object {
         );
         /* translators: TODO */
         platform.icon_name = "platform-%s-cd-symbolic".printf (tg16_icon_name);
+        platform.firmware_list_type = typeof (PcEngineCd.FirmwareList);
         platform.parser_type = typeof (PcEngineCd.Parser);
-        platform.runner_delegate_type = typeof (PcEngineCd.RunnerDelegate);
         platform.parent = get_platform ("pc-engine");
         add_platform (platform);
     }

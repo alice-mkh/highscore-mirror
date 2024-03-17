@@ -184,6 +184,15 @@ public class Highscore.Runner : Object {
     public async void start () throws Error requires (!running) {
         yield start_process ();
 
+        var list = FirmwareList.create (game.platform);
+
+        foreach (var f in list.get_firmware ()) {
+            var file = f.get_file ();
+
+            if (file.query_exists ())
+                yield list.load (f.id, file, this);
+        }
+
         yield delegate.before_load ();
 
         save_location = yield create_save_location ();
