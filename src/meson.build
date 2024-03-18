@@ -112,6 +112,9 @@ highscore_sources = [
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 
+  'preferences/preferences-dialog.vala',
+  'preferences/preferences-firmware-page.vala',
+
   'runner/input/analog-control.vala',
   'runner/input/analog-handler.vala',
   'runner/input/analog-utils.vala',
@@ -177,8 +180,6 @@ highscore_sources = [
   'gamepad-manager.vala',
   'main-window.vala',
   'platform-properties.vala',
-  'preferences-dialog.vala',
-  'preferences-firmware-page.vala',
   'properties-dialog.vala',
   'runner-window.vala',
   'standalone-window.vala',
