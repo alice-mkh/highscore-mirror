@@ -2,7 +2,7 @@
 
 public class Highscore.Fds.FirmwareList : Highscore.FirmwareList {
     construct {
-        var firmware = new Firmware ("fds", "FDS BIOS");
+        var firmware = new Firmware ("fds", "BIOS");
 
         firmware.filename = "disksys.rom";
         firmware.md5 = "ca30b50f880eb660a320674ed365ef7a";

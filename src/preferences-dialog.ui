@@ -5,6 +5,9 @@
   <template class="HighscorePreferencesDialog" parent="AdwPreferencesDialog">
     <child>
       <object class="AdwPreferencesPage">
+        <property name="name">general</property>
+        <property name="title" translatable="yes">General</property>
+        <property name="icon-name">preferences-general-symbolic</property>
         <child>
           <object class="AdwPreferencesGroup">
             <property name="title" translatable="yes">General</property>
@@ -50,6 +53,9 @@
           </object>
         </child>
       </object>
+    </child>
+    <child>
+      <object class="HighscorePreferencesFirmwarePage"/>
     </child>
   </template>
 </interface>

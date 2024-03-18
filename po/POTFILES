@@ -52,6 +52,7 @@ src/main-window.ui
 src/main-window.vala
 src/preferences-dialog.ui
 src/preferences-dialog.vala
+src/preferences-firmware-page.vala
 src/properties-dialog.ui
 src/properties-dialog.vala
 src/standalone-window.ui

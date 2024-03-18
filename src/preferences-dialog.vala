@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/preferences-dialog.ui")]
-public class Highscore.PreferencesDialog: Adw.PreferencesDialog {
+public class Highscore.PreferencesDialog : Adw.PreferencesDialog {
     public string library_dir { get; set; }
     public bool pause_when_inactive { get; set; }
     public bool load_state_on_startup { get; set; }

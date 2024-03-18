@@ -178,6 +178,7 @@ highscore_sources = [
   'main-window.vala',
   'platform-properties.vala',
   'preferences-dialog.vala',
+  'preferences-firmware-page.vala',
   'properties-dialog.vala',
   'runner-window.vala',
   'standalone-window.vala',
