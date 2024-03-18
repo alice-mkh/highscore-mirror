@@ -114,6 +114,8 @@ highscore_sources = [
 
   'preferences/preferences-dialog.vala',
   'preferences/preferences-firmware-page.vala',
+  'preferences/preferences-general-page.vala',
+  'preferences/preferences-page.vala',
 
   'runner/input/analog-control.vala',
   'runner/input/analog-handler.vala',

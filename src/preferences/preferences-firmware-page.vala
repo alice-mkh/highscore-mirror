@@ -37,7 +37,7 @@ private class Highscore.PreferencesFirmwareRow : Adw.ActionRow {
     }
 }
 
-public class Highscore.PreferencesFirmwarePage : Adw.PreferencesPage {
+public class Highscore.PreferencesFirmwarePage : PreferencesPage {
     private HashTable<Firmware, PreferencesFirmwareRow> rows;
     private Firmware[] all_firmware;
 
@@ -121,14 +121,6 @@ public class Highscore.PreferencesFirmwarePage : Adw.PreferencesPage {
         }
 
         return true;
-    }
-
-    private void show_toast (Adw.Toast toast) {
-        var dialog = get_ancestor (typeof (Adw.PreferencesDialog) )as Adw.PreferencesDialog;
-
-        assert (dialog != null);
-
-        dialog.add_toast (toast);
     }
 
     private async void install_firmware () {

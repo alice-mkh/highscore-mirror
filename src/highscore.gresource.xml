@@ -61,6 +61,7 @@
     <file>platforms/virtual-boy/virtual-boy.glsl</file>
 
     <file preprocess="xml-stripblanks">preferences/preferences-dialog.ui</file>
+    <file preprocess="xml-stripblanks">preferences/preferences-general-page.ui</file>
 
     <file>snapshot/thumbnail.glsl</file>
 

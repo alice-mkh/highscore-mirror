@@ -47,9 +47,9 @@ src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui
 src/platforms/wonderswan/wonderswan-controls.vala
 src/platforms/wonderswan/wonderswan-orientation-button.vala
 src/platforms/platform-register.vala
-src/preferences/preferences-dialog.ui
-src/preferences/preferences-dialog.vala
 src/preferences/preferences-firmware-page.vala
+src/preferences/preferences-general-page.ui
+src/preferences/preferences-general-page.vala
 src/application.vala
 src/main-window.ui
 src/main-window.vala
