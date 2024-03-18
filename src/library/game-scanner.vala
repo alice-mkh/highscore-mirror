@@ -86,7 +86,7 @@ public class Highscore.GameScanner : Object {
                     "Failed to parse the game %s: %s\n",
                     file.get_path (), e.message
                 );
-                return;
+                continue;
             }
         }
 
