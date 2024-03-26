@@ -87,6 +87,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     private GLTexture texture;
     private GLFramebuffer framebuffer;
 
+    construct {
+        notify["scale-factor"].connect (queue_render);
+    }
+
     static construct {
         set_css_name ("snapshot-thumbnail");
     }
