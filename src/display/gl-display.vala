@@ -64,7 +64,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                     frame_changed = true;
 
-                    queue_draw ();
+                    queue_render ();
                 });
 
                 load_id = runner.loading_snapshot.connect (show_snapshot);
@@ -82,7 +82,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 screen_set.filter_changed.connect (() => {
                     platform_filter_changed = true;
 
-                    queue_draw ();
+                    queue_render ();
                 });
 
                 platform_filter_recreated = true;
@@ -92,7 +92,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 game_settings.bind ("interframe-blending", this, "interframe-blending", GET);
             }
 
-            queue_draw ();
+            queue_render ();
         }
     }
 
@@ -149,19 +149,19 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         notify["bilinear-filtering"].connect (() => {
             filter_changed = true;
-            queue_draw ();
+            queue_render ();
         });
-        notify["interframe-blending"].connect (queue_draw);
-        notify["top-inset"].connect (queue_draw);
-        notify["bottom-inset"].connect (queue_draw);
-        notify["left-inset"].connect (queue_draw);
-        notify["right-inset"].connect (queue_draw);
+        notify["interframe-blending"].connect (queue_render);
+        notify["top-inset"].connect (queue_render);
+        notify["bottom-inset"].connect (queue_render);
+        notify["left-inset"].connect (queue_render);
+        notify["right-inset"].connect (queue_render);
 
         screen_layout_animation = new Adw.SpringAnimation (
             this, 0, 1,
             new Adw.SpringParams (1, 1, 800),
             new Adw.CallbackAnimationTarget (value => {
-                queue_draw ();
+                queue_render ();
 
                 // FIXME: If the drag gesture is active, runner needs a notify
             })
@@ -191,7 +191,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (!animate) {
             screen_layout = layout;
             prev_screen_layout = null;
-            queue_draw ();
+            queue_render ();
             return;
         }
 
@@ -681,13 +681,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             screen_set.filter_changed.connect (() => {
                 platform_filter_changed = true;
 
-                queue_draw ();
+                queue_render ();
             });
 
             platform_filter_recreated = true;
         }
 
-        queue_draw ();
+        queue_render ();
     }
 
     private void update_filter () {

@@ -48,13 +48,13 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
                 screen_set.filter_changed.connect (() => {
                     platform_filter_changed = true;
-                    queue_draw ();
+                    queue_render ();
                 });
 
                 platform_filter_changed = true;
             }
 
-            queue_draw ();
+            queue_render ();
         }
     }
 
@@ -94,7 +94,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     private void set_screen_layout (ScreenLayout layout) {
         screen_layout = layout;
         screen_layout_changed = true;
-        queue_draw ();
+        queue_render ();
     }
 
     public override void realize () {
