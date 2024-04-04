@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-03-11 23:01+0000\n"
-"PO-Revision-Date: 2024-03-12 16:13+1000\n"
+"POT-Creation-Date: 2024-03-18 00:04+0000\n"
+"PO-Revision-Date: 2024-03-21 22:29+1000\n"
 "Last-Translator: Ser82-png <asvmail.as@gmail.com>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -170,7 +170,7 @@ msgstr "Каталог библиотеки"
 msgid "The directory containing the game library."
 msgstr "Каталог, содержащий подборку игр."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:11 src/preferences-dialog.ui:29
+#: data/org.gnome.World.Highscore2.gschema.xml:11 src/preferences-dialog.ui:32
 msgid "Pause When Inactive"
 msgstr "Ставить на паузу при бездействии"
 
@@ -180,7 +180,7 @@ msgstr ""
 "Определяет, следует ли приостанавливать игру, если окно приложения теряет "
 "фокус."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:16 src/preferences-dialog.ui:35
+#: data/org.gnome.World.Highscore2.gschema.xml:16 src/preferences-dialog.ui:38
 msgid "Load State on Startup"
 msgstr "Загружать состояние при запуске"
 
@@ -190,7 +190,7 @@ msgstr ""
 "Определяет, следует ли загружать последнее сохранённое состояние игры при её "
 "запуске."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:21 src/preferences-dialog.ui:46
+#: data/org.gnome.World.Highscore2.gschema.xml:21 src/preferences-dialog.ui:49
 msgid "Bilinear Filtering"
 msgstr "Билинейная фильтрация"
 
@@ -1104,7 +1104,7 @@ msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:286
+#: src/platforms/platform-register.vala:287
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
@@ -1133,19 +1133,19 @@ msgstr "Alice Mikhaylenko"
 msgid "translator-credits"
 msgstr "Ser82-png <asvmail.as@gmail.com>, 2024"
 
-#: src/preferences-dialog.ui:10
+#: src/preferences-dialog.ui:9 src/preferences-dialog.ui:13
 msgid "General"
 msgstr "Общее"
 
-#: src/preferences-dialog.ui:13
+#: src/preferences-dialog.ui:16
 msgid "Library Folder"
 msgstr "Папка библиотеки"
 
-#: src/preferences-dialog.ui:15
+#: src/preferences-dialog.ui:18
 msgid "Browse…"
 msgstr "Обзор…"
 
-#: src/preferences-dialog.ui:43
+#: src/preferences-dialog.ui:46
 msgid "Video"
 msgstr "Видео"
 
@@ -1157,6 +1157,34 @@ msgstr "Выбрать папку библиотеки"
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Не удалось выбрать папку библиотеки: %s"
+
+#: src/preferences-firmware-page.vala:30
+msgid "Installed"
+msgstr "Установлено"
+
+#: src/preferences-firmware-page.vala:35
+msgid "Missing"
+msgstr "Отсутствует"
+
+#: src/preferences-firmware-page.vala:48
+msgid "Firmware"
+msgstr "Прошивка"
+
+#: src/preferences-firmware-page.vala:101
+msgid "_Install Firmware…"
+msgstr "_Установить прошивку…"
+
+#: src/preferences-firmware-page.vala:139
+msgid "Select Firmware"
+msgstr "Выбрать прошивку"
+
+#: src/preferences-firmware-page.vala:173
+msgid "Already installed"
+msgstr "Уже установлено"
+
+#: src/preferences-firmware-page.vala:193
+msgid "Not a firmware"
+msgstr "Не прошивка"
 
 #: src/properties-dialog.ui:6
 msgid "Properties"
