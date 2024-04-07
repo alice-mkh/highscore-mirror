@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-03-11 22:56+0000\n"
-"PO-Revision-Date: 2024-03-12 00:40+0100\n"
+"POT-Creation-Date: 2024-03-18 00:04+0000\n"
+"PO-Revision-Date: 2024-03-18 05:56+0100\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -165,7 +165,7 @@ msgstr "Bibliotekskatalog"
 msgid "The directory containing the game library."
 msgstr "Katalogen som innehåller spelbiblioteket."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:11 src/preferences-dialog.ui:29
+#: data/org.gnome.World.Highscore2.gschema.xml:11 src/preferences-dialog.ui:32
 msgid "Pause When Inactive"
 msgstr "Pausa när inaktiv"
 
@@ -173,7 +173,7 @@ msgstr "Pausa när inaktiv"
 msgid "Whether to pause the game when the window is not focused."
 msgstr "Huruvida spelet ska pausas när fönstret inte är fokuserat."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:16 src/preferences-dialog.ui:35
+#: data/org.gnome.World.Highscore2.gschema.xml:16 src/preferences-dialog.ui:38
 msgid "Load State on Startup"
 msgstr "Läs in tillstånd vid uppstart"
 
@@ -182,7 +182,7 @@ msgid "Whether to load the last save state when starting a game."
 msgstr ""
 "Huruvida det senaste sparade tillståndet ska läsas in när ett spel startas."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:21 src/preferences-dialog.ui:46
+#: data/org.gnome.World.Highscore2.gschema.xml:21 src/preferences-dialog.ui:49
 msgid "Bilinear Filtering"
 msgstr "Bilinjär filtrering"
 
@@ -1098,7 +1098,7 @@ msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:286
+#: src/platforms/platform-register.vala:287
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
@@ -1130,19 +1130,19 @@ msgstr ""
 "Skicka synpunkter på översättningen till\n"
 "<tp-sv@listor.tp-sv.se>."
 
-#: src/preferences-dialog.ui:10
+#: src/preferences-dialog.ui:9 src/preferences-dialog.ui:13
 msgid "General"
 msgstr "Allmänt"
 
-#: src/preferences-dialog.ui:13
+#: src/preferences-dialog.ui:16
 msgid "Library Folder"
 msgstr "Biblioteksmapp"
 
-#: src/preferences-dialog.ui:15
+#: src/preferences-dialog.ui:18
 msgid "Browse…"
 msgstr "Bläddra…"
 
-#: src/preferences-dialog.ui:43
+#: src/preferences-dialog.ui:46
 msgid "Video"
 msgstr "Video"
 
@@ -1154,6 +1154,34 @@ msgstr "Välj biblioteksmapp"
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Misslyckades med att välja biblioteksmapp: %s"
+
+#: src/preferences-firmware-page.vala:30
+msgid "Installed"
+msgstr "Installerad"
+
+#: src/preferences-firmware-page.vala:35
+msgid "Missing"
+msgstr "Saknas"
+
+#: src/preferences-firmware-page.vala:48
+msgid "Firmware"
+msgstr "Fast programvara"
+
+#: src/preferences-firmware-page.vala:101
+msgid "_Install Firmware…"
+msgstr "_Installera fast programvara…"
+
+#: src/preferences-firmware-page.vala:139
+msgid "Select Firmware"
+msgstr "Välj fast programvara"
+
+#: src/preferences-firmware-page.vala:173
+msgid "Already installed"
+msgstr "Redan installerad"
+
+#: src/preferences-firmware-page.vala:193
+msgid "Not a firmware"
+msgstr "Inte fast programvara"
 
 #: src/properties-dialog.ui:6
 msgid "Properties"
@@ -1701,10 +1729,6 @@ msgstr "Välj en biblioteksmapp för att fortsätta"
 #~ msgctxt "shortcut window"
 #~ msgid "Directional pad"
 #~ msgstr "Styrkors"
-
-#~ msgctxt "shortcut window"
-#~ msgid "Select view"
-#~ msgstr "Välj vy"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Front shoulder buttons"
