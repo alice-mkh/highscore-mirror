@@ -404,9 +404,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     private void update_paused () {
         if (runner.paused)
-            uninhibit (IDLE);
+            uninhibit (IDLE | SUSPEND);
         else
-            inhibit (IDLE);
+            inhibit (IDLE | SUSPEND);
 
         update_subtitle ();
     }
