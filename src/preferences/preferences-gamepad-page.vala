@@ -1,0 +1,32 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+[GtkTemplate (ui = "/org/gnome/World/Highscore2/preferences/preferences-gamepad-page.ui")]
+private class Highscore.PreferencesGamepadPage : Adw.NavigationPage {
+    public Gamepad gamepad { get; construct; }
+
+    [GtkChild]
+    private unowned GamepadMappingView view;
+
+    public PreferencesGamepadPage (Gamepad gamepad) {
+        Object (gamepad: gamepad);
+    }
+
+    construct {
+        title = gamepad.get_name ().strip ();
+        view.gamepad = gamepad;
+
+        view.notify["modified"].connect (() => {
+            action_set_enabled ("mapping.reset", view.modified);
+        });
+
+        action_set_enabled ("mapping.reset", view.modified);
+    }
+
+    static construct {
+        install_action ("mapping.reset", null, widget => {
+            var self = widget as PreferencesGamepadPage;
+
+            self.view.reset ();
+        });
+    }
+}

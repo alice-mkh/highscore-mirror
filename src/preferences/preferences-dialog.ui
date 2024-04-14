@@ -3,8 +3,12 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="HighscorePreferencesDialog" parent="AdwPreferencesDialog">
+    <property name="content-height">600</property>
     <child>
       <object class="HighscorePreferencesGeneralPage"/>
+    </child>
+    <child>
+      <object class="HighscorePreferencesInputPage"/>
     </child>
     <child>
       <object class="HighscorePreferencesFirmwarePage"/>

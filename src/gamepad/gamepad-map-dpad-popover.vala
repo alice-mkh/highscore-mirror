@@ -1,0 +1,58 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+public class Highscore.GamepadMapDpadPopover : GamepadMapPopover {
+    public GamepadMapDpadPopover (GamepadMappingEditor editor, GamepadType gamepad_type) {
+        Object (editor: editor, gamepad_type: gamepad_type);
+    }
+
+    private unowned Gtk.Stack stack;
+
+    private void add_page (
+        Gamepad.Button button,
+        string icon_name
+    ) {
+        var name = gamepad_type.get_button_name (button);
+
+        var section = new GamepadMapButtonSection (
+            editor, button, icon_name, _("Press %s").printf (name)
+        );
+
+        var page = stack.add_child (section);
+        page.title = name;
+        page.icon_name = icon_name;
+
+        section.save_and_close.connect (() => {
+            editor.save_mapping ();
+        });
+    }
+
+    construct {
+        var box = new Gtk.Box (VERTICAL, 6);
+
+        var stack = new Gtk.Stack () {
+            vhomogeneous = false,
+        };
+
+        this.stack = stack;
+
+        add_page (UP,    "gamepad-map-up-symbolic");
+        add_page (DOWN,  "gamepad-map-down-symbolic");
+        add_page (LEFT,  "gamepad-map-left-symbolic");
+        add_page (RIGHT, "gamepad-map-right-symbolic");
+
+        var switcher = new Gtk.StackSwitcher () {
+            stack = stack,
+        };
+
+        box.append (switcher);
+        box.append (stack);
+
+        child = box;
+    }
+
+    protected override void gamepad_event_cb (Manette.Event event) {
+        var section = stack.visible_child as GamepadMapButtonSection;
+
+        section.gamepad_event_cb (event);
+    }
+}

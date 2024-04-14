@@ -6,6 +6,7 @@ int main (string[] args) {
     Intl.textdomain (Config.GETTEXT_PACKAGE);
 
     Highscore.Debug.parse (false);
+    Highscore.GamepadType.init_types ();
 
     var app = new Highscore.Application ();
 

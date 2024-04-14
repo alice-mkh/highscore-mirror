@@ -1,0 +1,350 @@
+// This file is part of Highscore. License: GPL-3.0+.
+
+public class Highscore.GamepadLayoutView : Gtk.Widget {
+    private const double PRESSED_BUTTON_SCALE = 0.85;
+    private const float DPAD_TILT_ANGLE = 10;
+
+    public signal void button_clicked (Gamepad.Button button, int x, int y);
+    public signal void dpad_clicked (int x, int y);
+    public signal void analog_clicked (Gamepad.Analog analog, int x, int y);
+
+    private Rsvg.Handle? handle;
+    private Rsvg.Rectangle viewport;
+    private double global_scale;
+
+    private Gamepad? _gamepad;
+    public Gamepad gamepad {
+        get { return _gamepad; }
+        set {
+            if (gamepad != null) {
+                gamepad.button_pressed.disconnect (button_changed);
+                gamepad.button_released.disconnect (button_changed);
+                gamepad.analog_moved.disconnect (queue_draw);
+            }
+
+            _gamepad = value;
+
+            if (gamepad != null) {
+                gamepad.button_pressed.connect (button_changed);
+                gamepad.button_released.connect (button_changed);
+                gamepad.analog_moved.connect (queue_draw);
+            }
+        }
+    }
+
+    public GamepadType gamepad_type { get; set; }
+
+    private Adw.TimedAnimation[] button_animations;
+
+    construct {
+        notify["gamepad-type"].connect (reload_image);
+
+        button_animations = {};
+
+        foreach (var button in Gamepad.Button.all ()) {
+            var target = new Adw.CallbackAnimationTarget (queue_draw);
+
+            button_animations += new Adw.TimedAnimation (
+                this, 0, 1, 200, target
+            ) {
+                easing = EASE_OUT_EXPO,
+            };
+        }
+
+        var gesture = new Gtk.GestureClick ();
+        gesture.released.connect (click_released_cb);
+        add_controller (gesture);
+    }
+
+    protected override Gtk.SizeRequestMode get_request_mode () {
+        return HEIGHT_FOR_WIDTH;
+    }
+
+    protected override void measure (
+        Gtk.Orientation orientation,
+        int for_size,
+        out int minimum,
+        out int natural,
+        out int minimum_baseline,
+        out int natural_baseline) {
+        double image_width, image_height;
+
+        handle.get_intrinsic_size_in_pixels (out image_width, out image_height);
+
+        if (orientation == HORIZONTAL) {
+            minimum = 0;
+            natural = (int) Math.ceil (image_width);
+        } else {
+            minimum = 0;
+
+            if (for_size < 0)
+                natural = (int) Math.ceil (image_height);
+            else
+                natural = (int) Math.ceil (for_size / image_width * image_height);
+        }
+
+        minimum_baseline = natural_baseline = -1;
+    }
+
+    protected override void size_allocate (int width, int height, int baseline) {
+        double image_width, image_height;
+
+        handle.get_intrinsic_size_in_pixels (out image_width, out image_height);
+
+        global_scale = double.min (
+            (double) height / image_height,
+            (double) width / image_width
+        );
+
+        viewport = {};
+
+        viewport.width = image_width * global_scale;
+        viewport.height = image_height * global_scale;
+
+        viewport.x = (width - viewport.width) / 2;
+        viewport.y = (height - viewport.height) / 2;
+
+    }
+
+    private void button_changed (Gamepad.Button button) {
+        bool pressed = gamepad.get_button_pressed (button);
+
+        var anim = button_animations[button];
+
+        anim.pause ();
+
+        anim.value_from = anim.value;
+        anim.value_to = pressed ? 1 : 0;
+        anim.play ();
+    }
+
+    private void reload_image () {
+        if (gamepad_type == null)
+            return;
+
+        var id = gamepad_type.id;
+        var path = @"/org/gnome/World/Highscore2/gamepad/layouts/$id.svg";
+
+        try {
+            var bytes = resources_lookup_data (path, NONE);
+            var data = bytes.get_data ();
+
+            handle = new Rsvg.Handle.from_data (data);
+        }
+        catch (Error e) {
+            error ("Failed to set up gamepad view: %s", e.message);
+        }
+
+        queue_resize ();
+    }
+
+    protected override void snapshot (Gtk.Snapshot snapshot) {
+        if (handle == null)
+            return;
+
+        var fg_color = get_color ();
+
+        // Draw dpad
+        {
+            double up_value = button_animations[Gamepad.Button.UP].value;
+            double down_value = button_animations[Gamepad.Button.DOWN].value;
+            double left_value = button_animations[Gamepad.Button.LEFT].value;
+            double right_value = button_animations[Gamepad.Button.RIGHT].value;
+
+            float x_tilt = (float) (right_value - left_value);
+            float y_tilt = (float) (up_value - down_value);
+
+            var transform = new Gsk.Transform ();
+            Graphene.Vec3 vec = {};
+
+            transform = transform.perspective (75);
+            vec.init (0, 1, 0);
+            transform = transform.rotate_3d (x_tilt * DPAD_TILT_ANGLE, vec);
+            vec.init (1, 0, 0);
+            transform = transform.rotate_3d (y_tilt * DPAD_TILT_ANGLE, vec);
+
+            draw_element (snapshot, "dpad-base", fg_color, null);
+            draw_element (snapshot, "dpad", fg_color, transform);
+        }
+
+        // Draw buttons
+        foreach (var button in Gamepad.Button.all ()) {
+            if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
+                continue;
+
+            float scale = (float) Adw.lerp (
+                1,
+                PRESSED_BUTTON_SCALE,
+                button_animations[button].value
+            );
+
+            var transform = new Gsk.Transform ();
+            transform = transform.scale (scale, scale);
+
+            draw_element (snapshot, button.get_id (), fg_color, transform);
+        }
+
+        // Draw analogs
+        foreach (var analog in Gamepad.Analog.all ()) {
+            float x = (float) gamepad.get_analog_x (analog);
+            float y = (float) gamepad.get_analog_y (analog);
+            string id = analog.get_id ();
+            string base_id = @"$id-base";
+
+            try {
+                Rsvg.Rectangle base_rect, rect;
+                handle.get_geometry_for_layer (@"#$base_id", viewport, out base_rect, null);
+                handle.get_geometry_for_layer (@"#$id", viewport, out rect, null);
+
+                x *= (float) ((base_rect.width - rect.width) / 2 * global_scale);
+                y *= (float) ((base_rect.height - rect.height) / 2 * global_scale);
+            } catch (Error e) {
+                continue;
+            }
+
+            float scale = (float) Adw.lerp (
+                1,
+                PRESSED_BUTTON_SCALE,
+                button_animations[analog.get_button ()].value
+            );
+
+            var transform = new Gsk.Transform ();
+            transform = transform.translate ({ x, y });
+            transform = transform.scale (scale, scale);
+
+            draw_element (snapshot, base_id, fg_color, null);
+            draw_element (snapshot, id, fg_color, transform);
+        }
+    }
+
+    private Rsvg.Rectangle? get_element_bounds (string element) {
+        Rsvg.Rectangle? ink_rect = null;
+        var id = @"#$element";
+
+        try {
+            handle.get_geometry_for_layer (id, viewport, out ink_rect, null);
+        } catch (Error e) {
+            return null;
+        }
+
+        ink_rect.x = (ink_rect.x - viewport.x) * global_scale + viewport.x;
+        ink_rect.y = (ink_rect.y - viewport.y) * global_scale + viewport.y;
+        ink_rect.width *= global_scale;
+        ink_rect.height *= global_scale;
+
+        return ink_rect;
+    }
+
+    private bool is_within (string element, double x, double y) {
+        var bounds = get_element_bounds (element);
+
+        if (bounds == null)
+            return false;
+
+        if (x < bounds.x)
+            return false;
+        if (y < bounds.y)
+            return false;
+        if (x > bounds.x + bounds.width)
+            return false;
+        if (y > bounds.y + bounds.height)
+            return false;
+
+        return true;
+    }
+
+    private bool get_center (string element, out int x, out int y) {
+        var bounds = get_element_bounds (element);
+
+        if (bounds == null) {
+            x = y = -1;
+            return false;
+        }
+
+        x = (int) Math.round (bounds.x + bounds.width / 2.0);
+        y = (int) Math.round (bounds.y + bounds.height);
+        return true;
+    }
+
+    private void draw_element (
+        Gtk.Snapshot snapshot,
+        string element,
+        Gdk.RGBA color,
+        Gsk.Transform? transform
+    ) {
+        var ink_rect = get_element_bounds (element);
+        var id = @"#$element";
+
+        if (ink_rect == null)
+            return;
+
+        snapshot.save ();
+
+        snapshot.translate ({ (float) ink_rect.x, (float) ink_rect.y });
+
+        if (transform != null) {
+            snapshot.translate ({ (float) ink_rect.width / 2, (float) ink_rect.height / 2 });
+            snapshot.transform (transform);
+            snapshot.translate ({ -(float) ink_rect.width / 2, -(float) ink_rect.height / 2 });
+        }
+
+        snapshot.push_mask (ALPHA);
+
+        var snapshot2 = new Gtk.Snapshot ();
+
+        Graphene.Rect rect = {
+            { 0, 0 }, { (float) ink_rect.width, (float) ink_rect.height }
+        };
+        var cr = snapshot2.append_cairo (rect);
+
+        try {
+            handle.render_element (cr, id, { 0, 0, ink_rect.width, ink_rect.height });
+        } catch (Error e) {
+            // ignore it since we're in the middle of making a mask node
+        }
+
+        snapshot.append_node (snapshot2.free_to_node ());
+
+        snapshot.pop ();
+
+        snapshot.append_color (color, rect);
+        snapshot.pop ();
+
+        snapshot.restore ();
+    }
+
+    private void click_released_cb (int n_press, double x, double y) {
+        int center_x, center_y;
+
+        if (is_within ("dpad", x, y)) {
+            get_center ("dpad", out center_x, out center_y);
+            dpad_clicked (center_x, center_y);
+            return;
+        }
+
+        foreach (var button in Gamepad.Button.all ()) {
+            if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
+                continue;
+
+            string id = button.get_id ();
+
+            if (is_within (id, x, y)) {
+                get_center (id, out center_x, out center_y);
+                button_clicked (button, center_x, center_y);
+                return;
+            }
+        }
+
+        foreach (var analog in Gamepad.Analog.all ()) {
+            string id = analog.get_id ();
+            id = @"$id-base";
+
+            if (is_within (id, x, y)) {
+                get_center (id, out center_x, out center_y);
+                analog_clicked (analog, center_x, center_y);
+                return;
+            }
+        }
+    }
+}
+

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscorePreferencesGamepadPage" parent="AdwNavigationPage">
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <child type="end">
+              <object class="GtkButton">
+                <property name="label">_Reset</property>
+                <property name="use-underline">True</property>
+                <property name="action-name">mapping.reset</property>
+                <style>
+                  <class name="destructive-action"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </child>
+        <property name="content">
+          <object class="HighscoreGamepadMappingView" id="view"/>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

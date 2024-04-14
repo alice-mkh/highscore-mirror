@@ -15,6 +15,19 @@ highscore_sources = [
   'display/screenshot.vala',
   'display/secondary-window.vala',
 
+  'gamepad/gamepad.vala',
+  'gamepad/gamepad-layout-view.vala',
+  'gamepad/gamepad-manager.vala',
+  'gamepad/gamepad-map-analog-popover.vala',
+  'gamepad/gamepad-map-axis-section.vala',
+  'gamepad/gamepad-map-button-popover.vala',
+  'gamepad/gamepad-map-button-section.vala',
+  'gamepad/gamepad-map-dpad-popover.vala',
+  'gamepad/gamepad-map-popover.vala',
+  'gamepad/gamepad-mapping-editor.vala',
+  'gamepad/gamepad-mapping-view.vala',
+  'gamepad/gamepad-type.vala',
+
   'library/database.vala',
   'library/database-error.vala',
   'library/database-utils.vala',
@@ -114,7 +127,9 @@ highscore_sources = [
 
   'preferences/preferences-dialog.vala',
   'preferences/preferences-firmware-page.vala',
+  'preferences/preferences-gamepad-page.vala',
   'preferences/preferences-general-page.vala',
+  'preferences/preferences-input-page.vala',
   'preferences/preferences-page.vala',
 
   'runner/input/analog-control.vala',
@@ -178,8 +193,6 @@ highscore_sources = [
   'game-metadata.vala',
   'game-parser.vala',
   'game-settings.vala',
-  'gamepad.vala',
-  'gamepad-manager.vala',
   'main-window.vala',
   'platform-properties.vala',
   'properties-dialog.vala',
@@ -203,6 +216,7 @@ highscore_deps = [
   sqlite,
   dependency('gl'),
   dependency('libpulse-simple'),
+  dependency('librsvg-2.0'),
   dependency('sdl2'),
   valac.find_library('linux'),
 ]

@@ -8,4 +8,12 @@ public abstract class Highscore.PreferencesPage : Adw.PreferencesPage {
 
         dialog.add_toast (toast);
     }
+
+    protected void push_subpage (Adw.NavigationPage page) {
+        var dialog = get_ancestor (typeof (Adw.PreferencesDialog) )as Adw.PreferencesDialog;
+
+        assert (dialog != null);
+
+        dialog.push_subpage (page);
+    }
 }

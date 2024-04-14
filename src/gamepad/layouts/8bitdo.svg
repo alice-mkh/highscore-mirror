@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="192"
+   height="144"
+   viewBox="0 0 192 144"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3.2 (091e20ef0f, 2023-11-25)"
+   sodipodi:docname="8bitdo.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#999999"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     showgrid="true"
+     inkscape:zoom="5.6332864"
+     inkscape:cx="40.828742"
+     inkscape:cy="89.556958"
+     inkscape:current-layer="layer1"
+     showguides="false">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="8"
+       spacingy="8"
+       empcolor="#3f3fff"
+       empopacity="0.25098039"
+       color="#3f3fff"
+       opacity="0.1254902"
+       empspacing="2"
+       dotted="false"
+       gridanglex="30"
+       gridanglez="30"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect29"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1"
+       radius="2"
+       unit="px"
+       method="auto"
+       mode="F"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+    <rect
+       x="102.14695"
+       y="94.655011"
+       width="47.861866"
+       height="23.46529"
+       id="rect27" />
+    <rect
+       x="69.453538"
+       y="93.910774"
+       width="104.14949"
+       height="42.089226"
+       id="rect26" />
+    <rect
+       x="62.82809"
+       y="83.188432"
+       width="49.17191"
+       height="28.811568"
+       id="rect22" />
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect16"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1"
+       radius="1"
+       unit="px"
+       method="auto"
+       mode="F"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+    <rect
+       x="19.167835"
+       y="4.4044695"
+       width="17.723215"
+       height="19.59553"
+       id="rect14" />
+    <rect
+       x="12.676436"
+       y="29.233494"
+       width="23.264852"
+       height="18.766506"
+       id="rect13" />
+    <rect
+       x="156.45107"
+       y="3.9974813"
+       width="23.780908"
+       height="22.843896"
+       id="rect10" />
+    <rect
+       x="152"
+       y="27.451632"
+       width="32"
+       height="24.859555"
+       id="rect8" />
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect8"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1 @ F,0,0,1,0,1,0,1"
+       radius="1"
+       unit="px"
+       method="auto"
+       mode="F"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect28"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1 @ F,0,0,1,0,2,0,1"
+       radius="2"
+       unit="px"
+       method="auto"
+       mode="F"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect22"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,0.5,0,1 @ F,0,0,1,0,0.5,0,1 @ F,0,0,1,0,0.5,0,1"
+       radius="0.5"
+       unit="px"
+       method="auto"
+       mode="F"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+    <rect
+       x="62.82809"
+       y="83.188432"
+       width="49.17191"
+       height="28.811568"
+       id="rect24" />
+    <rect
+       x="69.453537"
+       y="93.910774"
+       width="104.14949"
+       height="42.089226"
+       id="rect26-8" />
+    <rect
+       x="102.14695"
+       y="94.655014"
+       width="47.861866"
+       height="23.46529"
+       id="rect27-6" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="south"
+       style="font-variation-settings:'wght' 700;fill:#000000;fill-opacity:1;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       d="m 168,88 a 8,8 0 0 0 -8,8 8,8 0 0 0 8,8.00001 A 8,8 0 0 0 176,96 8,8 0 0 0 168,88 Z m -2.83594,4.529297 h 2.48047 c 1.71,0 2.59961,0.56086 2.59961,1.630859 0,0.506859 -0.23367,0.960902 -0.62891,1.261719 0.78195,0.294475 1.22071,0.914962 1.22071,1.777344 0,1.359996 -1.16016,2.271486 -2.91016,2.271486 h -2.76172 z m 1.70117,1.361328 v 1.339844 h 1.26172 c 0.24564,-0.171609 0.37891,-0.393537 0.37891,-0.640625 0,-0.42 -0.38094,-0.699219 -0.96094,-0.699219 z m 0,2.660156 v 1.558594 h 1.28907 c 0.58,0 0.88086,-0.250235 0.88086,-0.740234 0,-0.5 -0.36047,-0.81836 -0.98047,-0.81836 z" />
+    <circle
+       style="font-variation-settings:'wght' 700;opacity:1;fill:#000000;fill-opacity:0.25;stroke-width:0.999992;stroke-linecap:round;stroke-linejoin:round"
+       id="left-base"
+       cx="64"
+       cy="120"
+       r="16" />
+    <ellipse
+       style="font-variation-settings:'wght' 700;fill:#000000;fill-opacity:1;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       id="home"
+       cx="168"
+       cy="122"
+       rx="5.9999995"
+       ry="6" />
+    <path
+       id="west"
+       style="font-variation-settings:'wght' 700;fill:#000000;fill-opacity:1;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       d="m 152,72 a 8,8 0 0 0 -8,8 8,8 0 0 0 8,8 8,8 0 0 0 8,-8 8,8 0 0 0 -8,-8 z m -3.43555,4.529297 h 2.04102 l 1.5,2.929687 1.38867,-2.929687 h 1.94141 L 152.91406,81 v 2.470703 h -1.71875 v -2.509765 z" />
+    <path
+       id="north"
+       style="font-variation-settings:'wght' 700;fill:#000000;fill-opacity:1;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       d="m 168,56 a 8,8 0 0 0 -8,8 8,8 0 0 0 8,8 8,8 0 0 0 8,-8 8,8 0 0 0 -8,-8 z m -3.25977,4.529297 h 2.04883 l 1.16211,1.888672 1.15821,-1.888672 h 2.03124 l -2.29492,3.273437 2.57422,3.667969 h -2.08984 l -1.41992,-2.279297 -1.32032,2.279297 h -2.00976 l 2.4414,-3.619141 z" />
+    <path
+       id="east"
+       style="font-variation-settings:'wght' 700;fill:#000000;fill-opacity:1;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
+       d="m 184,72 a 8,8 0 0 0 -8,8 8,8 0 0 0 8,8 8,8 0 0 0 8,-8 8,8 0 0 0 -8,-8 z m -1.05469,4.529297 h 2.20899 l 2.37109,6.941406 h -1.91016 l -0.44531,-1.431641 h -2.42187 l -0.42383,1.431641 h -1.84961 z m 0.98438,1.527344 -0.71875,2.423828 h 1.47461 z" />
+    <path
+       id="left"
+       style="font-variation-settings:'wght' 700;fill:#000000;fill-opacity:1;stroke-width:0.999995;stroke-linecap:round;stroke-linejoin:round"
+       d="m 64,110 c -5.522847,0 -10,4.47715 -10,10 0,5.52285 4.477153,10 10,10 5.522847,0 10,-4.47715 10,-10 0,-5.52285 -4.477153,-10 -10,-10 z"
+       sodipodi:nodetypes="sssss" />
+    <circle
+       style="font-variation-settings:'wght' 700;opacity:1;fill:#000000;fill-opacity:0.25;stroke-width:0.999992;stroke-linecap:round;stroke-linejoin:round"
+       id="right-base"
+       cx="128"
+       cy="120"
+       r="16" />
+    <path
+       id="right"
+       style="font-variation-settings:'wght' 700;fill:#000000;fill-opacity:1;stroke-width:0.999995;stroke-linecap:round;stroke-linejoin:round"
+       d="m 128,110 c -5.52285,0 -10,4.47715 -10,10 0,5.52285 4.47715,10 10,10 5.52285,0 10,-4.47715 10,-10 0,-5.52285 -4.47715,-10 -10,-10 z"
+       sodipodi:nodetypes="sssss" />
+    <path
+       id="r"
+       style="font-variation-settings:'wght' 800;opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="M 152 32 C 147.568 32 144 35.568004 144 40 C 144 44.431996 147.568 48 152 48 L 184 48 C 188.432 48 192 44.431996 192 40 C 192 35.568004 188.432 32 184 32 L 152 32 z M 165.03516 36.529297 L 167.89453 36.529297 C 169.52453 36.529297 170.48438 37.290861 170.48438 38.630859 C 170.48438 39.56771 170.01893 40.318013 169.23633 40.736328 L 170.96484 43.470703 L 168.88477 43.470703 L 167.53711 41.099609 L 166.76562 41.099609 L 166.76562 43.470703 L 165.03516 43.470703 L 165.03516 36.529297 z M 166.76562 38.039062 L 166.76562 39.630859 L 167.89453 39.630859 C 168.40453 39.630859 168.68555 39.33914 168.68555 38.869141 C 168.68555 38.349141 168.3043 38.039062 167.6543 38.039062 L 166.76562 38.039062 z " />
+    <path
+       id="path9"
+       style="font-variation-settings:'wght' 800;opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="M 152 32 C 147.568 32 144 35.568004 144 40 C 144 44.431996 147.568 48 152 48 L 184 48 C 188.432 48 192 44.431996 192 40 C 192 35.568004 188.432 32 184 32 L 152 32 z M 165.03516 36.529297 L 167.89453 36.529297 C 169.52453 36.529297 170.48438 37.290861 170.48438 38.630859 C 170.48438 39.56771 170.01893 40.318013 169.23633 40.736328 L 170.96484 43.470703 L 168.88477 43.470703 L 167.53711 41.099609 L 166.76562 41.099609 L 166.76562 43.470703 L 165.03516 43.470703 L 165.03516 36.529297 z M 166.76562 38.039062 L 166.76562 39.630859 L 167.89453 39.630859 C 168.40453 39.630859 168.68555 39.33914 168.68555 38.869141 C 168.68555 38.349141 168.3043 38.039062 167.6543 38.039062 L 166.76562 38.039062 z " />
+    <path
+       id="r2"
+       style="font-variation-settings:'wght' 800;opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.999996;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="M 152 8 C 147.568 8 144 11.568004 144 16 C 144 20.431996 147.568 24 152 24 L 184 24 C 188.432 24 192 20.431996 192 16 C 192 11.568004 188.432 8 184 8 L 152 8 z M 170.91016 12.480469 C 172.48015 12.480469 173.5 13.330861 173.5 14.630859 C 173.5 15.728641 172.76398 16.84996 171.29883 18.019531 L 173.67969 18.019531 L 173.67969 19.519531 L 168.7793 19.519531 L 168.7793 18.300781 C 170.5893 16.800783 171.69922 15.76039 171.69922 14.900391 C 171.69922 14.360391 171.26031 13.990234 170.57031 13.990234 C 170.07031 13.990234 169.52094 14.190079 168.96094 14.580078 L 168.51953 13.310547 C 169.18953 12.760547 170.01016 12.480469 170.91016 12.480469 z M 162.32031 12.580078 L 165.17969 12.580078 C 166.80969 12.580078 167.76953 13.339689 167.76953 14.679688 C 167.76953 15.617294 167.30132 16.367042 166.51758 16.785156 L 168.25 19.519531 L 166.16992 19.519531 L 164.82227 17.150391 L 164.05078 17.150391 L 164.05078 19.519531 L 162.32031 19.519531 L 162.32031 12.580078 z M 164.05078 14.089844 L 164.05078 15.679688 L 165.17969 15.679688 C 165.68969 15.679687 165.9707 15.389921 165.9707 14.919922 C 165.9707 14.399922 165.58945 14.089844 164.93945 14.089844 L 164.05078 14.089844 z " />
+    <path
+       id="l2"
+       style="font-variation-settings:'wght' 800;opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="M 8 8 C 3.5680044 8 4.9515897e-17 11.568004 0 16 C 0 20.431996 3.5680044 24 8 24 L 40 24 C 44.431996 24 48 20.431996 48 16 C 48 11.568004 44.431996 8 40 8 L 8 8 z M 26.345703 12.480469 C 27.915702 12.480469 28.935547 13.330861 28.935547 14.630859 C 28.935547 15.728641 28.199522 16.84996 26.734375 18.019531 L 29.115234 18.019531 L 29.115234 19.519531 L 24.214844 19.519531 L 24.214844 18.300781 C 26.024842 16.800783 27.134766 15.76039 27.134766 14.900391 C 27.134766 14.360391 26.695859 13.990234 26.005859 13.990234 C 25.50586 13.990234 24.954531 14.190079 24.394531 14.580078 L 23.955078 13.310547 C 24.625077 12.760547 25.445704 12.480469 26.345703 12.480469 z M 18.884766 12.580078 L 20.615234 12.580078 L 20.615234 17.990234 L 23.484375 17.990234 L 23.484375 19.519531 L 18.884766 19.519531 L 18.884766 12.580078 z " />
+    <path
+       id="l"
+       style="font-variation-settings:'wght' 800;opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="M 8 32 C 3.5680044 32 4.9515897e-17 35.568004 0 40 C 0 44.431996 3.5680044 48 8 48 L 40 48 C 44.431996 48 48 44.431996 48 40 C 48 35.568004 44.431996 32 40 32 L 8 32 z M 21.699219 36.529297 L 23.429688 36.529297 L 23.429688 41.939453 L 26.300781 41.939453 L 26.300781 43.470703 L 21.699219 43.470703 L 21.699219 36.529297 z " />
+    <g
+       id="select">
+      <g
+         id="g24">
+        <rect
+           style="font-variation-settings:'wght' 800;opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+           id="rect21"
+           width="16"
+           height="8"
+           x="72"
+           y="76"
+           ry="4" />
+      </g>
+      <path
+         style="font-size:5px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell, @wght=800';font-variation-settings:'wght' 800;letter-spacing:0px;word-spacing:0px;white-space:pre"
+         d="m 69.547,91.779998 h 1.5 v -0.7 h -1.5 z m 4.135007,1.005 c 0.92,0 1.43,-0.44 1.43,-1.135 0,-1.275 -1.715,-0.89 -1.715,-1.405 0,-0.175 0.195,-0.27 0.535,-0.27 0.28,0 0.59,0.05 0.835,0.135 l 0.24,-0.689998 c -0.29,-0.13 -0.675,-0.205 -1.03,-0.205 -0.88,0 -1.48,0.46 -1.48,1.159998 0,1.18 1.705,0.845 1.705,1.38 0,0.16 -0.15,0.25 -0.485,0.25 -0.315,0 -0.695,-0.06 -1.04,-0.205 l -0.24,0.71 c 0.355,0.16 0.815,0.275 1.245,0.275 z m 1.930002,-0.05 h 2.49 v -0.76 h -1.625 v -0.62 h 1.485 v -0.76 h -1.485 v -0.57 h 1.625 V 89.265 h -2.49 z m 3.094998,0 h 2.3 v -0.765 h -1.435 V 89.265 h -0.865 z m 2.790003,0 h 2.49 v -0.76 h -1.625 v -0.62 h 1.485 v -0.76 h -1.485 v -0.57 h 1.625 V 89.265 h -2.49 z m 4.709997,0.05 c 0.375,0 0.805,-0.1 1.07,-0.245 l -0.19,-0.625 c -0.2,0.07 -0.455,0.11 -0.67,0.11 -0.695,0 -1.095,-0.41 -1.095,-1.085 0,-0.635 0.355,-0.96 0.985,-0.96 0.27,0 0.585,0.05 0.775,0.13 l 0.24,-0.679998 c -0.335,-0.145 -0.66,-0.215 -1.005,-0.215 -1.115,0 -1.895,0.719998 -1.895,1.809998 0,1.055 0.73,1.76 1.785,1.76 z m 2.314998,-0.05 h 0.85 v -2.71 h 1.08 V 89.265 h -3 v 0.759998 h 1.07 z"
+         id="text26"
+         aria-label="- SELECT" />
+    </g>
+    <g
+       id="start">
+      <rect
+         style="font-variation-settings:'wght' 800;opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+         id="rect23"
+         width="16"
+         height="8"
+         x="104"
+         y="76"
+         ry="4" />
+      <path
+         d="m 102.98999,92.305 h 0.85 v -2.4 h -0.85 z m -0.78,-0.795 h 2.4 v -0.835 h -2.4 z M 107.3,92.785 c 0.92,0 1.43,-0.44 1.43,-1.135 0,-1.275 -1.715,-0.89 -1.715,-1.405 0,-0.175 0.195,-0.27 0.535,-0.27 0.28,0 0.59,0.05 0.835,0.135 l 0.24,-0.69 c -0.29,-0.13 -0.675,-0.205 -1.03,-0.205 -0.88,0 -1.48,0.46 -1.48,1.16 0,1.18 1.705,0.845 1.705,1.38 0,0.16 -0.15,0.25 -0.485,0.25 -0.315,0 -0.695,-0.06 -1.04,-0.205 l -0.24,0.71 c 0.355,0.16 0.815,0.275 1.245,0.275 z m 2.68,-0.05 h 0.85 v -2.71 h 1.08 v -0.76 h -3 v 0.76 h 1.07 z m 1.93,0 h 0.925 l 0.92,-3.1 h -0.24 l 0.965,3.1 h 0.955 l -1.185,-3.47 h -1.105 z m 0.965,-0.715 h 1.59 l -0.18,-0.78 h -1.235 z m 2.88,0.715 h 0.865 V 90.02 h 0.445 c 0.325,0 0.515,0.155 0.515,0.415 0,0.235 -0.14,0.38 -0.395,0.38 h -0.825 v 0.735 h 0.705 c 0.85,0 1.415,-0.505 1.415,-1.235 0,-0.67 -0.48,-1.05 -1.295,-1.05 h -1.43 z m 1.925,0 h 1.04 l -0.94,-1.485 h -0.945 z m 2.18,0 h 0.85 v -2.71 h 1.08 v -0.76 h -3 v 0.76 h 1.07 z"
+         id="text27"
+         style="font-size:5px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell, @wght=800';font-variation-settings:'wght' 800;letter-spacing:0px;word-spacing:0px;white-space:pre"
+         aria-label="+ START" />
+    </g>
+    <path
+       id="dpad"
+       style="font-variation-settings:'wght' 800;opacity:1;vector-effect:none;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none"
+       d="M 20 62 A 2 2 0 0 0 18 64 L 18 72 A 2 2 0 0 1 16 74 L 8 74 A 2 2 0 0 0 6 76 L 6 84 A 2 2 0 0 0 8 86 L 16 86 A 2 2 0 0 1 18 88 L 18 96 A 2 2 0 0 0 20 98 L 28 98 A 2 2 0 0 0 30 96 L 30 88 A 2 2 0 0 1 32 86 L 40 86 A 2 2 0 0 0 42 84 L 42 76 A 2 2 0 0 0 40 74 L 32 74 A 2 2 0 0 1 30 72 L 30 64 A 2 2 0 0 0 28 62 L 20 62 z M 24.001953 65 C 24.145287 65 24.287814 65.074796 24.363281 65.222656 L 26.892578 70.273438 C 26.917458 70.324336 26.932953 70.377294 26.939453 70.433594 C 26.977283 70.733772 26.743956 71.00005 26.441406 71 L 21.560547 71 C 21.186224 71.001 20.941902 70.608256 21.109375 70.273438 L 23.638672 65.222656 C 23.714144 65.074846 23.85862 65 24.001953 65 z M 24 77 A 3 3 0 0 1 27 80 A 3 3 0 0 1 24 83 A 3 3 0 0 1 21 80 A 3 3 0 0 1 24 77 z M 14.490234 77.056641 C 14.766721 77.052641 15.000047 77.274954 15 77.558594 L 15 82.439453 C 15.0012 82.813753 14.608254 83.058095 14.273438 82.890625 L 9.2226562 80.361328 C 8.9270488 80.210388 8.9270488 79.787649 9.2226562 79.636719 L 14.273438 77.107422 C 14.324346 77.082522 14.377294 77.067547 14.433594 77.060547 C 14.452354 77.058547 14.471804 77.056641 14.490234 77.056641 z M 33.472656 77.056641 C 33.556646 77.051641 33.642863 77.067575 33.726562 77.109375 L 38.777344 79.638672 C 39.07295 79.789612 39.07295 80.212351 38.777344 80.363281 L 33.726562 82.892578 C 33.675654 82.917478 33.622706 82.932453 33.566406 82.939453 C 33.26622 82.977293 32.99995 82.743956 33 82.441406 L 33 77.560547 C 32.999093 77.279817 33.220701 77.072241 33.472656 77.056641 z M 21.560547 89 L 26.441406 89 C 26.743956 88.99995 26.977284 89.266228 26.939453 89.566406 C 26.932953 89.622706 26.917458 89.675654 26.892578 89.726562 L 24.363281 94.777344 C 24.212348 95.072952 23.789606 95.072952 23.638672 94.777344 L 21.109375 89.726562 C 20.941901 89.391744 21.186225 88.99879 21.560547 89 z " />
+  </g>
+</svg>

@@ -1,0 +1,185 @@
+// This file is part of Highscore. License: GPL-3.0+.
+
+public class Highscore.GamepadType : Object {
+    public static GamepadType XBOX_360;
+    public static GamepadType XBOX_ONE;
+    public static GamepadType EIGHTBITDO;
+    public static GamepadType SWITCH_PRO;
+
+    public string id { get; construct; }
+    public string name { get; construct; }
+
+    private string[] button_names;
+    private string[] analog_names;
+
+    public GamepadType (string id, string name) {
+        Object (id: id, name: name);
+    }
+
+    construct {
+        button_names = {};
+        analog_names = {};
+
+        foreach (var button in Gamepad.Button.all ())
+            button_names += "Unknown";
+        foreach (var analog in Gamepad.Analog.all ())
+            analog_names += "Unknown";
+    }
+
+    public static void init_types () {
+        if (XBOX_360 != null)
+            return;
+
+        var type = new GamepadType ("xbox-360", _("XBox 360"));
+        type.add_button (UP,     _("Up"));
+        type.add_button (DOWN,   _("Down"));
+        type.add_button (LEFT,   _("Left"));
+        type.add_button (RIGHT,  _("Right"));
+        type.add_button (SOUTH,  _("A"));
+        type.add_button (EAST,   _("B"));
+        type.add_button (WEST,   _("X"));
+        type.add_button (NORTH,  _("Y"));
+        type.add_button (SELECT, _("Back"));
+        type.add_button (START,  _("Start"));
+        type.add_button (L,      _("LB"));
+        type.add_button (R,      _("RB"));
+        type.add_button (L2,     _("LT"));
+        type.add_button (R2,     _("RT"));
+        type.add_button (L3,     _("L"));
+        type.add_button (R3,     _("R"));
+        type.add_button (HOME,   _("XBox"));
+        type.add_analog (LEFT,   _("L"));
+        type.add_analog (RIGHT,  _("R"));
+        XBOX_360 = type;
+
+        type = new GamepadType ("xbox-one", _("XBox One"));
+        type.add_button (UP,     _("Up"));
+        type.add_button (DOWN,   _("Down"));
+        type.add_button (LEFT,   _("Left"));
+        type.add_button (RIGHT,  _("Right"));
+        type.add_button (SOUTH,  _("A"));
+        type.add_button (EAST,   _("B"));
+        type.add_button (WEST,   _("X"));
+        type.add_button (NORTH,  _("Y"));
+        type.add_button (SELECT, _("View"));
+        type.add_button (START,  _("Menu"));
+        type.add_button (L,      _("LB"));
+        type.add_button (R,      _("RB"));
+        type.add_button (L2,     _("LT"));
+        type.add_button (R2,     _("RT"));
+        type.add_button (L3,     _("LS"));
+        type.add_button (R3,     _("RS"));
+        type.add_button (HOME,   _("XBox"));
+        type.add_analog (LEFT,   _("L"));
+        type.add_analog (RIGHT,  _("R"));
+        XBOX_ONE = type;
+
+        type = new GamepadType ("8bitdo", _("8BitDo"));
+        type.add_button (UP,     _("Up"));
+        type.add_button (DOWN,   _("Down"));
+        type.add_button (LEFT,   _("Left"));
+        type.add_button (RIGHT,  _("Right"));
+        type.add_button (EAST,   _("A"));
+        type.add_button (SOUTH,  _("B"));
+        type.add_button (NORTH,  _("X"));
+        type.add_button (WEST,   _("Y"));
+        type.add_button (SELECT, _("Select"));
+        type.add_button (START,  _("Start"));
+        type.add_button (L,      _("L"));
+        type.add_button (R,      _("R"));
+        type.add_button (L2,     _("L2"));
+        type.add_button (R2,     _("R2"));
+        type.add_button (L3,     _("L3"));
+        type.add_button (R3,     _("R3"));
+        type.add_button (HOME,   _("8BitDo"));
+        type.add_analog (LEFT,   _("L"));
+        type.add_analog (RIGHT,  _("R"));
+        EIGHTBITDO = type;
+
+        type = new GamepadType ("switch-pro", _("Switch Pro Controller"));
+        type.add_button (UP,     _("Up"));
+        type.add_button (DOWN,   _("Down"));
+        type.add_button (LEFT,   _("Left"));
+        type.add_button (RIGHT,  _("Right"));
+        type.add_button (EAST,   _("A"));
+        type.add_button (SOUTH,  _("B"));
+        type.add_button (NORTH,  _("X"));
+        type.add_button (WEST,   _("Y"));
+        type.add_button (SELECT, _("-"));
+        type.add_button (START,  _("+"));
+        type.add_button (L,      _("L"));
+        type.add_button (R,      _("R"));
+        type.add_button (L2,     _("ZL"));
+        type.add_button (R2,     _("ZR"));
+        type.add_button (L3,     _("Left Stick"));
+        type.add_button (R3,     _("Right Stick"));
+        type.add_button (HOME,   _("HOME"));
+        type.add_analog (LEFT,   _("Left Stick"));
+        type.add_analog (RIGHT,  _("Right Stick"));
+        SWITCH_PRO = type;
+    }
+
+    public static ListStore list_types () {
+        var store = new ListStore (typeof (GamepadType));
+
+        store.append (XBOX_360);
+        store.append (XBOX_ONE);
+        store.append (EIGHTBITDO);
+        store.append (SWITCH_PRO);
+
+        return store;
+    }
+
+    public static GamepadType? from_id (string id, out uint index) {
+        var store = list_types ();
+        for (uint i = 0; i < store.get_n_items (); i++) {
+            var t = store.get_item (i) as GamepadType;
+
+            if (t.id == id) {
+                index = i;
+                return t;
+            }
+        }
+
+        index = Gtk.INVALID_LIST_POSITION;
+        return null;
+    }
+
+    protected void add_button (Gamepad.Button button, string name) {
+        button_names[button] = name;
+    }
+
+    protected void add_analog (Gamepad.Analog analog, string name) {
+        analog_names[analog] = name;
+    }
+
+    public string get_button_name (Gamepad.Button button) {
+        return button_names[button];
+    }
+
+    public string get_analog_name (Gamepad.Analog analog) {
+        return analog_names[analog];
+    }
+
+    public static GamepadType? detect (string name) {
+        var lower = name.strip ().ascii_down ();
+
+        if (lower.contains ("xbox")) {
+            if (lower.contains ("360"))
+                return XBOX_360;
+
+            if (lower.contains ("one"))
+                return XBOX_ONE;
+
+            return XBOX_360;
+        }
+
+        if (lower.contains ("8bitdo"))
+            return EIGHTBITDO;
+
+        if (lower.contains ("nintendo"))
+            return SWITCH_PRO;
+
+        return null;
+   }
+}
