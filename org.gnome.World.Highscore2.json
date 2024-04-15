@@ -60,6 +60,16 @@
         "flatpak/cores/prosystem.json",
         "flatpak/cores/stella.json",
         {
+            "name" : "libmanette",
+            "buildsystem" : "meson",
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://gitlab.gnome.org/GNOME/libmanette.git"
+                }
+            ]
+        },
+        {
             "name" : "highscore",
             "builddir" : true,
             "buildsystem" : "meson",
