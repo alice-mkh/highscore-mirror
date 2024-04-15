@@ -1,10 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GamepadType : Object {
-    public static GamepadType XBOX_360;
-    public static GamepadType XBOX_ONE;
-    public static GamepadType EIGHTBITDO;
-    public static GamepadType SWITCH_PRO;
+    private static GamepadType xbox_360;
+    private static GamepadType xbox_one;
+    private static GamepadType eight_bitdo;
+    private static GamepadType switch_pro;
 
     public string id { get; construct; }
     public string name { get; construct; }
@@ -27,7 +27,7 @@ public class Highscore.GamepadType : Object {
     }
 
     public static void init_types () {
-        if (XBOX_360 != null)
+        if (xbox_360 != null)
             return;
 
         var type = new GamepadType ("xbox-360", _("XBox 360"));
@@ -50,7 +50,7 @@ public class Highscore.GamepadType : Object {
         type.add_button (HOME,   _("XBox"));
         type.add_analog (LEFT,   _("L"));
         type.add_analog (RIGHT,  _("R"));
-        XBOX_360 = type;
+        xbox_360 = type;
 
         type = new GamepadType ("xbox-one", _("XBox One"));
         type.add_button (UP,     _("Up"));
@@ -72,7 +72,7 @@ public class Highscore.GamepadType : Object {
         type.add_button (HOME,   _("XBox"));
         type.add_analog (LEFT,   _("L"));
         type.add_analog (RIGHT,  _("R"));
-        XBOX_ONE = type;
+        xbox_one = type;
 
         type = new GamepadType ("8bitdo", _("8BitDo"));
         type.add_button (UP,     _("Up"));
@@ -94,7 +94,7 @@ public class Highscore.GamepadType : Object {
         type.add_button (HOME,   _("8BitDo"));
         type.add_analog (LEFT,   _("L"));
         type.add_analog (RIGHT,  _("R"));
-        EIGHTBITDO = type;
+        eight_bitdo = type;
 
         type = new GamepadType ("switch-pro", _("Switch Pro Controller"));
         type.add_button (UP,     _("Up"));
@@ -116,16 +116,16 @@ public class Highscore.GamepadType : Object {
         type.add_button (HOME,   _("HOME"));
         type.add_analog (LEFT,   _("Left Stick"));
         type.add_analog (RIGHT,  _("Right Stick"));
-        SWITCH_PRO = type;
+        switch_pro = type;
     }
 
     public static ListStore list_types () {
         var store = new ListStore (typeof (GamepadType));
 
-        store.append (XBOX_360);
-        store.append (XBOX_ONE);
-        store.append (EIGHTBITDO);
-        store.append (SWITCH_PRO);
+        store.append (xbox_360);
+        store.append (xbox_one);
+        store.append (eight_bitdo);
+        store.append (switch_pro);
 
         return store;
     }
@@ -166,20 +166,24 @@ public class Highscore.GamepadType : Object {
 
         if (lower.contains ("xbox")) {
             if (lower.contains ("360"))
-                return XBOX_360;
+                return xbox_360;
 
             if (lower.contains ("one"))
-                return XBOX_ONE;
+                return xbox_one;
 
-            return XBOX_360;
+            return xbox_360;
         }
 
         if (lower.contains ("8bitdo"))
-            return EIGHTBITDO;
+            return eight_bitdo;
 
         if (lower.contains ("nintendo"))
-            return SWITCH_PRO;
+            return switch_pro;
 
         return null;
    }
+
+    public static GamepadType get_default () {
+        return xbox_360;
+    }
 }

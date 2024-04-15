@@ -285,7 +285,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         if (transform != null) {
             snapshot.translate ({ (float) ink_rect.width / 2, (float) ink_rect.height / 2 });
             snapshot.transform (transform);
-            snapshot.translate ({ -(float) ink_rect.width / 2, -(float) ink_rect.height / 2 });
+            snapshot.translate ({ (float) ink_rect.width / -2, (float) ink_rect.height / -2 });
         }
 
         snapshot.push_mask (ALPHA);
@@ -347,4 +347,3 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         }
     }
 }
-

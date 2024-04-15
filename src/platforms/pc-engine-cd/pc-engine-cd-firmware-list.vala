@@ -1,4 +1,5 @@
 // This file is part of Highscore. License: GPL-3.0+.
+// vala-lint=skip-file
 
 public class Highscore.PcEngineCd.FirmwareList : Highscore.FirmwareList {
     construct {

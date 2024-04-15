@@ -134,7 +134,7 @@ public class Highscore.Gamepad : Object {
         if (settings.get_user_value ("type") == null) {
             // Auto-detect the type
 
-            var t = GamepadType.detect (device.get_name ()) ?? GamepadType.XBOX_360;
+            var t = GamepadType.detect (device.get_name ()) ?? GamepadType.get_default ();
 
             settings.set_string ("type", t.id);
         }

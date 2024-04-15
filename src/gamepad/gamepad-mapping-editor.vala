@@ -31,7 +31,7 @@ public class Highscore.GamepadMappingEditor : Object {
         }
 
         var mapping = gamepad.device.get_mapping ();
-        var parts = mapping.split(",");
+        var parts = mapping.split (",");
 
         foreach (var part in parts) {
             if (!part.contains (":"))
