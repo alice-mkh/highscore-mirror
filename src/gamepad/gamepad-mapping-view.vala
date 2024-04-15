@@ -86,8 +86,11 @@ public class Highscore.GamepadMappingView : Adw.Bin {
             popover.unparent ();
         });
 
+        Graphene.Point point = {};
+        assert (layout_view.compute_point (this, { (float) x,  (float) y }, out point));
+
         popover.set_parent (this);
-        popover.set_pointing_to ({ (int) x, (int) y, 0, 0 });
+        popover.set_pointing_to ({ (int) point.x, (int) point.y, 0, 0 });
         popover.popup ();
     }
 
