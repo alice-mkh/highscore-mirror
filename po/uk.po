@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-04-15 00:02+0000\n"
-"PO-Revision-Date: 2024-04-15 15:59+0300\n"
+"POT-Creation-Date: 2024-04-17 17:43+0000\n"
+"PO-Revision-Date: 2024-04-17 21:44+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian\n"
 "Language: uk\n"
@@ -208,12 +208,10 @@ msgstr ""
 "використовувалося."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:41
-#| msgid "Gamepad Input"
 msgid "Gamepad type"
 msgstr "Тип ігрового пульта"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:42
-#| msgid "Determines the game's palette."
 msgid "Determines the gamepad layout and button labels."
 msgstr "Визначає розкладку ігрового пульта та мітки кнопок."
 
@@ -1130,9 +1128,10 @@ msgstr "Немає"
 msgid "Firmware"
 msgstr "Мікропрограма"
 
-#: src/preferences/preferences-firmware-page.vala:101
-msgid "_Install Firmware…"
-msgstr "_Встановити мікропрограму…"
+#: src/preferences/preferences-firmware-page.vala:103
+#| msgid "_Install Firmware…"
+msgid "_Install Firmware"
+msgstr "_Встановити мікропрограму"
 
 #: src/preferences/preferences-firmware-page.vala:131
 msgid "Select Firmware"
