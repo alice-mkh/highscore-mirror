@@ -95,15 +95,15 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
             add (group);
         }
 
-        install_group = new Adw.PreferencesGroup ();
-
-        var btn = new Gtk.Button () {
-            label = _("_Install Firmware…"),
-            use_underline = true,
-            can_shrink = true,
-            halign = CENTER,
-            action_name = "firmware.install",
+        install_group = new Adw.PreferencesGroup () {
             visible = !check_complete (),
+        };
+
+        var btn = new Adw.ButtonRow () {
+            title = _("_Install Firmware"),
+            use_underline = true,
+            end_icon_name = "go-next-symbolic",
+            action_name = "firmware.install",
         };
 
         btn.add_css_class ("suggested-action");
