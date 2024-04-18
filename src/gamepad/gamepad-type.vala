@@ -5,6 +5,7 @@ public class Highscore.GamepadType : Object {
     private static GamepadType xbox_one;
     private static GamepadType eight_bitdo;
     private static GamepadType switch_pro;
+    private static GamepadType dualshock4;
 
     public string id { get; construct; }
     public string name { get; construct; }
@@ -117,6 +118,28 @@ public class Highscore.GamepadType : Object {
         type.add_analog (LEFT,   _("Left Stick"));
         type.add_analog (RIGHT,  _("Right Stick"));
         switch_pro = type;
+
+        type = new GamepadType ("dualshock4", _("DualShock 4"));
+        type.add_button (UP,     _("Up"));
+        type.add_button (DOWN,   _("Down"));
+        type.add_button (LEFT,   _("Left"));
+        type.add_button (RIGHT,  _("Right"));
+        type.add_button (EAST,   _("Circle"));
+        type.add_button (SOUTH,  _("Cross"));
+        type.add_button (NORTH,  _("Triangle"));
+        type.add_button (WEST,   _("Square"));
+        type.add_button (SELECT, _("Share"));
+        type.add_button (START,  _("Options"));
+        type.add_button (L,      _("L1"));
+        type.add_button (R,      _("R1"));
+        type.add_button (L2,     _("L2"));
+        type.add_button (R2,     _("R2"));
+        type.add_button (L3,     _("L3"));
+        type.add_button (R3,     _("R3"));
+        type.add_button (HOME,   _("PlayStation"));
+        type.add_analog (LEFT,   _("Left Stick"));
+        type.add_analog (RIGHT,  _("Right Stick"));
+        dualshock4 = type;
     }
 
     public static ListStore list_types () {
@@ -126,6 +149,7 @@ public class Highscore.GamepadType : Object {
         store.append (xbox_one);
         store.append (eight_bitdo);
         store.append (switch_pro);
+        store.append (dualshock4);
 
         return store;
     }
