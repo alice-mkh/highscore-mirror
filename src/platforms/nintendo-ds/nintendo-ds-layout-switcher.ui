@@ -41,7 +41,7 @@
           </object>
         </child>
         <child>
-          <object class="GtkMenuButton">
+          <object class="GtkMenuButton" id="menu_button">
             <property name="icon-name">nintendo-ds-layouts-symbolic</property>
             <property name="always-show-arrow">True</property>
             <property name="tooltip-text" translatable="yes">Screen Layout</property>

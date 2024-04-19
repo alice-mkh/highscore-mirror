@@ -33,7 +33,7 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
         side = yield proxy.get_side ();
     }
 
-    public override Gtk.Widget? create_header_widget () {
+    public override Gtk.Widget? create_header_widget (FullscreenView view) {
         var disk_switcher = new DiskSwitcher ();
 
         bind_property ("n-sides", disk_switcher, "n-sides", SYNC_CREATE);
@@ -41,7 +41,7 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
 
         var box = new Gtk.Box (HORIZONTAL, 6);
         box.append (disk_switcher);
-        box.append (base.create_header_widget ());
+        box.append (base.create_header_widget (view));
 
         return box;
     }

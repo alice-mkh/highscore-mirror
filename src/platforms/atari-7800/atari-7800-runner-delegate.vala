@@ -126,8 +126,10 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
             set_lightgun_state (false, x, y);
     }
 
-    public override Gtk.Widget? create_header_widget () {
+    public override Gtk.Widget? create_header_widget (FullscreenView view) {
         var menu = new SwitchMenu ();
+
+        menu.track_fullscreen (view);
 
         bind_property (
             "left-difficulty", menu, "left-difficulty", BIDIRECTIONAL | SYNC_CREATE

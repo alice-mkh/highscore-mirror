@@ -13,6 +13,7 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
     private bool is_touch;
 
     private Gtk.Widget[] headers;
+    private Gtk.MenuButton[] tracked_menu_buttons;
 
     public Gtk.Widget content {
         get { return toolbar_view.content; }
@@ -118,6 +119,7 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
         add_controller (gesture);
 
         headers = {};
+        tracked_menu_buttons = {};
     }
 
     static construct {
@@ -228,6 +230,11 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
                 return true;
         }
 
+        foreach (var button in tracked_menu_buttons) {
+            if (button.active)
+                return true;
+        }
+
         return false;
     }
 
@@ -258,5 +265,13 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
         toolbar_view.add_top_bar (widget);
 
         headers += widget;
+    }
+
+    public void track_menu_button (Gtk.MenuButton button) {
+        tracked_menu_buttons += button;
+
+        button.notify["active"].connect (() => {
+            update (true);
+        });
     }
 }

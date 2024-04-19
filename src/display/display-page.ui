@@ -132,14 +132,14 @@
                               </object>
                             </child>
                             <child type="end">
-                              <object class="GtkMenuButton">
+                              <object class="GtkMenuButton" id="primary_menu_button">
                                 <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create"/>
                                 <property name="icon-name">open-menu-symbolic</property>
                                 <property name="menu-model">primary_menu</property>
                               </object>
                             </child>
                             <child type="end">
-                              <object class="GtkMenuButton">
+                              <object class="GtkMenuButton" id="secondary_menu_button">
                                 <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create|invert-boolean"/>
                                 <property name="icon-name">view-more-symbolic</property>
                                 <property name="menu-model">secondary_menu</property>
@@ -156,7 +156,6 @@
                             <child type="end">
                               <object class="AdwBin" id="platform_area">
                                 <property name="visible">False</property>
-                                <property name="can-focus">False</property>
                               </object>
                             </child>
                           </object>

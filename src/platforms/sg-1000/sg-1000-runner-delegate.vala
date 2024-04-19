@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.Sg1000.RunnerDelegate : Highscore.RunnerDelegate {
-    public override Gtk.Widget? create_header_widget () {
+    public override Gtk.Widget? create_header_widget (FullscreenView view) {
         var pause_button = new Gtk.Button () {
             icon_name = "media-playback-pause-symbolic",
             tooltip_text = _("Pause"),

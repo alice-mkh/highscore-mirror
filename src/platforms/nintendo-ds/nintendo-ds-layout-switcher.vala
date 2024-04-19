@@ -18,6 +18,8 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     private unowned Gtk.Button rotate_button;
     [GtkChild]
     private unowned Gtk.Button swap_button;
+    [GtkChild]
+    private unowned Gtk.MenuButton menu_button;
 
     construct {
         update_state ();
@@ -62,5 +64,9 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
             extra_button_stack.visible_child = rotate_button;
         else if (show_swap)
             extra_button_stack.visible_child = swap_button;
+    }
+
+    public void track_fullscreen (FullscreenView view) {
+        view.track_menu_button (menu_button);
     }
 }

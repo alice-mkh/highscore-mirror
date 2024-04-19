@@ -10,6 +10,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     private unowned GameView view;
     [GtkChild]
     private unowned Adw.StatusPage error_page;
+    [GtkChild]
+    private unowned Gtk.MenuButton menu_button;
 
     public unowned Runner runner { get; construct; }
     public string view_title { get; set; }
@@ -24,9 +26,9 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     construct {
         var settings = new Settings ("org.gnome.World.Highscore2.state");
 
-        settings.bind ("secondary-window-maximized", this, "maximized",      GET | SET | GET_NO_CHANGES);
-        settings.bind ("secondary-window-width",     this, "default-width",  GET | SET | GET_NO_CHANGES);
-        settings.bind ("secondary-window-height",    this, "default-height", GET | SET | GET_NO_CHANGES);
+        settings.bind ("secondary-window-maximized",  this, "maximized",      GET | SET | GET_NO_CHANGES);
+        settings.bind ("secondary-window-width",      this, "default-width",  GET | SET | GET_NO_CHANGES);
+        settings.bind ("secondary-window-height",     this, "default-height", GET | SET | GET_NO_CHANGES);
 
         view.runner = runner;
 
@@ -43,6 +45,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         notify["fullscreened"].connect (update_fullscreen);
 
         update_fullscreen ();
+
+        fullscreen_view.track_menu_button (menu_button);
     }
 
     private string make_subtitle () {

@@ -100,8 +100,10 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         set_touch_state (false, 0, 0);
     }
 
-    public override Gtk.Widget? create_header_widget () {
+    public override Gtk.Widget? create_header_widget (FullscreenView view) {
         var switcher = new LayoutSwitcher ();
+
+        switcher.track_fullscreen (view);
 
         bind_property (
             "layout-mode", switcher, "layout-mode", SYNC_CREATE | BIDIRECTIONAL

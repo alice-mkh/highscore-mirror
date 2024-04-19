@@ -175,8 +175,10 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
-    public override Gtk.Widget? create_header_widget () {
+    public override Gtk.Widget? create_header_widget (FullscreenView view) {
         var menu = new SwitchMenu ();
+
+        menu.track_fullscreen (view);
 
         bind_property (
             "tv-type", menu, "tv-type", BIDIRECTIONAL | SYNC_CREATE

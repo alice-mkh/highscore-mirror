@@ -16,6 +16,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private unowned Adw.Bin platform_area;
     [GtkChild]
     private unowned Adw.StatusPage error_page;
+    [GtkChild]
+    private unowned Gtk.MenuButton primary_menu_button;
+    [GtkChild]
+    private unowned Gtk.MenuButton secondary_menu_button;
 
     public Game game { get; construct; }
     public unowned Runner runner { get; private set; }
@@ -70,6 +74,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         loading = true;
 
         game.bind_property ("title", this, "title", SYNC_CREATE);
+
+        fullscreen_view.track_menu_button (primary_menu_button);
+        fullscreen_view.track_menu_button (secondary_menu_button);
     }
 
     protected override void map () {
@@ -384,7 +391,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             critical ("Failed to pause the game: %s", e.message);
         }
 
-        platform_area.child = runner.create_header_widget ();
+        platform_area.child = runner.create_header_widget (fullscreen_view);
         platform_area.visible = platform_area.child != null;
 
         runner.notify["paused"].connect (update_paused);

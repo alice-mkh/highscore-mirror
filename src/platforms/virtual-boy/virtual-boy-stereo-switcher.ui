@@ -4,7 +4,7 @@
   <requires lib="Adw" version="1.0"/>
   <template class="HighscoreVirtualBoyStereoSwitcher" parent="AdwBin">
     <property name="child">
-      <object class="GtkMenuButton">
+      <object class="GtkMenuButton" id="button">
         <property name="icon-name">anaglyph-symbolic</property>
         <property name="always-show-arrow">True</property>
         <property name="tooltip-text" translatable="yes">Stereoscopic Mode</property>

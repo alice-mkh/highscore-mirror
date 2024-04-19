@@ -28,7 +28,7 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_enable_fm_audio (enable_fm_audio);
     }
 
-    public override Gtk.Widget? create_header_widget () {
+    public override Gtk.Widget? create_header_widget (FullscreenView view) {
         var pause_button = new Gtk.Button () {
             icon_name = "media-playback-pause-symbolic",
             tooltip_text = _("Pause"),

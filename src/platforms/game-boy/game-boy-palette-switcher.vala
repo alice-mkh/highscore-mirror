@@ -146,6 +146,8 @@ public class Highscore.GameBoy.PaletteSwitcher : Adw.Bin {
     }
 
     [GtkChild]
+    private unowned Gtk.MenuButton button;
+    [GtkChild]
     private unowned Gtk.FlowBox simple_flowbox;
     [GtkChild]
     private unowned Gtk.FlowBox special_flowbox;
@@ -248,5 +250,9 @@ public class Highscore.GameBoy.PaletteSwitcher : Adw.Bin {
 
     public int[] get_colors () {
         return current_card.get_colors ();
+    }
+
+    public void track_fullscreen (FullscreenView view) {
+        view.track_menu_button (button);
     }
 }

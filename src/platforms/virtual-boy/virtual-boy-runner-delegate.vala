@@ -34,8 +34,10 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
         settings.bind ("gray-colors", this, "gray-colors", DEFAULT);
     }
 
-    public override Gtk.Widget? create_header_widget () {
+    public override Gtk.Widget? create_header_widget (FullscreenView view) {
         var switcher = new StereoSwitcher ();
+
+        switcher.track_fullscreen (view);
 
         bind_property ("stereo-mode", switcher, "stereo-mode", SYNC_CREATE | BIDIRECTIONAL);
         bind_property ("gray-colors", switcher, "gray-colors", SYNC_CREATE | BIDIRECTIONAL);

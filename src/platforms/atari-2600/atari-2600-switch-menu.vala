@@ -3,6 +3,8 @@
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/atari-2600/atari-2600-switch-menu.ui")]
 public class Highscore.Atari2600.SwitchMenu : Adw.Bin {
     [GtkChild]
+    private unowned Gtk.MenuButton button;
+    [GtkChild]
     private unowned SwitchIcon icon;
 
     public Hs.Atari2600TVType tv_type { get; set; }
@@ -36,5 +38,9 @@ public class Highscore.Atari2600.SwitchMenu : Adw.Bin {
             var self = widget as SwitchMenu;
             self.reset ();
         });
+    }
+
+    public void track_fullscreen (FullscreenView view) {
+        view.track_menu_button (button);
     }
 }

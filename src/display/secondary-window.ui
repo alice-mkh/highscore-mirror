@@ -35,7 +35,7 @@
                       </object>
                     </child>
                     <child type="end">
-                      <object class="GtkMenuButton">
+                      <object class="GtkMenuButton" id="menu_button">
                         <property name="primary">True</property>
                         <property name="icon-name">view-more-symbolic</property>
                         <property name="menu-model">secondary_menu</property>

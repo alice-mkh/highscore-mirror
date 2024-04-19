@@ -4,7 +4,7 @@
   <requires lib="Adw" version="1.0"/>
   <template class="HighscoreAtari7800SwitchMenu" parent="AdwBin">
     <property name="child">
-      <object class="GtkMenuButton">
+      <object class="GtkMenuButton" id="button">
         <property name="child">
           <object class="HighscoreSwitchIcon" id="icon">
             <property name="valign">center</property>

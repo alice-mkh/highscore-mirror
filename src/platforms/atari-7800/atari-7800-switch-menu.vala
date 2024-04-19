@@ -3,6 +3,8 @@
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/atari-7800/atari-7800-switch-menu.ui")]
 public class Highscore.Atari7800.SwitchMenu : Adw.Bin {
     [GtkChild]
+    private unowned Gtk.MenuButton button;
+    [GtkChild]
     private unowned SwitchIcon icon;
 
     public Hs.Atari7800Difficulty left_difficulty { get; set; }
@@ -36,5 +38,9 @@ public class Highscore.Atari7800.SwitchMenu : Adw.Bin {
             var self = widget as SwitchMenu;
             self.reset ();
         });
+    }
+
+    public void track_fullscreen (FullscreenView view) {
+        view.track_menu_button (button);
     }
 }

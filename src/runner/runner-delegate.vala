@@ -22,7 +22,7 @@ public class Highscore.RunnerDelegate : Object {
     public virtual void drag_update (double x, double y) {}
     public virtual void drag_end (double x, double y) {}
 
-    public virtual Gtk.Widget? create_header_widget () {
+    public virtual Gtk.Widget? create_header_widget (FullscreenView view) {
         return null;
     }
 

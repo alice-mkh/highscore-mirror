@@ -347,8 +347,8 @@ public class Highscore.Runner : Object {
             input_handler.drag_end (x, y);
     }
 
-    public Gtk.Widget? create_header_widget () {
-        return delegate.create_header_widget ();
+    public Gtk.Widget? create_header_widget (FullscreenView view) {
+        return delegate.create_header_widget (view);
     }
 
     public void secondary_view_closed () {

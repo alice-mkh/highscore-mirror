@@ -21,7 +21,7 @@ public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
         );
     }
 
-    public override Gtk.Widget? create_header_widget () {
+    public override Gtk.Widget? create_header_widget (FullscreenView view) {
         var button = new OrientationButton ();
 
         bind_property ("rotated", button, "rotated", SYNC_CREATE | BIDIRECTIONAL);

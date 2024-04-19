@@ -5,6 +5,9 @@ public class Highscore.VirtualBoy.StereoSwitcher : Adw.Bin {
     public StereoMode stereo_mode { get; set; }
     public bool gray_colors { get; set; }
 
+    [GtkChild]
+    private unowned Gtk.MenuButton button;
+
     construct {
         notify["stereo-mode"].connect (() => {
             action_set_enabled (
@@ -19,5 +22,9 @@ public class Highscore.VirtualBoy.StereoSwitcher : Adw.Bin {
     static construct {
         install_property_action ("vb.stereo-mode", "stereo-mode");
         install_property_action ("vb.gray-colors", "gray-colors");
+    }
+
+    public void track_fullscreen (FullscreenView view) {
+        view.track_menu_button (button);
     }
 }
