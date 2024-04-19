@@ -54,6 +54,8 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         var gesture = new Gtk.GestureClick ();
         gesture.released.connect (click_released_cb);
         add_controller (gesture);
+
+        notify["scale-factor"].connect (queue_draw);
     }
 
     protected override Gtk.SizeRequestMode get_request_mode () {
@@ -101,9 +103,8 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         viewport.width = image_width * global_scale;
         viewport.height = image_height * global_scale;
 
-        viewport.x = (width - viewport.width) / 2;
-        viewport.y = (height - viewport.height) / 2;
-
+        viewport.x = Math.round ((width - viewport.width) / 2 * scale_factor) / scale_factor;
+        viewport.y = Math.round ((height - viewport.height) / 2 * scale_factor) / scale_factor;
     }
 
     private void button_changed (Gamepad.Button button) {
@@ -227,10 +228,10 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             return null;
         }
 
-        ink_rect.x = (ink_rect.x - viewport.x) * global_scale + viewport.x;
-        ink_rect.y = (ink_rect.y - viewport.y) * global_scale + viewport.y;
-        ink_rect.width *= global_scale;
-        ink_rect.height *= global_scale;
+        ink_rect.x = Math.floor (((ink_rect.x - viewport.x) * global_scale + viewport.x) * scale_factor) / scale_factor;
+        ink_rect.y = Math.floor (((ink_rect.y - viewport.y) * global_scale + viewport.y) * scale_factor) / scale_factor;
+        ink_rect.width = Math.ceil (ink_rect.width * global_scale * scale_factor) / scale_factor;
+        ink_rect.height = Math.ceil (ink_rect.height * global_scale * scale_factor) / scale_factor;
 
         return ink_rect;
     }
