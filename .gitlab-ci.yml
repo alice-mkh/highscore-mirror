@@ -4,7 +4,7 @@ include:
 
 variables:
   MANIFEST_PATH: 'org.gnome.World.Highscore2.json'
-  RUNTIME_REPO: 'https://nightly.gnome.org/gnome-nightly.flatpakrepo'
+  RUNTIME_REPO: 'https://dl.flathub.org/repo/flathub.flatpakrepo'
   FLATPAK_MODULE: 'highscore'
   APP_ID: 'org.gnome.World.Highscore2.Devel'
   BUNDLE: 'org.gnome.World.Highscore2.Devel.flatpak'
