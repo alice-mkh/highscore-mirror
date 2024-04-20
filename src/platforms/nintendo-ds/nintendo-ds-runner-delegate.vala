@@ -131,7 +131,7 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         if (layout_mode == SIDE_BY_SIDE)
             bottom_screen_left = !bottom_screen_left;
 
-        if (layout_mode == SINGLE_SCREEN)
+        if (layout_mode == SINGLE_SCREEN || layout_mode == SEPARATE_WINDOWS)
             show_bottom_screen = !show_bottom_screen;
     }
 }
