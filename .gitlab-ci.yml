@@ -1,5 +1,5 @@
 .flatpak:
-  image: 'quay.io/gnome_infrastructure/gnome-runtime-images:46'
+  image: 'quay.io/gnome_infrastructure/gnome-runtime-images:gnome-46'
   stage: 'test'
   interruptible: true
   variables:
