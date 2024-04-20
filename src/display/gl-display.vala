@@ -143,8 +143,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public bool interframe_blending { get; set; }
 
     construct {
-        auto_render = false;
-
         settings = new Settings ("org.gnome.World.Highscore2");
 
         settings.bind ("bilinear-filtering", this, "bilinear-filtering", GET);

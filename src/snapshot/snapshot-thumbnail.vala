@@ -89,8 +89,6 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
     construct {
         notify["scale-factor"].connect (queue_render);
-
-        auto_render = false;
     }
 
     static construct {
