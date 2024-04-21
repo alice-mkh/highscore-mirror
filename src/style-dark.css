@@ -1,0 +1,3 @@
+@define-color accent_color @yellow_3;
+@define-color accent_bg_color #cd9309;
+@define-color accent_fg_color alpha(black, .8);

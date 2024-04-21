@@ -1,3 +1,7 @@
+@define-color accent_color #9c6e03;
+@define-color accent_bg_color @yellow_5;
+@define-color accent_fg_color alpha(black, .8);
+
 .disk-switcher button {
   min-width: 34px;
   padding-left: 0px;
