@@ -68,6 +68,7 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
 
     construct {
         autohide = true;
+        last_y = double.MAX;
 
         toolbar_view = new Adw.ToolbarView () {
             top_bar_style = RAISED_BORDER,
