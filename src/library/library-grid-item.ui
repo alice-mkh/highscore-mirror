@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <template class="HighscoreLibraryGridItem" parent="HighscoreContextMenuBin">
-    <property name="focusable">True</property>
     <property name="menu-model">context_menu</property>
     <property name="child">
       <object class="GtkBox">
@@ -29,6 +28,11 @@
         </child>
       </object>
     </property>
+    <child>
+      <object class="GtkGestureClick">
+        <signal name="released" handler="click_released_cb"/>
+      </object>
+    </child>
   </template>
   <menu id="context_menu">
     <section>

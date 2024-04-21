@@ -4,6 +4,9 @@
   <requires lib="Adw" version="1.0"/>
   <template class="HighscoreLibraryPage" parent="AdwNavigationPage">
     <property name="title" translatable="yes">Library</property>
+    <style>
+      <class name="library"/>
+    </style>
     <property name="child">
       <object class="AdwBreakpointBin">
         <property name="width-request">360</property>
@@ -194,6 +197,9 @@
                             </property>
                           </object>
                         </child>
+                        <child type="bottom">
+                          <object class="HighscoreGamepadHintBar" id="gamepad_hint_bar"/>
+                        </child>
                         <property name="content">
                           <object class="GtkStack" id="search_stack">
                             <child>
@@ -219,7 +225,6 @@
                                         <property name="vscroll-policy">natural</property>
                                         <property name="min-columns">2</property>
                                         <property name="max-columns">999</property>
-                                        <property name="single-click-activate">True</property>
                                         <signal name="activate" handler="grid_activate_cb"/>
                                         <style>
                                           <class name="library-grid"/>

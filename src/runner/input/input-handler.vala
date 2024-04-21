@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.InputHandler : Object {
+    public signal void home_pressed ();
+
     public unowned Runner runner { get; construct; }
 
     private Gee.HashSet<int> pressed_keys;
@@ -65,6 +67,9 @@ public class Highscore.InputHandler : Object {
         if (!running)
             return;
 
+        if (button == HOME)
+            return;
+
         var handler = player_handlers[0];
         handler.button_pressed (button);
     }
@@ -72,6 +77,11 @@ public class Highscore.InputHandler : Object {
     private void gamepad_button_released_cb (Gamepad gamepad, Gamepad.Button button) {
         if (!running)
             return;
+
+        if (button == HOME) {
+            home_pressed ();
+            return;
+        }
 
         var handler = player_handlers[0];
         handler.button_released (button);

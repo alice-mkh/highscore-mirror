@@ -11,6 +11,8 @@ public class Highscore.GamepadManager : Object {
     private Gee.ArrayList<Gamepad> gamepads;
     private HashTable<Manette.Device, Gamepad> gamepad_mapping;
 
+    public Gamepad? main_gamepad { get; private set; }
+
     construct {
         monitor = new Manette.Monitor ();
 
@@ -41,6 +43,9 @@ public class Highscore.GamepadManager : Object {
         gamepad_mapping[device] = gamepad;
 
         gamepad_added (gamepad);
+
+        if (main_gamepad == null)
+            main_gamepad = gamepad;
     }
 
     private void remove_gamepad (Manette.Device device) {
@@ -50,6 +55,9 @@ public class Highscore.GamepadManager : Object {
         gamepad_mapping.remove (device);
 
         gamepad_removed (gamepad);
+
+        if (main_gamepad == gamepad)
+            main_gamepad = gamepads.is_empty ? null : gamepads.first ();
     }
 
     public Gamepad[] get_gamepads () {

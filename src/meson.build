@@ -17,6 +17,8 @@ highscore_sources = [
   'display/secondary-window.vala',
 
   'gamepad/gamepad.vala',
+  'gamepad/gamepad-controller.vala',
+  'gamepad/gamepad-hint-bar.vala',
   'gamepad/gamepad-layout-view.vala',
   'gamepad/gamepad-manager.vala',
   'gamepad/gamepad-map-analog-popover.vala',

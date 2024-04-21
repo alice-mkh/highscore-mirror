@@ -332,6 +332,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             set_page ("error");
         });
 
+        runner.home_pressed.connect (() => {
+            save_and_pop.begin ();
+        });
+
         this.runner = runner;
         view.runner = runner;
         view.grab_focus ();

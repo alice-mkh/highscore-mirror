@@ -10,6 +10,8 @@ public class Highscore.Runner : Object {
     public signal void redraw ();
     public signal void loading_snapshot (Snapshot snapshot);
 
+    public signal void home_pressed ();
+
     public bool block_redraw { get; set; }
 
     public Game game { get; construct; }
@@ -63,6 +65,10 @@ public class Highscore.Runner : Object {
         });
 
         input_handler = new InputHandler (this);
+
+        input_handler.home_pressed.connect (() => {
+            home_pressed ();
+        });
 
         delegate = create_delegate ();
 

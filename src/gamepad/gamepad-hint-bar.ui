@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreGamepadHintBar" parent="AdwBin">
+    <property name="child">
+      <object class="GtkActionBar" id="action_bar">
+        <child type="end">
+          <object class="GtkBox" id="cancel_box">
+            <style>
+              <class name="gamepad-hint"/>
+            </style>
+            <child>
+              <object class="GtkImage" id="cancel_icon"/>
+            </child>
+            <child>
+              <object class="GtkLabel" id="cancel_label"/>
+            </child>
+          </object>
+        </child>
+        <child type="end">
+          <object class="GtkBox" id="select_box">
+            <style>
+              <class name="gamepad-hint"/>
+            </style>
+            <child>
+              <object class="GtkImage" id="select_icon"/>
+            </child>
+            <child>
+              <object class="GtkLabel" id="select_label"/>
+            </child>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

@@ -46,10 +46,17 @@ button.toggle-screen.flipped > image {
 }
 
 .library-grid > child {
+  margin: 0;
+  padding: 0;
+  background: none;
+  outline: none;
+}
+
+library-grid-item {
+  padding: 3px;
   margin: 12px;
   margin-top: 6px;
   margin-bottom: 0;
-  background: none;
 }
 
 game-cover {
@@ -77,16 +84,25 @@ game-cover .empty {
 
 game-cover {
   transition-property: outline, outline-width, outline-offset, outline-color;
-  transition-duration: 300ms;
+  transition-duration: 100ms;
   animation-timing-function: ease-in-out;
   border-radius: 12px;
 
   outline: 0 solid transparent;
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
-library-grid-item:focus game-cover {
+.library .library-grid:focus-within:focus-visible child:selected game-cover {
   outline: 5px solid alpha(@accent_color, .3);
+}
+
+.library.gamepad-available:not(.focusing-sidebar) .library-grid child:selected game-cover {
+  outline: 5px solid alpha(@accent_color, .8);
+}
+
+.library.gamepad-available.focusing-sidebar .navigation-sidebar row:selected {
+  outline: 2px solid alpha(@accent_color, .8);
+  outline-offset: -2px;
 }
 
 .display {
@@ -116,4 +132,11 @@ library-grid-item:focus game-cover {
 
 snapshot-thumbnail {
   background: black;
+}
+
+.gamepad-hint {
+  min-height: 34px;
+  padding: 0 6px;
+  border-spacing: 6px;
+  -gtk-icon-size: 24px;
 }

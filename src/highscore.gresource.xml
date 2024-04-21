@@ -20,6 +20,15 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-general-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-input-symbolic.svg</file>
 
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-a-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-b-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-x-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-y-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-triangle-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-square-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-circle-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-cross-symbolic.svg</file>
+
     <file preprocess="xml-stripblanks">icons/scalable/actions/all-games-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-atari-2600-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-atari-7800-symbolic.svg</file>
@@ -60,6 +69,7 @@
     <file preprocess="xml-stripblanks">gamepad/layouts/xbox-360.svg</file>
     <file preprocess="xml-stripblanks">gamepad/layouts/xbox-one.svg</file>
 
+    <file preprocess="xml-stripblanks">gamepad/gamepad-hint-bar.ui</file>
     <file preprocess="xml-stripblanks">gamepad/gamepad-mapping-view.ui</file>
 
     <file preprocess="xml-stripblanks">library/library-grid-item.ui</file>

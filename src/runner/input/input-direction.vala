@@ -78,6 +78,36 @@ public enum Highscore.InputDirection {
         }
     }
 
+    public Gamepad.Button get_button () {
+        switch (this) {
+            case UP:
+                return Gamepad.Button.UP;
+            case DOWN:
+                return Gamepad.Button.DOWN;
+            case LEFT:
+                return Gamepad.Button.LEFT;
+            case RIGHT:
+                return Gamepad.Button.RIGHT;
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public Gtk.DirectionType get_focus_direction () {
+        switch (this) {
+            case UP:
+                return Gtk.DirectionType.UP;
+            case DOWN:
+                return Gtk.DirectionType.DOWN;
+            case LEFT:
+                return Gtk.DirectionType.LEFT;
+            case RIGHT:
+                return Gtk.DirectionType.RIGHT;
+            default:
+                assert_not_reached ();
+        }
+    }
+
     public static InputDirection[] all () {
         return { UP, DOWN, LEFT, RIGHT };
     }

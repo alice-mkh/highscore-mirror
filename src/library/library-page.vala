@@ -24,12 +24,15 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     private unowned Gtk.Stack search_stack;
     [GtkChild]
     private unowned Gtk.GridView grid_view;
+    [GtkChild]
+    private unowned GamepadHintBar gamepad_hint_bar;
 
     private Gtk.ListBoxRow all_games_row;
 
     private Gtk.StringFilter search_filter;
     private Gtk.CustomFilter platform_filter;
     private Gtk.CustomSorter game_sorter;
+    private Gtk.SingleSelection selection;
 
     public bool compact { get; set; }
     public bool search_mode { get; set; }
@@ -42,8 +45,116 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     private ulong model_items_changed_id;
     private ulong model_notify_empty_id;
 
+    private bool focusing_sidebar;
+
     construct {
         empty_page.icon_name = @"$(Config.APPLICATION_ID)-symbolic";
+
+        var controller = new GamepadController (this);
+        gamepad_hint_bar.controller = controller;
+
+        controller.navigate.connect (dir => {
+            bool is_rtl = get_direction () == RTL;
+
+            if (is_rtl && (dir == LEFT || dir == RIGHT))
+                dir = dir.opposite ();
+
+            if (focusing_sidebar) {
+                // We're in sidebar, handle that
+
+                var selected = sidebar.get_selected_row ().get_index ();
+
+                switch (dir) {
+                    case UP:
+                        selected--;
+                        break;
+                    case DOWN:
+                        selected++;
+                        break;
+                    case LEFT:
+                        get_display ().beep ();
+                        break;
+                    case RIGHT:
+                        focus_grid ();
+                        break;
+                    default:
+                        assert_not_reached ();
+                }
+
+                var new_row = sidebar.get_row_at_index (selected);
+
+                if (new_row != null) {
+                    sidebar.select_row (new_row);
+                    sidebar.get_selected_row ().grab_focus ();
+                    show_platform (new_row);
+                } else {
+                    get_display ().beep ();
+                }
+
+                return;
+            }
+
+            uint selected = selection.selected;
+
+            if (selected == Gtk.INVALID_LIST_POSITION) {
+                grid_view.scroll_to (0, SELECT, null);
+                return;
+            }
+
+            int columns = get_columns ();
+            int delta = 0;
+
+            switch (dir) {
+                case UP:
+                    if (selected >= columns)
+                        delta = -columns;
+                    break;
+                case DOWN:
+                    if (selected + columns < selection.n_items)
+                        delta = columns;
+                    break;
+                case LEFT:
+                    if (selected > 0)
+                        delta = -1;
+                    break;
+                case RIGHT:
+                    if (selected < selection.n_items - 1)
+                        delta = 1;
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+
+            if (delta == 0)
+                get_display ().beep ();
+            else
+                grid_view.scroll_to (selected + delta, SELECT, null);
+        });
+
+        controller.select.connect (() => {
+            if (focusing_sidebar) {
+                focus_grid ();
+                return;
+            }
+
+            uint selected = selection.selected;
+            if (selected == Gtk.INVALID_LIST_POSITION)
+                return;
+
+            grid_view.activate (selected);
+        });
+
+        controller.cancel.connect (() => {
+            if (focusing_sidebar)
+                return;
+
+            set_focusing_sidebar (true);
+
+            sidebar.get_selected_row ().grab_focus ();
+
+            if (split_view.collapsed)
+                split_view.show_sidebar = true;
+        });
 
         notify["compact"].connect (() => {
             if (compact)
@@ -89,6 +200,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         Library.get_instance ().game_renamed.connect (() => {
             game_sorter.changed (DIFFERENT);
         });
+
+        set_focusing_sidebar (false);
     }
 
     static construct {
@@ -233,7 +346,12 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         multi_filter.append (platform_filter);
         multi_filter.append (search_filter);
         var filter_model = new Gtk.FilterListModel (sort_model, multi_filter);
-        var selection = new Gtk.NoSelection (filter_model);
+        selection = new Gtk.SingleSelection (filter_model) {
+            autoselect = false,
+            can_unselect = true,
+        };
+
+        selection.selected = Gtk.INVALID_LIST_POSITION;
 
         update_visibility (model);
 
@@ -252,6 +370,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         model_notify_empty_id = model.notify["empty"].connect (() => {
             stack.visible_child_name = model.empty ? "empty" : "content";
         });
+
+        if (gamepad_hint_bar.controller.gamepad != null)
+            focus_grid ();
     }
 
     [GtkCallback]
@@ -266,8 +387,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         spinner.spinning = false;
     }
 
-    [GtkCallback]
-    private void sidebar_row_activated_cb (Gtk.ListBoxRow? row) {
+    private void show_platform (Gtk.ListBoxRow? row) {
         if (row == all_games_row || row == null) {
             current_platform = null;
             content_title.title = _("All Games");
@@ -279,6 +399,14 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         }
 
         platform_filter.changed (DIFFERENT);
+
+        if (selection != null && selection.n_items > 0)
+            grid_view.scroll_to (0, SELECT, null);
+    }
+
+    [GtkCallback]
+    private void sidebar_row_activated_cb (Gtk.ListBoxRow? row) {
+        show_platform (row);
 
         if (split_view.collapsed)
             split_view.show_sidebar = false;
@@ -340,5 +468,51 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         search_stack.visible_child_name =
             all_games_row.sensitive ? "content" : "empty";
+    }
+
+    private int get_columns () {
+        var first_child = grid_view.get_first_child ();
+        if (first_child == null)
+            return 0;
+
+        int total_width = grid_view.get_width ();
+        int item_width = first_child.get_width ();
+
+        return (total_width / item_width).clamp (
+            (int) grid_view.min_columns, (int) grid_view.max_columns
+        );
+    }
+
+    private void set_focusing_sidebar (bool sidebar) {
+        focusing_sidebar = sidebar;
+
+        if (focusing_sidebar)
+            add_css_class ("focusing-sidebar");
+        else
+            remove_css_class ("focusing-sidebar");
+
+        split_view.pin_sidebar = focusing_sidebar;
+
+        if (focusing_sidebar) {
+            gamepad_hint_bar.controller.select_label = _("Select");
+            gamepad_hint_bar.controller.cancel_label = "";
+        } else {
+            gamepad_hint_bar.controller.select_label = _("Run");
+            gamepad_hint_bar.controller.cancel_label = _("Back");
+        }
+    }
+
+    private void focus_grid () {
+        set_focusing_sidebar (false);
+
+        grid_view.grab_focus ();
+
+        uint selected = selection.selected;
+
+        if (selected == Gtk.INVALID_LIST_POSITION && selection.n_items > 0)
+            grid_view.scroll_to (0, SELECT, null);
+
+        if (split_view.collapsed)
+            split_view.show_sidebar = false;
     }
 }

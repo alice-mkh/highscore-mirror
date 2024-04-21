@@ -10,7 +10,11 @@ public class Highscore.GamepadType : Object {
     public string id { get; construct; }
     public string name { get; construct; }
 
+    public Gamepad.Button select_button { get; set; }
+    public Gamepad.Button cancel_button { get; set; }
+
     private string[] button_names;
+    private string[] button_icons;
     private string[] analog_names;
 
     public GamepadType (string id, string name) {
@@ -19,10 +23,13 @@ public class Highscore.GamepadType : Object {
 
     construct {
         button_names = {};
+        button_icons = {};
         analog_names = {};
 
-        foreach (var button in Gamepad.Button.all ())
+        foreach (var button in Gamepad.Button.all ()) {
             button_names += "Unknown";
+            button_icons += "image-missing-symbolic";
+        }
         foreach (var analog in Gamepad.Analog.all ())
             analog_names += "Unknown";
     }
@@ -36,10 +43,10 @@ public class Highscore.GamepadType : Object {
         type.add_button (DOWN,   _("Down"));
         type.add_button (LEFT,   _("Left"));
         type.add_button (RIGHT,  _("Right"));
-        type.add_button (SOUTH,  _("A"));
-        type.add_button (EAST,   _("B"));
-        type.add_button (WEST,   _("X"));
-        type.add_button (NORTH,  _("Y"));
+        type.add_button (SOUTH,  _("A"), "a");
+        type.add_button (EAST,   _("B"), "b");
+        type.add_button (WEST,   _("X"), "x");
+        type.add_button (NORTH,  _("Y"), "y");
         type.add_button (SELECT, _("Back"));
         type.add_button (START,  _("Start"));
         type.add_button (L,      _("LB"));
@@ -51,6 +58,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (HOME,   _("XBox"));
         type.add_analog (LEFT,   _("L"));
         type.add_analog (RIGHT,  _("R"));
+        type.select_button = SOUTH;
+        type.cancel_button = EAST;
         xbox_360 = type;
 
         type = new GamepadType ("xbox-one", _("XBox One"));
@@ -58,10 +67,10 @@ public class Highscore.GamepadType : Object {
         type.add_button (DOWN,   _("Down"));
         type.add_button (LEFT,   _("Left"));
         type.add_button (RIGHT,  _("Right"));
-        type.add_button (SOUTH,  _("A"));
-        type.add_button (EAST,   _("B"));
-        type.add_button (WEST,   _("X"));
-        type.add_button (NORTH,  _("Y"));
+        type.add_button (SOUTH,  _("A"), "a");
+        type.add_button (EAST,   _("B"), "b");
+        type.add_button (WEST,   _("X"), "x");
+        type.add_button (NORTH,  _("Y"), "y");
         type.add_button (SELECT, _("View"));
         type.add_button (START,  _("Menu"));
         type.add_button (L,      _("LB"));
@@ -73,6 +82,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (HOME,   _("XBox"));
         type.add_analog (LEFT,   _("L"));
         type.add_analog (RIGHT,  _("R"));
+        type.select_button = SOUTH;
+        type.cancel_button = EAST;
         xbox_one = type;
 
         type = new GamepadType ("8bitdo", _("8BitDo"));
@@ -80,10 +91,10 @@ public class Highscore.GamepadType : Object {
         type.add_button (DOWN,   _("Down"));
         type.add_button (LEFT,   _("Left"));
         type.add_button (RIGHT,  _("Right"));
-        type.add_button (EAST,   _("A"));
-        type.add_button (SOUTH,  _("B"));
-        type.add_button (NORTH,  _("X"));
-        type.add_button (WEST,   _("Y"));
+        type.add_button (EAST,   _("A"), "a");
+        type.add_button (SOUTH,  _("B"), "b");
+        type.add_button (NORTH,  _("X"), "x");
+        type.add_button (WEST,   _("Y"), "y");
         type.add_button (SELECT, _("Select"));
         type.add_button (START,  _("Start"));
         type.add_button (L,      _("L"));
@@ -95,6 +106,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (HOME,   _("8BitDo"));
         type.add_analog (LEFT,   _("L"));
         type.add_analog (RIGHT,  _("R"));
+        type.select_button = EAST;
+        type.cancel_button = SOUTH;
         eight_bitdo = type;
 
         type = new GamepadType ("switch-pro", _("Switch Pro Controller"));
@@ -102,10 +115,10 @@ public class Highscore.GamepadType : Object {
         type.add_button (DOWN,   _("Down"));
         type.add_button (LEFT,   _("Left"));
         type.add_button (RIGHT,  _("Right"));
-        type.add_button (EAST,   _("A"));
-        type.add_button (SOUTH,  _("B"));
-        type.add_button (NORTH,  _("X"));
-        type.add_button (WEST,   _("Y"));
+        type.add_button (EAST,   _("A"), "a");
+        type.add_button (SOUTH,  _("B"), "b");
+        type.add_button (NORTH,  _("X"), "x");
+        type.add_button (WEST,   _("Y"), "y");
         type.add_button (SELECT, _("-"));
         type.add_button (START,  _("+"));
         type.add_button (L,      _("L"));
@@ -117,6 +130,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (HOME,   _("HOME"));
         type.add_analog (LEFT,   _("Left Stick"));
         type.add_analog (RIGHT,  _("Right Stick"));
+        type.select_button = EAST;
+        type.cancel_button = SOUTH;
         switch_pro = type;
 
         type = new GamepadType ("dualshock4", _("DualShock 4"));
@@ -124,10 +139,10 @@ public class Highscore.GamepadType : Object {
         type.add_button (DOWN,   _("Down"));
         type.add_button (LEFT,   _("Left"));
         type.add_button (RIGHT,  _("Right"));
-        type.add_button (EAST,   _("Circle"));
-        type.add_button (SOUTH,  _("Cross"));
-        type.add_button (NORTH,  _("Triangle"));
-        type.add_button (WEST,   _("Square"));
+        type.add_button (EAST,   _("Circle"),   "circle");
+        type.add_button (SOUTH,  _("Cross"),    "cross");
+        type.add_button (NORTH,  _("Triangle"), "triangle");
+        type.add_button (WEST,   _("Square"),   "square");
         type.add_button (SELECT, _("Share"));
         type.add_button (START,  _("Options"));
         type.add_button (L,      _("L1"));
@@ -139,6 +154,24 @@ public class Highscore.GamepadType : Object {
         type.add_button (HOME,   _("PlayStation"));
         type.add_analog (LEFT,   _("Left Stick"));
         type.add_analog (RIGHT,  _("Right Stick"));
+
+        // Translators: Up until PS5 PlayStation controllers used the ⭕ button
+        // as select and the ❌ button as cancel in Japan, and the other way
+        // around in the rest of the world. This string can be "circle" if the
+        // ⭕ button should be used as select (Japan) or "cross" if ❌ is
+        // select. Other values are unsupported.
+        string playstation_select = _("cross");
+
+        if (playstation_select == "cross") {
+            type.select_button = SOUTH;
+            type.cancel_button = EAST;
+        } else if (playstation_select == "circle") {
+            type.select_button = EAST;
+            type.cancel_button = SOUTH;
+        } else {
+            error ("Unsupported PlayStation select button value");
+        }
+
         dualshock4 = type;
     }
 
@@ -169,8 +202,11 @@ public class Highscore.GamepadType : Object {
         return null;
     }
 
-    protected void add_button (Gamepad.Button button, string name) {
+    protected void add_button (Gamepad.Button button, string name, string? icon_name = null) {
         button_names[button] = name;
+
+        if (icon_name != null)
+            button_icons[button] = @"gamepad-button-$icon_name-symbolic";
     }
 
     protected void add_analog (Gamepad.Analog analog, string name) {
@@ -179,6 +215,10 @@ public class Highscore.GamepadType : Object {
 
     public string get_button_name (Gamepad.Button button) {
         return button_names[button];
+    }
+
+    public string? get_button_icon_name (Gamepad.Button button) {
+        return button_icons[button];
     }
 
     public string get_analog_name (Gamepad.Analog analog) {
