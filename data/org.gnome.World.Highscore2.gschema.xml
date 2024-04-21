@@ -83,6 +83,11 @@
       <summary>Secondary window fullscreen</summary>
       <description>Whether the secondary window is fullscreen.</description>
     </key>
+    <key name="secondary-window-monitor" type="s">
+      <default>''</default>
+      <summary>Secondary window monitor</summary>
+      <description>The monitor secondary windows are fullscreened on.</description>
+    </key>
     <key name="standalone-window-maximized" type="b">
       <default>false</default>
       <summary>Standalone window maximized</summary>

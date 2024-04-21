@@ -19,17 +19,36 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
 
     private Binding top_inset_binding;
 
+    private Settings settings;
+
     public SecondaryWindow (Runner runner) {
         Object (runner: runner);
     }
 
     construct {
-        var settings = new Settings ("org.gnome.World.Highscore2.state");
+        settings = new Settings ("org.gnome.World.Highscore2.state");
 
         settings.bind ("secondary-window-maximized",  this, "maximized",      GET | SET | GET_NO_CHANGES);
         settings.bind ("secondary-window-fullscreen", this, "fullscreened",   GET | SET | GET_NO_CHANGES);
         settings.bind ("secondary-window-width",      this, "default-width",  GET | SET | GET_NO_CHANGES);
         settings.bind ("secondary-window-height",     this, "default-height", GET | SET | GET_NO_CHANGES);
+
+        if (fullscreened) {
+            string monitor_connector = settings.get_string ("secondary-window-monitor");
+
+            if (monitor_connector != "") {
+                var monitors = get_display ().get_monitors ();
+
+                for (uint i = 0; i < monitors.get_n_items (); i++) {
+                    var monitor = monitors.get_item (i) as Gdk.Monitor;
+
+                    if (monitor.valid && monitor.connector == monitor_connector) {
+                        fullscreen_on_monitor (monitor);
+                        break;
+                    }
+                }
+            }
+        }
 
         view.runner = runner;
 
@@ -88,6 +107,9 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     }
 
     protected override bool close_request () {
+        if (fullscreened)
+            remember_monitor ();
+
         view.runner = null;
 
         return base.close_request ();
@@ -116,8 +138,20 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         view.runner = null;
     }
 
+    private void remember_monitor () {
+        var monitor = get_display ().get_monitor_at_surface (get_surface ());
+
+        if (monitor != null)
+            settings.set_string ("secondary-window-monitor", monitor.connector);
+        else
+            settings.reset ("secondary-window-monitor");
+    }
+
     private void update_fullscreen () {
         if (fullscreened) {
+            if (get_mapped ())
+                remember_monitor ();
+
             if (top_inset_binding != null) {
                 top_inset_binding.unbind ();
                 top_inset_binding = null;
