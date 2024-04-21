@@ -49,9 +49,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     public async void run_game (Game game) requires (display_page == null) {
-        display_page = new DisplayPage (game) {
-            primary = true
-        };
+        display_page = new DisplayPage (game, true);
 
         display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 

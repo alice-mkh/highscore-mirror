@@ -48,7 +48,7 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
         if (app.try_focus_existing_window (game))
             return;
 
-        display_page = new DisplayPage (game);
+        display_page = new DisplayPage (game, false);
         display_page.hidden.connect (() => {
             display_page = null;
             title = _("Highscore");

@@ -62,13 +62,13 @@
                             </child>
                             <child type="end">
                               <object class="GtkMenuButton">
-                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create"/>
+                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="standalone" bind-flags="sync-create"/>
                                 <property name="icon-name">open-menu-symbolic</property>
                               </object>
                             </child>
                             <child type="end">
                               <object class="GtkMenuButton">
-                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create|invert-boolean"/>
+                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="standalone" bind-flags="sync-create|invert-boolean"/>
                                 <property name="icon-name">view-more-symbolic</property>
                               </object>
                             </child>
@@ -133,14 +133,14 @@
                             </child>
                             <child type="end">
                               <object class="GtkMenuButton" id="primary_menu_button">
-                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create"/>
+                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="standalone" bind-flags="sync-create"/>
                                 <property name="icon-name">open-menu-symbolic</property>
                                 <property name="menu-model">primary_menu</property>
                               </object>
                             </child>
                             <child type="end">
                               <object class="GtkMenuButton" id="secondary_menu_button">
-                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create|invert-boolean"/>
+                                <property name="visible" bind-source="HighscoreDisplayPage" bind-property="standalone" bind-flags="sync-create|invert-boolean"/>
                                 <property name="icon-name">view-more-symbolic</property>
                                 <property name="menu-model">secondary_menu</property>
                               </object>
@@ -215,7 +215,7 @@
                     <property name="show-title">False</property>
                     <child type="end">
                       <object class="GtkMenuButton">
-                        <property name="visible" bind-source="HighscoreDisplayPage" bind-property="primary" bind-flags="sync-create"/>
+                        <property name="visible" bind-source="HighscoreDisplayPage" bind-property="standalone" bind-flags="sync-create"/>
                         <property name="icon-name">open-menu-symbolic</property>
                         <property name="menu-model">primary_menu</property>
                       </object>

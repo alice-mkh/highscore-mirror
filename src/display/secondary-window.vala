@@ -27,6 +27,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         var settings = new Settings ("org.gnome.World.Highscore2.state");
 
         settings.bind ("secondary-window-maximized",  this, "maximized",      GET | SET | GET_NO_CHANGES);
+        settings.bind ("secondary-window-fullscreen", this, "fullscreened",   GET | SET | GET_NO_CHANGES);
         settings.bind ("secondary-window-width",      this, "default-width",  GET | SET | GET_NO_CHANGES);
         settings.bind ("secondary-window-height",     this, "default-height", GET | SET | GET_NO_CHANGES);
 

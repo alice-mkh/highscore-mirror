@@ -22,10 +22,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private unowned Gtk.MenuButton secondary_menu_button;
 
     public Game game { get; construct; }
+    public bool standalone { get; construct; }
+
     public unowned Runner runner { get; private set; }
     public string window_title { get; private set; }
     public string subtitle { get; set; }
-    public bool primary { get; set; }
     public bool fullscreen { get; set; }
 
     public bool loading { get; set; }
@@ -39,8 +40,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private uint inhibit_cookie;
     private Gtk.ApplicationInhibitFlags inhibit_flags;
 
-    public DisplayPage (Game game) {
-        Object (game: game);
+    public DisplayPage (Game game, bool standalone) {
+        Object (game: game, standalone: standalone);
     }
 
     construct {
@@ -67,6 +68,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             update_actions ();
         });
 
+        var settings = new Settings ("org.gnome.World.Highscore2.state");
+
+        fullscreen = settings.get_boolean (
+            standalone ? "standalone-window-fullscreen" : "main-window-fullscreen"
+        );
+
         notify["fullscreen"].connect (update_fullscreen);
 
         update_fullscreen ();
@@ -87,7 +94,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         window.notify["is-active"].connect (update_active);
         window.notify["visible-dialog"].connect (update_active);
 
-        action_set_enabled ("game.exit", window is MainWindow && !fullscreen);
+        action_set_enabled ("game.exit", window is MainWindow);
     }
 
     protected override void unmap () {
@@ -131,8 +138,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     private void update_fullscreen () {
-        var window = get_root () as Gtk.Window;
-        action_set_enabled ("game.exit", window is MainWindow && !fullscreen);
+        var settings = new Settings ("org.gnome.World.Highscore2.state");
+        settings.set_boolean (
+            standalone ? "standalone-window-fullscreen" : "main-window-fullscreen",
+            fullscreen
+        );
 
         if (fullscreen) {
             if (top_inset_binding != null) {
