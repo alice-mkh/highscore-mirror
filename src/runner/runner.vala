@@ -19,6 +19,7 @@ public class Highscore.Runner : Object {
     public bool uses_pointer { get; set; }
     public bool running { get; private set; }
     public bool paused { get; private set; }
+    public bool loading { get; private set; }
     public ScreenSet screen_set { get; private set; }
 
     public bool flipped { get; private set; }
@@ -45,7 +46,7 @@ public class Highscore.Runner : Object {
     private Screen[] screens;
     private CursorType[] screen_cursors;
 
-    private Snapshot? initial_snapshot;
+    public Snapshot? initial_snapshot { get; private set; }
 
     private uint redraw_idle_id;
 

@@ -290,7 +290,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             if (secondary_window != null)
                 return;
 
-            secondary_window = new SecondaryWindow (runner);
+            secondary_window = new SecondaryWindow (this);
             secondary_window.notify["is-active"].connect (update_active);
             secondary_window.notify["visible-dialog"].connect (update_active);
             secondary_window.close_request.connect (() => {
@@ -359,6 +359,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         update_secondary_window ();
 
+        if (secondary_window != null)
+            secondary_window.present ();
+
         try {
             yield runner.start ();
         } catch (Error e) {
@@ -416,9 +419,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         runner.block_redraw = false;
 
         loading = false;
-
-        if (secondary_window != null)
-            secondary_window.present ();
 
         inhibit (LOGOUT);
     }

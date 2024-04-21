@@ -12,17 +12,24 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     private unowned Adw.StatusPage error_page;
     [GtkChild]
     private unowned Gtk.MenuButton menu_button;
+    [GtkChild]
+    private unowned Gtk.Revealer loading_revealer;
+    [GtkChild]
+    private unowned Gtk.Stack header_stack;
 
-    public unowned Runner runner { get; construct; }
+    public unowned DisplayPage page { get; construct; }
     public string view_title { get; set; }
     public string subtitle { get; set; }
+    public bool loading { get; private set; }
+
+    private unowned Runner runner;
 
     private Binding top_inset_binding;
 
     private Settings settings;
 
-    public SecondaryWindow (Runner runner) {
-        Object (runner: runner);
+    public SecondaryWindow (DisplayPage page) {
+        Object (page: page);
     }
 
     construct {
@@ -50,7 +57,37 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
             }
         }
 
-        view.runner = runner;
+        runner = page.runner;
+
+        if (page.loading) {
+            var settings = new Settings ("org.gnome.World.Highscore2");
+            bool load_state = settings.get_boolean ("load-state-on-startup");
+            var snapshot = runner.initial_snapshot;
+
+            loading = true;
+            header_stack.visible_child_name = "loading";
+
+            loading_revealer.visible = true;
+            loading_revealer.reveal_child = true;
+
+            if (snapshot.is_valid () && load_state)
+                view.show_snapshot (snapshot);
+
+            page.notify["loading"].connect (() => {
+                if (page.loading)
+                    return;
+
+                view.runner = runner;
+
+                header_stack.visible_child_name = "game";
+                loading_revealer.reveal_child = false;
+                loading = false;
+            });
+        } else {
+            view.runner = runner;
+            header_stack.visible_child_name = "game";
+            loading_revealer.reveal_child = false;
+        }
 
         if (runner != null)
             runner.stopped.connect (game_stopped);
@@ -166,5 +203,23 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
                 "top-bar-height", view, "top-inset", SYNC_CREATE
             );
         }
+    }
+
+    [GtkCallback]
+    private void spinner_map_cb (Gtk.Widget widget) {
+        var spinner = widget as Gtk.Spinner;
+        spinner.spinning = true;
+    }
+
+    [GtkCallback]
+    private void spinner_unmap_cb (Gtk.Widget widget) {
+        var spinner = widget as Gtk.Spinner;
+        spinner.spinning = false;
+    }
+
+    [GtkCallback]
+    private void spinner_revealed_cb () {
+        if (!loading_revealer.child_revealed)
+            loading_revealer.visible = false;
     }
 }
