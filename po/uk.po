@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-04-17 17:43+0000\n"
-"PO-Revision-Date: 2024-04-17 21:44+0300\n"
+"POT-Creation-Date: 2024-04-21 15:25+0000\n"
+"PO-Revision-Date: 2024-04-23 16:26+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian\n"
 "Language: uk\n"
@@ -140,7 +140,7 @@ msgstr "Визначає, чи слід показувати гру у книж�
 
 #: data/org.gnome.World.Highscore2.desktop.in.in:3
 #: data/org.gnome.World.Highscore2.metainfo.xml.in.in:11 runner/main.vala:11
-#: src/library/library-page.ui:121 src/main-window.ui:6 src/main-window.vala:54
+#: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:54
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "Highscore"
@@ -240,152 +240,203 @@ msgid "Last height for the main window."
 msgstr "Остання висота основного вікна."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:63
+#| msgid "Main window height"
+msgid "Main window fullscreen"
+msgstr "Повноекранний режим для головного вікна"
+
+#: data/org.gnome.World.Highscore2.gschema.xml:64
+#| msgid "Whether to pause the game when the window is not focused."
+msgid "Whether the main window is fullscreen."
+msgstr "Визначає, чи слід розгортати головне вікно на увесь екран."
+
+#: data/org.gnome.World.Highscore2.gschema.xml:68
 msgid "Secondary window maximized"
 msgstr "Вторинне вікно розгорнуто"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:64
+#: data/org.gnome.World.Highscore2.gschema.xml:69
 msgid "Last maximized state for secondary windows."
 msgstr "Останній стан максимізації для вторинних вікон."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:68
+#: data/org.gnome.World.Highscore2.gschema.xml:73
 msgid "Secondary window width"
 msgstr "Ширина вторинного вікна"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:69
+#: data/org.gnome.World.Highscore2.gschema.xml:74
 msgid "Last width for secondary windows."
 msgstr "Остання ширина для вторинних вікон."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:73
+#: data/org.gnome.World.Highscore2.gschema.xml:78
 msgid "Secondary window height"
 msgstr "Висота вторинного вікна"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:74
+#: data/org.gnome.World.Highscore2.gschema.xml:79
 msgid "Last height for secondary windows."
 msgstr "Остання висота для вторинних вікон."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:78
+#: data/org.gnome.World.Highscore2.gschema.xml:83
+#| msgid "Secondary window height"
+msgid "Secondary window fullscreen"
+msgstr "Повноекранний режим вторинних вікон"
+
+#: data/org.gnome.World.Highscore2.gschema.xml:84
+#| msgid "Whether the games should be displayed in full screen or not."
+msgid "Whether the secondary window is fullscreen."
+msgstr "Визначає, чи слід розгортати вторинні вікна на увесь екран."
+
+#: data/org.gnome.World.Highscore2.gschema.xml:88
+#| msgid "Secondary window width"
+msgid "Secondary window monitor"
+msgstr "Монітор вторинного вікна"
+
+#: data/org.gnome.World.Highscore2.gschema.xml:89
+msgid "The monitor secondary windows are fullscreened on."
+msgstr "Монітор, на якому розгортатимуться на увесь екран вторинні вікна."
+
+#: data/org.gnome.World.Highscore2.gschema.xml:93
 msgid "Standalone window maximized"
 msgstr "Окреме вікно розгорнуто"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:79
+#: data/org.gnome.World.Highscore2.gschema.xml:94
 msgid "Last maximized state for standalone windows."
 msgstr "Останній стан максимізації для окремих вікон."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:83
+#: data/org.gnome.World.Highscore2.gschema.xml:98
 msgid "Standalone window width"
 msgstr "Ширина окремого вікна"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:84
+#: data/org.gnome.World.Highscore2.gschema.xml:99
 msgid "Last width for standalone windows."
 msgstr "Остання ширина для окремих вікон."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:88
+#: data/org.gnome.World.Highscore2.gschema.xml:103
 msgid "Standalone window height"
 msgstr "Висота окремого вікна"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:89
+#: data/org.gnome.World.Highscore2.gschema.xml:104
 msgid "Last height for standalone windows."
 msgstr "Остання висота для окремих вікон."
+
+#: data/org.gnome.World.Highscore2.gschema.xml:108
+#| msgid "Standalone window height"
+msgid "Standalone window fullscreen"
+msgstr "Повноекранний режим для окремого вікна"
+
+#: data/org.gnome.World.Highscore2.gschema.xml:109
+#| msgid "Last width for standalone windows."
+msgid "Whether the standalone window is fullscreen."
+msgstr ""
+"Визначає, чи слід використовувати повноекранний режим для окремого вікна."
 
 #: data/org.gnome.World.Highscore2.metainfo.xml.in.in:15
 msgid "No description"
 msgstr "Немає опису"
 
-#: src/display/display-page.ui:33 src/display/display-page.ui:81
+#: src/display/display-page.ui:34 src/display/display-page.ui:100
 #: src/library/library-page.ui:6
 msgid "Library"
 msgstr "Бібліотека"
 
-#: src/display/display-page.ui:36 src/display/display-page.ui:84
+#: src/display/display-page.ui:37 src/display/display-page.ui:103
+#: src/library/library-page.vala:501
 msgid "Back"
 msgstr "Назад"
 
-#: src/display/display-page.ui:47 src/display/display-page.ui:95
+#: src/display/display-page.ui:48 src/display/display-page.ui:114
 msgid "_Add to Library"
 msgstr "Д_одати до бібліотеки"
 
-#: src/display/display-page.ui:208 src/display/display-page.ui:243
+#: src/display/display-page.ui:59 src/display/display-page.ui:130
+#: src/display/secondary-window.ui:33
+msgid "Restore"
+msgstr "Відновити"
+
+#: src/display/display-page.ui:79 src/display/display-page.ui:152
+#: src/display/secondary-window.ui:48
+msgid "Fullscreen"
+msgstr "На весь екран"
+
+#: src/display/display-page.ui:240 src/display/display-page.ui:275
 msgid "_Reset"
 msgstr "С_кинути"
 
-#: src/display/display-page.ui:215 src/display/display-page.ui:250
+#: src/display/display-page.ui:247 src/display/display-page.ui:282
 msgid "_Save State"
 msgstr "_Зберегти стан"
 
-#: src/display/display-page.ui:220 src/display/display-page.ui:255
+#: src/display/display-page.ui:252 src/display/display-page.ui:287
 msgid "_Load State"
 msgstr "З_авантажити стан"
 
-#: src/display/display-page.ui:227 src/display/display-page.ui:262
-#: src/display/secondary-window.ui:75
+#: src/display/display-page.ui:259 src/display/display-page.ui:294
+#: src/display/secondary-window.ui:91
 msgid "_Screenshot"
 msgstr "З_німок вікна"
 
-#: src/display/display-page.ui:234 src/display/display-page.ui:269
-#: src/library/library-grid-item.ui:42
+#: src/display/display-page.ui:266 src/display/display-page.ui:301
+#: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "В_ластивості"
 
-#: src/display/display-page.ui:276 src/library/library-page.ui:267
+#: src/display/display-page.ui:308 src/library/library-page.ui:272
 #: src/standalone-window.ui:48
 msgid "_Open Game"
 msgstr "_Відкрити гру"
 
-#: src/display/display-page.ui:282 src/library/library-page.ui:279
+#: src/display/display-page.ui:314 src/library/library-page.ui:284
 #: src/standalone-window.ui:54
 msgid "_Preferences"
 msgstr "_Налаштування"
 
-#: src/display/display-page.ui:286 src/library/library-page.ui:283
+#: src/display/display-page.ui:318 src/library/library-page.ui:288
 #: src/standalone-window.ui:58
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-#: src/display/display-page.ui:290 src/library/library-page.ui:287
+#: src/display/display-page.ui:322 src/library/library-page.ui:292
 #: src/standalone-window.ui:62
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
 
-#: src/display/display-page.vala:169
+#: src/display/display-page.vala:236
 msgid "Failed to load save state"
 msgstr "Не вдалося завантажити збережений стан"
 
-#: src/display/display-page.vala:251 src/display/display-page.vala:288
+#: src/display/display-page.vala:324 src/display/display-page.vala:365
 #: src/standalone-window.vala:46
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:252
+#: src/display/display-page.vala:325
 msgid "No matching core found"
 msgstr "Не знайдено відповідного ядра"
 
-#: src/display/display-page.vala:267 src/display/secondary-window.vala:85
+#: src/display/display-page.vala:340 src/display/secondary-window.vala:126
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:289
+#: src/display/display-page.vala:366
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:307
+#: src/display/display-page.vala:384
 msgid "Failed to load state"
 msgstr "Не вдалося завантажити стан"
 
-#: src/display/display-page.vala:309
+#: src/display/display-page.vala:386
 msgid "Failed to reset game"
 msgstr "Не вдалося скинути гру"
 
-#: src/display/display-page.vala:397 src/display/secondary-window.vala:46
+#: src/display/display-page.vala:474 src/display/secondary-window.vala:78
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:399 src/display/secondary-window.vala:48
+#: src/display/display-page.vala:476 src/display/secondary-window.vala:80
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:422 src/display/secondary-window.vala:60
+#: src/display/display-page.vala:499 src/display/secondary-window.vala:92
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -393,7 +444,7 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:451
+#: src/display/display-page.vala:528
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
@@ -417,47 +468,47 @@ msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Вийти"
 
-#: src/library/library-grid-item.ui:36
+#: src/library/library-grid-item.ui:40
 msgid "_Open in New Window"
 msgstr "_Відкрити у новому вікні"
 
-#: src/library/library-page.ui:90 src/library/library-page.ui:205
+#: src/library/library-page.ui:93 src/library/library-page.ui:211
 msgid "No Games Found"
 msgstr "Не знайдено жодної гри"
 
-#: src/library/library-page.ui:91
+#: src/library/library-page.ui:94
 msgid "Add some games to your library"
 msgstr "Додайте якісь ігри до вашої бібліотеки"
 
-#: src/library/library-page.ui:95
+#: src/library/library-page.ui:98
 msgid "Open Library Folder"
 msgstr "Відкрити теку бібліотеки"
 
-#: src/library/library-page.ui:156
+#: src/library/library-page.ui:159
 msgid "Show Sidebar"
 msgstr "Показати бічну панель"
 
-#: src/library/library-page.ui:174
+#: src/library/library-page.ui:177
 msgid "Search"
 msgstr "Пошук"
 
-#: src/library/library-page.ui:188
+#: src/library/library-page.ui:191
 msgid "Search games"
 msgstr "Пошук ігор"
 
-#: src/library/library-page.ui:206
+#: src/library/library-page.ui:212
 msgid "Try a different search"
 msgstr "Спробувати інші критерії пошуку"
 
-#: src/library/library-page.ui:273
+#: src/library/library-page.ui:278
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
-#: src/library/library-page.vala:139 src/library/library-page.vala:273
+#: src/library/library-page.vala:252 src/library/library-page.vala:393
 msgid "All Games"
 msgstr "Усі ігри"
 
-#: src/library/library-page.vala:195 src/welcome-dialog.vala:54
+#: src/library/library-page.vala:308 src/welcome-dialog.vala:54
 #, c-format
 msgid "%u game scanned"
 msgid_plural "%u games scanned"
@@ -465,6 +516,27 @@ msgstr[0] "Скановано %u гру"
 msgstr[1] "Скановано %u гри"
 msgstr[2] "Скановано %u ігор"
 msgstr[3] "Скановано %u гру"
+
+#: src/library/library-page.vala:497
+#: src/platforms/atari-2600/atari-2600-controls.vala:115
+#: src/platforms/atari-7800/atari-7800-controls.vala:63
+#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
+#: src/platforms/game-boy/game-boy-controls.vala:18
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
+#: src/platforms/nes/nes-controls.vala:18
+#: src/platforms/pc-engine/pc-engine-controls.vala:21
+#: src/platforms/pc-engine/pc-engine-controls.vala:70
+#: src/platforms/super-nes/super-nes-controls.vala:22
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
+#: src/welcome-dialog.ui:22
+msgid "Select"
+msgstr "Вибрати"
+
+#: src/library/library-page.vala:500
+#: src/platforms/pc-engine/pc-engine-controls.vala:20
+#: src/platforms/pc-engine/pc-engine-controls.vala:69
+msgid "Run"
+msgstr "Запустити"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:5
 #: src/platforms/atari-2600/atari-2600-controls.vala:8
@@ -528,20 +600,6 @@ msgstr "Ліва складність"
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
 msgid "Right Difficulty"
 msgstr "Права складність"
-
-#: src/platforms/atari-2600/atari-2600-controls.vala:115
-#: src/platforms/atari-7800/atari-7800-controls.vala:63
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
-#: src/platforms/game-boy/game-boy-controls.vala:18
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
-#: src/platforms/nes/nes-controls.vala:18
-#: src/platforms/pc-engine/pc-engine-controls.vala:21
-#: src/platforms/pc-engine/pc-engine-controls.vala:70
-#: src/platforms/super-nes/super-nes-controls.vala:22
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
-#: src/welcome-dialog.ui:22
-msgid "Select"
-msgstr "Вибрати"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:119
 #: src/platforms/atari-7800/atari-7800-controls.vala:67
@@ -675,7 +733,7 @@ msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
 #: src/platforms/game-boy/game-boy-palette-switcher.ui:60
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:179
+#: src/platforms/game-boy/game-boy-palette-switcher.vala:181
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
@@ -771,13 +829,13 @@ msgstr "Палітри"
 msgid "Special"
 msgstr "Особливе"
 
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:190
+#: src/platforms/game-boy/game-boy-palette-switcher.vala:192
 #, c-format
 msgid "Super Game Boy (%d-%c)"
 msgstr "Super Game Boy (%d-%c)"
 
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:201
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:212
+#: src/platforms/game-boy/game-boy-palette-switcher.vala:203
+#: src/platforms/game-boy/game-boy-palette-switcher.vala:214
 #, c-format
 msgid "%s (Default)"
 msgstr "%s (типовий)"
@@ -912,11 +970,6 @@ msgstr "I"
 #: src/platforms/pc-engine/pc-engine-controls.vala:64
 msgid "II"
 msgstr "II"
-
-#: src/platforms/pc-engine/pc-engine-controls.vala:20
-#: src/platforms/pc-engine/pc-engine-controls.vala:69
-msgid "Run"
-msgstr "Запустити"
 
 #. 6 button controller
 #: src/platforms/pc-engine/pc-engine-controls.vala:52
@@ -1129,7 +1182,6 @@ msgid "Firmware"
 msgstr "Мікропрограма"
 
 #: src/preferences/preferences-firmware-page.vala:103
-#| msgid "_Install Firmware…"
 msgid "_Install Firmware"
 msgstr "_Встановити мікропрограму"
 
@@ -1233,12 +1285,12 @@ msgstr "Введіть назву"
 msgid "Failed to rename game: %s"
 msgstr "Не вдалося перейменувати гру: %s"
 
-#: src/standalone-window.vala:92
+#: src/standalone-window.vala:95
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "Не вдалося додати гру: %s"
 
-#: src/standalone-window.vala:99
+#: src/standalone-window.vala:102
 msgid "Game Added"
 msgstr "Додано гру"
 
@@ -1303,12 +1355,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 
 #~ msgid "View and play your video games collection"
 #~ msgstr "Перегляд і гра у ігри з вашої збірки"
-
-#~ msgid "Fullscreen"
-#~ msgstr "На весь екран"
-
-#~ msgid "Whether the games should be displayed in full screen or not."
-#~ msgstr "Чи має вікно гри бути показаним на увесь екран."
 
 #~ msgid "Video filter"
 #~ msgstr "Відеофільтр"
@@ -1692,9 +1738,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 #~ msgstr[1] "Позначено %d записи"
 #~ msgstr[2] "Позначено %d записів"
 #~ msgstr[3] "Позначено %d запис"
-
-#~ msgid "Restore"
-#~ msgstr "Відновити"
 
 #~ msgid "_Restart"
 #~ msgstr "_Перезапустити"
