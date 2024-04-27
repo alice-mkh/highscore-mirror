@@ -8,18 +8,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2023-01-25 20:38+0000\n"
-"PO-Revision-Date: 2023-02-18 21:18+0100\n"
+"POT-Creation-Date: 2024-03-01 15:48+0000\n"
+"PO-Revision-Date: 2024-04-28 00:12+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
-"n%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
+"%100==4 ? 3 : 0);\n"
 "X-Poedit-SourceCharset: utf-8\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 2.2.1\n"
 
 #: data/org.gnome.Games.appdata.xml.in.in:7
 #: data/org.gnome.Games.desktop.in.in:3 src/ui/application.vala:49
@@ -32,7 +32,6 @@ msgid "Simple game launcher for GNOME"
 msgstr "Enostaven zaganjalnik iger za GNOME"
 
 #: data/org.gnome.Games.appdata.xml.in.in:11
-#, fuzzy
 msgid ""
 "Games is a GNOME 3 application to browse your video games library and to "
 "easily pick and play a game from it. It aims to do for games what Music "
@@ -43,7 +42,6 @@ msgstr ""
 "počne za vašo glasbeno knjižnico."
 
 #: data/org.gnome.Games.appdata.xml.in.in:16
-#, fuzzy
 msgid ""
 "You want to install Games if you just want a very simple and comfortable way "
 "to play your games and you don’t need advanced features such as speedrunning "
@@ -78,9 +76,8 @@ msgid "The GNOME Project"
 msgstr "Projekt GNOME"
 
 #: data/org.gnome.Games.desktop.in.in:4
-#, fuzzy
 msgid "Video game player"
-msgstr "Igralec videoiger"
+msgstr "Igralnik videoiger"
 
 #: data/org.gnome.Games.desktop.in.in:5
 msgid "View and play your video games collection"
@@ -288,15 +285,14 @@ msgid "Keyboard"
 msgstr "Tipkovnica"
 
 #: src/preferences/preferences-page-import-export.ui:9
-#, fuzzy
 msgid ""
 "Export save states and in-game saves. This can be used for moving the data "
 "to another device or for restoring it later. Desktop, Steam and LÖVE games "
 "cannot be exported."
 msgstr ""
-"Izvozi shranjena stanja in shranjevanja v igri. To se lahko uporablja za "
-"pomikanje podatkov na drugo napravo ali za kasnejše obnavljanje. Namiznih "
-"iger ter iger Steam in LÖVE ni mogoče izvoziti."
+"Izvozite shranjena stanja in shranjevalne elemente v igri. To lahko "
+"uporabite za premikanje podatkov v drugo napravo ali za poznejšo obnovitev. "
+"Namiznih iger, iger Steam in LÖVE ni mogoče izvoziti."
 
 #: src/preferences/preferences-page-import-export.ui:13
 #: src/preferences/preferences-page-import-export.vala:30
