@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-04-27 22:14+0000\n"
-"PO-Revision-Date: 2024-04-28 00:25+0200\n"
+"POT-Creation-Date: 2024-04-27 22:25+0000\n"
+"PO-Revision-Date: 2024-04-29 00:44+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -420,12 +420,11 @@ msgstr "_Tipkovne bližnjice"
 #: src/standalone-window.ui:62
 #, fuzzy
 msgid "_About Highscore"
-msgstr "_O programu Visokerezultat"
+msgstr "_O programu Visokrezultat"
 
 #: src/display/display-page.vala:236
-#, fuzzy
 msgid "Failed to load save state"
-msgstr "Stanje varčevanja pri nalaganju ni uspelo"
+msgstr "Nalaganje shranjenega stanja ni uspelo"
 
 #: src/display/display-page.vala:324 src/display/display-page.vala:368
 #: src/standalone-window.vala:46
@@ -449,12 +448,10 @@ msgid "Failed to start the game: %s"
 msgstr "Opa! Igre ni mogoče zagnati."
 
 #: src/display/display-page.vala:387
-#, fuzzy
 msgid "Failed to load state"
-msgstr "Stanje obremenitve ni uspelo"
+msgstr "Nalaganje shranjenega stanja ni uspelo"
 
 #: src/display/display-page.vala:389
-#, fuzzy
 msgid "Failed to reset game"
 msgstr "Ponastavitev igre ni uspela"
 
@@ -1244,9 +1241,8 @@ msgid "Firmware"
 msgstr "Strojna programska oprema"
 
 #: src/preferences/preferences-firmware-page.vala:103
-#, fuzzy
 msgid "_Install Firmware"
-msgstr "_Install Vdelana programska oprema"
+msgstr "_Namesti strojno programsko opremo"
 
 #: src/preferences/preferences-firmware-page.vala:131
 #, fuzzy
