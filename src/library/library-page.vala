@@ -61,15 +61,31 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
             if (focusing_sidebar) {
                 // We're in sidebar, handle that
+                var selected_row = sidebar.get_selected_row ();
 
-                var selected = sidebar.get_selected_row ().get_index ();
+                if (selected_row == null)
+                    return;
+
+                var selected = selected_row.get_index ();
 
                 switch (dir) {
                     case UP:
-                        selected--;
+                        while (true) {
+                            selected--;
+
+                            var new_row = sidebar.get_row_at_index (selected);
+                            if (new_row == null || (new_row.visible && new_row.sensitive))
+                                break;
+                        }
                         break;
                     case DOWN:
-                        selected++;
+                        while (true) {
+                            selected++;
+
+                            var new_row = sidebar.get_row_at_index (selected);
+                            if (new_row == null || (new_row.visible && new_row.sensitive))
+                                break;
+                        }
                         break;
                     case LEFT:
                         get_display ().beep ();
