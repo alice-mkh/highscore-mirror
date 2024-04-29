@@ -26,6 +26,7 @@
         </child>
         <child>
           <object class="AdwPreferencesGroup" id="sgb_group">
+            <property name="visible">False</property>
             <property name="title" translatable="yes">Super Game Boy</property>
             <child>
               <object class="AdwSwitchRow">

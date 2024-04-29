@@ -22,11 +22,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
         setup_model_group ();
 
-        notify["model"].connect (() => {
-            sgb_group.visible = model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2;
-
-            dialog.reset_height ();
-        });
+        notify["model"].connect (dialog.reset_height);
 
         settings.bind ("model", this, "model", DEFAULT);
         settings.bind ("sgb-border", this, "sgb-border", DEFAULT);
@@ -62,6 +58,10 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
                 row.add_prefix (radio);
 
                 model_group.add (row);
+
+                if (m == SUPER_GAME_BOY || m == SUPER_GAME_BOY_2)
+                    sgb_group.visible = true;
+
             }
         } else {
             visible = false;
