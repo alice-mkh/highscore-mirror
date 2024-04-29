@@ -21,6 +21,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     public string view_title { get; set; }
     public string subtitle { get; set; }
     public bool loading { get; private set; }
+    public bool snapshots_open { get; set; }
 
     private unowned Runner runner;
 
@@ -96,6 +97,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
 
         runner.notify["secondary-view-name"].connect (update_title);
         runner.notify["paused"].connect (update_title);
+        runner.notify["snapshots-open"].connect (update_title);
 
         update_title ();
 
@@ -110,7 +112,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         string view_name = runner.secondary_view_name;
         bool paused = runner.paused;
 
-        if (paused) {
+        if (paused && !snapshots_open) {
             if (view_name != null && view_name != "")
                 return _("%s – Paused").printf (view_name);
 
@@ -221,5 +223,13 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     private void spinner_revealed_cb () {
         if (!loading_revealer.child_revealed)
             loading_revealer.visible = false;
+    }
+
+    public void show_snapshot (Snapshot snapshot) {
+        view.show_snapshot (snapshot);
+    }
+
+    public void clear_snapshot (bool now) {
+        view.clear_snapshot (now);
     }
 }

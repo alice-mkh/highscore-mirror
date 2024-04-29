@@ -266,6 +266,10 @@ public class Highscore.GameView : Adw.Bin {
         display.show_snapshot (snapshot);
     }
 
+    public void clear_snapshot (bool now) {
+        display.clear_snapshot (now);
+    }
+
     public Gdk.Texture take_screenshot () {
         return display.take_screenshot ();
     }

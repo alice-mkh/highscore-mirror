@@ -14,15 +14,14 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_enable_fm_audio (enable_fm_audio);
     }
 
-    public override async void save_state (KeyFile metadata) throws Error {
-        metadata.set_boolean ("Master System", "FM Audio", enable_fm_audio);
+    public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
+        metadata.@set ("Master System", "FM Audio", enable_fm_audio ? "true" : "false");
     }
 
-    public override async void load_state (KeyFile metadata) throws Error {
-        if (metadata.has_group ("Master System") && metadata.has_key ("Master System", "FM Audio"))
-            enable_fm_audio = metadata.get_boolean ("Master System", "FM Audio");
-        else
-            enable_fm_audio = true;
+    public override async void load_state (SnapshotPlatformMetadata metadata) throws Error {
+        var fm_audio_str = metadata.@get ("Master System", "FM Audio") ?? "true";
+
+        enable_fm_audio = fm_audio_str == "true";
 
         var proxy = runner.platform_proxy as Proxy;
         yield proxy.set_enable_fm_audio (enable_fm_audio);

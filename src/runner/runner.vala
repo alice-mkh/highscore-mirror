@@ -237,12 +237,18 @@ public class Highscore.Runner : Object {
     }
 
     public async void pause () throws Error requires (running) {
+        if (paused)
+            return;
+
         paused = true;
         yield proxy.pause ();
         yield delegate.pause ();
     }
 
     public async void resume () throws Error requires (running) {
+        if (!paused)
+            return;
+
         try {
             yield delegate.resume ();
             yield proxy.resume ();
@@ -265,7 +271,6 @@ public class Highscore.Runner : Object {
             var old_save_location = save_location;
 
             save_location = yield create_save_location ();
-            yield snapshot.load_data (save_location);
 
             yield proxy.reload_save (save_location.get_path ());
 
@@ -277,18 +282,14 @@ public class Highscore.Runner : Object {
         var savestate_path = snapshot.get_savestate_path ();
         yield proxy.load_state (savestate_path);
 
-        var metadata = snapshot.get_metadata ();
-        yield delegate.load_state (metadata);
+        yield delegate.load_state (snapshot.platform_metadata);
 
         loading_state = false;
 
         return true;
     }
 
-    public async Snapshot save_snapshot () throws Error requires (running) {
-        var snapshot = new Snapshot (game);
-        snapshot.ensure_dir ();
-
+    public async void save_into_snapshot (Snapshot snapshot, string? name) throws Error requires (running) {
         // Save
         yield proxy.sync_save ();
         yield snapshot.save_data (save_location);
@@ -301,20 +302,18 @@ public class Highscore.Runner : Object {
         snapshot.save_screenshot (texture);
 
         // Metadata
-        var keyfile = new KeyFile ();
+        var platform_metadata = new SnapshotPlatformMetadata ();
 
-        keyfile.set_string ("Metadata", "Creation Date", new DateTime.now ().to_string ());
-        keyfile.set_string ("Metadata", "Platform", game.platform.id);
-        keyfile.set_string ("Metadata", "Core", core_name);
+        yield delegate.save_state (platform_metadata);
 
-        keyfile.set_boolean ("Screenshot", "Flipped", flipped);
-        keyfile.set_double ("Screenshot", "Aspect Ratio", get_aspect_ratio ());
-
-        yield delegate.save_state (keyfile);
-
-        snapshot.save_metadata (keyfile);
-
-        return snapshot;
+        snapshot.save_metadata (
+            new DateTime.now (),
+            core_name,
+            name,
+            flipped,
+            get_aspect_ratio (),
+            platform_metadata
+        );
     }
 
     public double get_aspect_ratio () requires (running) {

@@ -124,8 +124,8 @@ game-cover {
   background: alpha(#111111, .9);
 }
 
-.display popover contents,
-.display popover arrow {
+.display headerbar popover contents,
+.display headerbar popover arrow {
   background: alpha(#181818, .9);
   color: white;
 }
@@ -134,7 +134,17 @@ game-cover {
   background: alpha(black, .5);
 }
 
+.snapshots > row {
+  padding: 0;
+  border-radius: 12px;
+}
+
+snapshot-row {
+  padding: 6px;
+}
+
 snapshot-thumbnail {
+  border-radius: 6px;
   background: black;
 }
 
@@ -143,4 +153,9 @@ snapshot-thumbnail {
   padding: 0 6px;
   border-spacing: 6px;
   -gtk-icon-size: 24px;
+}
+
+.new-snapshot-icon {
+  background: alpha(currentColor, .1);
+  border-radius: 6px;
 }

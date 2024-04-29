@@ -40,13 +40,13 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_model (model);
     }
 
-    public override async void save_state (KeyFile metadata) throws Error {
-        metadata.set_string ("Game Boy", "Model", Model.to_string (model));
+    public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
+        metadata.@set ("Game Boy", "Model", Model.to_string (model));
     }
 
-    public override async void load_state (KeyFile metadata) throws Error {
+    public override async void load_state (SnapshotPlatformMetadata metadata) throws Error {
         var proxy = runner.platform_proxy as Proxy;
-        var model_str = metadata.get_string ("Game Boy", "Model");
+        var model_str = metadata.@get ("Game Boy", "Model") ?? "game-boy";
 
         model = Model.from_string (model_str);
 

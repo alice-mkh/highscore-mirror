@@ -39,7 +39,7 @@ public class Highscore.ScreenSet : Object {
         if (runner != null)
             game = runner.game;
         else
-            game = snapshot.game;
+            game = snapshot.manager.game;
 
         var type = game.platform.screen_set_type;
 

@@ -25,7 +25,7 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
         side = 0;
     }
 
-    public override async void load_state (KeyFile metadata) throws Error {
+    public override async void load_state (SnapshotPlatformMetadata metadata) throws Error {
         yield base.load_state (metadata);
 
         var proxy = runner.addon_proxy as Proxy;

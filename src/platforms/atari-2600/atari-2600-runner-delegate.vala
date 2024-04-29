@@ -93,7 +93,7 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
         right_difficulty = yield proxy.get_default_difficulty (1);
     }
 
-    public override async void save_state (KeyFile metadata) throws Error {
+    public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
         var tv_type_str = "";
 
         switch (tv_type) {
@@ -107,7 +107,7 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
                 assert_not_reached ();
         }
 
-        metadata.set_string ("Atari 2600", "TV Type", tv_type_str);
+        metadata.@set ("Atari 2600", "TV Type", tv_type_str);
 
         string[] names = { "Left", "Right" };
         for (int i = 0; i < Hs.ATARI_2600_MAX_PLAYERS; i++) {
@@ -125,18 +125,14 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
                     assert_not_reached ();
             }
 
-            metadata.set_string ("Atari 2600", @"$name Difficulty", diff_str);
+            metadata.@set ("Atari 2600", @"$name Difficulty", diff_str);
         }
     }
 
-    public override async void load_state (KeyFile metadata) throws Error {
+    public override async void load_state (SnapshotPlatformMetadata metadata) throws Error {
         string tv_type_str;
 
-        try {
-            tv_type_str = metadata.get_string ("Atari 2600", "TV Type");
-        } catch (KeyFileError e) {
-            tv_type_str = "Color";
-        }
+        tv_type_str = metadata.@get ("Atari 2600", "TV Type") ?? "Color";
 
         if (tv_type_str == "Color") {
             tv_type = COLOR;
@@ -153,11 +149,7 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
             Hs.Atari2600Difficulty diff;
             string diff_str;
 
-            try {
-                diff_str = metadata.get_string ("Atari 2600", @"$name Difficulty");
-            } catch (KeyFileError e) {
-                diff_str = "Advanced";
-            }
+            diff_str = metadata.@get ("Atari 2600", @"$name Difficulty") ?? "Advanced";
 
             if (diff_str == "Advanced") {
                 diff = ADVANCED;

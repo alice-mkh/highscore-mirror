@@ -51,7 +51,7 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
         right_difficulty = yield proxy.get_default_difficulty (1);
     }
 
-    public override async void save_state (KeyFile metadata) throws Error {
+    public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
         string[] names = { "Left", "Right" };
         for (int i = 0; i < Hs.ATARI_7800_MAX_PLAYERS; i++) {
             var name = names[i];
@@ -68,22 +68,18 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
                     assert_not_reached ();
             }
 
-            metadata.set_string ("Atari 7800", @"$name Difficulty", diff_str);
+            metadata.@set ("Atari 7800", @"$name Difficulty", diff_str);
         }
     }
 
-    public override async void load_state (KeyFile metadata) throws Error {
+    public override async void load_state (SnapshotPlatformMetadata metadata) throws Error {
         string[] names = { "Left", "Right" };
         for (int i = 0; i < Hs.ATARI_7800_MAX_PLAYERS; i++) {
             var name = names[i];
             Hs.Atari7800Difficulty diff;
             string diff_str;
 
-            try {
-                diff_str = metadata.get_string ("Atari 7800", @"$name Difficulty");
-            } catch (KeyFileError e) {
-                diff_str = "Advanced";
-            }
+            diff_str = metadata.@get ("Atari 7800", @"$name Difficulty") ?? "Advanced";
 
             if (diff_str == "Advanced") {
                 diff = ADVANCED;

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreSnapshotPlaceholderRow" parent="AdwBin">
+    <property name="child">
+      <object class="GtkBox">
+        <property name="orientation">horizontal</property>
+        <property name="hexpand">False</property>
+        <child>
+          <object class="GtkImage">
+            <property name="width-request">64</property>
+            <property name="height-request">64</property>
+            <property name="valign">start</property>
+            <property name="icon-name">list-add-symbolic</property>
+            <style>
+              <class name="new-snapshot-icon"/>
+            </style>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel">
+            <property name="margin-start">12</property>
+            <property name="margin-end">6</property>
+            <property name="label">New Snapshot</property>
+            <property name="xalign">0</property>
+            <property name="ellipsize">end</property>
+            <property name="hexpand">True</property>
+            <style>
+              <class name="heading"/>
+            </style>
+          </object>
+        </child>
+      </object>
+    </property>
+    <child>
+      <object class="GtkGestureClick">
+        <signal name="released" handler="click_released_cb"/>
+      </object>
+    </child>
+  </template>
+</interface>

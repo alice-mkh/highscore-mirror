@@ -1,37 +1,58 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Snapshot : Object {
-    public Game game { get; set; }
+    public unowned SnapshotManager manager { get; construct; }
+    public File dir { get; construct; }
 
-    private File save_dir;
+    public DateTime creation_date { get; private set; }
+    public string core_name { get; private set; }
+    public string? name { get; set; }
+    public bool automatic { get; private set; }
 
-    public Snapshot (Game game) {
-        Object (game: game);
+    public bool screenshot_flipped { get; private set; }
+    public double screenshot_aspect_ratio { get; private set; }
 
-        var data_dir = Environment.get_user_data_dir ();
-        var save_dir_path = Path.build_filename (data_dir, "highscore", "saves");
+    public SnapshotPlatformMetadata platform_metadata { get; private set; }
 
-        save_dir = File.new_for_path (save_dir_path);
+    private bool block_metadata_writes;
+
+    public Snapshot (SnapshotManager manager, File dir) {
+        Object (manager: manager, dir: dir);
+    }
+
+    construct {
+        notify["name"].connect (() => {
+            if (block_metadata_writes)
+                return;
+
+            automatic = (name == null);
+
+            try {
+                write_metadata ();
+            } catch (Error e) {
+                critical ("Failed to update snapshot name: %s", e.message);
+            }
+        });
     }
 
     private File get_save_location () {
-        return save_dir.get_child (@"$(game.uid).save");
+        return dir.get_child ("save");
     }
 
     public File get_savestate_file () {
-        return save_dir.get_child (@"$(game.uid).savestate");
+        return dir.get_child ("savestate");
     }
 
     private File get_screenshot_file () {
-        return save_dir.get_child (@"$(game.uid).png");
+        return dir.get_child ("screenshot");
     }
 
     private File get_metadata_file () {
-        return save_dir.get_child (@"$(game.uid).metadata");
+        return dir.get_child ("metadata");
     }
 
     public bool is_valid () {
-        if (!save_dir.query_exists ())
+        if (!dir.query_exists ())
             return false;
 
         if (!get_savestate_file ().query_exists ())
@@ -47,8 +68,8 @@ public class Highscore.Snapshot : Object {
     }
 
     public void ensure_dir () throws Error {
-        if (!save_dir.query_exists ())
-            save_dir.make_directory_with_parents ();
+        if (!dir.query_exists ())
+            dir.make_directory_with_parents ();
     }
 
     public string get_savestate_path () {
@@ -83,15 +104,6 @@ public class Highscore.Snapshot : Object {
         return Gdk.Texture.from_file (file);
     }
 
-    public KeyFile get_metadata () throws Error {
-        var metadata_file = get_metadata_file ();
-
-        var keyfile = new KeyFile ();
-        keyfile.load_from_file (metadata_file.get_path (), KeyFileFlags.NONE);
-
-        return keyfile;
-    }
-
     public void save_screenshot (Gdk.Texture texture) throws Error {
         var downloader = new Gdk.TextureDownloader (texture);
         downloader.set_format (R8G8B8);
@@ -113,12 +125,111 @@ public class Highscore.Snapshot : Object {
         pixbuf.save (file.get_path (), "png", null);
     }
 
-    public void save_metadata (KeyFile keyfile) throws Error {
+    public void load_metadata () throws Error {
+        var metadata_file = get_metadata_file ();
+
+        var keyfile = new KeyFile ();
+        keyfile.load_from_file (metadata_file.get_path (), KeyFileFlags.NONE);
+
+        var date_str = keyfile.get_string ("Metadata", "Creation Date");
+        creation_date = new DateTime.from_iso8601 (date_str, null) ?? new DateTime.now ();
+
+        core_name = keyfile.get_string ("Metadata", "Core");
+
+        if (keyfile.has_key ("Metadata", "Name")) {
+            block_metadata_writes = true;
+            try {
+                name = keyfile.get_string ("Metadata", "Name");
+            } catch (Error e) {
+                block_metadata_writes = false;
+                throw e;
+            }
+            block_metadata_writes = false;
+        }
+
+        if (keyfile.has_key ("Metadata", "Automatic"))
+            automatic = keyfile.get_boolean ("Metadata", "Automatic");
+        else
+            automatic = true;
+
+        screenshot_flipped = keyfile.get_boolean ("Screenshot", "Flipped");
+        screenshot_aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
+
+        platform_metadata = new SnapshotPlatformMetadata ();
+
+        var groups = keyfile.get_groups ();
+
+        foreach (var group in groups) {
+            if (group == "Metadata" || group == "Screenshot")
+                continue;
+
+            var keys = keyfile.get_keys (group);
+
+            foreach (var key in keys) {
+                var value = keyfile.get_string (group, key);
+
+                platform_metadata.@set (group, key, value);
+            }
+        }
+    }
+
+    public void save_metadata (
+        DateTime creation_date,
+        string core_name,
+        string? name,
+        bool screenshot_flipped,
+        double screenshot_aspect_ratio,
+        SnapshotPlatformMetadata platform_metadata
+    ) throws Error {
+        block_metadata_writes = true;
+
+        this.creation_date = creation_date;
+        this.core_name = core_name;
+        this.name = name;
+        this.automatic = name == null;
+        this.screenshot_flipped = screenshot_flipped;
+        this.screenshot_aspect_ratio = screenshot_aspect_ratio;
+        this.platform_metadata = platform_metadata;
+
+        block_metadata_writes = false;
+
+        write_metadata ();
+    }
+
+    private void write_metadata () throws Error {
+        var keyfile = new KeyFile ();
+
+        keyfile.set_string ("Metadata", "Creation Date", creation_date.to_string ());
+        keyfile.set_string ("Metadata", "Core", core_name);
+        keyfile.set_boolean ("Metadata", "Automatic", automatic);
+        if (name != null)
+            keyfile.set_string ("Metadata", "Name", name);
+
+        keyfile.set_boolean ("Screenshot", "Flipped", screenshot_flipped);
+        keyfile.set_double ("Screenshot", "Aspect Ratio", screenshot_aspect_ratio);
+
+        foreach (var key in platform_metadata.get_keys ()) {
+            var platform = key.platform;
+            var name = key.name;
+            var value = platform_metadata.@get (platform, name);
+
+            keyfile.set_string (platform, name, value);
+        }
+
         var metadata_file = get_metadata_file ();
 
         if (metadata_file.query_exists ())
             metadata_file.@delete ();
 
         keyfile.save_to_file (metadata_file.get_path ());
+    }
+
+    public async void delete_files () throws Error {
+        yield FileUtils.delete_recursively (dir);
+    }
+
+    public static int compare (Snapshot s1, Snapshot s2) {
+        /* Inverting because we present snapshots newest to oldest */
+        return -strcmp (s1.dir.peek_path (), s2.dir.peek_path ());
     }
 }

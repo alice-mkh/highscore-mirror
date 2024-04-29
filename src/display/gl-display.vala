@@ -31,29 +31,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (runner != null) {
                 runner.weak_ref (runner_weak_notify_cb);
 
-                if (screen_set != null) {
-                    screen_set.disconnect (screen_layout_id);
-                    screen_layout_id = 0;
-                }
-
-                screen_set = runner.screen_set;
-
-                if (secondary) {
-                    set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), false);
-
-                    screen_layout_id = screen_set.secondary_layout_changed.connect (animate => {
-                        set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), animate);
-                    });
-                } else {
-                    set_screen_layout (screen_set.layout, false);
-
-                    screen_layout_id = screen_set.layout_changed.connect (animate => {
-                        set_screen_layout (screen_set.layout, animate);
-                    });
-                }
-
-                screens = screen_set.get_screens ();
-                screens_changed = true;
+                set_screen_set (runner.screen_set);
 
                 redraw_id = runner.redraw.connect (() => {
                     last_frame = current_frame;
@@ -61,6 +39,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
                     current_frame = runner.texture;
+
+                    if (will_clear_snapshot) {
+                        set_screen_set (runner.screen_set);
+                        will_clear_snapshot = false;
+                    }
 
                     frame_changed = true;
 
@@ -78,15 +61,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                     frame_changed = true;
                 }
-
-                screen_set.filter_changed.connect (() => {
-                    platform_filter_changed = true;
-
-                    queue_render ();
-                });
-
-                platform_filter_recreated = true;
-                platform_filter_changed = true;
 
                 game_settings = new GameSettings (runner.game).get_common ();
                 game_settings.bind ("interframe-blending", this, "interframe-blending", GET);
@@ -111,6 +85,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private int last_height;
 
     private bool context_recreated;
+    private bool will_clear_snapshot;
 
     private GLVertexArray vertex_array;
     private GLVertexBuffer vertex_buffer;
@@ -644,14 +619,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     public void show_snapshot (Snapshot snapshot) {
         try {
-            var metadata = snapshot.get_metadata ();
-
-            aspect_ratio = metadata.get_double (
-                "Screenshot", "Aspect Ratio"
-            );
-            flipped = metadata.get_boolean (
-                "Screenshot", "Flipped"
-            );
+            aspect_ratio = snapshot.screenshot_aspect_ratio;
+            flipped = snapshot.screenshot_flipped;
 
             current_frame = snapshot.get_screenshot ();
             last_frame = null;
@@ -661,33 +630,62 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             critical ("Failed to show snapshot: %s", e.message);
         }
 
-        if (runner == null) {
-            screen_set = ScreenSet.create (null, snapshot);
-            screens = screen_set.get_screens ();
-            screens_changed = true;
+        set_screen_set (ScreenSet.create (null, snapshot));
+    }
 
-            if (secondary) {
-                set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), false);
+    public void clear_snapshot (bool now) {
+        if (runner == null)
+            return;
 
-                screen_layout_id = screen_set.secondary_layout_changed.connect (animate => {
-                    set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), animate);
-                });
-            } else {
-                set_screen_layout (screen_set.layout, false);
+        if (now) {
+            aspect_ratio = runner.get_aspect_ratio ();
+            flipped = runner.flipped;
 
-                screen_layout_id = screen_set.layout_changed.connect (animate => {
-                    set_screen_layout (screen_set.layout, animate);
-                });
-            }
+            current_frame = runner.texture;
+            last_frame = null;
 
-            screen_set.filter_changed.connect (() => {
-                platform_filter_changed = true;
+            frame_changed = true;
 
-                queue_render ();
-            });
+            set_screen_set (runner.screen_set);
 
-            platform_filter_recreated = true;
+            queue_render ();
+        } else {
+            will_clear_snapshot = true;
         }
+    }
+
+    private void set_screen_set (ScreenSet new_screen_set) {
+        if (screen_set != null) {
+            screen_set.disconnect (screen_layout_id);
+            screen_layout_id = 0;
+        }
+
+        screen_set = new_screen_set;
+        screens = screen_set.get_screens ();
+        screens_changed = true;
+
+        if (secondary) {
+            set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), false);
+
+            screen_layout_id = screen_set.secondary_layout_changed.connect (animate => {
+                set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), animate);
+            });
+        } else {
+            set_screen_layout (screen_set.layout, false);
+
+            screen_layout_id = screen_set.layout_changed.connect (animate => {
+                set_screen_layout (screen_set.layout, animate);
+            });
+        }
+
+        screen_set.filter_changed.connect (() => {
+            platform_filter_changed = true;
+
+            queue_render ();
+        });
+
+        platform_filter_recreated = true;
+        platform_filter_changed = true;
 
         queue_render ();
     }

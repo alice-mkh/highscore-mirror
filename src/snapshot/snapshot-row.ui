@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreSnapshotRow" parent="AdwBin">
+    <property name="child">
+      <object class="GtkBox">
+        <property name="orientation">horizontal</property>
+        <property name="hexpand">False</property>
+        <child>
+          <object class="HighscoreSnapshotThumbnail">
+            <property name="width-request">64</property>
+            <property name="height-request">64</property>
+            <property name="valign">start</property>
+            <property name="snapshot" bind-source="HighscoreSnapshotRow" bind-property="snapshot" bind-flags="sync-create"/>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="hexpand">True</property>
+            <property name="orientation">vertical</property>
+            <property name="valign">center</property>
+            <property name="spacing">6</property>
+            <property name="margin-start">12</property>
+            <property name="margin-end">6</property>
+            <child>
+              <object class="GtkLabel">
+                <binding name="label">
+                  <closure type="gchararray" function="get_display_name">
+                    <lookup name="name" type="HighscoreSnapshot">
+                      <lookup name="snapshot">HighscoreSnapshotRow</lookup>
+                    </lookup>
+                    <lookup name="automatic" type="HighscoreSnapshot">
+                      <lookup name="snapshot">HighscoreSnapshotRow</lookup>
+                    </lookup>
+                  </closure>
+                </binding>
+                <property name="xalign">0</property>
+                <property name="wrap">True</property>
+                <property name="lines">2</property>
+                <property name="ellipsize">end</property>
+                <style>
+                  <class name="heading"/>
+                </style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkLabel">
+                <binding name="label">
+                  <closure type="gchararray" function="get_date_label">
+                    <lookup name="creation-date" type="HighscoreSnapshot">
+                      <lookup name="snapshot">HighscoreSnapshotRow</lookup>
+                    </lookup>
+                  </closure>
+                </binding>
+                <property name="xalign">0</property>
+                <property name="ellipsize">end</property>
+                <style>
+                  <class name="caption"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkMenuButton" id="menu_button">
+            <property name="icon-name">view-more-symbolic</property>
+            <property name="tooltip-text" translatable="yes">More</property>
+            <property name="menu-model">snapshot_menu</property>
+            <property name="valign">center</property>
+            <signal name="notify::active" handler="menu_notify_active_cb"/>
+            <style>
+              <class name="flat"/>
+              <class name="circular"/>
+            </style>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+  <menu id="snapshot_menu">
+    <section>
+      <item>
+
+        <attribute name="label" translatable="yes">_Rename</attribute>
+        <attribute name="action">snapshot.rename</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Delete</attribute>
+        <attribute name="action">snapshot.delete</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>

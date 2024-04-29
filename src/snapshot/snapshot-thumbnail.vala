@@ -30,16 +30,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
                 screens = screen_set.get_screens ();
 
+                aspect_ratio = snapshot.screenshot_aspect_ratio;
+                flipped = snapshot.screenshot_flipped;
+
                 try {
-                    var metadata = snapshot.get_metadata ();
-
-                    aspect_ratio = metadata.get_double (
-                        "Screenshot", "Aspect Ratio"
-                    );
-                    flipped = metadata.get_boolean (
-                        "Screenshot", "Flipped"
-                    );
-
                     current_frame = snapshot.get_screenshot ();
                     frame_changed = true;
                 } catch (Error e) {
@@ -88,6 +82,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     private GLFramebuffer framebuffer;
 
     construct {
+        overflow = HIDDEN;
+
         notify["scale-factor"].connect (queue_render);
     }
 

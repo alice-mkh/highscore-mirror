@@ -169,6 +169,11 @@ highscore_sources = [
   'runner/screen-set.vala',
 
   'snapshot/snapshot.vala',
+  'snapshot/snapshot-list.vala',
+  'snapshot/snapshot-manager.vala',
+  'snapshot/snapshot-placeholder-row.vala',
+  'snapshot/snapshot-platform-metadata.vala',
+  'snapshot/snapshot-row.vala',
   'snapshot/snapshot-thumbnail.vala',
 
   'utils/analog-utils.vala',
@@ -180,6 +185,7 @@ highscore_sources = [
   'utils/grep.vala',
   'utils/input-direction.vala',
   'utils/license-utils.vala',
+  'utils/placeholder-model.vala',
   'utils/resource-utils.vala',
   'utils/unicode.vala',
   'utils/widget-utils.vala',

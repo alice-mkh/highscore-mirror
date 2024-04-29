@@ -14,6 +14,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/nintendo-ds-layouts-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/palettes-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/screen-rotate-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/snapshot-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/toggle-screen-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/wonderswan-portrait-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-firmware-symbolic.svg</file>
@@ -90,6 +91,10 @@
     <file preprocess="xml-stripblanks">preferences/preferences-gamepad-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-general-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-input-page.ui</file>
+
+    <file preprocess="xml-stripblanks">snapshot/snapshot-list.ui</file>
+    <file preprocess="xml-stripblanks">snapshot/snapshot-placeholder-row.ui</file>
+    <file preprocess="xml-stripblanks">snapshot/snapshot-row.ui</file>
 
     <file>snapshot/thumbnail.glsl</file>
 
