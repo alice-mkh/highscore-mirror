@@ -219,6 +219,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         }
 
         try {
+            yield runner.pause ();
             yield snapshot_manager.save_snapshot (runner, true);
             yield snapshot_manager.trim_autosaves ();
             yield runner.stop ();
