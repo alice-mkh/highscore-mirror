@@ -219,8 +219,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         }
 
         try {
-            if (game.platform.platform == NINTENDO_64)
-                yield runner.resume (); // TODO: fix the core
             yield snapshot_manager.save_snapshot (runner, true);
             yield snapshot_manager.trim_autosaves ();
             yield runner.stop ();
