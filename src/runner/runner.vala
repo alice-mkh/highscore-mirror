@@ -67,6 +67,8 @@ public class Highscore.Runner : Object {
 
         input_handler = new InputHandler (this);
 
+        bind_property ("paused", input_handler, "paused", SYNC_CREATE);
+
         input_handler.home_pressed.connect (() => {
             home_pressed ();
         });

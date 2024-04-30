@@ -4,6 +4,7 @@ public class Highscore.InputHandler : Object {
     public signal void home_pressed ();
 
     public unowned Runner runner { get; construct; }
+    public bool paused { get; set; }
 
     private Gee.HashSet<int> pressed_keys;
 
@@ -64,7 +65,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void gamepad_button_pressed_cb (Gamepad gamepad, Gamepad.Button button) {
-        if (!running)
+        if (!running || paused)
             return;
 
         if (button == HOME)
@@ -75,7 +76,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void gamepad_button_released_cb (Gamepad gamepad, Gamepad.Button button) {
-        if (!running)
+        if (!running || paused)
             return;
 
         if (button == HOME) {
@@ -88,7 +89,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void gamepad_analog_moved_cb (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
-        if (!running)
+        if (!running || paused)
             return;
 
         var handler = player_handlers[0];
@@ -102,7 +103,7 @@ public class Highscore.InputHandler : Object {
 
         pressed_keys.add (keycode);
 
-        if (running) {
+        if (running && !paused) {
             var handler = player_handlers[0];
             return handler.key_pressed (keycode);
         }
@@ -111,7 +112,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void key_released (int keycode) {
-        if (running) {
+        if (running && !paused) {
             var handler = player_handlers[0];
             handler.key_released (keycode);
         }
@@ -120,14 +121,23 @@ public class Highscore.InputHandler : Object {
     }
 
     public bool drag_begin (int screen_id, double x, double y) {
+        if (paused)
+            return Gdk.EVENT_PROPAGATE;
+
         return runner.delegate.drag_begin (screen_id, x, y);
     }
 
     public void drag_update (double x, double y) {
+        if (paused)
+            return;
+
         runner.delegate.drag_update (x, y);
     }
 
     public void drag_end (double x, double y) {
+        if (paused)
+            return;
+
         runner.delegate.drag_end (x, y);
     }
 
