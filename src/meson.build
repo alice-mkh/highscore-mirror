@@ -190,6 +190,8 @@ highscore_sources = [
   'utils/unicode.vala',
   'utils/widget-utils.vala',
 
+  'welcome/welcome-dialog.vala',
+
   'widgets/context-menu-bin.vala',
   'widgets/switch-icon.vala',
 
@@ -207,7 +209,6 @@ highscore_sources = [
   'properties-dialog.vala',
   'runner-window.vala',
   'standalone-window.vala',
-  'welcome-dialog.vala',
 
   'main.vala',
 ]
