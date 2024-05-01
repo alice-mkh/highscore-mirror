@@ -98,6 +98,7 @@
     <file>snapshot/thumbnail.glsl</file>
 
     <file preprocess="xml-stripblanks">welcome/welcome-dialog.ui</file>
+    <file preprocess="xml-stripblanks">welcome/welcome-library-page.ui</file>
 
     <file preprocess="xml-stripblanks">main-window.ui</file>
     <file preprocess="xml-stripblanks">properties-dialog.ui</file>

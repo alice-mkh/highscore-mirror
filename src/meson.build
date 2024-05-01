@@ -191,6 +191,8 @@ highscore_sources = [
   'utils/widget-utils.vala',
 
   'welcome/welcome-dialog.vala',
+  'welcome/welcome-library-page.vala',
+  'welcome/welcome-page.vala',
 
   'widgets/context-menu-bin.vala',
   'widgets/switch-icon.vala',
