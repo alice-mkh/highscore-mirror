@@ -126,4 +126,8 @@ public class Highscore.SnapshotList : Adw.Bin {
             critical ("Failed to save state: %s", e.message);
         }
     }
+
+    public bool has_just_saved () {
+        return new_snapshot != null;
+    }
 }
