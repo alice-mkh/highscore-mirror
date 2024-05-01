@@ -159,3 +159,7 @@ snapshot-thumbnail {
   background: alpha(currentColor, .1);
   border-radius: 6px;
 }
+
+.welcome-page-button {
+  padding: 3px;
+}

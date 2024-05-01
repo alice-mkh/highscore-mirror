@@ -55,7 +55,7 @@ public class Highscore.Application : Adw.Application {
         if (!LibraryUtils.has_library_dir ()) {
             var dialog = new WelcomeDialog ();
 
-            dialog.closed.connect (() => {
+            dialog.games_scanned.connect (() => {
                 load_games.callback ();
             });
 

@@ -6,6 +6,14 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
     private unowned Gtk.Stack stack;
     [GtkChild]
     private unowned Gtk.Label progress_label;
+    [GtkChild]
+    private unowned Adw.StatusPage done_page;
+
+    private uint n_games;
+
+    construct {
+        block_next = true;
+    }
 
     static construct {
         install_action ("welcome.select-library-dir", null, widget => {
@@ -34,6 +42,8 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
             return;
         }
 
+        block_prev = true;
+
         var settings = new Settings ("org.gnome.World.Highscore2");
 
         settings.set_string ("library-dir", folder.get_path ());
@@ -46,7 +56,13 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
 
         yield library.rescan (update_scan_progress);
 
-        next_page ();
+        done_page.description = _("Found %u games").printf (n_games);
+        stack.visible_child_name = "done";
+
+        block_next = false;
+        block_prev = false;
+
+        games_scanned ();
     }
 
     private void update_scan_progress (uint n_games) {
@@ -55,6 +71,8 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
             "%u games scanned",
             n_games
         ).printf (n_games);
+
+        this.n_games = n_games;
     }
 
     [GtkCallback]

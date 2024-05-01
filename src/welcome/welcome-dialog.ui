@@ -6,8 +6,63 @@
     <property name="content-width">450</property>
     <property name="content-height">500</property>
     <property name="child">
-      <object class="HighscoreWelcomeLibraryPage" id="library_page">
-        <signal name="next-page" handler="adw_dialog_close" swapped="yes"/>
+      <object class="GtkOverlay">
+        <child type="overlay">
+          <object class="GtkRevealer">
+            <property name="reveal-child" bind-source="prev_button" bind-property="sensitive" bind-flags="sync-create"/>
+            <property name="transition-type">crossfade</property>
+            <property name="halign">start</property>
+            <property name="valign">center</property>
+            <property name="margin-start">18</property>
+            <property name="child">
+              <object class="GtkButton" id="prev_button">
+                <property name="icon-name">go-previous-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Previous</property>
+                <property name="action-name">welcome.prev-page</property>
+                <style>
+                  <class name="circular"/>
+                  <class name="welcome-page-button"/>
+                </style>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child type="overlay">
+          <object class="GtkRevealer">
+            <property name="reveal-child" bind-source="next_button" bind-property="sensitive" bind-flags="sync-create"/>
+            <property name="transition-type">crossfade</property>
+            <property name="halign">end</property>
+            <property name="valign">center</property>
+            <property name="margin-end">18</property>
+            <property name="child">
+              <object class="GtkButton" id="next_button">
+                <property name="icon-name">go-next-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Next</property>
+                <property name="action-name">welcome.next-page</property>
+                <style>
+                  <class name="circular"/>
+                  <class name="suggested-action"/>
+                  <class name="welcome-page-button"/>
+                </style>
+              </object>
+            </property>
+          </object>
+        </child>
+        <property name="child">
+          <object class="GtkStack" id="stack">
+            <property name="transition-type">slide-left-right</property>
+            <signal name="notify::visible-child" handler="notify_visible_child_cb"/>
+            <child>
+              <object class="HighscoreWelcomeStartPage"/>
+            </child>
+            <child>
+              <object class="HighscoreWelcomeLibraryPage"/>
+            </child>
+            <child>
+              <object class="HighscoreWelcomeFinishPage"/>
+            </child>
+          </object>
+        </property>
       </object>
     </property>
   </template>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreWelcomeFinishPage" parent="HighscoreWelcomePage">
+    <property name="child">
+      <object class="AdwStatusPage" id="status_page">
+        <property name="icon-name">selection-mode-symbolic</property>
+        <property name="title" translatable="yes">All Done</property>
+        <property name="child">
+          <object class="GtkButton">
+            <property name="halign">center</property>
+            <property name="label" translatable="yes">_Close</property>
+            <property name="use-underline">True</property>
+            <property name="action-name">welcome.close</property>
+            <style>
+              <class name="pill"/>
+              <class name="suggested-action"/>
+            </style>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>
