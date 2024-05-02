@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
 "POT-Creation-Date: 2024-04-27 22:25+0000\n"
-"PO-Revision-Date: 2024-04-29 00:44+0200\n"
+"PO-Revision-Date: 2024-05-02 18:18+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -118,7 +118,6 @@ msgid "Stereo Mode"
 msgstr "Stereo način"
 
 #: data/platforms/virtual-boy.gschema.xml:14
-#, fuzzy
 msgid "Determines how to present the two Virtual Boy screens."
 msgstr "Določa, kako predstaviti dva zaslona Virtual Boy."
 
@@ -141,7 +140,6 @@ msgid "Rotated"
 msgstr "Zasukano"
 
 #: data/platforms/wonderswan.gschema.xml:7
-#, fuzzy
 msgid "Whether to show the game in portrait orientation"
 msgstr "Ali prikazati igro v pokončni usmerjenosti"
 
@@ -177,9 +175,8 @@ msgstr "Mapa, ki vsebuje knjižnico iger."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:11
 #: src/preferences/preferences-general-page.ui:30
-#, fuzzy
 msgid "Pause When Inactive"
-msgstr "Premor, ko je neaktiven"
+msgstr "Premor ob neaktivnosti"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:12
 msgid "Whether to pause the game when the window is not focused."
@@ -200,9 +197,8 @@ msgid "Bilinear Filtering"
 msgstr "Bilinearno filtriranje"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:22
-#, fuzzy
 msgid "Whether to smooth the game view."
-msgstr "Ali gladiti pogled na igro."
+msgstr "Ali gladiti pogled igre."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:28 src/properties-dialog.ui:117
 #, fuzzy
@@ -310,46 +306,36 @@ msgid "The monitor secondary windows are fullscreened on."
 msgstr "Sekundarna okna monitorja so vklopljena na celotnem zaslonu."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:93
-#, fuzzy
-#| msgid "Window maximized"
 msgid "Standalone window maximized"
-msgstr "Razpeto okno"
+msgstr "Razpeto samostojno okno"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:94
-#, fuzzy
 msgid "Last maximized state for standalone windows."
-msgstr "Zadnje maksimizirano stanje za samostojna okna."
+msgstr "Zadnje razpeto stanje za samostojna okna."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:98
-#, fuzzy
 msgid "Standalone window width"
 msgstr "Samostojna širina oken"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:99
-#, fuzzy
 msgid "Last width for standalone windows."
 msgstr "Zadnja širina za samostojna okna."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:103
-#, fuzzy
 msgid "Standalone window height"
 msgstr "Višina samostojnega okna"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:104
-#, fuzzy
 msgid "Last height for standalone windows."
 msgstr "Zadnja višina za samostojna okna."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:108
-#, fuzzy
 msgid "Standalone window fullscreen"
 msgstr "Samostojno okno v celozaslonskem načinu"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:109
-#, fuzzy
-#| msgid "Whether the games should be displayed in full screen or not."
 msgid "Whether the standalone window is fullscreen."
-msgstr "Ali naj bo igra prikazana v celozaslonskem načinu."
+msgstr "Ali je samostojno okno celozaslonsko."
 
 #: data/org.gnome.World.Highscore2.metainfo.xml.in.in:15
 msgid "No description"
@@ -442,10 +428,9 @@ msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
 #: src/display/display-page.vala:369
-#, fuzzy, c-format
-#| msgid "Oops! Unable to run the game"
+#, c-format
 msgid "Failed to start the game: %s"
-msgstr "Opa! Igre ni mogoče zagnati."
+msgstr "Igre ni bilo mogoče začeti: %s"
 
 #: src/display/display-page.vala:387
 msgid "Failed to load state"
@@ -505,10 +490,8 @@ msgid "No Games Found"
 msgstr "Ni najdenih iger"
 
 #: src/library/library-page.ui:94
-#, fuzzy
-#| msgid "Add selected games to favorites"
 msgid "Add some games to your library"
-msgstr "Dodaj izbrane igre med priljubljene"
+msgstr "Dodajajte nekatere igre v knjižnico"
 
 #: src/library/library-page.ui:98
 msgid "Open Library Folder"
@@ -531,9 +514,8 @@ msgid "Try a different search"
 msgstr "Poskusite drugačno iskanje"
 
 #: src/library/library-page.ui:278
-#, fuzzy
 msgid "_Rescan Library"
-msgstr "_Rescan knjižnica"
+msgstr "Ponovno p_reišči knjižnico"
 
 #: src/library/library-page.vala:252 src/library/library-page.vala:393
 msgid "All Games"
@@ -811,7 +793,6 @@ msgstr "Modra"
 
 #. LEFT
 #: src/platforms/game-boy/game-boy-palette.vala:427
-#, fuzzy
 msgid "Pale yellow"
 msgstr "Bledo rumena"
 
@@ -885,9 +866,8 @@ msgid "Requires reset"
 msgstr "Zahteva ponastavitev"
 
 #: src/platforms/game-boy/game-boy-properties.ui:32
-#, fuzzy
 msgid "_Enable Border"
-msgstr "_Enable meja"
+msgstr "_Omogoči robove"
 
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:28
@@ -940,29 +920,24 @@ msgid "Control Stick"
 msgstr "Kontrolna palica"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:24
-#, fuzzy
 msgid "C (Up)"
 msgstr "C (gor)"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:25
-#, fuzzy
 msgid "C (Down)"
 msgstr "C (navzdol)"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:26
-#, fuzzy
 msgid "C (Left)"
 msgstr "C (levo)"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:27
-#, fuzzy
 msgid "C (Right)"
 msgstr "C (desno)"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:30
-#, fuzzy
 msgid "Z"
-msgstr "+ Z"
+msgstr "Z"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
 msgid "Change Screen"
@@ -1245,11 +1220,8 @@ msgid "_Install Firmware"
 msgstr "_Namesti strojno programsko opremo"
 
 #: src/preferences/preferences-firmware-page.vala:131
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Select view"
 msgid "Select Firmware"
-msgstr "Pogled izbire"
+msgstr "Izberite strojno prog. opremo"
 
 #: src/preferences/preferences-firmware-page.vala:165
 msgid "Already installed"
@@ -1299,10 +1271,8 @@ msgid "Failed to open file: %s"
 msgstr "Odpiranje datoteke ni uspelo: %s"
 
 #: src/application.vala:151
-#, fuzzy
-#| msgid "No games found"
 msgid "No matching platform found"
-msgstr "Ni najdenih iger"
+msgstr "Ni najdene ujemajoče se platforme"
 
 #: src/application.vala:198 src/application.vala:203
 msgid "Alice Mikhaylenko"
