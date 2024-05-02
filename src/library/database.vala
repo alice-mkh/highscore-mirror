@@ -108,28 +108,35 @@ private class Highscore.Database : Object {
             throw new DatabaseError.COULDNT_OPEN ("Failed to create the directory: %s", e.message);
         }
 
+        bool newly_created = !db_file.query_exists ();
+
         if (Sqlite.Database.open (path, out database) != Sqlite.OK)
             throw new DatabaseError.COULDNT_OPEN ("Couldn’t open the database for “%s”.", path);
 
         int version = 0;
-        DatabaseUtils.exec (database, "PRAGMA user_version", (n_columns, values, column_names) => {
-            assert (n_columns == 1);
 
-            version = int.parse (values[0]);
-
-            return 0;
-        });
-
-        if (version < VERSION) {
-            message ("Updating database from version %d to %d", version, VERSION);
-
-            if (version <= 0) {
-                DatabaseUtils.exec (database,
-                    "ALTER TABLE games ADD cover_path TEXT NULL;",
-                null);
-            }
-
+        if (newly_created) {
             DatabaseUtils.exec (database, @"PRAGMA user_version = $VERSION;", null);
+        } else {
+            DatabaseUtils.exec (database, "PRAGMA user_version", (n_columns, values, column_names) => {
+                assert (n_columns == 1);
+
+                version = int.parse (values[0]);
+
+                return 0;
+            });
+
+            if (version < VERSION) {
+                message ("Updating database from version %d to %d", version, VERSION);
+
+                if (version <= 0) {
+                    DatabaseUtils.exec (database,
+                        "ALTER TABLE games ADD cover_path TEXT NULL;",
+                    null);
+                }
+
+                DatabaseUtils.exec (database, @"PRAGMA user_version = $VERSION;", null);
+            }
         }
 
         DatabaseUtils.exec (database, CREATE_GAMES_TABLE_QUERY, null);
