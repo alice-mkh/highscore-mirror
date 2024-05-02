@@ -31,6 +31,7 @@ highscore_sources = [
   'gamepad/gamepad-mapping-view.vala',
   'gamepad/gamepad-type.vala',
 
+  'library/cover-loader.vala',
   'library/database.vala',
   'library/database-error.vala',
   'library/database-utils.vala',

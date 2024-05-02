@@ -140,9 +140,74 @@ public class Highscore.Library : Object {
 
         yield;
 
+        try {
+            yield FileUtils.delete_recursively (LibraryUtils.get_cover_cache_dir ());
+        } catch (Error e) {
+            critical ("Failed to clean cover cache: %s", e.message);
+        }
+
         model.set_games (new_games);
         games = new_games;
         games_set = new_games_set;
+    }
+
+    public async void invalidate_cover_cache (Game game) throws Error {
+        var cache_dir = LibraryUtils.get_cover_cache_dir ();
+
+        var enumerator = yield cache_dir.enumerate_children_async (
+            FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+        );
+
+        for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
+            var name = info.get_name ();
+            var size_dir = cache_dir.get_child (name);
+            var image = size_dir.get_child (@"$(game.uid).png");
+
+            if (!image.query_exists ())
+                continue;
+
+            yield image.delete_async ();
+        }
+
+        game.cover_changed ();
+    }
+
+    public async void override_cover (Game game, File file) throws Error {
+        var info = file.query_info (
+            FileAttribute.STANDARD_CONTENT_TYPE,
+            NONE
+        );
+
+        var content_type = info.get_content_type ();
+        var mime_type = ContentType.get_mime_type (content_type);
+
+        if (mime_type != "image/png" &&
+            mime_type != "image/jpeg" &&
+            mime_type != "image/tiff") {
+            throw new LibraryError.INVALID_COVER_FORMAT ("Invalid cover format");
+        }
+
+        var override_file = LibraryUtils.get_cover_override (game);
+
+        var parent = override_file.get_parent ();
+        if (!parent.query_exists ())
+            parent.make_directory_with_parents ();
+
+        yield file.copy_async (override_file, OVERWRITE);
+        yield invalidate_cover_cache (game);
+    }
+
+    public async void remove_cover_override (Game game) throws Error {
+        var override_file = LibraryUtils.get_cover_override (game);
+
+        yield override_file.delete_async ();
+        yield invalidate_cover_cache (game);
+    }
+
+    public bool has_cover_override (Game game) {
+        var override_file = LibraryUtils.get_cover_override (game);
+
+        return override_file.query_exists ();
     }
 
     public bool has_game (Game game) {
@@ -181,25 +246,54 @@ public class Highscore.Library : Object {
             var imports_dir = FileUtils.get_directory_safely (library_dir, "Imports");
             var platform_dir = FileUtils.get_directory_safely (imports_dir, game.platform.name);
 
-            if (game.extra_paths != null) {
+            if (game.extra_paths != null || game.cover != null) {
                 var game_dir = FileUtils.get_directory_safely (platform_dir, game.title);
 
                 if (!game_dir.query_exists ())
                     game_dir.make_directory_with_parents ();
 
-                extra_paths = {};
+                if (game.extra_paths != null) {
+                    extra_paths = {};
 
-                foreach (var extra_path in game.extra_paths) {
-                    var extra_file = File.new_for_path (extra_path);
-                    var extra_dest = game_dir.get_child (extra_file.get_basename ());
+                    foreach (var extra_path in game.extra_paths) {
+                        var extra_file = File.new_for_path (extra_path);
+                        var extra_dest = game_dir.get_child (extra_file.get_basename ());
 
-                    yield extra_file.copy_async (extra_dest, NONE);
+                        yield extra_file.copy_async (extra_dest, NONE);
 
-                    extra_paths += extra_dest.get_path ();
+                        extra_paths += extra_dest.get_path ();
+                    }
                 }
 
                 dest = game_dir.get_child (game.file.get_basename ());
                 yield game.file.copy_async (dest, NONE);
+
+                var info = game.cover.query_info (
+                    FileAttribute.STANDARD_CONTENT_TYPE,
+                    NONE
+                );
+
+                var content_type = info.get_content_type ();
+                var mime_type = ContentType.get_mime_type (content_type);
+                string cover_extension;
+
+                if (mime_type == "image/png")
+                    cover_extension = "png";
+                else if (mime_type == "image/jpeg")
+                    cover_extension = "jpg";
+                else if (mime_type == "image/tiff")
+                    cover_extension = "tif";
+                else
+                    assert_not_reached ();
+
+                string rom_basename;
+
+                FileUtils.split_filename (game.file.get_basename (), out rom_basename, null);
+
+                var dest_name = @"$rom_basename.$cover_extension";
+
+                dest = game_dir.get_child (dest_name);
+                yield game.cover.copy_async (dest, NONE);
             } else {
                 if (!platform_dir.query_exists ())
                     platform_dir.make_directory_with_parents ();
@@ -223,6 +317,8 @@ public class Highscore.Library : Object {
             game.metadata,
             extra_paths
         );
+
+        imported_game.cover = game.cover;
 
         database.add_game (imported_game);
 
@@ -249,4 +345,8 @@ public class Highscore.Library : Object {
     public string? find_title (Game game) throws Error {
         return database.find_game_title (game);
     }
+}
+
+private errordomain Highscore.LibraryError {
+    INVALID_COVER_FORMAT
 }

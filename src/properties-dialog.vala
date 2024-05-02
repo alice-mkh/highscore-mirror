@@ -26,12 +26,27 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
         settings = new GameSettings (game).get_common ();
 
         settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
+
+        action_set_enabled (
+            "game.remove-custom-cover",
+            Library.get_instance ().has_cover_override (game)
+        );
     }
 
     static construct {
         install_action ("game.edit-title", null, widget => {
             var self = widget as PropertiesDialog;
             self.edit_title.begin ();
+        });
+
+        install_action ("game.set-custom-cover", null, widget => {
+            var self = widget as PropertiesDialog;
+            self.set_custom_cover.begin ();
+        });
+
+        install_action ("game.remove-custom-cover", null, widget => {
+            var self = widget as PropertiesDialog;
+            self.remove_custom_cover.begin ();
         });
     }
 
@@ -95,6 +110,59 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
                 ));
             }
         }
+    }
+
+    private async void set_custom_cover () {
+        var root = get_root () as Gtk.Window;
+        var dialog = new Gtk.FileDialog ();
+        File? file = null;
+
+        dialog.title = _("Select Cover");
+
+        var filters = new ListStore (typeof (Gtk.FileFilter));
+
+        var filter = new Gtk.FileFilter ();
+        filter.name = _("Image Files");
+        filter.add_mime_type ("image/png");
+        filter.add_mime_type ("image/jpeg");
+        filter.add_mime_type ("image/tiff");
+        filters.append (filter);
+
+        dialog.filters = filters;
+
+        try {
+            file = yield dialog.open (root, null);
+        } catch (Gtk.DialogError e) {
+            return;
+        } catch (Error e) {
+            toast_overlay.add_toast (new Adw.Toast (e.message));
+            return;
+        }
+
+        if (file == null)
+            return;
+
+        try {
+            yield Library.get_instance ().override_cover (game, file);
+        } catch (Error e) {
+            toast_overlay.add_toast (new Adw.Toast.format (
+                _("Failed to set custom cover: %s"), e.message
+            ));
+        }
+
+        action_set_enabled ("game.remove-custom-cover", true);
+    }
+
+    private async void remove_custom_cover () {
+        try {
+            yield Library.get_instance ().remove_cover_override (game);
+        } catch (Error e) {
+            toast_overlay.add_toast (new Adw.Toast.format (
+                _("Failed to remove custom cover: %s"), e.message
+            ));
+        }
+
+        action_set_enabled ("game.remove-custom-cover", false);
     }
 
     private PlatformProperties? create_platform_properties () {

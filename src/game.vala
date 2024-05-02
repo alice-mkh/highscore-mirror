@@ -8,6 +8,9 @@ public class Highscore.Game : Object {
     public Platform platform { get; construct; }
     public GameMetadata? metadata { get; construct; }
     public string[] extra_paths { get; construct; }
+    public File? cover { get; set; }
+
+    public signal void cover_changed ();
 
     public Game (
         File file,
@@ -27,6 +30,12 @@ public class Highscore.Game : Object {
             metadata: metadata,
             extra_paths: extra_paths
         );
+    }
+
+    construct {
+        notify["cover"].connect (() => {
+            cover_changed ();
+        });
     }
 
     public bool matches_search_terms (string[] search_terms) {

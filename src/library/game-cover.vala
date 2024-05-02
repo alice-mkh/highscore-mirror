@@ -1,28 +1,106 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 private class Highscore.GameCover : Gtk.Widget {
-    public Game game { get; set; }
+    private int MAX_COVER_SIZE = 256;
+
+    private Game _game;
+    public Game game {
+        get { return _game; }
+        set {
+            if (game == value)
+                return;
+
+            if (game != null) {
+                game.cover_changed.disconnect (cover_changed_cb);
+            }
+
+            _game = value;
+
+            if (game != null) {
+                empty.icon_name = game.platform.icon_name;
+                empty.visible = true;
+                cover.visible = false;
+
+                if (get_mapped ())
+                    start_loading_cover.begin ();
+
+                game.cover_changed.connect (cover_changed_cb);
+            } else {
+                cancellable.cancel ();
+            }
+        }
+    }
+
     public bool width_for_height { get; set; }
 
-    private Gtk.Image image;
+    private Gtk.Image empty;
+    private Gtk.Image cover;
+
+    private uint map_idle_id;
+    private Cancellable cancellable;
 
     construct {
         overflow = HIDDEN;
 
-        image = new Gtk.Image () {
+        empty = new Gtk.Image () {
             halign = CENTER,
             valign = CENTER,
         };
-        image.add_css_class ("empty");
-        image.set_parent (this);
+        empty.add_css_class ("empty");
+        empty.set_parent (this);
 
-        notify["game"].connect (() => {
-            if (game != null) {
-                image.icon_name = game.platform.icon_name;
-            }
-        });
+        cover = new Gtk.Image () {
+            visible = false,
+        };
+        cover.set_parent (this);
 
         notify["width-for-height"].connect (queue_resize);
+
+        cancellable = new Cancellable ();
+    }
+
+    private void cover_changed_cb () {
+        start_loading_cover.begin ();
+    }
+
+    private async void start_loading_cover () {
+        cancellable.cancel ();
+        cancellable.reset ();
+
+        int size = MAX_COVER_SIZE * scale_factor;
+
+        var texture = yield CoverLoader.get_instance ().request_cover (
+            game, size, cancellable
+        );
+
+        cover.paintable = texture;
+
+        empty.visible = texture == null;
+        cover.visible = texture != null;
+    }
+
+    protected override void map () {
+        base.map ();
+
+        map_idle_id = Idle.add_once (() => {
+            map_idle_id = 0;
+
+            if (game == null)
+                return;
+
+            start_loading_cover.begin ();
+        });
+    }
+
+    protected override void unmap () {
+        if (map_idle_id > 0) {
+            Source.remove (map_idle_id);
+            map_idle_id = 0;
+
+            cancellable.cancel ();
+        }
+
+        base.unmap ();
     }
 
     static construct {
@@ -30,9 +108,14 @@ private class Highscore.GameCover : Gtk.Widget {
     }
 
     protected override void dispose () {
-        if (image != null) {
-            image.unparent ();
-            image = null;
+        if (empty != null) {
+            empty.unparent ();
+            empty = null;
+        }
+
+        if (cover != null) {
+            cover.unparent ();
+            cover = null;
         }
 
         base.dispose ();
@@ -53,10 +136,12 @@ private class Highscore.GameCover : Gtk.Widget {
         out int minimum_baseline,
         out int natural_baseline
     ) {
-        if (image.visible)
-            image.measure (orientation, for_size, out minimum, null, null, null);
+        if (empty.visible)
+            empty.measure (orientation, for_size, out minimum, null, null, null);
+        else if (cover.visible)
+            cover.measure (orientation, for_size, out minimum, null, null, null);
         else
-            assert_not_reached ();
+            minimum = 0;
 
         minimum = int.max (minimum, 64);
 
@@ -69,7 +154,10 @@ private class Highscore.GameCover : Gtk.Widget {
     }
 
     protected override void size_allocate (int width, int height, int baseline) {
-        if (image.visible)
-            image.allocate (width, height, baseline, null);
+        if (empty.visible)
+            empty.allocate (width, height, baseline, null);
+
+        if (cover.visible)
+            cover.allocate (width, height, baseline, null);
    }
 }

@@ -95,6 +95,8 @@ public class Highscore.GameScanner : Object {
         if (game == null)
             return;
 
+        game.cover = LibraryUtils.find_cover (game, cancellable);
+
         callback (game);
     }
 }

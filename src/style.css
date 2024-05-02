@@ -163,3 +163,26 @@ snapshot-thumbnail {
 .welcome-page-button {
   padding: 3px;
 }
+
+.cover-overlay-button-bg {
+  background: @window_bg_color;
+  color: @window_fg_color;
+  border-radius: 99px;
+  padding: 3px;
+}
+
+.cover-overlay-button-bg.top.left {
+  transform: translate(-12px, -12px);
+}
+
+.cover-overlay-button-bg.top.right {
+  transform: translate(12px, -12px);
+}
+
+.cover-overlay-button-bg.bottom.left {
+  transform: translate(-12px, 12px);
+}
+
+.cover-overlay-button-bg.bottom.right {
+  transform: translate(12px, 12px);
+}

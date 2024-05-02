@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 private class Highscore.Database : Object {
-    public const int VERSION = 0;
+    public const int VERSION = 1;
 
     public delegate void GameLoadedCallback (Game game);
 
@@ -15,7 +15,8 @@ private class Highscore.Database : Object {
             platform TEXT NOT NULL,
             path TEXT NOT NULL,
             extra_paths TEXT NULL,
-            metadata TEXT NULL
+            metadata TEXT NULL,
+            cover_path TEXT NULL
         );
     """;
 
@@ -37,9 +38,9 @@ private class Highscore.Database : Object {
 
     private const string ADD_GAME_QUERY = """
         INSERT INTO games (
-            uid, title, platform, path, extra_paths, metadata
+            uid, title, platform, path, cover_path, extra_paths, metadata
         ) VALUES (
-            $UID, $TITLE, $PLATFORM, $PATH, $EXTRA_PATHS, $METADATA
+            $UID, $TITLE, $PLATFORM, $PATH, $COVER_PATH, $EXTRA_PATHS, $METADATA
         );
     """;
 
@@ -48,6 +49,7 @@ private class Highscore.Database : Object {
             title = $TITLE,
             platform = $PLATFORM,
             path = $PATH,
+            cover_path = $COVER_PATH,
             extra_paths = $EXTRA_PATHS,
             metadata = $METADATA
         WHERE uid = $UID;
@@ -64,6 +66,7 @@ private class Highscore.Database : Object {
             games.title,
             platform,
             path,
+            cover_path,
             extra_paths,
             metadata
         FROM games LEFT JOIN titles ON games.uid == titles.uid
@@ -120,7 +123,11 @@ private class Highscore.Database : Object {
         if (version < VERSION) {
             message ("Updating database from version %d to %d", version, VERSION);
 
-            // Migrate here once we have changes
+            if (version <= 0) {
+                DatabaseUtils.exec (database,
+                    "ALTER TABLE games ADD cover_path TEXT NULL;",
+                null);
+            }
 
             DatabaseUtils.exec (database, @"PRAGMA user_version = $VERSION;", null);
         }
@@ -207,6 +214,7 @@ private class Highscore.Database : Object {
         var default_title = game.default_title;
         var platform = game.platform.id;
         var path = game.file.get_path ();
+        var cover_path = game.cover != null ? game.cover.get_path () : null;
         var extra_paths = serialize_extra_paths (game);
         var metadata = serialize_metadata (game);
 
@@ -215,6 +223,7 @@ private class Highscore.Database : Object {
         DatabaseUtils.bind_text (add_game_query, "$TITLE", default_title);
         DatabaseUtils.bind_text (add_game_query, "$PLATFORM", platform);
         DatabaseUtils.bind_text (add_game_query, "$PATH", path);
+        DatabaseUtils.bind_text (add_game_query, "$COVER_PATH", cover_path);
         DatabaseUtils.bind_text (add_game_query, "$EXTRA_PATHS", extra_paths);
         DatabaseUtils.bind_text (add_game_query, "$METADATA", metadata);
 
@@ -238,6 +247,7 @@ private class Highscore.Database : Object {
         var default_title = game.default_title;
         var platform = game.platform.id;
         var path = game.file.get_path ();
+        var cover_path = game.cover != null ? game.cover.get_path () : null;
         var extra_paths = serialize_extra_paths (game);
         var metadata = serialize_metadata (game);
 
@@ -246,6 +256,7 @@ private class Highscore.Database : Object {
         DatabaseUtils.bind_text (update_game_query, "$TITLE", default_title);
         DatabaseUtils.bind_text (update_game_query, "$PLATFORM", platform);
         DatabaseUtils.bind_text (update_game_query, "$PATH", path);
+        DatabaseUtils.bind_text (update_game_query, "$COVER_PATH", cover_path);
         DatabaseUtils.bind_text (update_game_query, "$EXTRA_PATHS", extra_paths);
         DatabaseUtils.bind_text (update_game_query, "$METADATA", metadata);
 
@@ -274,8 +285,9 @@ private class Highscore.Database : Object {
             var default_title = list_games_query.column_text (2);
             var platform_id = list_games_query.column_text (3);
             var path = list_games_query.column_text (4);
-            var extra_paths = list_games_query.column_text (5);
-            var metadata = list_games_query.column_text (6);
+            var cover_path = list_games_query.column_text (5);
+            var extra_paths = list_games_query.column_text (6);
+            var metadata = list_games_query.column_text (7);
 
             if (title == null)
                 title = default_title;
@@ -285,6 +297,9 @@ private class Highscore.Database : Object {
                     uid, title, default_title, platform_id,
                     path, extra_paths, metadata
                 );
+
+                if (cover_path != null)
+                    game.cover = File.new_for_path (cover_path);
 
                 game_callback (game);
             } catch (DatabaseError.INVALID_GAME error) {
