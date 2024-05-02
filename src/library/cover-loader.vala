@@ -2,7 +2,7 @@
 
 public class Highscore.CoverLoader : Object {
     private const float BLUR_RADIUS = 50;
-    private const float DIMMING = 0.1f;
+    private const float DIMMING = 0.2f;
 
     private static CoverLoader? instance;
 
