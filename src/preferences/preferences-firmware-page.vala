@@ -4,7 +4,7 @@ private class Highscore.PreferencesFirmwareRow : Adw.ActionRow {
     public Firmware firmware { get; construct; }
     public bool installed { get; set; }
 
-    private Gtk.Image status;
+    private Gtk.Label status;
 
     public PreferencesFirmwareRow (Firmware firmware) {
         Object (firmware: firmware);
@@ -14,7 +14,9 @@ private class Highscore.PreferencesFirmwareRow : Adw.ActionRow {
         title = firmware.name;
         subtitle = firmware.filename;
 
-        status = new Gtk.Image ();
+        status = new Gtk.Label (null) {
+            ellipsize = END,
+        };
         add_suffix (status);
 
         update_status ();
@@ -24,15 +26,13 @@ private class Highscore.PreferencesFirmwareRow : Adw.ActionRow {
 
     private void update_status () {
         if (installed) {
-            status.icon_name = "firmware-installed-symbolic";
-            status.add_css_class ("success");
+            status.label = _("Installed");
+            status.add_css_class ("dim-label");
             status.remove_css_class ("error");
-            tooltip_text = _("Installed");
         } else {
-            status.icon_name = "firmware-missing-symbolic";
+            status.label = _("Missing");
             status.add_css_class ("error");
-            status.remove_css_class ("success");
-            tooltip_text = _("Missing");
+            status.remove_css_class ("dim-label");
         }
     }
 }
