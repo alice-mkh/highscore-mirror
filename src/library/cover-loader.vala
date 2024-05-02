@@ -1,7 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.CoverLoader : Object {
-    private const float BLUR_RADIUS = 50;
     private const float DIMMING = 0.2f;
 
     private static CoverLoader? instance;
@@ -151,18 +150,20 @@ public class Highscore.CoverLoader : Object {
         if (width < size || height < size) {
             Graphene.Rect outer_rect = {};
 
+            float blur_radius = size / 4;
+
             if (aspect_ratio < 1) {
-                outer_rect.size.width = size + BLUR_RADIUS * 2;
+                outer_rect.size.width = size + blur_radius * 2;
                 outer_rect.size.height = outer_rect.size.width / aspect_ratio;
             } else {
-                outer_rect.size.height = size + BLUR_RADIUS * 2;
+                outer_rect.size.height = size + blur_radius * 2;
                 outer_rect.size.width = aspect_ratio * outer_rect.size.height;
             }
 
             outer_rect.origin.x = (size - outer_rect.size.width) / 2.0f;
             outer_rect.origin.y = (size - outer_rect.size.height) / 2.0f;
 
-            snapshot.push_blur (BLUR_RADIUS);
+            snapshot.push_blur (blur_radius);
 
             snapshot.append_texture (cover, outer_rect);
 
