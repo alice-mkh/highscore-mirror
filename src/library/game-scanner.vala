@@ -28,7 +28,9 @@ public class Highscore.GameScanner : Object {
 
         try {
             enumerator = directory.enumerate_children (
-                "standard::*",
+                FileAttribute.STANDARD_NAME + "," +
+                FileAttribute.STANDARD_TYPE + "," +
+                FileAttribute.STANDARD_CONTENT_TYPE,
                 NOFOLLOW_SYMLINKS,
                 cancellable
             );
