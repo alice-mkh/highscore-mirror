@@ -152,11 +152,11 @@ public class Highscore.CoverLoader : Object {
             Graphene.Rect outer_rect = {};
 
             if (aspect_ratio < 1) {
-                outer_rect.size.height = (float) size / aspect_ratio;
-                outer_rect.size.width = size;
+                outer_rect.size.width = size + BLUR_RADIUS * 2;
+                outer_rect.size.height = outer_rect.size.width / aspect_ratio;
             } else {
-                outer_rect.size.width = aspect_ratio * (float) size;
-                outer_rect.size.height = size;
+                outer_rect.size.height = size + BLUR_RADIUS * 2;
+                outer_rect.size.width = aspect_ratio * outer_rect.size.height;
             }
 
             outer_rect.origin.x = (size - outer_rect.size.width) / 2.0f;
