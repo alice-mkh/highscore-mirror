@@ -71,6 +71,7 @@ subdir('data')
 subdir('shared')
 subdir('runner')
 subdir('src')
+subdir('search-provider')
 subdir('po')
 
 gnome.post_install(

@@ -10,7 +10,7 @@ public class Highscore.Library : Object {
     private Database database;
 
     private ListStore games;
-    private GenericSet<Game> games_set;
+    private HashTable<string, Game> games_table;
 
     public LibraryModel model { get; private set; }
 
@@ -36,13 +36,13 @@ public class Highscore.Library : Object {
 
     public async void load_games () {
         var games = new ListStore (typeof (Game));
-        var games_set = new GenericSet<Game> (Game.hash, Game.equal);
+        var games_table = new HashTable<string, Game> (str_hash, str_equal);
 
         new Thread<void> ("library-load-thread", () => {
             try {
                 database.load_games (game => {
                     games.append (game);
-                    games_set.add (game);
+                    games_table[game.uid] = game;
                 });
             } catch (DatabaseError e) {
                 critical ("Failed to load games from the database: %s", e.message);
@@ -55,7 +55,7 @@ public class Highscore.Library : Object {
 
         model.set_games (games);
         this.games = games;
-        this.games_set = games_set;
+        this.games_table = games_table;
     }
 
     public async void rescan (ScanProgressCallback? callback) {
@@ -64,13 +64,13 @@ public class Highscore.Library : Object {
         var library_dir = File.new_for_path (library_path);
 
         var new_games = new ListStore (typeof (Game));
-        var new_games_set = new GenericSet<Game> (Game.hash, Game.equal);
+        var new_games_table = new HashTable<string, Game> (str_hash, str_equal);
         uint n_games = 0;
 
         new Thread<void> ("library-scan-thread", () => {
             var scanner = new GameScanner (library_dir, game => {
                 new_games.append (game);
-                new_games_set.add (game);
+                new_games_table[game.uid] = game;
 
                 try {
                     if (has_game (game) || !database.add_game (game))
@@ -148,7 +148,7 @@ public class Highscore.Library : Object {
 
         model.set_games (new_games);
         games = new_games;
-        games_set = new_games_set;
+        games_table = new_games_table;
     }
 
     public async void invalidate_cover_cache (Game game) throws Error {
@@ -211,10 +211,17 @@ public class Highscore.Library : Object {
     }
 
     public bool has_game (Game game) {
-        if (games_set == null)
+        if (games_table == null)
             return false;
 
-        return game in games_set;
+        return game.uid in games_table;
+    }
+
+    public Game? find_game_by_uid (string uid) {
+        if (games_table == null)
+            return null;
+
+        return games_table[uid];
     }
 
     public async void import_game (Game game) throws Error {
@@ -323,7 +330,7 @@ public class Highscore.Library : Object {
         database.add_game (imported_game);
 
         uint pos = games.insert_sorted (imported_game, (CompareDataFunc<Object>) Game.compare_id);
-        games_set.add (imported_game);
+        games_table[imported_game.uid] = imported_game;
 
         model.items_changed (pos, 0, 1);
     }

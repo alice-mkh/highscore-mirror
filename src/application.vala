@@ -8,7 +8,7 @@ public class Highscore.Application : Adw.Application {
     public Application () {
         Object (
             application_id: Config.APPLICATION_ID,
-            flags: ApplicationFlags.HANDLES_OPEN
+            flags: ApplicationFlags.HANDLES_OPEN | ApplicationFlags.HANDLES_COMMAND_LINE
         );
     }
 
@@ -23,6 +23,15 @@ public class Highscore.Application : Adw.Application {
         set_accels_for_action ("app.open",        {"<primary>o"});
         set_accels_for_action ("app.preferences", {"<primary>comma"});
         set_accels_for_action ("app.quit",        {"<primary>q"});
+
+        OptionEntry[] options = {
+            { "uid",            'u',  NONE, STRING,         null, N_("Launch the game with specified uid") },
+            { "search",         's',  NONE, STRING,         null, N_("Show games with the given filter") },
+            { "version",        'v',  NONE, NONE,           null, N_("Show the current version of Highscore") },
+            { OPTION_REMAINING, 0,    NONE, FILENAME_ARRAY, null, null, N_("[FILE…]") },
+            { null }
+        };
+        add_main_option_entries (options);
     }
 
     protected override void startup () {
@@ -31,6 +40,63 @@ public class Highscore.Application : Adw.Application {
         base.startup ();
 
         style_manager.color_scheme = PREFER_DARK;
+    }
+
+    protected override int handle_local_options (VariantDict options) {
+        if (options.contains ("version")) {
+            print ("%s\n", Config.VERSION);
+            return 0;
+        }
+
+        return -1;
+    }
+
+    public override int command_line (ApplicationCommandLine command_line) {
+        var options = command_line.get_options_dict ();
+
+        if (options.contains ("uid")) {
+            var uid_value = options.lookup_value ("uid", VariantType.STRING);
+            var uid = uid_value.get_string ();
+
+            hold ();
+            run_by_uid.begin (uid, () => {
+                release ();
+            });
+
+            return 0;
+        }
+
+        if (options.contains ("search")) {
+            var search_value = options.lookup_value (
+                "search", VariantType.STRING
+            );
+            var search_terms = search_value.get_string ();
+
+            activate ();
+            main_window.run_search (search_terms);
+
+            return 0;
+        }
+
+        if (options.contains (OPTION_REMAINING)) {
+            File[] files = {};
+
+            var remaining_value = options.lookup_value (
+                OPTION_REMAINING, VariantType.BYTESTRING_ARRAY
+            );
+            var remaining = remaining_value.get_bytestring_array ();
+
+            foreach (var filename in remaining)
+                files += command_line.create_file_for_arg (filename);
+
+            open (files, "");
+
+            return 0;
+        }
+
+        activate ();
+
+        return 0;
     }
 
     protected override void activate () {
@@ -163,6 +229,36 @@ public class Highscore.Application : Adw.Application {
         var window = new StandaloneWindow (this);
 
         window.run_game.begin (game, window.present);
+    }
+
+    private async void run_by_uid (string uid) {
+        yield load_games ();
+
+        var game = Library.get_instance ().find_game_by_uid (uid);
+
+        if (game == null) {
+            print ("No game found with uid: %s\n", uid);
+            return;
+        }
+
+        if (try_focus_existing_window (game))
+            return;
+
+        if (main_window == null) {
+            var win = new MainWindow (this);
+            main_window = win;
+
+            main_window.show_games ();
+        }
+
+        if (main_window != null && main_window.running_game == null) {
+            yield main_window.run_game (game);
+            main_window.present ();
+
+            return;
+        }
+
+        run_game_standalone (game);
     }
 
     private Game create_game_from_file (File file) throws Error {

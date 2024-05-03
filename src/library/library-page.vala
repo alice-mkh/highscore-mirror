@@ -570,4 +570,10 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         if (split_view.collapsed)
             split_view.show_sidebar = false;
     }
+
+    public void run_search (string terms) {
+        search_entry.text = terms;
+        search_entry.set_position (-1);
+        search_bar.search_mode_enabled = true;
+    }
 }

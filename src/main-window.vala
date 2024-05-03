@@ -64,4 +64,12 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     public void show_games () {
         library_page.show_games ();
     }
+
+    public void run_search (string terms) {
+        library_page.run_search (terms);
+    }
+
+    public async void run_game (Game game) {
+        yield game_activated_cb (game);
+    }
 }
