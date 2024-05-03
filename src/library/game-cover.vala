@@ -10,16 +10,14 @@ private class Highscore.GameCover : Gtk.Widget {
             if (game == value)
                 return;
 
-            if (game != null) {
+            if (game != null)
                 game.cover_changed.disconnect (reload_cover_cb);
-            }
 
             _game = value;
 
             if (game != null) {
                 empty.icon_name = game.platform.icon_name;
-                empty.visible = true;
-                cover.visible = false;
+                stack.visible_child = empty;
 
                 reload_cover_cb ();
 
@@ -32,6 +30,7 @@ private class Highscore.GameCover : Gtk.Widget {
 
     public bool width_for_height { get; set; }
 
+    private Gtk.Stack stack;
     private Gtk.Image empty;
     private Gtk.Image cover;
 
@@ -41,17 +40,23 @@ private class Highscore.GameCover : Gtk.Widget {
     construct {
         overflow = HIDDEN;
 
+        stack = new Gtk.Stack () {
+            transition_type = CROSSFADE,
+        };
+
         empty = new Gtk.Image () {
             halign = CENTER,
             valign = CENTER,
         };
         empty.add_css_class ("empty");
-        empty.set_parent (this);
+        stack.add_child (empty);
 
-        cover = new Gtk.Image () {
-            visible = false,
-        };
-        cover.set_parent (this);
+        cover = new Gtk.Image ();
+        stack.add_child (cover);
+
+        stack.visible_child = empty;
+
+        stack.set_parent (this);
 
         notify["width-for-height"].connect (queue_resize);
         notify["scale-factor"].connect (reload_cover_cb);
@@ -76,8 +81,7 @@ private class Highscore.GameCover : Gtk.Widget {
 
         cover.paintable = texture;
 
-        empty.visible = texture == null;
-        cover.visible = texture != null;
+        stack.visible_child = (texture == null) ? empty : cover;
     }
 
     protected override void map () {
@@ -109,13 +113,10 @@ private class Highscore.GameCover : Gtk.Widget {
     }
 
     protected override void dispose () {
-        if (empty != null) {
-            empty.unparent ();
+        if (stack != null) {
+            stack.unparent ();
+            stack = null;
             empty = null;
-        }
-
-        if (cover != null) {
-            cover.unparent ();
             cover = null;
         }
 
@@ -137,12 +138,7 @@ private class Highscore.GameCover : Gtk.Widget {
         out int minimum_baseline,
         out int natural_baseline
     ) {
-        if (empty.visible)
-            empty.measure (orientation, for_size, out minimum, null, null, null);
-        else if (cover.visible)
-            cover.measure (orientation, for_size, out minimum, null, null, null);
-        else
-            minimum = 0;
+        stack.measure (orientation, for_size, out minimum, null, null, null);
 
         minimum = int.max (minimum, 64);
 
@@ -155,10 +151,6 @@ private class Highscore.GameCover : Gtk.Widget {
     }
 
     protected override void size_allocate (int width, int height, int baseline) {
-        if (empty.visible)
-            empty.allocate (width, height, baseline, null);
-
-        if (cover.visible)
-            cover.allocate (width, height, baseline, null);
+        stack.allocate (width, height, baseline, null);
    }
 }
