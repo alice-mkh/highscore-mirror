@@ -1,5 +1,75 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
+    public Platform? platform { get; construct; }
+
+    private Gtk.Button firmware_button;
+
+    public LibrarySidebarRow (Platform? platform) {
+        Object (platform: platform);
+    }
+
+    construct {
+        height_request = 44;
+
+        string name, icon_name;
+
+        if (platform != null) {
+            name = platform.name;
+            icon_name = platform.icon_name;
+        } else {
+            name = _("All Games");
+            icon_name = "all-games-symbolic";
+        }
+
+        var icon = new Gtk.Image.from_icon_name (icon_name) {
+            pixel_size = 24,
+        };
+        icon.add_css_class ("sidebar-icon");
+
+        var label = new Gtk.Label (name) {
+            xalign = 0,
+            ellipsize = END,
+            hexpand = true,
+        };
+
+        var box = new Gtk.Box (HORIZONTAL, 12) {
+            margin_start = 3,
+        };
+        box.append (icon);
+        box.append (label);
+
+        child = box;
+
+        if (platform != null && platform.firmware_list != null) {
+            firmware_button = new Gtk.Button.from_icon_name ("dialog-warning-symbolic") {
+                visible = false,
+                valign = CENTER,
+                tooltip_text = _("Firmware Missing"),
+                action_name = "library.open-firmware-preferences",
+            };
+            firmware_button.add_css_class ("sidebar-button");
+
+            box.append (firmware_button);
+
+            update_firmware_icon ();
+
+            platform.firmware_list.changed.connect (update_firmware_icon);
+        }
+    }
+
+    private void update_firmware_icon () {
+        try {
+            platform.firmware_list.check ();
+            firmware_button.visible = false;
+            tooltip_text = null;
+        } catch (Error e) {
+            firmware_button.visible = true;
+            tooltip_text = e.message;
+        }
+    }
+}
+
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/library/library-page.ui")]
 public class Highscore.LibraryPage : Adw.NavigationPage {
     public signal void game_activated (Game game);
@@ -27,7 +97,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     [GtkChild]
     private unowned GamepadHintBar gamepad_hint_bar;
 
-    private Gtk.ListBoxRow all_games_row;
+    private LibrarySidebarRow all_games_row;
 
     private Gtk.StringFilter search_filter;
     private Gtk.CustomFilter platform_filter;
@@ -191,17 +261,12 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         game_sorter = new Gtk.CustomSorter ((CompareDataFunc<Object>) Game.compare);
 
-        all_games_row = make_sidebar_row (null);
+        all_games_row = new LibrarySidebarRow (null);
         sidebar.append (all_games_row);
 
         var platforms = PlatformRegister.get_register ().get_all_platforms ();
-        foreach (var platform in platforms) {
-            var row = make_sidebar_row (platform);
-
-            row.set_data<Platform> ("platform", platform);
-
-            sidebar.append (row);
-        }
+        foreach (var platform in platforms)
+            sidebar.append (new LibrarySidebarRow (platform));
 
         sidebar.set_header_func ((row, before) => {
             if (before == all_games_row)
@@ -231,6 +296,14 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             self.rescan.begin ();
         });
 
+        install_action ("library.open-firmware-preferences", null, widget => {
+            var self = widget as LibraryPage;
+
+            var dialog = new PreferencesDialog ();
+            dialog.visible_page_name = "firmware";
+            dialog.present (self);
+        });
+
         install_property_action ("library.search", "search-mode");
 
         add_binding_action (
@@ -256,40 +329,6 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         can_type_to_search = false;
 
         search_bar.key_capture_widget = null;
-    }
-
-    private Gtk.ListBoxRow make_sidebar_row (Platform? platform) {
-        string name, icon_name;
-
-        if (platform != null) {
-            name = platform.name;
-            icon_name = platform.icon_name;
-        } else {
-            name = _("All Games");
-            icon_name = "all-games-symbolic";
-        }
-
-        var icon = new Gtk.Image.from_icon_name (icon_name) {
-            pixel_size = 24,
-        };
-        icon.add_css_class ("sidebar-icon");
-
-        var label = new Gtk.Label (name) {
-            xalign = 0,
-            ellipsize = END,
-        };
-
-        var box = new Gtk.Box (HORIZONTAL, 12) {
-            margin_start = 3,
-            margin_top = 9,
-            margin_bottom = 9,
-        };
-        box.append (icon);
-        box.append (label);
-
-        return new Gtk.ListBoxRow () {
-            child = box,
-        };
     }
 
     [GtkCallback]
@@ -404,14 +443,14 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     }
 
     private void show_platform (Gtk.ListBoxRow? row) {
+        var sidebar_row = row as LibrarySidebarRow;
+
         if (row == all_games_row || row == null) {
             current_platform = null;
             content_title.title = _("All Games");
         } else {
-            var platform = row.get_data<Platform> ("platform");
-
-            current_platform = platform;
-            content_title.title = platform.name;
+            current_platform = sidebar_row.platform;
+            content_title.title = sidebar_row.platform.name;
         }
 
         platform_filter.changed (DIFFERENT);
@@ -462,10 +501,10 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             if (row == all_games_row)
                 continue;
 
-            var platform = row.get_data<Platform> ("platform");
+            var sidebar_row = row as LibrarySidebarRow;
 
-            row.visible = platform in visible_platforms;
-            row.sensitive = platform in enabled_platforms;
+            row.visible = sidebar_row.platform in visible_platforms;
+            row.sensitive = sidebar_row.platform in enabled_platforms;
         }
 
         all_games_row.sensitive = enabled_platforms.length > 0;

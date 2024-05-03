@@ -82,8 +82,13 @@ game-cover .empty {
   min-width: 128px;
 }
 
-.sidebar-icon:disabled {
+.sidebar-icon:disabled,
+.sidebar-button:disabled {
   opacity: .385;
+}
+
+.sidebar-button {
+  opacity: .7;
 }
 
 game-cover {
