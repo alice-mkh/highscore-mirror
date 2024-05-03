@@ -18,6 +18,8 @@ private class Highscore.GameCover : Gtk.Widget {
             if (game != null) {
                 empty.icon_name = game.platform.icon_name;
                 stack.visible_child = empty;
+                cover1.paintable = null;
+                cover2.paintable = null;
 
                 reload_cover_cb ();
 
@@ -32,7 +34,8 @@ private class Highscore.GameCover : Gtk.Widget {
 
     private Gtk.Stack stack;
     private Gtk.Image empty;
-    private Gtk.Image cover;
+    private Gtk.Image cover1;
+    private Gtk.Image cover2;
 
     private uint map_idle_id;
     private Cancellable cancellable;
@@ -51,8 +54,11 @@ private class Highscore.GameCover : Gtk.Widget {
         empty.add_css_class ("empty");
         stack.add_child (empty);
 
-        cover = new Gtk.Image ();
-        stack.add_child (cover);
+        cover1 = new Gtk.Image ();
+        stack.add_child (cover1);
+
+        cover2 = new Gtk.Image ();
+        stack.add_child (cover2);
 
         stack.visible_child = empty;
 
@@ -79,9 +85,14 @@ private class Highscore.GameCover : Gtk.Widget {
             game, size, cancellable
         );
 
-        cover.paintable = texture;
+        if (texture == null) {
+            stack.visible_child = empty;
+        } else {
+            var new_cover = (stack.visible_child == cover1) ? cover2 : cover1;
 
-        stack.visible_child = (texture == null) ? empty : cover;
+            new_cover.paintable = texture;
+            stack.visible_child = new_cover;
+        }
     }
 
     protected override void map () {
@@ -117,7 +128,8 @@ private class Highscore.GameCover : Gtk.Widget {
             stack.unparent ();
             stack = null;
             empty = null;
-            cover = null;
+            cover1 = null;
+            cover2 = null;
         }
 
         base.dispose ();
