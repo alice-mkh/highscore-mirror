@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
 "POT-Creation-Date: 2024-04-27 22:25+0000\n"
-"PO-Revision-Date: 2024-05-03 09:05+0200\n"
+"PO-Revision-Date: 2024-05-03 09:12+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -124,7 +124,6 @@ msgid "Gray Colors"
 msgstr "Sive barve"
 
 #: data/platforms/virtual-boy.gschema.xml:19
-#, fuzzy
 msgid ""
 "Use gray instead of red when using left only, right only or side by side "
 "modes."
@@ -144,7 +143,6 @@ msgstr "Ali prikazati igro v pokončni usmerjenosti"
 #: data/org.gnome.World.Highscore2.metainfo.xml.in.in:11 runner/main.vala:11
 #: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:54
 #: src/standalone-window.ui:6
-#, fuzzy
 msgid "Highscore"
 msgstr "Visok rezultat"
 
@@ -202,9 +200,10 @@ msgid "Interframe Blending"
 msgstr "Zlivanje med sličicami"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:29
-#, fuzzy
 msgid "Whether to simulate screen ghosting for games that rely on it."
-msgstr "Ali simulirati prikazovanje zaslona za igre, ki se zanašajo nanj."
+msgstr ""
+"Ali simulirati prikazovanje zakasnitve slikovnih točk zaslona za igre, ki se "
+"zanašajo nanje."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:41
 msgid "Gamepad type"
@@ -385,9 +384,8 @@ msgstr "_Tipkovne bližnjice"
 
 #: src/display/display-page.ui:322 src/library/library-page.ui:292
 #: src/standalone-window.ui:62
-#, fuzzy
 msgid "_About Highscore"
-msgstr "_O programu Visokrezultat"
+msgstr "_O programu Visok rezultat"
 
 #: src/display/display-page.vala:236
 msgid "Failed to load save state"
@@ -932,9 +930,8 @@ msgstr "Navpična"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:62
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:38
-#, fuzzy
 msgid "Side by Side"
-msgstr "Slika ob sliki"
+msgstr "Eden ob drugem"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:67
 msgid "Single Screen"
