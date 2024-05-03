@@ -66,7 +66,7 @@ public class Highscore.CoverLoader : Object {
     private File get_cache_file (CoverRequest request) {
         var cache_path = Path.build_filename (
             LibraryUtils.get_cover_cache_dir ().get_path (),
-            @"$(request.size)",
+            request.size.to_string (),
             @"$(request.game.uid).png"
         );
 

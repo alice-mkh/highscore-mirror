@@ -628,7 +628,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         });
 
         snapshots_dialog.present (this);
-        snapshots_open = true; // TODO this doesn't work
+        snapshots_open = true;
 
         update_active ();
 
