@@ -14,6 +14,8 @@ public class Highscore.Firmware : Object {
     public string? md5 { get; set; }
     public string? sha512 { get; set; }
 
+    public signal void changed ();
+
     public Firmware (string id, string name) {
         Object (id: id, name: name);
     }

@@ -17,6 +17,19 @@ public class Highscore.Platform : Object {
 
     public Platform parent { get; set; }
 
+    private bool firmware_list_created;
+    private FirmwareList? _firmware_list;
+    public FirmwareList? firmware_list {
+        get {
+            if (!firmware_list_created) {
+                _firmware_list = FirmwareList.create (this);
+                firmware_list_created = true;
+            }
+
+            return _firmware_list;
+        }
+    }
+
     private string[] mime_types;
 
     public Platform (Hs.Platform platform, string id, string name, string mime_type) {

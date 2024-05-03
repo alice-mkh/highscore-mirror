@@ -1,9 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.FirmwareList : Object {
+public abstract class Highscore.FirmwareList : Object {
     public Platform platform { get; construct; }
 
     private Firmware[] firmware;
+
+    public signal void changed (Firmware firmware);
 
     construct {
         firmware = {};
@@ -15,18 +17,27 @@ public class Highscore.FirmwareList : Object {
 
     protected void add_firmware (Firmware firmware) {
         this.firmware += firmware;
+
+        firmware.changed.connect (() => {
+            changed (firmware);
+        });
     }
 
-    public static FirmwareList create (Platform platform) {
+    public static FirmwareList? create (Platform platform) {
         var type = platform.firmware_list_type;
 
         if (type == Type.NONE && platform.parent != null)
             type = platform.parent.firmware_list_type;
 
         if (type == Type.NONE)
-            type = typeof (FirmwareList);
+            return null;
 
         return Object.new (type, platform: platform) as FirmwareList;
+    }
+
+    public void check () throws Error {
+        foreach (var f in firmware)
+            f.check ();
     }
 
     public virtual async void load (string id, File file, Runner runner) throws Error {}

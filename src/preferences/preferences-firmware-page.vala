@@ -68,7 +68,10 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
 
         var platforms = PlatformRegister.get_register ().get_all_platforms ();
         foreach (var platform in platforms) {
-            var list = FirmwareList.create (platform);
+            var list = platform.firmware_list;
+            if (list == null)
+                continue;
+
             var firmware = list.get_firmware ();
 
             if (firmware.length == 0)
@@ -174,6 +177,8 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
                 show_toast (new Adw.Toast (e.message));
                 return;
             }
+
+            f.changed ();
 
             rows[f].installed = true;
 
