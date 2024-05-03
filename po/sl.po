@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-04-27 22:25+0000\n"
-"PO-Revision-Date: 2024-05-03 09:12+0200\n"
+"POT-Creation-Date: 2024-04-30 17:02+0000\n"
+"PO-Revision-Date: 2024-05-03 09:26+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -321,112 +321,108 @@ msgstr "Ali je samostojno okno celozaslonsko."
 msgid "No description"
 msgstr "Brez opisa"
 
-#: src/display/display-page.ui:34 src/display/display-page.ui:100
+#: src/display/display-page.ui:50 src/display/display-page.ui:116
 #: src/library/library-page.ui:6
 msgid "Library"
 msgstr "Knjižnica"
 
-#: src/display/display-page.ui:37 src/display/display-page.ui:103
-#: src/library/library-page.vala:501
+#: src/display/display-page.ui:53 src/display/display-page.ui:119
+#: src/library/library-page.vala:517
 msgid "Back"
 msgstr "Nazaj"
 
-#: src/display/display-page.ui:48 src/display/display-page.ui:114
+#: src/display/display-page.ui:64 src/display/display-page.ui:130
 msgid "_Add to Library"
 msgstr "_Dodaj v knjižnico"
 
-#: src/display/display-page.ui:59 src/display/display-page.ui:130
+#: src/display/display-page.ui:75 src/display/display-page.ui:146
 #: src/display/secondary-window.ui:37 src/display/secondary-window.ui:76
 msgid "Restore"
 msgstr "Obnovi"
 
-#: src/display/display-page.ui:79 src/display/display-page.ui:152
+#: src/display/display-page.ui:95 src/display/display-page.ui:168
 #: src/display/secondary-window.ui:50 src/display/secondary-window.ui:91
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
-#: src/display/display-page.ui:240 src/display/display-page.ui:275
+#: src/display/display-page.ui:260 src/display/display-page.ui:288
 msgid "_Reset"
 msgstr "Po_nastavi"
 
-#: src/display/display-page.ui:247 src/display/display-page.ui:282
-msgid "_Save State"
-msgstr "_Shrani stanje"
+#: src/display/display-page.ui:265 src/display/display-page.ui:293
+msgid "_Snapshots"
+msgstr "Zajemi zaslonske slike"
 
-#: src/display/display-page.ui:252 src/display/display-page.ui:287
-msgid "_Load State"
-msgstr "_Naloži stanje"
-
-#: src/display/display-page.ui:259 src/display/display-page.ui:294
+#: src/display/display-page.ui:272 src/display/display-page.ui:300
 #: src/display/secondary-window.ui:169
 msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
-#: src/display/display-page.ui:266 src/display/display-page.ui:301
+#: src/display/display-page.ui:279 src/display/display-page.ui:307
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "_Lastnosti"
 
-#: src/display/display-page.ui:308 src/library/library-page.ui:272
+#: src/display/display-page.ui:314 src/library/library-page.ui:272
 #: src/standalone-window.ui:48
 msgid "_Open Game"
 msgstr "_Odpri igro"
 
-#: src/display/display-page.ui:314 src/library/library-page.ui:284
+#: src/display/display-page.ui:320 src/library/library-page.ui:284
 #: src/standalone-window.ui:54
 msgid "_Preferences"
 msgstr "_Možnosti"
 
-#: src/display/display-page.ui:318 src/library/library-page.ui:288
+#: src/display/display-page.ui:324 src/library/library-page.ui:288
 #: src/standalone-window.ui:58
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: src/display/display-page.ui:322 src/library/library-page.ui:292
+#: src/display/display-page.ui:328 src/library/library-page.ui:292
 #: src/standalone-window.ui:62
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
 
-#: src/display/display-page.vala:236
+#: src/display/display-page.vala:268
 msgid "Failed to load save state"
 msgstr "Nalaganje shranjenega stanja ni uspelo"
 
-#: src/display/display-page.vala:324 src/display/display-page.vala:368
+#: src/display/display-page.vala:358 src/display/display-page.vala:402
 #: src/standalone-window.vala:46
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:325
+#: src/display/display-page.vala:359
 msgid "No matching core found"
 msgstr "Ujemajoče se jedro ni najdeno"
 
-#: src/display/display-page.vala:340 src/display/secondary-window.vala:163
+#: src/display/display-page.vala:374 src/display/secondary-window.vala:165
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:369
+#: src/display/display-page.vala:403
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:387
+#: src/display/display-page.vala:421
 msgid "Failed to load state"
 msgstr "Nalaganje shranjenega stanja ni uspelo"
 
-#: src/display/display-page.vala:389
+#: src/display/display-page.vala:423
 msgid "Failed to reset game"
 msgstr "Ponastavitev igre ni uspela"
 
-#: src/display/display-page.vala:474 src/display/secondary-window.vala:115
+#: src/display/display-page.vala:511 src/display/secondary-window.vala:117
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:476 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:513 src/display/secondary-window.vala:119
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:499 src/display/secondary-window.vala:129
+#: src/display/display-page.vala:536 src/display/secondary-window.vala:131
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -434,10 +430,14 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:528
+#: src/display/display-page.vala:565
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
+
+#: src/display/display-page.vala:606
+msgid "Snapshots"
+msgstr "Zajemi zaslonske slike"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
@@ -494,11 +494,11 @@ msgstr "Poskusite drugačno iskanje"
 msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
-#: src/library/library-page.vala:252 src/library/library-page.vala:393
+#: src/library/library-page.vala:268 src/library/library-page.vala:409
 msgid "All Games"
 msgstr "Vse igre"
 
-#: src/library/library-page.vala:308 src/welcome-dialog.vala:54
+#: src/library/library-page.vala:324 src/welcome-dialog.vala:54
 #, c-format
 msgid "%u game scanned"
 msgid_plural "%u games scanned"
@@ -507,7 +507,7 @@ msgstr[1] "%u preiskana igra"
 msgstr[2] "%u preiskani igri"
 msgstr[3] "%u preiskane igre"
 
-#: src/library/library-page.vala:497
+#: src/library/library-page.vala:513
 #: src/platforms/atari-2600/atari-2600-controls.vala:115
 #: src/platforms/atari-7800/atari-7800-controls.vala:63
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
@@ -522,7 +522,7 @@ msgstr[3] "%u preiskane igre"
 msgid "Select"
 msgstr "Izberi"
 
-#: src/library/library-page.vala:500
+#: src/library/library-page.vala:516
 #: src/platforms/pc-engine/pc-engine-controls.vala:20
 #: src/platforms/pc-engine/pc-engine-controls.vala:69
 msgid "Run"
@@ -654,7 +654,7 @@ msgstr "Svetlobna pištola"
 #: src/platforms/atari-7800/atari-7800-controls.vala:59
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
 #: src/platforms/master-system/master-system-controls.vala:45
-#: src/platforms/master-system/master-system-runner-delegate.vala:34
+#: src/platforms/master-system/master-system-runner-delegate.vala:33
 #: src/platforms/sg-1000/sg-1000-controls.vala:45
 #: src/platforms/sg-1000/sg-1000-runner-delegate.vala:7
 msgid "Pause"
@@ -734,7 +734,7 @@ msgstr "Game Boy Advance"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
 #: src/platforms/game-boy/game-boy-palette-switcher.ui:79
-#: src/platforms/game-boy/game-boy-properties.ui:29
+#: src/platforms/game-boy/game-boy-properties.ui:30
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -835,7 +835,7 @@ msgstr "%s (privzeto)"
 msgid "Requires reset"
 msgstr "Zahteva ponastavitev"
 
-#: src/platforms/game-boy/game-boy-properties.ui:32
+#: src/platforms/game-boy/game-boy-properties.ui:33
 msgid "_Enable Border"
 msgstr "_Omogoči robove"
 
