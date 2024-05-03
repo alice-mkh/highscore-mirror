@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
 "POT-Creation-Date: 2024-04-27 22:25+0000\n"
-"PO-Revision-Date: 2024-05-02 18:18+0200\n"
+"PO-Revision-Date: 2024-05-03 09:05+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -48,14 +48,12 @@ msgstr "Določa, ali naj bo prikazana obroba SGB (samo v načinih SGB in SGB2)"
 
 #: data/platforms/master-system.gschema.xml:6
 #: src/platforms/master-system/master-system-properties.ui:11
-#, fuzzy
 msgid "FM Audio"
-msgstr "FM zvok"
+msgstr "Zvok FM"
 
 #: data/platforms/master-system.gschema.xml:7
-#, fuzzy
 msgid "Whether to enable FM audio"
-msgstr "Omogočanje zvoka FM"
+msgstr "Ali želite omogočiti zvok FM"
 
 #: data/platforms/nintendo-ds.gschema.xml:13
 msgid "Layout Mode"
@@ -96,7 +94,6 @@ msgid "Rotate Clockwise"
 msgstr "Zasukaj v smeri urinega kazalca"
 
 #: data/platforms/nintendo-ds.gschema.xml:34
-#, fuzzy
 msgid ""
 "Rotate the screens clockwise instead of counterclockwise when using vertical "
 "screens mode with rotation enabled."
@@ -132,7 +129,7 @@ msgid ""
 "Use gray instead of red when using left only, right only or side by side "
 "modes."
 msgstr ""
-"Uporabite sivo namesto rdeče, če uporabljate samo levo, samo desno ali "
+"Uporabi sivo namesto rdeče, če uporabljate samo levo, samo desno ali "
 "vzporedno."
 
 #: data/platforms/wonderswan.gschema.xml:6
@@ -149,7 +146,7 @@ msgstr "Ali prikazati igro v pokončni usmerjenosti"
 #: src/standalone-window.ui:6
 #, fuzzy
 msgid "Highscore"
-msgstr "Visoka ocena"
+msgstr "Visok rezultat"
 
 #: data/org.gnome.World.Highscore2.desktop.in.in:4
 msgid "Retro game player"
@@ -201,9 +198,8 @@ msgid "Whether to smooth the game view."
 msgstr "Ali gladiti pogled igre."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:28 src/properties-dialog.ui:117
-#, fuzzy
 msgid "Interframe Blending"
-msgstr "Mešanje med sličicami"
+msgstr "Zlivanje med sličicami"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:29
 #, fuzzy
@@ -215,20 +211,16 @@ msgid "Gamepad type"
 msgstr "Vrsta igralne konzole"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:42
-#, fuzzy
 msgid "Determines the gamepad layout and button labels."
-msgstr "Določa postavitev igralne konzole in oznake gumbov."
+msgstr "Določa postavitev igralne konzole in oznak gumbov."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:48
-#, fuzzy
-#| msgid "Window maximized"
 msgid "Main window maximized"
-msgstr "Razpeto okno"
+msgstr "Razpeto glavno okno"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:49
-#, fuzzy
 msgid "Last maximized state for the main window."
-msgstr "Zadnje maksimizirano stanje glavnega okna."
+msgstr "Zadnje razpeto stanje glavnega okna."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:53
 msgid "Main window width"
@@ -255,55 +247,44 @@ msgid "Whether the main window is fullscreen."
 msgstr "Ali je glavno okno celozaslonsko."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:68
-#, fuzzy
-#| msgid "Window maximized"
 msgid "Secondary window maximized"
-msgstr "Razpeto okno"
+msgstr "Razpeto sekundarno okno"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:69
-#, fuzzy
 msgid "Last maximized state for secondary windows."
-msgstr "Zadnje maksimizirano stanje za sekundarna okna."
+msgstr "Zadnje razpeto stanje za sekundarna okna."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:73
-#, fuzzy
 msgid "Secondary window width"
-msgstr "Sekundarna širina okna"
+msgstr "Širina sekundarnega okna"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:74
 msgid "Last width for secondary windows."
 msgstr "Zadnja širina za sekundarna okna."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:78
-#, fuzzy
 msgid "Secondary window height"
-msgstr "Sekundarna višina okna"
+msgstr "Višina sekundarnega okna"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:79
-#, fuzzy
 msgid "Last height for secondary windows."
 msgstr "Zadnja višina za sekundarna okna."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:83
-#, fuzzy
 msgid "Secondary window fullscreen"
 msgstr "Sekundarno okno v celozaslonskem načinu"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:84
-#, fuzzy
-#| msgid "Whether the games should be displayed in full screen or not."
 msgid "Whether the secondary window is fullscreen."
-msgstr "Ali naj bo igra prikazana v celozaslonskem načinu."
+msgstr "Ali naj bo sekundarno okno v celozaslonskem načinu."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:88
-#, fuzzy
 msgid "Secondary window monitor"
-msgstr "Sekundarni monitor oken"
+msgstr "Zaslon za sekundarno okno"
 
 #: data/org.gnome.World.Highscore2.gschema.xml:89
-#, fuzzy
 msgid "The monitor secondary windows are fullscreened on."
-msgstr "Sekundarna okna monitorja so vklopljena na celotnem zaslonu."
+msgstr "Zaslon, na katerem so sekundarna okna na celotnem zaslonu."
 
 #: data/org.gnome.World.Highscore2.gschema.xml:93
 msgid "Standalone window maximized"
@@ -418,10 +399,8 @@ msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
 #: src/display/display-page.vala:325
-#, fuzzy
-#| msgid "No games found"
 msgid "No matching core found"
-msgstr "Ni najdenih iger"
+msgstr "Ujemajoče se jedro ni najdeno"
 
 #: src/display/display-page.vala:340 src/display/secondary-window.vala:163
 msgid "Game Crashed"
@@ -441,9 +420,9 @@ msgid "Failed to reset game"
 msgstr "Ponastavitev igre ni uspela"
 
 #: src/display/display-page.vala:474 src/display/secondary-window.vala:115
-#, fuzzy, c-format
+#, c-format
 msgid "%s – Paused"
-msgstr "%s je začasno ustavljen."
+msgstr "%s - začasno ustavljeno"
 
 #: src/display/display-page.vala:476 src/display/secondary-window.vala:117
 msgid "Paused"
@@ -522,13 +501,13 @@ msgid "All Games"
 msgstr "Vse igre"
 
 #: src/library/library-page.vala:308 src/welcome-dialog.vala:54
-#, fuzzy, c-format
+#, c-format
 msgid "%u game scanned"
 msgid_plural "%u games scanned"
-msgstr[0] "%u skenirana igra"
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%u preiskanih iger"
+msgstr[1] "%u preiskana igra"
+msgstr[2] "%u preiskani igri"
+msgstr[3] "%u preiskane igre"
 
 #: src/library/library-page.vala:497
 #: src/platforms/atari-2600/atari-2600-controls.vala:115
@@ -574,7 +553,6 @@ msgstr "3. ogenj"
 
 #. paddle
 #: src/platforms/atari-2600/atari-2600-controls.vala:47
-#, fuzzy
 msgid "Paddle"
 msgstr "Veslo"
 
@@ -605,17 +583,15 @@ msgstr "Vrsta televizorja"
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:38
 #: src/platforms/atari-7800/atari-7800-controls.vala:51
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:25
-#, fuzzy
 msgid "Left Difficulty"
-msgstr "Leva težava"
+msgstr "Zahtevnost leve"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:111
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:51
 #: src/platforms/atari-7800/atari-7800-controls.vala:55
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
-#, fuzzy
 msgid "Right Difficulty"
-msgstr "Pravilna težava"
+msgstr "Zahtevnost desne"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:119
 #: src/platforms/atari-7800/atari-7800-controls.vala:67
@@ -674,9 +650,8 @@ msgstr "Dva"
 
 #. lightgun
 #: src/platforms/atari-7800/atari-7800-controls.vala:44
-#, fuzzy
 msgid "Light Gun"
-msgstr "Lahka pištola"
+msgstr "Svetlobna pištola"
 
 #: src/platforms/atari-7800/atari-7800-controls.vala:59
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
@@ -698,9 +673,8 @@ msgstr "Premor"
 #: src/platforms/pc-engine/pc-engine-controls.vala:55
 #: src/platforms/sg-1000/sg-1000-controls.vala:8
 #: src/platforms/super-nes/super-nes-controls.vala:8
-#, fuzzy
 msgid "D-pad"
-msgstr "D-pad"
+msgstr "Tipkovnik D-pad"
 
 #: src/platforms/game-boy/game-boy-controls.vala:16
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:16
@@ -776,10 +750,8 @@ msgid "Grayscale"
 msgstr "Sivinsko"
 
 #: src/platforms/game-boy/game-boy-palette.vala:18
-#, fuzzy
-#| msgid "Game Boy"
 msgid "Game Boy Light"
-msgstr "Game Boy"
+msgstr "Game Boy Light"
 
 #. Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
 #: src/platforms/game-boy/game-boy-palette.vala:425
@@ -889,12 +861,10 @@ msgstr "R"
 #: src/platforms/pc-engine/pc-engine-controls.vala:7
 #: src/platforms/sg-1000/sg-1000-controls.vala:5
 #: src/platforms/super-nes/super-nes-controls.vala:5
-#, fuzzy
 msgid "Pad"
-msgstr "Drsna ploščica"
+msgstr "Ploščica z 2 gumboma (pad)"
 
 #: src/platforms/master-system/master-system-controls.vala:16
-#, fuzzy
 msgid "One / Start"
 msgstr "Ena / začetek"
 
@@ -910,14 +880,12 @@ msgstr "Možnost"
 
 #. Zapper
 #: src/platforms/nes/nes-controls.vala:50
-#, fuzzy
 msgid "Zapper"
 msgstr "Zapper"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:7
-#, fuzzy
 msgid "Control Stick"
-msgstr "Kontrolna palica"
+msgstr "Krmilna palica"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:24
 msgid "C (Up)"
@@ -951,11 +919,8 @@ msgstr "Zasukaj"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Show top screen"
 msgid "Swap Screens"
-msgstr "Pokaže zgornji zaslon"
+msgstr "Zamenjaj zaslone"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
 msgid "Screen Layout"
@@ -968,10 +933,8 @@ msgstr "Navpična"
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:62
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:38
 #, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Side by side"
 msgid "Side by Side"
-msgstr "|Slika ob sliki|"
+msgstr "Slika ob sliki"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:67
 msgid "Single Screen"
@@ -1003,9 +966,8 @@ msgstr "II"
 
 #. 6 button controller
 #: src/platforms/pc-engine/pc-engine-controls.vala:52
-#, fuzzy
 msgid "6 Button Pad"
-msgstr "6 gumbna ploščica"
+msgstr "6-gumbni kontrolnik"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:65
 msgid "III"
@@ -1038,12 +1000,10 @@ msgid "Y"
 msgstr "Y"
 
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:8
-#, fuzzy
 msgid "Left D-pad"
-msgstr "Levi D-pad"
+msgstr "Levi tipkovnik D-pad"
 
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:16
-#, fuzzy
 msgid "Right D-pad"
 msgstr "Desni tipkovnik D-pad"
 
@@ -1148,9 +1108,8 @@ msgstr "Nintendo (NES)"
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
 #: src/platforms/platform-register.vala:164
-#, fuzzy
 msgid "nes"
-msgstr "Nes"
+msgstr "nes"
 
 #: src/platforms/platform-register.vala:172
 msgid "Nintendo 64"
@@ -1291,10 +1250,8 @@ msgid "Edit Title…"
 msgstr "Uredi naslov …"
 
 #: src/properties-dialog.ui:103
-#, fuzzy
-#| msgid "Controllers"
 msgid "_Controls"
-msgstr "Kontrolniki"
+msgstr "_Kontrolniki"
 
 #: src/properties-dialog.vala:40
 msgid "Edit Title"
