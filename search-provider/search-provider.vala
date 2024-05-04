@@ -18,6 +18,8 @@ public class Highscore.SearchProvider : Gtk.Application {
 
     private HashTable<string, GameData?> game_data;
     private string[]? sizes;
+    private Sqlite.Database db;
+    private Sqlite.Statement statement;
 
     internal SearchProvider () {
         Object (
@@ -27,7 +29,7 @@ public class Highscore.SearchProvider : Gtk.Application {
         );
     }
 
-    private string[] search_games_in_db (string[] terms) {
+    construct {
         var db_path = Path.build_filename (
             Environment.get_user_data_dir (),
             "highscore",
@@ -36,19 +38,22 @@ public class Highscore.SearchProvider : Gtk.Application {
 
         var db_file = File.new_for_path (db_path);
         if (!db_file.query_exists ())
-            return {};
+            return;
 
-        Sqlite.Database db;
         if (Sqlite.Database.open (db_path, out db) != Sqlite.OK) {
             critical ("Couldn’t open the database for '%s'", db_path);
-            return {};
+            return;
         }
 
-        Sqlite.Statement statement;
         if (db.prepare_v2 (DB_QUERY, DB_QUERY.length, out statement) != Sqlite.OK) {
             critical ("Preparation failed: %s", db.errmsg ());
-            return {};
+            return;
         }
+    }
+
+    public string[] get_initial_result_set (string[] terms) throws Error {
+        if (statement == null)
+            return {};
 
         statement.reset ();
 
@@ -96,6 +101,18 @@ public class Highscore.SearchProvider : Gtk.Application {
         return results;
     }
 
+    public string[] get_subsearch_result_set (string[] previous_results, string[] terms) throws Error {
+        var terms_str = string.joinv (" ", terms).casefold ();
+
+        string[] results = {};
+        foreach (var uid in previous_results) {
+            if (terms_str in game_data[uid].title.casefold ())
+                results += uid;
+        }
+
+        return results;
+    }
+
     private async File? get_cover (string uid) throws Error {
         var cache_path = Path.build_filename (
             Environment.get_user_cache_dir (), "highscore", "covers"
@@ -133,32 +150,6 @@ public class Highscore.SearchProvider : Gtk.Application {
         }
 
         return null;
-    }
-
-    public async string[] get_initial_result_set (string[] terms) throws Error {
-        hold ();
-
-        var results = search_games_in_db (terms);
-
-        release ();
-
-        return results;
-    }
-
-    public async string[] get_subsearch_result_set (string[] previous_results, string[] terms) throws Error {
-        hold ();
-
-        var terms_str = string.joinv (" ", terms).casefold ();
-
-        string[] results = {};
-        foreach (var uid in previous_results) {
-            if (terms_str in game_data[uid].title.casefold ())
-                results += uid;
-        }
-
-        release ();
-
-        return results;
     }
 
     public async HashTable<string, Variant>[] get_result_metas (string[] results) throws Error {
@@ -201,8 +192,6 @@ public class Highscore.SearchProvider : Gtk.Application {
     }
 
     private void run_with_args (string[] run_args) {
-        hold ();
-
         try {
             string[] args = { "/app/bin/highscore" };
 
@@ -215,8 +204,6 @@ public class Highscore.SearchProvider : Gtk.Application {
         } catch (Error error) {
             critical ("Couldn't run Highscore: %s", error.message);
         }
-
-        release ();
     }
 
     protected override bool dbus_register (DBusConnection connection, string object_path) {
