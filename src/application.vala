@@ -58,8 +58,17 @@ public class Highscore.Application : Adw.Application {
             var uid_value = options.lookup_value ("uid", VariantType.STRING);
             var uid = uid_value.get_string ();
 
+            string? search_terms = null;
+
+            if (options.contains ("search")) {
+                var search_value = options.lookup_value (
+                    "search", VariantType.STRING
+                );
+                search_terms = search_value.get_string ();
+           }
+
             hold ();
-            run_by_uid.begin (uid, () => {
+            run_by_uid.begin (uid, search_terms, () => {
                 release ();
             });
 
@@ -231,7 +240,7 @@ public class Highscore.Application : Adw.Application {
         window.run_game.begin (game, window.present);
     }
 
-    private async void run_by_uid (string uid) {
+    private async void run_by_uid (string uid, string? search_terms) {
         yield load_games ();
 
         var game = Library.get_instance ().find_game_by_uid (uid);
@@ -252,6 +261,9 @@ public class Highscore.Application : Adw.Application {
         }
 
         if (main_window != null && main_window.running_game == null) {
+            if (search_terms != null)
+                main_window.run_search (search_terms);
+
             yield main_window.run_game (game);
             main_window.present ();
 

@@ -193,7 +193,7 @@ public class Highscore.SearchProvider : Gtk.Application {
     }
 
     public void activate_result (string uid, string[] terms, uint32 timestamp) throws Error {
-        run_with_args ({ "--uid", uid });
+        run_with_args ({ "--uid", uid, "--search", string.joinv (" ", terms) });
     }
 
     public void launch_search (string[] terms, uint32 timestamp) throws Error {
@@ -204,7 +204,7 @@ public class Highscore.SearchProvider : Gtk.Application {
         hold ();
 
         try {
-            string[] args = { "highscore" };
+            string[] args = { "/app/bin/highscore" };
 
             foreach (var arg in run_args)
                 args += arg;
