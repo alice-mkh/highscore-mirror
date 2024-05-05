@@ -3,7 +3,7 @@
 public class Highscore.Gamepad : Object {
     public signal void button_pressed (Button button);
     public signal void button_released (Button button);
-    public signal void analog_moved (Analog analog, double x, double y);
+    public signal void stick_moved (Stick stick, double x, double y);
 
     private struct ButtonData {
         string id;
@@ -57,7 +57,7 @@ public class Highscore.Gamepad : Object {
 
     public const int N_BUTTONS = 17;
 
-    private struct AnalogData {
+    private struct StickData {
         string id;
         string x_sdl_name;
         string y_sdl_name;
@@ -66,44 +66,44 @@ public class Highscore.Gamepad : Object {
         Button button;
     }
 
-    public enum Analog {
+    public enum Stick {
         LEFT, RIGHT;
 
         public string get_id () {
-            return ANALOG_DATA[this].id;
+            return STICK_DATA[this].id;
         }
 
         public int get_x_code () {
-            return ANALOG_DATA[this].x_code;
+            return STICK_DATA[this].x_code;
         }
 
         public int get_y_code () {
-            return ANALOG_DATA[this].y_code;
+            return STICK_DATA[this].y_code;
         }
 
         public string get_x_sdl_name () {
-            return ANALOG_DATA[this].x_sdl_name;
+            return STICK_DATA[this].x_sdl_name;
         }
 
         public string get_y_sdl_name () {
-            return ANALOG_DATA[this].y_sdl_name;
+            return STICK_DATA[this].y_sdl_name;
         }
 
         public Button get_button () {
-            return ANALOG_DATA[this].button;
+            return STICK_DATA[this].button;
         }
 
-        public static Analog[] all () {
+        public static Stick[] all () {
             return { LEFT, RIGHT };
         }
     }
 
-    private const AnalogData[] ANALOG_DATA = {
+    private const StickData[] STICK_DATA = {
         { "left",  "leftx",  "lefty",  Linux.Input.ABS_X,  Linux.Input.ABS_Y,  L3 },
         { "right", "rightx", "righty", Linux.Input.ABS_RX, Linux.Input.ABS_RY, R3 },
     };
 
-    public const int N_ANALOGS = 2;
+    public const int N_STICKS = 2;
 
     public Manette.Device device { get; construct; }
 
@@ -123,7 +123,7 @@ public class Highscore.Gamepad : Object {
             button_mapping[button.get_code ()] = button;
 
         buttons = new bool[N_BUTTONS];
-        axes = new double[N_ANALOGS * 2];
+        axes = new double[N_STICKS * 2];
 
         device.button_press_event.connect (button_pressed_cb);
         device.button_release_event.connect (button_released_cb);
@@ -144,12 +144,12 @@ public class Highscore.Gamepad : Object {
         return buttons[button];
     }
 
-    public double get_analog_x (Analog analog) {
-        return axes[analog * 2];
+    public double get_stick_x (Stick stick) {
+        return axes[stick * 2];
     }
 
-    public double get_analog_y (Analog analog) {
-        return axes[analog * 2 + 1];
+    public double get_stick_y (Stick stick) {
+        return axes[stick * 2 + 1];
     }
 
     public bool get_supports_rumble () {
@@ -199,26 +199,26 @@ public class Highscore.Gamepad : Object {
         if (!event.get_absolute (out axis, out value))
             return;
 
-        Analog? analog = null;
+        Stick? stick = null;
         bool y = false;
 
-        foreach (var a in Analog.all ()) {
+        foreach (var a in Stick.all ()) {
             var x_code = a.get_x_code ();
             var y_code = a.get_y_code ();
 
             if (axis == x_code || axis == y_code) {
-                analog = a;
+                stick = a;
                 y = axis == y_code;
                 break;
             }
         }
 
-        if (analog == null)
+        if (stick == null)
             return;
 
-        axes[analog * 2 + (y ? 1 : 0)] = value;
+        axes[stick * 2 + (y ? 1 : 0)] = value;
 
-        analog_moved (analog, axes[analog * 2], axes[analog * 2 + 1]);
+        stick_moved (stick, axes[stick * 2], axes[stick * 2 + 1]);
     }
 
     public Settings create_settings () {

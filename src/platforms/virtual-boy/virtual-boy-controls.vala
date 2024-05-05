@@ -58,8 +58,8 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
         gamepad_mapping.map_button (R,      "r");
         gamepad_mapping.map_button (SELECT, "select");
         gamepad_mapping.map_button (START,  "start");
-        gamepad_mapping.map_analog (LEFT,   "ldpad");
-        gamepad_mapping.map_analog (RIGHT,  "rdpad");
+        gamepad_mapping.map_stick (LEFT,   "ldpad");
+        gamepad_mapping.map_stick (RIGHT,  "rdpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

@@ -4,7 +4,7 @@ public abstract class Highscore.Control : Object {
     public enum ControlType {
         BUTTON,
         DPAD,
-        ANALOG,
+        STICK,
     }
 
     public string id { get; construct; }

@@ -6,7 +6,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
 
     public signal void button_clicked (Gamepad.Button button, int x, int y);
     public signal void dpad_clicked (int x, int y);
-    public signal void analog_clicked (Gamepad.Analog analog, int x, int y);
+    public signal void stick_clicked (Gamepad.Stick stick, int x, int y);
 
     private Rsvg.Handle? handle;
     private Rsvg.Rectangle viewport;
@@ -19,7 +19,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             if (gamepad != null) {
                 gamepad.button_pressed.disconnect (button_changed);
                 gamepad.button_released.disconnect (button_changed);
-                gamepad.analog_moved.disconnect (queue_draw);
+                gamepad.stick_moved.disconnect (queue_draw);
             }
 
             _gamepad = value;
@@ -27,7 +27,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             if (gamepad != null) {
                 gamepad.button_pressed.connect (button_changed);
                 gamepad.button_released.connect (button_changed);
-                gamepad.analog_moved.connect (queue_draw);
+                gamepad.stick_moved.connect (queue_draw);
             }
         }
     }
@@ -185,11 +185,11 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             draw_element (snapshot, button.get_id (), fg_color, transform);
         }
 
-        // Draw analogs
-        foreach (var analog in Gamepad.Analog.all ()) {
-            float x = (float) gamepad.get_analog_x (analog);
-            float y = (float) gamepad.get_analog_y (analog);
-            string id = analog.get_id ();
+        // Draw sticks
+        foreach (var stick in Gamepad.Stick.all ()) {
+            float x = (float) gamepad.get_stick_x (stick);
+            float y = (float) gamepad.get_stick_y (stick);
+            string id = stick.get_id ();
             string base_id = @"$id-base";
 
             try {
@@ -206,7 +206,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             float scale = (float) Adw.lerp (
                 1,
                 PRESSED_BUTTON_SCALE,
-                button_animations[analog.get_button ()].value
+                button_animations[stick.get_button ()].value
             );
 
             var transform = new Gsk.Transform ();
@@ -336,13 +336,13 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             }
         }
 
-        foreach (var analog in Gamepad.Analog.all ()) {
-            string id = analog.get_id ();
+        foreach (var stick in Gamepad.Stick.all ()) {
+            string id = stick.get_id ();
             id = @"$id-base";
 
             if (is_within (id, x, y)) {
                 get_center (id, out center_x, out center_y);
-                analog_clicked (analog, center_x, center_y);
+                stick_clicked (stick, center_x, center_y);
                 return;
             }
         }

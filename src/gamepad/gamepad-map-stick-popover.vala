@@ -1,12 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadMapAnalogPopover : GamepadMapPopover {
-    public Gamepad.Analog analog { get; construct; }
+public class Highscore.GamepadMapStickPopover : GamepadMapPopover {
+    public Gamepad.Stick stick { get; construct; }
 
     private unowned Gtk.Stack stack;
 
-    public GamepadMapAnalogPopover (GamepadMappingEditor editor, GamepadType gamepad_type, Gamepad.Analog analog) {
-        Object (editor: editor, gamepad_type: gamepad_type, analog: analog);
+    public GamepadMapStickPopover (GamepadMappingEditor editor, GamepadType gamepad_type, Gamepad.Stick stick) {
+        Object (editor: editor, gamepad_type: gamepad_type, stick: stick);
     }
 
     private void add_button_page (
@@ -34,8 +34,8 @@ public class Highscore.GamepadMapAnalogPopover : GamepadMapPopover {
         string tooltip,
         string label
     ) {
-        var section = new GamepadMapAxisSection (
-            editor, analog, horiz, icon_name, label
+        var section = new GamepadMapStickSection (
+            editor, stick, horiz, icon_name, label
         );
 
         var page = stack.add_child (section);
@@ -67,7 +67,7 @@ public class Highscore.GamepadMapAnalogPopover : GamepadMapPopover {
         );
 
         add_button_page (
-            analog.get_button (), "gamepad-map-button-symbolic",
+            stick.get_button (), "gamepad-map-button-symbolic",
             _("Press"), _("Press the stick")
         );
 
@@ -84,8 +84,8 @@ public class Highscore.GamepadMapAnalogPopover : GamepadMapPopover {
     protected override void gamepad_event_cb (Manette.Event event) {
         var child = stack.visible_child;
 
-        if (child is GamepadMapAxisSection) {
-            var section = child as GamepadMapAxisSection;
+        if (child is GamepadMapStickSection) {
+            var section = child as GamepadMapStickSection;
 
             section.gamepad_event_cb (event);
         }

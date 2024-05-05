@@ -4,7 +4,7 @@ public class Highscore.GamepadController : Adw.Bin {
     private const int REPEAT_DELAY = 200;
     private const int REPEAT_INTERVAL_SLOW = 250;
     private const int REPEAT_INTERVAL_FAST = 50;
-    private const double ANALOG_DEADZONE = 0.3;
+    private const double STICK_DEADZONE = 0.3;
 
     public signal void navigate (InputDirection direction);
     public signal void select ();
@@ -28,8 +28,8 @@ public class Highscore.GamepadController : Adw.Bin {
 
     private bool dpad_pressed[InputDirection.N_DIRECTIONS];
 
-    private InputDirection? analog_direction;
-    private double analog_distance;
+    private InputDirection? stick_direction;
+    private double stick_distance;
 
     private bool input_enabled;
 
@@ -77,7 +77,7 @@ public class Highscore.GamepadController : Adw.Bin {
 
             gamepad.button_pressed.disconnect (button_pressed_cb);
             gamepad.button_released.disconnect (button_released_cb);
-            gamepad.analog_moved.disconnect (analog_moved_cb);
+            gamepad.stick_moved.disconnect (stick_moved_cb);
 
             widget.remove_css_class ("gamepad-available");
         }
@@ -95,7 +95,7 @@ public class Highscore.GamepadController : Adw.Bin {
 
             gamepad.button_pressed.connect (button_pressed_cb);
             gamepad.button_released.connect (button_released_cb);
-            gamepad.analog_moved.connect (analog_moved_cb);
+            gamepad.stick_moved.connect (stick_moved_cb);
 
             widget.add_css_class ("gamepad-available");
         }
@@ -148,28 +148,28 @@ public class Highscore.GamepadController : Adw.Bin {
         }
     }
 
-    private void analog_moved_cb (Gamepad.Analog analog, double x, double y) {
+    private void stick_moved_cb (Gamepad.Stick stick, double x, double y) {
         if (!input_enabled)
             return;
 
         double distance = Math.sqrt (x * x + y * y);
         double angle = Math.atan2 (y, x);
 
-        if (distance < ANALOG_DEADZONE) {
-            analog_direction = null;
-            analog_distance = 0;
+        if (distance < STICK_DEADZONE) {
+            stick_direction = null;
+            stick_distance = 0;
             return;
         }
 
         foreach (var dir in InputDirection.all ()) {
             if (AnalogUtils.is_pointing_at_direction (angle, 0, dir)) {
-                analog_direction = dir;
+                stick_direction = dir;
                 break;
             }
         }
 
         // Normalize to [0-1]
-        analog_distance = (distance - ANALOG_DEADZONE) / (1 - ANALOG_DEADZONE);
+        stick_distance = (distance - STICK_DEADZONE) / (1 - STICK_DEADZONE);
 
         start_repeat ();
     }
@@ -197,10 +197,10 @@ public class Highscore.GamepadController : Adw.Bin {
     private void repeat_cb () {
         int duration = REPEAT_INTERVAL_FAST;
 
-        if (analog_direction != null) {
-            navigate (analog_direction);
+        if (stick_direction != null) {
+            navigate (stick_direction);
 
-            double intensity = analog_distance.clamp (0, 1);
+            double intensity = stick_distance.clamp (0, 1);
 
             duration = (int) Math.round (Adw.lerp (
                 REPEAT_INTERVAL_SLOW, REPEAT_INTERVAL_FAST, intensity
@@ -209,7 +209,7 @@ public class Highscore.GamepadController : Adw.Bin {
             int n_directions = 0;
 
             foreach (var dir in InputDirection.all ()) {
-                if (dpad_pressed[dir] || dir == analog_direction) {
+                if (dpad_pressed[dir] || dir == stick_direction) {
                     navigate (dir);
                     n_directions++;
                 }
@@ -263,8 +263,8 @@ public class Highscore.GamepadController : Adw.Bin {
         foreach (var dir in InputDirection.all ())
             dpad_pressed[dir] = false;
 
-        analog_direction = null;
-        analog_distance = 0;
+        stick_direction = null;
+        stick_distance = 0;
 
         if (repeat_delay_cb_id > 0) {
             Source.remove (repeat_delay_cb_id);

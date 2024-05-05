@@ -25,9 +25,9 @@ public class Highscore.GamepadMappingEditor : Object {
         foreach (var button in Gamepad.Button.all ())
             ids += button.get_sdl_name ();
 
-        foreach (var analog in Gamepad.Analog.all ()) {
-            ids += analog.get_x_sdl_name ();
-            ids += analog.get_y_sdl_name ();
+        foreach (var stick in Gamepad.Stick.all ()) {
+            ids += stick.get_x_sdl_name ();
+            ids += stick.get_y_sdl_name ();
         }
 
         var mapping = gamepad.device.get_mapping ();

@@ -15,7 +15,7 @@ public class Highscore.GamepadType : Object {
 
     private string[] button_names;
     private string[] button_icons;
-    private string[] analog_names;
+    private string[] stick_names;
 
     public GamepadType (string id, string name) {
         Object (id: id, name: name);
@@ -24,14 +24,14 @@ public class Highscore.GamepadType : Object {
     construct {
         button_names = {};
         button_icons = {};
-        analog_names = {};
+        stick_names = {};
 
         foreach (var button in Gamepad.Button.all ()) {
             button_names += "Unknown";
             button_icons += "image-missing-symbolic";
         }
-        foreach (var analog in Gamepad.Analog.all ())
-            analog_names += "Unknown";
+        foreach (var stick in Gamepad.Stick.all ())
+            stick_names += "Unknown";
     }
 
     public static void init_types () {
@@ -56,8 +56,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (L3,     _("L"));
         type.add_button (R3,     _("R"));
         type.add_button (HOME,   _("XBox"));
-        type.add_analog (LEFT,   _("L"));
-        type.add_analog (RIGHT,  _("R"));
+        type.add_stick (LEFT,   _("L"));
+        type.add_stick (RIGHT,  _("R"));
         type.select_button = SOUTH;
         type.cancel_button = EAST;
         xbox_360 = type;
@@ -80,8 +80,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (L3,     _("LS"));
         type.add_button (R3,     _("RS"));
         type.add_button (HOME,   _("XBox"));
-        type.add_analog (LEFT,   _("L"));
-        type.add_analog (RIGHT,  _("R"));
+        type.add_stick (LEFT,   _("L"));
+        type.add_stick (RIGHT,  _("R"));
         type.select_button = SOUTH;
         type.cancel_button = EAST;
         xbox_one = type;
@@ -104,8 +104,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (L3,     _("L3"));
         type.add_button (R3,     _("R3"));
         type.add_button (HOME,   _("8BitDo"));
-        type.add_analog (LEFT,   _("L"));
-        type.add_analog (RIGHT,  _("R"));
+        type.add_stick (LEFT,   _("L"));
+        type.add_stick (RIGHT,  _("R"));
         type.select_button = EAST;
         type.cancel_button = SOUTH;
         eight_bitdo = type;
@@ -128,8 +128,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (L3,     _("Left Stick"));
         type.add_button (R3,     _("Right Stick"));
         type.add_button (HOME,   _("HOME"));
-        type.add_analog (LEFT,   _("Left Stick"));
-        type.add_analog (RIGHT,  _("Right Stick"));
+        type.add_stick (LEFT,   _("Left Stick"));
+        type.add_stick (RIGHT,  _("Right Stick"));
         type.select_button = EAST;
         type.cancel_button = SOUTH;
         switch_pro = type;
@@ -152,8 +152,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (L3,     _("L3"));
         type.add_button (R3,     _("R3"));
         type.add_button (HOME,   _("PlayStation"));
-        type.add_analog (LEFT,   _("Left Stick"));
-        type.add_analog (RIGHT,  _("Right Stick"));
+        type.add_stick (LEFT,   _("Left Stick"));
+        type.add_stick (RIGHT,  _("Right Stick"));
 
         // Translators: Up until PS5 PlayStation controllers used the ⭕ button
         // as select and the ❌ button as cancel in Japan, and the other way
@@ -209,8 +209,8 @@ public class Highscore.GamepadType : Object {
             button_icons[button] = @"gamepad-button-$icon_name-symbolic";
     }
 
-    protected void add_analog (Gamepad.Analog analog, string name) {
-        analog_names[analog] = name;
+    protected void add_stick (Gamepad.Stick stick, string name) {
+        stick_names[stick] = name;
     }
 
     public string get_button_name (Gamepad.Button button) {
@@ -221,8 +221,8 @@ public class Highscore.GamepadType : Object {
         return button_icons[button];
     }
 
-    public string get_analog_name (Gamepad.Analog analog) {
-        return analog_names[analog];
+    public string get_stick_name (Gamepad.Stick stick) {
+        return stick_names[stick];
     }
 
     public static GamepadType? detect (string name) {

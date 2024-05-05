@@ -46,7 +46,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         controller = new PlatformController ("paddle", _("Paddle"));
 
-        var knob = new AnalogControl ("knob", _("Knob"), true, false);
+        var knob = new StickControl ("knob", _("Knob"), true, false);
         knob.moved.connect (paddle_moved_cb);
         controller.add_control (knob);
 
@@ -63,7 +63,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_analog (LEFT,  "knob");
+        gamepad_mapping.map_stick (LEFT,  "knob");
         gamepad_mapping.map_button (LEFT,  "knob:left");
         gamepad_mapping.map_button (RIGHT, "knob:right");
         gamepad_mapping.map_button (SOUTH, "fire");
@@ -73,7 +73,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         controller = new PlatformController ("driving", _("Driving"));
 
-        knob = new AnalogControl ("knob", _("Knob"), true, false);
+        knob = new StickControl ("knob", _("Knob"), true, false);
         knob.moved.connect (driving_moved_cb);
         controller.add_control (knob);
 
@@ -90,7 +90,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_analog (LEFT,  "knob");
+        gamepad_mapping.map_stick (LEFT,  "knob");
         gamepad_mapping.map_button (LEFT,  "knob:left");
         gamepad_mapping.map_button (RIGHT, "knob:right");
         gamepad_mapping.map_button (SOUTH, "fire");

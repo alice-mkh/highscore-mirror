@@ -1,15 +1,15 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public class Highscore.AnalogHandler : ControlHandler {
+public class Highscore.StickHandler : ControlHandler {
     private Gee.HashSet<int>? pressed_keys;
     private HashTable<int, InputDirection> key_directions;
 
     private Gee.HashSet<GamepadButtonPair>? pressed_buttons;
     private HashTable<GamepadButtonPair, InputDirection> button_directions;
-    private double analog_x[Gamepad.N_ANALOGS];
-    private double analog_y[Gamepad.N_ANALOGS];
+    private double stick_x[Gamepad.N_STICKS];
+    private double stick_y[Gamepad.N_STICKS];
 
-    public AnalogHandler (Runner runner, uint player, Control control) {
+    public StickHandler (Runner runner, uint player, Control control) {
         this.runner = runner;
         this.player = player;
         this.control = control;
@@ -20,10 +20,10 @@ public class Highscore.AnalogHandler : ControlHandler {
         if (direction == null)
             return false;
 
-        var analog = control as AnalogControl;
-        if (!analog.enable_x && (direction == LEFT || direction == RIGHT))
+        var stick = control as StickControl;
+        if (!stick.enable_x && (direction == LEFT || direction == RIGHT))
             return false;
-        if (!analog.enable_y && (direction == UP || direction == DOWN))
+        if (!stick.enable_y && (direction == UP || direction == DOWN))
             return false;
 
         if (pressed_keys == null) {
@@ -40,10 +40,10 @@ public class Highscore.AnalogHandler : ControlHandler {
         if (direction == null)
             return false;
 
-        var analog = control as AnalogControl;
-        if (!analog.enable_x && (direction == LEFT || direction == RIGHT))
+        var stick = control as StickControl;
+        if (!stick.enable_x && (direction == LEFT || direction == RIGHT))
             return false;
-        if (!analog.enable_y && (direction == UP || direction == DOWN))
+        if (!stick.enable_y && (direction == UP || direction == DOWN))
             return false;
 
         if (pressed_buttons == null) {
@@ -59,7 +59,7 @@ public class Highscore.AnalogHandler : ControlHandler {
         return true;
     }
 
-    public override bool add_analog (Gamepad.Analog analog, InputDirection? direction, string? qualifier) {
+    public override bool add_stick (Gamepad.Stick stick, InputDirection? direction, string? qualifier) {
         assert (direction == null);
 
         return true;
@@ -89,15 +89,15 @@ public class Highscore.AnalogHandler : ControlHandler {
         notify_control ();
     }
 
-    public override void analog_moved (Gamepad.Analog analog, double x, double y) {
-        analog_x[analog] = x;
-        analog_y[analog] = y;
+    public override void stick_moved (Gamepad.Stick stick, double x, double y) {
+        stick_x[stick] = x;
+        stick_y[stick] = y;
 
         notify_control ();
     }
 
     private void notify_control () {
-        var analog = control as AnalogControl;
+        var stick = control as StickControl;
 
         double x = 0, y = 0;
 
@@ -125,9 +125,9 @@ public class Highscore.AnalogHandler : ControlHandler {
             y /= length;
         }
 
-        for (int i = 0; i < Gamepad.N_ANALOGS; i++) {
-            x += analog_x[i];
-            y += analog_y[i];
+        for (int i = 0; i < Gamepad.N_STICKS; i++) {
+            x += stick_x[i];
+            y += stick_y[i];
         }
 
         length = Math.sqrt (x * x + y * y);
@@ -136,11 +136,11 @@ public class Highscore.AnalogHandler : ControlHandler {
             y /= length;
         }
 
-        if (!analog.enable_x)
+        if (!stick.enable_x)
             x = 0;
-        if (!analog.enable_y)
+        if (!stick.enable_y)
             y = 0;
 
-        analog.moved (runner, player, x, y);
+        stick.moved (runner, player, x, y);
     }
 }

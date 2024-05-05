@@ -1,12 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadMapAxisSection : Adw.Bin {
+public class Highscore.GamepadMapStickSection : Adw.Bin {
     public const double DEADZONE = 0.5;
 
     public signal void save_and_close ();
 
     public GamepadMappingEditor editor { get; construct; }
-    public Gamepad.Analog analog { get; construct; }
+    public Gamepad.Stick stick { get; construct; }
     public bool horiz { get; construct; }
     public string icon_name { get; construct; }
     public string label { get; construct; }
@@ -14,14 +14,14 @@ public class Highscore.GamepadMapAxisSection : Adw.Bin {
     private unowned Gtk.Button unset_btn;
     private string sdl_name;
 
-    public GamepadMapAxisSection (
+    public GamepadMapStickSection (
         GamepadMappingEditor editor,
-        Gamepad.Analog analog,
+        Gamepad.Stick stick,
         bool horiz,
         string icon_name,
         string label
     ) {
-        Object (editor: editor, analog: analog, horiz: horiz, icon_name: icon_name, label: label);
+        Object (editor: editor, stick: stick, horiz: horiz, icon_name: icon_name, label: label);
     }
 
     construct {
@@ -32,7 +32,7 @@ public class Highscore.GamepadMapAxisSection : Adw.Bin {
             margin_end = 6,
         };
 
-        sdl_name = horiz ? analog.get_x_sdl_name () : analog.get_y_sdl_name ();
+        sdl_name = horiz ? stick.get_x_sdl_name () : stick.get_y_sdl_name ();
 
         var icon = new Gtk.Image.from_icon_name (icon_name) {
             pixel_size = 48,

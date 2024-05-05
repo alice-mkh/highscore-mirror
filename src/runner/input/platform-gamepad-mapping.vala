@@ -6,17 +6,17 @@ public class Highscore.PlatformGamepadMapping : Object {
         string control;
     }
 
-    public struct Analog {
-        Gamepad.Analog analog;
+    public struct Stick {
+        Gamepad.Stick stick;
         string control;
     }
 
     private Button[] buttons;
-    private Analog[] analogs;
+    private Stick[] sticks;
 
     construct {
         buttons = {};
-        analogs = {};
+        sticks = {};
     }
 
     public void map_button (Gamepad.Button button, string control) {
@@ -35,14 +35,14 @@ public class Highscore.PlatformGamepadMapping : Object {
         buttons += mapping;
     }
 
-    public void map_analog (Gamepad.Analog analog, string control) {
-        Analog mapping = { analog, control };
+    public void map_stick (Gamepad.Stick stick, string control) {
+        Stick mapping = { stick, control };
 
-        analogs += mapping;
+        sticks += mapping;
     }
 
-    public void map_analog_to_buttons (
-        Gamepad.Analog analog,
+    public void map_stick_to_buttons (
+        Gamepad.Stick stick,
         string? up,
         string? down,
         string? left,
@@ -55,16 +55,16 @@ public class Highscore.PlatformGamepadMapping : Object {
             right ?? ""
         );
 
-        Analog mapping = { analog, dest };
+        Stick mapping = { stick, dest };
 
-        analogs += mapping;
+        sticks += mapping;
     }
 
     public Button[] list_button_mappings () {
         return buttons;
     }
 
-    public Analog[] list_analog_mappings () {
-        return analogs;
+    public Stick[] list_stick_mappings () {
+        return sticks;
     }
 }

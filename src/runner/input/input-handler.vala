@@ -61,7 +61,7 @@ public class Highscore.InputHandler : Object {
     private void connect_gamepad (Gamepad gamepad) {
         gamepad.button_pressed.connect (gamepad_button_pressed_cb);
         gamepad.button_released.connect (gamepad_button_released_cb);
-        gamepad.analog_moved.connect (gamepad_analog_moved_cb);
+        gamepad.stick_moved.connect (gamepad_stick_moved_cb);
     }
 
     private void gamepad_button_pressed_cb (Gamepad gamepad, Gamepad.Button button) {
@@ -88,12 +88,12 @@ public class Highscore.InputHandler : Object {
         handler.button_released (button);
     }
 
-    private void gamepad_analog_moved_cb (Gamepad gamepad, Gamepad.Analog analog, double x, double y) {
+    private void gamepad_stick_moved_cb (Gamepad gamepad, Gamepad.Stick stick, double x, double y) {
         if (!running || paused)
             return;
 
         var handler = player_handlers[0];
-        handler.analog_moved (analog, x, y);
+        handler.stick_moved (stick, x, y);
     }
 
     public bool key_pressed (int keycode) {

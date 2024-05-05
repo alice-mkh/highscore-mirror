@@ -15,7 +15,7 @@ public class Highscore.PlayerHandler {
         public HashTable<Gamepad.Button, ControlHandler>? modifiers;
     }
 
-    private class AnalogData {
+    private class StickData {
         public ControlHandler? handler;
         public ControlHandler? direction_handlers[InputDirection.N_DIRECTIONS];
 
@@ -42,7 +42,7 @@ public class Highscore.PlayerHandler {
     private HashTable<int, ControlHandler> key_handlers;
     private HashTable<Gamepad.Button, ButtonData> button_data;
     private Gee.HashMultiMap<Gamepad.Button, Gamepad.Button> modifier_buttons;
-    private HashTable<Gamepad.Analog, AnalogData> analog_data;
+    private HashTable<Gamepad.Stick, StickData> stick_data;
 
     public PlayerHandler (
         InputHandler input_handler,
@@ -65,7 +65,7 @@ public class Highscore.PlayerHandler {
         key_handlers = new HashTable<int, ControlHandler> (direct_hash, direct_equal);
         button_data = new HashTable<Gamepad.Button, ButtonData> (direct_hash, direct_equal);
         modifier_buttons = new Gee.HashMultiMap<Gamepad.Button, Gamepad.Button> ();
-        analog_data = new HashTable<Gamepad.Analog, AnalogData> (direct_hash, direct_equal);
+        stick_data = new HashTable<Gamepad.Stick, StickData> (direct_hash, direct_equal);
 
         var controller = controls.get_controller (controller_type);
 
@@ -178,31 +178,31 @@ public class Highscore.PlayerHandler {
         foreach (var button in mapping.list_button_mappings ())
             load_button_mapping (controller, button.pair, button.control);
 
-        foreach (var analog in mapping.list_analog_mappings ()) {
-            if (analog.analog in analog_data) {
-                var analog_id = analog.analog.get_id ();
-                var control1 = analog_data[analog.analog].to_string ();
-                var control2 = analog.control;
+        foreach (var stick in mapping.list_stick_mappings ()) {
+            if (stick.stick in stick_data) {
+                var stick_id = stick.stick.get_id ();
+                var control1 = stick_data[stick.stick].to_string ();
+                var control2 = stick.control;
                 throw new MappingError.DUPLICATE_MAPPING (
-                    "Analog '%s' cannot be mapped to both '%s' and '%s'",
-                    analog_id, control1, control2
+                    "Stick '%s' cannot be mapped to both '%s' and '%s'",
+                    stick_id, control1, control2
                 );
             }
 
-            var mapping_parts = analog.control.split ("|");
+            var mapping_parts = stick.control.split ("|");
 
             if (mapping_parts.length != 1 && mapping_parts.length != InputDirection.N_DIRECTIONS) {
-                var analog_id = analog.analog.get_id ();
+                var stick_id = stick.stick.get_id ();
                 throw new MappingError.INVALID_MAPPING (
-                    "Analog %s can only be mapped to a single analog, single d-pad or %d buttons",
-                    analog_id, InputDirection.N_DIRECTIONS
+                    "Stick %s can only be mapped to a single stick, single d-pad or %d buttons",
+                    stick_id, InputDirection.N_DIRECTIONS
                 );
             }
 
             if (mapping_parts.length == 1)
-                load_analog_to_single_control_mapping (controller, analog.analog, mapping_parts[0]);
+                load_stick_to_single_control_mapping (controller, stick.stick, mapping_parts[0]);
             else
-                load_analog_to_buttons_mapping (controller, analog.analog, mapping_parts);
+                load_stick_to_buttons_mapping (controller, stick.stick, mapping_parts);
         }
     }
 
@@ -295,9 +295,9 @@ public class Highscore.PlayerHandler {
         }
     }
 
-    private void load_analog_to_single_control_mapping (
+    private void load_stick_to_single_control_mapping (
         PlatformController controller,
-        Gamepad.Analog analog,
+        Gamepad.Stick stick,
         string dest
     ) throws MappingError {
         var parts = dest.split (":", 2);
@@ -312,14 +312,14 @@ public class Highscore.PlayerHandler {
         }
 
         if (control.get_control_type () == BUTTON) {
-            var analog_id = analog.get_id ();
+            var stick_id = stick.get_id ();
             throw new MappingError.INVALID_MAPPING (
-                "Analog %s cannot be mapped to a single button", analog_id
+                "Stick %s cannot be mapped to a single button", stick_id
             );
         }
 
         var handler = ensure_handler (control);
-        if (!handler.add_analog (analog, null, qualifier)) {
+        if (!handler.add_stick (stick, null, qualifier)) {
             if (qualifier == null) {
                 throw new MappingError.INVALID_QUALIFIER (
                     "'%s' needs a qualifier", handler.get_id ()
@@ -332,20 +332,20 @@ public class Highscore.PlayerHandler {
             }
         }
 
-        AnalogData data = new AnalogData ();
+        StickData data = new StickData ();
         data.handler = handler;
 
-        analog_data[analog] = data;
+        stick_data[stick] = data;
     }
 
-    private void load_analog_to_buttons_mapping (
+    private void load_stick_to_buttons_mapping (
         PlatformController controller,
-        Gamepad.Analog analog,
+        Gamepad.Stick stick,
         string[] dest
     ) throws MappingError {
         assert (dest.length == InputDirection.N_DIRECTIONS);
 
-        AnalogData data = new AnalogData ();
+        StickData data = new StickData ();
 
         for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
             if (dest[i] == "") {
@@ -365,7 +365,7 @@ public class Highscore.PlayerHandler {
             }
 
             var handler = ensure_handler (control);
-            if (!handler.add_analog (analog, i, qualifier)) {
+            if (!handler.add_stick (stick, i, qualifier)) {
                 if (qualifier == null) {
                     throw new MappingError.INVALID_QUALIFIER (
                         "'%s' needs a qualifier", handler.get_id ()
@@ -381,7 +381,7 @@ public class Highscore.PlayerHandler {
             data.direction_handlers[i] = handler;
         }
 
-        analog_data[analog] = data;
+        stick_data[stick] = data;
     }
 
     public void button_pressed (Gamepad.Button button) {
@@ -501,14 +501,14 @@ public class Highscore.PlayerHandler {
         }
     }
 
-    public void analog_moved (Gamepad.Analog analog, double x, double y) {
-        var data = analog_data[analog];
+    public void stick_moved (Gamepad.Stick stick, double x, double y) {
+        var data = stick_data[stick];
 
         if (data == null)
             return;
 
         if (data.handler != null) {
-            data.handler.analog_moved (analog, x, y);
+            data.handler.stick_moved (stick, x, y);
             return;
         }
 
@@ -516,7 +516,7 @@ public class Highscore.PlayerHandler {
             if (data.direction_handlers[i] == null)
                 continue;
 
-            data.direction_handlers[i].analog_moved (analog, x, y);
+            data.direction_handlers[i].stick_moved (stick, x, y);
         }
     }
 
@@ -582,11 +582,11 @@ public class Highscore.PlayerHandler {
                 }
             }
 
-            foreach (var analog in analog_data.get_keys ()) {
-                var data = analog_data[analog];
+            foreach (var stick in stick_data.get_keys ()) {
+                var data = stick_data[stick];
 
                 if (data.handler != null)
-                    data.handler.analog_moved (analog, 0, 0);
+                    data.handler.stick_moved (stick, 0, 0);
 
                 if (data.direction_handlers != null) {
                     for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
@@ -595,10 +595,10 @@ public class Highscore.PlayerHandler {
                         if (handler == null)
                             continue;
 
-                        double x = active ? gamepad.get_analog_x (analog) : 0;
-                        double y = active ? gamepad.get_analog_y (analog) : 0;
+                        double x = active ? gamepad.get_stick_x (stick) : 0;
+                        double y = active ? gamepad.get_stick_y (stick) : 0;
 
-                        handler.analog_moved (analog, x, y);
+                        handler.stick_moved (stick, x, y);
                     }
                 }
             }

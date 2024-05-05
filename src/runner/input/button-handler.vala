@@ -1,10 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.ButtonHandler : ControlHandler {
-    private const double ANALOG_DEADZONE = 0.5;
+    private const double STICK_DEADZONE = 0.5;
     private const double DIAGONAL_AREA = Math.PI / 6;
 
-    private struct AnalogData {
+    private struct StickData {
         bool allowed_directions[InputDirection.N_DIRECTIONS];
         double x;
         double y;
@@ -20,7 +20,7 @@ public class Highscore.ButtonHandler : ControlHandler {
 
     private Gee.HashSet<int>? pressed_keys;
     private Gee.HashSet<GamepadButtonPair>? pressed_buttons;
-    private AnalogData? analogs[Gamepad.N_ANALOGS];
+    private StickData? sticks[Gamepad.N_STICKS];
 
     public ButtonHandler (Runner runner, uint player, Control control) {
         this.runner = runner;
@@ -51,14 +51,14 @@ public class Highscore.ButtonHandler : ControlHandler {
         return true;
     }
 
-    public override bool add_analog (Gamepad.Analog analog, InputDirection? direction, string? qualifier) {
+    public override bool add_stick (Gamepad.Stick stick, InputDirection? direction, string? qualifier) {
         assert (direction != null);
 
-        if (analogs[analog] == null)
-            analogs[analog] = {};
+        if (sticks[stick] == null)
+            sticks[stick] = {};
 
         InputDirection dir = direction;
-        analogs[analog].allowed_directions[dir] = true;
+        sticks[stick].allowed_directions[dir] = true;
 
         return true;
     }
@@ -107,23 +107,23 @@ public class Highscore.ButtonHandler : ControlHandler {
             notify_control ();
     }
 
-    public override void analog_moved (Gamepad.Analog analog, double x, double y) {
-        if (analogs[analog] == null)
+    public override void stick_moved (Gamepad.Stick stick, double x, double y) {
+        if (sticks[stick] == null)
             return;
 
-        analogs[analog].x = x;
-        analogs[analog].y = y;
+        sticks[stick].x = x;
+        sticks[stick].y = y;
 
         double length = Math.sqrt (x * x + y * y);
         double angle = Math.atan2 (y, x);
 
-        bool was_active = analogs[analog].active;
+        bool was_active = sticks[stick].active;
         bool active = false;
 
-        if (length > ANALOG_DEADZONE) {
+        if (length > STICK_DEADZONE) {
             for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
                 if (AnalogUtils.is_pointing_at_direction (angle, DIAGONAL_AREA, i) &&
-                    analogs[analog].is_direction_allowed (i)) {
+                    sticks[stick].is_direction_allowed (i)) {
                     active = true;
                     break;
                 }
@@ -133,17 +133,17 @@ public class Highscore.ButtonHandler : ControlHandler {
         if (was_active == active)
             return;
 
-        analogs[analog].active = active;
+        sticks[stick].active = active;
 
         notify_control ();
     }
 
     private bool is_active () {
-        for (int i = 0; i < Gamepad.N_ANALOGS; i++) {
-            if (analogs[i] == null)
+        for (int i = 0; i < Gamepad.N_STICKS; i++) {
+            if (sticks[i] == null)
                 continue;
 
-            if (analogs[i].active)
+            if (sticks[i].active)
                 return true;
         }
 

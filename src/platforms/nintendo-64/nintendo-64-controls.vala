@@ -4,9 +4,9 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
     construct {
         var controller = new PlatformController ("pad", "");
 
-        var analog = new AnalogControl ("stick", _("Control Stick"));
-        analog.moved.connect (control_stick_moved_cb);
-        controller.add_control (analog);
+        var stick = new StickControl ("stick", _("Control Stick"));
+        stick.moved.connect (control_stick_moved_cb);
+        controller.add_control (stick);
 
         ControlHelpers.add_dpad (
             controller, set_pressed,
@@ -54,7 +54,7 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_analog (LEFT,  "stick");
+        gamepad_mapping.map_stick (LEFT,  "stick");
         gamepad_mapping.map_button (UP,    "dpad:up");
         gamepad_mapping.map_button (DOWN,  "dpad:down");
         gamepad_mapping.map_button (LEFT,  "dpad:left");
@@ -69,7 +69,7 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         gamepad_mapping.map_button_with_modifier (R2, SOUTH, "c-down");
         gamepad_mapping.map_button_with_modifier (R2, WEST,  "c-left");
         gamepad_mapping.map_button_with_modifier (R2, EAST,  "c-right");
-        gamepad_mapping.map_analog_to_buttons (RIGHT, "c-up", "c-down", "c-left", "c-right");
+        gamepad_mapping.map_stick_to_buttons (RIGHT, "c-up", "c-down", "c-left", "c-right");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

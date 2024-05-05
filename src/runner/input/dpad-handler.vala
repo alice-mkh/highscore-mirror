@@ -1,10 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.DpadHandler : ControlHandler {
-    private const double ANALOG_DEADZONE = 0.5;
+    private const double STICK_DEADZONE = 0.5;
     private const double DIAGONAL_AREA = Math.PI / 4;
 
-    private struct AnalogData {
+    private struct StickData {
         bool active_directions[InputDirection.N_DIRECTIONS];
     }
 
@@ -19,7 +19,7 @@ public class Highscore.DpadHandler : ControlHandler {
     private Gee.HashSet<GamepadButtonPair>? left_buttons;
     private Gee.HashSet<GamepadButtonPair>? right_buttons;
     private HashTable<GamepadButtonPair, InputDirection> button_directions;
-    private AnalogData? analogs[Gamepad.N_ANALOGS];
+    private StickData? sticks[Gamepad.N_STICKS];
 
     public DpadHandler (Runner runner, uint player, Control control) {
         this.runner = runner;
@@ -101,11 +101,11 @@ public class Highscore.DpadHandler : ControlHandler {
         return true;
     }
 
-    public override bool add_analog (Gamepad.Analog analog, InputDirection? direction, string? qualifier) {
+    public override bool add_stick (Gamepad.Stick stick, InputDirection? direction, string? qualifier) {
         assert (direction == null);
 
-        if (analogs[analog] == null)
-            analogs[analog] = {};
+        if (sticks[stick] == null)
+            sticks[stick] = {};
 
         return true;
     }
@@ -164,22 +164,22 @@ public class Highscore.DpadHandler : ControlHandler {
             notify_control (direction);
     }
 
-    public override void analog_moved (Gamepad.Analog analog, double x, double y) {
-        var old_directions = analogs[analog].active_directions;
+    public override void stick_moved (Gamepad.Stick stick, double x, double y) {
+        var old_directions = sticks[stick].active_directions;
         double length = Math.sqrt (x * x + y * y);
         double angle = Math.atan2 (y, x);
 
         for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
-            bool active = length > ANALOG_DEADZONE &&
+            bool active = length > STICK_DEADZONE &&
                 AnalogUtils.is_pointing_at_direction (angle, DIAGONAL_AREA, i);
 
-            analogs[analog].active_directions[i] = active;
+            sticks[stick].active_directions[i] = active;
         }
 
         // We have to calculate all directions first, otherwise we might miss
         // the opposite direction being active
         for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
-            if (analogs[analog].active_directions[i] == old_directions[i])
+            if (sticks[stick].active_directions[i] == old_directions[i])
                 continue;
 
             notify_control (i);
@@ -187,11 +187,11 @@ public class Highscore.DpadHandler : ControlHandler {
     }
 
     private bool is_active (InputDirection direction) {
-        for (int i = 0; i < Gamepad.N_ANALOGS; i++) {
-            if (analogs[i] == null)
+        for (int i = 0; i < Gamepad.N_STICKS; i++) {
+            if (sticks[i] == null)
                 continue;
 
-            if (analogs[i].active_directions[direction])
+            if (sticks[i].active_directions[direction])
                 return true;
         }
 
