@@ -1,0 +1,9 @@
+.library .library-grid:focus-within:focus-visible child:selected game-cover,
+.library.gamepad-available:not(.focusing-sidebar) .library-grid child:selected game-cover {
+  outline: 5px solid @accent_color;
+}
+
+game-cover .empty {
+  color: inherit;
+  background: alpha(currentColor, .2);
+}

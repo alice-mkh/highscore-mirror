@@ -47,10 +47,7 @@ private class Highscore.GameCover : Gtk.Widget {
             transition_type = CROSSFADE,
         };
 
-        empty = new Gtk.Image () {
-            halign = CENTER,
-            valign = CENTER,
-        };
+        empty = new Gtk.Image ();
         empty.add_css_class ("empty");
         stack.add_child (empty);
 
