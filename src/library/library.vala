@@ -141,7 +141,9 @@ public class Highscore.Library : Object {
         yield;
 
         try {
-            yield FileUtils.delete_recursively (LibraryUtils.get_cover_cache_dir ());
+            var cache_dir = LibraryUtils.get_cover_cache_dir ();
+            if (cache_dir.query_exists ())
+                yield FileUtils.delete_recursively (cache_dir);
         } catch (Error e) {
             critical ("Failed to clean cover cache: %s", e.message);
         }
