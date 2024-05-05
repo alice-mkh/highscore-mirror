@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-04-29 12:24+0000\n"
-"PO-Revision-Date: 2024-04-29 17:29+0300\n"
+"POT-Creation-Date: 2024-05-04 13:55+0000\n"
+"PO-Revision-Date: 2024-05-05 21:02+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian\n"
 "Language: uk\n"
@@ -197,7 +197,7 @@ msgstr "Білінійне фільтрування"
 msgid "Whether to smooth the game view."
 msgstr "Визначає, чи слід згладжувати перегляд гри."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:28 src/properties-dialog.ui:117
+#: data/org.gnome.World.Highscore2.gschema.xml:28 src/properties-dialog.ui:163
 msgid "Interframe Blending"
 msgstr "Розмивання між кадрами"
 
@@ -324,13 +324,119 @@ msgstr ""
 msgid "No description"
 msgstr "Немає опису"
 
+#: search-provider/platform-list.vala:9 src/platforms/platform-register.vala:75
+msgid "Atari 2600"
+msgstr "Atari 2600"
+
+#: search-provider/platform-list.vala:10
+#: src/platforms/platform-register.vala:85
+msgid "Atari 7800"
+msgstr "Atari 7800"
+
+#. translators: only released in eastern Asia
+#: search-provider/platform-list.vala:11
+#: src/platforms/platform-register.vala:275
+msgid "Famicom Disk System"
+msgstr "Famicom Disk System"
+
+#: search-provider/platform-list.vala:12
+#: src/platforms/game-boy/game-boy-model.vala:44
+#: src/platforms/game-boy/game-boy-palette.vala:16
+#: src/platforms/platform-register.vala:95
+msgid "Game Boy"
+msgstr "Game Boy"
+
+#: search-provider/platform-list.vala:13
+#: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/platform-register.vala:112
+msgid "Game Boy Advance"
+msgstr "Game Boy Advance"
+
+#: search-provider/platform-list.vala:14
+#: src/platforms/platform-register.vala:121
+msgid "Game Gear"
+msgstr "Game Gear"
+
+#. translators: also known as "Sega Mark III" in eastern Asia
+#: search-provider/platform-list.vala:15
+#: src/platforms/master-system/master-system-properties.ui:8
+#: src/platforms/platform-register.vala:131
+msgid "Master System"
+msgstr "Master System"
+
+#: search-provider/platform-list.vala:16
+#: src/platforms/platform-register.vala:142
+msgid "Neo Geo Pocket"
+msgstr "Neo Geo Pocket"
+
+#. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
+#. is used instead of "Nintendo Entertainment System" because the
+#. full name doesn't fit into the sidebar
+#: search-provider/platform-list.vala:17
+#: src/platforms/platform-register.vala:157
+msgid "Nintendo (NES)"
+msgstr "Nintendo (NES)"
+
+#: search-provider/platform-list.vala:18
+#: src/platforms/platform-register.vala:172
+msgid "Nintendo 64"
+msgstr "Nintendo 64"
+
+#: search-provider/platform-list.vala:19
+#: src/platforms/platform-register.vala:182
+msgid "Nintendo DS"
+msgstr "Nintendo DS"
+
+#. translators: known as "PC Engine" in eastern Asia and France
+#: search-provider/platform-list.vala:20
+#: src/platforms/pc-engine/pc-engine-properties.ui:8
+#: src/platforms/platform-register.vala:196
+msgid "TurboGrafx-16"
+msgstr "TurboGrafx-16"
+
+#. translators: known as "CD-ROM²" in eastern Asia and France
+#: search-provider/platform-list.vala:21
+#: src/platforms/platform-register.vala:287
+msgid "TurboGrafx-CD"
+msgstr "TurboGrafx-CD"
+
+#. translators: known as "Mega Drive" in most of the world
+#: search-provider/platform-list.vala:22
+#: src/platforms/platform-register.vala:214
+msgid "Sega Genesis"
+msgstr "Sega Genesis"
+
+#: search-provider/platform-list.vala:23
+#: src/platforms/platform-register.vala:223
+msgid "SG-1000"
+msgstr "SG-1000"
+
+#. translators: known as "Super Famicom" in eastern Asia.
+#. "Super Nintendo (SNES)" is used instead of
+#. "Super Nintendo Entertainment System" because the full name
+#. doesn't fit into the sidebar
+#: search-provider/platform-list.vala:24
+#: src/platforms/platform-register.vala:237
+msgid "Super Nintendo (SNES)"
+msgstr "Super Nintendo (SNES)"
+
+#: search-provider/platform-list.vala:25
+#: src/platforms/platform-register.vala:246
+msgid "Virtual Boy"
+msgstr "Virtual Boy"
+
+#: search-provider/platform-list.vala:26
+#: src/platforms/platform-register.vala:258
+msgid "WonderSwan"
+msgstr "WonderSwan"
+
 #: src/display/display-page.ui:50 src/display/display-page.ui:116
 #: src/library/library-page.ui:6
 msgid "Library"
 msgstr "Бібліотека"
 
 #: src/display/display-page.ui:53 src/display/display-page.ui:119
-#: src/library/library-page.vala:501
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:556
 msgid "Back"
 msgstr "Назад"
 
@@ -386,46 +492,46 @@ msgstr "_Клавіатурні скорочення"
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
 
-#: src/display/display-page.vala:269
+#: src/display/display-page.vala:270
 msgid "Failed to load save state"
 msgstr "Не вдалося завантажити збережений стан"
 
-#: src/display/display-page.vala:359 src/display/display-page.vala:403
+#: src/display/display-page.vala:360 src/display/display-page.vala:404
 #: src/standalone-window.vala:46
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:360
+#: src/display/display-page.vala:361
 msgid "No matching core found"
 msgstr "Не знайдено відповідного ядра"
 
-#: src/display/display-page.vala:375 src/display/secondary-window.vala:165
+#: src/display/display-page.vala:376 src/display/secondary-window.vala:165
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:404
+#: src/display/display-page.vala:405
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:422
+#: src/display/display-page.vala:423
 msgid "Failed to load state"
 msgstr "Не вдалося завантажити стан"
 
-#: src/display/display-page.vala:424
+#: src/display/display-page.vala:425
 msgid "Failed to reset game"
 msgstr "Не вдалося скинути гру"
 
-#: src/display/display-page.vala:512 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:513 src/display/secondary-window.vala:117
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:514 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:515 src/display/secondary-window.vala:119
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:537 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:538 src/display/secondary-window.vala:131
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -433,19 +539,338 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:566
+#: src/display/display-page.vala:567
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:607
-#| msgid "_Snapshots"
+#: src/display/display-page.vala:608 src/snapshot/snapshot-list.ui:22
 msgid "Snapshots"
 msgstr "Знімки"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
 msgstr "Зберегти знімок екрана"
+
+#: src/gamepad/gamepad-map-analog-popover.vala:61
+msgid "Horizontal"
+msgstr "Горизонтально"
+
+#: src/gamepad/gamepad-map-analog-popover.vala:61
+msgid "Move the stick horizontally"
+msgstr "Пересуньте стік горизонтально"
+
+#: src/gamepad/gamepad-map-analog-popover.vala:66
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
+msgid "Vertical"
+msgstr "Вертикально"
+
+#: src/gamepad/gamepad-map-analog-popover.vala:71
+msgid "Press"
+msgstr "Натискання"
+
+#: src/gamepad/gamepad-map-analog-popover.vala:71
+#| msgctxt "shortcut window"
+#| msgid "Press right analog stick"
+msgid "Press the stick"
+msgstr "Натисніть стік"
+
+#: src/gamepad/gamepad-map-axis-section.vala:47
+#: src/gamepad/gamepad-map-button-section.vala:42
+msgid "_Unset"
+msgstr "_Скасувати"
+
+#: src/gamepad/gamepad-map-button-popover.vala:15
+#, c-format
+msgid "Press the %s button"
+msgstr "Натисніть кнопку %s"
+
+#: src/gamepad/gamepad-map-dpad-popover.vala:17
+#, c-format
+msgid "Press %s"
+msgstr "Натисніть %s"
+
+#: src/gamepad/gamepad-type.vala:41
+msgid "XBox 360"
+msgstr "XBox 360"
+
+#: src/gamepad/gamepad-type.vala:42 src/gamepad/gamepad-type.vala:66
+#: src/gamepad/gamepad-type.vala:90 src/gamepad/gamepad-type.vala:114
+#: src/gamepad/gamepad-type.vala:138
+msgid "Up"
+msgstr "Вгору"
+
+#: src/gamepad/gamepad-type.vala:43 src/gamepad/gamepad-type.vala:67
+#: src/gamepad/gamepad-type.vala:91 src/gamepad/gamepad-type.vala:115
+#: src/gamepad/gamepad-type.vala:139
+msgid "Down"
+msgstr "Вниз"
+
+#: src/gamepad/gamepad-type.vala:44 src/gamepad/gamepad-type.vala:68
+#: src/gamepad/gamepad-type.vala:92 src/gamepad/gamepad-type.vala:116
+#: src/gamepad/gamepad-type.vala:140
+msgid "Left"
+msgstr "Ліворуч"
+
+#: src/gamepad/gamepad-type.vala:45 src/gamepad/gamepad-type.vala:69
+#: src/gamepad/gamepad-type.vala:93 src/gamepad/gamepad-type.vala:117
+#: src/gamepad/gamepad-type.vala:141
+msgid "Right"
+msgstr "Праворуч"
+
+#: src/gamepad/gamepad-type.vala:46 src/gamepad/gamepad-type.vala:70
+#: src/gamepad/gamepad-type.vala:94 src/gamepad/gamepad-type.vala:118
+#: src/platforms/game-boy/game-boy-controls.vala:16
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:16
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
+#: src/platforms/nes/nes-controls.vala:16
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:22
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:16
+#: src/platforms/super-nes/super-nes-controls.vala:16
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:24
+#: src/platforms/wonderswan/wonderswan-controls.vala:16
+#: src/platforms/wonderswan/wonderswan-controls.vala:62
+msgid "A"
+msgstr "A"
+
+#: src/gamepad/gamepad-type.vala:47 src/gamepad/gamepad-type.vala:71
+#: src/gamepad/gamepad-type.vala:95 src/gamepad/gamepad-type.vala:119
+#: src/platforms/game-boy/game-boy-controls.vala:17
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:17
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
+#: src/platforms/nes/nes-controls.vala:17
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:23
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:17
+#: src/platforms/super-nes/super-nes-controls.vala:17
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:25
+#: src/platforms/wonderswan/wonderswan-controls.vala:17
+#: src/platforms/wonderswan/wonderswan-controls.vala:63
+msgid "B"
+msgstr "B"
+
+#: src/gamepad/gamepad-type.vala:48 src/gamepad/gamepad-type.vala:72
+#: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:120
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:19
+#: src/platforms/super-nes/super-nes-controls.vala:18
+msgid "X"
+msgstr "X"
+
+#: src/gamepad/gamepad-type.vala:49 src/gamepad/gamepad-type.vala:73
+#: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:121
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:20
+#: src/platforms/super-nes/super-nes-controls.vala:19
+msgid "Y"
+msgstr "Y"
+
+#: src/gamepad/gamepad-type.vala:51 src/gamepad/gamepad-type.vala:99
+#: src/platforms/game-boy/game-boy-controls.vala:19
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:21
+#: src/platforms/game-gear/game-gear-controls.vala:18
+#: src/platforms/nes/nes-controls.vala:19
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:22
+#: src/platforms/super-nes/super-nes-controls.vala:23
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:29
+#: src/platforms/wonderswan/wonderswan-controls.vala:18
+#: src/platforms/wonderswan/wonderswan-controls.vala:64
+msgid "Start"
+msgstr "Start"
+
+#: src/gamepad/gamepad-type.vala:52 src/gamepad/gamepad-type.vala:76
+#| msgid "B"
+msgid "LB"
+msgstr "LB"
+
+#: src/gamepad/gamepad-type.vala:53 src/gamepad/gamepad-type.vala:77
+#| msgid "B"
+msgid "RB"
+msgstr "RB"
+
+#: src/gamepad/gamepad-type.vala:54 src/gamepad/gamepad-type.vala:78
+#| msgid "L"
+msgid "LT"
+msgstr "LT"
+
+#: src/gamepad/gamepad-type.vala:55 src/gamepad/gamepad-type.vala:79
+#| msgid "CRT"
+msgid "RT"
+msgstr "РЧ"
+
+#: src/gamepad/gamepad-type.vala:56 src/gamepad/gamepad-type.vala:59
+#: src/gamepad/gamepad-type.vala:83 src/gamepad/gamepad-type.vala:100
+#: src/gamepad/gamepad-type.vala:107 src/gamepad/gamepad-type.vala:124
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:28
+#: src/platforms/super-nes/super-nes-controls.vala:20
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:26
+msgid "L"
+msgstr "L"
+
+#: src/gamepad/gamepad-type.vala:57 src/gamepad/gamepad-type.vala:60
+#: src/gamepad/gamepad-type.vala:84 src/gamepad/gamepad-type.vala:101
+#: src/gamepad/gamepad-type.vala:108 src/gamepad/gamepad-type.vala:125
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:29
+#: src/platforms/super-nes/super-nes-controls.vala:21
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:27
+msgid "R"
+msgstr "R"
+
+#: src/gamepad/gamepad-type.vala:58 src/gamepad/gamepad-type.vala:82
+msgid "XBox"
+msgstr "XBox"
+
+#: src/gamepad/gamepad-type.vala:65
+msgid "XBox One"
+msgstr "XBox One"
+
+#: src/gamepad/gamepad-type.vala:74
+msgid "View"
+msgstr "Перегляд"
+
+#: src/gamepad/gamepad-type.vala:75
+msgid "Menu"
+msgstr "Меню"
+
+#: src/gamepad/gamepad-type.vala:80
+#| msgid "L"
+msgid "LS"
+msgstr "LS"
+
+#: src/gamepad/gamepad-type.vala:81
+#| msgid "R"
+msgid "RS"
+msgstr "RS"
+
+#: src/gamepad/gamepad-type.vala:89 src/gamepad/gamepad-type.vala:106
+msgid "8BitDo"
+msgstr "8BitDo"
+
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:552
+#: src/platforms/atari-2600/atari-2600-controls.vala:115
+#: src/platforms/atari-7800/atari-7800-controls.vala:63
+#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
+#: src/platforms/game-boy/game-boy-controls.vala:18
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
+#: src/platforms/nes/nes-controls.vala:18
+#: src/platforms/pc-engine/pc-engine-controls.vala:21
+#: src/platforms/pc-engine/pc-engine-controls.vala:70
+#: src/platforms/super-nes/super-nes-controls.vala:22
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
+msgid "Select"
+msgstr "Вибрати"
+
+#: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:150
+#| msgid "L"
+msgid "L2"
+msgstr "L2"
+
+#: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:151
+#| msgid "R"
+msgid "R2"
+msgstr "R2"
+
+#: src/gamepad/gamepad-type.vala:104 src/gamepad/gamepad-type.vala:152
+#| msgid "L"
+msgid "L3"
+msgstr "L3"
+
+#: src/gamepad/gamepad-type.vala:105 src/gamepad/gamepad-type.vala:153
+#| msgid "R"
+msgid "R3"
+msgstr "R3"
+
+#: src/gamepad/gamepad-type.vala:113
+msgid "Switch Pro Controller"
+msgstr "Контролер Switch Pro"
+
+#: src/gamepad/gamepad-type.vala:122
+msgid "-"
+msgstr "-"
+
+#: src/gamepad/gamepad-type.vala:123
+msgid "+"
+msgstr "+"
+
+#: src/gamepad/gamepad-type.vala:126
+#| msgid "L"
+msgid "ZL"
+msgstr "ZL"
+
+#: src/gamepad/gamepad-type.vala:127
+#| msgid "R"
+msgid "ZR"
+msgstr "ZR"
+
+#: src/gamepad/gamepad-type.vala:128 src/gamepad/gamepad-type.vala:131
+#: src/gamepad/gamepad-type.vala:155
+#| msgctxt "shortcut window"
+#| msgid "Left analog stick"
+msgid "Left Stick"
+msgstr "Лівий стік"
+
+#: src/gamepad/gamepad-type.vala:129 src/gamepad/gamepad-type.vala:132
+#: src/gamepad/gamepad-type.vala:156
+#| msgid "Right"
+msgid "Right Stick"
+msgstr "Правий стік"
+
+#: src/gamepad/gamepad-type.vala:130
+msgid "HOME"
+msgstr "HOME"
+
+#: src/gamepad/gamepad-type.vala:137
+msgid "DualShock 4"
+msgstr "DualShock 4"
+
+#: src/gamepad/gamepad-type.vala:142
+msgid "Circle"
+msgstr "Коло"
+
+#: src/gamepad/gamepad-type.vala:143
+msgid "Cross"
+msgstr "Хрестик"
+
+#: src/gamepad/gamepad-type.vala:144
+msgid "Triangle"
+msgstr "Трикутник"
+
+#: src/gamepad/gamepad-type.vala:145
+msgid "Square"
+msgstr "Квадрат"
+
+#: src/gamepad/gamepad-type.vala:146
+#| msgid "Sharp"
+msgid "Share"
+msgstr "Оприлюднення"
+
+#: src/gamepad/gamepad-type.vala:147
+#| msgid "Option"
+msgid "Options"
+msgstr "Параметри"
+
+#: src/gamepad/gamepad-type.vala:148
+#| msgid "L"
+msgid "L1"
+msgstr "L1"
+
+#: src/gamepad/gamepad-type.vala:149
+#| msgid "R"
+msgid "R1"
+msgstr "R1"
+
+#: src/gamepad/gamepad-type.vala:154
+msgid "PlayStation"
+msgstr "PlayStation"
+
+#. Translators: Up until PS5 PlayStation controllers used the ⭕ button
+#. as select and the ❌ button as cancel in Japan, and the other way
+#. around in the rest of the world. This string can be "circle" if the
+#. ⭕ button should be used as select (Japan) or "cross" if ❌ is
+#. select. Other values are unsupported.
+#: src/gamepad/gamepad-type.vala:163
+msgid "cross"
+msgstr "cross"
 
 #: src/gtk/help-overlay.ui:11
 msgctxt "shortcut window"
@@ -498,11 +923,16 @@ msgstr "Спробувати інші критерії пошуку"
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
-#: src/library/library-page.vala:252 src/library/library-page.vala:393
+#: src/library/library-page.vala:21 src/library/library-page.vala:450
 msgid "All Games"
 msgstr "Усі ігри"
 
-#: src/library/library-page.vala:308 src/welcome-dialog.vala:54
+#: src/library/library-page.vala:48
+#| msgid "Firmware"
+msgid "Firmware Missing"
+msgstr "Бракує мікропрограми"
+
+#: src/library/library-page.vala:363 src/welcome/welcome-library-page.vala:70
 #, c-format
 msgid "%u game scanned"
 msgid_plural "%u games scanned"
@@ -511,22 +941,7 @@ msgstr[1] "Скановано %u гри"
 msgstr[2] "Скановано %u ігор"
 msgstr[3] "Скановано %u гру"
 
-#: src/library/library-page.vala:497
-#: src/platforms/atari-2600/atari-2600-controls.vala:115
-#: src/platforms/atari-7800/atari-7800-controls.vala:63
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
-#: src/platforms/game-boy/game-boy-controls.vala:18
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
-#: src/platforms/nes/nes-controls.vala:18
-#: src/platforms/pc-engine/pc-engine-controls.vala:21
-#: src/platforms/pc-engine/pc-engine-controls.vala:70
-#: src/platforms/super-nes/super-nes-controls.vala:22
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
-#: src/welcome-dialog.ui:22
-msgid "Select"
-msgstr "Вибрати"
-
-#: src/library/library-page.vala:500
+#: src/library/library-page.vala:555
 #: src/platforms/pc-engine/pc-engine-controls.vala:20
 #: src/platforms/pc-engine/pc-engine-controls.vala:69
 msgid "Run"
@@ -598,7 +1013,7 @@ msgstr "Права складність"
 #: src/platforms/atari-2600/atari-2600-controls.vala:119
 #: src/platforms/atari-7800/atari-7800-controls.vala:67
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
-#: src/properties-dialog.vala:45
+#: src/properties-dialog.vala:60
 msgid "Reset"
 msgstr "Скинути"
 
@@ -673,52 +1088,11 @@ msgstr "Пауза"
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:13
 #: src/platforms/pc-engine/pc-engine-controls.vala:10
 #: src/platforms/pc-engine/pc-engine-controls.vala:55
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:8
 #: src/platforms/sg-1000/sg-1000-controls.vala:8
 #: src/platforms/super-nes/super-nes-controls.vala:8
 msgid "D-pad"
 msgstr "D-панель"
-
-#: src/platforms/game-boy/game-boy-controls.vala:16
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:16
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
-#: src/platforms/nes/nes-controls.vala:16
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:22
-#: src/platforms/super-nes/super-nes-controls.vala:16
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:24
-#: src/platforms/wonderswan/wonderswan-controls.vala:16
-#: src/platforms/wonderswan/wonderswan-controls.vala:62
-msgid "A"
-msgstr "A"
-
-#: src/platforms/game-boy/game-boy-controls.vala:17
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:17
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
-#: src/platforms/nes/nes-controls.vala:17
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:23
-#: src/platforms/super-nes/super-nes-controls.vala:17
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:25
-#: src/platforms/wonderswan/wonderswan-controls.vala:17
-#: src/platforms/wonderswan/wonderswan-controls.vala:63
-msgid "B"
-msgstr "B"
-
-#: src/platforms/game-boy/game-boy-controls.vala:19
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:21
-#: src/platforms/game-gear/game-gear-controls.vala:18
-#: src/platforms/nes/nes-controls.vala:19
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
-#: src/platforms/super-nes/super-nes-controls.vala:23
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:29
-#: src/platforms/wonderswan/wonderswan-controls.vala:18
-#: src/platforms/wonderswan/wonderswan-controls.vala:64
-msgid "Start"
-msgstr "Start"
-
-#: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/game-boy-palette.vala:16
-#: src/platforms/platform-register.vala:95
-msgid "Game Boy"
-msgstr "Game Boy"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
 #: src/platforms/game-boy/game-boy-palette.vala:17
@@ -731,14 +1105,9 @@ msgstr "Game Boy Pocket"
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
-#: src/platforms/game-boy/game-boy-model.vala:50
-#: src/platforms/platform-register.vala:112
-msgid "Game Boy Advance"
-msgstr "Game Boy Advance"
-
 #: src/platforms/game-boy/game-boy-model.vala:52
 #: src/platforms/game-boy/game-boy-palette-switcher.ui:79
-#: src/platforms/game-boy/game-boy-properties.ui:29
+#: src/platforms/game-boy/game-boy-properties.ui:30
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -839,23 +1208,9 @@ msgstr "%s (типовий)"
 msgid "Requires reset"
 msgstr "Потребує скидання"
 
-#: src/platforms/game-boy/game-boy-properties.ui:32
+#: src/platforms/game-boy/game-boy-properties.ui:33
 msgid "_Enable Border"
 msgstr "_Увімкнути межу"
-
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:28
-#: src/platforms/super-nes/super-nes-controls.vala:20
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:26
-msgid "L"
-msgstr "L"
-
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:29
-#: src/platforms/super-nes/super-nes-controls.vala:21
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:27
-msgid "R"
-msgstr "R"
 
 #. 2 button controller
 #: src/platforms/master-system/master-system-controls.vala:5
@@ -869,12 +1224,6 @@ msgstr "Підкладка"
 #: src/platforms/master-system/master-system-controls.vala:16
 msgid "One / Start"
 msgstr "Один / Start"
-
-#. translators: also known as "Sega Mark III" in eastern Asia
-#: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:131
-msgid "Master System"
-msgstr "Master System"
 
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:18
 msgid "Option"
@@ -906,6 +1255,7 @@ msgid "C (Right)"
 msgstr "C (праворуч)"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:30
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:21
 msgid "Z"
 msgstr "Z"
 
@@ -927,10 +1277,6 @@ msgstr "Поміняти місцями екрани"
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
 msgid "Screen Layout"
 msgstr "Компонування екрана"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
-msgid "Vertical"
-msgstr "Вертикально"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:62
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:38
@@ -986,19 +1332,14 @@ msgstr "V"
 msgid "VI"
 msgstr "VI"
 
-#. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:196
-msgid "TurboGrafx-16"
-msgstr "TurboGrafx-16"
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:18
+msgid "C"
+msgstr "C"
 
-#: src/platforms/super-nes/super-nes-controls.vala:18
-msgid "X"
-msgstr "X"
-
-#: src/platforms/super-nes/super-nes-controls.vala:19
-msgid "Y"
-msgstr "Y"
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:23
+#| msgid "Model"
+msgid "Mode"
+msgstr "Режим"
 
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:8
 msgid "Left D-pad"
@@ -1081,29 +1422,6 @@ msgstr "Обертати до альбомної"
 msgid "Rotate to Portrait"
 msgstr "Обертати до книжкової"
 
-#: src/platforms/platform-register.vala:75
-msgid "Atari 2600"
-msgstr "Atari 2600"
-
-#: src/platforms/platform-register.vala:85
-msgid "Atari 7800"
-msgstr "Atari 7800"
-
-#: src/platforms/platform-register.vala:121
-msgid "Game Gear"
-msgstr "Game Gear"
-
-#: src/platforms/platform-register.vala:142
-msgid "Neo Geo Pocket"
-msgstr "Neo Geo Pocket"
-
-#. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
-#. is used instead of "Nintendo Entertainment System" because the
-#. full name doesn't fit into the sidebar
-#: src/platforms/platform-register.vala:157
-msgid "Nintendo (NES)"
-msgstr "Nintendo (NES)"
-
 #. translators: "NES" is known as "Famicom" in eastern Asia. This string
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
@@ -1111,14 +1429,6 @@ msgstr "Nintendo (NES)"
 #: src/platforms/platform-register.vala:164
 msgid "nes"
 msgstr "nes"
-
-#: src/platforms/platform-register.vala:172
-msgid "Nintendo 64"
-msgstr "Nintendo 64"
-
-#: src/platforms/platform-register.vala:182
-msgid "Nintendo DS"
-msgstr "Nintendo DS"
 
 #. translators: "TurboGrafx-16" is known as "PC Engine" in eastern Asia
 #. and France. This string must be *exactly* "turbografx-16" or
@@ -1128,46 +1438,11 @@ msgstr "Nintendo DS"
 msgid "turbografx-16"
 msgstr "turbografx-16"
 
-#. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:214
-msgid "Sega Genesis"
-msgstr "Sega Genesis"
-
-#: src/platforms/platform-register.vala:223
-msgid "SG-1000"
-msgstr "SG-1000"
-
-#. translators: known as "Super Famicom" in eastern Asia.
-#. "Super Nintendo (SNES)" is used instead of
-#. "Super Nintendo Entertainment System" because the full name
-#. doesn't fit into the sidebar
-#: src/platforms/platform-register.vala:237
-msgid "Super Nintendo (SNES)"
-msgstr "Super Nintendo (SNES)"
-
-#: src/platforms/platform-register.vala:246
-msgid "Virtual Boy"
-msgstr "Virtual Boy"
-
-#: src/platforms/platform-register.vala:258
-msgid "WonderSwan"
-msgstr "WonderSwan"
-
-#. translators: only released in eastern Asia
-#: src/platforms/platform-register.vala:275
-msgid "Famicom Disk System"
-msgstr "Famicom Disk System"
-
-#. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:287
-msgid "TurboGrafx-CD"
-msgstr "TurboGrafx-CD"
-
-#: src/preferences/preferences-firmware-page.vala:30
+#: src/preferences/preferences-firmware-page.vala:29
 msgid "Installed"
 msgstr "Встановлено"
 
-#: src/preferences/preferences-firmware-page.vala:35
+#: src/preferences/preferences-firmware-page.vala:33
 msgid "Missing"
 msgstr "Немає"
 
@@ -1175,19 +1450,19 @@ msgstr "Немає"
 msgid "Firmware"
 msgstr "Мікропрограма"
 
-#: src/preferences/preferences-firmware-page.vala:103
+#: src/preferences/preferences-firmware-page.vala:106
 msgid "_Install Firmware"
 msgstr "_Встановити мікропрограму"
 
-#: src/preferences/preferences-firmware-page.vala:131
+#: src/preferences/preferences-firmware-page.vala:134
 msgid "Select Firmware"
 msgstr "Виберіть мікропрограми"
 
-#: src/preferences/preferences-firmware-page.vala:165
+#: src/preferences/preferences-firmware-page.vala:168
 msgid "Already installed"
 msgstr "Вже встановлено"
 
-#: src/preferences/preferences-firmware-page.vala:185
+#: src/preferences/preferences-firmware-page.vala:190
 msgid "Not a firmware"
 msgstr "Не є мікропрограмою"
 
@@ -1208,7 +1483,8 @@ msgstr "Вибрати…"
 msgid "Video"
 msgstr "Відео"
 
-#: src/preferences/preferences-general-page.vala:33 src/welcome-dialog.vala:20
+#: src/preferences/preferences-general-page.vala:33
+#: src/welcome/welcome-library-page.vala:28
 msgid "Select Library Folder"
 msgstr "Виберіть теку бібліотеки"
 
@@ -1217,28 +1493,211 @@ msgstr "Виберіть теку бібліотеки"
 msgid "Failed to select library folder: %s"
 msgstr "Не вдалося вибрати теку бібліотеки: %s"
 
-#: src/application.vala:94
+#: src/preferences/preferences-input-page.ui:7
+msgid "Input"
+msgstr "Введення"
+
+#: src/preferences/preferences-input-page.ui:12
+#| msgid "Games"
+msgid "Gamepads"
+msgstr "Ігрові пульти"
+
+#: src/preferences/preferences-input-page.ui:28
+#| msgid "No Games Found"
+msgid "No Gamepads"
+msgstr "Немає ігрових пультів"
+
+#: src/snapshot/snapshot-list.ui:16
+msgid "Close"
+msgstr "Закрити"
+
+#: src/snapshot/snapshot-list.ui:35
+#| msgid "Snapshots"
+msgid "No Snapshots"
+msgstr "Немає знімків"
+
+#: src/snapshot/snapshot-list.ui:36
+#| msgid "New snapshot %s"
+msgid "Save a snapshot to start"
+msgstr "Збережіть знімок, щоб почати"
+
+#: src/snapshot/snapshot-list.ui:40
+#| msgid "New snapshot %s"
+msgid "_New Snapshot"
+msgstr "_Новий знімок"
+
+#: src/snapshot/snapshot-list.ui:132
+#| msgid "Loading"
+msgid "_Load"
+msgstr "_Завантажити"
+
+#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:90
+msgid "Autosave"
+msgstr "Автозбереження"
+
+#: src/snapshot/snapshot-manager.vala:170
+#: src/snapshot/snapshot-manager.vala:202
+#, c-format
+#| msgid "New snapshot %s"
+msgid "New Snapshot %s"
+msgstr "Новий знімок %s"
+
+#: src/snapshot/snapshot-row.ui:68
+msgid "More"
+msgstr "Більше"
+
+#: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
+#: src/properties-dialog.vala:61
+msgid "_Rename"
+msgstr "Перей_менувати"
+
+#: src/snapshot/snapshot-row.ui:89
+msgid "_Delete"
+msgstr "В_илучити"
+
+#: src/snapshot/snapshot-row.vala:31
+#| msgid "Enter a new title for this game"
+msgid "Enter a name for this snapshot"
+msgstr "Введіть назву для цього знімка"
+
+#: src/snapshot/snapshot-row.vala:33
+#, c-format
+#| msgid "Enter a new title for this game"
+msgid "Enter new name for %s"
+msgstr "Введіть нову назву %s"
+
+#: src/snapshot/snapshot-row.vala:35
+#| msgid "_Rename"
+msgid "Rename"
+msgstr "Перейменувати"
+
+#: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:59
+msgid "_Cancel"
+msgstr "_Скасувати"
+
+#: src/snapshot/snapshot-row.vala:46 src/properties-dialog.vala:70
+msgid "Enter Name"
+msgstr "Введіть назву"
+
+#. Translators: Time in locale format
+#: src/snapshot/snapshot-row.vala:116
+#, no-c-format
+#| msgid "X"
+msgid "%X"
+msgstr "%X"
+
+#. Translators: this is the word Yesterday followed by
+#. * a time in locale format. i.e. "Yesterday 23:04:35"
+#: src/snapshot/snapshot-row.vala:122
+#, no-c-format
+msgid "Yesterday %X"
+msgstr "Вчора %X"
+
+#. Translators: this is the abbreviated name of the week day followed by
+#. * a time in locale format. i.e. "Monday 23:04:35"
+#: src/snapshot/snapshot-row.vala:128
+#, no-c-format
+msgid "%a %X"
+msgstr "%a %X"
+
+#. Translators: this is the day of the month followed
+#. * by the abbreviated month name followed by a time in
+#. * locale format i.e. "3 Feb 23:04:35"
+#: src/snapshot/snapshot-row.vala:135
+#, no-c-format
+msgid "%-e %b %X"
+msgstr "%-e %b %X"
+
+#. Translators: this is the day number followed
+#. * by the abbreviated month name followed by the year followed
+#. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
+#: src/snapshot/snapshot-row.vala:142
+#, no-c-format
+msgid "%-e %b %Y %X"
+msgstr "%-e %b %Y %X"
+
+#: src/welcome/welcome-dialog.ui:20
+msgid "Previous"
+msgstr "Назад"
+
+#: src/welcome/welcome-dialog.ui:40
+msgid "Next"
+msgstr "Далі"
+
+#: src/welcome/welcome-finish-page.ui:9
+msgid "All Done"
+msgstr "Завершено"
+
+#: src/welcome/welcome-finish-page.ui:13
+msgid "_Close"
+msgstr "_Закрити"
+
+#: src/welcome/welcome-library-page.ui:15
+msgid "Set Library Folder"
+msgstr "Вибір теки бібліотеки"
+
+#: src/welcome/welcome-library-page.ui:16
+msgid "Select a library folder to continue"
+msgstr "Виберіть теку бібліотеки, щоб продовжити"
+
+#: src/welcome/welcome-library-page.ui:20
+#| msgid "Select"
+msgid "_Select"
+msgstr "_Вибрати"
+
+#: src/welcome/welcome-library-page.ui:70
+#| msgid "Library"
+msgid "Library Scanned"
+msgstr "Виконано сканування бібліотеки"
+
+#: src/welcome/welcome-library-page.vala:59
+#, c-format
+msgid "Found %u games"
+msgstr "Знайдено %u ігор"
+
+#: src/welcome/welcome-start-page.ui:8
+#| msgid "_About Highscore"
+msgid "Welcome to Highscore"
+msgstr "Вітаємо у «Highscore»"
+
+#: src/application.vala:28
+msgid "Launch the game with specified uid"
+msgstr "Запустити гру з вказаним UID"
+
+#: src/application.vala:29
+msgid "Show games with the given filter"
+msgstr "Показати ігри за вказаним фільтром"
+
+#: src/application.vala:30
+msgid "Show the current version of Highscore"
+msgstr "Показати поточну версію «Highscore»"
+
+#: src/application.vala:31
+msgid "[FILE…]"
+msgstr "[ФАЙЛ…]"
+
+#: src/application.vala:160
 msgid "Games"
 msgstr "Ігри"
 
-#: src/application.vala:98
+#: src/application.vala:164
 msgid "Open Game"
 msgstr "Відкрити гру"
 
-#: src/application.vala:106
+#: src/application.vala:172
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Не вдалося відкрити файл: %s"
 
-#: src/application.vala:151
+#: src/application.vala:217
 msgid "No matching platform found"
 msgstr "Не знайдено відповідної платформи"
 
-#: src/application.vala:198 src/application.vala:203
+#: src/application.vala:296 src/application.vala:301
 msgid "Alice Mikhaylenko"
 msgstr "Еліс Михайленко"
 
-#: src/application.vala:209
+#: src/application.vala:307
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 
@@ -1246,38 +1705,55 @@ msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 msgid "Properties"
 msgstr "Властивості"
 
-#: src/properties-dialog.ui:69
+#: src/properties-dialog.ui:58
+msgid "Remove Custom Cover"
+msgstr "Вилучити нетипову обкладинку"
+
+#: src/properties-dialog.ui:78
+msgid "Set Custom Cover…"
+msgstr "Встановити власну обкладинку…"
+
+#: src/properties-dialog.ui:115
 msgid "Edit Title…"
 msgstr "Змінити заголовок…"
 
-#: src/properties-dialog.ui:103
+#: src/properties-dialog.ui:149
 msgid "_Controls"
 msgstr "_Керування"
 
-#: src/properties-dialog.vala:40
+#: src/properties-dialog.vala:55
 msgid "Edit Title"
 msgstr "Змінити заголовок"
 
-#: src/properties-dialog.vala:41
+#: src/properties-dialog.vala:56
 msgid "Enter a new title for this game"
 msgstr "Введіть нову назву для цієї гри"
 
-#: src/properties-dialog.vala:44
-msgid "_Cancel"
-msgstr "_Скасувати"
-
-#: src/properties-dialog.vala:46
-msgid "_Rename"
-msgstr "Перей_менувати"
-
-#: src/properties-dialog.vala:55
-msgid "Enter Name"
-msgstr "Введіть назву"
-
-#: src/properties-dialog.vala:83 src/properties-dialog.vala:94
+#: src/properties-dialog.vala:98 src/properties-dialog.vala:109
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Не вдалося перейменувати гру: %s"
+
+#: src/properties-dialog.vala:120
+#| msgid "Select None"
+msgid "Select Cover"
+msgstr "Виберіть обкладинку"
+
+#: src/properties-dialog.vala:125
+msgid "Image Files"
+msgstr "Файли зображень"
+
+#: src/properties-dialog.vala:149
+#, c-format
+#| msgid "Failed to start the game: %s"
+msgid "Failed to set custom cover: %s"
+msgstr "Не вдалося встановити нетипову обкладинку: %s"
+
+#: src/properties-dialog.vala:161
+#, c-format
+#| msgid "Failed to rename game: %s"
+msgid "Failed to remove custom cover: %s"
+msgstr "Не вдалося вилучити нетипову обкладинку: %s"
 
 #: src/standalone-window.vala:95
 #, c-format
@@ -1288,31 +1764,11 @@ msgstr "Не вдалося додати гру: %s"
 msgid "Game Added"
 msgstr "Додано гру"
 
-#: src/welcome-dialog.ui:17
-msgid "Set Library Folder"
-msgstr "Вибір теки бібліотеки"
-
-#: src/welcome-dialog.ui:18
-msgid "Select a library folder to continue"
-msgstr "Виберіть теку бібліотеки, щоб продовжити"
-
 #~ msgid "_Save State"
 #~ msgstr "_Зберегти стан"
 
 #~ msgid "_Load State"
 #~ msgstr "З_авантажити стан"
-
-#~ msgid "Up"
-#~ msgstr "Вгору"
-
-#~ msgid "Left"
-#~ msgstr "Ліворуч"
-
-#~ msgid "Down"
-#~ msgstr "Вниз"
-
-#~ msgid "Right"
-#~ msgstr "Праворуч"
 
 #~ msgid "Simple game launcher for GNOME"
 #~ msgstr "Проста програма для запуску ігор для GNOME"
@@ -1413,9 +1869,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 #~ msgid "Controller Expansion"
 #~ msgstr "Розширення контролера"
 
-#~ msgid "PlayStation"
-#~ msgstr "PlayStation"
-
 #~ msgid "Sega CD"
 #~ msgstr "Sega CD"
 
@@ -1445,10 +1898,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 
 #~ msgid "This game isn’t integrated with GNOME Games."
 #~ msgstr "Цю груп не інтегровано до «Ігор» GNOME."
-
-#, c-format
-#~ msgid "New snapshot %s"
-#~ msgstr "Новий знімок %s"
 
 #~ msgid "Unknown"
 #~ msgstr "Невідомий"
@@ -1518,12 +1967,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 
 #~ msgid "Smooth"
 #~ msgstr "Згладжування"
-
-#~ msgid "Sharp"
-#~ msgstr "Збільшення різкості"
-
-#~ msgid "CRT"
-#~ msgstr "Електронна трубка"
 
 #~ msgid "Configure"
 #~ msgstr "Налаштувати"
@@ -1692,9 +2135,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 #~ msgid "Add game files…"
 #~ msgstr "Додайте файли ігор…"
 
-#~ msgid "Menu"
-#~ msgstr "Меню"
-
 #~ msgid "Collection menu"
 #~ msgstr "Меню збірки"
 
@@ -1710,9 +2150,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 #~ msgid "Collections"
 #~ msgstr "Збірки"
 
-#~ msgid "Loading"
-#~ msgstr "Завантаження"
-
 #~ msgid "Rename Collection"
 #~ msgstr "Перейменувати збірку"
 
@@ -1724,9 +2161,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 
 #~ msgid "_About Games"
 #~ msgstr "_Про «Ігри»"
-
-#~ msgid "Select None"
-#~ msgstr "Зняти вибір"
 
 #~ msgid "R_emove"
 #~ msgstr "Ви_лучити"
@@ -1781,10 +2215,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 #~ msgctxt "shortcut window"
 #~ msgid "Navigate"
 #~ msgstr "Навігація"
-
-#~ msgctxt "shortcut window"
-#~ msgid "Left analog stick"
-#~ msgstr "Лівий аналоговий стік"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Directional pad"
@@ -1868,10 +2298,6 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 #~ msgid "Screen Switching"
 #~ msgstr "Перемикання екранів"
 
-#~ msgctxt "shortcut window"
-#~ msgid "Press right analog stick"
-#~ msgstr "Натискання правого аналогового стіка"
-
 #~ msgid "Cheats"
 #~ msgstr "Чит-коди"
 
@@ -1910,30 +2336,8 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 #~ msgid "Remove selected games from favorites"
 #~ msgstr "Вилучити позначені ігри з улюблених"
 
-#~ msgid "Autosave"
-#~ msgstr "Автозбереження"
-
-#, no-c-format
-#~ msgid "Yesterday %X"
-#~ msgstr "Вчора %X"
-
-#, no-c-format
-#~ msgid "%a %X"
-#~ msgstr "%a %X"
-
-#, no-c-format
-#~ msgid "%-e %b %X"
-#~ msgstr "%-e %b %X"
-
-#, no-c-format
-#~ msgid "%-e %b %Y %X"
-#~ msgstr "%-e %b %Y %X"
-
 #~ msgid "Create new snapshot"
 #~ msgstr "Створити знімок вікна"
-
-#~ msgid "_Delete"
-#~ msgstr "В_илучити"
 
 #~ msgid "Name"
 #~ msgstr "Назва"
