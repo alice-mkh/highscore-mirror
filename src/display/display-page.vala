@@ -265,6 +265,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         try {
             yield runner.load_snapshot (snapshot, true);
 
+            view.clear_snapshot (false);
+
+            if (secondary_window != null)
+                secondary_window.clear_snapshot (false);
+
             view.grab_focus ();
         } catch (Error e) {
             error_page.title = _("Failed to load save state");
@@ -384,6 +389,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         this.runner = runner;
         view.runner = runner;
+        view.clear_snapshot (false);
         view.grab_focus ();
 
         runner.screen_set.secondary_layout_changed.connect (() => {
@@ -451,8 +457,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         runner.notify["view-name"].connect (update_subtitle);
 
         update_paused ();
-
-        runner.block_redraw = false;
 
         loading = false;
 
@@ -645,6 +649,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         snapshot_list.unmap.connect (() => {
             Idle.add_once (() => {
+                snapshot_list.deinit ();
                 split_view.sidebar = null;
             });
         });

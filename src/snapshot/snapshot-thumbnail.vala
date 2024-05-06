@@ -5,8 +5,8 @@ using GL;
 public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     public bool secondary { get; set; }
 
-    private Snapshot _snapshot;
-    public new Snapshot snapshot {
+    private unowned Snapshot _snapshot;
+    public new unowned Snapshot snapshot {
         get { return _snapshot; }
         set {
             _snapshot = value;

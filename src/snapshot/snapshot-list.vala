@@ -15,7 +15,7 @@ public class Highscore.SnapshotList : Adw.Bin {
     [GtkChild]
     private unowned Gtk.SingleSelection selection;
 
-    private Snapshot? new_snapshot;
+    private unowned Snapshot? new_snapshot;
 
     public SnapshotList (SnapshotManager manager, Runner runner, bool compact) {
         Object (manager: manager, runner: runner, compact: compact);
@@ -27,6 +27,10 @@ public class Highscore.SnapshotList : Adw.Bin {
         action_set_enabled ("snapshot.load", false);
 
         items_changed_cb ();
+    }
+
+    public void deinit () {
+        selection.model = null;
     }
 
     static construct {
@@ -89,6 +93,10 @@ public class Highscore.SnapshotList : Adw.Bin {
     [GtkCallback]
     private void items_changed_cb () {
         var model = selection.model as PlaceholderModel;
+
+        if (model == null)
+            return;
+
         bool empty = selection.get_n_items () == (model.placeholder_enabled ? 1 : 0);
 
         empty_stack.visible_child_name = empty ? "empty" : "snapshots";
