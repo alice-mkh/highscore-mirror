@@ -22,8 +22,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
         setup_model_group ();
 
-        notify["model"].connect (dialog.reset_height);
-
         settings.bind ("model", this, "model", DEFAULT);
         settings.bind ("sgb-border", this, "sgb-border", DEFAULT);
     }
@@ -34,8 +32,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
     protected override void map () {
         base.map ();
-
-        dialog.reset_height ();
     }
 
     private void setup_model_group () {
@@ -61,10 +57,16 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
                 if (m == SUPER_GAME_BOY || m == SUPER_GAME_BOY_2)
                     sgb_group.visible = true;
-
             }
         } else {
-            visible = false;
+            var m = models[0];
+
+            if (m == SUPER_GAME_BOY || m == SUPER_GAME_BOY_2)
+                sgb_group.visible = true;
+
+            model_group.visible = false;
         }
+
+        visible = model_group.visible || sgb_group.visible;
     }
 }

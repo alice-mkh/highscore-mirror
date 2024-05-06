@@ -179,8 +179,4 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
             type, dialog: this, game: game
         ) as PlatformProperties;
     }
-
-    public void reset_height () {
-        content_height = -1;
-    }
 }
