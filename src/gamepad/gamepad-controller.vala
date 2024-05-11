@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadController : Adw.Bin {
+public class Highscore.GamepadController : Object {
     private const int REPEAT_DELAY = 200;
     private const int REPEAT_INTERVAL_SLOW = 250;
     private const int REPEAT_INTERVAL_FAST = 50;
@@ -20,8 +20,6 @@ public class Highscore.GamepadController : Adw.Bin {
     public string cancel_label { get; set; default = ""; }
 
     private ulong gamepad_type_id;
-
-    private Settings settings;
 
     private uint repeat_delay_cb_id;
     private uint repeat_cb_id;
@@ -59,9 +57,8 @@ public class Highscore.GamepadController : Adw.Bin {
     }
 
     protected override void dispose () {
-        if (settings != null) {
-            settings.disconnect (gamepad_type_id);
-            settings = null;
+        if (gamepad_type_id > 0) {
+            gamepad.disconnect (gamepad_type_id);
             gamepad_type_id = 0;
         }
 
@@ -70,8 +67,11 @@ public class Highscore.GamepadController : Adw.Bin {
 
     private void update_main_gamepad () {
         if (gamepad != null) {
-            settings.disconnect (gamepad_type_id);
-            settings = null;
+            if (gamepad_type_id > 0) {
+                gamepad.disconnect (gamepad_type_id);
+                gamepad_type_id = 0;
+            }
+
             gamepad_type = null;
             gamepad_type_id = 0;
 
