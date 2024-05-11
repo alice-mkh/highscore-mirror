@@ -30,8 +30,7 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
     private unowned Adw.PreferencesGroup no_gamepads_group;
 
     construct {
-        var manager = GamepadManager.get_instance ();
-        var gamepads = manager.get_connected_gamepads ();
+        var gamepads = GamepadManager.get_instance ().gamepads;
 
         gamepads_list.bind_model (gamepads, item => {
             var gamepad = item as Gamepad;
