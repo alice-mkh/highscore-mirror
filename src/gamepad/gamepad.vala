@@ -110,6 +110,13 @@ public class Highscore.Gamepad : Object {
     public unowned GamepadType gamepad_type { get; set; }
     public string name { get; set; }
 
+    private unowned GamepadType default_type;
+    private string default_name;
+
+    public bool modified {
+        get { return gamepad_type != default_type || name != default_name; }
+    }
+
     private bool[] buttons;
     private double[] axes;
 
@@ -140,17 +147,18 @@ public class Highscore.Gamepad : Object {
             @"/org/gnome/World/Highscore2/gamepad/$guid/"
         );
 
-        var default_name = device.get_name ().strip ();
+        default_name = device.get_name ().strip ();
+        default_type = GamepadType.detect (default_name) ?? GamepadType.get_default ();
 
         if (settings.get_user_value ("type") == null) {
-            // Auto-detect the type
-            gamepad_type = GamepadType.detect (default_name) ?? GamepadType.get_default ();
-
+            reset_type ();
             settings.set_string ("type", gamepad_type.id);
         }
 
-        if (settings.get_user_value ("name") == null)
-            settings.set_string ("name", default_name);
+        if (settings.get_user_value ("name") == null) {
+            reset_name ();
+            settings.set_string ("name", name);
+        }
 
         settings.bind_with_mapping (
             "type", this, "gamepad-type", DEFAULT,
@@ -177,6 +185,13 @@ public class Highscore.Gamepad : Object {
         );
 
         settings.bind ("name", this, "name", DEFAULT);
+
+        notify["gamepad-type"].connect (() => {
+            notify_property ("modified");
+        });
+        notify["name"].connect (() => {
+            notify_property ("modified");
+        });
     }
 
     public bool get_button_pressed (Button button) {
@@ -254,5 +269,13 @@ public class Highscore.Gamepad : Object {
         axes[stick * 2 + (y ? 1 : 0)] = value;
 
         stick_moved (stick, axes[stick * 2], axes[stick * 2 + 1]);
+    }
+
+    public void reset_type () {
+        gamepad_type = default_type;
+    }
+
+    public void reset_name () {
+        name = default_name;
     }
 }

@@ -6,56 +6,85 @@ public class Highscore.GamepadMappingView : Adw.Bin {
     public GamepadType gamepad_type { get; set; }
 
     [GtkChild]
-    private unowned Gtk.DropDown type_dropdown;
+    private unowned Adw.ComboRow type_row;
+    [GtkChild]
+    private unowned Adw.EntryRow name_row;
     [GtkChild]
     private unowned GamepadLayoutView layout_view;
 
     private GamepadMappingEditor? editor;
 
+    private BindingGroup gamepad_bindings;
+
     private ulong modified_cb_id;
+    private ulong editor_modified_cb_id;
 
     public bool modified {
-        get { return editor.modified; }
+        get { return editor.modified || gamepad.modified; }
     }
 
     construct {
-        type_dropdown.model = GamepadType.list_types ();
-        type_dropdown.bind_property ("selected-item", this, "gamepad-type", SYNC_CREATE);
+        type_row.model = GamepadType.list_types ();
+        type_row.bind_property ("selected-item", this, "gamepad-type", SYNC_CREATE);
+
+        gamepad_bindings = new BindingGroup ();
+
+        gamepad_bindings.bind (
+            "name", name_row,
+            "text", SYNC_CREATE | BIDIRECTIONAL
+        );
+        gamepad_bindings.bind_property (
+            "gamepad-type", type_row,
+            "selected", SYNC_CREATE | BIDIRECTIONAL,
+            (binding, from_value, ref to_value) => {
+                var t = from_value.get_object () as GamepadType;
+
+                uint n = type_row.model.get_n_items ();
+                uint index = Gtk.INVALID_LIST_POSITION;
+
+                for (uint i = 0; i < n; i++) {
+                    var tt = type_row.model.get_item (i) as GamepadType;
+                    if (tt == t) {
+                        index = i;
+                        break;
+                    }
+                }
+                to_value = index;
+                return true;
+            },
+            (binding, from_value, ref to_value) => {
+                to_value.take_object (type_row.selected_item);
+                return true;
+            }
+        );
 
         bind_property ("gamepad",      layout_view, "gamepad",      DEFAULT);
         bind_property ("gamepad-type", layout_view, "gamepad-type", SYNC_CREATE);
 
         notify["gamepad"].connect (() => {
             if (modified_cb_id > 0) {
-                editor.disconnect (modified_cb_id);
+                gamepad.disconnect (modified_cb_id);
                 modified_cb_id = 0;
             }
+
+            if (editor_modified_cb_id > 0) {
+                editor.disconnect (editor_modified_cb_id);
+                editor_modified_cb_id = 0;
+            }
+
+            gamepad_bindings.source = gamepad;
 
             if (gamepad == null) {
                 editor = null;
             } else {
                 editor = new GamepadMappingEditor (gamepad);
 
-                modified_cb_id = editor.notify["modified"].connect (() => {
+                modified_cb_id = gamepad.notify["modified"].connect (() => {
                     notify_property ("modified");
                 });
-
-                var t = gamepad.gamepad_type;
-
-                if (t != null) {
-                    uint n = type_dropdown.model.get_n_items ();
-                    uint index = Gtk.INVALID_LIST_POSITION;
-
-                    for (uint i = 0; i < n; i++) {
-                        var tt = type_dropdown.model.get_item (i) as GamepadType;
-                        if (tt == t) {
-                            index = i;
-                            break;
-                        }
-                    }
-
-                    type_dropdown.selected = index;
-                }
+                editor_modified_cb_id = editor.notify["modified"].connect (() => {
+                    notify_property ("modified");
+                });
             }
         });
 
@@ -104,5 +133,7 @@ public class Highscore.GamepadMappingView : Adw.Bin {
 
     public void reset () {
         editor.reset_mapping ();
+        gamepad.reset_type ();
+        gamepad.reset_name ();
     }
 }
