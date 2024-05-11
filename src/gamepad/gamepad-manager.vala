@@ -8,7 +8,7 @@ public class Highscore.GamepadManager : Object {
 
     private Manette.Monitor monitor;
 
-    private Gee.ArrayList<Gamepad> gamepads;
+    private ListStore gamepads;
     private HashTable<Manette.Device, Gamepad> gamepad_mapping;
 
     public Gamepad? main_gamepad { get; private set; }
@@ -16,7 +16,7 @@ public class Highscore.GamepadManager : Object {
     construct {
         monitor = new Manette.Monitor ();
 
-        gamepads = new Gee.ArrayList<Gamepad> ();
+        gamepads = new ListStore (typeof (Gamepad));
         gamepad_mapping = new HashTable<Manette.Device, Gamepad> (direct_hash, direct_equal);
 
         var iterator = monitor.iterate ();
@@ -40,7 +40,7 @@ public class Highscore.GamepadManager : Object {
         var gamepad = new Gamepad (device.get_guid ());
         gamepad.connect_device (device);
 
-        gamepads.add (gamepad);
+        gamepads.append (gamepad);
         gamepad_mapping[device] = gamepad;
 
         gamepad_added (gamepad);
@@ -54,20 +54,22 @@ public class Highscore.GamepadManager : Object {
 
         gamepad.disconnect_device ();
 
-        gamepads.remove (gamepad);
+        uint index;
+        assert (gamepads.find (gamepad, out index));
+        gamepads.remove (index);
         gamepad_mapping.remove (device);
 
         gamepad_removed (gamepad);
 
-        if (main_gamepad == gamepad)
-            main_gamepad = gamepads.is_empty ? null : gamepads.first ();
+        if (main_gamepad == gamepad) {
+            if (gamepads.n_items > 0)
+                gamepad = gamepads.get_item (0) as Gamepad;
+            else
+                gamepad = null;
+        }
     }
 
-    public Gamepad[] get_connected_gamepads () {
-        return gamepads.to_array ();
-    }
-
-    public Gamepad[] list_all_gamepads () {
-        return gamepads.to_array ();
+    public ListStore get_connected_gamepads () {
+        return gamepads;
     }
 }

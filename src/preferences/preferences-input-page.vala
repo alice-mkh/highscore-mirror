@@ -31,53 +31,26 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
 
     construct {
         var manager = GamepadManager.get_instance ();
+        var gamepads = manager.get_connected_gamepads ();
 
-        foreach (var gamepad in manager.get_connected_gamepads ())
-            add_gamepad (gamepad);
+        gamepads_list.bind_model (gamepads, item => {
+            var gamepad = item as Gamepad;
 
-        manager.gamepad_added.connect (add_gamepad);
-        manager.gamepad_removed.connect (remove_gamepad);
-    }
+            var row = new PreferencesGamepadRow (gamepad);
 
-    private void add_gamepad (Gamepad gamepad) {
-        var row = new PreferencesGamepadRow (gamepad);
+            row.activated.connect (() => {
+                push_subpage (new PreferencesGamepadPage (gamepad));
+            });
 
-        row.activated.connect (() => {
-            push_subpage (new PreferencesGamepadPage (gamepad));
+            return row;
         });
 
-        gamepads_list.append (row);
+        gamepads.items_changed.connect (() => {
+            gamepads_group.visible = gamepads.n_items > 0;
+            no_gamepads_group.visible = gamepads.n_items == 0;
+        });
 
-        gamepads_group.visible = true;
-        no_gamepads_group.visible = false;
-    }
-
-    private void remove_gamepad (Gamepad gamepad) {
-        PreferencesGamepadRow row_to_remove = null;
-        int i = 0;
-
-        while (true) {
-            var row = gamepads_list.get_row_at_index (i++);
-
-            if (row == null)
-                return;
-
-            assert (row is PreferencesGamepadRow);
-
-            var gamepad_row = row as PreferencesGamepadRow;
-
-            if (gamepad_row.gamepad == gamepad) {
-                row_to_remove = gamepad_row;
-                break;
-            }
-        }
-
-        if (row_to_remove == null)
-            return;
-
-        gamepads_list.remove (row_to_remove);
-
-        gamepads_group.visible = gamepads_list.get_row_at_index (0) != null;
-        no_gamepads_group.visible = !gamepads_group.visible;
+        gamepads_group.visible = gamepads.n_items > 0;
+        no_gamepads_group.visible = gamepads.n_items == 0;
     }
 }
