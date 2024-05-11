@@ -34,8 +34,18 @@
         <child>
           <object class="AdwPreferencesGroup">
             <child>
-              <object class="GtkLabel">
+              <object class="GtkLabel" id="hint_label">
                 <property name="label" translatable="yes">Click on the controls to remap them</property>
+                <property name="wrap">True</property>
+                <property name="wrap-mode">word-char</property>
+                <style>
+                  <class name="dim-label"/>
+                </style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkLabel" id="connect_label">
+                <property name="label" translatable="yes">Connect the gamepad to remap controls</property>
                 <property name="wrap">True</property>
                 <property name="wrap-mode">word-char</property>
                 <style>

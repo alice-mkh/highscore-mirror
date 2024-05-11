@@ -8,10 +8,22 @@
         <child type="top">
           <object class="AdwHeaderBar">
             <child type="end">
-              <object class="GtkButton">
+              <object class="GtkButton" id="reset_button">
+                <property name="visible" bind-source="reset_button" bind-property="sensitive" bind-flags="sync-create"/>
                 <property name="label">_Reset</property>
                 <property name="use-underline">True</property>
-                <property name="action-name">mapping.reset</property>
+                <property name="action-name">gamepad.reset</property>
+                <style>
+                  <class name="destructive-action"/>
+                </style>
+              </object>
+            </child>
+            <child type="end">
+              <object class="GtkButton" id="forget_button">
+                <property name="visible" bind-source="forget_button" bind-property="sensitive" bind-flags="sync-create"/>
+                <property name="label">_Forget</property>
+                <property name="use-underline">True</property>
+                <property name="action-name">gamepad.forget</property>
                 <style>
                   <class name="destructive-action"/>
                 </style>

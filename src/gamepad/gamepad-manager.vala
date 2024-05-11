@@ -5,7 +5,8 @@ public class Highscore.GamepadManager : Object {
 
     private Manette.Monitor monitor;
 
-    private HashTable<Manette.Device, Gamepad> gamepad_mapping;
+    private HashTable<Manette.Device, Gamepad> connected_gamepads;
+    private Settings settings;
 
     public ListStore gamepads { get; private set; }
     public Gamepad? main_gamepad { get; private set; }
@@ -14,7 +15,13 @@ public class Highscore.GamepadManager : Object {
         monitor = new Manette.Monitor ();
 
         gamepads = new ListStore (typeof (Gamepad));
-        gamepad_mapping = new HashTable<Manette.Device, Gamepad> (direct_hash, direct_equal);
+        connected_gamepads = new HashTable<Manette.Device, Gamepad> (direct_hash, direct_equal);
+
+        settings = new Settings ("org.gnome.World.Highscore2");
+
+        var prev_gamepads = settings.get_strv ("gamepads");
+        foreach (var guid in prev_gamepads)
+            gamepads.append (new Gamepad (guid));
 
         var iterator = monitor.iterate ();
         Manette.Device device = null;
@@ -24,6 +31,22 @@ public class Highscore.GamepadManager : Object {
 
         monitor.device_connected.connect (add_gamepad);
         monitor.device_disconnected.connect (remove_gamepad);
+
+        gamepads.items_changed.connect (save_gamepads);
+
+        save_gamepads ();
+    }
+
+    private void save_gamepads () {
+        string[] guids = {};
+        uint n = gamepads.n_items;
+
+        for (uint i = 0; i < n; i++) {
+            var gamepad = gamepads.get_item (i) as Gamepad;
+            guids += gamepad.guid;
+        }
+
+        settings.set_strv ("gamepads", guids);
     }
 
     public static GamepadManager get_instance () {
@@ -34,31 +57,54 @@ public class Highscore.GamepadManager : Object {
     }
 
     private void add_gamepad (Manette.Device device) {
+        uint index;
         var gamepad = new Gamepad (device.get_guid ());
+
+        bool found = gamepads.find_with_equal_func (gamepad, (a, b) => {
+            return ((Gamepad) a).guid == ((Gamepad) b).guid;
+        }, out index);
+
+        if (found)
+            gamepad = gamepads.get_item (index) as Gamepad;
+        else
+            gamepads.append (gamepad);
+
         gamepad.connect_device (device);
 
-        gamepad_mapping[device] = gamepad;
-        gamepads.append (gamepad);
+        connected_gamepads[device] = gamepad;
 
         if (main_gamepad == null)
             main_gamepad = gamepad;
     }
 
     private void remove_gamepad (Manette.Device device) {
-        var gamepad = gamepad_mapping[device];
+        var gamepad = connected_gamepads[device];
 
         gamepad.disconnect_device ();
 
-        uint index;
-        assert (gamepads.find (gamepad, out index));
-        gamepads.remove (index);
-        gamepad_mapping.remove (device);
+        connected_gamepads.remove (device);
 
         if (main_gamepad == gamepad) {
-            if (gamepads.n_items > 0)
-                gamepad = gamepads.get_item (0) as Gamepad;
-            else
-                gamepad = null;
+            uint n = gamepads.n_items;
+
+            for (uint i = 0; i < n; i++) {
+                var g = gamepads.get_item (i) as Gamepad;
+
+                if (g.connected) {
+                    main_gamepad = g;
+                    break;
+                }
+            }
+
+            if (main_gamepad == gamepad)
+                main_gamepad = null;
         }
+    }
+
+    public void forget_gamepad (Gamepad gamepad) requires (!gamepad.connected) {
+        uint index;
+        assert (gamepads.find (gamepad, out index));
+
+        gamepads.remove (index);
     }
 }

@@ -10,7 +10,7 @@ public abstract class Highscore.PreferencesPage : Adw.PreferencesPage {
     }
 
     protected void push_subpage (Adw.NavigationPage page) {
-        var dialog = get_ancestor (typeof (Adw.PreferencesDialog) )as Adw.PreferencesDialog;
+        var dialog = get_ancestor (typeof (Adw.PreferencesDialog)) as Adw.PreferencesDialog;
 
         assert (dialog != null);
 

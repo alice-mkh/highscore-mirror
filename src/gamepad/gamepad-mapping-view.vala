@@ -11,16 +11,21 @@ public class Highscore.GamepadMappingView : Adw.Bin {
     private unowned Adw.EntryRow name_row;
     [GtkChild]
     private unowned GamepadLayoutView layout_view;
+    [GtkChild]
+    private unowned Gtk.Label hint_label;
+    [GtkChild]
+    private unowned Gtk.Label connect_label;
 
     private GamepadMappingEditor? editor;
 
     private BindingGroup gamepad_bindings;
 
+    private ulong device_cb_id;
     private ulong modified_cb_id;
     private ulong editor_modified_cb_id;
 
     public bool modified {
-        get { return editor.modified || gamepad.modified; }
+        get { return (editor != null && editor.modified) || gamepad.modified; }
     }
 
     construct {
@@ -62,30 +67,27 @@ public class Highscore.GamepadMappingView : Adw.Bin {
         bind_property ("gamepad-type", layout_view, "gamepad-type", SYNC_CREATE);
 
         notify["gamepad"].connect (() => {
+            if (device_cb_id > 0) {
+                gamepad.disconnect (device_cb_id);
+                device_cb_id = 0;
+            }
+
             if (modified_cb_id > 0) {
                 gamepad.disconnect (modified_cb_id);
                 modified_cb_id = 0;
             }
 
-            if (editor_modified_cb_id > 0) {
-                editor.disconnect (editor_modified_cb_id);
-                editor_modified_cb_id = 0;
-            }
-
             gamepad_bindings.source = gamepad;
 
-            if (gamepad == null) {
-                editor = null;
-            } else {
-                editor = new GamepadMappingEditor (gamepad.device);
+            if (gamepad != null) {
+                device_cb_id = gamepad.notify["device"].connect (update_editor);
 
                 modified_cb_id = gamepad.notify["modified"].connect (() => {
                     notify_property ("modified");
                 });
-                editor_modified_cb_id = editor.notify["modified"].connect (() => {
-                    notify_property ("modified");
-                });
             }
+
+            update_editor ();
         });
 
         notify["gamepad-type"].connect (() => {
@@ -115,6 +117,33 @@ public class Highscore.GamepadMappingView : Adw.Bin {
 
             show_popover (new GamepadMapStickPopover (editor, gamepad_type, stick), x, y);
         });
+    }
+
+    private void update_editor () {
+        if (editor_modified_cb_id > 0) {
+            editor.disconnect (editor_modified_cb_id);
+            editor_modified_cb_id = 0;
+        }
+
+        var device = gamepad == null ? null : gamepad.device;
+
+        if (device == null)
+            editor = null;
+        else
+            editor = new GamepadMappingEditor (gamepad.device);
+
+        if (editor != null) {
+            editor_modified_cb_id = editor.notify["modified"].connect (() => {
+                notify_property ("modified");
+            });
+
+        }
+
+        notify_property ("modified");
+
+        layout_view.sensitive = (editor != null);
+        hint_label.visible = (editor != null);
+        connect_label.visible = (editor == null);
     }
 
     private void show_popover (GamepadMapPopover popover, double x, double y) {

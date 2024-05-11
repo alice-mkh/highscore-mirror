@@ -58,6 +58,10 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         notify["scale-factor"].connect (queue_draw);
     }
 
+    static construct {
+        set_css_name ("gamepad-layout-view");
+    }
+
     protected override Gtk.SizeRequestMode get_request_mode () {
         return HEIGHT_FOR_WIDTH;
     }

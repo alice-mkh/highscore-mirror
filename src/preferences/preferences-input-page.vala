@@ -11,6 +11,17 @@ private class Highscore.PreferencesGamepadRow : Adw.ActionRow {
         activatable = true;
 
         gamepad.bind_property ("name", this, "title", SYNC_CREATE);
+        gamepad.bind_property (
+            "connected", this, "subtitle", SYNC_CREATE,
+            (binding, from_value, ref to_value) => {
+                if (from_value.get_boolean ())
+                    to_value = _("Connected");
+                else
+                    to_value = "";
+
+                return true;
+            }
+        );
 
         var image = new Gtk.Image () {
             icon_name = "go-next-symbolic",

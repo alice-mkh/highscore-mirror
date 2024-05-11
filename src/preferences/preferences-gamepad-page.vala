@@ -17,17 +17,33 @@ private class Highscore.PreferencesGamepadPage : Adw.NavigationPage {
         gamepad.bind_property ("name", this, "title", SYNC_CREATE);
 
         view.notify["modified"].connect (() => {
-            action_set_enabled ("mapping.reset", view.modified);
+            action_set_enabled ("gamepad.reset", view.modified);
         });
 
-        action_set_enabled ("mapping.reset", view.modified);
+        gamepad.notify["connected"].connect (() => {
+            action_set_enabled ("gamepad.forget", !gamepad.connected);
+        });
+
+        action_set_enabled ("gamepad.reset", view.modified);
+        action_set_enabled ("gamepad.forget", !gamepad.connected);
     }
 
     static construct {
-        install_action ("mapping.reset", null, widget => {
+        install_action ("gamepad.reset", null, widget => {
             var self = widget as PreferencesGamepadPage;
 
             self.view.reset ();
+        });
+        install_action ("gamepad.forget", null, widget => {
+            var self = widget as PreferencesGamepadPage;
+
+            GamepadManager.get_instance ().forget_gamepad (self.gamepad);
+
+            var dialog = self.get_ancestor (typeof (Adw.PreferencesDialog)) as Adw.PreferencesDialog;
+
+            assert (dialog != null);
+
+            dialog.pop_subpage ();
         });
     }
 }

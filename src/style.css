@@ -192,3 +192,7 @@ snapshot-thumbnail {
 .cover-overlay-button-bg.bottom.right {
   transform: translate(12px, 12px);
 }
+
+gamepad-layout-view:disabled {
+  opacity: .3;
+}

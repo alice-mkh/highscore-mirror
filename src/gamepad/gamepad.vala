@@ -119,7 +119,12 @@ public class Highscore.Gamepad : Object {
     private string default_name;
 
     public bool modified {
-        get { return gamepad_type != default_type || name != default_name; }
+        get {
+            if (!connected)
+                return false;
+
+            return gamepad_type != default_type || name != default_name;
+        }
     }
 
     private bool[] buttons;
@@ -146,9 +151,6 @@ public class Highscore.Gamepad : Object {
             "org.gnome.World.Highscore2.gamepad",
             @"/org/gnome/World/Highscore2/gamepad/$guid/"
         );
-
-        default_name = settings.get_string ("default-name");
-        default_type = GamepadType.detect (default_name) ?? GamepadType.get_default ();
 
         if (settings.get_user_value ("type") == null) {
             reset_type ();
@@ -190,6 +192,9 @@ public class Highscore.Gamepad : Object {
             notify_property ("modified");
         });
         notify["name"].connect (() => {
+            notify_property ("modified");
+        });
+        notify["connected"].connect (() => {
             notify_property ("modified");
         });
     }
@@ -267,11 +272,11 @@ public class Highscore.Gamepad : Object {
         stick_moved (stick, axes[stick * 2], axes[stick * 2 + 1]);
     }
 
-    public void reset_type () {
+    public void reset_type () requires (connected) {
         gamepad_type = default_type;
     }
 
-    public void reset_name () {
+    public void reset_name () requires (connected) {
         name = default_name;
     }
 
@@ -285,21 +290,29 @@ public class Highscore.Gamepad : Object {
         device.absolute_axis_event.connect (absolute_axis_cb);
 
         default_name = device.get_name ().strip ();
-
-        if (settings.get_user_value ("default-name") == null)
-            settings.set_string ("default-name", default_name);
+        default_type = GamepadType.detect (default_name) ?? GamepadType.get_default ();
 
         notify_property ("modified");
         notify_property ("connected");
     }
 
     public void disconnect_device () {
-        buttons = new bool[N_BUTTONS];
-        axes = new double[N_STICKS * 2];
-
         device.button_press_event.disconnect (button_pressed_cb);
         device.button_release_event.disconnect (button_released_cb);
         device.absolute_axis_event.disconnect (absolute_axis_cb);
+
+        for (int i = 0; i < buttons.length; i++) {
+            if (buttons[i]) {
+                buttons[i] = false;
+                button_released (i);
+            }
+        }
+
+        for (int i = 0; i < axes.length; i++)
+            axes[i] = 0;
+
+        foreach (var stick in Stick.all ())
+            stick_moved (stick, 0, 0);
 
         device = null;
 

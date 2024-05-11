@@ -21,6 +21,11 @@
       <summary>Bilinear Filtering</summary>
       <description>Whether to smooth the game view.</description>
     </key>
+    <key name="gamepads" type="as">
+      <default>[]</default>
+      <summary>Gamepads</summary>
+      <description>List of gamepads.</description>
+    </key>
   </schema>
   <schema id="org.gnome.World.Highscore2.game" path="/org/gnome/World/Highscore2/game/">
     <key name="interframe-blending" type="b">
@@ -40,11 +45,6 @@
       <default>''</default>
       <summary>Name</summary>
       <description>Determines the gamepad's name.</description>
-    </key>
-    <key name="default-name" type="s">
-      <default>''</default>
-      <summary>Default Name</summary>
-      <description>Determines the gamepad's default name.</description>
     </key>
     <key name="type" type="s">
       <default>'xbox-360'</default>
