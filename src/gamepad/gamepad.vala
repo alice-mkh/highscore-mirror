@@ -138,6 +138,9 @@ public class Highscore.Gamepad : Object {
 
             settings.set_string ("type", t.id);
         }
+
+        if (settings.get_user_value ("name") == null)
+            settings.set_string ("name", device.get_name ());
     }
 
     public bool get_button_pressed (Button button) {

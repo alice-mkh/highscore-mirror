@@ -36,9 +36,14 @@
     <value nick="switch-pro" value="3"/>
   </enum>
   <schema id="org.gnome.World.Highscore2.gamepad">
+    <key name="name" type="s">
+      <default>''</default>
+      <summary>Name</summary>
+      <description>Determines the gamepad's name.</description>
+    </key>
     <key name="type" type="s">
       <default>'xbox-360'</default>
-      <summary>Gamepad type</summary>
+      <summary>Gamepad Type</summary>
       <description>Determines the gamepad layout and button labels.</description>
     </key>
   </schema>
