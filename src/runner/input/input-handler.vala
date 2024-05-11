@@ -21,7 +21,7 @@ public class Highscore.InputHandler : Object {
         pressed_keys = new Gee.HashSet<int> ();
         player_handlers = new HashTable<uint, PlayerHandler> (direct_hash, direct_equal);
 
-        var gamepads = GamepadManager.get_instance ().get_gamepads ();
+        var gamepads = GamepadManager.get_instance ().get_connected_gamepads ();
 
         if (gamepads.length > 0)
             gamepad = gamepads[0];

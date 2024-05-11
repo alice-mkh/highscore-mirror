@@ -1,11 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadMappingEditor : Object {
-    public Gamepad gamepad { get; construct; }
+    public Manette.Device device { get; construct; }
 
     public bool modified {
         get {
-            return gamepad.device.has_user_mapping ();
+            return device.has_user_mapping ();
         }
     }
 
@@ -13,8 +13,8 @@ public class Highscore.GamepadMappingEditor : Object {
     private HashTable<string, string> id_to_binding;
     private HashTable<string, string> binding_to_id;
 
-    public GamepadMappingEditor (Gamepad gamepad) {
-        Object (gamepad: gamepad);
+    public GamepadMappingEditor (Manette.Device device) {
+        Object (device: device);
     }
 
     construct {
@@ -30,7 +30,7 @@ public class Highscore.GamepadMappingEditor : Object {
             ids += stick.get_y_sdl_name ();
         }
 
-        var mapping = gamepad.device.get_mapping ();
+        var mapping = device.get_mapping ();
         var parts = mapping.split (",");
 
         foreach (var part in parts) {
@@ -67,13 +67,13 @@ public class Highscore.GamepadMappingEditor : Object {
             str += @"$id:$value,";
         }
 
-        gamepad.device.save_user_mapping (str);
+        device.save_user_mapping (str);
 
         notify_property ("modified");
     }
 
     public void reset_mapping () {
-        gamepad.device.remove_user_mapping ();
+        device.remove_user_mapping ();
 
         notify_property ("modified");
     }
@@ -140,3 +140,4 @@ public class Highscore.GamepadMappingEditor : Object {
         id_to_binding.remove (id);
     }
 }
+

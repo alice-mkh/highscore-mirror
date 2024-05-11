@@ -41,6 +41,11 @@
       <summary>Name</summary>
       <description>Determines the gamepad's name.</description>
     </key>
+    <key name="default-name" type="s">
+      <default>''</default>
+      <summary>Default Name</summary>
+      <description>Determines the gamepad's default name.</description>
+    </key>
     <key name="type" type="s">
       <default>'xbox-360'</default>
       <summary>Gamepad Type</summary>

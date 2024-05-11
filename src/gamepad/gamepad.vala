@@ -105,10 +105,15 @@ public class Highscore.Gamepad : Object {
 
     public const int N_STICKS = 2;
 
-    public Manette.Device device { get; construct; }
+    public string guid { get; construct; }
 
+    public Manette.Device? device { get; private set; }
     public unowned GamepadType gamepad_type { get; set; }
     public string name { get; set; }
+
+    public bool connected {
+        get { return device != null; }
+    }
 
     private unowned GamepadType default_type;
     private string default_name;
@@ -124,8 +129,8 @@ public class Highscore.Gamepad : Object {
 
     private Settings settings;
 
-    public Gamepad (Manette.Device device) {
-        Object (device: device);
+    public Gamepad (string guid) {
+        Object (guid: guid);
     }
 
     construct {
@@ -137,17 +142,12 @@ public class Highscore.Gamepad : Object {
         buttons = new bool[N_BUTTONS];
         axes = new double[N_STICKS * 2];
 
-        device.button_press_event.connect (button_pressed_cb);
-        device.button_release_event.connect (button_released_cb);
-        device.absolute_axis_event.connect (absolute_axis_cb);
-
-        var guid = device.get_guid ();
         settings = new Settings.with_path (
             "org.gnome.World.Highscore2.gamepad",
             @"/org/gnome/World/Highscore2/gamepad/$guid/"
         );
 
-        default_name = device.get_name ().strip ();
+        default_name = settings.get_string ("default-name");
         default_type = GamepadType.detect (default_name) ?? GamepadType.get_default ();
 
         if (settings.get_user_value ("type") == null) {
@@ -204,10 +204,6 @@ public class Highscore.Gamepad : Object {
 
     public double get_stick_y (Stick stick) {
         return axes[stick * 2 + 1];
-    }
-
-    public bool get_supports_rumble () {
-        return device.has_rumble ();
     }
 
     private void button_pressed_cb (Manette.Event event) {
@@ -277,5 +273,36 @@ public class Highscore.Gamepad : Object {
 
     public void reset_name () {
         name = default_name;
+    }
+
+    public void connect_device (Manette.Device device) {
+        assert (guid == device.get_guid ());
+
+        this.device = device;
+
+        device.button_press_event.connect (button_pressed_cb);
+        device.button_release_event.connect (button_released_cb);
+        device.absolute_axis_event.connect (absolute_axis_cb);
+
+        default_name = device.get_name ().strip ();
+
+        if (settings.get_user_value ("default-name") == null)
+            settings.set_string ("default-name", default_name);
+
+        notify_property ("modified");
+        notify_property ("connected");
+    }
+
+    public void disconnect_device () {
+        buttons = new bool[N_BUTTONS];
+        axes = new double[N_STICKS * 2];
+
+        device.button_press_event.disconnect (button_pressed_cb);
+        device.button_release_event.disconnect (button_released_cb);
+        device.absolute_axis_event.disconnect (absolute_axis_cb);
+
+        device = null;
+
+        notify_property ("connected");
     }
 }

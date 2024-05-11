@@ -32,7 +32,7 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
     construct {
         var manager = GamepadManager.get_instance ();
 
-        foreach (var gamepad in manager.get_gamepads ())
+        foreach (var gamepad in manager.get_connected_gamepads ())
             add_gamepad (gamepad);
 
         manager.gamepad_added.connect (add_gamepad);

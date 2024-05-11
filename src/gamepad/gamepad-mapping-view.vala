@@ -77,7 +77,7 @@ public class Highscore.GamepadMappingView : Adw.Bin {
             if (gamepad == null) {
                 editor = null;
             } else {
-                editor = new GamepadMappingEditor (gamepad);
+                editor = new GamepadMappingEditor (gamepad.device);
 
                 modified_cb_id = gamepad.notify["modified"].connect (() => {
                     notify_property ("modified");

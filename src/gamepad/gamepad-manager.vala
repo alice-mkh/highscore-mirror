@@ -37,7 +37,8 @@ public class Highscore.GamepadManager : Object {
     }
 
     private void add_gamepad (Manette.Device device) {
-        var gamepad = new Gamepad (device);
+        var gamepad = new Gamepad (device.get_guid ());
+        gamepad.connect_device (device);
 
         gamepads.add (gamepad);
         gamepad_mapping[device] = gamepad;
@@ -51,6 +52,8 @@ public class Highscore.GamepadManager : Object {
     private void remove_gamepad (Manette.Device device) {
         var gamepad = gamepad_mapping[device];
 
+        gamepad.disconnect_device ();
+
         gamepads.remove (gamepad);
         gamepad_mapping.remove (device);
 
@@ -60,7 +63,11 @@ public class Highscore.GamepadManager : Object {
             main_gamepad = gamepads.is_empty ? null : gamepads.first ();
     }
 
-    public Gamepad[] get_gamepads () {
+    public Gamepad[] get_connected_gamepads () {
+        return gamepads.to_array ();
+    }
+
+    public Gamepad[] list_all_gamepads () {
         return gamepads.to_array ();
     }
 }
