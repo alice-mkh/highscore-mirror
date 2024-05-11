@@ -85,13 +85,11 @@ public class Highscore.GamepadController : Adw.Bin {
         gamepad = GamepadManager.get_instance ().main_gamepad;
 
         if (gamepad != null) {
-            settings = gamepad.create_settings ();
-
-            gamepad_type_id = settings.changed["type"].connect (() => {
-                gamepad_type = GamepadType.from_id (settings.get_string ("type"), null);
+            gamepad_type_id = gamepad.notify["gamepad-type"].connect (() => {
+                gamepad_type = gamepad.gamepad_type;
             });
 
-            gamepad_type = GamepadType.from_id (settings.get_string ("type"), null);
+            gamepad_type = gamepad.gamepad_type;
 
             gamepad.button_pressed.connect (button_pressed_cb);
             gamepad.button_released.connect (button_released_cb);

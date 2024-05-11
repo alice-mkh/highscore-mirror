@@ -8,8 +8,9 @@ private class Highscore.PreferencesGamepadRow : Adw.ActionRow {
     }
 
     construct {
-        title = gamepad.get_name ().strip ();
         activatable = true;
+
+        gamepad.bind_property ("name", this, "title", SYNC_CREATE);
 
         var image = new Gtk.Image () {
             icon_name = "go-next-symbolic",

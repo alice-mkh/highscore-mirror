@@ -12,8 +12,9 @@ private class Highscore.PreferencesGamepadPage : Adw.NavigationPage {
     }
 
     construct {
-        title = gamepad.get_name ().strip ();
         view.gamepad = gamepad;
+
+        gamepad.bind_property ("name", this, "title", SYNC_CREATE);
 
         view.notify["modified"].connect (() => {
             action_set_enabled ("mapping.reset", view.modified);

@@ -107,10 +107,15 @@ public class Highscore.Gamepad : Object {
 
     public Manette.Device device { get; construct; }
 
+    public unowned GamepadType gamepad_type { get; set; }
+    public string name { get; set; }
+
     private bool[] buttons;
     private double[] axes;
 
     private HashTable<int, Button> button_mapping;
+
+    private Settings settings;
 
     public Gamepad (Manette.Device device) {
         Object (device: device);
@@ -129,18 +134,49 @@ public class Highscore.Gamepad : Object {
         device.button_release_event.connect (button_released_cb);
         device.absolute_axis_event.connect (absolute_axis_cb);
 
-        var settings = create_settings ();
+        var guid = device.get_guid ();
+        settings = new Settings.with_path (
+            "org.gnome.World.Highscore2.gamepad",
+            @"/org/gnome/World/Highscore2/gamepad/$guid/"
+        );
+
+        var default_name = device.get_name ().strip ();
 
         if (settings.get_user_value ("type") == null) {
             // Auto-detect the type
+            gamepad_type = GamepadType.detect (default_name) ?? GamepadType.get_default ();
 
-            var t = GamepadType.detect (device.get_name ()) ?? GamepadType.get_default ();
-
-            settings.set_string ("type", t.id);
+            settings.set_string ("type", gamepad_type.id);
         }
 
         if (settings.get_user_value ("name") == null)
-            settings.set_string ("name", device.get_name ());
+            settings.set_string ("name", default_name);
+
+        settings.bind_with_mapping (
+            "type", this, "gamepad-type", DEFAULT,
+            (value, variant, user_data) => {
+                var str = variant.get_string ();
+                var t = GamepadType.from_id (str);
+
+                if (t == null) {
+                    critical ("Unknown gamepad type: %s", str);
+                    var default = GamepadType.get_default ();
+                    value.set_object (default);
+                } else {
+                    value.set_object (t);
+                }
+
+                return true;
+            },
+            (value, variant_type, user_data) => {
+                var t = value.get_object () as GamepadType;
+
+                return t.id;
+            },
+            null, null
+        );
+
+        settings.bind ("name", this, "name", DEFAULT);
     }
 
     public bool get_button_pressed (Button button) {
@@ -157,10 +193,6 @@ public class Highscore.Gamepad : Object {
 
     public bool get_supports_rumble () {
         return device.has_rumble ();
-    }
-
-    public string get_name () {
-        return device.get_name ();
     }
 
     private void button_pressed_cb (Manette.Event event) {
@@ -222,14 +254,5 @@ public class Highscore.Gamepad : Object {
         axes[stick * 2 + (y ? 1 : 0)] = value;
 
         stick_moved (stick, axes[stick * 2], axes[stick * 2 + 1]);
-    }
-
-    public Settings create_settings () {
-        var guid = device.get_guid ();
-
-        return new Settings.with_path (
-            "org.gnome.World.Highscore2.gamepad",
-            @"/org/gnome/World/Highscore2/gamepad/$guid/"
-        );
     }
 }

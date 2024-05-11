@@ -11,7 +11,6 @@ public class Highscore.GamepadMappingView : Adw.Bin {
     private unowned GamepadLayoutView layout_view;
 
     private GamepadMappingEditor? editor;
-    private Settings settings;
 
     private ulong modified_cb_id;
 
@@ -34,7 +33,6 @@ public class Highscore.GamepadMappingView : Adw.Bin {
 
             if (gamepad == null) {
                 editor = null;
-                settings = null;
             } else {
                 editor = new GamepadMappingEditor (gamepad);
 
@@ -42,12 +40,22 @@ public class Highscore.GamepadMappingView : Adw.Bin {
                     notify_property ("modified");
                 });
 
-                settings = gamepad.create_settings ();
+                var t = gamepad.gamepad_type;
 
-                uint index;
-                var t = GamepadType.from_id (settings.get_string ("type"), out index);
-                if (t != null)
+                if (t != null) {
+                    uint n = type_dropdown.model.get_n_items ();
+                    uint index = Gtk.INVALID_LIST_POSITION;
+
+                    for (uint i = 0; i < n; i++) {
+                        var tt = type_dropdown.model.get_item (i) as GamepadType;
+                        if (tt == t) {
+                            index = i;
+                            break;
+                        }
+                    }
+
                     type_dropdown.selected = index;
+                }
             }
         });
 
@@ -55,7 +63,7 @@ public class Highscore.GamepadMappingView : Adw.Bin {
             if (gamepad_type == null)
                 return;
 
-            settings.set_string ("type", gamepad_type.id);
+            gamepad.gamepad_type = gamepad_type;
         });
 
         layout_view.button_clicked.connect ((button, x, y) => {

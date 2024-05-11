@@ -187,18 +187,15 @@ public class Highscore.GamepadType : Object {
         return store;
     }
 
-    public static GamepadType? from_id (string id, out uint index) {
+    public static GamepadType? from_id (string id) {
         var store = list_types ();
         for (uint i = 0; i < store.get_n_items (); i++) {
             var t = store.get_item (i) as GamepadType;
 
-            if (t.id == id) {
-                index = i;
+            if (t.id == id)
                 return t;
-            }
         }
 
-        index = Gtk.INVALID_LIST_POSITION;
         return null;
     }
 
