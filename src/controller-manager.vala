@@ -107,9 +107,14 @@ public class Highscore.ControllerManager : Object {
         }
 
         gamepad_manager.gamepad_added.connect (connect_to_gamepad);
-        gamepad_manager.gamepad_forgotten.connect ((gamepad, index) => {
-            disconnect_from_gamepad (gamepad);
-        });
+        gamepad_manager.gamepad_forgotten.connect (disconnect_from_gamepad);
+    }
+
+    ~ControllerManager () {
+        var gamepad_manager = GamepadManager.get_instance ();
+
+        gamepad_manager.gamepad_added.disconnect (connect_to_gamepad);
+        gamepad_manager.gamepad_forgotten.disconnect (disconnect_from_gamepad);
     }
 
     public bool get_automatic (uint player) {
@@ -178,7 +183,7 @@ public class Highscore.ControllerManager : Object {
         gamepad.notify["connected"].connect (refresh_auto_controllers);
     }
 
-    public void disconnect_from_gamepad (Gamepad gamepad) {
+    public void disconnect_from_gamepad (Gamepad gamepad, uint index) {
         gamepad.notify["connected"].disconnect (refresh_auto_controllers);
     }
 

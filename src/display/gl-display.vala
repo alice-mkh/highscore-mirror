@@ -150,8 +150,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     ~GLDisplay () {
-        if (runner != null)
-            runner.weak_unref (runner_weak_notify_cb);
+        runner = null;
     }
 
     private void runner_weak_notify_cb () {

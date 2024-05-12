@@ -36,9 +36,7 @@ public class Highscore.GamepadController : Object {
     }
 
     construct {
-        GamepadManager.get_instance ().notify["main-gamepad"].connect (() => {
-            update_main_gamepad ();
-        });
+        GamepadManager.get_instance ().notify["main-gamepad"].connect (update_main_gamepad);
 
         update_main_gamepad ();
 
@@ -54,6 +52,16 @@ public class Highscore.GamepadController : Object {
             realize_cb ();
 
         check_input_enabled ();
+    }
+
+    ~GamepadController () {
+        GamepadManager.get_instance ().notify["main-gamepad"].disconnect (update_main_gamepad);
+
+        widget.map.disconnect (check_input_enabled);
+        widget.unmap.disconnect (check_input_enabled);
+
+        widget.realize.disconnect (realize_cb);
+        widget.unrealize.disconnect (unrealize_cb);
     }
 
     protected override void dispose () {

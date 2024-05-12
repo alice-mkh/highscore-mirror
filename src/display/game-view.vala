@@ -131,8 +131,7 @@ public class Highscore.GameView : Adw.Bin {
         if (cursor_timeout_id > 0)
             Source.remove (cursor_timeout_id);
 
-        if (runner != null)
-            runner.weak_unref (runner_weak_notify_cb);
+        runner = null;
     }
 
     static construct {
