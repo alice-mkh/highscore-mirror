@@ -77,6 +77,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
+    private unowned Gtk.ProgressBar progress;
+    [GtkChild]
     private unowned Gtk.Label progress_label;
     [GtkChild]
     private unowned Adw.StatusPage empty_page;
@@ -358,21 +360,23 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         launcher.launch.begin (window, null);
     }
 
-    private void update_scan_progress (uint n_games) {
+    private void update_scan_progress (uint n_games, double scan_progress) {
         progress_label.label = ngettext (
-            "%u game scanned",
-            "%u games scanned",
+            "Found %u game",
+            "Found %u games",
             n_games
         ).printf (n_games);
+
+        progress.fraction = scan_progress;
     }
 
     private async void rescan () {
         var library = Library.get_instance ();
 
         progress_label.visible = true;
-        update_scan_progress (0);
+        update_scan_progress (0, 0);
 
-        yield WidgetUtils.change_stack_child_by_name (stack, "loading");
+        yield WidgetUtils.change_stack_child_by_name (stack, "scanning");
 
         if (model_items_changed_id > 0) {
             model.disconnect (model_items_changed_id);

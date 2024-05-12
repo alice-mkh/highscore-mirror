@@ -1,12 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameScanner : Object {
-    public delegate void GameCallback (Game game);
+    public delegate void GameCallback (Game game, uint n_files, uint n_scanned);
+
+    private delegate void ScanFunc (File file, FileInfo info);
 
     private File library_dir;
     private unowned GameCallback callback;
 
     private Cancellable cancellable;
+
+    private uint n_files;
+    private uint n_scanned;
 
     public GameScanner (File library_dir, GameCallback callback) {
         this.library_dir = library_dir;
@@ -15,15 +20,18 @@ public class Highscore.GameScanner : Object {
 
     public void scan () {
         cancellable = new Cancellable ();
+        n_files = 0;
+        n_scanned = 0;
 
-        scan_directory (library_dir);
+        scan_directory (library_dir, count_file);
+        scan_directory (library_dir, scan_file);
     }
 
     public void stop () {
         cancellable.cancel ();
     }
 
-    private void scan_directory (File directory) {
+    private void scan_directory (File directory, ScanFunc func) {
         FileEnumerator enumerator;
 
         try {
@@ -59,12 +67,15 @@ public class Highscore.GameScanner : Object {
             var name = info.get_name ();
             var file_type = info.get_file_type ();
 
-            if (file_type == DIRECTORY) {
-                scan_directory (directory.get_child (name));
-            } else {
-                scan_file (directory.get_child (name), info);
-            }
+            if (file_type == DIRECTORY)
+                scan_directory (directory.get_child (name), func);
+            else
+                func (directory.get_child (name), info);
         }
+    }
+
+    private void count_file (File file, FileInfo info) {
+        n_files++;
     }
 
     private void scan_file (File file, FileInfo info) {
@@ -92,11 +103,13 @@ public class Highscore.GameScanner : Object {
             }
         }
 
+        n_scanned++;
+
         if (game == null)
             return;
 
         game.cover = LibraryUtils.find_cover (game, cancellable);
 
-        callback (game);
+        callback (game, n_files, n_scanned);
     }
 }

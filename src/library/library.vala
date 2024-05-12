@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.Library : Object {
-    public delegate void ScanProgressCallback (uint n_games);
+    public delegate void ScanProgressCallback (uint n_games, double percentage);
 
     public signal void game_renamed (Game game);
 
@@ -66,9 +66,11 @@ public class Highscore.Library : Object {
         var new_games = new ListStore (typeof (Game));
         var new_games_table = new HashTable<string, Game> (str_hash, str_equal);
         uint n_games = 0;
+        uint n_files = 0;
+        uint n_scanned = 0;
 
         new Thread<void> ("library-scan-thread", () => {
-            var scanner = new GameScanner (library_dir, game => {
+            var scanner = new GameScanner (library_dir, (game, files, scanned) => {
                 new_games.append (game);
                 new_games_table[game.uid] = game;
 
@@ -80,10 +82,16 @@ public class Highscore.Library : Object {
                 }
 
                 AtomicUint.set (ref n_games, new_games.get_n_items ());
+                AtomicUint.set (ref n_files, files);
+                AtomicUint.set (ref n_scanned, scanned);
 
                 if (callback != null) {
                     Idle.add_once (() => {
-                        callback (AtomicUint.get (ref n_games));
+                        var n = AtomicUint.get (ref n_games);
+                        var f = AtomicUint.get (ref n_files);
+                        var s = AtomicUint.get (ref n_scanned);
+
+                        callback (n, (double) s / (double) f);
                     });
                 }
             });

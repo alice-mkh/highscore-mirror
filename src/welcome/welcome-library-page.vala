@@ -5,6 +5,8 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
+    private unowned Gtk.ProgressBar progress;
+    [GtkChild]
     private unowned Gtk.Label progress_label;
     [GtkChild]
     private unowned Adw.StatusPage done_page;
@@ -52,7 +54,7 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
 
         var library = Library.get_instance ();
 
-        update_scan_progress (0);
+        update_scan_progress (0, 0);
 
         yield library.rescan (update_scan_progress);
 
@@ -63,25 +65,14 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
         block_prev = false;
     }
 
-    private void update_scan_progress (uint n_games) {
+    private void update_scan_progress (uint n_games, double scan_progress) {
         progress_label.label = ngettext (
-            "%u game scanned",
-            "%u games scanned",
+            "Found %u game",
+            "Found %u games",
             n_games
         ).printf (n_games);
 
+        progress.fraction = scan_progress;
         this.n_games = n_games;
-    }
-
-    [GtkCallback]
-    private void spinner_map_cb (Gtk.Widget widget) {
-        var spinner = widget as Gtk.Spinner;
-        spinner.spinning = true;
-    }
-
-    [GtkCallback]
-    private void spinner_unmap_cb (Gtk.Widget widget) {
-        var spinner = widget as Gtk.Spinner;
-        spinner.spinning = false;
     }
 }
