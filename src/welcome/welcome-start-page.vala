@@ -7,5 +7,15 @@ public class Highscore.WelcomeStartPage : WelcomePage {
 
     construct {
         status_page.icon_name = Config.APPLICATION_ID;
+
+        block_next = true;
+    }
+
+    static construct {
+        install_action ("welcome.continue", null, widget => {
+            var self = widget as WelcomeStartPage;
+
+            self.next_page ();
+        });
     }
 }

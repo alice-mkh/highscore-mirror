@@ -6,6 +6,18 @@
     <property name="child">
       <object class="AdwStatusPage" id="status_page">
         <property name="title" translatable="yes">Welcome to Highscore</property>
+        <property name="child">
+          <object class="GtkButton">
+            <property name="label" translatable="yes">_Continue</property>
+            <property name="action-name">welcome.continue</property>
+            <property name="halign">center</property>
+            <property name="use-underline">True</property>
+            <style>
+              <class name="pill"/>
+              <class name="suggested-action"/>
+            </style>
+          </object>
+        </property>
       </object>
     </property>
   </template>
