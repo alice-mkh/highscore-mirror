@@ -7,8 +7,8 @@ public class Highscore.PlayerHandler {
     private uint player;
     private string controller_type;
 
-    private bool enable_keyboard;
-    private Gamepad gamepad;
+    public bool enable_keyboard { get; private set; }
+    public Gamepad? gamepad { get; private set; }
 
     private class ButtonData {
         public ControlHandler? handler;

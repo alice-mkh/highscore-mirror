@@ -318,4 +318,12 @@ public class Highscore.Gamepad : Object {
 
         notify_property ("connected");
     }
+
+    public uint hash () {
+        return str_hash (guid);
+    }
+
+    public static bool equal (Gamepad a, Gamepad b) {
+        return a == b || a.guid == b.guid;
+    }
 }

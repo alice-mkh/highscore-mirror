@@ -129,6 +129,7 @@ highscore_sources = [
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 
+  'preferences/preferences-controller-row.vala',
   'preferences/preferences-dialog.vala',
   'preferences/preferences-firmware-page.vala',
   'preferences/preferences-gamepad-page.vala',
@@ -201,6 +202,7 @@ highscore_sources = [
   'widgets/switch-icon.vala',
 
   'application.vala',
+  'controller-manager.vala',
   'core-register.vala',
   'core-registrar.vala',
   'firmware.vala',

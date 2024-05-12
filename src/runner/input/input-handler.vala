@@ -10,46 +10,100 @@ public class Highscore.InputHandler : Object {
 
     private PlatformControls controls;
 
-    private Gamepad? gamepad;
     private bool running;
 
-    private HashTable<uint, PlayerHandler> player_handlers;
+    private string? controller_types[ControllerManager.N_PLAYERS];
+    private PlayerHandler? player_handlers[ControllerManager.N_PLAYERS];
+
+    private HashTable<Gamepad, PlayerHandler> gamepad_handlers;
+    private int keyboard_player;
 
     public InputHandler (Runner runner) {
         Object (runner: runner);
 
         pressed_keys = new Gee.HashSet<int> ();
-        player_handlers = new HashTable<uint, PlayerHandler> (direct_hash, direct_equal);
-
-        gamepad = GamepadManager.get_instance ().main_gamepad;
+        gamepad_handlers = new HashTable<Gamepad, PlayerHandler> (
+            Gamepad.hash, Gamepad.equal
+        );
+        keyboard_player = -1;
 
         controls = PlatformControls.create (runner.game.platform);
 
-        set_controller_type (0, controls.default_controller);
+        var manager = ControllerManager.get_instance ();
 
-        if (gamepad != null)
-            connect_gamepad (gamepad);
+        for (uint p = 0; p < ControllerManager.N_PLAYERS; p++) {
+            controller_types[p] = controls.default_controller;
+
+            refresh_player (p);
+        }
+
+        manager.controller_changed.connect (refresh_player);
     }
 
     public void set_controller_type (uint player, string? type) {
-        // TODO: support multiple players
-        if (player != 0)
-            return;
+        controller_types[player] = type;
 
+        refresh_player (player);
+    }
+
+    private void refresh_player (uint player) {
+        var manager = ControllerManager.get_instance ();
+
+        switch (manager.get_controller_type (player)) {
+            case NONE:
+                setup_player (player, null, false, null);
+                break;
+            case KEYBOARD:
+                setup_player (player, controller_types[player], true, null);
+                break;
+            case GAMEPAD:
+                var gamepad = manager.get_gamepad (player);
+                setup_player (player, controller_types[player], false, gamepad);
+                break;
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    private void setup_player (uint player, string? type, bool keyboard, Gamepad? gamepad) {
         var handler = player_handlers[player];
 
         if (handler != null) {
-            if (type == handler.get_controller_type ())
+            if (type == handler.get_controller_type () &&
+                keyboard == handler.enable_keyboard &&
+                gamepad == handler.gamepad) {
                 return;
+            }
 
             if (running)
                 handler.ensure_released ();
+
+            if (handler.gamepad != null && gamepad_handlers[handler.gamepad] == handler) {
+                gamepad_handlers.remove (handler.gamepad);
+                disconnect_gamepad (handler.gamepad);
+            }
+
+            if (handler.enable_keyboard && keyboard_player == player)
+                keyboard_player = -1;
         }
 
-        handler = new PlayerHandler (this, controls, type, 0, true, gamepad);
+        if (keyboard)
+            keyboard_player = (int) player;
+
+        if (type == null) {
+            handler = null;
+        } else {
+            handler = new PlayerHandler (this, controls, type, player, true, gamepad);
+
+            if (gamepad != null) {
+                gamepad_handlers[gamepad] = handler;
+                connect_gamepad (handler.gamepad);
+            }
+        }
+
         player_handlers[player] = handler;
 
-        if (running)
+        if (running && handler != null)
             handler.ensure_pressed ();
     }
 
@@ -59,6 +113,12 @@ public class Highscore.InputHandler : Object {
         gamepad.stick_moved.connect (gamepad_stick_moved_cb);
     }
 
+    private void disconnect_gamepad (Gamepad gamepad) {
+        gamepad.button_pressed.disconnect (gamepad_button_pressed_cb);
+        gamepad.button_released.disconnect (gamepad_button_released_cb);
+        gamepad.stick_moved.disconnect (gamepad_stick_moved_cb);
+    }
+
     private void gamepad_button_pressed_cb (Gamepad gamepad, Gamepad.Button button) {
         if (!running || paused)
             return;
@@ -66,8 +126,10 @@ public class Highscore.InputHandler : Object {
         if (button == HOME)
             return;
 
-        var handler = player_handlers[0];
-        handler.button_pressed (button);
+        var handler = gamepad_handlers[gamepad];
+
+        if (handler != null)
+            handler.button_pressed (button);
     }
 
     private void gamepad_button_released_cb (Gamepad gamepad, Gamepad.Button button) {
@@ -79,16 +141,20 @@ public class Highscore.InputHandler : Object {
             return;
         }
 
-        var handler = player_handlers[0];
-        handler.button_released (button);
+        var handler = gamepad_handlers[gamepad];
+
+        if (handler != null)
+            handler.button_released (button);
     }
 
     private void gamepad_stick_moved_cb (Gamepad gamepad, Gamepad.Stick stick, double x, double y) {
         if (!running || paused)
             return;
 
-        var handler = player_handlers[0];
-        handler.stick_moved (stick, x, y);
+        var handler = gamepad_handlers[gamepad];
+
+        if (handler != null)
+            handler.stick_moved (stick, x, y);
     }
 
     public bool key_pressed (int keycode) {
@@ -98,8 +164,8 @@ public class Highscore.InputHandler : Object {
 
         pressed_keys.add (keycode);
 
-        if (running && !paused) {
-            var handler = player_handlers[0];
+        if (running && !paused && keyboard_player >= 0) {
+            var handler = player_handlers[keyboard_player];
             return handler.key_pressed (keycode);
         }
 
@@ -107,8 +173,8 @@ public class Highscore.InputHandler : Object {
     }
 
     public void key_released (int keycode) {
-        if (running && !paused) {
-            var handler = player_handlers[0];
+        if (running && !paused && keyboard_player >= 0) {
+            var handler = player_handlers[keyboard_player];
             handler.key_released (keycode);
         }
 
@@ -143,7 +209,9 @@ public class Highscore.InputHandler : Object {
     public void start () {
         running = true;
 
-        foreach (var handler in player_handlers.get_values ())
-            handler.ensure_pressed ();
+        foreach (var handler in player_handlers) {
+            if (handler != null)
+                handler.ensure_pressed ();
+        }
     }
 }

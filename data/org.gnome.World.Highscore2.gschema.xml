@@ -26,6 +26,11 @@
       <summary>Gamepads</summary>
       <description>List of gamepads.</description>
     </key>
+    <key name="controllers" type="as">
+      <default>[]</default>
+      <summary>Controllers</summary>
+      <description>Controllers for each player, as a string array. The possible values are: 'auto', 'none', 'keyboard' or a gamepad's guid</description>
+    </key>
   </schema>
   <schema id="org.gnome.World.Highscore2.game" path="/org/gnome/World/Highscore2/game/">
     <key name="interframe-blending" type="b">

@@ -140,4 +140,3 @@ public class Highscore.GamepadMappingEditor : Object {
         id_to_binding.remove (id);
     }
 }
-

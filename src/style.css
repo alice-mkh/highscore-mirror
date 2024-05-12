@@ -196,3 +196,7 @@ snapshot-thumbnail {
 gamepad-layout-view:disabled {
   opacity: .3;
 }
+
+.controllers-list separator {
+  margin: 6px;
+}

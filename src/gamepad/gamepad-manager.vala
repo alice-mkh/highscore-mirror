@@ -11,6 +11,16 @@ public class Highscore.GamepadManager : Object {
     public ListStore gamepads { get; private set; }
     public Gamepad? main_gamepad { get; private set; }
 
+    public signal void gamepad_added (Gamepad gamepad);
+    public signal void gamepad_forgotten (Gamepad gamepad, uint index);
+
+    public static GamepadManager get_instance () {
+        if (instance == null)
+            instance = new GamepadManager ();
+
+        return instance;
+    }
+
     construct {
         monitor = new Manette.Monitor ();
 
@@ -49,13 +59,6 @@ public class Highscore.GamepadManager : Object {
         settings.set_strv ("gamepads", guids);
     }
 
-    public static GamepadManager get_instance () {
-        if (instance == null)
-            instance = new GamepadManager ();
-
-        return instance;
-    }
-
     private void add_gamepad (Manette.Device device) {
         uint index;
         var gamepad = new Gamepad (device.get_guid ());
@@ -66,8 +69,10 @@ public class Highscore.GamepadManager : Object {
 
         if (found)
             gamepad = gamepads.get_item (index) as Gamepad;
-        else
+        else {
             gamepads.append (gamepad);
+            gamepad_added (gamepad);
+        }
 
         gamepad.connect_device (device);
 
@@ -75,6 +80,19 @@ public class Highscore.GamepadManager : Object {
 
         if (main_gamepad == null)
             main_gamepad = gamepad;
+    }
+
+    public Gamepad? find_gamepad (string guid) {
+        uint n = gamepads.n_items;
+
+        for (uint i = 0; i < n; i++) {
+            var g = gamepads.get_item (i) as Gamepad;
+
+            if (g.guid == guid)
+                return g;
+        }
+
+        return null;
     }
 
     private void remove_gamepad (Manette.Device device) {
@@ -106,5 +124,7 @@ public class Highscore.GamepadManager : Object {
         assert (gamepads.find (gamepad, out index));
 
         gamepads.remove (index);
+
+        gamepad_forgotten (gamepad, index);
     }
 }
