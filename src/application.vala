@@ -135,7 +135,7 @@ public class Highscore.Application : Adw.Application {
         if (show_welcome) {
             var dialog = new WelcomeDialog ();
 
-            dialog.games_scanned.connect (() => {
+            dialog.closed.connect (() => {
                 load_games.callback ();
             });
 

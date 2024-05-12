@@ -61,8 +61,6 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
 
         block_next = false;
         block_prev = false;
-
-        games_scanned ();
     }
 
     private void update_scan_progress (uint n_games) {

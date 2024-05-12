@@ -2,8 +2,6 @@
 
 [GtkTemplate (ui = "/org/gnome/World/Highscore2/welcome/welcome-dialog.ui")]
 public class Highscore.WelcomeDialog : Adw.Dialog {
-    public signal void games_scanned ();
-
     public bool block_next { get; set; }
     public bool block_prev { get; set; }
 
@@ -69,20 +67,16 @@ public class Highscore.WelcomeDialog : Adw.Dialog {
 
     [GtkCallback]
     private void notify_visible_child_cb () {
-        if (current_page != null) {
+        if (current_page != null)
             current_page.next_page.disconnect (next_page);
-            current_page.games_scanned.disconnect (games_scanned_cb);
-        }
 
         hiding_page = current_page;
         current_page = stack.visible_child as WelcomePage;
 
         bindings.source = current_page;
 
-        if (current_page != null) {
+        if (current_page != null)
             current_page.next_page.connect (next_page);
-            current_page.games_scanned.connect (games_scanned_cb);
-        }
 
         update_navigation ();
     }
@@ -125,9 +119,5 @@ public class Highscore.WelcomeDialog : Adw.Dialog {
             return;
 
         pages.select_item (index + 1, true);
-    }
-
-    private void games_scanned_cb () {
-        games_scanned ();
     }
 }
