@@ -4,7 +4,8 @@ namespace Highscore.Debug {
     [Flags]
     public enum Flags {
         BACKTRACE,
-        VALGRIND;
+        VALGRIND,
+        WELCOME;
 
         public string get_name () {
             switch (this) {
@@ -12,6 +13,8 @@ namespace Highscore.Debug {
                     return "backtrace";
                 case VALGRIND:
                     return "valgrind";
+                case WELCOME:
+                    return "welcome";
                 default:
                     assert_not_reached ();
             }
@@ -23,6 +26,8 @@ namespace Highscore.Debug {
                     return "Print backtrace when subprocess crashes";
                 case VALGRIND:
                     return "Run subprocess in Valgrind";
+                case WELCOME:
+                    return "Always show the welcome dialog";
                 default:
                     assert_not_reached ();
             }
@@ -33,12 +38,14 @@ namespace Highscore.Debug {
                 return BACKTRACE;
             if (name == "valgrind")
                 return VALGRIND;
+            if (name == "welcome")
+                return WELCOME;
 
             return null;
         }
 
         public static Flags[] all () {
-            return { BACKTRACE, VALGRIND };
+            return { BACKTRACE, VALGRIND, WELCOME };
         }
     }
 

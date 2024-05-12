@@ -127,7 +127,12 @@ public class Highscore.Application : Adw.Application {
         if (games_loaded)
             return;
 
-        if (!LibraryUtils.has_library_dir ()) {
+        bool show_welcome = !LibraryUtils.has_library_dir ();
+
+        if (WELCOME in Debug.get_flags ())
+            show_welcome = true;
+
+        if (show_welcome) {
             var dialog = new WelcomeDialog ();
 
             dialog.games_scanned.connect (() => {
