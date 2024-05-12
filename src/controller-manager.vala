@@ -185,6 +185,12 @@ public class Highscore.ControllerManager : Object {
 
     public void disconnect_from_gamepad (Gamepad gamepad, uint index) {
         gamepad.notify["connected"].disconnect (refresh_auto_controllers);
+
+        for (uint p = 0; p < N_PLAYERS; p++) {
+            if (get_gamepad (p) == gamepad) {
+                set_controller (p, true, null, null);
+            }
+        }
     }
 
     private void refresh_auto_controllers () {
