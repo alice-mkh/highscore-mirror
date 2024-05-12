@@ -152,16 +152,6 @@ public class Highscore.Gamepad : Object {
             @"/org/gnome/World/Highscore2/gamepad/$guid/"
         );
 
-        if (settings.get_user_value ("type") == null) {
-            reset_type ();
-            settings.set_string ("type", gamepad_type.id);
-        }
-
-        if (settings.get_user_value ("name") == null) {
-            reset_name ();
-            settings.set_string ("name", name);
-        }
-
         settings.bind_with_mapping (
             "type", this, "gamepad-type", DEFAULT,
             (value, variant, user_data) => {
@@ -291,6 +281,12 @@ public class Highscore.Gamepad : Object {
 
         default_name = device.get_name ().strip ();
         default_type = GamepadType.detect (default_name) ?? GamepadType.get_default ();
+
+        if (settings.get_user_value ("name") == null)
+            settings.set_string ("name", default_name);
+
+        if (settings.get_user_value ("type") == null)
+            settings.set_string ("type", default_type.id);
 
         notify_property ("modified");
         notify_property ("connected");
