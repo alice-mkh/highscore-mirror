@@ -31,13 +31,19 @@ public class Highscore.InputHandler : Object {
 
         var manager = ControllerManager.get_instance ();
 
-        for (uint p = 0; p < ControllerManager.N_PLAYERS; p++) {
+        for (uint p = 0; p < controls.n_players; p++) {
             controller_types[p] = controls.default_controller;
 
             refresh_player (p);
         }
 
         manager.controller_changed.connect (refresh_player);
+    }
+
+    ~InputHandler () {
+        var manager = ControllerManager.get_instance ();
+
+        manager.controller_changed.disconnect (refresh_player);
     }
 
     public void set_controller_type (uint player, string? type) {
@@ -47,6 +53,9 @@ public class Highscore.InputHandler : Object {
     }
 
     private void refresh_player (uint player) {
+        if (player >= controls.n_players)
+            return;
+
         var manager = ControllerManager.get_instance ();
 
         switch (manager.get_controller_type (player)) {

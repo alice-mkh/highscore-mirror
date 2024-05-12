@@ -2,6 +2,8 @@
 
 public class Highscore.Atari7800.Controls : PlatformControls {
     construct {
+        n_players = Hs.ATARI_7800_MAX_PLAYERS;
+
         var controller = new PlatformController ("joystick", _("Joystick"));
         ControlHelpers.add_dpad (
             controller, set_pressed,

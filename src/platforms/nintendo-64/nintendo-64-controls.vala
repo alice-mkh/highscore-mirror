@@ -2,6 +2,8 @@
 
 public class Highscore.Nintendo64.Controls : PlatformControls {
     construct {
+        n_players = Hs.NINTENDO_64_MAX_PLAYERS;
+
         var controller = new PlatformController ("pad", "");
 
         var stick = new StickControl ("stick", _("Control Stick"));

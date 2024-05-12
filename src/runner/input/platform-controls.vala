@@ -1,10 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.PlatformControls : Object {
-    public const uint INVALID_PLAYER = uint.MAX;
-
     public string default_controller { get; protected set; }
     public PlatformController? global_controller { get; protected set; }
+
+    public uint n_players { get; set; default = 1; }
 
     private HashTable<string, PlatformController> controllers;
 

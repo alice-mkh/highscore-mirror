@@ -2,6 +2,8 @@
 
 public class Highscore.SegaGenesis.Controls : PlatformControls {
     construct {
+        n_players = Hs.SEGA_GENESIS_MAX_PLAYERS;
+
         var controller = new PlatformController ("pad", "");
         ControlHelpers.add_dpad (
             controller, set_pressed,

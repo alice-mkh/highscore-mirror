@@ -2,8 +2,9 @@
 
 public class Highscore.PcEngine.Controls : PlatformControls {
     construct {
-        // 2 button controller
+        n_players = Hs.PC_ENGINE_MAX_PLAYERS;
 
+        // 2 button controller
         var controller = new PlatformController ("pad", _("Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,

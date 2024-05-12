@@ -2,6 +2,9 @@
 
 public class Highscore.Atari2600.Controls : PlatformControls {
     construct {
+        // There are two paddles for each slot, so there are twice as many players
+        n_players = Hs.ATARI_2600_MAX_PLAYERS * 2;
+
         var controller = new PlatformController ("joystick", _("Joystick"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
@@ -138,7 +141,10 @@ public class Highscore.Atari2600.Controls : PlatformControls {
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
+        if (player > Hs.ATARI_2600_MAX_PLAYERS)
+            return;
+
+       runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->atari_2600.joystick[player], button, pressed);
         });
     }
@@ -204,12 +210,18 @@ public class Highscore.Atari2600.Controls : PlatformControls {
     }
 
     private void driving_moved_cb (Runner runner, uint player, double x, double y) {
+        if (player > Hs.ATARI_2600_MAX_PLAYERS)
+            return;
+
         runner.input_buffer.modify_input_state (state => {
             state->atari_2600.driving_axis[player] = x;
         });
     }
 
     private void driving_fire_cb (Runner runner, uint player, bool pressed) {
+        if (player > Hs.ATARI_2600_MAX_PLAYERS)
+            return;
+
         runner.input_buffer.modify_input_state (state => {
             state->atari_2600.driving_fire[player] = pressed;
         });

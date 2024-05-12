@@ -2,6 +2,8 @@
 
 public class Highscore.MasterSystem.Controls : PlatformControls {
     construct {
+        n_players = Hs.MASTER_SYSTEM_MAX_PLAYERS;
+
         var controller = new PlatformController ("pad", _("Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,

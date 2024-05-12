@@ -2,6 +2,8 @@
 
 public class Highscore.Sg1000.Controls : PlatformControls {
     construct {
+        n_players = Hs.SG1000_MAX_PLAYERS;
+
         var controller = new PlatformController ("pad", _("Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
