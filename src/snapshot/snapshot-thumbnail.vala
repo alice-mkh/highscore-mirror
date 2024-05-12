@@ -85,6 +85,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         overflow = HIDDEN;
 
         notify["scale-factor"].connect (queue_render);
+
+        auto_render = false;
     }
 
     static construct {
