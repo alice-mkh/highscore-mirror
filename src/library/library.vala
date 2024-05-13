@@ -70,6 +70,23 @@ public class Highscore.Library : Object {
         uint n_scanned = 0;
 
         new Thread<void> ("library-scan-thread", () => {
+            var cache_dir = LibraryUtils.get_cover_cache_dir ();
+
+            string[] sizes = {};
+
+            if (cache_dir.query_exists ()) {
+                try {
+                    var enumerator = cache_dir.enumerate_children (
+                        FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+                    );
+
+                    for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ())
+                        sizes += info.get_name ();
+                } catch (Error e) {
+                    critical ("Failed to enumerate cache dirs: %s", e.message);
+                }
+            }
+
             var scanner = new GameScanner (library_dir, (game, files, scanned) => {
                 new_games.append (game);
                 new_games_table[game.uid] = game;
@@ -79,6 +96,12 @@ public class Highscore.Library : Object {
                         database.update_game (game);
                 } catch (DatabaseError e) {
                     critical ("Failed to add game: %s", e.message);
+                }
+
+                try {
+                    maybe_invalidate_cache (game, sizes);
+                } catch (Error e) {
+                    critical ("Failed to invalidate cover cache: %s", e.message);
                 }
 
                 AtomicUint.set (ref n_games, new_games.get_n_items ());
@@ -136,6 +159,12 @@ public class Highscore.Library : Object {
                         } catch (DatabaseError e) {
                             critical ("Failed to remove game: %s", e.message);
                         }
+
+                        try {
+                            invalidate_cache_for_sizes (old_game, sizes);
+                        } catch (Error e) {
+                            critical ("Failed to remove cover: %s", e.message);
+                        }
                         continue;
                     }
 
@@ -148,17 +177,47 @@ public class Highscore.Library : Object {
 
         yield;
 
-        try {
-            var cache_dir = LibraryUtils.get_cover_cache_dir ();
-            if (cache_dir.query_exists ())
-                yield FileUtils.delete_recursively (cache_dir);
-        } catch (Error e) {
-            critical ("Failed to clean cover cache: %s", e.message);
-        }
-
         model.set_games (new_games);
         games = new_games;
         games_table = new_games_table;
+    }
+
+    private void maybe_invalidate_cache (Game game, string[] sizes) throws Error {
+        if (game.cover == null)
+            return;
+
+        var cover_info = game.cover.query_info (FileAttribute.TIME_CHANGED, NONE);
+        uint64 cover_time = cover_info.get_attribute_uint64 (FileAttribute.TIME_CHANGED);
+
+        var cache_dir = LibraryUtils.get_cover_cache_dir ();
+
+        foreach (var size in sizes) {
+            var size_dir = cache_dir.get_child (size);
+            var image = size_dir.get_child (@"$(game.uid).png");
+
+            if (!image.query_exists ())
+                continue;
+
+            var image_info = image.query_info (FileAttribute.TIME_CREATED, NONE);
+            uint64 image_time = image_info.get_attribute_uint64 (FileAttribute.TIME_CREATED);
+
+            if (cover_time > image_time)
+                image.delete ();
+        }
+    }
+
+    private void invalidate_cache_for_sizes (Game game, string[] sizes) throws Error {
+        var cache_dir = LibraryUtils.get_cover_cache_dir ();
+
+        foreach (var size in sizes) {
+            var size_dir = cache_dir.get_child (size);
+            var image = size_dir.get_child (@"$(game.uid).png");
+
+            if (!image.query_exists ())
+                continue;
+
+            image.delete ();
+        }
     }
 
     public async void invalidate_cover_cache (Game game) throws Error {
