@@ -99,7 +99,13 @@ public class Highscore.Library : Object {
                 }
 
                 try {
-                    maybe_invalidate_cache (game, sizes);
+                    var old_game = find_game_by_uid (game.uid);
+                    File? old_cover = old_game?.cover;
+
+                    if (game.cover == null || old_game.cover == null || !game.cover.equal (old_cover))
+                        invalidate_cache_for_sizes (game, sizes);
+                    else
+                        maybe_invalidate_cache (game, sizes);
                 } catch (Error e) {
                     critical ("Failed to invalidate cover cache: %s", e.message);
                 }
