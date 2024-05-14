@@ -154,6 +154,9 @@ public class Highscore.ControllerManager : Object {
                 if (get_controller_type (p) != type)
                     continue;
 
+                if (get_automatic (p) != automatic)
+                    continue;
+
                 if (type == KEYBOARD || gamepad == get_gamepad (p)) {
                     controller_data[p] = controller_data[player];
                     controller_changed (p);
