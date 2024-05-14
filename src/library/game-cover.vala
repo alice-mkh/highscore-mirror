@@ -117,9 +117,9 @@ private class Highscore.GameCover : Gtk.Widget {
         if (map_idle_id > 0) {
             Source.remove (map_idle_id);
             map_idle_id = 0;
-
-            cancellable.cancel ();
         }
+
+        cancellable.cancel ();
 
         base.unmap ();
     }
