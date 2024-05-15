@@ -9,8 +9,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-games/issues\n"
-"POT-Creation-Date: 2021-02-15 10:09+0000\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
+"POT-Creation-Date: 2024-04-27 22:13+0000\n"
 "PO-Revision-Date: 2021-02-16 16:28+0100\n"
 "Last-Translator: Daniel Mustieles <daniel.mustieles@gmail.com>\n"
 "Language-Team: Spanish - Spain <gnome-es-list@gnome.org>\n"
@@ -73,7 +73,7 @@ msgstr "Iniciar sus juegos"
 msgid "Resume your game to where you left it"
 msgstr "Reanudar la partida donde la dejó"
 
-#: data/org.gnome.Games.appdata.xml.in.in:368
+#: data/org.gnome.Games.appdata.xml.in.in:262
 msgid "The GNOME Project"
 msgstr "El Proyecto GNOME"
 
@@ -426,6 +426,14 @@ msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Restablecer"
 
+#: src/preferences/preferences-subpage-keyboard.ui:22
+msgid "Testing Keyboard"
+msgstr "Probando el teclado"
+
+#: src/preferences/preferences-subpage-keyboard.ui:97
+msgid "Configuring Keyboard"
+msgstr "Configurando el teclado"
+
 #: src/preferences/preferences-window.ui:5
 #: src/preferences/preferences-window.ui:21
 msgid "Preferences"
@@ -447,16 +455,16 @@ msgstr "Plataformas"
 msgid "Import & Export"
 msgstr "Importar exportar"
 
-#: src/retro/retro-runner.vala:124
+#: src/retro/retro-runner.vala:125
 #, c-format
 msgid "The system “%s” isn’t supported yet, but full support is planned."
 msgstr "El sistema «%s» todavía no está soportado, pero llegará pronto."
 
-#: src/retro/retro-runner.vala:126
+#: src/retro/retro-runner.vala:127
 msgid "The system isn’t supported yet, but full support is planned."
 msgstr "El sistema todavía no está soportado, pero llegará pronto."
 
-#: src/retro/retro-runner.vala:485
+#: src/retro/retro-runner.vala:503
 msgid "Unknown platform"
 msgstr "Plataforma desconocida"
 
@@ -831,44 +839,43 @@ msgid "_Snapshots"
 msgstr "_Instantáneas"
 
 #: src/ui/display-view.vala:390
-#| msgid "Oops! The game “%s” crashed unexpectedly"
 msgid "Oops! The game crashed unexpectedly"
 msgstr "EL juego ha fallado de manera inesperada"
 
-#: src/ui/display-view.vala:427
+#: src/ui/display-view.vala:429
 msgid "Oops! Unable to run the game"
 msgstr "No se puede ejecutar el juego"
 
-#: src/ui/display-view.vala:447 src/ui/display-view.vala:497
+#: src/ui/display-view.vala:449 src/ui/display-view.vala:499
 msgid "Resume last game?"
 msgstr "¿Reanudar la última partida?"
 
-#: src/ui/display-view.vala:450 src/ui/display-view.vala:711
+#: src/ui/display-view.vala:452 src/ui/display-view.vala:713
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: src/ui/display-view.vala:451
+#: src/ui/display-view.vala:453
 msgid "Resume"
 msgstr "Reanudar"
 
-#: src/ui/display-view.vala:500
+#: src/ui/display-view.vala:502
 msgctxt "Resuming a game failed dialog"
 msgid "Reset"
 msgstr "Reiniciar"
 
-#: src/ui/display-view.vala:579
+#: src/ui/display-view.vala:581
 msgid "Are you sure you want to quit?"
 msgstr "¿Seguro que quiere salir?"
 
-#: src/ui/display-view.vala:582 src/ui/display-view.vala:709
+#: src/ui/display-view.vala:584 src/ui/display-view.vala:711
 msgid "All unsaved progress will be lost."
 msgstr "Se perderá todo el progreso no guardado."
 
-#: src/ui/display-view.vala:584
+#: src/ui/display-view.vala:586
 msgid "Quit"
 msgstr "Salir"
 
-#: src/ui/display-view.vala:706
+#: src/ui/display-view.vala:708
 msgid "Are you sure you want to restart?"
 msgstr "¿Seguro que quiere reiniciar?"
 
@@ -1000,7 +1007,6 @@ msgid "Right action button"
 msgstr "Botón de acción derecho"
 
 #: src/ui/help-overlay.ui:171
-#| msgid "Nintendo 3DS"
 msgid "Nintendo DS and 3DS"
 msgstr "Nintendo DS y 3DS"
 
@@ -1374,12 +1380,6 @@ msgstr "Error al escribir «%s»: %s (%d)"
 
 #~ msgid "No runner found"
 #~ msgstr "No se encontró ningún corredor"
-
-#~ msgid "Testing Keyboard"
-#~ msgstr "Probando el teclado"
-
-#~ msgid "Configuring Keyboard"
-#~ msgstr "Configurando el teclado"
 
 #~ msgid "“%s” doesn’t have a track for index %u."
 #~ msgstr "«%s» no tiene una pista para el índice %u."
