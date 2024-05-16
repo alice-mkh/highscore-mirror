@@ -20,7 +20,7 @@ else
   name_suffix = ''
   version_suffix = ''
   application_id = 'app.drey.Highscore'
-  application_path = 'app.drey.Highscore'
+  application_path = '/app/drey/Highscore'
 endif
 
 cc = meson.get_compiler('c')
