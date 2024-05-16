@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
-  <schema id="org.gnome.World.Highscore2" path="/org/gnome/World/Highscore2/">
+  <schema id="app.drey.Highscore" path="/app/drey/Highscore/">
     <key name="library-dir" type="s">
       <default>''</default>
       <summary>Library Directory</summary>
@@ -32,20 +32,20 @@
       <description>Controllers for each player, as a string array. The possible values are: 'auto', 'none', 'keyboard' or a gamepad's guid</description>
     </key>
   </schema>
-  <schema id="org.gnome.World.Highscore2.game" path="/org/gnome/World/Highscore2/game/">
+  <schema id="app.drey.Highscore.game" path="/app/drey/Highscore/game/">
     <key name="interframe-blending" type="b">
       <default>false</default>
       <summary>Interframe Blending</summary>
       <description>Whether to simulate screen ghosting for games that rely on it.</description>
     </key>
   </schema>
-  <enum id="org.gnome.World.Highscore2.gamepad.type">
+  <enum id="app.drey.Highscore.gamepad.type">
     <value nick="xbox-360" value="0"/>
     <value nick="xbox-one" value="1"/>
     <value nick="8bitdo" value="2"/>
     <value nick="switch-pro" value="3"/>
   </enum>
-  <schema id="org.gnome.World.Highscore2.gamepad">
+  <schema id="app.drey.Highscore.gamepad">
     <key name="name" type="s">
       <default>''</default>
       <summary>Name</summary>
@@ -57,7 +57,7 @@
       <description>Determines the gamepad layout and button labels.</description>
     </key>
   </schema>
-  <schema id="org.gnome.World.Highscore2.state" path="/org/gnome/World/Highscore2/state/">
+  <schema id="app.drey.Highscore.state" path="/app/drey/Highscore/state/">
     <key name="main-window-maximized" type="b">
       <default>false</default>
       <summary>Main window maximized</summary>

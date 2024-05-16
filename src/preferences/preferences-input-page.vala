@@ -31,7 +31,7 @@ private class Highscore.PreferencesGamepadRow : Adw.ActionRow {
     }
 }
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/preferences/preferences-input-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-input-page.ui")]
 public class Highscore.PreferencesInputPage : PreferencesPage {
     [GtkChild]
     private unowned Adw.PreferencesGroup gamepads_group;

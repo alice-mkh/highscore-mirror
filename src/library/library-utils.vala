@@ -2,7 +2,7 @@
 
 namespace Highscore.LibraryUtils {
     public bool has_library_dir () {
-        var settings = new Settings ("org.gnome.World.Highscore2");
+        var settings = new Settings ("app.drey.Highscore");
 
         return settings.get_string ("library-dir") != "";
     }

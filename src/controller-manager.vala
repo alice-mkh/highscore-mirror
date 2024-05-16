@@ -69,7 +69,7 @@ public class Highscore.ControllerManager : Object {
     }
 
     construct {
-        settings = new Settings ("org.gnome.World.Highscore2");
+        settings = new Settings ("app.drey.Highscore");
 
         var gamepad_manager = GamepadManager.get_instance ();
         var controllers = settings.get_strv ("controllers");

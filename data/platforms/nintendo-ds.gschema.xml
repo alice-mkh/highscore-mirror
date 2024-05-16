@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
-  <enum id="org.gnome.World.Highscore.platforms.nintendo-ds.layout-mode">
+  <enum id="app.drey.Highscore.platforms.nintendo-ds.layout-mode">
     <value nick="vertical" value="0"/>
     <value nick="side-by-side" value="1"/>
     <value nick="single-screen" value="2"/>
     <value nick="separate-windows" value="3"/>
   </enum>
 
-  <schema id="org.gnome.World.Highscore2.game.platforms.nintendo-ds" path="/org/gnome/World/Highscore2/game/platforms/nintendo-ds/">
-    <key name="layout-mode" enum="org.gnome.World.Highscore.platforms.nintendo-ds.layout-mode">
+  <schema id="app.drey.Highscore.game.platforms.nintendo-ds" path="/app/drey/Highscore/game/platforms/nintendo-ds/">
+    <key name="layout-mode" enum="app.drey.Highscore.platforms.nintendo-ds.layout-mode">
       <default>'vertical'</default>
       <summary>Layout Mode</summary>
       <description>Determines how to present the two Nintendo DS screens.</description>

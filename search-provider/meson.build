@@ -31,7 +31,7 @@ search_provider_conf.set('appid', application_id)
 search_provider_conf.set('path', application_path)
 configure_file(
   configuration: search_provider_conf,
-  input: 'org.gnome.World.Highscore2.SearchProvider.ini.in',
+  input: 'app.drey.Highscore.SearchProvider.ini.in',
   install_dir: datadir / 'gnome-shell' / 'search-providers',
   install: true,
   output: '@0@.SearchProvider.ini'.format(application_id)
@@ -41,7 +41,7 @@ search_provider_dbus_conf = configuration_data()
 search_provider_dbus_conf.set('appid', application_id)
 search_provider_dbus_conf.set('libexecdir', libexecdir)
 configure_file (
-  input: 'org.gnome.World.Highscore2.SearchProvider.service.in',
+  input: 'app.drey.Highscore.SearchProvider.service.in',
   output: '@0@.SearchProvider.service'.format(application_id),
   configuration: search_provider_dbus_conf,
   install: true,

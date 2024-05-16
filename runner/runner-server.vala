@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-[DBus (name = "org.gnome.World.Highscore2.Runner")]
+[DBus (name = "app.drey.Highscore.Runner")]
 public class Highscore.RunnerServer : Object {
     public signal void redraw ();
 
@@ -37,14 +37,14 @@ public class Highscore.RunnerServer : Object {
 
         register_platform_server (
             runner, platform, connection,
-            "/org/gnome/World/Highscore2/Runner/"
+            "/app/drey/Highscore/Runner/"
         );
 
         var base_platform = platform.get_base_platform ();
         if (base_platform != platform) {
             register_platform_server (
                 runner, base_platform, connection,
-                "/org/gnome/World/Highscore2/Runner/"
+                "/app/drey/Highscore/Runner/"
             );
         }
     }

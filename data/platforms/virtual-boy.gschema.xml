@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
-  <enum id="org.gnome.World.Highscore.platforms.virtual-boy.stereo-mode">
+  <enum id="app.drey.Highscore.platforms.virtual-boy.stereo-mode">
     <value nick="left-only" value="0"/>
     <value nick="right-only" value="1"/>
     <value nick="red-blue" value="2"/>
     <value nick="red-cyan" value="3"/>
     <value nick="side-by-side" value="4"/>
   </enum>
-  <schema id="org.gnome.World.Highscore2.platforms.virtual-boy" path="/org/gnome/World/Highscore2/platforms/virtual-boy/">
-    <key name="stereo-mode" enum="org.gnome.World.Highscore.platforms.virtual-boy.stereo-mode">
+  <schema id="app.drey.Highscore.platforms.virtual-boy" path="/app/drey/Highscore/platforms/virtual-boy/">
+    <key name="stereo-mode" enum="app.drey.Highscore.platforms.virtual-boy.stereo-mode">
       <default>'left-only'</default>
       <summary>Stereo Mode</summary>
       <description>Determines how to present the two Virtual Boy screens.</description>

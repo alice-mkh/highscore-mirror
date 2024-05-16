@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
-  <enum id="org.gnome.World.Highscore.platforms.game-boy.model">
+  <enum id="app.drey.Highscore.platforms.game-boy.model">
     <value nick="game-boy" value="0"/>
     <value nick="game-boy-pocket" value="1"/>
     <value nick="game-boy-color" value="2"/>
@@ -9,8 +9,8 @@
     <value nick="super-game-boy-2" value="5"/>
   </enum>
 
-  <schema id="org.gnome.World.Highscore2.game.platforms.game-boy" path="/org/gnome/World/Highscore2/game/platforms/game-boy/">
-    <key name="model" enum="org.gnome.World.Highscore.platforms.game-boy.model">
+  <schema id="app.drey.Highscore.game.platforms.game-boy" path="/app/drey/Highscore//game/platforms/game-boy/">
+    <key name="model" enum="app.drey.Highscore.platforms.game-boy.model">
       <default>'game-boy'</default>
       <summary>Model</summary>
       <description>Determines which Game Boy model to use for this game.</description>

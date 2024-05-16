@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/atari-7800/atari-7800-switch-menu.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/platforms/atari-7800/atari-7800-switch-menu.ui")]
 public class Highscore.Atari7800.SwitchMenu : Adw.Bin {
     [GtkChild]
     private unowned Gtk.MenuButton button;

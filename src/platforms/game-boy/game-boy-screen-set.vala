@@ -97,7 +97,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     public override string? get_filter_path () {
-        return "/org/gnome/World/Highscore2/platforms/game-boy/game-boy.glsl";
+        return "/app/drey/Highscore/platforms/game-boy/game-boy.glsl";
     }
 
     public override void setup_filter (GLShader shader, int screen_id) {

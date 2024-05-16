@@ -35,7 +35,7 @@ public class Highscore.Application : Adw.Application {
     }
 
     protected override void startup () {
-        set_resource_base_path ("/org/gnome/World/Highscore2");
+        set_resource_base_path ("/app/drey/Highscore");
 
         base.startup ();
 

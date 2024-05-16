@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/preferences/preferences-general-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-general-page.ui")]
 public class Highscore.PreferencesGeneralPage : PreferencesPage {
     public string library_dir { get; set; }
     public bool pause_when_inactive { get; set; }
@@ -11,7 +11,7 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
     private Settings settings;
 
     construct {
-        settings = new Settings ("org.gnome.World.Highscore2");
+        settings = new Settings ("app.drey.Highscore");
 
         settings.bind ("library-dir", this, "library-dir", DEFAULT);
         settings.bind ("pause-when-inactive", this, "pause-when-inactive", DEFAULT);

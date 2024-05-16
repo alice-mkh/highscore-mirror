@@ -105,7 +105,7 @@ public class Highscore.RunnerProcess : Object {
 
         proxy = yield connection.get_proxy<RunnerProxy> (
             null,
-            "/org/gnome/World/Highscore2/Runner",
+            "/app/drey/Highscore/Runner",
             DO_NOT_LOAD_PROPERTIES
         );
 
@@ -115,14 +115,14 @@ public class Highscore.RunnerProcess : Object {
         platform_proxy = yield create_platform_proxy (
             base_platform,
             connection,
-            "/org/gnome/World/Highscore2/Runner/"
+            "/app/drey/Highscore/Runner/"
         );
 
         if (platform != base_platform) {
             addon_proxy = yield create_platform_proxy (
                 platform,
                 connection,
-                "/org/gnome/World/Highscore2/Runner/"
+                "/app/drey/Highscore/Runner/"
             );
         }
 

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/display/secondary-window.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/display/secondary-window.ui")]
 public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     [GtkChild]
     private unowned Gtk.Stack stack;
@@ -34,7 +34,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     }
 
     construct {
-        settings = new Settings ("org.gnome.World.Highscore2.state");
+        settings = new Settings ("app.drey.Highscore.state");
 
         settings.bind ("secondary-window-maximized",  this, "maximized",      GET | SET | GET_NO_CHANGES);
         settings.bind ("secondary-window-fullscreen", this, "fullscreened",   GET | SET | GET_NO_CHANGES);
@@ -61,7 +61,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         runner = page.runner;
 
         if (page.loading) {
-            var settings = new Settings ("org.gnome.World.Highscore2");
+            var settings = new Settings ("app.drey.Highscore");
             bool load_state = settings.get_boolean ("load-state-on-startup");
             var snapshot = runner.initial_snapshot;
 

@@ -73,7 +73,7 @@ private class Highscore.GameBoy.PaletteCard : Gtk.FlowBoxChild {
     }
 }
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/game-boy/game-boy-palette-switcher.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/game-boy-palette-switcher.ui")]
 public class Highscore.GameBoy.PaletteSwitcher : Adw.Bin {
     public Metadata metadata { get; construct; }
 

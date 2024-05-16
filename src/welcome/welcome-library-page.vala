@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/welcome/welcome-library-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/welcome/welcome-library-page.ui")]
 public class Highscore.WelcomeLibraryPage : WelcomePage {
     [GtkChild]
     private unowned Gtk.Stack stack;
@@ -46,7 +46,7 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
 
         block_prev = true;
 
-        var settings = new Settings ("org.gnome.World.Highscore2");
+        var settings = new Settings ("app.drey.Highscore");
 
         settings.set_string ("library-dir", folder.get_path ());
 

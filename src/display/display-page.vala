@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/display/display-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/display/display-page.ui")]
 public class Highscore.DisplayPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Stack stack;
@@ -55,7 +55,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     construct {
-        settings = new Settings ("org.gnome.World.Highscore2");
+        settings = new Settings ("app.drey.Highscore");
 
         settings.changed["pause-when-inactive"].connect (() => {
             if (runner == null || !runner.running)
@@ -78,7 +78,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             update_actions ();
         });
 
-        var settings = new Settings ("org.gnome.World.Highscore2.state");
+        var settings = new Settings ("app.drey.Highscore.state");
 
         fullscreen = settings.get_boolean (
             standalone ? "standalone-window-fullscreen" : "main-window-fullscreen"
@@ -171,7 +171,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     private void update_fullscreen () {
-        var settings = new Settings ("org.gnome.World.Highscore2.state");
+        var settings = new Settings ("app.drey.Highscore.state");
         settings.set_boolean (
             standalone ? "standalone-window-fullscreen" : "main-window-fullscreen",
             fullscreen

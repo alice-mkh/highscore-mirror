@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-[DBus (name = "org.gnome.World.Highscore2.Runner")]
+[DBus (name = "app.drey.Highscore.Runner")]
 public class Highscore.Nes.Server : PlatformServer {
     public async uint get_players () throws Error {
         var nes_core = core as Hs.NesCore;

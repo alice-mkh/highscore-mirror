@@ -3,11 +3,11 @@ include:
     file: 'flatpak/flatpak_ci_initiative.yml'
 
 variables:
-  MANIFEST_PATH: 'org.gnome.World.Highscore2.json'
+  MANIFEST_PATH: 'app.drey.Highscore.json'
   RUNTIME_REPO: 'https://nightly.gnome.org/gnome-nightly.flatpakrepo'
   FLATPAK_MODULE: 'highscore'
-  APP_ID: 'org.gnome.World.Highscore2.Devel'
-  BUNDLE: 'org.gnome.World.Highscore2.Devel.flatpak'
+  APP_ID: 'app.drey.Highscore.Devel'
+  BUNDLE: 'app.drey.Highscore.Devel.flatpak'
 
 flatpak:
   extends: '.flatpak'

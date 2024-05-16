@@ -128,7 +128,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             return;
 
         var id = gamepad_type.id;
-        var path = @"/org/gnome/World/Highscore2/gamepad/layouts/$id.svg";
+        var path = @"/app/drey/Highscore/gamepad/layouts/$id.svg";
 
         try {
             var bytes = resources_lookup_data (path, NONE);

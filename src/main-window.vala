@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/main-window.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/main-window.ui")]
 public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned Adw.NavigationView nav_view;
@@ -23,7 +23,7 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     construct {
-        var settings = new Settings ("org.gnome.World.Highscore2.state");
+        var settings = new Settings ("app.drey.Highscore.state");
 
         settings.bind ("main-window-maximized", this, "maximized",      GET | SET | GET_NO_CHANGES);
         settings.bind ("main-window-width",     this, "default-width",  GET | SET | GET_NO_CHANGES);

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/org/gnome/World/Highscore2">
+  <gresource prefix="/app/drey/Highscore">
     <file preprocess="xml-stripblanks">icons/scalable/actions/anaglyph-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/firmware-installed-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/firmware-missing-symbolic.svg</file>

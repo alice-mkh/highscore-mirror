@@ -13,14 +13,14 @@ if get_option('profile') == 'development'
   else
     version_suffix = '-@0@'.format (vcs_tag)
   endif
-  application_id = 'org.gnome.World.Highscore2.Devel'
-  application_path = '/org/gnome/World/Highscore2/Devel'
+  application_id = 'app.drey.Highscore.Devel'
+  application_path = '/app/drey/Highscore/Devel'
 else
   profile = ''
   name_suffix = ''
   version_suffix = ''
-  application_id = 'org.gnome.World.Highscore2'
-  application_path = '/org/gnome/World/Highscore2'
+  application_id = 'app.drey.Highscore'
+  application_path = 'app.drey.Highscore'
 endif
 
 cc = meson.get_compiler('c')

@@ -45,7 +45,7 @@ int main (string[] args) {
 
         var server = new RunnerServer (args[1], args[2], args[3]);
 
-        connection.register_object ("/org/gnome/World/Highscore2/Runner", server);
+        connection.register_object ("/app/drey/Highscore/Runner", server);
 
         server.register_platform (connection);
 

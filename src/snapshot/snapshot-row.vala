@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/snapshot/snapshot-row.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/snapshot/snapshot-row.ui")]
 public class Highscore.SnapshotRow : Adw.Bin {
     public new unowned Snapshot? snapshot { get; set; }
 

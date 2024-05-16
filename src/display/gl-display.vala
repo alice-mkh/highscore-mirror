@@ -120,7 +120,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     construct {
         auto_render = false;
 
-        settings = new Settings ("org.gnome.World.Highscore2");
+        settings = new Settings ("app.drey.Highscore");
 
         settings.bind ("bilinear-filtering", this, "bilinear-filtering", GET);
 
@@ -695,7 +695,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         var context = get_context ();
 
         string path = null;
-        string dir = "/org/gnome/World/Highscore2/display/glsl/filters";
+        string dir = "/app/drey/Highscore/display/glsl/filters";
 
         if (bilinear_filtering)
             path = @"$dir/smooth.glsl";
@@ -712,13 +712,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void create_platform_filter () {
-        var shared_path = "/org/gnome/World/Highscore2/display/glsl/platform/shared.glsl";
+        var shared_path = "/app/drey/Highscore/display/glsl/platform/shared.glsl";
         string main_path;
 
         main_path = screen_set.get_filter_path ();
 
         if (main_path == null)
-            main_path = "/org/gnome/World/Highscore2/display/glsl/platform/default.glsl";
+            main_path = "/app/drey/Highscore/display/glsl/platform/default.glsl";
 
         var shared = ResourceUtils.load_to_string (shared_path);
         var main = ResourceUtils.load_to_string (main_path);

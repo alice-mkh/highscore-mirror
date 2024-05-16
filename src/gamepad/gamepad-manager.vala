@@ -27,7 +27,7 @@ public class Highscore.GamepadManager : Object {
         gamepads = new ListStore (typeof (Gamepad));
         connected_gamepads = new HashTable<Manette.Device, Gamepad> (direct_hash, direct_equal);
 
-        settings = new Settings ("org.gnome.World.Highscore2");
+        settings = new Settings ("app.drey.Highscore");
 
         var prev_gamepads = settings.get_strv ("gamepads");
         foreach (var guid in prev_gamepads)

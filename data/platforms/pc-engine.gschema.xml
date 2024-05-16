@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
-  <schema id="org.gnome.World.Highscore2.game.platforms.pc-engine" path="/org/gnome/World/Highscore2/game/platforms/pc-engine/">
+  <schema id="app.drey.Highscore.game.platforms.pc-engine" path="/app/drey/Highscore/game/platforms/pc-engine/">
     <key name="six-button-controller" type="b">
       <default>false</default>
       <summary>Use 6 Button Controller</summary>

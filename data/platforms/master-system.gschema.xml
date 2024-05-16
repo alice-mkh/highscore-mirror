@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
-  <schema id="org.gnome.World.Highscore2.game.platforms.master-system" path="/org/gnome/World/Highscore2/game/platforms/master-system/">
+  <schema id="app.drey.Highscore.game.platforms.master-system" path="/app/drey/Highscore/game/platforms/master-system/">
     <key name="fm-audio" type="b">
       <default>true</default>
       <summary>FM Audio</summary>

@@ -28,8 +28,8 @@ desktop_conf.set('mimetypes', ';'.join(mime_types) + ';')
 desktop_file = i18n.merge_file(
   type: 'desktop',
   input: configure_file(
-    input: files('org.gnome.World.Highscore2.desktop.in.in'),
-    output: 'org.gnome.World.Highscore2.desktop.in',
+    input: files('app.drey.Highscore.desktop.in.in'),
+    output: 'app.drey.Highscore.desktop.in',
     configuration: desktop_conf
   ),
   output: '@0@.desktop'.format(application_id),
@@ -47,8 +47,8 @@ metainfo_conf = configuration_data()
 metainfo_conf.set('appid', application_id)
 metainfo_file = i18n.merge_file(
   input: configure_file(
-    input: files('org.gnome.World.Highscore2.metainfo.xml.in.in'),
-    output: 'org.gnome.World.Highscore2.metainfo.xml.in',
+    input: files('app.drey.Highscore.metainfo.xml.in.in'),
+    output: 'app.drey.Highscore.metainfo.xml.in',
     configuration: metainfo_conf
   ),
   output: '@0@.metainfo.xml'.format(application_id),
@@ -64,7 +64,7 @@ if appstreamcli.found()
   )
 endif
 
-install_data('org.gnome.World.Highscore2.gschema.xml',
+install_data('app.drey.Highscore.gschema.xml',
   install_dir: datadir / 'glib-2.0'/ 'schemas'
 )
 
@@ -79,7 +79,7 @@ service_conf = configuration_data()
 service_conf.set('appid', application_id)
 service_conf.set('bindir', bindir)
 configure_file(
-  input: 'org.gnome.World.Highscore2.service.in',
+  input: 'app.drey.Highscore.service.in',
   output: '@0@.service'.format(application_id),
   configuration: service_conf,
   install_dir: datadir / 'dbus-1' / 'services'

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/standalone-window.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/standalone-window.ui")]
 public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned Adw.ToastOverlay toast_overlay;
@@ -25,7 +25,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     construct {
-        var settings = new Settings ("org.gnome.World.Highscore2.state");
+        var settings = new Settings ("app.drey.Highscore.state");
 
         settings.bind ("standalone-window-maximized", this, "maximized",      GET | SET | GET_NO_CHANGES);
         settings.bind ("standalone-window-width",     this, "default-width",  GET | SET | GET_NO_CHANGES);

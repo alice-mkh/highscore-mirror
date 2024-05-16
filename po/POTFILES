@@ -4,9 +4,9 @@ data/platforms/nintendo-ds.gschema.xml
 data/platforms/pc-engine.gschema.xml
 data/platforms/virtual-boy.gschema.xml
 data/platforms/wonderswan.gschema.xml
-data/org.gnome.World.Highscore2.desktop.in.in
-data/org.gnome.World.Highscore2.gschema.xml
-data/org.gnome.World.Highscore2.metainfo.xml.in.in
+data/app.drey.Highscore.desktop.in.in
+data/app.drey.Highscore.gschema.xml
+data/app.drey.Highscore.metainfo.xml.in.in
 runner/main.vala
 search-provider/platform-list.vala
 src/display/display-page.ui

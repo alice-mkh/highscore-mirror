@@ -7,7 +7,7 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings settings;
 
     construct {
-        settings = new Settings ("org.gnome.World.Highscore2.platforms.virtual-boy");
+        settings = new Settings ("app.drey.Highscore.platforms.virtual-boy");
 
         settings.bind_with_mapping (
             "stereo-mode", this, "stereo-mode", DEFAULT,

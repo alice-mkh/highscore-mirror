@@ -148,8 +148,8 @@ public class Highscore.Gamepad : Object {
         axes = new double[N_STICKS * 2];
 
         settings = new Settings.with_path (
-            "org.gnome.World.Highscore2.gamepad",
-            @"/org/gnome/World/Highscore2/gamepad/$guid/"
+            "app.drey.Highscore.gamepad",
+            @"/app/drey/Highscore/gamepad/$guid/"
         );
 
         settings.bind_with_mapping (

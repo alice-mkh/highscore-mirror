@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/virtual-boy/virtual-boy-stereo-switcher.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/platforms/virtual-boy/virtual-boy-stereo-switcher.ui")]
 public class Highscore.VirtualBoy.StereoSwitcher : Adw.Bin {
     public StereoMode stereo_mode { get; set; }
     public bool gray_colors { get; set; }

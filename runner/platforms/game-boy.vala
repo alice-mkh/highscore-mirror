@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-[DBus (name = "org.gnome.World.Highscore2.Runner")]
+[DBus (name = "app.drey.Highscore.Runner")]
 public class Highscore.GameBoy.Server : PlatformServer {
     public async void set_model (Hs.GameBoyModel model) throws Error {
         var gb_core = core as Hs.GameBoyCore;

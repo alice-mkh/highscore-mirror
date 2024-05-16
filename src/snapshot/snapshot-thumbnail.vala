@@ -130,7 +130,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         create_platform_filter ();
 
-        var shader_path = "/org/gnome/World/Highscore2/snapshot/thumbnail.glsl";
+        var shader_path = "/app/drey/Highscore/snapshot/thumbnail.glsl";
         var shader_src = ResourceUtils.load_to_string (shader_path);
         shader = new GLShader (get_context (), shader_src);
 
@@ -341,13 +341,13 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     }
 
     private void create_platform_filter () {
-        var shared_path = "/org/gnome/World/Highscore2/display/glsl/platform/shared.glsl";
+        var shared_path = "/app/drey/Highscore/display/glsl/platform/shared.glsl";
         string main_path;
 
         main_path = screen_set.get_filter_path ();
 
         if (main_path == null)
-            main_path = "/org/gnome/World/Highscore2/display/glsl/platform/default.glsl";
+            main_path = "/app/drey/Highscore/display/glsl/platform/default.glsl";
 
         var shared = ResourceUtils.load_to_string (shared_path);
         var main = ResourceUtils.load_to_string (main_path);

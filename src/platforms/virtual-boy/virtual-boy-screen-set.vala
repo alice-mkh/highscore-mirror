@@ -19,7 +19,7 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
 
         update_layout ();
 
-        settings = new Settings ("org.gnome.World.Highscore2.platforms.virtual-boy");
+        settings = new Settings ("app.drey.Highscore.platforms.virtual-boy");
 
         settings.bind_with_mapping (
             "stereo-mode", this, "stereo-mode", GET,
@@ -64,7 +64,7 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     public override string? get_filter_path () {
-        return "/org/gnome/World/Highscore2/platforms/virtual-boy/virtual-boy.glsl";
+        return "/app/drey/Highscore/platforms/virtual-boy/virtual-boy.glsl";
     }
 
     public override void setup_filter (GLShader shader, int screen_id) {

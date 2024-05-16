@@ -23,7 +23,7 @@ public class Highscore.GameSettings : Object {
 
         backend = SettingsBackend.keyfile_settings_backend_new (
             settings_file.peek_path (),
-            "/org/gnome/World/Highscore2/game/",
+            "/app/drey/Highscore/game/",
             "common"
         );
     }
@@ -37,7 +37,7 @@ public class Highscore.GameSettings : Object {
 
     public Settings get_common () {
         return new Settings.with_backend (
-            "org.gnome.World.Highscore2.game", backend
+            "app.drey.Highscore.game", backend
         );
     }
 
@@ -48,7 +48,7 @@ public class Highscore.GameSettings : Object {
             platform = platform.parent;
 
         var id = platform.id;
-        var schema = @"org.gnome.World.Highscore2.game.platforms.$id";
+        var schema = @"app.drey.Highscore.game.platforms.$id";
 
         return new Settings.with_backend (schema, backend);
     }
@@ -58,7 +58,7 @@ public class Highscore.GameSettings : Object {
             return null;
 
         var id = game.platform.id;
-        var schema = @"org.gnome.World.Highscore2.game.platforms.$id";
+        var schema = @"app.drey.Highscore.game.platforms.$id";
 
         return new Settings.with_backend (schema, backend);
     }

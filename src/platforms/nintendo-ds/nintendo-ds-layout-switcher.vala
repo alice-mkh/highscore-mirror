@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui")]
 public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     public LayoutMode layout_mode { get; set; }
     public bool bottom_screen_left { get; set; }

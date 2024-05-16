@@ -59,7 +59,7 @@ public class Highscore.Library : Object {
     }
 
     public async void rescan (ScanProgressCallback? callback) {
-        var settings = new Settings ("org.gnome.World.Highscore2");
+        var settings = new Settings ("app.drey.Highscore");
         var library_path = settings.get_string ("library-dir");
         var library_dir = File.new_for_path (library_path);
 
@@ -300,7 +300,7 @@ public class Highscore.Library : Object {
     }
 
     public async void import_game (Game game) throws Error {
-        var settings = new Settings ("org.gnome.World.Highscore2");
+        var settings = new Settings ("app.drey.Highscore");
         var library_path = settings.get_string ("library-dir");
 
         var library_dir = File.new_for_path (library_path);

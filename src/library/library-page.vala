@@ -70,7 +70,7 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
     }
 }
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/library/library-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/library/library-page.ui")]
 public class Highscore.LibraryPage : Adw.NavigationPage {
     public signal void game_activated (Game game);
 
@@ -343,7 +343,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     }
 
     private void open_library_folder () {
-        var settings = new Settings ("org.gnome.World.Highscore2");
+        var settings = new Settings ("app.drey.Highscore");
 
         var library_path = settings.get_string ("library-dir");
         var library_file = File.new_for_path (library_path);

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-[DBus (name = "org.gnome.World.Highscore2.Runner")]
+[DBus (name = "app.drey.Highscore.Runner")]
 public class Highscore.MasterSystem.Server : PlatformServer {
     public async void set_enable_fm_audio (bool enable_fm_audio) throws Error {
         var sms_core = core as Hs.MasterSystemCore;

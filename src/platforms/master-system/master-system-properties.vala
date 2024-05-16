@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/org/gnome/World/Highscore2/platforms/master-system/master-system-properties.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/platforms/master-system/master-system-properties.ui")]
 public class Highscore.MasterSystem.Properties : PlatformProperties {
     private Settings settings;
 

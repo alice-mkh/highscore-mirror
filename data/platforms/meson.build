@@ -9,7 +9,7 @@ platform_settings = [
 
 foreach platform : platform_settings
   install_data(platform + '.gschema.xml',
-    rename: 'org.gnome.World.Highscore2.' + platform + '.gschema.xml',
+    rename: 'app.drey.Highscore.' + platform + '.gschema.xml',
     install_dir: datadir / 'glib-2.0'/ 'schemas'
   )
 endforeach
