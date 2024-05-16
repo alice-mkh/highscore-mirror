@@ -53,9 +53,9 @@ public class Highscore.RunnerProcess : Object {
             success = yield process.wait_check_async (cancellable);
         } catch (Error e) {
             if (e.domain == IOError.quark () && e.code == IOError.CANCELLED)
-                return;
-
-            message = e.message;
+                success = true;
+            else
+                message = e.message;
         }
 
         proxy = null;
