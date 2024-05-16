@@ -117,25 +117,21 @@ game-cover {
   outline-offset: -2px;
 }
 
-.display {
-  background: black;
-  color: #f2f2f2;
-}
+fullscreen-box {
+  --window-bg-color: black;
+  --window-fg-color: #f2f2f2;
 
-.display .top-bar.raised {
-  background: alpha(#181818, .9);
-  color: white;
-  box-shadow: 0 1px alpha(black, .9);
-}
+  --headerbar-fg-color: inherit;
+  --headerbar-bg-color: alpha(#181818, .9);
+  --headerbar-backdrop-color: alpha(#111111, .9);
+  --headerbar-darker-shade-color: alpha(black, .9);
 
-.display .top-bar.raised:backdrop {
-  background: alpha(#111111, .9);
-}
+  --popover-bg-color: alpha(#181818, .9);
+  --popover-fg-color: white;
 
-.display headerbar popover contents,
-.display headerbar popover arrow {
-  background: alpha(#181818, .9);
-  color: white;
+  --accent-bg-color: alpha(white, .75);
+  --accent-fg-color: alpha(black, .75);
+  --accent-color: white;
 }
 
 .loading {

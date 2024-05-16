@@ -121,6 +121,8 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
 
         headers = {};
         tracked_menu_buttons = {};
+
+        add_css_class ("background");
     }
 
     static construct {
