@@ -68,18 +68,11 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         for (uint i = 0; i < n; i++) {
             var gamepad = gamepad_manager.gamepads.get_item (i) as Gamepad;
 
-            listbox.append (make_row (gamepad.name));
+            gamepad_added (gamepad);
         }
 
-        gamepad_manager.gamepad_added.connect (gamepad => {
-            listbox.append (make_row (gamepad.name));
-        });
-
-        gamepad_manager.gamepad_forgotten.connect ((gamepad, index) => {
-            var row = listbox.get_row_at_index ((int) index + 3); /* auto, none, keyboard */
-
-            listbox.remove (row);
-        });
+        gamepad_manager.gamepad_added.connect (gamepad_added);
+        gamepad_manager.gamepad_forgotten.connect (gamepad_forgotten);
 
         listbox.set_header_func ((row, before) => {
             if (before == keyboard_row)
@@ -106,6 +99,59 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         });
 
         update_checkmarks ();
+    }
+
+    ~PreferencesControllerRow () {
+        var gamepad_manager = GamepadManager.get_instance ();
+        uint n = gamepad_manager.gamepads.n_items;
+        for (uint i = 0; i < n; i++) {
+            var gamepad = gamepad_manager.gamepads.get_item (i) as Gamepad;
+
+            gamepad.notify["name"].disconnect (update_gamepad_row);
+        }
+
+        gamepad_manager.gamepad_added.disconnect (gamepad_added);
+        gamepad_manager.gamepad_forgotten.disconnect (gamepad_forgotten);
+    }
+
+    private void gamepad_added (Gamepad gamepad) {
+        gamepad.notify["name"].connect (update_gamepad_row);
+
+        listbox.append (make_row (gamepad.name));
+    }
+
+    private void gamepad_forgotten (Gamepad gamepad, uint index) {
+        var row = listbox.get_row_at_index ((int) index + 3); /* auto, none, keyboard */
+
+        gamepad.notify["name"].disconnect (update_gamepad_row);
+
+        listbox.remove (row);
+    }
+
+    private void update_gamepad_row (Object object, ParamSpec pspec) {
+        var gamepad_manager = GamepadManager.get_instance ();
+        var gamepad = object as Gamepad;
+
+        uint index = Gtk.INVALID_LIST_POSITION;
+        uint n = gamepad_manager.gamepads.n_items;
+        for (uint i = 0; i < n; i++) {
+            var g = gamepad_manager.gamepads.get_item (i) as Gamepad;
+
+            if (g == gamepad) {
+                index = i;
+                break;
+            }
+        }
+
+        assert (index != Gtk.INVALID_LIST_POSITION);
+
+        var row = listbox.get_row_at_index ((int) index + 3); /* auto, none, keyboard */
+        var label = row.get_data<Gtk.Label> ("label");
+
+        label.label = gamepad.name;
+
+        if (manager.get_gamepad (player) == gamepad)
+            subtitle = manager.get_display_string (player);
     }
 
     private void update_checkmarks () {
@@ -160,6 +206,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
             child = box,
         };
 
+        row.set_data<Gtk.Label> ("label", label);
         row.set_data<Gtk.Image> ("checkmark", checkmark);
 
         return row;
