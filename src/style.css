@@ -1,6 +1,8 @@
-@define-color accent_color #9c6e03;
-@define-color accent_bg_color @yellow_5;
-@define-color accent_fg_color alpha(black, .8);
+:root {
+  --accent-color: #9c6e03;
+  --accent-bg-color: var(--yellow-5);
+  --accent-fg-color: alpha(black, .8);
+}
 
 .disk-switcher button {
   min-width: 34px;
@@ -23,7 +25,7 @@
 }
 
 .palettes-box > flowbox > flowboxchild:selected {
-  box-shadow: 0 0 0 4px @accent_color, 0 0 0 1px @popover_bg_color;
+  box-shadow: 0 0 0 4px var(--accent-color), 0 0 0 1px var(--popover-bg-color);
 }
 
 button.orientation > image {
@@ -103,15 +105,15 @@ game-cover {
 }
 
 .library .library-grid:focus-within:focus-visible child:selected game-cover {
-  outline: 5px solid alpha(@accent_color, .5);
+  outline: 5px solid alpha(var(--accent-color), .5);
 }
 
 .library.gamepad-available:not(.focusing-sidebar) .library-grid child:selected game-cover {
-  outline: 5px solid alpha(@accent_color, .8);
+  outline: 5px solid alpha(var(--accent-color), .8);
 }
 
 .library.gamepad-available.focusing-sidebar .navigation-sidebar row:selected {
-  outline: 2px solid alpha(@accent_color, .8);
+  outline: 2px solid alpha(var(--accent-color), .8);
   outline-offset: -2px;
 }
 
@@ -171,8 +173,8 @@ snapshot-thumbnail {
 }
 
 .cover-overlay-button-bg {
-  background: @window_bg_color;
-  color: @window_fg_color;
+  background: var(--window-bg-color);
+  color: var(--window-fg-color);
   border-radius: 99px;
   padding: 3px;
   --offset: 12px;
