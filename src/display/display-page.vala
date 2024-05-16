@@ -48,6 +48,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private Adw.Dialog? snapshots_dialog;
     private bool transitioning_snapshots;
 
+    private bool loading_snapshot;
+
     public DisplayPage (Game game, bool standalone) {
         Object (game: game, standalone: standalone);
     }
@@ -96,11 +98,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         split_view.notify["show-sidebar"].connect (() => {
             if (!split_view.show_sidebar) {
                 snapshots_open = false;
-                view.clear_snapshot (false);
 
-                if (secondary_window != null) {
-                    secondary_window.snapshots_open = false;
-                    secondary_window.clear_snapshot (false);
+                if (!loading_snapshot) {
+                    view.clear_snapshot (false);
+
+                    if (secondary_window != null) {
+                        secondary_window.snapshots_open = false;
+                        secondary_window.clear_snapshot (false);
+                    }
                 }
 
                 Idle.add_once (() => {
@@ -254,6 +259,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             }
         }
 
+        loading_snapshot = true;
+
         if (snapshot_list != null)
             snapshot_list.close ();
 
@@ -278,6 +285,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             view.runner = null;
             runner = null;
         }
+
+        loading_snapshot = false;
     }
 
     static construct {
@@ -582,6 +591,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         var snapshot_list = new SnapshotList (snapshot_manager, runner, compact);
 
         snapshot_list.preview.connect (snapshot => {
+            if (loading_snapshot)
+                return;
+
             if (snapshot != null) {
                 view.show_snapshot (snapshot);
 
@@ -617,11 +629,13 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         snapshots_dialog.closed.connect (() => {
             snapshots_dialog = null;
             snapshots_open = false;
-            view.clear_snapshot (false);
+
+            if (!loading_snapshot)
+                view.clear_snapshot (false);
 
             update_active ();
 
-            if (secondary_window != null) {
+            if (!loading_snapshot && secondary_window != null) {
                 secondary_window.snapshots_open = false;
                 secondary_window.clear_snapshot (false);
             }
