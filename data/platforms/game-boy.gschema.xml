@@ -9,7 +9,7 @@
     <value nick="super-game-boy-2" value="5"/>
   </enum>
 
-  <schema id="app.drey.Highscore.game.platforms.game-boy" path="/app/drey/Highscore//game/platforms/game-boy/">
+  <schema id="app.drey.Highscore.game.platforms.game-boy" path="/app/drey/Highscore/game/platforms/game-boy/">
     <key name="model" enum="app.drey.Highscore.platforms.game-boy.model">
       <default>'game-boy'</default>
       <summary>Model</summary>
