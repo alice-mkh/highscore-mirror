@@ -34,11 +34,9 @@ private class Highscore.PreferencesGamepadRow : Adw.ActionRow {
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-input-page.ui")]
 public class Highscore.PreferencesInputPage : PreferencesPage {
     [GtkChild]
-    private unowned Adw.PreferencesGroup gamepads_group;
-    [GtkChild]
     private unowned Gtk.ListBox gamepads_list;
     [GtkChild]
-    private unowned Adw.PreferencesGroup no_gamepads_group;
+    private unowned Adw.PreferencesRow no_gamepads_row;
     [GtkChild]
     private unowned Adw.PreferencesGroup controllers_group;
 
@@ -58,12 +56,12 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
         });
 
         gamepads.items_changed.connect (() => {
-            gamepads_group.visible = gamepads.n_items > 0;
-            no_gamepads_group.visible = gamepads.n_items == 0;
+            gamepads_list.visible = gamepads.n_items > 0;
+            no_gamepads_row.visible = gamepads.n_items == 0;
         });
 
-        gamepads_group.visible = gamepads.n_items > 0;
-        no_gamepads_group.visible = gamepads.n_items == 0;
+        gamepads_list.visible = gamepads.n_items > 0;
+        no_gamepads_row.visible = gamepads.n_items == 0;
 
         for (uint i = 0; i < ControllerManager.N_PLAYERS; i++)
             controllers_group.add (new PreferencesControllerRow (i));

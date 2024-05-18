@@ -7,7 +7,7 @@
     <property name="title" translatable="yes">Input</property>
     <property name="icon-name">preferences-input-symbolic</property>
     <child>
-      <object class="AdwPreferencesGroup" id="gamepads_group">
+      <object class="AdwPreferencesGroup">
         <property name="title" translatable="yes">Gamepads</property>
         <child>
           <object class="GtkListBox" id="gamepads_list">
@@ -17,20 +17,20 @@
             </style>
           </object>
         </child>
-      </object>
-    </child>
-    <child>
-      <object class="AdwPreferencesGroup" id="no_gamepads_group">
         <child>
-          <object class="GtkLabel">
-            <property name="label" translatable="true">No Gamepads</property>
-            <property name="justify">center</property>
-            <property name="wrap">True</property>
-            <property name="wrap-mode">word-char</property>
-            <property name="vexpand">True</property>
-            <style>
-              <class name="dim-label"/>
-            </style>
+          <object class="AdwPreferencesRow" id="no_gamepads_row">
+            <property name="height-request">54</property>
+            <property name="child">
+              <object class="GtkLabel">
+                <property name="label" translatable="true">No Gamepads</property>
+                <property name="justify">center</property>
+                <property name="wrap">True</property>
+                <property name="wrap-mode">word-char</property>
+                <style>
+                  <class name="dim-label"/>
+                </style>
+              </object>
+            </property>
           </object>
         </child>
       </object>
