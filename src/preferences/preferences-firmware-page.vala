@@ -157,6 +157,19 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
         var md5 = Checksum.compute_for_bytes (MD5, bytes);
         var sha512 = Checksum.compute_for_bytes (SHA512, bytes);
 
+        var data_dir = Environment.get_user_data_dir ();
+        var bios_path = Path.build_filename (data_dir, "highscore", "bios");
+        var bios_dir = File.new_for_path (bios_path);
+
+        if (!bios_dir.query_exists ()) {
+            try {
+                bios_dir.make_directory_with_parents ();
+            } catch (Error e) {
+                show_toast (new Adw.Toast (e.message));
+                return;
+            }
+        }
+
         foreach (var f in all_firmware) {
             if (md5 != f.md5)
                 continue;
