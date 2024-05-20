@@ -15,8 +15,8 @@
 	  <p>No description</p>
 	</description>
 
-  <url type="homepage">https://gitlab.gnome.org/alicem/highscore2</url>
-  <url type="bugtracker">https://gitlab.gnome.org/alicem/highscore2/-/issues</url>
+  <url type="homepage">@homepage@</url>
+  <url type="bugtracker">@bugtracker@</url>
 
   <content_rating type="oars-1.1"/>
   <translation type="gettext">highscore</translation>

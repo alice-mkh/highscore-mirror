@@ -45,6 +45,8 @@ endif
 
 metainfo_conf = configuration_data()
 metainfo_conf.set('appid', application_id)
+metainfo_conf.set('bugtracker', issue_url)
+metainfo_conf.set('homepage', website)
 metainfo_file = i18n.merge_file(
   input: configure_file(
     input: files('app.drey.Highscore.metainfo.xml.in.in'),
