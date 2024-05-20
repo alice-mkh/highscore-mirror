@@ -232,7 +232,6 @@ highscore_deps = [
   libmanette,
   sqlite,
   dependency('gl'),
-  dependency('libpulse-simple'),
   dependency('librsvg-2.0'),
   dependency('sdl2'),
   valac.find_library('linux'),
