@@ -12,10 +12,10 @@
         "--share=network",
         "--share=ipc",
         "--socket=fallback-x11",
+        "--device=dri",
         "--socket=wayland",
         "--socket=pulseaudio",
-        "--device=dri",
-        "--device=input",
+        "--device=all",
         "--filesystem=home",
         "--env=GSK_RENDERER=gl"
     ],
