@@ -22,8 +22,8 @@ else
   application_id = 'app.drey.Highscore'
   application_path = '/app/drey/Highscore'
 endif
-issue_url = 'https://gitlab.gnome.org/alicem/highscore2/-/issues/new'
-website = 'https://gitlab.gnome.org/alicem/highscore2'
+issue_url = 'https://gitlab.gnome.org/World/highscore/-/issues/new'
+website = 'https://gitlab.gnome.org/World/highscore'
 
 cc = meson.get_compiler('c')
 valac = meson.get_compiler('vala')
