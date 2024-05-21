@@ -241,6 +241,9 @@ public class Highscore.GamepadType : Object {
         if (lower.contains ("nintendo"))
             return switch_pro;
 
+        if (lower.contains ("dualshock"))
+            return dualshock4;
+
         return null;
    }
 
