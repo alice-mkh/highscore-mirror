@@ -88,6 +88,9 @@ public class Highscore.Library : Object {
             }
 
             var scanner = new GameScanner (library_dir, (game, files, scanned) => {
+                if (game.uid in new_games_table)
+                    return;
+
                 new_games.append (game);
                 new_games_table[game.uid] = game;
 
