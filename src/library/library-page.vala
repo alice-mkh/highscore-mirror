@@ -75,13 +75,11 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     public signal void game_activated (Game game);
 
     [GtkChild]
-    private unowned Gtk.Stack stack;
+    private unowned Gtk.Stack loading_stack;
     [GtkChild]
     private unowned Gtk.ProgressBar progress;
     [GtkChild]
     private unowned Gtk.Label progress_label;
-    [GtkChild]
-    private unowned Adw.StatusPage empty_page;
     [GtkChild]
     private unowned Adw.OverlaySplitView split_view;
     [GtkChild]
@@ -93,7 +91,11 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.SearchEntry search_entry;
     [GtkChild]
-    private unowned Gtk.Stack search_stack;
+    private unowned Gtk.Stack content_stack;
+    [GtkChild]
+    private unowned Adw.StatusPage empty_page;
+    [GtkChild]
+    private unowned Gtk.Label rom_hint;
     [GtkChild]
     private unowned Gtk.GridView grid_view;
     [GtkChild]
@@ -120,8 +122,6 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     private bool focusing_sidebar;
 
     construct {
-        empty_page.icon_name = @"$(Config.APPLICATION_ID)-symbolic";
-
         var controller = new GamepadController (this);
         gamepad_hint_bar.controller = controller;
 
@@ -376,7 +376,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         progress_label.visible = true;
         update_scan_progress (0, 0);
 
-        yield WidgetUtils.change_stack_child_by_name (stack, "scanning");
+        yield WidgetUtils.change_stack_child_by_name (loading_stack, "scanning");
 
         if (model_items_changed_id > 0) {
             model.disconnect (model_items_changed_id);
@@ -416,19 +416,23 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         model_items_changed_id = model.items_changed.connect (() => {
             update_visibility (model);
+            update_empty_stack (filter_model);
         });
 
         search_filter.changed.connect (() => {
             update_visibility (model);
+            update_empty_stack (filter_model);
         });
 
         grid_view.model = selection;
 
-        stack.visible_child_name = model.empty ? "empty" : "content";
+        loading_stack.visible_child_name = "content";
 
-        model_notify_empty_id = model.notify["empty"].connect (() => {
-            stack.visible_child_name = model.empty ? "empty" : "content";
+        filter_model.notify["n-items"].connect (() => {
+            update_empty_stack (filter_model);
         });
+
+        update_empty_stack (filter_model);
 
         if (gamepad_hint_bar.controller.gamepad != null)
             focus_grid ();
@@ -446,15 +450,34 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         spinner.spinning = false;
     }
 
+    private string get_platform_hint (Platform platform) {
+        var extensions = platform.get_extensions ();
+
+        string[] bold_extensions = {};
+
+        foreach (var ext in extensions)
+            bold_extensions += @"<b>$ext</b>";
+
+        return _("ROM extensions: %s").printf (
+            string.joinv (", ", bold_extensions)
+        );
+    }
+
     private void show_platform (Gtk.ListBoxRow? row) {
         var sidebar_row = row as LibrarySidebarRow;
 
         if (row == all_games_row || row == null) {
             current_platform = null;
             content_title.title = _("All Games");
+            empty_page.icon_name = @"$(Config.APPLICATION_ID)-symbolic";
+            rom_hint.label = "";
+            rom_hint.visible = false;
         } else {
             current_platform = sidebar_row.platform;
             content_title.title = sidebar_row.platform.name;
+            empty_page.icon_name = current_platform.icon_name;
+            rom_hint.label = get_platform_hint (current_platform);
+            rom_hint.visible = true;
         }
 
         platform_filter.changed (DIFFERENT);
@@ -480,19 +503,20 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         if (model == null)
             return;
 
-        var visible_platforms = new GenericSet<Platform> (Platform.hash, Platform.equal);
         var enabled_platforms = new GenericSet<Platform> (Platform.hash, Platform.equal);
 
-        var n_games = model.get_n_items ();
-        for (uint i = 0; i < n_games; i++) {
-            var game = model.get_item (i) as Game;
+        bool search_enabled = search_filter.search != null && search_filter.search != "";
 
-            if (!(game.platform in visible_platforms))
-                visible_platforms.add (game.platform);
+        if (search_enabled) {
+            var n_games = model.get_n_items ();
+            for (uint i = 0; i < n_games; i++) {
+                var game = model.get_item (i) as Game;
 
-            if (!(game.platform in enabled_platforms) &&
-                search_filter.match (game)) {
-                enabled_platforms.add (game.platform);
+                if (game.platform in enabled_platforms)
+                    continue;
+
+                if (search_filter.match (game))
+                    enabled_platforms.add (game.platform);
             }
         }
 
@@ -507,11 +531,10 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
             var sidebar_row = row as LibrarySidebarRow;
 
-            row.visible = sidebar_row.platform in visible_platforms;
-            row.sensitive = sidebar_row.platform in enabled_platforms;
+            row.sensitive = !search_enabled || sidebar_row.platform in enabled_platforms;
         }
 
-        all_games_row.sensitive = enabled_platforms.length > 0;
+        all_games_row.sensitive = !search_enabled || enabled_platforms.length > 0;
 
         var selected = sidebar.get_selected_row ();
 
@@ -524,9 +547,17 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 sidebar_row_activated_cb (null);
             }
         }
+    }
 
-        search_stack.visible_child_name =
-            all_games_row.sensitive ? "content" : "empty";
+    private void update_empty_stack (ListModel model) {
+        bool search_enabled = search_filter.search != null && search_filter.search != "";
+
+        if (model.get_n_items () > 0)
+            content_stack.visible_child_name = "content";
+        else if (search_enabled)
+            content_stack.visible_child_name = "empty-search";
+        else
+            content_stack.visible_child_name = "empty";
     }
 
     private int get_columns () {

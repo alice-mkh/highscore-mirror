@@ -28,7 +28,7 @@
           </object>
         </child>
         <property name="child">
-          <object class="GtkStack" id="stack">
+          <object class="GtkStack" id="loading_stack">
             <property name="transition-type">crossfade</property>
             <child>
               <object class="GtkStackPage">
@@ -89,45 +89,6 @@
                                 </child>
                               </object>
                             </property>
-                          </object>
-                        </property>
-                      </object>
-                    </property>
-                  </object>
-                </property>
-              </object>
-            </child>
-            <child>
-              <object class="GtkStackPage">
-                <property name="name">empty</property>
-                <property name="child">
-                  <object class="AdwToolbarView">
-                    <child type="top">
-                      <object class="AdwHeaderBar">
-                        <property name="show-title">False</property>
-                        <child type="end">
-                          <object class="GtkMenuButton">
-                            <property name="primary">True</property>
-                            <property name="icon-name">open-menu-symbolic</property>
-                            <property name="menu-model">primary_menu</property>
-                          </object>
-                        </child>
-                      </object>
-                    </child>
-                    <property name="content">
-                      <object class="AdwStatusPage" id="empty_page">
-                        <property name="title" translatable="yes">No Games Found</property>
-                        <property name="description" translatable="yes">Add some games to your library</property>
-                        <property name="child">
-                          <object class="GtkButton">
-                            <property name="halign">center</property>
-                            <property name="label" translatable="yes">Open Library Folder</property>
-                            <property name="can-shrink">True</property>
-                            <property name="action-name">library.open-folder</property>
-                            <style>
-                              <class name="pill"/>
-                              <class name="suggested-action"/>
-                            </style>
                           </object>
                         </property>
                       </object>
@@ -227,10 +188,45 @@
                           <object class="HighscoreGamepadHintBar" id="gamepad_hint_bar"/>
                         </child>
                         <property name="content">
-                          <object class="GtkStack" id="search_stack">
+                          <object class="GtkStack" id="content_stack">
                             <child>
                               <object class="GtkStackPage">
                                 <property name="name">empty</property>
+                                <property name="child">
+                                  <object class="AdwStatusPage" id="empty_page">
+                                    <property name="title" translatable="yes">No Games Found</property>
+                                    <property name="description" translatable="yes">Add some games to your library</property>
+                                    <property name="child">
+                                      <object class="GtkBox">
+                                        <property name="orientation">vertical</property>
+                                        <property name="spacing">12</property>
+                                        <child>
+                                          <object class="GtkButton">
+                                            <property name="halign">center</property>
+                                            <property name="label" translatable="yes">Open Library Folder</property>
+                                            <property name="can-shrink">True</property>
+                                            <property name="action-name">library.open-folder</property>
+                                            <style>
+                                              <class name="pill"/>
+                                              <class name="suggested-action"/>
+                                            </style>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkLabel" id="rom_hint">
+                                            <property name="wrap">True</property>
+                                            <property name="use-markup">True</property>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkStackPage">
+                                <property name="name">empty-search</property>
                                 <property name="child">
                                   <object class="AdwStatusPage">
                                     <property name="icon-name">edit-find-symbolic</property>
