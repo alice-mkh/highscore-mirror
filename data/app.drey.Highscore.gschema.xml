@@ -6,6 +6,11 @@
       <summary>Library Directory</summary>
       <description>The directory containing the game library.</description>
     </key>
+    <key name="show-empty-platforms" type="b">
+      <default>true</default>
+      <summary>Show Empty Platforms</summary>
+      <description>Whether to show platforms with no found games in the sidebar.</description>
+    </key>
     <key name="pause-when-inactive" type="b">
       <default>true</default>
       <summary>Pause When Inactive</summary>

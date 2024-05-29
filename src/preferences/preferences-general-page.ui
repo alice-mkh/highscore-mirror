@@ -8,7 +8,7 @@
     <property name="icon-name">preferences-general-symbolic</property>
     <child>
       <object class="AdwPreferencesGroup">
-        <property name="title" translatable="yes">General</property>
+        <property name="title" translatable="yes">Library</property>
         <child>
           <object class="AdwActionRow">
             <property name="title" translatable="yes">Library Folder</property>
@@ -25,6 +25,17 @@
             </child>
           </object>
         </child>
+        <child>
+          <object class="AdwSwitchRow">
+            <property name="title" translatable="yes">Show Empty Platforms</property>
+            <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="show-empty-platforms" bind-flags="bidirectional"/>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwPreferencesGroup">
+        <property name="title" translatable="yes">Game</property>
         <child>
           <object class="AdwSwitchRow">
             <property name="title" translatable="yes">Pause When Inactive</property>

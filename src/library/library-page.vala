@@ -101,6 +101,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     [GtkChild]
     private unowned GamepadHintBar gamepad_hint_bar;
 
+    private Settings settings;
+
     private LibrarySidebarRow all_games_row;
 
     private Gtk.StringFilter search_filter;
@@ -110,6 +112,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
     public bool compact { get; set; }
     public bool search_mode { get; set; }
+
+    public bool show_empty_platforms { get; set; }
 
     private LibraryModel model;
 
@@ -122,6 +126,10 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     private bool focusing_sidebar;
 
     construct {
+        settings = new Settings ("app.drey.Highscore");
+
+        settings.bind ("show-empty-platforms", this, "show-empty-platforms", GET);
+
         var controller = new GamepadController (this);
         gamepad_hint_bar.controller = controller;
 
@@ -285,6 +293,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         });
 
         set_focusing_sidebar (false);
+
+        notify["show-empty-platforms"].connect (update_visibility);
     }
 
     static construct {
@@ -412,15 +422,15 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         selection.selected = Gtk.INVALID_LIST_POSITION;
 
-        update_visibility (model);
+        update_visibility ();
 
         model_items_changed_id = model.items_changed.connect (() => {
-            update_visibility (model);
+            update_visibility ();
             update_empty_stack (filter_model);
         });
 
         search_filter.changed.connect (() => {
-            update_visibility (model);
+            update_visibility ();
             update_empty_stack (filter_model);
         });
 
@@ -499,24 +509,30 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         search_filter.search = search_entry.text;
     }
 
-    private void update_visibility (ListModel? model) {
+    private void update_visibility () {
         if (model == null)
             return;
 
+        var visible_platforms = new GenericSet<Platform> (Platform.hash, Platform.equal);
         var enabled_platforms = new GenericSet<Platform> (Platform.hash, Platform.equal);
 
         bool search_enabled = search_filter.search != null && search_filter.search != "";
 
-        if (search_enabled) {
+        if (search_enabled || !show_empty_platforms) {
             var n_games = model.get_n_items ();
             for (uint i = 0; i < n_games; i++) {
                 var game = model.get_item (i) as Game;
 
-                if (game.platform in enabled_platforms)
-                    continue;
+                if (!show_empty_platforms && !(game.platform in visible_platforms))
+                    visible_platforms.add (game.platform);
 
-                if (search_filter.match (game))
-                    enabled_platforms.add (game.platform);
+                if (search_enabled) {
+                    if (game.platform in enabled_platforms)
+                        continue;
+
+                    if (search_filter.match (game))
+                        enabled_platforms.add (game.platform);
+                }
             }
         }
 
@@ -531,6 +547,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
             var sidebar_row = row as LibrarySidebarRow;
 
+            row.visible = show_empty_platforms || sidebar_row.platform in visible_platforms;
             row.sensitive = !search_enabled || sidebar_row.platform in enabled_platforms;
         }
 

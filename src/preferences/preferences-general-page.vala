@@ -3,6 +3,8 @@
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-general-page.ui")]
 public class Highscore.PreferencesGeneralPage : PreferencesPage {
     public string library_dir { get; set; }
+    public bool show_empty_platforms { get; set; }
+
     public bool pause_when_inactive { get; set; }
     public bool load_state_on_startup { get; set; }
 
@@ -14,6 +16,8 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         settings = new Settings ("app.drey.Highscore");
 
         settings.bind ("library-dir", this, "library-dir", DEFAULT);
+        settings.bind ("show-empty-platforms", this, "show-empty-platforms", DEFAULT);
+
         settings.bind ("pause-when-inactive", this, "pause-when-inactive", DEFAULT);
         settings.bind ("load-state-on-startup", this, "load-state-on-startup", DEFAULT);
 
