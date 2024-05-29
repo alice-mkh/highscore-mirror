@@ -479,7 +479,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         if (row == all_games_row || row == null) {
             current_platform = null;
             content_title.title = _("All Games");
-            empty_page.icon_name = @"$(Config.APPLICATION_ID)-symbolic";
+            empty_page.icon_name = "all-games-symbolic";
             rom_hint.label = "";
             rom_hint.visible = false;
         } else {
@@ -629,3 +629,4 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         search_bar.search_mode_enabled = true;
     }
 }
+
