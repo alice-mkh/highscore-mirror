@@ -629,4 +629,3 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         search_bar.search_mode_enabled = true;
     }
 }
-
