@@ -153,7 +153,7 @@ public class Highscore.Application : Adw.Application {
 
     protected override void open (File[] files, string hint) {
         foreach (var file in files)
-            run_file (file);
+            run_file.begin (file);
     }
 
     private void on_open_action () {
@@ -191,7 +191,7 @@ public class Highscore.Application : Adw.Application {
         if (file == null)
             return;
 
-        run_file (file);
+        run_file.begin (file);
     }
 
     public bool try_focus_existing_window (Game game) {
@@ -214,15 +214,29 @@ public class Highscore.Application : Adw.Application {
         return false;
     }
 
-    private void run_file (File file) {
+    private async void run_file (File file) {
         Game game = null;
+        Error error = null;
 
-        try {
-            game = create_game_from_file (file);
-        } catch (Error e) {
+        hold ();
+
+        new Thread<void> ("game-load-thread", () => {
+            try {
+                game = create_game_from_file (file);
+            } catch (Error e) {
+                error = e;
+            }
+
+            run_file.callback ();
+        });
+
+        yield;
+
+        if (error != null) {
             var window = new StandaloneWindow (this);
-            window.show_error (e.message);
+            window.show_error (error.message);
             window.present ();
+            release ();
             return;
         }
 
@@ -230,19 +244,22 @@ public class Highscore.Application : Adw.Application {
             var window = new StandaloneWindow (this);
             window.show_error (_("No matching platform found"));
             window.present ();
+            release ();
             return;
         }
 
-        run_game_standalone (game);
+        yield run_game_standalone (game);
+        release ();
     }
 
-    public void run_game_standalone (Game game) {
+    public async void run_game_standalone (Game game) {
         if (try_focus_existing_window (game))
             return;
 
         var window = new StandaloneWindow (this);
 
-        window.run_game.begin (game, window.present);
+        yield window.run_game (game);
+        window.present ();
     }
 
     private async void run_by_uid (string uid, string? search_terms) {
@@ -275,7 +292,7 @@ public class Highscore.Application : Adw.Application {
             return;
         }
 
-        run_game_standalone (game);
+        yield run_game_standalone (game);
     }
 
     private Game create_game_from_file (File file) throws Error {

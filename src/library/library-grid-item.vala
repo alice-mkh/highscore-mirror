@@ -21,7 +21,7 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
     private void open_in_new_window () {
         var app = GLib.Application.get_default () as Application;
 
-        app.run_game_standalone (game);
+        app.run_game_standalone.begin (game);
     }
 
     private void open_properties () {
