@@ -468,7 +468,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         foreach (var ext in extensions)
             bold_extensions += @"<b>$ext</b>";
 
-        return _("ROM extensions: %s").printf (
+        return _("Game file extensions: %s").printf (
             string.joinv (", ", bold_extensions)
         );
     }
