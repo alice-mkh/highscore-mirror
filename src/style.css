@@ -1,7 +1,7 @@
 :root {
   --accent-color: #9c6e03;
   --accent-bg-color: var(--yellow-5);
-  --accent-fg-color: alpha(black, .8);
+  --accent-fg-color: rgb(0 0 0 / 80%);
 }
 
 .disk-switcher button {
@@ -122,20 +122,20 @@ fullscreen-box {
   --window-fg-color: #f2f2f2;
 
   --headerbar-fg-color: inherit;
-  --headerbar-bg-color: alpha(#181818, .9);
-  --headerbar-backdrop-color: alpha(#111111, .9);
-  --headerbar-darker-shade-color: alpha(black, .9);
+  --headerbar-bg-color: rgb(24 24 24 / 90%);
+  --headerbar-backdrop-color: rgb(17 17 17 / 90%);
+  --headerbar-darker-shade-color: rgb(0 0 0 / 90%);
 
-  --popover-bg-color: alpha(#181818, .9);
+  --popover-bg-color: rgb(24 24 24 / 90%);
   --popover-fg-color: white;
 
-  --accent-bg-color: alpha(white, .75);
-  --accent-fg-color: alpha(black, .75);
+  --accent-bg-color: rgb(0 0 0 / 75%);
+  --accent-fg-color: rgb(0 0 0 / 75%);
   --accent-color: white;
 }
 
 .loading {
-  background: alpha(black, .5);
+  background: rgb(0 0 0 / 50%);
 }
 
 .snapshots > row {

@@ -1,5 +1,5 @@
 :root {
   --accent-color: var(--yellow-3);
   --accent-bg-color: #cd9309;
-  --accent-fg-color: alpha(black, .8);
+  --accent-fg-color: rgb(0 0 0 / 80%);
 }
