@@ -200,9 +200,7 @@
                                         <property name="valign">center</property>
                                         <property name="width-request">32</property>
                                         <property name="height-request">32</property>
-                                        <property name="spinning">False</property>
-                                        <signal name="map" handler="spinner_map_cb"/>
-                                        <signal name="unmap" handler="spinner_unmap_cb"/>
+                                        <property name="spinning">True</property>
                                       </object>
                                     </property>
                                   </object>

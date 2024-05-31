@@ -208,18 +208,6 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     }
 
     [GtkCallback]
-    private void spinner_map_cb (Gtk.Widget widget) {
-        var spinner = widget as Gtk.Spinner;
-        spinner.spinning = true;
-    }
-
-    [GtkCallback]
-    private void spinner_unmap_cb (Gtk.Widget widget) {
-        var spinner = widget as Gtk.Spinner;
-        spinner.spinning = false;
-    }
-
-    [GtkCallback]
     private void spinner_revealed_cb () {
         if (!loading_revealer.child_revealed)
             loading_revealer.visible = false;

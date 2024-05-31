@@ -448,18 +448,6 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             focus_grid ();
     }
 
-    [GtkCallback]
-    private void spinner_map_cb (Gtk.Widget widget) {
-        var spinner = widget as Gtk.Spinner;
-        spinner.spinning = true;
-    }
-
-    [GtkCallback]
-    private void spinner_unmap_cb (Gtk.Widget widget) {
-        var spinner = widget as Gtk.Spinner;
-        spinner.spinning = false;
-    }
-
     private string get_platform_hint (Platform platform) {
         var extensions = platform.get_extensions ();
 

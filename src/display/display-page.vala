@@ -505,18 +505,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         return false;
     }
 
-    [GtkCallback]
-    private void spinner_map_cb (Gtk.Widget widget) {
-        var spinner = widget as Gtk.Spinner;
-        spinner.spinning = true;
-    }
-
-    [GtkCallback]
-    private void spinner_unmap_cb (Gtk.Widget widget) {
-        var spinner = widget as Gtk.Spinner;
-        spinner.spinning = false;
-    }
-
     private string make_subtitle () {
         string view_name = runner.view_name;
         bool paused = runner.paused;
