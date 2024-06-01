@@ -4,10 +4,12 @@ namespace Highscore.Filename {
     private Regex filename_ext_regex = null;
 
     public string get_title (File file) throws Error {
-        var fileinfo = file.query_info (FileAttribute.STANDARD_DISPLAY_NAME,
-                                        FileQueryInfoFlags.NONE,
-                                        null);
-        var name = fileinfo.get_display_name ();
+        var file_info = file.query_info (
+            FileAttribute.STANDARD_DISPLAY_NAME,
+            FileQueryInfoFlags.NONE,
+            null
+        );
+        var name = file_info.get_display_name ();
 
         try {
             if (filename_ext_regex == null)
