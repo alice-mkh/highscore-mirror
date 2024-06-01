@@ -31,6 +31,8 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         settings.bind ("standalone-window-width",     this, "default-width",  GET | SET | GET_NO_CHANGES);
         settings.bind ("standalone-window-height",    this, "default-height", GET | SET | GET_NO_CHANGES);
 
+        fullscreened = settings.get_boolean ("standalone-window-fullscreen");
+
         action_set_enabled ("game.add-to-library", false);
     }
 
@@ -46,29 +48,34 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         error_page.title = _("Unable to run the game");
         error_page.description = message;
         stack.visible_child_name = "error";
+        fullscreened = false;
     }
 
     public async void run_game (Game game) requires (display_page == null) {
+        if (LibraryUtils.has_library_dir ()) {
+            var library = Library.get_instance ();
+            action_set_enabled ("game.add-to-library", !library.has_game (game));
+        }
+
         display_page = new DisplayPage (game, true);
 
         display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 
+        display_page.start_game.begin ();
+
         stack.add_child (display_page);
+
+        if (get_realized ())
+            Idle.add_once (present_display_page);
+        else
+            present_display_page ();
+    }
+
+    private void present_display_page () {
         stack.visible_child = display_page;
 
         display_page.showing ();
         display_page.shown ();
-
-        if (LibraryUtils.has_library_dir ()) {
-            var app = application as Application;
-            var library = Library.get_instance ();
-
-            yield app.load_games ();
-
-            action_set_enabled ("game.add-to-library", !library.has_game (game));
-        }
-
-        display_page.start_game.begin ();
     }
 
     protected override bool close_request () {

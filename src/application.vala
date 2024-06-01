@@ -220,6 +220,12 @@ public class Highscore.Application : Adw.Application {
 
         hold ();
 
+        var window = new StandaloneWindow (this);
+        window.present ();
+
+        if (LibraryUtils.has_library_dir ())
+            yield load_games ();
+
         new Thread<void> ("game-load-thread", () => {
             try {
                 game = create_game_from_file (file);
@@ -232,23 +238,23 @@ public class Highscore.Application : Adw.Application {
 
         yield;
 
-        if (error != null) {
-            var window = new StandaloneWindow (this);
-            window.show_error (error.message);
-            window.present ();
+        if (game != null && try_focus_existing_window (game)) {
+            window.close ();
             release ();
             return;
         }
 
-        if (game == null) {
-            var window = new StandaloneWindow (this);
-            window.show_error (_("No matching platform found"));
-            window.present ();
+        if (error != null || game == null) {
+            if (error != null)
+                window.show_error (error.message);
+            else
+                window.show_error (_("No matching platform found"));
+
             release ();
             return;
         }
 
-        yield run_game_standalone (game);
+        yield window.run_game (game);
         release ();
     }
 
