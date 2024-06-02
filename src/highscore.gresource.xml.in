@@ -127,6 +127,7 @@
     <file preprocess="xml-stripblanks">welcome/welcome-finish-page.ui</file>
     <file preprocess="xml-stripblanks">welcome/welcome-gamepads-page.ui</file>
     <file preprocess="xml-stripblanks">welcome/welcome-library-page.ui</file>
+    <file preprocess="xml-stripblanks">welcome/welcome-platforms-page.ui</file>
     <file preprocess="xml-stripblanks">welcome/welcome-start-page.ui</file>
     <file>welcome/welcome.css</file>
 

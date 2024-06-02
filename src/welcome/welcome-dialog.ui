@@ -56,6 +56,9 @@
               <object class="HighscoreWelcomeStartPage"/>
             </child>
             <child>
+              <object class="HighscoreWelcomePlatformsPage"/>
+            </child>
+            <child>
               <object class="HighscoreWelcomeLibraryPage"/>
             </child>
             <child>

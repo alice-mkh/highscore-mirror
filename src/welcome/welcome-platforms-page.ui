@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreWelcomePlatformsPage" parent="HighscoreWelcomePage">
+    <property name="child">
+      <object class="AdwPreferencesPage">
+        <child>
+          <object class="AdwPreferencesGroup" id="platforms_list">
+            <property name="description" translatable="yes">Highscore lets you play games from the following platforms with the matching game file extensions</property>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

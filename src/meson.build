@@ -284,6 +284,7 @@ highscore_sources = [
   'welcome/welcome-gamepads-page.vala',
   'welcome/welcome-library-page.vala',
   'welcome/welcome-page.vala',
+  'welcome/welcome-platforms-page.vala',
   'welcome/welcome-start-page.vala',
 
   'widgets/context-menu-bin.vala',
