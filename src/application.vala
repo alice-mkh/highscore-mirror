@@ -238,6 +238,11 @@ public class Highscore.Application : Adw.Application {
 
         yield;
 
+        if (!window.visible) {
+            release ();
+            return;
+        }
+
         if (game != null && try_focus_existing_window (game)) {
             window.close ();
             release ();
