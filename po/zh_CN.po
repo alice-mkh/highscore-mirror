@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-06-01 00:40+0000\n"
-"PO-Revision-Date: 2024-06-01 09:57+0800\n"
+"POT-Creation-Date: 2024-06-02 18:39+0000\n"
+"PO-Revision-Date: 2024-06-04 19:21+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -230,6 +230,7 @@ msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr "是否模拟屏幕拖影以用于依赖它的游戏。"
 
 #: data/app.drey.Highscore.gschema.xml:56
+#: src/gamepad/gamepad-mapping-view.ui:12
 msgid "Name"
 msgstr "名称"
 
@@ -617,6 +618,18 @@ msgstr "按下"
 msgid "Press the stick"
 msgstr "按下摇杆"
 
+#: src/gamepad/gamepad-mapping-view.ui:17
+msgid "Type"
+msgstr "类型"
+
+#: src/gamepad/gamepad-mapping-view.ui:38
+msgid "Click on the controls to remap them"
+msgstr "点击控制来重新映射它们"
+
+#: src/gamepad/gamepad-mapping-view.ui:48
+msgid "Connect the gamepad to remap controls"
+msgstr "连接游戏手柄来重新映射控制"
+
 #: src/gamepad/gamepad-type.vala:41
 msgid "XBox 360"
 msgstr "XBox 360"
@@ -652,6 +665,7 @@ msgstr "右"
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
 #: src/platforms/nes/nes-controls.vala:18
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:24
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:16
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:18
 #: src/platforms/super-nes/super-nes-controls.vala:18
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:24
@@ -667,6 +681,7 @@ msgstr "A"
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
 #: src/platforms/nes/nes-controls.vala:19
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:25
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:17
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:19
 #: src/platforms/super-nes/super-nes-controls.vala:19
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:25
@@ -677,6 +692,7 @@ msgstr "B"
 
 #: src/gamepad/gamepad-type.vala:48 src/gamepad/gamepad-type.vala:72
 #: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:120
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:21
 #: src/platforms/super-nes/super-nes-controls.vala:20
 msgid "X"
@@ -684,6 +700,7 @@ msgstr "X"
 
 #: src/gamepad/gamepad-type.vala:49 src/gamepad/gamepad-type.vala:73
 #: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:121
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:19
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:22
 #: src/platforms/super-nes/super-nes-controls.vala:21
 msgid "Y"
@@ -695,6 +712,7 @@ msgstr "Y"
 #: src/platforms/game-gear/game-gear-controls.vala:18
 #: src/platforms/nes/nes-controls.vala:21
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:33
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:24
 #: src/platforms/super-nes/super-nes-controls.vala:25
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:29
@@ -724,6 +742,7 @@ msgstr "RT"
 #: src/gamepad/gamepad-type.vala:107 src/gamepad/gamepad-type.vala:124
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:30
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:20
 #: src/platforms/super-nes/super-nes-controls.vala:22
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:26
 msgid "L"
@@ -734,6 +753,7 @@ msgstr "L"
 #: src/gamepad/gamepad-type.vala:108 src/gamepad/gamepad-type.vala:125
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:31
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
 #: src/platforms/super-nes/super-nes-controls.vala:23
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:27
 msgid "R"
@@ -774,6 +794,7 @@ msgstr "八位堂"
 #: src/platforms/game-boy/game-boy-controls.vala:18
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
 #: src/platforms/nes/nes-controls.vala:20
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
 #: src/platforms/pc-engine/pc-engine-controls.vala:22
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 #: src/platforms/super-nes/super-nes-controls.vala:24
@@ -1100,6 +1121,7 @@ msgstr "暂停"
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:8
 #: src/platforms/nes/nes-controls.vala:10
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:15
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:8
 #: src/platforms/pc-engine/pc-engine-controls.vala:11
 #: src/platforms/pc-engine/pc-engine-controls.vala:56
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:10
@@ -1273,6 +1295,18 @@ msgstr "C（右）"
 msgid "Z"
 msgstr "Z"
 
+#. global
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:62
+#: src/platforms/wonderswan/wonderswan-controls.vala:102
+msgid "Shortcuts"
+msgstr "快捷键"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
+msgid "Swap Screens"
+msgstr "交换屏幕"
+
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
 msgid "Change Screen"
 msgstr "更改屏幕"
@@ -1282,11 +1316,6 @@ msgstr "更改屏幕"
 #: src/platforms/wonderswan/wonderswan-controls.vala:103
 msgid "Rotate"
 msgstr "旋转"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
-msgid "Swap Screens"
-msgstr "交换屏幕"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
 msgid "Screen Layout"
@@ -1422,11 +1451,6 @@ msgstr "Y3"
 msgid "Y4"
 msgstr "Y4"
 
-#. global
-#: src/platforms/wonderswan/wonderswan-controls.vala:102
-msgid "Shortcuts"
-msgstr "快捷键"
-
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:29
 msgid "Rotate to Landscape"
 msgstr "旋转为横向"
@@ -1450,6 +1474,25 @@ msgstr "famicom"
 #: src/platforms/platform-register.vala:214
 msgid "turbografx-16"
 msgstr "pc-engine"
+
+#: src/preferences/preferences-controller-row.vala:21
+#, c-format
+msgid "Player %u"
+msgstr "玩家 %u"
+
+#: src/preferences/preferences-controller-row.vala:62
+msgid "Auto"
+msgstr "自动"
+
+#: src/preferences/preferences-controller-row.vala:63
+#: src/controller-manager.vala:41
+msgid "None"
+msgstr "无"
+
+#: src/preferences/preferences-controller-row.vala:64
+#: src/controller-manager.vala:43
+msgid "Keyboard"
+msgstr "键盘"
 
 #: src/preferences/preferences-firmware-page.vala:29
 msgid "Installed"
@@ -1516,6 +1559,10 @@ msgstr "输入"
 #: src/preferences/preferences-input-page.ui:25
 msgid "No Gamepads"
 msgstr "无游戏手柄"
+
+#: src/preferences/preferences-input-page.vala:18
+msgid "Connected"
+msgstr "已连接"
 
 #: src/snapshot/snapshot-list.ui:16
 msgid "Close"
@@ -1707,6 +1754,11 @@ msgstr ""
 "Dingzhong Chen <wsxy162@gmail.com>, 2020.\n"
 "lumingzh <lumingzh@qq.com>, 2022-2024."
 
+#: src/controller-manager.vala:53
+#, c-format
+msgid "Auto (%s)"
+msgstr "自动（%s）"
+
 #: src/properties-dialog.ui:6
 msgid "Properties"
 msgstr "属性"
@@ -1873,10 +1925,6 @@ msgstr "游戏已添加"
 #~ msgid "Rumble Pak"
 #~ msgstr "震动包"
 
-#, c-format
-#~ msgid "Player %u"
-#~ msgstr "玩家 %u"
-
 #~ msgid "Amiga"
 #~ msgstr "Amiga"
 
@@ -1934,12 +1982,6 @@ msgstr "游戏已添加"
 #, c-format
 #~ msgid "Disc %d"
 #~ msgstr "光盘 %d"
-
-#~ msgid "Keyboard"
-#~ msgstr "键盘"
-
-#~ msgid "None"
-#~ msgstr "无"
 
 #~ msgid "Resolution"
 #~ msgstr "分辨率"
@@ -2123,9 +2165,6 @@ msgstr "游戏已添加"
 #~ msgid "Selected %d item"
 #~ msgid_plural "Selected %d items"
 #~ msgstr[0] "已选定 %d 个项目"
-
-#~ msgid "Click on items to select them"
-#~ msgstr "点击项目以选定它们"
 
 #~ msgid "_Restart"
 #~ msgstr "重启(_R)"
