@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-05-31 18:56+0000\n"
-"PO-Revision-Date: 2024-06-01 21:34+0300\n"
+"POT-Creation-Date: 2024-06-02 18:39+0000\n"
+"PO-Revision-Date: 2024-06-05 09:32+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian\n"
 "Language: uk\n"
@@ -140,7 +140,7 @@ msgstr "Визначає, чи слід показувати гру у книж�
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:11 runner/main.vala:11
-#: src/library/library-page.ui:111 src/main-window.ui:6 src/main-window.vala:54
+#: src/library/library-page.ui:109 src/main-window.ui:6 src/main-window.vala:54
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "Highscore"
@@ -171,15 +171,14 @@ msgstr "Каталог, у якому міститься бібліотека і
 
 #: data/app.drey.Highscore.gschema.xml:11
 #: src/preferences/preferences-general-page.ui:30
-#| msgid "Platforms"
 msgid "Show Empty Platforms"
 msgstr "Показувати порожні платформи"
 
 #: data/app.drey.Highscore.gschema.xml:12
 msgid "Whether to show platforms with no found games in the sidebar."
 msgstr ""
-"Визначає, чи слід показувати платформи, для яких не знайдено ігор, на бічній"
-" панелі."
+"Визначає, чи слід показувати платформи, для яких не знайдено ігор, на бічній "
+"панелі."
 
 #: data/app.drey.Highscore.gschema.xml:16
 #: src/preferences/preferences-general-page.ui:41
@@ -215,13 +214,11 @@ msgid "Gamepads"
 msgstr "Ігрові пульти"
 
 #: data/app.drey.Highscore.gschema.xml:32
-#| msgid "No Gamepads"
 msgid "List of gamepads."
 msgstr "Список ігрових пультів."
 
 #: data/app.drey.Highscore.gschema.xml:36
 #: src/preferences/preferences-input-page.ui:40
-#| msgid "_Controls"
 msgid "Controllers"
 msgstr "Контролери"
 
@@ -230,8 +227,8 @@ msgid ""
 "Controllers for each player, as a string array. The possible values are: "
 "'auto', 'none', 'keyboard' or a gamepad's guid"
 msgstr ""
-"Контролери для кожного гравця, як масив рядків. Можливі значення: «auto»,"
-" «none», «keyboard» або guid ігрового пульта"
+"Контролери для кожного гравця, як масив рядків. Можливі значення: «auto», "
+"«none», «keyboard» або guid ігрового пульта"
 
 #: data/app.drey.Highscore.gschema.xml:43 src/properties-dialog.ui:163
 msgid "Interframe Blending"
@@ -244,16 +241,15 @@ msgstr ""
 "використовувалося."
 
 #: data/app.drey.Highscore.gschema.xml:56
+#: src/gamepad/gamepad-mapping-view.ui:12
 msgid "Name"
 msgstr "Назва"
 
 #: data/app.drey.Highscore.gschema.xml:57
-#| msgid "Determines the game's palette."
 msgid "Determines the gamepad's name."
 msgstr "Визначає назву ігрового пульта."
 
 #: data/app.drey.Highscore.gschema.xml:61
-#| msgid "Gamepad type"
 msgid "Gamepad Type"
 msgstr "Тип ігрового пульта"
 
@@ -482,7 +478,7 @@ msgid "Library"
 msgstr "Бібліотека"
 
 #: src/display/display-page.ui:50 src/display/display-page.ui:116
-#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:608
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:596
 msgid "Back"
 msgstr "Назад"
 
@@ -500,41 +496,41 @@ msgstr "Відновити"
 msgid "Fullscreen"
 msgstr "На весь екран"
 
-#: src/display/display-page.ui:257 src/display/display-page.ui:285
+#: src/display/display-page.ui:255 src/display/display-page.ui:283
 msgid "_Reset"
 msgstr "С_кинути"
 
-#: src/display/display-page.ui:262 src/display/display-page.ui:290
+#: src/display/display-page.ui:260 src/display/display-page.ui:288
 msgid "_Snapshots"
 msgstr "З_німки вікон"
 
-#: src/display/display-page.ui:269 src/display/display-page.ui:297
-#: src/display/secondary-window.ui:166
+#: src/display/display-page.ui:267 src/display/display-page.ui:295
+#: src/display/secondary-window.ui:164
 msgid "_Screenshot"
 msgstr "З_німок вікна"
 
-#: src/display/display-page.ui:276 src/display/display-page.ui:304
+#: src/display/display-page.ui:274 src/display/display-page.ui:302
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "В_ластивості"
 
-#: src/display/display-page.ui:311 src/library/library-page.ui:294
-#: src/standalone-window.ui:46
+#: src/display/display-page.ui:309 src/library/library-page.ui:292
+#: src/standalone-window.ui:71
 msgid "_Open Game"
 msgstr "_Відкрити гру"
 
-#: src/display/display-page.ui:317 src/library/library-page.ui:306
-#: src/standalone-window.ui:52
+#: src/display/display-page.ui:315 src/library/library-page.ui:304
+#: src/standalone-window.ui:77
 msgid "_Preferences"
 msgstr "_Налаштування"
 
-#: src/display/display-page.ui:321 src/library/library-page.ui:310
-#: src/standalone-window.ui:56
+#: src/display/display-page.ui:319 src/library/library-page.ui:308
+#: src/standalone-window.ui:81
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-#: src/display/display-page.ui:325 src/library/library-page.ui:314
-#: src/standalone-window.ui:60
+#: src/display/display-page.ui:323 src/library/library-page.ui:312
+#: src/standalone-window.ui:85
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
 
@@ -543,7 +539,7 @@ msgid "Failed to load save state"
 msgstr "Не вдалося завантажити збережений стан"
 
 #: src/display/display-page.vala:374 src/display/display-page.vala:419
-#: src/standalone-window.vala:46
+#: src/standalone-window.vala:48
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
@@ -568,16 +564,16 @@ msgstr "Не вдалося завантажити стан"
 msgid "Failed to reset game"
 msgstr "Не вдалося скинути гру"
 
-#: src/display/display-page.vala:526 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:514 src/display/secondary-window.vala:117
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:528 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:516 src/display/secondary-window.vala:119
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:551 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:539 src/display/secondary-window.vala:131
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -585,12 +581,12 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:580
+#: src/display/display-page.vala:568
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:624 src/snapshot/snapshot-list.ui:22
+#: src/display/display-page.vala:612 src/snapshot/snapshot-list.ui:22
 msgid "Snapshots"
 msgstr "Знімки"
 
@@ -634,6 +630,20 @@ msgstr "Натискання"
 msgid "Press the stick"
 msgstr "Натисніть стік"
 
+#: src/gamepad/gamepad-mapping-view.ui:17
+#| msgid "TV Type"
+msgid "Type"
+msgstr "Тип"
+
+#: src/gamepad/gamepad-mapping-view.ui:38
+#| msgid "Click on items to select them"
+msgid "Click on the controls to remap them"
+msgstr "Клацніть на елементі керування, щоб перепризначити його"
+
+#: src/gamepad/gamepad-mapping-view.ui:48
+msgid "Connect the gamepad to remap controls"
+msgstr "З'єднайте ігровий пульт з комп'ютером, щоб перепризначити кнопки"
+
 #: src/gamepad/gamepad-type.vala:41
 msgid "XBox 360"
 msgstr "XBox 360"
@@ -669,6 +679,7 @@ msgstr "Праворуч"
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
 #: src/platforms/nes/nes-controls.vala:18
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:24
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:16
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:18
 #: src/platforms/super-nes/super-nes-controls.vala:18
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:24
@@ -684,6 +695,7 @@ msgstr "A"
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
 #: src/platforms/nes/nes-controls.vala:19
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:25
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:17
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:19
 #: src/platforms/super-nes/super-nes-controls.vala:19
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:25
@@ -694,6 +706,7 @@ msgstr "B"
 
 #: src/gamepad/gamepad-type.vala:48 src/gamepad/gamepad-type.vala:72
 #: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:120
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:21
 #: src/platforms/super-nes/super-nes-controls.vala:20
 msgid "X"
@@ -701,6 +714,7 @@ msgstr "X"
 
 #: src/gamepad/gamepad-type.vala:49 src/gamepad/gamepad-type.vala:73
 #: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:121
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:19
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:22
 #: src/platforms/super-nes/super-nes-controls.vala:21
 msgid "Y"
@@ -712,6 +726,7 @@ msgstr "Y"
 #: src/platforms/game-gear/game-gear-controls.vala:18
 #: src/platforms/nes/nes-controls.vala:21
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:33
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:24
 #: src/platforms/super-nes/super-nes-controls.vala:25
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:29
@@ -741,6 +756,7 @@ msgstr "РЧ"
 #: src/gamepad/gamepad-type.vala:107 src/gamepad/gamepad-type.vala:124
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:30
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:20
 #: src/platforms/super-nes/super-nes-controls.vala:22
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:26
 msgid "L"
@@ -751,6 +767,7 @@ msgstr "L"
 #: src/gamepad/gamepad-type.vala:108 src/gamepad/gamepad-type.vala:125
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:31
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
 #: src/platforms/super-nes/super-nes-controls.vala:23
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:27
 msgid "R"
@@ -784,13 +801,14 @@ msgstr "RS"
 msgid "8BitDo"
 msgstr "8BitDo"
 
-#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:604
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:592
 #: src/platforms/atari-2600/atari-2600-controls.vala:118
 #: src/platforms/atari-7800/atari-7800-controls.vala:65
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
 #: src/platforms/game-boy/game-boy-controls.vala:18
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
 #: src/platforms/nes/nes-controls.vala:20
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
 #: src/platforms/pc-engine/pc-engine-controls.vala:22
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 #: src/platforms/super-nes/super-nes-controls.vala:24
@@ -916,43 +934,43 @@ msgstr "Вийти"
 msgid "_Open in New Window"
 msgstr "_Відкрити у новому вікні"
 
-#: src/library/library-page.ui:70 src/welcome/welcome-library-page.ui:38
+#: src/library/library-page.ui:68 src/welcome/welcome-library-page.ui:38
 msgid "Scanning…"
 msgstr "Сканування…"
 
-#: src/library/library-page.ui:146
+#: src/library/library-page.ui:144
 msgid "Show Sidebar"
 msgstr "Показати бічну панель"
 
-#: src/library/library-page.ui:164
+#: src/library/library-page.ui:162
 msgid "Search"
 msgstr "Пошук"
 
-#: src/library/library-page.ui:178
+#: src/library/library-page.ui:176
 msgid "Search games"
 msgstr "Пошук ігор"
 
-#: src/library/library-page.ui:197 src/library/library-page.ui:233
+#: src/library/library-page.ui:195 src/library/library-page.ui:231
 msgid "No Games Found"
 msgstr "Не знайдено жодної гри"
 
-#: src/library/library-page.ui:198
+#: src/library/library-page.ui:196
 msgid "Add some games to your library"
 msgstr "Додайте якісь ігри до вашої бібліотеки"
 
-#: src/library/library-page.ui:206
+#: src/library/library-page.ui:204
 msgid "Open Library Folder"
 msgstr "Відкрити теку бібліотеки"
 
-#: src/library/library-page.ui:234
+#: src/library/library-page.ui:232
 msgid "Try a different search"
 msgstr "Спробувати інші критерії пошуку"
 
-#: src/library/library-page.ui:300
+#: src/library/library-page.ui:298
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:481
+#: src/library/library-page.vala:21 src/library/library-page.vala:469
 msgid "All Games"
 msgstr "Усі ігри"
 
@@ -962,7 +980,6 @@ msgstr "Бракує мікропрограми"
 
 #: src/library/library-page.vala:375 src/welcome/welcome-library-page.vala:70
 #, c-format
-#| msgid "Found %u games"
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "Знайдено %u гру"
@@ -970,12 +987,12 @@ msgstr[1] "Знайдено %u гри"
 msgstr[2] "Знайдено %u ігор"
 msgstr[3] "Знайдено %u гру"
 
-#: src/library/library-page.vala:471
+#: src/library/library-page.vala:459
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Суфікси назв файлів гри: %s"
 
-#: src/library/library-page.vala:607
+#: src/library/library-page.vala:595
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:70
 msgid "Run"
@@ -1121,6 +1138,7 @@ msgstr "Пауза"
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:8
 #: src/platforms/nes/nes-controls.vala:10
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:15
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:8
 #: src/platforms/pc-engine/pc-engine-controls.vala:11
 #: src/platforms/pc-engine/pc-engine-controls.vala:56
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:10
@@ -1294,6 +1312,18 @@ msgstr "C (праворуч)"
 msgid "Z"
 msgstr "Z"
 
+#. global
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:62
+#: src/platforms/wonderswan/wonderswan-controls.vala:102
+msgid "Shortcuts"
+msgstr "Скорочення"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
+msgid "Swap Screens"
+msgstr "Поміняти місцями екрани"
+
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
 msgid "Change Screen"
 msgstr "Змінити екран"
@@ -1303,11 +1333,6 @@ msgstr "Змінити екран"
 #: src/platforms/wonderswan/wonderswan-controls.vala:103
 msgid "Rotate"
 msgstr "Обертати"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
-msgid "Swap Screens"
-msgstr "Поміняти місцями екрани"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
 msgid "Screen Layout"
@@ -1443,11 +1468,6 @@ msgstr "Y3"
 msgid "Y4"
 msgstr "Y4"
 
-#. global
-#: src/platforms/wonderswan/wonderswan-controls.vala:102
-msgid "Shortcuts"
-msgstr "Скорочення"
-
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:29
 msgid "Rotate to Landscape"
 msgstr "Обертати до альбомної"
@@ -1471,6 +1491,26 @@ msgstr "nes"
 #: src/platforms/platform-register.vala:214
 msgid "turbografx-16"
 msgstr "turbografx-16"
+
+#: src/preferences/preferences-controller-row.vala:21
+#, c-format
+msgid "Player %u"
+msgstr "Гравець %u"
+
+#: src/preferences/preferences-controller-row.vala:62
+#| msgid "Autosave"
+msgid "Auto"
+msgstr "Авто"
+
+#: src/preferences/preferences-controller-row.vala:63
+#: src/controller-manager.vala:41
+msgid "None"
+msgstr "Немає"
+
+#: src/preferences/preferences-controller-row.vala:64
+#: src/controller-manager.vala:43
+msgid "Keyboard"
+msgstr "Клавіатура"
 
 #: src/preferences/preferences-firmware-page.vala:29
 msgid "Installed"
@@ -1513,7 +1553,6 @@ msgid "Browse…"
 msgstr "Вибрати…"
 
 #: src/preferences/preferences-general-page.ui:38
-#| msgid "Games"
 msgid "Game"
 msgstr "Гра"
 
@@ -1538,6 +1577,10 @@ msgstr "Введення"
 #: src/preferences/preferences-input-page.ui:25
 msgid "No Gamepads"
 msgstr "Немає ігрових пультів"
+
+#: src/preferences/preferences-input-page.vala:18
+msgid "Connected"
+msgstr "З'єднано"
 
 #: src/snapshot/snapshot-list.ui:16
 msgid "Close"
@@ -1681,8 +1724,6 @@ msgid "Welcome to Highscore"
 msgstr "Вітаємо у «Highscore»"
 
 #: src/welcome/welcome-start-page.ui:11
-#| msgctxt "shortcut window"
-#| msgid "Contribute"
 msgid "_Continue"
 msgstr "П_родовжити"
 
@@ -1715,17 +1756,23 @@ msgstr "Відкрити гру"
 msgid "Failed to open file: %s"
 msgstr "Не вдалося відкрити файл: %s"
 
-#: src/application.vala:231
+#: src/application.vala:251
 msgid "No matching platform found"
 msgstr "Не знайдено відповідної платформи"
 
-#: src/application.vala:313 src/application.vala:318
+#: src/application.vala:336 src/application.vala:341
 msgid "Alice Mikhaylenko"
 msgstr "Еліс Михайленко"
 
-#: src/application.vala:324
+#: src/application.vala:347
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
+
+#: src/controller-manager.vala:53
+#, c-format
+#| msgid "%s (%s)"
+msgid "Auto (%s)"
+msgstr "Авто (%s)"
 
 #: src/properties-dialog.ui:6
 msgid "Properties"
@@ -1778,12 +1825,12 @@ msgstr "Не вдалося встановити нетипову обклади
 msgid "Failed to remove custom cover: %s"
 msgstr "Не вдалося вилучити нетипову обкладинку: %s"
 
-#: src/standalone-window.vala:95
+#: src/standalone-window.vala:102
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "Не вдалося додати гру: %s"
 
-#: src/standalone-window.vala:102
+#: src/standalone-window.vala:109
 msgid "Game Added"
 msgstr "Додано гру"
 
@@ -1893,10 +1940,6 @@ msgstr "Додано гру"
 #~ msgid "Nintendo 3DS"
 #~ msgstr "Nintendo 3DS"
 
-#, c-format
-#~ msgid "Player %u"
-#~ msgstr "Гравець %u"
-
 #~ msgid "Controller Expansion"
 #~ msgstr "Розширення контролера"
 
@@ -1949,9 +1992,6 @@ msgstr "Додано гру"
 #~ msgid "Press suitable key on your keyboard"
 #~ msgstr "Натисніть відповідну клавішу на клавіатурі"
 
-#~ msgid "Keyboard"
-#~ msgstr "Клавіатура"
-
 #~ msgid ""
 #~ "Export save states and in-game saves. This can be used for moving the "
 #~ "data to another device or for restoring it later. Desktop, Steam and LÖVE "
@@ -1989,9 +2029,6 @@ msgstr "Додано гру"
 #, c-format
 #~ msgid "Couldn’t export save data: %s"
 #~ msgstr "Не вдалося експортувати збережені дані: %s"
-
-#~ msgid "None"
-#~ msgstr "Немає"
 
 #~ msgid "Filter"
 #~ msgstr "Фільтр"
@@ -2165,9 +2202,6 @@ msgstr "Додано гру"
 
 #~ msgid "Collection menu"
 #~ msgstr "Меню збірки"
-
-#~ msgid "Click on items to select them"
-#~ msgstr "Щоб вибрати пункти, клацніть на них"
 
 #~ msgid ""
 #~ "Install games or add directories containing games to your search sources."
