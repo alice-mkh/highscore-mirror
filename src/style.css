@@ -77,8 +77,8 @@ game-cover.properties {
 
 game-cover .empty {
   -gtk-icon-size: 48px;
-  color: alpha(currentColor, .5);
-  background: alpha(currentColor, .2);
+  color: color-mix(in srgb, currentColor 50%, transparent);
+  background: color-mix(in srgb, currentColor 20%, transparent);
 }
 
 .library-grid.compact game-cover {
@@ -105,15 +105,15 @@ game-cover {
 }
 
 .library .library-grid:focus-within:focus-visible child:selected game-cover {
-  outline: 5px solid alpha(var(--accent-color), .5);
+  outline: 5px solid color-mix(in srgb, var(--accent-color) 50%, transparent);
 }
 
 .library.gamepad-available:not(.focusing-sidebar) .library-grid child:selected game-cover {
-  outline: 5px solid alpha(var(--accent-color), .8);
+  outline: 5px solid color-mix(in srgb, var(--accent-color) 80%, transparent);
 }
 
 .library.gamepad-available.focusing-sidebar .navigation-sidebar row:selected {
-  outline: 2px solid alpha(var(--accent-color), .8);
+  outline: 2px solid color-mix(in srgb, var(--accent-color) 80%, transparent);
   outline-offset: -2px;
 }
 
@@ -160,7 +160,7 @@ snapshot-thumbnail {
 }
 
 .new-snapshot-icon {
-  background: alpha(currentColor, .1);
+  background: color-mix(in srgb, currentColor 10%, transparent);
   border-radius: 6px;
 }
 
