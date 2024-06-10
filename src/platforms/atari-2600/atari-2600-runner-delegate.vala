@@ -68,6 +68,10 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
 
         if (right_controller == PADDLES)
             runner.set_controller_type (port++, right_type);
+
+        tv_type = COLOR;
+        left_difficulty = yield proxy.get_default_difficulty (0);
+        right_difficulty = yield proxy.get_default_difficulty (1);
     }
 
     private string? get_controller_type (Hs.Atari2600Controller controller) {

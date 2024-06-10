@@ -4,7 +4,7 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
     private Hs.NesAccessory accessory;
 
     public bool has_mic { get; private set; }
-    public Hs.NesMicLevel mic_level { get; set; }
+    public Hs.NesMicLevel mic_level { get; set; default = QUIET; }
 
     construct {
         notify["mic-level"].connect (() => {

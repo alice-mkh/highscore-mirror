@@ -430,26 +430,24 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             return;
         }
 
-        try {
-            if (!load_state || !yield runner.load_snapshot (snapshot, false))
-                yield runner.reset ();
-        } catch (Error e) {
-            if (load_state && snapshot != null)
-                error_page.title = _("Failed to load state");
-            else
-                error_page.title = _("Failed to reset game");
-
-            error_page.description = e.message;
-            set_page ("error");
+        if (load_state && snapshot != null) {
             try {
-                yield runner.stop ();
-            } catch (Error e2) {
-                critical ("Failed to stop core: %s", e2.message);
+                if (!yield runner.load_snapshot (snapshot, false))
+                    yield runner.reset ();
+            } catch (Error e) {
+                error_page.title = _("Failed to load state");
+                error_page.description = e.message;
+                set_page ("error");
+                try {
+                    yield runner.stop ();
+                } catch (Error e2) {
+                    critical ("Failed to stop core: %s", e2.message);
+                }
+                view.runner = null;
+                this.runner = null;
+                update_secondary_window ();
+                return;
             }
-            view.runner = null;
-            this.runner = null;
-            update_secondary_window ();
-            return;
         }
 
         try {

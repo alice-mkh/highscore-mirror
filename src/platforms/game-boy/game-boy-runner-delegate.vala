@@ -23,21 +23,12 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
+    public override async void after_load () throws Error {
+        yield reset_model ();
+    }
+
     public override async void before_reset () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
-
-        var settings = new GameSettings (runner.game).get_platform ();
-        bool model_set = settings.get_user_value ("model") != null;
-
-        if (model_set) {
-            var model_str = settings.get_string ("model");
-            model = Model.from_string (model_str);
-        } else {
-            model = Model.get_auto_for_game (runner.game);
-        }
-
-        yield update_palette ();
-        yield proxy.set_model (model);
+        yield reset_model ();
     }
 
     public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
@@ -64,6 +55,23 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         bind_property ("palette", switcher, "palette", SYNC_CREATE | BIDIRECTIONAL);
 
         return switcher;
+    }
+
+    private async void reset_model () throws Error {
+        var proxy = runner.platform_proxy as Proxy;
+
+        var settings = new GameSettings (runner.game).get_platform ();
+        bool model_set = settings.get_user_value ("model") != null;
+
+        if (model_set) {
+            var model_str = settings.get_string ("model");
+            model = Model.from_string (model_str);
+        } else {
+            model = Model.get_auto_for_game (runner.game);
+        }
+
+        yield update_palette ();
+        yield proxy.set_model (model);
     }
 
     private async void update_palette () throws Error {

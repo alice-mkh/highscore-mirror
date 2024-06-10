@@ -3,9 +3,15 @@
 public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
     private bool enable_fm_audio;
 
-    public override async void before_reset () throws Error {
-        yield base.before_reset ();
+    public override async void after_load () throws Error {
+        yield reset_fm_audio ();
+    }
 
+    public override async void before_reset () throws Error {
+        yield reset_fm_audio ();
+    }
+
+    private async void reset_fm_audio () throws Error {
         var settings = new GameSettings (runner.game).get_platform ();
 
         enable_fm_audio = settings.get_boolean ("fm-audio");
