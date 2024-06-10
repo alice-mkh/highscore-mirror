@@ -563,6 +563,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             content_stack.visible_child_name = "empty-search";
         else
             content_stack.visible_child_name = "empty";
+
+        update_gamepad_hints ();
     }
 
     private int get_columns () {
@@ -578,6 +580,19 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         );
     }
 
+    private void update_gamepad_hints () {
+        if (focusing_sidebar) {
+            gamepad_hint_bar.controller.select_label = _("Select");
+            gamepad_hint_bar.controller.cancel_label = "";
+        } else if (content_stack.visible_child_name != "content") {
+            gamepad_hint_bar.controller.select_label = "";
+            gamepad_hint_bar.controller.cancel_label = _("Back");
+        } else {
+            gamepad_hint_bar.controller.select_label = _("Run");
+            gamepad_hint_bar.controller.cancel_label = _("Back");
+        }
+    }
+
     private void set_focusing_sidebar (bool sidebar) {
         focusing_sidebar = sidebar;
 
@@ -588,13 +603,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         split_view.pin_sidebar = focusing_sidebar;
 
-        if (focusing_sidebar) {
-            gamepad_hint_bar.controller.select_label = _("Select");
-            gamepad_hint_bar.controller.cancel_label = "";
-        } else {
-            gamepad_hint_bar.controller.select_label = _("Run");
-            gamepad_hint_bar.controller.cancel_label = _("Back");
-        }
+        update_gamepad_hints ();
     }
 
     private void focus_grid () {
