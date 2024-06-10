@@ -7,17 +7,23 @@ public errordomain Highscore.FirmwareError {
 }
 
 public class Highscore.Firmware : Object {
+    public struct PossibleChecksum {
+        string md5;
+        string sha512;
+    }
+
     public string id { get; construct; }
     public string name { get; construct; }
 
     public string filename { get; set; }
-    public string? md5 { get; set; }
-    public string? sha512 { get; set; }
+    private PossibleChecksum[] checksums;
 
     public signal void changed ();
 
     public Firmware (string id, string name) {
         Object (id: id, name: name);
+
+        checksums = {};
     }
 
     public File get_file () {
@@ -28,6 +34,24 @@ public class Highscore.Firmware : Object {
         return bios_dir.get_child (filename);
     }
 
+    public void add_checksum (string md5, string sha512) {
+        PossibleChecksum checksum = { md5, sha512 };
+
+        checksums += checksum;
+    }
+
+    private void check_possible_checksum (Bytes bytes, PossibleChecksum sum) throws FirmwareError {
+        var md5 = Checksum.compute_for_bytes (MD5, bytes);
+
+        if (md5 != sum.md5)
+            throw new FirmwareError.WRONG_MD5 ("Wrong MD5 sum");
+
+        var sha512 = Checksum.compute_for_bytes (SHA512, bytes);
+
+        if (sha512 != sum.sha512)
+            throw new FirmwareError.WRONG_SHA512 ("Wrong SHA-512 sum");
+    }
+
     public void check () throws Error {
         var file = get_file ();
 
@@ -36,14 +60,24 @@ public class Highscore.Firmware : Object {
 
         var bytes = file.load_bytes (null, null);
 
-        var md5 = Checksum.compute_for_bytes (MD5, bytes);
+        foreach (var checksum in checksums) {
+            try {
+                check_possible_checksum (bytes, checksum);
+                return;
+            } catch (FirmwareError e) {
+                continue;
+            }
+        }
 
-        if (md5 != this.md5)
-            throw new FirmwareError.WRONG_MD5 ("Wrong MD5 sum");
+        throw new FirmwareError.WRONG_SHA512 ("Wrong checksum");
+   }
 
-        var sha512 = Checksum.compute_for_bytes (SHA512, bytes);
+    public bool matches (string md5, string sha512) {
+        foreach (var checksum in checksums) {
+            if (checksum.md5 == md5 && checksum.sha512 == sha512)
+                return true;
+        }
 
-        if (sha512 != this.sha512)
-            throw new FirmwareError.WRONG_SHA512 ("Wrong SHA-512 sum");
+        return false;
    }
 }

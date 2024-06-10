@@ -171,10 +171,7 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
         }
 
         foreach (var f in all_firmware) {
-            if (md5 != f.md5)
-                continue;
-
-            if (sha512 != f.sha512)
+            if (!f.matches (md5, sha512))
                 continue;
 
             if (rows[f].installed) {

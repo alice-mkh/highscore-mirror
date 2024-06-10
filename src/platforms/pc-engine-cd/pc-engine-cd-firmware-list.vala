@@ -6,8 +6,11 @@ public class Highscore.PcEngineCd.FirmwareList : Highscore.FirmwareList {
         var firmware = new Firmware ("syscard3", "System Card 3");
 
         firmware.filename = "syscard3.pce";
-        firmware.md5 = "ff1a674273fe3540ccef576376407d1d";
-        firmware.sha512 = "6e771b9f660ae227256ecaf173e1a7e4073c43a606747a4b4550addd96b0ee3876400641069168d370a09a34520104bb7c5c5bc34f78c5c2617dcd472896de18";
+
+        firmware.add_checksum (
+            "ff1a674273fe3540ccef576376407d1d",
+            "6e771b9f660ae227256ecaf173e1a7e4073c43a606747a4b4550addd96b0ee3876400641069168d370a09a34520104bb7c5c5bc34f78c5c2617dcd472896de18"
+        );
 
         add_firmware (firmware);
     }

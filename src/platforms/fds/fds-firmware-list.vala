@@ -6,8 +6,11 @@ public class Highscore.Fds.FirmwareList : Highscore.FirmwareList {
         var firmware = new Firmware ("fds", "BIOS");
 
         firmware.filename = "disksys.rom";
-        firmware.md5 = "ca30b50f880eb660a320674ed365ef7a";
-        firmware.sha512 = "d7692af63b107b7e79ccf0d90e5ff7e70325e3196a41b6d4d83aaf8ffa5ca976351f8f31bcb1d497c02f7c699e94e77c27a0813f72aa96b576685acaae5bdad5";
+
+        firmware.add_checksum (
+            "ca30b50f880eb660a320674ed365ef7a",
+            "d7692af63b107b7e79ccf0d90e5ff7e70325e3196a41b6d4d83aaf8ffa5ca976351f8f31bcb1d497c02f7c699e94e77c27a0813f72aa96b576685acaae5bdad5"
+        );
 
         add_firmware (firmware);
     }
