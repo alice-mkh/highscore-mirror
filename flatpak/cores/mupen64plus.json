@@ -1,9 +1,5 @@
 {
     "name" : "mupen64plus",
-    "skip-arches": [
-        "aarch64",
-        "arm"
-    ],
     "buildsystem" : "meson",
     "sources" : [
         {
