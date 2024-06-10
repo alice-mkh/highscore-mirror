@@ -1,5 +1,3 @@
 :root {
-  --accent-color: var(--yellow-3);
-  --accent-bg-color: #cd9309;
-  --accent-fg-color: rgb(0 0 0 / 80%);
+  --accent-color: oklab(from var(--accent-bg-color) max(l, 0.85) a b);
 }
