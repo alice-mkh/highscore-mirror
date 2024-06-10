@@ -50,7 +50,7 @@ public class Highscore.Runner : Object {
 
     private uint redraw_idle_id;
 
-    public Runner (string core_name, Game game, Snapshot? initial_snapshot) {
+    public Runner (string core_name, Game game, Snapshot? initial_snapshot, bool will_show_snapshot) {
         Object (game: game);
 
         this.core_name = core_name;
@@ -75,8 +75,7 @@ public class Highscore.Runner : Object {
 
         delegate = create_delegate ();
 
-        screen_set = ScreenSet.create (this, initial_snapshot);
-
+        screen_set = ScreenSet.create (this, will_show_snapshot ? initial_snapshot : null);
         screens = screen_set.get_screens ();
 
         screen_cursors = {};

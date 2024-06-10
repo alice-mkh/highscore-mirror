@@ -377,7 +377,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             return;
         }
 
-        var runner = new Runner (cores[0].filename, game, snapshot);
+        var runner = new Runner (cores[0].filename, game, snapshot, load_state);
         runner.stopped.connect (error => {
             uninhibit (LOGOUT);
 
