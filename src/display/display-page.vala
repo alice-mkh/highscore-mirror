@@ -21,7 +21,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.MenuButton secondary_menu_button;
     [GtkChild]
-    private unowned Adw.OverlaySplitView split_view;
+    private unowned Adw.MultiLayoutView multi_layout_view;
+    [GtkChild]
+    private unowned Adw.Bin snapshots_bin;
 
     public Game game { get; construct; }
     public bool standalone { get; construct; }
@@ -31,6 +33,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     public string subtitle { get; set; }
     public bool fullscreen { get; set; }
     public bool compact { get; set; }
+    public bool snapshots_open { get; set; }
 
     public bool loading { get; set; }
 
@@ -44,11 +47,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private Gtk.ApplicationInhibitFlags inhibit_flags;
 
     private SnapshotManager snapshot_manager;
-    private bool snapshots_open;
-    private Adw.Dialog? snapshots_dialog;
-    private bool transitioning_snapshots;
 
     private bool loading_snapshot;
+
+    private uint unload_snapshots_idle_id;
 
     public DisplayPage (Game game, bool standalone) {
         Object (game: game, standalone: standalone);
@@ -95,28 +97,34 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         fullscreen_view.track_menu_button (primary_menu_button);
         fullscreen_view.track_menu_button (secondary_menu_button);
 
-        split_view.notify["show-sidebar"].connect (() => {
-            if (!split_view.show_sidebar) {
-                snapshots_open = false;
+        notify["snapshots-open"].connect (() => {
+            if (snapshots_open) {
+                if (secondary_window != null)
+                    secondary_window.snapshots_open = true;
 
-                if (!loading_snapshot) {
-                    view.clear_snapshot (false);
-
-                    if (secondary_window != null) {
-                        secondary_window.snapshots_open = false;
-                        secondary_window.clear_snapshot (false);
-                    }
-                }
-
-                Idle.add_once (() => {
-                    view.grab_focus ();
-                });
+                update_active ();
+                return;
             }
+
+            if (!loading_snapshot) {
+                view.clear_snapshot (false);
+
+                if (secondary_window != null) {
+                    secondary_window.snapshots_open = false;
+                    secondary_window.clear_snapshot (false);
+                }
+            }
+
+            Idle.add_once (() => {
+                view.grab_focus ();
+            });
 
             update_active ();
         });
 
         notify["compact"].connect (update_compact);
+
+        update_compact ();
     }
 
     protected override void map () {
@@ -302,10 +310,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             self.save_and_reset.begin ();
         });
 
-        install_action ("game.savestates", null, widget => {
+        install_action ("game.snapshots", null, widget => {
             var self = widget as DisplayPage;
 
-            self.show_savestates ();
+            self.show_snapshots ();
         });
 
         install_action ("game.screenshot", null, widget => {
@@ -483,7 +491,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private bool get_is_active () {
         assert (get_root () is Adw.ApplicationWindow);
 
-        if (split_view.show_sidebar || snapshots_dialog != null || transitioning_snapshots)
+        if (snapshots_open)
             return false;
 
         if (!settings.get_boolean ("pause-when-inactive"))
@@ -573,8 +581,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         inhibit_flags = new_flags;
     }
 
-    private SnapshotList create_snapshot_list (bool compact) {
-        var snapshot_list = new SnapshotList (snapshot_manager, runner, compact);
+    private void show_snapshots () {
+        var snapshot_list = new SnapshotList (snapshot_manager, runner);
+
+        bind_property ("compact", snapshot_list, "compact", SYNC_CREATE);
 
         snapshot_list.preview.connect (snapshot => {
             if (loading_snapshot)
@@ -596,103 +606,34 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             load.begin (snapshot, snapshot_list);
         });
 
-        return snapshot_list;
-    }
-
-    private void show_snapshots_dialog () {
-        var snapshot_list = create_snapshot_list (true);
-
         snapshot_list.close.connect (() => {
-            snapshots_dialog.close ();
-        });
-
-        snapshots_dialog = new Adw.Dialog () {
-            title = _("Snapshots"),
-            child = snapshot_list,
-            presentation_mode = BOTTOM_SHEET,
-        };
-
-        snapshots_dialog.closed.connect (() => {
-            snapshots_dialog = null;
             snapshots_open = false;
-
-            if (!loading_snapshot)
-                view.clear_snapshot (false);
-
-            update_active ();
-
-            if (!loading_snapshot && secondary_window != null) {
-                secondary_window.snapshots_open = false;
-                secondary_window.clear_snapshot (false);
-            }
-
-            Idle.add_once (() => {
-                view.grab_focus ();
-            });
-        });
-
-        snapshots_dialog.present (this);
-        snapshots_open = true;
-
-        update_active ();
-
-        if (secondary_window != null)
-            secondary_window.snapshots_open = false;
-    }
-
-    private void show_snapshots_sidebar () {
-        var snapshot_list = create_snapshot_list (false);
-
-        snapshot_list.close.connect (() => {
-            split_view.show_sidebar = false;
         });
 
         snapshot_list.unmap.connect (() => {
-            Idle.add_once (() => {
+            if (unload_snapshots_idle_id > 0)
+                Source.remove (unload_snapshots_idle_id);
+
+            unload_snapshots_idle_id = Idle.add_once (() => {
+                unload_snapshots_idle_id = 0;
+
                 snapshot_list.deinit ();
-                split_view.sidebar = null;
+                snapshots_bin.child = null;
             });
         });
 
-        split_view.sidebar = snapshot_list;
-        split_view.show_sidebar = true;
+        snapshots_bin.child = snapshot_list;
+        snapshots_open = true;
 
         snapshot_list.grab_focus ();
     }
 
-    private void show_savestates () {
-        snapshots_open = true;
-
-        if (secondary_window != null)
-            secondary_window.snapshots_open = true;
-
-        if (compact)
-            show_snapshots_dialog ();
-        else
-            show_snapshots_sidebar ();
-    }
-
     private void update_compact () {
-        if (!snapshots_open)
-            return;
-
-        transitioning_snapshots = true;
-
-        if (compact) {
-            split_view.show_sidebar = false;
-            show_snapshots_dialog ();
-        } else {
-            if (snapshots_dialog != null)
-                snapshots_dialog.close ();
-
-            show_snapshots_sidebar ();
+        if (snapshots_open && unload_snapshots_idle_id > 0) {
+            Source.remove (unload_snapshots_idle_id);
+            unload_snapshots_idle_id = 0;
         }
 
-        snapshots_open = true;
-
-        if (secondary_window != null)
-            secondary_window.snapshots_open = true;
-
-        transitioning_snapshots = false;
+        multi_layout_view.layout_name = compact ? "narrow" : "wide";
     }
 }

@@ -58,7 +58,7 @@ public class Highscore.SnapshotManager : Object {
 
             snapshots.sort ((CompareDataFunc<Object>) Snapshot.compare);
         } catch (Error e) {
-            critical ("Failed to enumerate savestates: %s", e.message);
+            critical ("Failed to enumerate snapshots: %s", e.message);
         }
 
         try {
@@ -202,3 +202,4 @@ public class Highscore.SnapshotManager : Object {
         return _("New Snapshot %s").printf (next_number.to_string ());
     }
 }
+

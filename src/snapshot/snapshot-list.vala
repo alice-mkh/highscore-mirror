@@ -17,8 +17,8 @@ public class Highscore.SnapshotList : Adw.Bin {
 
     private unowned Snapshot? new_snapshot;
 
-    public SnapshotList (SnapshotManager manager, Runner runner, bool compact) {
-        Object (manager: manager, runner: runner, compact: compact);
+    public SnapshotList (SnapshotManager manager, Runner runner) {
+        Object (manager: manager, runner: runner);
     }
 
     construct {
