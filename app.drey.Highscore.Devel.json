@@ -16,8 +16,7 @@
         "--socket=wayland",
         "--socket=pulseaudio",
         "--device=all",
-        "--filesystem=home",
-        "--env=GSK_RENDERER=gl"
+        "--filesystem=home"
     ],
     "build-options" : {
         "append-path" : "/usr/lib/sdk/vala-nightly/bin",
