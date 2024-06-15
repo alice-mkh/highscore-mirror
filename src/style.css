@@ -1,6 +1,5 @@
 :root {
-  --accent-color: oklab(from var(--accent-bg-color) min(l, 0.5) a b);
-  --accent-bg-color: #e1a100;
+  --accent-bg-color: #c88800;
   --accent-fg-color: white;
 }
 

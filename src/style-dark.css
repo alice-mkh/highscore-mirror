@@ -1,3 +1,0 @@
-:root {
-  --accent-color: oklab(from var(--accent-bg-color) max(l, 0.85) a b);
-}
