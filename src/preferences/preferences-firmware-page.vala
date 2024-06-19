@@ -109,9 +109,6 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
             action_name = "firmware.install",
         };
 
-        btn.add_css_class ("suggested-action");
-        btn.add_css_class ("pill");
-
         install_group.add (btn);
 
         add (install_group);
