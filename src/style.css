@@ -1,6 +1,5 @@
 :root {
-  --accent-bg-color: #c88800;
-  --accent-fg-color: white;
+  --accent-bg-color: var(--accent-yellow);
 }
 
 .disk-switcher button {
