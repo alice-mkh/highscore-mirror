@@ -42,11 +42,13 @@ public class Highscore.SnapshotRow : Adw.Bin {
         dialog.default_response = "rename";
 
         string initial_name = snapshot.name ?? "";
-        var entry = new Gtk.Entry () {
-            placeholder_text = _("Enter Name"),
+        var group = new Adw.PreferencesGroup ();
+        var entry = new Adw.EntryRow () {
+            title = _("Enter Name"),
             activates_default = true,
             text = initial_name,
         };
+        group.add (entry);
 
         dialog.set_response_enabled ("rename", false);
 
@@ -62,7 +64,7 @@ public class Highscore.SnapshotRow : Adw.Bin {
                 entry.add_css_class ("error");
         });
 
-        dialog.extra_child = entry;
+        dialog.extra_child = group;
 
         var response = yield dialog.choose (this, null);
 

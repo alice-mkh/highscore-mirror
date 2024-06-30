@@ -57,33 +57,45 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
         );
 
         dialog.add_response ("cancel", _("_Cancel"));
-        dialog.add_response ("reset", _("Reset"));
         dialog.add_response ("rename", _("_Rename"));
 
         dialog.set_response_appearance ("rename", SUGGESTED);
-        dialog.set_response_appearance ("reset", DESTRUCTIVE);
 
         dialog.default_response = "rename";
 
         var initial_title = game.title;
-        var entry = new Gtk.Entry () {
-            placeholder_text = _("Enter Name"),
+
+        var group = new Adw.PreferencesGroup ();
+        var entry = new Adw.EntryRow () {
+            title = _("Enter Name"),
             activates_default = true,
             text = initial_title,
         };
 
-        dialog.set_response_enabled ("rename", false);
+        var reset_button = new Gtk.Button.from_icon_name ("document-revert-symbolic") {
+            tooltip_text = _("Reset title"),
+            valign = CENTER,
+            sensitive = initial_title != game.default_title,
+        };
+        reset_button.add_css_class ("flat");
+        entry.add_suffix (reset_button);
 
-        if (game.title == game.default_title)
-            dialog.remove_response ("reset");
+        reset_button.clicked.connect (() => {
+            entry.text = game.default_title;
+        });
+
+        group.add (entry);
+
+        dialog.set_response_enabled ("rename", false);
 
         entry.notify["text"].connect (() => {
             dialog.set_response_enabled (
                 "rename", entry.text != "" && entry.text != initial_title
             );
+            reset_button.sensitive = entry.text != game.default_title;
         });
 
-        dialog.extra_child = entry;
+        dialog.extra_child = group;
 
         var response = yield dialog.choose (this, null);
 
@@ -92,7 +104,11 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
 
             try {
                 var library = Library.get_instance ();
-                library.rename_game (game, text);
+
+                if (text == game.default_title)
+                    library.rename_game (game, null);
+                else
+                    library.rename_game (game, text);
             } catch (Error e) {
                 toast_overlay.add_toast (new Adw.Toast.format (
                     _("Failed to rename game: %s"), e.message
