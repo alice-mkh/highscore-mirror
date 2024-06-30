@@ -127,7 +127,7 @@ fullscreen-box {
   --popover-bg-color: rgb(24 24 24 / 90%);
   --popover-fg-color: white;
 
-  --accent-bg-color: rgb(0 0 0 / 75%);
+  --accent-bg-color: rgb(255 255 255 / 75%);
   --accent-fg-color: rgb(0 0 0 / 75%);
   --accent-color: white;
 }
