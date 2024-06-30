@@ -171,8 +171,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         bool error = stack.visible_child_name == "error";
 
         action_set_enabled ("game.reset",      !loading && !error);
-        action_set_enabled ("game.save-state", !loading && !error);
-        action_set_enabled ("game.load-state", !loading && !error);
+        action_set_enabled ("game.snapshots",  !loading && !error);
         action_set_enabled ("game.screenshot", !loading && !error);
         action_set_enabled ("game.properties", !loading && !error);
         action_set_enabled ("game.toggle-fullscreen", !loading && !error);
