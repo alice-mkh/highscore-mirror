@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-06-02 18:39+0000\n"
-"PO-Revision-Date: 2024-06-05 09:32+0300\n"
+"POT-Creation-Date: 2024-07-01 10:22+0000\n"
+"PO-Revision-Date: 2024-07-01 22:28+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian\n"
 "Language: uk\n"
@@ -472,108 +472,105 @@ msgstr "Virtual Boy"
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/display/display-page.ui:47 src/display/display-page.ui:113
+#: src/display/display-page.ui:89 src/display/display-page.ui:155
 #: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:11
 msgid "Library"
 msgstr "Бібліотека"
 
-#: src/display/display-page.ui:50 src/display/display-page.ui:116
-#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:596
+#: src/display/display-page.ui:92 src/display/display-page.ui:158
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
+#: src/library/library-page.vala:592
 msgid "Back"
 msgstr "Назад"
 
-#: src/display/display-page.ui:61 src/display/display-page.ui:127
+#: src/display/display-page.ui:103 src/display/display-page.ui:169
 msgid "_Add to Library"
 msgstr "Д_одати до бібліотеки"
 
-#: src/display/display-page.ui:72 src/display/display-page.ui:143
+#: src/display/display-page.ui:114 src/display/display-page.ui:185
 #: src/display/secondary-window.ui:34 src/display/secondary-window.ui:73
 msgid "Restore"
 msgstr "Відновити"
 
-#: src/display/display-page.ui:92 src/display/display-page.ui:165
+#: src/display/display-page.ui:134 src/display/display-page.ui:207
 #: src/display/secondary-window.ui:47 src/display/secondary-window.ui:88
 msgid "Fullscreen"
 msgstr "На весь екран"
 
-#: src/display/display-page.ui:255 src/display/display-page.ui:283
+#: src/display/display-page.ui:300 src/display/display-page.ui:328
 msgid "_Reset"
 msgstr "С_кинути"
 
-#: src/display/display-page.ui:260 src/display/display-page.ui:288
+#: src/display/display-page.ui:305 src/display/display-page.ui:333
 msgid "_Snapshots"
 msgstr "З_німки вікон"
 
-#: src/display/display-page.ui:267 src/display/display-page.ui:295
+#: src/display/display-page.ui:312 src/display/display-page.ui:340
 #: src/display/secondary-window.ui:164
 msgid "_Screenshot"
 msgstr "З_німок вікна"
 
-#: src/display/display-page.ui:274 src/display/display-page.ui:302
+#: src/display/display-page.ui:319 src/display/display-page.ui:347
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "В_ластивості"
 
-#: src/display/display-page.ui:309 src/library/library-page.ui:292
+#: src/display/display-page.ui:354 src/library/library-page.ui:292
 #: src/standalone-window.ui:71
 msgid "_Open Game"
 msgstr "_Відкрити гру"
 
-#: src/display/display-page.ui:315 src/library/library-page.ui:304
+#: src/display/display-page.ui:360 src/library/library-page.ui:304
 #: src/standalone-window.ui:77
 msgid "_Preferences"
 msgstr "_Налаштування"
 
-#: src/display/display-page.ui:319 src/library/library-page.ui:308
+#: src/display/display-page.ui:364 src/library/library-page.ui:308
 #: src/standalone-window.ui:81
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-#: src/display/display-page.ui:323 src/library/library-page.ui:312
+#: src/display/display-page.ui:368 src/library/library-page.ui:312
 #: src/standalone-window.ui:85
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
 
-#: src/display/display-page.vala:282
+#: src/display/display-page.vala:289
 msgid "Failed to load save state"
 msgstr "Не вдалося завантажити збережений стан"
 
-#: src/display/display-page.vala:374 src/display/display-page.vala:419
+#: src/display/display-page.vala:381 src/display/display-page.vala:426
 #: src/standalone-window.vala:48
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:375
+#: src/display/display-page.vala:382
 msgid "No matching core found"
 msgstr "Не знайдено відповідного ядра"
 
-#: src/display/display-page.vala:390 src/display/secondary-window.vala:165
+#: src/display/display-page.vala:397 src/display/secondary-window.vala:165
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:420
+#: src/display/display-page.vala:427
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:438
+#: src/display/display-page.vala:445
 msgid "Failed to load state"
 msgstr "Не вдалося завантажити стан"
 
-#: src/display/display-page.vala:440
-msgid "Failed to reset game"
-msgstr "Не вдалося скинути гру"
-
-#: src/display/display-page.vala:514 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:519 src/display/secondary-window.vala:117
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:516 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:521 src/display/secondary-window.vala:119
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:539 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:544 src/display/secondary-window.vala:131
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -581,14 +578,10 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:568
+#: src/display/display-page.vala:573
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
-
-#: src/display/display-page.vala:612 src/snapshot/snapshot-list.ui:22
-msgid "Snapshots"
-msgstr "Знімки"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
@@ -631,12 +624,10 @@ msgid "Press the stick"
 msgstr "Натисніть стік"
 
 #: src/gamepad/gamepad-mapping-view.ui:17
-#| msgid "TV Type"
 msgid "Type"
 msgstr "Тип"
 
 #: src/gamepad/gamepad-mapping-view.ui:38
-#| msgid "Click on items to select them"
 msgid "Click on the controls to remap them"
 msgstr "Клацніть на елементі керування, щоб перепризначити його"
 
@@ -801,7 +792,7 @@ msgstr "RS"
 msgid "8BitDo"
 msgstr "8BitDo"
 
-#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:592
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:585
 #: src/platforms/atari-2600/atari-2600-controls.vala:118
 #: src/platforms/atari-7800/atari-7800-controls.vala:65
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
@@ -934,7 +925,7 @@ msgstr "Вийти"
 msgid "_Open in New Window"
 msgstr "_Відкрити у новому вікні"
 
-#: src/library/library-page.ui:68 src/welcome/welcome-library-page.ui:38
+#: src/library/library-page.ui:48 src/welcome/welcome-library-page.ui:38
 msgid "Scanning…"
 msgstr "Сканування…"
 
@@ -992,7 +983,7 @@ msgstr[3] "Знайдено %u гру"
 msgid "Game file extensions: %s"
 msgstr "Суфікси назв файлів гри: %s"
 
-#: src/library/library-page.vala:595
+#: src/library/library-page.vala:591
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:70
 msgid "Run"
@@ -1065,7 +1056,6 @@ msgstr "Права складність"
 #: src/platforms/atari-2600/atari-2600-controls.vala:122
 #: src/platforms/atari-7800/atari-7800-controls.vala:69
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
-#: src/properties-dialog.vala:60
 msgid "Reset"
 msgstr "Скинути"
 
@@ -1125,7 +1115,7 @@ msgstr "Світлова рушниця"
 #: src/platforms/atari-7800/atari-7800-controls.vala:61
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
 #: src/platforms/master-system/master-system-controls.vala:47
-#: src/platforms/master-system/master-system-runner-delegate.vala:33
+#: src/platforms/master-system/master-system-runner-delegate.vala:39
 #: src/platforms/sg-1000/sg-1000-controls.vala:47
 #: src/platforms/sg-1000/sg-1000-runner-delegate.vala:7
 msgid "Pause"
@@ -1498,7 +1488,6 @@ msgid "Player %u"
 msgstr "Гравець %u"
 
 #: src/preferences/preferences-controller-row.vala:62
-#| msgid "Autosave"
 msgid "Auto"
 msgstr "Авто"
 
@@ -1528,15 +1517,15 @@ msgstr "Мікропрограма"
 msgid "_Install Firmware"
 msgstr "_Встановити мікропрограму"
 
-#: src/preferences/preferences-firmware-page.vala:134
+#: src/preferences/preferences-firmware-page.vala:131
 msgid "Select Firmware"
 msgstr "Виберіть мікропрограми"
 
-#: src/preferences/preferences-firmware-page.vala:181
+#: src/preferences/preferences-firmware-page.vala:175
 msgid "Already installed"
 msgstr "Вже встановлено"
 
-#: src/preferences/preferences-firmware-page.vala:203
+#: src/preferences/preferences-firmware-page.vala:197
 msgid "Not a firmware"
 msgstr "Не є мікропрограмою"
 
@@ -1586,6 +1575,10 @@ msgstr "З'єднано"
 msgid "Close"
 msgstr "Закрити"
 
+#: src/snapshot/snapshot-list.ui:22
+msgid "Snapshots"
+msgstr "Знімки"
+
 #: src/snapshot/snapshot-list.ui:35
 msgid "No Snapshots"
 msgstr "Немає знімків"
@@ -1602,7 +1595,7 @@ msgstr "_Новий знімок"
 msgid "_Load"
 msgstr "_Завантажити"
 
-#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:90
+#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "Автозбереження"
 
@@ -1617,7 +1610,7 @@ msgid "More"
 msgstr "Більше"
 
 #: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
-#: src/properties-dialog.vala:61
+#: src/properties-dialog.vala:60
 msgid "_Rename"
 msgstr "Перей_менувати"
 
@@ -1642,26 +1635,26 @@ msgstr "Перейменувати"
 msgid "_Cancel"
 msgstr "_Скасувати"
 
-#: src/snapshot/snapshot-row.vala:46 src/properties-dialog.vala:70
+#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:70
 msgid "Enter Name"
 msgstr "Введіть назву"
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:116
+#: src/snapshot/snapshot-row.vala:118
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:122
+#: src/snapshot/snapshot-row.vala:124
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "Вчора %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:128
+#: src/snapshot/snapshot-row.vala:130
 #, no-c-format
 msgid "%a %X"
 msgstr "%a %X"
@@ -1669,7 +1662,7 @@ msgstr "%a %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:135
+#: src/snapshot/snapshot-row.vala:137
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e %b %X"
@@ -1677,7 +1670,7 @@ msgstr "%-e %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:142
+#: src/snapshot/snapshot-row.vala:144
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
@@ -1756,21 +1749,20 @@ msgstr "Відкрити гру"
 msgid "Failed to open file: %s"
 msgstr "Не вдалося відкрити файл: %s"
 
-#: src/application.vala:251
+#: src/application.vala:256
 msgid "No matching platform found"
 msgstr "Не знайдено відповідної платформи"
 
-#: src/application.vala:336 src/application.vala:341
+#: src/application.vala:341 src/application.vala:346
 msgid "Alice Mikhaylenko"
 msgstr "Еліс Михайленко"
 
-#: src/application.vala:347
+#: src/application.vala:352
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 
 #: src/controller-manager.vala:53
 #, c-format
-#| msgid "%s (%s)"
 msgid "Auto (%s)"
 msgstr "Авто (%s)"
 
@@ -1802,25 +1794,30 @@ msgstr "Змінити заголовок"
 msgid "Enter a new title for this game"
 msgstr "Введіть нову назву для цієї гри"
 
-#: src/properties-dialog.vala:98 src/properties-dialog.vala:109
+#: src/properties-dialog.vala:76
+#| msgid "Reset"
+msgid "Reset title"
+msgstr "Скинути заголовок"
+
+#: src/properties-dialog.vala:114 src/properties-dialog.vala:125
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Не вдалося перейменувати гру: %s"
 
-#: src/properties-dialog.vala:120
+#: src/properties-dialog.vala:136
 msgid "Select Cover"
 msgstr "Виберіть обкладинку"
 
-#: src/properties-dialog.vala:125
+#: src/properties-dialog.vala:141
 msgid "Image Files"
 msgstr "Файли зображень"
 
-#: src/properties-dialog.vala:149
+#: src/properties-dialog.vala:165
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "Не вдалося встановити нетипову обкладинку: %s"
 
-#: src/properties-dialog.vala:161
+#: src/properties-dialog.vala:177
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "Не вдалося вилучити нетипову обкладинку: %s"
@@ -1833,6 +1830,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:109
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Failed to reset game"
+#~ msgstr "Не вдалося скинути гру"
 
 #, c-format
 #~ msgid "%u game scanned"
