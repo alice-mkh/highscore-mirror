@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-06-02 18:39+0000\n"
-"PO-Revision-Date: 2024-06-04 19:21+0800\n"
+"POT-Creation-Date: 2024-07-01 10:22+0000\n"
+"PO-Revision-Date: 2024-07-01 19:05+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -460,108 +460,105 @@ msgstr "Virtual Boy"
 msgid "WonderSwan"
 msgstr "神奇天鹅"
 
-#: src/display/display-page.ui:47 src/display/display-page.ui:113
+#: src/display/display-page.ui:89 src/display/display-page.ui:155
 #: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:11
 msgid "Library"
 msgstr "游戏库"
 
-#: src/display/display-page.ui:50 src/display/display-page.ui:116
-#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:596
+#: src/display/display-page.ui:92 src/display/display-page.ui:158
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
+#: src/library/library-page.vala:592
 msgid "Back"
 msgstr "返回"
 
-#: src/display/display-page.ui:61 src/display/display-page.ui:127
+#: src/display/display-page.ui:103 src/display/display-page.ui:169
 msgid "_Add to Library"
 msgstr "添加到游戏库(_A)"
 
-#: src/display/display-page.ui:72 src/display/display-page.ui:143
+#: src/display/display-page.ui:114 src/display/display-page.ui:185
 #: src/display/secondary-window.ui:34 src/display/secondary-window.ui:73
 msgid "Restore"
 msgstr "还原"
 
-#: src/display/display-page.ui:92 src/display/display-page.ui:165
+#: src/display/display-page.ui:134 src/display/display-page.ui:207
 #: src/display/secondary-window.ui:47 src/display/secondary-window.ui:88
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/display/display-page.ui:255 src/display/display-page.ui:283
+#: src/display/display-page.ui:300 src/display/display-page.ui:328
 msgid "_Reset"
 msgstr "重置(_R)"
 
-#: src/display/display-page.ui:260 src/display/display-page.ui:288
+#: src/display/display-page.ui:305 src/display/display-page.ui:333
 msgid "_Snapshots"
 msgstr "快照(_S)"
 
-#: src/display/display-page.ui:267 src/display/display-page.ui:295
+#: src/display/display-page.ui:312 src/display/display-page.ui:340
 #: src/display/secondary-window.ui:164
 msgid "_Screenshot"
 msgstr "截图(_S)"
 
-#: src/display/display-page.ui:274 src/display/display-page.ui:302
+#: src/display/display-page.ui:319 src/display/display-page.ui:347
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "属性(_P)"
 
-#: src/display/display-page.ui:309 src/library/library-page.ui:292
+#: src/display/display-page.ui:354 src/library/library-page.ui:292
 #: src/standalone-window.ui:71
 msgid "_Open Game"
 msgstr "打开游戏(_O)"
 
-#: src/display/display-page.ui:315 src/library/library-page.ui:304
+#: src/display/display-page.ui:360 src/library/library-page.ui:304
 #: src/standalone-window.ui:77
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.ui:319 src/library/library-page.ui:308
+#: src/display/display-page.ui:364 src/library/library-page.ui:308
 #: src/standalone-window.ui:81
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.ui:323 src/library/library-page.ui:312
+#: src/display/display-page.ui:368 src/library/library-page.ui:312
 #: src/standalone-window.ui:85
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:282
+#: src/display/display-page.vala:289
 msgid "Failed to load save state"
 msgstr "加载保存状态失败"
 
-#: src/display/display-page.vala:374 src/display/display-page.vala:419
+#: src/display/display-page.vala:381 src/display/display-page.vala:426
 #: src/standalone-window.vala:48
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:375
+#: src/display/display-page.vala:382
 msgid "No matching core found"
 msgstr "未找到匹配核心"
 
-#: src/display/display-page.vala:390 src/display/secondary-window.vala:165
+#: src/display/display-page.vala:397 src/display/secondary-window.vala:165
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:420
+#: src/display/display-page.vala:427
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:438
+#: src/display/display-page.vala:445
 msgid "Failed to load state"
 msgstr "加载状态失败"
 
-#: src/display/display-page.vala:440
-msgid "Failed to reset game"
-msgstr "重置游戏失败"
-
-#: src/display/display-page.vala:514 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:519 src/display/secondary-window.vala:117
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:516 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:521 src/display/secondary-window.vala:119
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:539 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:544 src/display/secondary-window.vala:131
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -569,14 +566,10 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:568
+#: src/display/display-page.vala:573
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
-
-#: src/display/display-page.vala:612 src/snapshot/snapshot-list.ui:22
-msgid "Snapshots"
-msgstr "快照"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
@@ -787,7 +780,7 @@ msgstr "RS"
 msgid "8BitDo"
 msgstr "八位堂"
 
-#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:592
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:585
 #: src/platforms/atari-2600/atari-2600-controls.vala:118
 #: src/platforms/atari-7800/atari-7800-controls.vala:65
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
@@ -920,7 +913,7 @@ msgstr "退出"
 msgid "_Open in New Window"
 msgstr "在新窗口中打开(_O)"
 
-#: src/library/library-page.ui:68 src/welcome/welcome-library-page.ui:38
+#: src/library/library-page.ui:48 src/welcome/welcome-library-page.ui:38
 msgid "Scanning…"
 msgstr "正在扫描…"
 
@@ -975,7 +968,7 @@ msgstr[0] "找到 %u 个游戏"
 msgid "Game file extensions: %s"
 msgstr "游戏文件扩展名：%s"
 
-#: src/library/library-page.vala:595
+#: src/library/library-page.vala:591
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:70
 msgid "Run"
@@ -1048,7 +1041,6 @@ msgstr "右侧难度"
 #: src/platforms/atari-2600/atari-2600-controls.vala:122
 #: src/platforms/atari-7800/atari-7800-controls.vala:69
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
-#: src/properties-dialog.vala:60
 msgid "Reset"
 msgstr "重置"
 
@@ -1108,7 +1100,7 @@ msgstr "光线枪"
 #: src/platforms/atari-7800/atari-7800-controls.vala:61
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
 #: src/platforms/master-system/master-system-controls.vala:47
-#: src/platforms/master-system/master-system-runner-delegate.vala:33
+#: src/platforms/master-system/master-system-runner-delegate.vala:39
 #: src/platforms/sg-1000/sg-1000-controls.vala:47
 #: src/platforms/sg-1000/sg-1000-runner-delegate.vala:7
 msgid "Pause"
@@ -1510,15 +1502,15 @@ msgstr "固件"
 msgid "_Install Firmware"
 msgstr "安装固件(_I)"
 
-#: src/preferences/preferences-firmware-page.vala:134
+#: src/preferences/preferences-firmware-page.vala:131
 msgid "Select Firmware"
 msgstr "选择固件"
 
-#: src/preferences/preferences-firmware-page.vala:181
+#: src/preferences/preferences-firmware-page.vala:175
 msgid "Already installed"
 msgstr "已经安装"
 
-#: src/preferences/preferences-firmware-page.vala:203
+#: src/preferences/preferences-firmware-page.vala:197
 msgid "Not a firmware"
 msgstr "不是固件"
 
@@ -1568,6 +1560,10 @@ msgstr "已连接"
 msgid "Close"
 msgstr "关闭"
 
+#: src/snapshot/snapshot-list.ui:22
+msgid "Snapshots"
+msgstr "快照"
+
 #: src/snapshot/snapshot-list.ui:35
 msgid "No Snapshots"
 msgstr "无快照"
@@ -1584,7 +1580,7 @@ msgstr "新建快照(_N)"
 msgid "_Load"
 msgstr "载入(_L)"
 
-#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:90
+#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "自动保存"
 
@@ -1599,7 +1595,7 @@ msgid "More"
 msgstr "更多"
 
 #: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
-#: src/properties-dialog.vala:61
+#: src/properties-dialog.vala:60
 msgid "_Rename"
 msgstr "重命名(_R)"
 
@@ -1624,26 +1620,26 @@ msgstr "重命名"
 msgid "_Cancel"
 msgstr "取消(_C)"
 
-#: src/snapshot/snapshot-row.vala:46 src/properties-dialog.vala:70
+#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:70
 msgid "Enter Name"
 msgstr "输入名称"
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:116
+#: src/snapshot/snapshot-row.vala:118
 #, no-c-format
 msgid "%X"
 msgstr "%-H:%M:%S"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:122
+#: src/snapshot/snapshot-row.vala:124
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "昨天 %-H:%M:%S"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:128
+#: src/snapshot/snapshot-row.vala:130
 #, no-c-format
 msgid "%a %X"
 msgstr "%A %-H:%M:%S"
@@ -1651,7 +1647,7 @@ msgstr "%A %-H:%M:%S"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:135
+#: src/snapshot/snapshot-row.vala:137
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-m月%-e日 %-H:%M:%S"
@@ -1659,7 +1655,7 @@ msgstr "%-m月%-e日 %-H:%M:%S"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:142
+#: src/snapshot/snapshot-row.vala:144
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%Y年%-m月%-e日 %-H:%M:%S"
@@ -1738,15 +1734,15 @@ msgstr "打开游戏"
 msgid "Failed to open file: %s"
 msgstr "打开文件失败：%s"
 
-#: src/application.vala:251
+#: src/application.vala:256
 msgid "No matching platform found"
 msgstr "未找到匹配的平台"
 
-#: src/application.vala:336 src/application.vala:341
+#: src/application.vala:341 src/application.vala:346
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:347
+#: src/application.vala:352
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
@@ -1787,25 +1783,29 @@ msgstr "编辑标题"
 msgid "Enter a new title for this game"
 msgstr "为该游戏输入新标题"
 
-#: src/properties-dialog.vala:98 src/properties-dialog.vala:109
+#: src/properties-dialog.vala:76
+msgid "Reset title"
+msgstr "重置标题"
+
+#: src/properties-dialog.vala:114 src/properties-dialog.vala:125
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "重命名游戏失败：%s"
 
-#: src/properties-dialog.vala:120
+#: src/properties-dialog.vala:136
 msgid "Select Cover"
 msgstr "选择封面"
 
-#: src/properties-dialog.vala:125
+#: src/properties-dialog.vala:141
 msgid "Image Files"
 msgstr "图像文件"
 
-#: src/properties-dialog.vala:149
+#: src/properties-dialog.vala:165
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "设置自定义封面失败：%s"
 
-#: src/properties-dialog.vala:161
+#: src/properties-dialog.vala:177
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "移除自定义封面失败：%s"
@@ -1818,6 +1818,9 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:109
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Failed to reset game"
+#~ msgstr "重置游戏失败"
 
 #, c-format
 #~ msgid "%u game scanned"
