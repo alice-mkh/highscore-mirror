@@ -23,6 +23,8 @@
         "-DCMAKE_BUILD_TYPE=Release"
     ],
     "cleanup" : [
+        "/include/mgba",
+        "/include/mgba-util",
         "/share/doc/mGBA"
     ],
     "sources" : [
