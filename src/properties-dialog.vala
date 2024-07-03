@@ -76,6 +76,7 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
             tooltip_text = _("Reset title"),
             valign = CENTER,
             sensitive = initial_title != game.default_title,
+            focus_on_click = false,
         };
         reset_button.add_css_class ("flat");
         entry.add_suffix (reset_button);
