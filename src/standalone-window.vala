@@ -7,6 +7,10 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
+    private unowned Gtk.Stack loading_stack;
+    [GtkChild]
+    private unowned Gtk.Revealer loading_revealer;
+    [GtkChild]
     private unowned Adw.StatusPage error_page;
 
     private DisplayPage? display_page;
@@ -61,9 +65,12 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
 
         display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 
+        display_page.bind_property ("loading", loading_revealer,
+                                    "reveal-child", DEFAULT);
+
         display_page.start_game.begin ();
 
-        stack.add_child (display_page);
+        loading_stack.add_child (display_page);
 
         if (get_realized ())
             Idle.add_once (present_display_page);
@@ -72,8 +79,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     private void present_display_page () {
-        stack.visible_child = display_page;
-
+        loading_stack.visible_child = display_page;
         display_page.showing ();
         display_page.shown ();
     }
@@ -107,5 +113,11 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         action_set_enabled ("game.add-to-library", !library.has_game (running_game));
 
         toast_overlay.add_toast (new Adw.Toast (_("Game Added")));
+    }
+
+    [GtkCallback]
+    private void spinner_revealed_cb () {
+        if (!loading_revealer.child_revealed)
+            loading_revealer.visible = false;
     }
 }
