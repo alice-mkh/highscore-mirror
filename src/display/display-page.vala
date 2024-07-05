@@ -400,6 +400,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         });
 
         runner.home_pressed.connect (() => {
+            if (standalone)
+                return;
+
             save_and_pop.begin ();
         });
 
