@@ -237,13 +237,8 @@
                                       <class name="loading"/>
                                     </style>
                                     <property name="child">
-                                      <object class="GtkSpinner">
+                                      <object class="HighscoreFadeInSpinner">
                                         <property name="visible" bind-source="HighscoreDisplayPage" bind-property="standalone" bind-flags="sync-create|invert-boolean"/>
-                                        <property name="halign">center</property>
-                                        <property name="valign">center</property>
-                                        <property name="width-request">32</property>
-                                        <property name="height-request">32</property>
-                                        <property name="spinning">True</property>
                                       </object>
                                     </property>
                                   </object>

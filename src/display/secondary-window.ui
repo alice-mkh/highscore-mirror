@@ -115,13 +115,7 @@
                               <class name="loading"/>
                             </style>
                             <property name="child">
-                              <object class="GtkSpinner">
-                                <property name="halign">center</property>
-                                <property name="valign">center</property>
-                                <property name="width-request">32</property>
-                                <property name="height-request">32</property>
-                                <property name="spinning">True</property>
-                              </object>
+                              <object class="HighscoreFadeInSpinner"/>
                             </property>
                           </object>
                         </property>
