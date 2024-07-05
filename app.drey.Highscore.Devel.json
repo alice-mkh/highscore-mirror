@@ -63,6 +63,7 @@
             "builddir" : true,
             "buildsystem" : "meson",
             "config-opts" : [
+                "--libdir=/app/lib",
                 "-Dprofile=development"
             ],
             "sources" : [
