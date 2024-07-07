@@ -153,7 +153,7 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
     }
 
     static construct {
-        set_css_name ("fullscreen-box");
+        set_css_name ("fullscreen-view");
     }
 
     protected void add_child (Gtk.Builder builder, Object child, string? type) {

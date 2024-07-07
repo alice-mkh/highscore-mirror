@@ -115,7 +115,7 @@ game-cover {
   outline-offset: -2px;
 }
 
-fullscreen-box {
+fullscreen-view {
   --window-bg-color: black;
   --window-fg-color: #f2f2f2;
 
@@ -132,12 +132,12 @@ fullscreen-box {
   --accent-color: white;
 }
 
-fullscreen-box .scrim {
+fullscreen-view .scrim {
   min-height: 150px;
   background: linear-gradient(to bottom, rgb(0 0 0 / 40%), transparent);
 }
 
-fullscreen-box .top-bar:not(.raised) {
+fullscreen-view .top-bar:not(.raised) {
   text-shadow: 0 0 16px rgb(0 0 0 / 70%);
   -gtk-icon-shadow: 0 0 16px rgb(0 0 0 / 70%);
 }
