@@ -132,6 +132,16 @@ fullscreen-box {
   --accent-color: white;
 }
 
+fullscreen-box .scrim {
+  min-height: 150px;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 40%), transparent);
+}
+
+fullscreen-box .top-bar:not(.raised) {
+  text-shadow: 0 0 16px rgb(0 0 0 / 70%);
+  -gtk-icon-shadow: 0 0 16px rgb(0 0 0 / 70%);
+}
+
 .loading {
   background: rgb(0 0 0 / 50%);
 }

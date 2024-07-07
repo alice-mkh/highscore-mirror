@@ -5,6 +5,8 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
     private const int SHOW_HEADERBAR_DISTANCE_PX = 5;
 
     private Adw.ToolbarView toolbar_view;
+    private Gtk.Overlay overlay;
+    private Gtk.Revealer revealer;
 
     private uint timeout_id;
 
@@ -16,8 +18,8 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
     private Gtk.MenuButton[] tracked_menu_buttons;
 
     public Gtk.Widget content {
-        get { return toolbar_view.content; }
-        set { toolbar_view.content = value; }
+        get { return overlay.child; }
+        set { overlay.child = value; }
     }
 
     private bool _fullscreen;
@@ -28,6 +30,8 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
                 return;
 
             _fullscreen = value;
+
+            update_style ();
 
             if (!autohide)
                 return;
@@ -48,6 +52,8 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
 
             _autohide = value;
 
+            update_style ();
+
             if (!fullscreen)
                 return;
 
@@ -67,14 +73,28 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
     }
 
     construct {
-        autohide = true;
         last_y = double.MAX;
+
+        var scrim = new Adw.Bin ();
+        scrim.add_css_class ("scrim");
+
+        revealer = new Gtk.Revealer () {
+            transition_type = CROSSFADE,
+            valign = START,
+            can_target = false,
+            can_focus = false,
+            child = scrim,
+        };
+
+        overlay = new Gtk.Overlay ();
+        overlay.add_overlay (revealer);
 
         toolbar_view = new Adw.ToolbarView () {
             top_bar_style = RAISED_BORDER,
             bottom_bar_style = RAISED_BORDER,
             extend_content_to_top_edge = true,
             extend_content_to_bottom_edge = true,
+            content = overlay,
         };
 
         toolbar_view.notify["reveal-top-bars"].connect (() => {
@@ -83,6 +103,10 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
         toolbar_view.notify["top-bar-height"].connect (() => {
             notify_property ("top-bar-height");
         });
+
+        toolbar_view.bind_property (
+            "reveal-top-bars", revealer, "reveal-child", SYNC_CREATE
+        );
 
         child = toolbar_view;
 
@@ -123,6 +147,9 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
         tracked_menu_buttons = {};
 
         add_css_class ("background");
+
+        autohide = true;
+        update_style ();
     }
 
     static construct {
@@ -262,6 +289,18 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
         last_focus = widget;
 
         update (true);
+    }
+
+    private void update_style () {
+        if (autohide && fullscreen) {
+            revealer.visible = true;
+            toolbar_view.top_bar_style = FLAT;
+            toolbar_view.bottom_bar_style = FLAT;
+        } else {
+            revealer.visible = false;
+            toolbar_view.top_bar_style = RAISED_BORDER;
+            toolbar_view.bottom_bar_style = RAISED_BORDER;
+        }
     }
 
     public void add_top_bar (Gtk.Widget widget) {
