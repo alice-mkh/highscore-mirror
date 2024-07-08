@@ -2,7 +2,7 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/display-page.ui")]
 public class Highscore.DisplayPage : Adw.NavigationPage {
-    private const int AUTOSAVE_DELAY_S = 5 * 60;
+    private const int AUTOSAVE_DELAY_MS = 5 * 60 * 1000;
 
     [GtkChild]
     private unowned Gtk.Stack stack;
@@ -240,6 +240,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         }
 
         try {
+            stop_autosave ();
             yield runner.pause ();
             yield snapshot_manager.save_snapshot (runner, true);
             yield snapshot_manager.trim_autosaves ();
@@ -256,9 +257,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     private async void save_and_reset () {
         try {
+            stop_autosave ();
             yield snapshot_manager.save_snapshot (runner, true);
             yield snapshot_manager.trim_autosaves ();
             yield runner.reset ();
+            update_autosave ();
         } catch (Error e) {
             critical ("Failed to save state and reset: %s", e.message);
         }
@@ -406,10 +409,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         runner.stopped.connect (error => {
             uninhibit (LOGOUT);
 
-            if (save_timeout_cb_id > 0) {
-                Source.remove (save_timeout_cb_id);
-                save_timeout_cb_id = 0;
-            }
+            stop_autosave ();
 
             view.runner = null;
             this.runner = null;
@@ -513,8 +513,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             runner.resume.begin ();
         else
             runner.pause.begin ();
-
-        update_autosave ();
     }
 
     private bool get_is_active () {
@@ -561,6 +559,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             inhibit (IDLE | SUSPEND);
 
         update_subtitle ();
+        update_autosave ();
     }
 
     private void update_subtitle () {
@@ -668,20 +667,34 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     private void update_autosave () {
         bool enable_autosave = runner != null && runner.running &&
-                               get_is_active () && settings.get_boolean ("autosave");
+                               !snapshots_open && settings.get_boolean ("autosave");
 
         if (enable_autosave == (save_timeout_cb_id > 0))
             return;
 
         if (enable_autosave) {
-            save_timeout_cb_id = Timeout.add_seconds (
-                AUTOSAVE_DELAY_S,
-                () => {
-                    auto_save.begin ();
-                    return Source.CONTINUE;
+            save_timeout_cb_id = Timeout.add (AUTOSAVE_DELAY_MS, () => {
+                if (runner == null || !runner.running) {
+                    save_timeout_cb_id = 0;
+                    return Source.REMOVE;
                 }
-            );
-        } else if (save_timeout_cb_id > 0) {
+
+                auto_save.begin ();
+
+                if (runner.paused) {
+                    save_timeout_cb_id = 0;
+                    return Source.REMOVE;
+                }
+
+                return Source.CONTINUE;
+            });
+        } else {
+            stop_autosave ();
+        }
+    }
+
+    private void stop_autosave () {
+        if (save_timeout_cb_id > 0) {
             Source.remove (save_timeout_cb_id);
             save_timeout_cb_id = 0;
         }
