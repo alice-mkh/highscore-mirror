@@ -2,6 +2,8 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/display-page.ui")]
 public class Highscore.DisplayPage : Adw.NavigationPage {
+    private const int AUTOSAVE_DELAY_S = 5 * 60;
+
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
@@ -51,6 +53,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private bool loading_snapshot;
 
     private uint unload_snapshots_idle_id;
+    private uint save_timeout_cb_id;
 
     public DisplayPage (Game game, bool standalone) {
         Object (game: game, standalone: standalone);
@@ -67,6 +70,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 runner.resume.begin ();
             else
                 runner.pause.begin ();
+        });
+        settings.changed["autosave"].connect (() => {
+            if (runner == null || !runner.running)
+                return;
+
+            update_autosave ();
         });
 
         notify["title"].connect (update_title);
@@ -257,6 +266,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         view.grab_focus ();
     }
 
+    private async void auto_save () {
+        try {
+            yield snapshot_manager.save_snapshot (runner, true);
+            yield snapshot_manager.trim_autosaves ();
+        } catch (Error e) {
+            critical ("Failed to save state: %s", e.message);
+        }
+    }
+
     private async void load (Snapshot snapshot, SnapshotList? snapshot_list) {
         if (snapshot_list == null || !snapshot_list.has_just_saved ()) {
             try {
@@ -388,6 +406,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         runner.stopped.connect (error => {
             uninhibit (LOGOUT);
 
+            if (save_timeout_cb_id > 0) {
+                Source.remove (save_timeout_cb_id);
+                save_timeout_cb_id = 0;
+            }
+
             view.runner = null;
             this.runner = null;
 
@@ -478,6 +501,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         loading = false;
 
         inhibit (LOGOUT);
+
+        update_autosave ();
     }
 
     private void update_active () {
@@ -488,6 +513,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             runner.resume.begin ();
         else
             runner.pause.begin ();
+
+        update_autosave ();
     }
 
     private bool get_is_active () {
@@ -637,5 +664,26 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         }
 
         multi_layout_view.layout_name = compact ? "narrow" : "wide";
+    }
+
+    private void update_autosave () {
+        bool enable_autosave = runner != null && runner.running &&
+                               get_is_active () && settings.get_boolean ("autosave");
+
+        if (enable_autosave == (save_timeout_cb_id > 0))
+            return;
+
+        if (enable_autosave) {
+            save_timeout_cb_id = Timeout.add_seconds (
+                AUTOSAVE_DELAY_S,
+                () => {
+                    auto_save.begin ();
+                    return Source.CONTINUE;
+                }
+            );
+        } else if (save_timeout_cb_id > 0) {
+            Source.remove (save_timeout_cb_id);
+            save_timeout_cb_id = 0;
+        }
     }
 }

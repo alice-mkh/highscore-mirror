@@ -21,6 +21,11 @@
       <summary>Load State on Startup</summary>
       <description>Whether to load the last save state when starting a game.</description>
     </key>
+    <key name="autosave" type="b">
+      <default>true</default>
+      <summary>Autosave</summary>
+      <description>Whether to automatically take a snapshot every few minutes.</description>
+    </key>
     <key name="bilinear-filtering" type="b">
       <default>false</default>
       <summary>Bilinear Filtering</summary>
