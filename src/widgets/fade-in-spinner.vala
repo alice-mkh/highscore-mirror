@@ -10,13 +10,7 @@ public class Highscore.FadeInSpinner : Adw.Bin {
     construct {
         can_target = false;
 
-        var spinner = new Gtk.Spinner () {
-            halign = CENTER,
-            valign = CENTER,
-            width_request = 32,
-            height_request = 32,
-            spinning = true,
-        };
+        var spinner = new Adw.Spinner ();
 
         revealer = new Gtk.Revealer () {
             transition_type = CROSSFADE,
