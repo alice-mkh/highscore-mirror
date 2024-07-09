@@ -274,6 +274,7 @@ public class Highscore.Runner : Object {
 
             save_location = yield create_save_location ();
 
+            yield snapshot.load_data (save_location);
             yield proxy.reload_save (save_location.get_path ());
 
             yield FileUtils.delete_recursively (old_save_location.get_parent ());
