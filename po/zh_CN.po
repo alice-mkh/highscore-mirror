@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-07-01 10:22+0000\n"
-"PO-Revision-Date: 2024-07-01 19:05+0800\n"
+"POT-Creation-Date: 2024-07-08 11:19+0000\n"
+"PO-Revision-Date: 2024-07-09 19:25+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -136,7 +136,7 @@ msgstr "是否以竖直方向显示游戏"
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:11 runner/main.vala:11
-#: src/library/library-page.ui:109 src/main-window.ui:6 src/main-window.vala:54
+#: src/library/library-page.ui:103 src/main-window.ui:6 src/main-window.vala:54
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "高分榜"
@@ -191,29 +191,38 @@ msgid "Whether to load the last save state when starting a game."
 msgstr "启动游戏时是否加载上次保存的状态。"
 
 #: data/app.drey.Highscore.gschema.xml:26
-#: src/preferences/preferences-general-page.ui:58
+#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:92
+msgid "Autosave"
+msgstr "自动保存"
+
+#: data/app.drey.Highscore.gschema.xml:27
+msgid "Whether to automatically take a snapshot every few minutes."
+msgstr "是否每隔几分钟自动建立快照。"
+
+#: data/app.drey.Highscore.gschema.xml:31
+#: src/preferences/preferences-general-page.ui:65
 msgid "Bilinear Filtering"
 msgstr "双线过滤"
 
-#: data/app.drey.Highscore.gschema.xml:27
+#: data/app.drey.Highscore.gschema.xml:32
 msgid "Whether to smooth the game view."
 msgstr "是否平滑游戏视图。"
 
-#: data/app.drey.Highscore.gschema.xml:31
+#: data/app.drey.Highscore.gschema.xml:36
 #: src/preferences/preferences-input-page.ui:11
 msgid "Gamepads"
 msgstr "游戏手柄"
 
-#: data/app.drey.Highscore.gschema.xml:32
+#: data/app.drey.Highscore.gschema.xml:37
 msgid "List of gamepads."
 msgstr "游戏手柄列表。"
 
-#: data/app.drey.Highscore.gschema.xml:36
+#: data/app.drey.Highscore.gschema.xml:41
 #: src/preferences/preferences-input-page.ui:40
 msgid "Controllers"
 msgstr "控制器"
 
-#: data/app.drey.Highscore.gschema.xml:37
+#: data/app.drey.Highscore.gschema.xml:42
 msgid ""
 "Controllers for each player, as a string array. The possible values are: "
 "'auto', 'none', 'keyboard' or a gamepad's guid"
@@ -221,132 +230,132 @@ msgstr ""
 "用于每个玩家的控制器，为一个字符串数组。可用的值"
 "为：“auto”、“none”、“keyboard”或游戏手柄的 guid"
 
-#: data/app.drey.Highscore.gschema.xml:43 src/properties-dialog.ui:163
+#: data/app.drey.Highscore.gschema.xml:48 src/properties-dialog.ui:163
 msgid "Interframe Blending"
 msgstr "帧间混合"
 
-#: data/app.drey.Highscore.gschema.xml:44
+#: data/app.drey.Highscore.gschema.xml:49
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr "是否模拟屏幕拖影以用于依赖它的游戏。"
 
-#: data/app.drey.Highscore.gschema.xml:56
+#: data/app.drey.Highscore.gschema.xml:61
 #: src/gamepad/gamepad-mapping-view.ui:12
 msgid "Name"
 msgstr "名称"
 
-#: data/app.drey.Highscore.gschema.xml:57
+#: data/app.drey.Highscore.gschema.xml:62
 msgid "Determines the gamepad's name."
 msgstr "决定游戏手柄的名称"
 
-#: data/app.drey.Highscore.gschema.xml:61
+#: data/app.drey.Highscore.gschema.xml:66
 msgid "Gamepad Type"
 msgstr "游戏手柄类型"
 
-#: data/app.drey.Highscore.gschema.xml:62
+#: data/app.drey.Highscore.gschema.xml:67
 msgid "Determines the gamepad layout and button labels."
 msgstr "决定游戏手柄布局和按钮标签。"
 
-#: data/app.drey.Highscore.gschema.xml:68
+#: data/app.drey.Highscore.gschema.xml:73
 msgid "Main window maximized"
 msgstr "主窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:69
+#: data/app.drey.Highscore.gschema.xml:74
 msgid "Last maximized state for the main window."
 msgstr "主窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:73
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Main window width"
 msgstr "主窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:74
+#: data/app.drey.Highscore.gschema.xml:79
 msgid "Last width for the main window."
 msgstr "主窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:83
 msgid "Main window height"
 msgstr "主窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Last height for the main window."
 msgstr "主窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Main window fullscreen"
 msgstr "主窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Whether the main window is fullscreen."
 msgstr "主窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:93
 msgid "Secondary window maximized"
 msgstr "次级窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Last maximized state for secondary windows."
 msgstr "次级窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:98
 msgid "Secondary window width"
 msgstr "次级窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Last width for secondary windows."
 msgstr "次级窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:103
 msgid "Secondary window height"
 msgstr "次级窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Last height for secondary windows."
 msgstr "次级窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:108
 msgid "Secondary window fullscreen"
 msgstr "次级窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Whether the secondary window is fullscreen."
 msgstr "次级窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:113
 msgid "Secondary window monitor"
 msgstr "次级窗口监视器"
 
-#: data/app.drey.Highscore.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "次级窗口全屏显示所在的监视器。"
 
-#: data/app.drey.Highscore.gschema.xml:113
+#: data/app.drey.Highscore.gschema.xml:118
 msgid "Standalone window maximized"
 msgstr "独立窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:114
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "Last maximized state for standalone windows."
 msgstr "独立窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:118
+#: data/app.drey.Highscore.gschema.xml:123
 msgid "Standalone window width"
 msgstr "独立窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:119
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Last width for standalone windows."
 msgstr "独立窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:123
+#: data/app.drey.Highscore.gschema.xml:128
 msgid "Standalone window height"
 msgstr "独立窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:124
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Last height for standalone windows."
 msgstr "独立窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:128
+#: data/app.drey.Highscore.gschema.xml:133
 msgid "Standalone window fullscreen"
 msgstr "独立窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:129
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Whether the standalone window is fullscreen."
 msgstr "独立窗口是否是全屏状态。"
 
@@ -485,80 +494,80 @@ msgstr "还原"
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/display/display-page.ui:300 src/display/display-page.ui:328
+#: src/display/display-page.ui:296 src/display/display-page.ui:324
 msgid "_Reset"
 msgstr "重置(_R)"
 
-#: src/display/display-page.ui:305 src/display/display-page.ui:333
+#: src/display/display-page.ui:301 src/display/display-page.ui:329
 msgid "_Snapshots"
 msgstr "快照(_S)"
 
-#: src/display/display-page.ui:312 src/display/display-page.ui:340
-#: src/display/secondary-window.ui:164
+#: src/display/display-page.ui:308 src/display/display-page.ui:336
+#: src/display/secondary-window.ui:158
 msgid "_Screenshot"
 msgstr "截图(_S)"
 
-#: src/display/display-page.ui:319 src/display/display-page.ui:347
+#: src/display/display-page.ui:315 src/display/display-page.ui:343
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "属性(_P)"
 
-#: src/display/display-page.ui:354 src/library/library-page.ui:292
-#: src/standalone-window.ui:71
+#: src/display/display-page.ui:350 src/library/library-page.ui:286
+#: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "打开游戏(_O)"
 
-#: src/display/display-page.ui:360 src/library/library-page.ui:304
-#: src/standalone-window.ui:77
+#: src/display/display-page.ui:356 src/library/library-page.ui:298
+#: src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.ui:364 src/library/library-page.ui:308
-#: src/standalone-window.ui:81
+#: src/display/display-page.ui:360 src/library/library-page.ui:302
+#: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.ui:368 src/library/library-page.ui:312
-#: src/standalone-window.ui:85
+#: src/display/display-page.ui:364 src/library/library-page.ui:306
+#: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:289
+#: src/display/display-page.vala:307
 msgid "Failed to load save state"
 msgstr "加载保存状态失败"
 
-#: src/display/display-page.vala:381 src/display/display-page.vala:426
-#: src/standalone-window.vala:48
+#: src/display/display-page.vala:399 src/display/display-page.vala:452
+#: src/standalone-window.vala:52
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:382
+#: src/display/display-page.vala:400
 msgid "No matching core found"
 msgstr "未找到匹配核心"
 
-#: src/display/display-page.vala:397 src/display/secondary-window.vala:165
+#: src/display/display-page.vala:420 src/display/secondary-window.vala:165
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:427
+#: src/display/display-page.vala:453
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:445
+#: src/display/display-page.vala:471
 msgid "Failed to load state"
 msgstr "加载状态失败"
 
-#: src/display/display-page.vala:519 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:549 src/display/secondary-window.vala:117
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:521 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:551 src/display/secondary-window.vala:119
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:544 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:574 src/display/secondary-window.vala:131
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -566,7 +575,7 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:573
+#: src/display/display-page.vala:603
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
@@ -913,39 +922,39 @@ msgstr "退出"
 msgid "_Open in New Window"
 msgstr "在新窗口中打开(_O)"
 
-#: src/library/library-page.ui:48 src/welcome/welcome-library-page.ui:38
+#: src/library/library-page.ui:42 src/welcome/welcome-library-page.ui:38
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: src/library/library-page.ui:144
+#: src/library/library-page.ui:138
 msgid "Show Sidebar"
 msgstr "显示侧边栏"
 
-#: src/library/library-page.ui:162
+#: src/library/library-page.ui:156
 msgid "Search"
 msgstr "搜索"
 
-#: src/library/library-page.ui:176
+#: src/library/library-page.ui:170
 msgid "Search games"
 msgstr "搜索游戏"
 
-#: src/library/library-page.ui:195 src/library/library-page.ui:231
+#: src/library/library-page.ui:189 src/library/library-page.ui:225
 msgid "No Games Found"
 msgstr "未找到游戏"
 
-#: src/library/library-page.ui:196
+#: src/library/library-page.ui:190
 msgid "Add some games to your library"
 msgstr "将一些游戏添加到您的游戏库"
 
-#: src/library/library-page.ui:204
+#: src/library/library-page.ui:198
 msgid "Open Library Folder"
 msgstr "打开游戏库文件夹"
 
-#: src/library/library-page.ui:232
+#: src/library/library-page.ui:226
 msgid "Try a different search"
 msgstr "尝试不同的搜索"
 
-#: src/library/library-page.ui:298
+#: src/library/library-page.ui:292
 msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
@@ -1530,16 +1539,24 @@ msgstr "浏览…"
 msgid "Game"
 msgstr "游戏"
 
-#: src/preferences/preferences-general-page.ui:55
+#: src/preferences/preferences-general-page.ui:53
+msgid "Automatic Saving"
+msgstr "自动保存"
+
+#: src/preferences/preferences-general-page.ui:54
+msgid "Take a snapshot every 5 minutes while the game is running."
+msgstr "在游戏运行时每 5 分钟建立一次快照。"
+
+#: src/preferences/preferences-general-page.ui:62
 msgid "Video"
 msgstr "视频"
 
-#: src/preferences/preferences-general-page.vala:37
+#: src/preferences/preferences-general-page.vala:39
 #: src/welcome/welcome-library-page.vala:30
 msgid "Select Library Folder"
 msgstr "选择游戏库文件夹"
 
-#: src/preferences/preferences-general-page.vala:49
+#: src/preferences/preferences-general-page.vala:51
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "选择游戏库文件夹失败：%s"
@@ -1579,10 +1596,6 @@ msgstr "新建快照(_N)"
 #: src/snapshot/snapshot-list.ui:132
 msgid "_Load"
 msgstr "载入(_L)"
-
-#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:92
-msgid "Autosave"
-msgstr "自动保存"
 
 #: src/snapshot/snapshot-manager.vala:170
 #: src/snapshot/snapshot-manager.vala:202
@@ -1787,35 +1800,35 @@ msgstr "为该游戏输入新标题"
 msgid "Reset title"
 msgstr "重置标题"
 
-#: src/properties-dialog.vala:114 src/properties-dialog.vala:125
+#: src/properties-dialog.vala:115 src/properties-dialog.vala:126
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "重命名游戏失败：%s"
 
-#: src/properties-dialog.vala:136
+#: src/properties-dialog.vala:137
 msgid "Select Cover"
 msgstr "选择封面"
 
-#: src/properties-dialog.vala:141
+#: src/properties-dialog.vala:142
 msgid "Image Files"
 msgstr "图像文件"
 
-#: src/properties-dialog.vala:165
+#: src/properties-dialog.vala:166
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "设置自定义封面失败：%s"
 
-#: src/properties-dialog.vala:177
+#: src/properties-dialog.vala:178
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "移除自定义封面失败：%s"
 
-#: src/standalone-window.vala:102
+#: src/standalone-window.vala:108
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "添加游戏失败：%s"
 
-#: src/standalone-window.vala:109
+#: src/standalone-window.vala:115
 msgid "Game Added"
 msgstr "游戏已添加"
 
