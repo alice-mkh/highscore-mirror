@@ -257,6 +257,11 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             if (last_game == null)
                 return;
 
+            if (selection.selected_item == last_game && !focusing_sidebar) {
+                game_activated (last_game);
+                return;
+            }
+
             if (!platform_filter.match (last_game)) {
                 sidebar.select_row (all_games_row);
                 sidebar_row_activated_cb (all_games_row);
@@ -268,7 +273,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 search_bar.search_mode_enabled = false;
             }
 
-            set_focusing_sidebar (false);
+            focus_grid ();
 
             uint n = selection.get_n_items ();
             for (uint i = 0; i < n; i++) {
@@ -279,8 +284,6 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                     break;
                 }
             }
-
-            game_activated (last_game);
         });
 
         notify["compact"].connect (() => {
