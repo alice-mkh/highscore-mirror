@@ -1,5 +1,6 @@
 data/platforms/game-boy.gschema.xml
 data/platforms/master-system.gschema.xml
+data/platforms/nintendo-64.gschema.xml
 data/platforms/nintendo-ds.gschema.xml
 data/platforms/pc-engine.gschema.xml
 data/platforms/virtual-boy.gschema.xml
@@ -44,6 +45,8 @@ src/platforms/master-system/master-system-runner-delegate.vala
 src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala
 src/platforms/nes/nes-controls.vala
 src/platforms/nintendo-64/nintendo-64-controls.vala
+src/platforms/nintendo-64/nintendo-64-pak.vala
+src/platforms/nintendo-64/nintendo-64-properties.ui
 src/platforms/nintendo-ds/nintendo-ds-controls.vala
 src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui
 src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala

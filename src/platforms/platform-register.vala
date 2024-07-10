@@ -183,6 +183,9 @@ private class Highscore.PlatformRegister : Object {
         );
         platform.controls_type = typeof (Nintendo64.Controls);
         platform.runner_delegate_type = typeof (Nintendo64.RunnerDelegate);
+        platform.metadata_type = typeof (Nintendo64.Metadata);
+        platform.parser_type = typeof (Nintendo64.Parser);
+        platform.properties_type = typeof (Nintendo64.Properties);
         add_platform (platform);
 
         platform = new Platform (

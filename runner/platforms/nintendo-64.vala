@@ -7,8 +7,8 @@ public class Highscore.Nintendo64.Server : PlatformServer {
         return n64_core.get_players ();
     }
 
-    public async void set_controller_present (uint player, bool present) throws Error {
+    public async void set_controller (uint player, bool present, Hs.Nintendo64Pak pak) throws Error {
         var n64_core = core as Hs.Nintendo64Core;
-        n64_core.set_controller_present (player, present);
+        n64_core.set_controller (player, present, pak);
     }
 }

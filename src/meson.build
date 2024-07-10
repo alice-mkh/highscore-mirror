@@ -86,6 +86,12 @@ highscore_sources = [
   'platforms/nes/nes-runner-delegate.vala',
 
   'platforms/nintendo-64/nintendo-64-controls.vala',
+  'platforms/nintendo-64/nintendo-64-game-data.vala',
+  'platforms/nintendo-64/nintendo-64-metadata.vala',
+  'platforms/nintendo-64/nintendo-64-overrides.vala',
+  'platforms/nintendo-64/nintendo-64-pak.vala',
+  'platforms/nintendo-64/nintendo-64-parser.vala',
+  'platforms/nintendo-64/nintendo-64-properties.vala',
   'platforms/nintendo-64/nintendo-64-proxy.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
 
