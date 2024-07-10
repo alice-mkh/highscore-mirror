@@ -2,9 +2,9 @@
     "name" : "mgba",
     "buildsystem" : "cmake-ninja",
     "config-opts": [
-        "-DUSE_DEBUGGERS=OFF",
+        "-DENABLE_DEBUGGERS=OFF",
         "-DUSE_EDITLINE=OFF",
-        "-DUSE_GDB_STUB=OFF",
+        "-DENABLE_GDB_STUB=OFF",
         "-DUSE_ZLIB=OFF",
         "-DUSE_MINIZIP=OFF",
         "-DUSE_PNG=OFF",
