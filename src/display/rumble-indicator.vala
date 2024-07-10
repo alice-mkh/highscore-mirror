@@ -27,7 +27,6 @@ public class Highscore.RumbleIndicator : Adw.Bin {
 
     private Gtk.Box box;
     private Gtk.Image[] indicators;
-    private Adw.TimedAnimation[] animations;
 
     construct {
         can_focus = false;
@@ -38,7 +37,6 @@ public class Highscore.RumbleIndicator : Adw.Bin {
         child = box;
 
         indicators = {};
-        animations = {};
     }
 
     static construct {
@@ -57,7 +55,6 @@ public class Highscore.RumbleIndicator : Adw.Bin {
             box.remove (indicator);
 
         indicators = {};
-        animations = {};
 
         if (runner == null) {
             visible = false;
@@ -69,23 +66,15 @@ public class Highscore.RumbleIndicator : Adw.Bin {
                 "preferences-input-symbolic"
             );
 
-            double strong_mag, weak_mag;
-            runner.get_rumble_indicator (i, out strong_mag, out weak_mag);
-
-            indicator.opacity = (strong_mag + weak_mag) / 2;
+            indicator.opacity = 0;
 
             box.append (indicator);
-
-            var anim = new Adw.TimedAnimation (
-                indicator, 0, 1, 200,
-                new Adw.PropertyAnimationTarget (indicator, "opacity")
-            );
-
             indicators[i] = indicator;
-            animations[i] = anim;
         }
 
         visible = runner.n_rumble_indicators > 0;
+
+        rumble_indicators_changed ();
     }
 
     private void rumble_indicators_changed () {
@@ -96,12 +85,7 @@ public class Highscore.RumbleIndicator : Adw.Bin {
             double strong_mag, weak_mag;
             runner.get_rumble_indicator (i, out strong_mag, out weak_mag);
 
-            animations[i].pause ();
-
-            animations[i].value_from = animations[i].value;
-            animations[i].value_to = (strong_mag + weak_mag) / 2;
-
-            animations[i].play ();
+            indicators[i].opacity = (strong_mag + weak_mag) / 2;
         }
     }
 }
