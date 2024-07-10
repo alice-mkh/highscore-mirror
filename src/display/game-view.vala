@@ -73,7 +73,19 @@ public class Highscore.GameView : Adw.Bin {
         bind_property ("left-inset",   display, "left-inset",   SYNC_CREATE);
         bind_property ("right-inset",  display, "right-inset",  SYNC_CREATE);
 
-        child = display;
+        var overlay = new Gtk.Overlay ();
+        overlay.child = display;
+
+        var indicator = new RumbleIndicator () {
+            valign = END,
+            halign = END,
+        };
+
+        bind_property ("runner",       indicator, "runner",        SYNC_CREATE);
+        bind_property ("bottom-inset", indicator, "margin-bottom", SYNC_CREATE);
+        overlay.add_overlay (indicator);
+
+        child = overlay;
 
         var controller = new Gtk.EventControllerKey ();
         controller.key_pressed.connect ((keyval, keycode, state) => {

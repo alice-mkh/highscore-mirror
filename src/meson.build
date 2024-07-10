@@ -13,6 +13,7 @@ highscore_sources = [
   'display/fullscreen-view.vala',
   'display/game-view.vala',
   'display/gl-display.vala',
+  'display/rumble-indicator.vala',
   'display/screenshot.vala',
   'display/secondary-window.vala',
 

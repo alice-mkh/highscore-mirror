@@ -66,10 +66,14 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
         var proxy = runner.platform_proxy as Proxy;
         var type = manager.get_controller_type (player);
 
-        if (type == NONE)
+        if (type == NONE) {
             proxy.set_controller.begin (player, false, NONE);
-        else
-            proxy.set_controller.begin (player, true, get_pak (player));
+            runner.set_rumble_enabled (player, false);
+        } else {
+            var pak = get_pak (player);
+            proxy.set_controller.begin (player, true, pak);
+            runner.set_rumble_enabled (player, pak == RUMBLE_PAK);
+        }
     }
 
     public override async void after_load () throws Error {
@@ -86,10 +90,14 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
             else
                 type = NONE;
 
-            if (type == NONE)
+            if (type == NONE) {
                 proxy.set_controller.begin (p, false, NONE);
-            else
-                proxy.set_controller.begin (p, true, get_pak (p));
+                runner.set_rumble_enabled (p, false);
+            } else {
+                var pak = get_pak (p);
+                proxy.set_controller.begin (p, true, pak);
+                runner.set_rumble_enabled (p, pak == RUMBLE_PAK);
+            }
         }
     }
 

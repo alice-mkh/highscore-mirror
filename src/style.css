@@ -207,3 +207,9 @@ gamepad-layout-view:disabled {
 .controllers-list separator {
   margin: 6px;
 }
+
+rumble-indicator {
+  margin: 32px;
+  -gtk-icon-size: 32px;
+  -gtk-icon-shadow: 0 0 3px black;
+}

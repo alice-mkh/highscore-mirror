@@ -9,6 +9,7 @@ public class Highscore.Runner : Object {
     public signal void stopped (string? error);
     public signal void redraw ();
     public signal void loading_snapshot (Snapshot snapshot);
+    public signal void rumble_indicators_changed ();
 
     public signal void home_pressed ();
 
@@ -36,6 +37,8 @@ public class Highscore.Runner : Object {
     public RunnerDelegate delegate { get; private set; }
     public string view_name { get; set; }
     public string secondary_view_name { get; set; }
+
+    public int n_rumble_indicators { get; private set; }
 
     private SharedVideoBuffer video_buffer;
     private double aspect_ratio;
@@ -68,6 +71,15 @@ public class Highscore.Runner : Object {
         input_handler = new InputHandler (this);
 
         bind_property ("paused", input_handler, "paused", SYNC_CREATE);
+
+        n_rumble_indicators = input_handler.n_rumble_indicators;
+        input_handler.notify["n-rumble-indicators"].connect (() => {
+            n_rumble_indicators = input_handler.n_rumble_indicators;
+        });
+
+        input_handler.rumble_indicators_changed.connect (() => {
+            rumble_indicators_changed ();
+        });
 
         input_handler.home_pressed.connect (() => {
             home_pressed ();
@@ -403,5 +415,13 @@ public class Highscore.Runner : Object {
         assert (index >= 0);
 
         screen_cursors[index] = cursor;
+    }
+
+    public void set_rumble_enabled (uint player, bool enabled) {
+        input_handler.set_rumble_enabled (player, enabled);
+    }
+
+    public void get_rumble_indicator (int i, out double strong_magnitude, out double weak_magnitude) {
+        input_handler.get_rumble_indicator (i, out strong_magnitude, out weak_magnitude);
     }
 }

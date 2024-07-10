@@ -4,11 +4,16 @@ public class Highscore.PlayerHandler {
     private unowned InputHandler input_handler;
     private unowned Runner runner;
     private PlatformControls controls;
-    private uint player;
     private string controller_type;
 
+    public uint player { get; private set; }
     public bool enable_keyboard { get; private set; }
     public Gamepad? gamepad { get; private set; }
+
+    public bool rumble_enabled { get; set; }
+    public bool supports_rumble { get; private set; }
+    public double rumble_strong { get; private set; }
+    public double rumble_weak { get; private set; }
 
     private class ButtonData {
         public ControlHandler? handler;
@@ -60,6 +65,11 @@ public class Highscore.PlayerHandler {
 
         this.enable_keyboard = enable_keyboard;
         this.gamepad = gamepad;
+
+        if (gamepad != null)
+            supports_rumble = gamepad.supports_rumble;
+        else
+            supports_rumble = false;
 
         control_handlers = new HashTable<Control, ControlHandler> (direct_hash, direct_equal);
         key_handlers = new HashTable<int, ControlHandler> (direct_hash, direct_equal);
@@ -618,7 +628,10 @@ public class Highscore.PlayerHandler {
     }
 
     public void rumble (double strong_magnitude, double weak_magnitude) {
-        if (gamepad == null || !gamepad.supports_rumble)
+        rumble_strong = strong_magnitude;
+        rumble_weak = weak_magnitude;
+
+        if (gamepad == null || !supports_rumble || !rumble_enabled)
             return;
 
         gamepad.rumble (strong_magnitude, weak_magnitude);

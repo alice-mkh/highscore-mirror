@@ -2,9 +2,12 @@
 
 public class Highscore.InputHandler : Object {
     public signal void home_pressed ();
+    public signal void rumble_indicators_changed ();
 
     public unowned Runner runner { get; construct; }
     public bool paused { get; set; }
+
+    public int n_rumble_indicators { get; private set; }
 
     private Gee.HashSet<int> pressed_keys;
 
@@ -17,6 +20,8 @@ public class Highscore.InputHandler : Object {
 
     private HashTable<Gamepad, PlayerHandler> gamepad_handlers;
     private int keyboard_player;
+
+    private PlayerHandler[] needs_rumble_indicator;
 
     public InputHandler (Runner runner) {
         Object (runner: runner);
@@ -224,6 +229,24 @@ public class Highscore.InputHandler : Object {
         }
     }
 
+    public void set_rumble_enabled (uint player, bool enabled) {
+        var handler = player_handlers[player];
+
+        if (handler == null)
+            return;
+
+        if (handler.rumble_enabled == enabled)
+            return;
+
+        if (!enabled)
+            handler.rumble (0, 0);
+
+        handler.rumble_enabled = enabled;
+
+        update_rumble_indicator ();
+        rumble_indicators_changed ();
+    }
+
     public void rumble (uint player, double strong_magnitude, double weak_magnitude) {
         var handler = player_handlers[player];
 
@@ -231,12 +254,43 @@ public class Highscore.InputHandler : Object {
             return;
 
         handler.rumble (strong_magnitude, weak_magnitude);
+
+        if (handler in needs_rumble_indicator)
+            rumble_indicators_changed ();
     }
 
     public void stop_rumble () {
         foreach (var handler in player_handlers) {
-            if (handler != null)
-                handler.rumble (0, 0);
+            if (handler == null)
+                continue;
+
+            handler.rumble (0, 0);
         }
+
+        rumble_indicators_changed ();
+    }
+
+    private void update_rumble_indicator () {
+        needs_rumble_indicator = {};
+
+        foreach (var handler in player_handlers) {
+            if (handler == null)
+                continue;
+
+            if (!handler.rumble_enabled)
+                continue;
+
+            if (handler.supports_rumble)
+                continue;
+
+            needs_rumble_indicator += handler;
+        }
+
+        n_rumble_indicators = needs_rumble_indicator.length;
+    }
+
+    public void get_rumble_indicator (int i, out double strong_magnitude, out double weak_magnitude) {
+        strong_magnitude = needs_rumble_indicator[i].rumble_strong;
+        weak_magnitude = needs_rumble_indicator[i].rumble_weak;
     }
 }
