@@ -3,10 +3,35 @@
 public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings settings;
 
-    public Hs.Nintendo64Pak pak1 { get; set; }
-    public Hs.Nintendo64Pak pak2 { get; set; }
-    public Hs.Nintendo64Pak pak3 { get; set; }
-    public Hs.Nintendo64Pak pak4 { get; set; }
+    private Hs.Nintendo64Pak paks[4];
+    public Hs.Nintendo64Pak pak1 {
+        get { return paks[0]; }
+        set {
+            paks[0] = value;
+            controller_changed_cb (0);
+        }
+    }
+    public Hs.Nintendo64Pak pak2 {
+        get { return paks[1]; }
+        set {
+            paks[1] = value;
+            controller_changed_cb (1);
+        }
+    }
+    public Hs.Nintendo64Pak pak3 {
+        get { return paks[2]; }
+        set {
+            paks[2] = value;
+            controller_changed_cb (2);
+        }
+    }
+    public Hs.Nintendo64Pak pak4 {
+        get { return paks[3]; }
+        set {
+            paks[3] = value;
+            controller_changed_cb (3);
+        }
+    }
 
     construct {
         var manager = ControllerManager.get_instance ();
@@ -40,12 +65,6 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
                 },
                 null, null
             );
-
-            uint player = p;
-
-            notify[name].connect (() => {
-                controller_changed_cb (player);
-            });
         }
     }
 
@@ -58,19 +77,20 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     private void controller_changed_cb (uint player) {
         var metadata = runner.game.metadata as Metadata;
 
-        if (player >= metadata.players)
+        if (player >= metadata.players || !runner.running)
             return;
 
         var manager = ControllerManager.get_instance ();
 
         var proxy = runner.platform_proxy as Proxy;
+
         var type = manager.get_controller_type (player);
 
         if (type == NONE) {
             proxy.set_controller.begin (player, false, NONE);
             runner.set_rumble_enabled (player, false);
         } else {
-            var pak = get_pak (player);
+            var pak = paks[player];
             proxy.set_controller.begin (player, true, pak);
             runner.set_rumble_enabled (player, pak == RUMBLE_PAK);
         }
@@ -94,25 +114,10 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
                 proxy.set_controller.begin (p, false, NONE);
                 runner.set_rumble_enabled (p, false);
             } else {
-                var pak = get_pak (p);
+                var pak = paks[p];
                 proxy.set_controller.begin (p, true, pak);
                 runner.set_rumble_enabled (p, pak == RUMBLE_PAK);
             }
-        }
-    }
-
-    private Hs.Nintendo64Pak get_pak (uint player) {
-        switch (player) {
-            case 0:
-                return pak1;
-            case 1:
-                return pak2;
-            case 2:
-                return pak3;
-            case 3:
-                return pak4;
-            default:
-                assert_not_reached ();
         }
     }
 }
