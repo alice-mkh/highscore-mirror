@@ -72,6 +72,7 @@ highscore_sources = [
   'platforms/game-boy/game-boy-screen-set.vala',
 
   'platforms/game-boy-advance/game-boy-advance-controls.vala',
+  'platforms/game-boy-advance/game-boy-advance-runner-delegate.vala',
 
   'platforms/game-gear/game-gear-controls.vala',
 
