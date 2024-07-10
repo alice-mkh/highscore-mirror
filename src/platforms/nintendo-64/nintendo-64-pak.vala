@@ -55,4 +55,29 @@ namespace Highscore.Nintendo64.Pak {
 
         return NONE;
     }
+
+    public void bind_settings (
+        Settings settings,
+        string key,
+        Object obj,
+        string prop,
+        SettingsBindFlags flags
+    ) {
+        settings.bind_with_mapping (
+            key, obj, prop, flags,
+            (value, variant, user_data) => {
+                var str = variant.get_string ();
+                var pak = from_string (str);
+
+                value = (Hs.Nintendo64Pak) pak;
+
+                return true;
+            },
+            (value, variant_type, user_data) => {
+                var pak = (Hs.Nintendo64Pak) value.get_enum ();
+                return to_string (pak);
+            },
+            null, null
+        );
+    }
 }

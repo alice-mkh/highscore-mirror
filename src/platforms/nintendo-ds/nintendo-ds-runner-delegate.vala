@@ -24,26 +24,8 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
 
         settings = game_settings.get_platform ();
 
-        settings.bind_with_mapping (
-            "layout-mode", this, "layout-mode", DEFAULT,
-            (value, variant, user_data) => {
-                var str = variant.get_string ();
-                var mode = LayoutMode.from_string (str);
-
-                if (mode == null) {
-                    critical ("Unknown layout mode: %s", str);
-                    value = LayoutMode.VERTICAL;
-                } else {
-                    value = (LayoutMode) mode;
-                }
-
-                return true;
-            },
-            (value, variant_type, user_data) => {
-                var mode = (LayoutMode) value.get_enum ();
-                return mode.to_string ();
-            },
-            null, null
+        LayoutMode.bind_settings (
+            settings, "layout-mode", this, "layout-mode", DEFAULT
         );
 
         settings.bind ("bottom-screen-left", this, "bottom-screen-left", DEFAULT);

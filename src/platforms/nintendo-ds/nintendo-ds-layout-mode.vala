@@ -33,4 +33,34 @@ public enum Highscore.NintendoDs.LayoutMode {
 
         return null;
     }
+
+    public static void bind_settings (
+        Settings settings,
+        string key,
+        Object obj,
+        string prop,
+        SettingsBindFlags flags
+    ) {
+        settings.bind_with_mapping (
+            key, obj, prop, flags,
+            (value, variant, user_data) => {
+                var str = variant.get_string ();
+                var mode = from_string (str);
+
+                if (mode == null) {
+                    critical ("Unknown layout mode: %s", str);
+                    value = VERTICAL;
+                } else {
+                    value = (LayoutMode) mode;
+                }
+
+                return true;
+            },
+            (value, variant_type, user_data) => {
+                var mode = (LayoutMode) value.get_enum ();
+                return mode.to_string ();
+            },
+            null, null
+        );
+    }
 }

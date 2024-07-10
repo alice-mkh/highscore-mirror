@@ -25,22 +25,7 @@ public class Highscore.Nintendo64.Properties : PlatformProperties {
                 settings.set_string (name, Pak.to_string (pak));
             }
 
-            settings.bind_with_mapping (
-                name, this, name, DEFAULT,
-                (value, variant, user_data) => {
-                    var str = variant.get_string ();
-                    var pak = Pak.from_string (str);
-
-                    value = (Hs.Nintendo64Pak) pak;
-
-                    return true;
-                },
-                (value, variant_type, user_data) => {
-                    var pak = (Hs.Nintendo64Pak) value.get_enum ();
-                    return Pak.to_string (pak);
-                },
-                null, null
-            );
+            Pak.bind_settings (settings, name, this, name, DEFAULT);
 
             var supported = metadata.get_paks (p);
 

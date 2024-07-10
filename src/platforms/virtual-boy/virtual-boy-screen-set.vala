@@ -21,26 +21,8 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
 
         settings = new Settings ("app.drey.Highscore.platforms.virtual-boy");
 
-        settings.bind_with_mapping (
-            "stereo-mode", this, "stereo-mode", GET,
-            (value, variant, user_data) => {
-                var str = variant.get_string ();
-                var mode = StereoMode.from_string (str);
-
-                if (mode == null) {
-                    critical ("Unknown stereo mode: %s", str);
-                    value = StereoMode.LEFT_ONLY;
-                } else {
-                    value = (StereoMode) mode;
-                }
-
-                return true;
-            },
-            (value, variant_type, user_data) => {
-                var mode = (StereoMode) value.get_enum ();
-                return mode.to_string ();
-            },
-            null, null
+        StereoMode.bind_settings (
+            settings, "stereo-mode", this, "stereo-mode", GET
         );
 
         settings.bind ("gray-colors", this, "gray-colors", GET);
