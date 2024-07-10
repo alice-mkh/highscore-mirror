@@ -47,6 +47,7 @@ src/platforms/nes/nes-controls.vala
 src/platforms/nintendo-64/nintendo-64-controls.vala
 src/platforms/nintendo-64/nintendo-64-pak.vala
 src/platforms/nintendo-64/nintendo-64-properties.ui
+src/platforms/nintendo-64/nintendo-64-properties.vala
 src/platforms/nintendo-ds/nintendo-ds-controls.vala
 src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui
 src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala
