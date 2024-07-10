@@ -21,6 +21,8 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             var model = Model.get_auto_for_game (runner.game);
             settings.set_string ("model", Model.to_string (model));
         }
+
+        runner.set_rumble_enabled (0, true);
     }
 
     public override async void after_load () throws Error {
