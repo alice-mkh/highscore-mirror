@@ -117,6 +117,7 @@ private class Highscore.PlatformRegister : Object {
             { "gba", "agb" }
         );
         platform.controls_type = typeof (GameBoyAdvance.Controls);
+        platform.runner_delegate_type = typeof (GameBoyAdvance.RunnerDelegate);
         add_platform (platform);
 
         platform = new Platform (
