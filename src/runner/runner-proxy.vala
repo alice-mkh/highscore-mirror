@@ -3,6 +3,7 @@
 [DBus (name = "app.drey.Highscore.Runner")]
 public interface Highscore.RunnerProxy : Object {
     public signal void redraw ();
+    public signal void rumble (uint player, double strong_magnitude, double weak_magnitude);
 
     public abstract async void load_rom (string rom_path, string save_path) throws Error;
     public abstract async void start () throws Error;

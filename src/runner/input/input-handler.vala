@@ -223,4 +223,20 @@ public class Highscore.InputHandler : Object {
                 handler.ensure_pressed ();
         }
     }
+
+    public void rumble (uint player, double strong_magnitude, double weak_magnitude) {
+        var handler = player_handlers[player];
+
+        if (handler == null)
+            return;
+
+        handler.rumble (strong_magnitude, weak_magnitude);
+    }
+
+    public void stop_rumble () {
+        foreach (var handler in player_handlers) {
+            if (handler != null)
+                handler.rumble (0, 0);
+        }
+    }
 }

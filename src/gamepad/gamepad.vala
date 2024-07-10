@@ -110,6 +110,7 @@ public class Highscore.Gamepad : Object {
     public Manette.Device? device { get; private set; }
     public unowned GamepadType gamepad_type { get; set; }
     public string name { get; set; }
+    public bool supports_rumble { get; private set; }
 
     public bool connected {
         get { return device != null; }
@@ -201,6 +202,16 @@ public class Highscore.Gamepad : Object {
         return axes[stick * 2 + 1];
     }
 
+    public void rumble (double strong_magnitude, double weak_magnitude) {
+        if (!connected)
+            return;
+
+        uint16 strong_mag = (uint16) (strong_magnitude * uint16.MAX);
+        uint16 weak_mag = (uint16) (weak_magnitude * uint16.MAX);
+
+        device.rumble (strong_mag, weak_mag, int16.MAX);
+    }
+
     private void button_pressed_cb (Manette.Event event) {
         uint16 button_code;
 
@@ -287,6 +298,8 @@ public class Highscore.Gamepad : Object {
 
         if (settings.get_user_value ("type") == null)
             settings.set_string ("type", default_type.id);
+
+        supports_rumble = device.has_rumble ();
 
         notify_property ("modified");
         notify_property ("connected");

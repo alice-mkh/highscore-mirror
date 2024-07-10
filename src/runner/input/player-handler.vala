@@ -616,4 +616,11 @@ public class Highscore.PlayerHandler {
     public string get_controller_type () {
         return controller_type;
     }
+
+    public void rumble (double strong_magnitude, double weak_magnitude) {
+        if (gamepad == null || !gamepad.supports_rumble)
+            return;
+
+        gamepad.rumble (strong_magnitude, weak_magnitude);
+    }
 }

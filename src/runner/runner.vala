@@ -119,6 +119,11 @@ public class Highscore.Runner : Object {
             redraw_idle_id = Idle.add_once (handle_redraw);
         });
 
+        proxy.rumble.connect ((player, strong_magnitude, weak_magnitude) => {
+            if (!paused)
+                input_handler.rumble (player, strong_magnitude, weak_magnitude);
+        });
+
         video_buffer.lock ();
         bool empty = video_buffer.is_empty ();
         video_buffer.unlock ();
@@ -222,6 +227,8 @@ public class Highscore.Runner : Object {
         if (!running)
             return;
 
+        input_handler.stop_rumble ();
+
         yield process.stop ();
         proxy = null;
         stopped (null);
@@ -233,6 +240,8 @@ public class Highscore.Runner : Object {
     }
 
     public async void reset () throws Error requires (running) {
+        input_handler.stop_rumble ();
+
         yield delegate.before_reset ();
         yield proxy.reset ();
         yield delegate.after_reset ();
@@ -245,6 +254,8 @@ public class Highscore.Runner : Object {
         paused = true;
         yield proxy.pause ();
         yield delegate.pause ();
+
+        input_handler.stop_rumble ();
     }
 
     public async void resume () throws Error requires (running) {
@@ -288,6 +299,8 @@ public class Highscore.Runner : Object {
         yield delegate.load_state (snapshot.platform_metadata);
 
         loading_state = false;
+
+        input_handler.stop_rumble ();
 
         return true;
     }

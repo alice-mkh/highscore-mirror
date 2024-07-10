@@ -3,6 +3,7 @@
 [DBus (name = "app.drey.Highscore.Runner")]
 public class Highscore.RunnerServer : Object {
     public signal void redraw ();
+    public signal void rumble (uint player, double strong_magnitude, double weak_magnitude);
 
     private Runner runner;
     private SharedVideoBuffer video_buffer;
@@ -29,6 +30,10 @@ public class Highscore.RunnerServer : Object {
 
         runner.redraw.connect (() => {
             redraw ();
+        });
+
+        runner.rumble.connect ((player, strong_magnitude, weak_magnitude) => {
+            rumble (player, strong_magnitude, weak_magnitude);
         });
     }
 
