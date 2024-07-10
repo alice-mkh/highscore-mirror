@@ -10,7 +10,6 @@ public class Highscore.PlayerHandler {
     public bool enable_keyboard { get; private set; }
     public Gamepad? gamepad { get; private set; }
 
-    public bool rumble_enabled { get; set; }
     public bool supports_rumble { get; private set; }
     public double rumble_strong { get; private set; }
     public double rumble_weak { get; private set; }
@@ -631,7 +630,7 @@ public class Highscore.PlayerHandler {
         rumble_strong = strong_magnitude;
         rumble_weak = weak_magnitude;
 
-        if (gamepad == null || !supports_rumble || !rumble_enabled)
+        if (gamepad == null || !supports_rumble)
             return;
 
         gamepad.rumble (strong_magnitude, weak_magnitude);

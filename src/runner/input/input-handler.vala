@@ -23,6 +23,8 @@ public class Highscore.InputHandler : Object {
 
     private PlayerHandler[] needs_rumble_indicator;
 
+    private bool rumble_enabled[ControllerManager.N_PLAYERS];
+
     public InputHandler (Runner runner) {
         Object (runner: runner);
 
@@ -77,6 +79,8 @@ public class Highscore.InputHandler : Object {
             default:
                 assert_not_reached ();
         }
+
+        update_rumble_indicator ();
     }
 
     private void setup_player (uint player, string? type, bool keyboard, Gamepad? gamepad) {
@@ -230,18 +234,18 @@ public class Highscore.InputHandler : Object {
     }
 
     public void set_rumble_enabled (uint player, bool enabled) {
+        if (rumble_enabled[player] == enabled)
+            return;
+
+        rumble_enabled[player] = enabled;
+
         var handler = player_handlers[player];
 
         if (handler == null)
             return;
 
-        if (handler.rumble_enabled == enabled)
-            return;
-
         if (!enabled)
             handler.rumble (0, 0);
-
-        handler.rumble_enabled = enabled;
 
         update_rumble_indicator ();
         rumble_indicators_changed ();
@@ -277,7 +281,7 @@ public class Highscore.InputHandler : Object {
             if (handler == null)
                 continue;
 
-            if (!handler.rumble_enabled)
+            if (!rumble_enabled[handler.player])
                 continue;
 
             if (handler.supports_rumble)
