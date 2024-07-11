@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-07-08 11:19+0000\n"
-"PO-Revision-Date: 2024-07-09 07:49+0300\n"
+"POT-Creation-Date: 2024-07-10 17:40+0000\n"
+"PO-Revision-Date: 2024-07-11 13:10+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian\n"
 "Language: uk\n"
@@ -52,6 +52,46 @@ msgstr "FM-звук"
 #: data/platforms/master-system.gschema.xml:7
 msgid "Whether to enable FM audio"
 msgstr "Визначає, чи слід вмикати FM-звук"
+
+#: data/platforms/nintendo-64.gschema.xml:12
+msgid "Pak 1"
+msgstr "Pak 1"
+
+#: data/platforms/nintendo-64.gschema.xml:13
+#| msgid "Determines which Game Boy model to use for this game."
+msgid "Determines which controller accessory to use for player 1."
+msgstr ""
+"Визначає, який інструмент контролера слід використовувати для гравця 1."
+
+#: data/platforms/nintendo-64.gschema.xml:17
+msgid "Pak 2"
+msgstr "Pak 2"
+
+#: data/platforms/nintendo-64.gschema.xml:18
+#| msgid "Determines which Game Boy model to use for this game."
+msgid "Determines which controller accessory to use for player 2."
+msgstr ""
+"Визначає, який інструмент контролера слід використовувати для гравця 2."
+
+#: data/platforms/nintendo-64.gschema.xml:22
+msgid "Pak 3"
+msgstr "Pak 3"
+
+#: data/platforms/nintendo-64.gschema.xml:23
+#| msgid "Determines which Game Boy model to use for this game."
+msgid "Determines which controller accessory to use for player 3."
+msgstr ""
+"Визначає, який інструмент контролера слід використовувати для гравця 3."
+
+#: data/platforms/nintendo-64.gschema.xml:27
+msgid "Pak 4"
+msgstr "Pak 4"
+
+#: data/platforms/nintendo-64.gschema.xml:28
+#| msgid "Determines which Game Boy model to use for this game."
+msgid "Determines which controller accessory to use for player 4."
+msgstr ""
+"Визначає, який інструмент контролера слід використовувати для гравця 4."
 
 #: data/platforms/nintendo-ds.gschema.xml:13
 msgid "Layout Mode"
@@ -386,7 +426,7 @@ msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:291
+#: src/platforms/platform-register.vala:294
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -434,31 +474,31 @@ msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:191
+#: src/platforms/platform-register.vala:194
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:206
+#: src/platforms/platform-register.vala:209
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:307
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:225
+#: src/platforms/platform-register.vala:228
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:235
+#: src/platforms/platform-register.vala:238
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -467,17 +507,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:250
+#: src/platforms/platform-register.vala:253
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:260
+#: src/platforms/platform-register.vala:263
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:273
+#: src/platforms/platform-register.vala:276
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -544,16 +584,16 @@ msgstr "_Клавіатурні скорочення"
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
 
-#: src/display/display-page.vala:307
+#: src/display/display-page.vala:310
 msgid "Failed to load save state"
 msgstr "Не вдалося завантажити збережений стан"
 
-#: src/display/display-page.vala:399 src/display/display-page.vala:452
+#: src/display/display-page.vala:402 src/display/display-page.vala:452
 #: src/standalone-window.vala:52
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:400
+#: src/display/display-page.vala:403
 msgid "No matching core found"
 msgstr "Не знайдено відповідного ядра"
 
@@ -570,16 +610,16 @@ msgstr "Не вдалося запустити гру: %s"
 msgid "Failed to load state"
 msgstr "Не вдалося завантажити стан"
 
-#: src/display/display-page.vala:549 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:547 src/display/secondary-window.vala:117
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:551 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:549 src/display/secondary-window.vala:119
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:574 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:573 src/display/secondary-window.vala:131
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -587,7 +627,7 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:603
+#: src/display/display-page.vala:602
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
@@ -1311,6 +1351,25 @@ msgstr "C (праворуч)"
 msgid "Z"
 msgstr "Z"
 
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/preferences-controller-row.vala:63
+#: src/controller-manager.vala:41
+msgid "None"
+msgstr "Немає"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:34
+#| msgid "Controllers"
+msgid "Controller Pak"
+msgstr "Контролер Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:36
+msgid "Rumble Pak"
+msgstr "Rumble Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-properties.ui:9
+msgid "Accessories"
+msgstr "Інструменти"
+
 #. global
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:62
 #: src/platforms/wonderswan/wonderswan-controls.vala:102
@@ -1487,7 +1546,7 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:214
+#: src/platforms/platform-register.vala:217
 msgid "turbografx-16"
 msgstr "turbografx-16"
 
@@ -1499,11 +1558,6 @@ msgstr "Гравець %u"
 #: src/preferences/preferences-controller-row.vala:62
 msgid "Auto"
 msgstr "Авто"
-
-#: src/preferences/preferences-controller-row.vala:63
-#: src/controller-manager.vala:41
-msgid "None"
-msgstr "Немає"
 
 #: src/preferences/preferences-controller-row.vala:64
 #: src/controller-manager.vala:43
