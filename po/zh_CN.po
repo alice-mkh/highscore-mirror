@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-07-08 11:19+0000\n"
-"PO-Revision-Date: 2024-07-09 19:25+0800\n"
+"POT-Creation-Date: 2024-07-10 17:40+0000\n"
+"PO-Revision-Date: 2024-07-11 19:02+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -54,6 +54,38 @@ msgstr "FM 音频"
 #: data/platforms/master-system.gschema.xml:7
 msgid "Whether to enable FM audio"
 msgstr "是否启用 FM 音频"
+
+#: data/platforms/nintendo-64.gschema.xml:12
+msgid "Pak 1"
+msgstr "包 1"
+
+#: data/platforms/nintendo-64.gschema.xml:13
+msgid "Determines which controller accessory to use for player 1."
+msgstr "决定为玩家 1 使用哪个控制器配件。"
+
+#: data/platforms/nintendo-64.gschema.xml:17
+msgid "Pak 2"
+msgstr "包 2"
+
+#: data/platforms/nintendo-64.gschema.xml:18
+msgid "Determines which controller accessory to use for player 2."
+msgstr "决定为玩家 2 使用哪个控制器配件。"
+
+#: data/platforms/nintendo-64.gschema.xml:22
+msgid "Pak 3"
+msgstr "包 3"
+
+#: data/platforms/nintendo-64.gschema.xml:23
+msgid "Determines which controller accessory to use for player 3."
+msgstr "决定为玩家 3 使用哪个控制器配件。"
+
+#: data/platforms/nintendo-64.gschema.xml:27
+msgid "Pak 4"
+msgstr "包 4"
+
+#: data/platforms/nintendo-64.gschema.xml:28
+msgid "Determines which controller accessory to use for player 4."
+msgstr "决定为玩家 4 使用哪个控制器配件。"
 
 #: data/platforms/nintendo-ds.gschema.xml:13
 msgid "Layout Mode"
@@ -374,7 +406,7 @@ msgstr "雅达利 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:291
+#: src/platforms/platform-register.vala:294
 msgid "Famicom Disk System"
 msgstr "红白机磁盘系统"
 
@@ -422,31 +454,31 @@ msgid "Nintendo 64"
 msgstr "任天堂 64"
 
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:191
+#: src/platforms/platform-register.vala:194
 msgid "Nintendo DS"
 msgstr "任天堂 DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:206
+#: src/platforms/platform-register.vala:209
 msgid "TurboGrafx-16"
 msgstr "PC Engine"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:307
 msgid "TurboGrafx-CD"
 msgstr "CD-ROM²"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:225
+#: src/platforms/platform-register.vala:228
 msgid "Sega Genesis"
 msgstr "世嘉 Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:235
+#: src/platforms/platform-register.vala:238
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -455,17 +487,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:250
+#: src/platforms/platform-register.vala:253
 msgid "Super Nintendo (SNES)"
 msgstr "超级任天堂（SNES）"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:260
+#: src/platforms/platform-register.vala:263
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:273
+#: src/platforms/platform-register.vala:276
 msgid "WonderSwan"
 msgstr "神奇天鹅"
 
@@ -532,16 +564,16 @@ msgstr "键盘快捷键(_K)"
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:307
+#: src/display/display-page.vala:310
 msgid "Failed to load save state"
 msgstr "加载保存状态失败"
 
-#: src/display/display-page.vala:399 src/display/display-page.vala:452
+#: src/display/display-page.vala:402 src/display/display-page.vala:452
 #: src/standalone-window.vala:52
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:400
+#: src/display/display-page.vala:403
 msgid "No matching core found"
 msgstr "未找到匹配核心"
 
@@ -558,16 +590,16 @@ msgstr "启动游戏失败：%s"
 msgid "Failed to load state"
 msgstr "加载状态失败"
 
-#: src/display/display-page.vala:549 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:547 src/display/secondary-window.vala:117
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:551 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:549 src/display/secondary-window.vala:119
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:574 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:573 src/display/secondary-window.vala:131
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -575,7 +607,7 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:603
+#: src/display/display-page.vala:602
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
@@ -1296,6 +1328,24 @@ msgstr "C（右）"
 msgid "Z"
 msgstr "Z"
 
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/preferences-controller-row.vala:63
+#: src/controller-manager.vala:41
+msgid "None"
+msgstr "无"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:34
+msgid "Controller Pak"
+msgstr "控制器包"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:36
+msgid "Rumble Pak"
+msgstr "震动包"
+
+#: src/platforms/nintendo-64/nintendo-64-properties.ui:9
+msgid "Accessories"
+msgstr "附件"
+
 #. global
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:62
 #: src/platforms/wonderswan/wonderswan-controls.vala:102
@@ -1472,7 +1522,7 @@ msgstr "famicom"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:214
+#: src/platforms/platform-register.vala:217
 msgid "turbografx-16"
 msgstr "pc-engine"
 
@@ -1484,11 +1534,6 @@ msgstr "玩家 %u"
 #: src/preferences/preferences-controller-row.vala:62
 msgid "Auto"
 msgstr "自动"
-
-#: src/preferences/preferences-controller-row.vala:63
-#: src/controller-manager.vala:41
-msgid "None"
-msgstr "无"
 
 #: src/preferences/preferences-controller-row.vala:64
 #: src/controller-manager.vala:43
@@ -1937,9 +1982,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Controller Expansion"
 #~ msgstr "控制器扩展"
-
-#~ msgid "Rumble Pak"
-#~ msgstr "震动包"
 
 #~ msgid "Amiga"
 #~ msgstr "Amiga"
