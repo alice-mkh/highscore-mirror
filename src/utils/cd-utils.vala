@@ -23,20 +23,6 @@ namespace Highscore.CdUtils {
         return filenames.to_array ();
     }
 
-    public string[] get_bin_filenames_for_track (Mirage.Track track) {
-        var filenames = new Gee.TreeSet<string> ((a, b) => strcmp (a, b));
-
-        track.enumerate_fragments (fragment => {
-            var main = fragment.main_data_get_filename ();
-            if (main != null)
-                filenames.add (main);
-
-            return true;
-        });
-
-        return filenames.to_array ();
-    }
-
     public bool find_magic_string (Mirage.Track track, string magic) throws Error {
         var start = track.get_track_start ();
         var length = track.layout_get_length ();
