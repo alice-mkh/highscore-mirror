@@ -1,9 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-public errordomain Highscore.PcEngineCd.ParserError {
-    MISSING_BIN,
-}
-
+// Reference: https://retrocomputing.stackexchange.com/questions/27518/did-the-pc-engine-turbografx-super-cd-rom-have-a-standardized-file-system
 public class Highscore.PcEngineCd.Parser : GameParser {
     private const string CD_MAGIC_VALUE = "PC Engine CD-ROM SYSTEM";
 
@@ -17,6 +14,9 @@ public class Highscore.PcEngineCd.Parser : GameParser {
         var context = Object.new (typeof (Mirage.Context)) as Mirage.Context;
         var disc = context.load_image ({ file.get_path () });
 
+        if (disc.get_medium_type () != CD)
+            return false;
+
         if (disc.get_number_of_tracks () < 2)
             return false;
 
@@ -24,9 +24,11 @@ public class Highscore.PcEngineCd.Parser : GameParser {
         if (track.get_sector_type () != MODE1)
             return false;
 
-        data_paths = CdUtils.get_bin_filenames (disc);
+        if (!CdUtils.find_magic_string (track, CD_MAGIC_VALUE))
+            return false;
 
-        return CdUtils.find_magic_string (track, CD_MAGIC_VALUE);
+        data_paths = CdUtils.get_bin_filenames (disc);
+        return true;
     }
 
     public override string[]? get_extra_paths () {
