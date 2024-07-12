@@ -348,7 +348,7 @@ public class Highscore.Application : Adw.Application {
             website = Config.WEBSITE,
             issue_url = Config.ISSUE_URL,
             developers = developers,
-            copyright = "© 2023 Alice Mikhaylenko",
+            copyright = "© 2023-2024 Alice Mikhaylenko",
             translator_credits = _("translator-credits"),
             license_type = GPL_3_0,
         };
