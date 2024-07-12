@@ -5,49 +5,31 @@ public errordomain Highscore.PcEngineCd.ParserError {
 }
 
 public class Highscore.PcEngineCd.Parser : GameParser {
-    private const string CUE_MIME_TYPE = "application/x-cue";
     private const string CD_MAGIC_VALUE = "PC Engine CD-ROM SYSTEM";
 
-    private string bin_path;
+    private string[] data_paths;
 
     public Parser (Platform platform, File file) {
         base (platform, file);
     }
 
     public override bool parse () throws Error {
-        var file_info = file.query_info (FileAttribute.STANDARD_CONTENT_TYPE, FileQueryInfoFlags.NONE);
-        var mime_type = file_info.get_content_type ();
+        var context = Object.new (typeof (Mirage.Context)) as Mirage.Context;
+        var disc = context.load_image ({ file.get_path () });
 
-        File bin_file;
-        switch (mime_type) {
-        case CUE_MIME_TYPE:
-            var cue = new CueSheet (file);
-            if (cue.tracks_number < 2)
-                return false;
-
-            var track = cue.get_track (1);
-            if (!track.track_mode.is_mode1 ())
-                return false;
-
-            bin_file = track.file.file;
-
-            break;
-        // TODO Add support for binary files.
-        default:
+        if (disc.get_number_of_tracks () < 2)
             return false;
-        }
 
-        bin_path = bin_file.get_path ();
+        var track = disc.get_track_by_index (1);
+        if (track.get_sector_type () != MODE1)
+            return false;
 
-        if (!bin_file.query_exists ())
-            throw new ParserError.MISSING_BIN ("Missing the binary file '%s'", bin_file.get_path ());
+        data_paths = CdUtils.get_bin_filenames (disc);
 
-        var offsets = Grep.get_offsets (bin_path, CD_MAGIC_VALUE);
-
-        return offsets.length > 0;
+        return CdUtils.find_magic_string (track, CD_MAGIC_VALUE);
     }
 
     public override string[]? get_extra_paths () {
-        return { bin_path };
+        return data_paths;
     }
 }

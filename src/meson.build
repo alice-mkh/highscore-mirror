@@ -187,12 +187,12 @@ highscore_sources = [
   'snapshot/snapshot-thumbnail.vala',
 
   'utils/analog-utils.vala',
+  'utils/cd-utils.vala',
   'utils/color-utils.vala',
   'utils/cue-sheet.vala',
   'utils/filename.vala',
   'utils/file-utils.vala',
   'utils/fingerprint.vala',
-  'utils/grep.vala',
   'utils/input-direction.vala',
   'utils/license-utils.vala',
   'utils/placeholder-model.vala',
@@ -243,6 +243,7 @@ highscore_deps = [
   dependency('gl'),
   dependency('librsvg-2.0'),
   dependency('sdl2'),
+  dependency('libmirage'),
   valac.find_library('linux'),
 ]
 

@@ -5,6 +5,12 @@ int main (string[] args) {
     Intl.bind_textdomain_codeset (Config.GETTEXT_PACKAGE, "UTF-8");
     Intl.textdomain (Config.GETTEXT_PACKAGE);
 
+    try {
+        Mirage.initialize ();
+    } catch (Error e) {
+        error ("Failed to initialize libMirage\n");
+    }
+
     Highscore.Debug.parse (false);
     Highscore.GamepadType.init_types ();
 

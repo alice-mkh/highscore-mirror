@@ -37,6 +37,8 @@
     "modules" : [
         "flatpak/glu-9.json",
         "flatpak/pcap.json",
+        "flatpak/intltool-0.51.json",
+        "flatpak/libmirage.json",
         {
             "name" : "libhighscore",
             "buildsystem" : "meson",
