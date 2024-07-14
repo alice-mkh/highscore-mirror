@@ -192,6 +192,12 @@ highscore_sources = [
   'snapshot/snapshot-row.vala',
   'snapshot/snapshot-thumbnail.vala',
 
+  'utils/iso9660/iso9660-directory.vala',
+  'utils/iso9660/iso9660-parser.vala',
+  'utils/iso9660/iso9660-path-table.vala',
+  'utils/iso9660/iso9660-types.vala',
+  'utils/iso9660/iso9660-volume-descriptor.vala',
+
   'utils/analog-utils.vala',
   'utils/cd-utils.vala',
   'utils/color-utils.vala',
