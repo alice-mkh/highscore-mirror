@@ -131,13 +131,8 @@ namespace Highscore.GameBoy.Palette {
             if (str == "sgb-default")
                 return 1_A;
 
-            if (sgb_regex == null) {
-                try {
-                    sgb_regex = new Regex ("sgb\\(([1-8])-([A-H])\\)");
-                } catch (Error e) {
-                    error ("Invalid regex: %s", e.message);
-                }
-            }
+            if (sgb_regex == null)
+                sgb_regex = /sgb\\(([1-8])-([A-H])\\)/;
 
             MatchInfo info;
             if (sgb_regex.match (str, 0, out info)) {
@@ -370,13 +365,8 @@ namespace Highscore.GameBoy.Palette {
                     return i;
             }
 
-            if (gbc_regex == null) {
-                try {
-                    gbc_regex = new Regex ("gbc\\((up|left|down|right)(-[ab])?\\)");
-                } catch (Error e) {
-                    error ("Invalid regex: %s", e.message);
-                }
-            }
+            if (gbc_regex == null)
+                gbc_regex = /gbc\\((up|left|down|right)(-[ab])?\\)/;
 
             MatchInfo info;
             if (gbc_regex.match (str, 0, out info)) {
