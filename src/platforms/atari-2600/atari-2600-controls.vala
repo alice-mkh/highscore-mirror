@@ -40,6 +40,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         gamepad_mapping.map_button (SOUTH, "fire");
         gamepad_mapping.map_button (EAST,  "fire5");
         gamepad_mapping.map_button (WEST,  "fire9");
+        gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

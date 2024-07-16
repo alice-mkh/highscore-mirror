@@ -91,6 +91,8 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
         gamepad_mapping.map_button (R,      "b");
         gamepad_mapping.map_button (R2,     "a");
         gamepad_mapping.map_button (START,  "start");
+        gamepad_mapping.map_stick_to_buttons (LEFT, "y2", "y4", "y1", "y3");
+        gamepad_mapping.map_stick_to_buttons (RIGHT, "x2", "x4", "x1", "x3");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

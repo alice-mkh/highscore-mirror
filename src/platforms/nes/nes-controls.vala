@@ -42,6 +42,7 @@ public class Highscore.Nes.Controls : PlatformControls {
         gamepad_mapping.map_button (EAST,   "a");
         gamepad_mapping.map_button (SELECT, "select");
         gamepad_mapping.map_button (START,  "start");
+        gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

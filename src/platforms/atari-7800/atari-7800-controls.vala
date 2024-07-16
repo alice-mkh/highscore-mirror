@@ -36,6 +36,7 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         gamepad_mapping.map_button (RIGHT, "joystick:right");
         gamepad_mapping.map_button (SOUTH, "one");
         gamepad_mapping.map_button (EAST,  "two");
+        gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

@@ -43,6 +43,7 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         gamepad_mapping.map_button (SOUTH,  "ii");
         gamepad_mapping.map_button (START,  "run");
         gamepad_mapping.map_button (SELECT, "select");
+        gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

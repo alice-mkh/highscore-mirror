@@ -37,6 +37,7 @@ public class Highscore.NeoGeoPocket.Controls : PlatformControls {
         gamepad_mapping.map_button (SOUTH, "a");
         gamepad_mapping.map_button (EAST,  "b");
         gamepad_mapping.map_button (START, "option");
+        gamepad_mapping.map_stick  (LEFT,  "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

@@ -37,6 +37,7 @@ public class Highscore.GameGear.Controls : PlatformControls {
         gamepad_mapping.map_button (SOUTH, "one");
         gamepad_mapping.map_button (EAST,  "two");
         gamepad_mapping.map_button (START, "start");
+        gamepad_mapping.map_stick  (LEFT,  "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);
