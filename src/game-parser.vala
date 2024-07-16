@@ -34,7 +34,9 @@ public class Highscore.GameParser : Object {
         var metadata = get_metadata ();
         var extra_paths = get_extra_paths ();
 
-        return new Game (file, platform, uid, title, title, metadata, extra_paths);
+        var media = new Media (uid, file, extra_paths);
+
+        return new Game (media, platform, uid, title, title, metadata);
     }
 
     public static GameParser create (Platform platform, File file) {

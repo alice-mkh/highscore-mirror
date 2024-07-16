@@ -4,31 +4,28 @@ public class Highscore.Game : Object {
     public string title { get; construct set; }
     public string default_title { get; construct; }
     public string uid { get; construct; }
-    public File file { get; construct; }
+    public Media media { get; construct; }
     public Platform platform { get; construct; }
     public GameMetadata? metadata { get; construct; }
-    public string[] extra_paths { get; construct; }
     public File? cover { get; set; }
 
     public signal void cover_changed ();
 
     public Game (
-        File file,
+        Media media,
         Platform platform,
         string uid,
         string title,
         string default_title,
-        GameMetadata? metadata,
-        string[]? extra_paths
+        GameMetadata? metadata
     ) {
         Object (
-            file: file,
+            media: media,
             platform: platform,
             uid: uid,
             title: title,
             default_title: default_title,
-            metadata: metadata,
-            extra_paths: extra_paths
+            metadata: metadata
         );
     }
 

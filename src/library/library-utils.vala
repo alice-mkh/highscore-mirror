@@ -27,13 +27,17 @@ namespace Highscore.LibraryUtils {
     }
 
     public File? find_cover (Game game, Cancellable? cancellable) {
-        var cover = find_cover_for_file (game.file, cancellable);
+        return find_cover_for_media (game.media, cancellable);
+    }
+
+    private File? find_cover_for_media (Media media, Cancellable? cancellable) {
+        var cover = find_cover_for_file (media.file, cancellable);
         if (cover != null)
             return cover;
 
         File? main_parent = null;
 
-        foreach (var path in game.extra_paths) {
+        foreach (var path in media.extra_paths) {
             if (cancellable != null && cancellable.is_cancelled ())
                 return null;
 
@@ -41,7 +45,7 @@ namespace Highscore.LibraryUtils {
             var parent = file.get_parent ();
 
             if (main_parent == null)
-                main_parent = game.file.get_parent ();
+                main_parent = media.file.get_parent ();
 
             if (parent != null && main_parent != null && parent.equal (main_parent))
                 continue;

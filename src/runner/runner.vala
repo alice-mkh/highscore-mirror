@@ -226,7 +226,9 @@ public class Highscore.Runner : Object {
         if (initial_snapshot != null)
             yield initial_snapshot.load_data (save_location);
 
-        yield proxy.load_rom (game.file.get_path (), save_location.get_path ());
+        yield proxy.load_rom (
+            game.media.file.get_path (), save_location.get_path ()
+        );
 
         yield delegate.after_load ();
 

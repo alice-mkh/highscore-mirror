@@ -220,6 +220,7 @@ highscore_sources = [
   'game-parser.vala',
   'game-settings.vala',
   'main-window.vala',
+  'media.vala',
   'platform-properties.vala',
   'properties-dialog.vala',
   'runner-window.vala',

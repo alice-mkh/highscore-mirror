@@ -155,8 +155,8 @@ private class Highscore.Database : Object {
         find_title_query = DatabaseUtils.prepare (database, FIND_TITLE_QUERY);
     }
 
-    private string? serialize_extra_paths (Game game) {
-        var paths = game.extra_paths;
+    private string? serialize_extra_paths (Media media) {
+        var paths = media.extra_paths;
 
         if (paths == null)
             return null;
@@ -220,10 +220,12 @@ private class Highscore.Database : Object {
         var uid = game.uid;
         var default_title = game.default_title;
         var platform = game.platform.id;
-        var path = game.file.get_path ();
         var cover_path = game.cover != null ? game.cover.get_path () : null;
-        var extra_paths = serialize_extra_paths (game);
         var metadata = serialize_metadata (game);
+
+        var media = game.media;
+        var path = media.file.get_path ();
+        var extra_paths = serialize_extra_paths (media);
 
         add_game_query.reset ();
         DatabaseUtils.bind_text (add_game_query, "$UID", uid);
@@ -253,10 +255,12 @@ private class Highscore.Database : Object {
         var uid = game.uid;
         var default_title = game.default_title;
         var platform = game.platform.id;
-        var path = game.file.get_path ();
         var cover_path = game.cover != null ? game.cover.get_path () : null;
-        var extra_paths = serialize_extra_paths (game);
         var metadata = serialize_metadata (game);
+
+        var media = game.media;
+        var path = media.file.get_path ();
+        var extra_paths = serialize_extra_paths (media);
 
         update_game_query.reset ();
         DatabaseUtils.bind_text (update_game_query, "$UID", uid);
@@ -300,9 +304,10 @@ private class Highscore.Database : Object {
                 title = default_title;
 
             try {
+                var media = create_media (uid, path, extra_paths);
+
                 var game = create_game (
-                    uid, title, default_title, platform_id,
-                    path, extra_paths, metadata
+                    media, uid, title, default_title, platform_id, metadata
                 );
 
                 if (cover_path != null)
@@ -332,34 +337,40 @@ private class Highscore.Database : Object {
             throw new DatabaseError.EXECUTION_FAILED ("Failed to delete game '%s'", uid);
     }
 
-    private Game create_game (
+    private Media create_media (
         string uid,
-        string title,
-        string default_title,
-        string platform_id,
         string path,
-        string? extra_paths_str,
-        string? metadata_str
+        string? extra_paths_str
     ) throws DatabaseError {
-        var platform = PlatformRegister.get_register ().get_platform (platform_id);
-        if (platform == null)
-            throw new DatabaseError.INVALID_GAME ("Unknown platform: %s", platform_id);
-
         var file = File.new_for_path (path);
         if (!file.query_exists ())
             throw new DatabaseError.INVALID_GAME ("File doesn't exist %s", path);
 
         var extra_paths = deserialize_extra_paths (extra_paths_str);
-
         foreach (var extra_path in extra_paths) {
             var extra_file = File.new_for_path (extra_path);
             if (!extra_file.query_exists ())
                 throw new DatabaseError.INVALID_GAME ("Extra file doesn't exist %s", path);
         }
 
+        return new Media (uid, file, extra_paths);
+    }
+
+    private Game create_game (
+        Media media,
+        string uid,
+        string title,
+        string default_title,
+        string platform_id,
+        string? metadata_str
+    ) throws DatabaseError {
+        var platform = PlatformRegister.get_register ().get_platform (platform_id);
+        if (platform == null)
+            throw new DatabaseError.INVALID_GAME ("Unknown platform: %s", platform_id);
+
         var metadata = deserialize_metadata (platform, metadata_str);
 
-        return new Game (file, platform, uid, title, default_title, metadata, extra_paths);
+        return new Game (media, platform, uid, title, default_title, metadata);
     }
 
     public void rename_game (Game game, string title) throws DatabaseError {
