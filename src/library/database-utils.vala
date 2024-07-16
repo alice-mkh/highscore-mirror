@@ -36,4 +36,16 @@ namespace Highscore.DatabaseUtils {
         else
             statement.bind_null (position);
     }
+
+    public static void bind_int (Sqlite.Statement statement, string parameter, int value) throws DatabaseError {
+        var position = statement.bind_parameter_index (parameter);
+        if (position <= 0) {
+            throw new DatabaseError.BINDING_FAILED (
+                "Couldn't bind text to the parameter “%s”, unexpected position: %d",
+                parameter, position
+            );
+        }
+
+        statement.bind_int (position, value);
+    }
 }

@@ -4,15 +4,16 @@ public class Highscore.Game : Object {
     public string title { get; construct set; }
     public string default_title { get; construct; }
     public string uid { get; construct; }
-    public Media media { get; construct; }
     public Platform platform { get; construct; }
     public GameMetadata? metadata { get; construct; }
     public File? cover { get; set; }
 
+    private Media[] media;
+
     public signal void cover_changed ();
 
     public Game (
-        Media media,
+        Media[] media,
         Platform platform,
         string uid,
         string title,
@@ -20,19 +21,24 @@ public class Highscore.Game : Object {
         GameMetadata? metadata
     ) {
         Object (
-            media: media,
             platform: platform,
             uid: uid,
             title: title,
             default_title: default_title,
             metadata: metadata
         );
+
+        this.media = media;
     }
 
     construct {
         notify["cover"].connect (() => {
             cover_changed ();
         });
+    }
+
+    public Media[] get_media () {
+        return media;
     }
 
     public bool matches_search_terms (string[] search_terms) {

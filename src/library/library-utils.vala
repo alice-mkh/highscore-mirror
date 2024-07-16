@@ -27,7 +27,13 @@ namespace Highscore.LibraryUtils {
     }
 
     public File? find_cover (Game game, Cancellable? cancellable) {
-        return find_cover_for_media (game.media, cancellable);
+        foreach (var media in game.get_media ()) {
+            var cover = find_cover_for_media (media, cancellable);
+            if (cover != null)
+                return cover;
+        }
+
+        return null;
     }
 
     private File? find_cover_for_media (Media media, Cancellable? cancellable) {

@@ -84,14 +84,16 @@ public class Highscore.GameScanner : Object {
 
         var register = PlatformRegister.get_register ();
         var platforms = register.list_platforms_for_mime_type (mime_type);
-        Game game = null;
+        Game? game = null;
 
         foreach (var platform in platforms) {
             try {
                 var parser = GameParser.create (platform, file);
 
                 if (parser.parse ()) {
-                    game = parser.create_game ();
+                    var media = parser.create_media ();
+
+                    game = parser.create_game ({ media });
                     break;
                 }
             } catch (Error e) {
@@ -103,6 +105,10 @@ public class Highscore.GameScanner : Object {
             }
         }
 
+        add_game (game);
+    }
+
+    private void add_game (Game? game) {
         n_scanned++;
 
         if (game == null)

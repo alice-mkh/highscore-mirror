@@ -12,7 +12,11 @@ public class Highscore.GameParser : Object {
         return true;
     }
 
-    public virtual string get_uid () throws Error {
+    public virtual string get_game_uid (Media[] media) throws Error {
+        return media[0].uid;
+    }
+
+    public virtual string get_media_uid () throws Error {
         return Fingerprint.get_uid (file, platform.id);
     }
 
@@ -28,13 +32,17 @@ public class Highscore.GameParser : Object {
         return null;
     }
 
-    public Game create_game () throws Error {
-        var uid = get_uid ();
-        var title = get_title ();
-        var metadata = get_metadata ();
+    public Media create_media () throws Error {
+        var uid = get_media_uid ();
         var extra_paths = get_extra_paths ();
 
-        var media = new Media (uid, file, extra_paths);
+        return new Media (uid, file, extra_paths);
+    }
+
+    public Game create_game (Media[] media) throws Error {
+        var uid = get_game_uid (media);
+        var title = get_title ();
+        var metadata = get_metadata ();
 
         return new Game (media, platform, uid, title, title, metadata);
     }

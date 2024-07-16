@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 private class Highscore.Database : Object {
-    public const int VERSION = 1;
+    public const int VERSION = 2;
 
     public delegate void GameLoadedCallback (Game game);
 
@@ -13,10 +13,24 @@ private class Highscore.Database : Object {
             uid TEXT NOT NULL UNIQUE,
             title TEXT NOT NULL,
             platform TEXT NOT NULL,
-            path TEXT NOT NULL,
-            extra_paths TEXT NULL,
             metadata TEXT NULL,
             cover_path TEXT NULL
+        );
+    """;
+
+    private const string CREATE_MEDIA_TABLE_QUERY = """
+        CREATE TABLE IF NOT EXISTS media (
+            id INTEGER PRIMARY KEY NOT NULL,
+            game_uid TEXT NOT NULL,
+            position INTEGER NOT NULL,
+            uid TEXT NOT NULL UNIQUE,
+            path TEXT NOT NULL,
+            extra_paths TEXT NULL,
+            CONSTRAINT fk_game_uid
+                FOREIGN KEY (game_uid)
+                REFERENCES games (uid)
+                ON DELETE CASCADE,
+            UNIQUE (game_uid, position)
         );
     """;
 
@@ -32,15 +46,23 @@ private class Highscore.Database : Object {
         CREATE UNIQUE INDEX IF NOT EXISTS idx_games_uid ON games (uid);
     """;
 
+    private const string CREATE_MEDIA_UID_INDEX_QUERY = """
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_media_uid ON media (uid);
+    """;
+
+    private const string CREATE_MEDIA_GAME_UID_INDEX_QUERY = """
+        CREATE INDEX IF NOT EXISTS idx_media_game_uid ON media (game_uid);
+    """;
+
     private const string CREATE_TITLES_UID_INDEX_QUERY = """
         CREATE UNIQUE INDEX IF NOT EXISTS idx_titles_uid ON titles (uid);
     """;
 
     private const string ADD_GAME_QUERY = """
         INSERT INTO games (
-            uid, title, platform, path, cover_path, extra_paths, metadata
+            uid, title, platform, cover_path, metadata
         ) VALUES (
-            $UID, $TITLE, $PLATFORM, $PATH, $COVER_PATH, $EXTRA_PATHS, $METADATA
+            $UID, $TITLE, $PLATFORM, $COVER_PATH, $METADATA
         );
     """;
 
@@ -48,9 +70,7 @@ private class Highscore.Database : Object {
         UPDATE games SET
             title = $TITLE,
             platform = $PLATFORM,
-            path = $PATH,
             cover_path = $COVER_PATH,
-            extra_paths = $EXTRA_PATHS,
             metadata = $METADATA
         WHERE uid = $UID;
     """;
@@ -59,18 +79,36 @@ private class Highscore.Database : Object {
         DELETE FROM games WHERE uid = $UID;
     """;
 
+    private const string ADD_MEDIA_QUERY = """
+        INSERT INTO media (
+            game_uid, position, uid, path, extra_paths
+        ) VALUES (
+            $GAME_UID, $POSITION, $UID, $PATH, $EXTRA_PATHS
+        );
+    """;
+
+    private const string UPDATE_MEDIA_QUERY = """
+        UPDATE media SET
+            path = $PATH,
+            extra_paths = $EXTRA_PATHS
+        WHERE uid = $UID;
+    """;
+
     private const string LIST_GAMES_QUERY = """
         SELECT
             games.uid,
             titles.title,
             games.title,
             platform,
-            path,
             cover_path,
-            extra_paths,
-            metadata
-        FROM games LEFT JOIN titles ON games.uid == titles.uid
-        ORDER BY games.uid;
+            metadata,
+            media.uid,
+            media.path,
+            media.extra_paths
+        FROM games
+            LEFT JOIN titles ON games.uid == titles.uid
+            LEFT JOIN media ON games.uid == media.game_uid
+        ORDER BY games.uid, media.position;
     """;
 
     private const string ADD_TITLE_QUERY = """
@@ -93,6 +131,10 @@ private class Highscore.Database : Object {
     private Sqlite.Statement update_game_query;
     private Sqlite.Statement remove_game_query;
     private Sqlite.Statement list_games_query;
+
+    private Sqlite.Statement add_media_query;
+    private Sqlite.Statement update_media_query;
+
     private Sqlite.Statement add_title_query;
     private Sqlite.Statement update_title_query;
     private Sqlite.Statement remove_title_query;
@@ -115,6 +157,8 @@ private class Highscore.Database : Object {
 
         int version = 0;
 
+        DatabaseUtils.exec (database, "PRAGMA foreign_keys = ON;", null);
+
         if (newly_created) {
             DatabaseUtils.exec (database, @"PRAGMA user_version = $VERSION;", null);
         } else {
@@ -135,12 +179,33 @@ private class Highscore.Database : Object {
                     null);
                 }
 
+                if (version <= 1) {
+                    DatabaseUtils.exec (database, CREATE_MEDIA_TABLE_QUERY, null);
+
+                    DatabaseUtils.exec (database, """
+                        INSERT INTO media (game_uid, position, uid, path, extra_paths)
+                        SELECT uid, 0, uid, path, extra_paths FROM games;
+                    """, null);
+
+                    DatabaseUtils.exec (database,
+                        "ALTER TABLE games DROP COLUMN path;",
+                    null);
+
+                    DatabaseUtils.exec (database,
+                        "ALTER TABLE games DROP COLUMN extra_paths;",
+                    null);
+                }
+
                 DatabaseUtils.exec (database, @"PRAGMA user_version = $VERSION;", null);
             }
         }
 
         DatabaseUtils.exec (database, CREATE_GAMES_TABLE_QUERY, null);
         DatabaseUtils.exec (database, CREATE_GAMES_UID_INDEX_QUERY, null);
+
+        DatabaseUtils.exec (database, CREATE_MEDIA_TABLE_QUERY, null);
+        DatabaseUtils.exec (database, CREATE_MEDIA_UID_INDEX_QUERY, null);
+        DatabaseUtils.exec (database, CREATE_MEDIA_GAME_UID_INDEX_QUERY, null);
 
         DatabaseUtils.exec (database, CREATE_TITLES_TABLE_QUERY, null);
         DatabaseUtils.exec (database, CREATE_TITLES_UID_INDEX_QUERY, null);
@@ -149,6 +214,10 @@ private class Highscore.Database : Object {
         update_game_query = DatabaseUtils.prepare (database, UPDATE_GAME_QUERY);
         remove_game_query = DatabaseUtils.prepare (database, REMOVE_GAME_QUERY);
         list_games_query = DatabaseUtils.prepare (database, LIST_GAMES_QUERY);
+
+        add_media_query = DatabaseUtils.prepare (database, ADD_MEDIA_QUERY);
+        update_media_query = DatabaseUtils.prepare (database, UPDATE_MEDIA_QUERY);
+
         add_title_query = DatabaseUtils.prepare (database, ADD_TITLE_QUERY);
         update_title_query = DatabaseUtils.prepare (database, UPDATE_TITLE_QUERY);
         remove_title_query = DatabaseUtils.prepare (database, REMOVE_TITLE_QUERY);
@@ -217,36 +286,69 @@ private class Highscore.Database : Object {
     }
 
     public bool add_game (Game game) throws DatabaseError {
-        var uid = game.uid;
+        var game_uid = game.uid;
         var default_title = game.default_title;
         var platform = game.platform.id;
         var cover_path = game.cover != null ? game.cover.get_path () : null;
         var metadata = serialize_metadata (game);
 
-        var media = game.media;
-        var path = media.file.get_path ();
-        var extra_paths = serialize_extra_paths (media);
+        DatabaseUtils.exec (database, "BEGIN TRANSACTION;", null);
 
         add_game_query.reset ();
-        DatabaseUtils.bind_text (add_game_query, "$UID", uid);
+        DatabaseUtils.bind_text (add_game_query, "$UID", game_uid);
         DatabaseUtils.bind_text (add_game_query, "$TITLE", default_title);
         DatabaseUtils.bind_text (add_game_query, "$PLATFORM", platform);
-        DatabaseUtils.bind_text (add_game_query, "$PATH", path);
         DatabaseUtils.bind_text (add_game_query, "$COVER_PATH", cover_path);
-        DatabaseUtils.bind_text (add_game_query, "$EXTRA_PATHS", extra_paths);
         DatabaseUtils.bind_text (add_game_query, "$METADATA", metadata);
 
         var result = add_game_query.step ();
 
-        if (result == Sqlite.CONSTRAINT)
+        if (result == Sqlite.CONSTRAINT) {
+            DatabaseUtils.exec (database, "ROLLBACK;", null);
             return false;
+        }
 
         if (result != Sqlite.DONE) {
+            DatabaseUtils.exec (database, "ROLLBACK;", null);
+
             throw new DatabaseError.EXECUTION_FAILED (
-                "Couldn't add game (%s, %s, %s, %s, %s, %s)",
-                uid, default_title, platform, path, extra_paths, metadata
+                "Couldn't add game (%s, %s, %s, %s)",
+                game_uid, default_title, platform, metadata
             );
         }
+
+        int position = 0;
+
+        foreach (var media in game.get_media ()) {
+            var media_uid = media.uid;
+            var path = media.file.get_path ();
+            var extra_paths = serialize_extra_paths (media);
+
+            add_media_query.reset ();
+            DatabaseUtils.bind_text (add_media_query, "$GAME_UID", game_uid);
+            DatabaseUtils.bind_int  (add_media_query, "$POSITION", position++);
+            DatabaseUtils.bind_text (add_media_query, "$UID", media_uid);
+            DatabaseUtils.bind_text (add_media_query, "$PATH", path);
+            DatabaseUtils.bind_text (add_media_query, "$EXTRA_PATHS", extra_paths);
+
+            result = add_media_query.step ();
+
+            if (result == Sqlite.CONSTRAINT) {
+                DatabaseUtils.exec (database, "ROLLBACK;", null);
+                return false;
+            }
+
+            if (result != Sqlite.DONE) {
+                DatabaseUtils.exec (database, "ROLLBACK;", null);
+
+                throw new DatabaseError.EXECUTION_FAILED (
+                    "Couldn't add media (%s, %s, %s, %s)",
+                    game_uid, media_uid, path, extra_paths
+                );
+            }
+        }
+
+        DatabaseUtils.exec (database, "COMMIT;", null);
 
         return true;
     }
@@ -258,25 +360,45 @@ private class Highscore.Database : Object {
         var cover_path = game.cover != null ? game.cover.get_path () : null;
         var metadata = serialize_metadata (game);
 
-        var media = game.media;
-        var path = media.file.get_path ();
-        var extra_paths = serialize_extra_paths (media);
+        DatabaseUtils.exec (database, "BEGIN TRANSACTION;", null);
 
         update_game_query.reset ();
         DatabaseUtils.bind_text (update_game_query, "$UID", uid);
         DatabaseUtils.bind_text (update_game_query, "$TITLE", default_title);
         DatabaseUtils.bind_text (update_game_query, "$PLATFORM", platform);
-        DatabaseUtils.bind_text (update_game_query, "$PATH", path);
         DatabaseUtils.bind_text (update_game_query, "$COVER_PATH", cover_path);
-        DatabaseUtils.bind_text (update_game_query, "$EXTRA_PATHS", extra_paths);
         DatabaseUtils.bind_text (update_game_query, "$METADATA", metadata);
 
         if (update_game_query.step () != Sqlite.DONE) {
+            DatabaseUtils.exec (database, "ROLLBACK;", null);
+
             throw new DatabaseError.EXECUTION_FAILED (
-                "Couldn't update game (%s, %s, %s, %s, %s, %s)",
-                uid, default_title, platform, path, extra_paths, metadata
+                "Couldn't update game (%s, %s, %s, %s)",
+                uid, default_title, platform, metadata
             );
         }
+
+        foreach (var media in game.get_media ()) {
+            var media_uid = media.uid;
+            var path = media.file.get_path ();
+            var extra_paths = serialize_extra_paths (media);
+
+            update_media_query.reset ();
+            DatabaseUtils.bind_text (update_media_query, "$UID", media_uid);
+            DatabaseUtils.bind_text (update_media_query, "$PATH", path);
+            DatabaseUtils.bind_text (update_media_query, "$EXTRA_PATHS", extra_paths);
+
+            if (update_media_query.step () != Sqlite.DONE) {
+                DatabaseUtils.exec (database, "ROLLBACK;", null);
+
+                throw new DatabaseError.EXECUTION_FAILED (
+                    "Couldn't update media (%s, %s, %s)",
+                    media_uid, path, extra_paths
+                );
+            }
+        }
+
+        DatabaseUtils.exec (database, "COMMIT;", null);
     }
 
     public void remove_game (Game game) throws DatabaseError {
@@ -289,23 +411,59 @@ private class Highscore.Database : Object {
         list_games_query.reset ();
 
         string[] invalid_games = {};
+        Media[] media = {};
+
+        string uid = null, title = null, default_title = null;
+        string platform_id = null, cover_path = null, metadata = null;
 
         while (list_games_query.step () == Sqlite.ROW) {
-            var uid = list_games_query.column_text (0);
-            var title = list_games_query.column_text (1);
-            var default_title = list_games_query.column_text (2);
-            var platform_id = list_games_query.column_text (3);
-            var path = list_games_query.column_text (4);
-            var cover_path = list_games_query.column_text (5);
-            var extra_paths = list_games_query.column_text (6);
-            var metadata = list_games_query.column_text (7);
+            var new_uid = list_games_query.column_text (0);
 
-            if (title == null)
-                title = default_title;
+            if (uid != null && new_uid != uid) {
+                try {
+                    var game = create_game (
+                        media, uid, title, default_title, platform_id, metadata
+                    );
+
+                    if (cover_path != null)
+                        game.cover = File.new_for_path (cover_path);
+
+                    game_callback (game);
+
+                    media = {};
+                } catch (DatabaseError.INVALID_GAME error) {
+                    debug ("Couldn't load game %s: %s", title, error.message);
+                    invalid_games += uid;
+                    media = {};
+                }
+            }
+
+            if (new_uid != uid) {
+                uid = new_uid;
+                title = list_games_query.column_text (1);
+                default_title = list_games_query.column_text (2);
+                platform_id = list_games_query.column_text (3);
+                cover_path = list_games_query.column_text (4);
+                metadata = list_games_query.column_text (5);
+
+                if (title == null)
+                    title = default_title;
+            }
+
+            var media_uid = list_games_query.column_text (6);
+            var path = list_games_query.column_text (7);
+            var extra_paths = list_games_query.column_text (8);
 
             try {
-                var media = create_media (uid, path, extra_paths);
+                media += create_media (media_uid, path, extra_paths);
+            } catch (DatabaseError.INVALID_GAME error) {
+                debug ("Couldn't load media %s: %s", media_uid, error.message);
+                invalid_games += uid;
+            }
+        }
 
+        if (uid != null) {
+            try {
                 var game = create_game (
                     media, uid, title, default_title, platform_id, metadata
                 );
@@ -320,8 +478,8 @@ private class Highscore.Database : Object {
             }
         }
 
-        foreach (var uid in invalid_games)
-            remove_game_by_uid (uid);
+        foreach (var invalid_uid in invalid_games)
+            remove_game_by_uid (invalid_uid);
     }
 
     private void remove_game_by_uid (string uid) throws DatabaseError {
@@ -357,7 +515,7 @@ private class Highscore.Database : Object {
     }
 
     private Game create_game (
-        Media media,
+        Media[] media,
         string uid,
         string title,
         string default_title,

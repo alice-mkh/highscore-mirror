@@ -324,7 +324,9 @@ public class Highscore.Application : Adw.Application {
             var parser = GameParser.create (platform, file);
 
             if (parser.parse ()) {
-                game = parser.create_game ();
+                var media = parser.create_media ();
+
+                game = parser.create_game ({ media });
                 break;
             }
         }

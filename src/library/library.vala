@@ -313,92 +313,105 @@ public class Highscore.Library : Object {
 
         bool needs_copy = false;
 
-        var media = game.media;
+        Media[] imported_media = {};
 
-        if (!media.file.has_prefix (library_dir))
-            needs_copy = true;
+        foreach (var media in game.get_media ()) {
+            if (!media.file.has_prefix (library_dir)) {
+                needs_copy = true;
+                break;
+            }
 
-        if (!needs_copy && media.extra_paths != null) {
-            foreach (var extra_path in media.extra_paths) {
-                var extra_file = File.new_for_path (extra_path);
+            if (!needs_copy && media.extra_paths != null) {
+                foreach (var extra_path in media.extra_paths) {
+                    var extra_file = File.new_for_path (extra_path);
 
-                if (!extra_file.has_prefix (library_dir)) {
-                    needs_copy = true;
-                    break;
+                    if (!extra_file.has_prefix (library_dir)) {
+                        needs_copy = true;
+                        break;
+                    }
                 }
             }
+
+            if (needs_copy)
+                break;
         }
 
-        File dest;
-        string[]? extra_paths = null;
+        File dest_dir = null;
 
         if (needs_copy) {
             var imports_dir = FileUtils.get_directory_safely (library_dir, "Imports");
             var platform_dir = FileUtils.get_directory_safely (imports_dir, game.platform.name);
 
-            if (media.extra_paths != null || game.cover != null) {
-                var game_dir = FileUtils.get_directory_safely (platform_dir, game.title);
+            var media = game.get_media ();
 
-                if (!game_dir.query_exists ())
-                    game_dir.make_directory_with_parents ();
+            if (media.length > 1 || media[0].extra_paths != null || game.cover != null)
+                dest_dir = FileUtils.get_directory_safely (platform_dir, game.title);
+            else
+                dest_dir = platform_dir;
 
-                if (media.extra_paths != null) {
-                    extra_paths = {};
-
-                    foreach (var extra_path in media.extra_paths) {
-                        var extra_file = File.new_for_path (extra_path);
-                        var extra_dest = game_dir.get_child (extra_file.get_basename ());
-
-                        yield extra_file.copy_async (extra_dest, NONE);
-
-                        extra_paths += extra_dest.get_path ();
-                    }
-                }
-
-                dest = game_dir.get_child (media.file.get_basename ());
-                yield media.file.copy_async (dest, NONE);
-
-                var info = game.cover.query_info (
-                    FileAttribute.STANDARD_CONTENT_TYPE,
-                    NONE
-                );
-
-                var content_type = info.get_content_type ();
-                var mime_type = ContentType.get_mime_type (content_type);
-                string cover_extension;
-
-                if (mime_type == "image/png")
-                    cover_extension = "png";
-                else if (mime_type == "image/jpeg")
-                    cover_extension = "jpg";
-                else if (mime_type == "image/tiff")
-                    cover_extension = "tif";
-                else
-                    assert_not_reached ();
-
-                string rom_basename;
-
-                FileUtils.split_filename (media.file.get_basename (), out rom_basename, null);
-
-                var dest_name = @"$rom_basename.$cover_extension";
-
-                dest = game_dir.get_child (dest_name);
-                yield game.cover.copy_async (dest, NONE);
-            } else {
-                if (!platform_dir.query_exists ())
-                    platform_dir.make_directory_with_parents ();
-
-                var rom_name = media.file.get_basename ();
-                dest = FileUtils.get_file_with_unique_name (platform_dir, rom_name);
-
-                yield media.file.copy_async (dest, NONE);
-            }
-        } else {
-            dest = media.file;
-            extra_paths = media.extra_paths;
+            if (!dest_dir.query_exists ())
+                dest_dir.make_directory_with_parents ();
         }
 
-        var imported_media = new Media (game.uid, dest, extra_paths);
+        foreach (var media in game.get_media ()) {
+            if (!needs_copy) {
+                imported_media += new Media (media.uid, media.file, media.extra_paths);
+                continue;
+            }
+
+            string[]? extra_paths = null;
+
+            var rom_name = media.file.get_basename ();
+            var dest = FileUtils.get_file_with_unique_name (dest_dir, rom_name);
+
+            yield media.file.copy_async (dest, NONE);
+
+            if (media.extra_paths != null) {
+                extra_paths = {};
+
+                foreach (var extra_path in media.extra_paths) {
+                    var extra_file = File.new_for_path (extra_path);
+                    var extra_dest = dest_dir.get_child (extra_file.get_basename ());
+
+                    yield extra_file.copy_async (extra_dest, NONE);
+
+                    extra_paths += extra_dest.get_path ();
+                }
+            }
+
+            imported_media += new Media (media.uid, dest, extra_paths);
+        }
+
+        if (needs_copy && game.cover != null) {
+            var info = game.cover.query_info (
+                FileAttribute.STANDARD_CONTENT_TYPE,
+                NONE
+            );
+
+            var content_type = info.get_content_type ();
+            var mime_type = ContentType.get_mime_type (content_type);
+            string cover_extension;
+
+            if (mime_type == "image/png")
+                cover_extension = "png";
+            else if (mime_type == "image/jpeg")
+                cover_extension = "jpg";
+            else if (mime_type == "image/tiff")
+                cover_extension = "tif";
+            else
+                assert_not_reached ();
+
+            string rom_basename;
+
+            FileUtils.split_filename (
+                imported_media[0].file.get_basename (), out rom_basename, null
+            );
+
+            var dest_name = @"$rom_basename.$cover_extension";
+
+            var dest = dest_dir.get_child (dest_name);
+            yield game.cover.copy_async (dest, NONE);
+        }
 
         var imported_game = new Game (
             imported_media,
@@ -413,7 +426,9 @@ public class Highscore.Library : Object {
 
         database.add_game (imported_game);
 
-        uint pos = games.insert_sorted (imported_game, (CompareDataFunc<Object>) Game.compare_id);
+        uint pos = games.insert_sorted (
+            imported_game, (CompareDataFunc<Object>) Game.compare_id
+        );
         games_table[imported_game.uid] = imported_game;
 
         model.items_changed (pos, 0, 1);
