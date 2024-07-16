@@ -65,8 +65,14 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
 
         display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 
-        display_page.bind_property ("loading", loading_revealer,
-                                    "reveal-child", DEFAULT);
+        display_page.notify["loading"].connect (() => {
+            if (!display_page.loading)
+                loading_revealer.reveal_child = false;
+        });
+
+        display_page.error.connect (() => {
+            loading_revealer.reveal_child = false;
+        });
 
         display_page.start_game.begin ();
 

@@ -4,6 +4,8 @@
 public class Highscore.DisplayPage : Adw.NavigationPage {
     private const int AUTOSAVE_DELAY_MS = 5 * 60 * 1000;
 
+    public signal void error ();
+
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
@@ -219,6 +221,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             stack.visible_child_name = "error";
             can_pop = true;
             fullscreen = false;
+
+            error ();
         }
 
         update_actions ();
