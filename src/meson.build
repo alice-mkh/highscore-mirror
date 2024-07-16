@@ -241,7 +241,6 @@ highscore_deps = [
   sqlite,
   dependency('gl'),
   dependency('librsvg-2.0'),
-  dependency('sdl2'),
   dependency('libmirage'),
   valac.find_library('linux'),
 ]
