@@ -127,6 +127,10 @@ private class Highscore.Database : Object {
         SELECT title FROM titles WHERE uid = $UID;
     """;
 
+    private const string FIND_GAME_BY_MEDIA_QUERY = """
+        SELECT game_uid FROM media WHERE uid = $UID;
+    """;
+
     private Sqlite.Statement add_game_query;
     private Sqlite.Statement update_game_query;
     private Sqlite.Statement remove_game_query;
@@ -139,6 +143,8 @@ private class Highscore.Database : Object {
     private Sqlite.Statement update_title_query;
     private Sqlite.Statement remove_title_query;
     private Sqlite.Statement find_title_query;
+
+    private Sqlite.Statement find_game_by_media_query;
 
     public Database (string path) throws DatabaseError {
         var db_file = File.new_for_path (path);
@@ -222,6 +228,8 @@ private class Highscore.Database : Object {
         update_title_query = DatabaseUtils.prepare (database, UPDATE_TITLE_QUERY);
         remove_title_query = DatabaseUtils.prepare (database, REMOVE_TITLE_QUERY);
         find_title_query = DatabaseUtils.prepare (database, FIND_TITLE_QUERY);
+
+        find_game_by_media_query = DatabaseUtils.prepare (database, FIND_GAME_BY_MEDIA_QUERY);
     }
 
     private string? serialize_extra_paths (Media media) {
@@ -581,6 +589,16 @@ private class Highscore.Database : Object {
 
         if (find_title_query.step () == Sqlite.ROW)
             return find_title_query.column_text (0);
+
+        return null;
+    }
+
+    public string? find_game_uid_from_media (Media media) throws Error {
+        find_game_by_media_query.reset ();
+        DatabaseUtils.bind_text (find_game_by_media_query, "$UID", media.uid);
+
+        if (find_game_by_media_query.step () == Sqlite.ROW)
+            return find_game_by_media_query.column_text (0);
 
         return null;
     }

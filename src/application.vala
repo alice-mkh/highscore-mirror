@@ -1,5 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+errordomain Highscore.RunGameError {
+    NOT_A_GAME,
+    MISSING_MEDIA,
+}
+
 public class Highscore.Application : Adw.Application {
     private bool games_loaded;
 
@@ -152,8 +157,7 @@ public class Highscore.Application : Adw.Application {
     }
 
     protected override void open (File[] files, string hint) {
-        foreach (var file in files)
-            run_file.begin (file);
+        run_files.begin (files);
     }
 
     private void on_open_action () {
@@ -162,7 +166,7 @@ public class Highscore.Application : Adw.Application {
 
     private async void open_action_do () {
         var dialog = new Gtk.FileDialog ();
-        File? file = null;
+        ListModel? files_model = null;
 
         var filters = new ListStore (typeof (Gtk.FileFilter));
         var filter = new Gtk.FileFilter ();
@@ -178,7 +182,7 @@ public class Highscore.Application : Adw.Application {
         dialog.title = _("Open Game");
 
         try {
-            file = yield dialog.open (active_window, null);
+            files_model = yield dialog.open_multiple (active_window, null);
         } catch (Gtk.DialogError e) {
             return;
         } catch (Error e) {
@@ -188,10 +192,15 @@ public class Highscore.Application : Adw.Application {
             return;
         }
 
-        if (file == null)
+        if (files_model == null)
             return;
 
-        run_file.begin (file);
+        File[] files = {};
+
+        for (uint i = 0; i < files_model.get_n_items (); i++)
+            files += files_model.get_item (i) as File;
+
+        yield run_files (files);
     }
 
     public bool try_focus_existing_window (Game game) {
@@ -214,9 +223,9 @@ public class Highscore.Application : Adw.Application {
         return false;
     }
 
-    private async void run_file (File file) {
-        Game game = null;
-        Error error = null;
+    private async void run_files (File[] files) {
+        Game? game = null;
+        Error? error = null;
 
         hold ();
 
@@ -228,12 +237,12 @@ public class Highscore.Application : Adw.Application {
 
         new Thread<void> ("game-load-thread", () => {
             try {
-                game = create_game_from_file (file);
+                game = create_game_from_files (files);
             } catch (Error e) {
                 error = e;
             }
 
-            run_file.callback ();
+            run_files.callback ();
         });
 
         yield;
@@ -306,32 +315,99 @@ public class Highscore.Application : Adw.Application {
         yield run_game_standalone (game);
     }
 
-    private Game create_game_from_file (File file) throws Error {
-        string mime_type = null;
+    private Game? create_game_from_files (File[] files) throws Error {
+        var library = Library.get_instance ();
 
-        var info = file.query_info (
+        Game game = null;
+
+        var info = files[0].query_info (
             FileAttribute.STANDARD_CONTENT_TYPE,
             NONE
         );
 
         var content_type = info.get_content_type ();
-        mime_type = ContentType.get_mime_type (content_type);
+        var mime_type = ContentType.get_mime_type (content_type);
 
         var platforms = PlatformRegister.get_register ().list_platforms_for_mime_type (mime_type);
-        Game game = null;
 
         foreach (var platform in platforms) {
-            var parser = GameParser.create (platform, file);
-
-            if (parser.parse ()) {
-                var media = parser.create_media ();
-
-                game = parser.create_game ({ media });
+            if (game != null)
                 break;
+
+            Media[]? media = null;
+            string[]? media_set = null;
+            GameParser? first_parser = null;
+
+            foreach (var file in files) {
+                var parser = GameParser.create (platform, file);
+
+                if (parser.parse ()) {
+                    var m = parser.create_media ();
+
+                    game = library.find_game_by_media (m);
+                    if (game != null)
+                        break;
+
+                    if (parser.get_incomplete ()) {
+                        if (media_set == null)
+                            media_set = parser.get_media_set ();
+
+                        if (media == null)
+                            media = new Media[media_set.length];
+
+                        for (int i = 0; i < media_set.length; i++) {
+                            if (media[i] == null && parser.current_media == media_set[i]) {
+                                media[i] = m;
+
+                                if (i == 0)
+                                    first_parser = parser;
+
+                                break;
+                            }
+                        }
+
+                        bool has_all_media = true;
+
+                        for (int i = 0; i < media.length; i++) {
+                            if (media[i] == null) {
+                                has_all_media = false;
+                                break;
+                            }
+                        }
+
+                        if (has_all_media) {
+                            game = first_parser.create_game (media);
+                            break;
+                        }
+                    } else {
+                        game = parser.create_game ({ m });
+                        break;
+                    }
+                }
+            }
+
+            if (game == null && media_set != null) {
+                string[] missing_media = {};
+
+                for (int i = 0; i < media_set.length; i++) {
+                    if (media[i] == null) {
+                        missing_media += _("Disc %d (%s)").printf (
+                            i + 1, media_set[i]
+                        );
+                    }
+                }
+
+                var joined = string.joinv (", ", missing_media);
+
+                throw new RunGameError.MISSING_MEDIA (
+                    _("Missing the following media: %s"), joined
+                );
             }
         }
 
-        var library = Library.get_instance ();
+        if (game == null)
+            throw new RunGameError.NOT_A_GAME (_("Unsupported format"));
+
         game.title = library.find_title (game) ?? game.default_title;
 
         game.cover = LibraryUtils.find_cover (game, null);

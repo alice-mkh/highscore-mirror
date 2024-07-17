@@ -451,6 +451,15 @@ public class Highscore.Library : Object {
     public string? find_title (Game game) throws Error {
         return database.find_game_title (game);
     }
+
+    public Game? find_game_by_media (Media media) throws Error {
+        var game_uid = database.find_game_uid_from_media (media);
+
+        if (game_uid == null)
+            return null;
+
+        return find_game_by_uid (game_uid);
+    }
 }
 
 private errordomain Highscore.LibraryError {

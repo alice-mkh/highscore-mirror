@@ -4,6 +4,9 @@ public class Highscore.GameParser : Object {
     public Platform platform { get; construct; }
     public File file { get; construct; }
 
+    public string? current_media { get; private set; }
+    private string[]? media_set;
+
     public GameParser (Platform platform, File file) {
         Object (platform: platform, file: file);
     }
@@ -12,7 +15,23 @@ public class Highscore.GameParser : Object {
         return true;
     }
 
+    protected void set_incomplete (string current_media, string[] media_set) {
+        this.current_media = current_media;
+        this.media_set = media_set;
+    }
+
+    public bool get_incomplete () {
+        return media_set != null;
+    }
+
+    public string[]? get_media_set () {
+        return media_set;
+    }
+
     public virtual string get_game_uid (Media[] media) throws Error {
+        assert (media_set == null);
+        assert (media.length == 1);
+
         return media[0].uid;
     }
 

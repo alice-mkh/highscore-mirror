@@ -13,6 +13,8 @@ public class Highscore.GameScanner : Object {
     private uint n_files;
     private uint n_scanned;
 
+    private HashTable<string, GameParser> media_set_parsers;
+
     public GameScanner (File library_dir, GameCallback callback) {
         this.library_dir = library_dir;
         this.callback = callback;
@@ -22,9 +24,12 @@ public class Highscore.GameScanner : Object {
         cancellable = new Cancellable ();
         n_files = 0;
         n_scanned = 0;
+        media_set_parsers = new HashTable<string, GameParser> (str_hash, str_equal);
 
         scan_directory (library_dir, count_file);
         scan_directory (library_dir, scan_file);
+
+        combine_media_sets ();
     }
 
     public void stop () {
@@ -91,6 +96,14 @@ public class Highscore.GameScanner : Object {
                 var parser = GameParser.create (platform, file);
 
                 if (parser.parse ()) {
+                    if (parser.get_incomplete ()) {
+                        if (parser.current_media in media_set_parsers)
+                            return;
+
+                        media_set_parsers[parser.current_media] = parser;
+                        return;
+                    }
+
                     var media = parser.create_media ();
 
                     game = parser.create_game ({ media });
@@ -117,5 +130,34 @@ public class Highscore.GameScanner : Object {
         game.cover = LibraryUtils.find_cover (game, cancellable);
 
         callback (game, n_files, n_scanned);
+    }
+
+    private void combine_media_sets () {
+        media_set_parsers.foreach_steal ((media_id, parser) => {
+            var media_set = parser.get_media_set ();
+
+            Media[] media = {};
+
+            foreach (var id in media_set) {
+                if (!(id in media_set_parsers))
+                    return true;
+
+                try {
+                    media += media_set_parsers[id].create_media ();
+                } catch (Error e) {
+                    critical ("Failed to create media: %s", e.message);
+                }
+            }
+
+            try {
+                var game = parser.create_game (media);
+
+                add_game (game);
+            } catch (Error e) {
+                critical ("Failed to create game: %s", e.message);
+            }
+
+            return true;
+        });
     }
 }
