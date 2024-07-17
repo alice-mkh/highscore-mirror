@@ -50,4 +50,46 @@ namespace Highscore.CdUtils {
         return false;
     }
 
+    public string get_disc_checksum (Mirage.Disc disc) throws Error {
+        var builder = new StringBuilder ();
+
+        disc.enumerate_sessions (session => {
+            return session.enumerate_tracks (track => {
+                try {
+                    uint32 crc = get_track_crc (track);
+
+                    if (crc == 0)
+                        return true;
+
+                    builder.append_printf ("%08x", crc);
+                } catch (Error e) {
+                    critical ("Failed to get track checksum: %s", e.message);
+                    return false;
+                }
+
+                return true;
+            });
+        });
+
+        return Checksum.compute_for_string (MD5, builder.free_and_steal ());
+    }
+
+    private uint32 get_track_crc (Mirage.Track track) throws Error {
+        int start = track.get_track_start ();
+        int length = track.layout_get_length ();
+
+        uint32 crc = 0;
+
+        for (int i = start; i < length; i++) {
+            var sector = track.get_sector (i, false);
+
+            uint8[] buffer;
+            if (!sector.get_data (out buffer))
+                continue;
+
+            crc = CrcUtils.calculate_crc32_fast (crc, buffer, true);
+        }
+
+        return crc;
+    }
 }

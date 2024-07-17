@@ -201,6 +201,8 @@ highscore_sources = [
   'utils/analog-utils.vala',
   'utils/cd-utils.vala',
   'utils/color-utils.vala',
+  'utils/crc-utils.c',
+  'utils/crc-utils.vala',
   'utils/filename.vala',
   'utils/file-utils.vala',
   'utils/fingerprint.vala',
