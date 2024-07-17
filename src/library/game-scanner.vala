@@ -1,30 +1,39 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.GameScanner : Object {
-    public delegate void GameCallback (Game game, uint n_files, uint n_scanned);
+    public delegate void ProgressCallback (uint n_files, uint n_scanned, uint n_games);
+    public delegate void GameCallback (Game game);
 
     private delegate void ScanFunc (File file, FileInfo info);
 
     private File library_dir;
-    private unowned GameCallback callback;
+    private unowned GameCallback game_cb;
+    private unowned ProgressCallback progress_cb;
 
     private Cancellable cancellable;
 
     private uint n_files;
     private uint n_scanned;
+    private uint n_games;
+
+    private Gee.TreeSet<string> mime_types;
 
     private HashTable<string, GameParser> media_set_parsers;
 
-    public GameScanner (File library_dir, GameCallback callback) {
+    public GameScanner (File library_dir, GameCallback game_cb, ProgressCallback progress_cb) {
         this.library_dir = library_dir;
-        this.callback = callback;
+        this.game_cb = game_cb;
+        this.progress_cb = progress_cb;
     }
 
     public void scan () {
         cancellable = new Cancellable ();
         n_files = 0;
         n_scanned = 0;
+        n_games = 0;
         media_set_parsers = new HashTable<string, GameParser> (str_hash, str_equal);
+
+        mime_types = PlatformRegister.get_register ().list_mime_types ();
 
         scan_directory (library_dir, count_file);
         scan_directory (library_dir, scan_file);
@@ -80,12 +89,23 @@ public class Highscore.GameScanner : Object {
     }
 
     private void count_file (File file, FileInfo info) {
+        var content_type = info.get_content_type ();
+        var mime_type = ContentType.get_mime_type (content_type);
+
+        if (!(mime_type in mime_types))
+            return;
+
         n_files++;
     }
 
     private void scan_file (File file, FileInfo info) {
         var content_type = info.get_content_type ();
         var mime_type = ContentType.get_mime_type (content_type);
+
+        if (!(mime_type in mime_types))
+            return;
+
+        n_scanned++;
 
         var register = PlatformRegister.get_register ();
         var platforms = register.list_platforms_for_mime_type (mime_type);
@@ -97,10 +117,13 @@ public class Highscore.GameScanner : Object {
 
                 if (parser.parse ()) {
                     if (parser.get_incomplete ()) {
-                        if (parser.current_media in media_set_parsers)
+                        if (parser.current_media in media_set_parsers) {
+                            report_progress ();
                             return;
+                        }
 
                         media_set_parsers[parser.current_media] = parser;
+                        report_progress ();
                         return;
                     }
 
@@ -119,17 +142,21 @@ public class Highscore.GameScanner : Object {
         }
 
         add_game (game);
+        report_progress ();
     }
 
     private void add_game (Game? game) {
-        n_scanned++;
-
         if (game == null)
             return;
 
         game.cover = LibraryUtils.find_cover (game, cancellable);
+        n_games++;
 
-        callback (game, n_files, n_scanned);
+        game_cb (game);
+    }
+
+    private void report_progress () {
+        progress_cb (n_files, n_scanned, n_games);
     }
 
     private void combine_media_sets () {
@@ -153,6 +180,7 @@ public class Highscore.GameScanner : Object {
                 var game = parser.create_game (media);
 
                 add_game (game);
+                report_progress ();
             } catch (Error e) {
                 critical ("Failed to create game: %s", e.message);
             }

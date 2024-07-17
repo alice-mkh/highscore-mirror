@@ -87,7 +87,7 @@ public class Highscore.Library : Object {
                 }
             }
 
-            var scanner = new GameScanner (library_dir, (game, files, scanned) => {
+            var scanner = new GameScanner (library_dir, game => {
                 if (game.uid in new_games_table)
                     return;
 
@@ -115,10 +115,10 @@ public class Highscore.Library : Object {
                 } catch (Error e) {
                     critical ("Failed to invalidate cover cache: %s", e.message);
                 }
-
-                AtomicUint.set (ref n_games, new_games.get_n_items ());
-                AtomicUint.set (ref n_files, files);
-                AtomicUint.set (ref n_scanned, scanned);
+            }, (n_f, n_s, n_g) => {
+                AtomicUint.set (ref n_games, n_g);
+                AtomicUint.set (ref n_files, n_f);
+                AtomicUint.set (ref n_scanned, n_s);
 
                 if (callback != null) {
                     Idle.add_once (() => {

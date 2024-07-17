@@ -55,7 +55,7 @@ private class Highscore.PlatformRegister : Object {
         return result;
     }
 
-    public string[] list_mime_types () {
+    public Gee.TreeSet<string> list_mime_types () {
         var values = platforms.get_values ();
         var ret = new Gee.TreeSet<string> ();
 
@@ -65,7 +65,7 @@ private class Highscore.PlatformRegister : Object {
             ret.add_all_array (mime_types);
         }
 
-        return ret.to_array ();
+        return ret;
     }
 
     private void init_platforms () {
