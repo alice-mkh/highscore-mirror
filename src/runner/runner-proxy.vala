@@ -4,6 +4,7 @@
 public interface Highscore.RunnerProxy : Object {
     public signal void redraw ();
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude);
+    public signal void current_media_changed (uint media);
 
     public abstract async void load_rom (string rom_path, string save_path) throws Error;
     public abstract async void start () throws Error;
@@ -17,6 +18,9 @@ public interface Highscore.RunnerProxy : Object {
     public abstract async void sync_save () throws Error;
     public abstract async void save_state (string path) throws Error;
     public abstract async void load_state (string path) throws Error;
+
+    public abstract async uint get_current_media () throws Error;
+    public abstract async void set_current_media (uint media) throws Error;
 
     public abstract async UnixInputStream get_input_buffer () throws Error;
     public abstract async UnixInputStream get_video_buffer () throws Error;

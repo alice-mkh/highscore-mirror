@@ -82,6 +82,7 @@ public class Highscore.Runner : Object {
 
     public Hs.Core core { get; private set; }
     public bool running { get; private set; }
+    public uint current_media { get; set; }
 
     public bool flipped { get; private set; }
 
@@ -108,6 +109,10 @@ public class Highscore.Runner : Object {
         this.core = core;
         this.video_buffer = video_buffer;
         this.input_buffer = input_buffer;
+
+        core.bind_property (
+            "current-media", this, "current-media", SYNC_CREATE | BIDIRECTIONAL
+        );
 
         frontend = new Frontend (this);
         core.frontend = frontend;

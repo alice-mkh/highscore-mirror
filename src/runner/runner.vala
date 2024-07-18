@@ -13,6 +13,9 @@ public class Highscore.Runner : Object {
 
     public signal void home_pressed ();
 
+    private uint last_current_media;
+    public uint current_media { get; set; }
+
     public bool block_redraw { get; set; }
 
     public Game game { get; construct; }
@@ -134,6 +137,24 @@ public class Highscore.Runner : Object {
         proxy.rumble.connect ((player, strong_magnitude, weak_magnitude) => {
             if (!paused)
                 input_handler.rumble (player, strong_magnitude, weak_magnitude);
+        });
+
+        proxy.current_media_changed.connect (media => {
+            last_current_media = current_media = media;
+        });
+
+        last_current_media = current_media = yield proxy.get_current_media ();
+
+        notify["current-media"].connect (() => {
+            if (last_current_media == current_media)
+                return;
+
+            last_current_media = current_media;
+
+            if (proxy == null)
+                return;
+
+            proxy.set_current_media.begin (current_media);
         });
 
         video_buffer.lock ();

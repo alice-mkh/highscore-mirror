@@ -4,6 +4,7 @@
 public class Highscore.RunnerServer : Object {
     public signal void redraw ();
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude);
+    public signal void current_media_changed (uint media);
 
     private Runner runner;
     private SharedVideoBuffer video_buffer;
@@ -34,6 +35,10 @@ public class Highscore.RunnerServer : Object {
 
         runner.rumble.connect ((player, strong_magnitude, weak_magnitude) => {
             rumble (player, strong_magnitude, weak_magnitude);
+        });
+
+        runner.notify["current-media"].connect (() => {
+            current_media_changed (runner.current_media);
         });
     }
 
@@ -100,5 +105,13 @@ public class Highscore.RunnerServer : Object {
 
     public async void load_state (string path) throws Error {
         yield runner.load_state (path);
+    }
+
+    public async uint get_current_media () throws Error {
+        return runner.current_media;
+    }
+
+    public async void set_current_media (uint media) throws Error {
+        runner.current_media = media;
     }
 }
