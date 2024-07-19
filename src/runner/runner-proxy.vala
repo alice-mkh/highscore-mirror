@@ -6,7 +6,7 @@ public interface Highscore.RunnerProxy : Object {
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude);
     public signal void current_media_changed (uint media);
 
-    public abstract async void load_rom (string rom_path, string save_path) throws Error;
+    public abstract async void load_rom (string[] rom_paths, string save_path) throws Error;
     public abstract async void start () throws Error;
     public abstract async void stop () throws Error;
     public abstract async void reset () throws Error;

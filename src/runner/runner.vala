@@ -47,6 +47,7 @@ public class Highscore.Runner : Object {
     private double aspect_ratio;
 
     private File save_location;
+    private File? combined_media_file;
     private bool loading_state;
 
     private Screen[] screens;
@@ -247,9 +248,11 @@ public class Highscore.Runner : Object {
         if (initial_snapshot != null)
             yield initial_snapshot.load_data (save_location);
 
-        yield proxy.load_rom (
-            game.get_media ()[0].file.get_path (), save_location.get_path ()
-        );
+        string[] rom_paths = {};
+        foreach (var media in game.get_media ())
+            rom_paths += media.file.get_path ();
+
+        yield proxy.load_rom (rom_paths, save_location.get_path ());
 
         yield delegate.after_load ();
 
@@ -271,6 +274,11 @@ public class Highscore.Runner : Object {
         if (save_location != null) {
             yield FileUtils.delete_recursively (save_location.get_parent ());
             save_location = null;
+        }
+
+        if (combined_media_file != null) {
+            yield combined_media_file.delete_async ();
+            combined_media_file = null;
         }
     }
 

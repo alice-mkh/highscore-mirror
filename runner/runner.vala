@@ -126,10 +126,10 @@ public class Highscore.Runner : Object {
         stop ();
     }
 
-    public void load_rom (string rom_path, string save_path) throws Error {
+    public void load_rom (string[] rom_paths, string save_path) throws Error {
         assert (!running);
 
-        core.load_rom (rom_path, save_path);
+        core.load_rom (rom_paths, save_path);
     }
 
     public void start () {

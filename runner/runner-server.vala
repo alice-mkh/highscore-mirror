@@ -59,8 +59,8 @@ public class Highscore.RunnerServer : Object {
         }
     }
 
-    public async void load_rom (string rom_path, string save_path) throws Error {
-        runner.load_rom (rom_path, save_path);
+    public async void load_rom (string[] rom_paths, string save_path) throws Error {
+        runner.load_rom (rom_paths, save_path);
     }
 
     public async void start () throws Error {
