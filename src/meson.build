@@ -120,6 +120,16 @@ highscore_sources = [
   'platforms/pc-engine-cd/pc-engine-cd-parser.vala',
   'platforms/pc-engine-cd/pc-engine-cd-proxy.vala',
 
+  'platforms/playstation/playstation-controls.vala',
+  'platforms/playstation/playstation-disc-sets.vala',
+  'platforms/playstation/playstation-disc-sets-data.vala',
+  'platforms/playstation/playstation-disc-switcher.vala',
+  'platforms/playstation/playstation-firmware-list.vala',
+  'platforms/playstation/playstation-overrides.vala',
+  'platforms/playstation/playstation-parser.vala',
+  'platforms/playstation/playstation-proxy.vala',
+  'platforms/playstation/playstation-runner-delegate.vala',
+
   'platforms/sega-genesis/sega-genesis-controls.vala',
 
   'platforms/sg-1000/sg-1000-controls.vala',

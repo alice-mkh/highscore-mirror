@@ -49,6 +49,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-snes-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-pc-engine-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-pc-engine-cd-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-playstation-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-turbografx-16-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-turbografx-16-cd-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-virtual-boy-symbolic.svg</file>
@@ -86,6 +87,7 @@
     <file preprocess="xml-stripblanks">platforms/nintendo-64/nintendo-64-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/pc-engine/pc-engine-properties.ui</file>
+    <file preprocess="xml-stripblanks">platforms/playstation/playstation-disc-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>
     <file>platforms/virtual-boy/virtual-boy.glsl</file>
 

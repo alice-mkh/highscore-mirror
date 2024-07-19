@@ -223,6 +223,19 @@ private class Highscore.PlatformRegister : Object {
         add_platform (platform);
 
         platform = new Platform (
+            PLAYSTATION,
+            "playstation",
+            _("PlayStation"),
+            "application/x-cue",
+            { "bin+cue" }
+        );
+        platform.controls_type = typeof (PlayStation.Controls);
+        platform.firmware_list_type = typeof (PlayStation.FirmwareList);
+        platform.parser_type = typeof (PlayStation.Parser);
+        platform.runner_delegate_type = typeof (PlayStation.RunnerDelegate);
+        add_platform (platform);
+
+        platform = new Platform (
             SEGA_GENESIS,
             "mega-drive",
             /* translators: known as "Mega Drive" in most of the world */

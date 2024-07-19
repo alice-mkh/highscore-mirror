@@ -9,6 +9,7 @@ runner_sources = [
   'platforms/nes.vala',
   'platforms/nintendo-64.vala',
   'platforms/pc-engine-cd.vala',
+  'platforms/playstation.vala',
   'platforms/sg-1000.vala',
 
   'core-module.vala',

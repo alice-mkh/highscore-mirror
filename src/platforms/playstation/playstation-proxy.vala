@@ -1,0 +1,6 @@
+// This file is part of Highscore. License: GPL-3.0+.
+
+[DBus (name = "app.drey.Highscore.Runner")]
+public interface Highscore.PlayStation.Proxy : Object {
+    public abstract async void set_bios_path (Hs.PlayStationBios bios, string path) throws Error;
+}
