@@ -77,6 +77,7 @@ public class Highscore.MediaSwitcher : Adw.Bin {
         for (uint i = 0; i < media.length; i++) {
             if (row == rows[i]) {
                 selected_media = i;
+                button.popdown ();
                 return;
             }
         }
