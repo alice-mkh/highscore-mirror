@@ -29,10 +29,10 @@ namespace Highscore.PlayStation.DiscSets {
 
         assert (index_entry.disc_set_index < DISC_SETS.length);
 
-        var @set = DISC_SETS[index_entry.disc_set_index];
+        var disc_set = DISC_SETS[index_entry.disc_set_index];
 
-        for (int i = 0; i < @set.n_discs; i++) {
-            int index = @set.disc_ids[i];
+        for (int i = 0; i < disc_set.n_discs; i++) {
+            int index = disc_set.disc_ids[i];
 
             assert (index < DISC_ID_INDEX.length);
 

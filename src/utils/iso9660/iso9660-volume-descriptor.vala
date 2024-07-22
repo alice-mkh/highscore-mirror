@@ -98,20 +98,20 @@ namespace Highscore.ISO9660 {
             owned get { return sanitize_string ((char[]) &data[776], 37); }
         }
 
-        public dec_datetime volume_creation_datetime {
-            get { return (dec_datetime?) &data[813]; }
+        public DecDateTime volume_creation_datetime {
+            get { return (DecDateTime?) &data[813]; }
         }
 
-        public dec_datetime volume_modification_datetime {
-            get { return (dec_datetime?) &data[830]; }
+        public DecDateTime volume_modification_datetime {
+            get { return (DecDateTime?) &data[830]; }
         }
 
-        public dec_datetime volume_expiration_datetime {
-            get { return (dec_datetime?) &data[847]; }
+        public DecDateTime volume_expiration_datetime {
+            get { return (DecDateTime?) &data[847]; }
         }
 
-        public dec_datetime volume_effective_datetime {
-            get { return (dec_datetime?) &data[864]; }
+        public DecDateTime volume_effective_datetime {
+            get { return (DecDateTime?) &data[864]; }
         }
 
         public uint8 file_structure_version {

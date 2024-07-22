@@ -31,25 +31,7 @@ namespace Highscore.ISO9660 {
             return int32.from_big_endian (data[1]);
     }
 
-    public struct int16_lsb_msb {
-        uint16 lsb;
-        uint16 msb;
-
-        public uint16 get () {
-            return (BYTE_ORDER == BIG_ENDIAN) ? msb : lsb;
-        }
-    }
-
-    public struct int32_lsb_msb {
-        uint32 lsb;
-        uint32 msb;
-
-        public uint32 get () {
-            return (BYTE_ORDER == BIG_ENDIAN) ? msb : lsb;
-        }
-    }
-
-    public struct dec_datetime {
+    public struct DecDateTime {
         uint8 data[17];
     }
 

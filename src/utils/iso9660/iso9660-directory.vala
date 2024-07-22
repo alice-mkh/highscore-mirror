@@ -3,7 +3,7 @@
 // Documentation: https://wiki.osdev.org/ISO_9660
 
 namespace Highscore.ISO9660 {
-    public struct directory_datetime {
+    public struct DirectoryDateTime {
         uint8 data[7];
 
         public uint years_since_1900 {
@@ -66,8 +66,8 @@ namespace Highscore.ISO9660 {
             get { return get_uint32_lsb_msb ((uint32[]) &data[10]); }
         }
 
-        public directory_datetime? datetime {
-            get { return (directory_datetime?) &data[18]; }
+        public DirectoryDateTime? datetime {
+            get { return (DirectoryDateTime?) &data[18]; }
         }
 
         public FileFlags flags {

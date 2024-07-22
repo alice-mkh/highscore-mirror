@@ -11,12 +11,22 @@ public class Highscore.PlayStation.Parser : GameParser {
         base (platform, file);
     }
 
+    private void ensure_disc_id_regex () {
+        if (disc_id_regex != null)
+            return;
+
+        try {
+            disc_id_regex = new Regex ("([A-Z]{3,4})[-_]?([0-9]{5,6})");
+        } catch (Error e) {
+            error (e.message);
+        }
+    }
+
     private string? get_disc_id_from_volume_id (owned string volume_id) {
         if (volume_id == "")
             return null;
 
-        if (disc_id_regex == null)
-            disc_id_regex = /([A-Z]{3,4})[-_]?(\d{5,6})/;
+        ensure_disc_id_regex ();
 
         volume_id = volume_id.ascii_up ();
 
@@ -45,8 +55,7 @@ public class Highscore.PlayStation.Parser : GameParser {
         boot_line = boot_line.replace (".", "");
         boot_line = boot_line.up ();
 
-        if (disc_id_regex == null)
-            disc_id_regex = /([A-Z]{3,4})[-_]?(\d{5,6})/;
+        ensure_disc_id_regex ();
 
         MatchInfo info;
         if (disc_id_regex.match (boot_line, 0, out info)) {

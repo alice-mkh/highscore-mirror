@@ -242,7 +242,10 @@ def scrape_list(url):
 
             title_cell = row.find_all('td', class_='col3')[0]
             title = title_cell.contents[0].strip().title()
-            title = title.replace("'S", "'s").replace('  ', ' ').replace("\n", '')
+            title = title.replace("'S", "'s")
+            title = title.replace('\n', '')
+            title = title.replace('\t', '')
+            title = title.replace('  ', ' ')
 
             lang_cell = row.find_all('td', class_='col4')[0]
             lang = lang_cell.contents[0].strip ();
