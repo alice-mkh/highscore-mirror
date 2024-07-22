@@ -1,18 +1,18 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 namespace Highscore.CdUtils {
-    public string[] get_bin_filenames (Mirage.Disc disc) {
+    public string[] get_disc_extra_paths (string original, Mirage.Disc disc) {
         var filenames = new Gee.TreeSet<string> ((a, b) => strcmp (a, b));
 
         disc.enumerate_sessions (session => {
             return session.enumerate_tracks (track => {
                 return track.enumerate_fragments (fragment => {
                     var main = fragment.main_data_get_filename ();
-                    if (main != null)
+                    if (main != null && main != original)
                         filenames.add (main);
 
                     var subchannel = fragment.subchannel_data_get_filename ();
-                    if (subchannel != null)
+                    if (subchannel != null && main != original)
                         filenames.add (subchannel);
 
                     return true;

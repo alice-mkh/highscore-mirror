@@ -123,7 +123,7 @@ public class Highscore.PlayStation.Parser : GameParser {
 
         disc_id = get_disc_id_from_volume_id (parser.volume_id);
         if (disc_id != null) {
-            data_paths = CdUtils.get_bin_filenames (disc);
+            data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
             ensure_checksum (disc);
             find_disc_set ();
 
@@ -135,7 +135,7 @@ public class Highscore.PlayStation.Parser : GameParser {
 
             disc_id = get_disc_id_from_system_cnf (system_cnf);
             if (disc_id != null) {
-                data_paths = CdUtils.get_bin_filenames (disc);
+                data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
                 ensure_checksum (disc);
                 find_disc_set ();
 
@@ -153,7 +153,7 @@ public class Highscore.PlayStation.Parser : GameParser {
 
         ensure_checksum (disc);
         disc_id = Overrides.get_disc_id (checksum);
-        data_paths = CdUtils.get_bin_filenames (disc);
+        data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
         find_disc_set ();
 
         return true;

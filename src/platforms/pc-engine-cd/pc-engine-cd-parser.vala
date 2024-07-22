@@ -27,7 +27,7 @@ public class Highscore.PcEngineCd.Parser : GameParser {
         if (!CdUtils.find_magic_string (track, CD_MAGIC_VALUE))
             return false;
 
-        data_paths = CdUtils.get_bin_filenames (disc);
+        data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
         return true;
     }
 
