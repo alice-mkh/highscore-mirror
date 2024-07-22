@@ -87,7 +87,6 @@
     <file preprocess="xml-stripblanks">platforms/nintendo-64/nintendo-64-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/pc-engine/pc-engine-properties.ui</file>
-    <file preprocess="xml-stripblanks">platforms/playstation/playstation-disc-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>
     <file>platforms/virtual-boy/virtual-boy.glsl</file>
 
@@ -105,6 +104,8 @@
     <file preprocess="xml-stripblanks">welcome/welcome-finish-page.ui</file>
     <file preprocess="xml-stripblanks">welcome/welcome-library-page.ui</file>
     <file preprocess="xml-stripblanks">welcome/welcome-start-page.ui</file>
+
+    <file preprocess="xml-stripblanks">widgets/media-switcher.ui</file>
 
     <file preprocess="xml-stripblanks">main-window.ui</file>
     <file preprocess="xml-stripblanks">properties-dialog.ui</file>

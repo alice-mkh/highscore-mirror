@@ -123,7 +123,6 @@ highscore_sources = [
   'platforms/playstation/playstation-controls.vala',
   'platforms/playstation/playstation-disc-sets.vala',
   'platforms/playstation/playstation-disc-sets-data.vala',
-  'platforms/playstation/playstation-disc-switcher.vala',
   'platforms/playstation/playstation-firmware-list.vala',
   'platforms/playstation/playstation-overrides.vala',
   'platforms/playstation/playstation-parser.vala',
@@ -231,6 +230,7 @@ highscore_sources = [
 
   'widgets/context-menu-bin.vala',
   'widgets/fade-in-spinner.vala',
+  'widgets/media-switcher.vala',
   'widgets/switch-icon.vala',
 
   'application.vala',

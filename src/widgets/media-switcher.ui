@@ -2,10 +2,9 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
-  <template class="HighscorePlayStationDiscSwitcher" parent="AdwBin">
+  <template class="HighscoreMediaSwitcher" parent="AdwBin">
     <property name="child">
       <object class="GtkMenuButton" id="button">
-        <property name="icon-name">media-optical-cd-symbolic</property>
         <property name="always-show-arrow">True</property>
         <property name="tooltip-text" translatable="yes">Switch Disc</property>
         <property name="popover">
