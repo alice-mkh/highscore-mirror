@@ -7,10 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-07-17 17:22+0000\n"
-"PO-Revision-Date: 2024-07-17 20:59+0300\n"
+"POT-Creation-Date: 2024-07-22 17:09+0000\n"
+"PO-Revision-Date: 2024-07-22 21:35+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
-"Language-Team: Ukrainian\n"
+"Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -422,7 +422,7 @@ msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:308
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -483,18 +483,18 @@ msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:308
+#: src/platforms/platform-register.vala:321
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:229
+#: src/platforms/platform-register.vala:242
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:239
+#: src/platforms/platform-register.vala:252
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -503,17 +503,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:254
+#: src/platforms/platform-register.vala:267
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:264
+#: src/platforms/platform-register.vala:277
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:290
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -763,6 +763,7 @@ msgstr "Y"
 #: src/platforms/nes/nes-controls.vala:21
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:33
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
+#: src/platforms/playstation/playstation-controls.vala:27
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:24
 #: src/platforms/super-nes/super-nes-controls.vala:25
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:29
@@ -847,16 +848,19 @@ msgstr "8BitDo"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
 #: src/platforms/pc-engine/pc-engine-controls.vala:22
 #: src/platforms/pc-engine/pc-engine-controls.vala:72
+#: src/platforms/playstation/playstation-controls.vala:26
 #: src/platforms/super-nes/super-nes-controls.vala:24
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:28
 msgid "Select"
 msgstr "Вибрати"
 
 #: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:150
+#: src/platforms/playstation/playstation-controls.vala:23
 msgid "L2"
 msgstr "L2"
 
 #: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:151
+#: src/platforms/playstation/playstation-controls.vala:25
 msgid "R2"
 msgstr "R2"
 
@@ -907,18 +911,22 @@ msgid "DualShock 4"
 msgstr "DualShock 4"
 
 #: src/gamepad/gamepad-type.vala:142
+#: src/platforms/playstation/playstation-controls.vala:20
 msgid "Circle"
 msgstr "Коло"
 
 #: src/gamepad/gamepad-type.vala:143
+#: src/platforms/playstation/playstation-controls.vala:21
 msgid "Cross"
 msgstr "Хрестик"
 
 #: src/gamepad/gamepad-type.vala:144
+#: src/platforms/playstation/playstation-controls.vala:18
 msgid "Triangle"
 msgstr "Трикутник"
 
 #: src/gamepad/gamepad-type.vala:145
+#: src/platforms/playstation/playstation-controls.vala:19
 msgid "Square"
 msgstr "Квадрат"
 
@@ -931,14 +939,16 @@ msgid "Options"
 msgstr "Параметри"
 
 #: src/gamepad/gamepad-type.vala:148
+#: src/platforms/playstation/playstation-controls.vala:22
 msgid "L1"
 msgstr "L1"
 
 #: src/gamepad/gamepad-type.vala:149
+#: src/platforms/playstation/playstation-controls.vala:24
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:154
+#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:228
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1166,6 +1176,11 @@ msgstr "Світлова рушниця"
 msgid "Pause"
 msgstr "Пауза"
 
+#: src/platforms/fds/fds-runner-delegate.vala:42
+#, c-format
+msgid "Side %c"
+msgstr "Сторона %c"
+
 #: src/platforms/game-boy/game-boy-controls.vala:8
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:8
 #: src/platforms/game-gear/game-gear-controls.vala:8
@@ -1176,6 +1191,7 @@ msgstr "Пауза"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:8
 #: src/platforms/pc-engine/pc-engine-controls.vala:11
 #: src/platforms/pc-engine/pc-engine-controls.vala:57
+#: src/platforms/playstation/playstation-controls.vala:10
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:10
 #: src/platforms/sg-1000/sg-1000-controls.vala:10
 #: src/platforms/super-nes/super-nes-controls.vala:10
@@ -1304,6 +1320,7 @@ msgstr "_Увімкнути межу"
 #: src/platforms/master-system/master-system-controls.vala:7
 #: src/platforms/nes/nes-controls.vala:7
 #: src/platforms/pc-engine/pc-engine-controls.vala:8
+#: src/platforms/playstation/playstation-controls.vala:7
 #: src/platforms/sg-1000/sg-1000-controls.vala:7
 #: src/platforms/super-nes/super-nes-controls.vala:7
 msgid "Pad"
@@ -1450,6 +1467,12 @@ msgstr "V"
 #: src/platforms/pc-engine/pc-engine-controls.vala:70
 msgid "VI"
 msgstr "VI"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:13
+#, c-format
+#| msgid "Disc %d (%s)"
+msgid "Disc %u"
+msgstr "Диск %u"
 
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:20
 msgid "C"
@@ -1783,6 +1806,11 @@ msgstr "Вітаємо у «Highscore»"
 msgid "_Continue"
 msgstr "П_родовжити"
 
+#: src/widgets/media-switcher.ui:9
+#| msgid "Switches"
+msgid "Switch Disc"
+msgstr "Перемкнути диск"
+
 #: src/application.vala:33
 msgid "Launch the game with specified uid"
 msgstr "Запустити гру з вказаним UID"
@@ -1818,7 +1846,6 @@ msgstr "Не знайдено відповідної платформи"
 
 #: src/application.vala:394
 #, c-format
-#| msgid "Disc %d"
 msgid "Disc %d (%s)"
 msgstr "Диск %d (%s)"
 
