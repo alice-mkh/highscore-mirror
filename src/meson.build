@@ -204,7 +204,7 @@ highscore_sources = [
   'utils/iso9660/iso9660-directory.vala',
   'utils/iso9660/iso9660-parser.vala',
   'utils/iso9660/iso9660-path-table.vala',
-  'utils/iso9660/iso9660-types.vala',
+  'utils/iso9660/iso9660-utils.vala',
   'utils/iso9660/iso9660-volume-descriptor.vala',
 
   'utils/analog-utils.vala',

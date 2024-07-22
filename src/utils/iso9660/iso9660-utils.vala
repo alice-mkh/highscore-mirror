@@ -31,10 +31,6 @@ namespace Highscore.ISO9660 {
             return int32.from_big_endian (data[1]);
     }
 
-    public struct DecDateTime {
-        uint8 data[17];
-    }
-
     public string sanitize_string (char[] str, int length = -1) {
         if (length < 0)
             length = str.length;

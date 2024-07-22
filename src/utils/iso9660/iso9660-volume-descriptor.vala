@@ -3,6 +3,10 @@
 // Documentation: https://wiki.osdev.org/ISO_9660
 
 namespace Highscore.ISO9660 {
+    public struct DecDateTime {
+        uint8 data[17];
+    }
+
     public struct VolumeDescriptor {
         uint8 data[2048];
 
