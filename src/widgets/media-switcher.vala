@@ -47,6 +47,7 @@ public class Highscore.MediaSwitcher : Adw.Bin {
                 xalign = 0,
                 ellipsize = END,
             };
+            label.add_css_class ("numeric");
 
             var check = new Gtk.Image.from_icon_name ("object-select-symbolic") {
                 opacity = (i == selected_media) ? 1 : 0,

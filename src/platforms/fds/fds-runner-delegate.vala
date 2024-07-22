@@ -34,13 +34,21 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
     }
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {
-        var disk_switcher = new DiskSwitcher ();
+        if (n_sides < 2)
+            return base.create_header_widget (view);
 
-        bind_property ("n-sides", disk_switcher, "n-sides", SYNC_CREATE);
-        bind_property ("side", disk_switcher, "side", SYNC_CREATE | BIDIRECTIONAL);
+        string[] sides = {};
+        for (uint i = 0; i < n_sides; i++)
+            sides += _("Side %c").printf ('A' + (int) i);
+
+        var switcher = new MediaSwitcher (FLOPPY, sides);
+
+        switcher.track_fullscreen (view);
+
+        bind_property ("side", switcher, "selected-media", SYNC_CREATE | BIDIRECTIONAL);
 
         var box = new Gtk.Box (HORIZONTAL, 6);
-        box.append (disk_switcher);
+        box.append (switcher);
         box.append (base.create_header_widget (view));
 
         return box;

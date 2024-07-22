@@ -60,7 +60,6 @@ highscore_sources = [
   'platforms/atari-7800/atari-7800-runner-delegate.vala',
   'platforms/atari-7800/atari-7800-switch-menu.vala',
 
-  'platforms/fds/fds-disk-switcher.vala',
   'platforms/fds/fds-firmware-list.vala',
   'platforms/fds/fds-proxy.vala',
   'platforms/fds/fds-runner-delegate.vala',
