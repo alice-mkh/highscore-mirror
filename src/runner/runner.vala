@@ -233,7 +233,7 @@ public class Highscore.Runner : Object {
 
         var list = game.platform.firmware_list;
         if (list != null) {
-            foreach (var f in list.get_firmware ()) {
+            foreach (var f in list.list_firmware ()) {
                 var file = f.get_file ();
 
                 if (file.query_exists ())

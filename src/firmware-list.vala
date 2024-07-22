@@ -11,8 +11,16 @@ public abstract class Highscore.FirmwareList : Object {
         firmware = {};
     }
 
-    public Firmware[] get_firmware () {
+    public Firmware[] list_firmware () {
         return firmware;
+    }
+
+    public Firmware? get_firmware (string id) {
+        foreach (var f in firmware) {
+            if (f.id == id)
+                return f;
+        }
+        return null;
     }
 
     protected void add_firmware (Firmware firmware) {

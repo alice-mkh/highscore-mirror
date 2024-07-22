@@ -112,6 +112,7 @@ highscore_sources = [
   'platforms/nintendo-ds/nintendo-ds-screen-set.vala',
 
   'platforms/pc-engine/pc-engine-controls.vala',
+  'platforms/pc-engine/pc-engine-parser.vala',
   'platforms/pc-engine/pc-engine-properties.vala',
   'platforms/pc-engine/pc-engine-runner-delegate.vala',
 

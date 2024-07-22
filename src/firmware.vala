@@ -72,10 +72,17 @@ public class Highscore.Firmware : Object {
         throw new FirmwareError.WRONG_SHA512 ("Wrong checksum");
    }
 
-    public bool matches (string md5, string sha512) {
+    public bool matches (string? md5, string? sha512) {
+        assert (md5 != null || sha512 != null);
+
         foreach (var checksum in checksums) {
-            if (checksum.md5 == md5 && checksum.sha512 == sha512)
-                return true;
+            if (md5 != null && checksum.md5 != md5)
+                return false;
+
+            if (sha512 != null && checksum.sha512 != sha512)
+                return false;
+
+            return true;
         }
 
         return false;

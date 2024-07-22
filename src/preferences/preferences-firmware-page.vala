@@ -72,7 +72,7 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
             if (list == null)
                 continue;
 
-            var firmware = list.get_firmware ();
+            var firmware = list.list_firmware ();
 
             if (firmware.length == 0)
                 continue;
