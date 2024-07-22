@@ -54,6 +54,8 @@ src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala
 src/platforms/pc-engine/pc-engine-controls.vala
 src/platforms/pc-engine/pc-engine-properties.ui
 src/platforms/playstation/playstation-controls.vala
+src/platforms/playstation/playstation-disc-switcher.ui
+src/platforms/playstation/playstation-runner-delegate.vala
 src/platforms/sega-genesis/sega-genesis-controls.vala
 src/platforms/sg-1000/sg-1000-controls.vala
 src/platforms/sg-1000/sg-1000-runner-delegate.vala
