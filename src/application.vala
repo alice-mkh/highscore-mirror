@@ -157,7 +157,9 @@ public class Highscore.Application : Adw.Application {
     }
 
     protected override void open (File[] files, string hint) {
+        hold ();
         run_files.begin (files);
+        release ();
     }
 
     private void on_open_action () {
@@ -223,7 +225,7 @@ public class Highscore.Application : Adw.Application {
         return false;
     }
 
-    private async void run_files (File[] files) {
+    private async void run_files (owned File[] files) {
         Game? game = null;
         Error? error = null;
 
@@ -315,7 +317,7 @@ public class Highscore.Application : Adw.Application {
         yield run_game_standalone (game);
     }
 
-    private Game? create_game_from_files (File[] files) throws Error {
+    private Game? create_game_from_files (File[] files) throws Error requires (files.length > 0) {
         var library = Library.get_instance ();
 
         Game game = null;
