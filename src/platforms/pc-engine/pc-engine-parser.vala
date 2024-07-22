@@ -24,7 +24,7 @@ public class Highscore.PcEngine.Parser : GameParser {
         return true;
     }
 
-    public virtual string get_media_uid () throws Error {
+    public override string get_media_uid () throws Error {
         return fingerprint;
     }
 }
