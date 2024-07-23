@@ -466,7 +466,7 @@ private class Highscore.Database : Object {
                 media += create_media (media_uid, path, extra_paths);
             } catch (DatabaseError.INVALID_GAME error) {
                 debug ("Couldn't load media %s: %s", media_uid, error.message);
-                invalid_games += uid;
+                invalid_games += new_uid;
             }
         }
 
