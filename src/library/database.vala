@@ -427,7 +427,7 @@ private class Highscore.Database : Object {
         while (list_games_query.step () == Sqlite.ROW) {
             var new_uid = list_games_query.column_text (0);
 
-            if (uid != null && new_uid != uid) {
+            if (uid != null && new_uid != uid && !(uid in invalid_games)) {
                 try {
                     var game = create_game (
                         media, uid, title, default_title, platform_id, metadata
