@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-04-30 17:02+0000\n"
-"PO-Revision-Date: 2024-05-03 09:26+0200\n"
+"POT-Creation-Date: 2024-07-22 17:09+0000\n"
+"PO-Revision-Date: 2024-07-24 16:40+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -32,7 +32,7 @@ msgstr "Določa, kateri model Game Boy uporabiti za to igro."
 
 #: data/platforms/game-boy.gschema.xml:20
 msgid "Palette"
-msgstr "Palete"
+msgstr "Paleta"
 
 #: data/platforms/game-boy.gschema.xml:21
 msgid "Determines the game's palette."
@@ -54,6 +54,46 @@ msgstr "Zvok FM"
 #: data/platforms/master-system.gschema.xml:7
 msgid "Whether to enable FM audio"
 msgstr "Ali želite omogočiti zvok FM"
+
+#: data/platforms/nintendo-64.gschema.xml:12
+msgid "Pak 1"
+msgstr "Pak 1"
+
+#: data/platforms/nintendo-64.gschema.xml:13
+#, fuzzy
+#| msgid "Determines which Game Boy model to use for this game."
+msgid "Determines which controller accessory to use for player 1."
+msgstr "Določa, kateri model Game Boy uporabiti za to igro."
+
+#: data/platforms/nintendo-64.gschema.xml:17
+msgid "Pak 2"
+msgstr "Pak 2"
+
+#: data/platforms/nintendo-64.gschema.xml:18
+#, fuzzy
+#| msgid "Determines which Game Boy model to use for this game."
+msgid "Determines which controller accessory to use for player 2."
+msgstr "Določa, kateri model Game Boy uporabiti za to igro."
+
+#: data/platforms/nintendo-64.gschema.xml:22
+msgid "Pak 3"
+msgstr "Pak 3"
+
+#: data/platforms/nintendo-64.gschema.xml:23
+#, fuzzy
+#| msgid "Determines which Game Boy model to use for this game."
+msgid "Determines which controller accessory to use for player 3."
+msgstr "Določa, kateri model Game Boy uporabiti za to igro."
+
+#: data/platforms/nintendo-64.gschema.xml:27
+msgid "Pak 4"
+msgstr "Pak 4"
+
+#: data/platforms/nintendo-64.gschema.xml:28
+#, fuzzy
+#| msgid "Determines which Game Boy model to use for this game."
+msgid "Determines which controller accessory to use for player 4."
+msgstr "Določa, kateri model Game Boy uporabiti za to igro."
 
 #: data/platforms/nintendo-ds.gschema.xml:13
 msgid "Layout Mode"
@@ -139,290 +179,446 @@ msgstr "Zasukano"
 msgid "Whether to show the game in portrait orientation"
 msgstr "Ali prikazati igro v pokončni usmerjenosti"
 
-#: data/org.gnome.World.Highscore2.desktop.in.in:3
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:11 runner/main.vala:11
-#: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:54
+#: data/app.drey.Highscore.desktop.in.in:3
+#: data/app.drey.Highscore.metainfo.xml.in.in:11 runner/main.vala:11
+#: src/library/library-page.ui:103 src/main-window.ui:6 src/main-window.vala:54
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "Visok rezultat"
 
-#: data/org.gnome.World.Highscore2.desktop.in.in:4
+#: data/app.drey.Highscore.desktop.in.in:4
 msgid "Retro game player"
 msgstr "Igralnik retro videoiger"
 
-#: data/org.gnome.World.Highscore2.desktop.in.in:5
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:12
+#: data/app.drey.Highscore.desktop.in.in:5
+#: data/app.drey.Highscore.metainfo.xml.in.in:12
 msgid "Play retro games"
 msgstr "Igrajte retro igre"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.World.Highscore2.desktop.in.in:7
+#: data/app.drey.Highscore.desktop.in.in:7
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;igra;videoigra;igralec;zabava;igralnik;igranje;retro;"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:6
+#: data/app.drey.Highscore.gschema.xml:6
 msgid "Library Directory"
 msgstr "Mapa knjižnice"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:7
+#: data/app.drey.Highscore.gschema.xml:7
 msgid "The directory containing the game library."
 msgstr "Mapa, ki vsebuje knjižnico iger."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:11
+#: data/app.drey.Highscore.gschema.xml:11
 #: src/preferences/preferences-general-page.ui:30
+#, fuzzy
+msgid "Show Empty Platforms"
+msgstr "Pokaži prazne platforme"
+
+#: data/app.drey.Highscore.gschema.xml:12
+#, fuzzy
+msgid "Whether to show platforms with no found games in the sidebar."
+msgstr "Ali naj v stranski vrstici prikažete platforme brez najdenih iger."
+
+#: data/app.drey.Highscore.gschema.xml:16
+#: src/preferences/preferences-general-page.ui:41
 msgid "Pause When Inactive"
 msgstr "Premor ob neaktivnosti"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:12
+#: data/app.drey.Highscore.gschema.xml:17
 msgid "Whether to pause the game when the window is not focused."
 msgstr "Ali želite začasno ustaviti igro, ko okno nima pozornosti."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:16
-#: src/preferences/preferences-general-page.ui:36
+#: data/app.drey.Highscore.gschema.xml:21
+#: src/preferences/preferences-general-page.ui:47
 msgid "Load State on Startup"
 msgstr "Naloži stanje ob zagonu"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:17
+#: data/app.drey.Highscore.gschema.xml:22
 msgid "Whether to load the last save state when starting a game."
 msgstr "Ali želite naložiti zadnje shranjeno stanje ob zagonu igre."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:21
-#: src/preferences/preferences-general-page.ui:47
+#: data/app.drey.Highscore.gschema.xml:26
+#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:92
+msgid "Autosave"
+msgstr "Samodejno shranjevanje"
+
+#: data/app.drey.Highscore.gschema.xml:27
+#, fuzzy
+msgid "Whether to automatically take a snapshot every few minutes."
+msgstr "Ali naj samodejno posnamete posnetek vsakih nekaj minut."
+
+#: data/app.drey.Highscore.gschema.xml:31
+#: src/preferences/preferences-general-page.ui:65
 msgid "Bilinear Filtering"
 msgstr "Bilinearno filtriranje"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:22
+#: data/app.drey.Highscore.gschema.xml:32
 msgid "Whether to smooth the game view."
 msgstr "Ali gladiti pogled igre."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:28 src/properties-dialog.ui:117
+#: data/app.drey.Highscore.gschema.xml:36
+#: src/preferences/preferences-input-page.ui:11
+msgid "Gamepads"
+msgstr "Igralne konzole"
+
+#: data/app.drey.Highscore.gschema.xml:37
+msgid "List of gamepads."
+msgstr "Seznam igralnih konzol."
+
+#: data/app.drey.Highscore.gschema.xml:41
+#: src/preferences/preferences-input-page.ui:40
+msgid "Controllers"
+msgstr "Nadzorniki"
+
+#: data/app.drey.Highscore.gschema.xml:42
+#, fuzzy
+msgid ""
+"Controllers for each player, as a string array. The possible values are: "
+"'auto', 'none', 'keyboard' or a gamepad's guid"
+msgstr ""
+"Krmilniki za vsakega igralca, kot niz nizov. Možne vrednosti so: "
+"»samodejno«, »none«, »tipkovnica« ali vodnik igralne ploščice"
+
+#: data/app.drey.Highscore.gschema.xml:48 src/properties-dialog.ui:163
 msgid "Interframe Blending"
 msgstr "Zlivanje med sličicami"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:29
+#: data/app.drey.Highscore.gschema.xml:49
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Ali simulirati prikazovanje zakasnitve slikovnih točk zaslona za igre, ki se "
 "zanašajo nanje."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:41
-msgid "Gamepad type"
+#: data/app.drey.Highscore.gschema.xml:61
+#: src/gamepad/gamepad-mapping-view.ui:12
+msgid "Name"
+msgstr "Ime"
+
+#: data/app.drey.Highscore.gschema.xml:62
+msgid "Determines the gamepad's name."
+msgstr "Določa ime igralne konzole."
+
+#: data/app.drey.Highscore.gschema.xml:66
+msgid "Gamepad Type"
 msgstr "Vrsta igralne konzole"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:42
+#: data/app.drey.Highscore.gschema.xml:67
 msgid "Determines the gamepad layout and button labels."
 msgstr "Določa postavitev igralne konzole in oznak gumbov."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:48
+#: data/app.drey.Highscore.gschema.xml:73
 msgid "Main window maximized"
 msgstr "Razpeto glavno okno"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:49
+#: data/app.drey.Highscore.gschema.xml:74
 msgid "Last maximized state for the main window."
 msgstr "Zadnje razpeto stanje glavnega okna."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:53
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Main window width"
 msgstr "Širina glavnega okna"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:54
+#: data/app.drey.Highscore.gschema.xml:79
 msgid "Last width for the main window."
 msgstr "Zadnja širina glavnega okna."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:58
+#: data/app.drey.Highscore.gschema.xml:83
 msgid "Main window height"
 msgstr "Višina glavnega okna"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:59
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Last height for the main window."
 msgstr "Zadnja višina glavnega okna."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:63
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Main window fullscreen"
 msgstr "Glavno okno v celozaslonskem načinu"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:64
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Whether the main window is fullscreen."
 msgstr "Ali je glavno okno celozaslonsko."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:68
+#: data/app.drey.Highscore.gschema.xml:93
 msgid "Secondary window maximized"
 msgstr "Razpeto sekundarno okno"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:69
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Last maximized state for secondary windows."
 msgstr "Zadnje razpeto stanje za sekundarna okna."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:73
+#: data/app.drey.Highscore.gschema.xml:98
 msgid "Secondary window width"
 msgstr "Širina sekundarnega okna"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:74
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Last width for secondary windows."
 msgstr "Zadnja širina za sekundarna okna."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:103
 msgid "Secondary window height"
 msgstr "Višina sekundarnega okna"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Last height for secondary windows."
 msgstr "Zadnja višina za sekundarna okna."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:108
 msgid "Secondary window fullscreen"
 msgstr "Sekundarno okno v celozaslonskem načinu"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Whether the secondary window is fullscreen."
 msgstr "Ali naj bo sekundarno okno v celozaslonskem načinu."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:113
 msgid "Secondary window monitor"
 msgstr "Zaslon za sekundarno okno"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Zaslon, na katerem so sekundarna okna na celotnem zaslonu."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:118
 msgid "Standalone window maximized"
 msgstr "Razpeto samostojno okno"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "Last maximized state for standalone windows."
 msgstr "Zadnje razpeto stanje za samostojna okna."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:123
 msgid "Standalone window width"
 msgstr "Samostojna širina oken"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Last width for standalone windows."
 msgstr "Zadnja širina za samostojna okna."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:128
 msgid "Standalone window height"
 msgstr "Višina samostojnega okna"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Last height for standalone windows."
 msgstr "Zadnja višina za samostojna okna."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:133
 msgid "Standalone window fullscreen"
 msgstr "Samostojno okno v celozaslonskem načinu"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Whether the standalone window is fullscreen."
 msgstr "Ali je samostojno okno celozaslonsko."
 
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:15
+#: data/app.drey.Highscore.metainfo.xml.in.in:15
 msgid "No description"
 msgstr "Brez opisa"
 
-#: src/display/display-page.ui:50 src/display/display-page.ui:116
-#: src/library/library-page.ui:6
+#: search-provider/platform-list.vala:9 src/platforms/platform-register.vala:75
+msgid "Atari 2600"
+msgstr "Atari 2600"
+
+#: search-provider/platform-list.vala:10
+#: src/platforms/platform-register.vala:86
+msgid "Atari 7800"
+msgstr "Atari 7800"
+
+#. translators: only released in eastern Asia
+#: search-provider/platform-list.vala:11
+#: src/platforms/platform-register.vala:308
+msgid "Famicom Disk System"
+msgstr "Sistem Famicom"
+
+#: search-provider/platform-list.vala:12
+#: src/platforms/game-boy/game-boy-model.vala:44
+#: src/platforms/game-boy/game-boy-palette.vala:16
+#: src/platforms/platform-register.vala:97
+msgid "Game Boy"
+msgstr "Game Boy"
+
+#: search-provider/platform-list.vala:13
+#: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/platform-register.vala:115
+msgid "Game Boy Advance"
+msgstr "Game Boy Advance"
+
+#: search-provider/platform-list.vala:14
+#: src/platforms/platform-register.vala:126
+msgid "Game Gear"
+msgstr "Game Gear"
+
+#. translators: also known as "Sega Mark III" in eastern Asia
+#: search-provider/platform-list.vala:15
+#: src/platforms/master-system/master-system-properties.ui:8
+#: src/platforms/platform-register.vala:137
+msgid "Master System"
+msgstr "Master System"
+
+#: search-provider/platform-list.vala:16
+#: src/platforms/platform-register.vala:149
+msgid "Neo Geo Pocket"
+msgstr "Neo Geo Pocket"
+
+#. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
+#. is used instead of "Nintendo Entertainment System" because the
+#. full name doesn't fit into the sidebar
+#: search-provider/platform-list.vala:17
+#: src/platforms/platform-register.vala:165
+msgid "Nintendo (NES)"
+msgstr "Nintendo (NES)"
+
+#: search-provider/platform-list.vala:18
+#: src/platforms/platform-register.vala:181
+msgid "Nintendo 64"
+msgstr "Nintendo 64"
+
+#: search-provider/platform-list.vala:19
+#: src/platforms/platform-register.vala:195
+msgid "Nintendo DS"
+msgstr "Nintendo DS"
+
+#. translators: known as "PC Engine" in eastern Asia and France
+#: search-provider/platform-list.vala:20
+#: src/platforms/pc-engine/pc-engine-properties.ui:8
+#: src/platforms/platform-register.vala:210
+msgid "TurboGrafx-16"
+msgstr "TurboGrafx-16"
+
+#. translators: known as "CD-ROM²" in eastern Asia and France
+#: search-provider/platform-list.vala:21
+#: src/platforms/platform-register.vala:321
+msgid "TurboGrafx-CD"
+msgstr "TurboGrafx-CD"
+
+#. translators: known as "Mega Drive" in most of the world
+#: search-provider/platform-list.vala:22
+#: src/platforms/platform-register.vala:242
+msgid "Sega Genesis"
+msgstr "Sega Genesis"
+
+#: search-provider/platform-list.vala:23
+#: src/platforms/platform-register.vala:252
+msgid "SG-1000"
+msgstr "SG-1000"
+
+#. translators: known as "Super Famicom" in eastern Asia.
+#. "Super Nintendo (SNES)" is used instead of
+#. "Super Nintendo Entertainment System" because the full name
+#. doesn't fit into the sidebar
+#: search-provider/platform-list.vala:24
+#: src/platforms/platform-register.vala:267
+msgid "Super Nintendo (SNES)"
+msgstr "Super Nintendo (SNES)"
+
+#: search-provider/platform-list.vala:25
+#: src/platforms/platform-register.vala:277
+msgid "Virtual Boy"
+msgstr "Virtual Boy"
+
+#: search-provider/platform-list.vala:26
+#: src/platforms/platform-register.vala:290
+msgid "WonderSwan"
+msgstr "WonderSwan"
+
+#: src/display/display-page.ui:89 src/display/display-page.ui:155
+#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:11
 msgid "Library"
 msgstr "Knjižnica"
 
-#: src/display/display-page.ui:53 src/display/display-page.ui:119
-#: src/library/library-page.vala:517
+#: src/display/display-page.ui:92 src/display/display-page.ui:158
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:624
+#: src/library/library-page.vala:627
 msgid "Back"
 msgstr "Nazaj"
 
-#: src/display/display-page.ui:64 src/display/display-page.ui:130
+#: src/display/display-page.ui:103 src/display/display-page.ui:169
 msgid "_Add to Library"
 msgstr "_Dodaj v knjižnico"
 
-#: src/display/display-page.ui:75 src/display/display-page.ui:146
-#: src/display/secondary-window.ui:37 src/display/secondary-window.ui:76
+#: src/display/display-page.ui:114 src/display/display-page.ui:185
+#: src/display/secondary-window.ui:34 src/display/secondary-window.ui:73
 msgid "Restore"
 msgstr "Obnovi"
 
-#: src/display/display-page.ui:95 src/display/display-page.ui:168
-#: src/display/secondary-window.ui:50 src/display/secondary-window.ui:91
+#: src/display/display-page.ui:134 src/display/display-page.ui:207
+#: src/display/secondary-window.ui:47 src/display/secondary-window.ui:88
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
-#: src/display/display-page.ui:260 src/display/display-page.ui:288
+#: src/display/display-page.ui:296 src/display/display-page.ui:324
 msgid "_Reset"
 msgstr "Po_nastavi"
 
-#: src/display/display-page.ui:265 src/display/display-page.ui:293
+#: src/display/display-page.ui:301 src/display/display-page.ui:329
 msgid "_Snapshots"
 msgstr "Zajemi zaslonske slike"
 
-#: src/display/display-page.ui:272 src/display/display-page.ui:300
-#: src/display/secondary-window.ui:169
+#: src/display/display-page.ui:308 src/display/display-page.ui:336
+#: src/display/secondary-window.ui:158
 msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
-#: src/display/display-page.ui:279 src/display/display-page.ui:307
+#: src/display/display-page.ui:315 src/display/display-page.ui:343
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "_Lastnosti"
 
-#: src/display/display-page.ui:314 src/library/library-page.ui:272
-#: src/standalone-window.ui:48
+#: src/display/display-page.ui:350 src/library/library-page.ui:286
+#: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "_Odpri igro"
 
-#: src/display/display-page.ui:320 src/library/library-page.ui:284
-#: src/standalone-window.ui:54
+#: src/display/display-page.ui:356 src/library/library-page.ui:298
+#: src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "_Možnosti"
 
-#: src/display/display-page.ui:324 src/library/library-page.ui:288
-#: src/standalone-window.ui:58
+#: src/display/display-page.ui:360 src/library/library-page.ui:302
+#: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: src/display/display-page.ui:328 src/library/library-page.ui:292
-#: src/standalone-window.ui:62
+#: src/display/display-page.ui:364 src/library/library-page.ui:306
+#: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
 
-#: src/display/display-page.vala:268
+#: src/display/display-page.vala:314
 msgid "Failed to load save state"
 msgstr "Nalaganje shranjenega stanja ni uspelo"
 
-#: src/display/display-page.vala:358 src/display/display-page.vala:402
-#: src/standalone-window.vala:46
+#: src/display/display-page.vala:406 src/display/display-page.vala:456
+#: src/standalone-window.vala:52
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:359
+#: src/display/display-page.vala:407
 msgid "No matching core found"
 msgstr "Ujemajoče se jedro ni najdeno"
 
-#: src/display/display-page.vala:374 src/display/secondary-window.vala:165
+#: src/display/display-page.vala:424 src/display/secondary-window.vala:165
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:403
+#: src/display/display-page.vala:457
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:421
+#: src/display/display-page.vala:475
 msgid "Failed to load state"
 msgstr "Nalaganje shranjenega stanja ni uspelo"
 
-#: src/display/display-page.vala:423
-msgid "Failed to reset game"
-msgstr "Ponastavitev igre ni uspela"
-
-#: src/display/display-page.vala:511 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:551 src/display/secondary-window.vala:117
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:513 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:553 src/display/secondary-window.vala:119
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:536 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:577 src/display/secondary-window.vala:131
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -430,18 +626,361 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:565
+#: src/display/display-page.vala:606
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/display-page.vala:606
-msgid "Snapshots"
-msgstr "Zajemi zaslonske slike"
-
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
 msgstr "Shrani zajeto sliko zaslona"
+
+#: src/gamepad/gamepad-map-button-popover.vala:15
+#, c-format
+msgid "Press the %s button"
+msgstr "Pritisnite gumb %s"
+
+#: src/gamepad/gamepad-map-button-section.vala:42
+#: src/gamepad/gamepad-map-stick-section.vala:47
+msgid "_Unset"
+msgstr "Odstrani nastavitev"
+
+#: src/gamepad/gamepad-map-dpad-popover.vala:17
+#, c-format
+msgid "Press %s"
+msgstr "Pritisnite %s"
+
+#: src/gamepad/gamepad-map-stick-popover.vala:61
+msgid "Horizontal"
+msgstr "Vodoravno"
+
+#: src/gamepad/gamepad-map-stick-popover.vala:61
+#, fuzzy
+msgid "Move the stick horizontally"
+msgstr "Premikanje palice vodoravno"
+
+#: src/gamepad/gamepad-map-stick-popover.vala:66
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
+msgid "Vertical"
+msgstr "Navpična"
+
+#: src/gamepad/gamepad-map-stick-popover.vala:71
+msgid "Press"
+msgstr "Pritisni"
+
+#: src/gamepad/gamepad-map-stick-popover.vala:71
+msgid "Press the stick"
+msgstr "Pritisnite palico"
+
+#: src/gamepad/gamepad-mapping-view.ui:17
+msgid "Type"
+msgstr "Vrsta"
+
+#: src/gamepad/gamepad-mapping-view.ui:38
+#, fuzzy
+msgid "Click on the controls to remap them"
+msgstr "Kliknite kontrolnike, da jih preslikate"
+
+#: src/gamepad/gamepad-mapping-view.ui:48
+#, fuzzy
+msgid "Connect the gamepad to remap controls"
+msgstr "Priključite igralno ploščico za preslikavo kontrolnikov"
+
+#: src/gamepad/gamepad-type.vala:41
+msgid "XBox 360"
+msgstr "XBox 360"
+
+#: src/gamepad/gamepad-type.vala:42 src/gamepad/gamepad-type.vala:66
+#: src/gamepad/gamepad-type.vala:90 src/gamepad/gamepad-type.vala:114
+#: src/gamepad/gamepad-type.vala:138
+msgid "Up"
+msgstr "Navzgor"
+
+#: src/gamepad/gamepad-type.vala:43 src/gamepad/gamepad-type.vala:67
+#: src/gamepad/gamepad-type.vala:91 src/gamepad/gamepad-type.vala:115
+#: src/gamepad/gamepad-type.vala:139
+msgid "Down"
+msgstr "Navzdol"
+
+#: src/gamepad/gamepad-type.vala:44 src/gamepad/gamepad-type.vala:68
+#: src/gamepad/gamepad-type.vala:92 src/gamepad/gamepad-type.vala:116
+#: src/gamepad/gamepad-type.vala:140
+msgid "Left"
+msgstr "Levo"
+
+#: src/gamepad/gamepad-type.vala:45 src/gamepad/gamepad-type.vala:69
+#: src/gamepad/gamepad-type.vala:93 src/gamepad/gamepad-type.vala:117
+#: src/gamepad/gamepad-type.vala:141
+msgid "Right"
+msgstr "Desno"
+
+#: src/gamepad/gamepad-type.vala:46 src/gamepad/gamepad-type.vala:70
+#: src/gamepad/gamepad-type.vala:94 src/gamepad/gamepad-type.vala:118
+#: src/platforms/game-boy/game-boy-controls.vala:16
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:16
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
+#: src/platforms/nes/nes-controls.vala:18
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:24
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:16
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:18
+#: src/platforms/super-nes/super-nes-controls.vala:18
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:24
+#: src/platforms/wonderswan/wonderswan-controls.vala:16
+#: src/platforms/wonderswan/wonderswan-controls.vala:62
+msgid "A"
+msgstr "A"
+
+#: src/gamepad/gamepad-type.vala:47 src/gamepad/gamepad-type.vala:71
+#: src/gamepad/gamepad-type.vala:95 src/gamepad/gamepad-type.vala:119
+#: src/platforms/game-boy/game-boy-controls.vala:17
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:17
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
+#: src/platforms/nes/nes-controls.vala:19
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:25
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:17
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:19
+#: src/platforms/super-nes/super-nes-controls.vala:19
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:25
+#: src/platforms/wonderswan/wonderswan-controls.vala:17
+#: src/platforms/wonderswan/wonderswan-controls.vala:63
+msgid "B"
+msgstr "B"
+
+#: src/gamepad/gamepad-type.vala:48 src/gamepad/gamepad-type.vala:72
+#: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:120
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:21
+#: src/platforms/super-nes/super-nes-controls.vala:20
+msgid "X"
+msgstr "X"
+
+#: src/gamepad/gamepad-type.vala:49 src/gamepad/gamepad-type.vala:73
+#: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:121
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:19
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:22
+#: src/platforms/super-nes/super-nes-controls.vala:21
+msgid "Y"
+msgstr "Y"
+
+#: src/gamepad/gamepad-type.vala:51 src/gamepad/gamepad-type.vala:99
+#: src/platforms/game-boy/game-boy-controls.vala:19
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:21
+#: src/platforms/game-gear/game-gear-controls.vala:18
+#: src/platforms/nes/nes-controls.vala:21
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:33
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
+#: src/platforms/playstation/playstation-controls.vala:27
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:24
+#: src/platforms/super-nes/super-nes-controls.vala:25
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:29
+#: src/platforms/wonderswan/wonderswan-controls.vala:18
+#: src/platforms/wonderswan/wonderswan-controls.vala:64
+msgid "Start"
+msgstr "Začni"
+
+#: src/gamepad/gamepad-type.vala:52 src/gamepad/gamepad-type.vala:76
+#, fuzzy
+msgid "LB"
+msgstr "LB"
+
+#: src/gamepad/gamepad-type.vala:53 src/gamepad/gamepad-type.vala:77
+#, fuzzy
+msgid "RB"
+msgstr "RB"
+
+#: src/gamepad/gamepad-type.vala:54 src/gamepad/gamepad-type.vala:78
+#, fuzzy
+msgid "LT"
+msgstr "LT"
+
+#: src/gamepad/gamepad-type.vala:55 src/gamepad/gamepad-type.vala:79
+#, fuzzy
+msgid "RT"
+msgstr "RT"
+
+#: src/gamepad/gamepad-type.vala:56 src/gamepad/gamepad-type.vala:59
+#: src/gamepad/gamepad-type.vala:83 src/gamepad/gamepad-type.vala:100
+#: src/gamepad/gamepad-type.vala:107 src/gamepad/gamepad-type.vala:124
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:20
+#: src/platforms/super-nes/super-nes-controls.vala:22
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:26
+msgid "L"
+msgstr "L"
+
+#: src/gamepad/gamepad-type.vala:57 src/gamepad/gamepad-type.vala:60
+#: src/gamepad/gamepad-type.vala:84 src/gamepad/gamepad-type.vala:101
+#: src/gamepad/gamepad-type.vala:108 src/gamepad/gamepad-type.vala:125
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
+#: src/platforms/super-nes/super-nes-controls.vala:23
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:27
+msgid "R"
+msgstr "R"
+
+#: src/gamepad/gamepad-type.vala:58 src/gamepad/gamepad-type.vala:82
+msgid "XBox"
+msgstr "XBox"
+
+#: src/gamepad/gamepad-type.vala:65
+msgid "XBox One"
+msgstr "XBox One"
+
+#: src/gamepad/gamepad-type.vala:74
+msgid "View"
+msgstr "Pogled"
+
+#: src/gamepad/gamepad-type.vala:75
+msgid "Menu"
+msgstr "Meni"
+
+#: src/gamepad/gamepad-type.vala:80
+#, fuzzy
+msgid "LS"
+msgstr "LS"
+
+#: src/gamepad/gamepad-type.vala:81
+#, fuzzy
+msgid "RS"
+msgstr "RS"
+
+#: src/gamepad/gamepad-type.vala:89 src/gamepad/gamepad-type.vala:106
+msgid "8BitDo"
+msgstr "8BitDo"
+
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:620
+#: src/platforms/atari-2600/atari-2600-controls.vala:119
+#: src/platforms/atari-7800/atari-7800-controls.vala:66
+#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
+#: src/platforms/game-boy/game-boy-controls.vala:18
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
+#: src/platforms/nes/nes-controls.vala:20
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:72
+#: src/platforms/playstation/playstation-controls.vala:26
+#: src/platforms/super-nes/super-nes-controls.vala:24
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
+msgid "Select"
+msgstr "Izberi"
+
+#: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:150
+#: src/platforms/playstation/playstation-controls.vala:23
+#, fuzzy
+msgid "L2"
+msgstr "L2"
+
+#: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:151
+#: src/platforms/playstation/playstation-controls.vala:25
+#, fuzzy
+msgid "R2"
+msgstr "R2"
+
+#: src/gamepad/gamepad-type.vala:104 src/gamepad/gamepad-type.vala:152
+#, fuzzy
+msgid "L3"
+msgstr "L3"
+
+#: src/gamepad/gamepad-type.vala:105 src/gamepad/gamepad-type.vala:153
+#, fuzzy
+msgid "R3"
+msgstr "R3"
+
+#: src/gamepad/gamepad-type.vala:113
+#, fuzzy
+msgid "Switch Pro Controller"
+msgstr "Krmilnik Switch Pro"
+
+#: src/gamepad/gamepad-type.vala:122
+msgid "-"
+msgstr "-"
+
+#: src/gamepad/gamepad-type.vala:123
+msgid "+"
+msgstr "+"
+
+#: src/gamepad/gamepad-type.vala:126
+#, fuzzy
+msgid "ZL"
+msgstr "ZL"
+
+#: src/gamepad/gamepad-type.vala:127
+#, fuzzy
+msgid "ZR"
+msgstr "ZR"
+
+#: src/gamepad/gamepad-type.vala:128 src/gamepad/gamepad-type.vala:131
+#: src/gamepad/gamepad-type.vala:155
+msgid "Left Stick"
+msgstr "Leva palica"
+
+#: src/gamepad/gamepad-type.vala:129 src/gamepad/gamepad-type.vala:132
+#: src/gamepad/gamepad-type.vala:156
+msgid "Right Stick"
+msgstr "Desna palica"
+
+#: src/gamepad/gamepad-type.vala:130
+#, fuzzy
+msgid "HOME"
+msgstr "DOMOV"
+
+#: src/gamepad/gamepad-type.vala:137
+msgid "DualShock 4"
+msgstr "DualShock 4"
+
+#: src/gamepad/gamepad-type.vala:142
+#: src/platforms/playstation/playstation-controls.vala:20
+msgid "Circle"
+msgstr "Krog"
+
+#: src/gamepad/gamepad-type.vala:143
+#: src/platforms/playstation/playstation-controls.vala:21
+msgid "Cross"
+msgstr "Križec"
+
+#: src/gamepad/gamepad-type.vala:144
+#: src/platforms/playstation/playstation-controls.vala:18
+msgid "Triangle"
+msgstr "Trikotnik"
+
+#: src/gamepad/gamepad-type.vala:145
+#: src/platforms/playstation/playstation-controls.vala:19
+msgid "Square"
+msgstr "Kvadrat"
+
+#: src/gamepad/gamepad-type.vala:146
+msgid "Share"
+msgstr "Deli"
+
+#: src/gamepad/gamepad-type.vala:147
+msgid "Options"
+msgstr "Možnosti"
+
+#: src/gamepad/gamepad-type.vala:148
+#: src/platforms/playstation/playstation-controls.vala:22
+msgid "L1"
+msgstr "L1"
+
+#: src/gamepad/gamepad-type.vala:149
+#: src/platforms/playstation/playstation-controls.vala:24
+msgid "R1"
+msgstr "R1"
+
+#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:228
+msgid "PlayStation"
+msgstr "PlayStation"
+
+#. Translators: Up until PS5 PlayStation controllers used the ⭕ button
+#. as select and the ❌ button as cancel in Japan, and the other way
+#. around in the rest of the world. This string can be "circle" if the
+#. ⭕ button should be used as select (Japan) or "cross" if ❌ is
+#. select. Other values are unsupported.
+#: src/gamepad/gamepad-type.vala:163
+#, fuzzy
+msgid "cross"
+msgstr "_Križ"
 
 #: src/gtk/help-overlay.ui:11
 msgctxt "shortcut window"
@@ -462,139 +1001,137 @@ msgstr "Konča program"
 msgid "_Open in New Window"
 msgstr "Odpri v novem _oknu"
 
-#: src/library/library-page.ui:93 src/library/library-page.ui:211
-msgid "No Games Found"
-msgstr "Ni najdenih iger"
+#: src/library/library-page.ui:42 src/welcome/welcome-library-page.ui:38
+msgid "Scanning…"
+msgstr "Preiskovanje …"
 
-#: src/library/library-page.ui:94
-msgid "Add some games to your library"
-msgstr "Dodajajte nekatere igre v knjižnico"
-
-#: src/library/library-page.ui:98
-msgid "Open Library Folder"
-msgstr "Odpri mapo knjižnice"
-
-#: src/library/library-page.ui:159
+#: src/library/library-page.ui:138
 msgid "Show Sidebar"
 msgstr "Pokaži stransko vrstico"
 
-#: src/library/library-page.ui:177
+#: src/library/library-page.ui:156
 msgid "Search"
 msgstr "Poišči"
 
-#: src/library/library-page.ui:191
+#: src/library/library-page.ui:170
 msgid "Search games"
 msgstr "Iskanje iger"
 
-#: src/library/library-page.ui:212
+#: src/library/library-page.ui:189 src/library/library-page.ui:225
+msgid "No Games Found"
+msgstr "Ni najdenih iger"
+
+#: src/library/library-page.ui:190
+msgid "Add some games to your library"
+msgstr "Dodajajte nekatere igre v knjižnico"
+
+#: src/library/library-page.ui:198
+msgid "Open Library Folder"
+msgstr "Odpri mapo knjižnice"
+
+#: src/library/library-page.ui:226
 msgid "Try a different search"
 msgstr "Poskusite drugačno iskanje"
 
-#: src/library/library-page.ui:278
+#: src/library/library-page.ui:292
 msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
-#: src/library/library-page.vala:268 src/library/library-page.vala:409
+#: src/library/library-page.vala:21 src/library/library-page.vala:504
 msgid "All Games"
 msgstr "Vse igre"
 
-#: src/library/library-page.vala:324 src/welcome-dialog.vala:54
-#, c-format
-msgid "%u game scanned"
-msgid_plural "%u games scanned"
-msgstr[0] "%u preiskanih iger"
-msgstr[1] "%u preiskana igra"
-msgstr[2] "%u preiskani igri"
-msgstr[3] "%u preiskane igre"
+#: src/library/library-page.vala:48
+msgid "Firmware Missing"
+msgstr "Manjka strojna programska oprema"
 
-#: src/library/library-page.vala:513
-#: src/platforms/atari-2600/atari-2600-controls.vala:115
-#: src/platforms/atari-7800/atari-7800-controls.vala:63
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
-#: src/platforms/game-boy/game-boy-controls.vala:18
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
-#: src/platforms/nes/nes-controls.vala:18
+#: src/library/library-page.vala:410 src/welcome/welcome-library-page.vala:70
+#, fuzzy, c-format
+msgid "Found %u game"
+msgid_plural "Found %u games"
+msgstr[0] "Najdeno %u igri"
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#: src/library/library-page.vala:494
+#, fuzzy, c-format
+msgid "Game file extensions: %s"
+msgstr "Pripone datotek igre: %s"
+
+#: src/library/library-page.vala:626
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
-#: src/platforms/pc-engine/pc-engine-controls.vala:70
-#: src/platforms/super-nes/super-nes-controls.vala:22
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
-#: src/welcome-dialog.ui:22
-msgid "Select"
-msgstr "Izberi"
-
-#: src/library/library-page.vala:516
-#: src/platforms/pc-engine/pc-engine-controls.vala:20
-#: src/platforms/pc-engine/pc-engine-controls.vala:69
+#: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
 msgstr "Zaženi"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:5
+#. There are two paddles for each slot, so there are twice as many players
 #: src/platforms/atari-2600/atari-2600-controls.vala:8
-#: src/platforms/atari-7800/atari-7800-controls.vala:5
-#: src/platforms/atari-7800/atari-7800-controls.vala:8
+#: src/platforms/atari-2600/atari-2600-controls.vala:11
+#: src/platforms/atari-7800/atari-7800-controls.vala:7
+#: src/platforms/atari-7800/atari-7800-controls.vala:10
 msgid "Joystick"
 msgstr "Krmilna palica"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:16
-#: src/platforms/atari-2600/atari-2600-controls.vala:53
-#: src/platforms/atari-2600/atari-2600-controls.vala:80
+#: src/platforms/atari-2600/atari-2600-controls.vala:19
+#: src/platforms/atari-2600/atari-2600-controls.vala:57
+#: src/platforms/atari-2600/atari-2600-controls.vala:84
 msgid "Fire"
 msgstr "Ogenj"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:17
+#: src/platforms/atari-2600/atari-2600-controls.vala:20
 msgid "2nd Fire"
 msgstr "2. ogenj"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:18
+#: src/platforms/atari-2600/atari-2600-controls.vala:21
 msgid "3rd Fire"
 msgstr "3. ogenj"
 
 #. paddle
-#: src/platforms/atari-2600/atari-2600-controls.vala:47
+#: src/platforms/atari-2600/atari-2600-controls.vala:51
 msgid "Paddle"
 msgstr "Veslo"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:49
-#: src/platforms/atari-2600/atari-2600-controls.vala:76
+#: src/platforms/atari-2600/atari-2600-controls.vala:53
+#: src/platforms/atari-2600/atari-2600-controls.vala:80
 msgid "Knob"
 msgstr "Gumb"
 
 #. driving
-#: src/platforms/atari-2600/atari-2600-controls.vala:74
+#: src/platforms/atari-2600/atari-2600-controls.vala:78
 msgid "Driving"
 msgstr "Vožnja"
 
 #. global
-#: src/platforms/atari-2600/atari-2600-controls.vala:101
-#: src/platforms/atari-7800/atari-7800-controls.vala:49
-#: src/platforms/master-system/master-system-controls.vala:44
-#: src/platforms/sg-1000/sg-1000-controls.vala:44
+#: src/platforms/atari-2600/atari-2600-controls.vala:105
+#: src/platforms/atari-7800/atari-7800-controls.vala:52
+#: src/platforms/master-system/master-system-controls.vala:47
+#: src/platforms/sg-1000/sg-1000-controls.vala:47
 msgid "Built-in"
 msgstr "Vgrajeno"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:103
+#: src/platforms/atari-2600/atari-2600-controls.vala:107
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:25
 msgid "TV Type"
 msgstr "Vrsta televizorja"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:107
+#: src/platforms/atari-2600/atari-2600-controls.vala:111
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:38
-#: src/platforms/atari-7800/atari-7800-controls.vala:51
+#: src/platforms/atari-7800/atari-7800-controls.vala:54
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:25
 msgid "Left Difficulty"
 msgstr "Zahtevnost leve"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:111
+#: src/platforms/atari-2600/atari-2600-controls.vala:115
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:51
-#: src/platforms/atari-7800/atari-7800-controls.vala:55
+#: src/platforms/atari-7800/atari-7800-controls.vala:58
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
 msgid "Right Difficulty"
 msgstr "Zahtevnost desne"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:119
-#: src/platforms/atari-7800/atari-7800-controls.vala:67
+#: src/platforms/atari-2600/atari-2600-controls.vala:123
+#: src/platforms/atari-7800/atari-7800-controls.vala:70
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
-#: src/properties-dialog.vala:45
 msgid "Reset"
 msgstr "Počisti"
 
@@ -633,88 +1170,54 @@ msgstr "Izbira igre"
 msgid "Game Reset"
 msgstr "Ponastavitev igre"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:16
+#: src/platforms/atari-7800/atari-7800-controls.vala:18
 #: src/platforms/game-gear/game-gear-controls.vala:16
-#: src/platforms/sg-1000/sg-1000-controls.vala:16
+#: src/platforms/sg-1000/sg-1000-controls.vala:18
 msgid "One"
 msgstr "Ena"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:17
+#: src/platforms/atari-7800/atari-7800-controls.vala:19
 #: src/platforms/game-gear/game-gear-controls.vala:17
-#: src/platforms/master-system/master-system-controls.vala:17
-#: src/platforms/sg-1000/sg-1000-controls.vala:17
+#: src/platforms/master-system/master-system-controls.vala:19
+#: src/platforms/sg-1000/sg-1000-controls.vala:19
 msgid "Two"
 msgstr "Dva"
 
 #. lightgun
-#: src/platforms/atari-7800/atari-7800-controls.vala:44
+#: src/platforms/atari-7800/atari-7800-controls.vala:47
 msgid "Light Gun"
 msgstr "Svetlobna pištola"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:59
+#: src/platforms/atari-7800/atari-7800-controls.vala:62
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
-#: src/platforms/master-system/master-system-controls.vala:45
-#: src/platforms/master-system/master-system-runner-delegate.vala:33
-#: src/platforms/sg-1000/sg-1000-controls.vala:45
+#: src/platforms/master-system/master-system-controls.vala:48
+#: src/platforms/master-system/master-system-runner-delegate.vala:39
+#: src/platforms/sg-1000/sg-1000-controls.vala:48
 #: src/platforms/sg-1000/sg-1000-runner-delegate.vala:7
 msgid "Pause"
 msgstr "Premor"
 
+#: src/platforms/fds/fds-runner-delegate.vala:42
+#, fuzzy, c-format
+msgid "Side %c"
+msgstr "Stranski %c"
+
 #: src/platforms/game-boy/game-boy-controls.vala:8
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:8
 #: src/platforms/game-gear/game-gear-controls.vala:8
-#: src/platforms/master-system/master-system-controls.vala:8
+#: src/platforms/master-system/master-system-controls.vala:10
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:8
-#: src/platforms/nes/nes-controls.vala:8
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:13
-#: src/platforms/pc-engine/pc-engine-controls.vala:10
-#: src/platforms/pc-engine/pc-engine-controls.vala:55
-#: src/platforms/sg-1000/sg-1000-controls.vala:8
-#: src/platforms/super-nes/super-nes-controls.vala:8
+#: src/platforms/nes/nes-controls.vala:10
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:15
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:8
+#: src/platforms/pc-engine/pc-engine-controls.vala:11
+#: src/platforms/pc-engine/pc-engine-controls.vala:57
+#: src/platforms/playstation/playstation-controls.vala:10
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:10
+#: src/platforms/sg-1000/sg-1000-controls.vala:10
+#: src/platforms/super-nes/super-nes-controls.vala:10
 msgid "D-pad"
 msgstr "Tipkovnik D-pad"
-
-#: src/platforms/game-boy/game-boy-controls.vala:16
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:16
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
-#: src/platforms/nes/nes-controls.vala:16
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:22
-#: src/platforms/super-nes/super-nes-controls.vala:16
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:24
-#: src/platforms/wonderswan/wonderswan-controls.vala:16
-#: src/platforms/wonderswan/wonderswan-controls.vala:62
-msgid "A"
-msgstr "A"
-
-#: src/platforms/game-boy/game-boy-controls.vala:17
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:17
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
-#: src/platforms/nes/nes-controls.vala:17
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:23
-#: src/platforms/super-nes/super-nes-controls.vala:17
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:25
-#: src/platforms/wonderswan/wonderswan-controls.vala:17
-#: src/platforms/wonderswan/wonderswan-controls.vala:63
-msgid "B"
-msgstr "B"
-
-#: src/platforms/game-boy/game-boy-controls.vala:19
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:21
-#: src/platforms/game-gear/game-gear-controls.vala:18
-#: src/platforms/nes/nes-controls.vala:19
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
-#: src/platforms/super-nes/super-nes-controls.vala:23
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:29
-#: src/platforms/wonderswan/wonderswan-controls.vala:18
-#: src/platforms/wonderswan/wonderswan-controls.vala:64
-msgid "Start"
-msgstr "Začni"
-
-#: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/game-boy-palette.vala:16
-#: src/platforms/platform-register.vala:95
-msgid "Game Boy"
-msgstr "Game Boy"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
 #: src/platforms/game-boy/game-boy-palette.vala:17
@@ -726,11 +1229,6 @@ msgstr "Game Boy Pocket"
 #: src/platforms/game-boy/game-boy-palette-switcher.vala:181
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
-
-#: src/platforms/game-boy/game-boy-model.vala:50
-#: src/platforms/platform-register.vala:112
-msgid "Game Boy Advance"
-msgstr "Game Boy Advance"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
 #: src/platforms/game-boy/game-boy-palette-switcher.ui:79
@@ -839,71 +1337,91 @@ msgstr "Zahteva ponastavitev"
 msgid "_Enable Border"
 msgstr "_Omogoči robove"
 
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:28
-#: src/platforms/super-nes/super-nes-controls.vala:20
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:26
-msgid "L"
-msgstr "L"
-
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:29
-#: src/platforms/super-nes/super-nes-controls.vala:21
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:27
-msgid "R"
-msgstr "R"
-
 #. 2 button controller
-#: src/platforms/master-system/master-system-controls.vala:5
-#: src/platforms/nes/nes-controls.vala:5
-#: src/platforms/pc-engine/pc-engine-controls.vala:7
-#: src/platforms/sg-1000/sg-1000-controls.vala:5
-#: src/platforms/super-nes/super-nes-controls.vala:5
+#: src/platforms/master-system/master-system-controls.vala:7
+#: src/platforms/nes/nes-controls.vala:7
+#: src/platforms/pc-engine/pc-engine-controls.vala:8
+#: src/platforms/playstation/playstation-controls.vala:7
+#: src/platforms/sg-1000/sg-1000-controls.vala:7
+#: src/platforms/super-nes/super-nes-controls.vala:7
 msgid "Pad"
 msgstr "Ploščica z 2 gumboma (pad)"
 
-#: src/platforms/master-system/master-system-controls.vala:16
+#: src/platforms/master-system/master-system-controls.vala:18
 msgid "One / Start"
 msgstr "Ena / začetek"
-
-#. translators: also known as "Sega Mark III" in eastern Asia
-#: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:131
-msgid "Master System"
-msgstr "Master System"
 
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:18
 msgid "Option"
 msgstr "Možnost"
 
 #. Zapper
-#: src/platforms/nes/nes-controls.vala:50
+#: src/platforms/nes/nes-controls.vala:53
 msgid "Zapper"
 msgstr "Zapper"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:7
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:9
 msgid "Control Stick"
 msgstr "Krmilna palica"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:24
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:26
 msgid "C (Up)"
 msgstr "C (gor)"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:25
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:27
 msgid "C (Down)"
 msgstr "C (navzdol)"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:26
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:28
 msgid "C (Left)"
 msgstr "C (levo)"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:27
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:29
 msgid "C (Right)"
 msgstr "C (desno)"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:32
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:23
 msgid "Z"
 msgstr "Z"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/preferences-controller-row.vala:63
+#: src/controller-manager.vala:41
+msgid "None"
+msgstr "Brez"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:34
+#, fuzzy
+#| msgid "Control Stick"
+msgid "Controller Pak"
+msgstr "Krmilna palica"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:36
+msgid "Rumble Pak"
+msgstr "Rumble Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-properties.ui:9
+msgid "Accessories"
+msgstr "Pripomočki"
+
+#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
+#: src/preferences/preferences-controller-row.vala:21
+#, c-format
+msgid "Player %u"
+msgstr "Igralec %u"
+
+#. global
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
+#: src/platforms/wonderswan/wonderswan-controls.vala:104
+msgid "Shortcuts"
+msgstr "Tipkovne bližnjice"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
+msgid "Swap Screens"
+msgstr "Zamenjaj zaslone"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
 msgid "Change Screen"
@@ -911,22 +1429,13 @@ msgstr "Zamenjaj zaslon"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:79
-#: src/platforms/wonderswan/wonderswan-controls.vala:103
+#: src/platforms/wonderswan/wonderswan-controls.vala:105
 msgid "Rotate"
 msgstr "Zasukaj"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
-msgid "Swap Screens"
-msgstr "Zamenjaj zaslone"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
 msgid "Screen Layout"
 msgstr "Zaslonska razporeditev"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
-msgid "Vertical"
-msgstr "Navpična"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:62
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:38
@@ -941,60 +1450,59 @@ msgstr "Enojni zaslon"
 msgid "Separate Windows"
 msgstr "Ločena okna"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:64
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:65
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
 msgid "Bottom Screen"
 msgstr "Spodnji zaslon"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:64
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:65
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
 msgid "Top Screen"
 msgstr "Zgornji zaslon"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:18
-#: src/platforms/pc-engine/pc-engine-controls.vala:63
+#: src/platforms/pc-engine/pc-engine-controls.vala:19
+#: src/platforms/pc-engine/pc-engine-controls.vala:65
 msgid "I"
 msgstr "I"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:19
-#: src/platforms/pc-engine/pc-engine-controls.vala:64
+#: src/platforms/pc-engine/pc-engine-controls.vala:20
+#: src/platforms/pc-engine/pc-engine-controls.vala:66
 msgid "II"
 msgstr "II"
 
 #. 6 button controller
-#: src/platforms/pc-engine/pc-engine-controls.vala:52
+#: src/platforms/pc-engine/pc-engine-controls.vala:54
 msgid "6 Button Pad"
 msgstr "6-gumbni kontrolnik"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:65
+#: src/platforms/pc-engine/pc-engine-controls.vala:67
 msgid "III"
 msgstr "III"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:66
+#: src/platforms/pc-engine/pc-engine-controls.vala:68
 msgid "IV"
 msgstr "Ilford Multigrade IV RC Deluxe"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:67
+#: src/platforms/pc-engine/pc-engine-controls.vala:69
 msgid "V"
 msgstr "V"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:68
+#: src/platforms/pc-engine/pc-engine-controls.vala:70
 msgid "VI"
 msgstr "VI"
 
-#. translators: known as "PC Engine" in eastern Asia and France
-#: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:196
-msgid "TurboGrafx-16"
-msgstr "TurboGrafx-16"
+#: src/platforms/playstation/playstation-runner-delegate.vala:13
+#, c-format
+msgid "Disc %u"
+msgstr "Disk %u"
 
-#: src/platforms/super-nes/super-nes-controls.vala:18
-msgid "X"
-msgstr "X"
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:20
+msgid "C"
+msgstr "C"
 
-#: src/platforms/super-nes/super-nes-controls.vala:19
-msgid "Y"
-msgstr "Y"
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:25
+msgid "Mode"
+msgstr "Način"
 
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:8
 msgid "Left D-pad"
@@ -1064,11 +1572,6 @@ msgstr "Y3"
 msgid "Y4"
 msgstr "Y4"
 
-#. global
-#: src/platforms/wonderswan/wonderswan-controls.vala:102
-msgid "Shortcuts"
-msgstr "Tipkovne bližnjice"
-
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:29
 msgid "Rotate to Landscape"
 msgstr "Zasukaj v ležečo"
@@ -1077,93 +1580,36 @@ msgstr "Zasukaj v ležečo"
 msgid "Rotate to Portrait"
 msgstr "Zasukaj v pokončno"
 
-#: src/platforms/platform-register.vala:75
-msgid "Atari 2600"
-msgstr "Atari 2600"
-
-#: src/platforms/platform-register.vala:85
-msgid "Atari 7800"
-msgstr "Atari 7800"
-
-#: src/platforms/platform-register.vala:121
-msgid "Game Gear"
-msgstr "Game Gear"
-
-#: src/platforms/platform-register.vala:142
-msgid "Neo Geo Pocket"
-msgstr "Neo Geo Pocket"
-
-#. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
-#. is used instead of "Nintendo Entertainment System" because the
-#. full name doesn't fit into the sidebar
-#: src/platforms/platform-register.vala:157
-msgid "Nintendo (NES)"
-msgstr "Nintendo (NES)"
-
 #. translators: "NES" is known as "Famicom" in eastern Asia. This string
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:164
+#: src/platforms/platform-register.vala:173
 msgid "nes"
 msgstr "nes"
-
-#: src/platforms/platform-register.vala:172
-msgid "Nintendo 64"
-msgstr "Nintendo 64"
-
-#: src/platforms/platform-register.vala:182
-msgid "Nintendo DS"
-msgstr "Nintendo DS"
 
 #. translators: "TurboGrafx-16" is known as "PC Engine" in eastern Asia
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:203
+#: src/platforms/platform-register.vala:218
 msgid "turbografx-16"
 msgstr "Turbografx-16"
 
-#. translators: known as "Mega Drive" in most of the world
-#: src/platforms/platform-register.vala:214
-msgid "Sega Genesis"
-msgstr "Sega Genesis"
+#: src/preferences/preferences-controller-row.vala:62
+msgid "Auto"
+msgstr "Samodejna"
 
-#: src/platforms/platform-register.vala:223
-msgid "SG-1000"
-msgstr "SG-1000"
+#: src/preferences/preferences-controller-row.vala:64
+#: src/controller-manager.vala:43
+msgid "Keyboard"
+msgstr "Tipkovnica"
 
-#. translators: known as "Super Famicom" in eastern Asia.
-#. "Super Nintendo (SNES)" is used instead of
-#. "Super Nintendo Entertainment System" because the full name
-#. doesn't fit into the sidebar
-#: src/platforms/platform-register.vala:237
-msgid "Super Nintendo (SNES)"
-msgstr "Super Nintendo (SNES)"
-
-#: src/platforms/platform-register.vala:246
-msgid "Virtual Boy"
-msgstr "Virtual Boy"
-
-#: src/platforms/platform-register.vala:258
-msgid "WonderSwan"
-msgstr "WonderSwan"
-
-#. translators: only released in eastern Asia
-#: src/platforms/platform-register.vala:275
-msgid "Famicom Disk System"
-msgstr "Sistem Famicom"
-
-#. translators: known as "CD-ROM²" in eastern Asia and France
-#: src/platforms/platform-register.vala:287
-msgid "TurboGrafx-CD"
-msgstr "TurboGrafx-CD"
-
-#: src/preferences/preferences-firmware-page.vala:30
+#: src/preferences/preferences-firmware-page.vala:29
 msgid "Installed"
 msgstr "Nameščeno"
 
-#: src/preferences/preferences-firmware-page.vala:35
+#: src/preferences/preferences-firmware-page.vala:33
 msgid "Missing"
 msgstr "Manjkajoče"
 
@@ -1171,7 +1617,7 @@ msgstr "Manjkajoče"
 msgid "Firmware"
 msgstr "Strojna programska oprema"
 
-#: src/preferences/preferences-firmware-page.vala:103
+#: src/preferences/preferences-firmware-page.vala:106
 msgid "_Install Firmware"
 msgstr "_Namesti strojno programsko opremo"
 
@@ -1179,16 +1625,15 @@ msgstr "_Namesti strojno programsko opremo"
 msgid "Select Firmware"
 msgstr "Izberite strojno prog. opremo"
 
-#: src/preferences/preferences-firmware-page.vala:165
+#: src/preferences/preferences-firmware-page.vala:175
 msgid "Already installed"
 msgstr "Že nameščeno"
 
-#: src/preferences/preferences-firmware-page.vala:185
+#: src/preferences/preferences-firmware-page.vala:197
 msgid "Not a firmware"
 msgstr "Ni strojno prog. oprema"
 
 #: src/preferences/preferences-general-page.ui:7
-#: src/preferences/preferences-general-page.ui:11
 msgid "General"
 msgstr "Splošno"
 
@@ -1200,94 +1645,336 @@ msgstr "Mapa knjižnice"
 msgid "Browse…"
 msgstr "Prebrskaj …"
 
-#: src/preferences/preferences-general-page.ui:44
+#: src/preferences/preferences-general-page.ui:38
+msgid "Game"
+msgstr "Igra"
+
+#: src/preferences/preferences-general-page.ui:53
+msgid "Automatic Saving"
+msgstr "Samodejno shranjevanje"
+
+#: src/preferences/preferences-general-page.ui:54
+#, fuzzy
+msgid "Take a snapshot every 5 minutes while the game is running."
+msgstr "Naredite posnetek vsakih 5 minut, medtem ko igra teče."
+
+#: src/preferences/preferences-general-page.ui:62
 msgid "Video"
 msgstr "Video"
 
-#: src/preferences/preferences-general-page.vala:33 src/welcome-dialog.vala:20
+#: src/preferences/preferences-general-page.vala:39
+#: src/welcome/welcome-library-page.vala:30
 msgid "Select Library Folder"
 msgstr "Izberite mapo knjižnice"
 
-#: src/preferences/preferences-general-page.vala:45
+#: src/preferences/preferences-general-page.vala:51
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Mapa knjižnice ni bila izbrana: %s"
 
-#: src/application.vala:94
+#: src/preferences/preferences-input-page.ui:7
+msgid "Input"
+msgstr "Vhod"
+
+#: src/preferences/preferences-input-page.ui:25
+msgid "No Gamepads"
+msgstr "Brez igralnih konzol"
+
+#: src/preferences/preferences-input-page.vala:18
+msgid "Connected"
+msgstr "Povezano"
+
+#: src/snapshot/snapshot-list.ui:16
+msgid "Close"
+msgstr "Zapri"
+
+#: src/snapshot/snapshot-list.ui:22
+msgid "Snapshots"
+msgstr "Zajemi zaslonske slike"
+
+#: src/snapshot/snapshot-list.ui:35
+#, fuzzy
+#| msgid "Snapshots"
+msgid "No Snapshots"
+msgstr "Zajem zaslonske slike"
+
+#: src/snapshot/snapshot-list.ui:36
+#, fuzzy
+msgid "Save a snapshot to start"
+msgstr "Shranjevanje posnetka za začetek"
+
+#: src/snapshot/snapshot-list.ui:40
+#, fuzzy
+#| msgid "_Snapshots"
+msgid "_New Snapshot"
+msgstr "Nov posnetek stanja %s"
+
+#: src/snapshot/snapshot-list.ui:132
+msgid "_Load"
+msgstr "_Naloži"
+
+#: src/snapshot/snapshot-manager.vala:170
+#: src/snapshot/snapshot-manager.vala:202
+#, fuzzy, c-format
+#| msgid "Snapshots"
+msgid "New Snapshot %s"
+msgstr "Nov posnetek stanja %s"
+
+#: src/snapshot/snapshot-row.ui:68
+msgid "More"
+msgstr "Dodatno"
+
+#: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
+#: src/properties-dialog.vala:60
+msgid "_Rename"
+msgstr "_Preimenuj"
+
+#: src/snapshot/snapshot-row.ui:89
+msgid "_Delete"
+msgstr "_Izbriši"
+
+#: src/snapshot/snapshot-row.vala:31
+#, fuzzy
+#| msgid "Enter a new title for this game"
+msgid "Enter a name for this snapshot"
+msgstr "Vnesite nov naslov za to igro"
+
+#: src/snapshot/snapshot-row.vala:33
+#, c-format
+msgid "Enter new name for %s"
+msgstr "Vnesite novo ime za %s"
+
+#: src/snapshot/snapshot-row.vala:35
+msgid "Rename"
+msgstr "Preimenuj"
+
+#: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:59
+msgid "_Cancel"
+msgstr "_Prekliči"
+
+#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:70
+msgid "Enter Name"
+msgstr "Vnesi ime"
+
+#. Translators: Time in locale format
+#: src/snapshot/snapshot-row.vala:118
+#, no-c-format
+msgid "%X"
+msgstr "%X"
+
+#. Translators: this is the word Yesterday followed by
+#. * a time in locale format. i.e. "Yesterday 23:04:35"
+#: src/snapshot/snapshot-row.vala:124
+#, no-c-format
+msgid "Yesterday %X"
+msgstr "Včeraj, %X"
+
+#. Translators: this is the abbreviated name of the week day followed by
+#. * a time in locale format. i.e. "Monday 23:04:35"
+#: src/snapshot/snapshot-row.vala:130
+#, no-c-format
+msgid "%a %X"
+msgstr "%a, %X"
+
+#. Translators: this is the day of the month followed
+#. * by the abbreviated month name followed by a time in
+#. * locale format i.e. "3 Feb 23:04:35"
+#: src/snapshot/snapshot-row.vala:137
+#, no-c-format
+msgid "%-e %b %X"
+msgstr "%-e. %b %X"
+
+#. Translators: this is the day number followed
+#. * by the abbreviated month name followed by the year followed
+#. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
+#: src/snapshot/snapshot-row.vala:144
+#, no-c-format
+msgid "%-e %b %Y %X"
+msgstr "%-e. %b %Y %X"
+
+#: src/welcome/welcome-dialog.ui:20
+msgid "Previous"
+msgstr "Predhodni"
+
+#: src/welcome/welcome-dialog.ui:40
+msgid "Next"
+msgstr "Naslednji"
+
+#: src/welcome/welcome-finish-page.ui:9
+msgid "All Done"
+msgstr "Vse opravljeno"
+
+#: src/welcome/welcome-finish-page.ui:13
+msgid "_Close"
+msgstr "_Zapri"
+
+#: src/welcome/welcome-library-page.ui:15
+msgid "Set Library Folder"
+msgstr "Nastavite mapo knjižnice"
+
+#: src/welcome/welcome-library-page.ui:16
+msgid "Select a library folder to continue"
+msgstr "Izberite mapo knjižnice za nadaljevanje"
+
+#: src/welcome/welcome-library-page.ui:20
+msgid "_Select"
+msgstr "_Izberi"
+
+#: src/welcome/welcome-library-page.ui:72
+#, fuzzy
+#| msgid "Library"
+msgid "Library Scanned"
+msgstr "Knjižnica"
+
+#: src/welcome/welcome-library-page.vala:61
+#, fuzzy, c-format
+msgid "Found %u games"
+msgstr "Najdene %u igre"
+
+#: src/welcome/welcome-start-page.ui:8
+msgid "Welcome to Highscore"
+msgstr "Dobrodošli v Visok rezultat"
+
+#: src/welcome/welcome-start-page.ui:11
+msgid "_Continue"
+msgstr "_Nadaljuj"
+
+#: src/widgets/media-switcher.ui:9
+#, fuzzy
+#| msgid "Switches"
+msgid "Switch Disc"
+msgstr "Stikala"
+
+#: src/application.vala:33
+#, fuzzy
+msgid "Launch the game with specified uid"
+msgstr "Zaženite igro z določenim uid"
+
+#: src/application.vala:34
+#, fuzzy
+msgid "Show games with the given filter"
+msgstr "Pokaži igre z danim filtrom"
+
+#: src/application.vala:35
+#, fuzzy
+msgid "Show the current version of Highscore"
+msgstr "Pokaži trenutno različico programa Highscore"
+
+#: src/application.vala:36
+msgid "[FILE…]"
+msgstr "[DATOTEKA ...]"
+
+#: src/application.vala:178
 msgid "Games"
 msgstr "Igre"
 
-#: src/application.vala:98
+#: src/application.vala:182
 msgid "Open Game"
 msgstr "Odpri igro"
 
-#: src/application.vala:106
+#: src/application.vala:190
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Odpiranje datoteke ni uspelo: %s"
 
-#: src/application.vala:151
+#: src/application.vala:265
 msgid "No matching platform found"
 msgstr "Ni najdene ujemajoče se platforme"
 
-#: src/application.vala:198 src/application.vala:203
+#: src/application.vala:394
+#, c-format
+msgid "Disc %d (%s)"
+msgstr "Disk %d (%s)"
+
+#: src/application.vala:403
+#, fuzzy, c-format
+msgid "Missing the following media: %s"
+msgstr "Manjkajo ti mediji: %s"
+
+#: src/application.vala:409
+#, fuzzy
+msgid "Unsupported format"
+msgstr "Nepodprta oblika zapisa"
+
+#: src/application.vala:419 src/application.vala:424
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:209
+#: src/application.vala:430
 msgid "translator-credits"
 msgstr "Matej Urbančič <mateju@src@gnome.org>"
+
+#: src/controller-manager.vala:53
+#, c-format
+msgid "Auto (%s)"
+msgstr "Samodejno (%s)"
 
 #: src/properties-dialog.ui:6
 msgid "Properties"
 msgstr "Lastnosti"
 
-#: src/properties-dialog.ui:69
+#: src/properties-dialog.ui:58
+#, fuzzy
+msgid "Remove Custom Cover"
+msgstr "Odstranjevanje naslovnice po meri"
+
+#: src/properties-dialog.ui:78
+#, fuzzy
+msgid "Set Custom Cover…"
+msgstr "Nastavite pokrov po meri ..."
+
+#: src/properties-dialog.ui:115
 msgid "Edit Title…"
 msgstr "Uredi naslov …"
 
-#: src/properties-dialog.ui:103
+#: src/properties-dialog.ui:149
 msgid "_Controls"
 msgstr "_Kontrolniki"
 
-#: src/properties-dialog.vala:40
+#: src/properties-dialog.vala:55
 msgid "Edit Title"
 msgstr "Uredi naslov"
 
-#: src/properties-dialog.vala:41
+#: src/properties-dialog.vala:56
 msgid "Enter a new title for this game"
 msgstr "Vnesite nov naslov za to igro"
 
-#: src/properties-dialog.vala:44
-msgid "_Cancel"
-msgstr "_Prekliči"
+#: src/properties-dialog.vala:76
+msgid "Reset title"
+msgstr "Ponastavi naslov"
 
-#: src/properties-dialog.vala:46
-msgid "_Rename"
-msgstr "_Preimenuj"
-
-#: src/properties-dialog.vala:55
-msgid "Enter Name"
-msgstr "Vnesi ime"
-
-#: src/properties-dialog.vala:83 src/properties-dialog.vala:94
+#: src/properties-dialog.vala:115 src/properties-dialog.vala:126
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Igre ni bilo mogoče preimenovati: %s"
 
-#: src/standalone-window.vala:95
+#: src/properties-dialog.vala:137
+#, fuzzy
+#| msgid "Select"
+msgid "Select Cover"
+msgstr "Izberi"
+
+#: src/properties-dialog.vala:142
+msgid "Image Files"
+msgstr "Slikovne datoteke"
+
+#: src/properties-dialog.vala:166
+#, fuzzy, c-format
+#| msgid "Failed to start the game: %s"
+msgid "Failed to set custom cover: %s"
+msgstr "Igre ni bilo mogoče začeti: %s"
+
+#: src/properties-dialog.vala:178
+#, fuzzy, c-format
+#| msgid "Failed to rename game: %s"
+msgid "Failed to remove custom cover: %s"
+msgstr "Igre ni bilo mogoče preimenovati: %s"
+
+#: src/standalone-window.vala:114
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "Igre ni bilo mogoče dodati: %s"
 
-#: src/standalone-window.vala:102
+#: src/standalone-window.vala:121
 msgid "Game Added"
 msgstr "Dodana igra"
-
-#: src/welcome-dialog.ui:17
-msgid "Set Library Folder"
-msgstr "Nastavite mapo knjižnice"
-
-#: src/welcome-dialog.ui:18
-msgid "Select a library folder to continue"
-msgstr "Izberite mapo knjižnice za nadaljevanje"
