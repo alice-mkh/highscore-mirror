@@ -97,9 +97,11 @@ public class Highscore.PlayStation.Parser : GameParser {
             return;
         }
 
+        string basename;
+        FileUtils.split_filename (file.get_basename (), out basename, null);
+
         throw new ParserError.INCOMPLETE_GAME (
-            "“%s” is copy-protected and needs an SBI file to run",
-            Filename.get_title (file)
+            "“%s” is copy-protected and needs an SBI file to run", basename
         );
     }
 
