@@ -404,15 +404,10 @@ public class Highscore.Library : Object {
             else
                 assert_not_reached ();
 
-            string rom_basename;
-
-            FileUtils.split_filename (
-                imported_media[0].file.get_basename (), out rom_basename, null
+            var dest = FileUtils.replace_extension (
+                imported_media[0].file, cover_extension
             );
 
-            var dest_name = @"$rom_basename.$cover_extension";
-
-            var dest = dest_dir.get_child (dest_name);
             yield game.cover.copy_async (dest, NONE);
         }
 
