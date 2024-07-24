@@ -36,6 +36,16 @@ namespace Highscore.FileUtils {
         extension = name.substring (pos + 1, -1);
     }
 
+    public File replace_extension (File file, string new_extension) {
+        string basename;
+
+        split_filename (file.get_basename (), out basename, null);
+
+        var parent = file.get_parent ();
+
+        return parent.get_child (@"$basename.$new_extension");
+    }
+
     public File get_file_with_unique_name (File parent, string initial_name) {
         string initial_basename = "", extension = "";
         int i = 0;

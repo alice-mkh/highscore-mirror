@@ -86,6 +86,20 @@ public class Highscore.PlayStation.Parser : GameParser {
         set_incomplete (disc_id, disc_set);
     }
 
+    private bool ensure_sbi () {
+        bool needs_sbi = Overrides.get_needs_sbi (disc_id);
+        if (!needs_sbi)
+            return true;
+
+        var sbi_file = FileUtils.replace_extension (file, "sbi");
+        if (sbi_file.query_exists ()) {
+            data_paths += sbi_file.get_path ();
+            return true;
+        }
+
+        return false;
+    }
+
     public override bool parse () throws Error {
         var context = Object.new (typeof (Mirage.Context)) as Mirage.Context;
         var disc = context.load_image ({ file.get_path () });
@@ -127,6 +141,9 @@ public class Highscore.PlayStation.Parser : GameParser {
             ensure_checksum (disc);
             find_disc_set ();
 
+            if (!ensure_sbi ())
+                return false;
+
             return true;
         }
 
@@ -138,6 +155,9 @@ public class Highscore.PlayStation.Parser : GameParser {
                 data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
                 ensure_checksum (disc);
                 find_disc_set ();
+
+                if (!ensure_sbi ())
+                    return false;
 
                 return true;
             }
@@ -155,6 +175,9 @@ public class Highscore.PlayStation.Parser : GameParser {
         disc_id = Overrides.get_disc_id (checksum);
         data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
         find_disc_set ();
+
+        if (!ensure_sbi ())
+            return false;
 
         return true;
     }
