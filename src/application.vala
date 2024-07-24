@@ -242,7 +242,6 @@ public class Highscore.Application : Adw.Application {
                 game = create_game_from_files (files);
             } catch (Error e) {
                 error = e;
-                print ("WTF? %s\n", e.message);
             }
 
             run_files.callback ();
