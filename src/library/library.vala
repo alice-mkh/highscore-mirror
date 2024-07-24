@@ -344,10 +344,13 @@ public class Highscore.Library : Object {
 
             var media = game.get_media ();
 
-            if (media.length > 1 || media[0].extra_paths != null || game.cover != null)
-                dest_dir = FileUtils.get_directory_safely (platform_dir, game.title);
-            else
+            if (media.length > 1 || media[0].extra_paths != null || game.cover != null) {
+                var name = LibraryUtils.get_common_name (media) ?? game.title;
+
+                dest_dir = FileUtils.get_directory_safely (platform_dir, name);
+            } else {
                 dest_dir = platform_dir;
+            }
 
             if (!dest_dir.query_exists ())
                 dest_dir.make_directory_with_parents ();

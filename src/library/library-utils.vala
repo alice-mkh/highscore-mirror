@@ -147,4 +147,59 @@ namespace Highscore.LibraryUtils {
 
         return covers[0];
     }
+
+    public string? get_common_name (Media[] media) {
+        string[] names = {};
+
+        foreach (var m in media) {
+            string basename;
+
+            FileUtils.split_filename (
+                m.file.get_basename (), out basename, null
+            );
+
+            names += basename;
+        }
+
+        assert (names.length > 0);
+
+        if (names.length == 1)
+            return names[0];
+
+        int min_length = names[0].char_count ();
+
+        for (int i = 1; i < names.length; i++) {
+            var str1 = names[0];
+            var str2 = names[i];
+
+            if (str1 == str2) {
+                min_length = int.min (min_length, str1.char_count ());
+                continue;
+            }
+
+            var components1 = str1.split ("(");
+            var components2 = str2.split ("(");
+
+            for (int j = 0; j < int.min (components1.length, components2.length); j++) {
+                var c1 = components1[j].strip ();
+                var c2 = components2[j].strip ();
+
+                if (c1 != c2) {
+                    min_length = int.min (min_length, str1.index_of (c1) - 1);
+                    break;
+                }
+            }
+        }
+
+        if (min_length <= 0)
+            return null;
+
+        int len = names[0].index_of_nth_char (min_length);
+        var ret = names[0].substring (0, len).strip ();
+
+        if (ret == "")
+            return null;
+
+        return ret;
+    }
 }
