@@ -97,7 +97,6 @@ public class Highscore.PlayStation.Parser : GameParser {
             return;
         }
 
-        print ("Meow!\n");
         throw new ParserError.INCOMPLETE_GAME (
             "“%s” is copy-protected and needs an SBI file to run",
             Filename.get_title (file)
