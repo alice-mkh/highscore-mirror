@@ -86,18 +86,22 @@ public class Highscore.PlayStation.Parser : GameParser {
         set_incomplete (disc_id, disc_set);
     }
 
-    private bool ensure_sbi () {
+    private void ensure_sbi () throws Error {
         bool needs_sbi = Overrides.get_needs_sbi (disc_id);
         if (!needs_sbi)
-            return true;
+            return;
 
         var sbi_file = FileUtils.replace_extension (file, "sbi");
         if (sbi_file.query_exists ()) {
             data_paths += sbi_file.get_path ();
-            return true;
+            return;
         }
 
-        return false;
+        print ("Meow!\n");
+        throw new ParserError.INCOMPLETE_GAME (
+            "“%s” is copy-protected and needs an SBI file to run",
+            Filename.get_title (file)
+        );
     }
 
     public override bool parse () throws Error {
@@ -140,28 +144,26 @@ public class Highscore.PlayStation.Parser : GameParser {
             data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
             ensure_checksum (disc);
             find_disc_set ();
-
-            if (!ensure_sbi ())
-                return false;
+            ensure_sbi ();
 
             return true;
         }
+
 
         try {
             var system_cnf = parser.read_file ("/SYSTEM.CNF;1");
 
             disc_id = get_disc_id_from_system_cnf (system_cnf);
-            if (disc_id != null) {
-                data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
-                ensure_checksum (disc);
-                find_disc_set ();
-
-                if (!ensure_sbi ())
-                    return false;
-
-                return true;
-            }
         } catch (Error e) {
+        }
+
+        if (disc_id != null) {
+            data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
+            ensure_checksum (disc);
+            find_disc_set ();
+            ensure_sbi ();
+
+            return true;
         }
 
         try {
@@ -176,8 +178,10 @@ public class Highscore.PlayStation.Parser : GameParser {
         data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
         find_disc_set ();
 
-        if (!ensure_sbi ())
-            return false;
+        if (disc_id == null)
+            warning ("Failed to find disc ID for %s", file.get_basename ());
+
+        ensure_sbi ();
 
         return true;
     }

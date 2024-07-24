@@ -1,5 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
+public errordomain Highscore.ParserError {
+    INCOMPLETE_GAME,
+}
+
 public class Highscore.GameParser : Object {
     public Platform platform { get; construct; }
     public File file { get; construct; }
