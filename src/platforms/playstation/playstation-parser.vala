@@ -209,4 +209,8 @@ public class Highscore.PlayStation.Parser : GameParser {
     public override string[]? get_extra_paths () {
         return data_paths;
     }
+
+    public override GameMetadata? get_metadata () throws Error {
+        return new Metadata (disc_id);
+    }
 }

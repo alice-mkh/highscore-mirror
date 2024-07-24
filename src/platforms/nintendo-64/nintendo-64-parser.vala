@@ -107,5 +107,5 @@ public class Highscore.Nintendo64.Parser : GameParser {
 
     public override GameMetadata? get_metadata () throws Error {
         return new Metadata (players, paks);
-   }
+    }
 }

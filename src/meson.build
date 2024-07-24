@@ -124,6 +124,7 @@ highscore_sources = [
   'platforms/playstation/playstation-disc-sets.vala',
   'platforms/playstation/playstation-disc-sets-data.vala',
   'platforms/playstation/playstation-firmware-list.vala',
+  'platforms/playstation/playstation-metadata.vala',
   'platforms/playstation/playstation-overrides.vala',
   'platforms/playstation/playstation-parser.vala',
   'platforms/playstation/playstation-proxy.vala',
