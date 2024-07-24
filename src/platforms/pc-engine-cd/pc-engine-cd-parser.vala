@@ -5,9 +5,17 @@ public class Highscore.PcEngineCd.Parser : GameParser {
     private const string CD_MAGIC_VALUE = "PC Engine CD-ROM SYSTEM";
 
     private string[] data_paths;
+    private string checksum;
 
     public Parser (Platform platform, File file) {
         base (platform, file);
+    }
+
+    private void ensure_checksum (Mirage.Disc disc) throws Error {
+        if (checksum != null)
+            return;
+
+        checksum = CdUtils.get_disc_checksum (disc);
     }
 
     public override bool parse () throws Error {
@@ -28,7 +36,13 @@ public class Highscore.PcEngineCd.Parser : GameParser {
             return false;
 
         data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
+        ensure_checksum (disc);
+
         return true;
+    }
+
+    public override string get_media_uid () throws Error {
+        return @"$(platform.id)-$checksum";
     }
 
     public override string[]? get_extra_paths () {
