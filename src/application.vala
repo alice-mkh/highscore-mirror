@@ -392,11 +392,8 @@ public class Highscore.Application : Adw.Application {
                 string[] missing_media = {};
 
                 for (int i = 0; i < media_set.length; i++) {
-                    if (media[i] == null) {
-                        missing_media += _("Disc %d (%s)").printf (
-                            i + 1, media_set[i]
-                        );
-                    }
+                    if (media[i] == null)
+                        missing_media += _("disc %d").printf (i + 1);
                 }
 
                 var joined = string.joinv (", ", missing_media);
