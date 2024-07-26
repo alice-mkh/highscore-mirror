@@ -11,13 +11,6 @@ public class Highscore.PcEngineCd.Parser : GameParser {
         base (platform, file);
     }
 
-    private void ensure_checksum (Mirage.Disc disc) throws Error {
-        if (checksum != null)
-            return;
-
-        checksum = CdUtils.get_disc_checksum (disc);
-    }
-
     public override bool parse () throws Error {
         var context = Object.new (typeof (Mirage.Context)) as Mirage.Context;
         var disc = context.load_image ({ file.get_path () });
@@ -36,7 +29,7 @@ public class Highscore.PcEngineCd.Parser : GameParser {
             return false;
 
         data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
-        ensure_checksum (disc);
+        checksum = CdUtils.get_disc_checksum (disc);
 
         return true;
     }
