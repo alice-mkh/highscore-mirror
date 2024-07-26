@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
 "POT-Creation-Date: 2024-07-22 17:09+0000\n"
-"PO-Revision-Date: 2024-07-24 16:40+0200\n"
+"PO-Revision-Date: 2024-07-26 15:54+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -60,40 +60,32 @@ msgid "Pak 1"
 msgstr "Pak 1"
 
 #: data/platforms/nintendo-64.gschema.xml:13
-#, fuzzy
-#| msgid "Determines which Game Boy model to use for this game."
 msgid "Determines which controller accessory to use for player 1."
-msgstr "Določa, kateri model Game Boy uporabiti za to igro."
+msgstr "Določa, kateri dodatek konzole uporabiti za igralca 1."
 
 #: data/platforms/nintendo-64.gschema.xml:17
 msgid "Pak 2"
 msgstr "Pak 2"
 
 #: data/platforms/nintendo-64.gschema.xml:18
-#, fuzzy
-#| msgid "Determines which Game Boy model to use for this game."
 msgid "Determines which controller accessory to use for player 2."
-msgstr "Določa, kateri model Game Boy uporabiti za to igro."
+msgstr "Določa, kateri dodatek konzole uporabiti za igralca 2."
 
 #: data/platforms/nintendo-64.gschema.xml:22
 msgid "Pak 3"
 msgstr "Pak 3"
 
 #: data/platforms/nintendo-64.gschema.xml:23
-#, fuzzy
-#| msgid "Determines which Game Boy model to use for this game."
 msgid "Determines which controller accessory to use for player 3."
-msgstr "Določa, kateri model Game Boy uporabiti za to igro."
+msgstr "Določa, kateri dodatek konzole uporabiti za igralca 3."
 
 #: data/platforms/nintendo-64.gschema.xml:27
 msgid "Pak 4"
 msgstr "Pak 4"
 
 #: data/platforms/nintendo-64.gschema.xml:28
-#, fuzzy
-#| msgid "Determines which Game Boy model to use for this game."
 msgid "Determines which controller accessory to use for player 4."
-msgstr "Določa, kateri model Game Boy uporabiti za to igro."
+msgstr "Določa, kateri dodatek konzole uporabiti za igralca 4."
 
 #: data/platforms/nintendo-ds.gschema.xml:13
 msgid "Layout Mode"
@@ -210,14 +202,13 @@ msgstr "Mapa, ki vsebuje knjižnico iger."
 
 #: data/app.drey.Highscore.gschema.xml:11
 #: src/preferences/preferences-general-page.ui:30
-#, fuzzy
 msgid "Show Empty Platforms"
 msgstr "Pokaži prazne platforme"
 
 #: data/app.drey.Highscore.gschema.xml:12
-#, fuzzy
 msgid "Whether to show platforms with no found games in the sidebar."
-msgstr "Ali naj v stranski vrstici prikažete platforme brez najdenih iger."
+msgstr ""
+"Ali naj bodo v stranski vrstici prikazane platforme brez najdenih iger."
 
 #: data/app.drey.Highscore.gschema.xml:16
 #: src/preferences/preferences-general-page.ui:41
@@ -243,9 +234,8 @@ msgid "Autosave"
 msgstr "Samodejno shranjevanje"
 
 #: data/app.drey.Highscore.gschema.xml:27
-#, fuzzy
 msgid "Whether to automatically take a snapshot every few minutes."
-msgstr "Ali naj samodejno posnamete posnetek vsakih nekaj minut."
+msgstr "Ali naj se samodejno posname posnetek vsakih nekaj minut."
 
 #: data/app.drey.Highscore.gschema.xml:31
 #: src/preferences/preferences-general-page.ui:65
@@ -271,13 +261,13 @@ msgid "Controllers"
 msgstr "Nadzorniki"
 
 #: data/app.drey.Highscore.gschema.xml:42
-#, fuzzy
 msgid ""
 "Controllers for each player, as a string array. The possible values are: "
 "'auto', 'none', 'keyboard' or a gamepad's guid"
 msgstr ""
 "Krmilniki za vsakega igralca, kot niz nizov. Možne vrednosti so: "
-"»samodejno«, »none«, »tipkovnica« ali vodnik igralne ploščice"
+"»auto« (samodejno), »none« (brez), »keyboard« (tipkovnica) ali guid igralne "
+"konzole"
 
 #: data/app.drey.Highscore.gschema.xml:48 src/properties-dialog.ui:163
 msgid "Interframe Blending"
@@ -655,9 +645,8 @@ msgid "Horizontal"
 msgstr "Vodoravno"
 
 #: src/gamepad/gamepad-map-stick-popover.vala:61
-#, fuzzy
 msgid "Move the stick horizontally"
-msgstr "Premikanje palice vodoravno"
+msgstr "Premakni palico vodoravno"
 
 #: src/gamepad/gamepad-map-stick-popover.vala:66
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
@@ -677,14 +666,12 @@ msgid "Type"
 msgstr "Vrsta"
 
 #: src/gamepad/gamepad-mapping-view.ui:38
-#, fuzzy
 msgid "Click on the controls to remap them"
 msgstr "Kliknite kontrolnike, da jih preslikate"
 
 #: src/gamepad/gamepad-mapping-view.ui:48
-#, fuzzy
 msgid "Connect the gamepad to remap controls"
-msgstr "Priključite igralno ploščico za preslikavo kontrolnikov"
+msgstr "Priključite igralno konzolo za preslikavo kontrolnikov"
 
 #: src/gamepad/gamepad-type.vala:41
 msgid "XBox 360"
@@ -779,22 +766,18 @@ msgid "Start"
 msgstr "Začni"
 
 #: src/gamepad/gamepad-type.vala:52 src/gamepad/gamepad-type.vala:76
-#, fuzzy
 msgid "LB"
 msgstr "LB"
 
 #: src/gamepad/gamepad-type.vala:53 src/gamepad/gamepad-type.vala:77
-#, fuzzy
 msgid "RB"
 msgstr "RB"
 
 #: src/gamepad/gamepad-type.vala:54 src/gamepad/gamepad-type.vala:78
-#, fuzzy
 msgid "LT"
 msgstr "LT"
 
 #: src/gamepad/gamepad-type.vala:55 src/gamepad/gamepad-type.vala:79
-#, fuzzy
 msgid "RT"
 msgstr "RT"
 
@@ -837,12 +820,10 @@ msgid "Menu"
 msgstr "Meni"
 
 #: src/gamepad/gamepad-type.vala:80
-#, fuzzy
 msgid "LS"
 msgstr "LS"
 
 #: src/gamepad/gamepad-type.vala:81
-#, fuzzy
 msgid "RS"
 msgstr "RS"
 
@@ -868,28 +849,23 @@ msgstr "Izberi"
 
 #: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:150
 #: src/platforms/playstation/playstation-controls.vala:23
-#, fuzzy
 msgid "L2"
 msgstr "L2"
 
 #: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:151
 #: src/platforms/playstation/playstation-controls.vala:25
-#, fuzzy
 msgid "R2"
 msgstr "R2"
 
 #: src/gamepad/gamepad-type.vala:104 src/gamepad/gamepad-type.vala:152
-#, fuzzy
 msgid "L3"
 msgstr "L3"
 
 #: src/gamepad/gamepad-type.vala:105 src/gamepad/gamepad-type.vala:153
-#, fuzzy
 msgid "R3"
 msgstr "R3"
 
 #: src/gamepad/gamepad-type.vala:113
-#, fuzzy
 msgid "Switch Pro Controller"
 msgstr "Krmilnik Switch Pro"
 
@@ -902,12 +878,10 @@ msgid "+"
 msgstr "+"
 
 #: src/gamepad/gamepad-type.vala:126
-#, fuzzy
 msgid "ZL"
 msgstr "ZL"
 
 #: src/gamepad/gamepad-type.vala:127
-#, fuzzy
 msgid "ZR"
 msgstr "ZR"
 
@@ -922,9 +896,8 @@ msgid "Right Stick"
 msgstr "Desna palica"
 
 #: src/gamepad/gamepad-type.vala:130
-#, fuzzy
 msgid "HOME"
-msgstr "DOMOV"
+msgstr "HOME"
 
 #: src/gamepad/gamepad-type.vala:137
 msgid "DualShock 4"
@@ -978,9 +951,8 @@ msgstr "PlayStation"
 #. ⭕ button should be used as select (Japan) or "cross" if ❌ is
 #. select. Other values are unsupported.
 #: src/gamepad/gamepad-type.vala:163
-#, fuzzy
 msgid "cross"
-msgstr "_Križ"
+msgstr "Križec"
 
 #: src/gtk/help-overlay.ui:11
 msgctxt "shortcut window"
@@ -1046,18 +1018,18 @@ msgid "Firmware Missing"
 msgstr "Manjka strojna programska oprema"
 
 #: src/library/library-page.vala:410 src/welcome/welcome-library-page.vala:70
-#, fuzzy, c-format
+#, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
-msgstr[0] "Najdeno %u igri"
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Najdenih %u iger"
+msgstr[1] "Najdena %u igra"
+msgstr[2] "Najdeni %u igri"
+msgstr[3] "Najdene %u igre"
 
 #: src/library/library-page.vala:494
-#, fuzzy, c-format
+#, c-format
 msgid "Game file extensions: %s"
-msgstr "Pripone datotek igre: %s"
+msgstr "Pripone datotek iger: %s"
 
 #: src/library/library-page.vala:626
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
@@ -1198,9 +1170,9 @@ msgid "Pause"
 msgstr "Premor"
 
 #: src/platforms/fds/fds-runner-delegate.vala:42
-#, fuzzy, c-format
+#, c-format
 msgid "Side %c"
-msgstr "Stranski %c"
+msgstr "Stran %c"
 
 #: src/platforms/game-boy/game-boy-controls.vala:8
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:8
@@ -1392,10 +1364,8 @@ msgid "None"
 msgstr "Brez"
 
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:34
-#, fuzzy
-#| msgid "Control Stick"
 msgid "Controller Pak"
-msgstr "Krmilna palica"
+msgstr "Krmilnik Pak"
 
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:36
 msgid "Rumble Pak"
@@ -1654,9 +1624,8 @@ msgid "Automatic Saving"
 msgstr "Samodejno shranjevanje"
 
 #: src/preferences/preferences-general-page.ui:54
-#, fuzzy
 msgid "Take a snapshot every 5 minutes while the game is running."
-msgstr "Naredite posnetek vsakih 5 minut, medtem ko igra teče."
+msgstr "Naredi posnetek vsakih 5 minut, medtem ko igra teče."
 
 #: src/preferences/preferences-general-page.ui:62
 msgid "Video"
@@ -1693,21 +1662,16 @@ msgid "Snapshots"
 msgstr "Zajemi zaslonske slike"
 
 #: src/snapshot/snapshot-list.ui:35
-#, fuzzy
-#| msgid "Snapshots"
 msgid "No Snapshots"
-msgstr "Zajem zaslonske slike"
+msgstr "Brez posnetkov"
 
 #: src/snapshot/snapshot-list.ui:36
-#, fuzzy
 msgid "Save a snapshot to start"
-msgstr "Shranjevanje posnetka za začetek"
+msgstr "Shrani posnetek za začetek"
 
 #: src/snapshot/snapshot-list.ui:40
-#, fuzzy
-#| msgid "_Snapshots"
 msgid "_New Snapshot"
-msgstr "Nov posnetek stanja %s"
+msgstr "_Nov posnetek stanja"
 
 #: src/snapshot/snapshot-list.ui:132
 msgid "_Load"
@@ -1715,8 +1679,7 @@ msgstr "_Naloži"
 
 #: src/snapshot/snapshot-manager.vala:170
 #: src/snapshot/snapshot-manager.vala:202
-#, fuzzy, c-format
-#| msgid "Snapshots"
+#, c-format
 msgid "New Snapshot %s"
 msgstr "Nov posnetek stanja %s"
 
@@ -1734,10 +1697,8 @@ msgid "_Delete"
 msgstr "_Izbriši"
 
 #: src/snapshot/snapshot-row.vala:31
-#, fuzzy
-#| msgid "Enter a new title for this game"
 msgid "Enter a name for this snapshot"
-msgstr "Vnesite nov naslov za to igro"
+msgstr "Vnesite ime za ta posnetek stanja"
 
 #: src/snapshot/snapshot-row.vala:33
 #, c-format
@@ -1821,15 +1782,13 @@ msgid "_Select"
 msgstr "_Izberi"
 
 #: src/welcome/welcome-library-page.ui:72
-#, fuzzy
-#| msgid "Library"
 msgid "Library Scanned"
-msgstr "Knjižnica"
+msgstr "Knjižnica pregledana"
 
 #: src/welcome/welcome-library-page.vala:61
-#, fuzzy, c-format
+#, c-format
 msgid "Found %u games"
-msgstr "Najdene %u igre"
+msgstr "Najdeno %u iger"
 
 #: src/welcome/welcome-start-page.ui:8
 msgid "Welcome to Highscore"
@@ -1840,23 +1799,18 @@ msgid "_Continue"
 msgstr "_Nadaljuj"
 
 #: src/widgets/media-switcher.ui:9
-#, fuzzy
-#| msgid "Switches"
 msgid "Switch Disc"
-msgstr "Stikala"
+msgstr "Preklopi disk"
 
 #: src/application.vala:33
-#, fuzzy
 msgid "Launch the game with specified uid"
 msgstr "Zaženite igro z določenim uid"
 
 #: src/application.vala:34
-#, fuzzy
 msgid "Show games with the given filter"
 msgstr "Pokaži igre z danim filtrom"
 
 #: src/application.vala:35
-#, fuzzy
 msgid "Show the current version of Highscore"
 msgstr "Pokaži trenutno različico programa Highscore"
 
@@ -1887,12 +1841,11 @@ msgid "Disc %d (%s)"
 msgstr "Disk %d (%s)"
 
 #: src/application.vala:403
-#, fuzzy, c-format
+#, c-format
 msgid "Missing the following media: %s"
-msgstr "Manjkajo ti mediji: %s"
+msgstr "Manjkajo naslednji mediji: %s"
 
 #: src/application.vala:409
-#, fuzzy
 msgid "Unsupported format"
 msgstr "Nepodprta oblika zapisa"
 
@@ -1914,14 +1867,12 @@ msgid "Properties"
 msgstr "Lastnosti"
 
 #: src/properties-dialog.ui:58
-#, fuzzy
 msgid "Remove Custom Cover"
-msgstr "Odstranjevanje naslovnice po meri"
+msgstr "Odstrani naslovnico po meri"
 
 #: src/properties-dialog.ui:78
-#, fuzzy
 msgid "Set Custom Cover…"
-msgstr "Nastavite pokrov po meri ..."
+msgstr "Nastavi naslovnico po meri ..."
 
 #: src/properties-dialog.ui:115
 msgid "Edit Title…"
@@ -1949,26 +1900,22 @@ msgid "Failed to rename game: %s"
 msgstr "Igre ni bilo mogoče preimenovati: %s"
 
 #: src/properties-dialog.vala:137
-#, fuzzy
-#| msgid "Select"
 msgid "Select Cover"
-msgstr "Izberi"
+msgstr "Izberite naslovnico"
 
 #: src/properties-dialog.vala:142
 msgid "Image Files"
 msgstr "Slikovne datoteke"
 
 #: src/properties-dialog.vala:166
-#, fuzzy, c-format
-#| msgid "Failed to start the game: %s"
+#, c-format
 msgid "Failed to set custom cover: %s"
-msgstr "Igre ni bilo mogoče začeti: %s"
+msgstr "Naslovnice ni bilo mogoče določiti: %s"
 
 #: src/properties-dialog.vala:178
-#, fuzzy, c-format
-#| msgid "Failed to rename game: %s"
+#, c-format
 msgid "Failed to remove custom cover: %s"
-msgstr "Igre ni bilo mogoče preimenovati: %s"
+msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
 
 #: src/standalone-window.vala:114
 #, c-format
