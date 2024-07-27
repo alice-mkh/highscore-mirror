@@ -11,7 +11,7 @@ public errordomain Highscore.ISO9660.ParserError {
 }
 
 public class Highscore.ISO9660.Parser : Object {
-    private const uint32 VOLUME_DESCRIPTOR_SECTOR = 0x10;
+    private const uint32 SYSTEM_AREA_SIZE = 0x10;
     private const string MAGIC_STRING = "CD001";
 
     public Mirage.Track track { get; construct; }
@@ -33,8 +33,12 @@ public class Highscore.ISO9660.Parser : Object {
         start_sector = track.get_track_start ();
     }
 
+    private inline Mirage.Sector get_sector (uint32 address) throws Error {
+        return track.get_sector ((int) (start_sector + address), false);
+    }
+
     private uint8[] read_sector (uint32 address) throws Error {
-        var sector = track.get_sector ((int) (start_sector + address), false);
+        var sector = get_sector (address);
 
         uint8[] buffer;
         if (!sector.get_data (out buffer)) {
@@ -46,26 +50,36 @@ public class Highscore.ISO9660.Parser : Object {
         return buffer;
     }
 
-    private uint8[] read_blocks (uint32 address, uint length) throws Error {
-        var buffer = new uint8[block_size * length];
+    private uint8[] read_sectors (uint32 address, uint length) throws Error {
+        var buffer = new Array<uint8> (false, false);
 
-        int offset = 0;
-        int block = 0;
+        for (uint i = 0; i < length; i++) {
+            var sector = read_sector (address + i);
 
-        while (offset < buffer.length) {
-            var sector = read_sector (address + block);
-
-            Posix.memcpy (&buffer[offset], sector, sector.length);
-
-            block++;
-            offset += sector.length;
+            buffer.append_vals (sector, sector.length);
         }
 
-        return buffer;
+        return buffer.data;
+    }
+
+    private inline uint8[] read_blocks (uint32 address, uint length) throws Error {
+        var buffer = new Array<uint8> (false, false);
+
+        uint i = 0;
+
+        while (buffer.length < length * block_size) {
+            var sector = read_sector (address + i);
+
+            buffer.append_vals (sector, sector.length);
+
+            i++;
+        }
+
+        return buffer.data;
     }
 
     public void parse () throws Error {
-        descriptor = (VolumeDescriptor?) read_sector (VOLUME_DESCRIPTOR_SECTOR);
+        descriptor = (VolumeDescriptor?) read_sector (SYSTEM_AREA_SIZE);
 
         if (descriptor.standard_id != MAGIC_STRING)
             throw new ParserError.NOT_ISO9660 ("Not an ISO9660 filesystem");
@@ -185,5 +199,9 @@ public class Highscore.ISO9660.Parser : Object {
         extent.length = (int) length;
 
         return extent;
+    }
+
+    public uint8[] get_system_area () throws Error {
+        return read_sectors (0, SYSTEM_AREA_SIZE);
     }
 }

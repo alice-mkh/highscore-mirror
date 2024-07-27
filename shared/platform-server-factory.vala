@@ -52,6 +52,11 @@ namespace Highscore {
                 return connection.register_object<PlayStation.Server> (
                     @"$path$name", server
                 );
+            case SEGA_SATURN:
+                var server = Object.new (typeof (SegaSaturn.Server), runner: runner, core: core, null) as SegaSaturn.Server;
+                return connection.register_object<SegaSaturn.Server> (
+                    @"$path$name", server
+                );
             case SG1000:
                 var server = Object.new (typeof (Sg1000.Server), runner: runner, core: core, null) as Sg1000.Server;
                 return connection.register_object<Sg1000.Server> (
@@ -102,6 +107,10 @@ namespace Highscore {
                 );
             case PLAYSTATION:
                 return yield connection.get_proxy<PlayStation.Proxy> (
+                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
+                );
+            case SEGA_SATURN:
+                return yield connection.get_proxy<SegaSaturn.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case SG1000:

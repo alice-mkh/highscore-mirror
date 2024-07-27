@@ -132,6 +132,13 @@ highscore_sources = [
 
   'platforms/sega-genesis/sega-genesis-controls.vala',
 
+  'platforms/sega-saturn/sega-saturn-controls.vala',
+  'platforms/sega-saturn/sega-saturn-firmware-list.vala',
+  'platforms/sega-saturn/sega-saturn-metadata.vala',
+  'platforms/sega-saturn/sega-saturn-parser.vala',
+  'platforms/sega-saturn/sega-saturn-proxy.vala',
+  'platforms/sega-saturn/sega-saturn-runner-delegate.vala',
+
   'platforms/sg-1000/sg-1000-controls.vala',
   'platforms/sg-1000/sg-1000-proxy.vala',
   'platforms/sg-1000/sg-1000-runner-delegate.vala',
