@@ -58,6 +58,7 @@ src/platforms/playstation/playstation-controls.vala
 src/platforms/playstation/playstation-runner-delegate.vala
 src/platforms/sega-genesis/sega-genesis-controls.vala
 src/platforms/sega-saturn/sega-saturn-controls.vala
+src/platforms/sega-saturn/sega-saturn-runner-delegate.vala
 src/platforms/sg-1000/sg-1000-controls.vala
 src/platforms/sg-1000/sg-1000-runner-delegate.vala
 src/platforms/super-nes/super-nes-controls.vala
