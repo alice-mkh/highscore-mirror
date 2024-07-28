@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-07-22 17:09+0000\n"
-"PO-Revision-Date: 2024-07-23 19:51+0800\n"
+"POT-Creation-Date: 2024-07-27 15:43+0000\n"
+"PO-Revision-Date: 2024-07-28 17:35+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -406,7 +406,7 @@ msgstr "雅达利 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:308
+#: src/platforms/platform-register.vala:324
 msgid "Famicom Disk System"
 msgstr "红白机磁盘系统"
 
@@ -467,18 +467,18 @@ msgstr "PC Engine"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:321
+#: src/platforms/platform-register.vala:337
 msgid "TurboGrafx-CD"
 msgstr "CD-ROM²"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:242
+#: src/platforms/platform-register.vala:244
 msgid "Sega Genesis"
 msgstr "世嘉 Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:252
+#: src/platforms/platform-register.vala:268
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -487,17 +487,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:267
+#: src/platforms/platform-register.vala:283
 msgid "Super Nintendo (SNES)"
 msgstr "超级任天堂（SNES）"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:293
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:290
+#: src/platforms/platform-register.vala:306
 msgid "WonderSwan"
 msgstr "神奇天鹅"
 
@@ -701,6 +701,7 @@ msgstr "右"
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:24
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:16
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:18
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:18
 #: src/platforms/super-nes/super-nes-controls.vala:18
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:24
 #: src/platforms/wonderswan/wonderswan-controls.vala:16
@@ -717,6 +718,7 @@ msgstr "A"
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:25
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:17
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:19
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:19
 #: src/platforms/super-nes/super-nes-controls.vala:19
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:25
 #: src/platforms/wonderswan/wonderswan-controls.vala:17
@@ -728,6 +730,7 @@ msgstr "B"
 #: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:120
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:21
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:21
 #: src/platforms/super-nes/super-nes-controls.vala:20
 msgid "X"
 msgstr "X"
@@ -736,6 +739,7 @@ msgstr "X"
 #: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:121
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:19
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:22
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:22
 #: src/platforms/super-nes/super-nes-controls.vala:21
 msgid "Y"
 msgstr "Y"
@@ -749,6 +753,7 @@ msgstr "Y"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
 #: src/platforms/playstation/playstation-controls.vala:27
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:24
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:26
 #: src/platforms/super-nes/super-nes-controls.vala:25
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:29
 #: src/platforms/wonderswan/wonderswan-controls.vala:18
@@ -778,6 +783,7 @@ msgstr "RT"
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:30
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:20
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:24
 #: src/platforms/super-nes/super-nes-controls.vala:22
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:26
 msgid "L"
@@ -789,6 +795,7 @@ msgstr "L"
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:31
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:25
 #: src/platforms/super-nes/super-nes-controls.vala:23
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:27
 msgid "R"
@@ -932,7 +939,7 @@ msgstr "L1"
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:228
+#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:229
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1174,6 +1181,7 @@ msgstr "%c 侧"
 #: src/platforms/pc-engine/pc-engine-controls.vala:57
 #: src/platforms/playstation/playstation-controls.vala:10
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:10
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:10
 #: src/platforms/sg-1000/sg-1000-controls.vala:10
 #: src/platforms/super-nes/super-nes-controls.vala:10
 msgid "D-pad"
@@ -1342,6 +1350,7 @@ msgstr "C（右）"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:32
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:23
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:23
 msgid "Z"
 msgstr "Z"
 
@@ -1455,6 +1464,7 @@ msgid "Disc %u"
 msgstr "光盘 %u"
 
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:20
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:20
 msgid "C"
 msgstr "C"
 
@@ -1553,6 +1563,10 @@ msgstr "famicom"
 #: src/platforms/platform-register.vala:218
 msgid "turbografx-16"
 msgstr "pc-engine"
+
+#: src/platforms/platform-register.vala:254
+msgid "Sega Saturn"
+msgstr "世嘉土星"
 
 #: src/preferences/preferences-controller-row.vala:62
 msgid "Auto"
@@ -1806,42 +1820,42 @@ msgstr "显示高分榜的当前版本"
 msgid "[FILE…]"
 msgstr "[文件…]"
 
-#: src/application.vala:178
+#: src/application.vala:180
 msgid "Games"
 msgstr "游戏"
 
-#: src/application.vala:182
+#: src/application.vala:184
 msgid "Open Game"
 msgstr "打开游戏"
 
-#: src/application.vala:190
+#: src/application.vala:192
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "打开文件失败：%s"
 
-#: src/application.vala:265
+#: src/application.vala:267
 msgid "No matching platform found"
 msgstr "未找到匹配的平台"
 
-#: src/application.vala:394
+#: src/application.vala:396
 #, c-format
-msgid "Disc %d (%s)"
-msgstr "光盘 %d（%s）"
+msgid "disc %d"
+msgstr "光盘 %d"
 
-#: src/application.vala:403
+#: src/application.vala:402
 #, c-format
 msgid "Missing the following media: %s"
 msgstr "缺失媒体：%s"
 
-#: src/application.vala:409
+#: src/application.vala:408
 msgid "Unsupported format"
 msgstr "不支持的格式"
 
-#: src/application.vala:419 src/application.vala:424
+#: src/application.vala:418 src/application.vala:423
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:430
+#: src/application.vala:429
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
@@ -1917,6 +1931,10 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:121
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#, c-format
+#~ msgid "Disc %d (%s)"
+#~ msgstr "光盘 %d（%s）"
 
 #~ msgid "Failed to reset game"
 #~ msgstr "重置游戏失败"
@@ -2059,9 +2077,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Genesis 32X"
 #~ msgstr "Genesis 32X"
-
-#~ msgid "Sega Saturn"
-#~ msgstr "世嘉土星"
 
 #~ msgid "Sega Pico"
 #~ msgstr "世嘉 Pico"
