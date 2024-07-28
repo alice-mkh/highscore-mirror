@@ -1,11 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 public class Highscore.PlayStation.Parser : GameParser {
+    private static Regex? disc_id_regex;
+
     private string[] data_paths;
     private string disc_id;
     private string checksum;
-
-    private Regex? disc_id_regex;
 
     public Parser (Platform platform, File file) {
         base (platform, file);

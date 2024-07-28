@@ -2,11 +2,11 @@
 
 // Reference: http://koti.kapsi.fi/~antime/sega/files/ST-040-R4-051795.pdf
 public class Highscore.SegaSaturn.Parser : GameParser {
+    private static Regex? device_info_regex;
+
     private string[] data_paths;
     private string checksum;
     private string product_number;
-
-    private Regex? device_info_regex;
 
     public Parser (Platform platform, File file) {
         base (platform, file);
