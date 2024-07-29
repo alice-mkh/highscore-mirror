@@ -74,7 +74,7 @@ public class Highscore.GameView : Adw.Bin {
         bind_property ("right-inset",  display, "right-inset",  SYNC_CREATE);
 
         var overlay = new Gtk.Overlay ();
-        overlay.child = display;
+        overlay.child = new Gtk.GraphicsOffload (display);
 
         var indicator = new RumbleIndicator () {
             valign = END,
