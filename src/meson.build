@@ -60,6 +60,16 @@ highscore_sources = [
   'platforms/atari-7800/atari-7800-runner-delegate.vala',
   'platforms/atari-7800/atari-7800-switch-menu.vala',
 
+  'platforms/atari-lynx/atari-lynx-controls.vala',
+  'platforms/atari-lynx/atari-lynx-firmware-list.vala',
+  'platforms/atari-lynx/atari-lynx-metadata.vala',
+  'platforms/atari-lynx/atari-lynx-overrides.vala',
+  'platforms/atari-lynx/atari-lynx-parser.vala',
+  'platforms/atari-lynx/atari-lynx-proxy.vala',
+  'platforms/atari-lynx/atari-lynx-rotation.vala',
+  'platforms/atari-lynx/atari-lynx-runner-delegate.vala',
+  'platforms/atari-lynx/atari-lynx-screen-set.vala',
+
   'platforms/fds/fds-firmware-list.vala',
   'platforms/fds/fds-proxy.vala',
   'platforms/fds/fds-runner-delegate.vala',

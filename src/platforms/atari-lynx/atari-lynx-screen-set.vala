@@ -1,0 +1,21 @@
+// This file is part of Highscore. License: GPL-3.0+.
+
+public class Highscore.AtariLynx.ScreenSet : Highscore.ScreenSet {
+    construct {
+        var metadata = game.metadata as Metadata;
+
+        switch (metadata.rotation) {
+            case NONE:
+                layout = new SingleLayout (DEFAULT_SCREEN);
+                break;
+            case LEFT:
+                layout = new SingleLayout (DEFAULT_SCREEN, 90_DEG);
+                break;
+            case RIGHT:
+                layout = new SingleLayout (DEFAULT_SCREEN, 270_DEG);
+                break;
+            default:
+                assert_not_reached ();
+        }
+    }
+}

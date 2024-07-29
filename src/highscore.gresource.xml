@@ -34,6 +34,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/all-games-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-atari-2600-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-atari-7800-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-atari-lynx-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-famicom-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-fds-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-game-boy-advance-symbolic.svg</file>

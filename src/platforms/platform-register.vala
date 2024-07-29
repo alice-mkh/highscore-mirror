@@ -91,6 +91,21 @@ private class Highscore.PlatformRegister : Object {
         platform.runner_delegate_type = typeof (Atari7800.RunnerDelegate);
         add_platform (platform);
 
+        platform = new Platform (
+            ATARI_LYNX,
+            "atari-lynx",
+            _("Atari Lynx"),
+            "application/x-atari-lynx-rom",
+            { "lnx" }
+        );
+        platform.controls_type = typeof (AtariLynx.Controls);
+        platform.firmware_list_type = typeof (AtariLynx.FirmwareList);
+        platform.metadata_type = typeof (AtariLynx.Metadata);
+        platform.parser_type = typeof (AtariLynx.Parser);
+        platform.runner_delegate_type = typeof (AtariLynx.RunnerDelegate);
+        platform.screen_set_type = typeof (AtariLynx.ScreenSet);
+        add_platform (platform);
+
         platform = new Platform.with_mime_types (
             GAME_BOY,
             "game-boy",
