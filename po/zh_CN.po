@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-07-27 15:43+0000\n"
-"PO-Revision-Date: 2024-07-28 17:35+0800\n"
+"POT-Creation-Date: 2024-07-29 11:36+0000\n"
+"PO-Revision-Date: 2024-07-29 20:19+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -406,37 +406,37 @@ msgstr "雅达利 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:324
+#: src/platforms/platform-register.vala:339
 msgid "Famicom Disk System"
 msgstr "红白机磁盘系统"
 
 #: search-provider/platform-list.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-palette.vala:16
-#: src/platforms/platform-register.vala:97
+#: src/platforms/platform-register.vala:112
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:50
-#: src/platforms/platform-register.vala:115
+#: src/platforms/platform-register.vala:130
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:126
+#: src/platforms/platform-register.vala:141
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:15
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:137
+#: src/platforms/platform-register.vala:152
 msgid "Master System"
 msgstr "世嘉 Mark III"
 
 #: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:149
+#: src/platforms/platform-register.vala:164
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -444,41 +444,41 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:165
+#: src/platforms/platform-register.vala:180
 msgid "Nintendo (NES)"
 msgstr "任天堂（NES）"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:181
+#: src/platforms/platform-register.vala:196
 msgid "Nintendo 64"
 msgstr "任天堂 64"
 
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:195
+#: src/platforms/platform-register.vala:210
 msgid "Nintendo DS"
 msgstr "任天堂 DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:210
+#: src/platforms/platform-register.vala:225
 msgid "TurboGrafx-16"
 msgstr "PC Engine"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:337
+#: src/platforms/platform-register.vala:352
 msgid "TurboGrafx-CD"
 msgstr "CD-ROM²"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:244
+#: src/platforms/platform-register.vala:259
 msgid "Sega Genesis"
 msgstr "世嘉 Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:268
+#: src/platforms/platform-register.vala:283
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -487,17 +487,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:283
+#: src/platforms/platform-register.vala:298
 msgid "Super Nintendo (SNES)"
 msgstr "超级任天堂（SNES）"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:293
+#: src/platforms/platform-register.vala:308
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:306
+#: src/platforms/platform-register.vala:321
 msgid "WonderSwan"
 msgstr "神奇天鹅"
 
@@ -694,6 +694,9 @@ msgstr "右"
 
 #: src/gamepad/gamepad-type.vala:46 src/gamepad/gamepad-type.vala:70
 #: src/gamepad/gamepad-type.vala:94 src/gamepad/gamepad-type.vala:118
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:16
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:64
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:112
 #: src/platforms/game-boy/game-boy-controls.vala:16
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:16
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
@@ -711,6 +714,9 @@ msgstr "A"
 
 #: src/gamepad/gamepad-type.vala:47 src/gamepad/gamepad-type.vala:71
 #: src/gamepad/gamepad-type.vala:95 src/gamepad/gamepad-type.vala:119
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:17
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:65
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:113
 #: src/platforms/game-boy/game-boy-controls.vala:17
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:17
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
@@ -939,7 +945,7 @@ msgstr "L1"
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:229
+#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:244
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1157,6 +1163,9 @@ msgstr "光线枪"
 
 #: src/platforms/atari-7800/atari-7800-controls.vala:62
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:20
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:68
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:116
 #: src/platforms/master-system/master-system-controls.vala:48
 #: src/platforms/master-system/master-system-runner-delegate.vala:39
 #: src/platforms/sg-1000/sg-1000-controls.vala:48
@@ -1164,11 +1173,9 @@ msgstr "光线枪"
 msgid "Pause"
 msgstr "暂停"
 
-#: src/platforms/fds/fds-runner-delegate.vala:42
-#, c-format
-msgid "Side %c"
-msgstr "%c 侧"
-
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:8
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:56
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:104
 #: src/platforms/game-boy/game-boy-controls.vala:8
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:8
 #: src/platforms/game-gear/game-gear-controls.vala:8
@@ -1186,6 +1193,23 @@ msgstr "%c 侧"
 #: src/platforms/super-nes/super-nes-controls.vala:10
 msgid "D-pad"
 msgstr "十字键"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:18
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:66
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:114
+msgid "Option 1"
+msgstr "选项 1"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:19
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:67
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:115
+msgid "Option 2"
+msgstr "选项 2"
+
+#: src/platforms/fds/fds-runner-delegate.vala:42
+#, c-format
+msgid "Side %c"
+msgstr "%c 侧"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
 #: src/platforms/game-boy/game-boy-palette.vala:17
@@ -1459,6 +1483,7 @@ msgid "VI"
 msgstr "VI"
 
 #: src/platforms/playstation/playstation-runner-delegate.vala:13
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:13
 #, c-format
 msgid "Disc %u"
 msgstr "光盘 %u"
@@ -1548,11 +1573,15 @@ msgstr "旋转为横向"
 msgid "Rotate to Portrait"
 msgstr "旋转为竖向"
 
+#: src/platforms/platform-register.vala:97
+msgid "Atari Lynx"
+msgstr "雅达利 Lynx"
+
 #. translators: "NES" is known as "Famicom" in eastern Asia. This string
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:173
+#: src/platforms/platform-register.vala:188
 msgid "nes"
 msgstr "famicom"
 
@@ -1560,11 +1589,11 @@ msgstr "famicom"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:218
+#: src/platforms/platform-register.vala:233
 msgid "turbografx-16"
 msgstr "pc-engine"
 
-#: src/platforms/platform-register.vala:254
+#: src/platforms/platform-register.vala:269
 msgid "Sega Saturn"
 msgstr "世嘉土星"
 
@@ -2044,9 +2073,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Amiga"
 #~ msgstr "Amiga"
-
-#~ msgid "Atari Lynx"
-#~ msgstr "雅达利 Lynx"
 
 #~ msgid "Dreamcast"
 #~ msgstr "Dreamcast"
