@@ -188,6 +188,9 @@ bonus_discs = [
   # Included in: Dino Crisis - [ 2 Discs ] [E]
   'SLUS-90064',
 
+  # Ridge Racer Hi-Spec Demo
+  'SCED-01832',
+
   # SquareSoft '98 Collector's CD Vol.1 - Xenogears (DEMO)
   # Included in: Parasite Eve - [3 Discs] [E]
   # Accidentally included in: Parasite Eve 2 - [2 Discs] [E]
