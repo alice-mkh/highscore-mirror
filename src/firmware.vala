@@ -76,13 +76,11 @@ public class Highscore.Firmware : Object {
         assert (md5 != null || sha512 != null);
 
         foreach (var checksum in checksums) {
-            if (md5 != null && checksum.md5 != md5)
-                return false;
+            bool md5_matches = md5 == null || checksum.md5 == md5;
+            bool sha512_matches = sha512 == null || checksum.sha512 == sha512;
 
-            if (sha512 != null && checksum.sha512 != sha512)
-                return false;
-
-            return true;
+            if (md5_matches && sha512_matches)
+                return true;
         }
 
         return false;
