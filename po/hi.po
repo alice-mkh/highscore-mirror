@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-06-10 22:48+0000\n"
-"PO-Revision-Date: 2024-06-21 16:24+0530\n"
+"POT-Creation-Date: 2024-07-24 18:17+0000\n"
+"PO-Revision-Date: 2024-07-27 13:37+0530\n"
 "Last-Translator: Scrambled777 <weblate.scrambled777@simplelogin.com>\n"
 "Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
 "Language: hi\n"
@@ -51,6 +51,42 @@ msgstr "FM ऑडियो"
 #: data/platforms/master-system.gschema.xml:7
 msgid "Whether to enable FM audio"
 msgstr "क्या FM ऑडियो सक्षम करना है"
+
+#: data/platforms/nintendo-64.gschema.xml:12
+msgid "Pak 1"
+msgstr "पाक 1"
+
+#: data/platforms/nintendo-64.gschema.xml:13
+msgid "Determines which controller accessory to use for player 1."
+msgstr ""
+"निर्धारित करता है कि खिलाड़ी 1 के लिए किस नियंत्रक सहायक उपकरण का उपयोग किया जाए।"
+
+#: data/platforms/nintendo-64.gschema.xml:17
+msgid "Pak 2"
+msgstr "पाक 2"
+
+#: data/platforms/nintendo-64.gschema.xml:18
+msgid "Determines which controller accessory to use for player 2."
+msgstr ""
+"निर्धारित करता है कि खिलाड़ी 2 के लिए किस नियंत्रक सहायक उपकरण का उपयोग किया जाए।"
+
+#: data/platforms/nintendo-64.gschema.xml:22
+msgid "Pak 3"
+msgstr "पाक 3"
+
+#: data/platforms/nintendo-64.gschema.xml:23
+msgid "Determines which controller accessory to use for player 3."
+msgstr ""
+"निर्धारित करता है कि खिलाड़ी 3 के लिए किस नियंत्रक सहायक उपकरण का उपयोग किया जाए।"
+
+#: data/platforms/nintendo-64.gschema.xml:27
+msgid "Pak 4"
+msgstr "पाक 4"
+
+#: data/platforms/nintendo-64.gschema.xml:28
+msgid "Determines which controller accessory to use for player 4."
+msgstr ""
+"निर्धारित करता है कि खिलाड़ी 4 के लिए किस नियंत्रक सहायक उपकरण का उपयोग किया जाए।"
 
 #: data/platforms/nintendo-ds.gschema.xml:13
 msgid "Layout Mode"
@@ -136,10 +172,10 @@ msgstr "क्या गेम को पोर्ट्रेट अभिव�
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:11 runner/main.vala:11
-#: src/library/library-page.ui:109 src/main-window.ui:6 src/main-window.vala:54
+#: src/library/library-page.ui:103 src/main-window.ui:6 src/main-window.vala:54
 #: src/standalone-window.ui:6
 msgid "Highscore"
-msgstr "Highscore"
+msgstr "हाईस्कोर"
 
 #: data/app.drey.Highscore.desktop.in.in:4
 msgid "Retro game player"
@@ -179,7 +215,7 @@ msgstr "निष्क्रिय होने पर विरामित �
 
 #: data/app.drey.Highscore.gschema.xml:17
 msgid "Whether to pause the game when the window is not focused."
-msgstr "क्या खिड़की केंद्रित न होने पर गेम को विरामित करना है।"
+msgstr "क्या विंडो केंद्रित न होने पर गेम को विरामित करना है।"
 
 #: data/app.drey.Highscore.gschema.xml:21
 #: src/preferences/preferences-general-page.ui:47
@@ -191,29 +227,38 @@ msgid "Whether to load the last save state when starting a game."
 msgstr "क्या गेम शुरू करते समय अंतिम संचित स्थिति को लोड करना है।"
 
 #: data/app.drey.Highscore.gschema.xml:26
-#: src/preferences/preferences-general-page.ui:58
+#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:92
+msgid "Autosave"
+msgstr "स्वत: सहेजें"
+
+#: data/app.drey.Highscore.gschema.xml:27
+msgid "Whether to automatically take a snapshot every few minutes."
+msgstr "क्या हर कुछ मिनटों में स्वचालित रूप से एक स्नैपशॉट लेना है।"
+
+#: data/app.drey.Highscore.gschema.xml:31
+#: src/preferences/preferences-general-page.ui:65
 msgid "Bilinear Filtering"
 msgstr "द्विरेखीय फिल्टरिंग"
 
-#: data/app.drey.Highscore.gschema.xml:27
+#: data/app.drey.Highscore.gschema.xml:32
 msgid "Whether to smooth the game view."
 msgstr "क्या गेम व्यू को सुचारू बनाना है।"
 
-#: data/app.drey.Highscore.gschema.xml:31
+#: data/app.drey.Highscore.gschema.xml:36
 #: src/preferences/preferences-input-page.ui:11
 msgid "Gamepads"
 msgstr "गेमपैड"
 
-#: data/app.drey.Highscore.gschema.xml:32
+#: data/app.drey.Highscore.gschema.xml:37
 msgid "List of gamepads."
 msgstr "गेमपैड की सूची।"
 
-#: data/app.drey.Highscore.gschema.xml:36
+#: data/app.drey.Highscore.gschema.xml:41
 #: src/preferences/preferences-input-page.ui:40
 msgid "Controllers"
 msgstr "नियंत्रक"
 
-#: data/app.drey.Highscore.gschema.xml:37
+#: data/app.drey.Highscore.gschema.xml:42
 msgid ""
 "Controllers for each player, as a string array. The possible values are: "
 "'auto', 'none', 'keyboard' or a gamepad's guid"
@@ -221,134 +266,134 @@ msgstr ""
 "प्रत्येक खिलाड़ी के लिए नियंत्रक, एक स्ट्रिंग सरणी के रूप में। संभावित मान हैं: 'ऑटो', 'कोई "
 "नहीं', 'कीबोर्ड' या गेमपैड का गाइड"
 
-#: data/app.drey.Highscore.gschema.xml:43 src/properties-dialog.ui:163
+#: data/app.drey.Highscore.gschema.xml:48 src/properties-dialog.ui:163
 msgid "Interframe Blending"
 msgstr "इंटरफ्रेम सम्मिश्रण"
 
-#: data/app.drey.Highscore.gschema.xml:44
+#: data/app.drey.Highscore.gschema.xml:49
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr "क्या उन खेलों के लिए स्क्रीन घोस्टिंग का अनुकरण करना है जो इस पर निर्भर हैं।"
 
-#: data/app.drey.Highscore.gschema.xml:56
+#: data/app.drey.Highscore.gschema.xml:61
 #: src/gamepad/gamepad-mapping-view.ui:12
 msgid "Name"
 msgstr "नाम"
 
-#: data/app.drey.Highscore.gschema.xml:57
+#: data/app.drey.Highscore.gschema.xml:62
 msgid "Determines the gamepad's name."
 msgstr "गेमपैड का नाम निर्धारित करता है।"
 
-#: data/app.drey.Highscore.gschema.xml:61
+#: data/app.drey.Highscore.gschema.xml:66
 msgid "Gamepad Type"
 msgstr "गेमपैड प्रकार"
 
-#: data/app.drey.Highscore.gschema.xml:62
+#: data/app.drey.Highscore.gschema.xml:67
 msgid "Determines the gamepad layout and button labels."
 msgstr "गेमपैड अभिन्यास तथा बटन लेबल निर्धारित करता है।"
 
-#: data/app.drey.Highscore.gschema.xml:68
-msgid "Main window maximized"
-msgstr "मुख्य खिड़की अधिकतमीकृत"
-
-#: data/app.drey.Highscore.gschema.xml:69
-msgid "Last maximized state for the main window."
-msgstr "मुख्य खिड़की के लिए अंतिम अधिकतम स्थिति।"
-
 #: data/app.drey.Highscore.gschema.xml:73
-msgid "Main window width"
-msgstr "मुख्य खिड़की की चौड़ाई"
+msgid "Main window maximized"
+msgstr "मुख्य विंडो अधिकतमीकृत"
 
 #: data/app.drey.Highscore.gschema.xml:74
-msgid "Last width for the main window."
-msgstr "मुख्य खिड़की के लिए अंतिम चौड़ाई।"
+msgid "Last maximized state for the main window."
+msgstr "मुख्य विंडो के लिए अंतिम अधिकतम स्थिति।"
 
 #: data/app.drey.Highscore.gschema.xml:78
-msgid "Main window height"
-msgstr "मुख्य खिड़की की ऊँचाई"
+msgid "Main window width"
+msgstr "मुख्य विंडो की चौड़ाई"
 
 #: data/app.drey.Highscore.gschema.xml:79
-msgid "Last height for the main window."
-msgstr "मुख्य खिड़की के लिए अंतिम ऊंचाई।"
+msgid "Last width for the main window."
+msgstr "मुख्य विंडो के लिए अंतिम चौड़ाई।"
 
 #: data/app.drey.Highscore.gschema.xml:83
-msgid "Main window fullscreen"
-msgstr "मुख्य खिड़की पूर्णस्क्रीन"
+msgid "Main window height"
+msgstr "मुख्य विंडो की ऊँचाई"
 
 #: data/app.drey.Highscore.gschema.xml:84
-msgid "Whether the main window is fullscreen."
-msgstr "क्या मुख्य खिड़की पूर्णस्क्रीन है।"
+msgid "Last height for the main window."
+msgstr "मुख्य विंडो के लिए अंतिम ऊंचाई।"
 
 #: data/app.drey.Highscore.gschema.xml:88
-msgid "Secondary window maximized"
-msgstr "द्वितीयक खिड़की अधिकतमीकृत"
+msgid "Main window fullscreen"
+msgstr "मुख्य विंडो पूर्णस्क्रीन"
 
 #: data/app.drey.Highscore.gschema.xml:89
-msgid "Last maximized state for secondary windows."
-msgstr "द्वितीयक खिड़की के लिए अंतिम अधिकतम स्थिति।"
+msgid "Whether the main window is fullscreen."
+msgstr "क्या मुख्य विंडो पूर्णस्क्रीन है।"
 
 #: data/app.drey.Highscore.gschema.xml:93
-msgid "Secondary window width"
-msgstr "द्वितीयक खिड़की की चौड़ाई"
+msgid "Secondary window maximized"
+msgstr "द्वितीयक विंडो अधिकतमीकृत"
 
 #: data/app.drey.Highscore.gschema.xml:94
-msgid "Last width for secondary windows."
-msgstr "द्वितीयक खिड़की के लिए अंतिम चौड़ाई।"
+msgid "Last maximized state for secondary windows."
+msgstr "द्वितीयक विंडो के लिए अंतिम अधिकतम स्थिति।"
 
 #: data/app.drey.Highscore.gschema.xml:98
-msgid "Secondary window height"
-msgstr "द्वितीयक खिड़की की ऊंचाई"
+msgid "Secondary window width"
+msgstr "द्वितीयक विंडो की चौड़ाई"
 
 #: data/app.drey.Highscore.gschema.xml:99
-msgid "Last height for secondary windows."
-msgstr "द्वितीयक खिड़की के लिए अंतिम ऊंचाई।"
+msgid "Last width for secondary windows."
+msgstr "द्वितीयक विंडो के लिए अंतिम चौड़ाई।"
 
 #: data/app.drey.Highscore.gschema.xml:103
-msgid "Secondary window fullscreen"
-msgstr "द्वितीयक खिड़की पूर्णस्क्रीन"
+msgid "Secondary window height"
+msgstr "द्वितीयक विंडो की ऊंचाई"
 
 #: data/app.drey.Highscore.gschema.xml:104
-msgid "Whether the secondary window is fullscreen."
-msgstr "क्या द्वितीयक खिड़की पूर्णस्क्रीन है।"
+msgid "Last height for secondary windows."
+msgstr "द्वितीयक विंडो के लिए अंतिम ऊंचाई।"
 
 #: data/app.drey.Highscore.gschema.xml:108
-msgid "Secondary window monitor"
-msgstr "द्वितीयक खिड़की मॉनीटर"
+msgid "Secondary window fullscreen"
+msgstr "द्वितीयक विंडो पूर्णस्क्रीन"
 
 #: data/app.drey.Highscore.gschema.xml:109
+msgid "Whether the secondary window is fullscreen."
+msgstr "क्या द्वितीयक विंडो पूर्णस्क्रीन है।"
+
+#: data/app.drey.Highscore.gschema.xml:113
+msgid "Secondary window monitor"
+msgstr "द्वितीयक विंडो मॉनीटर"
+
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "मॉनीटर जिस पर द्वितीयक खिड़कियां पूर्णस्क्रीन हैं।"
 
-#: data/app.drey.Highscore.gschema.xml:113
-msgid "Standalone window maximized"
-msgstr "अकेली खिड़की अधिकतम की गई"
-
-#: data/app.drey.Highscore.gschema.xml:114
-msgid "Last maximized state for standalone windows."
-msgstr "अकेली खिड़की के लिए अंतिम अधिकतम स्थिति।"
-
 #: data/app.drey.Highscore.gschema.xml:118
-msgid "Standalone window width"
-msgstr "अकेली खिड़की की चौड़ाई"
+msgid "Standalone window maximized"
+msgstr "अकेली विंडो अधिकतम की गई"
 
 #: data/app.drey.Highscore.gschema.xml:119
-msgid "Last width for standalone windows."
-msgstr "अकेली खिड़की के लिए अंतिम चौड़ाई।"
+msgid "Last maximized state for standalone windows."
+msgstr "अकेली विंडो के लिए अंतिम अधिकतम स्थिति।"
 
 #: data/app.drey.Highscore.gschema.xml:123
-msgid "Standalone window height"
-msgstr "अकेली खिड़की की ऊंचाई"
+msgid "Standalone window width"
+msgstr "अकेली विंडो की चौड़ाई"
 
 #: data/app.drey.Highscore.gschema.xml:124
-msgid "Last height for standalone windows."
-msgstr "अकेली खिड़की के लिए अंतिम ऊंचाई।"
+msgid "Last width for standalone windows."
+msgstr "अकेली विंडो के लिए अंतिम चौड़ाई।"
 
 #: data/app.drey.Highscore.gschema.xml:128
-msgid "Standalone window fullscreen"
-msgstr "अकेली खिड़की पूर्णस्क्रीन"
+msgid "Standalone window height"
+msgstr "अकेली विंडो की ऊंचाई"
 
 #: data/app.drey.Highscore.gschema.xml:129
+msgid "Last height for standalone windows."
+msgstr "अकेली विंडो के लिए अंतिम ऊंचाई।"
+
+#: data/app.drey.Highscore.gschema.xml:133
+msgid "Standalone window fullscreen"
+msgstr "अकेली विंडो पूर्णस्क्रीन"
+
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Whether the standalone window is fullscreen."
-msgstr "क्या अकेली खिड़की पूर्णस्क्रीन है।"
+msgstr "क्या अकेली विंडो पूर्णस्क्रीन है।"
 
 #: data/app.drey.Highscore.metainfo.xml.in.in:15
 msgid "No description"
@@ -365,7 +410,7 @@ msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:291
+#: src/platforms/platform-register.vala:310
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -383,19 +428,19 @@ msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:125
+#: src/platforms/platform-register.vala:126
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:15
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:136
+#: src/platforms/platform-register.vala:137
 msgid "Master System"
 msgstr "मास्टर सिस्टम"
 
 #: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:148
+#: src/platforms/platform-register.vala:149
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -403,41 +448,41 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:164
+#: src/platforms/platform-register.vala:165
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:180
+#: src/platforms/platform-register.vala:181
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:191
+#: src/platforms/platform-register.vala:195
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:206
+#: src/platforms/platform-register.vala:210
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:323
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:225
+#: src/platforms/platform-register.vala:244
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:235
+#: src/platforms/platform-register.vala:254
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -446,118 +491,119 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:250
+#: src/platforms/platform-register.vala:269
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:260
+#: src/platforms/platform-register.vala:279
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:273
+#: src/platforms/platform-register.vala:292
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/display/display-page.ui:47 src/display/display-page.ui:113
+#: src/display/display-page.ui:89 src/display/display-page.ui:155
 #: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:11
 msgid "Library"
 msgstr "लाइब्रेरी"
 
-#: src/display/display-page.ui:50 src/display/display-page.ui:116
-#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:596
+#: src/display/display-page.ui:92 src/display/display-page.ui:158
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:624
+#: src/library/library-page.vala:627
 msgid "Back"
 msgstr "पीछे"
 
-#: src/display/display-page.ui:61 src/display/display-page.ui:127
+#: src/display/display-page.ui:103 src/display/display-page.ui:169
 msgid "_Add to Library"
 msgstr "लाइब्रेरी में जोड़ें (_A)"
 
-#: src/display/display-page.ui:72 src/display/display-page.ui:143
+#: src/display/display-page.ui:114 src/display/display-page.ui:185
 #: src/display/secondary-window.ui:34 src/display/secondary-window.ui:73
 msgid "Restore"
 msgstr "पुनर्स्थापित करें"
 
-#: src/display/display-page.ui:92 src/display/display-page.ui:165
+#: src/display/display-page.ui:134 src/display/display-page.ui:207
 #: src/display/secondary-window.ui:47 src/display/secondary-window.ui:88
 msgid "Fullscreen"
 msgstr "पूर्णस्क्रीन"
 
-#: src/display/display-page.ui:255 src/display/display-page.ui:283
+#: src/display/display-page.ui:296 src/display/display-page.ui:324
 msgid "_Reset"
 msgstr "रीसेट (_R)"
 
-#: src/display/display-page.ui:260 src/display/display-page.ui:288
+#: src/display/display-page.ui:301 src/display/display-page.ui:329
 msgid "_Snapshots"
 msgstr "स्नैपशॉट (_S)"
 
-#: src/display/display-page.ui:267 src/display/display-page.ui:295
-#: src/display/secondary-window.ui:164
+#: src/display/display-page.ui:308 src/display/display-page.ui:336
+#: src/display/secondary-window.ui:158
 msgid "_Screenshot"
 msgstr "स्क्रीनशॉट (_S)"
 
-#: src/display/display-page.ui:274 src/display/display-page.ui:302
+#: src/display/display-page.ui:315 src/display/display-page.ui:343
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
-msgstr "गुण (_P)"
+msgstr "प्रॉपर्टी (_P)"
 
-#: src/display/display-page.ui:309 src/library/library-page.ui:292
-#: src/standalone-window.ui:71
+#: src/display/display-page.ui:350 src/library/library-page.ui:286
+#: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "गेम खोलें (_O)"
 
-#: src/display/display-page.ui:315 src/library/library-page.ui:304
-#: src/standalone-window.ui:77
+#: src/display/display-page.ui:356 src/library/library-page.ui:298
+#: src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "प्राथमिकताएं (_P)"
 
-#: src/display/display-page.ui:319 src/library/library-page.ui:308
-#: src/standalone-window.ui:81
+#: src/display/display-page.ui:360 src/library/library-page.ui:302
+#: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "कीबोर्ड शॉर्टकट (_K)"
 
-#: src/display/display-page.ui:323 src/library/library-page.ui:312
-#: src/standalone-window.ui:85
+#: src/display/display-page.ui:364 src/library/library-page.ui:306
+#: src/standalone-window.ui:102
 msgid "_About Highscore"
-msgstr "Highscore के बारे में (_A)"
+msgstr "हाईस्कोर के बारे में (_A)"
 
-#: src/display/display-page.vala:282
+#: src/display/display-page.vala:314
 msgid "Failed to load save state"
 msgstr "संचय स्थिति लोड करने में विफल"
 
-#: src/display/display-page.vala:374 src/display/display-page.vala:419
-#: src/standalone-window.vala:48
+#: src/display/display-page.vala:406 src/display/display-page.vala:456
+#: src/standalone-window.vala:52
 msgid "Unable to run the game"
 msgstr "गेम को चलाने में असमर्थ"
 
-#: src/display/display-page.vala:375
+#: src/display/display-page.vala:407
 msgid "No matching core found"
 msgstr "कोई मेल खाता कोर नहीं मिला"
 
-#: src/display/display-page.vala:390 src/display/secondary-window.vala:165
+#: src/display/display-page.vala:424 src/display/secondary-window.vala:165
 msgid "Game Crashed"
 msgstr "गेम क्रैश हो गया"
 
-#: src/display/display-page.vala:420
+#: src/display/display-page.vala:457
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "गेम शुरू करने में विफल: %s"
 
-#: src/display/display-page.vala:438
+#: src/display/display-page.vala:475
 msgid "Failed to load state"
 msgstr "स्थिति लोड करने में विफल"
 
-#: src/display/display-page.vala:512 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:551 src/display/secondary-window.vala:117
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – विरामित"
 
-#: src/display/display-page.vala:514 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:553 src/display/secondary-window.vala:119
 msgid "Paused"
 msgstr "विरामित"
 
-#: src/display/display-page.vala:537 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:577 src/display/secondary-window.vala:131
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -565,14 +611,10 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:566
+#: src/display/display-page.vala:606
 #, c-format
 msgid "Playing %s"
 msgstr "%s गेम रहें हैं"
-
-#: src/display/display-page.vala:610 src/snapshot/snapshot-list.ui:22
-msgid "Snapshots"
-msgstr "स्नैपशॉट"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
@@ -709,6 +751,7 @@ msgstr "Y"
 #: src/platforms/nes/nes-controls.vala:21
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:33
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
+#: src/platforms/playstation/playstation-controls.vala:27
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:24
 #: src/platforms/super-nes/super-nes-controls.vala:25
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:29
@@ -783,26 +826,29 @@ msgstr "RS"
 msgid "8BitDo"
 msgstr "8BitDo"
 
-#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:592
-#: src/platforms/atari-2600/atari-2600-controls.vala:118
-#: src/platforms/atari-7800/atari-7800-controls.vala:65
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:620
+#: src/platforms/atari-2600/atari-2600-controls.vala:119
+#: src/platforms/atari-7800/atari-7800-controls.vala:66
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
 #: src/platforms/game-boy/game-boy-controls.vala:18
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
 #: src/platforms/nes/nes-controls.vala:20
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
 #: src/platforms/pc-engine/pc-engine-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:71
+#: src/platforms/pc-engine/pc-engine-controls.vala:72
+#: src/platforms/playstation/playstation-controls.vala:26
 #: src/platforms/super-nes/super-nes-controls.vala:24
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:28
 msgid "Select"
 msgstr "चुनें"
 
 #: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:150
+#: src/platforms/playstation/playstation-controls.vala:23
 msgid "L2"
 msgstr "L2"
 
 #: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:151
+#: src/platforms/playstation/playstation-controls.vala:25
 msgid "R2"
 msgstr "R2"
 
@@ -853,18 +899,22 @@ msgid "DualShock 4"
 msgstr "DualShock 4"
 
 #: src/gamepad/gamepad-type.vala:142
+#: src/platforms/playstation/playstation-controls.vala:20
 msgid "Circle"
 msgstr "वृत्त"
 
 #: src/gamepad/gamepad-type.vala:143
+#: src/platforms/playstation/playstation-controls.vala:21
 msgid "Cross"
 msgstr "क्रॉस"
 
 #: src/gamepad/gamepad-type.vala:144
+#: src/platforms/playstation/playstation-controls.vala:18
 msgid "Triangle"
 msgstr "त्रिभुज"
 
 #: src/gamepad/gamepad-type.vala:145
+#: src/platforms/playstation/playstation-controls.vala:19
 msgid "Square"
 msgstr "चौकोर"
 
@@ -877,14 +927,16 @@ msgid "Options"
 msgstr "विकल्प"
 
 #: src/gamepad/gamepad-type.vala:148
+#: src/platforms/playstation/playstation-controls.vala:22
 msgid "L1"
 msgstr "L1"
 
 #: src/gamepad/gamepad-type.vala:149
+#: src/platforms/playstation/playstation-controls.vala:24
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:154
+#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:229
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -914,45 +966,45 @@ msgstr "छोड़ें"
 
 #: src/library/library-grid-item.ui:40
 msgid "_Open in New Window"
-msgstr "नई खिड़की में खोलें (_O)"
+msgstr "नई विंडो में खोलें (_O)"
 
-#: src/library/library-page.ui:48 src/welcome/welcome-library-page.ui:38
+#: src/library/library-page.ui:42 src/welcome/welcome-library-page.ui:38
 msgid "Scanning…"
 msgstr "स्कैनिंग…"
 
-#: src/library/library-page.ui:144
+#: src/library/library-page.ui:138
 msgid "Show Sidebar"
 msgstr "पार्श्वपट्टी दिखाएं"
 
-#: src/library/library-page.ui:162
+#: src/library/library-page.ui:156
 msgid "Search"
 msgstr "खोजें"
 
-#: src/library/library-page.ui:176
+#: src/library/library-page.ui:170
 msgid "Search games"
 msgstr "गेम खोजें"
 
-#: src/library/library-page.ui:195 src/library/library-page.ui:231
+#: src/library/library-page.ui:189 src/library/library-page.ui:225
 msgid "No Games Found"
 msgstr "कोई गेम नहीं मिला"
 
-#: src/library/library-page.ui:196
+#: src/library/library-page.ui:190
 msgid "Add some games to your library"
 msgstr "अपनी लाइब्रेरी में कुछ गेम जोड़ें"
 
-#: src/library/library-page.ui:204
+#: src/library/library-page.ui:198
 msgid "Open Library Folder"
 msgstr "लाइब्रेरी फोल्डर खोलें"
 
-#: src/library/library-page.ui:232
+#: src/library/library-page.ui:226
 msgid "Try a different search"
 msgstr "भिन्न खोज का प्रयास करें"
 
-#: src/library/library-page.ui:298
+#: src/library/library-page.ui:292
 msgid "_Rescan Library"
 msgstr "लाइब्रेरी पुनः स्कैन करें (_R)"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:469
+#: src/library/library-page.vala:21 src/library/library-page.vala:504
 msgid "All Games"
 msgstr "सभी गेम्स"
 
@@ -960,21 +1012,21 @@ msgstr "सभी गेम्स"
 msgid "Firmware Missing"
 msgstr "फर्मवेयर अनुपलब्ध"
 
-#: src/library/library-page.vala:375 src/welcome/welcome-library-page.vala:70
+#: src/library/library-page.vala:410 src/welcome/welcome-library-page.vala:70
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "%u गेम मिला"
 msgstr[1] "%u गेम मिले"
 
-#: src/library/library-page.vala:459
+#: src/library/library-page.vala:494
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "गेम फाइल एक्सटेंशन: %s"
 
-#: src/library/library-page.vala:595
+#: src/library/library-page.vala:626
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
-#: src/platforms/pc-engine/pc-engine-controls.vala:70
+#: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
 msgstr "चलायें"
 
@@ -987,8 +1039,8 @@ msgid "Joystick"
 msgstr "जॉयस्टिक"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:19
-#: src/platforms/atari-2600/atari-2600-controls.vala:56
-#: src/platforms/atari-2600/atari-2600-controls.vala:83
+#: src/platforms/atari-2600/atari-2600-controls.vala:57
+#: src/platforms/atari-2600/atari-2600-controls.vala:84
 msgid "Fire"
 msgstr "फायर"
 
@@ -1001,51 +1053,50 @@ msgid "3rd Fire"
 msgstr "तीसरा फायर"
 
 #. paddle
-#: src/platforms/atari-2600/atari-2600-controls.vala:50
+#: src/platforms/atari-2600/atari-2600-controls.vala:51
 msgid "Paddle"
 msgstr "पैडल"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:52
-#: src/platforms/atari-2600/atari-2600-controls.vala:79
+#: src/platforms/atari-2600/atari-2600-controls.vala:53
+#: src/platforms/atari-2600/atari-2600-controls.vala:80
 msgid "Knob"
 msgstr "नॉब"
 
 #. driving
-#: src/platforms/atari-2600/atari-2600-controls.vala:77
+#: src/platforms/atari-2600/atari-2600-controls.vala:78
 msgid "Driving"
 msgstr "ड्राइविंग"
 
 #. global
-#: src/platforms/atari-2600/atari-2600-controls.vala:104
-#: src/platforms/atari-7800/atari-7800-controls.vala:51
-#: src/platforms/master-system/master-system-controls.vala:46
-#: src/platforms/sg-1000/sg-1000-controls.vala:46
+#: src/platforms/atari-2600/atari-2600-controls.vala:105
+#: src/platforms/atari-7800/atari-7800-controls.vala:52
+#: src/platforms/master-system/master-system-controls.vala:47
+#: src/platforms/sg-1000/sg-1000-controls.vala:47
 msgid "Built-in"
 msgstr "अंतर्निर्मित"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:106
+#: src/platforms/atari-2600/atari-2600-controls.vala:107
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:25
 msgid "TV Type"
 msgstr "TV प्रकार"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:110
+#: src/platforms/atari-2600/atari-2600-controls.vala:111
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:38
-#: src/platforms/atari-7800/atari-7800-controls.vala:53
+#: src/platforms/atari-7800/atari-7800-controls.vala:54
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:25
 msgid "Left Difficulty"
-msgstr "बाईं ओर कठिनाई"
+msgstr "बाईं कठिनाई"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:114
+#: src/platforms/atari-2600/atari-2600-controls.vala:115
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:51
-#: src/platforms/atari-7800/atari-7800-controls.vala:57
+#: src/platforms/atari-7800/atari-7800-controls.vala:58
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
 msgid "Right Difficulty"
-msgstr "दाईं ओर कठिनाई"
+msgstr "दाईं कठिनाई"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:122
-#: src/platforms/atari-7800/atari-7800-controls.vala:69
+#: src/platforms/atari-2600/atari-2600-controls.vala:123
+#: src/platforms/atari-7800/atari-7800-controls.vala:70
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
-#: src/properties-dialog.vala:60
 msgid "Reset"
 msgstr "रीसेट"
 
@@ -1098,18 +1149,23 @@ msgid "Two"
 msgstr "दो"
 
 #. lightgun
-#: src/platforms/atari-7800/atari-7800-controls.vala:46
+#: src/platforms/atari-7800/atari-7800-controls.vala:47
 msgid "Light Gun"
 msgstr "Light Gun"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:61
+#: src/platforms/atari-7800/atari-7800-controls.vala:62
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
-#: src/platforms/master-system/master-system-controls.vala:47
+#: src/platforms/master-system/master-system-controls.vala:48
 #: src/platforms/master-system/master-system-runner-delegate.vala:39
-#: src/platforms/sg-1000/sg-1000-controls.vala:47
+#: src/platforms/sg-1000/sg-1000-controls.vala:48
 #: src/platforms/sg-1000/sg-1000-runner-delegate.vala:7
 msgid "Pause"
 msgstr "रोकें"
+
+#: src/platforms/fds/fds-runner-delegate.vala:42
+#, c-format
+msgid "Side %c"
+msgstr "साइड %c"
 
 #: src/platforms/game-boy/game-boy-controls.vala:8
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:8
@@ -1120,7 +1176,8 @@ msgstr "रोकें"
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:15
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:8
 #: src/platforms/pc-engine/pc-engine-controls.vala:11
-#: src/platforms/pc-engine/pc-engine-controls.vala:56
+#: src/platforms/pc-engine/pc-engine-controls.vala:57
+#: src/platforms/playstation/playstation-controls.vala:10
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:10
 #: src/platforms/sg-1000/sg-1000-controls.vala:10
 #: src/platforms/super-nes/super-nes-controls.vala:10
@@ -1249,6 +1306,7 @@ msgstr "बॉर्डर सक्षम करें (_E)"
 #: src/platforms/master-system/master-system-controls.vala:7
 #: src/platforms/nes/nes-controls.vala:7
 #: src/platforms/pc-engine/pc-engine-controls.vala:8
+#: src/platforms/playstation/playstation-controls.vala:7
 #: src/platforms/sg-1000/sg-1000-controls.vala:7
 #: src/platforms/super-nes/super-nes-controls.vala:7
 msgid "Pad"
@@ -1263,7 +1321,7 @@ msgid "Option"
 msgstr "विफल"
 
 #. Zapper
-#: src/platforms/nes/nes-controls.vala:52
+#: src/platforms/nes/nes-controls.vala:53
 msgid "Zapper"
 msgstr "जैपर"
 
@@ -1292,13 +1350,37 @@ msgstr "C (दाएं)"
 msgid "Z"
 msgstr "Z"
 
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/preferences-controller-row.vala:63
+#: src/controller-manager.vala:41
+msgid "None"
+msgstr "कुछ नहीं"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:34
+msgid "Controller Pak"
+msgstr "नियंत्रक पाक"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:36
+msgid "Rumble Pak"
+msgstr "रंबल पाक"
+
+#: src/platforms/nintendo-64/nintendo-64-properties.ui:9
+msgid "Accessories"
+msgstr "सहायक सामग्री"
+
+#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
+#: src/preferences/preferences-controller-row.vala:21
+#, c-format
+msgid "Player %u"
+msgstr "खिलाड़ी %u"
+
 #. global
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:62
-#: src/platforms/wonderswan/wonderswan-controls.vala:102
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
+#: src/platforms/wonderswan/wonderswan-controls.vala:104
 msgid "Shortcuts"
 msgstr "शॉर्टकट"
 
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
 msgid "Swap Screens"
@@ -1310,7 +1392,7 @@ msgstr "स्क्रीन बदलें"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:79
-#: src/platforms/wonderswan/wonderswan-controls.vala:103
+#: src/platforms/wonderswan/wonderswan-controls.vala:105
 msgid "Rotate"
 msgstr "घुमाएं"
 
@@ -1331,46 +1413,51 @@ msgstr "एकल स्क्रीन"
 msgid "Separate Windows"
 msgstr "अलग खिड़कियां"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:64
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:65
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
 msgid "Bottom Screen"
 msgstr "निचली स्क्रीन"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:64
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:65
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
 msgid "Top Screen"
 msgstr "ऊपरी स्क्रीन"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:19
-#: src/platforms/pc-engine/pc-engine-controls.vala:64
+#: src/platforms/pc-engine/pc-engine-controls.vala:65
 msgid "I"
 msgstr "I"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:20
-#: src/platforms/pc-engine/pc-engine-controls.vala:65
+#: src/platforms/pc-engine/pc-engine-controls.vala:66
 msgid "II"
 msgstr "II"
 
 #. 6 button controller
-#: src/platforms/pc-engine/pc-engine-controls.vala:53
+#: src/platforms/pc-engine/pc-engine-controls.vala:54
 msgid "6 Button Pad"
 msgstr "6 बटन पैड"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:66
+#: src/platforms/pc-engine/pc-engine-controls.vala:67
 msgid "III"
 msgstr "III"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:67
+#: src/platforms/pc-engine/pc-engine-controls.vala:68
 msgid "IV"
 msgstr "IV"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:68
+#: src/platforms/pc-engine/pc-engine-controls.vala:69
 msgid "V"
 msgstr "V"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:69
+#: src/platforms/pc-engine/pc-engine-controls.vala:70
 msgid "VI"
 msgstr "VI"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:13
+#, c-format
+msgid "Disc %u"
+msgstr "डिस्क %u"
 
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:20
 msgid "C"
@@ -1460,7 +1547,7 @@ msgstr "पोर्ट्रेट में घुमाएं"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:172
+#: src/platforms/platform-register.vala:173
 msgid "nes"
 msgstr "nes"
 
@@ -1468,23 +1555,13 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:214
+#: src/platforms/platform-register.vala:218
 msgid "turbografx-16"
 msgstr "turbografx-16"
-
-#: src/preferences/preferences-controller-row.vala:21
-#, c-format
-msgid "Player %u"
-msgstr "खिलाड़ी %u"
 
 #: src/preferences/preferences-controller-row.vala:62
 msgid "Auto"
 msgstr "ऑटो"
-
-#: src/preferences/preferences-controller-row.vala:63
-#: src/controller-manager.vala:41
-msgid "None"
-msgstr "कुछ नहीं"
 
 #: src/preferences/preferences-controller-row.vala:64
 #: src/controller-manager.vala:43
@@ -1507,15 +1584,15 @@ msgstr "फर्मवेयर"
 msgid "_Install Firmware"
 msgstr "फर्मवेयर स्थापित करें (_I)"
 
-#: src/preferences/preferences-firmware-page.vala:134
+#: src/preferences/preferences-firmware-page.vala:131
 msgid "Select Firmware"
 msgstr "फर्मवेयर चुनें"
 
-#: src/preferences/preferences-firmware-page.vala:178
+#: src/preferences/preferences-firmware-page.vala:175
 msgid "Already installed"
 msgstr "पहले से ही स्थापित"
 
-#: src/preferences/preferences-firmware-page.vala:200
+#: src/preferences/preferences-firmware-page.vala:197
 msgid "Not a firmware"
 msgstr "फर्मवेयर नहीं है"
 
@@ -1529,22 +1606,30 @@ msgstr "लाइब्रेरी फोल्डर"
 
 #: src/preferences/preferences-general-page.ui:16
 msgid "Browse…"
-msgstr "ब्राउज…"
+msgstr "देखें…"
 
 #: src/preferences/preferences-general-page.ui:38
 msgid "Game"
 msgstr "गेम"
 
-#: src/preferences/preferences-general-page.ui:55
+#: src/preferences/preferences-general-page.ui:53
+msgid "Automatic Saving"
+msgstr "स्वचालित सहेजना"
+
+#: src/preferences/preferences-general-page.ui:54
+msgid "Take a snapshot every 5 minutes while the game is running."
+msgstr "गेम चलने के दौरान हर 5 मिनट में स्नैपशॉट लें।"
+
+#: src/preferences/preferences-general-page.ui:62
 msgid "Video"
 msgstr "वीडियो"
 
-#: src/preferences/preferences-general-page.vala:37
+#: src/preferences/preferences-general-page.vala:39
 #: src/welcome/welcome-library-page.vala:30
 msgid "Select Library Folder"
 msgstr "लाइब्रेरी फोल्डर चुनें"
 
-#: src/preferences/preferences-general-page.vala:49
+#: src/preferences/preferences-general-page.vala:51
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "लाइब्रेरी फोल्डर का चयन करने में विफल: %s"
@@ -1565,6 +1650,10 @@ msgstr "जुड़ा हुआ"
 msgid "Close"
 msgstr "बंद करें"
 
+#: src/snapshot/snapshot-list.ui:22
+msgid "Snapshots"
+msgstr "स्नैपशॉट"
+
 #: src/snapshot/snapshot-list.ui:35
 msgid "No Snapshots"
 msgstr "कोई स्नैपशॉट नहीं"
@@ -1581,10 +1670,6 @@ msgstr "नया स्नैपशॉट (_N)"
 msgid "_Load"
 msgstr "लोड करें (_L)"
 
-#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:90
-msgid "Autosave"
-msgstr "स्वत: सहेजें"
-
 #: src/snapshot/snapshot-manager.vala:170
 #: src/snapshot/snapshot-manager.vala:202
 #, c-format
@@ -1596,7 +1681,7 @@ msgid "More"
 msgstr "अधिक"
 
 #: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
-#: src/properties-dialog.vala:61
+#: src/properties-dialog.vala:60
 msgid "_Rename"
 msgstr "नाम बदलें (_R)"
 
@@ -1621,26 +1706,26 @@ msgstr "नाम बदलें"
 msgid "_Cancel"
 msgstr "रद्द करें (_C)"
 
-#: src/snapshot/snapshot-row.vala:46 src/properties-dialog.vala:70
+#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:70
 msgid "Enter Name"
 msgstr "नाम दर्ज करें"
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:116
+#: src/snapshot/snapshot-row.vala:118
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:122
+#: src/snapshot/snapshot-row.vala:124
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "बिता कल %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:128
+#: src/snapshot/snapshot-row.vala:130
 #, no-c-format
 msgid "%a %X"
 msgstr "%a %X"
@@ -1648,7 +1733,7 @@ msgstr "%a %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:135
+#: src/snapshot/snapshot-row.vala:137
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e %b %X"
@@ -1656,7 +1741,7 @@ msgstr "%-e %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:142
+#: src/snapshot/snapshot-row.vala:144
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
@@ -1700,50 +1785,68 @@ msgstr "%u गेम मिले"
 
 #: src/welcome/welcome-start-page.ui:8
 msgid "Welcome to Highscore"
-msgstr "*हाईस्कोर* में आपका स्वागत है"
+msgstr "<i>हाईस्कोर</i> में आपका स्वागत है"
 
 #: src/welcome/welcome-start-page.ui:11
 msgid "_Continue"
 msgstr "जारी रखें (_C)"
 
-#: src/application.vala:28
+#: src/widgets/media-switcher.ui:9
+msgid "Switch Disc"
+msgstr "डिस्क बदलें"
+
+#: src/application.vala:33
 msgid "Launch the game with specified uid"
 msgstr "निर्दिष्ट uid के साथ गेम लॉन्च करें"
 
-#: src/application.vala:29
+#: src/application.vala:34
 msgid "Show games with the given filter"
 msgstr "दिए गए फिल्टर के साथ गेम दिखाएं"
 
-#: src/application.vala:30
+#: src/application.vala:35
 msgid "Show the current version of Highscore"
 msgstr "हाईस्कोर का वर्तमान संस्करण दिखाएं"
 
-#: src/application.vala:31
+#: src/application.vala:36
 msgid "[FILE…]"
 msgstr "[फाइल…]"
 
-#: src/application.vala:174
+#: src/application.vala:180
 msgid "Games"
 msgstr "गेम्स"
 
-#: src/application.vala:178
+#: src/application.vala:184
 msgid "Open Game"
 msgstr "गेम खोलें"
 
-#: src/application.vala:186
+#: src/application.vala:192
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "फाइल खोलने में विफल: %s"
 
-#: src/application.vala:256
+#: src/application.vala:267
 msgid "No matching platform found"
 msgstr "कोई मेल खाता प्लेटफ़ॉर्म नहीं मिला"
 
-#: src/application.vala:341 src/application.vala:346
+#: src/application.vala:396
+#, c-format
+msgid "Disc %d (%s)"
+msgstr "डिस्क %d (%s)"
+
+#: src/application.vala:405
+#, c-format
+msgid "Missing the following media: %s"
+msgstr "निम्न मीडिया गुम है: %s"
+
+#: src/application.vala:411
+msgid "Unsupported format"
+msgstr "असमर्थित प्रारूप"
+
+#: src/application.vala:421 src/application.vala:426
 msgid "Alice Mikhaylenko"
 msgstr "ऐलिस मिखाइलेंको"
 
-#: src/application.vala:352
+#: src/application.vala:432
 msgid "translator-credits"
 msgstr "Scrambled777 <weblate.scrambled777@simplelogin.com>"
 
@@ -1754,7 +1857,7 @@ msgstr "ऑटो (%s)"
 
 #: src/properties-dialog.ui:6
 msgid "Properties"
-msgstr "गुण"
+msgstr "प्रॉपर्टी"
 
 #: src/properties-dialog.ui:58
 msgid "Remove Custom Cover"
@@ -1780,34 +1883,38 @@ msgstr "शीर्षक संपादित करें"
 msgid "Enter a new title for this game"
 msgstr "इस गेम के लिए नया शीर्षक दर्ज करें"
 
-#: src/properties-dialog.vala:98 src/properties-dialog.vala:109
+#: src/properties-dialog.vala:76
+msgid "Reset title"
+msgstr "शीर्षक रीसेट करें"
+
+#: src/properties-dialog.vala:115 src/properties-dialog.vala:126
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "गेम का नाम बदलने में विफल: %s"
 
-#: src/properties-dialog.vala:120
+#: src/properties-dialog.vala:137
 msgid "Select Cover"
 msgstr "कवर चुनें"
 
-#: src/properties-dialog.vala:125
+#: src/properties-dialog.vala:142
 msgid "Image Files"
 msgstr "छवि फाइलें"
 
-#: src/properties-dialog.vala:149
+#: src/properties-dialog.vala:166
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "तदनुकूल कवर निर्धारित करने में विफल: %s"
 
-#: src/properties-dialog.vala:161
+#: src/properties-dialog.vala:178
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "तदनुकूल कवर हटाने में विफल: %s"
 
-#: src/standalone-window.vala:102
+#: src/standalone-window.vala:114
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "गेम जोड़ने में विफल: %s"
 
-#: src/standalone-window.vala:109
+#: src/standalone-window.vala:121
 msgid "Game Added"
 msgstr "गेम जोड़ा गया"
