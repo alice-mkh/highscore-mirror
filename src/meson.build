@@ -163,7 +163,9 @@ highscore_sources = [
   'platforms/virtual-boy/virtual-boy-stereo-switcher.vala',
 
   'platforms/wonderswan/wonderswan-controls.vala',
+  'platforms/wonderswan/wonderswan-metadata.vala',
   'platforms/wonderswan/wonderswan-orientation-button.vala',
+  'platforms/wonderswan/wonderswan-parser.vala',
   'platforms/wonderswan/wonderswan-runner-delegate.vala',
   'platforms/wonderswan/wonderswan-screen-set.vala',
 

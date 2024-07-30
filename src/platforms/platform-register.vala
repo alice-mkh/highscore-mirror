@@ -326,6 +326,8 @@ private class Highscore.PlatformRegister : Object {
             { "ws", "wsc" }
         );
         platform.controls_type = typeof (WonderSwan.Controls);
+        platform.metadata_type = typeof (WonderSwan.Metadata);
+        platform.parser_type = typeof (WonderSwan.Parser);
         platform.runner_delegate_type = typeof (WonderSwan.RunnerDelegate);
         platform.screen_set_type = typeof (WonderSwan.ScreenSet);
         add_platform (platform);
