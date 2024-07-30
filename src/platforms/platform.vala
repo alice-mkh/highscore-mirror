@@ -33,21 +33,7 @@ public class Highscore.Platform : Object {
     private string[] mime_types;
     private string[] extensions;
 
-    public Platform (Hs.Platform platform, string id, string name, string mime_type, string[] extensions) {
-        Object (platform: platform, id: id, name: name);
-
-        icon_name = @"platform-$id-symbolic";
-        mime_types = { mime_type };
-        this.extensions = extensions;
-    }
-
-    public Platform.with_mime_types (
-        Hs.Platform platform,
-        string id,
-        string name,
-        string[] mime_types,
-        string[] extensions
-    ) {
+    public Platform (Hs.Platform platform, string id, string name, string[] mime_types, string[] extensions) {
         Object (platform: platform, id: id, name: name);
 
         icon_name = @"platform-$id-symbolic";

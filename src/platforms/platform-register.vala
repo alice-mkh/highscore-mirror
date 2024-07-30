@@ -73,7 +73,7 @@ private class Highscore.PlatformRegister : Object {
             ATARI_2600,
             "atari-2600",
             _("Atari 2600"),
-            "application/x-atari-2600-rom",
+            { "application/x-atari-2600-rom" },
             { "a26" }
         );
         platform.controls_type = typeof (Atari2600.Controls);
@@ -84,7 +84,7 @@ private class Highscore.PlatformRegister : Object {
             ATARI_7800,
             "atari-7800",
             _("Atari 7800"),
-            "application/x-atari-7800-rom",
+            { "application/x-atari-7800-rom" },
             { "a78" }
         );
         platform.controls_type = typeof (Atari7800.Controls);
@@ -95,7 +95,7 @@ private class Highscore.PlatformRegister : Object {
             ATARI_LYNX,
             "atari-lynx",
             _("Atari Lynx"),
-            "application/x-atari-lynx-rom",
+            { "application/x-atari-lynx-rom" },
             { "lnx" }
         );
         platform.controls_type = typeof (AtariLynx.Controls);
@@ -106,7 +106,7 @@ private class Highscore.PlatformRegister : Object {
         platform.screen_set_type = typeof (AtariLynx.ScreenSet);
         add_platform (platform);
 
-        platform = new Platform.with_mime_types (
+        platform = new Platform (
             GAME_BOY,
             "game-boy",
             _("Game Boy"),
@@ -128,7 +128,7 @@ private class Highscore.PlatformRegister : Object {
             GAME_BOY_ADVANCE,
             "game-boy-advance",
             _("Game Boy Advance"),
-            "application/x-gba-rom",
+            { "application/x-gba-rom" },
             { "gba", "agb" }
         );
         platform.controls_type = typeof (GameBoyAdvance.Controls);
@@ -139,7 +139,7 @@ private class Highscore.PlatformRegister : Object {
             GAME_GEAR,
             "game-gear",
             _("Game Gear"),
-            "application/x-gamegear-rom",
+            { "application/x-gamegear-rom" },
             { "gg" }
         );
         platform.controls_type = typeof (GameGear.Controls);
@@ -150,7 +150,7 @@ private class Highscore.PlatformRegister : Object {
             "master-system",
             /* translators: also known as "Sega Mark III" in eastern Asia */
             _("Master System"),
-            "application/x-sms-rom",
+            { "application/x-sms-rom" },
             { "sms" }
         );
         platform.controls_type = typeof (MasterSystem.Controls);
@@ -158,7 +158,7 @@ private class Highscore.PlatformRegister : Object {
         platform.properties_type = typeof (MasterSystem.Properties);
         add_platform (platform);
 
-        platform = new Platform.with_mime_types (
+        platform = new Platform (
             NEO_GEO_POCKET,
             "neo-geo-pocket",
             _("Neo Geo Pocket"),
@@ -178,7 +178,7 @@ private class Highscore.PlatformRegister : Object {
                is used instead of "Nintendo Entertainment System" because the
                full name doesn't fit into the sidebar */
             _("Nintendo (NES)"),
-            "application/x-nes-rom",
+            { "application/x-nes-rom" },
             { "nes", "nez", "unf", "unif" }
         );
         /* translators: "NES" is known as "Famicom" in eastern Asia. This string
@@ -194,7 +194,7 @@ private class Highscore.PlatformRegister : Object {
             NINTENDO_64,
             "nintendo-64",
             _("Nintendo 64"),
-            "application/x-n64-rom",
+            { "application/x-n64-rom" },
             { "n64", "z64", "v64" }
         );
         platform.controls_type = typeof (Nintendo64.Controls);
@@ -208,7 +208,7 @@ private class Highscore.PlatformRegister : Object {
             NINTENDO_DS,
             "nintendo-ds",
             _("Nintendo DS"),
-            "application/x-nintendo-ds-rom",
+            { "application/x-nintendo-ds-rom" },
             { "nds" }
         );
         platform.controls_type = typeof (NintendoDs.Controls);
@@ -223,7 +223,7 @@ private class Highscore.PlatformRegister : Object {
             "pc-engine",
             /* translators: known as "PC Engine" in eastern Asia and France */
             _("TurboGrafx-16"),
-            "application/x-pc-engine-rom",
+            { "application/x-pc-engine-rom" },
             { "pce" }
         );
         /* translators: "TurboGrafx-16" is known as "PC Engine" in eastern Asia
@@ -242,7 +242,7 @@ private class Highscore.PlatformRegister : Object {
             PLAYSTATION,
             "playstation",
             _("PlayStation"),
-            "application/x-cue",
+            { "application/x-cue" },
             { "bin+cue" }
         );
         platform.controls_type = typeof (PlayStation.Controls);
@@ -257,7 +257,7 @@ private class Highscore.PlatformRegister : Object {
             "mega-drive",
             /* translators: known as "Mega Drive" in most of the world */
             _("Sega Genesis"),
-            "application/x-genesis-rom",
+            { "application/x-genesis-rom" },
             { "gen", "smd", "sgd" }
         );
         platform.controls_type = typeof (SegaGenesis.Controls);
@@ -267,7 +267,7 @@ private class Highscore.PlatformRegister : Object {
             SEGA_SATURN,
             "sega-saturn",
             _("Sega Saturn"),
-            "application/x-cue",
+            { "application/x-cue" },
             { "bin+cue" }
         );
         platform.controls_type = typeof (SegaSaturn.Controls);
@@ -281,7 +281,7 @@ private class Highscore.PlatformRegister : Object {
             SG1000,
             "sg-1000",
             _("SG-1000"),
-            "application/x-sg1000-rom",
+           {  "application/x-sg1000-rom" },
             { "sg" }
         );
         platform.controls_type = typeof (Sg1000.Controls);
@@ -296,7 +296,7 @@ private class Highscore.PlatformRegister : Object {
                "Super Nintendo Entertainment System" because the full name
                doesn't fit into the sidebar */
             _("Super Nintendo (SNES)"),
-            "application/vnd.nintendo.snes.rom",
+            { "application/vnd.nintendo.snes.rom" },
             { "sfc", "smc" }
         );
         platform.controls_type = typeof (SuperNes.Controls);
@@ -306,7 +306,7 @@ private class Highscore.PlatformRegister : Object {
             VIRTUAL_BOY,
             "virtual-boy",
             _("Virtual Boy"),
-            "application/x-virtual-boy-rom",
+            { "application/x-virtual-boy-rom" },
             { "vb" }
         );
         platform.controls_type = typeof (VirtualBoy.Controls);
@@ -315,7 +315,7 @@ private class Highscore.PlatformRegister : Object {
         platform.screen_set_type = typeof (VirtualBoy.ScreenSet);
         add_platform (platform);
 
-        platform = new Platform.with_mime_types (
+        platform = new Platform (
             WONDERSWAN,
             "wonderswan",
             _("WonderSwan"),
@@ -339,7 +339,7 @@ private class Highscore.PlatformRegister : Object {
             "fds",
             /* translators: only released in eastern Asia */
             _("Famicom Disk System"),
-            "application/x-fds-disk",
+            { "application/x-fds-disk" },
             { "fds" }
         );
         platform.firmware_list_type = typeof (Fds.FirmwareList);
@@ -352,7 +352,7 @@ private class Highscore.PlatformRegister : Object {
             "pc-engine-cd",
             /* translators: known as "CD-ROM²" in eastern Asia and France */
             _("TurboGrafx-CD"),
-            "application/x-cue",
+            { "application/x-cue" },
             { "bin+cue" }
         );
         /* translators: TODO */
