@@ -1,14 +1,6 @@
 highscore_sources = [
   shared_sources,
 
-  'display/gl/gl-element-buffer.vala',
-  'display/gl/gl-framebuffer.vala',
-  'display/gl/gl-shader.vala',
-  'display/gl/gl-texture.vala',
-  'display/gl/gl-utils.vala',
-  'display/gl/gl-vertex-array.vala',
-  'display/gl/gl-vertex-buffer.vala',
-
   'display/display-page.vala',
   'display/fullscreen-view.vala',
   'display/game-view.vala',
@@ -220,6 +212,14 @@ highscore_sources = [
   'snapshot/snapshot-platform-metadata.vala',
   'snapshot/snapshot-row.vala',
   'snapshot/snapshot-thumbnail.vala',
+
+  'utils/gl/gl-element-buffer.vala',
+  'utils/gl/gl-framebuffer.vala',
+  'utils/gl/gl-shader.vala',
+  'utils/gl/gl-texture.vala',
+  'utils/gl/gl-utils.vala',
+  'utils/gl/gl-vertex-array.vala',
+  'utils/gl/gl-vertex-buffer.vala',
 
   'utils/iso9660/iso9660-directory.vala',
   'utils/iso9660/iso9660-parser.vala',
