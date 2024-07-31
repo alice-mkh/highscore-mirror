@@ -243,7 +243,7 @@ private class Highscore.PlatformRegister : Object {
             "playstation",
             _("PlayStation"),
             { "application/x-cue" },
-            { "bin+cue" }
+            { "bin+cue", "bin+cue+sbi" }
         );
         platform.controls_type = typeof (PlayStation.Controls);
         platform.firmware_list_type = typeof (PlayStation.FirmwareList);
