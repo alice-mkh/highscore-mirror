@@ -24,8 +24,8 @@ public class Highscore.ScreenSet : Object {
         };
     }
 
-    public virtual string? get_filter_path () {
-        return null;
+    public virtual string get_filter_path () {
+        return "/app/drey/Highscore/display/glsl/platform/default.glsl";
     }
 
     public virtual void setup_filter (GLShader shader, int screen_id) {

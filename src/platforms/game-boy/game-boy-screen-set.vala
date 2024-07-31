@@ -96,7 +96,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         return ({ whole_screen, small_screen });
     }
 
-    public override string? get_filter_path () {
+    public override string get_filter_path () {
         return "/app/drey/Highscore/platforms/game-boy/game-boy.glsl";
     }
 

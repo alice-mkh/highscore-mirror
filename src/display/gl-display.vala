@@ -712,16 +712,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void create_platform_filter () {
-        var shared_path = "/app/drey/Highscore/display/glsl/platform/shared.glsl";
-        string main_path;
+        var shared = ResourceUtils.load_to_string (
+            "/app/drey/Highscore/display/glsl/platform/shared.glsl"
+        );
 
-        main_path = screen_set.get_filter_path ();
-
-        if (main_path == null)
-            main_path = "/app/drey/Highscore/display/glsl/platform/default.glsl";
-
-        var shared = ResourceUtils.load_to_string (shared_path);
-        var main = ResourceUtils.load_to_string (main_path);
+        var main = ResourceUtils.load_to_string (
+            screen_set.get_filter_path ()
+        );
 
         platform_shader = new GLShader (context, @"$shared\n\n$main");
     }

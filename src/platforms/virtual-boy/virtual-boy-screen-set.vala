@@ -45,7 +45,7 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
         return ({ left_screen, right_screen });
     }
 
-    public override string? get_filter_path () {
+    public override string get_filter_path () {
         return "/app/drey/Highscore/platforms/virtual-boy/virtual-boy.glsl";
     }
 
