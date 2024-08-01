@@ -21,7 +21,11 @@
                   </object>
                 </child>
                 <property name="content">
-                  <object class="HighscoreFadeInSpinner"/>
+                  <object class="HighscoreFadeInSpinner">
+                    <style>
+                      <class name="dim-label"/>
+                    </style>
+                  </object>
                 </property>
               </object>
             </property>
