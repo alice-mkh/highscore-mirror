@@ -213,3 +213,9 @@ rumble-indicator {
   -gtk-icon-size: 32px;
   -gtk-icon-shadow: 0 0 3px black;
 }
+
+.platform-icon-page .icon {
+  -gtk-icon-size: 120px;
+  min-width: 128px;
+  min-height: 128px;
+}

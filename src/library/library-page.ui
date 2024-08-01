@@ -197,6 +197,9 @@
                                   <object class="AdwStatusPage" id="empty_page">
                                     <property name="title" translatable="yes">No Games Found</property>
                                     <property name="description" translatable="yes">Add some games to your library</property>
+                                    <style>
+                                      <class name="platform-icon-page"/>
+                                    </style>
                                     <property name="child">
                                       <object class="GtkBox">
                                         <property name="orientation">vertical</property>
