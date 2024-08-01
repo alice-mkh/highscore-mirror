@@ -3,13 +3,14 @@
 # This file is distributed under the same license as the highscore package.
 # Anders Jonsson <anders.jonsson@norsjovallen.se>, 2016, 2017, 2018, 2019, 2020, 2024.
 # Josef Andersson <l10nl18nsweja@gmail.com>, 2016, 2017.
+# Luna Jernberg <droidbittin@gmail.com>, 2024.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-05-04 14:17+0000\n"
-"PO-Revision-Date: 2024-05-05 15:47+0200\n"
+"POT-Creation-Date: 2024-07-30 10:35+0000\n"
+"PO-Revision-Date: 2024-08-01 14:18+0200\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.4.4\n"
 
 #: data/platforms/game-boy.gschema.xml:15
 #: src/platforms/game-boy/game-boy-properties.ui:12
@@ -52,6 +53,38 @@ msgstr "FM-ljud"
 #: data/platforms/master-system.gschema.xml:7
 msgid "Whether to enable FM audio"
 msgstr "Huruvida FM-ljud ska aktiveras"
+
+#: data/platforms/nintendo-64.gschema.xml:12
+msgid "Pak 1"
+msgstr "Pak 1"
+
+#: data/platforms/nintendo-64.gschema.xml:13
+msgid "Determines which controller accessory to use for player 1."
+msgstr "Bestämmer vilket kontrolltillbehör som ska användas för spelare 1."
+
+#: data/platforms/nintendo-64.gschema.xml:17
+msgid "Pak 2"
+msgstr "Pak 2"
+
+#: data/platforms/nintendo-64.gschema.xml:18
+msgid "Determines which controller accessory to use for player 2."
+msgstr "Bestämmer vilket kontrolltillbehör som ska användas för spelare 2."
+
+#: data/platforms/nintendo-64.gschema.xml:22
+msgid "Pak 3"
+msgstr "Pak 3"
+
+#: data/platforms/nintendo-64.gschema.xml:23
+msgid "Determines which controller accessory to use for player 3."
+msgstr "Bestämmer vilket kontrolltillbehör som ska användas för spelare 3."
+
+#: data/platforms/nintendo-64.gschema.xml:27
+msgid "Pak 4"
+msgstr "Pak 4"
+
+#: data/platforms/nintendo-64.gschema.xml:28
+msgid "Determines which controller accessory to use for player 4."
+msgstr "Bestämmer vilket kontrolltillbehör som ska användas för spelare 4."
 
 #: data/platforms/nintendo-ds.gschema.xml:13
 msgid "Layout Mode"
@@ -136,186 +169,235 @@ msgstr "Roterat"
 msgid "Whether to show the game in portrait orientation"
 msgstr "Huruvida spelet ska visas med stående orientering"
 
-#: data/org.gnome.World.Highscore2.desktop.in.in:3
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:11 runner/main.vala:11
-#: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:54
+#: data/app.drey.Highscore.desktop.in.in:3
+#: data/app.drey.Highscore.metainfo.xml.in.in:11 runner/main.vala:11
+#: src/library/library-page.ui:103 src/main-window.ui:6 src/main-window.vala:54
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "Highscore"
 
-#: data/org.gnome.World.Highscore2.desktop.in.in:4
+#: data/app.drey.Highscore.desktop.in.in:4
 msgid "Retro game player"
 msgstr "Retrospelsprogram"
 
-#: data/org.gnome.World.Highscore2.desktop.in.in:5
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:12
+#: data/app.drey.Highscore.desktop.in.in:5
+#: data/app.drey.Highscore.metainfo.xml.in.in:12
 msgid "Play retro games"
 msgstr "Spela retrospel"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.World.Highscore2.desktop.in.in:7
+#: data/app.drey.Highscore.desktop.in.in:7
 msgid "game;videogame;video game;player;retro;"
 msgstr "spel;videospel;tvspel;spelare;retro;"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:6
+#: data/app.drey.Highscore.gschema.xml:6
 msgid "Library Directory"
 msgstr "Bibliotekskatalog"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:7
+#: data/app.drey.Highscore.gschema.xml:7
 msgid "The directory containing the game library."
 msgstr "Katalogen som innehåller spelbiblioteket."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:11
+#: data/app.drey.Highscore.gschema.xml:11
 #: src/preferences/preferences-general-page.ui:30
+msgid "Show Empty Platforms"
+msgstr "Visa tomma plattformar"
+
+#: data/app.drey.Highscore.gschema.xml:12
+msgid "Whether to show platforms with no found games in the sidebar."
+msgstr "Huruvida plattformar utan hittade spel ska visas i sidopanelen."
+
+#: data/app.drey.Highscore.gschema.xml:16
+#: src/preferences/preferences-general-page.ui:41
 msgid "Pause When Inactive"
 msgstr "Pausa när inaktiv"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:12
+#: data/app.drey.Highscore.gschema.xml:17
 msgid "Whether to pause the game when the window is not focused."
 msgstr "Huruvida spelet ska pausas när fönstret inte är fokuserat."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:16
-#: src/preferences/preferences-general-page.ui:36
+#: data/app.drey.Highscore.gschema.xml:21
+#: src/preferences/preferences-general-page.ui:47
 msgid "Load State on Startup"
 msgstr "Läs in tillstånd vid uppstart"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:17
+#: data/app.drey.Highscore.gschema.xml:22
 msgid "Whether to load the last save state when starting a game."
 msgstr ""
 "Huruvida det senaste sparade tillståndet ska läsas in när ett spel startas."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:21
-#: src/preferences/preferences-general-page.ui:47
+#: data/app.drey.Highscore.gschema.xml:26
+#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:92
+msgid "Autosave"
+msgstr "Automatisk sparning"
+
+#: data/app.drey.Highscore.gschema.xml:27
+msgid "Whether to automatically take a snapshot every few minutes."
+msgstr "Huruvida en automatisk ögonblicksbild ska tas var femte minut."
+
+#: data/app.drey.Highscore.gschema.xml:31
+#: src/preferences/preferences-general-page.ui:65
 msgid "Bilinear Filtering"
 msgstr "Bilinjär filtrering"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:22
+#: data/app.drey.Highscore.gschema.xml:32
 msgid "Whether to smooth the game view."
 msgstr "Huruvida spelvyn ska jämnas ut."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:28 src/properties-dialog.ui:163
+#: data/app.drey.Highscore.gschema.xml:36
+#: src/preferences/preferences-input-page.ui:11
+msgid "Gamepads"
+msgstr "Handkontroller"
+
+#: data/app.drey.Highscore.gschema.xml:37
+msgid "List of gamepads."
+msgstr "Lista över handkontroller."
+
+#: data/app.drey.Highscore.gschema.xml:41
+#: src/preferences/preferences-input-page.ui:40
+msgid "Controllers"
+msgstr "Kontroller"
+
+#: data/app.drey.Highscore.gschema.xml:42
+msgid ""
+"Controllers for each player, as a string array. The possible values are: "
+"'auto', 'none', 'keyboard' or a gamepad's guid"
+msgstr ""
+"Kontroller för varje spelare som en vektor av strängar. Möjliga värden är: "
+"”auto”, ”none”, ”keyboard” eller guid för en handkontroll"
+
+#: data/app.drey.Highscore.gschema.xml:48 src/properties-dialog.ui:163
 msgid "Interframe Blending"
 msgstr "Toning mellan bildrutor"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:29
+#: data/app.drey.Highscore.gschema.xml:49
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Huruvida bildpunktsspår på skärmen ska simuleras för spel som förlitar sig "
 "på det."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:41
-msgid "Gamepad type"
+#: data/app.drey.Highscore.gschema.xml:61
+#: src/gamepad/gamepad-mapping-view.ui:12
+msgid "Name"
+msgstr "Namn"
+
+#: data/app.drey.Highscore.gschema.xml:62
+msgid "Determines the gamepad's name."
+msgstr "Bestämmer handkontrollens namn."
+
+#: data/app.drey.Highscore.gschema.xml:66
+msgid "Gamepad Type"
 msgstr "Handkontrollstyp"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:42
+#: data/app.drey.Highscore.gschema.xml:67
 msgid "Determines the gamepad layout and button labels."
 msgstr "Bestämmer handkontrollens layout och knappetiketter."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:48
+#: data/app.drey.Highscore.gschema.xml:73
 msgid "Main window maximized"
 msgstr "Huvudfönster maximerat"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:49
+#: data/app.drey.Highscore.gschema.xml:74
 msgid "Last maximized state for the main window."
 msgstr "Senaste maximeringstillstånd för huvudfönstret."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:53
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Main window width"
 msgstr "Bredd på huvudfönstret"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:54
+#: data/app.drey.Highscore.gschema.xml:79
 msgid "Last width for the main window."
 msgstr "Senaste bredd för huvudfönstret."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:58
+#: data/app.drey.Highscore.gschema.xml:83
 msgid "Main window height"
 msgstr "Höjd på huvudfönstret"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:59
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Last height for the main window."
 msgstr "Senaste höjd för huvudfönstret."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:63
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Main window fullscreen"
 msgstr "Helskärmsläge för huvudfönster"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:64
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Whether the main window is fullscreen."
 msgstr "Huruvida huvudfönstret är i helskärmsläge."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:68
+#: data/app.drey.Highscore.gschema.xml:93
 msgid "Secondary window maximized"
 msgstr "Sekundärt fönster maximerat"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:69
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Last maximized state for secondary windows."
 msgstr "Senaste maximeringstillstånd för sekundära fönster."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:73
+#: data/app.drey.Highscore.gschema.xml:98
 msgid "Secondary window width"
 msgstr "Bredd på sekundärt fönster"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:74
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Last width for secondary windows."
 msgstr "Senaste bredd för sekundära fönster."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:103
 msgid "Secondary window height"
 msgstr "Höjd på sekundärt fönster"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Last height for secondary windows."
 msgstr "Senaste höjd för sekundära fönster."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:108
 msgid "Secondary window fullscreen"
 msgstr "Helskärmsläge för sekundärt fönster"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Whether the secondary window is fullscreen."
 msgstr "Huruvida det sekundära fönstret är i helskärmsläge."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:113
 msgid "Secondary window monitor"
 msgstr "Skärm för sekundärt fönster"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Skärmen som sekundära fönster visas i helskärm på."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:118
 msgid "Standalone window maximized"
 msgstr "Fristående fönster maximerat"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "Last maximized state for standalone windows."
 msgstr "Senaste maximeringstillstånd för fristående fönster."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:123
 msgid "Standalone window width"
 msgstr "Bredd på fristående fönster"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Last width for standalone windows."
 msgstr "Senaste bredd för fristående fönster."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:128
 msgid "Standalone window height"
 msgstr "Höjd på fristående fönster"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Last height for standalone windows."
 msgstr "Senaste höjd för fristående fönster."
 
-#: data/org.gnome.World.Highscore2.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:133
 msgid "Standalone window fullscreen"
 msgstr "Helskärmsläge för fristående fönster"
 
-#: data/org.gnome.World.Highscore2.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Whether the standalone window is fullscreen."
 msgstr "Huruvida det fristående fönstret är i helskärmsläge."
 
-#: data/org.gnome.World.Highscore2.metainfo.xml.in.in:15
+#: data/app.drey.Highscore.metainfo.xml.in.in:15
 msgid "No description"
 msgstr "Ingen beskrivning"
 
@@ -324,43 +406,43 @@ msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:85
+#: src/platforms/platform-register.vala:86
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:275
+#: src/platforms/platform-register.vala:341
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
 #: search-provider/platform-list.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-palette.vala:16
-#: src/platforms/platform-register.vala:95
+#: src/platforms/platform-register.vala:112
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:50
-#: src/platforms/platform-register.vala:112
+#: src/platforms/platform-register.vala:130
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:121
+#: src/platforms/platform-register.vala:141
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:15
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:131
+#: src/platforms/platform-register.vala:152
 msgid "Master System"
 msgstr "Master System"
 
 #: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:142
+#: src/platforms/platform-register.vala:164
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -368,41 +450,41 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:157
+#: src/platforms/platform-register.vala:180
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:172
+#: src/platforms/platform-register.vala:196
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:182
+#: src/platforms/platform-register.vala:210
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:196
+#: src/platforms/platform-register.vala:225
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:287
+#: src/platforms/platform-register.vala:354
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:214
+#: src/platforms/platform-register.vala:259
 msgid "Sega Genesis"
 msgstr "Mega Drive"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:223
+#: src/platforms/platform-register.vala:283
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -411,122 +493,119 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:237
+#: src/platforms/platform-register.vala:298
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:246
+#: src/platforms/platform-register.vala:308
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:258
+#: src/platforms/platform-register.vala:321
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/display/display-page.ui:50 src/display/display-page.ui:116
-#: src/library/library-page.ui:6
+#: src/display/display-page.ui:89 src/display/display-page.ui:155
+#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:11
 msgid "Library"
 msgstr "Bibliotek"
 
-#: src/display/display-page.ui:53 src/display/display-page.ui:119
-#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:556
+#: src/display/display-page.ui:92 src/display/display-page.ui:158
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:624
+#: src/library/library-page.vala:627
 msgid "Back"
 msgstr "Bakåt"
 
-#: src/display/display-page.ui:64 src/display/display-page.ui:130
+#: src/display/display-page.ui:103 src/display/display-page.ui:169
 msgid "_Add to Library"
 msgstr "_Lägg till i bibliotek"
 
-#: src/display/display-page.ui:75 src/display/display-page.ui:146
-#: src/display/secondary-window.ui:37 src/display/secondary-window.ui:76
+#: src/display/display-page.ui:114 src/display/display-page.ui:185
+#: src/display/secondary-window.ui:34 src/display/secondary-window.ui:73
 msgid "Restore"
 msgstr "Återställ"
 
-#: src/display/display-page.ui:95 src/display/display-page.ui:168
-#: src/display/secondary-window.ui:50 src/display/secondary-window.ui:91
+#: src/display/display-page.ui:134 src/display/display-page.ui:207
+#: src/display/secondary-window.ui:47 src/display/secondary-window.ui:88
 msgid "Fullscreen"
 msgstr "Helskärm"
 
-#: src/display/display-page.ui:260 src/display/display-page.ui:288
+#: src/display/display-page.ui:296 src/display/display-page.ui:324
 msgid "_Reset"
 msgstr "Å_terställ"
 
-#: src/display/display-page.ui:265 src/display/display-page.ui:293
+#: src/display/display-page.ui:301 src/display/display-page.ui:329
 msgid "_Snapshots"
 msgstr "Ö_gonblicksbilder"
 
-#: src/display/display-page.ui:272 src/display/display-page.ui:300
-#: src/display/secondary-window.ui:169
+#: src/display/display-page.ui:308 src/display/display-page.ui:336
+#: src/display/secondary-window.ui:158
 msgid "_Screenshot"
 msgstr "_Skärmbild"
 
-#: src/display/display-page.ui:279 src/display/display-page.ui:307
+#: src/display/display-page.ui:315 src/display/display-page.ui:343
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "_Egenskaper"
 
-#: src/display/display-page.ui:314 src/library/library-page.ui:272
-#: src/standalone-window.ui:48
+#: src/display/display-page.ui:350 src/library/library-page.ui:286
+#: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "Ö_ppna spel"
 
-#: src/display/display-page.ui:320 src/library/library-page.ui:284
-#: src/standalone-window.ui:54
+#: src/display/display-page.ui:356 src/library/library-page.ui:298
+#: src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "_Inställningar"
 
-#: src/display/display-page.ui:324 src/library/library-page.ui:288
-#: src/standalone-window.ui:58
+#: src/display/display-page.ui:360 src/library/library-page.ui:302
+#: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "_Tangentbordsgenvägar"
 
-#: src/display/display-page.ui:328 src/library/library-page.ui:292
-#: src/standalone-window.ui:62
+#: src/display/display-page.ui:364 src/library/library-page.ui:306
+#: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "_Om Highscore"
 
-#: src/display/display-page.vala:270
+#: src/display/display-page.vala:314
 msgid "Failed to load save state"
 msgstr "Misslyckades med att läsa in sparat tillstånd"
 
-#: src/display/display-page.vala:360 src/display/display-page.vala:404
-#: src/standalone-window.vala:46
+#: src/display/display-page.vala:406 src/display/display-page.vala:456
+#: src/standalone-window.vala:52
 msgid "Unable to run the game"
 msgstr "Kunde inte köra spelet"
 
-#: src/display/display-page.vala:361
+#: src/display/display-page.vala:407
 msgid "No matching core found"
 msgstr "Ingen matchande kärna hittades"
 
-#: src/display/display-page.vala:376 src/display/secondary-window.vala:165
+#: src/display/display-page.vala:424 src/display/secondary-window.vala:165
 msgid "Game Crashed"
 msgstr "Spelet kraschade"
 
-#: src/display/display-page.vala:405
+#: src/display/display-page.vala:457
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Misslyckades med att starta spelet: %s"
 
-#: src/display/display-page.vala:423
+#: src/display/display-page.vala:475
 msgid "Failed to load state"
 msgstr "Misslyckades med att läsa in tillstånd"
 
-#: src/display/display-page.vala:425
-msgid "Failed to reset game"
-msgstr "Misslyckades med att starta om spel"
-
-#: src/display/display-page.vala:513 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:551 src/display/secondary-window.vala:117
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Pausad"
 
-#: src/display/display-page.vala:515 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:553 src/display/secondary-window.vala:119
 msgid "Paused"
 msgstr "Pausad"
 
-#: src/display/display-page.vala:538 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:577 src/display/secondary-window.vala:131
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -534,54 +613,62 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:567
+#: src/display/display-page.vala:606
 #, c-format
 msgid "Playing %s"
 msgstr "Spelar %s"
 
-#: src/display/display-page.vala:608 src/snapshot/snapshot-list.ui:22
-msgid "Snapshots"
-msgstr "Ögonblicksbilder"
-
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
 msgstr "Spara skärmbild"
-
-#: src/gamepad/gamepad-map-analog-popover.vala:61
-msgid "Horizontal"
-msgstr "Horisontell"
-
-#: src/gamepad/gamepad-map-analog-popover.vala:61
-msgid "Move the stick horizontally"
-msgstr "Rör spaken horisontellt"
-
-#: src/gamepad/gamepad-map-analog-popover.vala:66
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
-msgid "Vertical"
-msgstr "Vertikal"
-
-#: src/gamepad/gamepad-map-analog-popover.vala:71
-msgid "Press"
-msgstr "Tryck"
-
-#: src/gamepad/gamepad-map-analog-popover.vala:71
-msgid "Press the stick"
-msgstr "Tryck på spaken"
-
-#: src/gamepad/gamepad-map-axis-section.vala:47
-#: src/gamepad/gamepad-map-button-section.vala:42
-msgid "_Unset"
-msgstr "Sl_uta använda"
 
 #: src/gamepad/gamepad-map-button-popover.vala:15
 #, c-format
 msgid "Press the %s button"
 msgstr "Tryck på knappen %s"
 
+#: src/gamepad/gamepad-map-button-section.vala:42
+#: src/gamepad/gamepad-map-stick-section.vala:47
+msgid "_Unset"
+msgstr "Sl_uta använda"
+
 #: src/gamepad/gamepad-map-dpad-popover.vala:17
 #, c-format
 msgid "Press %s"
 msgstr "Tryck %s"
+
+#: src/gamepad/gamepad-map-stick-popover.vala:61
+msgid "Horizontal"
+msgstr "Horisontell"
+
+#: src/gamepad/gamepad-map-stick-popover.vala:61
+msgid "Move the stick horizontally"
+msgstr "Rör spaken horisontellt"
+
+#: src/gamepad/gamepad-map-stick-popover.vala:66
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
+msgid "Vertical"
+msgstr "Vertikal"
+
+#: src/gamepad/gamepad-map-stick-popover.vala:71
+msgid "Press"
+msgstr "Tryck"
+
+#: src/gamepad/gamepad-map-stick-popover.vala:71
+msgid "Press the stick"
+msgstr "Tryck på spaken"
+
+#: src/gamepad/gamepad-mapping-view.ui:17
+msgid "Type"
+msgstr "Typ"
+
+#: src/gamepad/gamepad-mapping-view.ui:38
+msgid "Click on the controls to remap them"
+msgstr "Klicka på kontrollerna för att ändra dem"
+
+#: src/gamepad/gamepad-mapping-view.ui:48
+msgid "Connect the gamepad to remap controls"
+msgstr "Anslut handkontrollen för att ändra kontroller"
 
 #: src/gamepad/gamepad-type.vala:41
 msgid "XBox 360"
@@ -613,13 +700,18 @@ msgstr "Höger"
 
 #: src/gamepad/gamepad-type.vala:46 src/gamepad/gamepad-type.vala:70
 #: src/gamepad/gamepad-type.vala:94 src/gamepad/gamepad-type.vala:118
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:16
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:64
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:112
 #: src/platforms/game-boy/game-boy-controls.vala:16
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:16
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
-#: src/platforms/nes/nes-controls.vala:16
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:22
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:16
-#: src/platforms/super-nes/super-nes-controls.vala:16
+#: src/platforms/nes/nes-controls.vala:18
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:24
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:16
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:18
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:18
+#: src/platforms/super-nes/super-nes-controls.vala:18
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:24
 #: src/platforms/wonderswan/wonderswan-controls.vala:16
 #: src/platforms/wonderswan/wonderswan-controls.vala:62
@@ -628,13 +720,18 @@ msgstr "A"
 
 #: src/gamepad/gamepad-type.vala:47 src/gamepad/gamepad-type.vala:71
 #: src/gamepad/gamepad-type.vala:95 src/gamepad/gamepad-type.vala:119
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:17
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:65
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:113
 #: src/platforms/game-boy/game-boy-controls.vala:17
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:17
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
-#: src/platforms/nes/nes-controls.vala:17
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:23
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:17
-#: src/platforms/super-nes/super-nes-controls.vala:17
+#: src/platforms/nes/nes-controls.vala:19
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:25
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:17
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:19
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:19
+#: src/platforms/super-nes/super-nes-controls.vala:19
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:25
 #: src/platforms/wonderswan/wonderswan-controls.vala:17
 #: src/platforms/wonderswan/wonderswan-controls.vala:63
@@ -643,15 +740,19 @@ msgstr "B"
 
 #: src/gamepad/gamepad-type.vala:48 src/gamepad/gamepad-type.vala:72
 #: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:120
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:19
-#: src/platforms/super-nes/super-nes-controls.vala:18
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:21
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:21
+#: src/platforms/super-nes/super-nes-controls.vala:20
 msgid "X"
 msgstr "X"
 
 #: src/gamepad/gamepad-type.vala:49 src/gamepad/gamepad-type.vala:73
 #: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:121
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:20
-#: src/platforms/super-nes/super-nes-controls.vala:19
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:19
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:22
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:22
+#: src/platforms/super-nes/super-nes-controls.vala:21
 msgid "Y"
 msgstr "Y"
 
@@ -659,10 +760,13 @@ msgstr "Y"
 #: src/platforms/game-boy/game-boy-controls.vala:19
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:21
 #: src/platforms/game-gear/game-gear-controls.vala:18
-#: src/platforms/nes/nes-controls.vala:19
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:22
-#: src/platforms/super-nes/super-nes-controls.vala:23
+#: src/platforms/nes/nes-controls.vala:21
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:33
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
+#: src/platforms/playstation/playstation-controls.vala:27
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:24
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:26
+#: src/platforms/super-nes/super-nes-controls.vala:25
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:29
 #: src/platforms/wonderswan/wonderswan-controls.vala:18
 #: src/platforms/wonderswan/wonderswan-controls.vala:64
@@ -670,22 +774,18 @@ msgid "Start"
 msgstr "Start"
 
 #: src/gamepad/gamepad-type.vala:52 src/gamepad/gamepad-type.vala:76
-#| msgid "B"
 msgid "LB"
 msgstr "LB"
 
 #: src/gamepad/gamepad-type.vala:53 src/gamepad/gamepad-type.vala:77
-#| msgid "B"
 msgid "RB"
 msgstr "RB"
 
 #: src/gamepad/gamepad-type.vala:54 src/gamepad/gamepad-type.vala:78
-#| msgid "L"
 msgid "LT"
 msgstr "LT"
 
 #: src/gamepad/gamepad-type.vala:55 src/gamepad/gamepad-type.vala:79
-#| msgid "CRT"
 msgid "RT"
 msgstr "RT"
 
@@ -693,8 +793,10 @@ msgstr "RT"
 #: src/gamepad/gamepad-type.vala:83 src/gamepad/gamepad-type.vala:100
 #: src/gamepad/gamepad-type.vala:107 src/gamepad/gamepad-type.vala:124
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:28
-#: src/platforms/super-nes/super-nes-controls.vala:20
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:20
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:24
+#: src/platforms/super-nes/super-nes-controls.vala:22
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:26
 msgid "L"
 msgstr "L"
@@ -703,8 +805,10 @@ msgstr "L"
 #: src/gamepad/gamepad-type.vala:84 src/gamepad/gamepad-type.vala:101
 #: src/gamepad/gamepad-type.vala:108 src/gamepad/gamepad-type.vala:125
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:29
-#: src/platforms/super-nes/super-nes-controls.vala:21
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:25
+#: src/platforms/super-nes/super-nes-controls.vala:23
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:27
 msgid "R"
 msgstr "R"
@@ -726,12 +830,10 @@ msgid "Menu"
 msgstr "Meny"
 
 #: src/gamepad/gamepad-type.vala:80
-#| msgid "L"
 msgid "LS"
 msgstr "LS"
 
 #: src/gamepad/gamepad-type.vala:81
-#| msgid "R"
 msgid "RS"
 msgstr "RS"
 
@@ -740,37 +842,37 @@ msgid "8BitDo"
 msgstr "8BitDo"
 
 # Knappen Select på NES och många andra konsoler.
-#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:552
-#: src/platforms/atari-2600/atari-2600-controls.vala:115
-#: src/platforms/atari-7800/atari-7800-controls.vala:63
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:620
+#: src/platforms/atari-2600/atari-2600-controls.vala:119
+#: src/platforms/atari-7800/atari-7800-controls.vala:66
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
 #: src/platforms/game-boy/game-boy-controls.vala:18
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
-#: src/platforms/nes/nes-controls.vala:18
-#: src/platforms/pc-engine/pc-engine-controls.vala:21
-#: src/platforms/pc-engine/pc-engine-controls.vala:70
-#: src/platforms/super-nes/super-nes-controls.vala:22
+#: src/platforms/nes/nes-controls.vala:20
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:72
+#: src/platforms/playstation/playstation-controls.vala:26
+#: src/platforms/super-nes/super-nes-controls.vala:24
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:28
 msgid "Select"
 msgstr "Select"
 
 #: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:150
-#| msgid "L"
+#: src/platforms/playstation/playstation-controls.vala:23
 msgid "L2"
 msgstr "L2"
 
 #: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:151
-#| msgid "R"
+#: src/platforms/playstation/playstation-controls.vala:25
 msgid "R2"
 msgstr "R2"
 
 #: src/gamepad/gamepad-type.vala:104 src/gamepad/gamepad-type.vala:152
-#| msgid "L"
 msgid "L3"
 msgstr "L3"
 
 #: src/gamepad/gamepad-type.vala:105 src/gamepad/gamepad-type.vala:153
-#| msgid "R"
 msgid "R3"
 msgstr "R3"
 
@@ -787,12 +889,10 @@ msgid "+"
 msgstr "+"
 
 #: src/gamepad/gamepad-type.vala:126
-#| msgid "L"
 msgid "ZL"
 msgstr "ZL"
 
 #: src/gamepad/gamepad-type.vala:127
-#| msgid "R"
 msgid "ZR"
 msgstr "ZR"
 
@@ -815,18 +915,22 @@ msgid "DualShock 4"
 msgstr "DualShock 4"
 
 #: src/gamepad/gamepad-type.vala:142
+#: src/platforms/playstation/playstation-controls.vala:20
 msgid "Circle"
 msgstr "Cirkel"
 
 #: src/gamepad/gamepad-type.vala:143
+#: src/platforms/playstation/playstation-controls.vala:21
 msgid "Cross"
 msgstr "Kryss"
 
 #: src/gamepad/gamepad-type.vala:144
+#: src/platforms/playstation/playstation-controls.vala:18
 msgid "Triangle"
 msgstr "Triangel"
 
 #: src/gamepad/gamepad-type.vala:145
+#: src/platforms/playstation/playstation-controls.vala:19
 msgid "Square"
 msgstr "Kvadrat"
 
@@ -841,16 +945,16 @@ msgid "Options"
 msgstr "Options"
 
 #: src/gamepad/gamepad-type.vala:148
-#| msgid "L"
+#: src/platforms/playstation/playstation-controls.vala:22
 msgid "L1"
 msgstr "L1"
 
 #: src/gamepad/gamepad-type.vala:149
-#| msgid "R"
+#: src/platforms/playstation/playstation-controls.vala:24
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:154
+#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:244
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -882,39 +986,43 @@ msgstr "Avsluta"
 msgid "_Open in New Window"
 msgstr "Ö_ppna i nytt fönster"
 
-#: src/library/library-page.ui:93 src/library/library-page.ui:211
-msgid "No Games Found"
-msgstr "Inga spel hittades"
+#: src/library/library-page.ui:42 src/welcome/welcome-library-page.ui:38
+msgid "Scanning…"
+msgstr "Söker igenom…"
 
-#: src/library/library-page.ui:94
-msgid "Add some games to your library"
-msgstr "Lägg till några spel i ditt bibliotek"
-
-#: src/library/library-page.ui:98
-msgid "Open Library Folder"
-msgstr "Öppna biblioteksmapp"
-
-#: src/library/library-page.ui:159
+#: src/library/library-page.ui:138
 msgid "Show Sidebar"
 msgstr "Visa sidopanel"
 
-#: src/library/library-page.ui:177
+#: src/library/library-page.ui:156
 msgid "Search"
 msgstr "Sök"
 
-#: src/library/library-page.ui:191
+#: src/library/library-page.ui:170
 msgid "Search games"
 msgstr "Sök spel"
 
-#: src/library/library-page.ui:212
+#: src/library/library-page.ui:189 src/library/library-page.ui:225
+msgid "No Games Found"
+msgstr "Inga spel hittades"
+
+#: src/library/library-page.ui:190
+msgid "Add some games to your library"
+msgstr "Lägg till några spel i ditt bibliotek"
+
+#: src/library/library-page.ui:198
+msgid "Open Library Folder"
+msgstr "Öppna biblioteksmapp"
+
+#: src/library/library-page.ui:226
 msgid "Try a different search"
 msgstr "Försök med en annan sökning"
 
-#: src/library/library-page.ui:278
+#: src/library/library-page.ui:292
 msgid "_Rescan Library"
 msgstr "_Läs igenom bibliotek igen"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:450
+#: src/library/library-page.vala:21 src/library/library-page.vala:504
 msgid "All Games"
 msgstr "Alla spel"
 
@@ -922,86 +1030,91 @@ msgstr "Alla spel"
 msgid "Firmware Missing"
 msgstr "Fast programvara saknas"
 
-#: src/library/library-page.vala:363 src/welcome/welcome-library-page.vala:70
+#: src/library/library-page.vala:410 src/welcome/welcome-library-page.vala:70
 #, c-format
-msgid "%u game scanned"
-msgid_plural "%u games scanned"
-msgstr[0] "%u spel avläst"
-msgstr[1] "%u spel avlästa"
+msgid "Found %u game"
+msgid_plural "Found %u games"
+msgstr[0] "Hittade %u spel"
+msgstr[1] "Hittade %u spel"
 
-#: src/library/library-page.vala:555
-#: src/platforms/pc-engine/pc-engine-controls.vala:20
-#: src/platforms/pc-engine/pc-engine-controls.vala:69
+#: src/library/library-page.vala:494
+#, c-format
+msgid "Game file extensions: %s"
+msgstr "Spelfiländelser: %s"
+
+#: src/library/library-page.vala:626
+#: src/platforms/pc-engine/pc-engine-controls.vala:21
+#: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
 msgstr "Kör"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:5
+#. There are two paddles for each slot, so there are twice as many players
 #: src/platforms/atari-2600/atari-2600-controls.vala:8
-#: src/platforms/atari-7800/atari-7800-controls.vala:5
-#: src/platforms/atari-7800/atari-7800-controls.vala:8
+#: src/platforms/atari-2600/atari-2600-controls.vala:11
+#: src/platforms/atari-7800/atari-7800-controls.vala:7
+#: src/platforms/atari-7800/atari-7800-controls.vala:10
 msgid "Joystick"
 msgstr "Styrspak"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:16
-#: src/platforms/atari-2600/atari-2600-controls.vala:53
-#: src/platforms/atari-2600/atari-2600-controls.vala:80
+#: src/platforms/atari-2600/atari-2600-controls.vala:19
+#: src/platforms/atari-2600/atari-2600-controls.vala:57
+#: src/platforms/atari-2600/atari-2600-controls.vala:84
 msgid "Fire"
 msgstr "Eld"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:17
+#: src/platforms/atari-2600/atari-2600-controls.vala:20
 msgid "2nd Fire"
 msgstr "2:a eldknapp"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:18
+#: src/platforms/atari-2600/atari-2600-controls.vala:21
 msgid "3rd Fire"
 msgstr "3:e eldknapp"
 
 #. paddle
-#: src/platforms/atari-2600/atari-2600-controls.vala:47
+#: src/platforms/atari-2600/atari-2600-controls.vala:51
 msgid "Paddle"
 msgstr "Paddel"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:49
-#: src/platforms/atari-2600/atari-2600-controls.vala:76
+#: src/platforms/atari-2600/atari-2600-controls.vala:53
+#: src/platforms/atari-2600/atari-2600-controls.vala:80
 msgid "Knob"
 msgstr "Vridknapp"
 
 #. driving
-#: src/platforms/atari-2600/atari-2600-controls.vala:74
+#: src/platforms/atari-2600/atari-2600-controls.vala:78
 msgid "Driving"
 msgstr "Körning"
 
 #. global
-#: src/platforms/atari-2600/atari-2600-controls.vala:101
-#: src/platforms/atari-7800/atari-7800-controls.vala:49
-#: src/platforms/master-system/master-system-controls.vala:44
-#: src/platforms/sg-1000/sg-1000-controls.vala:44
+#: src/platforms/atari-2600/atari-2600-controls.vala:105
+#: src/platforms/atari-7800/atari-7800-controls.vala:52
+#: src/platforms/master-system/master-system-controls.vala:47
+#: src/platforms/sg-1000/sg-1000-controls.vala:47
 msgid "Built-in"
 msgstr "Inbyggd"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:103
+#: src/platforms/atari-2600/atari-2600-controls.vala:107
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:25
 msgid "TV Type"
 msgstr "TV-typ"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:107
+#: src/platforms/atari-2600/atari-2600-controls.vala:111
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:38
-#: src/platforms/atari-7800/atari-7800-controls.vala:51
+#: src/platforms/atari-7800/atari-7800-controls.vala:54
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:25
 msgid "Left Difficulty"
 msgstr "Vänster svårighetsgrad"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:111
+#: src/platforms/atari-2600/atari-2600-controls.vala:115
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:51
-#: src/platforms/atari-7800/atari-7800-controls.vala:55
+#: src/platforms/atari-7800/atari-7800-controls.vala:58
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
 msgid "Right Difficulty"
 msgstr "Höger svårighetsgrad"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:119
-#: src/platforms/atari-7800/atari-7800-controls.vala:67
+#: src/platforms/atari-2600/atari-2600-controls.vala:123
+#: src/platforms/atari-7800/atari-7800-controls.vala:70
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
-#: src/properties-dialog.vala:60
 msgid "Reset"
 msgstr "Starta om"
 
@@ -1042,47 +1155,74 @@ msgstr "Game select"
 msgid "Game Reset"
 msgstr "Game reset"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:16
+#: src/platforms/atari-7800/atari-7800-controls.vala:18
 #: src/platforms/game-gear/game-gear-controls.vala:16
-#: src/platforms/sg-1000/sg-1000-controls.vala:16
+#: src/platforms/sg-1000/sg-1000-controls.vala:18
 msgid "One"
 msgstr "Ett"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:17
+#: src/platforms/atari-7800/atari-7800-controls.vala:19
 #: src/platforms/game-gear/game-gear-controls.vala:17
-#: src/platforms/master-system/master-system-controls.vala:17
-#: src/platforms/sg-1000/sg-1000-controls.vala:17
+#: src/platforms/master-system/master-system-controls.vala:19
+#: src/platforms/sg-1000/sg-1000-controls.vala:19
 msgid "Two"
 msgstr "Två"
 
 #. lightgun
-#: src/platforms/atari-7800/atari-7800-controls.vala:44
+#: src/platforms/atari-7800/atari-7800-controls.vala:47
 msgid "Light Gun"
 msgstr "Ljuspistol"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:59
+#: src/platforms/atari-7800/atari-7800-controls.vala:62
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
-#: src/platforms/master-system/master-system-controls.vala:45
-#: src/platforms/master-system/master-system-runner-delegate.vala:33
-#: src/platforms/sg-1000/sg-1000-controls.vala:45
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:20
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:68
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:116
+#: src/platforms/master-system/master-system-controls.vala:48
+#: src/platforms/master-system/master-system-runner-delegate.vala:39
+#: src/platforms/sg-1000/sg-1000-controls.vala:48
 #: src/platforms/sg-1000/sg-1000-runner-delegate.vala:7
 msgid "Pause"
 msgstr "Paus"
 
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:8
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:56
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:104
 #: src/platforms/game-boy/game-boy-controls.vala:8
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:8
 #: src/platforms/game-gear/game-gear-controls.vala:8
-#: src/platforms/master-system/master-system-controls.vala:8
+#: src/platforms/master-system/master-system-controls.vala:10
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:8
-#: src/platforms/nes/nes-controls.vala:8
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:13
-#: src/platforms/pc-engine/pc-engine-controls.vala:10
-#: src/platforms/pc-engine/pc-engine-controls.vala:55
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:8
-#: src/platforms/sg-1000/sg-1000-controls.vala:8
-#: src/platforms/super-nes/super-nes-controls.vala:8
+#: src/platforms/nes/nes-controls.vala:10
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:15
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:8
+#: src/platforms/pc-engine/pc-engine-controls.vala:11
+#: src/platforms/pc-engine/pc-engine-controls.vala:57
+#: src/platforms/playstation/playstation-controls.vala:10
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:10
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:10
+#: src/platforms/sg-1000/sg-1000-controls.vala:10
+#: src/platforms/super-nes/super-nes-controls.vala:10
 msgid "D-pad"
 msgstr "Styrkors"
+
+# Knapp på Atari Lynx
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:18
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:66
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:114
+msgid "Option 1"
+msgstr "Option 1"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:19
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:67
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:115
+msgid "Option 2"
+msgstr "Option 2"
+
+#: src/platforms/fds/fds-runner-delegate.vala:42
+#, c-format
+msgid "Side %c"
+msgstr "Sida %c"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
 #: src/platforms/game-boy/game-boy-palette.vala:17
@@ -1203,15 +1343,16 @@ msgid "_Enable Border"
 msgstr "_Aktivera kant"
 
 #. 2 button controller
-#: src/platforms/master-system/master-system-controls.vala:5
-#: src/platforms/nes/nes-controls.vala:5
-#: src/platforms/pc-engine/pc-engine-controls.vala:7
-#: src/platforms/sg-1000/sg-1000-controls.vala:5
-#: src/platforms/super-nes/super-nes-controls.vala:5
+#: src/platforms/master-system/master-system-controls.vala:7
+#: src/platforms/nes/nes-controls.vala:7
+#: src/platforms/pc-engine/pc-engine-controls.vala:8
+#: src/platforms/playstation/playstation-controls.vala:7
+#: src/platforms/sg-1000/sg-1000-controls.vala:7
+#: src/platforms/super-nes/super-nes-controls.vala:7
 msgid "Pad"
 msgstr "Handkontroll"
 
-#: src/platforms/master-system/master-system-controls.vala:16
+#: src/platforms/master-system/master-system-controls.vala:18
 msgid "One / Start"
 msgstr "Ett / Start"
 
@@ -1220,34 +1361,72 @@ msgid "Option"
 msgstr "Alternativ"
 
 #. Zapper
-#: src/platforms/nes/nes-controls.vala:50
+#: src/platforms/nes/nes-controls.vala:53
 msgid "Zapper"
 msgstr "Zapper"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:7
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:9
 msgid "Control Stick"
 msgstr "Styrpinne"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:24
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:26
 msgid "C (Up)"
 msgstr "C (upp)"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:25
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:27
 msgid "C (Down)"
 msgstr "C (ner)"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:26
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:28
 msgid "C (Left)"
 msgstr "C (vänster)"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:27
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:29
 msgid "C (Right)"
 msgstr "C (höger)"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:21
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:32
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:23
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:23
 msgid "Z"
 msgstr "Z"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/preferences-controller-row.vala:63
+#: src/controller-manager.vala:41
+msgid "None"
+msgstr "Ingen"
+
+# Namnet på Nintendo 64-minne
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:34
+msgid "Controller Pak"
+msgstr "Controller Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:36
+msgid "Rumble Pak"
+msgstr "Rumble Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-properties.ui:9
+msgid "Accessories"
+msgstr "Tillbehör"
+
+#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
+#: src/preferences/preferences-controller-row.vala:21
+#, c-format
+msgid "Player %u"
+msgstr "Spelare %u"
+
+#. global
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
+#: src/platforms/wonderswan/wonderswan-controls.vala:104
+msgid "Shortcuts"
+msgstr "Kortkommandon"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
+msgid "Swap Screens"
+msgstr "Växla skärmar"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
 msgid "Change Screen"
@@ -1255,14 +1434,9 @@ msgstr "Ändra skärm"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:79
-#: src/platforms/wonderswan/wonderswan-controls.vala:103
+#: src/platforms/wonderswan/wonderswan-controls.vala:105
 msgid "Rotate"
 msgstr "Rotera"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
-msgid "Swap Screens"
-msgstr "Växla skärmar"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
 msgid "Screen Layout"
@@ -1281,53 +1455,60 @@ msgstr "Ensam skärm"
 msgid "Separate Windows"
 msgstr "Separata fönster"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:64
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:65
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
 msgid "Bottom Screen"
 msgstr "Nedre skärm"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:64
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:65
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
 msgid "Top Screen"
 msgstr "Övre skärm"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:18
-#: src/platforms/pc-engine/pc-engine-controls.vala:63
+#: src/platforms/pc-engine/pc-engine-controls.vala:19
+#: src/platforms/pc-engine/pc-engine-controls.vala:65
 msgid "I"
 msgstr "I"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:19
-#: src/platforms/pc-engine/pc-engine-controls.vala:64
+#: src/platforms/pc-engine/pc-engine-controls.vala:20
+#: src/platforms/pc-engine/pc-engine-controls.vala:66
 msgid "II"
 msgstr "II"
 
 #. 6 button controller
-#: src/platforms/pc-engine/pc-engine-controls.vala:52
+#: src/platforms/pc-engine/pc-engine-controls.vala:54
 msgid "6 Button Pad"
 msgstr "Handkontroll med 6 knappar"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:65
+#: src/platforms/pc-engine/pc-engine-controls.vala:67
 msgid "III"
 msgstr "III"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:66
+#: src/platforms/pc-engine/pc-engine-controls.vala:68
 msgid "IV"
 msgstr "IV"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:67
+#: src/platforms/pc-engine/pc-engine-controls.vala:69
 msgid "V"
 msgstr "V"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:68
+#: src/platforms/pc-engine/pc-engine-controls.vala:70
 msgid "VI"
 msgstr "VI"
 
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:18
+#: src/platforms/playstation/playstation-runner-delegate.vala:13
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:13
+#, c-format
+msgid "Disc %u"
+msgstr "Skiva %u"
+
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:20
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:20
 msgid "C"
 msgstr "C"
 
 # Knapp på 6 knappars Mega Drive-kontroll
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:23
+#: src/platforms/sega-genesis/sega-genesis-controls.vala:25
 msgid "Mode"
 msgstr "Mode"
 
@@ -1399,11 +1580,6 @@ msgstr "Y3"
 msgid "Y4"
 msgstr "Y4"
 
-#. global
-#: src/platforms/wonderswan/wonderswan-controls.vala:102
-msgid "Shortcuts"
-msgstr "Kortkommandon"
-
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:29
 msgid "Rotate to Landscape"
 msgstr "Rotera till liggande"
@@ -1412,11 +1588,15 @@ msgstr "Rotera till liggande"
 msgid "Rotate to Portrait"
 msgstr "Rotera till stående"
 
+#: src/platforms/platform-register.vala:97
+msgid "Atari Lynx"
+msgstr "Atari Lynx"
+
 #. translators: "NES" is known as "Famicom" in eastern Asia. This string
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:164
+#: src/platforms/platform-register.vala:188
 msgid "nes"
 msgstr "nes"
 
@@ -1424,9 +1604,22 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:203
+#: src/platforms/platform-register.vala:233
 msgid "turbografx-16"
 msgstr "turbografx-16"
+
+#: src/platforms/platform-register.vala:269
+msgid "Sega Saturn"
+msgstr "Sega Saturn"
+
+#: src/preferences/preferences-controller-row.vala:62
+msgid "Auto"
+msgstr "Automatisk"
+
+#: src/preferences/preferences-controller-row.vala:64
+#: src/controller-manager.vala:43
+msgid "Keyboard"
+msgstr "Tangentbord"
 
 #: src/preferences/preferences-firmware-page.vala:29
 msgid "Installed"
@@ -1444,20 +1637,19 @@ msgstr "Fast programvara"
 msgid "_Install Firmware"
 msgstr "_Installera fast programvara"
 
-#: src/preferences/preferences-firmware-page.vala:134
+#: src/preferences/preferences-firmware-page.vala:131
 msgid "Select Firmware"
 msgstr "Välj fast programvara"
 
-#: src/preferences/preferences-firmware-page.vala:168
+#: src/preferences/preferences-firmware-page.vala:175
 msgid "Already installed"
 msgstr "Redan installerad"
 
-#: src/preferences/preferences-firmware-page.vala:190
+#: src/preferences/preferences-firmware-page.vala:197
 msgid "Not a firmware"
 msgstr "Inte fast programvara"
 
 #: src/preferences/preferences-general-page.ui:7
-#: src/preferences/preferences-general-page.ui:11
 msgid "General"
 msgstr "Allmänt"
 
@@ -1469,16 +1661,28 @@ msgstr "Biblioteksmapp"
 msgid "Browse…"
 msgstr "Bläddra…"
 
-#: src/preferences/preferences-general-page.ui:44
+#: src/preferences/preferences-general-page.ui:38
+msgid "Game"
+msgstr "Spel"
+
+#: src/preferences/preferences-general-page.ui:53
+msgid "Automatic Saving"
+msgstr "Automatisk sparning"
+
+#: src/preferences/preferences-general-page.ui:54
+msgid "Take a snapshot every 5 minutes while the game is running."
+msgstr "Ta en ögonblicksbild var femte minut medan spelet körs."
+
+#: src/preferences/preferences-general-page.ui:62
 msgid "Video"
 msgstr "Video"
 
-#: src/preferences/preferences-general-page.vala:33
-#: src/welcome/welcome-library-page.vala:28
+#: src/preferences/preferences-general-page.vala:39
+#: src/welcome/welcome-library-page.vala:30
 msgid "Select Library Folder"
 msgstr "Välj biblioteksmapp"
 
-#: src/preferences/preferences-general-page.vala:45
+#: src/preferences/preferences-general-page.vala:51
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Misslyckades med att välja biblioteksmapp: %s"
@@ -1487,17 +1691,21 @@ msgstr "Misslyckades med att välja biblioteksmapp: %s"
 msgid "Input"
 msgstr "Inmatning"
 
-#: src/preferences/preferences-input-page.ui:12
-msgid "Gamepads"
-msgstr "Handkontroller"
-
-#: src/preferences/preferences-input-page.ui:28
+#: src/preferences/preferences-input-page.ui:25
 msgid "No Gamepads"
 msgstr "Inga handkontroller"
+
+#: src/preferences/preferences-input-page.vala:18
+msgid "Connected"
+msgstr "Ansluten"
 
 #: src/snapshot/snapshot-list.ui:16
 msgid "Close"
 msgstr "Stäng"
+
+#: src/snapshot/snapshot-list.ui:22
+msgid "Snapshots"
+msgstr "Ögonblicksbilder"
 
 #: src/snapshot/snapshot-list.ui:35
 msgid "No Snapshots"
@@ -1515,10 +1723,6 @@ msgstr "_Ny ögonblicksbild"
 msgid "_Load"
 msgstr "_Läs in"
 
-#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:90
-msgid "Autosave"
-msgstr "Automatisk sparning"
-
 #: src/snapshot/snapshot-manager.vala:170
 #: src/snapshot/snapshot-manager.vala:202
 #, c-format
@@ -1530,7 +1734,7 @@ msgid "More"
 msgstr "Mer"
 
 #: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
-#: src/properties-dialog.vala:61
+#: src/properties-dialog.vala:60
 msgid "_Rename"
 msgstr "_Byt namn"
 
@@ -1555,27 +1759,26 @@ msgstr "Byt namn"
 msgid "_Cancel"
 msgstr "A_vbryt"
 
-#: src/snapshot/snapshot-row.vala:46 src/properties-dialog.vala:70
+#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:70
 msgid "Enter Name"
 msgstr "Ange namn"
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:116
+#: src/snapshot/snapshot-row.vala:118
 #, no-c-format
-#| msgid "X"
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:122
+#: src/snapshot/snapshot-row.vala:124
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "Igår %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:128
+#: src/snapshot/snapshot-row.vala:130
 #, no-c-format
 msgid "%a %X"
 msgstr "%a %X"
@@ -1583,7 +1786,7 @@ msgstr "%a %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:135
+#: src/snapshot/snapshot-row.vala:137
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e %b %X"
@@ -1591,7 +1794,7 @@ msgstr "%-e %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:142
+#: src/snapshot/snapshot-row.vala:144
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
@@ -1625,11 +1828,11 @@ msgstr "Välj en biblioteksmapp för att fortsätta"
 msgid "_Select"
 msgstr "_Välj"
 
-#: src/welcome/welcome-library-page.ui:70
+#: src/welcome/welcome-library-page.ui:72
 msgid "Library Scanned"
 msgstr "Bibliotek genomläst"
 
-#: src/welcome/welcome-library-page.vala:59
+#: src/welcome/welcome-library-page.vala:61
 #, c-format
 msgid "Found %u games"
 msgstr "Hittade %u spel"
@@ -1638,49 +1841,77 @@ msgstr "Hittade %u spel"
 msgid "Welcome to Highscore"
 msgstr "Välkommen till Highscore"
 
-#: src/application.vala:28
+#: src/welcome/welcome-start-page.ui:11
+msgid "_Continue"
+msgstr "_Fortsätt"
+
+#: src/widgets/media-switcher.ui:9
+msgid "Switch Disc"
+msgstr "Växla skiva"
+
+#: src/application.vala:33
 msgid "Launch the game with specified uid"
 msgstr "Starta spelet med angivet uid"
 
-#: src/application.vala:29
+#: src/application.vala:34
 msgid "Show games with the given filter"
 msgstr "Visa spel med angivet filter"
 
-#: src/application.vala:30
+#: src/application.vala:35
 msgid "Show the current version of Highscore"
 msgstr "Visa aktuell version av Highscore"
 
-#: src/application.vala:31
+#: src/application.vala:36
 msgid "[FILE…]"
 msgstr "[FIL…]"
 
-#: src/application.vala:169
+#: src/application.vala:180
 msgid "Games"
 msgstr "Spel"
 
-#: src/application.vala:173
+#: src/application.vala:184
 msgid "Open Game"
 msgstr "Öppna spel"
 
-#: src/application.vala:181
+#: src/application.vala:192
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Misslyckades med att öppna fil: %s"
 
-#: src/application.vala:226
+#: src/application.vala:267
 msgid "No matching platform found"
 msgstr "Ingen matchande plattform hittades"
 
-#: src/application.vala:308 src/application.vala:313
+#: src/application.vala:396
+#, c-format
+msgid "disc %d"
+msgstr "skiva %d"
+
+#: src/application.vala:402
+#, c-format
+msgid "Missing the following media: %s"
+msgstr "Saknar följande media: %s"
+
+#: src/application.vala:408
+msgid "Unsupported format"
+msgstr "Formatet stöds inte"
+
+#: src/application.vala:418 src/application.vala:423
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:319
+#: src/application.vala:429
 msgid "translator-credits"
 msgstr ""
 "Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
+"Luna Jernberg <droidbittin@gmail.com>\n"
 "Skicka synpunkter på översättningen till\n"
 "<tp-sv@listor.tp-sv.se>."
+
+#: src/controller-manager.vala:53
+#, c-format
+msgid "Auto (%s)"
+msgstr "Automatisk (%s)"
 
 #: src/properties-dialog.ui:6
 msgid "Properties"
@@ -1710,37 +1941,54 @@ msgstr "Redigera titel"
 msgid "Enter a new title for this game"
 msgstr "Ange en ny titel för detta spel"
 
-#: src/properties-dialog.vala:98 src/properties-dialog.vala:109
+#: src/properties-dialog.vala:76
+msgid "Reset title"
+msgstr "Återställ titel"
+
+#: src/properties-dialog.vala:115 src/properties-dialog.vala:126
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Misslyckades med att byta namn på spel: %s"
 
-#: src/properties-dialog.vala:120
+#: src/properties-dialog.vala:137
 msgid "Select Cover"
 msgstr "Välj omslag"
 
-#: src/properties-dialog.vala:125
+#: src/properties-dialog.vala:142
 msgid "Image Files"
 msgstr "Bildfiler"
 
-#: src/properties-dialog.vala:149
+#: src/properties-dialog.vala:166
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "Misslyckades med att ställa in anpassat omslag: %s"
 
-#: src/properties-dialog.vala:161
+#: src/properties-dialog.vala:178
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "Misslyckades med att ta bort anpassat omslag: %s"
 
-#: src/standalone-window.vala:95
+#: src/standalone-window.vala:114
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "Misslyckades med att lägga till spel: %s"
 
-#: src/standalone-window.vala:102
+#: src/standalone-window.vala:121
 msgid "Game Added"
 msgstr "Spel tillagt"
+
+#, c-format
+#~ msgid "Disc %d (%s)"
+#~ msgstr "Skiva %d (%s)"
+
+#~ msgid "Failed to reset game"
+#~ msgstr "Misslyckades med att starta om spel"
+
+#, c-format
+#~ msgid "%u game scanned"
+#~ msgid_plural "%u games scanned"
+#~ msgstr[0] "%u spel avläst"
+#~ msgstr[1] "%u spel avlästa"
 
 #~ msgid "_Save State"
 #~ msgstr "_Spara tillstånd"
@@ -1837,10 +2085,6 @@ msgstr "Spel tillagt"
 #~ msgid "Nintendo 3DS"
 #~ msgstr "Nintendo 3DS"
 
-#, c-format
-#~ msgid "Player %u"
-#~ msgstr "Spelare %u"
-
 #~ msgid "Controller Expansion"
 #~ msgstr "Kontrollexpansion"
 
@@ -1849,9 +2093,6 @@ msgstr "Spel tillagt"
 
 #~ msgid "Sega CD 32X"
 #~ msgstr "Sega CD 32X"
-
-#~ msgid "Sega Saturn"
-#~ msgstr "Sega Saturn"
 
 #~ msgid "Steam"
 #~ msgstr "Steam"
@@ -1877,10 +2118,6 @@ msgstr "Spel tillagt"
 #~ msgid "Unknown"
 #~ msgstr "Okänd"
 
-#, c-format
-#~ msgid "Disc %d"
-#~ msgstr "Skiva %d"
-
 #~ msgid "Press suitable button on your gamepad"
 #~ msgstr "Tryck ned passande knapp på din handkontroll"
 
@@ -1892,9 +2129,6 @@ msgstr "Spel tillagt"
 
 #~ msgid "Press suitable key on your keyboard"
 #~ msgstr "Tryck ned passande knapp på ditt tangentbord"
-
-#~ msgid "Keyboard"
-#~ msgstr "Tangentbord"
 
 #~ msgid ""
 #~ "Export save states and in-game saves. This can be used for moving the "
@@ -1931,9 +2165,6 @@ msgstr "Spel tillagt"
 #, c-format
 #~ msgid "Couldn’t export save data: %s"
 #~ msgstr "Det gick inte att exportera sparningsdata: %s"
-
-#~ msgid "None"
-#~ msgstr "Ingen"
 
 #~ msgid "Filter"
 #~ msgstr "Filter"
@@ -1973,9 +2204,6 @@ msgstr "Spel tillagt"
 #~ msgid "Preferences"
 #~ msgstr "Inställningar"
 
-#~ msgid "Platforms"
-#~ msgstr "Plattformar"
-
 #~ msgid "Import & Export"
 #~ msgstr "Import & export"
 
@@ -1991,9 +2219,6 @@ msgstr "Spel tillagt"
 
 #~ msgid "Amiga"
 #~ msgstr "Amiga"
-
-#~ msgid "Atari Lynx"
-#~ msgstr "Atari Lynx"
 
 #~ msgid "DOOM"
 #~ msgstr "DOOM"
@@ -2110,9 +2335,6 @@ msgstr "Spel tillagt"
 
 #~ msgid "Collection menu"
 #~ msgstr "Samlingsmeny"
-
-#~ msgid "Click on items to select them"
-#~ msgstr "Klicka på objekt för att markera dem"
 
 #~ msgid ""
 #~ "Install games or add directories containing games to your search sources."
@@ -2272,10 +2494,6 @@ msgstr "Spel tillagt"
 #~ msgid "Cheats"
 #~ msgstr "Fusk"
 
-#~ msgctxt "shortcut window"
-#~ msgid "Contribute"
-#~ msgstr "Bidra"
-
 #~ msgid "Keyboard Input"
 #~ msgstr "Tangentbordsinmatning"
 
@@ -2309,9 +2527,6 @@ msgstr "Spel tillagt"
 
 #~ msgid "Create new snapshot"
 #~ msgstr "Skapa ny ögonblicksbild"
-
-#~ msgid "Name"
-#~ msgstr "Namn"
 
 #~ msgid "Invalid name"
 #~ msgstr "Ogiltigt namn"
