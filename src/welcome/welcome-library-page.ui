@@ -34,7 +34,12 @@
           <object class="GtkStackPage">
             <property name="name">progress</property>
             <property name="child">
-              <object class="AdwStatusPage">
+              <object class="AdwStatusPage" id="scanning_page">
+                <property name="paintable">
+                  <object class="AdwSpinnerPaintable">
+                    <property name="widget">scanning_page</property>
+                  </object>
+                </property>
                 <property name="title" translatable="yes">Scanning…</property>
                 <property name="child">
                   <object class="AdwClamp">
