@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-07-24 18:17+0000\n"
-"PO-Revision-Date: 2024-07-27 13:37+0530\n"
+"POT-Creation-Date: 2024-07-29 18:36+0000\n"
+"PO-Revision-Date: 2024-07-30 12:10+0530\n"
 "Last-Translator: Scrambled777 <weblate.scrambled777@simplelogin.com>\n"
 "Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
 "Language: hi\n"
@@ -410,37 +410,37 @@ msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:310
+#: src/platforms/platform-register.vala:339
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
 #: search-provider/platform-list.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-palette.vala:16
-#: src/platforms/platform-register.vala:97
+#: src/platforms/platform-register.vala:112
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:50
-#: src/platforms/platform-register.vala:115
+#: src/platforms/platform-register.vala:130
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:126
+#: src/platforms/platform-register.vala:141
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:15
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:137
+#: src/platforms/platform-register.vala:152
 msgid "Master System"
 msgstr "मास्टर सिस्टम"
 
 #: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:149
+#: src/platforms/platform-register.vala:164
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -448,41 +448,41 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:165
+#: src/platforms/platform-register.vala:180
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:181
+#: src/platforms/platform-register.vala:196
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:195
+#: src/platforms/platform-register.vala:210
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:210
+#: src/platforms/platform-register.vala:225
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:323
+#: src/platforms/platform-register.vala:352
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:244
+#: src/platforms/platform-register.vala:259
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:254
+#: src/platforms/platform-register.vala:283
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -491,17 +491,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:269
+#: src/platforms/platform-register.vala:298
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:279
+#: src/platforms/platform-register.vala:308
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:292
+#: src/platforms/platform-register.vala:321
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -698,6 +698,9 @@ msgstr "दाएं"
 
 #: src/gamepad/gamepad-type.vala:46 src/gamepad/gamepad-type.vala:70
 #: src/gamepad/gamepad-type.vala:94 src/gamepad/gamepad-type.vala:118
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:16
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:64
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:112
 #: src/platforms/game-boy/game-boy-controls.vala:16
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:16
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
@@ -705,6 +708,7 @@ msgstr "दाएं"
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:24
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:16
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:18
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:18
 #: src/platforms/super-nes/super-nes-controls.vala:18
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:24
 #: src/platforms/wonderswan/wonderswan-controls.vala:16
@@ -714,6 +718,9 @@ msgstr "A"
 
 #: src/gamepad/gamepad-type.vala:47 src/gamepad/gamepad-type.vala:71
 #: src/gamepad/gamepad-type.vala:95 src/gamepad/gamepad-type.vala:119
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:17
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:65
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:113
 #: src/platforms/game-boy/game-boy-controls.vala:17
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:17
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
@@ -721,6 +728,7 @@ msgstr "A"
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:25
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:17
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:19
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:19
 #: src/platforms/super-nes/super-nes-controls.vala:19
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:25
 #: src/platforms/wonderswan/wonderswan-controls.vala:17
@@ -732,6 +740,7 @@ msgstr "B"
 #: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:120
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:21
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:21
 #: src/platforms/super-nes/super-nes-controls.vala:20
 msgid "X"
 msgstr "X"
@@ -740,6 +749,7 @@ msgstr "X"
 #: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:121
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:19
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:22
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:22
 #: src/platforms/super-nes/super-nes-controls.vala:21
 msgid "Y"
 msgstr "Y"
@@ -753,6 +763,7 @@ msgstr "Y"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
 #: src/platforms/playstation/playstation-controls.vala:27
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:24
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:26
 #: src/platforms/super-nes/super-nes-controls.vala:25
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:29
 #: src/platforms/wonderswan/wonderswan-controls.vala:18
@@ -782,6 +793,7 @@ msgstr "RT"
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:30
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:20
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:24
 #: src/platforms/super-nes/super-nes-controls.vala:22
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:26
 msgid "L"
@@ -793,6 +805,7 @@ msgstr "L"
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:31
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:25
 #: src/platforms/super-nes/super-nes-controls.vala:23
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:27
 msgid "R"
@@ -936,7 +949,7 @@ msgstr "L1"
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:229
+#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:244
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1155,6 +1168,9 @@ msgstr "Light Gun"
 
 #: src/platforms/atari-7800/atari-7800-controls.vala:62
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:20
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:68
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:116
 #: src/platforms/master-system/master-system-controls.vala:48
 #: src/platforms/master-system/master-system-runner-delegate.vala:39
 #: src/platforms/sg-1000/sg-1000-controls.vala:48
@@ -1162,11 +1178,9 @@ msgstr "Light Gun"
 msgid "Pause"
 msgstr "रोकें"
 
-#: src/platforms/fds/fds-runner-delegate.vala:42
-#, c-format
-msgid "Side %c"
-msgstr "साइड %c"
-
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:8
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:56
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:104
 #: src/platforms/game-boy/game-boy-controls.vala:8
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:8
 #: src/platforms/game-gear/game-gear-controls.vala:8
@@ -1179,10 +1193,28 @@ msgstr "साइड %c"
 #: src/platforms/pc-engine/pc-engine-controls.vala:57
 #: src/platforms/playstation/playstation-controls.vala:10
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:10
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:10
 #: src/platforms/sg-1000/sg-1000-controls.vala:10
 #: src/platforms/super-nes/super-nes-controls.vala:10
 msgid "D-pad"
 msgstr "D-pad"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:18
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:66
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:114
+msgid "Option 1"
+msgstr "विकल्प 1"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:19
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:67
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:115
+msgid "Option 2"
+msgstr "विकल्प 2"
+
+#: src/platforms/fds/fds-runner-delegate.vala:42
+#, c-format
+msgid "Side %c"
+msgstr "साइड %c"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
 #: src/platforms/game-boy/game-boy-palette.vala:17
@@ -1347,6 +1379,7 @@ msgstr "C (दाएं)"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:32
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:23
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:23
 msgid "Z"
 msgstr "Z"
 
@@ -1455,11 +1488,13 @@ msgid "VI"
 msgstr "VI"
 
 #: src/platforms/playstation/playstation-runner-delegate.vala:13
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:13
 #, c-format
 msgid "Disc %u"
 msgstr "डिस्क %u"
 
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:20
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:20
 msgid "C"
 msgstr "C"
 
@@ -1543,11 +1578,15 @@ msgstr "लैंडस्केप में घुमाएं"
 msgid "Rotate to Portrait"
 msgstr "पोर्ट्रेट में घुमाएं"
 
+#: src/platforms/platform-register.vala:97
+msgid "Atari Lynx"
+msgstr "Atari Lynx"
+
 #. translators: "NES" is known as "Famicom" in eastern Asia. This string
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:173
+#: src/platforms/platform-register.vala:188
 msgid "nes"
 msgstr "nes"
 
@@ -1555,9 +1594,13 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:218
+#: src/platforms/platform-register.vala:233
 msgid "turbografx-16"
 msgstr "turbografx-16"
+
+#: src/platforms/platform-register.vala:269
+msgid "Sega Saturn"
+msgstr "Sega Saturn"
 
 #: src/preferences/preferences-controller-row.vala:62
 msgid "Auto"
@@ -1830,23 +1873,23 @@ msgstr "कोई मेल खाता प्लेटफ़ॉर्म न�
 
 #: src/application.vala:396
 #, c-format
-msgid "Disc %d (%s)"
-msgstr "डिस्क %d (%s)"
+msgid "disc %d"
+msgstr "डिस्क %d"
 
-#: src/application.vala:405
+#: src/application.vala:402
 #, c-format
 msgid "Missing the following media: %s"
 msgstr "निम्न मीडिया गुम है: %s"
 
-#: src/application.vala:411
+#: src/application.vala:408
 msgid "Unsupported format"
 msgstr "असमर्थित प्रारूप"
 
-#: src/application.vala:421 src/application.vala:426
+#: src/application.vala:418 src/application.vala:423
 msgid "Alice Mikhaylenko"
 msgstr "ऐलिस मिखाइलेंको"
 
-#: src/application.vala:432
+#: src/application.vala:429
 msgid "translator-credits"
 msgstr "Scrambled777 <weblate.scrambled777@simplelogin.com>"
 
