@@ -9,10 +9,10 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
 
     private DisplayPage? display_page;
 
-    public Game? running_game {
+    public Runner? runner {
         get {
             if (display_page != null)
-                return display_page.game;
+                return display_page.runner;
 
             return null;
         }

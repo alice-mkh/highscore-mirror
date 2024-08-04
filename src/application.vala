@@ -211,7 +211,12 @@ public class Highscore.Application : Adw.Application {
                 continue;
 
             var runner_window = window as RunnerWindow;
-            var running_game = runner_window.running_game;
+            var runner = runner_window.runner;
+
+            if (runner == null)
+                continue;
+
+            var running_game = runner.game;
 
             if (running_game == null)
                 continue;
@@ -304,7 +309,7 @@ public class Highscore.Application : Adw.Application {
             main_window.show_games ();
         }
 
-        if (main_window != null && main_window.running_game == null) {
+        if (main_window != null && main_window.runner == null) {
             if (search_terms != null)
                 main_window.run_search (search_terms);
 

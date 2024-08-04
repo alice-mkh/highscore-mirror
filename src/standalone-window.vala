@@ -15,10 +15,10 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
 
     private DisplayPage? display_page;
 
-    public Game? running_game {
+    public Runner? runner {
         get {
             if (display_page != null)
-                return display_page.game;
+                return display_page.runner;
 
             return null;
         }
@@ -108,7 +108,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         var library = Library.get_instance ();
 
         try {
-            yield library.import_game (running_game);
+            yield library.import_game (runner.game);
         } catch (Error e) {
             toast_overlay.add_toast (
                 new Adw.Toast.format (_("Failed to add game: %s"), e.message)
@@ -116,7 +116,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
             return;
         }
 
-        action_set_enabled ("game.add-to-library", !library.has_game (running_game));
+        action_set_enabled ("game.add-to-library", !library.has_game (runner.game));
 
         toast_overlay.add_toast (new Adw.Toast (_("Game Added")));
     }
