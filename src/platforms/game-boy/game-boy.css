@@ -12,6 +12,7 @@ palette-preview {
   border-radius: 6px;
 }
 
-snapshot-thumbnail.palette {
+palette-thumbnail {
   background: none;
+  border-radius: 0;
 }

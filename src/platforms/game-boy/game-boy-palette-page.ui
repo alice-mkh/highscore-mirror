@@ -15,12 +15,9 @@
               <class name="toolbar"/>
             </style>
             <property name="child">
-              <object class="HighscoreSnapshotThumbnail" id="thumbnail">
-                <property name="width-request">160</property>
-                <property name="height-request">144</property>
+              <object class="HighscoreGameBoyPaletteThumbnail" id="thumbnail">
                 <property name="halign">center</property>
                 <style>
-                  <class name="palette"/>
                   <class name="card"/>
                 </style>
               </object>

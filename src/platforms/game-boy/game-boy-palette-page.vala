@@ -162,7 +162,7 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.Bin thumbnail_bar;
     [GtkChild]
-    private unowned SnapshotThumbnail thumbnail;
+    private unowned PaletteThumbnail thumbnail;
     [GtkChild]
     private unowned Gtk.ListBox simple_list;
     [GtkChild]
@@ -277,7 +277,12 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
             if (model != GAME_BOY && model != GAME_BOY_POCKET)
                 continue;
 
-            thumbnail.snapshot = snapshot;
+            try {
+                thumbnail.frame = snapshot.get_screenshot ();
+            } catch (Error e) {
+                critical ("Failed to get screenshot: %s", e.message);
+            }
+
             return;
         }
 
@@ -289,7 +294,36 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
 
         update_selected ();
 
+        thumbnail.set_colors (get_colors ());
+
         notify_property ("palette");
+    }
+
+    private int[] get_colors () {
+        var metadata = game.metadata as Metadata;
+
+        if (palette == "gbc-special") {
+            var p = metadata.get_special_gbc_palette ();
+
+            if (p == null)
+                p = Palette.DEFAULT_GBC_PALETTE.get_palette ();
+
+            return p.get_colors ();
+        }
+
+        if (palette == "sgb-special") {
+            var p = metadata.get_special_sgb_palette ();
+
+            if (p == null)
+                p = Palette.DEFAULT_SGB_PALETTE;
+
+            return p.get_colors ();
+        }
+
+        int[] colors = {};
+        Palette.parse (palette, out colors);
+
+        return colors;
     }
 
     private void update_selected () {
