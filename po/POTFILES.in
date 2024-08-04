@@ -36,8 +36,8 @@ src/platforms/fds/fds-runner-delegate.vala
 src/platforms/game-boy/game-boy-controls.vala
 src/platforms/game-boy/game-boy-model.vala
 src/platforms/game-boy/game-boy-palette.vala
-src/platforms/game-boy/game-boy-palette-switcher.ui
-src/platforms/game-boy/game-boy-palette-switcher.vala
+src/platforms/game-boy/game-boy-palette-page.ui
+src/platforms/game-boy/game-boy-palette-page.vala
 src/platforms/game-boy/game-boy-properties.ui
 src/platforms/game-boy-advance/game-boy-advance-controls.vala
 src/platforms/game-gear/game-gear-controls.vala

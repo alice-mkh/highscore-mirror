@@ -221,7 +221,7 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
                 name = _("%s (Default)").printf (name);
 
             sgb_list.append (create_row (
-                palette.get_id (), name,palette.get_colors ()
+                palette.get_id (), name, palette.get_colors ()
             ));
         }
 
