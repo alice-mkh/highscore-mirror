@@ -161,8 +161,6 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
     private unowned Gtk.ListBox gbc_list;
     [GtkChild]
     private unowned Gtk.ListBox sgb_list;
-    [GtkChild]
-    private unowned Adw.PreferencesGroup special_group;
 
     private HashTable<string, PaletteRow> rows;
 
@@ -191,7 +189,12 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
         var sgb_palette = metadata.get_special_sgb_palette ();
 
         foreach (var palette in Palette.SimplePalette.all ()) {
-            simple_list.append (create_row (
+            var list = simple_list;
+
+            if (palette == GRAYSCALE)
+                list = special_list;
+
+            list.append (create_row (
                 palette.get_id (), palette.get_name (), palette.get_colors ()
             ));
         }
@@ -221,11 +224,9 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
         if (gbc_palette != null) {
             special_list.append (create_row (
                 "gbc-special",
-                _("Game Boy Color"),
+                _("Special (Game Boy Color)"),
                 gbc_palette.get_display_colors ()
             ));
-
-            special_group.visible = true;
         } else {
             rows["gbc-special"] = rows[Palette.DEFAULT_GBC_PALETTE.get_id ()];
         }
@@ -236,11 +237,9 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
 
             special_list.append (create_row (
                 "sgb-special",
-                _("Super Game Boy (%d-%c)").printf (row, column),
+                _("Special (Super Game Boy, %d-%c)").printf (row, column),
                 sgb_palette.get_colors ()
             ));
-
-            special_group.visible = true;
         } else {
             rows["sgb-special"] = rows[Palette.DEFAULT_SGB_PALETTE.get_id ()];
         }
