@@ -1,27 +1,9 @@
+@import url("platforms/game-boy/game-boy.css");
+@import url("platforms/nintendo-ds/nintendo-ds.css");
+@import url("platforms/wonderswan/wonderswan.css");
+
 :root {
   --accent-bg-color: var(--accent-yellow);
-}
-
-.disk-switcher button {
-  min-width: 34px;
-  padding-left: 0px;
-  padding-right: 0px;
-}
-
-button.orientation > image {
-  transition: transform 250ms ease;
-}
-
-button.orientation.rotated > image {
-  transform: rotate(90deg);
-}
-
-button.toggle-screen > image {
-  transition: transform 250ms ease;
-}
-
-button.toggle-screen.flipped > image {
-  transform: scaleY(-1);
 }
 
 .library-grid {
@@ -200,22 +182,4 @@ rumble-indicator {
   -gtk-icon-size: 120px;
   min-width: 128px;
   min-height: 128px;
-}
-
-row.palette {
-  min-height: 42px;
-  padding: 6px;
-  padding-left: 12px;
-}
-
-row.palette > box {
-  border-spacing: 6px;
-}
-
-palette-preview {
-  border-radius: 6px;
-}
-
-snapshot-thumbnail.palette {
-  background: none;
 }

@@ -1,0 +1,17 @@
+row.palette {
+  min-height: 42px;
+  padding: 6px;
+  padding-left: 12px;
+}
+
+row.palette > box {
+  border-spacing: 6px;
+}
+
+palette-preview {
+  border-radius: 6px;
+}
+
+snapshot-thumbnail.palette {
+  background: none;
+}

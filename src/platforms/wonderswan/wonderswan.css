@@ -1,0 +1,7 @@
+button.orientation > image {
+  transition: transform 250ms ease;
+}
+
+button.orientation.rotated > image {
+  transform: rotate(90deg);
+}

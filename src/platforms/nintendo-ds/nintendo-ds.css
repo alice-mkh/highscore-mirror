@@ -1,0 +1,7 @@
+button.toggle-screen > image {
+  transition: transform 250ms ease;
+}
+
+button.toggle-screen.flipped > image {
+  transform: scaleY(-1);
+}
