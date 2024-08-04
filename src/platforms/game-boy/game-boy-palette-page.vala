@@ -1,10 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 private class Highscore.GameBoy.PalettePreview : Gtk.Widget {
+    private const float SPRITE_HEIGHT = 8;
+
     private int[] colors;
 
     public PalettePreview (owned int[] colors) {
-        assert (colors.length == 4 || colors.length == 12);
+        assert (colors.length == 4 || colors.length == 8 || colors.length == 12);
 
         this.colors = colors;
 
@@ -23,35 +25,26 @@ private class Highscore.GameBoy.PalettePreview : Gtk.Widget {
         int w = get_width ();
         int h = get_height ();
 
-        snapshot.scale (w, h);
-
         for (int i = 0; i < colors.length; i++) {
             var rgba = color_to_rgba (i);
 
-            Graphene.Rect rect = {};
+            int col = i % 4;
+            int row = i / 4;
+            int rows = colors.length / 4;
 
-            if (colors.length == 4) {
-                rect = {{
-                    i / 4.0f,
-                    0,
-                }, {
-                    1.0f / 4.0f,
-                    1
-                }};
+            float x = w * col / 4.0f;
+            float width = w * 1.0f / 4.0f;
+            float y, height;
+
+            if (row == 0) {
+                y = 0;
+                height = h - (SPRITE_HEIGHT * (rows - 1));
             } else {
-                int col = i % 4;
-                int row = i / 4;
-
-                rect = {{
-                    col / 4.0f,
-                    row / 3.0f,
-                }, {
-                    1.0f / 4.0f,
-                    1.0f / 3.0f
-                }};
+                y = h - SPRITE_HEIGHT * (rows - row);
+                height = SPRITE_HEIGHT;
             }
 
-            snapshot.append_color (rgba, rect);
+            snapshot.append_color (rgba, {{ x, y }, { width, height }});
         }
     }
 
@@ -72,12 +65,9 @@ private class Highscore.GameBoy.PaletteRow : Gtk.ListBoxRow {
     public string id { get; private set; }
     public bool selected { get; set; }
 
-    public PaletteRow (string id, string title, owned int[]? colors) {
-        if (colors == null)
-            Palette.parse (id, out colors);
-
+    public PaletteRow (string id, string title, owned int[] colors) {
         assert (colors != null);
-        assert (colors.length == 4 || colors.length == 12);
+        assert (colors.length == 4 || colors.length == 8 || colors.length == 12);
 
         this.id = id;
 
@@ -182,7 +172,7 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
         Object (game: game);
     }
 
-    private PaletteRow create_row (string id, string title, owned int[]? colors = null) {
+    private PaletteRow create_row (string id, string title, owned int[] colors) {
         var row = new PaletteRow (id, title, colors);
         row.activated.connect (() => {
             palette = row.id;
@@ -200,8 +190,11 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
         var gbc_palette = metadata.get_special_gbc_palette ();
         var sgb_palette = metadata.get_special_sgb_palette ();
 
-        foreach (var palette in Palette.SimplePalette.all ())
-            simple_list.append (create_row (palette.get_id (), palette.get_name ()));
+        foreach (var palette in Palette.SimplePalette.all ()) {
+            simple_list.append (create_row (
+                palette.get_id (), palette.get_name (), palette.get_colors ()
+            ));
+        }
 
         foreach (var palette in Palette.ManualGbcPalette.all ()) {
             var name = palette.get_name ();
@@ -210,7 +203,7 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
                 name = _("%s (Default)").printf (name);
 
             gbc_list.append (create_row (
-                palette.get_id (), name, palette.get_colors ()
+                palette.get_id (), name, palette.get_display_colors ()
             ));
         }
 
@@ -229,7 +222,7 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
             special_list.append (create_row (
                 "gbc-special",
                 _("Game Boy Color"),
-                gbc_palette.get_colors ()
+                gbc_palette.get_display_colors ()
             ));
 
             special_group.visible = true;
