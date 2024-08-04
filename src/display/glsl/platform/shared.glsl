@@ -54,7 +54,6 @@ _OUT_ vec4 outputColor;
 #endif
 
 uniform sampler2D u_texture;
-uniform vec2 u_textureSize;
 
 vec4 hs_main();
 
