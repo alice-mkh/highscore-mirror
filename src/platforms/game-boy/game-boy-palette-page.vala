@@ -259,7 +259,23 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
         load_thumbnail.begin ();
     }
 
-    private async void load_thumbnail () {
+    private Gdk.Texture? get_thumbnail_from_runner () {
+        var app = GLib.Application.get_default () as Application;
+        var window = app.get_window_for_game (game);
+        if (window == null)
+            return null;
+
+        var runner = window.runner;
+        var delegate = runner.delegate as RunnerDelegate;
+
+        var model = delegate.model;
+        if (model != GAME_BOY && model != GAME_BOY_POCKET)
+            return null;
+
+        return runner.texture;
+    }
+
+    private async Gdk.Texture? get_thumbnail_from_snapshots () {
         var manager = new SnapshotManager (game, true);
 
         yield manager.scan ();
@@ -278,11 +294,25 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
                 continue;
 
             try {
-                thumbnail.frame = snapshot.get_screenshot ();
+                return snapshot.get_screenshot ();
             } catch (Error e) {
                 critical ("Failed to get screenshot: %s", e.message);
             }
+        }
 
+        return null;
+    }
+
+    private async void load_thumbnail () {
+        var texture = get_thumbnail_from_runner ();
+        if (texture != null) {
+            thumbnail.frame = texture;
+            return;
+        }
+
+        texture = yield get_thumbnail_from_snapshots ();
+        if (texture != null) {
+            thumbnail.frame = texture;
             return;
         }
 

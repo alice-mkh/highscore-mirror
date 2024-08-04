@@ -205,7 +205,7 @@ public class Highscore.Application : Adw.Application {
         yield run_files (files);
     }
 
-    public bool try_focus_existing_window (Game game) {
+    public RunnerWindow? get_window_for_game (Game game) {
         foreach (var window in get_windows ()) {
             if (!(window is RunnerWindow))
                 continue;
@@ -221,13 +221,21 @@ public class Highscore.Application : Adw.Application {
             if (running_game == null)
                 continue;
 
-            if (running_game.uid == game.uid) {
-                runner_window.present ();
-                return true;
-            }
+            if (running_game.uid == game.uid)
+                return runner_window;
         }
 
-        return false;
+        return null;
+    }
+
+    public bool try_focus_existing_window (Game game) {
+        var window = get_window_for_game (game);
+
+        if (window == null)
+            return false;
+
+        window.present ();
+        return true;
     }
 
     private async void run_files (owned File[] files) {
