@@ -46,6 +46,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 });
 
                 platform_filter_changed = true;
+                platform_filter_recreated = true;
             }
 
             queue_render ();
@@ -53,6 +54,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     }
 
     private bool platform_filter_changed;
+    private bool platform_filter_recreated;
 
     private Gdk.Texture? current_frame;
     private bool frame_changed;
@@ -127,8 +129,6 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         });
 
         texture = new GLTexture ();
-
-        create_platform_filter ();
 
         var shader_path = "/app/drey/Highscore/snapshot/thumbnail.glsl";
         var shader_src = ResourceUtils.load_to_string (shader_path);
@@ -205,6 +205,9 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 last_layout_height = layout_height;
             }
         }
+
+        if (platform_filter_recreated || context_recreated)
+            create_platform_filter ();
 
         var layout_result = screen_layout.layout (
             {
@@ -337,6 +340,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         frame_changed = false;
         screen_layout_changed = false;
         platform_filter_changed = false;
+        platform_filter_recreated = false;
         context_recreated = false;
     }
 
