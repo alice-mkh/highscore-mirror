@@ -428,19 +428,14 @@ public class Highscore.Application : Adw.Application {
     }
 
     private void on_about_action () {
+        var appdata = "/app/drey/Highscore/app.drey.Highscore.metainfo.xml";
         string[] developers = { _("Alice Mikhaylenko") };
 
-        var about = new Adw.AboutDialog () {
-            application_name = "Highscore",
-            application_icon = Config.APPLICATION_ID,
-            developer_name = _("Alice Mikhaylenko"),
+        var about = new Adw.AboutDialog.from_appdata (appdata, null) {
             version = Config.VERSION,
-            website = Config.WEBSITE,
-            issue_url = Config.ISSUE_URL,
             developers = developers,
             copyright = "© 2023-2024 Alice Mikhaylenko",
             translator_credits = _("translator-credits"),
-            license_type = GPL_3_0,
         };
 
         var cores = CoreRegister.get_register ().get_registrars ();

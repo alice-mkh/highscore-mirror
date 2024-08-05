@@ -22,8 +22,6 @@ else
   application_id = 'app.drey.Highscore'
   application_path = '/app/drey/Highscore'
 endif
-issue_url = 'https://gitlab.gnome.org/World/highscore/-/issues/new'
-website = 'https://gitlab.gnome.org/World/highscore'
 
 cc = meson.get_compiler('c')
 valac = meson.get_compiler('vala')
@@ -43,9 +41,7 @@ config_h = configuration_data()
 config_h.set_quoted('APPLICATION_ID', application_id)
 config_h.set_quoted('GETTEXT_PACKAGE', meson.project_name())
 config_h.set_quoted('GNOMELOCALEDIR', localedir)
-config_h.set_quoted('ISSUE_URL', issue_url)
 config_h.set_quoted('VERSION', '@0@@1@'.format (meson.project_version(), version_suffix))
-config_h.set_quoted('WEBSITE', website)
 config_h.set_quoted('CORES_DIR', libdir / 'highscore' / 'cores')
 config_h.set_quoted('RUNNER_PATH', libexecdir / 'highscore-runner')
 

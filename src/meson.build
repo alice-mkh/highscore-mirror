@@ -290,9 +290,18 @@ highscore_deps = [
   valac.find_library('linux'),
 ]
 
+resource_conf = configuration_data()
+resource_conf.set('appid', application_id)
+
 highscore_sources += gnome.compile_resources('highscore-resources',
-  'highscore.gresource.xml',
-  c_name: 'highscore'
+  configure_file(
+    input: 'highscore.gresource.xml.in',
+    output: 'highscore.gresource.xml',
+    configuration: resource_conf
+  ),
+  source_dir: meson.current_source_dir(),
+  c_name: 'highscore',
+  dependencies: metainfo_file
 )
 
 highscore_c_args = [
