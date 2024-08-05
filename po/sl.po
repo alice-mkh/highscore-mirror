@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-04 22:18+0000\n"
-"PO-Revision-Date: 2024-08-05 07:58+0200\n"
+"POT-Creation-Date: 2024-08-05 17:45+0000\n"
+"PO-Revision-Date: 2024-08-05 20:17+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -22,28 +22,58 @@ msgstr ""
 "X-Generator: Poedit 2.2.1\n"
 
 #: data/platforms/game-boy.gschema.xml:15
+msgid "Custom Palettes"
+msgstr "Palete po meri"
+
+#: data/platforms/game-boy.gschema.xml:16
+msgid "Lists custom palettes for use in Game Boy games."
+msgstr "Navede palete po meri za uporabo v igrah Game Boy."
+
+#: data/platforms/game-boy.gschema.xml:23
+#: data/app.drey.Highscore.gschema.xml:61
+#: src/gamepad/gamepad-mapping-view.ui:12
+#: src/platforms/game-boy/game-boy-palette-editor.ui:32
+msgid "Name"
+msgstr "Ime"
+
+#: data/platforms/game-boy.gschema.xml:24
+msgid "Palette name."
+msgstr "Ime palete."
+
+#: data/platforms/game-boy.gschema.xml:28
+msgid "Colors"
+msgstr "Barve"
+
+#: data/platforms/game-boy.gschema.xml:29
+msgid ""
+"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
+"respectively."
+msgstr ""
+"Barve palete, bodisi 4 za uporabo v vseh plasteh ali 12 za BG, OBJ0 in OBJ1."
+
+#: data/platforms/game-boy.gschema.xml:36
 #: src/platforms/game-boy/game-boy-properties.ui:12
 msgid "Model"
 msgstr "Model"
 
-#: data/platforms/game-boy.gschema.xml:16
+#: data/platforms/game-boy.gschema.xml:37
 msgid "Determines which Game Boy model to use for this game."
 msgstr "Določa, kateri model Game Boy uporabiti za to igro."
 
-#: data/platforms/game-boy.gschema.xml:20
+#: data/platforms/game-boy.gschema.xml:41
 #: src/platforms/game-boy/game-boy-palette-page.ui:6
 msgid "Palette"
 msgstr "Paleta"
 
-#: data/platforms/game-boy.gschema.xml:21
+#: data/platforms/game-boy.gschema.xml:42
 msgid "Determines the game's palette."
 msgstr "Določa paleto igre."
 
-#: data/platforms/game-boy.gschema.xml:25
+#: data/platforms/game-boy.gschema.xml:46
 msgid "Super Game Boy border"
 msgstr "Obroba Super Game Boy"
 
-#: data/platforms/game-boy.gschema.xml:26
+#: data/platforms/game-boy.gschema.xml:47
 msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
 msgstr "Določa, ali naj bo prikazana obroba SGB (samo v načinih SGB in SGB2)"
 
@@ -279,11 +309,6 @@ msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Ali simulirati prikazovanje zakasnitve slikovnih točk zaslona za igre, ki se "
 "zanašajo nanje."
-
-#: data/app.drey.Highscore.gschema.xml:61
-#: src/gamepad/gamepad-mapping-view.ui:12
-msgid "Name"
-msgstr "Ime"
 
 #: data/app.drey.Highscore.gschema.xml:62
 msgid "Determines the gamepad's name."
@@ -1315,20 +1340,96 @@ msgstr "Rumena"
 msgid "Reverse"
 msgstr "Obrnjeno"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:206
-#: src/platforms/game-boy/game-boy-palette-page.vala:217
+#: src/platforms/game-boy/game-boy-palette-editor.ui:42
+msgid "Background"
+msgstr "Ozadje"
+
+#: src/platforms/game-boy/game-boy-palette-editor.ui:48
+msgid "Sprite Colors"
+msgstr "Barve likov"
+
+#: src/platforms/game-boy/game-boy-palette-editor.ui:53
+msgid "Layer 1"
+msgstr "Plast 1"
+
+#: src/platforms/game-boy/game-boy-palette-editor.ui:59
+msgid "Layer 2"
+msgstr "Plast 2"
+
+#: src/platforms/game-boy/game-boy-palette-editor.ui:71
+msgid "_Save"
+msgstr "_Shrani"
+
+#: src/platforms/game-boy/game-boy-palette-editor.vala:16
+#, c-format
+msgid "Color %u"
+msgstr "Barva %u"
+
+#: src/platforms/game-boy/game-boy-palette-editor.vala:64
+msgid "New Palette"
+msgstr "Nova paleta"
+
+#: src/platforms/game-boy/game-boy-palette-editor.vala:85
+msgid "Edit Palette"
+msgstr "Uredi paleto"
+
+#: src/platforms/game-boy/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/game-boy-palette-page.ui:92
+msgid "Add Palette"
+msgstr "Dodaj paleto"
+
+#: src/platforms/game-boy/game-boy-palette-page.ui:82
+msgid "Custom"
+msgstr "Po meri"
+
+#: src/platforms/game-boy/game-boy-palette-page.vala:114
+#: src/platforms/game-boy/game-boy-palette-page.vala:125
 #, c-format
 msgid "%s (Default)"
 msgstr "%s (privzeto)"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:227
+#: src/platforms/game-boy/game-boy-palette-page.vala:135
 msgid "Special (Game Boy Color)"
 msgstr "Posebno (Game Boy Color)"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:240
+#: src/platforms/game-boy/game-boy-palette-page.vala:148
 #, c-format
 msgid "Special (Super Game Boy, %d-%c)"
 msgstr "Posebno (Super Game Boy, %d-%c)"
+
+#: src/platforms/game-boy/game-boy-palette-page.vala:341
+#: src/platforms/game-boy/game-boy-palette-page.vala:344
+#, c-format
+msgid "%s (Copy)"
+msgstr "%s (kopija)"
+
+#: src/platforms/game-boy/game-boy-palette-page.vala:390
+#, c-format
+msgid "Delete “%s”?"
+msgstr "Želite izbrisati »%s«?"
+
+#: src/platforms/game-boy/game-boy-palette-page.vala:391
+msgid "Deleted palettes cannot be restored"
+msgstr "Izbrisanih palet ni mogoče obnoviti"
+
+#: src/platforms/game-boy/game-boy-palette-page.vala:394
+#: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:69
+msgid "_Cancel"
+msgstr "_Prekliči"
+
+#: src/platforms/game-boy/game-boy-palette-page.vala:395
+#: src/platforms/game-boy/game-boy-palette-row.ui:70
+#: src/snapshot/snapshot-row.ui:89
+msgid "_Delete"
+msgstr "_Izbriši"
+
+#: src/platforms/game-boy/game-boy-palette-row.ui:61
+msgid "_Edit"
+msgstr "U_redi"
+
+#: src/platforms/game-boy/game-boy-palette-row.ui:66
+msgid "_Duplicate"
+msgstr "Po_dvoji"
 
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
@@ -1733,13 +1834,9 @@ msgid "More"
 msgstr "Dodatno"
 
 #: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
-#: src/properties-dialog.vala:66
+#: src/properties-dialog.vala:70
 msgid "_Rename"
 msgstr "_Preimenuj"
-
-#: src/snapshot/snapshot-row.ui:89
-msgid "_Delete"
-msgstr "_Izbriši"
 
 #: src/snapshot/snapshot-row.vala:31
 msgid "Enter a name for this snapshot"
@@ -1754,11 +1851,7 @@ msgstr "Vnesite novo ime za %s"
 msgid "Rename"
 msgstr "Preimenuj"
 
-#: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:65
-msgid "_Cancel"
-msgstr "_Prekliči"
-
-#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:76
+#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:80
 msgid "Enter Name"
 msgstr "Vnesi ime"
 
@@ -1927,37 +2020,37 @@ msgstr "Uredi naslov …"
 msgid "_Controls"
 msgstr "_Kontrolniki"
 
-#: src/properties-dialog.vala:61
+#: src/properties-dialog.vala:65
 msgid "Edit Title"
 msgstr "Uredi naslov"
 
-#: src/properties-dialog.vala:62
+#: src/properties-dialog.vala:66
 msgid "Enter a new title for this game"
 msgstr "Vnesite nov naslov za to igro"
 
-#: src/properties-dialog.vala:82
+#: src/properties-dialog.vala:86
 msgid "Reset title"
 msgstr "Ponastavi naslov"
 
-#: src/properties-dialog.vala:121 src/properties-dialog.vala:132
+#: src/properties-dialog.vala:125 src/properties-dialog.vala:136
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Igre ni bilo mogoče preimenovati: %s"
 
-#: src/properties-dialog.vala:143
+#: src/properties-dialog.vala:147
 msgid "Select Cover"
 msgstr "Izberite naslovnico"
 
-#: src/properties-dialog.vala:148
+#: src/properties-dialog.vala:152
 msgid "Image Files"
 msgstr "Slikovne datoteke"
 
-#: src/properties-dialog.vala:172
+#: src/properties-dialog.vala:176
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "Naslovnice ni bilo mogoče določiti: %s"
 
-#: src/properties-dialog.vala:184
+#: src/properties-dialog.vala:188
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
