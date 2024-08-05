@@ -1,25 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop">
-	<id>@appid@</id>
-	<metadata_license>CC0-1.0</metadata_license>
-	<project_license>GPL-3.0-or-later</project_license>
+  <id>@appid@</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
   <launchable type="desktop-id">@appid@.desktop</launchable>
+  <project_group>GNOME</project_group>
   <developer id="app.drey.alicem">
     <name>Alice Mikhaylenko</name>
   </developer>
+  <update_contact>alicem@gnome.org</update_contact>
 
   <name>Highscore</name>
   <summary>Play retro games</summary>
 
-	<description>
-	  <p>No description</p>
-	</description>
+  <description>
+    <p>No description</p>
+  </description>
 
-  <url type="homepage">@homepage@</url>
-  <url type="bugtracker">@bugtracker@</url>
+  <url type="homepage">https://gitlab.gnome.org/World/highscore</url>
+  <url type="bugtracker">https://gitlab.gnome.org/World/highscore/-/issues</url>
+  <url type="translate">https://l10n.gnome.org/module/highscore/</url>
 
   <content_rating type="oars-1.1"/>
   <translation type="gettext">highscore</translation>
+
+  <provides>
+    <binary>highscore</binary>
+  </provides>
 
   <recommends>
     <control>pointing</control>
