@@ -12,3 +12,4 @@ Categories=GNOME;Game;
 StartupNotify=true
 DBusActivatable=true
 MimeType=@mimetypes@
+X-Purism-FormFactor=Workstation;Mobile;
