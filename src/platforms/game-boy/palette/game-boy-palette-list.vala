@@ -35,6 +35,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
     private HashTable<string, PaletteRow> rows;
 
     private Settings settings;
+    private bool closing_editor;
 
     public PaletteList (Game game) {
         Object (game: game);
@@ -300,6 +301,11 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
     protected override void map () {
         base.map ();
 
+        if (closing_editor) {
+            closing_editor = false;
+            return;
+        }
+
         Idle.add_once (() => {
             if (!(palette in rows))
                 return;
@@ -367,6 +373,8 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
         });
 
         editor.hiding.connect (() => {
+            closing_editor = true;
+
             // FIXME: GtkGLArea really should redraw on its own
             Idle.add_once (() => {
                 thumbnail.queue_render ();
