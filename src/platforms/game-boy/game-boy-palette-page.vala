@@ -18,8 +18,6 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
     }
 
     [GtkChild]
-    private unowned Adw.Bin thumbnail_bar;
-    [GtkChild]
     private unowned PaletteThumbnail thumbnail;
     [GtkChild]
     private unowned Gtk.ListBox simple_list;
@@ -242,12 +240,8 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
         }
 
         texture = yield get_thumbnail_from_snapshots ();
-        if (texture != null) {
+        if (texture != null)
             thumbnail.frame = texture;
-            return;
-        }
-
-        thumbnail_bar.visible = false;
     }
 
     private void select_palette (string id) {

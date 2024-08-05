@@ -9,7 +9,7 @@
           <object class="AdwHeaderBar"/>
         </child>
         <child type="top">
-          <object class="AdwBin" id="thumbnail_bar">
+          <object class="AdwBin">
             <style>
               <class name="toolbar"/>
             </style>

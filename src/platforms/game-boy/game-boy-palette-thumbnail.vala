@@ -101,7 +101,14 @@ public class Highscore.GameBoy.PaletteThumbnail : Gtk.GLArea {
         if (error != null)
             critical (error.message);
 
-        glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
+        // Use background color from the palette in case the image isn't set
+        glClearColor (
+            shader_colors[3].get_x (),
+            shader_colors[3].get_y (),
+            shader_colors[3].get_z (),
+            1.0f
+        );
+
         glClear (GL_COLOR_BUFFER_BIT);
 
         draw_frame ();
