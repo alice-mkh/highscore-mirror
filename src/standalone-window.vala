@@ -46,6 +46,8 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
 
             self.add_to_library.begin ();
         });
+
+        add_binding_action (Gdk.Key.W, CONTROL_MASK, "window.close", null);
     }
 
     public void show_error (string message) {

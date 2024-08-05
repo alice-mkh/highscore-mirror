@@ -30,6 +30,10 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
         settings.bind ("main-window-height",    this, "default-height", GET | SET | GET_NO_CHANGES);
     }
 
+    static construct {
+        add_binding_action (Gdk.Key.W, CONTROL_MASK, "window.close", null);
+    }
+
     protected override bool close_request () {
         if (display_page != null) {
             display_page.save_and_close.begin (() => {

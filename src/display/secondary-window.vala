@@ -108,6 +108,22 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         fullscreen_view.track_menu_button (menu_button);
     }
 
+    static construct {
+        install_action ("game.screenshot", null, widget => {
+            var self = widget as SecondaryWindow;
+
+            Screenshot.take_screenshot.begin (self.view);
+        });
+
+        install_action ("game.toggle-fullscreen", null, widget => {
+            var self = widget as SecondaryWindow;
+
+            self.fullscreened = !self.fullscreened;
+        });
+
+        add_binding_action (Gdk.Key.W, CONTROL_MASK, "window.close", null);
+    }
+
     private string make_subtitle () {
         string view_name = runner.secondary_view_name;
         bool paused = runner.paused;
@@ -129,20 +145,6 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
             title = view_title;
         else
             title = _("%s (%s)").printf (view_title, subtitle);
-    }
-
-    static construct {
-        install_action ("game.screenshot", null, widget => {
-            var self = widget as SecondaryWindow;
-
-            Screenshot.take_screenshot.begin (self.view);
-        });
-
-        install_action ("game.toggle-fullscreen", null, widget => {
-            var self = widget as SecondaryWindow;
-
-            self.fullscreened = !self.fullscreened;
-        });
     }
 
     protected override bool close_request () {
