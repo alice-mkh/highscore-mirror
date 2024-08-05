@@ -22,7 +22,25 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             settings.set_string ("model", Model.to_string (model));
         }
 
+        var palette = settings.get_user_value ("palette");
+        if (palette == null || !check_palette_exists (palette.get_string ())) {
+            var metadata = runner.game.metadata as Metadata;
+
+            settings.set_string ("palette", metadata.get_default_palette ());
+        }
+
         runner.set_rumble_enabled (0, true);
+    }
+
+    private bool check_palette_exists (string palette) {
+        if (palette == "gbc-special" || palette == "sgb-special")
+            return true;
+
+        var custom = CustomPaletteManager.get_instance ().get_palette (palette);
+        if (custom != null)
+            return true;
+
+        return Palette.parse (palette);
     }
 
     public override async void after_load () throws Error {
@@ -71,18 +89,6 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         switch (model) {
             case GAME_BOY:
             case GAME_BOY_POCKET:
-                var gbc_palette = metadata.get_special_gbc_palette ();
-                var sgb_palette = metadata.get_special_sgb_palette ();
-
-                if (settings.get_user_value ("palette") == null) {
-                    if (gbc_palette != null)
-                        settings.set_string ("palette", "gbc-special");
-                    else if (sgb_palette != null)
-                        settings.set_string ("palette", "sgb-special");
-                    else
-                        settings.set_string ("palette", "grayscale");
-                }
-
                 has_palettes = true;
 
                 proxy.set_palette.begin (ScreenSet.SOURCE_PALETTE);

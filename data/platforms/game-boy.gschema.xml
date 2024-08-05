@@ -9,6 +9,27 @@
     <value nick="super-game-boy-2" value="5"/>
   </enum>
 
+  <schema id="app.drey.Highscore.platforms.game-boy" path="/app/drey/Highscore/platforms/game-boy/">
+    <key name="custom-palettes" type="as">
+      <default>[]</default>
+      <summary>Custom Palettes</summary>
+      <description>Lists custom palettes for use in Game Boy games.</description>
+    </key>
+  </schema>
+
+  <schema id="app.drey.Highscore.platforms.game-boy.palette">
+    <key name="name" type="s">
+      <default>''</default>
+      <summary>Name</summary>
+      <description>Palette name.</description>
+    </key>
+    <key name="colors" type="ai">
+      <default>[]</default>
+      <summary>Colors</summary>
+      <description>Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 respectively.</description>
+    </key>
+  </schema>
+
   <schema id="app.drey.Highscore.game.platforms.game-boy" path="/app/drey/Highscore/game/platforms/game-boy/">
     <key name="model" enum="app.drey.Highscore.platforms.game-boy.model">
       <default>'game-boy'</default>

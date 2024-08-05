@@ -21,25 +21,25 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     private Settings settings;
     private Graphene.Vec3 shader_colors[12];
 
+    private CustomPalette custom_palette;
+
     construct {
         settings = new GameSettings (game).get_platform ();
 
         notify["palette"].connect (() => {
-            var metadata = game.metadata as Metadata;
-            var colors = parse_palette_with_overrides (metadata, palette);
-
-            for (int i = 0; i < colors.length; i++) {
-                var vec = ColorUtils.rgb_to_vec3 (colors[i]);
-
-                shader_colors[i] = vec;
-
-                if (colors.length == 4) {
-                    shader_colors[i + 4] = vec;
-                    shader_colors[i + 8] = vec;
-                }
+            if (custom_palette != null) {
+                custom_palette.changed.disconnect (palette_changed);
+                custom_palette.removed.disconnect (palette_removed);
             }
 
-            filter_changed ();
+            custom_palette = CustomPaletteManager.get_instance ().get_palette (palette);
+
+            if (custom_palette != null) {
+                custom_palette.changed.connect (palette_changed);
+                custom_palette.removed.connect (palette_removed);
+            }
+
+            palette_changed ();
         });
 
         notify["model"].connect (() => {
@@ -51,7 +51,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
             update_layout ();
         });
 
-        settings.bind ("palette", this, "palette", GET);
+        settings.bind ("palette", this, "palette", DEFAULT);
         settings.bind ("sgb-border", this, "sgb-border", GET);
 
         if (snapshot != null) {
@@ -70,6 +70,36 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
 
             delegate.bind_property ("model", this, "model", SYNC_CREATE);
         }
+    }
+
+    ~ScreenSet () {
+        if (custom_palette != null) {
+            custom_palette.changed.disconnect (palette_changed);
+            custom_palette.removed.disconnect (palette_removed);
+        }
+    }
+
+    private void palette_changed () {
+        var metadata = game.metadata as Metadata;
+        var colors = parse_palette_with_overrides (metadata, palette);
+
+        for (int i = 0; i < colors.length; i++) {
+            var vec = ColorUtils.rgb_to_vec3 (colors[i]);
+
+            shader_colors[i] = vec;
+
+            if (colors.length == 4) {
+                shader_colors[i + 4] = vec;
+                shader_colors[i + 8] = vec;
+            }
+        }
+
+        filter_changed ();
+    }
+
+    private void palette_removed () {
+        var metadata = game.metadata as Metadata;
+        palette = metadata.get_default_palette ();
     }
 
     private void update_layout () {
@@ -125,6 +155,10 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
 
             return palette.get_colors ();
         }
+
+        var custom = CustomPaletteManager.get_instance ().get_palette (str);
+        if (custom != null)
+            return custom.get_colors ();
 
         int[] colors;
         Palette.parse (str, out colors);

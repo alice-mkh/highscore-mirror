@@ -77,6 +77,26 @@
                 </child>
               </object>
             </child>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <property name="title" translatable="yes">Custom</property>
+                <child>
+                  <object class="GtkListBox" id="custom_list">
+                    <property name="selection-mode">none</property>
+                    <style>
+                      <class name="boxed-list"/>
+                    </style>
+                    <child>
+                      <object class="AdwButtonRow">
+                        <property name="start-icon-name">list-add-symbolic</property>
+                        <property name="title" translatable="yes">Add Palette</property>
+                        <property name="action-name">palette.add</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
           </object>
         </property>
       </object>

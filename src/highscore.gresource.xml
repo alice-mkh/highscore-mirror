@@ -82,7 +82,9 @@
 
     <file preprocess="xml-stripblanks">platforms/atari-2600/atari-2600-switch-menu.ui</file>
     <file preprocess="xml-stripblanks">platforms/atari-7800/atari-7800-switch-menu.ui</file>
+    <file preprocess="xml-stripblanks">platforms/game-boy/game-boy-palette-editor.ui</file>
     <file preprocess="xml-stripblanks">platforms/game-boy/game-boy-palette-page.ui</file>
+    <file preprocess="xml-stripblanks">platforms/game-boy/game-boy-palette-row.ui</file>
     <file preprocess="xml-stripblanks">platforms/game-boy/game-boy-properties.ui</file>
     <file>platforms/game-boy/game-boy.css</file>
     <file>platforms/game-boy/game-boy.glsl</file>

@@ -105,4 +105,17 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
 
         return models;
     }
+
+    public string get_default_palette () {
+        var gbc_palette = get_special_gbc_palette ();
+        var sgb_palette = get_special_sgb_palette ();
+
+        if (gbc_palette != null)
+            return "gbc-special";
+
+        if (sgb_palette != null)
+            return "sgb-special";
+
+        return "grayscale";
+    }
 }

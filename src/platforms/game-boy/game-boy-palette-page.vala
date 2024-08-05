@@ -1,130 +1,5 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-private class Highscore.GameBoy.PalettePreview : Gtk.Widget {
-    private const float SPRITE_HEIGHT = 8;
-
-    private int[] colors;
-
-    public PalettePreview (owned int[] colors) {
-        assert (colors.length == 4 || colors.length == 8 || colors.length == 12);
-
-        this.colors = colors;
-
-        overflow = HIDDEN;
-        width_request = 100;
-
-        if (colors.length == 12)
-            add_css_class ("complex");
-    }
-
-    static construct {
-        set_css_name ("palette-preview");
-    }
-
-    protected override void snapshot (Gtk.Snapshot snapshot) {
-        int w = get_width ();
-        int h = get_height ();
-
-        for (int i = 0; i < colors.length; i++) {
-            var rgba = color_to_rgba (i);
-
-            int col = i % 4;
-            int row = i / 4;
-            int rows = colors.length / 4;
-
-            float x = w * col / 4.0f;
-            float width = w * 1.0f / 4.0f;
-            float y, height;
-
-            if (row == 0) {
-                y = 0;
-                height = h - (SPRITE_HEIGHT * (rows - 1));
-            } else {
-                y = h - SPRITE_HEIGHT * (rows - row);
-                height = SPRITE_HEIGHT;
-            }
-
-            snapshot.append_color (rgba, {{ x, y }, { width, height }});
-        }
-    }
-
-    private Gdk.RGBA color_to_rgba (int index) {
-        int rgb = colors[index % colors.length];
-
-        float r = ((rgb >> 16) & 0xFF) / 255.0f;
-        float g = ((rgb >> 8) & 0xFF) / 255.0f;
-        float b = (rgb & 0xFF) / 255.0f;
-
-        return { r, g, b, 1.0f };
-    }
-}
-
-private class Highscore.GameBoy.PaletteRow : Gtk.ListBoxRow {
-    public signal void activated ();
-
-    public string id { get; private set; }
-    public bool selected { get; set; }
-
-    public PaletteRow (string id, string title, owned int[] colors) {
-        assert (colors != null);
-        assert (colors.length == 4 || colors.length == 8 || colors.length == 12);
-
-        this.id = id;
-
-        var box = new Gtk.Box (HORIZONTAL, 0);
-
-        var title_label = new Gtk.Label (title) {
-            ellipsize = END,
-            xalign = 0,
-        };
-
-        var checkmark = new Gtk.Image.from_icon_name ("object-select-symbolic") {
-            halign = START,
-            hexpand = true,
-            opacity = 0,
-        };
-
-        box.append (title_label);
-        box.append (checkmark);
-        box.append (new PalettePreview (colors));
-
-        notify["selected"].connect (() => {
-            checkmark.opacity = selected ? 1 : 0;
-        });
-
-        child = box;
-
-        add_css_class ("palette");
-    }
-
-    protected override void map () {
-        base.map ();
-
-        var parent = get_parent ();
-
-        assert (parent is Gtk.ListBox);
-
-        var list = parent as Gtk.ListBox;
-        list.row_activated.connect (row_activated);
-    }
-
-    protected override void unmap () {
-        var parent = get_parent ();
-
-        assert (parent is Gtk.ListBox);
-
-        var list = parent as Gtk.ListBox;
-        list.row_activated.disconnect (row_activated);
-
-        base.unmap ();
-    }
-
-    private void row_activated (Gtk.ListBoxRow row) {
-        if (row == this)
-            activated ();
-    }
-}
-
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/game-boy-palette-page.ui")]
 public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
     public Game game { get; construct; }
@@ -133,15 +8,8 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
     public string? palette {
         get { return _palette; }
         set {
-            if (value == null) {
-                _palette = value;
-                update_selected ();
-                return;
-            }
-
-            if (!(value in rows)) {
-                _palette = value;
-                critical ("Unknown palette ID: %s", value);
+            if (value == null || !(value in rows)) {
+                reset_palette ();
                 return;
             }
 
@@ -161,6 +29,10 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
     private unowned Gtk.ListBox gbc_list;
     [GtkChild]
     private unowned Gtk.ListBox sgb_list;
+    [GtkChild]
+    private unowned Gtk.ListBox custom_list;
+
+    private ListModel custom_palettes;
 
     private HashTable<string, PaletteRow> rows;
 
@@ -171,12 +43,48 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
     }
 
     private PaletteRow create_row (string id, string title, owned int[] colors) {
-        var row = new PaletteRow (id, title, colors);
+        var row = new PaletteRow (id, title, colors, false);
+
         row.activated.connect (() => {
             palette = row.id;
         });
 
+        row.duplicate_palette.connect (() => {
+            duplicate_palette (id);
+        });
+
         rows[id] = row;
+
+        return row;
+    }
+
+    private PaletteRow create_custom_row (CustomPalette palette) {
+        var row = new PaletteRow (
+            palette.id, palette.name, palette.get_display_colors (), true
+        );
+
+        palette.changed.connect (() => {
+            row.title = palette.name;
+            row.set_colors (palette.get_display_colors ());
+        });
+
+        row.activated.connect (() => {
+            this.palette = row.id;
+        });
+
+        row.edit_palette.connect (() => {
+            edit_palette (palette.id);
+        });
+
+        row.duplicate_palette.connect (() => {
+            duplicate_palette (palette.id);
+        });
+
+        row.delete_palette.connect (() => {
+            delete_palette.begin (palette.id);
+        });
+
+        rows[palette.id] = row;
 
         return row;
     }
@@ -244,11 +152,42 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
             rows["sgb-special"] = rows[Palette.DEFAULT_SGB_PALETTE.get_id ()];
         }
 
+        var manager = CustomPaletteManager.get_instance ();
+        custom_palettes = manager.get_palettes ();
+
+        uint n = custom_palettes.get_n_items ();
+        for (uint i = 0; i < n; i++) {
+            var palette = custom_palettes.get_item (i) as CustomPalette;
+
+            custom_list.insert (create_custom_row (palette), (int) i);
+        }
+
+        custom_palettes.items_changed.connect ((pos, removed, added) => {
+            for (uint i = 0; i < removed; i++) {
+                var row = custom_list.get_row_at_index ((int) (pos + i));
+                custom_list.remove (row);
+            }
+
+            for (uint i = 0; i < added; i++) {
+                var palette = custom_palettes.get_item (pos + i) as CustomPalette;
+
+                custom_list.insert (create_custom_row (palette), (int) (pos + i));
+            }
+        });
+
         settings = new GameSettings (game).get_platform ();
 
         settings.bind ("palette", this, "palette", DEFAULT);
 
         load_thumbnail.begin ();
+    }
+
+    static construct {
+        install_action ("palette.add", null, widget => {
+            var self = widget as PalettePage;
+
+            self.add_palette ();
+        });
     }
 
     private Gdk.Texture? get_thumbnail_from_runner () {
@@ -322,6 +261,10 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
     }
 
     private int[] get_colors () {
+        return get_colors_for_palette (palette);
+    }
+
+    private int[] get_colors_for_palette (string palette) {
         var metadata = game.metadata as Metadata;
 
         if (palette == "gbc-special") {
@@ -341,6 +284,10 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
 
             return p.get_colors ();
         }
+
+        var custom = CustomPaletteManager.get_instance ().get_palette (palette);
+        if (custom != null)
+            return custom.get_colors ();
 
         int[] colors = {};
         Palette.parse (palette, out colors);
@@ -367,5 +314,102 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
 
             row.grab_focus ();
         });
+    }
+
+    private void add_palette () {
+        var palette = new CustomPalette ();
+
+        open_editor (palette, false);
+    }
+
+    private void edit_palette (string id) {
+        var manager = CustomPaletteManager.get_instance ();
+        var palette = manager.get_palette (id);
+
+        open_editor (palette, true);
+    }
+
+    private void duplicate_palette (string id) {
+        var row = rows[id];
+
+        var palette = new CustomPalette ();
+
+        if (row.is_custom) {
+            var manager = CustomPaletteManager.get_instance ();
+            var original_palette = manager.get_palette (id);
+
+            palette.name = _("%s (Copy)").printf (original_palette.name);
+            palette.set_colors (original_palette.get_colors ());
+        } else {
+            palette.name = _("%s (Copy)").printf (row.title);
+
+            var colors = get_colors_for_palette (id);
+
+            if (colors.length == 4) {
+                for (int i = 0; i < 2; i++) {
+                    colors += colors[0];
+                    colors += colors[1];
+                    colors += colors[2];
+                    colors += colors[3];
+                }
+            }
+
+            palette.set_colors (colors);
+        }
+
+        open_editor (palette, false);
+    }
+
+    private void open_editor (CustomPalette palette, bool edit) {
+        var dialog = get_ancestor (typeof (PropertiesDialog)) as PropertiesDialog;
+
+        assert (dialog != null);
+
+        var editor = new PaletteEditor (palette, thumbnail.frame, edit);
+
+        editor.saved.connect (() => {
+            select_palette (palette.id);
+            dialog.pop_page ();
+        });
+
+        editor.hiding.connect (() => {
+            // FIXME: GtkGLArea really should redraw on its own
+            Idle.add_once (() => {
+                thumbnail.queue_render ();
+            });
+        });
+
+        dialog.push_page (editor);
+    }
+
+    private async void delete_palette (string id) {
+        var manager = CustomPaletteManager.get_instance ();
+        var palette = manager.get_palette (id);
+
+        var dialog = new Adw.AlertDialog (
+            _("Delete “%s”?").printf (palette.name),
+            _("Deleted palettes cannot be restored")
+        );
+
+        dialog.add_response ("cancel", _("_Cancel"));
+        dialog.add_response ("delete", _("_Delete"));
+
+        dialog.set_response_appearance ("delete", DESTRUCTIVE);
+
+        dialog.default_response = "delete";
+
+        if ((yield dialog.choose (this, null)) != "delete")
+            return;
+
+        if (this.palette == id)
+            reset_palette ();
+
+        manager.remove_palette (palette);
+    }
+
+    private void reset_palette () {
+        var metadata = game.metadata as Metadata;
+
+        palette = metadata.get_default_palette ();
     }
 }

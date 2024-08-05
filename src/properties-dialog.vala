@@ -56,6 +56,10 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
         nav_view.push (page);
     }
 
+    public void pop_page () {
+        nav_view.pop ();
+    }
+
     private async void edit_title () {
         var dialog = new Adw.AlertDialog (
             _("Edit Title"),
