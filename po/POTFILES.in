@@ -38,8 +38,8 @@ src/platforms/game-boy/game-boy-model.vala
 src/platforms/game-boy/palette/game-boy-palette.vala
 src/platforms/game-boy/palette/game-boy-palette-editor.ui
 src/platforms/game-boy/palette/game-boy-palette-editor.vala
-src/platforms/game-boy/palette/game-boy-palette-page.ui
-src/platforms/game-boy/palette/game-boy-palette-page.vala
+src/platforms/game-boy/palette/game-boy-palette-list.ui
+src/platforms/game-boy/palette/game-boy-palette-list.vala
 src/platforms/game-boy/palette/game-boy-palette-row.ui
 src/platforms/game-boy/game-boy-properties.ui
 src/platforms/game-boy-advance/game-boy-advance-controls.vala

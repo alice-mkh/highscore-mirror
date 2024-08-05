@@ -2,7 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
-  <template class="HighscoreGameBoyPalettePage" parent="AdwNavigationPage">
+  <template class="HighscoreGameBoyPaletteList" parent="AdwNavigationPage">
     <property name="title" translatable="yes">Palette</property>
     <property name="child">
       <object class="AdwToolbarView">

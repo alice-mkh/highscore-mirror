@@ -69,7 +69,7 @@ highscore_sources = [
   'platforms/game-boy/palette/game-boy-custom-palette-manager.vala',
   'platforms/game-boy/palette/game-boy-palette.vala',
   'platforms/game-boy/palette/game-boy-palette-editor.vala',
-  'platforms/game-boy/palette/game-boy-palette-page.vala',
+  'platforms/game-boy/palette/game-boy-palette-list.vala',
   'platforms/game-boy/palette/game-boy-palette-row.vala',
   'platforms/game-boy/palette/game-boy-palette-thumbnail.vala',
 

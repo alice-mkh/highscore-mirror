@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/palette/game-boy-palette-page.ui")]
-public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
+[GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/palette/game-boy-palette-list.ui")]
+public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
     public Game game { get; construct; }
 
     private string? _palette;
@@ -36,7 +36,7 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
 
     private Settings settings;
 
-    public PalettePage (Game game) {
+    public PaletteList (Game game) {
         Object (game: game);
     }
 
@@ -182,7 +182,7 @@ public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
 
     static construct {
         install_action ("palette.add", null, widget => {
-            var self = widget as PalettePage;
+            var self = widget as PaletteList;
 
             self.add_palette ();
         });
