@@ -54,7 +54,7 @@ public class Highscore.GameBoy.ColorLayerRow : Adw.ActionRow {
     }
 }
 
-[GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/game-boy-palette-editor.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/palette/game-boy-palette-editor.ui")]
 public class Highscore.GameBoy.PaletteEditor : Adw.NavigationPage {
     public signal void saved ();
 

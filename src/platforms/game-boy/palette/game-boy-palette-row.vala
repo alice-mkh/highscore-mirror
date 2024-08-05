@@ -53,7 +53,7 @@ private class Highscore.GameBoy.PalettePreview : Gtk.Widget {
     }
 }
 
-[GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/game-boy-palette-row.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/palette/game-boy-palette-row.ui")]
 private class Highscore.GameBoy.PaletteRow : Gtk.ListBoxRow {
     public signal void activated ();
     public signal void edit_palette ();

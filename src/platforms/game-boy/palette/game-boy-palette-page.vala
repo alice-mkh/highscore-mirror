@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
-[GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/game-boy-palette-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/palette/game-boy-palette-page.ui")]
 public class Highscore.GameBoy.PalettePage : Adw.NavigationPage {
     public Game game { get; construct; }
 
