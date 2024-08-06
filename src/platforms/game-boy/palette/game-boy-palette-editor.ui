@@ -6,7 +6,15 @@
     <property name="child">
       <object class="AdwToolbarView">
         <child type="top">
-          <object class="AdwHeaderBar"/>
+          <object class="AdwHeaderBar">
+            <child type="end">
+              <object class="GtkMenuButton">
+                <property name="primary">True</property>
+                <property name="icon-name">view-more-symbolic</property>
+                <property name="menu-model">menu</property>
+              </object>
+            </child>
+          </object>
         </child>
         <child type="top">
           <object class="AdwBin">
@@ -86,4 +94,12 @@
       </object>
     </property>
   </template>
+  <menu id="menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Enter SGB Password…</attribute>
+        <attribute name="action">palette.enter-sgb-password</attribute>
+      </item>
+    </section>
+  </menu>
 </interface>

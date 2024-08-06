@@ -108,6 +108,10 @@ public class Highscore.GameBoy.PaletteEditor : Adw.NavigationPage {
             var self = widget as PaletteEditor;
             self.save_palette ();
         });
+        install_action ("palette.enter-sgb-password", null, widget => {
+            var self = widget as PaletteEditor;
+            self.enter_sgb_password.begin ();
+        });
     }
 
     [GtkCallback]
@@ -167,5 +171,76 @@ public class Highscore.GameBoy.PaletteEditor : Adw.NavigationPage {
             manager.add_palette (palette);
 
         saved ();
+    }
+
+    private async void enter_sgb_password () {
+        var dialog = new Adw.AlertDialog (
+            "Enter SGB Password",
+            "Example: <b>7047-0470-4704</b>"
+        );
+
+        dialog.body_use_markup = true;
+        dialog.add_css_class ("numeric");
+
+        dialog.add_response ("cancel", _("_Cancel"));
+        dialog.add_response ("enter", _("_Enter"));
+
+        dialog.set_response_appearance ("enter", SUGGESTED);
+
+        dialog.default_response = "enter";
+
+        var group = new Adw.PreferencesGroup ();
+        var entry = new Adw.EntryRow () {
+            title = _("Password"),
+            activates_default = true,
+        };
+        var error_label = new Gtk.Label (null) {
+            ellipsize = END,
+            xalign = 0,
+            margin_top = 6,
+        };
+        error_label.add_css_class ("error");
+        error_label.add_css_class ("caption");
+
+        group.add (entry);
+        group.add (error_label);
+
+        dialog.set_response_enabled ("enter", false);
+
+        entry.notify["text"].connect (() => {
+            var text = entry.text.strip ();
+
+            bool valid = SgbPaletteCode.is_valid_code (text);
+
+            dialog.set_response_enabled ("enter", valid);
+
+            if (valid) {
+                entry.remove_css_class ("error");
+                error_label.label = "";
+            } else {
+                entry.add_css_class ("error");
+                error_label.label = _("Invalid password");
+            }
+        });
+
+        dialog.extra_child = group;
+
+        var response = yield dialog.choose (this, null);
+
+        if (response == "enter") {
+            var colors = SgbPaletteCode.parse (entry.text.strip ());
+
+            assert (colors != null);
+
+            sprite_colors = false;
+
+            for (int i = 0; i < 4; i++) {
+                var rgba = ColorUtils.color_to_rgba (colors[i]);
+
+                bg_row.set_rgba (i, rgba);
+                obj0_row.set_rgba (i, rgba);
+                obj1_row.set_rgba (i, rgba);
+            }
+        }
     }
 }
