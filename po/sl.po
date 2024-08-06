@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-05 17:45+0000\n"
-"PO-Revision-Date: 2024-08-05 20:17+0200\n"
+"POT-Creation-Date: 2024-08-05 19:55+0000\n"
+"PO-Revision-Date: 2024-08-06 13:31+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -32,7 +32,7 @@ msgstr "Navede palete po meri za uporabo v igrah Game Boy."
 #: data/platforms/game-boy.gschema.xml:23
 #: data/app.drey.Highscore.gschema.xml:61
 #: src/gamepad/gamepad-mapping-view.ui:12
-#: src/platforms/game-boy/game-boy-palette-editor.ui:32
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:32
 msgid "Name"
 msgstr "Ime"
 
@@ -61,7 +61,7 @@ msgid "Determines which Game Boy model to use for this game."
 msgstr "Določa, kateri model Game Boy uporabiti za to igro."
 
 #: data/platforms/game-boy.gschema.xml:41
-#: src/platforms/game-boy/game-boy-palette-page.ui:6
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
 msgid "Palette"
 msgstr "Paleta"
 
@@ -203,8 +203,8 @@ msgid "Whether to show the game in portrait orientation"
 msgstr "Ali prikazati igro v pokončni usmerjenosti"
 
 #: data/app.drey.Highscore.desktop.in.in:3
-#: data/app.drey.Highscore.metainfo.xml.in.in:11 runner/main.vala:11
-#: src/library/library-page.ui:112 src/main-window.ui:6 src/main-window.vala:54
+#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
+#: src/library/library-page.ui:112 src/main-window.ui:6 src/main-window.vala:58
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "Visok rezultat"
@@ -214,7 +214,7 @@ msgid "Retro game player"
 msgstr "Igralnik retro videoiger"
 
 #: data/app.drey.Highscore.desktop.in.in:5
-#: data/app.drey.Highscore.metainfo.xml.in.in:12
+#: data/app.drey.Highscore.metainfo.xml.in.in:14
 msgid "Play retro games"
 msgstr "Igrajte retro igre"
 
@@ -426,7 +426,7 @@ msgstr "Samostojno okno v celozaslonskem načinu"
 msgid "Whether the standalone window is fullscreen."
 msgstr "Ali je samostojno okno celozaslonsko."
 
-#: data/app.drey.Highscore.metainfo.xml.in.in:15
+#: data/app.drey.Highscore.metainfo.xml.in.in:17
 msgid "No description"
 msgstr "Brez opisa"
 
@@ -447,8 +447,8 @@ msgstr "Sistem Famicom"
 
 #: search-provider/platform-list.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/game-boy-palette.vala:16
-#: src/platforms/game-boy/game-boy-palette-page.ui:43
+#: src/platforms/game-boy/palette/game-boy-palette.vala:16
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
 #: src/platforms/game-boy/game-boy-properties.ui:30
 #: src/platforms/platform-register.vala:112
 msgid "Game Boy"
@@ -606,7 +606,7 @@ msgid "Failed to load save state"
 msgstr "Nalaganje shranjenega stanja ni uspelo"
 
 #: src/display/display-page.vala:406 src/display/display-page.vala:456
-#: src/standalone-window.vala:52
+#: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
@@ -614,7 +614,7 @@ msgstr "Igre ni mogoče zagnati"
 msgid "No matching core found"
 msgstr "Ujemajoče se jedro ni najdeno"
 
-#: src/display/display-page.vala:424 src/display/secondary-window.vala:165
+#: src/display/display-page.vala:424 src/display/secondary-window.vala:167
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
@@ -627,16 +627,16 @@ msgstr "Igre ni bilo mogoče začeti: %s"
 msgid "Failed to load state"
 msgstr "Nalaganje shranjenega stanja ni uspelo"
 
-#: src/display/display-page.vala:551 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:551 src/display/secondary-window.vala:133
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:553 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:553 src/display/secondary-window.vala:135
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:577 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:577 src/display/secondary-window.vala:147
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -1002,13 +1002,33 @@ msgstr "Splošno"
 
 #: src/gtk/help-overlay.ui:14
 msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr "Pokaže tipkovne bližnjice"
+msgid "Open Menu"
+msgstr "Odpri meni"
 
 #: src/gtk/help-overlay.ui:20
 msgctxt "shortcut window"
-msgid "Quit"
-msgstr "Konča program"
+msgid "Open Game"
+msgstr "Odpri igro"
+
+#: src/gtk/help-overlay.ui:26
+msgctxt "shortcut window"
+msgid "Show Preferences"
+msgstr "Pokaži nastavitve"
+
+#: src/gtk/help-overlay.ui:32
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Pokaže tipkovne bližnjice"
+
+#: src/gtk/help-overlay.ui:38
+msgctxt "shortcut window"
+msgid "Close Current Window"
+msgstr "Zapri trenutno okno"
+
+#: src/gtk/help-overlay.ui:44
+msgctxt "shortcut window"
+msgid "Quit App"
+msgstr "Zapusti program"
 
 #: src/library/library-grid-item.ui:40
 msgid "_Open in New Window"
@@ -1252,17 +1272,17 @@ msgid "Side %c"
 msgstr "Stran %c"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
-#: src/platforms/game-boy/game-boy-palette.vala:17
+#: src/platforms/game-boy/palette/game-boy-palette.vala:17
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
-#: src/platforms/game-boy/game-boy-palette-page.ui:56
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:56
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/game-boy/game-boy-palette-page.ui:69
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:69
 #: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
@@ -1272,162 +1292,162 @@ msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
 #. Values copied from mGBA
-#: src/platforms/game-boy/game-boy-palette.vala:15
+#: src/platforms/game-boy/palette/game-boy-palette.vala:15
 msgid "Grayscale"
 msgstr "Sivinsko"
 
-#: src/platforms/game-boy/game-boy-palette.vala:18
+#: src/platforms/game-boy/palette/game-boy-palette.vala:18
 msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
 #. Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
-#: src/platforms/game-boy/game-boy-palette.vala:461
+#: src/platforms/game-boy/palette/game-boy-palette.vala:461
 msgid "Brown"
 msgstr "Rjava"
 
 #. UP
-#: src/platforms/game-boy/game-boy-palette.vala:462
+#: src/platforms/game-boy/palette/game-boy-palette.vala:462
 msgid "Blue"
 msgstr "Modra"
 
 #. LEFT
-#: src/platforms/game-boy/game-boy-palette.vala:463
+#: src/platforms/game-boy/palette/game-boy-palette.vala:463
 msgid "Pale yellow"
 msgstr "Bledo rumena"
 
 #. DOWN
-#: src/platforms/game-boy/game-boy-palette.vala:464
+#: src/platforms/game-boy/palette/game-boy-palette.vala:464
 msgid "Green"
 msgstr "Zelena"
 
 #. RIGHT
-#: src/platforms/game-boy/game-boy-palette.vala:465
+#: src/platforms/game-boy/palette/game-boy-palette.vala:465
 msgid "Red"
 msgstr "Rdeča"
 
 #. UP_A
-#: src/platforms/game-boy/game-boy-palette.vala:466
+#: src/platforms/game-boy/palette/game-boy-palette.vala:466
 msgid "Dark blue"
 msgstr "Temno modra"
 
 #. LEFT_A
-#: src/platforms/game-boy/game-boy-palette.vala:467
+#: src/platforms/game-boy/palette/game-boy-palette.vala:467
 msgid "Orange"
 msgstr "Oranžna"
 
 #. DOWN_A
-#: src/platforms/game-boy/game-boy-palette.vala:468
+#: src/platforms/game-boy/palette/game-boy-palette.vala:468
 msgid "Dark green"
 msgstr "Temno zelena"
 
 #. RIGHT_A
-#: src/platforms/game-boy/game-boy-palette.vala:469
+#: src/platforms/game-boy/palette/game-boy-palette.vala:469
 msgid "Dark brown"
 msgstr "Temno rjava"
 
 #. UP_B
-#: src/platforms/game-boy/game-boy-palette.vala:470
+#: src/platforms/game-boy/palette/game-boy-palette.vala:470
 msgid "Gray"
 msgstr "Siva"
 
 #. LEFT_B
-#: src/platforms/game-boy/game-boy-palette.vala:471
+#: src/platforms/game-boy/palette/game-boy-palette.vala:471
 msgid "Yellow"
 msgstr "Rumena"
 
 #. DOWN_B
-#: src/platforms/game-boy/game-boy-palette.vala:472
+#: src/platforms/game-boy/palette/game-boy-palette.vala:472
 msgid "Reverse"
 msgstr "Obrnjeno"
 
-#: src/platforms/game-boy/game-boy-palette-editor.ui:42
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:42
 msgid "Background"
 msgstr "Ozadje"
 
-#: src/platforms/game-boy/game-boy-palette-editor.ui:48
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:48
 msgid "Sprite Colors"
 msgstr "Barve likov"
 
-#: src/platforms/game-boy/game-boy-palette-editor.ui:53
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:53
 msgid "Layer 1"
 msgstr "Plast 1"
 
-#: src/platforms/game-boy/game-boy-palette-editor.ui:59
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:59
 msgid "Layer 2"
 msgstr "Plast 2"
 
-#: src/platforms/game-boy/game-boy-palette-editor.ui:71
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:71
 msgid "_Save"
 msgstr "_Shrani"
 
-#: src/platforms/game-boy/game-boy-palette-editor.vala:16
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:16
 #, c-format
 msgid "Color %u"
 msgstr "Barva %u"
 
-#: src/platforms/game-boy/game-boy-palette-editor.vala:64
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:64
 msgid "New Palette"
 msgstr "Nova paleta"
 
-#: src/platforms/game-boy/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
 msgid "Edit Palette"
 msgstr "Uredi paleto"
 
-#: src/platforms/game-boy/game-boy-palette-editor.vala:85
-#: src/platforms/game-boy/game-boy-palette-page.ui:92
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:92
 msgid "Add Palette"
 msgstr "Dodaj paleto"
 
-#: src/platforms/game-boy/game-boy-palette-page.ui:82
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:82
 msgid "Custom"
 msgstr "Po meri"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:114
-#: src/platforms/game-boy/game-boy-palette-page.vala:125
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:112
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:123
 #, c-format
 msgid "%s (Default)"
 msgstr "%s (privzeto)"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:135
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:133
 msgid "Special (Game Boy Color)"
 msgstr "Posebno (Game Boy Color)"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:148
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:146
 #, c-format
 msgid "Special (Super Game Boy, %d-%c)"
 msgstr "Posebno (Super Game Boy, %d-%c)"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:341
-#: src/platforms/game-boy/game-boy-palette-page.vala:344
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:335
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:338
 #, c-format
 msgid "%s (Copy)"
 msgstr "%s (kopija)"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:390
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:384
 #, c-format
 msgid "Delete “%s”?"
 msgstr "Želite izbrisati »%s«?"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:391
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:385
 msgid "Deleted palettes cannot be restored"
 msgstr "Izbrisanih palet ni mogoče obnoviti"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:394
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:388
 #: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:69
 msgid "_Cancel"
 msgstr "_Prekliči"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:395
-#: src/platforms/game-boy/game-boy-palette-row.ui:70
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:389
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:70
 #: src/snapshot/snapshot-row.ui:89
 msgid "_Delete"
 msgstr "_Izbriši"
 
-#: src/platforms/game-boy/game-boy-palette-row.ui:61
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:61
 msgid "_Edit"
 msgstr "U_redi"
 
-#: src/platforms/game-boy/game-boy-palette-row.ui:66
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:66
 msgid "_Duplicate"
 msgstr "Po_dvoji"
 
@@ -1987,11 +2007,11 @@ msgstr "Manjkajo naslednji mediji: %s"
 msgid "Unsupported format"
 msgstr "Nepodprta oblika zapisa"
 
-#: src/application.vala:431 src/application.vala:436
+#: src/application.vala:432
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:442
+#: src/application.vala:438
 msgid "translator-credits"
 msgstr "Matej Urbančič <mateju@src@gnome.org>"
 
@@ -2055,11 +2075,11 @@ msgstr "Naslovnice ni bilo mogoče določiti: %s"
 msgid "Failed to remove custom cover: %s"
 msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
 
-#: src/standalone-window.vala:114
+#: src/standalone-window.vala:116
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "Igre ni bilo mogoče dodati: %s"
 
-#: src/standalone-window.vala:121
+#: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "Dodana igra"
