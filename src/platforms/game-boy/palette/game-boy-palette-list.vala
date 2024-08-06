@@ -59,12 +59,12 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
 
     private PaletteRow create_custom_row (CustomPalette palette) {
         var row = new PaletteRow (
-            palette.id, palette.name, palette.get_display_colors (), true
+            palette.id, palette.name, palette.get_colors (), true
         );
 
         palette.changed.connect (() => {
             row.title = palette.name;
-            row.set_colors (palette.get_display_colors ());
+            row.set_colors (palette.get_colors ());
         });
 
         row.activated.connect (() => {
@@ -113,7 +113,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
                 name = _("%s (Default)").printf (name);
 
             gbc_list.append (create_row (
-                palette.get_id (), name, palette.get_display_colors ()
+                palette.get_id (), name, palette.get_colors ()
             ));
         }
 
@@ -132,7 +132,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
             special_list.append (create_row (
                 "gbc-special",
                 _("Special (Game Boy Color)"),
-                gbc_palette.get_display_colors ()
+                gbc_palette.get_colors ()
             ));
         } else {
             rows["gbc-special"] = rows[DEFAULT_GBC_PALETTE.get_id ()];

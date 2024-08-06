@@ -87,8 +87,6 @@ public class Highscore.GameBoy.PaletteEditor : Adw.NavigationPage {
         if (palette.name != null)
             palette_name = palette.name;
 
-        sprite_colors = palette.get_uses_sprite_colors ();
-
         var c = palette.get_colors ();
 
         for (int i = 0; i < 4; i++) {
@@ -96,6 +94,8 @@ public class Highscore.GameBoy.PaletteEditor : Adw.NavigationPage {
             obj0_row.set_rgba (i, ColorUtils.color_to_rgba (c[i + 4]));
             obj1_row.set_rgba (i, ColorUtils.color_to_rgba (c[i + 8]));
         }
+
+        sprite_colors = Palette.get_uses_sprite_colors (c);
 
         notify["sprite-colors"].connect (sync_colors);
         notify["palette-name"].connect (update_actions);

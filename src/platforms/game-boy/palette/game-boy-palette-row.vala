@@ -13,13 +13,28 @@ private class Highscore.GameBoy.PalettePreview : Gtk.Widget {
         set_css_name ("palette-preview");
     }
 
+    private int[] get_display_colors (int[] colors) {
+        int[] ret = {};
+
+        // Always have bg colors
+        for (int i = 0; i < 4; i++)
+            ret += colors[i];
+
+        if (Palette.get_has_obj0_colors (colors)) {
+            for (int i = 4; i < 8; i++)
+                ret += colors[i];
+        }
+
+        if (Palette.get_has_obj1_colors (colors) && Palette.get_obj0_obj1_differ (colors)) {
+            for (int i = 8; i < 12; i++)
+                ret += colors[i];
+        }
+
+        return ret;
+    }
+
     public void set_colors (owned int[] colors) {
-        assert (colors.length == 4 || colors.length == 8 || colors.length == 12);
-
-        this.colors = colors;
-
-        if (colors.length == 12)
-            add_css_class ("complex");
+        this.colors = get_display_colors (colors);
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {

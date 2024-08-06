@@ -8,38 +8,6 @@ namespace Highscore.GameBoy {
         uint8 entry;
         uint8 shuffle_flags;
 
-        public bool has_distinct_obj0 () {
-            return (shuffle_flags & 1) > 0;
-        }
-
-        public bool has_distinct_obj1 () {
-            return shuffle_flags == 2 || shuffle_flags == 4 || shuffle_flags == 5;
-        }
-
-        public int[] get_display_colors () {
-            var colors = get_colors ();
-            int[] ret = {};
-
-            int obj0_index = shuffle_flags &  1;
-            int obj1_index = shuffle_flags >> 1;
-
-            // Always have bg colors
-            for (int i = 0; i < 4; i++)
-                ret += colors[i];
-
-            if (obj0_index > 0) {
-                for (int i = 4; i < 8; i++)
-                    ret += colors[i];
-            }
-
-            if (obj1_index > 0 && obj1_index != obj0_index) {
-                for (int i = 8; i < 12; i++)
-                    ret += colors[i];
-            }
-
-            return ret;
-        }
-
         public int[] get_colors () {
             assert (entry <= MAX_GBC_ENTRY);
             assert (shuffle_flags <= MAX_GBC_FLAGS);
@@ -91,10 +59,6 @@ namespace Highscore.GameBoy {
 
         public int[] get_colors () {
             return get_palette ().get_colors ();
-        }
-
-        public int[] get_display_colors () {
-            return get_palette ().get_display_colors ();
         }
 
         public string get_id () {

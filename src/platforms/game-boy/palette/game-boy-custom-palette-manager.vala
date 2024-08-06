@@ -32,54 +32,8 @@ public class Highscore.GameBoy.CustomPalette : Object {
         }
     }
 
-    private inline bool get_has_separate_obj0_colors () {
-        return colors[0] != colors[4] ||
-               colors[1] != colors[5] ||
-               colors[2] != colors[6] ||
-               colors[3] != colors[7];
-    }
-
-    private inline bool get_has_separate_obj1_colors () {
-        return colors[0] != colors[8] ||
-               colors[1] != colors[9] ||
-               colors[2] != colors[10] ||
-               colors[3] != colors[11];
-    }
-
-    private inline bool get_obj0_obj1_differ () {
-        return colors[4] != colors[8] ||
-               colors[5] != colors[9] ||
-               colors[6] != colors[10] ||
-               colors[7] != colors[11];
-    }
-
-    public inline bool get_uses_sprite_colors () {
-        return get_has_separate_obj0_colors () ||
-               get_has_separate_obj1_colors ();
-    }
-
     public int[] get_colors () {
         return colors;
-    }
-
-    public int[] get_display_colors () {
-        int[] ret = {};
-
-        // Always have bg colors
-        for (int i = 0; i < 4; i++)
-            ret += colors[i];
-
-        if (get_has_separate_obj0_colors ()) {
-            for (int i = 4; i < 8; i++)
-                ret += colors[i];
-        }
-
-        if (get_has_separate_obj1_colors () && get_obj0_obj1_differ ()) {
-            for (int i = 8; i < 12; i++)
-                ret += colors[i];
-        }
-
-        return ret;
     }
 
     public void set_colors (int[] colors) {
