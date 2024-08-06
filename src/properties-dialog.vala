@@ -126,17 +126,6 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
                 ));
             }
         }
-
-        if (response == "reset") {
-            try {
-                var library = Library.get_instance ();
-                library.rename_game (game, null);
-            } catch (Error e) {
-                toast_overlay.add_toast (new Adw.Toast.format (
-                    _("Failed to rename game: %s"), e.message
-                ));
-            }
-        }
     }
 
     private async void set_custom_cover () {
