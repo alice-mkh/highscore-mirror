@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
 // Documentation: https://gamefaqs.gamespot.com/snes/588731-super-game-boy/faqs/58647
-namespace Highscore.GameBoy.SgbPaletteCode {
+namespace Highscore.GameBoy.SgbPassword {
     internal const int[] EDIT_MODE_COLORS = {
         0xFFC0C0, 0xFFD0FF, 0xF0C8F0, 0xFFD8E0, // 000, 001, 002, 003
         0xFFE0C0, 0xFFF8C0, 0xE0F8C0, 0xC0E0C0, // 004, 005, 006, 007

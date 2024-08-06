@@ -75,8 +75,7 @@ highscore_sources = [
   'platforms/game-boy/palette/game-boy-palette-row.vala',
   'platforms/game-boy/palette/game-boy-palette-thumbnail.vala',
   'platforms/game-boy/palette/game-boy-sgb-palette.vala',
-  'platforms/game-boy/palette/game-boy-sgb-palette-code.vala',
-  'platforms/game-boy/palette/game-boy-sgb-palette-code-data.vala',
+  'platforms/game-boy/palette/game-boy-sgb-palette-data.vala',
 
   'platforms/game-boy/game-boy-controls.vala',
   'platforms/game-boy/game-boy-metadata.vala',

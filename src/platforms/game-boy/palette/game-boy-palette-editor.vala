@@ -208,9 +208,7 @@ public class Highscore.GameBoy.PaletteEditor : Adw.NavigationPage {
         dialog.set_response_enabled ("enter", false);
 
         entry.notify["text"].connect (() => {
-            var text = entry.text.strip ();
-
-            bool valid = SgbPaletteCode.is_valid_code (text);
+            bool valid = SgbPassword.is_valid (entry.text.strip ());
 
             dialog.set_response_enabled ("enter", valid);
 
@@ -228,7 +226,7 @@ public class Highscore.GameBoy.PaletteEditor : Adw.NavigationPage {
         var response = yield dialog.choose (this, null);
 
         if (response == "enter") {
-            var colors = SgbPaletteCode.parse (entry.text.strip ());
+            var colors = SgbPassword.parse (entry.text.strip ());
 
             assert (colors != null);
 
