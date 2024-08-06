@@ -116,7 +116,7 @@ namespace Highscore.GameBoy.SgbPassword {
         0x8F888F, 0x5F585F, 0xFFF8FF, 0x000000, // 496, 497, 498, 499
     };
 
-    private int FIRST_PRESET_INDEX = 704;
+    internal const int FIRST_PRESET_INDEX = 704;
 
     internal const int[] PRESET_PALETTES = {
         // Palette 1-A

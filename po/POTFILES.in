@@ -35,6 +35,7 @@ src/platforms/atari-lynx/atari-lynx-controls.vala
 src/platforms/fds/fds-runner-delegate.vala
 src/platforms/game-boy/game-boy-controls.vala
 src/platforms/game-boy/game-boy-model.vala
+src/platforms/game-boy/palette/game-boy-gbc-palette.vala
 src/platforms/game-boy/palette/game-boy-palette.vala
 src/platforms/game-boy/palette/game-boy-palette-editor.ui
 src/platforms/game-boy/palette/game-boy-palette-editor.vala
