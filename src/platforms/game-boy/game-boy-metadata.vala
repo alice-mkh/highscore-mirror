@@ -23,7 +23,7 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         );
     }
 
-    public Palette.GbcPalette? get_special_gbc_palette () {
+    public GbcPalette? get_special_gbc_palette () {
         if (!is_nintendo)
             return null;
 
@@ -33,7 +33,7 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         return Overrides.find_gbc_palette (title);
     }
 
-    public Palette.SgbPalette? get_special_sgb_palette () {
+    public SgbPalette? get_special_sgb_palette () {
         if (!is_nintendo)
             return null;
 

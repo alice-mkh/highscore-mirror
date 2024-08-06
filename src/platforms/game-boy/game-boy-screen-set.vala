@@ -142,7 +142,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
             var palette = metadata.get_special_gbc_palette ();
 
             if (palette == null)
-                palette = Palette.DEFAULT_GBC_PALETTE.get_palette ();
+                palette =  DEFAULT_GBC_PALETTE.get_palette ();
 
             return palette.get_colors ();
         }
@@ -151,7 +151,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
             var palette = metadata.get_special_sgb_palette ();
 
             if (palette == null)
-                palette = Palette.DEFAULT_SGB_PALETTE;
+                palette = DEFAULT_SGB_PALETTE;
 
             return palette.get_colors ();
         }

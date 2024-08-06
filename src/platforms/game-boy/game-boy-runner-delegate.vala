@@ -97,7 +97,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             case GAME_BOY_COLOR:
             case GAME_BOY_ADVANCE:
                 yield proxy.set_palette (
-                    Palette.DEFAULT_GBC_PALETTE.get_colors ()
+                    DEFAULT_GBC_PALETTE.get_colors ()
                 );
 
                 has_palettes = false;
@@ -107,7 +107,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             case SUPER_GAME_BOY_2:
                 var sgb_palette = metadata.get_special_sgb_palette ();
                 if (sgb_palette == null)
-                    sgb_palette = Palette.DEFAULT_SGB_PALETTE;
+                    sgb_palette = DEFAULT_SGB_PALETTE;
 
                 yield proxy.set_palette (sgb_palette.get_colors ());
 

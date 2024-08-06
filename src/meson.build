@@ -67,11 +67,14 @@ highscore_sources = [
   'platforms/fds/fds-runner-delegate.vala',
 
   'platforms/game-boy/palette/game-boy-custom-palette-manager.vala',
+  'platforms/game-boy/palette/game-boy-gbc-palette.vala',
+  'platforms/game-boy/palette/game-boy-gbc-palette-data.vala',
   'platforms/game-boy/palette/game-boy-palette.vala',
   'platforms/game-boy/palette/game-boy-palette-editor.vala',
   'platforms/game-boy/palette/game-boy-palette-list.vala',
   'platforms/game-boy/palette/game-boy-palette-row.vala',
   'platforms/game-boy/palette/game-boy-palette-thumbnail.vala',
+  'platforms/game-boy/palette/game-boy-sgb-palette.vala',
   'platforms/game-boy/palette/game-boy-sgb-palette-code.vala',
   'platforms/game-boy/palette/game-boy-sgb-palette-code-data.vala',
 

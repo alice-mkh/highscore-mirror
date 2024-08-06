@@ -3,7 +3,7 @@
 namespace Highscore.GameBoy.Overrides {
     private struct GbcColorOverride {
         string title;
-        Palette.GbcPalette palette;
+        GbcPalette palette;
     }
 
     // Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM#Assigned_Palette_Configurations
@@ -109,7 +109,7 @@ namespace Highscore.GameBoy.Overrides {
 
     private struct SgbColorOverride {
         string title;
-        Palette.SgbPalette palette;
+        SgbPalette palette;
     }
 
     // Originally in CP1251, see BALLôôN KID
@@ -193,11 +193,11 @@ namespace Highscore.GameBoy.Overrides {
         return * ((SgbColorOverride *) ret);
     }
 
-    public Palette.GbcPalette? find_gbc_palette (string title) {
+    public GbcPalette? find_gbc_palette (string title) {
         return find_gbc_palette_override (title)?.palette;
     }
 
-    public Palette.SgbPalette? find_sgb_palette (string title) {
+    public SgbPalette? find_sgb_palette (string title) {
         return find_sgb_palette_override (title)?.palette;
     }
 

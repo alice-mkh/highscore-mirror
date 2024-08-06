@@ -106,10 +106,10 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
             ));
         }
 
-        foreach (var palette in Palette.ManualGbcPalette.all ()) {
+        foreach (var palette in ManualGbcPalette.all ()) {
             var name = palette.get_name ();
 
-            if (gbc_palette == null && palette == Palette.DEFAULT_GBC_PALETTE)
+            if (gbc_palette == null && palette == DEFAULT_GBC_PALETTE)
                 name = _("%s (Default)").printf (name);
 
             gbc_list.append (create_row (
@@ -117,10 +117,10 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
             ));
         }
 
-        foreach (var palette in Palette.SgbPalette.all ()) {
+        foreach (var palette in SgbPalette.all ()) {
             string name = palette.get_name ();
 
-            if (sgb_palette == null && palette == Palette.DEFAULT_SGB_PALETTE)
+            if (sgb_palette == null && palette == DEFAULT_SGB_PALETTE)
                 name = _("%s (Default)").printf (name);
 
             sgb_list.append (create_row (
@@ -135,7 +135,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
                 gbc_palette.get_display_colors ()
             ));
         } else {
-            rows["gbc-special"] = rows[Palette.DEFAULT_GBC_PALETTE.get_id ()];
+            rows["gbc-special"] = rows[DEFAULT_GBC_PALETTE.get_id ()];
         }
 
         if (sgb_palette != null) {
@@ -148,7 +148,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
                 sgb_palette.get_colors ()
             ));
         } else {
-            rows["sgb-special"] = rows[Palette.DEFAULT_SGB_PALETTE.get_id ()];
+            rows["sgb-special"] = rows[DEFAULT_SGB_PALETTE.get_id ()];
         }
 
         var manager = CustomPaletteManager.get_instance ();
@@ -266,7 +266,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
             var p = metadata.get_special_gbc_palette ();
 
             if (p == null)
-                p = Palette.DEFAULT_GBC_PALETTE.get_palette ();
+                p = DEFAULT_GBC_PALETTE.get_palette ();
 
             return p.get_colors ();
         }
@@ -275,7 +275,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
             var p = metadata.get_special_sgb_palette ();
 
             if (p == null)
-                p = Palette.DEFAULT_SGB_PALETTE;
+                p = DEFAULT_SGB_PALETTE;
 
             return p.get_colors ();
         }
