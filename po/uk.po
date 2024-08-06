@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-04 22:18+0000\n"
-"PO-Revision-Date: 2024-08-05 16:52+0300\n"
+"POT-Creation-Date: 2024-08-05 19:55+0000\n"
+"PO-Revision-Date: 2024-08-06 09:33+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -20,28 +20,62 @@ msgstr ""
 "X-Generator: Lokalize 23.04.3\n"
 
 #: data/platforms/game-boy.gschema.xml:15
+#| msgid "Palettes"
+msgid "Custom Palettes"
+msgstr "Нетипові палітри"
+
+#: data/platforms/game-boy.gschema.xml:16
+msgid "Lists custom palettes for use in Game Boy games."
+msgstr "Виводить список нетипових палітр для використання в іграх Game Boy."
+
+#: data/platforms/game-boy.gschema.xml:23
+#: data/app.drey.Highscore.gschema.xml:61
+#: src/gamepad/gamepad-mapping-view.ui:12
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:32
+msgid "Name"
+msgstr "Назва"
+
+#: data/platforms/game-boy.gschema.xml:24
+#| msgid "Palette"
+msgid "Palette name."
+msgstr "Назва палітри."
+
+#: data/platforms/game-boy.gschema.xml:28
+#| msgid "Color"
+msgid "Colors"
+msgstr "Кольори"
+
+#: data/platforms/game-boy.gschema.xml:29
+msgid ""
+"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
+"respectively."
+msgstr ""
+"Кольори палітри, або 4 для використання в усіх шарах, або 12 для BG, OBJ0 і"
+" OBJ1, відповідно."
+
+#: data/platforms/game-boy.gschema.xml:36
 #: src/platforms/game-boy/game-boy-properties.ui:12
 msgid "Model"
 msgstr "Модель"
 
-#: data/platforms/game-boy.gschema.xml:16
+#: data/platforms/game-boy.gschema.xml:37
 msgid "Determines which Game Boy model to use for this game."
 msgstr "Визначає, яку модель Game Boy слід використати для цієї гри."
 
-#: data/platforms/game-boy.gschema.xml:20
-#: src/platforms/game-boy/game-boy-palette-page.ui:6
+#: data/platforms/game-boy.gschema.xml:41
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
 msgid "Palette"
 msgstr "Палітра"
 
-#: data/platforms/game-boy.gschema.xml:21
+#: data/platforms/game-boy.gschema.xml:42
 msgid "Determines the game's palette."
 msgstr "Визначає палітру гри."
 
-#: data/platforms/game-boy.gschema.xml:25
+#: data/platforms/game-boy.gschema.xml:46
 msgid "Super Game Boy border"
 msgstr "Межа Super Game Boy"
 
-#: data/platforms/game-boy.gschema.xml:26
+#: data/platforms/game-boy.gschema.xml:47
 msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
 msgstr "Визначає, чи слід показувати межу SGB (лише у режимах SGB і SGB2)"
 
@@ -176,8 +210,8 @@ msgid "Whether to show the game in portrait orientation"
 msgstr "Визначає, чи слід показувати гру у книжковій орієнтації"
 
 #: data/app.drey.Highscore.desktop.in.in:3
-#: data/app.drey.Highscore.metainfo.xml.in.in:11 runner/main.vala:11
-#: src/library/library-page.ui:112 src/main-window.ui:6 src/main-window.vala:54
+#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
+#: src/library/library-page.ui:112 src/main-window.ui:6 src/main-window.vala:58
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "Highscore"
@@ -187,7 +221,7 @@ msgid "Retro game player"
 msgstr "Програвач застарілих ігор"
 
 #: data/app.drey.Highscore.desktop.in.in:5
-#: data/app.drey.Highscore.metainfo.xml.in.in:12
+#: data/app.drey.Highscore.metainfo.xml.in.in:14
 msgid "Play retro games"
 msgstr "Гра у давні ігри"
 
@@ -285,11 +319,6 @@ msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Визначає, чи слід імітувати подвоєння зображення для ігор, де воно "
 "використовувалося."
-
-#: data/app.drey.Highscore.gschema.xml:61
-#: src/gamepad/gamepad-mapping-view.ui:12
-msgid "Name"
-msgstr "Назва"
 
 #: data/app.drey.Highscore.gschema.xml:62
 msgid "Determines the gamepad's name."
@@ -408,7 +437,7 @@ msgid "Whether the standalone window is fullscreen."
 msgstr ""
 "Визначає, чи слід використовувати повноекранний режим для окремого вікна."
 
-#: data/app.drey.Highscore.metainfo.xml.in.in:15
+#: data/app.drey.Highscore.metainfo.xml.in.in:17
 msgid "No description"
 msgstr "Немає опису"
 
@@ -429,8 +458,8 @@ msgstr "Famicom Disk System"
 
 #: search-provider/platform-list.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/game-boy-palette.vala:16
-#: src/platforms/game-boy/game-boy-palette-page.ui:43
+#: src/platforms/game-boy/palette/game-boy-palette.vala:16
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
 #: src/platforms/game-boy/game-boy-properties.ui:30
 #: src/platforms/platform-register.vala:112
 msgid "Game Boy"
@@ -588,7 +617,7 @@ msgid "Failed to load save state"
 msgstr "Не вдалося завантажити збережений стан"
 
 #: src/display/display-page.vala:406 src/display/display-page.vala:456
-#: src/standalone-window.vala:52
+#: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
@@ -596,7 +625,7 @@ msgstr "Не вдалося запустити гру"
 msgid "No matching core found"
 msgstr "Не знайдено відповідного ядра"
 
-#: src/display/display-page.vala:424 src/display/secondary-window.vala:165
+#: src/display/display-page.vala:424 src/display/secondary-window.vala:167
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
@@ -609,16 +638,16 @@ msgstr "Не вдалося запустити гру: %s"
 msgid "Failed to load state"
 msgstr "Не вдалося завантажити стан"
 
-#: src/display/display-page.vala:551 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:551 src/display/secondary-window.vala:133
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:553 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:553 src/display/secondary-window.vala:135
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:577 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:577 src/display/secondary-window.vala:147
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -983,14 +1012,39 @@ msgid "General"
 msgstr "Загальне"
 
 #: src/gtk/help-overlay.ui:14
+#| msgid "Open Game"
+msgctxt "shortcut window"
+msgid "Open Menu"
+msgstr "Відкрити меню"
+
+#: src/gtk/help-overlay.ui:20
+#| msgid "Open Game"
+msgctxt "shortcut window"
+msgid "Open Game"
+msgstr "Відкрити гру"
+
+#: src/gtk/help-overlay.ui:26
+#| msgid "_Preferences"
+msgctxt "shortcut window"
+msgid "Show Preferences"
+msgstr "Показати налаштування"
+
+#: src/gtk/help-overlay.ui:32
 msgctxt "shortcut window"
 msgid "Show Shortcuts"
 msgstr "Показати клавіатурні скорочення"
 
-#: src/gtk/help-overlay.ui:20
+#: src/gtk/help-overlay.ui:38
 msgctxt "shortcut window"
-msgid "Quit"
-msgstr "Вийти"
+msgid "Close Current Window"
+msgstr "Закрити поточне вікно"
+
+#: src/gtk/help-overlay.ui:44
+#| msgctxt "shortcut window"
+#| msgid "Quit"
+msgctxt "shortcut window"
+msgid "Quit App"
+msgstr "Вийти з програми"
 
 #: src/library/library-grid-item.ui:40
 msgid "_Open in New Window"
@@ -1234,17 +1288,17 @@ msgid "Side %c"
 msgstr "Сторона %c"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
-#: src/platforms/game-boy/game-boy-palette.vala:17
+#: src/platforms/game-boy/palette/game-boy-palette.vala:17
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
-#: src/platforms/game-boy/game-boy-palette-page.ui:56
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:56
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/game-boy/game-boy-palette-page.ui:69
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:69
 #: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
@@ -1254,90 +1308,173 @@ msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
 #. Values copied from mGBA
-#: src/platforms/game-boy/game-boy-palette.vala:15
+#: src/platforms/game-boy/palette/game-boy-palette.vala:15
 msgid "Grayscale"
 msgstr "Відтінки сірого"
 
-#: src/platforms/game-boy/game-boy-palette.vala:18
+#: src/platforms/game-boy/palette/game-boy-palette.vala:18
 msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
 #. Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
-#: src/platforms/game-boy/game-boy-palette.vala:461
+#: src/platforms/game-boy/palette/game-boy-palette.vala:461
 msgid "Brown"
 msgstr "Коричневий"
 
 #. UP
-#: src/platforms/game-boy/game-boy-palette.vala:462
+#: src/platforms/game-boy/palette/game-boy-palette.vala:462
 msgid "Blue"
 msgstr "Синій"
 
 #. LEFT
-#: src/platforms/game-boy/game-boy-palette.vala:463
+#: src/platforms/game-boy/palette/game-boy-palette.vala:463
 msgid "Pale yellow"
 msgstr "Блідо-жовтий"
 
 #. DOWN
-#: src/platforms/game-boy/game-boy-palette.vala:464
+#: src/platforms/game-boy/palette/game-boy-palette.vala:464
 msgid "Green"
 msgstr "Зелений"
 
 #. RIGHT
-#: src/platforms/game-boy/game-boy-palette.vala:465
+#: src/platforms/game-boy/palette/game-boy-palette.vala:465
 msgid "Red"
 msgstr "Червоний"
 
 #. UP_A
-#: src/platforms/game-boy/game-boy-palette.vala:466
+#: src/platforms/game-boy/palette/game-boy-palette.vala:466
 msgid "Dark blue"
 msgstr "Темно-синій"
 
 #. LEFT_A
-#: src/platforms/game-boy/game-boy-palette.vala:467
+#: src/platforms/game-boy/palette/game-boy-palette.vala:467
 msgid "Orange"
 msgstr "Помаранчевий"
 
 #. DOWN_A
-#: src/platforms/game-boy/game-boy-palette.vala:468
+#: src/platforms/game-boy/palette/game-boy-palette.vala:468
 msgid "Dark green"
 msgstr "Темно-зелений"
 
 #. RIGHT_A
-#: src/platforms/game-boy/game-boy-palette.vala:469
+#: src/platforms/game-boy/palette/game-boy-palette.vala:469
 msgid "Dark brown"
 msgstr "Темно-коричневий"
 
 #. UP_B
-#: src/platforms/game-boy/game-boy-palette.vala:470
+#: src/platforms/game-boy/palette/game-boy-palette.vala:470
 msgid "Gray"
 msgstr "Сірий"
 
 #. LEFT_B
-#: src/platforms/game-boy/game-boy-palette.vala:471
+#: src/platforms/game-boy/palette/game-boy-palette.vala:471
 msgid "Yellow"
 msgstr "Жовтий"
 
 #. DOWN_B
-#: src/platforms/game-boy/game-boy-palette.vala:472
+#: src/platforms/game-boy/palette/game-boy-palette.vala:472
 msgid "Reverse"
 msgstr "Інверсія"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:206
-#: src/platforms/game-boy/game-boy-palette-page.vala:217
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:42
+msgid "Background"
+msgstr "Тло"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:48
+#| msgid "Gray Colors"
+msgid "Sprite Colors"
+msgstr "Кольори спрайтів"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:53
+#| msgid "Player %u"
+msgid "Layer 1"
+msgstr "Шар 1"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:59
+#| msgid "Player %u"
+msgid "Layer 2"
+msgstr "Шар 2"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:71
+#| msgid "_Save State"
+msgid "_Save"
+msgstr "З_берегти"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:16
+#, c-format
+#| msgid "Color"
+msgid "Color %u"
+msgstr "Колір %u"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:64
+#| msgid "Palette"
+msgid "New Palette"
+msgstr "Нова палітра"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+#| msgid "Palette"
+msgid "Edit Palette"
+msgstr "Правка палітри"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:92
+#| msgid "Palette"
+msgid "Add Palette"
+msgstr "Додавання палітри"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:82
+msgid "Custom"
+msgstr "Нетиповий"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:112
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:123
 #, c-format
 msgid "%s (Default)"
 msgstr "%s (типовий)"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:227
-#| msgid "Game Boy Color"
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:133
 msgid "Special (Game Boy Color)"
 msgstr "Особливий (Game Boy Color)"
 
-#: src/platforms/game-boy/game-boy-palette-page.vala:240
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:146
 #, c-format
-#| msgid "Super Game Boy (%d-%c)"
 msgid "Special (Super Game Boy, %d-%c)"
 msgstr "Особливий (Super Game Boy, %d-%c)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:335
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:338
+#, c-format
+#| msgid "%s (%s)"
+msgid "%s (Copy)"
+msgstr "%s (копія)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:384
+#, c-format
+msgid "Delete “%s”?"
+msgstr "Вилучити «%s»?"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:385
+msgid "Deleted palettes cannot be restored"
+msgstr "Вилучені палітри не можна буде відновити"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:388
+#: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:69
+msgid "_Cancel"
+msgstr "_Скасувати"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:389
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:70
+#: src/snapshot/snapshot-row.ui:89
+msgid "_Delete"
+msgstr "В_илучити"
+
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:61
+msgid "_Edit"
+msgstr "З_мінити"
+
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:66
+msgid "_Duplicate"
+msgstr "_Дублювати"
 
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
@@ -1345,7 +1482,6 @@ msgid "Requires reset"
 msgstr "Потребує скидання"
 
 #: src/platforms/game-boy/game-boy-properties.ui:33
-#| msgid "Palette"
 msgid "_Palette"
 msgstr "П_алітра"
 
@@ -1743,13 +1879,9 @@ msgid "More"
 msgstr "Більше"
 
 #: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
-#: src/properties-dialog.vala:66
+#: src/properties-dialog.vala:70
 msgid "_Rename"
 msgstr "Перей_менувати"
-
-#: src/snapshot/snapshot-row.ui:89
-msgid "_Delete"
-msgstr "В_илучити"
 
 #: src/snapshot/snapshot-row.vala:31
 msgid "Enter a name for this snapshot"
@@ -1764,11 +1896,7 @@ msgstr "Введіть нову назву %s"
 msgid "Rename"
 msgstr "Перейменувати"
 
-#: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:65
-msgid "_Cancel"
-msgstr "_Скасувати"
-
-#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:76
+#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:80
 msgid "Enter Name"
 msgstr "Введіть назву"
 
@@ -1904,11 +2032,11 @@ msgstr "Не вистачає таких носіїв: %s"
 msgid "Unsupported format"
 msgstr "Непідтримуваний формат"
 
-#: src/application.vala:431 src/application.vala:436
+#: src/application.vala:432
 msgid "Alice Mikhaylenko"
 msgstr "Еліс Михайленко"
 
-#: src/application.vala:442
+#: src/application.vala:438
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 
@@ -1937,52 +2065,49 @@ msgstr "Змінити заголовок…"
 msgid "_Controls"
 msgstr "_Керування"
 
-#: src/properties-dialog.vala:61
+#: src/properties-dialog.vala:65
 msgid "Edit Title"
 msgstr "Змінити заголовок"
 
-#: src/properties-dialog.vala:62
+#: src/properties-dialog.vala:66
 msgid "Enter a new title for this game"
 msgstr "Введіть нову назву для цієї гри"
 
-#: src/properties-dialog.vala:82
+#: src/properties-dialog.vala:86
 msgid "Reset title"
 msgstr "Скинути заголовок"
 
-#: src/properties-dialog.vala:121 src/properties-dialog.vala:132
+#: src/properties-dialog.vala:125 src/properties-dialog.vala:136
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Не вдалося перейменувати гру: %s"
 
-#: src/properties-dialog.vala:143
+#: src/properties-dialog.vala:147
 msgid "Select Cover"
 msgstr "Виберіть обкладинку"
 
-#: src/properties-dialog.vala:148
+#: src/properties-dialog.vala:152
 msgid "Image Files"
 msgstr "Файли зображень"
 
-#: src/properties-dialog.vala:172
+#: src/properties-dialog.vala:176
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "Не вдалося встановити нетипову обкладинку: %s"
 
-#: src/properties-dialog.vala:184
+#: src/properties-dialog.vala:188
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "Не вдалося вилучити нетипову обкладинку: %s"
 
-#: src/standalone-window.vala:114
+#: src/standalone-window.vala:116
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "Не вдалося додати гру: %s"
 
-#: src/standalone-window.vala:121
+#: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "Додано гру"
-
-#~ msgid "Palettes"
-#~ msgstr "Палітри"
 
 #~ msgid "Special"
 #~ msgstr "Особливе"
@@ -2001,9 +2126,6 @@ msgstr "Додано гру"
 #~ msgstr[1] "Скановано %u гри"
 #~ msgstr[2] "Скановано %u ігор"
 #~ msgstr[3] "Скановано %u гру"
-
-#~ msgid "_Save State"
-#~ msgstr "_Зберегти стан"
 
 #~ msgid "_Load State"
 #~ msgstr "З_авантажити стан"
