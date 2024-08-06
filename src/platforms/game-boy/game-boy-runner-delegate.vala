@@ -23,24 +23,13 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         }
 
         var palette = settings.get_user_value ("palette");
-        if (palette == null || !check_palette_exists (palette.get_string ())) {
+        if (palette == null || !Palette.exists (palette.get_string ())) {
             var metadata = runner.game.metadata as Metadata;
 
             settings.set_string ("palette", metadata.get_default_palette ());
         }
 
         runner.set_rumble_enabled (0, true);
-    }
-
-    private bool check_palette_exists (string palette) {
-        if (palette == "gbc-special" || palette == "sgb-special")
-            return true;
-
-        var custom = CustomPaletteManager.get_instance ().get_palette (palette);
-        if (custom != null)
-            return true;
-
-        return Palette.parse (palette);
     }
 
     public override async void after_load () throws Error {

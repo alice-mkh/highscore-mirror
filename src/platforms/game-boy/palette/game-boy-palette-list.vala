@@ -262,32 +262,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
     private int[] get_colors_for_palette (string palette) {
         var metadata = game.metadata as Metadata;
 
-        if (palette == "gbc-special") {
-            var p = metadata.get_special_gbc_palette ();
-
-            if (p == null)
-                p = DEFAULT_GBC_PALETTE.get_palette ();
-
-            return p.get_colors ();
-        }
-
-        if (palette == "sgb-special") {
-            var p = metadata.get_special_sgb_palette ();
-
-            if (p == null)
-                p = DEFAULT_SGB_PALETTE;
-
-            return p.get_colors ();
-        }
-
-        var custom = CustomPaletteManager.get_instance ().get_palette (palette);
-        if (custom != null)
-            return custom.get_colors ();
-
-        int[] colors = {};
-        Palette.parse (palette, out colors);
-
-        return colors;
+        return Palette.get_colors_with_overrides (metadata, palette);
     }
 
     private void update_selected () {

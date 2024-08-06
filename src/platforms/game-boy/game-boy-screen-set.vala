@@ -81,7 +81,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
 
     private void palette_changed () {
         var metadata = game.metadata as Metadata;
-        var colors = parse_palette_with_overrides (metadata, palette);
+        var colors = Palette.get_colors_with_overrides (metadata, palette);
 
         for (int i = 0; i < colors.length; i++) {
             var vec = ColorUtils.rgb_to_vec3 (colors[i]);
@@ -135,34 +135,5 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
 
         shader.set_uniform_bool ("u_recolor", has_palettes);
         shader.set_uniform_vec3_array ("u_palette", shader_colors);
-    }
-
-    private static int[] parse_palette_with_overrides (Metadata metadata, string str) {
-        if (str == "gbc-special") {
-            var palette = metadata.get_special_gbc_palette ();
-
-            if (palette == null)
-                palette =  DEFAULT_GBC_PALETTE.get_palette ();
-
-            return palette.get_colors ();
-        }
-
-        if (str == "sgb-special") {
-            var palette = metadata.get_special_sgb_palette ();
-
-            if (palette == null)
-                palette = DEFAULT_SGB_PALETTE;
-
-            return palette.get_colors ();
-        }
-
-        var custom = CustomPaletteManager.get_instance ().get_palette (str);
-        if (custom != null)
-            return custom.get_colors ();
-
-        int[] colors;
-        Palette.parse (str, out colors);
-
-        return colors;
     }
 }
