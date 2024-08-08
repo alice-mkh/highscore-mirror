@@ -79,6 +79,7 @@ private class Highscore.GameBoy.PaletteRow : Gtk.ListBoxRow {
     public string title { get; set; }
     public bool is_custom { get; construct; }
     public bool selected { get; set; }
+    public bool has_popup { get; set; }
 
     [GtkChild]
     private unowned Gtk.Image checkmark;
@@ -97,6 +98,13 @@ private class Highscore.GameBoy.PaletteRow : Gtk.ListBoxRow {
     construct {
         notify["selected"].connect (() => {
             checkmark.opacity = selected ? 1 : 0;
+        });
+
+        notify["has-popup"].connect (() => {
+            if (has_popup)
+                add_css_class ("has-open-popup");
+            else
+                remove_css_class ("has-open-popup");
         });
 
         action_set_enabled ("palette.edit", is_custom);
