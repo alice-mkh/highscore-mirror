@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-07-29 11:36+0000\n"
-"PO-Revision-Date: 2024-07-29 20:19+0800\n"
+"POT-Creation-Date: 2024-08-06 12:58+0000\n"
+"PO-Revision-Date: 2024-08-08 08:12+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -22,27 +22,57 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: data/platforms/game-boy.gschema.xml:15
+msgid "Custom Palettes"
+msgstr "自定义色板"
+
+#: data/platforms/game-boy.gschema.xml:16
+msgid "Lists custom palettes for use in Game Boy games."
+msgstr "列出在 Game Boy 游戏中使用的自定义色板。"
+
+#: data/platforms/game-boy.gschema.xml:23
+#: data/app.drey.Highscore.gschema.xml:61
+#: src/gamepad/gamepad-mapping-view.ui:12
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
+msgid "Name"
+msgstr "名称"
+
+#: data/platforms/game-boy.gschema.xml:24
+msgid "Palette name."
+msgstr "色板名称。"
+
+#: data/platforms/game-boy.gschema.xml:28
+msgid "Colors"
+msgstr "颜色"
+
+#: data/platforms/game-boy.gschema.xml:29
+msgid ""
+"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
+"respectively."
+msgstr "色板颜色，4 种用于所有图层或者 12 种分别用于 BG、OBJ0 和 OBJ1。"
+
+#: data/platforms/game-boy.gschema.xml:36
 #: src/platforms/game-boy/game-boy-properties.ui:12
 msgid "Model"
 msgstr "型号"
 
-#: data/platforms/game-boy.gschema.xml:16
+#: data/platforms/game-boy.gschema.xml:37
 msgid "Determines which Game Boy model to use for this game."
 msgstr "决定为该游戏使用哪个 Game Boy 型号。"
 
-#: data/platforms/game-boy.gschema.xml:20
+#: data/platforms/game-boy.gschema.xml:41
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
 msgid "Palette"
 msgstr "色板"
 
-#: data/platforms/game-boy.gschema.xml:21
+#: data/platforms/game-boy.gschema.xml:42
 msgid "Determines the game's palette."
 msgstr "决定该游戏的调色板。"
 
-#: data/platforms/game-boy.gschema.xml:25
+#: data/platforms/game-boy.gschema.xml:46
 msgid "Super Game Boy border"
 msgstr "Super Game Boy 边框"
 
-#: data/platforms/game-boy.gschema.xml:26
+#: data/platforms/game-boy.gschema.xml:47
 msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
 msgstr "决定是否显示 SGB 边框（仅在 SGB 和 SGB2 模式中）"
 
@@ -167,8 +197,8 @@ msgid "Whether to show the game in portrait orientation"
 msgstr "是否以竖直方向显示游戏"
 
 #: data/app.drey.Highscore.desktop.in.in:3
-#: data/app.drey.Highscore.metainfo.xml.in.in:11 runner/main.vala:11
-#: src/library/library-page.ui:103 src/main-window.ui:6 src/main-window.vala:54
+#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
+#: src/library/library-page.ui:112 src/main-window.ui:6 src/main-window.vala:58
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "高分榜"
@@ -178,7 +208,7 @@ msgid "Retro game player"
 msgstr "复古游戏机"
 
 #: data/app.drey.Highscore.desktop.in.in:5
-#: data/app.drey.Highscore.metainfo.xml.in.in:12
+#: data/app.drey.Highscore.metainfo.xml.in.in:14
 msgid "Play retro games"
 msgstr "玩复古游戏"
 
@@ -223,7 +253,7 @@ msgid "Whether to load the last save state when starting a game."
 msgstr "启动游戏时是否加载上次保存的状态。"
 
 #: data/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:92
+#: src/snapshot/snapshot-manager.vala:150 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "自动保存"
 
@@ -262,18 +292,13 @@ msgstr ""
 "用于每个玩家的控制器，为一个字符串数组。可用的值"
 "为：“auto”、“none”、“keyboard”或游戏手柄的 guid"
 
-#: data/app.drey.Highscore.gschema.xml:48 src/properties-dialog.ui:163
+#: data/app.drey.Highscore.gschema.xml:48 src/properties-dialog.ui:168
 msgid "Interframe Blending"
 msgstr "帧间混合"
 
 #: data/app.drey.Highscore.gschema.xml:49
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr "是否模拟屏幕拖影以用于依赖它的游戏。"
-
-#: data/app.drey.Highscore.gschema.xml:61
-#: src/gamepad/gamepad-mapping-view.ui:12
-msgid "Name"
-msgstr "名称"
 
 #: data/app.drey.Highscore.gschema.xml:62
 msgid "Determines the gamepad's name."
@@ -391,7 +416,7 @@ msgstr "独立窗口全屏"
 msgid "Whether the standalone window is fullscreen."
 msgstr "独立窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.metainfo.xml.in.in:15
+#: data/app.drey.Highscore.metainfo.xml.in.in:17
 msgid "No description"
 msgstr "没有描述"
 
@@ -406,13 +431,15 @@ msgstr "雅达利 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:339
+#: src/platforms/platform-register.vala:341
 msgid "Famicom Disk System"
 msgstr "红白机磁盘系统"
 
 #: search-provider/platform-list.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/game-boy-palette.vala:16
+#: src/platforms/game-boy/palette/game-boy-palette.vala:13
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
+#: src/platforms/game-boy/game-boy-properties.ui:30
 #: src/platforms/platform-register.vala:112
 msgid "Game Boy"
 msgstr "Game Boy"
@@ -467,7 +494,7 @@ msgstr "PC Engine"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:352
+#: src/platforms/platform-register.vala:354
 msgid "TurboGrafx-CD"
 msgstr "CD-ROM²"
 
@@ -544,22 +571,22 @@ msgstr "截图(_S)"
 msgid "_Properties"
 msgstr "属性(_P)"
 
-#: src/display/display-page.ui:350 src/library/library-page.ui:286
+#: src/display/display-page.ui:350 src/library/library-page.ui:298
 #: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "打开游戏(_O)"
 
-#: src/display/display-page.ui:356 src/library/library-page.ui:298
+#: src/display/display-page.ui:356 src/library/library-page.ui:310
 #: src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.ui:360 src/library/library-page.ui:302
+#: src/display/display-page.ui:360 src/library/library-page.ui:314
 #: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.ui:364 src/library/library-page.ui:306
+#: src/display/display-page.ui:364 src/library/library-page.ui:318
 #: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
@@ -569,7 +596,7 @@ msgid "Failed to load save state"
 msgstr "加载保存状态失败"
 
 #: src/display/display-page.vala:406 src/display/display-page.vala:456
-#: src/standalone-window.vala:52
+#: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
@@ -577,7 +604,7 @@ msgstr "无法运行游戏"
 msgid "No matching core found"
 msgstr "未找到匹配核心"
 
-#: src/display/display-page.vala:424 src/display/secondary-window.vala:165
+#: src/display/display-page.vala:424 src/display/secondary-window.vala:167
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
@@ -590,16 +617,16 @@ msgstr "启动游戏失败：%s"
 msgid "Failed to load state"
 msgstr "加载状态失败"
 
-#: src/display/display-page.vala:551 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:551 src/display/secondary-window.vala:133
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:553 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:553 src/display/secondary-window.vala:135
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:577 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:577 src/display/secondary-window.vala:147
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -965,51 +992,71 @@ msgstr "常规"
 
 #: src/gtk/help-overlay.ui:14
 msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr "显示快捷键"
+msgid "Open Menu"
+msgstr "打开菜单"
 
 #: src/gtk/help-overlay.ui:20
 msgctxt "shortcut window"
-msgid "Quit"
-msgstr "退出"
+msgid "Open Game"
+msgstr "打开游戏"
+
+#: src/gtk/help-overlay.ui:26
+msgctxt "shortcut window"
+msgid "Show Preferences"
+msgstr "显示首选项"
+
+#: src/gtk/help-overlay.ui:32
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "显示快捷键"
+
+#: src/gtk/help-overlay.ui:38
+msgctxt "shortcut window"
+msgid "Close Current Window"
+msgstr "关闭当前窗口"
+
+#: src/gtk/help-overlay.ui:44
+msgctxt "shortcut window"
+msgid "Quit App"
+msgstr "退出应用"
 
 #: src/library/library-grid-item.ui:40
 msgid "_Open in New Window"
 msgstr "在新窗口中打开(_O)"
 
-#: src/library/library-page.ui:42 src/welcome/welcome-library-page.ui:38
+#: src/library/library-page.ui:51 src/welcome/welcome-library-page.ui:43
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: src/library/library-page.ui:138
+#: src/library/library-page.ui:147
 msgid "Show Sidebar"
 msgstr "显示侧边栏"
 
-#: src/library/library-page.ui:156
+#: src/library/library-page.ui:165
 msgid "Search"
 msgstr "搜索"
 
-#: src/library/library-page.ui:170
+#: src/library/library-page.ui:179
 msgid "Search games"
 msgstr "搜索游戏"
 
-#: src/library/library-page.ui:189 src/library/library-page.ui:225
+#: src/library/library-page.ui:198 src/library/library-page.ui:237
 msgid "No Games Found"
 msgstr "未找到游戏"
 
-#: src/library/library-page.ui:190
+#: src/library/library-page.ui:199
 msgid "Add some games to your library"
 msgstr "将一些游戏添加到您的游戏库"
 
-#: src/library/library-page.ui:198
+#: src/library/library-page.ui:210
 msgid "Open Library Folder"
 msgstr "打开游戏库文件夹"
 
-#: src/library/library-page.ui:226
+#: src/library/library-page.ui:238
 msgid "Try a different search"
 msgstr "尝试不同的搜索"
 
-#: src/library/library-page.ui:292
+#: src/library/library-page.ui:304
 msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
@@ -1212,19 +1259,18 @@ msgid "Side %c"
 msgstr "%c 侧"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
-#: src/platforms/game-boy/game-boy-palette.vala:17
+#: src/platforms/game-boy/palette/game-boy-palette.vala:14
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
-#: src/platforms/game-boy/game-boy-palette-switcher.ui:60
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:181
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:56
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/game-boy/game-boy-palette-switcher.ui:79
-#: src/platforms/game-boy/game-boy-properties.ui:30
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:69
+#: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1232,93 +1278,181 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
-#. Values copied from mGBA
-#: src/platforms/game-boy/game-boy-palette.vala:15
-msgid "Grayscale"
-msgstr "灰度"
-
-#: src/platforms/game-boy/game-boy-palette.vala:18
-msgid "Game Boy Light"
-msgstr "Game Boy Light"
-
-#. Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
-#: src/platforms/game-boy/game-boy-palette.vala:425
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:150
 msgid "Brown"
 msgstr "棕色"
 
 #. UP
-#: src/platforms/game-boy/game-boy-palette.vala:426
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:151
 msgid "Blue"
 msgstr "蓝色"
 
 #. LEFT
-#: src/platforms/game-boy/game-boy-palette.vala:427
-msgid "Pale yellow"
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:152
+msgid "Pale Yellow"
 msgstr "浅黄"
 
 #. DOWN
-#: src/platforms/game-boy/game-boy-palette.vala:428
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:153
 msgid "Green"
 msgstr "绿色"
 
 #. RIGHT
-#: src/platforms/game-boy/game-boy-palette.vala:429
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:154
 msgid "Red"
 msgstr "红色"
 
 #. UP_A
-#: src/platforms/game-boy/game-boy-palette.vala:430
-msgid "Dark blue"
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:155
+msgid "Dark Blue"
 msgstr "深蓝"
 
 #. LEFT_A
-#: src/platforms/game-boy/game-boy-palette.vala:431
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:156
 msgid "Orange"
 msgstr "橙色"
 
 #. DOWN_A
-#: src/platforms/game-boy/game-boy-palette.vala:432
-msgid "Dark green"
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:157
+msgid "Dark Green"
 msgstr "深绿"
 
 #. RIGHT_A
-#: src/platforms/game-boy/game-boy-palette.vala:433
-msgid "Dark brown"
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:158
+msgid "Dark Brown"
 msgstr "深棕"
 
 #. UP_B
-#: src/platforms/game-boy/game-boy-palette.vala:434
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:159
 msgid "Gray"
 msgstr "灰色"
 
 #. LEFT_B
-#: src/platforms/game-boy/game-boy-palette.vala:435
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
 msgid "Yellow"
 msgstr "黄色"
 
 #. DOWN_B
-#: src/platforms/game-boy/game-boy-palette.vala:436
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
 msgid "Reverse"
 msgstr "反向"
 
-#: src/platforms/game-boy/game-boy-palette-switcher.ui:10
-msgid "Palettes"
-msgstr "色板"
+#. Values copied from mGBA
+#: src/platforms/game-boy/palette/game-boy-palette.vala:12
+msgid "Grayscale"
+msgstr "灰度"
 
-#: src/platforms/game-boy/game-boy-palette-switcher.ui:40
-msgid "Special"
-msgstr "特殊"
+#: src/platforms/game-boy/palette/game-boy-palette.vala:15
+msgid "Game Boy Light"
+msgstr "Game Boy Light"
 
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:192
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:50
+msgid "Background"
+msgstr "背景"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:56
+msgid "Sprite Colors"
+msgstr "精灵颜色"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:61
+msgid "Layer 1"
+msgstr "图层 1"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:67
+msgid "Layer 2"
+msgstr "图层 2"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
+msgid "_Save"
+msgstr "保存(_S)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:100
+msgid "_Enter SGB Password…"
+msgstr "输入 SGB 密码(_E)…"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:16
 #, c-format
-msgid "Super Game Boy (%d-%c)"
-msgstr "Super Game Boy (%d-%c)"
+msgid "Color %u"
+msgstr "颜色 %u"
 
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:203
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:214
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:64
+msgid "New Palette"
+msgstr "新建色板"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+msgid "Edit Palette"
+msgstr "编辑色板"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:92
+msgid "Add Palette"
+msgstr "添加色板"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:185
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:371
+#: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:69
+msgid "_Cancel"
+msgstr "取消(_C)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:186
+msgid "_Enter"
+msgstr "确定(_E)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:194
+msgid "Password"
+msgstr "密码"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:220
+msgid "Invalid password"
+msgstr "无效密码"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:82
+msgid "Custom"
+msgstr "自定义"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:113
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:124
 #, c-format
 msgid "%s (Default)"
 msgstr "%s（默认）"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:134
+msgid "Special (Game Boy Color)"
+msgstr "特殊（Game Boy Color）"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:147
+#, c-format
+msgid "Special (Super Game Boy, %d-%c)"
+msgstr "特殊（Super Game Boy，%d-%c）"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:316
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:319
+#, c-format
+msgid "%s (Copy)"
+msgstr "%s（副本）"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:367
+#, c-format
+msgid "Delete “%s”?"
+msgstr "删除“%s”吗？"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:368
+msgid "Deleted palettes cannot be restored"
+msgstr "已删除的色板无法恢复"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:372
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:70
+#: src/snapshot/snapshot-row.ui:89
+msgid "_Delete"
+msgstr "删除(_D)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:61
+msgid "_Edit"
+msgstr "编辑(_E)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:66
+msgid "_Duplicate"
+msgstr "再制(_D)"
 
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
@@ -1326,6 +1460,10 @@ msgid "Requires reset"
 msgstr "需要重置"
 
 #: src/platforms/game-boy/game-boy-properties.ui:33
+msgid "_Palette"
+msgstr "色板(_P)"
+
+#: src/platforms/game-boy/game-boy-properties.ui:53
 msgid "_Enable Border"
 msgstr "启用边框(_E)"
 
@@ -1708,8 +1846,8 @@ msgstr "新建快照(_N)"
 msgid "_Load"
 msgstr "载入(_L)"
 
-#: src/snapshot/snapshot-manager.vala:170
-#: src/snapshot/snapshot-manager.vala:202
+#: src/snapshot/snapshot-manager.vala:168
+#: src/snapshot/snapshot-manager.vala:200
 #, c-format
 msgid "New Snapshot %s"
 msgstr "新建快照 %s"
@@ -1719,13 +1857,9 @@ msgid "More"
 msgstr "更多"
 
 #: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
-#: src/properties-dialog.vala:60
+#: src/properties-dialog.vala:70
 msgid "_Rename"
 msgstr "重命名(_R)"
-
-#: src/snapshot/snapshot-row.ui:89
-msgid "_Delete"
-msgstr "删除(_D)"
 
 #: src/snapshot/snapshot-row.vala:31
 msgid "Enter a name for this snapshot"
@@ -1740,11 +1874,7 @@ msgstr "为 %s 输入新名称"
 msgid "Rename"
 msgstr "重命名"
 
-#: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:59
-msgid "_Cancel"
-msgstr "取消(_C)"
-
-#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:70
+#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:80
 msgid "Enter Name"
 msgstr "输入名称"
 
@@ -1812,7 +1942,7 @@ msgstr "选择游戏库文件夹以继续"
 msgid "_Select"
 msgstr "选择(_S)"
 
-#: src/welcome/welcome-library-page.ui:72
+#: src/welcome/welcome-library-page.ui:77
 msgid "Library Scanned"
 msgstr "游戏库已扫描"
 
@@ -1862,29 +1992,29 @@ msgstr "打开游戏"
 msgid "Failed to open file: %s"
 msgstr "打开文件失败：%s"
 
-#: src/application.vala:267
+#: src/application.vala:280
 msgid "No matching platform found"
 msgstr "未找到匹配的平台"
 
-#: src/application.vala:396
+#: src/application.vala:409
 #, c-format
 msgid "disc %d"
 msgstr "光盘 %d"
 
-#: src/application.vala:402
+#: src/application.vala:415
 #, c-format
 msgid "Missing the following media: %s"
 msgstr "缺失媒体：%s"
 
-#: src/application.vala:408
+#: src/application.vala:421
 msgid "Unsupported format"
 msgstr "不支持的格式"
 
-#: src/application.vala:418 src/application.vala:423
+#: src/application.vala:432
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:429
+#: src/application.vala:438
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
@@ -1897,69 +2027,72 @@ msgstr ""
 msgid "Auto (%s)"
 msgstr "自动（%s）"
 
-#: src/properties-dialog.ui:6
+#: src/properties-dialog.ui:6 src/properties-dialog.ui:16
 msgid "Properties"
 msgstr "属性"
 
-#: src/properties-dialog.ui:58
+#: src/properties-dialog.ui:63
 msgid "Remove Custom Cover"
 msgstr "移除自定义封面"
 
-#: src/properties-dialog.ui:78
+#: src/properties-dialog.ui:83
 msgid "Set Custom Cover…"
 msgstr "设置自定义封面…"
 
-#: src/properties-dialog.ui:115
+#: src/properties-dialog.ui:120
 msgid "Edit Title…"
 msgstr "编辑标题…"
 
-#: src/properties-dialog.ui:149
+#: src/properties-dialog.ui:154
 msgid "_Controls"
 msgstr "控制(_C)"
 
-#: src/properties-dialog.vala:55
+#: src/properties-dialog.vala:65
 msgid "Edit Title"
 msgstr "编辑标题"
 
-#: src/properties-dialog.vala:56
+#: src/properties-dialog.vala:66
 msgid "Enter a new title for this game"
 msgstr "为该游戏输入新标题"
 
-#: src/properties-dialog.vala:76
+#: src/properties-dialog.vala:86
 msgid "Reset title"
 msgstr "重置标题"
 
-#: src/properties-dialog.vala:115 src/properties-dialog.vala:126
+#: src/properties-dialog.vala:125
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "重命名游戏失败：%s"
 
-#: src/properties-dialog.vala:137
+#: src/properties-dialog.vala:136
 msgid "Select Cover"
 msgstr "选择封面"
 
-#: src/properties-dialog.vala:142
+#: src/properties-dialog.vala:141
 msgid "Image Files"
 msgstr "图像文件"
 
-#: src/properties-dialog.vala:166
+#: src/properties-dialog.vala:165
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "设置自定义封面失败：%s"
 
-#: src/properties-dialog.vala:178
+#: src/properties-dialog.vala:177
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "移除自定义封面失败：%s"
 
-#: src/standalone-window.vala:114
+#: src/standalone-window.vala:116
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "添加游戏失败：%s"
 
-#: src/standalone-window.vala:121
+#: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Special"
+#~ msgstr "特殊"
 
 #, c-format
 #~ msgid "Disc %d (%s)"
@@ -2159,9 +2292,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Configuring Keyboard"
 #~ msgstr "配置键盘"
-
-#~ msgid "Preferences"
-#~ msgstr "首选项"
 
 #~ msgid "Side by side, right-handed"
 #~ msgstr "并排，惯用右手"
@@ -2459,9 +2589,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Remove selected games from favorites"
 #~ msgstr "将选定的游戏从收藏夹中移除"
-
-#~ msgid "Invalid name"
-#~ msgstr "名称无效"
 
 #~ msgid "A snapshot with this name already exists"
 #~ msgstr "具有该名称的快照已存在"
