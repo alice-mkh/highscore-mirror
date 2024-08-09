@@ -266,6 +266,7 @@ highscore_sources = [
   'controller-manager.vala',
   'core-register.vala',
   'core-registrar.vala',
+  'debug-info.vala',
   'firmware.vala',
   'firmware-list.vala',
   'main-window.vala',

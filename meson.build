@@ -4,10 +4,11 @@ project('highscore', ['c', 'vala'],
   default_options: [ 'warning_level=2', 'werror=false', ],
 )
 
+vcs_tag = run_command('git', 'rev-parse', '--short', 'HEAD').stdout().strip()
+
 if get_option('profile') == 'development'
   profile = 'Devel'
   name_suffix = ' (Development)'
-  vcs_tag = run_command('git', 'rev-parse', '--short', 'HEAD').stdout().strip()
   if vcs_tag == ''
     version_suffix = '-devel'
   else
@@ -41,7 +42,10 @@ config_h = configuration_data()
 config_h.set_quoted('APPLICATION_ID', application_id)
 config_h.set_quoted('GETTEXT_PACKAGE', meson.project_name())
 config_h.set_quoted('GNOMELOCALEDIR', localedir)
-config_h.set_quoted('VERSION', '@0@@1@'.format (meson.project_version(), version_suffix))
+config_h.set_quoted('VERSION', meson.project_version())
+config_h.set_quoted('VERSION_SUFFIX', version_suffix)
+config_h.set_quoted('VCS_TAG', vcs_tag)
+config_h.set_quoted('PROFILE', profile)
 config_h.set_quoted('CORES_DIR', libdir / 'highscore' / 'cores')
 config_h.set_quoted('RUNNER_PATH', libexecdir / 'highscore-runner')
 

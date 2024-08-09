@@ -34,19 +34,84 @@ public class Highscore.Firmware : Object {
         return bios_dir.get_child (filename);
     }
 
+    public string? get_current_md5 () {
+        var file = get_file ();
+
+        if (!file.query_exists ())
+            return null;
+
+        Bytes bytes;
+        try {
+            bytes = file.load_bytes (null, null);
+        } catch (Error e) {
+            critical ("Failed to get md5: %s", e.message);
+            return null;
+        }
+
+        return Checksum.compute_for_bytes (MD5, bytes);
+    }
+
+    public string? get_current_sha512 () {
+        var file = get_file ();
+
+        if (!file.query_exists ())
+            return null;
+
+        Bytes bytes;
+        try {
+            bytes = file.load_bytes (null, null);
+        } catch (Error e) {
+            critical ("Failed to get sha512: %s", e.message);
+            return null;
+        }
+
+        return Checksum.compute_for_bytes (SHA512, bytes);
+    }
+
+    public int get_version () {
+        var file = get_file ();
+
+        if (!file.query_exists ())
+            return -1;
+
+        Bytes bytes;
+        try {
+            bytes = file.load_bytes (null, null);
+        } catch (Error e) {
+            critical ("Failed to get version: %s", e.message);
+            return -1;
+        }
+
+        var md5 = Checksum.compute_for_bytes (MD5, bytes);
+        var sha512 = Checksum.compute_for_bytes (SHA512, bytes);
+
+        for (int i = 0; i < checksums.length; i++) {
+            var checksum = checksums[i];
+
+            if (md5 == checksum.md5 && sha512 == checksum.sha512)
+                return i;
+        }
+
+        return -1;
+    }
+
     public void add_checksum (string md5, string sha512) {
         PossibleChecksum checksum = { md5, sha512 };
 
         checksums += checksum;
     }
 
-    private void check_possible_checksum (Bytes bytes, PossibleChecksum sum) throws FirmwareError {
-        var md5 = Checksum.compute_for_bytes (MD5, bytes);
+    public bool has_multiple_checksums () {
+        return checksums.length > 1;
+    }
 
+    private void check_possible_checksum (
+        string md5,
+        string sha512,
+        PossibleChecksum sum
+    ) throws FirmwareError {
         if (md5 != sum.md5)
             throw new FirmwareError.WRONG_MD5 ("Wrong MD5 sum");
-
-        var sha512 = Checksum.compute_for_bytes (SHA512, bytes);
 
         if (sha512 != sum.sha512)
             throw new FirmwareError.WRONG_SHA512 ("Wrong SHA-512 sum");
@@ -59,10 +124,12 @@ public class Highscore.Firmware : Object {
             throw new FirmwareError.MISSING ("Firmware is missing");
 
         var bytes = file.load_bytes (null, null);
+        var md5 = Checksum.compute_for_bytes (MD5, bytes);
+        var sha512 = Checksum.compute_for_bytes (SHA512, bytes);
 
         foreach (var checksum in checksums) {
             try {
-                check_possible_checksum (bytes, checksum);
+                check_possible_checksum (md5, sha512, checksum);
                 return;
             } catch (FirmwareError e) {
                 continue;

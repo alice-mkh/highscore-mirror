@@ -432,10 +432,12 @@ public class Highscore.Application : Adw.Application {
         string[] developers = { _("Alice Mikhaylenko") };
 
         var about = new Adw.AboutDialog.from_appdata (appdata, null) {
-            version = Config.VERSION,
+            version = @"$(Config.VERSION)$(Config.VERSION_SUFFIX)",
             developers = developers,
             copyright = "© 2023-2024 Alice Mikhaylenko",
             translator_credits = _("translator-credits"),
+            debug_info = DebugInfo.get_debug_info (),
+            debug_info_filename = "highscore-debug-info.txt",
         };
 
         var cores = CoreRegister.get_register ().get_registrars ();
