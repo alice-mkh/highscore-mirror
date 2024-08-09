@@ -238,7 +238,7 @@ namespace Highscore.DebugInfo {
 
                     builder.append (@"installed ($version)\n");
                 } else {
-                    builder.append (@"installed\n");
+                    builder.append ("installed\n");
                 }
             }
         }
