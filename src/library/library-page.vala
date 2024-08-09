@@ -253,7 +253,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 split_view.show_sidebar = true;
         });
 
-        controller.undo.connect (() => {
+        controller.home.connect (() => {
             if (last_game == null)
                 return;
 

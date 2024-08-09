@@ -9,7 +9,7 @@ public class Highscore.GamepadController : Object {
     public signal void navigate (InputDirection direction);
     public signal void select ();
     public signal void cancel ();
-    public signal void undo ();
+    public signal void home ();
 
     public Gtk.Widget widget { get; construct; }
     public GamepadType? gamepad_type { get; private set; }
@@ -150,7 +150,7 @@ public class Highscore.GamepadController : Object {
         }
 
         if (button == HOME) {
-            undo ();
+            home ();
             return;
         }
 
