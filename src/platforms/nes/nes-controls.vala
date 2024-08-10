@@ -52,11 +52,36 @@ public class Highscore.Nes.Controls : PlatformControls {
 
         controller = new PlatformController ("zapper", _("Zapper"));
         add_controller (controller);
+
+        // global
+
+        global_controller = new PlatformController ("shortcuts", _("Shortcuts"));
+        var toggle_mic_button = new ButtonControl ("toggle-mic", _("Toggle Mic"));
+        toggle_mic_button.activate.connect ((runner, player, pressed) => {
+            set_toggle_mic_button_pressed (runner, pressed);
+        });
+        global_controller.add_control (toggle_mic_button);
+
+        kbd_mapping = new PlatformKeyboardMapping ();
+        kbd_mapping.map (Linux.Input.KEY_M, "toggle-mic");
+        global_controller.default_keyboard_mapping = kbd_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_button (L, "toggle-mic");
+        global_controller.default_gamepad_mapping = gamepad_mapping;
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->nes.pad_buttons[player], button, pressed);
         });
+    }
+
+    private static void set_toggle_mic_button_pressed (Runner runner, bool pressed) {
+        if (!pressed)
+            return;
+
+        var delegate = runner.delegate as RunnerDelegate;
+        delegate.toggle_mic ();
     }
 }

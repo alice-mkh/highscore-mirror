@@ -92,4 +92,11 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
         return mic_button;
     }
+
+    public void toggle_mic () {
+        if (mic_level == QUIET)
+            mic_level = LOUD;
+        else
+            mic_level = QUIET;
+    }
 }
