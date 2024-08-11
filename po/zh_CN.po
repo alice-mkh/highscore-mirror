@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-06 12:58+0000\n"
-"PO-Revision-Date: 2024-08-08 08:12+0800\n"
+"POT-Creation-Date: 2024-08-10 20:30+0000\n"
+"PO-Revision-Date: 2024-08-11 19:14+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -1441,16 +1441,16 @@ msgid "Deleted palettes cannot be restored"
 msgstr "已删除的色板无法恢复"
 
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:372
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:70
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
 #: src/snapshot/snapshot-row.ui:89
 msgid "_Delete"
 msgstr "删除(_D)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:61
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:62
 msgid "_Edit"
 msgstr "编辑(_E)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:66
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:67
 msgid "_Duplicate"
 msgstr "再制(_D)"
 
@@ -1489,6 +1489,17 @@ msgstr "选项"
 #: src/platforms/nes/nes-controls.vala:53
 msgid "Zapper"
 msgstr "光线枪"
+
+#. global
+#: src/platforms/nes/nes-controls.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
+#: src/platforms/wonderswan/wonderswan-controls.vala:104
+msgid "Shortcuts"
+msgstr "快捷键"
+
+#: src/platforms/nes/nes-controls.vala:59
+msgid "Toggle Mic"
+msgstr "开关麦克风"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:9
 msgid "Control Stick"
@@ -1539,12 +1550,6 @@ msgstr "附件"
 #, c-format
 msgid "Player %u"
 msgstr "玩家 %u"
-
-#. global
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
-#: src/platforms/wonderswan/wonderswan-controls.vala:104
-msgid "Shortcuts"
-msgstr "快捷键"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
