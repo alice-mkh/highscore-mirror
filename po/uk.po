@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-06 12:58+0000\n"
-"PO-Revision-Date: 2024-08-07 14:47+0300\n"
+"POT-Creation-Date: 2024-08-10 20:30+0000\n"
+"PO-Revision-Date: 2024-08-11 09:30+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -1310,7 +1310,6 @@ msgstr "Синій"
 
 #. LEFT
 #: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:152
-#| msgid "Pale yellow"
 msgid "Pale Yellow"
 msgstr "Блідо-жовтий"
 
@@ -1326,7 +1325,6 @@ msgstr "Червоний"
 
 #. UP_A
 #: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:155
-#| msgid "Dark blue"
 msgid "Dark Blue"
 msgstr "Темно-синій"
 
@@ -1337,13 +1335,11 @@ msgstr "Помаранчевий"
 
 #. DOWN_A
 #: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:157
-#| msgid "Dark green"
 msgid "Dark Green"
 msgstr "Темно-зелений"
 
 #. RIGHT_A
 #: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:158
-#| msgid "Dark brown"
 msgid "Dark Brown"
 msgstr "Темно-коричневий"
 
@@ -1420,7 +1416,6 @@ msgid "_Cancel"
 msgstr "_Скасувати"
 
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:186
-#| msgid "Enter Name"
 msgid "_Enter"
 msgstr "_Ввести"
 
@@ -1429,7 +1424,6 @@ msgid "Password"
 msgstr "Пароль"
 
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:220
-#| msgid "Invalid name"
 msgid "Invalid password"
 msgstr "Некоректний пароль"
 
@@ -1468,16 +1462,16 @@ msgid "Deleted palettes cannot be restored"
 msgstr "Вилучені палітри не можна буде відновити"
 
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:372
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:70
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
 #: src/snapshot/snapshot-row.ui:89
 msgid "_Delete"
 msgstr "В_илучити"
 
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:61
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:62
 msgid "_Edit"
 msgstr "З_мінити"
 
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:66
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:67
 msgid "_Duplicate"
 msgstr "_Дублювати"
 
@@ -1516,6 +1510,17 @@ msgstr "Параметр"
 #: src/platforms/nes/nes-controls.vala:53
 msgid "Zapper"
 msgstr "Зепер"
+
+#. global
+#: src/platforms/nes/nes-controls.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
+#: src/platforms/wonderswan/wonderswan-controls.vala:104
+msgid "Shortcuts"
+msgstr "Скорочення"
+
+#: src/platforms/nes/nes-controls.vala:59
+msgid "Toggle Mic"
+msgstr "Увімкнути або вимкнути мікрофон"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:9
 msgid "Control Stick"
@@ -1566,12 +1571,6 @@ msgstr "Інструменти"
 #, c-format
 msgid "Player %u"
 msgstr "Гравець %u"
-
-#. global
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
-#: src/platforms/wonderswan/wonderswan-controls.vala:104
-msgid "Shortcuts"
-msgstr "Скорочення"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
