@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-06 12:58+0000\n"
-"PO-Revision-Date: 2024-08-06 18:04+0200\n"
+"POT-Creation-Date: 2024-08-10 20:30+0000\n"
+"PO-Revision-Date: 2024-08-11 12:34+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -1454,16 +1454,16 @@ msgid "Deleted palettes cannot be restored"
 msgstr "Izbrisanih palet ni mogoče obnoviti"
 
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:372
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:70
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
 #: src/snapshot/snapshot-row.ui:89
 msgid "_Delete"
 msgstr "_Izbriši"
 
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:61
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:62
 msgid "_Edit"
 msgstr "U_redi"
 
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:66
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:67
 msgid "_Duplicate"
 msgstr "Po_dvoji"
 
@@ -1502,6 +1502,17 @@ msgstr "Možnost"
 #: src/platforms/nes/nes-controls.vala:53
 msgid "Zapper"
 msgstr "Zapper"
+
+#. global
+#: src/platforms/nes/nes-controls.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
+#: src/platforms/wonderswan/wonderswan-controls.vala:104
+msgid "Shortcuts"
+msgstr "Tipkovne bližnjice"
+
+#: src/platforms/nes/nes-controls.vala:59
+msgid "Toggle Mic"
+msgstr "Preklopi mikrofon"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:9
 msgid "Control Stick"
@@ -1552,12 +1563,6 @@ msgstr "Pripomočki"
 #, c-format
 msgid "Player %u"
 msgstr "Igralec %u"
-
-#. global
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
-#: src/platforms/wonderswan/wonderswan-controls.vala:104
-msgid "Shortcuts"
-msgstr "Tipkovne bližnjice"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
