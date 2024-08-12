@@ -1,0 +1,36 @@
+fullscreen-view {
+  --window-bg-color: black;
+  --window-fg-color: #f2f2f2;
+
+  --headerbar-fg-color: inherit;
+  --headerbar-bg-color: rgb(24 24 24 / 90%);
+  --headerbar-backdrop-color: rgb(17 17 17 / 90%);
+  --headerbar-darker-shade-color: rgb(0 0 0 / 90%);
+
+  --popover-bg-color: rgb(24 24 24 / 90%);
+  --popover-fg-color: white;
+
+  --accent-bg-color: rgb(255 255 255 / 75%);
+  --accent-fg-color: rgb(0 0 0 / 75%);
+  --accent-color: white;
+}
+
+fullscreen-view .scrim {
+  min-height: 150px;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 40%), transparent);
+}
+
+fullscreen-view .top-bar:not(.raised) {
+  text-shadow: 0 0 16px rgb(0 0 0 / 70%);
+  -gtk-icon-shadow: 0 0 16px rgb(0 0 0 / 70%);
+}
+
+.loading {
+  background: rgb(0 0 0 / 50%);
+}
+
+rumble-indicator {
+  margin: 32px;
+  -gtk-icon-size: 32px;
+  -gtk-icon-shadow: 0 0 3px black;
+}

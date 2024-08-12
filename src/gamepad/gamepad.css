@@ -1,0 +1,10 @@
+.gamepad-hint {
+  min-height: 34px;
+  padding: 0 6px;
+  border-spacing: 6px;
+  -gtk-icon-size: 24px;
+}
+
+gamepad-layout-view:disabled {
+  opacity: .3;
+}
