@@ -16,6 +16,9 @@ highscore_sources = [
   'display/screenshot.vala',
   'display/secondary-window.vala',
 
+  'firmware/firmware.vala',
+  'firmware/firmware-list.vala',
+
   'game/game.vala',
   'game/game-metadata.vala',
   'game/game-parser.vala',
@@ -279,8 +282,6 @@ highscore_sources = [
   'core-register.vala',
   'core-registrar.vala',
   'debug-info.vala',
-  'firmware.vala',
-  'firmware-list.vala',
   'main-window.vala',
   'runner-window.vala',
   'standalone-window.vala',
