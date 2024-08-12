@@ -51,6 +51,8 @@ highscore_sources = [
   'library/library-model.vala',
   'library/library-page.vala',
   'library/library-utils.vala',
+  'library/platform-properties.vala',
+  'library/properties-dialog.vala',
 
   'platforms/atari-2600/atari-2600-controls.vala',
   'platforms/atari-2600/atari-2600-proxy.vala',
@@ -192,9 +194,6 @@ highscore_sources = [
   'preferences/preferences-general-page.vala',
   'preferences/preferences-input-page.vala',
   'preferences/preferences-page.vala',
-
-  'properties/platform-properties.vala',
-  'properties/properties-dialog.vala',
 
   'runner/input/button-control.vala',
   'runner/input/button-handler.vala',

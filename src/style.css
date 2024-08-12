@@ -8,7 +8,6 @@ root {
 @import url("library/library.css");
 @import url("snapshot/snapshot.css");
 @import url("preferences/preferences.css");
-@import url("properties/properties.css");
 @import url("welcome/welcome.css");
 
 @import url("platforms/game-boy/game-boy.css");

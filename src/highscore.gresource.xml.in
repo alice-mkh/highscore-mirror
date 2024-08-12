@@ -85,6 +85,7 @@
 
     <file preprocess="xml-stripblanks">library/library-grid-item.ui</file>
     <file preprocess="xml-stripblanks">library/library-page.ui</file>
+    <file preprocess="xml-stripblanks">library/properties-dialog.ui</file>
     <file>library/library.css</file>
     <file>library/library-hc.css</file>
 
@@ -112,9 +113,6 @@
     <file preprocess="xml-stripblanks">preferences/preferences-general-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-input-page.ui</file>
     <file>preferences/preferences.css</file>
-
-    <file preprocess="xml-stripblanks">properties/properties-dialog.ui</file>
-    <file>properties/properties.css</file>
 
     <file preprocess="xml-stripblanks">snapshot/snapshot-list.ui</file>
     <file preprocess="xml-stripblanks">snapshot/snapshot-placeholder-row.ui</file>

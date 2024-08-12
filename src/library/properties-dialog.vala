@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/app/drey/Highscore/properties/properties-dialog.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/library/properties-dialog.ui")]
 public class Highscore.PropertiesDialog : Adw.Dialog {
     public Game game { get; construct; }
 
