@@ -153,7 +153,7 @@
                                         <property name="visible" bind-source="back_button" bind-property="sensitive" bind-flags="sync-create"/>
                                         <property name="icon-name">go-previous-symbolic</property>
                                         <property name="tooltip-text" translatable="yes">Library</property>
-                                        <property name="action-name">game.exit</property>
+                                        <property name="action-name">game.back</property>
                                         <accessibility>
                                           <property name="label" translatable="yes">Back</property>
                                         </accessibility>
@@ -241,6 +241,22 @@
                                         <property name="visible" bind-source="HighscoreDisplayPage" bind-property="standalone" bind-flags="sync-create|invert-boolean"/>
                                       </object>
                                     </property>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                            <child type="overlay">
+                              <object class="GtkRevealer" id="menu_revealer">
+                                <property name="can-focus" bind-source="menu_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
+                                <property name="can-target" bind-source="menu_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
+                                <property name="transition-type">crossfade</property>
+                                <property name="transition-duration">200</property>
+                                <signal name="notify::child-revealed" handler="menu_revealed_cb"/>
+                                <property name="child">
+                                  <object class="HighscoreOverlayMenu" id="overlay_menu">
+                                    <property name="top-inset" bind-source="fullscreen_view" bind-property="top-bar-height"/>
+                                    <property name="runner" bind-source="HighscoreDisplayPage"/>
+                                    <signal name="resume" handler="menu_resume_cb"/>
                                   </object>
                                 </property>
                               </object>

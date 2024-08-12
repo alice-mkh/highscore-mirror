@@ -101,6 +101,25 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         return switcher;
     }
 
+    public override OverlayMenuAddin? create_overlay_menu () {
+        var menu = new OverlayMenu ();
+
+        bind_property (
+            "layout-mode", menu, "layout-mode", SYNC_CREATE | BIDIRECTIONAL
+        );
+        bind_property (
+            "flipped", menu, "flipped", SYNC_CREATE | BIDIRECTIONAL
+        );
+        bind_property (
+            "bottom-screen-left", menu, "bottom-screen-left", SYNC_CREATE | BIDIRECTIONAL
+        );
+        bind_property (
+            "show-bottom-screen", menu, "show-bottom-screen", SYNC_CREATE | BIDIRECTIONAL
+        );
+
+        return menu;
+    }
+
     public void swap_screens () {
         if (layout_mode == BOOK)
             flipped = !flipped;

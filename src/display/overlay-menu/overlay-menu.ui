@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreOverlayMenu" parent="AdwBin">
+    <property name="menu-model">menu</property>
+    <style>
+      <class name="overlay-menu"/>
+    </style>
+    <property name="child">
+      <object class="GtkBox">
+        <property name="margin-top" bind-source="HighscoreOverlayMenu" bind-property="top-inset" bind-flags="sync-create"/>
+        <property name="margin-bottom" bind-source="HighscoreOverlayMenu" bind-property="bottom-inset" bind-flags="sync-create"/>
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="GtkStack" id="page_stack">
+            <property name="vexpand">True</property>
+            <property name="transition-type">crossfade</property>
+            <property name="transition-duration">150</property>
+            <signal name="notify::transition-running" handler="notify_transition_running_cb"/>
+            <signal name="notify::visible-child" handler="notify_visible_child_cb"/>
+          </object>
+        </child>
+        <child>
+          <object class="HighscoreGamepadHintBar" id="gamepad_hint_bar"/>
+        </child>
+      </object>
+    </property>
+  </template>
+  <menu id="menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Resume</attribute>
+        <attribute name="action">menu.resume</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">R_eset</attribute>
+        <attribute name="action">game.reset</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Save</attribute>
+        <attribute name="action">game.save</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Load</attribute>
+        <attribute name="action">game.load</attribute>
+      </item>
+    </section>
+    <section>
+      <attribute name="special">platform</attribute>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Close</attribute>
+        <attribute name="action">game.exit</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>

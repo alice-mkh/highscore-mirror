@@ -26,5 +26,9 @@ public class Highscore.RunnerDelegate : Object {
         return null;
     }
 
+    public virtual OverlayMenuAddin? create_overlay_menu () {
+        return null;
+    }
+
     public virtual void secondary_view_closed () {}
 }

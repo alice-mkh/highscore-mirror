@@ -182,6 +182,11 @@ public class Highscore.InputHandler : Object {
 
         pressed_keys.add (keycode);
 
+        if (running && !paused && keycode == Linux.Input.KEY_ESC) {
+            home_pressed ();
+            return Gdk.EVENT_STOP;
+        }
+
         if (running && !paused && keyboard_player >= 0) {
             var handler = player_handlers[keyboard_player];
             return handler.key_pressed (keycode);
@@ -197,6 +202,17 @@ public class Highscore.InputHandler : Object {
         }
 
         pressed_keys.remove (keycode);
+    }
+
+    public void focus_leave () {
+        if (running && keyboard_player >= 0) {
+            var handler = player_handlers[keyboard_player];
+
+            foreach (int keycode in pressed_keys)
+                handler.key_released (keycode);
+        }
+
+        pressed_keys.clear ();
     }
 
     public bool drag_begin (int screen_id, double x, double y) {

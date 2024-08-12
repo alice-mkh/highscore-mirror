@@ -109,7 +109,7 @@ public class Highscore.SnapshotList : Adw.Bin {
 
     private async void save () {
         try {
-            new_snapshot = yield manager.save_snapshot (runner, false);
+            new_snapshot = yield manager.save_snapshot (runner, MARK_AS_AUTOLOAD);
 
             /* Select the new snapshot */
             uint n = selection.get_n_items ();

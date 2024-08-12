@@ -1,6 +1,13 @@
 highscore_sources = [
   shared_sources,
 
+  'display/overlay-menu/overlay-menu.vala',
+  'display/overlay-menu/overlay-menu-addin.vala',
+  'display/overlay-menu/overlay-menu-media-switcher.vala',
+  'display/overlay-menu/overlay-menu-page.vala',
+  'display/overlay-menu/overlay-menu-proxy.vala',
+  'display/overlay-menu/overlay-menu-row.vala',
+
   'display/display-page.vala',
   'display/fullscreen-view.vala',
   'display/game-view.vala',
@@ -117,6 +124,7 @@ highscore_sources = [
   'platforms/nintendo-ds/nintendo-ds-metadata.vala',
   'platforms/nintendo-ds/nintendo-ds-layout-mode.vala',
   'platforms/nintendo-ds/nintendo-ds-layout-switcher.vala',
+  'platforms/nintendo-ds/nintendo-ds-overlay-menu.vala',
   'platforms/nintendo-ds/nintendo-ds-overrides.vala',
   'platforms/nintendo-ds/nintendo-ds-parser.vala',
   'platforms/nintendo-ds/nintendo-ds-runner-delegate.vala',
@@ -158,6 +166,7 @@ highscore_sources = [
 
   'platforms/virtual-boy/virtual-boy-controls.vala',
   'platforms/virtual-boy/virtual-boy-parser.vala',
+  'platforms/virtual-boy/virtual-boy-overlay-menu.vala',
   'platforms/virtual-boy/virtual-boy-runner-delegate.vala',
   'platforms/virtual-boy/virtual-boy-screen-set.vala',
   'platforms/virtual-boy/virtual-boy-stereo-mode.vala',

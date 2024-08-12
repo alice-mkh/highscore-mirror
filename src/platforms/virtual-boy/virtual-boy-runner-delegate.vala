@@ -26,4 +26,13 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
         return switcher;
     }
+
+    public override OverlayMenuAddin? create_overlay_menu () {
+        var menu = new OverlayMenu ();
+
+        bind_property ("stereo-mode", menu, "stereo-mode", SYNC_CREATE | BIDIRECTIONAL);
+        bind_property ("gray-colors", menu, "gray-colors", SYNC_CREATE | BIDIRECTIONAL);
+
+        return menu;
+    }
 }

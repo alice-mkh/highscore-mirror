@@ -3,8 +3,16 @@
 public class Highscore.SnapshotManager : Object {
     private const uint MAX_AUTOSAVES = 5;
 
+    [Flags]
+    public enum SaveFlags {
+        AUTOMATIC,
+        MARK_AS_AUTOLOAD,
+    }
+
     public Game game { get; construct; }
     public bool readonly { get; construct; }
+
+    public Snapshot? autoload_snapshot { get; set; }
 
     private ListStore snapshots;
 
@@ -91,11 +99,11 @@ public class Highscore.SnapshotManager : Object {
         return snapshot;
     }
 
-    public async Snapshot save_snapshot (Runner runner, bool automatic) throws Error requires (!readonly) {
+    public async Snapshot save_snapshot (Runner runner, SaveFlags flags) throws Error requires (!readonly) {
         var snapshot = create_snapshot ();
 
         string? name = null;
-        if (!automatic)
+        if (!(AUTOMATIC in flags))
             name = make_name ();
 
         yield runner.save_into_snapshot (snapshot, name);
@@ -103,6 +111,9 @@ public class Highscore.SnapshotManager : Object {
         snapshots.insert_sorted (
             snapshot, (CompareDataFunc<Object>) Snapshot.compare
         );
+
+        if (MARK_AS_AUTOLOAD in flags)
+            autoload_snapshot = snapshot;
 
         return snapshot;
     }
@@ -119,6 +130,12 @@ public class Highscore.SnapshotManager : Object {
 
             if (!snapshot.automatic)
                 continue;
+
+             if (snapshot == autoload_snapshot) {
+                if (n_autosaves > 0)
+                    n_autosaves--;
+                continue;
+            }
 
             if (n_autosaves > 0) {
                 n_autosaves--;
@@ -140,6 +157,9 @@ public class Highscore.SnapshotManager : Object {
          }
 
          snapshots.remove (index);
+
+         if (snapshot == autoload_snapshot)
+            autoload_snapshot = null;
 
          yield snapshot.delete_files ();
     }

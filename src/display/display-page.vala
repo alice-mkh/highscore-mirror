@@ -13,6 +13,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Revealer loading_revealer;
     [GtkChild]
+    private unowned Gtk.Revealer menu_revealer;
+    [GtkChild]
+    private unowned OverlayMenu overlay_menu;
+    [GtkChild]
     private unowned FullscreenView fullscreen_view;
     [GtkChild]
     private unowned GameView view;
@@ -146,7 +150,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         window.notify["is-active"].connect (update_active);
         window.notify["visible-dialog"].connect (update_active);
 
-        action_set_enabled ("game.exit", window is MainWindow);
+        action_set_enabled ("game.back", window is MainWindow);
     }
 
     protected override void unmap () {
@@ -157,7 +161,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         base.unmap ();
 
-        action_set_enabled ("game.exit", false);
+        action_set_enabled ("game.back", false);
     }
 
     public override void showing () {
@@ -180,8 +184,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     private void update_actions () {
         bool error = stack.visible_child_name == "error";
+        bool has_autoload = snapshot_manager != null && snapshot_manager.autoload_snapshot != null;
 
         action_set_enabled ("game.reset",      !loading && !error);
+        action_set_enabled ("game.save",       !loading && !error);
+        action_set_enabled ("game.load",       !loading && !error && has_autoload);
         action_set_enabled ("game.snapshots",  !loading && !error);
         action_set_enabled ("game.screenshot", !loading && !error);
         action_set_enabled ("game.properties", !loading && !error);
@@ -237,6 +244,16 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         activate_action ("navigation.pop", null);
     }
 
+    public async void save () {
+        try {
+            yield snapshot_manager.save_snapshot (runner, MARK_AS_AUTOLOAD);
+        } catch (Error e) {
+            critical ("Failed to save state: %s", e.message);
+            view.runner = null;
+            runner = null;
+        }
+    }
+
     public async void save_and_close () {
         if (runner == null) {
             update_secondary_window ();
@@ -246,7 +263,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         try {
             stop_autosave ();
             yield runner.pause ();
-            yield snapshot_manager.save_snapshot (runner, true);
+            yield snapshot_manager.save_snapshot (runner, AUTOMATIC);
             yield snapshot_manager.trim_autosaves ();
             yield runner.stop ();
             view.runner = null;
@@ -262,7 +279,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private async void save_and_reset () {
         try {
             stop_autosave ();
-            yield snapshot_manager.save_snapshot (runner, true);
+            yield snapshot_manager.save_snapshot (runner, AUTOMATIC | MARK_AS_AUTOLOAD);
             yield snapshot_manager.trim_autosaves ();
             yield runner.reset ();
             update_autosave ();
@@ -275,7 +292,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     private async void auto_save () {
         try {
-            yield snapshot_manager.save_snapshot (runner, true);
+            yield snapshot_manager.save_snapshot (runner, AUTOMATIC);
             yield snapshot_manager.trim_autosaves ();
         } catch (Error e) {
             critical ("Failed to save state: %s", e.message);
@@ -285,7 +302,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private async void load (Snapshot snapshot, SnapshotList? snapshot_list) {
         if (snapshot_list == null || !snapshot_list.has_just_saved ()) {
             try {
-                yield snapshot_manager.save_snapshot (runner, true);
+                yield snapshot_manager.save_snapshot (runner, AUTOMATIC);
             } catch (Error e) {
                 critical ("Failed to save before loading: %s", e.message);
             }
@@ -322,8 +339,26 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     static construct {
+        install_action ("game.back", null, widget => {
+            var self = widget as DisplayPage;
+
+            self.save_and_pop.begin ();
+        });
+
         install_action ("game.exit", null, widget => {
             var self = widget as DisplayPage;
+
+            if (self.standalone) {
+                var root = self.get_root ();
+                if (root == null)
+                    return;
+
+                assert (root is Gtk.Window);
+
+                var window = root as Gtk.Window;
+                window.close ();
+                return;
+            }
 
             self.save_and_pop.begin ();
         });
@@ -331,7 +366,26 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         install_action ("game.reset", null, widget => {
             var self = widget as DisplayPage;
 
+            self.close_menu ();
             self.save_and_reset.begin ();
+        });
+
+        install_action ("game.save", null, widget => {
+            var self = widget as DisplayPage;
+
+            self.close_menu ();
+            self.save.begin ();
+        });
+
+        install_action ("game.load", null, widget => {
+            var self = widget as DisplayPage;
+
+            var snapshot = self.snapshot_manager.autoload_snapshot;
+            if (snapshot != null) {
+                self.load.begin (snapshot, null, () => {
+                    self.close_menu ();
+                });
+            }
         });
 
         install_action ("game.snapshots", null, widget => {
@@ -367,6 +421,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             secondary_window = new SecondaryWindow (this);
             secondary_window.notify["is-active"].connect (update_active);
             secondary_window.notify["visible-dialog"].connect (update_active);
+
             secondary_window.close_request.connect (() => {
                 if (runner != null)
                     runner.secondary_view_closed ();
@@ -388,6 +443,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         if (snapshot_manager == null) {
             snapshot_manager = new SnapshotManager (game);
+            snapshot_manager.notify["autoload-snapshot"].connect (update_actions);
             yield snapshot_manager.scan ();
         }
 
@@ -427,10 +483,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         });
 
         runner.home_pressed.connect (() => {
-            if (standalone)
-                return;
+            overlay_menu.reset ();
+            menu_revealer.reveal_child = true;
 
-            save_and_pop.begin ();
+            update_active ();
+            overlay_menu.grab_focus ();
+
+            if (secondary_window != null)
+                secondary_window.open_menu ();
         });
 
         this.runner = runner;
@@ -507,6 +567,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         inhibit (LOGOUT);
 
         update_autosave ();
+        update_actions ();
     }
 
     private void update_active () {
@@ -522,7 +583,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private bool get_is_active () {
         assert (get_root () is Adw.ApplicationWindow);
 
-        if (snapshots_open)
+        if (snapshots_open || menu_revealer.reveal_child)
             return false;
 
         if (!settings.get_boolean ("pause-when-inactive"))
@@ -546,7 +607,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         string view_name = runner.view_name;
         bool paused = runner.paused;
 
-        if (paused && !snapshots_open) {
+        if (paused && !snapshots_open && !menu_revealer.reveal_child) {
             if (view_name != null && view_name != "")
                 return _("%s – Paused").printf (view_name);
 
@@ -581,6 +642,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private void spinner_revealed_cb () {
         if (!loading_revealer.child_revealed)
             loading_revealer.visible = false;
+    }
+
+    [GtkCallback]
+    private void menu_revealed_cb () {
+        if (!menu_revealer.child_revealed)
+            overlay_menu.reset ();
     }
 
     private void inhibit (Gtk.ApplicationInhibitFlags flags) {
@@ -636,6 +703,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         });
         snapshot_list.load.connect (snapshot => {
             load.begin (snapshot, snapshot_list);
+            snapshot_manager.autoload_snapshot = snapshot;
         });
 
         snapshot_list.close.connect (() => {
@@ -702,5 +770,25 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             Source.remove (save_timeout_cb_id);
             save_timeout_cb_id = 0;
         }
+    }
+
+    private void close_menu () {
+        menu_revealer.reveal_child = false;
+
+        update_active ();
+
+        view.grab_focus ();
+
+        if (secondary_window != null)
+            secondary_window.close_menu ();
+    }
+
+    [GtkCallback]
+    private void menu_resume_cb () {
+        close_menu ();
+    }
+
+    public OverlayMenu get_overlay_menu () {
+        return overlay_menu;
     }
 }

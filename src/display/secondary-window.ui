@@ -121,6 +121,18 @@
                         </property>
                       </object>
                     </child>
+                    <child type="overlay">
+                      <object class="GtkRevealer" id="menu_revealer">
+                        <property name="can-focus" bind-source="menu_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
+                        <property name="can-target" bind-source="menu_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
+                        <property name="transition-type">crossfade</property>
+                        <property name="transition-duration">200</property>
+                        <property name="reveal-child" bind-source="HighscoreSecondaryWindow" bind-property="menu-open" bind-flags="sync-create"/>
+                        <child>
+                          <object class="HighscoreOverlayMenuProxy" id="menu_proxy"/>
+                        </child>
+                      </object>
+                    </child>
                   </object>
                 </property>
               </object>

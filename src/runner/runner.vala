@@ -395,6 +395,11 @@ public class Highscore.Runner : Object {
             input_handler.key_released (keycode);
     }
 
+    public void focus_leave () {
+        if (running)
+            input_handler.focus_leave ();
+    }
+
     public bool drag_begin (int screen_id, double x, double y) {
         if (running)
             return input_handler.drag_begin (screen_id, x, y);

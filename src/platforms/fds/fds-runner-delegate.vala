@@ -53,4 +53,19 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
 
         return box;
     }
+
+    public override OverlayMenuAddin? create_overlay_menu () {
+        if (n_sides < 2)
+            return null;
+
+        string[] sides = {};
+        for (uint i = 0; i < n_sides; i++)
+            sides += _("Side %c").printf ('A' + (int) i);
+
+        var switcher = new OverlayMenuMediaSwitcher ("fds", sides);
+
+        bind_property ("side", switcher, "selected-media", SYNC_CREATE | BIDIRECTIONAL);
+
+        return switcher;
+    }
 }

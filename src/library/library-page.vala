@@ -124,7 +124,6 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     private ulong model_notify_empty_id;
 
     private bool focusing_sidebar;
-    private weak Game? last_game;
 
     construct {
         settings = new Settings ("app.drey.Highscore");
@@ -253,39 +252,6 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 split_view.show_sidebar = true;
         });
 
-        controller.home.connect (() => {
-            if (last_game == null)
-                return;
-
-            if (selection.selected_item == last_game && !focusing_sidebar) {
-                game_activated (last_game);
-                return;
-            }
-
-            if (!platform_filter.match (last_game)) {
-                sidebar.select_row (all_games_row);
-                sidebar_row_activated_cb (all_games_row);
-            }
-
-            bool search_enabled = search_filter.search != null && search_filter.search != "";
-            if (search_enabled && !search_filter.match (last_game)) {
-                search_entry.text = "";
-                search_bar.search_mode_enabled = false;
-            }
-
-            focus_grid ();
-
-            uint n = selection.get_n_items ();
-            for (uint i = 0; i < n; i++) {
-                var game = selection.get_item (i) as Game;
-
-                if (game == last_game) {
-                    grid_view.scroll_to (i, SELECT, null);
-                    break;
-                }
-            }
-        });
-
         notify["compact"].connect (() => {
             if (compact)
                 grid_view.add_css_class ("compact");
@@ -383,7 +349,6 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         var game = model.get_item (position) as Game;
 
-        last_game = game;
         game_activated (game);
     }
 

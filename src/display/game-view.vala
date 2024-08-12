@@ -106,6 +106,15 @@ public class Highscore.GameView : Adw.Bin {
         });
         add_controller (controller);
 
+        var focus_controller = new Gtk.EventControllerFocus ();
+        focus_controller.leave.connect (() => {
+            if (runner == null)
+                return;
+
+            runner.focus_leave ();
+        });
+        add_controller (focus_controller);
+
         motion_controller = new Gtk.EventControllerMotion ();
         motion_controller.enter.connect ((x, y) => {
             if (uses_pointer && active_screen_id == null) {

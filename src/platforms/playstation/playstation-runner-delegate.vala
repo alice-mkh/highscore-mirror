@@ -3,7 +3,6 @@
 public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     public override Gtk.Widget? create_header_widget (FullscreenView view) {
         var n_discs = runner.game.get_media ().length;
-
         if (n_discs < 2)
             return null;
 
@@ -15,6 +14,25 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         var switcher = new MediaSwitcher (CD, discs);
 
         switcher.track_fullscreen (view);
+
+        runner.bind_property (
+            "current-media", switcher, "selected-media", SYNC_CREATE | BIDIRECTIONAL
+        );
+
+        return switcher;
+    }
+
+    public override OverlayMenuAddin? create_overlay_menu () {
+        var n_discs = runner.game.get_media ().length;
+        if (n_discs < 2)
+            return null;
+
+        string[] discs = {};
+
+        for (int i = 0; i < n_discs; i++)
+            discs += _("Disc %u").printf (i + 1);
+
+        var switcher = new OverlayMenuMediaSwitcher ("psx", discs);
 
         runner.bind_property (
             "current-media", switcher, "selected-media", SYNC_CREATE | BIDIRECTIONAL

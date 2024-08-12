@@ -15,6 +15,10 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     [GtkChild]
     private unowned Gtk.Revealer loading_revealer;
     [GtkChild]
+    private unowned Gtk.Revealer menu_revealer;
+    [GtkChild]
+    private unowned OverlayMenuProxy menu_proxy;
+    [GtkChild]
     private unowned Gtk.Stack header_stack;
 
     public unowned DisplayPage page { get; construct; }
@@ -106,6 +110,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         update_fullscreen ();
 
         fullscreen_view.track_menu_button (menu_button);
+
+        menu_proxy.menu = page.get_overlay_menu ();
     }
 
     static construct {
@@ -128,7 +134,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         string view_name = runner.secondary_view_name;
         bool paused = runner.paused;
 
-        if (paused && !snapshots_open) {
+        if (paused && !snapshots_open && !menu_revealer.reveal_child) {
             if (view_name != null && view_name != "")
                 return _("%s – Paused").printf (view_name);
 
@@ -221,5 +227,15 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
 
     public void clear_snapshot (bool now) {
         view.clear_snapshot (now);
+    }
+
+    public void open_menu () {
+        menu_revealer.reveal_child = true;
+        menu_proxy.grab_focus ();
+    }
+
+    public void close_menu () {
+        menu_revealer.reveal_child = false;
+        view.grab_focus ();
     }
 }

@@ -65,6 +65,10 @@
     <file>display/glsl/platform/default.glsl</file>
     <file>display/glsl/platform/shared.glsl</file>
 
+    <file>display/overlay-menu/overlay-menu.css</file>
+    <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu.ui</file>
+    <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu-page.ui</file>
+
     <file preprocess="xml-stripblanks">display/display-page.ui</file>
     <file preprocess="xml-stripblanks">display/secondary-window.ui</file>
 
@@ -91,8 +95,10 @@
     <file preprocess="xml-stripblanks">platforms/master-system/master-system-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-64/nintendo-64-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
+    <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-overlay-menu.ui</file>
     <file>platforms/nintendo-ds/nintendo-ds.css</file>
     <file preprocess="xml-stripblanks">platforms/pc-engine/pc-engine-properties.ui</file>
+    <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-overlay-menu.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>
     <file>platforms/virtual-boy/virtual-boy.glsl</file>
     <file>platforms/wonderswan/wonderswan.css</file>

@@ -20,6 +20,9 @@ public class Highscore.GamepadController : Object {
     public string select_label { get; set; default = ""; }
     public string cancel_label { get; set; default = ""; }
 
+    public bool enabled { get; set; default = true; }
+    public bool disable_when_unfocused { get; set; default = true; }
+
     private ulong gamepad_type_id;
 
     private uint repeat_delay_cb_id;
@@ -48,6 +51,8 @@ public class Highscore.GamepadController : Object {
 
         widget.realize.connect (realize_cb);
         widget.unrealize.connect (unrealize_cb);
+
+        notify["enabled"].connect (check_input_enabled);
 
         if (widget.get_realized ())
             realize_cb ();
@@ -267,7 +272,10 @@ public class Highscore.GamepadController : Object {
             active = window.is_active;
         }
 
-        input_enabled = mapped && active && visible_dialog == null;
+        if (disable_when_unfocused)
+            input_enabled = enabled && mapped && active && visible_dialog == null;
+        else
+            input_enabled = enabled && mapped;
 
         if (input_enabled)
             return;

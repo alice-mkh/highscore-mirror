@@ -10,4 +10,21 @@ namespace Highscore.ResourceUtils {
             error ("Can't load resource '%s': %s", path, e.message);
         }
     }
+
+    public Menu load_menu (string path, string name = "menu") {
+        var builder = new Gtk.Builder.from_resource (path);
+        var menu = builder.get_object (name);
+
+        if (menu == null)
+            error ("Missing menu in %s", path);
+
+        if (!(menu is Menu)) {
+            error (
+                "Invalid menu type %s in %s",
+                menu.get_class ().get_name (), path
+            );
+        }
+
+        return menu as Menu;
+    }
 }
