@@ -6,7 +6,7 @@
     <property name="child">
       <object class="GtkMenuButton" id="button">
         <property name="always-show-arrow">True</property>
-        <property name="tooltip-text" translatable="yes">Switch Disc</property>
+        <property name="tooltip-text" bind-source="HighscoreMediaSwitcher" bind-property="tooltip"/>
         <property name="popover">
           <object class="GtkPopover">
             <style>

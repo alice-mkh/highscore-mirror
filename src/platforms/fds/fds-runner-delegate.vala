@@ -41,7 +41,7 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
         for (uint i = 0; i < n_sides; i++)
             sides += _("Side %c").printf ('A' + (int) i);
 
-        var switcher = new MediaSwitcher (FLOPPY, sides);
+        var switcher = new MediaSwitcher (FLOPPY, _("Switch Disk Side"), sides);
 
         switcher.track_fullscreen (view);
 
@@ -62,7 +62,7 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
         for (uint i = 0; i < n_sides; i++)
             sides += _("Side %c").printf ('A' + (int) i);
 
-        var switcher = new OverlayMenuMediaSwitcher ("fds", sides);
+        var switcher = new OverlayMenuMediaSwitcher ("fds", _("Switch Disk Side"), sides);
 
         bind_property ("side", switcher, "selected-media", SYNC_CREATE | BIDIRECTIONAL);
 

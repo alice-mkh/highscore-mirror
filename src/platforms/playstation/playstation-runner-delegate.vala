@@ -11,7 +11,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         for (int i = 0; i < n_discs; i++)
             discs += _("Disc %u").printf (i + 1);
 
-        var switcher = new MediaSwitcher (CD, discs);
+        var switcher = new MediaSwitcher (CD, _("Switch Disc"), discs);
 
         switcher.track_fullscreen (view);
 
@@ -32,7 +32,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         for (int i = 0; i < n_discs; i++)
             discs += _("Disc %u").printf (i + 1);
 
-        var switcher = new OverlayMenuMediaSwitcher ("psx", discs);
+        var switcher = new OverlayMenuMediaSwitcher ("psx", _("Switch Disc"), discs);
 
         runner.bind_property (
             "current-media", switcher, "selected-media", SYNC_CREATE | BIDIRECTIONAL

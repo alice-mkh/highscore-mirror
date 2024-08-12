@@ -12,7 +12,6 @@ runner/main.vala
 search-provider/platform-list.vala
 src/display/display-page.ui
 src/display/display-page.vala
-src/display/overlay-menu/overlay-menu-media-switcher.vala
 src/display/overlay-menu/overlay-menu.vala
 src/display/overlay-menu/overlay-menu.ui
 src/display/screenshot.vala
@@ -94,7 +93,6 @@ src/welcome/welcome-finish-page.ui
 src/welcome/welcome-library-page.ui
 src/welcome/welcome-library-page.vala
 src/welcome/welcome-start-page.ui
-src/widgets/media-switcher.ui
 src/application.vala
 src/controller-manager.vala
 src/main-window.ui

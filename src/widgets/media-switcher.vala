@@ -19,6 +19,7 @@ public class Highscore.MediaSwitcher : Adw.Bin {
     }
 
     public MediaType media_type { get; construct; }
+    public string tooltip { get; construct; }
     public string[] media { get; construct; }
     public uint selected_media { get; set; }
 
@@ -30,8 +31,8 @@ public class Highscore.MediaSwitcher : Adw.Bin {
     private Gtk.ListBoxRow[] rows;
     private Gtk.Image[] checks;
 
-    public MediaSwitcher (MediaType media_type, string[] media) {
-        Object (media_type: media_type, media: media);
+    public MediaSwitcher (MediaType media_type, string tooltip, string[] media) {
+        Object (media_type: media_type, tooltip: tooltip, media: media);
     }
 
     construct {

@@ -2,11 +2,12 @@
 
 public class Highscore.OverlayMenuMediaSwitcher : OverlayMenuAddin {
     public string prefix { get; construct; }
+    public string label { get; construct; }
     public string[] media { get; construct; }
     public uint selected_media { get; set; }
 
-    public OverlayMenuMediaSwitcher (string prefix, string[] media) {
-        Object (prefix: prefix, media: media);
+    public OverlayMenuMediaSwitcher (string prefix, string label, string[] media) {
+        Object (prefix: prefix, label: label, media: media);
     }
 
     construct {
@@ -19,7 +20,7 @@ public class Highscore.OverlayMenuMediaSwitcher : OverlayMenuAddin {
         submenu.append_section (null, section);
 
         section = new Menu ();
-        section.append_submenu (_("Switch Disc"), submenu);
+        section.append_submenu (label, submenu);
 
         var menu = new Menu ();
         menu.append_section (null, section);
