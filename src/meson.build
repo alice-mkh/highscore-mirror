@@ -190,6 +190,9 @@ highscore_sources = [
   'preferences/preferences-input-page.vala',
   'preferences/preferences-page.vala',
 
+  'properties/platform-properties.vala',
+  'properties/properties-dialog.vala',
+
   'runner/input/button-control.vala',
   'runner/input/button-handler.vala',
   'runner/input/control.vala',
@@ -279,8 +282,6 @@ highscore_sources = [
   'firmware.vala',
   'firmware-list.vala',
   'main-window.vala',
-  'platform-properties.vala',
-  'properties-dialog.vala',
   'runner-window.vala',
   'standalone-window.vala',
 

@@ -83,6 +83,8 @@ src/preferences/preferences-general-page.ui
 src/preferences/preferences-general-page.vala
 src/preferences/preferences-input-page.ui
 src/preferences/preferences-input-page.vala
+src/properties/properties-dialog.ui
+src/properties/properties-dialog.vala
 src/snapshot/snapshot-list.ui
 src/snapshot/snapshot-manager.vala
 src/snapshot/snapshot-row.ui
@@ -97,7 +99,5 @@ src/application.vala
 src/controller-manager.vala
 src/main-window.ui
 src/main-window.vala
-src/properties-dialog.ui
-src/properties-dialog.vala
 src/standalone-window.ui
 src/standalone-window.vala
