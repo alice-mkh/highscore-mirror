@@ -12,6 +12,9 @@ runner/main.vala
 search-provider/platform-list.vala
 src/display/display-page.ui
 src/display/display-page.vala
+src/display/overlay-menu/overlay-menu-media-switcher.vala
+src/display/overlay-menu/overlay-menu.vala
+src/display/overlay-menu/overlay-menu.ui
 src/display/screenshot.vala
 src/display/secondary-window.ui
 src/display/secondary-window.vala
@@ -56,6 +59,7 @@ src/platforms/nintendo-64/nintendo-64-properties.ui
 src/platforms/nintendo-64/nintendo-64-properties.vala
 src/platforms/nintendo-ds/nintendo-ds-controls.vala
 src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui
+src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui
 src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala
 src/platforms/pc-engine/pc-engine-controls.vala
 src/platforms/pc-engine/pc-engine-properties.ui
@@ -68,6 +72,7 @@ src/platforms/sg-1000/sg-1000-controls.vala
 src/platforms/sg-1000/sg-1000-runner-delegate.vala
 src/platforms/super-nes/super-nes-controls.vala
 src/platforms/virtual-boy/virtual-boy-controls.vala
+src/platforms/virtual-boy/virtual-boy-overlay-menu.ui
 src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui
 src/platforms/wonderswan/wonderswan-controls.vala
 src/platforms/wonderswan/wonderswan-orientation-button.vala
