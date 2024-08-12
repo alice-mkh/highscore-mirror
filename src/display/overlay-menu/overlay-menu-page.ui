@@ -22,7 +22,6 @@
     <child>
       <object class="GtkShortcutController">
         <property name="propagation-phase">capture</property>
-        <property name="scope">managed</property>
         <child>
           <object class="GtkShortcut">
             <property name="trigger">Escape</property>
