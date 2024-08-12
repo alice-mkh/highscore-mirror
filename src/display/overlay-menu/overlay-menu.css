@@ -79,11 +79,19 @@
 
 .overlay-menu-row > box {
   padding: 12px;
-  border-spacing: 12px;
+  border-spacing: 6px;
 }
 
-.overlay-menu page.has-header .overlay-menu-row:not(.header) > box {
-  padding-left: 48px; /* 12px + 24px + 12px */
+.overlay-menu-row > box > label {
+  padding: 0 6px;
+}
+
+.overlay-menu page.has-header .overlay-menu-row:not(.header) > box:dir(ltr) {
+  padding-left: 42px; /* 12px + 24px + 6px */
+}
+
+.overlay-menu page.has-header .overlay-menu-row:not(.header) > box:dir(rtl) {
+  padding-right: 42px; /* 12px + 24px + 6px */
 }
 
 .overlay-menu-row switch {
