@@ -247,6 +247,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     public async void save () {
         try {
             yield snapshot_manager.save_snapshot (runner, MARK_AS_AUTOLOAD);
+            reset_autosave ();
         } catch (Error e) {
             critical ("Failed to save state: %s", e.message);
             view.runner = null;
@@ -770,6 +771,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             Source.remove (save_timeout_cb_id);
             save_timeout_cb_id = 0;
         }
+    }
+
+    private inline void reset_autosave () {
+        stop_autosave ();
+        update_autosave ();
     }
 
     private void close_menu () {
