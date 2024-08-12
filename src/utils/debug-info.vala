@@ -184,7 +184,7 @@ namespace Highscore.DebugInfo {
         var platforms = PlatformRegister.get_register ().get_all_platforms ();
         foreach (var platform in platforms) {
             var register = CoreRegister.get_register ();
-            var cores = register.find_registrars_for_platform (platform.platform);
+            var cores = register.find_cores_for_platform (platform.platform);
 
             string[] core_names = {};
             foreach (var core in cores)

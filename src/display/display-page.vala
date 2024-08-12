@@ -455,7 +455,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         if (load_state)
             view.show_snapshot (snapshot);
 
-        var cores = CoreRegister.get_register ().find_registrars_for_platform (
+        var cores = CoreRegister.get_register ().find_cores_for_platform (
             game.platform.platform
         );
 

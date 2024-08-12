@@ -280,7 +280,6 @@ highscore_sources = [
   'application.vala',
   'controller-manager.vala',
   'core-register.vala',
-  'core-registrar.vala',
   'main-window.vala',
   'runner-window.vala',
   'standalone-window.vala',

@@ -440,7 +440,7 @@ public class Highscore.Application : Adw.Application {
             debug_info_filename = "highscore-debug-info.txt",
         };
 
-        var cores = CoreRegister.get_register ().get_registrars ();
+        var cores = CoreRegister.get_register ().get_cores ();
 
         foreach (var core in cores) {
             about.add_legal_section (

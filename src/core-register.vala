@@ -1,11 +1,61 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
+private errordomain Highscore.CoreError {
+    INVALID_CORE_DESCRIPTOR,
+    NOT_A_CORE,
+}
+
+private class Highscore.Core : Object {
+    public string filename { get; private set; }
+    public string name { get; private set; }
+    public string[] copyright { get; private set; }
+    public string license { get; private set; }
+
+    private Hs.Platform[] platforms;
+
+    public Core (string core_filename) throws CoreError {
+        assert (Module.supported ());
+
+        filename = core_filename;
+
+        try {
+            var keyfile_path = Path.build_filename (
+                Config.CORES_DIR,
+                @"$core_filename.highscore"
+            );
+
+            var keyfile = new KeyFile ();
+            keyfile.load_from_file (keyfile_path, KeyFileFlags.NONE);
+            name = keyfile.get_string ("Highscore", "Name");
+            copyright = keyfile.get_string_list ("Highscore", "Copyright");
+            license = keyfile.get_string ("Highscore", "License");
+            var platform_names = keyfile.get_string_list ("Highscore", "Platforms");
+
+            platforms = {};
+
+            foreach (var platform_name in platform_names)
+                platforms += Hs.Platform.get_from_name (platform_name);
+        }
+        catch (Error e) {
+            throw new CoreError.INVALID_CORE_DESCRIPTOR ("Invalid core descriptor: %s", e.message);
+        }
+    }
+
+    public Hs.Platform[] get_platforms () {
+        return platforms;
+    }
+
+    public static int compare (Core a, Core b) {
+        return a.name.collate (b.name);
+    }
+}
+
 private class Highscore.CoreRegister : Object {
     private static CoreRegister instance;
-    private HashTable<string, CoreRegistrar> core_registrars;
+    private HashTable<string, Core> cores;
 
     private CoreRegister () {
-        core_registrars = new HashTable<string, CoreRegistrar> (str_hash, str_equal);
+        cores = new HashTable<string, Core> (str_hash, str_equal);
 
         try {
             var directory = File.new_for_path (Config.CORES_DIR);
@@ -20,7 +70,7 @@ private class Highscore.CoreRegister : Object {
                 // Remove the ".highscore" suffix
                 name = name.substring (0, name.length - 10);
 
-                core_registrars[name] = new CoreRegistrar (name);
+                cores[name] = new Core (name);
             }
         }
         catch (Error e) {
@@ -35,30 +85,30 @@ private class Highscore.CoreRegister : Object {
         return instance;
     }
 
-    public CoreRegistrar[] get_registrars () {
-        var values = core_registrars.get_values ();
-        var result = new Gee.ArrayList<CoreRegistrar> ();
+    public Core[] get_cores () {
+        var values = cores.get_values ();
+        var result = new Gee.ArrayList<Core> ();
 
-        foreach (var registrar in values)
-            result.add (registrar);
+        foreach (var core in values)
+            result.add (core);
 
-        result.sort (CoreRegistrar.compare);
+        result.sort (Core.compare);
 
         return result.to_array ();
     }
 
-    public CoreRegistrar[] find_registrars_for_platform (Hs.Platform platform) {
-        var values = core_registrars.get_values ();
-        var result = new Gee.ArrayList<CoreRegistrar> ();
+    public Core[] find_cores_for_platform (Hs.Platform platform) {
+        var values = cores.get_values ();
+        var result = new Gee.ArrayList<Core> ();
 
-        foreach (var registrar in values) {
-            var platforms = registrar.get_platforms ();
+        foreach (var core in values) {
+            var platforms = core.get_platforms ();
 
             if (platform in platforms)
-                result.add (registrar);
+                result.add (core);
         }
 
-        result.sort (CoreRegistrar.compare);
+        result.sort (Core.compare);
 
         return result.to_array ();
     }
