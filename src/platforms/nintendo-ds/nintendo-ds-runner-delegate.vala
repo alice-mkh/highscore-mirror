@@ -2,10 +2,9 @@
 
 public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     public LayoutMode layout_mode { get; set; }
+    public bool flipped { get; set; }
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
-    public bool allow_rotation { get; set; }
-    public bool rotate_clockwise { get; set; }
 
     public LayoutMode last_layout_mode = VERTICAL;
 
@@ -28,10 +27,9 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
             settings, "layout-mode", this, "layout-mode", DEFAULT
         );
 
+        settings.bind ("flipped",            this, "flipped",            DEFAULT);
         settings.bind ("bottom-screen-left", this, "bottom-screen-left", DEFAULT);
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", DEFAULT);
-        settings.bind ("allow-rotation",     this, "allow-rotation",     DEFAULT);
-        settings.bind ("rotate-clockwise",   this, "rotate-clockwise",   DEFAULT);
     }
 
     public override async void before_load () throws Error {
@@ -91,24 +89,21 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
             "layout-mode", switcher, "layout-mode", SYNC_CREATE | BIDIRECTIONAL
         );
         bind_property (
+            "flipped", switcher, "flipped", SYNC_CREATE | BIDIRECTIONAL
+        );
+        bind_property (
             "bottom-screen-left", switcher, "bottom-screen-left", SYNC_CREATE | BIDIRECTIONAL
         );
         bind_property (
             "show-bottom-screen", switcher, "show-bottom-screen", SYNC_CREATE | BIDIRECTIONAL
-        );
-        bind_property (
-            "allow-rotation", switcher, "allow-rotation", SYNC_CREATE | BIDIRECTIONAL
-        );
-        bind_property (
-            "rotate-clockwise", switcher, "rotate-clockwise", SYNC_CREATE | BIDIRECTIONAL
         );
 
         return switcher;
     }
 
     public void swap_screens () {
-        if (layout_mode == VERTICAL && allow_rotation)
-            rotate_clockwise = !rotate_clockwise;
+        if (layout_mode == BOOK)
+            flipped = !flipped;
 
         if (layout_mode == SIDE_BY_SIDE)
             bottom_screen_left = !bottom_screen_left;

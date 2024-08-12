@@ -3,10 +3,9 @@
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui")]
 public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     public LayoutMode layout_mode { get; set; }
+    public bool flipped { get; set; }
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
-    public bool allow_rotation { get; set; }
-    public bool rotate_clockwise { get; set; }
 
     [GtkChild]
     private unowned Gtk.Revealer extra_button_revealer;
@@ -15,7 +14,7 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     [GtkChild]
     private unowned Gtk.Button screen_button;
     [GtkChild]
-    private unowned Gtk.Button rotate_button;
+    private unowned Gtk.Button flip_button;
     [GtkChild]
     private unowned Gtk.Button swap_button;
     [GtkChild]
@@ -25,7 +24,6 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
         update_state ();
 
         notify["layout-mode"].connect (update_state);
-        notify["allow-rotation"].connect (update_state);
 
         notify["show-bottom-screen"].connect (() => {
             if (show_bottom_screen)
@@ -39,8 +37,7 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
         install_property_action ("ds.layout-mode", "layout-mode");
         install_property_action ("ds.bottom-screen-left", "bottom-screen-left");
         install_property_action ("ds.toggle-screen", "show-bottom-screen");
-        install_property_action ("ds.allow-rotation", "allow-rotation");
-        install_property_action ("ds.rotate-clockwise", "rotate-clockwise");
+        install_property_action ("ds.flip", "flipped");
 
         install_action ("ds.swap-screens", null, widget => {
             var switcher = widget as LayoutSwitcher;
@@ -50,10 +47,9 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     }
 
     private void update_state () {
-        action_set_enabled ("ds.allow-rotation", layout_mode == VERTICAL);
         action_set_enabled ("ds.swap-screens", layout_mode == SEPARATE_WINDOWS);
 
-        bool show_rotate = layout_mode == VERTICAL && allow_rotation;
+        bool show_rotate = layout_mode == BOOK;
         bool show_toggle = layout_mode == SINGLE_SCREEN;
         bool show_swap = layout_mode == SIDE_BY_SIDE;
 
@@ -61,7 +57,7 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
         if (show_toggle)
             extra_button_stack.visible_child = screen_button;
         else if (show_rotate)
-            extra_button_stack.visible_child = rotate_button;
+            extra_button_stack.visible_child = flip_button;
         else if (show_swap)
             extra_button_stack.visible_child = swap_button;
     }

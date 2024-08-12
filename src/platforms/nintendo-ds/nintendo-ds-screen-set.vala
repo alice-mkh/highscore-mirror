@@ -7,8 +7,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public LayoutMode layout_mode { get; set; }
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
-    public bool allow_rotation { get; set; }
-    public bool rotate_clockwise { get; set; }
+    public bool flipped { get; set; }
 
     private Settings settings;
 
@@ -22,10 +21,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         notify["show-bottom-screen"].connect (() => {
             update_layout (true);
         });
-        notify["allow-rotation"].connect (() => {
-            update_layout (true);
-        });
-        notify["rotate-clockwise"].connect (() => {
+        notify["flipped"].connect (() => {
             update_layout (true);
         });
 
@@ -39,8 +35,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
 
         settings.bind ("bottom-screen-left", this, "bottom-screen-left", GET);
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", GET);
-        settings.bind ("allow-rotation",     this, "allow-rotation",     GET);
-        settings.bind ("rotate-clockwise",   this, "rotate-clockwise",   GET);
+        settings.bind ("flipped",            this, "flipped",            GET);
     }
 
     private void update_layout (bool animate) {
@@ -49,12 +44,14 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
 
         switch (layout_mode) {
             case VERTICAL:
-                if (allow_rotation && rotate_clockwise)
+                layout = new VerticalLayout (gap);
+                secondary_layout = null;
+                break;
+            case BOOK:
+                if (flipped)
                     layout = new VerticalLayout (gap, 90_DEG);
-                else if (allow_rotation)
-                    layout = new VerticalLayout (gap, 270_DEG);
                 else
-                    layout = new VerticalLayout (gap);
+                    layout = new VerticalLayout (gap, 270_DEG);
                 secondary_layout = null;
                 break;
             case SIDE_BY_SIDE:

@@ -23,10 +23,10 @@
                   </object>
                 </child>
                 <child>
-                  <object class="GtkButton" id="rotate_button">
+                  <object class="GtkButton" id="flip_button">
                     <property name="icon-name">screen-rotate-symbolic</property>
-                    <property name="tooltip-text" translatable="yes">Rotate</property>
-                    <property name="action-name">ds.rotate-clockwise</property>
+                    <property name="tooltip-text" translatable="yes">Flip</property>
+                    <property name="action-name">ds.flip</property>
                   </object>
                 </child>
                 <child>
@@ -59,6 +59,11 @@
         <attribute name="target">vertical</attribute>
       </item>
       <item>
+        <attribute name="label" translatable="yes">Book</attribute>
+        <attribute name="action">ds.layout-mode</attribute>
+        <attribute name="target">book</attribute>
+      </item>
+      <item>
         <attribute name="label" translatable="yes">Side by Side</attribute>
         <attribute name="action">ds.layout-mode</attribute>
         <attribute name="target">side-by-side</attribute>
@@ -75,11 +80,6 @@
       </item>
     </section>
     <section>
-      <item>
-        <attribute name="label" translatable="yes">Rotate</attribute>
-        <attribute name="action">ds.allow-rotation</attribute>
-        <attribute name="hidden-when">action-disabled</attribute>
-      </item>
       <item>
         <attribute name="label" translatable="yes">Swap Screens</attribute>
         <attribute name="action">ds.swap-screens</attribute>
