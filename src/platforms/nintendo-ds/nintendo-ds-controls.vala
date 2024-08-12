@@ -70,7 +70,7 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         global_controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_button (R3, "swap-screens");
+        gamepad_mapping.map_button (L2, "swap-screens");
         global_controller.default_gamepad_mapping = gamepad_mapping;
     }
 
