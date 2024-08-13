@@ -263,7 +263,6 @@ highscore_sources = [
   'utils/license-utils.vala',
   'utils/placeholder-model.vala',
   'utils/resource-utils.vala',
-  'utils/unicode.vala',
   'utils/widget-utils.vala',
 
   'welcome/welcome-dialog.vala',
