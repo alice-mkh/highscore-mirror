@@ -56,8 +56,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (L3,     _("L"));
         type.add_button (R3,     _("R"));
         type.add_button (HOME,   _("XBox"));
-        type.add_stick (LEFT,   _("L"));
-        type.add_stick (RIGHT,  _("R"));
+        type.add_stick (LEFT,    _("L"));
+        type.add_stick (RIGHT,   _("R"));
         type.select_button = SOUTH;
         type.cancel_button = EAST;
         xbox_360 = type;
@@ -80,8 +80,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (L3,     _("LS"));
         type.add_button (R3,     _("RS"));
         type.add_button (HOME,   _("XBox"));
-        type.add_stick (LEFT,   _("L"));
-        type.add_stick (RIGHT,  _("R"));
+        type.add_stick (LEFT,    _("L"));
+        type.add_stick (RIGHT,   _("R"));
         type.select_button = SOUTH;
         type.cancel_button = EAST;
         xbox_one = type;
@@ -104,8 +104,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (L3,     _("L3"));
         type.add_button (R3,     _("R3"));
         type.add_button (HOME,   _("8BitDo"));
-        type.add_stick (LEFT,   _("L"));
-        type.add_stick (RIGHT,  _("R"));
+        type.add_stick (LEFT,    _("L"));
+        type.add_stick (RIGHT,   _("R"));
         type.select_button = EAST;
         type.cancel_button = SOUTH;
         eight_bitdo = type;
@@ -128,8 +128,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (L3,     _("Left Stick"));
         type.add_button (R3,     _("Right Stick"));
         type.add_button (HOME,   _("HOME"));
-        type.add_stick (LEFT,   _("Left Stick"));
-        type.add_stick (RIGHT,  _("Right Stick"));
+        type.add_stick (LEFT,    _("Left Stick"));
+        type.add_stick (RIGHT,   _("Right Stick"));
         type.select_button = EAST;
         type.cancel_button = SOUTH;
         switch_pro = type;
@@ -152,8 +152,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (L3,     _("L3"));
         type.add_button (R3,     _("R3"));
         type.add_button (HOME,   _("PlayStation"));
-        type.add_stick (LEFT,   _("Left Stick"));
-        type.add_stick (RIGHT,  _("Right Stick"));
+        type.add_stick (LEFT,    _("Left Stick"));
+        type.add_stick (RIGHT,   _("Right Stick"));
 
         // Translators: Up until PS5 PlayStation controllers used the ⭕ button
         // as select and the ❌ button as cancel in Japan, and the other way
