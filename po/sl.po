@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-10 20:30+0000\n"
-"PO-Revision-Date: 2024-08-11 12:34+0200\n"
+"POT-Creation-Date: 2024-08-12 23:11+0000\n"
+"PO-Revision-Date: 2024-08-13 07:57+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -118,51 +118,39 @@ msgstr "Pak 4"
 msgid "Determines which controller accessory to use for player 4."
 msgstr "Določa, kateri dodatek konzole uporabiti za igralca 4."
 
-#: data/platforms/nintendo-ds.gschema.xml:13
+#: data/platforms/nintendo-ds.gschema.xml:14
 msgid "Layout Mode"
 msgstr "Način postavitve"
 
-#: data/platforms/nintendo-ds.gschema.xml:14
+#: data/platforms/nintendo-ds.gschema.xml:15
 msgid "Determines how to present the two Nintendo DS screens."
 msgstr "Določa, kako predstaviti dva zaslona Nintendo DS."
 
-#: data/platforms/nintendo-ds.gschema.xml:18
+#: data/platforms/nintendo-ds.gschema.xml:19
 msgid "Bottom Screen on the Left"
 msgstr "Spodnji zaslon na levi"
 
-#: data/platforms/nintendo-ds.gschema.xml:19
+#: data/platforms/nintendo-ds.gschema.xml:20
 msgid "Show bottom screen on the left in side-by-side mode."
 msgstr "Pokaže spodnji zaslon na levi v vzporednem načinu."
 
-#: data/platforms/nintendo-ds.gschema.xml:23
+#: data/platforms/nintendo-ds.gschema.xml:24
 msgid "Show Bottom Screen"
 msgstr "Pokaži spodnji zaslon"
 
-#: data/platforms/nintendo-ds.gschema.xml:24
+#: data/platforms/nintendo-ds.gschema.xml:25
 msgid ""
 "Show bottom screen instead of the top one when using single screen mode."
 msgstr ""
 "Pokaže spodnji zaslon namesto zgornjega, ko se uporablja način enega zaslona."
 
-#: data/platforms/nintendo-ds.gschema.xml:28
-msgid "Allow Rotation"
-msgstr "Dovoli sukanje"
-
 #: data/platforms/nintendo-ds.gschema.xml:29
-msgid "Rotate the screens when using vertical screens mode."
-msgstr "Zasuka zaslone, ko uporabljate način navpičnih zaslonov."
+msgid "Flipped"
+msgstr "Pokončno (prezrcaljeno)"
 
-#: data/platforms/nintendo-ds.gschema.xml:33
-msgid "Rotate Clockwise"
-msgstr "Zasukaj v smeri urinega kazalca"
-
-#: data/platforms/nintendo-ds.gschema.xml:34
-msgid ""
-"Rotate the screens clockwise instead of counterclockwise when using vertical "
-"screens mode with rotation enabled."
-msgstr ""
-"Zasukajte zaslone v smeri urinega kazalca namesto v nasprotni smeri urinega "
-"kazalca, ko uporabljate način navpičnih zaslonov z omogočenim vrtenjem."
+#: data/platforms/nintendo-ds.gschema.xml:30
+msgid "Whether to flip the screens when using book mode."
+msgstr "Ali želite preobrniti zaslone, ko uporabljate način knjige."
 
 #: data/platforms/pc-engine.gschema.xml:6
 #: src/platforms/pc-engine/pc-engine-properties.ui:11
@@ -182,6 +170,7 @@ msgid "Determines how to present the two Virtual Boy screens."
 msgstr "Določa, kako predstaviti dva zaslona Virtual Boy."
 
 #: data/platforms/virtual-boy.gschema.xml:18
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
 msgid "Gray Colors"
 msgstr "Sive barve"
@@ -260,7 +249,7 @@ msgid "Whether to load the last save state when starting a game."
 msgstr "Ali želite naložiti zadnje shranjeno stanje ob zagonu igre."
 
 #: data/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:150 src/snapshot/snapshot-row.vala:92
+#: src/snapshot/snapshot-manager.vala:170 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "Samodejno shranjevanje"
 
@@ -300,7 +289,7 @@ msgstr ""
 "»auto« (samodejno), »none« (brez), »keyboard« (tipkovnica) ali guid igralne "
 "konzole"
 
-#: data/app.drey.Highscore.gschema.xml:48 src/properties-dialog.ui:168
+#: data/app.drey.Highscore.gschema.xml:48 src/library/properties-dialog.ui:168
 msgid "Interframe Blending"
 msgstr "Zlivanje med sličicami"
 
@@ -544,8 +533,9 @@ msgid "Library"
 msgstr "Knjižnica"
 
 #: src/display/display-page.ui:92 src/display/display-page.ui:158
-#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:624
-#: src/library/library-page.vala:627
+#: src/display/overlay-menu/overlay-menu.vala:45
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
+#: src/library/library-page.vala:592
 msgid "Back"
 msgstr "Nazaj"
 
@@ -563,80 +553,80 @@ msgstr "Obnovi"
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
-#: src/display/display-page.ui:296 src/display/display-page.ui:324
+#: src/display/display-page.ui:312 src/display/display-page.ui:340
 msgid "_Reset"
 msgstr "Po_nastavi"
 
-#: src/display/display-page.ui:301 src/display/display-page.ui:329
+#: src/display/display-page.ui:317 src/display/display-page.ui:345
 msgid "_Snapshots"
 msgstr "Zajemi zaslonske slike"
 
-#: src/display/display-page.ui:308 src/display/display-page.ui:336
-#: src/display/secondary-window.ui:158
+#: src/display/display-page.ui:324 src/display/display-page.ui:352
+#: src/display/secondary-window.ui:170
 msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
-#: src/display/display-page.ui:315 src/display/display-page.ui:343
+#: src/display/display-page.ui:331 src/display/display-page.ui:359
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "_Lastnosti"
 
-#: src/display/display-page.ui:350 src/library/library-page.ui:298
+#: src/display/display-page.ui:366 src/library/library-page.ui:298
 #: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "_Odpri igro"
 
-#: src/display/display-page.ui:356 src/library/library-page.ui:310
+#: src/display/display-page.ui:372 src/library/library-page.ui:310
 #: src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "_Možnosti"
 
-#: src/display/display-page.ui:360 src/library/library-page.ui:314
+#: src/display/display-page.ui:376 src/library/library-page.ui:314
 #: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: src/display/display-page.ui:364 src/library/library-page.ui:318
+#: src/display/display-page.ui:380 src/library/library-page.ui:318
 #: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
 
-#: src/display/display-page.vala:314
+#: src/display/display-page.vala:332
 msgid "Failed to load save state"
 msgstr "Nalaganje shranjenega stanja ni uspelo"
 
-#: src/display/display-page.vala:406 src/display/display-page.vala:456
+#: src/display/display-page.vala:463 src/display/display-page.vala:517
 #: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:407
+#: src/display/display-page.vala:464
 msgid "No matching core found"
 msgstr "Ujemajoče se jedro ni najdeno"
 
-#: src/display/display-page.vala:424 src/display/secondary-window.vala:167
+#: src/display/display-page.vala:481 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:457
+#: src/display/display-page.vala:518
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:475
+#: src/display/display-page.vala:536
 msgid "Failed to load state"
 msgstr "Nalaganje shranjenega stanja ni uspelo"
 
-#: src/display/display-page.vala:551 src/display/secondary-window.vala:133
+#: src/display/display-page.vala:613 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:553 src/display/secondary-window.vala:135
+#: src/display/display-page.vala:615 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:577 src/display/secondary-window.vala:147
+#: src/display/display-page.vala:639 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -644,10 +634,50 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:606
+#: src/display/display-page.vala:674
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
+
+#: src/display/overlay-menu/overlay-menu.vala:44
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:585
+#: src/platforms/atari-2600/atari-2600-controls.vala:119
+#: src/platforms/atari-7800/atari-7800-controls.vala:66
+#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
+#: src/platforms/game-boy/game-boy-controls.vala:18
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
+#: src/platforms/nes/nes-controls.vala:20
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:72
+#: src/platforms/playstation/playstation-controls.vala:26
+#: src/platforms/super-nes/super-nes-controls.vala:24
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
+msgid "Select"
+msgstr "Izberi"
+
+#: src/display/overlay-menu/overlay-menu.ui:33
+msgid "_Resume"
+msgstr "Na_daljuj"
+
+#: src/display/overlay-menu/overlay-menu.ui:37
+msgid "R_eset"
+msgstr "P_onastavi"
+
+#: src/display/overlay-menu/overlay-menu.ui:43
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
+msgid "_Save"
+msgstr "_Shrani"
+
+#: src/display/overlay-menu/overlay-menu.ui:47
+#: src/snapshot/snapshot-list.ui:132
+msgid "_Load"
+msgstr "_Naloži"
+
+#: src/display/overlay-menu/overlay-menu.ui:56
+#: src/welcome/welcome-finish-page.ui:13
+msgid "_Close"
+msgstr "_Zapri"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
@@ -678,6 +708,7 @@ msgstr "Premakni palico vodoravno"
 
 #: src/gamepad/gamepad-map-stick-popover.vala:66
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
 msgid "Vertical"
 msgstr "Navpična"
 
@@ -872,22 +903,6 @@ msgstr "RS"
 msgid "8BitDo"
 msgstr "8BitDo"
 
-#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:620
-#: src/platforms/atari-2600/atari-2600-controls.vala:119
-#: src/platforms/atari-7800/atari-7800-controls.vala:66
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
-#: src/platforms/game-boy/game-boy-controls.vala:18
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
-#: src/platforms/nes/nes-controls.vala:20
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:72
-#: src/platforms/playstation/playstation-controls.vala:26
-#: src/platforms/super-nes/super-nes-controls.vala:24
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
-msgid "Select"
-msgstr "Izberi"
-
 #: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:150
 #: src/platforms/playstation/playstation-controls.vala:23
 msgid "L2"
@@ -1070,7 +1085,7 @@ msgstr "Poskusite drugačno iskanje"
 msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:504
+#: src/library/library-page.vala:21 src/library/library-page.vala:469
 msgid "All Games"
 msgstr "Vse igre"
 
@@ -1078,7 +1093,7 @@ msgstr "Vse igre"
 msgid "Firmware Missing"
 msgstr "Manjka strojna programska oprema"
 
-#: src/library/library-page.vala:410 src/welcome/welcome-library-page.vala:70
+#: src/library/library-page.vala:375 src/welcome/welcome-library-page.vala:70
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1087,16 +1102,87 @@ msgstr[1] "Najdena %u igra"
 msgstr[2] "Najdeni %u igri"
 msgstr[3] "Najdene %u igre"
 
-#: src/library/library-page.vala:494
+#: src/library/library-page.vala:459
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Pripone datotek iger: %s"
 
-#: src/library/library-page.vala:626
+#: src/library/library-page.vala:591
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
 msgstr "Zaženi"
+
+#: src/library/properties-dialog.ui:6 src/library/properties-dialog.ui:16
+msgid "Properties"
+msgstr "Lastnosti"
+
+#: src/library/properties-dialog.ui:63
+msgid "Remove Custom Cover"
+msgstr "Odstrani naslovnico po meri"
+
+#: src/library/properties-dialog.ui:83
+msgid "Set Custom Cover…"
+msgstr "Nastavi naslovnico po meri ..."
+
+#: src/library/properties-dialog.ui:120
+msgid "Edit Title…"
+msgstr "Uredi naslov …"
+
+#: src/library/properties-dialog.ui:154
+msgid "_Controls"
+msgstr "_Kontrolniki"
+
+#: src/library/properties-dialog.vala:65
+msgid "Edit Title"
+msgstr "Uredi naslov"
+
+#: src/library/properties-dialog.vala:66
+msgid "Enter a new title for this game"
+msgstr "Vnesite nov naslov za to igro"
+
+#: src/library/properties-dialog.vala:69
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:185
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:371
+#: src/snapshot/snapshot-row.vala:37
+msgid "_Cancel"
+msgstr "_Prekliči"
+
+#: src/library/properties-dialog.vala:70 src/snapshot/snapshot-row.ui:85
+#: src/snapshot/snapshot-row.vala:38
+msgid "_Rename"
+msgstr "_Preimenuj"
+
+#: src/library/properties-dialog.vala:80 src/snapshot/snapshot-row.vala:47
+msgid "Enter Name"
+msgstr "Vnesi ime"
+
+#: src/library/properties-dialog.vala:86
+msgid "Reset title"
+msgstr "Ponastavi naslov"
+
+#: src/library/properties-dialog.vala:125
+#, c-format
+msgid "Failed to rename game: %s"
+msgstr "Igre ni bilo mogoče preimenovati: %s"
+
+#: src/library/properties-dialog.vala:136
+msgid "Select Cover"
+msgstr "Izberite naslovnico"
+
+#: src/library/properties-dialog.vala:141
+msgid "Image Files"
+msgstr "Slikovne datoteke"
+
+#: src/library/properties-dialog.vala:165
+#, c-format
+msgid "Failed to set custom cover: %s"
+msgstr "Naslovnice ni bilo mogoče določiti: %s"
+
+#: src/library/properties-dialog.vala:177
+#, c-format
+msgid "Failed to remove custom cover: %s"
+msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
 
 #. There are two paddles for each slot, so there are twice as many players
 #: src/platforms/atari-2600/atari-2600-controls.vala:8
@@ -1267,9 +1353,15 @@ msgid "Option 2"
 msgstr "Možnost 2"
 
 #: src/platforms/fds/fds-runner-delegate.vala:42
+#: src/platforms/fds/fds-runner-delegate.vala:63
 #, c-format
 msgid "Side %c"
 msgstr "Stran %c"
+
+#: src/platforms/fds/fds-runner-delegate.vala:44
+#: src/platforms/fds/fds-runner-delegate.vala:65
+msgid "Switch Disk Side"
+msgstr "Preklopi stran diska"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
 #: src/platforms/game-boy/palette/game-boy-palette.vala:14
@@ -1375,10 +1467,6 @@ msgstr "Plast 1"
 msgid "Layer 2"
 msgstr "Plast 2"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
-msgid "_Save"
-msgstr "_Shrani"
-
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:100
 msgid "_Enter SGB Password…"
 msgstr "_Vnesi geslo SGB ..."
@@ -1400,12 +1488,6 @@ msgstr "Uredi paleto"
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:92
 msgid "Add Palette"
 msgstr "Dodaj paleto"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:185
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:371
-#: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:69
-msgid "_Cancel"
-msgstr "_Prekliči"
 
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:186
 msgid "_Enter"
@@ -1567,6 +1649,7 @@ msgstr "Igralec %u"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:43
 msgid "Swap Screens"
 msgstr "Zamenjaj zaslone"
 
@@ -1575,35 +1658,44 @@ msgid "Change Screen"
 msgstr "Zamenjaj zaslon"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:79
-#: src/platforms/wonderswan/wonderswan-controls.vala:105
-msgid "Rotate"
-msgstr "Zasukaj"
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:38
+msgid "Flip"
+msgstr "Preobrni"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:8
 msgid "Screen Layout"
 msgstr "Zaslonska razporeditev"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:62
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:16
+msgid "Book"
+msgstr "Knjiga"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:67
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:21
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:31
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:38
 msgid "Side by Side"
 msgstr "Eden ob drugem"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:67
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:72
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:26
 msgid "Single Screen"
 msgstr "Enojni zaslon"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:72
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:77
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:31
 msgid "Separate Windows"
 msgstr "Ločena okna"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
 msgid "Bottom Screen"
 msgstr "Spodnji zaslon"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
 msgid "Top Screen"
 msgstr "Zgornji zaslon"
 
@@ -1638,11 +1730,20 @@ msgstr "V"
 msgid "VI"
 msgstr "VI"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:13
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:13
+#: src/platforms/playstation/playstation-runner-delegate.vala:12
+#: src/platforms/playstation/playstation-runner-delegate.vala:33
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:12
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:33
 #, c-format
 msgid "Disc %u"
 msgstr "Disk %u"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:14
+#: src/platforms/playstation/playstation-runner-delegate.vala:35
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:14
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:35
+msgid "Switch Disc"
+msgstr "Preklopi disk"
 
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:20
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:20
@@ -1661,22 +1762,27 @@ msgstr "Levi tipkovnik D-pad"
 msgid "Right D-pad"
 msgstr "Desni tipkovnik D-pad"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:8
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:10
 msgid "Stereoscopic Mode"
 msgstr "Stereoskopski način"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:11
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:18
 msgid "Left Only"
 msgstr "Samo leva"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:16
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:23
 msgid "Right Only"
 msgstr "Samo desna"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:21
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:28
 msgid "Red & Blue"
 msgstr "Rdeča in modra"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:26
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:33
 msgid "Red & Cyan"
 msgstr "Rdeča in cianska"
@@ -1720,6 +1826,10 @@ msgstr "Y3"
 #: src/platforms/wonderswan/wonderswan-controls.vala:61
 msgid "Y4"
 msgstr "Y4"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:105
+msgid "Rotate"
+msgstr "Zasukaj"
 
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:29
 msgid "Rotate to Landscape"
@@ -1860,12 +1970,8 @@ msgstr "Shrani posnetek za začetek"
 msgid "_New Snapshot"
 msgstr "_Nov posnetek stanja"
 
-#: src/snapshot/snapshot-list.ui:132
-msgid "_Load"
-msgstr "_Naloži"
-
-#: src/snapshot/snapshot-manager.vala:168
-#: src/snapshot/snapshot-manager.vala:200
+#: src/snapshot/snapshot-manager.vala:188
+#: src/snapshot/snapshot-manager.vala:220
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Nov posnetek stanja %s"
@@ -1873,11 +1979,6 @@ msgstr "Nov posnetek stanja %s"
 #: src/snapshot/snapshot-row.ui:68
 msgid "More"
 msgstr "Dodatno"
-
-#: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
-#: src/properties-dialog.vala:70
-msgid "_Rename"
-msgstr "_Preimenuj"
 
 #: src/snapshot/snapshot-row.vala:31
 msgid "Enter a name for this snapshot"
@@ -1891,10 +1992,6 @@ msgstr "Vnesite novo ime za %s"
 #: src/snapshot/snapshot-row.vala:35
 msgid "Rename"
 msgstr "Preimenuj"
-
-#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:80
-msgid "Enter Name"
-msgstr "Vnesi ime"
 
 #. Translators: Time in locale format
 #: src/snapshot/snapshot-row.vala:118
@@ -1944,10 +2041,6 @@ msgstr "Naslednji"
 msgid "All Done"
 msgstr "Vse opravljeno"
 
-#: src/welcome/welcome-finish-page.ui:13
-msgid "_Close"
-msgstr "_Zapri"
-
 #: src/welcome/welcome-library-page.ui:15
 msgid "Set Library Folder"
 msgstr "Nastavite mapo knjižnice"
@@ -1976,10 +2069,6 @@ msgstr "Dobrodošli v Visok rezultat"
 #: src/welcome/welcome-start-page.ui:11
 msgid "_Continue"
 msgstr "_Nadaljuj"
-
-#: src/widgets/media-switcher.ui:9
-msgid "Switch Disc"
-msgstr "Preklopi disk"
 
 #: src/application.vala:33
 msgid "Launch the game with specified uid"
@@ -2040,61 +2129,6 @@ msgstr "Matej Urbančič <mateju@src@gnome.org>"
 #, c-format
 msgid "Auto (%s)"
 msgstr "Samodejno (%s)"
-
-#: src/properties-dialog.ui:6 src/properties-dialog.ui:16
-msgid "Properties"
-msgstr "Lastnosti"
-
-#: src/properties-dialog.ui:63
-msgid "Remove Custom Cover"
-msgstr "Odstrani naslovnico po meri"
-
-#: src/properties-dialog.ui:83
-msgid "Set Custom Cover…"
-msgstr "Nastavi naslovnico po meri ..."
-
-#: src/properties-dialog.ui:120
-msgid "Edit Title…"
-msgstr "Uredi naslov …"
-
-#: src/properties-dialog.ui:154
-msgid "_Controls"
-msgstr "_Kontrolniki"
-
-#: src/properties-dialog.vala:65
-msgid "Edit Title"
-msgstr "Uredi naslov"
-
-#: src/properties-dialog.vala:66
-msgid "Enter a new title for this game"
-msgstr "Vnesite nov naslov za to igro"
-
-#: src/properties-dialog.vala:86
-msgid "Reset title"
-msgstr "Ponastavi naslov"
-
-#: src/properties-dialog.vala:125
-#, c-format
-msgid "Failed to rename game: %s"
-msgstr "Igre ni bilo mogoče preimenovati: %s"
-
-#: src/properties-dialog.vala:136
-msgid "Select Cover"
-msgstr "Izberite naslovnico"
-
-#: src/properties-dialog.vala:141
-msgid "Image Files"
-msgstr "Slikovne datoteke"
-
-#: src/properties-dialog.vala:165
-#, c-format
-msgid "Failed to set custom cover: %s"
-msgstr "Naslovnice ni bilo mogoče določiti: %s"
-
-#: src/properties-dialog.vala:177
-#, c-format
-msgid "Failed to remove custom cover: %s"
-msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
 
 #: src/standalone-window.vala:116
 #, c-format
