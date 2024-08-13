@@ -301,6 +301,7 @@ highscore_deps = [
   dependency('librsvg-2.0'),
   dependency('libmirage'),
   valac.find_library('linux'),
+  valac.find_library('linux-ext', dirs: vapidir),
 ]
 
 resource_conf = configuration_data()

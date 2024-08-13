@@ -40,10 +40,10 @@ public class Highscore.Gamepad : Object {
         { "down",   "dpdown",        Linux.Input.BTN_DPAD_DOWN },
         { "left",   "dpleft",        Linux.Input.BTN_DPAD_LEFT },
         { "right",  "dpright",       Linux.Input.BTN_DPAD_RIGHT },
-        { "north",  "y",             Linux.Input.BTN_X },
-        { "south",  "a",             Linux.Input.BTN_A },
-        { "west",   "x",             Linux.Input.BTN_Y },
-        { "east",   "b",             Linux.Input.BTN_B },
+        { "north",  "y",             Linux.Input.BTN_NORTH },
+        { "south",  "a",             Linux.Input.BTN_SOUTH },
+        { "west",   "x",             Linux.Input.BTN_WEST },
+        { "east",   "b",             Linux.Input.BTN_EAST },
         { "select", "back",          Linux.Input.BTN_SELECT },
         { "start",  "start",         Linux.Input.BTN_START },
         { "l",      "leftshoulder",  Linux.Input.BTN_TL },
@@ -53,6 +53,7 @@ public class Highscore.Gamepad : Object {
         { "l3",     "leftstick",     Linux.Input.BTN_THUMBL },
         { "r3",     "rightstick",    Linux.Input.BTN_THUMBR },
         { "home",   "guide",         Linux.Input.BTN_MODE },
+        { "misc1",  "misc1",         Linux.Input.BTN_TRIGGER_HAPPY1 },
     };
 
     public const int N_BUTTONS = 17;
