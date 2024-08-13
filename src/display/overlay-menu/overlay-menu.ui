@@ -9,8 +9,6 @@
     </style>
     <property name="child">
       <object class="GtkBox">
-        <property name="margin-top" bind-source="HighscoreOverlayMenu" bind-property="top-inset" bind-flags="sync-create"/>
-        <property name="margin-bottom" bind-source="HighscoreOverlayMenu" bind-property="bottom-inset" bind-flags="sync-create"/>
         <property name="orientation">vertical</property>
         <child>
           <object class="GtkStack" id="page_stack">

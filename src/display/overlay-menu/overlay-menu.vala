@@ -11,8 +11,6 @@ public class Highscore.OverlayMenu : Adw.Bin {
 
     public unowned Runner runner { get; set; }
     public MenuModel menu_model { get; set; }
-    public int top_inset { get; set; }
-    public int bottom_inset { get; set; }
 
     private OverlayMenuPage current_page;
     private OverlayMenuPage root_page;

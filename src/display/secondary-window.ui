@@ -107,7 +107,8 @@
                         <property name="can-target">False</property>
                         <property name="transition-type">crossfade</property>
                         <property name="transition-duration">200</property>
-                        <property name="margin-top" bind-source="fullscreen_view" bind-property="top-bar-height"/>
+                        <property name="margin-top" bind-source="view" bind-property="top-inset"/>
+                        <property name="margin-bottom" bind-source="view" bind-property="bottom-inset"/>
                         <signal name="notify::child-revealed" handler="spinner_revealed_cb"/>
                         <property name="child">
                           <object class="AdwBin">
@@ -125,6 +126,8 @@
                       <object class="GtkRevealer" id="menu_revealer">
                         <property name="can-focus" bind-source="menu_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
                         <property name="can-target" bind-source="menu_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
+                        <property name="margin-top" bind-source="view" bind-property="top-inset"/>
+                        <property name="margin-bottom" bind-source="view" bind-property="bottom-inset"/>
                         <property name="transition-type">crossfade</property>
                         <property name="transition-duration">200</property>
                         <property name="reveal-child" bind-source="HighscoreSecondaryWindow" bind-property="menu-open" bind-flags="sync-create"/>
