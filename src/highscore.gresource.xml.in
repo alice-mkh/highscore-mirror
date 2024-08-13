@@ -68,6 +68,7 @@
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu.ui</file>
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu-page.ui</file>
     <file>display/overlay-menu/overlay-menu.css</file>
+    <file>display/overlay-menu/overlay-menu-hc.css</file>
 
     <file preprocess="xml-stripblanks">display/display-page.ui</file>
     <file preprocess="xml-stripblanks">display/secondary-window.ui</file>

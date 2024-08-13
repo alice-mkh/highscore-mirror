@@ -97,7 +97,7 @@ public class Highscore.OverlayMenuRow : Gtk.ListBoxRow {
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
-        if (!is_selected ()) {
+        if (!is_selected () || Adw.StyleManager.get_default ().high_contrast) {
             base.snapshot (snapshot);
             return;
         }
