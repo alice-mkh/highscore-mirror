@@ -12,10 +12,6 @@ public class Highscore.GamepadController : Object {
     public signal void home ();
 
     public Gtk.Widget widget { get; construct; }
-    public GamepadType? gamepad_type { get; private set; }
-    public Gamepad? gamepad { get; private set; }
-
-    public bool has_used { get; private set; }
 
     public string select_label { get; set; default = ""; }
     public string cancel_label { get; set; default = ""; }
@@ -23,24 +19,55 @@ public class Highscore.GamepadController : Object {
     public bool enabled { get; set; default = true; }
     public bool disable_when_unfocused { get; set; default = true; }
 
+    public Gamepad? main_gamepad { get; private set; }
+    public GamepadType? main_gamepad_type { get; private set; }
+
     private ulong gamepad_type_id;
 
     private uint repeat_delay_cb_id;
     private uint repeat_cb_id;
 
-    private bool dpad_pressed[InputDirection.N_DIRECTIONS];
+    private enum Button {
+        SELECT,
+        CANCEL,
+        HOME,
+    }
 
-    private InputDirection? stick_direction;
-    private double stick_distance;
+    private const int N_BUTTONS = 3;
+
+    private class PlayerData {
+        public uint index;
+        public Gamepad gamepad;
+        public bool dpad_pressed[InputDirection.N_DIRECTIONS];
+        public bool button_pressed[N_BUTTONS];
+        public bool stick_active;
+        public double stick_x;
+        public double stick_y;
+    }
+
+    private PlayerData player_data[ControllerManager.N_PLAYERS];
 
     private bool input_enabled;
+    private ControllerManager manager;
 
     public GamepadController (Gtk.Widget widget) {
         Object (widget: widget);
     }
 
     construct {
-        GamepadManager.get_instance ().notify["main-gamepad"].connect (update_main_gamepad);
+        manager = ControllerManager.get_instance ();
+
+        manager.controller_changed.connect (controller_changed_cb);
+
+        for (uint i = 0; i < player_data.length; i++) {
+            player_data[i] = new PlayerData ();
+            player_data[i].index = i;
+
+            var gamepad = manager.get_gamepad (i);
+
+            if (gamepad != null)
+                set_gamepad (i, gamepad);
+        }
 
         update_main_gamepad ();
 
@@ -61,101 +88,123 @@ public class Highscore.GamepadController : Object {
     }
 
     ~GamepadController () {
-        GamepadManager.get_instance ().notify["main-gamepad"].disconnect (update_main_gamepad);
-
         widget.map.disconnect (check_input_enabled);
         widget.unmap.disconnect (check_input_enabled);
 
         widget.realize.disconnect (realize_cb);
         widget.unrealize.disconnect (unrealize_cb);
+
+        manager.controller_changed.connect (controller_changed_cb);
     }
 
     protected override void dispose () {
         if (gamepad_type_id > 0) {
-            gamepad.disconnect (gamepad_type_id);
+            main_gamepad.disconnect (gamepad_type_id);
             gamepad_type_id = 0;
         }
 
         base.dispose ();
     }
 
-    private void update_main_gamepad () {
-        if (gamepad != null) {
-            if (gamepad_type_id > 0) {
-                gamepad.disconnect (gamepad_type_id);
-                gamepad_type_id = 0;
-            }
-
-            gamepad_type = null;
-            gamepad_type_id = 0;
-
-            gamepad.button_pressed.disconnect (button_pressed_cb);
-            gamepad.button_released.disconnect (button_released_cb);
-            gamepad.stick_moved.disconnect (stick_moved_cb);
-
-            widget.remove_css_class ("gamepad-available");
+    private PlayerData find_player_data (Gamepad gamepad) {
+        for (uint i = 0; i < player_data.length; i++) {
+            if (player_data[i].gamepad == gamepad)
+                return player_data[i];
         }
 
-        gamepad = GamepadManager.get_instance ().main_gamepad;
-
-        if (gamepad != null) {
-            gamepad_type_id = gamepad.notify["gamepad-type"].connect (() => {
-                gamepad_type = gamepad.gamepad_type;
-            });
-
-            gamepad_type = gamepad.gamepad_type;
-
-            gamepad.button_pressed.connect (button_pressed_cb);
-            gamepad.button_released.connect (button_released_cb);
-            gamepad.stick_moved.connect (stick_moved_cb);
-
-            widget.add_css_class ("gamepad-available");
-        }
+        assert_not_reached ();
     }
 
-    private void button_pressed_cb (Gamepad.Button button) {
+    private bool get_button_pressed (Button button) {
+        foreach (var data in player_data) {
+            if (data.gamepad == null)
+                continue;
+
+            if (data.button_pressed[button])
+                return true;
+        }
+
+        return false;
+    }
+
+    private void button_pressed_cb (Gamepad gamepad, Gamepad.Button button) {
         if (!input_enabled)
             return;
 
         foreach (var dir in InputDirection.all ()) {
             if (button == dir.get_button ()) {
-                if (dpad_pressed[dir])
+                var data = find_player_data (gamepad);
+
+                if (data.dpad_pressed[dir])
                     return;
 
                 navigate (dir);
                 start_repeat_delay ();
-                dpad_pressed[dir] = true;
+                data.dpad_pressed[dir] = true;
                 break;
             }
         }
+
+
+        if (button == gamepad.gamepad_type.select_button) {
+            var data = find_player_data (gamepad);
+            data.button_pressed[Button.SELECT] = true;
+            return;
+        }
+
+        if (button == gamepad.gamepad_type.cancel_button) {
+            var data = find_player_data (gamepad);
+            data.button_pressed[Button.CANCEL] = true;
+            return;
+        }
+
+        if (button == HOME) {
+            var data = find_player_data (gamepad);
+            data.button_pressed[Button.HOME] = true;
+            return;
+        }
     }
 
-    private void button_released_cb (Gamepad.Button button) {
+    private void button_released_cb (Gamepad gamepad, Gamepad.Button button) {
         if (!input_enabled)
             return;
 
         foreach (var dir in InputDirection.all ()) {
             if (button == dir.get_button ()) {
-                if (!dpad_pressed[dir])
+                var data = find_player_data (gamepad);
+
+                if (!data.dpad_pressed[dir])
                     return;
 
-                dpad_pressed[dir] = false;
+                data.dpad_pressed[dir] = false;
                 break;
             }
         }
 
-        if (button == gamepad_type.select_button) {
-            select ();
+        if (button == gamepad.gamepad_type.select_button) {
+            var data = find_player_data (gamepad);
+            data.button_pressed[Button.SELECT] = false;
+
+            if (!get_button_pressed (SELECT))
+                select ();
             return;
         }
 
-        if (button == gamepad_type.cancel_button) {
-            cancel ();
+        if (button == gamepad.gamepad_type.cancel_button) {
+            var data = find_player_data (gamepad);
+            data.button_pressed[Button.CANCEL] = false;
+
+            if (!get_button_pressed (CANCEL))
+                cancel ();
             return;
         }
 
         if (button == HOME) {
-            home ();
+            var data = find_player_data (gamepad);
+            data.button_pressed[Button.HOME] = false;
+
+            if (!get_button_pressed (HOME))
+                home ();
             return;
         }
 
@@ -165,28 +214,22 @@ public class Highscore.GamepadController : Object {
         }
     }
 
-    private void stick_moved_cb (Gamepad.Stick stick, double x, double y) {
+    private void stick_moved_cb (Gamepad gamepad, Gamepad.Stick stick, double x, double y) {
         if (!input_enabled)
             return;
 
-        double distance = Math.sqrt (x * x + y * y);
-        double angle = Math.atan2 (y, x);
+        var data = find_player_data (gamepad);
 
+        double distance = Math.sqrt (x * x + y * y);
         if (distance < STICK_DEADZONE) {
-            stick_direction = null;
-            stick_distance = 0;
+            data.stick_x = data.stick_y = 0;
+            data.stick_active = false;
             return;
         }
 
-        foreach (var dir in InputDirection.all ()) {
-            if (AnalogUtils.is_pointing_at_direction (angle, 0, dir)) {
-                stick_direction = dir;
-                break;
-            }
-        }
-
-        // Normalize to [0-1]
-        stick_distance = (distance - STICK_DEADZONE) / (1 - STICK_DEADZONE);
+        data.stick_x = x;
+        data.stick_y = y;
+        data.stick_active = true;
 
         start_repeat ();
     }
@@ -213,6 +256,43 @@ public class Highscore.GamepadController : Object {
 
     private void repeat_cb () {
         int duration = REPEAT_INTERVAL_FAST;
+
+        bool dpad_pressed[InputDirection.N_DIRECTIONS];
+        double stick_x = 0, stick_y = 0;
+        int stick_gamepads = 0;
+
+        foreach (var data in player_data) {
+            if (data.gamepad == null)
+                continue;
+
+            foreach (var dir in InputDirection.all ()) {
+                if (data.dpad_pressed[dir])
+                    dpad_pressed[dir] = true;
+            }
+
+            if (data.stick_active) {
+                stick_x += data.stick_x;
+                stick_y += data.stick_y;
+                stick_gamepads++;
+            }
+        }
+
+        stick_x /= stick_gamepads;
+        stick_y /= stick_gamepads;
+
+        double distance = Math.sqrt (stick_x * stick_x + stick_y * stick_y);
+        double angle = Math.atan2 (stick_y, stick_x);
+        InputDirection? stick_direction = null;
+
+        foreach (var dir in InputDirection.all ()) {
+            if (AnalogUtils.is_pointing_at_direction (angle, 0, dir)) {
+                stick_direction = dir;
+                break;
+            }
+        }
+
+        // Normalize to [0-1]
+        double stick_distance = (distance - STICK_DEADZONE) / (1 - STICK_DEADZONE);
 
         if (stick_direction != null) {
             navigate (stick_direction);
@@ -280,11 +360,15 @@ public class Highscore.GamepadController : Object {
         if (input_enabled)
             return;
 
-        foreach (var dir in InputDirection.all ())
-            dpad_pressed[dir] = false;
+        foreach (var data in player_data) {
+            foreach (var dir in InputDirection.all ())
+                data.dpad_pressed[dir] = false;
 
-        stick_direction = null;
-        stick_distance = 0;
+            for (int i = 0; i < N_BUTTONS; i++)
+                data.button_pressed[i] = false;
+
+            data.stick_x = data.stick_y = 0;
+        }
 
         if (repeat_delay_cb_id > 0) {
             Source.remove (repeat_delay_cb_id);
@@ -295,5 +379,64 @@ public class Highscore.GamepadController : Object {
             Source.remove (repeat_cb_id);
             repeat_cb_id = 0;
         }
+    }
+
+    private void controller_changed_cb (uint p) {
+        set_gamepad (p, manager.get_gamepad (p));
+
+        update_main_gamepad ();
+    }
+
+    private void set_gamepad (uint p, Gamepad? gamepad) {
+        var prev_gamepad = player_data[p].gamepad;
+        if (prev_gamepad != null) {
+            prev_gamepad.button_pressed.disconnect (button_pressed_cb);
+            prev_gamepad.button_released.disconnect (button_released_cb);
+            prev_gamepad.stick_moved.disconnect (stick_moved_cb);
+
+            for (int i = 0; i < N_BUTTONS; i++)
+                player_data[p].button_pressed[i] = false;
+        }
+
+        player_data[p].gamepad = gamepad;
+
+        if (gamepad != null) {
+            gamepad.button_pressed.connect (button_pressed_cb);
+            gamepad.button_released.connect (button_released_cb);
+            gamepad.stick_moved.connect (stick_moved_cb);
+        }
+    }
+
+    private void update_main_gamepad () {
+        Gamepad? new_main_gamepad = null;
+
+        for (int i = 0; i < player_data.length; i++) {
+            if (player_data[i].gamepad != null) {
+                new_main_gamepad = player_data[i].gamepad;
+                break;
+            }
+        }
+
+        if (main_gamepad != null) {
+            main_gamepad.disconnect (gamepad_type_id);
+            gamepad_type_id = 0;
+        }
+
+        main_gamepad = new_main_gamepad;
+
+        if (main_gamepad != null) {
+            gamepad_type_id = main_gamepad.notify["gamepad-type"].connect (() => {
+                main_gamepad_type = main_gamepad.gamepad_type;
+            });
+
+            main_gamepad_type = main_gamepad.gamepad_type;
+        } else {
+            main_gamepad_type = null;
+        }
+
+        if (main_gamepad != null)
+            widget.add_css_class ("gamepad-available");
+        else
+            widget.remove_css_class ("gamepad-available");
     }
 }

@@ -444,7 +444,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         update_empty_stack (filter_model);
 
-        if (gamepad_hint_bar.controller.gamepad != null)
+        if (gamepad_hint_bar.controller.main_gamepad != null)
             focus_grid ();
     }
 

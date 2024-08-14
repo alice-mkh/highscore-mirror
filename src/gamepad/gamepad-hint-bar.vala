@@ -27,7 +27,7 @@ public class Highscore.GamepadHintBar : Adw.Bin {
                 return;
 
             if (controller != null) {
-                controller.notify["gamepad-type"].disconnect (update_ui);
+                controller.notify["main-gamepad-type"].disconnect (update_ui);
 
                 action_bar.revealed = false;
             }
@@ -35,7 +35,7 @@ public class Highscore.GamepadHintBar : Adw.Bin {
             _controller = value;
 
             if (controller != null) {
-                controller.notify["gamepad-type"].connect (update_ui);
+                controller.notify["main-gamepad-type"].connect (update_ui);
 
                 update_ui ();
             }
@@ -75,7 +75,7 @@ public class Highscore.GamepadHintBar : Adw.Bin {
     }
 
     private void update_ui () {
-        var gamepad_type = controller.gamepad_type;
+        var gamepad_type = controller.main_gamepad_type;
 
         if (gamepad_type == null) {
             action_bar.revealed = false;
