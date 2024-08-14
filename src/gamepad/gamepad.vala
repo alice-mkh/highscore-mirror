@@ -13,7 +13,8 @@ public class Highscore.Gamepad : Object {
 
     public enum Button {
         UP, DOWN, LEFT, RIGHT, NORTH, SOUTH, WEST, EAST,
-        SELECT, START, L, R, L2, R2, L3, R3, HOME;
+        SELECT, START, L, R, L2, R2, L3, R3, L4, R4, L5, R5,
+        HOME, TOUCHPAD, MISC1, MISC2, MISC3, MISC4, MISC5, MISC6;
 
         public string get_id () {
             return BUTTON_DATA[this].id;
@@ -30,33 +31,44 @@ public class Highscore.Gamepad : Object {
         public static Button[] all () {
             return {
                 UP, DOWN, LEFT, RIGHT, NORTH, SOUTH, WEST, EAST,
-                SELECT, START, L, R, L2, R2, L3, R3, HOME,
+                SELECT, START, L, R, L2, R2, L3, R3, L4, R4, L5, R5,
+                HOME, TOUCHPAD, MISC1, MISC2, MISC3, MISC4, MISC5, MISC6,
             };
         }
     }
 
     private const ButtonData[] BUTTON_DATA = {
-        { "up",     "dpup",          Linux.Input.BTN_DPAD_UP },
-        { "down",   "dpdown",        Linux.Input.BTN_DPAD_DOWN },
-        { "left",   "dpleft",        Linux.Input.BTN_DPAD_LEFT },
-        { "right",  "dpright",       Linux.Input.BTN_DPAD_RIGHT },
-        { "north",  "y",             Linux.Input.BTN_NORTH },
-        { "south",  "a",             Linux.Input.BTN_SOUTH },
-        { "west",   "x",             Linux.Input.BTN_WEST },
-        { "east",   "b",             Linux.Input.BTN_EAST },
-        { "select", "back",          Linux.Input.BTN_SELECT },
-        { "start",  "start",         Linux.Input.BTN_START },
-        { "l",      "leftshoulder",  Linux.Input.BTN_TL },
-        { "r",      "rightshoulder", Linux.Input.BTN_TR },
-        { "l2",     "lefttrigger",   Linux.Input.BTN_TL2 },
-        { "r2",     "righttrigger",  Linux.Input.BTN_TR2 },
-        { "l3",     "leftstick",     Linux.Input.BTN_THUMBL },
-        { "r3",     "rightstick",    Linux.Input.BTN_THUMBR },
-        { "home",   "guide",         Linux.Input.BTN_MODE },
-        { "misc1",  "misc1",         Linux.Input.BTN_TRIGGER_HAPPY1 },
+        { "up",       "dpup",          Linux.Input.BTN_DPAD_UP },
+        { "down",     "dpdown",        Linux.Input.BTN_DPAD_DOWN },
+        { "left",     "dpleft",        Linux.Input.BTN_DPAD_LEFT },
+        { "right",    "dpright",       Linux.Input.BTN_DPAD_RIGHT },
+        { "north",    "y",             Linux.Input.BTN_NORTH },
+        { "south",    "a",             Linux.Input.BTN_SOUTH },
+        { "west",     "x",             Linux.Input.BTN_WEST },
+        { "east",     "b",             Linux.Input.BTN_EAST },
+        { "select",   "back",          Linux.Input.BTN_SELECT },
+        { "start",    "start",         Linux.Input.BTN_START },
+        { "l",        "leftshoulder",  Linux.Input.BTN_TL },
+        { "r",        "rightshoulder", Linux.Input.BTN_TR },
+        { "l2",       "lefttrigger",   Linux.Input.BTN_TL2 },
+        { "r2",       "righttrigger",  Linux.Input.BTN_TR2 },
+        { "l3",       "leftstick",     Linux.Input.BTN_THUMBL },
+        { "r3",       "rightstick",    Linux.Input.BTN_THUMBR },
+        { "l4",       "paddle2",       Linux.Input.BTN_TRIGGER_HAPPY8 },
+        { "r4",       "paddle1",       Linux.Input.BTN_TRIGGER_HAPPY7 },
+        { "l5",       "paddle4",       Linux.Input.BTN_TRIGGER_HAPPY10 },
+        { "r5",       "paddle3",       Linux.Input.BTN_TRIGGER_HAPPY9 },
+        { "home",     "guide",         Linux.Input.BTN_MODE },
+        { "touchpad", "touchpad",      Linux.Input.BTN_TRIGGER_HAPPY11 },
+        { "misc1",    "misc1",         Linux.Input.BTN_TRIGGER_HAPPY1 },
+        { "misc2",    "misc2",         Linux.Input.BTN_TRIGGER_HAPPY2 },
+        { "misc3",    "misc3",         Linux.Input.BTN_TRIGGER_HAPPY3 },
+        { "misc4",    "misc4",         Linux.Input.BTN_TRIGGER_HAPPY4 },
+        { "misc5",    "misc5",         Linux.Input.BTN_TRIGGER_HAPPY5 },
+        { "misc6",    "misc6",         Linux.Input.BTN_TRIGGER_HAPPY6 },
     };
 
-    public const int N_BUTTONS = 17;
+    public const int N_BUTTONS = 28;
 
     private struct StickData {
         string id;
