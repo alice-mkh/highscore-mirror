@@ -103,6 +103,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (R2,     _("R2"));
         type.add_button (L3,     _("L3"));
         type.add_button (R3,     _("R3"));
+        type.add_button (L4,     _("P2"));
+        type.add_button (R4,     _("P1"));
         type.add_button (HOME,   _("8BitDo"));
         type.add_stick (LEFT,    _("L"));
         type.add_stick (RIGHT,   _("R"));
