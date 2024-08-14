@@ -31,13 +31,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         manager = ControllerManager.get_instance ();
         subtitle = manager.get_display_string (player);
 
-        manager.controller_changed.connect (p => {
-            if (p != player)
-                return;
-
-            subtitle = manager.get_display_string (player);
-            update_checkmarks ();
-        });
+        manager.controller_changed.connect (controller_changed);
 
         popover = new Gtk.Popover ();
         popover.add_css_class ("menu");
@@ -112,6 +106,16 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
 
         gamepad_manager.gamepad_added.disconnect (gamepad_added);
         gamepad_manager.gamepad_forgotten.disconnect (gamepad_forgotten);
+
+        manager.controller_changed.disconnect (controller_changed);
+    }
+
+    private void controller_changed (uint p) {
+        if (p != player)
+            return;
+
+        subtitle = manager.get_display_string (player);
+        update_checkmarks ();
     }
 
     private void gamepad_added (Gamepad gamepad) {
