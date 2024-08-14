@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-10 20:30+0000\n"
-"PO-Revision-Date: 2024-08-11 19:14+0800\n"
+"POT-Creation-Date: 2024-08-12 23:11+0000\n"
+"PO-Revision-Date: 2024-08-14 16:10+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -117,48 +117,38 @@ msgstr "包 4"
 msgid "Determines which controller accessory to use for player 4."
 msgstr "决定为玩家 4 使用哪个控制器配件。"
 
-#: data/platforms/nintendo-ds.gschema.xml:13
+#: data/platforms/nintendo-ds.gschema.xml:14
 msgid "Layout Mode"
 msgstr "布局模式"
 
-#: data/platforms/nintendo-ds.gschema.xml:14
+#: data/platforms/nintendo-ds.gschema.xml:15
 msgid "Determines how to present the two Nintendo DS screens."
 msgstr "决定如何呈现两块 NDS 屏幕。"
 
-#: data/platforms/nintendo-ds.gschema.xml:18
+#: data/platforms/nintendo-ds.gschema.xml:19
 msgid "Bottom Screen on the Left"
 msgstr "底部屏幕在左侧"
 
-#: data/platforms/nintendo-ds.gschema.xml:19
+#: data/platforms/nintendo-ds.gschema.xml:20
 msgid "Show bottom screen on the left in side-by-side mode."
 msgstr "在并排模式中将底部屏幕显示在左侧。"
 
-#: data/platforms/nintendo-ds.gschema.xml:23
+#: data/platforms/nintendo-ds.gschema.xml:24
 msgid "Show Bottom Screen"
 msgstr "显示底部屏幕"
 
-#: data/platforms/nintendo-ds.gschema.xml:24
+#: data/platforms/nintendo-ds.gschema.xml:25
 msgid ""
 "Show bottom screen instead of the top one when using single screen mode."
 msgstr "使用单屏幕模式时显示底部屏幕而不是顶部屏幕。"
 
-#: data/platforms/nintendo-ds.gschema.xml:28
-msgid "Allow Rotation"
-msgstr "允许旋转"
-
 #: data/platforms/nintendo-ds.gschema.xml:29
-msgid "Rotate the screens when using vertical screens mode."
-msgstr "使用竖向屏幕模式时旋转屏幕。"
+msgid "Flipped"
+msgstr "已翻转"
 
-#: data/platforms/nintendo-ds.gschema.xml:33
-msgid "Rotate Clockwise"
-msgstr "顺时针旋转"
-
-#: data/platforms/nintendo-ds.gschema.xml:34
-msgid ""
-"Rotate the screens clockwise instead of counterclockwise when using vertical "
-"screens mode with rotation enabled."
-msgstr "使用竖向屏幕模式且启用旋转时将屏幕顺时针旋转而不是逆时针旋转。"
+#: data/platforms/nintendo-ds.gschema.xml:30
+msgid "Whether to flip the screens when using book mode."
+msgstr "使用书籍模式时是否翻转屏幕。"
 
 #: data/platforms/pc-engine.gschema.xml:6
 #: src/platforms/pc-engine/pc-engine-properties.ui:11
@@ -178,6 +168,7 @@ msgid "Determines how to present the two Virtual Boy screens."
 msgstr "决定如何呈现两块 Virtual Boy 屏幕。"
 
 #: data/platforms/virtual-boy.gschema.xml:18
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
 msgid "Gray Colors"
 msgstr "灰度颜色"
@@ -253,7 +244,7 @@ msgid "Whether to load the last save state when starting a game."
 msgstr "启动游戏时是否加载上次保存的状态。"
 
 #: data/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:150 src/snapshot/snapshot-row.vala:92
+#: src/snapshot/snapshot-manager.vala:170 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "自动保存"
 
@@ -292,7 +283,7 @@ msgstr ""
 "用于每个玩家的控制器，为一个字符串数组。可用的值"
 "为：“auto”、“none”、“keyboard”或游戏手柄的 guid"
 
-#: data/app.drey.Highscore.gschema.xml:48 src/properties-dialog.ui:168
+#: data/app.drey.Highscore.gschema.xml:48 src/library/properties-dialog.ui:168
 msgid "Interframe Blending"
 msgstr "帧间混合"
 
@@ -534,8 +525,9 @@ msgid "Library"
 msgstr "游戏库"
 
 #: src/display/display-page.ui:92 src/display/display-page.ui:158
-#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:624
-#: src/library/library-page.vala:627
+#: src/display/overlay-menu/overlay-menu.vala:45
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
+#: src/library/library-page.vala:592
 msgid "Back"
 msgstr "返回"
 
@@ -553,80 +545,80 @@ msgstr "还原"
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/display/display-page.ui:296 src/display/display-page.ui:324
+#: src/display/display-page.ui:312 src/display/display-page.ui:340
 msgid "_Reset"
 msgstr "重置(_R)"
 
-#: src/display/display-page.ui:301 src/display/display-page.ui:329
+#: src/display/display-page.ui:317 src/display/display-page.ui:345
 msgid "_Snapshots"
 msgstr "快照(_S)"
 
-#: src/display/display-page.ui:308 src/display/display-page.ui:336
-#: src/display/secondary-window.ui:158
+#: src/display/display-page.ui:324 src/display/display-page.ui:352
+#: src/display/secondary-window.ui:170
 msgid "_Screenshot"
 msgstr "截图(_S)"
 
-#: src/display/display-page.ui:315 src/display/display-page.ui:343
+#: src/display/display-page.ui:331 src/display/display-page.ui:359
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "属性(_P)"
 
-#: src/display/display-page.ui:350 src/library/library-page.ui:298
+#: src/display/display-page.ui:366 src/library/library-page.ui:298
 #: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "打开游戏(_O)"
 
-#: src/display/display-page.ui:356 src/library/library-page.ui:310
+#: src/display/display-page.ui:372 src/library/library-page.ui:310
 #: src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.ui:360 src/library/library-page.ui:314
+#: src/display/display-page.ui:376 src/library/library-page.ui:314
 #: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.ui:364 src/library/library-page.ui:318
+#: src/display/display-page.ui:380 src/library/library-page.ui:318
 #: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:314
+#: src/display/display-page.vala:332
 msgid "Failed to load save state"
 msgstr "加载保存状态失败"
 
-#: src/display/display-page.vala:406 src/display/display-page.vala:456
+#: src/display/display-page.vala:463 src/display/display-page.vala:517
 #: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:407
+#: src/display/display-page.vala:464
 msgid "No matching core found"
 msgstr "未找到匹配核心"
 
-#: src/display/display-page.vala:424 src/display/secondary-window.vala:167
+#: src/display/display-page.vala:481 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:457
+#: src/display/display-page.vala:518
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:475
+#: src/display/display-page.vala:536
 msgid "Failed to load state"
 msgstr "加载状态失败"
 
-#: src/display/display-page.vala:551 src/display/secondary-window.vala:133
+#: src/display/display-page.vala:613 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:553 src/display/secondary-window.vala:135
+#: src/display/display-page.vala:615 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:577 src/display/secondary-window.vala:147
+#: src/display/display-page.vala:639 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -634,10 +626,50 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:606
+#: src/display/display-page.vala:674
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
+
+#: src/display/overlay-menu/overlay-menu.vala:44
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:585
+#: src/platforms/atari-2600/atari-2600-controls.vala:119
+#: src/platforms/atari-7800/atari-7800-controls.vala:66
+#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
+#: src/platforms/game-boy/game-boy-controls.vala:18
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
+#: src/platforms/nes/nes-controls.vala:20
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:72
+#: src/platforms/playstation/playstation-controls.vala:26
+#: src/platforms/super-nes/super-nes-controls.vala:24
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
+msgid "Select"
+msgstr "选择"
+
+#: src/display/overlay-menu/overlay-menu.ui:33
+msgid "_Resume"
+msgstr "恢复(_R)"
+
+#: src/display/overlay-menu/overlay-menu.ui:37
+msgid "R_eset"
+msgstr "重置(_E)"
+
+#: src/display/overlay-menu/overlay-menu.ui:43
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
+msgid "_Save"
+msgstr "保存(_S)"
+
+#: src/display/overlay-menu/overlay-menu.ui:47
+#: src/snapshot/snapshot-list.ui:132
+msgid "_Load"
+msgstr "载入(_L)"
+
+#: src/display/overlay-menu/overlay-menu.ui:56
+#: src/welcome/welcome-finish-page.ui:13
+msgid "_Close"
+msgstr "关闭(_C)"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
@@ -668,6 +700,7 @@ msgstr "横向移动摇杆"
 
 #: src/gamepad/gamepad-map-stick-popover.vala:66
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
 msgid "Vertical"
 msgstr "竖向"
 
@@ -862,22 +895,6 @@ msgstr "RS"
 msgid "8BitDo"
 msgstr "八位堂"
 
-#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:620
-#: src/platforms/atari-2600/atari-2600-controls.vala:119
-#: src/platforms/atari-7800/atari-7800-controls.vala:66
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
-#: src/platforms/game-boy/game-boy-controls.vala:18
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
-#: src/platforms/nes/nes-controls.vala:20
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:72
-#: src/platforms/playstation/playstation-controls.vala:26
-#: src/platforms/super-nes/super-nes-controls.vala:24
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
-msgid "Select"
-msgstr "选择"
-
 #: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:150
 #: src/platforms/playstation/playstation-controls.vala:23
 msgid "L2"
@@ -1060,7 +1077,7 @@ msgstr "尝试不同的搜索"
 msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:504
+#: src/library/library-page.vala:21 src/library/library-page.vala:469
 msgid "All Games"
 msgstr "所有游戏"
 
@@ -1068,22 +1085,93 @@ msgstr "所有游戏"
 msgid "Firmware Missing"
 msgstr "缺少固件"
 
-#: src/library/library-page.vala:410 src/welcome/welcome-library-page.vala:70
+#: src/library/library-page.vala:375 src/welcome/welcome-library-page.vala:70
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "找到 %u 个游戏"
 
-#: src/library/library-page.vala:494
+#: src/library/library-page.vala:459
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "游戏文件扩展名：%s"
 
-#: src/library/library-page.vala:626
+#: src/library/library-page.vala:591
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
 msgstr "运行"
+
+#: src/library/properties-dialog.ui:6 src/library/properties-dialog.ui:16
+msgid "Properties"
+msgstr "属性"
+
+#: src/library/properties-dialog.ui:63
+msgid "Remove Custom Cover"
+msgstr "移除自定义封面"
+
+#: src/library/properties-dialog.ui:83
+msgid "Set Custom Cover…"
+msgstr "设置自定义封面…"
+
+#: src/library/properties-dialog.ui:120
+msgid "Edit Title…"
+msgstr "编辑标题…"
+
+#: src/library/properties-dialog.ui:154
+msgid "_Controls"
+msgstr "控制(_C)"
+
+#: src/library/properties-dialog.vala:65
+msgid "Edit Title"
+msgstr "编辑标题"
+
+#: src/library/properties-dialog.vala:66
+msgid "Enter a new title for this game"
+msgstr "为该游戏输入新标题"
+
+#: src/library/properties-dialog.vala:69
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:185
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:371
+#: src/snapshot/snapshot-row.vala:37
+msgid "_Cancel"
+msgstr "取消(_C)"
+
+#: src/library/properties-dialog.vala:70 src/snapshot/snapshot-row.ui:85
+#: src/snapshot/snapshot-row.vala:38
+msgid "_Rename"
+msgstr "重命名(_R)"
+
+#: src/library/properties-dialog.vala:80 src/snapshot/snapshot-row.vala:47
+msgid "Enter Name"
+msgstr "输入名称"
+
+#: src/library/properties-dialog.vala:86
+msgid "Reset title"
+msgstr "重置标题"
+
+#: src/library/properties-dialog.vala:125
+#, c-format
+msgid "Failed to rename game: %s"
+msgstr "重命名游戏失败：%s"
+
+#: src/library/properties-dialog.vala:136
+msgid "Select Cover"
+msgstr "选择封面"
+
+#: src/library/properties-dialog.vala:141
+msgid "Image Files"
+msgstr "图像文件"
+
+#: src/library/properties-dialog.vala:165
+#, c-format
+msgid "Failed to set custom cover: %s"
+msgstr "设置自定义封面失败：%s"
+
+#: src/library/properties-dialog.vala:177
+#, c-format
+msgid "Failed to remove custom cover: %s"
+msgstr "移除自定义封面失败：%s"
 
 #. There are two paddles for each slot, so there are twice as many players
 #: src/platforms/atari-2600/atari-2600-controls.vala:8
@@ -1254,9 +1342,15 @@ msgid "Option 2"
 msgstr "选项 2"
 
 #: src/platforms/fds/fds-runner-delegate.vala:42
+#: src/platforms/fds/fds-runner-delegate.vala:63
 #, c-format
 msgid "Side %c"
 msgstr "%c 侧"
+
+#: src/platforms/fds/fds-runner-delegate.vala:44
+#: src/platforms/fds/fds-runner-delegate.vala:65
+msgid "Switch Disk Side"
+msgstr "切换光盘盘面"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
 #: src/platforms/game-boy/palette/game-boy-palette.vala:14
@@ -1362,10 +1456,6 @@ msgstr "图层 1"
 msgid "Layer 2"
 msgstr "图层 2"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
-msgid "_Save"
-msgstr "保存(_S)"
-
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:100
 msgid "_Enter SGB Password…"
 msgstr "输入 SGB 密码(_E)…"
@@ -1387,12 +1477,6 @@ msgstr "编辑色板"
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:92
 msgid "Add Palette"
 msgstr "添加色板"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:185
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:371
-#: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:69
-msgid "_Cancel"
-msgstr "取消(_C)"
 
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:186
 msgid "_Enter"
@@ -1554,6 +1638,7 @@ msgstr "玩家 %u"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:43
 msgid "Swap Screens"
 msgstr "交换屏幕"
 
@@ -1562,35 +1647,44 @@ msgid "Change Screen"
 msgstr "更改屏幕"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:79
-#: src/platforms/wonderswan/wonderswan-controls.vala:105
-msgid "Rotate"
-msgstr "旋转"
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:38
+msgid "Flip"
+msgstr "翻转"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:8
 msgid "Screen Layout"
 msgstr "屏幕布局"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:62
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:16
+msgid "Book"
+msgstr "书籍"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:67
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:21
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:31
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:38
 msgid "Side by Side"
 msgstr "并排"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:67
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:72
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:26
 msgid "Single Screen"
 msgstr "单屏幕"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:72
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:77
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:31
 msgid "Separate Windows"
 msgstr "独立窗口"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
 msgid "Bottom Screen"
 msgstr "底部屏幕"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
 msgid "Top Screen"
 msgstr "顶部屏幕"
 
@@ -1625,11 +1719,20 @@ msgstr "V"
 msgid "VI"
 msgstr "VI"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:13
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:13
+#: src/platforms/playstation/playstation-runner-delegate.vala:12
+#: src/platforms/playstation/playstation-runner-delegate.vala:33
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:12
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:33
 #, c-format
 msgid "Disc %u"
 msgstr "光盘 %u"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:14
+#: src/platforms/playstation/playstation-runner-delegate.vala:35
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:14
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:35
+msgid "Switch Disc"
+msgstr "切换光盘"
 
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:20
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:20
@@ -1648,22 +1751,27 @@ msgstr "左十字键"
 msgid "Right D-pad"
 msgstr "右十字键"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:8
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:10
 msgid "Stereoscopic Mode"
 msgstr "立体视觉模式"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:11
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:18
 msgid "Left Only"
 msgstr "仅左侧"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:16
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:23
 msgid "Right Only"
 msgstr "仅右侧"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:21
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:28
 msgid "Red & Blue"
 msgstr "红色和蓝色"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:26
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:33
 msgid "Red & Cyan"
 msgstr "红色和青色"
@@ -1707,6 +1815,10 @@ msgstr "Y3"
 #: src/platforms/wonderswan/wonderswan-controls.vala:61
 msgid "Y4"
 msgstr "Y4"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:105
+msgid "Rotate"
+msgstr "旋转"
 
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:29
 msgid "Rotate to Landscape"
@@ -1847,12 +1959,8 @@ msgstr "保存快照以开始"
 msgid "_New Snapshot"
 msgstr "新建快照(_N)"
 
-#: src/snapshot/snapshot-list.ui:132
-msgid "_Load"
-msgstr "载入(_L)"
-
-#: src/snapshot/snapshot-manager.vala:168
-#: src/snapshot/snapshot-manager.vala:200
+#: src/snapshot/snapshot-manager.vala:188
+#: src/snapshot/snapshot-manager.vala:220
 #, c-format
 msgid "New Snapshot %s"
 msgstr "新建快照 %s"
@@ -1860,11 +1968,6 @@ msgstr "新建快照 %s"
 #: src/snapshot/snapshot-row.ui:68
 msgid "More"
 msgstr "更多"
-
-#: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
-#: src/properties-dialog.vala:70
-msgid "_Rename"
-msgstr "重命名(_R)"
 
 #: src/snapshot/snapshot-row.vala:31
 msgid "Enter a name for this snapshot"
@@ -1878,10 +1981,6 @@ msgstr "为 %s 输入新名称"
 #: src/snapshot/snapshot-row.vala:35
 msgid "Rename"
 msgstr "重命名"
-
-#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:80
-msgid "Enter Name"
-msgstr "输入名称"
 
 #. Translators: Time in locale format
 #: src/snapshot/snapshot-row.vala:118
@@ -1931,10 +2030,6 @@ msgstr "下页"
 msgid "All Done"
 msgstr "全部完成"
 
-#: src/welcome/welcome-finish-page.ui:13
-msgid "_Close"
-msgstr "关闭(_C)"
-
 #: src/welcome/welcome-library-page.ui:15
 msgid "Set Library Folder"
 msgstr "设置游戏库文件夹"
@@ -1963,10 +2058,6 @@ msgstr "欢迎使用高分榜"
 #: src/welcome/welcome-start-page.ui:11
 msgid "_Continue"
 msgstr "继续(_C)"
-
-#: src/widgets/media-switcher.ui:9
-msgid "Switch Disc"
-msgstr "切换光盘"
 
 #: src/application.vala:33
 msgid "Launch the game with specified uid"
@@ -2032,61 +2123,6 @@ msgstr ""
 msgid "Auto (%s)"
 msgstr "自动（%s）"
 
-#: src/properties-dialog.ui:6 src/properties-dialog.ui:16
-msgid "Properties"
-msgstr "属性"
-
-#: src/properties-dialog.ui:63
-msgid "Remove Custom Cover"
-msgstr "移除自定义封面"
-
-#: src/properties-dialog.ui:83
-msgid "Set Custom Cover…"
-msgstr "设置自定义封面…"
-
-#: src/properties-dialog.ui:120
-msgid "Edit Title…"
-msgstr "编辑标题…"
-
-#: src/properties-dialog.ui:154
-msgid "_Controls"
-msgstr "控制(_C)"
-
-#: src/properties-dialog.vala:65
-msgid "Edit Title"
-msgstr "编辑标题"
-
-#: src/properties-dialog.vala:66
-msgid "Enter a new title for this game"
-msgstr "为该游戏输入新标题"
-
-#: src/properties-dialog.vala:86
-msgid "Reset title"
-msgstr "重置标题"
-
-#: src/properties-dialog.vala:125
-#, c-format
-msgid "Failed to rename game: %s"
-msgstr "重命名游戏失败：%s"
-
-#: src/properties-dialog.vala:136
-msgid "Select Cover"
-msgstr "选择封面"
-
-#: src/properties-dialog.vala:141
-msgid "Image Files"
-msgstr "图像文件"
-
-#: src/properties-dialog.vala:165
-#, c-format
-msgid "Failed to set custom cover: %s"
-msgstr "设置自定义封面失败：%s"
-
-#: src/properties-dialog.vala:177
-#, c-format
-msgid "Failed to remove custom cover: %s"
-msgstr "移除自定义封面失败：%s"
-
 #: src/standalone-window.vala:116
 #, c-format
 msgid "Failed to add game: %s"
@@ -2095,6 +2131,20 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Allow Rotation"
+#~ msgstr "允许旋转"
+
+#~ msgid "Rotate the screens when using vertical screens mode."
+#~ msgstr "使用竖向屏幕模式时旋转屏幕。"
+
+#~ msgid "Rotate Clockwise"
+#~ msgstr "顺时针旋转"
+
+#~ msgid ""
+#~ "Rotate the screens clockwise instead of counterclockwise when using "
+#~ "vertical screens mode with rotation enabled."
+#~ msgstr "使用竖向屏幕模式且启用旋转时将屏幕顺时针旋转而不是逆时针旋转。"
 
 #~ msgid "Special"
 #~ msgstr "特殊"
@@ -2445,9 +2495,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Resume last game?"
 #~ msgstr "恢复上次游戏？"
-
-#~ msgid "Re_sume"
-#~ msgstr "恢复(_S)"
 
 #~ msgid "Resuming failed"
 #~ msgstr "恢复失败"
