@@ -267,9 +267,6 @@ namespace Highscore.DebugInfo {
 
             if (connected && gamepad.supports_rumble)
                 builder.append ("  - Supports rumble\n");
-
-            if (gamepad == manager.main_gamepad)
-                builder.append ("  - Main\n");
         }
     }
 }

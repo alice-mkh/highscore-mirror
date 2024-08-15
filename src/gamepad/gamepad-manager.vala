@@ -9,7 +9,6 @@ public class Highscore.GamepadManager : Object {
     private Settings settings;
 
     public ListStore gamepads { get; private set; }
-    public Gamepad? main_gamepad { get; private set; }
 
     public signal void gamepad_added (Gamepad gamepad);
     public signal void gamepad_forgotten (Gamepad gamepad, uint index);
@@ -77,9 +76,6 @@ public class Highscore.GamepadManager : Object {
         gamepad.connect_device (device);
 
         connected_gamepads[device] = gamepad;
-
-        if (main_gamepad == null)
-            main_gamepad = gamepad;
     }
 
     public Gamepad? find_gamepad (string guid) {
@@ -101,22 +97,6 @@ public class Highscore.GamepadManager : Object {
         gamepad.disconnect_device ();
 
         connected_gamepads.remove (device);
-
-        if (main_gamepad == gamepad) {
-            uint n = gamepads.n_items;
-
-            for (uint i = 0; i < n; i++) {
-                var g = gamepads.get_item (i) as Gamepad;
-
-                if (g.connected) {
-                    main_gamepad = g;
-                    break;
-                }
-            }
-
-            if (main_gamepad == gamepad)
-                main_gamepad = null;
-        }
     }
 
     public void forget_gamepad (Gamepad gamepad) requires (!gamepad.connected) {
