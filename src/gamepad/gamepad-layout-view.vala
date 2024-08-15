@@ -12,6 +12,8 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
     private Rsvg.Rectangle viewport;
     private double global_scale;
 
+    public bool show_hidden { get; set; }
+
     private Gamepad? _gamepad;
     public Gamepad gamepad {
         get { return _gamepad; }
@@ -20,6 +22,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
                 gamepad.button_pressed.disconnect (button_changed);
                 gamepad.button_released.disconnect (button_changed);
                 gamepad.stick_moved.disconnect (queue_draw);
+                gamepad.missing_changed.disconnect (queue_draw);
             }
 
             _gamepad = value;
@@ -28,6 +31,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
                 gamepad.button_pressed.connect (button_changed);
                 gamepad.button_released.connect (button_changed);
                 gamepad.stick_moved.connect (queue_draw);
+                gamepad.missing_changed.connect (queue_draw);
             }
         }
     }
@@ -56,6 +60,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         add_controller (gesture);
 
         notify["scale-factor"].connect (queue_draw);
+        notify["show-hidden"].connect (queue_draw);
     }
 
     static construct {
@@ -148,9 +153,15 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             return;
 
         var fg_color = get_color ();
+        var hidden_color = get_color ();
+        hidden_color.alpha *= 0.3f;
+
+        Gdk.RGBA rgba;
+
+        bool has_dpad = gamepad.has_dpad ();
 
         // Draw dpad
-        {
+        if (show_hidden || has_dpad) {
             double up_value = button_animations[Gamepad.Button.UP].value;
             double down_value = button_animations[Gamepad.Button.DOWN].value;
             double left_value = button_animations[Gamepad.Button.LEFT].value;
@@ -168,13 +179,19 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             vec.init (1, 0, 0);
             transform = transform.rotate_3d (y_tilt * DPAD_TILT_ANGLE, vec);
 
-            draw_element (snapshot, "dpad-base", fg_color, null);
-            draw_element (snapshot, "dpad", fg_color, transform);
+            rgba = has_dpad ? fg_color : hidden_color;
+
+            draw_element (snapshot, "dpad-base", rgba, null);
+            draw_element (snapshot, "dpad", rgba, transform);
         }
 
         // Draw buttons
         foreach (var button in Gamepad.Button.all ()) {
             if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
+                continue;
+
+            bool has_button = gamepad.has_button (button);
+            if (!show_hidden && !has_button)
                 continue;
 
             float scale = (float) Adw.lerp (
@@ -186,11 +203,17 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             var transform = new Gsk.Transform ();
             transform = transform.scale (scale, scale);
 
-            draw_element (snapshot, button.get_id (), fg_color, transform);
+            rgba = has_button ? fg_color : hidden_color;
+
+            draw_element (snapshot, button.get_id (), rgba, transform);
         }
 
         // Draw sticks
         foreach (var stick in Gamepad.Stick.all ()) {
+            bool has_stick = gamepad.has_stick (stick);
+            if (!show_hidden && !has_stick)
+                continue;
+
             float x = (float) gamepad.get_stick_x (stick);
             float y = (float) gamepad.get_stick_y (stick);
             string id = stick.get_id ();
@@ -217,8 +240,10 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             transform = transform.translate ({ x, y });
             transform = transform.scale (scale, scale);
 
-            draw_element (snapshot, base_id, fg_color, null);
-            draw_element (snapshot, id, fg_color, transform);
+            rgba = has_stick ? fg_color : hidden_color;
+
+            draw_element (snapshot, base_id, rgba, null);
+            draw_element (snapshot, id, rgba, transform);
         }
     }
 

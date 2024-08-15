@@ -66,6 +66,11 @@
       <summary>Gamepad Type</summary>
       <description>Determines the gamepad layout and button labels.</description>
     </key>
+    <key name="missing-controls" type="as">
+      <default>[]</default>
+      <summary>Missing Controls</summary>
+      <description>Lists the controls missing from this gamepad.</description>
+    </key>
   </schema>
   <schema id="app.drey.Highscore.state" path="/app/drey/Highscore/state/">
     <key name="main-window-maximized" type="b">

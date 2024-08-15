@@ -26,6 +26,7 @@
           <object class="AdwPreferencesGroup">
             <child>
               <object class="HighscoreGamepadLayoutView" id="layout_view">
+                <property name="show-hidden">True</property>
                 <property name="vexpand">True</property>
               </object>
             </child>

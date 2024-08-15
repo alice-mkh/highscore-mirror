@@ -5,6 +5,8 @@ public class Highscore.Gamepad : Object {
     public signal void button_released (Button button);
     public signal void stick_moved (Stick stick, double x, double y);
 
+    public signal void missing_changed ();
+
     private struct ButtonData {
         string id;
         string sdl_name;
@@ -146,6 +148,7 @@ public class Highscore.Gamepad : Object {
 
     private HashTable<int, Button> button_mapping;
 
+    private GenericSet<string> missing_controls;
     private Settings settings;
 
     public Gamepad (string guid) {
@@ -154,6 +157,7 @@ public class Highscore.Gamepad : Object {
 
     construct {
         button_mapping = new HashTable<int, Button> (direct_hash, direct_equal);
+        missing_controls = new GenericSet<string> (str_hash, str_equal);
 
         foreach (var button in Button.all ())
             button_mapping[button.get_code ()] = button;
@@ -192,6 +196,8 @@ public class Highscore.Gamepad : Object {
 
         settings.bind ("name", this, "name", DEFAULT);
 
+        settings.changed["missing-controls"].connect (update_missing);
+
         notify["gamepad-type"].connect (() => {
             notify_property ("modified");
         });
@@ -201,6 +207,18 @@ public class Highscore.Gamepad : Object {
         notify["connected"].connect (() => {
             notify_property ("modified");
         });
+
+        update_missing ();
+    }
+
+    private void update_missing () {
+        missing_controls.remove_all ();
+
+        var missing = settings.get_strv ("missing-controls");
+        foreach (var control in missing)
+            missing_controls.add (control);
+
+        missing_changed ();
     }
 
     public bool get_button_pressed (Button button) {
@@ -299,6 +317,50 @@ public class Highscore.Gamepad : Object {
 
         this.device = device;
 
+        if (settings.get_user_value ("missing-controls") == null) {
+            var ids = new GenericSet<string> (str_hash, str_equal);
+
+            GamepadMappingUtils.parse_mapping (this, (id, value) => {
+                ids.add (id);
+            });
+
+            string[] missing = {};
+
+            if (!(Gamepad.Button.UP.get_sdl_name () in ids) &&
+                !(Gamepad.Button.DOWN.get_sdl_name () in ids) &&
+                !(Gamepad.Button.LEFT.get_sdl_name () in ids) &&
+                !(Gamepad.Button.RIGHT.get_sdl_name () in ids)) {
+                missing += "dpad";
+            }
+
+            foreach (var button in Gamepad.Button.all ()) {
+                if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
+                    continue;
+
+                foreach (var stick in Gamepad.Stick.all ()) {
+                    if (button == stick.get_button ())
+                        continue;
+                }
+
+                if (button.get_sdl_name () in ids)
+                    continue;
+
+                missing += button.get_id ();
+            }
+
+            foreach (var stick in Gamepad.Stick.all ()) {
+                if (stick.get_x_sdl_name () in ids ||
+                    stick.get_y_sdl_name () in ids ||
+                    stick.get_button ().get_sdl_name () in ids) {
+                    continue;
+                }
+
+                missing += stick.get_id ();
+            }
+
+            set_missing (missing);
+        }
+
         device.button_press_event.connect (button_pressed_cb);
         device.button_release_event.connect (button_released_cb);
         device.absolute_axis_event.connect (absolute_axis_cb);
@@ -339,6 +401,26 @@ public class Highscore.Gamepad : Object {
         device = null;
 
         notify_property ("connected");
+    }
+
+    public void set_missing (string[] missing) {
+        settings.set_strv ("missing-controls", missing);
+    }
+
+    public bool has_control (string control) {
+        return !(control in missing_controls);
+    }
+
+    public bool has_dpad () {
+        return has_control ("dpad");
+    }
+
+    public bool has_button (Button button) {
+        return has_control (button.get_id ());
+    }
+
+    public bool has_stick (Stick stick) {
+        return has_control (stick.get_id ());
     }
 
     public uint hash () {

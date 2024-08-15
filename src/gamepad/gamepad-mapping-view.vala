@@ -125,12 +125,10 @@ public class Highscore.GamepadMappingView : Adw.Bin {
             editor_modified_cb_id = 0;
         }
 
-        var device = gamepad == null ? null : gamepad.device;
-
-        if (device == null)
-            editor = null;
+        if (gamepad != null && gamepad.device != null)
+            editor = new GamepadMappingEditor (gamepad);
         else
-            editor = new GamepadMappingEditor (gamepad.device);
+            editor = null;
 
         if (editor != null) {
             editor_modified_cb_id = editor.notify["modified"].connect (() => {

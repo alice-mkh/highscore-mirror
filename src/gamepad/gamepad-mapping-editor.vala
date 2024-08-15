@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadMappingEditor : Object {
-    public Manette.Device device { get; construct; }
+    public Gamepad gamepad { get; construct; }
 
     public bool modified {
         get {
@@ -9,15 +9,18 @@ public class Highscore.GamepadMappingEditor : Object {
         }
     }
 
+    private Manette.Device device;
     private string[] ids;
     private HashTable<string, string> id_to_binding;
     private HashTable<string, string> binding_to_id;
 
-    public GamepadMappingEditor (Manette.Device device) {
-        Object (device: device);
+    public GamepadMappingEditor (Gamepad gamepad) {
+        Object (gamepad: gamepad);
     }
 
     construct {
+        device = gamepad.device;
+
         ids = {};
         id_to_binding = new HashTable<string, string> (str_hash, str_equal);
         binding_to_id = new HashTable<string, string> (str_hash, str_equal);
@@ -30,29 +33,10 @@ public class Highscore.GamepadMappingEditor : Object {
             ids += stick.get_y_sdl_name ();
         }
 
-        var mapping = device.get_mapping ();
-        var parts = mapping.split (",");
-
-        foreach (var part in parts) {
-            if (!part.contains (":"))
-                continue;
-
-            var inner_parts = part.split (":");
-
-            if (inner_parts.length != 2) {
-                warning ("Invalid mapping: %s", part);
-                continue;
-            }
-
-            if (inner_parts[0] == "platform")
-                continue;
-
-            var id = inner_parts[0];
-            var value = inner_parts[1];
-
+        GamepadMappingUtils.parse_mapping (gamepad, (id, value) => {
             id_to_binding[id] = value;
             binding_to_id[value] = id;
-        }
+        });
     }
 
     public void save_mapping () {
@@ -68,6 +52,42 @@ public class Highscore.GamepadMappingEditor : Object {
         }
 
         device.save_user_mapping (str);
+
+        string[] missing = {};
+
+        if (!(Gamepad.Button.UP.get_sdl_name () in id_to_binding) &&
+            !(Gamepad.Button.DOWN.get_sdl_name () in id_to_binding) &&
+            !(Gamepad.Button.LEFT.get_sdl_name () in id_to_binding) &&
+            !(Gamepad.Button.RIGHT.get_sdl_name () in id_to_binding)) {
+            missing += "dpad";
+        }
+
+        foreach (var button in Gamepad.Button.all ()) {
+            if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
+                continue;
+
+            foreach (var stick in Gamepad.Stick.all ()) {
+                if (button == stick.get_button ())
+                    continue;
+            }
+
+            if (button.get_sdl_name () in id_to_binding)
+                continue;
+
+            missing += button.get_id ();
+        }
+
+        foreach (var stick in Gamepad.Stick.all ()) {
+            if (stick.get_x_sdl_name () in id_to_binding ||
+                stick.get_y_sdl_name () in id_to_binding ||
+                stick.get_button ().get_sdl_name () in id_to_binding) {
+                continue;
+            }
+
+            missing += stick.get_id ();
+        }
+
+        gamepad.set_missing (missing);
 
         notify_property ("modified");
     }
