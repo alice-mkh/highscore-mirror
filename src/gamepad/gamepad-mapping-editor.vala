@@ -53,39 +53,14 @@ public class Highscore.GamepadMappingEditor : Object {
 
         device.save_user_mapping (str);
 
-        string[] missing = {};
+        string[] mapped_ids = {};
 
-        if (!(Gamepad.Button.UP.get_sdl_name () in id_to_binding) &&
-            !(Gamepad.Button.DOWN.get_sdl_name () in id_to_binding) &&
-            !(Gamepad.Button.LEFT.get_sdl_name () in id_to_binding) &&
-            !(Gamepad.Button.RIGHT.get_sdl_name () in id_to_binding)) {
-            missing += "dpad";
+        foreach (var id in ids) {
+            if (id in id_to_binding)
+                mapped_ids += id;
         }
 
-        foreach (var button in Gamepad.Button.all ()) {
-            if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
-                continue;
-
-            foreach (var stick in Gamepad.Stick.all ()) {
-                if (button == stick.get_button ())
-                    continue;
-            }
-
-            if (button.get_sdl_name () in id_to_binding)
-                continue;
-
-            missing += button.get_id ();
-        }
-
-        foreach (var stick in Gamepad.Stick.all ()) {
-            if (stick.get_x_sdl_name () in id_to_binding ||
-                stick.get_y_sdl_name () in id_to_binding ||
-                stick.get_button ().get_sdl_name () in id_to_binding) {
-                continue;
-            }
-
-            missing += stick.get_id ();
-        }
+        var missing = GamepadMappingUtils.get_missing_controls (mapped_ids);
 
         gamepad.set_missing (missing);
 

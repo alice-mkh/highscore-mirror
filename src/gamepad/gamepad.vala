@@ -318,45 +318,13 @@ public class Highscore.Gamepad : Object {
         this.device = device;
 
         if (settings.get_user_value ("missing-controls") == null) {
-            var ids = new GenericSet<string> (str_hash, str_equal);
+            string[] ids = {};
 
             GamepadMappingUtils.parse_mapping (this, (id, value) => {
-                ids.add (id);
+                ids += id;
             });
 
-            string[] missing = {};
-
-            if (!(Gamepad.Button.UP.get_sdl_name () in ids) &&
-                !(Gamepad.Button.DOWN.get_sdl_name () in ids) &&
-                !(Gamepad.Button.LEFT.get_sdl_name () in ids) &&
-                !(Gamepad.Button.RIGHT.get_sdl_name () in ids)) {
-                missing += "dpad";
-            }
-
-            foreach (var button in Gamepad.Button.all ()) {
-                if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
-                    continue;
-
-                foreach (var stick in Gamepad.Stick.all ()) {
-                    if (button == stick.get_button ())
-                        continue;
-                }
-
-                if (button.get_sdl_name () in ids)
-                    continue;
-
-                missing += button.get_id ();
-            }
-
-            foreach (var stick in Gamepad.Stick.all ()) {
-                if (stick.get_x_sdl_name () in ids ||
-                    stick.get_y_sdl_name () in ids ||
-                    stick.get_button ().get_sdl_name () in ids) {
-                    continue;
-                }
-
-                missing += stick.get_id ();
-            }
+            var missing = GamepadMappingUtils.get_missing_controls (ids);
 
             set_missing (missing);
         }
