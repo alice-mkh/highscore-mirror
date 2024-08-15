@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-12 23:11+0000\n"
-"PO-Revision-Date: 2024-08-14 16:10+0800\n"
+"POT-Creation-Date: 2024-08-15 00:30+0000\n"
+"PO-Revision-Date: 2024-08-15 12:59+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -303,107 +303,115 @@ msgstr "游戏手柄类型"
 msgid "Determines the gamepad layout and button labels."
 msgstr "决定游戏手柄布局和按钮标签。"
 
-#: data/app.drey.Highscore.gschema.xml:73
+#: data/app.drey.Highscore.gschema.xml:71
+msgid "Missing Controls"
+msgstr "缺少控制"
+
+#: data/app.drey.Highscore.gschema.xml:72
+msgid "Lists the controls missing from this gamepad."
+msgstr "列出该游戏手柄缺少的控制。"
+
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Main window maximized"
 msgstr "主窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:74
+#: data/app.drey.Highscore.gschema.xml:79
 msgid "Last maximized state for the main window."
 msgstr "主窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:83
 msgid "Main window width"
 msgstr "主窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Last width for the main window."
 msgstr "主窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Main window height"
 msgstr "主窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Last height for the main window."
 msgstr "主窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:93
 msgid "Main window fullscreen"
 msgstr "主窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Whether the main window is fullscreen."
 msgstr "主窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:98
 msgid "Secondary window maximized"
 msgstr "次级窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Last maximized state for secondary windows."
 msgstr "次级窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:103
 msgid "Secondary window width"
 msgstr "次级窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Last width for secondary windows."
 msgstr "次级窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:108
 msgid "Secondary window height"
 msgstr "次级窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Last height for secondary windows."
 msgstr "次级窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:113
 msgid "Secondary window fullscreen"
 msgstr "次级窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "Whether the secondary window is fullscreen."
 msgstr "次级窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:113
+#: data/app.drey.Highscore.gschema.xml:118
 msgid "Secondary window monitor"
 msgstr "次级窗口监视器"
 
-#: data/app.drey.Highscore.gschema.xml:114
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "次级窗口全屏显示所在的监视器。"
 
-#: data/app.drey.Highscore.gschema.xml:118
+#: data/app.drey.Highscore.gschema.xml:123
 msgid "Standalone window maximized"
 msgstr "独立窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:119
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Last maximized state for standalone windows."
 msgstr "独立窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:123
+#: data/app.drey.Highscore.gschema.xml:128
 msgid "Standalone window width"
 msgstr "独立窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:124
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Last width for standalone windows."
 msgstr "独立窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:128
+#: data/app.drey.Highscore.gschema.xml:133
 msgid "Standalone window height"
 msgstr "独立窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:129
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Last height for standalone windows."
 msgstr "独立窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:133
+#: data/app.drey.Highscore.gschema.xml:138
 msgid "Standalone window fullscreen"
 msgstr "独立窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:134
+#: data/app.drey.Highscore.gschema.xml:139
 msgid "Whether the standalone window is fullscreen."
 msgstr "独立窗口是否是全屏状态。"
 
@@ -525,7 +533,7 @@ msgid "Library"
 msgstr "游戏库"
 
 #: src/display/display-page.ui:92 src/display/display-page.ui:158
-#: src/display/overlay-menu/overlay-menu.vala:45
+#: src/display/overlay-menu/overlay-menu.vala:43
 #: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
 #: src/library/library-page.vala:592
 msgid "Back"
@@ -545,40 +553,40 @@ msgstr "还原"
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/display/display-page.ui:312 src/display/display-page.ui:340
+#: src/display/display-page.ui:314 src/display/display-page.ui:342
 msgid "_Reset"
 msgstr "重置(_R)"
 
-#: src/display/display-page.ui:317 src/display/display-page.ui:345
+#: src/display/display-page.ui:319 src/display/display-page.ui:347
 msgid "_Snapshots"
 msgstr "快照(_S)"
 
-#: src/display/display-page.ui:324 src/display/display-page.ui:352
-#: src/display/secondary-window.ui:170
+#: src/display/display-page.ui:326 src/display/display-page.ui:354
+#: src/display/secondary-window.ui:172
 msgid "_Screenshot"
 msgstr "截图(_S)"
 
-#: src/display/display-page.ui:331 src/display/display-page.ui:359
+#: src/display/display-page.ui:333 src/display/display-page.ui:361
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "属性(_P)"
 
-#: src/display/display-page.ui:366 src/library/library-page.ui:298
+#: src/display/display-page.ui:368 src/library/library-page.ui:298
 #: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "打开游戏(_O)"
 
-#: src/display/display-page.ui:372 src/library/library-page.ui:310
+#: src/display/display-page.ui:374 src/library/library-page.ui:310
 #: src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.ui:376 src/library/library-page.ui:314
+#: src/display/display-page.ui:378 src/library/library-page.ui:314
 #: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.ui:380 src/library/library-page.ui:318
+#: src/display/display-page.ui:382 src/library/library-page.ui:318
 #: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
@@ -631,7 +639,7 @@ msgstr "%s（%s）"
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/overlay-menu/overlay-menu.vala:44
+#: src/display/overlay-menu/overlay-menu.vala:42
 #: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:585
 #: src/platforms/atari-2600/atari-2600-controls.vala:119
 #: src/platforms/atari-7800/atari-7800-controls.vala:66
@@ -648,25 +656,25 @@ msgstr "正在玩 %s"
 msgid "Select"
 msgstr "选择"
 
-#: src/display/overlay-menu/overlay-menu.ui:33
+#: src/display/overlay-menu/overlay-menu.ui:31
 msgid "_Resume"
 msgstr "恢复(_R)"
 
-#: src/display/overlay-menu/overlay-menu.ui:37
+#: src/display/overlay-menu/overlay-menu.ui:35
 msgid "R_eset"
 msgstr "重置(_E)"
 
-#: src/display/overlay-menu/overlay-menu.ui:43
+#: src/display/overlay-menu/overlay-menu.ui:41
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
 msgid "_Save"
 msgstr "保存(_S)"
 
-#: src/display/overlay-menu/overlay-menu.ui:47
+#: src/display/overlay-menu/overlay-menu.ui:45
 #: src/snapshot/snapshot-list.ui:132
 msgid "_Load"
 msgstr "载入(_L)"
 
-#: src/display/overlay-menu/overlay-menu.ui:56
+#: src/display/overlay-menu/overlay-menu.ui:54
 #: src/welcome/welcome-finish-page.ui:13
 msgid "_Close"
 msgstr "关闭(_C)"
@@ -716,11 +724,11 @@ msgstr "按下摇杆"
 msgid "Type"
 msgstr "类型"
 
-#: src/gamepad/gamepad-mapping-view.ui:38
+#: src/gamepad/gamepad-mapping-view.ui:39
 msgid "Click on the controls to remap them"
 msgstr "点击控制来重新映射它们"
 
-#: src/gamepad/gamepad-mapping-view.ui:48
+#: src/gamepad/gamepad-mapping-view.ui:49
 msgid "Connect the gamepad to remap controls"
 msgstr "连接游戏手柄来重新映射控制"
 
@@ -729,31 +737,31 @@ msgid "XBox 360"
 msgstr "XBox 360"
 
 #: src/gamepad/gamepad-type.vala:42 src/gamepad/gamepad-type.vala:66
-#: src/gamepad/gamepad-type.vala:90 src/gamepad/gamepad-type.vala:114
-#: src/gamepad/gamepad-type.vala:138
+#: src/gamepad/gamepad-type.vala:90 src/gamepad/gamepad-type.vala:116
+#: src/gamepad/gamepad-type.vala:140
 msgid "Up"
 msgstr "上"
 
 #: src/gamepad/gamepad-type.vala:43 src/gamepad/gamepad-type.vala:67
-#: src/gamepad/gamepad-type.vala:91 src/gamepad/gamepad-type.vala:115
-#: src/gamepad/gamepad-type.vala:139
+#: src/gamepad/gamepad-type.vala:91 src/gamepad/gamepad-type.vala:117
+#: src/gamepad/gamepad-type.vala:141
 msgid "Down"
 msgstr "下"
 
 #: src/gamepad/gamepad-type.vala:44 src/gamepad/gamepad-type.vala:68
-#: src/gamepad/gamepad-type.vala:92 src/gamepad/gamepad-type.vala:116
-#: src/gamepad/gamepad-type.vala:140
+#: src/gamepad/gamepad-type.vala:92 src/gamepad/gamepad-type.vala:118
+#: src/gamepad/gamepad-type.vala:142
 msgid "Left"
 msgstr "左"
 
 #: src/gamepad/gamepad-type.vala:45 src/gamepad/gamepad-type.vala:69
-#: src/gamepad/gamepad-type.vala:93 src/gamepad/gamepad-type.vala:117
-#: src/gamepad/gamepad-type.vala:141
+#: src/gamepad/gamepad-type.vala:93 src/gamepad/gamepad-type.vala:119
+#: src/gamepad/gamepad-type.vala:143
 msgid "Right"
 msgstr "右"
 
 #: src/gamepad/gamepad-type.vala:46 src/gamepad/gamepad-type.vala:70
-#: src/gamepad/gamepad-type.vala:94 src/gamepad/gamepad-type.vala:118
+#: src/gamepad/gamepad-type.vala:94 src/gamepad/gamepad-type.vala:120
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:16
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:64
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:112
@@ -773,7 +781,7 @@ msgid "A"
 msgstr "A"
 
 #: src/gamepad/gamepad-type.vala:47 src/gamepad/gamepad-type.vala:71
-#: src/gamepad/gamepad-type.vala:95 src/gamepad/gamepad-type.vala:119
+#: src/gamepad/gamepad-type.vala:95 src/gamepad/gamepad-type.vala:121
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:17
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:65
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:113
@@ -793,7 +801,7 @@ msgid "B"
 msgstr "B"
 
 #: src/gamepad/gamepad-type.vala:48 src/gamepad/gamepad-type.vala:72
-#: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:120
+#: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:122
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:21
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:21
@@ -802,7 +810,7 @@ msgid "X"
 msgstr "X"
 
 #: src/gamepad/gamepad-type.vala:49 src/gamepad/gamepad-type.vala:73
-#: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:121
+#: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:123
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:19
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:22
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:22
@@ -845,7 +853,7 @@ msgstr "RT"
 
 #: src/gamepad/gamepad-type.vala:56 src/gamepad/gamepad-type.vala:59
 #: src/gamepad/gamepad-type.vala:83 src/gamepad/gamepad-type.vala:100
-#: src/gamepad/gamepad-type.vala:107 src/gamepad/gamepad-type.vala:124
+#: src/gamepad/gamepad-type.vala:109 src/gamepad/gamepad-type.vala:126
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:30
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:20
@@ -857,7 +865,7 @@ msgstr "L"
 
 #: src/gamepad/gamepad-type.vala:57 src/gamepad/gamepad-type.vala:60
 #: src/gamepad/gamepad-type.vala:84 src/gamepad/gamepad-type.vala:101
-#: src/gamepad/gamepad-type.vala:108 src/gamepad/gamepad-type.vala:125
+#: src/gamepad/gamepad-type.vala:110 src/gamepad/gamepad-type.vala:127
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:31
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
@@ -891,105 +899,113 @@ msgstr "LS"
 msgid "RS"
 msgstr "RS"
 
-#: src/gamepad/gamepad-type.vala:89 src/gamepad/gamepad-type.vala:106
+#: src/gamepad/gamepad-type.vala:89 src/gamepad/gamepad-type.vala:108
 msgid "8BitDo"
 msgstr "八位堂"
 
-#: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:150
+#: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:152
 #: src/platforms/playstation/playstation-controls.vala:23
 msgid "L2"
 msgstr "L2"
 
-#: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:151
+#: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:153
 #: src/platforms/playstation/playstation-controls.vala:25
 msgid "R2"
 msgstr "R2"
 
-#: src/gamepad/gamepad-type.vala:104 src/gamepad/gamepad-type.vala:152
+#: src/gamepad/gamepad-type.vala:104 src/gamepad/gamepad-type.vala:154
 msgid "L3"
 msgstr "L3"
 
-#: src/gamepad/gamepad-type.vala:105 src/gamepad/gamepad-type.vala:153
+#: src/gamepad/gamepad-type.vala:105 src/gamepad/gamepad-type.vala:155
 msgid "R3"
 msgstr "R3"
 
-#: src/gamepad/gamepad-type.vala:113
+#: src/gamepad/gamepad-type.vala:106
+msgid "P2"
+msgstr "P2"
+
+#: src/gamepad/gamepad-type.vala:107
+msgid "P1"
+msgstr "P1"
+
+#: src/gamepad/gamepad-type.vala:115
 msgid "Switch Pro Controller"
 msgstr "切换专业控制器"
 
-#: src/gamepad/gamepad-type.vala:122
+#: src/gamepad/gamepad-type.vala:124
 msgid "-"
 msgstr "-"
 
-#: src/gamepad/gamepad-type.vala:123
+#: src/gamepad/gamepad-type.vala:125
 msgid "+"
 msgstr "+"
 
-#: src/gamepad/gamepad-type.vala:126
+#: src/gamepad/gamepad-type.vala:128
 msgid "ZL"
 msgstr "ZL"
 
-#: src/gamepad/gamepad-type.vala:127
+#: src/gamepad/gamepad-type.vala:129
 msgid "ZR"
 msgstr "ZR"
 
-#: src/gamepad/gamepad-type.vala:128 src/gamepad/gamepad-type.vala:131
-#: src/gamepad/gamepad-type.vala:155
+#: src/gamepad/gamepad-type.vala:130 src/gamepad/gamepad-type.vala:133
+#: src/gamepad/gamepad-type.vala:157
 msgid "Left Stick"
 msgstr "左摇杆"
 
-#: src/gamepad/gamepad-type.vala:129 src/gamepad/gamepad-type.vala:132
-#: src/gamepad/gamepad-type.vala:156
+#: src/gamepad/gamepad-type.vala:131 src/gamepad/gamepad-type.vala:134
+#: src/gamepad/gamepad-type.vala:158
 msgid "Right Stick"
 msgstr "右摇杆"
 
-#: src/gamepad/gamepad-type.vala:130
+#: src/gamepad/gamepad-type.vala:132
 msgid "HOME"
 msgstr "主页"
 
-#: src/gamepad/gamepad-type.vala:137
+#: src/gamepad/gamepad-type.vala:139
 msgid "DualShock 4"
 msgstr "DualShock 4"
 
-#: src/gamepad/gamepad-type.vala:142
+#: src/gamepad/gamepad-type.vala:144
 #: src/platforms/playstation/playstation-controls.vala:20
 msgid "Circle"
 msgstr "圆圈"
 
-#: src/gamepad/gamepad-type.vala:143
+#: src/gamepad/gamepad-type.vala:145
 #: src/platforms/playstation/playstation-controls.vala:21
 msgid "Cross"
 msgstr "交叉"
 
-#: src/gamepad/gamepad-type.vala:144
+#: src/gamepad/gamepad-type.vala:146
 #: src/platforms/playstation/playstation-controls.vala:18
 msgid "Triangle"
 msgstr "三角"
 
-#: src/gamepad/gamepad-type.vala:145
+#: src/gamepad/gamepad-type.vala:147
 #: src/platforms/playstation/playstation-controls.vala:19
 msgid "Square"
 msgstr "方块"
 
-#: src/gamepad/gamepad-type.vala:146
+#: src/gamepad/gamepad-type.vala:148
 msgid "Share"
 msgstr "分享"
 
-#: src/gamepad/gamepad-type.vala:147
+#: src/gamepad/gamepad-type.vala:149
 msgid "Options"
 msgstr "选项"
 
-#: src/gamepad/gamepad-type.vala:148
+#: src/gamepad/gamepad-type.vala:150
 #: src/platforms/playstation/playstation-controls.vala:22
 msgid "L1"
 msgstr "L1"
 
-#: src/gamepad/gamepad-type.vala:149
+#: src/gamepad/gamepad-type.vala:151
 #: src/platforms/playstation/playstation-controls.vala:24
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:244
+#: src/gamepad/gamepad-type.vala:156 src/platforms/platform-register.vala:244
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -998,7 +1014,7 @@ msgstr "PlayStation"
 #. around in the rest of the world. This string can be "circle" if the
 #. ⭕ button should be used as select (Japan) or "cross" if ❌ is
 #. select. Other values are unsupported.
-#: src/gamepad/gamepad-type.vala:163
+#: src/gamepad/gamepad-type.vala:165
 msgid "cross"
 msgstr "交叉"
 
@@ -1612,7 +1628,7 @@ msgid "Z"
 msgstr "Z"
 
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/preferences-controller-row.vala:63
+#: src/preferences/preferences-controller-row.vala:57
 #: src/controller-manager.vala:41
 msgid "None"
 msgstr "无"
@@ -1852,11 +1868,11 @@ msgstr "pc-engine"
 msgid "Sega Saturn"
 msgstr "世嘉土星"
 
-#: src/preferences/preferences-controller-row.vala:62
+#: src/preferences/preferences-controller-row.vala:56
 msgid "Auto"
 msgstr "自动"
 
-#: src/preferences/preferences-controller-row.vala:64
+#: src/preferences/preferences-controller-row.vala:58
 #: src/controller-manager.vala:43
 msgid "Keyboard"
 msgstr "键盘"
@@ -2117,6 +2133,10 @@ msgstr ""
 "Damned <damnedlies@163.com>, 2020.\n"
 "Dingzhong Chen <wsxy162@gmail.com>, 2020.\n"
 "lumingzh <lumingzh@qq.com>, 2022-2024."
+
+#: src/application.vala:443
+msgid "_Chat"
+msgstr "聊天(_C)"
 
 #: src/controller-manager.vala:53
 #, c-format
