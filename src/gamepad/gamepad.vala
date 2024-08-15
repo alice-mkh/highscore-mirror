@@ -391,6 +391,10 @@ public class Highscore.Gamepad : Object {
         return has_control (stick.get_id ());
     }
 
+    public string[] get_missing_controls () {
+        return settings.get_strv ("missing-controls");
+    }
+
     public uint hash () {
         return str_hash (guid);
     }

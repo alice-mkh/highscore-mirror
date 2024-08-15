@@ -262,8 +262,20 @@ namespace Highscore.DebugInfo {
             builder.append (@"  - Name: $name\n");
             builder.append (@"  - Type: $gamepad_type\n");
 
-            if (connected)
+            if (connected) {
                 builder.append ("  - Connected\n");
+                builder.append ("  - Mapping:\n");
+
+                GamepadMappingUtils.parse_mapping (gamepad, (id, value) => {
+                    builder.append (@"    - $id: $value\n");
+                });
+            }
+
+            var missing = gamepad.get_missing_controls ();
+            if (missing.length > 0) {
+                var missing_str = string.joinv (", ", missing);
+                builder.append (@"  - Missing: $missing_str\n");
+            }
 
             if (connected && gamepad.supports_rumble)
                 builder.append ("  - Supports rumble\n");
