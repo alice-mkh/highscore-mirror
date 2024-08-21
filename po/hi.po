@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-07-29 18:36+0000\n"
-"PO-Revision-Date: 2024-07-30 12:10+0530\n"
+"POT-Creation-Date: 2024-08-15 00:30+0000\n"
+"PO-Revision-Date: 2024-08-15 09:11+0530\n"
 "Last-Translator: Scrambled777 <weblate.scrambled777@simplelogin.com>\n"
 "Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
 "Language: hi\n"
@@ -19,27 +19,57 @@ msgstr ""
 "X-Generator: Gtranslator 46.1\n"
 
 #: data/platforms/game-boy.gschema.xml:15
+msgid "Custom Palettes"
+msgstr "तदनुकूल पैलेट"
+
+#: data/platforms/game-boy.gschema.xml:16
+msgid "Lists custom palettes for use in Game Boy games."
+msgstr "Game Boy गेम्स में उपयोग के लिए तदनुकूल पैलेट्स की सूची बनाता है।"
+
+#: data/platforms/game-boy.gschema.xml:23
+#: data/app.drey.Highscore.gschema.xml:61
+#: src/gamepad/gamepad-mapping-view.ui:12
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
+msgid "Name"
+msgstr "नाम"
+
+#: data/platforms/game-boy.gschema.xml:24
+msgid "Palette name."
+msgstr "पैलेट का नाम।"
+
+#: data/platforms/game-boy.gschema.xml:28
+msgid "Colors"
+msgstr "रंग"
+
+#: data/platforms/game-boy.gschema.xml:29
+msgid ""
+"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
+"respectively."
+msgstr "पैलेट रंग, सभी परतों में उपयोग के लिए 4 या क्रमशः BG, OBJ0 और OBJ1 के लिए 12।"
+
+#: data/platforms/game-boy.gschema.xml:36
 #: src/platforms/game-boy/game-boy-properties.ui:12
 msgid "Model"
 msgstr "मॉडल"
 
-#: data/platforms/game-boy.gschema.xml:16
+#: data/platforms/game-boy.gschema.xml:37
 msgid "Determines which Game Boy model to use for this game."
 msgstr "यह निर्धारित करता है कि इस गेम के लिए किस Game Boy मॉडल का उपयोग किया जाए।"
 
-#: data/platforms/game-boy.gschema.xml:20
+#: data/platforms/game-boy.gschema.xml:41
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
 msgid "Palette"
 msgstr "पैलेट"
 
-#: data/platforms/game-boy.gschema.xml:21
+#: data/platforms/game-boy.gschema.xml:42
 msgid "Determines the game's palette."
 msgstr "गेम के पैलेट को निर्धारित करता है।"
 
-#: data/platforms/game-boy.gschema.xml:25
+#: data/platforms/game-boy.gschema.xml:46
 msgid "Super Game Boy border"
 msgstr "Super Game Boy बॉर्डर"
 
-#: data/platforms/game-boy.gschema.xml:26
+#: data/platforms/game-boy.gschema.xml:47
 msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
 msgstr "निर्धारित करें कि SGB बॉर्डर दिखाना है या नहीं (केवल SGB और SGB 2 मोड में)"
 
@@ -88,50 +118,38 @@ msgid "Determines which controller accessory to use for player 4."
 msgstr ""
 "निर्धारित करता है कि खिलाड़ी 4 के लिए किस नियंत्रक सहायक उपकरण का उपयोग किया जाए।"
 
-#: data/platforms/nintendo-ds.gschema.xml:13
+#: data/platforms/nintendo-ds.gschema.xml:14
 msgid "Layout Mode"
 msgstr "अभिन्यास मोड"
 
-#: data/platforms/nintendo-ds.gschema.xml:14
+#: data/platforms/nintendo-ds.gschema.xml:15
 msgid "Determines how to present the two Nintendo DS screens."
 msgstr "यह निर्धारित करता है कि दो Nintendo DS स्क्रीन को कैसे प्रस्तुत किया जाए।"
 
-#: data/platforms/nintendo-ds.gschema.xml:18
+#: data/platforms/nintendo-ds.gschema.xml:19
 msgid "Bottom Screen on the Left"
 msgstr "नीचे की स्क्रीन बायीं तरफ"
 
-#: data/platforms/nintendo-ds.gschema.xml:19
+#: data/platforms/nintendo-ds.gschema.xml:20
 msgid "Show bottom screen on the left in side-by-side mode."
 msgstr "नीचे की स्क्रीन बायीं तरफ अगल-बगल मोड में दिखाएं।"
 
-#: data/platforms/nintendo-ds.gschema.xml:23
+#: data/platforms/nintendo-ds.gschema.xml:24
 msgid "Show Bottom Screen"
 msgstr "नीचे की स्क्रीन दिखाएं"
 
-#: data/platforms/nintendo-ds.gschema.xml:24
+#: data/platforms/nintendo-ds.gschema.xml:25
 msgid ""
 "Show bottom screen instead of the top one when using single screen mode."
 msgstr "एकल स्क्रीन मोड का उपयोग करते समय शीर्ष की बजाय नीचे की स्क्रीन दिखाएं।"
 
-#: data/platforms/nintendo-ds.gschema.xml:28
-msgid "Allow Rotation"
-msgstr "घूर्णन की अनुमति दें"
-
 #: data/platforms/nintendo-ds.gschema.xml:29
-msgid "Rotate the screens when using vertical screens mode."
-msgstr "लंबवत स्क्रीन मोड का उपयोग करते समय स्क्रीन को घुमाएं।"
+msgid "Flipped"
+msgstr "पलटा हुआ"
 
-#: data/platforms/nintendo-ds.gschema.xml:33
-msgid "Rotate Clockwise"
-msgstr "दक्षिणावर्त घुमाएं"
-
-#: data/platforms/nintendo-ds.gschema.xml:34
-msgid ""
-"Rotate the screens clockwise instead of counterclockwise when using vertical "
-"screens mode with rotation enabled."
-msgstr ""
-"घूर्णन सक्षम होने पर लंबवत स्क्रीन मोड का उपयोग करते समय स्क्रीन को वामावर्त के बजाय "
-"दक्षिणावर्त घुमाएं।"
+#: data/platforms/nintendo-ds.gschema.xml:30
+msgid "Whether to flip the screens when using book mode."
+msgstr "पुस्तक मोड का उपयोग करते समय स्क्रीन को पलटना है या नहीं।"
 
 #: data/platforms/pc-engine.gschema.xml:6
 #: src/platforms/pc-engine/pc-engine-properties.ui:11
@@ -151,6 +169,7 @@ msgid "Determines how to present the two Virtual Boy screens."
 msgstr "यह निर्धारित करता है कि दो वर्चुअल बॉय स्क्रीन को कैसे प्रस्तुत किया जाए।"
 
 #: data/platforms/virtual-boy.gschema.xml:18
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
 msgid "Gray Colors"
 msgstr "ग्रे रंग"
@@ -171,8 +190,8 @@ msgid "Whether to show the game in portrait orientation"
 msgstr "क्या गेम को पोर्ट्रेट अभिविन्यास में दिखाना है"
 
 #: data/app.drey.Highscore.desktop.in.in:3
-#: data/app.drey.Highscore.metainfo.xml.in.in:11 runner/main.vala:11
-#: src/library/library-page.ui:103 src/main-window.ui:6 src/main-window.vala:54
+#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
+#: src/library/library-page.ui:112 src/main-window.ui:6 src/main-window.vala:58
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "हाईस्कोर"
@@ -182,7 +201,7 @@ msgid "Retro game player"
 msgstr "रेट्रो गेम प्लेयर"
 
 #: data/app.drey.Highscore.desktop.in.in:5
-#: data/app.drey.Highscore.metainfo.xml.in.in:12
+#: data/app.drey.Highscore.metainfo.xml.in.in:14
 msgid "Play retro games"
 msgstr "रेट्रो गेम खेलें"
 
@@ -227,7 +246,7 @@ msgid "Whether to load the last save state when starting a game."
 msgstr "क्या गेम शुरू करते समय अंतिम संचित स्थिति को लोड करना है।"
 
 #: data/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:152 src/snapshot/snapshot-row.vala:92
+#: src/snapshot/snapshot-manager.vala:170 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "स्वत: सहेजें"
 
@@ -266,18 +285,13 @@ msgstr ""
 "प्रत्येक खिलाड़ी के लिए नियंत्रक, एक स्ट्रिंग सरणी के रूप में। संभावित मान हैं: 'ऑटो', 'कोई "
 "नहीं', 'कीबोर्ड' या गेमपैड का गाइड"
 
-#: data/app.drey.Highscore.gschema.xml:48 src/properties-dialog.ui:163
+#: data/app.drey.Highscore.gschema.xml:48 src/library/properties-dialog.ui:168
 msgid "Interframe Blending"
 msgstr "इंटरफ्रेम सम्मिश्रण"
 
 #: data/app.drey.Highscore.gschema.xml:49
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr "क्या उन खेलों के लिए स्क्रीन घोस्टिंग का अनुकरण करना है जो इस पर निर्भर हैं।"
-
-#: data/app.drey.Highscore.gschema.xml:61
-#: src/gamepad/gamepad-mapping-view.ui:12
-msgid "Name"
-msgstr "नाम"
 
 #: data/app.drey.Highscore.gschema.xml:62
 msgid "Determines the gamepad's name."
@@ -291,111 +305,119 @@ msgstr "गेमपैड प्रकार"
 msgid "Determines the gamepad layout and button labels."
 msgstr "गेमपैड अभिन्यास तथा बटन लेबल निर्धारित करता है।"
 
-#: data/app.drey.Highscore.gschema.xml:73
+#: data/app.drey.Highscore.gschema.xml:71
+msgid "Missing Controls"
+msgstr "गायब नियंत्रण"
+
+#: data/app.drey.Highscore.gschema.xml:72
+msgid "Lists the controls missing from this gamepad."
+msgstr "इस गेमपैड से गायब नियंत्रणों की सूची दी गई है।"
+
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Main window maximized"
 msgstr "मुख्य विंडो अधिकतमीकृत"
 
-#: data/app.drey.Highscore.gschema.xml:74
+#: data/app.drey.Highscore.gschema.xml:79
 msgid "Last maximized state for the main window."
 msgstr "मुख्य विंडो के लिए अंतिम अधिकतम स्थिति।"
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:83
 msgid "Main window width"
 msgstr "मुख्य विंडो की चौड़ाई"
 
-#: data/app.drey.Highscore.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Last width for the main window."
 msgstr "मुख्य विंडो के लिए अंतिम चौड़ाई।"
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Main window height"
 msgstr "मुख्य विंडो की ऊँचाई"
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Last height for the main window."
 msgstr "मुख्य विंडो के लिए अंतिम ऊंचाई।"
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:93
 msgid "Main window fullscreen"
 msgstr "मुख्य विंडो पूर्णस्क्रीन"
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Whether the main window is fullscreen."
 msgstr "क्या मुख्य विंडो पूर्णस्क्रीन है।"
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:98
 msgid "Secondary window maximized"
 msgstr "द्वितीयक विंडो अधिकतमीकृत"
 
-#: data/app.drey.Highscore.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Last maximized state for secondary windows."
 msgstr "द्वितीयक विंडो के लिए अंतिम अधिकतम स्थिति।"
 
-#: data/app.drey.Highscore.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:103
 msgid "Secondary window width"
 msgstr "द्वितीयक विंडो की चौड़ाई"
 
-#: data/app.drey.Highscore.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Last width for secondary windows."
 msgstr "द्वितीयक विंडो के लिए अंतिम चौड़ाई।"
 
-#: data/app.drey.Highscore.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:108
 msgid "Secondary window height"
 msgstr "द्वितीयक विंडो की ऊंचाई"
 
-#: data/app.drey.Highscore.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Last height for secondary windows."
 msgstr "द्वितीयक विंडो के लिए अंतिम ऊंचाई।"
 
-#: data/app.drey.Highscore.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:113
 msgid "Secondary window fullscreen"
 msgstr "द्वितीयक विंडो पूर्णस्क्रीन"
 
-#: data/app.drey.Highscore.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "Whether the secondary window is fullscreen."
 msgstr "क्या द्वितीयक विंडो पूर्णस्क्रीन है।"
 
-#: data/app.drey.Highscore.gschema.xml:113
+#: data/app.drey.Highscore.gschema.xml:118
 msgid "Secondary window monitor"
 msgstr "द्वितीयक विंडो मॉनीटर"
 
-#: data/app.drey.Highscore.gschema.xml:114
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "मॉनीटर जिस पर द्वितीयक खिड़कियां पूर्णस्क्रीन हैं।"
 
-#: data/app.drey.Highscore.gschema.xml:118
+#: data/app.drey.Highscore.gschema.xml:123
 msgid "Standalone window maximized"
 msgstr "अकेली विंडो अधिकतम की गई"
 
-#: data/app.drey.Highscore.gschema.xml:119
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Last maximized state for standalone windows."
 msgstr "अकेली विंडो के लिए अंतिम अधिकतम स्थिति।"
 
-#: data/app.drey.Highscore.gschema.xml:123
+#: data/app.drey.Highscore.gschema.xml:128
 msgid "Standalone window width"
 msgstr "अकेली विंडो की चौड़ाई"
 
-#: data/app.drey.Highscore.gschema.xml:124
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Last width for standalone windows."
 msgstr "अकेली विंडो के लिए अंतिम चौड़ाई।"
 
-#: data/app.drey.Highscore.gschema.xml:128
+#: data/app.drey.Highscore.gschema.xml:133
 msgid "Standalone window height"
 msgstr "अकेली विंडो की ऊंचाई"
 
-#: data/app.drey.Highscore.gschema.xml:129
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Last height for standalone windows."
 msgstr "अकेली विंडो के लिए अंतिम ऊंचाई।"
 
-#: data/app.drey.Highscore.gschema.xml:133
+#: data/app.drey.Highscore.gschema.xml:138
 msgid "Standalone window fullscreen"
 msgstr "अकेली विंडो पूर्णस्क्रीन"
 
-#: data/app.drey.Highscore.gschema.xml:134
+#: data/app.drey.Highscore.gschema.xml:139
 msgid "Whether the standalone window is fullscreen."
 msgstr "क्या अकेली विंडो पूर्णस्क्रीन है।"
 
-#: data/app.drey.Highscore.metainfo.xml.in.in:15
+#: data/app.drey.Highscore.metainfo.xml.in.in:17
 msgid "No description"
 msgstr "कोई विवरण नहीं"
 
@@ -410,13 +432,15 @@ msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:339
+#: src/platforms/platform-register.vala:341
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
 #: search-provider/platform-list.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/game-boy-palette.vala:16
+#: src/platforms/game-boy/palette/game-boy-palette.vala:13
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
+#: src/platforms/game-boy/game-boy-properties.ui:30
 #: src/platforms/platform-register.vala:112
 msgid "Game Boy"
 msgstr "Game Boy"
@@ -471,7 +495,7 @@ msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:352
+#: src/platforms/platform-register.vala:354
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
@@ -511,8 +535,9 @@ msgid "Library"
 msgstr "लाइब्रेरी"
 
 #: src/display/display-page.ui:92 src/display/display-page.ui:158
-#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:624
-#: src/library/library-page.vala:627
+#: src/display/overlay-menu/overlay-menu.vala:43
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
+#: src/library/library-page.vala:592
 msgid "Back"
 msgstr "पीछे"
 
@@ -530,80 +555,80 @@ msgstr "पुनर्स्थापित करें"
 msgid "Fullscreen"
 msgstr "पूर्णस्क्रीन"
 
-#: src/display/display-page.ui:296 src/display/display-page.ui:324
+#: src/display/display-page.ui:314 src/display/display-page.ui:342
 msgid "_Reset"
 msgstr "रीसेट (_R)"
 
-#: src/display/display-page.ui:301 src/display/display-page.ui:329
+#: src/display/display-page.ui:319 src/display/display-page.ui:347
 msgid "_Snapshots"
 msgstr "स्नैपशॉट (_S)"
 
-#: src/display/display-page.ui:308 src/display/display-page.ui:336
-#: src/display/secondary-window.ui:158
+#: src/display/display-page.ui:326 src/display/display-page.ui:354
+#: src/display/secondary-window.ui:172
 msgid "_Screenshot"
 msgstr "स्क्रीनशॉट (_S)"
 
-#: src/display/display-page.ui:315 src/display/display-page.ui:343
+#: src/display/display-page.ui:333 src/display/display-page.ui:361
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "प्रॉपर्टी (_P)"
 
-#: src/display/display-page.ui:350 src/library/library-page.ui:286
+#: src/display/display-page.ui:368 src/library/library-page.ui:298
 #: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "गेम खोलें (_O)"
 
-#: src/display/display-page.ui:356 src/library/library-page.ui:298
+#: src/display/display-page.ui:374 src/library/library-page.ui:310
 #: src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "प्राथमिकताएं (_P)"
 
-#: src/display/display-page.ui:360 src/library/library-page.ui:302
+#: src/display/display-page.ui:378 src/library/library-page.ui:314
 #: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "कीबोर्ड शॉर्टकट (_K)"
 
-#: src/display/display-page.ui:364 src/library/library-page.ui:306
+#: src/display/display-page.ui:382 src/library/library-page.ui:318
 #: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "हाईस्कोर के बारे में (_A)"
 
-#: src/display/display-page.vala:314
+#: src/display/display-page.vala:332
 msgid "Failed to load save state"
 msgstr "संचय स्थिति लोड करने में विफल"
 
-#: src/display/display-page.vala:406 src/display/display-page.vala:456
-#: src/standalone-window.vala:52
+#: src/display/display-page.vala:463 src/display/display-page.vala:517
+#: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "गेम को चलाने में असमर्थ"
 
-#: src/display/display-page.vala:407
+#: src/display/display-page.vala:464
 msgid "No matching core found"
 msgstr "कोई मेल खाता कोर नहीं मिला"
 
-#: src/display/display-page.vala:424 src/display/secondary-window.vala:165
+#: src/display/display-page.vala:481 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "गेम क्रैश हो गया"
 
-#: src/display/display-page.vala:457
+#: src/display/display-page.vala:518
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "गेम शुरू करने में विफल: %s"
 
-#: src/display/display-page.vala:475
+#: src/display/display-page.vala:536
 msgid "Failed to load state"
 msgstr "स्थिति लोड करने में विफल"
 
-#: src/display/display-page.vala:551 src/display/secondary-window.vala:117
+#: src/display/display-page.vala:613 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – विरामित"
 
-#: src/display/display-page.vala:553 src/display/secondary-window.vala:119
+#: src/display/display-page.vala:615 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "विरामित"
 
-#: src/display/display-page.vala:577 src/display/secondary-window.vala:131
+#: src/display/display-page.vala:639 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -611,10 +636,50 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:606
+#: src/display/display-page.vala:674
 #, c-format
 msgid "Playing %s"
 msgstr "%s गेम रहें हैं"
+
+#: src/display/overlay-menu/overlay-menu.vala:42
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:585
+#: src/platforms/atari-2600/atari-2600-controls.vala:119
+#: src/platforms/atari-7800/atari-7800-controls.vala:66
+#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
+#: src/platforms/game-boy/game-boy-controls.vala:18
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
+#: src/platforms/nes/nes-controls.vala:20
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:72
+#: src/platforms/playstation/playstation-controls.vala:26
+#: src/platforms/super-nes/super-nes-controls.vala:24
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
+msgid "Select"
+msgstr "चुनें"
+
+#: src/display/overlay-menu/overlay-menu.ui:31
+msgid "_Resume"
+msgstr "पुनरारंभ करें (_R)"
+
+#: src/display/overlay-menu/overlay-menu.ui:35
+msgid "R_eset"
+msgstr "रीसेट (_e)"
+
+#: src/display/overlay-menu/overlay-menu.ui:41
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
+msgid "_Save"
+msgstr "सहेजें (_S)"
+
+#: src/display/overlay-menu/overlay-menu.ui:45
+#: src/snapshot/snapshot-list.ui:132
+msgid "_Load"
+msgstr "लोड करें (_L)"
+
+#: src/display/overlay-menu/overlay-menu.ui:54
+#: src/welcome/welcome-finish-page.ui:13
+msgid "_Close"
+msgstr "बंद करें (_C)"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
@@ -645,6 +710,7 @@ msgstr "स्टिक को क्षैतिज रूप से घुम�
 
 #: src/gamepad/gamepad-map-stick-popover.vala:66
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
 msgid "Vertical"
 msgstr "ऊर्ध्वाधर"
 
@@ -660,11 +726,11 @@ msgstr "स्टिक दबाएं"
 msgid "Type"
 msgstr "प्रकार"
 
-#: src/gamepad/gamepad-mapping-view.ui:38
+#: src/gamepad/gamepad-mapping-view.ui:39
 msgid "Click on the controls to remap them"
 msgstr "नियंत्रणों पर क्लिक करके उन्हें पुनः मैप करें"
 
-#: src/gamepad/gamepad-mapping-view.ui:48
+#: src/gamepad/gamepad-mapping-view.ui:49
 msgid "Connect the gamepad to remap controls"
 msgstr "गेमपैड को रीमैप नियंत्रण से जोड़ें"
 
@@ -673,31 +739,31 @@ msgid "XBox 360"
 msgstr "XBox 360"
 
 #: src/gamepad/gamepad-type.vala:42 src/gamepad/gamepad-type.vala:66
-#: src/gamepad/gamepad-type.vala:90 src/gamepad/gamepad-type.vala:114
-#: src/gamepad/gamepad-type.vala:138
+#: src/gamepad/gamepad-type.vala:90 src/gamepad/gamepad-type.vala:116
+#: src/gamepad/gamepad-type.vala:140
 msgid "Up"
 msgstr "ऊपर"
 
 #: src/gamepad/gamepad-type.vala:43 src/gamepad/gamepad-type.vala:67
-#: src/gamepad/gamepad-type.vala:91 src/gamepad/gamepad-type.vala:115
-#: src/gamepad/gamepad-type.vala:139
+#: src/gamepad/gamepad-type.vala:91 src/gamepad/gamepad-type.vala:117
+#: src/gamepad/gamepad-type.vala:141
 msgid "Down"
 msgstr "नीचे"
 
 #: src/gamepad/gamepad-type.vala:44 src/gamepad/gamepad-type.vala:68
-#: src/gamepad/gamepad-type.vala:92 src/gamepad/gamepad-type.vala:116
-#: src/gamepad/gamepad-type.vala:140
+#: src/gamepad/gamepad-type.vala:92 src/gamepad/gamepad-type.vala:118
+#: src/gamepad/gamepad-type.vala:142
 msgid "Left"
 msgstr "बाएं"
 
 #: src/gamepad/gamepad-type.vala:45 src/gamepad/gamepad-type.vala:69
-#: src/gamepad/gamepad-type.vala:93 src/gamepad/gamepad-type.vala:117
-#: src/gamepad/gamepad-type.vala:141
+#: src/gamepad/gamepad-type.vala:93 src/gamepad/gamepad-type.vala:119
+#: src/gamepad/gamepad-type.vala:143
 msgid "Right"
 msgstr "दाएं"
 
 #: src/gamepad/gamepad-type.vala:46 src/gamepad/gamepad-type.vala:70
-#: src/gamepad/gamepad-type.vala:94 src/gamepad/gamepad-type.vala:118
+#: src/gamepad/gamepad-type.vala:94 src/gamepad/gamepad-type.vala:120
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:16
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:64
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:112
@@ -717,7 +783,7 @@ msgid "A"
 msgstr "A"
 
 #: src/gamepad/gamepad-type.vala:47 src/gamepad/gamepad-type.vala:71
-#: src/gamepad/gamepad-type.vala:95 src/gamepad/gamepad-type.vala:119
+#: src/gamepad/gamepad-type.vala:95 src/gamepad/gamepad-type.vala:121
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:17
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:65
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:113
@@ -737,7 +803,7 @@ msgid "B"
 msgstr "B"
 
 #: src/gamepad/gamepad-type.vala:48 src/gamepad/gamepad-type.vala:72
-#: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:120
+#: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:122
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:21
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:21
@@ -746,7 +812,7 @@ msgid "X"
 msgstr "X"
 
 #: src/gamepad/gamepad-type.vala:49 src/gamepad/gamepad-type.vala:73
-#: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:121
+#: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:123
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:19
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:22
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:22
@@ -789,7 +855,7 @@ msgstr "RT"
 
 #: src/gamepad/gamepad-type.vala:56 src/gamepad/gamepad-type.vala:59
 #: src/gamepad/gamepad-type.vala:83 src/gamepad/gamepad-type.vala:100
-#: src/gamepad/gamepad-type.vala:107 src/gamepad/gamepad-type.vala:124
+#: src/gamepad/gamepad-type.vala:109 src/gamepad/gamepad-type.vala:126
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:30
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:20
@@ -801,7 +867,7 @@ msgstr "L"
 
 #: src/gamepad/gamepad-type.vala:57 src/gamepad/gamepad-type.vala:60
 #: src/gamepad/gamepad-type.vala:84 src/gamepad/gamepad-type.vala:101
-#: src/gamepad/gamepad-type.vala:108 src/gamepad/gamepad-type.vala:125
+#: src/gamepad/gamepad-type.vala:110 src/gamepad/gamepad-type.vala:127
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:31
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
@@ -835,121 +901,113 @@ msgstr "LS"
 msgid "RS"
 msgstr "RS"
 
-#: src/gamepad/gamepad-type.vala:89 src/gamepad/gamepad-type.vala:106
+#: src/gamepad/gamepad-type.vala:89 src/gamepad/gamepad-type.vala:108
 msgid "8BitDo"
 msgstr "8BitDo"
 
-#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:620
-#: src/platforms/atari-2600/atari-2600-controls.vala:119
-#: src/platforms/atari-7800/atari-7800-controls.vala:66
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
-#: src/platforms/game-boy/game-boy-controls.vala:18
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
-#: src/platforms/nes/nes-controls.vala:20
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:72
-#: src/platforms/playstation/playstation-controls.vala:26
-#: src/platforms/super-nes/super-nes-controls.vala:24
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
-msgid "Select"
-msgstr "चुनें"
-
-#: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:150
+#: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:152
 #: src/platforms/playstation/playstation-controls.vala:23
 msgid "L2"
 msgstr "L2"
 
-#: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:151
+#: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:153
 #: src/platforms/playstation/playstation-controls.vala:25
 msgid "R2"
 msgstr "R2"
 
-#: src/gamepad/gamepad-type.vala:104 src/gamepad/gamepad-type.vala:152
+#: src/gamepad/gamepad-type.vala:104 src/gamepad/gamepad-type.vala:154
 msgid "L3"
 msgstr "L3"
 
-#: src/gamepad/gamepad-type.vala:105 src/gamepad/gamepad-type.vala:153
+#: src/gamepad/gamepad-type.vala:105 src/gamepad/gamepad-type.vala:155
 msgid "R3"
 msgstr "R"
 
-#: src/gamepad/gamepad-type.vala:113
+#: src/gamepad/gamepad-type.vala:106
+msgid "P2"
+msgstr "P2"
+
+#: src/gamepad/gamepad-type.vala:107
+msgid "P1"
+msgstr "P1"
+
+#: src/gamepad/gamepad-type.vala:115
 msgid "Switch Pro Controller"
 msgstr "Switch Pro Controller"
 
-#: src/gamepad/gamepad-type.vala:122
+#: src/gamepad/gamepad-type.vala:124
 msgid "-"
 msgstr "-"
 
-#: src/gamepad/gamepad-type.vala:123
+#: src/gamepad/gamepad-type.vala:125
 msgid "+"
 msgstr "+"
 
-#: src/gamepad/gamepad-type.vala:126
+#: src/gamepad/gamepad-type.vala:128
 msgid "ZL"
 msgstr "ZL"
 
-#: src/gamepad/gamepad-type.vala:127
+#: src/gamepad/gamepad-type.vala:129
 msgid "ZR"
 msgstr "ZR"
 
-#: src/gamepad/gamepad-type.vala:128 src/gamepad/gamepad-type.vala:131
-#: src/gamepad/gamepad-type.vala:155
+#: src/gamepad/gamepad-type.vala:130 src/gamepad/gamepad-type.vala:133
+#: src/gamepad/gamepad-type.vala:157
 msgid "Left Stick"
 msgstr "बायीं स्टिक"
 
-#: src/gamepad/gamepad-type.vala:129 src/gamepad/gamepad-type.vala:132
-#: src/gamepad/gamepad-type.vala:156
+#: src/gamepad/gamepad-type.vala:131 src/gamepad/gamepad-type.vala:134
+#: src/gamepad/gamepad-type.vala:158
 msgid "Right Stick"
 msgstr "दायीं स्टिक"
 
-#: src/gamepad/gamepad-type.vala:130
+#: src/gamepad/gamepad-type.vala:132
 msgid "HOME"
 msgstr "HOME"
 
-#: src/gamepad/gamepad-type.vala:137
+#: src/gamepad/gamepad-type.vala:139
 msgid "DualShock 4"
 msgstr "DualShock 4"
 
-#: src/gamepad/gamepad-type.vala:142
+#: src/gamepad/gamepad-type.vala:144
 #: src/platforms/playstation/playstation-controls.vala:20
 msgid "Circle"
 msgstr "वृत्त"
 
-#: src/gamepad/gamepad-type.vala:143
+#: src/gamepad/gamepad-type.vala:145
 #: src/platforms/playstation/playstation-controls.vala:21
 msgid "Cross"
 msgstr "क्रॉस"
 
-#: src/gamepad/gamepad-type.vala:144
+#: src/gamepad/gamepad-type.vala:146
 #: src/platforms/playstation/playstation-controls.vala:18
 msgid "Triangle"
 msgstr "त्रिभुज"
 
-#: src/gamepad/gamepad-type.vala:145
+#: src/gamepad/gamepad-type.vala:147
 #: src/platforms/playstation/playstation-controls.vala:19
 msgid "Square"
 msgstr "चौकोर"
 
-#: src/gamepad/gamepad-type.vala:146
+#: src/gamepad/gamepad-type.vala:148
 msgid "Share"
 msgstr "साझा करें"
 
-#: src/gamepad/gamepad-type.vala:147
+#: src/gamepad/gamepad-type.vala:149
 msgid "Options"
 msgstr "विकल्प"
 
-#: src/gamepad/gamepad-type.vala:148
+#: src/gamepad/gamepad-type.vala:150
 #: src/platforms/playstation/playstation-controls.vala:22
 msgid "L1"
 msgstr "L1"
 
-#: src/gamepad/gamepad-type.vala:149
+#: src/gamepad/gamepad-type.vala:151
 #: src/platforms/playstation/playstation-controls.vala:24
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:154 src/platforms/platform-register.vala:244
+#: src/gamepad/gamepad-type.vala:156 src/platforms/platform-register.vala:244
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -958,7 +1016,7 @@ msgstr "PlayStation"
 #. around in the rest of the world. This string can be "circle" if the
 #. ⭕ button should be used as select (Japan) or "cross" if ❌ is
 #. select. Other values are unsupported.
-#: src/gamepad/gamepad-type.vala:163
+#: src/gamepad/gamepad-type.vala:165
 msgid "cross"
 msgstr "क्रॉस"
 
@@ -969,55 +1027,75 @@ msgstr "सामान्य"
 
 #: src/gtk/help-overlay.ui:14
 msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr "शॉर्टकट दिखाएं"
+msgid "Open Menu"
+msgstr "मेनू खोलें"
 
 #: src/gtk/help-overlay.ui:20
 msgctxt "shortcut window"
-msgid "Quit"
-msgstr "छोड़ें"
+msgid "Open Game"
+msgstr "गेम खोलें"
+
+#: src/gtk/help-overlay.ui:26
+msgctxt "shortcut window"
+msgid "Show Preferences"
+msgstr "प्राथमिकताएं दिखाएं"
+
+#: src/gtk/help-overlay.ui:32
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "शॉर्टकट दिखाएं"
+
+#: src/gtk/help-overlay.ui:38
+msgctxt "shortcut window"
+msgid "Close Current Window"
+msgstr "वर्तमान विंडो बंद करें"
+
+#: src/gtk/help-overlay.ui:44
+msgctxt "shortcut window"
+msgid "Quit App"
+msgstr "ऐप बंद करें"
 
 #: src/library/library-grid-item.ui:40
 msgid "_Open in New Window"
 msgstr "नई विंडो में खोलें (_O)"
 
-#: src/library/library-page.ui:42 src/welcome/welcome-library-page.ui:38
+#: src/library/library-page.ui:51 src/welcome/welcome-library-page.ui:43
 msgid "Scanning…"
 msgstr "स्कैनिंग…"
 
-#: src/library/library-page.ui:138
+#: src/library/library-page.ui:147
 msgid "Show Sidebar"
 msgstr "पार्श्वपट्टी दिखाएं"
 
-#: src/library/library-page.ui:156
+#: src/library/library-page.ui:165
 msgid "Search"
 msgstr "खोजें"
 
-#: src/library/library-page.ui:170
+#: src/library/library-page.ui:179
 msgid "Search games"
 msgstr "गेम खोजें"
 
-#: src/library/library-page.ui:189 src/library/library-page.ui:225
+#: src/library/library-page.ui:198 src/library/library-page.ui:237
 msgid "No Games Found"
 msgstr "कोई गेम नहीं मिला"
 
-#: src/library/library-page.ui:190
+#: src/library/library-page.ui:199
 msgid "Add some games to your library"
 msgstr "अपनी लाइब्रेरी में कुछ गेम जोड़ें"
 
-#: src/library/library-page.ui:198
+#: src/library/library-page.ui:210
 msgid "Open Library Folder"
 msgstr "लाइब्रेरी फोल्डर खोलें"
 
-#: src/library/library-page.ui:226
+#: src/library/library-page.ui:238
 msgid "Try a different search"
 msgstr "भिन्न खोज का प्रयास करें"
 
-#: src/library/library-page.ui:292
+#: src/library/library-page.ui:304
 msgid "_Rescan Library"
 msgstr "लाइब्रेरी पुनः स्कैन करें (_R)"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:504
+#: src/library/library-page.vala:21 src/library/library-page.vala:469
 msgid "All Games"
 msgstr "सभी गेम्स"
 
@@ -1025,23 +1103,94 @@ msgstr "सभी गेम्स"
 msgid "Firmware Missing"
 msgstr "फर्मवेयर अनुपलब्ध"
 
-#: src/library/library-page.vala:410 src/welcome/welcome-library-page.vala:70
+#: src/library/library-page.vala:375 src/welcome/welcome-library-page.vala:70
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "%u गेम मिला"
 msgstr[1] "%u गेम मिले"
 
-#: src/library/library-page.vala:494
+#: src/library/library-page.vala:459
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "गेम फाइल एक्सटेंशन: %s"
 
-#: src/library/library-page.vala:626
+#: src/library/library-page.vala:591
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
 msgstr "चलायें"
+
+#: src/library/properties-dialog.ui:6 src/library/properties-dialog.ui:16
+msgid "Properties"
+msgstr "प्रॉपर्टी"
+
+#: src/library/properties-dialog.ui:63
+msgid "Remove Custom Cover"
+msgstr "तदनुकूल कवर हटाएं"
+
+#: src/library/properties-dialog.ui:83
+msgid "Set Custom Cover…"
+msgstr "तदनुकूल कवर निर्धारित करें…"
+
+#: src/library/properties-dialog.ui:120
+msgid "Edit Title…"
+msgstr "शीर्षक संपादित करें…"
+
+#: src/library/properties-dialog.ui:154
+msgid "_Controls"
+msgstr "नियंत्रण (_C)"
+
+#: src/library/properties-dialog.vala:65
+msgid "Edit Title"
+msgstr "शीर्षक संपादित करें"
+
+#: src/library/properties-dialog.vala:66
+msgid "Enter a new title for this game"
+msgstr "इस गेम के लिए नया शीर्षक दर्ज करें"
+
+#: src/library/properties-dialog.vala:69
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:185
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:371
+#: src/snapshot/snapshot-row.vala:37
+msgid "_Cancel"
+msgstr "रद्द करें (_C)"
+
+#: src/library/properties-dialog.vala:70 src/snapshot/snapshot-row.ui:85
+#: src/snapshot/snapshot-row.vala:38
+msgid "_Rename"
+msgstr "नाम बदलें (_R)"
+
+#: src/library/properties-dialog.vala:80 src/snapshot/snapshot-row.vala:47
+msgid "Enter Name"
+msgstr "नाम दर्ज करें"
+
+#: src/library/properties-dialog.vala:86
+msgid "Reset title"
+msgstr "शीर्षक रीसेट करें"
+
+#: src/library/properties-dialog.vala:125
+#, c-format
+msgid "Failed to rename game: %s"
+msgstr "गेम का नाम बदलने में विफल: %s"
+
+#: src/library/properties-dialog.vala:136
+msgid "Select Cover"
+msgstr "कवर चुनें"
+
+#: src/library/properties-dialog.vala:141
+msgid "Image Files"
+msgstr "छवि फाइलें"
+
+#: src/library/properties-dialog.vala:165
+#, c-format
+msgid "Failed to set custom cover: %s"
+msgstr "तदनुकूल कवर निर्धारित करने में विफल: %s"
+
+#: src/library/properties-dialog.vala:177
+#, c-format
+msgid "Failed to remove custom cover: %s"
+msgstr "तदनुकूल कवर हटाने में विफल: %s"
 
 #. There are two paddles for each slot, so there are twice as many players
 #: src/platforms/atari-2600/atari-2600-controls.vala:8
@@ -1212,24 +1361,29 @@ msgid "Option 2"
 msgstr "विकल्प 2"
 
 #: src/platforms/fds/fds-runner-delegate.vala:42
+#: src/platforms/fds/fds-runner-delegate.vala:63
 #, c-format
 msgid "Side %c"
 msgstr "साइड %c"
 
+#: src/platforms/fds/fds-runner-delegate.vala:44
+#: src/platforms/fds/fds-runner-delegate.vala:65
+msgid "Switch Disk Side"
+msgstr "डिस्क साइड बदलें"
+
 #: src/platforms/game-boy/game-boy-model.vala:46
-#: src/platforms/game-boy/game-boy-palette.vala:17
+#: src/platforms/game-boy/palette/game-boy-palette.vala:14
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
-#: src/platforms/game-boy/game-boy-palette-switcher.ui:60
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:181
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:56
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/game-boy/game-boy-palette-switcher.ui:79
-#: src/platforms/game-boy/game-boy-properties.ui:30
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:69
+#: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1237,93 +1391,171 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
-#. Values copied from mGBA
-#: src/platforms/game-boy/game-boy-palette.vala:15
-msgid "Grayscale"
-msgstr "ग्रेस्केल"
-
-#: src/platforms/game-boy/game-boy-palette.vala:18
-msgid "Game Boy Light"
-msgstr "Game Boy Light"
-
-#. Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
-#: src/platforms/game-boy/game-boy-palette.vala:425
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:150
 msgid "Brown"
 msgstr "भूरा"
 
 #. UP
-#: src/platforms/game-boy/game-boy-palette.vala:426
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:151
 msgid "Blue"
 msgstr "नीला"
 
 #. LEFT
-#: src/platforms/game-boy/game-boy-palette.vala:427
-msgid "Pale yellow"
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:152
+msgid "Pale Yellow"
 msgstr "हल्का पीला"
 
 #. DOWN
-#: src/platforms/game-boy/game-boy-palette.vala:428
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:153
 msgid "Green"
 msgstr "हरा"
 
 #. RIGHT
-#: src/platforms/game-boy/game-boy-palette.vala:429
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:154
 msgid "Red"
 msgstr "लाल"
 
 #. UP_A
-#: src/platforms/game-boy/game-boy-palette.vala:430
-msgid "Dark blue"
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:155
+msgid "Dark Blue"
 msgstr "गहरा नीला"
 
 #. LEFT_A
-#: src/platforms/game-boy/game-boy-palette.vala:431
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:156
 msgid "Orange"
 msgstr "नारंगी"
 
 #. DOWN_A
-#: src/platforms/game-boy/game-boy-palette.vala:432
-msgid "Dark green"
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:157
+msgid "Dark Green"
 msgstr "गहरा हरा"
 
 #. RIGHT_A
-#: src/platforms/game-boy/game-boy-palette.vala:433
-msgid "Dark brown"
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:158
+msgid "Dark Brown"
 msgstr "गहरा भूरा"
 
 #. UP_B
-#: src/platforms/game-boy/game-boy-palette.vala:434
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:159
 msgid "Gray"
 msgstr "स्लेटी"
 
 #. LEFT_B
-#: src/platforms/game-boy/game-boy-palette.vala:435
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
 msgid "Yellow"
 msgstr "पीला"
 
 #. DOWN_B
-#: src/platforms/game-boy/game-boy-palette.vala:436
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
 msgid "Reverse"
 msgstr "उल्टे"
 
-#: src/platforms/game-boy/game-boy-palette-switcher.ui:10
-msgid "Palettes"
-msgstr "पैलेट्स"
+#. Values copied from mGBA
+#: src/platforms/game-boy/palette/game-boy-palette.vala:12
+msgid "Grayscale"
+msgstr "ग्रेस्केल"
 
-#: src/platforms/game-boy/game-boy-palette-switcher.ui:40
-msgid "Special"
-msgstr "विशेष"
+#: src/platforms/game-boy/palette/game-boy-palette.vala:15
+msgid "Game Boy Light"
+msgstr "Game Boy Light"
 
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:192
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:50
+msgid "Background"
+msgstr "पृष्ठभूमि"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:56
+msgid "Sprite Colors"
+msgstr "स्प्राइट रंग"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:61
+msgid "Layer 1"
+msgstr "परत 1"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:67
+msgid "Layer 2"
+msgstr "परत 2"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:100
+msgid "_Enter SGB Password…"
+msgstr "SGB पासवर्ड डालें (_E)…"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:16
 #, c-format
-msgid "Super Game Boy (%d-%c)"
-msgstr "Super Game Boy (%d-%c)"
+msgid "Color %u"
+msgstr "रंग %u"
 
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:203
-#: src/platforms/game-boy/game-boy-palette-switcher.vala:214
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:64
+msgid "New Palette"
+msgstr "नया पैलेट"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+msgid "Edit Palette"
+msgstr "पैलेट संपादित करें"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:92
+msgid "Add Palette"
+msgstr "पैलेट जोड़ें"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:186
+msgid "_Enter"
+msgstr "दर्ज करें (_E)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:194
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:220
+msgid "Invalid password"
+msgstr "अमान्य पासवर्ड"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:82
+msgid "Custom"
+msgstr "तदनुकूल"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:113
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:124
 #, c-format
 msgid "%s (Default)"
 msgstr "%s (तयशुदा)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:134
+msgid "Special (Game Boy Color)"
+msgstr "विशेष (Game Boy रंग)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:147
+#, c-format
+msgid "Special (Super Game Boy, %d-%c)"
+msgstr "विशेष (Super Game Boy, %d-%c)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:316
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:319
+#, c-format
+msgid "%s (Copy)"
+msgstr "%s (कॉपी)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:367
+#, c-format
+msgid "Delete “%s”?"
+msgstr "“%s” मिटाएं?"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:368
+msgid "Deleted palettes cannot be restored"
+msgstr "मिटाए गए पैलेट पुनर्स्थापित नहीं किए जा सकते"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:372
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
+#: src/snapshot/snapshot-row.ui:89
+msgid "_Delete"
+msgstr "मिटाएं (_D)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:62
+msgid "_Edit"
+msgstr "संपादित करें (_E)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:67
+msgid "_Duplicate"
+msgstr "डुप्लिकेट (_D)"
 
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
@@ -1331,6 +1563,10 @@ msgid "Requires reset"
 msgstr "रीसेट की आवश्यकता है"
 
 #: src/platforms/game-boy/game-boy-properties.ui:33
+msgid "_Palette"
+msgstr "पैलेट (_P)"
+
+#: src/platforms/game-boy/game-boy-properties.ui:53
 msgid "_Enable Border"
 msgstr "बॉर्डर सक्षम करें (_E)"
 
@@ -1356,6 +1592,17 @@ msgstr "विफल"
 #: src/platforms/nes/nes-controls.vala:53
 msgid "Zapper"
 msgstr "जैपर"
+
+#. global
+#: src/platforms/nes/nes-controls.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
+#: src/platforms/wonderswan/wonderswan-controls.vala:104
+msgid "Shortcuts"
+msgstr "शॉर्टकट"
+
+#: src/platforms/nes/nes-controls.vala:59
+msgid "Toggle Mic"
+msgstr "माइक टॉगल करें"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:9
 msgid "Control Stick"
@@ -1384,7 +1631,7 @@ msgid "Z"
 msgstr "Z"
 
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/preferences-controller-row.vala:63
+#: src/preferences/preferences-controller-row.vala:57
 #: src/controller-manager.vala:41
 msgid "None"
 msgstr "कुछ नहीं"
@@ -1407,15 +1654,10 @@ msgstr "सहायक सामग्री"
 msgid "Player %u"
 msgstr "खिलाड़ी %u"
 
-#. global
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
-#: src/platforms/wonderswan/wonderswan-controls.vala:104
-msgid "Shortcuts"
-msgstr "शॉर्टकट"
-
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:43
 msgid "Swap Screens"
 msgstr "स्क्रीन आपस में बदलें"
 
@@ -1424,35 +1666,44 @@ msgid "Change Screen"
 msgstr "स्क्रीन बदलें"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:79
-#: src/platforms/wonderswan/wonderswan-controls.vala:105
-msgid "Rotate"
-msgstr "घुमाएं"
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:38
+msgid "Flip"
+msgstr "पलटें"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:8
 msgid "Screen Layout"
 msgstr "स्क्रीन अभिन्यास"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:62
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:16
+msgid "Book"
+msgstr "पुस्तक"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:67
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:21
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:31
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:38
 msgid "Side by Side"
 msgstr "अगल-बगल"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:67
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:72
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:26
 msgid "Single Screen"
 msgstr "एकल स्क्रीन"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:72
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:77
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:31
 msgid "Separate Windows"
 msgstr "अलग खिड़कियां"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
 msgid "Bottom Screen"
 msgstr "निचली स्क्रीन"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:46
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:47
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
 msgid "Top Screen"
 msgstr "ऊपरी स्क्रीन"
 
@@ -1487,11 +1738,20 @@ msgstr "V"
 msgid "VI"
 msgstr "VI"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:13
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:13
+#: src/platforms/playstation/playstation-runner-delegate.vala:12
+#: src/platforms/playstation/playstation-runner-delegate.vala:33
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:12
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:33
 #, c-format
 msgid "Disc %u"
 msgstr "डिस्क %u"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:14
+#: src/platforms/playstation/playstation-runner-delegate.vala:35
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:14
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:35
+msgid "Switch Disc"
+msgstr "डिस्क बदलें"
 
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:20
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:20
@@ -1510,22 +1770,27 @@ msgstr "बायां D-pad"
 msgid "Right D-pad"
 msgstr "दायां D-pad"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:8
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:10
 msgid "Stereoscopic Mode"
 msgstr "स्टीरियोस्कोपिक मोड"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:11
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:18
 msgid "Left Only"
 msgstr "केवल बायां"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:16
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:23
 msgid "Right Only"
 msgstr "केवल दायां"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:21
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:28
 msgid "Red & Blue"
 msgstr "लाल एवं नीला"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:26
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:33
 msgid "Red & Cyan"
 msgstr "लाल एवं सियान"
@@ -1570,6 +1835,10 @@ msgstr "Y3"
 msgid "Y4"
 msgstr "Y4"
 
+#: src/platforms/wonderswan/wonderswan-controls.vala:105
+msgid "Rotate"
+msgstr "घुमाएं"
+
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:29
 msgid "Rotate to Landscape"
 msgstr "लैंडस्केप में घुमाएं"
@@ -1602,11 +1871,11 @@ msgstr "turbografx-16"
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: src/preferences/preferences-controller-row.vala:62
+#: src/preferences/preferences-controller-row.vala:56
 msgid "Auto"
 msgstr "ऑटो"
 
-#: src/preferences/preferences-controller-row.vala:64
+#: src/preferences/preferences-controller-row.vala:58
 #: src/controller-manager.vala:43
 msgid "Keyboard"
 msgstr "कीबोर्ड"
@@ -1709,12 +1978,8 @@ msgstr "आरंभ करने के लिए स्नैपशॉट स�
 msgid "_New Snapshot"
 msgstr "नया स्नैपशॉट (_N)"
 
-#: src/snapshot/snapshot-list.ui:132
-msgid "_Load"
-msgstr "लोड करें (_L)"
-
-#: src/snapshot/snapshot-manager.vala:170
-#: src/snapshot/snapshot-manager.vala:202
+#: src/snapshot/snapshot-manager.vala:188
+#: src/snapshot/snapshot-manager.vala:220
 #, c-format
 msgid "New Snapshot %s"
 msgstr "नया स्नैपशॉट %s"
@@ -1722,15 +1987,6 @@ msgstr "नया स्नैपशॉट %s"
 #: src/snapshot/snapshot-row.ui:68
 msgid "More"
 msgstr "अधिक"
-
-#: src/snapshot/snapshot-row.ui:85 src/snapshot/snapshot-row.vala:38
-#: src/properties-dialog.vala:60
-msgid "_Rename"
-msgstr "नाम बदलें (_R)"
-
-#: src/snapshot/snapshot-row.ui:89
-msgid "_Delete"
-msgstr "मिटाएं (_D)"
 
 #: src/snapshot/snapshot-row.vala:31
 msgid "Enter a name for this snapshot"
@@ -1744,14 +2000,6 @@ msgstr "%s के लिए नया नाम दर्ज करें"
 #: src/snapshot/snapshot-row.vala:35
 msgid "Rename"
 msgstr "नाम बदलें"
-
-#: src/snapshot/snapshot-row.vala:37 src/properties-dialog.vala:59
-msgid "_Cancel"
-msgstr "रद्द करें (_C)"
-
-#: src/snapshot/snapshot-row.vala:47 src/properties-dialog.vala:70
-msgid "Enter Name"
-msgstr "नाम दर्ज करें"
 
 #. Translators: Time in locale format
 #: src/snapshot/snapshot-row.vala:118
@@ -1801,10 +2049,6 @@ msgstr "अगला"
 msgid "All Done"
 msgstr "सब हो गया"
 
-#: src/welcome/welcome-finish-page.ui:13
-msgid "_Close"
-msgstr "बंद करें (_C)"
-
 #: src/welcome/welcome-library-page.ui:15
 msgid "Set Library Folder"
 msgstr "लायब्रेरी फोल्डर निर्धारित करें"
@@ -1817,7 +2061,7 @@ msgstr "जारी रखने के लिए लाइब्रेरी �
 msgid "_Select"
 msgstr "चुनें (_S)"
 
-#: src/welcome/welcome-library-page.ui:72
+#: src/welcome/welcome-library-page.ui:77
 msgid "Library Scanned"
 msgstr "लाइब्रेरी स्कैन की गई"
 
@@ -1833,10 +2077,6 @@ msgstr "<i>हाईस्कोर</i> में आपका स्वाग�
 #: src/welcome/welcome-start-page.ui:11
 msgid "_Continue"
 msgstr "जारी रखें (_C)"
-
-#: src/widgets/media-switcher.ui:9
-msgid "Switch Disc"
-msgstr "डिस्क बदलें"
 
 #: src/application.vala:33
 msgid "Launch the game with specified uid"
@@ -1867,97 +2107,46 @@ msgstr "गेम खोलें"
 msgid "Failed to open file: %s"
 msgstr "फाइल खोलने में विफल: %s"
 
-#: src/application.vala:267
+#: src/application.vala:280
 msgid "No matching platform found"
 msgstr "कोई मेल खाता प्लेटफ़ॉर्म नहीं मिला"
 
-#: src/application.vala:396
+#: src/application.vala:409
 #, c-format
 msgid "disc %d"
 msgstr "डिस्क %d"
 
-#: src/application.vala:402
+#: src/application.vala:415
 #, c-format
 msgid "Missing the following media: %s"
 msgstr "निम्न मीडिया गुम है: %s"
 
-#: src/application.vala:408
+#: src/application.vala:421
 msgid "Unsupported format"
 msgstr "असमर्थित प्रारूप"
 
-#: src/application.vala:418 src/application.vala:423
+#: src/application.vala:432
 msgid "Alice Mikhaylenko"
 msgstr "ऐलिस मिखाइलेंको"
 
-#: src/application.vala:429
+#: src/application.vala:438
 msgid "translator-credits"
 msgstr "Scrambled777 <weblate.scrambled777@simplelogin.com>"
+
+#: src/application.vala:443
+msgid "_Chat"
+msgstr "चैट (_C)"
 
 #: src/controller-manager.vala:53
 #, c-format
 msgid "Auto (%s)"
 msgstr "ऑटो (%s)"
 
-#: src/properties-dialog.ui:6
-msgid "Properties"
-msgstr "प्रॉपर्टी"
-
-#: src/properties-dialog.ui:58
-msgid "Remove Custom Cover"
-msgstr "तदनुकूल कवर हटाएं"
-
-#: src/properties-dialog.ui:78
-msgid "Set Custom Cover…"
-msgstr "तदनुकूल कवर निर्धारित करें…"
-
-#: src/properties-dialog.ui:115
-msgid "Edit Title…"
-msgstr "शीर्षक संपादित करें…"
-
-#: src/properties-dialog.ui:149
-msgid "_Controls"
-msgstr "नियंत्रण (_C)"
-
-#: src/properties-dialog.vala:55
-msgid "Edit Title"
-msgstr "शीर्षक संपादित करें"
-
-#: src/properties-dialog.vala:56
-msgid "Enter a new title for this game"
-msgstr "इस गेम के लिए नया शीर्षक दर्ज करें"
-
-#: src/properties-dialog.vala:76
-msgid "Reset title"
-msgstr "शीर्षक रीसेट करें"
-
-#: src/properties-dialog.vala:115 src/properties-dialog.vala:126
-#, c-format
-msgid "Failed to rename game: %s"
-msgstr "गेम का नाम बदलने में विफल: %s"
-
-#: src/properties-dialog.vala:137
-msgid "Select Cover"
-msgstr "कवर चुनें"
-
-#: src/properties-dialog.vala:142
-msgid "Image Files"
-msgstr "छवि फाइलें"
-
-#: src/properties-dialog.vala:166
-#, c-format
-msgid "Failed to set custom cover: %s"
-msgstr "तदनुकूल कवर निर्धारित करने में विफल: %s"
-
-#: src/properties-dialog.vala:178
-#, c-format
-msgid "Failed to remove custom cover: %s"
-msgstr "तदनुकूल कवर हटाने में विफल: %s"
-
-#: src/standalone-window.vala:114
+#: src/standalone-window.vala:116
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "गेम जोड़ने में विफल: %s"
 
-#: src/standalone-window.vala:121
+#: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "गेम जोड़ा गया"
