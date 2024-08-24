@@ -318,30 +318,32 @@ public class Highscore.Runner : Object {
         if (!snapshot.is_valid ())
             return false;
 
-        loading_state = true;
+        try {
+            loading_state = true;
 
-        if (!block_redraw)
-            loading_snapshot (snapshot);
+            if (!block_redraw)
+                loading_snapshot (snapshot);
 
-        if (reload_data) {
-            var old_save_location = save_location;
+            if (reload_data) {
+                var old_save_location = save_location;
 
-            save_location = yield create_save_location ();
+                save_location = yield create_save_location ();
 
-            yield snapshot.load_data (save_location);
-            yield proxy.reload_save (save_location.get_path ());
+                yield snapshot.load_data (save_location);
+                yield proxy.reload_save (save_location.get_path ());
 
-            yield FileUtils.delete_recursively (old_save_location.get_parent ());
-        } else {
-            yield snapshot.load_data (save_location);
+                yield FileUtils.delete_recursively (old_save_location.get_parent ());
+            } else {
+                yield snapshot.load_data (save_location);
+            }
+
+            var savestate_path = snapshot.get_savestate_path ();
+            yield proxy.load_state (savestate_path);
+
+            yield delegate.load_state (snapshot.platform_metadata);
+        } finally {
+            loading_state = false;
         }
-
-        var savestate_path = snapshot.get_savestate_path ();
-        yield proxy.load_state (savestate_path);
-
-        yield delegate.load_state (snapshot.platform_metadata);
-
-        loading_state = false;
 
         input_handler.stop_rumble ();
 
@@ -461,3 +463,4 @@ public class Highscore.Runner : Object {
         input_handler.get_rumble_indicator (i, out strong_magnitude, out weak_magnitude);
     }
 }
+

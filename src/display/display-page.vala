@@ -7,6 +7,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     public signal void error ();
 
     [GtkChild]
+    private unowned Adw.ToastOverlay toast_overlay;
+    [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
     private unowned Gtk.Stack header_stack;
@@ -296,7 +298,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             yield snapshot_manager.save_snapshot (runner, AUTOMATIC);
             yield snapshot_manager.trim_autosaves ();
         } catch (Error e) {
-            critical ("Failed to save state: %s", e.message);
+            critical ("Failed to save the game: %s", e.message);
+
+            toast_overlay.add_toast (new Adw.Toast.format (
+                _("Failed to save the game: %s"), e.message)
+            );
         }
     }
 
@@ -306,6 +312,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 yield snapshot_manager.save_snapshot (runner, AUTOMATIC);
             } catch (Error e) {
                 critical ("Failed to save before loading: %s", e.message);
+
+                toast_overlay.add_toast (new Adw.Toast.format (
+                    _("Failed to save before loading: %s"), e.message)
+                );
             }
         }
 
@@ -321,20 +331,20 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         try {
             yield runner.load_snapshot (snapshot, true);
-
-            view.clear_snapshot (false);
-
-            if (secondary_window != null)
-                secondary_window.clear_snapshot (false);
-
-            view.grab_focus ();
         } catch (Error e) {
-            error_page.title = _("Failed to load save state");
-            error_page.description = e.message;
-            set_page ("error");
-            view.runner = null;
-            runner = null;
+            critical ("Failed to load snapshot: %s", e.message);
+
+            toast_overlay.add_toast (new Adw.Toast.format (
+                _("Failed to load snapshot: %s"), e.message)
+            );
         }
+
+        view.clear_snapshot (false);
+
+        if (secondary_window != null)
+            secondary_window.clear_snapshot (false);
+
+        view.grab_focus ();
 
         loading_snapshot = false;
     }
@@ -533,18 +543,29 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 if (!yield runner.load_snapshot (snapshot, false))
                     yield runner.reset ();
             } catch (Error e) {
-                error_page.title = _("Failed to load state");
-                error_page.description = e.message;
-                set_page ("error");
+                critical ("Failed to load snapshot: %s", e.message);
+
+                toast_overlay.add_toast (new Adw.Toast.format (
+                    _("Failed to load snapshot: %s"), e.message)
+                );
+
                 try {
-                    yield runner.stop ();
-                } catch (Error e2) {
-                    critical ("Failed to stop core: %s", e2.message);
+                    yield runner.reset ();
+                } catch (Error e) {
+                    error_page.title = _("Failed to reset the game");
+                    error_page.description = e.message;
+                    set_page ("error");
+                    try {
+                        yield runner.stop ();
+                    } catch (Error e2) {
+                        critical ("Failed to stop core: %s", e2.message);
+                    }
+                    view.runner = null;
+                    this.runner = null;
+                    update_secondary_window ();
+
+                    return;
                 }
-                view.runner = null;
-                this.runner = null;
-                update_secondary_window ();
-                return;
             }
         }
 
