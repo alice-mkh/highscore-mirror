@@ -35,9 +35,9 @@ namespace Highscore.GamepadMappingUtils {
 
         string[] missing = {};
 
-        if (!(Gamepad.Button.UP.get_sdl_name () in id_set) &&
-            !(Gamepad.Button.DOWN.get_sdl_name () in id_set) &&
-            !(Gamepad.Button.LEFT.get_sdl_name () in id_set) &&
+        if (!(Gamepad.Button.UP.get_sdl_name () in id_set) ||
+            !(Gamepad.Button.DOWN.get_sdl_name () in id_set) ||
+            !(Gamepad.Button.LEFT.get_sdl_name () in id_set) ||
             !(Gamepad.Button.RIGHT.get_sdl_name () in id_set)) {
             missing += "dpad";
         }
