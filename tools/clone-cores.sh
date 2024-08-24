@@ -34,6 +34,13 @@ if [ ! -d 'desmume' ]; then
   cd ..
 fi
 
+if [ ! -d 'Gearsystem' ]; then
+  git clone https://github.com/alice-mkh/Gearsystem
+  cd Gearsystem
+  git remote add upstream https://github.com/drhelius/Gearsystem
+  cd ..
+fi
+
 if [ ! -d 'mednafen-highscore' ]; then
   git clone https://github.com/alice-mkh/mednafen-highscore
 fi
