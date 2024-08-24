@@ -170,15 +170,27 @@ public class Highscore.Application : Adw.Application {
         var dialog = new Gtk.FileDialog ();
         ListModel? files_model = null;
 
+        var register = PlatformRegister.get_register ();
+
         var filters = new ListStore (typeof (Gtk.FileFilter));
-        var filter = new Gtk.FileFilter ();
+        var all_filter = new Gtk.FileFilter ();
+        all_filter.name = _("All Games");
 
-        var mime_types = PlatformRegister.get_register ().list_mime_types ();
-        foreach (var mime_type in mime_types)
-            filter.add_mime_type (mime_type);
+        foreach (var mime_type in register.list_mime_types ())
+            all_filter.add_mime_type (mime_type);
 
-        filter.name = _("Games");
-        filters.append (filter);
+        filters.append (all_filter);
+
+        foreach (var platform in register.get_all_platforms ()) {
+            var filter = new Gtk.FileFilter ();
+            filter.name = platform.name;
+
+            foreach (var mime_type in platform.get_mime_types ())
+                filter.add_mime_type (mime_type);
+
+            filters.append (filter);
+        }
+
         dialog.filters = filters;
 
         dialog.title = _("Open Game");
