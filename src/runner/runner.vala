@@ -463,4 +463,3 @@ public class Highscore.Runner : Object {
         input_handler.get_rumble_indicator (i, out strong_magnitude, out weak_magnitude);
     }
 }
-
