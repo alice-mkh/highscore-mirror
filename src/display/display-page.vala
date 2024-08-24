@@ -422,6 +422,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
             self.fullscreen = !self.fullscreen;
         });
+
+        install_action ("game.install-firmware", null, widget => {
+            var self = widget as DisplayPage;
+
+            var dialog = new PreferencesDialog ();
+            dialog.visible_page_name = "firmware";
+            dialog.present (self);
+        });
+
     }
 
     private void update_secondary_window () {
@@ -524,8 +533,27 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         try {
             yield runner.start ();
         } catch (Error e) {
-            error_page.title = _("Unable to run the game");
-            error_page.description = _("Failed to start the game: %s").printf (e.message);
+            var remote = DBusError.get_remote_error (e);
+
+            if (remote == "org.gnome.gitlab.alicem.libhighscore.Error.MissingBIOS") {
+                error_page.title = _("Missing Firmware");
+                error_page.description = _("Install %s firmware to run the game").printf (game.platform.name);
+
+                var button = new Gtk.Button.with_label (_("Install _Firmware")) {
+                    halign = CENTER,
+                    can_shrink = true,
+                    use_underline = true,
+                    action_name = "game.install-firmware",
+                };
+                button.add_css_class ("pill");
+                button.add_css_class ("suggested-action");
+
+                error_page.child = button;
+            } else {
+                error_page.title = _("Unable to run the game");
+                error_page.description = _("Failed to start the game: %s").printf (e.message);
+            }
+
             set_page ("error");
             try {
                 yield runner.stop ();
