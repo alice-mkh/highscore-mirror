@@ -1,0 +1,73 @@
+#!/bin/bash
+
+# Clones all of the cores, adding the upstream repository as 'upstream' remote where appropriate
+
+mkdir -p cores
+pushd cores
+
+if [ ! -d 'blastem-highscore' ]; then
+  git clone https://github.com/alice-mkh/blastem-highscore
+  cd blastem-highscore
+  git remote add upstream hg::https://www.retrodev.com/repos/blastem
+  git gc --aggressive
+  cd ..
+fi
+
+if [ ! -d 'bsnes' ]; then
+  git clone https://github.com/alice-mkh/bsnes
+  cd bsnes
+  git remote add upstream https://github.com/bsnes-emu/bsnes
+  cd ..
+fi
+
+if [ ! -d 'desmume' ]; then
+  git clone https://github.com/alice-mkh/desmume
+  cd desmume
+  git remote add upstream https://github.com/TASEmulators/desmume
+  cd ..
+fi
+
+if [ ! -d 'desmume' ]; then
+  git clone https://github.com/alice-mkh/desmume
+  cd desmume
+  git remote add upstream https://github.com/TASEmulators/desmume
+  cd ..
+fi
+
+if [ ! -d 'mednafen-highscore' ]; then
+  git clone https://github.com/alice-mkh/mednafen-highscore
+fi
+
+if [ ! -d 'mgba' ]; then
+  git clone https://github.com/alice-mkh/mgba
+  cd mgba
+  git remote add upstream https://github.com/mgba-emu/mgba
+  cd ..
+fi
+
+if [ ! -d 'mupen64plus-highscore' ]; then
+  git clone https://github.com/alice-mkh/mupen64plus-highscore
+fi
+
+if [ ! -d 'nestopia' ]; then
+  git clone https://gitlab.com/alice-m/nestopia.git
+  cd nestopia
+  git remote add upstream https://gitlab.com/jgemu/nestopia.git
+  cd ..
+fi
+
+if [ ! -d 'prosystem' ]; then
+  git clone https://gitlab.com/alice-m/prosystem.git
+  cd prosystem
+  git remote add upstream https://gitlab.com/jgemu/prosystem.git
+  cd ..
+fi
+
+if [ ! -d 'stella' ]; then
+  git clone https://github.com/alice-mkh/stella
+  cd stella
+  git remote add upstream https://github.com/stella-emu/stella
+  cd ..
+fi
+
+popd
