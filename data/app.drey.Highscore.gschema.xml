@@ -49,12 +49,6 @@
       <description>Whether to simulate screen ghosting for games that rely on it.</description>
     </key>
   </schema>
-  <enum id="app.drey.Highscore.gamepad.type">
-    <value nick="xbox-360" value="0"/>
-    <value nick="xbox-one" value="1"/>
-    <value nick="8bitdo" value="2"/>
-    <value nick="switch-pro" value="3"/>
-  </enum>
   <schema id="app.drey.Highscore.gamepad">
     <key name="name" type="s">
       <default>''</default>
