@@ -48,6 +48,7 @@ src/platforms/game-boy/palette/game-boy-palette-list.vala
 src/platforms/game-boy/palette/game-boy-palette-row.ui
 src/platforms/game-boy/game-boy-properties.ui
 src/platforms/game-boy-advance/game-boy-advance-controls.vala
+src/platforms/game-boy-advance/game-boy-advance-properties.ui
 src/platforms/game-gear/game-gear-controls.vala
 src/platforms/master-system/master-system-controls.vala
 src/platforms/master-system/master-system-properties.ui
@@ -61,6 +62,7 @@ src/platforms/nintendo-64/nintendo-64-properties.vala
 src/platforms/nintendo-ds/nintendo-ds-controls.vala
 src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui
 src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui
+src/platforms/nintendo-ds/nintendo-ds-properties.ui
 src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala
 src/platforms/pc-engine/pc-engine-controls.vala
 src/platforms/pc-engine/pc-engine-properties.ui
