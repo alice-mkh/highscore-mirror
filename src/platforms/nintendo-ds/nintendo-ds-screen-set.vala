@@ -8,6 +8,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
     public bool flipped { get; set; }
+    public bool correct_colors { get; set; }
 
     private Settings settings;
 
@@ -24,6 +25,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         notify["flipped"].connect (() => {
             update_layout (true);
         });
+        notify["correct-colors"].connect (() => filter_changed ());
 
         update_layout (false);
 
@@ -36,6 +38,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         settings.bind ("bottom-screen-left", this, "bottom-screen-left", GET);
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", GET);
         settings.bind ("flipped",            this, "flipped",            GET);
+        settings.bind ("correct-colors",     this, "correct-colors",     GET);
     }
 
     private void update_layout (bool animate) {
@@ -85,5 +88,13 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         var bottom_screen = new Screen (TOUCH_ID, {{ 0, 0.5f }, { 1, 0.5f }});
 
         return ({ top_screen, bottom_screen });
+    }
+
+    public override string get_filter_path () {
+        return "/app/drey/Highscore/platforms/nintendo-ds/nintendo-ds.glsl";
+    }
+
+    public override void setup_filter (GLShader shader, int screen_id) {
+        shader.set_uniform_bool ("u_correctColors", correct_colors);
     }
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreNintendoDsProperties" parent="HighscorePlatformProperties">
+    <property name="child">
+      <object class="AdwPreferencesGroup">
+        <property name="title" translatable="yes">Nintendo DS</property>
+        <child>
+          <object class="AdwSwitchRow">
+            <property name="title" translatable="yes">Correct Colors</property>
+            <property name="subtitle" translatable="yes">Darken and desaturate colors to emulate Nintendo DS screens</property>
+            <property name="active" bind-source="HighscoreNintendoDsProperties" bind-property="correct-colors" bind-flags="bidirectional"/>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

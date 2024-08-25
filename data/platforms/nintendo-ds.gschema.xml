@@ -29,5 +29,10 @@
       <summary>Flipped</summary>
       <description>Whether to flip the screens when using book mode.</description>
     </key>
+    <key name="correct-colors" type="b">
+      <default>false</default>
+      <summary>Correct Colors</summary>
+      <description>Simulate the DS screen colors</description>
+    </key>
   </schema>
 </schemalist>

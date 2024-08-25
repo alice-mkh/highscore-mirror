@@ -214,9 +214,10 @@ private class Highscore.PlatformRegister : Object {
             { "nds" }
         );
         platform.controls_type = typeof (NintendoDs.Controls);
-        platform.parser_type = typeof (NintendoDs.Parser);
-        platform.runner_delegate_type = typeof (NintendoDs.RunnerDelegate);
         platform.metadata_type = typeof (NintendoDs.Metadata);
+        platform.parser_type = typeof (NintendoDs.Parser);
+        platform.properties_type = typeof (NintendoDs.Properties);
+        platform.runner_delegate_type = typeof (NintendoDs.RunnerDelegate);
         platform.screen_set_type = typeof (NintendoDs.ScreenSet);
         add_platform (platform);
 
