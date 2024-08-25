@@ -68,10 +68,7 @@ public class Highscore.OverlayMenuRow : Gtk.ListBoxRow {
                 item_switch.bind_property ("sensitive", this, "sensitive", SYNC_CREATE);
                 box.append (item_switch);
                 add_css_class ("switch");
-
-                activated.connect (() => {
-                    item_switch.activate ();
-                });
+                activated.connect (() => item_switch.activate ());
                 break;
             case RADIO:
                 item_check = new Gtk.Image.from_icon_name ("object-select-symbolic") {

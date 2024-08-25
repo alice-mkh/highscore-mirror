@@ -134,7 +134,6 @@ public class Highscore.GamepadMappingView : Adw.Bin {
             editor_modified_cb_id = editor.notify["modified"].connect (() => {
                 notify_property ("modified");
             });
-
         }
 
         notify_property ("modified");

@@ -233,9 +233,7 @@ public class Highscore.CoverLoader : Object {
         CoverRequestCallback callback = t => {
             texture = t;
 
-            Idle.add_once (() => {
-                request_cover.callback ();
-            });
+            Idle.add_once (() => request_cover.callback ());
         };
 
         request_queue.push ({ game, size, cancellable, callback });

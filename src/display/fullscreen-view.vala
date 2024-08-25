@@ -312,8 +312,6 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
     public void track_menu_button (Gtk.MenuButton button) {
         tracked_menu_buttons += button;
 
-        button.notify["active"].connect (() => {
-            update (true);
-        });
+        button.notify["active"].connect (() => update (true));
     }
 }

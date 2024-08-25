@@ -21,9 +21,7 @@ public class Highscore.GamepadMapDpadPopover : GamepadMapPopover {
         page.title = name;
         page.icon_name = icon_name;
 
-        section.save_and_close.connect (() => {
-            editor.save_mapping ();
-        });
+        section.save_and_close.connect (() => editor.save_mapping ());
     }
 
     construct {

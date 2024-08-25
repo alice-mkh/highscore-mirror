@@ -25,9 +25,7 @@ public class Highscore.GameBoy.ColorLayerRow : Adw.ActionRow {
                 @"rgba$(i + 1)", color_button, "rgba", SYNC_CREATE | BIDIRECTIONAL
             );
 
-            color_button.notify["rgba"].connect (() => {
-                colors_changed ();
-            });
+            color_button.notify["rgba"].connect (() => colors_changed ());
 
             add_suffix (color_button);
         }

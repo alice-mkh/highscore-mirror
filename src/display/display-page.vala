@@ -132,9 +132,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 }
             }
 
-            Idle.add_once (() => {
-                view.grab_focus ();
-            });
+            Idle.add_once (() => view.grab_focus ());
 
             update_active ();
         });
@@ -393,9 +391,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
             var snapshot = self.snapshot_manager.autoload_snapshot;
             if (snapshot != null) {
-                self.load.begin (snapshot, null, () => {
-                    self.close_menu ();
-                });
+                self.load.begin (snapshot, null, () => self.close_menu ());
             }
         });
 
@@ -430,7 +426,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             dialog.visible_page_name = "firmware";
             dialog.present (self);
         });
-
     }
 
     private void update_secondary_window () {
@@ -756,9 +751,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             snapshot_manager.autoload_snapshot = snapshot;
         });
 
-        snapshot_list.close.connect (() => {
-            snapshots_open = false;
-        });
+        snapshot_list.close.connect (() => snapshots_open = false);
 
         snapshot_list.unmap.connect (() => {
             if (unload_snapshots_idle_id > 0)

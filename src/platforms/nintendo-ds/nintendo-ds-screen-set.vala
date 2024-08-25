@@ -13,18 +13,10 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     private Settings settings;
 
     construct {
-        notify["layout-mode"].connect (() => {
-            update_layout (true);
-        });
-        notify["bottom-screen-left"].connect (() => {
-            update_layout (true);
-        });
-        notify["show-bottom-screen"].connect (() => {
-            update_layout (true);
-        });
-        notify["flipped"].connect (() => {
-            update_layout (true);
-        });
+        notify["layout-mode"].connect (() => update_layout (true));
+        notify["bottom-screen-left"].connect (() => update_layout (true));
+        notify["show-bottom-screen"].connect (() => update_layout (true));
+        notify["flipped"].connect (() => update_layout (true));
         notify["correct-colors"].connect (() => filter_changed ());
 
         update_layout (false);

@@ -31,10 +31,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
             "pause-when-inactive", controller, "disable-when-unfocused", GET
         );
 
-        controller.home.connect (() => {
-            resume ();
-        });
-
+        controller.home.connect (() => resume ());
         controller.navigate.connect (navigate);
         controller.select.connect (select);
         controller.cancel.connect (cancel);
@@ -45,9 +42,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
         root_page = new OverlayMenuPage (null, menu_model);
 
         root_page.open_submenu.connect (open_submenu);
-        root_page.close.connect (() => {
-            resume ();
-        });
+        root_page.close.connect (() => resume ());
 
         page_stack.add_child (root_page);
 

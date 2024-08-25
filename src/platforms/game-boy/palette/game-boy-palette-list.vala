@@ -44,13 +44,8 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
     private PaletteRow create_row (string id, string title, owned int[] colors) {
         var row = new PaletteRow (id, title, colors, false);
 
-        row.activated.connect (() => {
-            palette = row.id;
-        });
-
-        row.duplicate_palette.connect (() => {
-            duplicate_palette (id);
-        });
+        row.activated.connect (() => palette = row.id);
+        row.duplicate_palette.connect (() => duplicate_palette (id));
 
         rows[id] = row;
 
@@ -67,21 +62,10 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
             row.set_colors (palette.get_colors ());
         });
 
-        row.activated.connect (() => {
-            this.palette = row.id;
-        });
-
-        row.edit_palette.connect (() => {
-            edit_palette (palette.id);
-        });
-
-        row.duplicate_palette.connect (() => {
-            duplicate_palette (palette.id);
-        });
-
-        row.delete_palette.connect (() => {
-            delete_palette.begin (palette.id);
-        });
+        row.activated.connect (() => this.palette = row.id);
+        row.edit_palette.connect (() => edit_palette (palette.id));
+        row.duplicate_palette.connect (() => duplicate_palette (palette.id));
+        row.delete_palette.connect (() => delete_palette.begin (palette.id));
 
         rows[palette.id] = row;
 
@@ -345,9 +329,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
             closing_editor = true;
 
             // FIXME: GtkGLArea really should redraw on its own
-            Idle.add_once (() => {
-                thumbnail.queue_render ();
-            });
+            Idle.add_once (() => thumbnail.queue_render ());
         });
 
         dialog.push_page (editor);

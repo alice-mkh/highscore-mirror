@@ -160,9 +160,7 @@ private class Highscore.OverlayMenuPage : Adw.Bin {
             var submenu = section_model.get_item_link (i, "submenu");
             if (submenu != null) {
                 row = new OverlayMenuRow (SUBMENU, label);
-                row.activated.connect (() => {
-                    open_submenu (label, submenu);
-                });
+                row.activated.connect (() => open_submenu (label, submenu));
                 listbox.append (row);
             } else {
                 string? action;

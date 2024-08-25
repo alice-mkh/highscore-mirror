@@ -10,12 +10,8 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
     private Settings settings;
 
     construct {
-        notify["stereo-mode"].connect (() => {
-            update_layout ();
-        });
-        notify["gray-colors"].connect (() => {
-            filter_changed ();
-        });
+        notify["stereo-mode"].connect (() => update_layout ());
+        notify["gray-colors"].connect (() => filter_changed ());
 
         update_layout ();
 

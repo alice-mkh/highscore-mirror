@@ -49,10 +49,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         });
 
         notify["correct-gbc-colors"].connect (() => palette_changed ());
-
-        notify["sgb-border"].connect (() => {
-            update_layout ();
-        });
+        notify["sgb-border"].connect (() => update_layout ());
 
         settings.bind ("palette", this, "palette", DEFAULT);
         settings.bind ("correct-gbc-colors", this, "correct-gbc-colors", GET);

@@ -85,9 +85,7 @@ public class Highscore.Runner : Object {
             rumble_indicators_changed ();
         });
 
-        input_handler.home_pressed.connect (() => {
-            home_pressed ();
-        });
+        input_handler.home_pressed.connect (() => home_pressed ());
 
         delegate = create_delegate ();
 

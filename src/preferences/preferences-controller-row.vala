@@ -38,9 +38,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         popover.add_css_class ("controllers-list");
         popover.set_parent (dropdown_bin);
 
-        popover.closed.connect (() => {
-            remove_css_class ("has-open-popup");
-        });
+        popover.closed.connect (() => remove_css_class ("has-open-popup"));
 
         var swindow = new Gtk.ScrolledWindow () {
             hscrollbar_policy = NEVER,

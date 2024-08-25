@@ -19,18 +19,10 @@ public class Highscore.OverlayMenuProxy : Adw.Bin {
             "pause-when-inactive", controller, "enabled", GET
         );
 
-        controller.home.connect (() => {
-            menu.resume ();
-        });
-        controller.navigate.connect (direction => {
-            menu.navigate (direction);
-        });
-        controller.select.connect (() => {
-            menu.select ();
-        });
-        controller.cancel.connect (() => {
-            menu.cancel ();
-        });
+        controller.home.connect (() => menu.resume ());
+        controller.navigate.connect (menu.navigate);
+        controller.select.connect (menu.select);
+        controller.cancel.connect (menu.cancel);
 
         var shortcut_controller = new Gtk.ShortcutController ();
 

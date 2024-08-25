@@ -73,9 +73,7 @@ public class Highscore.Application : Adw.Application {
            }
 
             hold ();
-            run_by_uid.begin (uid, search_terms, () => {
-                release ();
-            });
+            run_by_uid.begin (uid, search_terms, () => release ());
 
             return 0;
         }
@@ -123,9 +121,7 @@ public class Highscore.Application : Adw.Application {
 
         main_window.present ();
 
-        load_games.begin (() => {
-            main_window.show_games ();
-        });
+        load_games.begin (() => main_window.show_games ());
     }
 
     public async void load_games () {
@@ -140,9 +136,7 @@ public class Highscore.Application : Adw.Application {
         if (show_welcome) {
             var dialog = new WelcomeDialog ();
 
-            dialog.closed.connect (() => {
-                load_games.callback ();
-            });
+            dialog.closed.connect (() => load_games.callback ());
 
             dialog.present (main_window);
 

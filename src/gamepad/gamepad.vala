@@ -198,15 +198,9 @@ public class Highscore.Gamepad : Object {
 
         settings.changed["missing-controls"].connect (update_missing);
 
-        notify["gamepad-type"].connect (() => {
-            notify_property ("modified");
-        });
-        notify["name"].connect (() => {
-            notify_property ("modified");
-        });
-        notify["connected"].connect (() => {
-            notify_property ("modified");
-        });
+        notify["gamepad-type"].connect (() => notify_property ("modified"));
+        notify["name"].connect (() => notify_property ("modified"));
+        notify["connected"].connect (() => notify_property ("modified"));
 
         update_missing ();
     }

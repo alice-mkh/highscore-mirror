@@ -23,9 +23,7 @@ public class Highscore.GamepadMapStickPopover : GamepadMapPopover {
         page.title = name;
         page.icon_name = icon_name;
 
-        section.save_and_close.connect (() => {
-            editor.save_mapping ();
-        });
+        section.save_and_close.connect (() => editor.save_mapping ());
     }
 
     private void add_axis_page (
@@ -42,9 +40,7 @@ public class Highscore.GamepadMapStickPopover : GamepadMapPopover {
         page.title = name;
         page.icon_name = icon_name;
 
-        section.save_and_close.connect (() => {
-            editor.save_mapping ();
-        });
+        section.save_and_close.connect (() => editor.save_mapping ());
     }
 
     construct {

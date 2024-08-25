@@ -21,9 +21,7 @@ public class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
         add_action (new PropertyAction ("layout-mode", this, "layout-mode"));
 
         flip_action = new SimpleAction ("flip", null);
-        flip_action.activate.connect (() => {
-            flipped = !flipped;
-        });
+        flip_action.activate.connect (() => flipped = !flipped);
         add_action (flip_action);
 
         swap_screens_action = new SimpleAction ("swap-screens", null);

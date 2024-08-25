@@ -29,9 +29,7 @@ public class Highscore.RunnerServer : Object {
 
         runner = new Runner (core, video_buffer, input_buffer, game_title);
 
-        runner.redraw.connect (() => {
-            redraw ();
-        });
+        runner.redraw.connect (() => redraw ());
 
         runner.rumble.connect ((player, strong_magnitude, weak_magnitude) => {
             rumble (player, strong_magnitude, weak_magnitude);

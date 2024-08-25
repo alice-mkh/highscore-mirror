@@ -32,9 +32,7 @@ public class Highscore.Game : Object {
     }
 
     construct {
-        notify["cover"].connect (() => {
-            cover_changed ();
-        });
+        notify["cover"].connect (() => cover_changed ());
     }
 
     public Media[] get_media () {

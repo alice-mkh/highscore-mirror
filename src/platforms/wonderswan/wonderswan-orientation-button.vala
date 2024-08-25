@@ -12,9 +12,7 @@ public class Highscore.WonderSwan.OrientationButton : Adw.Bin {
 
         button.add_css_class ("orientation");
 
-        button.clicked.connect (() => {
-            rotated = !rotated;
-        });
+        button.clicked.connect (() => rotated = !rotated);
 
         child = button;
 

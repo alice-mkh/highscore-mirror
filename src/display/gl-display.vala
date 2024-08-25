@@ -144,9 +144,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             })
         );
         screen_layout_animation.epsilon /= 10;
-        screen_layout_animation.done.connect (() => {
-            prev_screen_layout = null;
-        });
+        screen_layout_animation.done.connect (() => prev_screen_layout = null);
     }
 
     ~GLDisplay () {
