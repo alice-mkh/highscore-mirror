@@ -16,6 +16,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
 
     public string palette { get; set; }
     public Hs.GameBoyModel model { get; set; }
+    public bool correct_gbc_colors { get; set; }
     public bool sgb_border { get; set; }
 
     private Settings settings;
@@ -47,11 +48,14 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
             filter_changed ();
         });
 
+        notify["correct-gbc-colors"].connect (() => palette_changed ());
+
         notify["sgb-border"].connect (() => {
             update_layout ();
         });
 
         settings.bind ("palette", this, "palette", DEFAULT);
+        settings.bind ("correct-gbc-colors", this, "correct-gbc-colors", GET);
         settings.bind ("sgb-border", this, "sgb-border", GET);
 
         if (snapshot != null) {
@@ -131,8 +135,12 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
 
     public override void setup_filter (GLShader shader, int screen_id) {
         bool has_palettes = model == GAME_BOY || model == GAME_BOY_POCKET;
+        bool is_gbc = model == GAME_BOY_COLOR || model == GAME_BOY_ADVANCE;
+        bool is_gba = model == GAME_BOY_ADVANCE;
 
         shader.set_uniform_bool ("u_recolor", has_palettes);
+        shader.set_uniform_bool ("u_correctColors", is_gbc && correct_gbc_colors);
+        shader.set_uniform_bool ("u_isGBA", is_gba);
         shader.set_uniform_vec3_array ("u_palette", shader_colors);
     }
 }

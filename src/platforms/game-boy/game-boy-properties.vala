@@ -7,11 +7,14 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
     [GtkChild]
     private unowned Adw.PreferencesGroup gb_group;
     [GtkChild]
+    private unowned Adw.PreferencesGroup gbc_group;
+    [GtkChild]
     private unowned Adw.PreferencesGroup sgb_group;
 
     private Settings settings;
 
     public Hs.GameBoyModel model { get; set; }
+    public bool correct_gbc_colors { get; set; }
     public bool sgb_border { get; set; }
 
     construct {
@@ -25,6 +28,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         setup_model_group ();
 
         settings.bind ("model", this, "model", DEFAULT);
+        settings.bind ("correct-gbc-colors", this, "correct-gbc-colors", DEFAULT);
         settings.bind ("sgb-border", this, "sgb-border", DEFAULT);
     }
 
@@ -61,23 +65,20 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
                 row.add_prefix (radio);
 
                 model_group.add (row);
-
-                if (m == GAME_BOY || m == GAME_BOY_POCKET)
-                    gb_group.visible = true;
-
-                if (m == SUPER_GAME_BOY || m == SUPER_GAME_BOY_2)
-                    sgb_group.visible = true;
             }
         } else {
-            var m = models[0];
+            model_group.visible = false;
+        }
 
+        foreach (var m in models) {
             if (m == GAME_BOY || m == GAME_BOY_POCKET)
                 gb_group.visible = true;
 
+            if (m == GAME_BOY_COLOR || m == GAME_BOY_ADVANCE)
+                gbc_group.visible = true;
+
             if (m == SUPER_GAME_BOY || m == SUPER_GAME_BOY_2)
                 sgb_group.visible = true;
-
-            model_group.visible = false;
         }
 
         visible = model_group.visible || gb_group.visible || sgb_group.visible;
