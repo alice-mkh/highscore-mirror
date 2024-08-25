@@ -66,6 +66,10 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
                 model_group.add (row);
             }
+
+            notify["model"].connect (update_sensitivity);
+
+            update_sensitivity ();
         } else {
             model_group.visible = false;
         }
@@ -81,6 +85,12 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
                 sgb_group.visible = true;
         }
 
-        visible = model_group.visible || gb_group.visible || sgb_group.visible;
+        visible = model_group.visible || gb_group.visible || gbc_group.visible || sgb_group.visible;
+    }
+
+    private void update_sensitivity () {
+        gb_group.sensitive = (model == GAME_BOY || model == GAME_BOY_POCKET);
+        gbc_group.sensitive = (model == GAME_BOY_COLOR || model == GAME_BOY_ADVANCE);
+        sgb_group.sensitive = (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2);
     }
 }
