@@ -7,11 +7,9 @@ namespace Highscore.LicenseUtils {
         if (spdx == "GPL-3.0-or-later")
             return GPL_3_0;
         if (spdx == "LGPL-2.1-or-later")
-            return GPL_2_0;
+            return LGPL_2_1;
         if (spdx == "LGPL-3.0-or-later")
-            return GPL_3_0;
-        if (spdx == "LGPL-3.0-or-later")
-            return GPL_3_0;
+            return LGPL_3_0;
         if (spdx == "MIT")
             return MIT_X11;
         if (spdx == "Artistic-2.0")
