@@ -239,10 +239,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (error != null)
             critical (error.message);
 
-        if (filter_changed) {
+        if (filter_changed)
             update_filter ();
-            filter_changed = false;
-        }
 
         glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
         glClear (GL_COLOR_BUFFER_BIT);
@@ -338,6 +336,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (current_frame.width != last_width ||
             current_frame.height != last_height ||
             screens_changed ||
+            filter_changed ||
             context_recreated) {
             last_width = current_frame.width;
             last_height = current_frame.height;
@@ -348,15 +347,19 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 int w = (int) Math.ceil (last_width * screen.area.size.width);
                 int h = (int) Math.ceil (last_height * screen.area.size.height);
 
+                var min_filter = video_filter.get_texture_min_filter ();
+                var mag_filter = video_filter.get_texture_mag_filter ();
+                var wrap = video_filter.get_texture_wrap ();
+
                 framebuffers[i].bind ();
                 framebuffers[i].create_texture (
-                    w, h, GL_NEAREST, GL_NEAREST, GL_CLAMP_TO_BORDER
+                    w, h, min_filter, mag_filter, wrap
                 );
                 framebuffers[i].unbind ();
 
                 last_framebuffers[i].bind ();
                 last_framebuffers[i].create_texture (
-                    w, h, GL_NEAREST, GL_NEAREST, GL_CLAMP_TO_BORDER
+                    w, h, min_filter, mag_filter, wrap
                 );
                 last_framebuffers[i].unbind ();
             }
@@ -522,6 +525,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         shader.unbind ();
 
         frame_changed = false;
+        filter_changed = false;
         screens_changed = false;
         platform_filter_changed = false;
         platform_filter_recreated = false;
@@ -690,25 +694,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private void update_filter () {
         var context = get_context ();
 
-        string path = null;
         string dir = "/app/drey/Highscore/display/glsl/filters";
-
-        switch (video_filter) {
-            case SHARP:
-                path = @"$dir/sharp.glsl";
-                break;
-            case SMOOTH:
-                path = @"$dir/smooth.glsl";
-                break;
-            default:
-                assert_not_reached ();
-        }
-
         var shared = ResourceUtils.load_to_string (
             @"$dir/shared.glsl"
         );
 
-        var main = ResourceUtils.load_to_string (path);
+        var main = ResourceUtils.load_to_string (
+            video_filter.get_shader_path ()
+        );
 
         shader = new GLShader (context, @"$shared\n\n$main");
     }

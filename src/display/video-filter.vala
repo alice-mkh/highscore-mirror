@@ -1,5 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 
+using GL;
+
 public enum Highscore.VideoFilter {
     SHARP,
     SMOOTH;
@@ -30,6 +32,52 @@ public enum Highscore.VideoFilter {
                 return _("Sharp");
             case SMOOTH:
                 return _("Smooth");
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public string get_shader_path () {
+        string dir = "/app/drey/Highscore/display/glsl/filters";
+
+        switch (this) {
+            case SHARP:
+                return @"$dir/sharp.glsl";
+            case SMOOTH:
+                return @"$dir/smooth.glsl";
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public GLenum get_texture_min_filter () {
+        switch (this) {
+            case SHARP:
+                return GL_NEAREST;
+            case SMOOTH:
+                return GL_LINEAR;
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public GLenum get_texture_mag_filter () {
+        switch (this) {
+            case SHARP:
+                return GL_NEAREST;
+            case SMOOTH:
+                return GL_LINEAR;
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public GLenum get_texture_wrap () {
+        switch (this) {
+            case SHARP:
+                return GL_CLAMP_TO_BORDER;
+            case SMOOTH:
+                return GL_CLAMP_TO_EDGE;
             default:
                 assert_not_reached ();
         }
