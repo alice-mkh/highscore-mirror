@@ -2,6 +2,7 @@
 
 public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
     public bool correct_colors { get; set; }
+    public bool darken_colors { get; set; }
 
     private Settings settings;
 
@@ -9,8 +10,10 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
         settings = new GameSettings (game).get_platform ();
 
         notify["correct-colors"].connect (() => filter_changed ());
+        notify["darken-colors"].connect (() => filter_changed ());
 
         settings.bind ("correct-colors", this, "correct-colors", GET);
+        settings.bind ("darken-colors", this, "darken-colors", GET);
     }
 
     public override string get_filter_path () {
@@ -19,5 +22,6 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
 
     public override void setup_filter (GLShader shader, int screen_id) {
         shader.set_uniform_bool ("u_correctColors", correct_colors);
+        shader.set_uniform_bool ("u_darkenColors", darken_colors);
     }
 }

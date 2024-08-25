@@ -6,5 +6,10 @@
       <summary>Correct Colors</summary>
       <description>Simulate the GBA screen colors</description>
     </key>
+    <key name="darken-colors" type="b">
+      <default>false</default>
+      <summary>Darken Colors</summary>
+      <description>Darken colors to compensate for brights palettes in some games</description>
+    </key>
   </schema>
 </schemalist>

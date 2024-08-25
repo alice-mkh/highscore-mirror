@@ -5,10 +5,12 @@ public class Highscore.GameBoyAdvance.Properties : PlatformProperties {
     private Settings settings;
 
     public bool correct_colors { get; set; }
+    public bool darken_colors { get; set; }
 
     construct {
         settings = new GameSettings (game).get_platform ();
 
         settings.bind ("correct-colors", this, "correct-colors", DEFAULT);
+        settings.bind ("darken-colors", this, "darken-colors", DEFAULT);
     }
 }
