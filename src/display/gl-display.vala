@@ -118,8 +118,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public bool interframe_blending { get; set; }
 
     construct {
-        auto_render = false;
-
         settings = new Settings ("app.drey.Highscore");
 
         settings.bind ("bilinear-filtering", this, "bilinear-filtering", GET);
@@ -746,7 +744,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     public Gdk.Texture take_screenshot () {
-        var renderer = get_native ().get_renderer ();
         var snapshot = new Gtk.Snapshot ();
 
         float screenshot_width, screenshot_height;
@@ -804,8 +801,19 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         var node = snapshot.free_to_node ();
 
-        return renderer.render_texture (
+        var renderer = new Gsk.CairoRenderer ();
+        try {
+            renderer.realize_for_display (get_display ());
+        } catch (Error e) {
+            error ("Failed to realize cover thumbnail renderer: %s", e.message);
+        }
+
+        var ret = renderer.render_texture (
             node, {{ 0, 0 }, { screenshot_width, screenshot_height }}
         );
+
+        renderer.unrealize ();
+
+        return ret;
     }
 }
