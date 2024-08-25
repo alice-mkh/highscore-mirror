@@ -165,7 +165,8 @@
                                     </child>
                                     <child>
                                       <object class="AdwSwitchRow">
-                                        <property name="title" translatable="yes">Interframe Blending</property>
+                                        <property name="title" translatable="yes">Blend Frames</property>
+                                        <property name="subtitle" translatable="yes">Simulate screen ghosting to reduce flicker</property>
                                         <property name="active" bind-source="HighscorePropertiesDialog" bind-property="interframe-blending" bind-flags="bidirectional"/>
                                       </object>
                                     </child>
