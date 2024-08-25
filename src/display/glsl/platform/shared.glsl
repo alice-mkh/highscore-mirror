@@ -23,7 +23,6 @@ _IN_ vec2 position;
 _IN_ vec2 texCoord;
 
 _OUT_ vec2 uv;
-_OUT_ vec2 screenUv;
 
 uniform vec2 u_screenPosition;
 uniform vec2 u_screenSize;
