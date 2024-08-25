@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-15 00:30+0000\n"
-"PO-Revision-Date: 2024-08-15 08:39+0200\n"
+"POT-Creation-Date: 2024-08-24 19:11+0000\n"
+"PO-Revision-Date: 2024-08-25 16:53+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -256,7 +256,7 @@ msgstr "Samodejno shranjevanje"
 
 #: data/app.drey.Highscore.gschema.xml:27
 msgid "Whether to automatically take a snapshot every few minutes."
-msgstr "Ali naj se samodejno posname posnetek vsakih nekaj minut."
+msgstr "Ali naj samodejno naredi posnetek zaslona vsakih nekaj minut."
 
 #: data/app.drey.Highscore.gschema.xml:31
 #: src/preferences/preferences-general-page.ui:65
@@ -536,106 +536,131 @@ msgstr "Virtual Boy"
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/display/display-page.ui:89 src/display/display-page.ui:155
+#: src/display/display-page.ui:91 src/display/display-page.ui:157
 #: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:11
 msgid "Library"
 msgstr "Knjižnica"
 
-#: src/display/display-page.ui:92 src/display/display-page.ui:158
+#: src/display/display-page.ui:94 src/display/display-page.ui:160
 #: src/display/overlay-menu/overlay-menu.vala:43
 #: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
 #: src/library/library-page.vala:592
 msgid "Back"
 msgstr "Nazaj"
 
-#: src/display/display-page.ui:103 src/display/display-page.ui:169
+#: src/display/display-page.ui:105 src/display/display-page.ui:171
 msgid "_Add to Library"
 msgstr "_Dodaj v knjižnico"
 
-#: src/display/display-page.ui:114 src/display/display-page.ui:185
+#: src/display/display-page.ui:116 src/display/display-page.ui:187
 #: src/display/secondary-window.ui:34 src/display/secondary-window.ui:73
 msgid "Restore"
 msgstr "Obnovi"
 
-#: src/display/display-page.ui:134 src/display/display-page.ui:207
+#: src/display/display-page.ui:136 src/display/display-page.ui:209
 #: src/display/secondary-window.ui:47 src/display/secondary-window.ui:88
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
-#: src/display/display-page.ui:314 src/display/display-page.ui:342
+#: src/display/display-page.ui:318 src/display/display-page.ui:346
 msgid "_Reset"
 msgstr "Po_nastavi"
 
-#: src/display/display-page.ui:319 src/display/display-page.ui:347
+#: src/display/display-page.ui:323 src/display/display-page.ui:351
 msgid "_Snapshots"
-msgstr "Zajemi zaslonske slike"
+msgstr "_Zajemi zaslonske slike"
 
-#: src/display/display-page.ui:326 src/display/display-page.ui:354
+#: src/display/display-page.ui:330 src/display/display-page.ui:358
 #: src/display/secondary-window.ui:172
 msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
-#: src/display/display-page.ui:333 src/display/display-page.ui:361
+#: src/display/display-page.ui:337 src/display/display-page.ui:365
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "_Lastnosti"
 
-#: src/display/display-page.ui:368 src/library/library-page.ui:298
+#: src/display/display-page.ui:372 src/library/library-page.ui:298
 #: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "_Odpri igro"
 
-#: src/display/display-page.ui:374 src/library/library-page.ui:310
+#: src/display/display-page.ui:378 src/library/library-page.ui:310
 #: src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "_Možnosti"
 
-#: src/display/display-page.ui:378 src/library/library-page.ui:314
+#: src/display/display-page.ui:382 src/library/library-page.ui:314
 #: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: src/display/display-page.ui:382 src/library/library-page.ui:318
+#: src/display/display-page.ui:386 src/library/library-page.ui:318
 #: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
 
-#: src/display/display-page.vala:332
-msgid "Failed to load save state"
+#: src/display/display-page.vala:304
+#, c-format
+msgid "Failed to save the game: %s"
+msgstr "Igre ni bilo mogoče shraniti: %s"
+
+#: src/display/display-page.vala:317
+#, c-format
+msgid "Failed to save before loading: %s"
+msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
+
+#: src/display/display-page.vala:338 src/display/display-page.vala:577
+#, fuzzy, c-format
+#| msgid "Failed to load state"
+msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje shranjenega stanja ni uspelo"
 
-#: src/display/display-page.vala:463 src/display/display-page.vala:517
+#: src/display/display-page.vala:482 src/display/display-page.vala:553
 #: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:464
+#: src/display/display-page.vala:483
 msgid "No matching core found"
 msgstr "Ujemajoče se jedro ni najdeno"
 
-#: src/display/display-page.vala:481 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:500 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:518
+#: src/display/display-page.vala:539
+msgid "Missing Firmware"
+msgstr "Manjka vdelana programska oprema"
+
+#: src/display/display-page.vala:540
+#, c-format
+msgid "Install %s firmware to run the game"
+msgstr "Namestite %s vdelano programsko opremo za zagon igre"
+
+#: src/display/display-page.vala:542
+msgid "Install _Firmware"
+msgstr "Namesti s_trojno programsko opremo"
+
+#: src/display/display-page.vala:554
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:536
-msgid "Failed to load state"
-msgstr "Nalaganje shranjenega stanja ni uspelo"
+#: src/display/display-page.vala:583
+msgid "Failed to reset the game"
+msgstr "Ponastavitev igre ni uspela"
 
-#: src/display/display-page.vala:613 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:662 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:615 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:664 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:639 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:688 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -643,7 +668,7 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:674
+#: src/display/display-page.vala:723
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
@@ -1103,6 +1128,7 @@ msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
 #: src/library/library-page.vala:21 src/library/library-page.vala:469
+#: src/application.vala:177
 msgid "All Games"
 msgstr "Vse igre"
 
@@ -2103,48 +2129,44 @@ msgstr "Pokaži trenutno različico programa Highscore"
 msgid "[FILE…]"
 msgstr "[DATOTEKA ...]"
 
-#: src/application.vala:180
-msgid "Games"
-msgstr "Igre"
-
-#: src/application.vala:184
+#: src/application.vala:196
 msgid "Open Game"
 msgstr "Odpri igro"
 
-#: src/application.vala:192
+#: src/application.vala:204
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Odpiranje datoteke ni uspelo: %s"
 
-#: src/application.vala:280
+#: src/application.vala:292
 msgid "No matching platform found"
 msgstr "Ni najdene ujemajoče se platforme"
 
-#: src/application.vala:409
+#: src/application.vala:421
 #, c-format
 msgid "disc %d"
 msgstr "disk %d"
 
-#: src/application.vala:415
+#: src/application.vala:427
 #, c-format
 msgid "Missing the following media: %s"
 msgstr "Manjkajo naslednji mediji: %s"
 
-#: src/application.vala:421
+#: src/application.vala:433
 msgid "Unsupported format"
 msgstr "Nepodprta oblika zapisa"
 
-#: src/application.vala:432
+#: src/application.vala:444
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:438
+#: src/application.vala:450
 msgid "translator-credits"
 msgstr ""
 "Matej Urbančič <mateju@src@gnome.org>\n"
 "Martin Srebotnjak <miles@filmsi.net>"
 
-#: src/application.vala:443
+#: src/application.vala:455
 msgid "_Chat"
 msgstr "_Klepetaj"
 
