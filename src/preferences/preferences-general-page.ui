@@ -61,9 +61,17 @@
       <object class="AdwPreferencesGroup">
         <property name="title" translatable="yes">Video</property>
         <child>
-          <object class="AdwSwitchRow">
-            <property name="title" translatable="yes">Bilinear Filtering</property>
-            <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="bilinear-filtering" bind-flags="bidirectional"/>
+          <object class="AdwComboRow" id="video_filter_row">
+            <property name="title" translatable="yes">Filter</property>
+            <property name="model">
+              <object class="AdwEnumListModel">
+                <property name="enum-type">HighscoreVideoFilter</property>
+              </object>
+            </property>
+            <property name="expression">
+              <closure type="gchararray" function="get_video_filter_name"/>
+            </property>
+            <property name="selected" bind-source="HighscorePreferencesGeneralPage" bind-property="video-filter" bind-flags="sync-create|bidirectional"/>
           </object>
         </child>
       </object>

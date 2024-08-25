@@ -9,7 +9,7 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
     public bool load_state_on_startup { get; set; }
     public bool autosave { get; set; }
 
-    public bool bilinear_filtering { get; set; }
+    public VideoFilter video_filter { get; set; }
 
     private Settings settings;
 
@@ -23,7 +23,7 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         settings.bind ("load-state-on-startup", this, "load-state-on-startup", DEFAULT);
         settings.bind ("autosave", this, "autosave", DEFAULT);
 
-        settings.bind ("bilinear-filtering", this, "bilinear-filtering", DEFAULT);
+        VideoFilter.bind_settings (settings, "video-filter", this, "video-filter", DEFAULT);
     }
 
     static construct {
@@ -54,5 +54,12 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         }
 
         settings.set_string ("library-dir", folder.get_path ());
+    }
+
+    [GtkCallback]
+    private static string get_video_filter_name (Adw.EnumListItem item) {
+        var filter = (VideoFilter) item.get_value ();
+
+        return filter.get_display_name ();
     }
 }

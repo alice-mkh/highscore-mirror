@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
+  <enum id="app.drey.Highscore.video-filter">
+    <value nick="sharp" value="0"/>
+    <value nick="smooth" value="1"/>
+  </enum>
   <schema id="app.drey.Highscore" path="/app/drey/Highscore/">
     <key name="library-dir" type="s">
       <default>''</default>
@@ -26,10 +30,10 @@
       <summary>Autosave</summary>
       <description>Whether to automatically take a snapshot every few minutes.</description>
     </key>
-    <key name="bilinear-filtering" type="b">
-      <default>false</default>
-      <summary>Bilinear Filtering</summary>
-      <description>Whether to smooth the game view.</description>
+    <key name="video-filter" enum="app.drey.Highscore.video-filter">
+      <default>'sharp'</default>
+      <summary>Video Filter</summary>
+      <description>The filter used for the games.</description>
     </key>
     <key name="gamepads" type="as">
       <default>[]</default>

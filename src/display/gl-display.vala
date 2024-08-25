@@ -114,15 +114,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private bool platform_filter_changed;
     private bool platform_filter_recreated;
 
-    public bool bilinear_filtering { get; set; }
+    public VideoFilter video_filter { get; set; }
     public bool interframe_blending { get; set; }
 
     construct {
         settings = new Settings ("app.drey.Highscore");
 
-        settings.bind ("bilinear-filtering", this, "bilinear-filtering", GET);
+        VideoFilter.bind_settings (settings, "video-filter", this, "video-filter", GET);
 
-        notify["bilinear-filtering"].connect (() => {
+        notify["video-filter"].connect (() => {
             filter_changed = true;
             queue_render ();
         });
@@ -693,10 +693,16 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         string path = null;
         string dir = "/app/drey/Highscore/display/glsl/filters";
 
-        if (bilinear_filtering)
-            path = @"$dir/smooth.glsl";
-        else
-            path = @"$dir/sharp.glsl";
+        switch (video_filter) {
+            case SHARP:
+                path = @"$dir/sharp.glsl";
+                break;
+            case SMOOTH:
+                path = @"$dir/smooth.glsl";
+                break;
+            default:
+                assert_not_reached ();
+        }
 
         var shared = ResourceUtils.load_to_string (
             @"$dir/shared.glsl"

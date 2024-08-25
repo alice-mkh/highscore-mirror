@@ -15,6 +15,7 @@ highscore_sources = [
   'display/rumble-indicator.vala',
   'display/screenshot.vala',
   'display/secondary-window.vala',
+  'display/video-filter.vala',
 
   'firmware/firmware.vala',
   'firmware/firmware-list.vala',
