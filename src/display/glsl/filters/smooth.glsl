@@ -24,7 +24,7 @@ float weight(float x) {
       (6.0 - 2.0 * B)
     ) / 6.0;
   } else if ((ax >= 1.0) && (ax < 2.0)) {
-  	return (
+    return (
       pow(x, 2.0) * (
         (-B - 6.0 * C) * ax +
         (6.0 * B + 30.0 * C)
@@ -42,7 +42,8 @@ vec4 weight4(float x) {
     weight(x + 1.0),
     weight(x),
     weight(1.0 - x),
-    weight(2.0 - x));
+    weight(2.0 - x)
+  );
 }
 
 vec3 pixel(float xpos, float ypos) {
@@ -72,14 +73,14 @@ vec4 hs_main() {
 
   vec2 xystart = (-1.5 - f) * stepxy + pos;
   vec4 xpos = vec4(
-	xystart.x,
-	xystart.x + stepxy.x,
-	xystart.x + stepxy.x * 2.0,
-	xystart.x + stepxy.x * 3.0);
+  xystart.x,
+  xystart.x + stepxy.x,
+  xystart.x + stepxy.x * 2.0,
+  xystart.x + stepxy.x * 3.0);
 
   vec4 fragColor;
 
-	fragColor.a = 1.0;
+  fragColor.a = 1.0;
   fragColor.rgb = line(xystart.y, xpos, linetaps) * columntaps.r +
                   line(xystart.y + stepxy.y, xpos, linetaps) * columntaps.g +
                   line(xystart.y + stepxy.y * 2.0, xpos, linetaps) * columntaps.b +
