@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-25 16:12+0000\n"
-"PO-Revision-Date: 2024-08-25 19:48+0200\n"
+"POT-Creation-Date: 2024-08-25 18:11+0000\n"
+"PO-Revision-Date: 2024-08-25 21:56+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -1631,10 +1631,16 @@ msgid "_Enable Border"
 msgstr "_Omogoči robove"
 
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:12
-msgid "Darken and desaturate colors to emulate Game Boy Advance screen"
-msgstr ""
-"Potemnite in zmanjšajte nasičenost barv, da posnemajo zaslone Game Boy "
-"Advance"
+msgid "Desaturate colors to emulate Game Boy Advance screen"
+msgstr "Zmanjšajte nasičenost barv, da posnemajo zaslone Game Boy Advance"
+
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:18
+msgid "Darken Colors"
+msgstr "Potemni barve"
+
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:19
+msgid "Compensate for overly bright palettes"
+msgstr "Kompenziraj presvetle palete"
 
 #. 2 button controller
 #: src/platforms/master-system/master-system-controls.vala:7
