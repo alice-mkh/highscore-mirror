@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-24 19:11+0000\n"
-"PO-Revision-Date: 2024-08-25 16:54+0200\n"
+"POT-Creation-Date: 2024-08-25 16:12+0000\n"
+"PO-Revision-Date: 2024-08-25 19:48+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -71,10 +71,18 @@ msgid "Determines the game's palette."
 msgstr "Določa paleto igre."
 
 #: data/platforms/game-boy.gschema.xml:46
+msgid "Correct GBC Colors"
+msgstr "Popravi barve GBC"
+
+#: data/platforms/game-boy.gschema.xml:47
+msgid "Simulate the GBC screen colors"
+msgstr "Simuliraj barve zaslona GBC"
+
+#: data/platforms/game-boy.gschema.xml:51
 msgid "Super Game Boy border"
 msgstr "Obroba Super Game Boy"
 
-#: data/platforms/game-boy.gschema.xml:47
+#: data/platforms/game-boy.gschema.xml:52
 msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
 msgstr "Določa, ali naj bo prikazana obroba SGB (samo v načinih SGB in SGB2)"
 
@@ -152,6 +160,17 @@ msgstr "Pokončno (prezrcaljeno)"
 #: data/platforms/nintendo-ds.gschema.xml:30
 msgid "Whether to flip the screens when using book mode."
 msgstr "Ali želite preobrniti zaslone, ko uporabljate način knjige."
+
+#: data/platforms/nintendo-ds.gschema.xml:34
+#: src/platforms/game-boy/game-boy-properties.ui:53
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
+msgid "Correct Colors"
+msgstr "Popravi barve"
+
+#: data/platforms/nintendo-ds.gschema.xml:35
+msgid "Simulate the DS screen colors"
+msgstr "Simuliraj barve zaslona DS"
 
 #: data/platforms/pc-engine.gschema.xml:6
 #: src/platforms/pc-engine/pc-engine-properties.ui:11
@@ -439,7 +458,7 @@ msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:341
+#: src/platforms/platform-register.vala:344
 msgid "Famicom Disk System"
 msgstr "Sistem Famicom"
 
@@ -454,24 +473,25 @@ msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
 #: src/platforms/platform-register.vala:130
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:141
+#: src/platforms/platform-register.vala:143
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:15
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:152
+#: src/platforms/platform-register.vala:154
 msgid "Master System"
 msgstr "Master System"
 
 #: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:164
+#: src/platforms/platform-register.vala:166
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -479,41 +499,42 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:180
+#: src/platforms/platform-register.vala:182
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:196
+#: src/platforms/platform-register.vala:198
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:210
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
+#: src/platforms/platform-register.vala:212
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:225
+#: src/platforms/platform-register.vala:228
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:354
+#: src/platforms/platform-register.vala:357
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:259
+#: src/platforms/platform-register.vala:262
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:283
+#: src/platforms/platform-register.vala:286
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -522,17 +543,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:298
+#: src/platforms/platform-register.vala:301
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:308
+#: src/platforms/platform-register.vala:311
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:321
+#: src/platforms/platform-register.vala:324
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -542,7 +563,7 @@ msgid "Library"
 msgstr "Knjižnica"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
-#: src/display/overlay-menu/overlay-menu.vala:43
+#: src/display/overlay-menu/overlay-menu.vala:40
 #: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
 #: src/library/library-page.vala:592
 msgid "Back"
@@ -600,66 +621,66 @@ msgstr "_Tipkovne bližnjice"
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
 
-#: src/display/display-page.vala:304
+#: src/display/display-page.vala:302
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Igre ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:317
+#: src/display/display-page.vala:315
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:338 src/display/display-page.vala:577
+#: src/display/display-page.vala:336 src/display/display-page.vala:572
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka ni uspelo: %s"
 
-#: src/display/display-page.vala:482 src/display/display-page.vala:553
+#: src/display/display-page.vala:477 src/display/display-page.vala:548
 #: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:483
+#: src/display/display-page.vala:478
 msgid "No matching core found"
 msgstr "Ujemajoče se jedro ni najdeno"
 
-#: src/display/display-page.vala:500 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:495 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:539
+#: src/display/display-page.vala:534
 msgid "Missing Firmware"
 msgstr "Manjka vdelana programska oprema"
 
-#: src/display/display-page.vala:540
+#: src/display/display-page.vala:535
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Namestite %s vdelano programsko opremo za zagon igre"
 
-#: src/display/display-page.vala:542
+#: src/display/display-page.vala:537
 msgid "Install _Firmware"
 msgstr "Namesti s_trojno programsko opremo"
 
-#: src/display/display-page.vala:554
+#: src/display/display-page.vala:549
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:583
+#: src/display/display-page.vala:578
 msgid "Failed to reset the game"
 msgstr "Ponastavitev igre ni uspela"
 
-#: src/display/display-page.vala:662 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:657 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:664 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:659 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:688 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:683 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -667,12 +688,12 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:723
+#: src/display/display-page.vala:718
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/overlay-menu/overlay-menu.vala:42
+#: src/display/overlay-menu/overlay-menu.vala:39
 #: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:585
 #: src/platforms/atari-2600/atari-2600-controls.vala:119
 #: src/platforms/atari-7800/atari-7800-controls.vala:66
@@ -731,25 +752,25 @@ msgstr "Odstrani nastavitev"
 msgid "Press %s"
 msgstr "Pritisnite %s"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:61
+#: src/gamepad/gamepad-map-stick-popover.vala:57
 msgid "Horizontal"
 msgstr "Vodoravno"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:61
+#: src/gamepad/gamepad-map-stick-popover.vala:57
 msgid "Move the stick horizontally"
 msgstr "Premakni palico vodoravno"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:66
+#: src/gamepad/gamepad-map-stick-popover.vala:62
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
 msgid "Vertical"
 msgstr "Navpična"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:71
+#: src/gamepad/gamepad-map-stick-popover.vala:67
 msgid "Press"
 msgstr "Pritisni"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:71
+#: src/gamepad/gamepad-map-stick-popover.vala:67
 msgid "Press the stick"
 msgstr "Pritisnite palico"
 
@@ -1038,7 +1059,7 @@ msgstr "L1"
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:156 src/platforms/platform-register.vala:244
+#: src/gamepad/gamepad-type.vala:156 src/platforms/platform-register.vala:247
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1127,7 +1148,7 @@ msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
 #: src/library/library-page.vala:21 src/library/library-page.vala:469
-#: src/application.vala:177
+#: src/application.vala:171
 msgid "All Games"
 msgstr "Vse igre"
 
@@ -1184,8 +1205,8 @@ msgid "Enter a new title for this game"
 msgstr "Vnesite nov naslov za to igro"
 
 #: src/library/properties-dialog.vala:69
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:185
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:371
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:347
 #: src/snapshot/snapshot-row.vala:37
 msgid "_Cancel"
 msgstr "_Prekliči"
@@ -1412,12 +1433,13 @@ msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:56
+#: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:69
-#: src/platforms/game-boy/game-boy-properties.ui:50
+#: src/platforms/game-boy/game-boy-properties.ui:63
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1425,62 +1447,62 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:150
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
 msgid "Brown"
 msgstr "Rjava"
 
 #. UP
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:151
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
 msgid "Blue"
 msgstr "Modra"
 
 #. LEFT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:152
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:162
 msgid "Pale Yellow"
 msgstr "Bledo rumena"
 
 #. DOWN
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:153
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:163
 msgid "Green"
 msgstr "Zelena"
 
 #. RIGHT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:154
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:164
 msgid "Red"
 msgstr "Rdeča"
 
 #. UP_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:155
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:165
 msgid "Dark Blue"
 msgstr "Temno modra"
 
 #. LEFT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:156
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:166
 msgid "Orange"
 msgstr "Oranžna"
 
 #. DOWN_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:157
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:167
 msgid "Dark Green"
 msgstr "Temno zelena"
 
 #. RIGHT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:158
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:168
 msgid "Dark Brown"
 msgstr "Temno rjava"
 
 #. UP_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:159
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:169
 msgid "Gray"
 msgstr "Siva"
 
 #. LEFT_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:170
 msgid "Yellow"
 msgstr "Rumena"
 
 #. DOWN_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:171
 msgid "Reverse"
 msgstr "Obrnjeno"
 
@@ -1518,28 +1540,28 @@ msgstr "_Vnesi geslo SGB ..."
 msgid "Color %u"
 msgstr "Barva %u"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:64
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:62
 msgid "New Palette"
 msgstr "Nova paleta"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:83
 msgid "Edit Palette"
 msgstr "Uredi paleto"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:83
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:92
 msgid "Add Palette"
 msgstr "Dodaj paleto"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:186
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:184
 msgid "_Enter"
 msgstr "_Vnesi"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:194
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:192
 msgid "Password"
 msgstr "Geslo"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:220
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:218
 msgid "Invalid password"
 msgstr "Neveljavno geslo"
 
@@ -1547,37 +1569,37 @@ msgstr "Neveljavno geslo"
 msgid "Custom"
 msgstr "Po meri"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:113
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:124
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:97
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:108
 #, c-format
 msgid "%s (Default)"
 msgstr "%s (privzeto)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:134
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:118
 msgid "Special (Game Boy Color)"
 msgstr "Posebno (Game Boy Color)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:147
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:131
 #, c-format
 msgid "Special (Super Game Boy, %d-%c)"
 msgstr "Posebno (Super Game Boy, %d-%c)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:316
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:319
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:294
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:297
 #, c-format
 msgid "%s (Copy)"
 msgstr "%s (kopija)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:367
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:343
 #, c-format
 msgid "Delete “%s”?"
 msgstr "Želite izbrisati »%s«?"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:368
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:344
 msgid "Deleted palettes cannot be restored"
 msgstr "Izbrisanih palet ni mogoče obnoviti"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:372
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:348
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
 #: src/snapshot/snapshot-row.ui:89
 msgid "_Delete"
@@ -1600,9 +1622,19 @@ msgstr "Zahteva ponastavitev"
 msgid "_Palette"
 msgstr "_Paleta"
 
-#: src/platforms/game-boy/game-boy-properties.ui:53
+#: src/platforms/game-boy/game-boy-properties.ui:54
+msgid "Desaturate colors to emulate Game Boy Color screen"
+msgstr "Zmanjšajte nasičenost barv za posnemanje barvnega zaslona Game Boy"
+
+#: src/platforms/game-boy/game-boy-properties.ui:66
 msgid "_Enable Border"
 msgstr "_Omogoči robove"
+
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:12
+msgid "Darken and desaturate colors to emulate Game Boy Advance screen"
+msgstr ""
+"Potemnite in zmanjšajte nasičenost barv, da posnemajo zaslone Game Boy "
+"Advance"
 
 #. 2 button controller
 #: src/platforms/master-system/master-system-controls.vala:7
@@ -1665,7 +1697,7 @@ msgid "Z"
 msgstr "Z"
 
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/preferences-controller-row.vala:57
+#: src/preferences/preferences-controller-row.vala:55
 #: src/controller-manager.vala:41
 msgid "None"
 msgstr "Brez"
@@ -1730,6 +1762,11 @@ msgstr "Enojni zaslon"
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:31
 msgid "Separate Windows"
 msgstr "Ločena okna"
+
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
+msgid "Darken and desaturate colors to emulate Nintendo DS screens"
+msgstr ""
+"Potemnite in zmanjšajte nasičenost barv, da posnemajo zaslone Nintendo DS"
 
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
@@ -1873,11 +1910,11 @@ msgstr "Y4"
 msgid "Rotate"
 msgstr "Zasukaj"
 
-#: src/platforms/wonderswan/wonderswan-orientation-button.vala:29
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
 msgid "Rotate to Landscape"
 msgstr "Zasukaj v ležečo"
 
-#: src/platforms/wonderswan/wonderswan-orientation-button.vala:32
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
 msgid "Rotate to Portrait"
 msgstr "Zasukaj v pokončno"
 
@@ -1889,7 +1926,7 @@ msgstr "Atari Lynx"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:188
+#: src/platforms/platform-register.vala:190
 msgid "nes"
 msgstr "nes"
 
@@ -1897,19 +1934,19 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:233
+#: src/platforms/platform-register.vala:236
 msgid "turbografx-16"
 msgstr "Turbografx-16"
 
-#: src/platforms/platform-register.vala:269
+#: src/platforms/platform-register.vala:272
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: src/preferences/preferences-controller-row.vala:56
+#: src/preferences/preferences-controller-row.vala:54
 msgid "Auto"
 msgstr "Samodejna"
 
-#: src/preferences/preferences-controller-row.vala:58
+#: src/preferences/preferences-controller-row.vala:56
 #: src/controller-manager.vala:43
 msgid "Keyboard"
 msgstr "Tipkovnica"
@@ -2128,44 +2165,44 @@ msgstr "Pokaži trenutno različico programa Highscore"
 msgid "[FILE…]"
 msgstr "[DATOTEKA ...]"
 
-#: src/application.vala:196
+#: src/application.vala:190
 msgid "Open Game"
 msgstr "Odpri igro"
 
-#: src/application.vala:204
+#: src/application.vala:198
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Odpiranje datoteke ni uspelo: %s"
 
-#: src/application.vala:292
+#: src/application.vala:286
 msgid "No matching platform found"
 msgstr "Ni najdene ujemajoče se platforme"
 
-#: src/application.vala:421
+#: src/application.vala:415
 #, c-format
 msgid "disc %d"
 msgstr "disk %d"
 
-#: src/application.vala:427
+#: src/application.vala:421
 #, c-format
 msgid "Missing the following media: %s"
 msgstr "Manjkajo naslednji mediji: %s"
 
-#: src/application.vala:433
+#: src/application.vala:427
 msgid "Unsupported format"
 msgstr "Nepodprta oblika zapisa"
 
-#: src/application.vala:444
+#: src/application.vala:438
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:450
+#: src/application.vala:444
 msgid "translator-credits"
 msgstr ""
 "Matej Urbančič <mateju@src@gnome.org>\n"
 "Martin Srebotnjak <miles@filmsi.net>"
 
-#: src/application.vala:455
+#: src/application.vala:449
 msgid "_Chat"
 msgstr "_Klepetaj"
 
