@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreGameBoyAdvanceProperties" parent="HighscorePlatformProperties">
+    <property name="child">
+      <object class="AdwPreferencesGroup">
+        <property name="title" translatable="yes">Game Boy Advance</property>
+        <child>
+          <object class="AdwSwitchRow">
+            <property name="title" translatable="yes">Correct Colors</property>
+            <property name="subtitle" translatable="yes">Darken and desaturate colors to emulate Game Boy Advance screen</property>
+            <property name="active" bind-source="HighscoreGameBoyAdvanceProperties" bind-property="correct-colors" bind-flags="bidirectional"/>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

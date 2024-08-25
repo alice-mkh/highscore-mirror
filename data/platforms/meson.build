@@ -1,5 +1,6 @@
 platform_settings = [
   'game-boy',
+  'game-boy-advance',
   'master-system',
   'nintendo-64',
   'nintendo-ds',
