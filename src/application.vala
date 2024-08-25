@@ -459,6 +459,22 @@ public class Highscore.Application : Adw.Application {
             );
         }
 
+        foreach (var filter in VideoFilter.all ()) {
+            var attr = filter.get_attribution ();
+            if (attr == null)
+                continue;
+
+            // Translators: about dialog legal section title for video filters
+            // Example: AANN Shader (Smart Filter)
+            var title = _("%s (%s Filter)").printf (
+                attr.shader_name, filter.get_display_name ()
+            );
+
+            var authors = _("By %s").printf (string.joinv (", ", attr.authors));
+
+            about.add_legal_section (title, authors, attr.license, null);
+        }
+
         about.present (active_window);
     }
 

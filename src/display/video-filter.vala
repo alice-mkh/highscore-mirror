@@ -2,9 +2,20 @@
 
 using GL;
 
+public struct Highscore.VideoFilterAttribution {
+    string shader_name;
+    Gtk.License license;
+    string[] authors;
+    string origin;
+}
+
 public enum Highscore.VideoFilter {
     SHARP,
     SMOOTH;
+
+    public static VideoFilter[] all () {
+        return { SHARP, SMOOTH, };
+    }
 
     public string to_string () {
         switch (this) {
@@ -81,6 +92,23 @@ public enum Highscore.VideoFilter {
             default:
                 assert_not_reached ();
         }
+    }
+
+    public VideoFilterAttribution? get_attribution () {
+        switch (this) {
+            case SHARP:
+                return null;
+            case SMOOTH:
+                return {
+                    "Bicubic Shader",
+                    GPL_2_0,
+                    { "hunterk" },
+                    "https://github.com/hizzlekizzle/quark-shaders/tree/master/Bicubic.shader",
+                };
+            default:
+                assert_not_reached ();
+        }
+
     }
 
     public static void bind_settings (
