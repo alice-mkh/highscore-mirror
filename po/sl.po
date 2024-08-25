@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
 "POT-Creation-Date: 2024-08-24 19:11+0000\n"
-"PO-Revision-Date: 2024-08-25 16:53+0200\n"
+"PO-Revision-Date: 2024-08-25 16:54+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -611,10 +611,9 @@ msgid "Failed to save before loading: %s"
 msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
 
 #: src/display/display-page.vala:338 src/display/display-page.vala:577
-#, fuzzy, c-format
-#| msgid "Failed to load state"
+#, c-format
 msgid "Failed to load snapshot: %s"
-msgstr "Nalaganje shranjenega stanja ni uspelo"
+msgstr "Nalaganje posnetka ni uspelo: %s"
 
 #: src/display/display-page.vala:482 src/display/display-page.vala:553
 #: src/standalone-window.vala:54
