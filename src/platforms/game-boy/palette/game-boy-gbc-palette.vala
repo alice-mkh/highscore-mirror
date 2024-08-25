@@ -9,6 +9,12 @@ namespace Highscore.GameBoy {
         uint8 shuffle_flags;
 
         public int[] get_colors () {
+            var colors = get_raw_colors ();
+
+            return correct_gbc_colors (colors);
+        }
+
+        public int[] get_raw_colors () {
             assert (entry <= MAX_GBC_ENTRY);
             assert (shuffle_flags <= MAX_GBC_FLAGS);
 
@@ -59,6 +65,10 @@ namespace Highscore.GameBoy {
 
         public int[] get_colors () {
             return get_palette ().get_colors ();
+        }
+
+        public int[] get_raw_colors () {
+            return get_palette ().get_raw_colors ();
         }
 
         public string get_id () {
@@ -162,4 +172,66 @@ namespace Highscore.GameBoy {
     };
 
     public const ManualGbcPalette DEFAULT_GBC_PALETTE = RIGHT_A;
+
+    // Adapted from https://github.com/libretro/glsl-shaders/blob/master/handheld/shaders/color/gbc-color.glsl
+    // Authors: hunterk, Pokefan531
+    // License: Public domain
+    private int[] correct_gbc_colors (int[] colors) {
+        const float lighten_intensity = 1.0f;
+        const float target_gamma = 2.2f;
+        const float display_gamma = 2.2f;
+        const float sat = 1.0f;
+        const float lum = 0.94f;
+        const float contrast = 1.0f;
+        const float rr = 0.82f;
+        const float gg = 0.665f;
+        const float bb = 0.73f;
+        const float rg = 0.125f;
+        const float rb = 0.195f;
+        const float gr = 0.24f;
+        const float gb = 0.075f;
+        const float br = -0.06f;
+        const float bg = 0.21f;
+        const float ar = 0.3086f;
+        const float ag = 0.6094f;
+        const float ab = 0.0820f;
+
+        Graphene.Vec3 avglum = {};
+        avglum.init (0.5f, 0.5f, 0.5f);
+
+        Graphene.Matrix color_matrix = {};
+        color_matrix.init_from_float ({
+            rr,   rg,   rb,   0.0f,
+            gr,   gg,   gb,   0.0f,
+            br,   bg,   bb,   0.0f,
+            0.0f, 0.0f, 0.0f, 0.0f
+        });
+
+        Graphene.Matrix adjust_matrix = {};
+        adjust_matrix.init_from_float ({
+            (1.0f - sat) * ar + sat, (1.0f - sat) * ar,       (1.0f - sat) * ar,       1.0f,
+            (1.0f - sat) * ag,       (1.0f - sat) * ag + sat, (1.0f - sat) * ag,       1.0f,
+            (1.0f - sat) * ab,       (1.0f - sat) * ab,       (1.0f - sat) * ab + sat, 1.0f,
+            0.0f,                    0.0f,                    0.0f,                    1.0f
+        });
+
+        color_matrix = color_matrix.multiply (adjust_matrix);
+
+        int[] ret = {};
+
+        foreach (int color in colors) {
+            var screen = ColorUtils.rgb_to_vec3 (color);
+
+            screen = VectorUtils.pow3 (screen, target_gamma - lighten_intensity);
+            screen = screen.interpolate (avglum, (1.0 - contrast));
+            screen = screen.scale (lum);
+            screen = VectorUtils.clamp3 (screen, 0.0f, 1.0f);
+            screen = color_matrix.transform_vec3 (screen);
+            screen = VectorUtils.pow3 (screen, 1.0f / display_gamma);
+
+            ret += ColorUtils.vec3_to_rgb (screen);
+        }
+
+        return ret;
+    }
 }

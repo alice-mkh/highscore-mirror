@@ -71,7 +71,21 @@ namespace Highscore.GameBoy.Palette {
         return false;
     }
 
-    public int[] get_colors (string str) {
+    public int[] get_colors (Game game, string str) {
+        var metadata = game.metadata as Metadata;
+
+        if (str == "gbc-special") {
+            var gbc = metadata.get_special_gbc_palette () ?? DEFAULT_GBC_PALETTE.get_palette ();
+
+            return gbc.get_colors ();
+        }
+
+        if (str == "sgb-special") {
+            var sgb = metadata.get_special_sgb_palette () ?? DEFAULT_SGB_PALETTE;
+
+            return sgb.get_colors ();
+        }
+
         var simple = SimplePalette.parse (str);
         if (simple != null)
             return simple.get_colors ();
@@ -89,22 +103,6 @@ namespace Highscore.GameBoy.Palette {
             return custom.get_colors ();
 
         return SimplePalette.GRAYSCALE.get_colors ();
-    }
-
-    public int[] get_colors_with_overrides (Metadata metadata, string str) {
-        if (str == "gbc-special") {
-            var gbc = metadata.get_special_gbc_palette () ?? DEFAULT_GBC_PALETTE.get_palette ();
-
-            return gbc.get_colors ();
-        }
-
-        if (str == "sgb-special") {
-            var sgb = metadata.get_special_sgb_palette () ?? DEFAULT_SGB_PALETTE;
-
-            return sgb.get_colors ();
-        }
-
-        return get_colors (str);
     }
 
     public inline bool get_has_obj0_colors (int[] colors) {

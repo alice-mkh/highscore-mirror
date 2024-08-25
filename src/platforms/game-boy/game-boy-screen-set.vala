@@ -80,8 +80,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     private void palette_changed () {
-        var metadata = game.metadata as Metadata;
-        var colors = Palette.get_colors_with_overrides (metadata, palette);
+        var colors = Palette.get_colors (game, palette);
 
         for (int i = 0; i < colors.length; i++) {
             var vec = ColorUtils.rgb_to_vec3 (colors[i]);

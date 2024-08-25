@@ -256,13 +256,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
     }
 
     private int[] get_colors () {
-        return get_colors_for_palette (palette);
-    }
-
-    private int[] get_colors_for_palette (string palette) {
-        var metadata = game.metadata as Metadata;
-
-        return Palette.get_colors_with_overrides (metadata, palette);
+        return Palette.get_colors (game, palette);
     }
 
     private void update_selected () {
@@ -318,7 +312,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
         } else {
             palette.name = _("%s (Copy)").printf (row.title);
 
-            var colors = get_colors_for_palette (id);
+            var colors = Palette.get_colors (game, id);
 
             if (colors.length == 4) {
                 for (int i = 0; i < 2; i++) {

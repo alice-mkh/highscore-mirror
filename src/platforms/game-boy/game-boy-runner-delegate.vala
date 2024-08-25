@@ -86,7 +86,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             case GAME_BOY_COLOR:
             case GAME_BOY_ADVANCE:
                 yield proxy.set_palette (
-                    DEFAULT_GBC_PALETTE.get_colors ()
+                    DEFAULT_GBC_PALETTE.get_raw_colors ()
                 );
 
                 has_palettes = false;
