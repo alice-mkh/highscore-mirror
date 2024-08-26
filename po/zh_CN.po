@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-24 19:11+0000\n"
-"PO-Revision-Date: 2024-08-25 13:31+0800\n"
+"POT-Creation-Date: 2024-08-26 00:11+0000\n"
+"PO-Revision-Date: 2024-08-26 19:31+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -30,7 +30,7 @@ msgid "Lists custom palettes for use in Game Boy games."
 msgstr "列出在 Game Boy 游戏中使用的自定义色板。"
 
 #: data/platforms/game-boy.gschema.xml:23
-#: data/app.drey.Highscore.gschema.xml:61
+#: data/app.drey.Highscore.gschema.xml:60
 #: src/gamepad/gamepad-mapping-view.ui:12
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
 msgid "Name"
@@ -69,10 +69,18 @@ msgid "Determines the game's palette."
 msgstr "决定该游戏的调色板。"
 
 #: data/platforms/game-boy.gschema.xml:46
+msgid "Correct GBC Colors"
+msgstr "校正 GBC 颜色"
+
+#: data/platforms/game-boy.gschema.xml:47
+msgid "Simulate the GBC screen colors"
+msgstr "模拟 GBC 屏幕颜色"
+
+#: data/platforms/game-boy.gschema.xml:51
 msgid "Super Game Boy border"
 msgstr "Super Game Boy 边框"
 
-#: data/platforms/game-boy.gschema.xml:47
+#: data/platforms/game-boy.gschema.xml:52
 msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
 msgstr "决定是否显示 SGB 边框（仅在 SGB 和 SGB2 模式中）"
 
@@ -150,6 +158,17 @@ msgstr "已翻转"
 msgid "Whether to flip the screens when using book mode."
 msgstr "使用书籍模式时是否翻转屏幕。"
 
+#: data/platforms/nintendo-ds.gschema.xml:34
+#: src/platforms/game-boy/game-boy-properties.ui:53
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
+msgid "Correct Colors"
+msgstr "校正颜色"
+
+#: data/platforms/nintendo-ds.gschema.xml:35
+msgid "Simulate the DS screen colors"
+msgstr "模拟 DS 屏幕颜色"
+
 #: data/platforms/pc-engine.gschema.xml:6
 #: src/platforms/pc-engine/pc-engine-properties.ui:11
 msgid "Use 6 Button Controller"
@@ -208,74 +227,73 @@ msgstr "玩复古游戏"
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;videogame;video game;player;retro;游戏;视频游戏;播放器;复古;"
 
-#: data/app.drey.Highscore.gschema.xml:6
+#: data/app.drey.Highscore.gschema.xml:11
 msgid "Library Directory"
 msgstr "游戏库目录"
 
-#: data/app.drey.Highscore.gschema.xml:7
+#: data/app.drey.Highscore.gschema.xml:12
 msgid "The directory containing the game library."
 msgstr "包含游戏库的目录。"
 
-#: data/app.drey.Highscore.gschema.xml:11
+#: data/app.drey.Highscore.gschema.xml:16
 #: src/preferences/preferences-general-page.ui:30
 msgid "Show Empty Platforms"
 msgstr "显示空平台"
 
-#: data/app.drey.Highscore.gschema.xml:12
+#: data/app.drey.Highscore.gschema.xml:17
 msgid "Whether to show platforms with no found games in the sidebar."
 msgstr "是否在侧边栏中显示未找到游戏的平台。"
 
-#: data/app.drey.Highscore.gschema.xml:16
+#: data/app.drey.Highscore.gschema.xml:21
 #: src/preferences/preferences-general-page.ui:41
 msgid "Pause When Inactive"
 msgstr "不活动时暂停"
 
-#: data/app.drey.Highscore.gschema.xml:17
+#: data/app.drey.Highscore.gschema.xml:22
 msgid "Whether to pause the game when the window is not focused."
 msgstr "当窗口失去焦点时是否暂停游戏。"
 
-#: data/app.drey.Highscore.gschema.xml:21
+#: data/app.drey.Highscore.gschema.xml:26
 #: src/preferences/preferences-general-page.ui:47
 msgid "Load State on Startup"
 msgstr "启动时加载状态"
 
-#: data/app.drey.Highscore.gschema.xml:22
+#: data/app.drey.Highscore.gschema.xml:27
 msgid "Whether to load the last save state when starting a game."
 msgstr "启动游戏时是否加载上次保存的状态。"
 
-#: data/app.drey.Highscore.gschema.xml:26
+#: data/app.drey.Highscore.gschema.xml:31
 #: src/snapshot/snapshot-manager.vala:170 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "自动保存"
 
-#: data/app.drey.Highscore.gschema.xml:27
+#: data/app.drey.Highscore.gschema.xml:32
 msgid "Whether to automatically take a snapshot every few minutes."
 msgstr "是否每隔几分钟自动建立快照。"
 
-#: data/app.drey.Highscore.gschema.xml:31
-#: src/preferences/preferences-general-page.ui:65
-msgid "Bilinear Filtering"
-msgstr "双线过滤"
-
-#: data/app.drey.Highscore.gschema.xml:32
-msgid "Whether to smooth the game view."
-msgstr "是否平滑游戏视图。"
-
 #: data/app.drey.Highscore.gschema.xml:36
+msgid "Video Filter"
+msgstr "视频滤镜"
+
+#: data/app.drey.Highscore.gschema.xml:37
+msgid "The filter used for the games."
+msgstr "用于游戏的滤镜。"
+
+#: data/app.drey.Highscore.gschema.xml:41
 #: src/preferences/preferences-input-page.ui:11
 msgid "Gamepads"
 msgstr "游戏手柄"
 
-#: data/app.drey.Highscore.gschema.xml:37
+#: data/app.drey.Highscore.gschema.xml:42
 msgid "List of gamepads."
 msgstr "游戏手柄列表。"
 
-#: data/app.drey.Highscore.gschema.xml:41
+#: data/app.drey.Highscore.gschema.xml:46
 #: src/preferences/preferences-input-page.ui:40
 msgid "Controllers"
 msgstr "控制器"
 
-#: data/app.drey.Highscore.gschema.xml:42
+#: data/app.drey.Highscore.gschema.xml:47
 msgid ""
 "Controllers for each player, as a string array. The possible values are: "
 "'auto', 'none', 'keyboard' or a gamepad's guid"
@@ -283,135 +301,135 @@ msgstr ""
 "用于每个玩家的控制器，为一个字符串数组。可用的值"
 "为：“auto”、“none”、“keyboard”或游戏手柄的 guid"
 
-#: data/app.drey.Highscore.gschema.xml:48 src/library/properties-dialog.ui:168
+#: data/app.drey.Highscore.gschema.xml:53
 msgid "Interframe Blending"
 msgstr "帧间混合"
 
-#: data/app.drey.Highscore.gschema.xml:49
+#: data/app.drey.Highscore.gschema.xml:54
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr "是否模拟屏幕拖影以用于依赖它的游戏。"
 
-#: data/app.drey.Highscore.gschema.xml:62
+#: data/app.drey.Highscore.gschema.xml:61
 msgid "Determines the gamepad's name."
 msgstr "决定游戏手柄的名称"
 
-#: data/app.drey.Highscore.gschema.xml:66
+#: data/app.drey.Highscore.gschema.xml:65
 msgid "Gamepad Type"
 msgstr "游戏手柄类型"
 
-#: data/app.drey.Highscore.gschema.xml:67
+#: data/app.drey.Highscore.gschema.xml:66
 msgid "Determines the gamepad layout and button labels."
 msgstr "决定游戏手柄布局和按钮标签。"
 
-#: data/app.drey.Highscore.gschema.xml:71
+#: data/app.drey.Highscore.gschema.xml:70
 msgid "Missing Controls"
 msgstr "缺少控制"
 
-#: data/app.drey.Highscore.gschema.xml:72
+#: data/app.drey.Highscore.gschema.xml:71
 msgid "Lists the controls missing from this gamepad."
 msgstr "列出该游戏手柄缺少的控制。"
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:77
 msgid "Main window maximized"
 msgstr "主窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Last maximized state for the main window."
 msgstr "主窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:82
 msgid "Main window width"
 msgstr "主窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:83
 msgid "Last width for the main window."
 msgstr "主窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:87
 msgid "Main window height"
 msgstr "主窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Last height for the main window."
 msgstr "主窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:92
 msgid "Main window fullscreen"
 msgstr "主窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:93
 msgid "Whether the main window is fullscreen."
 msgstr "主窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:97
 msgid "Secondary window maximized"
 msgstr "次级窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:98
 msgid "Last maximized state for secondary windows."
 msgstr "次级窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:102
 msgid "Secondary window width"
 msgstr "次级窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:103
 msgid "Last width for secondary windows."
 msgstr "次级窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:107
 msgid "Secondary window height"
 msgstr "次级窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:108
 msgid "Last height for secondary windows."
 msgstr "次级窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:113
+#: data/app.drey.Highscore.gschema.xml:112
 msgid "Secondary window fullscreen"
 msgstr "次级窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:114
+#: data/app.drey.Highscore.gschema.xml:113
 msgid "Whether the secondary window is fullscreen."
 msgstr "次级窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:118
+#: data/app.drey.Highscore.gschema.xml:117
 msgid "Secondary window monitor"
 msgstr "次级窗口监视器"
 
-#: data/app.drey.Highscore.gschema.xml:119
+#: data/app.drey.Highscore.gschema.xml:118
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "次级窗口全屏显示所在的监视器。"
 
-#: data/app.drey.Highscore.gschema.xml:123
+#: data/app.drey.Highscore.gschema.xml:122
 msgid "Standalone window maximized"
 msgstr "独立窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:124
+#: data/app.drey.Highscore.gschema.xml:123
 msgid "Last maximized state for standalone windows."
 msgstr "独立窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:128
+#: data/app.drey.Highscore.gschema.xml:127
 msgid "Standalone window width"
 msgstr "独立窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:129
+#: data/app.drey.Highscore.gschema.xml:128
 msgid "Last width for standalone windows."
 msgstr "独立窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:133
+#: data/app.drey.Highscore.gschema.xml:132
 msgid "Standalone window height"
 msgstr "独立窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:134
+#: data/app.drey.Highscore.gschema.xml:133
 msgid "Last height for standalone windows."
 msgstr "独立窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:138
+#: data/app.drey.Highscore.gschema.xml:137
 msgid "Standalone window fullscreen"
 msgstr "独立窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:139
+#: data/app.drey.Highscore.gschema.xml:138
 msgid "Whether the standalone window is fullscreen."
 msgstr "独立窗口是否是全屏状态。"
 
@@ -430,7 +448,7 @@ msgstr "雅达利 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:341
+#: src/platforms/platform-register.vala:344
 msgid "Famicom Disk System"
 msgstr "红白机磁盘系统"
 
@@ -445,24 +463,25 @@ msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
 #: src/platforms/platform-register.vala:130
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:141
+#: src/platforms/platform-register.vala:143
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:15
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:152
+#: src/platforms/platform-register.vala:154
 msgid "Master System"
 msgstr "世嘉 Mark III"
 
 #: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:164
+#: src/platforms/platform-register.vala:166
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -470,41 +489,42 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:180
+#: src/platforms/platform-register.vala:182
 msgid "Nintendo (NES)"
 msgstr "任天堂（NES）"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:196
+#: src/platforms/platform-register.vala:198
 msgid "Nintendo 64"
 msgstr "任天堂 64"
 
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:210
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
+#: src/platforms/platform-register.vala:212
 msgid "Nintendo DS"
 msgstr "任天堂 DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:225
+#: src/platforms/platform-register.vala:228
 msgid "TurboGrafx-16"
 msgstr "PC Engine"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:354
+#: src/platforms/platform-register.vala:357
 msgid "TurboGrafx-CD"
 msgstr "CD-ROM²"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:259
+#: src/platforms/platform-register.vala:262
 msgid "Sega Genesis"
 msgstr "世嘉 Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:283
+#: src/platforms/platform-register.vala:286
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -513,17 +533,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:298
+#: src/platforms/platform-register.vala:301
 msgid "Super Nintendo (SNES)"
 msgstr "超级任天堂（SNES）"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:308
+#: src/platforms/platform-register.vala:311
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:321
+#: src/platforms/platform-register.vala:324
 msgid "WonderSwan"
 msgstr "神奇天鹅"
 
@@ -533,7 +553,7 @@ msgid "Library"
 msgstr "游戏库"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
-#: src/display/overlay-menu/overlay-menu.vala:43
+#: src/display/overlay-menu/overlay-menu.vala:40
 #: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
 #: src/library/library-page.vala:592
 msgid "Back"
@@ -591,66 +611,66 @@ msgstr "键盘快捷键(_K)"
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:304
+#: src/display/display-page.vala:302
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "保存游戏失败：%s"
 
-#: src/display/display-page.vala:317
+#: src/display/display-page.vala:315
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:338 src/display/display-page.vala:577
+#: src/display/display-page.vala:336 src/display/display-page.vala:572
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:482 src/display/display-page.vala:553
+#: src/display/display-page.vala:477 src/display/display-page.vala:548
 #: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:483
+#: src/display/display-page.vala:478
 msgid "No matching core found"
 msgstr "未找到匹配核心"
 
-#: src/display/display-page.vala:500 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:495 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:539
+#: src/display/display-page.vala:534
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:540
+#: src/display/display-page.vala:535
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "安装 %s 固件以运行游戏"
 
-#: src/display/display-page.vala:542
+#: src/display/display-page.vala:537
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:554
+#: src/display/display-page.vala:549
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:583
+#: src/display/display-page.vala:578
 msgid "Failed to reset the game"
 msgstr "重置游戏失败"
 
-#: src/display/display-page.vala:662 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:657 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:664 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:659 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:688 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:683 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -658,12 +678,12 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:723
+#: src/display/display-page.vala:718
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/overlay-menu/overlay-menu.vala:42
+#: src/display/overlay-menu/overlay-menu.vala:39
 #: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:585
 #: src/platforms/atari-2600/atari-2600-controls.vala:119
 #: src/platforms/atari-7800/atari-7800-controls.vala:66
@@ -707,6 +727,21 @@ msgstr "关闭(_C)"
 msgid "Save Screenshot"
 msgstr "保存截图"
 
+#: src/display/video-filter.vala:48
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/preferences-controller-row.vala:55
+#: src/controller-manager.vala:41
+msgid "None"
+msgstr "无"
+
+#: src/display/video-filter.vala:50
+msgid "Clean"
+msgstr "干净"
+
+#: src/display/video-filter.vala:52
+msgid "Smooth"
+msgstr "平滑"
+
 #: src/gamepad/gamepad-map-button-popover.vala:15
 #, c-format
 msgid "Press the %s button"
@@ -722,25 +757,25 @@ msgstr "取消设置(_U)"
 msgid "Press %s"
 msgstr "按 %s"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:61
+#: src/gamepad/gamepad-map-stick-popover.vala:57
 msgid "Horizontal"
 msgstr "横向"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:61
+#: src/gamepad/gamepad-map-stick-popover.vala:57
 msgid "Move the stick horizontally"
 msgstr "横向移动摇杆"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:66
+#: src/gamepad/gamepad-map-stick-popover.vala:62
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
 msgid "Vertical"
 msgstr "竖向"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:71
+#: src/gamepad/gamepad-map-stick-popover.vala:67
 msgid "Press"
 msgstr "按下"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:71
+#: src/gamepad/gamepad-map-stick-popover.vala:67
 msgid "Press the stick"
 msgstr "按下摇杆"
 
@@ -1029,7 +1064,7 @@ msgstr "L1"
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:156 src/platforms/platform-register.vala:244
+#: src/gamepad/gamepad-type.vala:156 src/platforms/platform-register.vala:247
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1118,7 +1153,7 @@ msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
 #: src/library/library-page.vala:21 src/library/library-page.vala:469
-#: src/application.vala:177
+#: src/application.vala:171
 msgid "All Games"
 msgstr "所有游戏"
 
@@ -1163,6 +1198,14 @@ msgstr "编辑标题…"
 msgid "_Controls"
 msgstr "控制(_C)"
 
+#: src/library/properties-dialog.ui:168
+msgid "Blend Frames"
+msgstr "混合帧"
+
+#: src/library/properties-dialog.ui:169
+msgid "Simulate screen ghosting to reduce flicker"
+msgstr "模拟屏幕重影以减少闪烁"
+
 #: src/library/properties-dialog.vala:65
 msgid "Edit Title"
 msgstr "编辑标题"
@@ -1172,8 +1215,8 @@ msgid "Enter a new title for this game"
 msgstr "为该游戏输入新标题"
 
 #: src/library/properties-dialog.vala:69
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:185
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:371
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:347
 #: src/snapshot/snapshot-row.vala:37
 msgid "_Cancel"
 msgstr "取消(_C)"
@@ -1400,12 +1443,13 @@ msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:56
+#: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:69
-#: src/platforms/game-boy/game-boy-properties.ui:50
+#: src/platforms/game-boy/game-boy-properties.ui:63
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1413,62 +1457,62 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:150
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
 msgid "Brown"
 msgstr "棕色"
 
 #. UP
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:151
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
 msgid "Blue"
 msgstr "蓝色"
 
 #. LEFT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:152
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:162
 msgid "Pale Yellow"
 msgstr "浅黄"
 
 #. DOWN
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:153
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:163
 msgid "Green"
 msgstr "绿色"
 
 #. RIGHT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:154
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:164
 msgid "Red"
 msgstr "红色"
 
 #. UP_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:155
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:165
 msgid "Dark Blue"
 msgstr "深蓝"
 
 #. LEFT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:156
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:166
 msgid "Orange"
 msgstr "橙色"
 
 #. DOWN_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:157
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:167
 msgid "Dark Green"
 msgstr "深绿"
 
 #. RIGHT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:158
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:168
 msgid "Dark Brown"
 msgstr "深棕"
 
 #. UP_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:159
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:169
 msgid "Gray"
 msgstr "灰色"
 
 #. LEFT_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:170
 msgid "Yellow"
 msgstr "黄色"
 
 #. DOWN_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:171
 msgid "Reverse"
 msgstr "反向"
 
@@ -1506,28 +1550,28 @@ msgstr "输入 SGB 密码(_E)…"
 msgid "Color %u"
 msgstr "颜色 %u"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:64
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:62
 msgid "New Palette"
 msgstr "新建色板"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:83
 msgid "Edit Palette"
 msgstr "编辑色板"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:83
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:92
 msgid "Add Palette"
 msgstr "添加色板"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:186
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:184
 msgid "_Enter"
 msgstr "确定(_E)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:194
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:192
 msgid "Password"
 msgstr "密码"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:220
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:218
 msgid "Invalid password"
 msgstr "无效密码"
 
@@ -1535,37 +1579,37 @@ msgstr "无效密码"
 msgid "Custom"
 msgstr "自定义"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:113
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:124
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:97
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:108
 #, c-format
 msgid "%s (Default)"
 msgstr "%s（默认）"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:134
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:118
 msgid "Special (Game Boy Color)"
 msgstr "特殊（Game Boy Color）"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:147
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:131
 #, c-format
 msgid "Special (Super Game Boy, %d-%c)"
 msgstr "特殊（Super Game Boy，%d-%c）"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:316
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:319
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:294
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:297
 #, c-format
 msgid "%s (Copy)"
 msgstr "%s（副本）"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:367
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:343
 #, c-format
 msgid "Delete “%s”?"
 msgstr "删除“%s”吗？"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:368
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:344
 msgid "Deleted palettes cannot be restored"
 msgstr "已删除的色板无法恢复"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:372
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:348
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
 #: src/snapshot/snapshot-row.ui:89
 msgid "_Delete"
@@ -1588,9 +1632,25 @@ msgstr "需要重置"
 msgid "_Palette"
 msgstr "色板(_P)"
 
-#: src/platforms/game-boy/game-boy-properties.ui:53
+#: src/platforms/game-boy/game-boy-properties.ui:54
+msgid "Desaturate colors to emulate Game Boy Color screen"
+msgstr "降低颜色饱和度以模拟 Game Boy Color 屏幕"
+
+#: src/platforms/game-boy/game-boy-properties.ui:66
 msgid "_Enable Border"
 msgstr "启用边框(_E)"
+
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:12
+msgid "Desaturate colors to emulate Game Boy Advance screen"
+msgstr "降低颜色饱和度以模拟 Game Boy Advance 屏幕"
+
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:18
+msgid "Darken Colors"
+msgstr "颜色变暗"
+
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:19
+msgid "Compensate for overly bright palettes"
+msgstr "补偿过于明亮的色板"
 
 #. 2 button controller
 #: src/platforms/master-system/master-system-controls.vala:7
@@ -1652,12 +1712,6 @@ msgstr "C（右）"
 msgid "Z"
 msgstr "Z"
 
-#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/preferences-controller-row.vala:57
-#: src/controller-manager.vala:41
-msgid "None"
-msgstr "无"
-
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:34
 msgid "Controller Pak"
 msgstr "控制器包"
@@ -1718,6 +1772,10 @@ msgstr "单屏幕"
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:31
 msgid "Separate Windows"
 msgstr "独立窗口"
+
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
+msgid "Darken and desaturate colors to emulate Nintendo DS screens"
+msgstr "使颜色变暗和降低饱和度以模拟任天堂 DS 屏幕"
 
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
@@ -1861,11 +1919,11 @@ msgstr "Y4"
 msgid "Rotate"
 msgstr "旋转"
 
-#: src/platforms/wonderswan/wonderswan-orientation-button.vala:29
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
 msgid "Rotate to Landscape"
 msgstr "旋转为横向"
 
-#: src/platforms/wonderswan/wonderswan-orientation-button.vala:32
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
 msgid "Rotate to Portrait"
 msgstr "旋转为竖向"
 
@@ -1877,7 +1935,7 @@ msgstr "雅达利 Lynx"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:188
+#: src/platforms/platform-register.vala:190
 msgid "nes"
 msgstr "famicom"
 
@@ -1885,19 +1943,19 @@ msgstr "famicom"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:233
+#: src/platforms/platform-register.vala:236
 msgid "turbografx-16"
 msgstr "pc-engine"
 
-#: src/platforms/platform-register.vala:269
+#: src/platforms/platform-register.vala:272
 msgid "Sega Saturn"
 msgstr "世嘉土星"
 
-#: src/preferences/preferences-controller-row.vala:56
+#: src/preferences/preferences-controller-row.vala:54
 msgid "Auto"
 msgstr "自动"
 
-#: src/preferences/preferences-controller-row.vala:58
+#: src/preferences/preferences-controller-row.vala:56
 #: src/controller-manager.vala:43
 msgid "Keyboard"
 msgstr "键盘"
@@ -1957,6 +2015,10 @@ msgstr "在游戏运行时每 5 分钟建立一次快照。"
 #: src/preferences/preferences-general-page.ui:62
 msgid "Video"
 msgstr "视频"
+
+#: src/preferences/preferences-general-page.ui:65
+msgid "Filter"
+msgstr "滤镜"
 
 #: src/preferences/preferences-general-page.vala:39
 #: src/welcome/welcome-library-page.vala:30
@@ -2116,38 +2178,38 @@ msgstr "显示高分榜的当前版本"
 msgid "[FILE…]"
 msgstr "[文件…]"
 
-#: src/application.vala:196
+#: src/application.vala:190
 msgid "Open Game"
 msgstr "打开游戏"
 
-#: src/application.vala:204
+#: src/application.vala:198
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "打开文件失败：%s"
 
-#: src/application.vala:292
+#: src/application.vala:286
 msgid "No matching platform found"
 msgstr "未找到匹配的平台"
 
-#: src/application.vala:421
+#: src/application.vala:415
 #, c-format
 msgid "disc %d"
 msgstr "光盘 %d"
 
-#: src/application.vala:427
+#: src/application.vala:421
 #, c-format
 msgid "Missing the following media: %s"
 msgstr "缺失媒体：%s"
 
-#: src/application.vala:433
+#: src/application.vala:427
 msgid "Unsupported format"
 msgstr "不支持的格式"
 
-#: src/application.vala:444
+#: src/application.vala:438
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:450
+#: src/application.vala:444
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
@@ -2155,9 +2217,21 @@ msgstr ""
 "Dingzhong Chen <wsxy162@gmail.com>, 2020.\n"
 "lumingzh <lumingzh@qq.com>, 2022-2024."
 
-#: src/application.vala:455
+#: src/application.vala:449
 msgid "_Chat"
 msgstr "聊天(_C)"
+
+#. Translators: about dialog legal section title for video filters
+#. Example: AANN Shader (Smart Filter)
+#: src/application.vala:469
+#, c-format
+msgid "%s (%s Filter)"
+msgstr "%s（%s 滤镜）"
+
+#: src/application.vala:473
+#, c-format
+msgid "By %s"
+msgstr "作者 %s"
 
 #: src/controller-manager.vala:53
 #, c-format
@@ -2172,6 +2246,12 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Bilinear Filtering"
+#~ msgstr "双线过滤"
+
+#~ msgid "Whether to smooth the game view."
+#~ msgstr "是否平滑游戏视图。"
 
 #~ msgid "Failed to load save state"
 #~ msgstr "加载保存状态失败"
@@ -2239,9 +2319,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Whether to use a high-definition internal resolution when possible."
 #~ msgstr "可用时是否使用高清晰度内部分辨率。"
-
-#~ msgid "Video filter"
-#~ msgstr "视频滤镜"
 
 #~ msgid ""
 #~ "Filter for the game video output. Allowed values are: “smooth” (blurry "
@@ -2356,12 +2433,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Use a high-definition internal resolution when possible."
 #~ msgstr "可用时使用高清晰度内部分辨率。"
-
-#~ msgid "Filter"
-#~ msgstr "滤镜"
-
-#~ msgid "Smooth"
-#~ msgstr "平滑"
 
 #~ msgid "Configure"
 #~ msgstr "配置"
