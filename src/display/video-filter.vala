@@ -45,9 +45,9 @@ public enum Highscore.VideoFilter {
     public string get_display_name () {
         switch (this) {
             case NEAREST:
-                return _("Sharp");
+                return _("None");
             case AANN:
-                return _("Anti-Aliased");
+                return _("Clean");
             case BICUBIC:
                 return _("Smooth");
             default:
