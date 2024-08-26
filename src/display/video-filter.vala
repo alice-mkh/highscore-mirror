@@ -11,16 +11,19 @@ public struct Highscore.VideoFilterAttribution {
 
 public enum Highscore.VideoFilter {
     SHARP,
+    AANN,
     SMOOTH;
 
     public static VideoFilter[] all () {
-        return { SHARP, SMOOTH, };
+        return { SHARP, AANN, SMOOTH, };
     }
 
     public string to_string () {
         switch (this) {
             case SHARP:
                 return "sharp";
+            case AANN:
+                return "aann";
             case SMOOTH:
                 return "smooth";
             default:
@@ -31,6 +34,8 @@ public enum Highscore.VideoFilter {
     public static VideoFilter? from_string (string str) {
         if (str == "sharp")
             return SHARP;
+        if (str == "aann")
+            return AANN;
         if (str == "smooth")
             return SMOOTH;
 
@@ -41,6 +46,8 @@ public enum Highscore.VideoFilter {
         switch (this) {
             case SHARP:
                 return _("Sharp");
+            case AANN:
+                return _("Anti-Aliased");
             case SMOOTH:
                 return _("Smooth");
             default:
@@ -54,6 +61,8 @@ public enum Highscore.VideoFilter {
         switch (this) {
             case SHARP:
                 return @"$dir/sharp.glsl";
+            case AANN:
+                return @"$dir/aann.glsl";
             case SMOOTH:
                 return @"$dir/smooth.glsl";
             default:
@@ -64,6 +73,8 @@ public enum Highscore.VideoFilter {
     public GLenum get_texture_min_filter () {
         switch (this) {
             case SHARP:
+                return GL_NEAREST;
+            case AANN:
                 return GL_NEAREST;
             case SMOOTH:
                 return GL_LINEAR;
@@ -76,6 +87,8 @@ public enum Highscore.VideoFilter {
         switch (this) {
             case SHARP:
                 return GL_NEAREST;
+            case AANN:
+                return GL_NEAREST;
             case SMOOTH:
                 return GL_LINEAR;
             default:
@@ -87,6 +100,8 @@ public enum Highscore.VideoFilter {
         switch (this) {
             case SHARP:
                 return GL_CLAMP_TO_BORDER;
+            case AANN:
+                return GL_CLAMP_TO_EDGE;
             case SMOOTH:
                 return GL_CLAMP_TO_EDGE;
             default:
@@ -98,6 +113,13 @@ public enum Highscore.VideoFilter {
         switch (this) {
             case SHARP:
                 return null;
+            case AANN:
+                return {
+                    "AANN Shader",
+                    MIT_X11,
+                    { "nyanpasu6", "wareya" },
+                    "https://github.com/hizzlekizzle/quark-shaders/tree/master/AANN.shader",
+                };
             case SMOOTH:
                 return {
                     "Bicubic Shader",
@@ -126,7 +148,7 @@ public enum Highscore.VideoFilter {
 
                 if (mode == null) {
                     critical ("Unknown video filter: %s", str);
-                    value = SHARP;
+                    value = AANN;
                 } else {
                     value = (VideoFilter) mode;
                 }

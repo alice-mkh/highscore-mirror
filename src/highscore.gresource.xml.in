@@ -57,6 +57,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-virtual-boy-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-symbolic.svg</file>
 
+    <file>display/glsl/filters/aann.glsl</file>
     <file>display/glsl/filters/crt-simple.glsl</file>
     <file>display/glsl/filters/shared.glsl</file>
     <file>display/glsl/filters/sharp.glsl</file>

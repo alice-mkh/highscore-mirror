@@ -2,7 +2,8 @@
 <schemalist gettext-domain="highscore">
   <enum id="app.drey.Highscore.video-filter">
     <value nick="sharp" value="0"/>
-    <value nick="smooth" value="1"/>
+    <value nick="aann" value="1"/>
+    <value nick="smooth" value="2"/>
   </enum>
   <schema id="app.drey.Highscore" path="/app/drey/Highscore/">
     <key name="library-dir" type="s">
@@ -31,7 +32,7 @@
       <description>Whether to automatically take a snapshot every few minutes.</description>
     </key>
     <key name="video-filter" enum="app.drey.Highscore.video-filter">
-      <default>'sharp'</default>
+      <default>'aann'</default>
       <summary>Video Filter</summary>
       <description>The filter used for the games.</description>
     </key>
