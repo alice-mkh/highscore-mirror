@@ -42,7 +42,7 @@ vec4 gbc_correct_color(vec4 rgba) {
   vec4 screen;
 
   if (u_isGBA)
-    screen = pow(rgba, vec4(target_gamma - gba_darken_intensity)).rgba;
+    screen = pow(rgba, vec4(target_gamma + gba_darken_intensity)).rgba;
   else
     screen = pow(rgba, vec4(target_gamma - gbc_lighten_intensity)).rgba;
 
