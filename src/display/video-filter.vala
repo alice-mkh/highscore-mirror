@@ -10,45 +10,45 @@ public struct Highscore.VideoFilterAttribution {
 }
 
 public enum Highscore.VideoFilter {
-    SHARP,
+    NEAREST,
     AANN,
-    SMOOTH;
+    BICUBIC;
 
     public static VideoFilter[] all () {
-        return { SHARP, AANN, SMOOTH, };
+        return { NEAREST, AANN, BICUBIC, };
     }
 
     public string to_string () {
         switch (this) {
-            case SHARP:
-                return "sharp";
+            case NEAREST:
+                return "nearest";
             case AANN:
                 return "aann";
-            case SMOOTH:
-                return "smooth";
+            case BICUBIC:
+                return "bicubic";
             default:
                 assert_not_reached ();
         }
     }
 
     public static VideoFilter? from_string (string str) {
-        if (str == "sharp")
-            return SHARP;
+        if (str == "nearest")
+            return NEAREST;
         if (str == "aann")
             return AANN;
-        if (str == "smooth")
-            return SMOOTH;
+        if (str == "bicubic")
+            return BICUBIC;
 
         return null;
     }
 
     public string get_display_name () {
         switch (this) {
-            case SHARP:
+            case NEAREST:
                 return _("Sharp");
             case AANN:
                 return _("Anti-Aliased");
-            case SMOOTH:
+            case BICUBIC:
                 return _("Smooth");
             default:
                 assert_not_reached ();
@@ -57,26 +57,18 @@ public enum Highscore.VideoFilter {
 
     public string get_shader_path () {
         string dir = "/app/drey/Highscore/display/glsl/filters";
+        string name = to_string ();
 
-        switch (this) {
-            case SHARP:
-                return @"$dir/sharp.glsl";
-            case AANN:
-                return @"$dir/aann.glsl";
-            case SMOOTH:
-                return @"$dir/smooth.glsl";
-            default:
-                assert_not_reached ();
-        }
+        return @"$dir/$name.glsl";
     }
 
     public GLenum get_texture_min_filter () {
         switch (this) {
-            case SHARP:
+            case NEAREST:
                 return GL_NEAREST;
             case AANN:
                 return GL_NEAREST;
-            case SMOOTH:
+            case BICUBIC:
                 return GL_LINEAR;
             default:
                 assert_not_reached ();
@@ -85,11 +77,11 @@ public enum Highscore.VideoFilter {
 
     public GLenum get_texture_mag_filter () {
         switch (this) {
-            case SHARP:
+            case NEAREST:
                 return GL_NEAREST;
             case AANN:
                 return GL_NEAREST;
-            case SMOOTH:
+            case BICUBIC:
                 return GL_LINEAR;
             default:
                 assert_not_reached ();
@@ -98,11 +90,11 @@ public enum Highscore.VideoFilter {
 
     public GLenum get_texture_wrap () {
         switch (this) {
-            case SHARP:
+            case NEAREST:
                 return GL_CLAMP_TO_BORDER;
             case AANN:
                 return GL_CLAMP_TO_EDGE;
-            case SMOOTH:
+            case BICUBIC:
                 return GL_CLAMP_TO_EDGE;
             default:
                 assert_not_reached ();
@@ -111,7 +103,7 @@ public enum Highscore.VideoFilter {
 
     public VideoFilterAttribution? get_attribution () {
         switch (this) {
-            case SHARP:
+            case NEAREST:
                 return null;
             case AANN:
                 return {
@@ -120,7 +112,7 @@ public enum Highscore.VideoFilter {
                     { "nyanpasu6", "wareya" },
                     "https://github.com/hizzlekizzle/quark-shaders/tree/master/AANN.shader",
                 };
-            case SMOOTH:
+            case BICUBIC:
                 return {
                     "Bicubic Shader",
                     GPL_2_0,

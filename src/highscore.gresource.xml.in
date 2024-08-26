@@ -58,10 +58,10 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-symbolic.svg</file>
 
     <file>display/glsl/filters/aann.glsl</file>
+    <file>display/glsl/filters/bicubic.glsl</file>
     <file>display/glsl/filters/crt-simple.glsl</file>
+    <file>display/glsl/filters/nearest.glsl</file>
     <file>display/glsl/filters/shared.glsl</file>
-    <file>display/glsl/filters/sharp.glsl</file>
-    <file>display/glsl/filters/smooth.glsl</file>
 
     <file>display/glsl/platform/default.glsl</file>
     <file>display/glsl/platform/shared.glsl</file>
