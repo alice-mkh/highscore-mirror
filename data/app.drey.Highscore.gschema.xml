@@ -4,6 +4,7 @@
     <value nick="nearest" value="0"/>
     <value nick="aann" value="1"/>
     <value nick="bicubic" value="2"/>
+    <value nick="xbrz" value="3"/>
   </enum>
   <schema id="app.drey.Highscore" path="/app/drey/Highscore/">
     <key name="library-dir" type="s">

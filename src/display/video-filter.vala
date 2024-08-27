@@ -6,16 +6,18 @@ public struct Highscore.VideoFilterAttribution {
     string shader_name;
     Gtk.License license;
     string[] authors;
+    string? license_text;
     string origin;
 }
 
 public enum Highscore.VideoFilter {
     NEAREST,
     AANN,
-    BICUBIC;
+    BICUBIC,
+    XBRZ;
 
     public static VideoFilter[] all () {
-        return { NEAREST, AANN, BICUBIC, };
+        return { NEAREST, AANN, BICUBIC, XBRZ, };
     }
 
     public string to_string () {
@@ -26,6 +28,8 @@ public enum Highscore.VideoFilter {
                 return "aann";
             case BICUBIC:
                 return "bicubic";
+            case XBRZ:
+                return "xbrz";
             default:
                 assert_not_reached ();
         }
@@ -38,6 +42,8 @@ public enum Highscore.VideoFilter {
             return AANN;
         if (str == "bicubic")
             return BICUBIC;
+        if (str == "xbrz")
+            return XBRZ;
 
         return null;
     }
@@ -50,6 +56,8 @@ public enum Highscore.VideoFilter {
                 return _("Clean");
             case BICUBIC:
                 return _("Smooth");
+            case XBRZ:
+                return _("HD");
             default:
                 assert_not_reached ();
         }
@@ -70,6 +78,8 @@ public enum Highscore.VideoFilter {
                 return GL_NEAREST;
             case BICUBIC:
                 return GL_LINEAR;
+            case XBRZ:
+                return GL_NEAREST;
             default:
                 assert_not_reached ();
         }
@@ -83,6 +93,8 @@ public enum Highscore.VideoFilter {
                 return GL_NEAREST;
             case BICUBIC:
                 return GL_LINEAR;
+            case XBRZ:
+                return GL_NEAREST;
             default:
                 assert_not_reached ();
         }
@@ -95,6 +107,8 @@ public enum Highscore.VideoFilter {
             case AANN:
                 return GL_CLAMP_TO_EDGE;
             case BICUBIC:
+                return GL_CLAMP_TO_EDGE;
+            case XBRZ:
                 return GL_CLAMP_TO_EDGE;
             default:
                 assert_not_reached ();
@@ -110,6 +124,7 @@ public enum Highscore.VideoFilter {
                     "AANN Shader",
                     MIT_X11,
                     { "nyanpasu6", "wareya" },
+                    null,
                     "https://github.com/hizzlekizzle/quark-shaders/tree/master/AANN.shader",
                 };
             case BICUBIC:
@@ -117,7 +132,44 @@ public enum Highscore.VideoFilter {
                     "Bicubic Shader",
                     GPL_2_0,
                     { "hunterk" },
+                    null,
                     "https://github.com/hizzlekizzle/quark-shaders/tree/master/Bicubic.shader",
+                };
+            case XBRZ:
+                return {
+                    "xBRZ-Freescale Shader",
+                    CUSTOM,
+                    {},
+                    "Hyllian's xBR-vertex code and texel mapping" +
+                    "" +
+                    "Copyright (C) 2011/2016 Hyllian - sergiogdb@gmail.com" +
+                    "\n\n" +
+                    "Permission is hereby granted, free of charge, to any person obtaining a copy " +
+                    "of this software and associated documentation files (the \"Software\"), to deal " +
+                    "in the Software without restriction, including without limitation the rights " +
+                    "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell " +
+                    "copies of the Software, and to permit persons to whom the Software is " +
+                    "furnished to do so, subject to the following conditions:" +
+                    "\n\n" +
+                    "The above copyright notice and this permission notice shall be included in " +
+                    "all copies or substantial portions of the Software." +
+                    "\n\n" +
+                    "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR " +
+                    "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, " +
+                    "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE " +
+                    "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER " +
+                    "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, " +
+                    "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN " +
+                    "THE SOFTWARE." +
+                    "\n\n" +
+                    "This shader also uses code and/or concepts from xBRZ as it appears " +
+                    "in the Desmume source code. The license for which is as follows:" +
+                    "\n\n" +
+                    "This file is part of the HqMAME project. It is distributed under " +
+                    "GNU General Public License: http://www.gnu.org/licenses/gpl-3.0" +
+                    "\n" +
+                    "Copyright (C) Zenju (zenju AT gmx DOT de) - All Rights Reserved",
+                    "https://github.com/libretro/glsl-shaders/blob/master/xbrz/shaders/xbrz-freescale.glsl",
                 };
             default:
                 assert_not_reached ();
