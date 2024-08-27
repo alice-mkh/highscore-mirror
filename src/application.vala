@@ -467,7 +467,7 @@ public class Highscore.Application : Adw.Application {
             // Translators: about dialog legal section title for video filters
             // Example: AANN Shader (Smart Filter)
             var title = _("%s (%s Filter)").printf (
-                attr.shader_name, filter.get_display_name ()
+                attr.shader_name, filter.get_name ()
             );
 
             string? authors_str = null;

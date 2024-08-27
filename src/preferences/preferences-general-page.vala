@@ -60,6 +60,6 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
     private static string get_video_filter_name (Adw.EnumListItem item) {
         var filter = (VideoFilter) item.get_value ();
 
-        return filter.get_display_name ();
+        return filter.get_name ();
     }
 }

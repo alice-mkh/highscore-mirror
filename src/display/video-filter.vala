@@ -48,16 +48,16 @@ public enum Highscore.VideoFilter {
         return null;
     }
 
-    public string get_display_name () {
+    public string get_name () {
         switch (this) {
             case NEAREST:
-                return _("None");
+                return _("Nearest");
             case AANN:
-                return _("Clean");
+                return _("Anti-Aliased");
             case BICUBIC:
-                return _("Smooth");
+                return _("Bicubic");
             case XBRZ:
-                return _("HD");
+                return _("Smooth");
             default:
                 assert_not_reached ();
         }
