@@ -139,9 +139,9 @@ public enum Highscore.VideoFilter {
                 return {
                     "xBRZ-Freescale Shader",
                     CUSTOM,
-                    {},
+                    { "Hyllian", "Zenju" },
                     "Hyllian's xBR-vertex code and texel mapping" +
-                    "" +
+                    "\n\n" +
                     "Copyright (C) 2011/2016 Hyllian - sergiogdb@gmail.com" +
                     "\n\n" +
                     "Permission is hereby granted, free of charge, to any person obtaining a copy " +
