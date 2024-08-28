@@ -70,7 +70,13 @@ private class Highscore.CoreRegister : Object {
                 // Remove the ".highscore" suffix
                 name = name.substring (0, name.length - 10);
 
-                cores[name] = new Core (name);
+                try {
+                    cores[name] = new Core (name);
+                } catch (Error e) {
+                    critical (
+                        "Error when parsing '%s' descriptor: %s", name, e.message
+                    );
+                }
             }
         }
         catch (Error e) {
