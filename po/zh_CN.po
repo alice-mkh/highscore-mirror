@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-26 00:11+0000\n"
-"PO-Revision-Date: 2024-08-26 19:31+0800\n"
+"POT-Creation-Date: 2024-08-27 21:58+0000\n"
+"PO-Revision-Date: 2024-08-28 08:54+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -30,7 +30,7 @@ msgid "Lists custom palettes for use in Game Boy games."
 msgstr "列出在 Game Boy 游戏中使用的自定义色板。"
 
 #: data/platforms/game-boy.gschema.xml:23
-#: data/app.drey.Highscore.gschema.xml:60
+#: data/app.drey.Highscore.gschema.xml:61
 #: src/gamepad/gamepad-mapping-view.ui:12
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
 msgid "Name"
@@ -227,73 +227,73 @@ msgstr "玩复古游戏"
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;videogame;video game;player;retro;游戏;视频游戏;播放器;复古;"
 
-#: data/app.drey.Highscore.gschema.xml:11
+#: data/app.drey.Highscore.gschema.xml:12
 msgid "Library Directory"
 msgstr "游戏库目录"
 
-#: data/app.drey.Highscore.gschema.xml:12
+#: data/app.drey.Highscore.gschema.xml:13
 msgid "The directory containing the game library."
 msgstr "包含游戏库的目录。"
 
-#: data/app.drey.Highscore.gschema.xml:16
+#: data/app.drey.Highscore.gschema.xml:17
 #: src/preferences/preferences-general-page.ui:30
 msgid "Show Empty Platforms"
 msgstr "显示空平台"
 
-#: data/app.drey.Highscore.gschema.xml:17
+#: data/app.drey.Highscore.gschema.xml:18
 msgid "Whether to show platforms with no found games in the sidebar."
 msgstr "是否在侧边栏中显示未找到游戏的平台。"
 
-#: data/app.drey.Highscore.gschema.xml:21
+#: data/app.drey.Highscore.gschema.xml:22
 #: src/preferences/preferences-general-page.ui:41
 msgid "Pause When Inactive"
 msgstr "不活动时暂停"
 
-#: data/app.drey.Highscore.gschema.xml:22
+#: data/app.drey.Highscore.gschema.xml:23
 msgid "Whether to pause the game when the window is not focused."
 msgstr "当窗口失去焦点时是否暂停游戏。"
 
-#: data/app.drey.Highscore.gschema.xml:26
+#: data/app.drey.Highscore.gschema.xml:27
 #: src/preferences/preferences-general-page.ui:47
 msgid "Load State on Startup"
 msgstr "启动时加载状态"
 
-#: data/app.drey.Highscore.gschema.xml:27
+#: data/app.drey.Highscore.gschema.xml:28
 msgid "Whether to load the last save state when starting a game."
 msgstr "启动游戏时是否加载上次保存的状态。"
 
-#: data/app.drey.Highscore.gschema.xml:31
+#: data/app.drey.Highscore.gschema.xml:32
 #: src/snapshot/snapshot-manager.vala:170 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "自动保存"
 
-#: data/app.drey.Highscore.gschema.xml:32
+#: data/app.drey.Highscore.gschema.xml:33
 msgid "Whether to automatically take a snapshot every few minutes."
 msgstr "是否每隔几分钟自动建立快照。"
 
-#: data/app.drey.Highscore.gschema.xml:36
+#: data/app.drey.Highscore.gschema.xml:37
 msgid "Video Filter"
 msgstr "视频滤镜"
 
-#: data/app.drey.Highscore.gschema.xml:37
+#: data/app.drey.Highscore.gschema.xml:38
 msgid "The filter used for the games."
 msgstr "用于游戏的滤镜。"
 
-#: data/app.drey.Highscore.gschema.xml:41
+#: data/app.drey.Highscore.gschema.xml:42
 #: src/preferences/preferences-input-page.ui:11
 msgid "Gamepads"
 msgstr "游戏手柄"
 
-#: data/app.drey.Highscore.gschema.xml:42
+#: data/app.drey.Highscore.gschema.xml:43
 msgid "List of gamepads."
 msgstr "游戏手柄列表。"
 
-#: data/app.drey.Highscore.gschema.xml:46
+#: data/app.drey.Highscore.gschema.xml:47
 #: src/preferences/preferences-input-page.ui:40
 msgid "Controllers"
 msgstr "控制器"
 
-#: data/app.drey.Highscore.gschema.xml:47
+#: data/app.drey.Highscore.gschema.xml:48
 msgid ""
 "Controllers for each player, as a string array. The possible values are: "
 "'auto', 'none', 'keyboard' or a gamepad's guid"
@@ -301,135 +301,135 @@ msgstr ""
 "用于每个玩家的控制器，为一个字符串数组。可用的值"
 "为：“auto”、“none”、“keyboard”或游戏手柄的 guid"
 
-#: data/app.drey.Highscore.gschema.xml:53
+#: data/app.drey.Highscore.gschema.xml:54
 msgid "Interframe Blending"
 msgstr "帧间混合"
 
-#: data/app.drey.Highscore.gschema.xml:54
+#: data/app.drey.Highscore.gschema.xml:55
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr "是否模拟屏幕拖影以用于依赖它的游戏。"
 
-#: data/app.drey.Highscore.gschema.xml:61
+#: data/app.drey.Highscore.gschema.xml:62
 msgid "Determines the gamepad's name."
 msgstr "决定游戏手柄的名称"
 
-#: data/app.drey.Highscore.gschema.xml:65
+#: data/app.drey.Highscore.gschema.xml:66
 msgid "Gamepad Type"
 msgstr "游戏手柄类型"
 
-#: data/app.drey.Highscore.gschema.xml:66
+#: data/app.drey.Highscore.gschema.xml:67
 msgid "Determines the gamepad layout and button labels."
 msgstr "决定游戏手柄布局和按钮标签。"
 
-#: data/app.drey.Highscore.gschema.xml:70
+#: data/app.drey.Highscore.gschema.xml:71
 msgid "Missing Controls"
 msgstr "缺少控制"
 
-#: data/app.drey.Highscore.gschema.xml:71
+#: data/app.drey.Highscore.gschema.xml:72
 msgid "Lists the controls missing from this gamepad."
 msgstr "列出该游戏手柄缺少的控制。"
 
-#: data/app.drey.Highscore.gschema.xml:77
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Main window maximized"
 msgstr "主窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:79
 msgid "Last maximized state for the main window."
 msgstr "主窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:82
+#: data/app.drey.Highscore.gschema.xml:83
 msgid "Main window width"
 msgstr "主窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Last width for the main window."
 msgstr "主窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:87
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Main window height"
 msgstr "主窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Last height for the main window."
 msgstr "主窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:92
+#: data/app.drey.Highscore.gschema.xml:93
 msgid "Main window fullscreen"
 msgstr "主窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Whether the main window is fullscreen."
 msgstr "主窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:97
+#: data/app.drey.Highscore.gschema.xml:98
 msgid "Secondary window maximized"
 msgstr "次级窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Last maximized state for secondary windows."
 msgstr "次级窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:102
+#: data/app.drey.Highscore.gschema.xml:103
 msgid "Secondary window width"
 msgstr "次级窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Last width for secondary windows."
 msgstr "次级窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:107
+#: data/app.drey.Highscore.gschema.xml:108
 msgid "Secondary window height"
 msgstr "次级窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Last height for secondary windows."
 msgstr "次级窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:112
+#: data/app.drey.Highscore.gschema.xml:113
 msgid "Secondary window fullscreen"
 msgstr "次级窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:113
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "Whether the secondary window is fullscreen."
 msgstr "次级窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:117
+#: data/app.drey.Highscore.gschema.xml:118
 msgid "Secondary window monitor"
 msgstr "次级窗口监视器"
 
-#: data/app.drey.Highscore.gschema.xml:118
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "次级窗口全屏显示所在的监视器。"
 
-#: data/app.drey.Highscore.gschema.xml:122
+#: data/app.drey.Highscore.gschema.xml:123
 msgid "Standalone window maximized"
 msgstr "独立窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:123
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Last maximized state for standalone windows."
 msgstr "独立窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:127
+#: data/app.drey.Highscore.gschema.xml:128
 msgid "Standalone window width"
 msgstr "独立窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:128
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Last width for standalone windows."
 msgstr "独立窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:132
+#: data/app.drey.Highscore.gschema.xml:133
 msgid "Standalone window height"
 msgstr "独立窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:133
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Last height for standalone windows."
 msgstr "独立窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:137
+#: data/app.drey.Highscore.gschema.xml:138
 msgid "Standalone window fullscreen"
 msgstr "独立窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:138
+#: data/app.drey.Highscore.gschema.xml:139
 msgid "Whether the standalone window is fullscreen."
 msgstr "独立窗口是否是全屏状态。"
 
@@ -573,40 +573,40 @@ msgstr "还原"
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/display/display-page.ui:318 src/display/display-page.ui:346
+#: src/display/display-page.ui:318 src/display/display-page.ui:352
 msgid "_Reset"
 msgstr "重置(_R)"
 
-#: src/display/display-page.ui:323 src/display/display-page.ui:351
+#: src/display/display-page.ui:323 src/display/display-page.ui:357
 msgid "_Snapshots"
 msgstr "快照(_S)"
 
-#: src/display/display-page.ui:330 src/display/display-page.ui:358
+#: src/display/display-page.ui:330 src/display/display-page.ui:364
 #: src/display/secondary-window.ui:172
 msgid "_Screenshot"
 msgstr "截图(_S)"
 
-#: src/display/display-page.ui:337 src/display/display-page.ui:365
+#: src/display/display-page.ui:337 src/display/display-page.ui:371
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "属性(_P)"
 
-#: src/display/display-page.ui:372 src/library/library-page.ui:298
+#: src/display/display-page.ui:344 src/display/display-page.ui:384
+#: src/library/library-page.ui:310 src/standalone-window.ui:94
+msgid "_Preferences"
+msgstr "首选项(_P)"
+
+#: src/display/display-page.ui:378 src/library/library-page.ui:298
 #: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "打开游戏(_O)"
 
-#: src/display/display-page.ui:378 src/library/library-page.ui:310
-#: src/standalone-window.ui:94
-msgid "_Preferences"
-msgstr "首选项(_P)"
-
-#: src/display/display-page.ui:382 src/library/library-page.ui:314
+#: src/display/display-page.ui:388 src/library/library-page.ui:314
 #: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.ui:386 src/library/library-page.ui:318
+#: src/display/display-page.ui:392 src/library/library-page.ui:318
 #: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
@@ -727,18 +727,19 @@ msgstr "关闭(_C)"
 msgid "Save Screenshot"
 msgstr "保存截图"
 
-#: src/display/video-filter.vala:48
-#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/preferences-controller-row.vala:55
-#: src/controller-manager.vala:41
-msgid "None"
-msgstr "无"
+#: src/display/video-filter.vala:54
+msgid "Nearest"
+msgstr "最邻近"
 
-#: src/display/video-filter.vala:50
-msgid "Clean"
-msgstr "干净"
+#: src/display/video-filter.vala:56
+msgid "Anti-Aliased"
+msgstr "抗锯齿"
 
-#: src/display/video-filter.vala:52
+#: src/display/video-filter.vala:58
+msgid "Bicubic"
+msgstr "双立方"
+
+#: src/display/video-filter.vala:60
 msgid "Smooth"
 msgstr "平滑"
 
@@ -1712,6 +1713,12 @@ msgstr "C（右）"
 msgid "Z"
 msgstr "Z"
 
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/preferences-controller-row.vala:55
+#: src/controller-manager.vala:41
+msgid "None"
+msgstr "无"
+
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:34
 msgid "Controller Pak"
 msgstr "控制器包"
@@ -2228,7 +2235,7 @@ msgstr "聊天(_C)"
 msgid "%s (%s Filter)"
 msgstr "%s（%s 滤镜）"
 
-#: src/application.vala:473
+#: src/application.vala:475
 #, c-format
 msgid "By %s"
 msgstr "作者 %s"
@@ -2246,6 +2253,9 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Clean"
+#~ msgstr "干净"
 
 #~ msgid "Bilinear Filtering"
 #~ msgstr "双线过滤"
