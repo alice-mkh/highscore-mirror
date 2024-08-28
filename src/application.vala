@@ -451,6 +451,8 @@ public class Highscore.Application : Adw.Application {
         var cores = CoreRegister.get_register ().get_cores ();
 
         foreach (var core in cores) {
+            about.add_credit_section (core.name, core.authors);
+
             about.add_legal_section (
                 core.name,
                 string.joinv ("\n", core.copyright),
@@ -469,6 +471,8 @@ public class Highscore.Application : Adw.Application {
             var title = _("%s (%s Filter)").printf (
                 attr.shader_name, filter.get_name ()
             );
+
+            about.add_credit_section (title, attr.authors);
 
             string? authors_str = null;
             if (attr.authors.length > 0)

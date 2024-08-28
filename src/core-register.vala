@@ -8,6 +8,7 @@ private errordomain Highscore.CoreError {
 private class Highscore.Core : Object {
     public string filename { get; private set; }
     public string name { get; private set; }
+    public string[] authors { get; private set; }
     public string[] copyright { get; private set; }
     public string license { get; private set; }
 
@@ -27,6 +28,7 @@ private class Highscore.Core : Object {
             var keyfile = new KeyFile ();
             keyfile.load_from_file (keyfile_path, KeyFileFlags.NONE);
             name = keyfile.get_string ("Highscore", "Name");
+            authors = keyfile.get_string_list ("Highscore", "Authors");
             copyright = keyfile.get_string_list ("Highscore", "Copyright");
             license = keyfile.get_string ("Highscore", "License");
             var platform_names = keyfile.get_string_list ("Highscore", "Platforms");
