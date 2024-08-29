@@ -61,10 +61,12 @@ public class Highscore.GLShader : Object {
             glGetShaderInfoLog (shader, log_len, (GLsizei[]) null, buffer);
 
             error (
-                "Compile failure in %s shader:\n%s",
+                "Compile failure in %s shader:\n%sSource:\n%s",
                  type == GL_VERTEX_SHADER ? "vertex" : "fragment",
-                 (string) buffer
+                 (string) buffer,
+                 string.joinv ("", sources)
              );
+
         }
 
         return shader;
