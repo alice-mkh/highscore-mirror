@@ -10,6 +10,8 @@ namespace Highscore.LicenseUtils {
             return LGPL_2_1;
         if (spdx == "LGPL-3.0-or-later")
             return LGPL_3_0;
+        if (spdx == "BSD-2-Clause")
+            return BSD;
         if (spdx == "MIT")
             return MIT_X11;
         if (spdx == "Artistic-2.0")
@@ -32,6 +34,8 @@ namespace Highscore.LicenseUtils {
             return APACHE_2_0;
         if (spdx == "MPL-2.0")
             return MPL_2_0;
+        if (spdx == "0BSD")
+            return @0BSD;
 
         warning ("Unknown license: %s", spdx);
         return UNKNOWN;
