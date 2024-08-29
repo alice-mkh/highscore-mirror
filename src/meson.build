@@ -242,6 +242,7 @@ highscore_sources = [
   'snapshot/snapshot-thumbnail.vala',
 
   'utils/gl/gl-element-buffer.vala',
+  'utils/gl/gl-enums.vala',
   'utils/gl/gl-framebuffer.vala',
   'utils/gl/gl-shader.vala',
   'utils/gl/gl-texture.vala',

@@ -71,46 +71,46 @@ public enum Highscore.VideoFilter {
         return @"$dir/$name.glsl";
     }
 
-    public GLenum get_texture_min_filter () {
+    public GLFilterMode get_texture_min_filter () {
         switch (this) {
             case NEAREST:
-                return GL_NEAREST;
+                return GLFilterMode.NEAREST;
             case AANN:
-                return GL_NEAREST;
+                return GLFilterMode.NEAREST;
             case BICUBIC:
-                return GL_LINEAR;
+                return GLFilterMode.LINEAR;
             case XBRZ:
-                return GL_NEAREST;
+                return GLFilterMode.NEAREST;
             default:
                 assert_not_reached ();
         }
     }
 
-    public GLenum get_texture_mag_filter () {
+    public GLFilterMode get_texture_mag_filter () {
         switch (this) {
             case NEAREST:
-                return GL_NEAREST;
+                return GLFilterMode.NEAREST;
             case AANN:
-                return GL_NEAREST;
+                return GLFilterMode.NEAREST;
             case BICUBIC:
-                return GL_LINEAR;
+                return GLFilterMode.LINEAR;
             case XBRZ:
-                return GL_NEAREST;
+                return GLFilterMode.NEAREST;
             default:
                 assert_not_reached ();
         }
     }
 
-    public GLenum get_texture_wrap () {
+    public GLWrapMode get_texture_wrap () {
         switch (this) {
             case NEAREST:
-                return GL_CLAMP_TO_BORDER;
+                return BORDER;
             case AANN:
-                return GL_CLAMP_TO_EDGE;
+                return EDGE;
             case BICUBIC:
-                return GL_CLAMP_TO_EDGE;
+                return EDGE;
             case XBRZ:
-                return GL_CLAMP_TO_EDGE;
+                return EDGE;
             default:
                 assert_not_reached ();
         }

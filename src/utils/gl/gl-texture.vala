@@ -69,10 +69,10 @@ public class Highscore.GLTexture : Object {
         glPixelStorei (GL_UNPACK_ROW_LENGTH, 0);
     }
 
-    public void set_params (GLenum min_filter, GLenum mag_filter, GLenum wrap) {
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, (GLint) wrap);
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, (GLint) wrap);
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, (GLint) min_filter);
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, (GLint) mag_filter);
+    public void set_params (GLFilterMode min_filter, GLFilterMode mag_filter, GLWrapMode wrap) {
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, (GLint) wrap.to_gl_enum ());
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, (GLint) wrap.to_gl_enum ());
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, (GLint) min_filter.to_gl_enum ());
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, (GLint) mag_filter.to_gl_enum ());
     }
 }

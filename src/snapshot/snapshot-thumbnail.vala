@@ -194,8 +194,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 context_recreated) {
                 framebuffer.bind ();
                 framebuffer.create_texture (
-                    layout_width, layout_height,
-                    GL_LINEAR, GL_LINEAR, GL_CLAMP_TO_BORDER
+                    layout_width, layout_height, LINEAR, LINEAR, BORDER
                 );
                 framebuffer.unbind ();
 
@@ -245,7 +244,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             texture.bind ();
 
             GLUtils.set_active_texture (0);
-            texture.set_params (GL_NEAREST, GL_NEAREST, GL_CLAMP_TO_EDGE);
+            texture.set_params (NEAREST, NEAREST, EDGE);
             platform_shader.set_uniform_int ("u_texture", 0);
 
             for (int i = 0; i < screens.length; i++) {

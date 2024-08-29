@@ -265,7 +265,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         texture.bind ();
 
         GLUtils.set_active_texture (0);
-        texture.set_params (GL_NEAREST, GL_NEAREST, GL_CLAMP_TO_EDGE);
+        texture.set_params (NEAREST, NEAREST, EDGE);
         platform_shader.set_uniform_int ("u_texture", 0);
 
         for (int i = 0; i < screens.length; i++) {
