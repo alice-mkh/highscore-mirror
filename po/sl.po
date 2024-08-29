@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-26 00:11+0000\n"
-"PO-Revision-Date: 2024-08-26 08:26+0200\n"
+"POT-Creation-Date: 2024-08-27 21:58+0000\n"
+"PO-Revision-Date: 2024-08-29 12:30+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -31,7 +31,7 @@ msgid "Lists custom palettes for use in Game Boy games."
 msgstr "Navede palete po meri za uporabo v igrah Game Boy."
 
 #: data/platforms/game-boy.gschema.xml:23
-#: data/app.drey.Highscore.gschema.xml:60
+#: data/app.drey.Highscore.gschema.xml:61
 #: src/gamepad/gamepad-mapping-view.ui:12
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
 msgid "Name"
@@ -232,74 +232,74 @@ msgstr "Igrajte retro igre"
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;igra;videoigra;igralec;zabava;igralnik;igranje;retro;"
 
-#: data/app.drey.Highscore.gschema.xml:11
+#: data/app.drey.Highscore.gschema.xml:12
 msgid "Library Directory"
 msgstr "Mapa knjižnice"
 
-#: data/app.drey.Highscore.gschema.xml:12
+#: data/app.drey.Highscore.gschema.xml:13
 msgid "The directory containing the game library."
 msgstr "Mapa, ki vsebuje knjižnico iger."
 
-#: data/app.drey.Highscore.gschema.xml:16
+#: data/app.drey.Highscore.gschema.xml:17
 #: src/preferences/preferences-general-page.ui:30
 msgid "Show Empty Platforms"
 msgstr "Pokaži prazne platforme"
 
-#: data/app.drey.Highscore.gschema.xml:17
+#: data/app.drey.Highscore.gschema.xml:18
 msgid "Whether to show platforms with no found games in the sidebar."
 msgstr ""
 "Ali naj bodo v stranski vrstici prikazane platforme brez najdenih iger."
 
-#: data/app.drey.Highscore.gschema.xml:21
+#: data/app.drey.Highscore.gschema.xml:22
 #: src/preferences/preferences-general-page.ui:41
 msgid "Pause When Inactive"
 msgstr "Premor ob neaktivnosti"
 
-#: data/app.drey.Highscore.gschema.xml:22
+#: data/app.drey.Highscore.gschema.xml:23
 msgid "Whether to pause the game when the window is not focused."
 msgstr "Ali želite začasno ustaviti igro, ko okno nima pozornosti."
 
-#: data/app.drey.Highscore.gschema.xml:26
+#: data/app.drey.Highscore.gschema.xml:27
 #: src/preferences/preferences-general-page.ui:47
 msgid "Load State on Startup"
 msgstr "Naloži stanje ob zagonu"
 
-#: data/app.drey.Highscore.gschema.xml:27
+#: data/app.drey.Highscore.gschema.xml:28
 msgid "Whether to load the last save state when starting a game."
 msgstr "Ali želite naložiti zadnje shranjeno stanje ob zagonu igre."
 
-#: data/app.drey.Highscore.gschema.xml:31
+#: data/app.drey.Highscore.gschema.xml:32
 #: src/snapshot/snapshot-manager.vala:170 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "Samodejno shranjevanje"
 
-#: data/app.drey.Highscore.gschema.xml:32
+#: data/app.drey.Highscore.gschema.xml:33
 msgid "Whether to automatically take a snapshot every few minutes."
 msgstr "Ali naj samodejno naredi posnetek zaslona vsakih nekaj minut."
 
-#: data/app.drey.Highscore.gschema.xml:36
+#: data/app.drey.Highscore.gschema.xml:37
 msgid "Video Filter"
 msgstr "Video filter"
 
-#: data/app.drey.Highscore.gschema.xml:37
+#: data/app.drey.Highscore.gschema.xml:38
 msgid "The filter used for the games."
 msgstr "Filter, ki se uporablja za igre."
 
-#: data/app.drey.Highscore.gschema.xml:41
+#: data/app.drey.Highscore.gschema.xml:42
 #: src/preferences/preferences-input-page.ui:11
 msgid "Gamepads"
 msgstr "Igralne konzole"
 
-#: data/app.drey.Highscore.gschema.xml:42
+#: data/app.drey.Highscore.gschema.xml:43
 msgid "List of gamepads."
 msgstr "Seznam igralnih konzol."
 
-#: data/app.drey.Highscore.gschema.xml:46
+#: data/app.drey.Highscore.gschema.xml:47
 #: src/preferences/preferences-input-page.ui:40
 msgid "Controllers"
 msgstr "Nadzorniki"
 
-#: data/app.drey.Highscore.gschema.xml:47
+#: data/app.drey.Highscore.gschema.xml:48
 msgid ""
 "Controllers for each player, as a string array. The possible values are: "
 "'auto', 'none', 'keyboard' or a gamepad's guid"
@@ -308,137 +308,137 @@ msgstr ""
 "»auto« (samodejno), »none« (brez), »keyboard« (tipkovnica) ali guid igralne "
 "konzole"
 
-#: data/app.drey.Highscore.gschema.xml:53
+#: data/app.drey.Highscore.gschema.xml:54
 msgid "Interframe Blending"
 msgstr "Zlivanje med sličicami"
 
-#: data/app.drey.Highscore.gschema.xml:54
+#: data/app.drey.Highscore.gschema.xml:55
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Ali simulirati prikazovanje zakasnitve slikovnih točk zaslona za igre, ki se "
 "zanašajo nanje."
 
-#: data/app.drey.Highscore.gschema.xml:61
+#: data/app.drey.Highscore.gschema.xml:62
 msgid "Determines the gamepad's name."
 msgstr "Določa ime igralne konzole."
 
-#: data/app.drey.Highscore.gschema.xml:65
+#: data/app.drey.Highscore.gschema.xml:66
 msgid "Gamepad Type"
 msgstr "Vrsta igralne konzole"
 
-#: data/app.drey.Highscore.gschema.xml:66
+#: data/app.drey.Highscore.gschema.xml:67
 msgid "Determines the gamepad layout and button labels."
 msgstr "Določa postavitev igralne konzole in oznak gumbov."
 
-#: data/app.drey.Highscore.gschema.xml:70
+#: data/app.drey.Highscore.gschema.xml:71
 msgid "Missing Controls"
 msgstr "Manjkajoči kontrolniki"
 
-#: data/app.drey.Highscore.gschema.xml:71
+#: data/app.drey.Highscore.gschema.xml:72
 msgid "Lists the controls missing from this gamepad."
 msgstr "Izpiše kontrolnike, ki manjkajo na tej igralni konzoli."
 
-#: data/app.drey.Highscore.gschema.xml:77
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Main window maximized"
 msgstr "Razpeto glavno okno"
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:79
 msgid "Last maximized state for the main window."
 msgstr "Zadnje razpeto stanje glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:82
+#: data/app.drey.Highscore.gschema.xml:83
 msgid "Main window width"
 msgstr "Širina glavnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Last width for the main window."
 msgstr "Zadnja širina glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:87
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Main window height"
 msgstr "Višina glavnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Last height for the main window."
 msgstr "Zadnja višina glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:92
+#: data/app.drey.Highscore.gschema.xml:93
 msgid "Main window fullscreen"
 msgstr "Glavno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Whether the main window is fullscreen."
 msgstr "Ali je glavno okno celozaslonsko."
 
-#: data/app.drey.Highscore.gschema.xml:97
+#: data/app.drey.Highscore.gschema.xml:98
 msgid "Secondary window maximized"
 msgstr "Razpeto sekundarno okno"
 
-#: data/app.drey.Highscore.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Last maximized state for secondary windows."
 msgstr "Zadnje razpeto stanje za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:102
+#: data/app.drey.Highscore.gschema.xml:103
 msgid "Secondary window width"
 msgstr "Širina sekundarnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Last width for secondary windows."
 msgstr "Zadnja širina za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:107
+#: data/app.drey.Highscore.gschema.xml:108
 msgid "Secondary window height"
 msgstr "Višina sekundarnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Last height for secondary windows."
 msgstr "Zadnja višina za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:112
+#: data/app.drey.Highscore.gschema.xml:113
 msgid "Secondary window fullscreen"
 msgstr "Sekundarno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:113
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "Whether the secondary window is fullscreen."
 msgstr "Ali naj bo sekundarno okno v celozaslonskem načinu."
 
-#: data/app.drey.Highscore.gschema.xml:117
+#: data/app.drey.Highscore.gschema.xml:118
 msgid "Secondary window monitor"
 msgstr "Zaslon za sekundarno okno"
 
-#: data/app.drey.Highscore.gschema.xml:118
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Zaslon, na katerem so sekundarna okna na celotnem zaslonu."
 
-#: data/app.drey.Highscore.gschema.xml:122
+#: data/app.drey.Highscore.gschema.xml:123
 msgid "Standalone window maximized"
 msgstr "Razpeto samostojno okno"
 
-#: data/app.drey.Highscore.gschema.xml:123
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Last maximized state for standalone windows."
 msgstr "Zadnje razpeto stanje za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:127
+#: data/app.drey.Highscore.gschema.xml:128
 msgid "Standalone window width"
 msgstr "Samostojna širina oken"
 
-#: data/app.drey.Highscore.gschema.xml:128
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Last width for standalone windows."
 msgstr "Zadnja širina za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:132
+#: data/app.drey.Highscore.gschema.xml:133
 msgid "Standalone window height"
 msgstr "Višina samostojnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:133
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Last height for standalone windows."
 msgstr "Zadnja višina za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:137
+#: data/app.drey.Highscore.gschema.xml:138
 msgid "Standalone window fullscreen"
 msgstr "Samostojno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:138
+#: data/app.drey.Highscore.gschema.xml:139
 msgid "Whether the standalone window is fullscreen."
 msgstr "Ali je samostojno okno celozaslonsko."
 
@@ -582,40 +582,40 @@ msgstr "Obnovi"
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
-#: src/display/display-page.ui:318 src/display/display-page.ui:346
+#: src/display/display-page.ui:318 src/display/display-page.ui:352
 msgid "_Reset"
 msgstr "Po_nastavi"
 
-#: src/display/display-page.ui:323 src/display/display-page.ui:351
+#: src/display/display-page.ui:323 src/display/display-page.ui:357
 msgid "_Snapshots"
 msgstr "_Zajemi zaslonske slike"
 
-#: src/display/display-page.ui:330 src/display/display-page.ui:358
+#: src/display/display-page.ui:330 src/display/display-page.ui:364
 #: src/display/secondary-window.ui:172
 msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
-#: src/display/display-page.ui:337 src/display/display-page.ui:365
+#: src/display/display-page.ui:337 src/display/display-page.ui:371
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "_Lastnosti"
 
-#: src/display/display-page.ui:372 src/library/library-page.ui:298
+#: src/display/display-page.ui:344 src/display/display-page.ui:384
+#: src/library/library-page.ui:310 src/standalone-window.ui:94
+msgid "_Preferences"
+msgstr "_Možnosti"
+
+#: src/display/display-page.ui:378 src/library/library-page.ui:298
 #: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "_Odpri igro"
 
-#: src/display/display-page.ui:378 src/library/library-page.ui:310
-#: src/standalone-window.ui:94
-msgid "_Preferences"
-msgstr "_Možnosti"
-
-#: src/display/display-page.ui:382 src/library/library-page.ui:314
+#: src/display/display-page.ui:388 src/library/library-page.ui:314
 #: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: src/display/display-page.ui:386 src/library/library-page.ui:318
+#: src/display/display-page.ui:392 src/library/library-page.ui:318
 #: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
@@ -736,18 +736,19 @@ msgstr "_Zapri"
 msgid "Save Screenshot"
 msgstr "Shrani zajeto sliko zaslona"
 
-#: src/display/video-filter.vala:48
-#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/preferences-controller-row.vala:55
-#: src/controller-manager.vala:41
-msgid "None"
-msgstr "Brez"
+#: src/display/video-filter.vala:54
+msgid "Nearest"
+msgstr "Najbližji"
 
-#: src/display/video-filter.vala:50
-msgid "Clean"
-msgstr "Počisti"
+#: src/display/video-filter.vala:56
+msgid "Anti-Aliased"
+msgstr "Z glajenimi robovi"
 
-#: src/display/video-filter.vala:52
+#: src/display/video-filter.vala:58
+msgid "Bicubic"
+msgstr "Bikubično"
+
+#: src/display/video-filter.vala:60
 msgid "Smooth"
 msgstr "Zgladi"
 
@@ -1726,6 +1727,12 @@ msgstr "C (desno)"
 msgid "Z"
 msgstr "Z"
 
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/preferences-controller-row.vala:55
+#: src/controller-manager.vala:41
+msgid "None"
+msgstr "Brez"
+
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:34
 msgid "Controller Pak"
 msgstr "Krmilnik Pak"
@@ -2241,7 +2248,7 @@ msgstr "_Klepetaj"
 msgid "%s (%s Filter)"
 msgstr "%s (filter %s)"
 
-#: src/application.vala:473
+#: src/application.vala:475
 #, c-format
 msgid "By %s"
 msgstr "Avtor/ica %s"
