@@ -474,12 +474,20 @@ public class Highscore.Application : Adw.Application {
 
             about.add_credit_section (title, attr.authors);
 
-            string? authors_str = null;
-            if (attr.authors.length > 0)
-                authors_str = _("By %s").printf (string.joinv (", ", attr.authors));
+            string? copyright_str = null;
+            if (attr.copyright != null)
+                copyright_str = string.joinv ("\n", attr.copyright);
+            else if (attr.authors.length > 0)
+                copyright_str = _("By %s").printf (string.joinv (", ", attr.authors));
 
-            about.add_legal_section (title, authors_str, attr.license, attr.license_text);
+            about.add_legal_section (title, copyright_str, attr.license, attr.license_text);
         }
+
+        about.add_credit_section (
+            // Translators: Game Boy Color, Game Boy Advance, Nintendo DS
+            _("GBC, GBA, NDS Color Correction Shaders"),
+            { "hunterk", "Pokefan531" }
+        );
 
         about.present (active_window);
     }

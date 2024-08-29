@@ -4,8 +4,9 @@ using GL;
 
 public struct Highscore.VideoFilterAttribution {
     string shader_name;
-    Gtk.License license;
     string[] authors;
+    string[] copyright;
+    Gtk.License license;
     string? license_text;
     string origin;
 }
@@ -122,24 +123,27 @@ public enum Highscore.VideoFilter {
             case AANN:
                 return {
                     "AANN Shader",
-                    MIT_X11,
                     { "nyanpasu6", "wareya" },
+                    null,
+                    MIT_X11,
                     null,
                     "https://github.com/hizzlekizzle/quark-shaders/tree/master/AANN.shader",
                 };
             case BICUBIC:
                 return {
                     "Bicubic Shader",
+                    { "Team XBMC", "Stefanos A." },
+                    { "Copyright (C) 2010 Team XBMC", "Copyright (C) 2011 Stefanos A." },
                     GPL_2_0,
-                    { "hunterk" },
                     null,
-                    "https://github.com/hizzlekizzle/quark-shaders/tree/master/Bicubic.shader",
+                    "https://github.com/libretro/glsl-shaders/blob/master/cubic/shaders/bicubic.glsl",
                 };
             case XBRZ:
                 return {
                     "xBRZ-Freescale Shader",
-                    CUSTOM,
                     { "Hyllian", "Zenju" },
+                    null,
+                    CUSTOM,
                     "Hyllian's xBR-vertex code and texel mapping" +
                     "\n\n" +
                     "Copyright (C) 2011/2016 Hyllian - sergiogdb@gmail.com" +
