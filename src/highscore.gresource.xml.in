@@ -59,7 +59,6 @@
 
     <file>display/glsl/filters/aann.glsl</file>
     <file>display/glsl/filters/bicubic.glsl</file>
-    <file>display/glsl/filters/crt-simple.glsl</file>
     <file>display/glsl/filters/nearest.glsl</file>
     <file>display/glsl/filters/shared.glsl</file>
     <file>display/glsl/filters/xbrz.glsl</file>
