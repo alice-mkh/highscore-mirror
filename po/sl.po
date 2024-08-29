@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-27 21:58+0000\n"
-"PO-Revision-Date: 2024-08-29 12:30+0200\n"
+"POT-Creation-Date: 2024-08-29 12:52+0000\n"
+"PO-Revision-Date: 2024-08-30 00:13+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -736,19 +736,19 @@ msgstr "_Zapri"
 msgid "Save Screenshot"
 msgstr "Shrani zajeto sliko zaslona"
 
-#: src/display/video-filter.vala:54
+#: src/display/video-filter.vala:55
 msgid "Nearest"
 msgstr "Najbližji"
 
-#: src/display/video-filter.vala:56
+#: src/display/video-filter.vala:57
 msgid "Anti-Aliased"
 msgstr "Z glajenimi robovi"
 
-#: src/display/video-filter.vala:58
+#: src/display/video-filter.vala:59
 msgid "Bicubic"
 msgstr "Bikubično"
 
-#: src/display/video-filter.vala:60
+#: src/display/video-filter.vala:61
 msgid "Smooth"
 msgstr "Zgladi"
 
@@ -2243,15 +2243,20 @@ msgstr "_Klepetaj"
 
 #. Translators: about dialog legal section title for video filters
 #. Example: AANN Shader (Smart Filter)
-#: src/application.vala:469
+#: src/application.vala:471
 #, c-format
 msgid "%s (%s Filter)"
 msgstr "%s (filter %s)"
 
-#: src/application.vala:475
+#: src/application.vala:481
 #, c-format
 msgid "By %s"
 msgstr "Avtor/ica %s"
+
+#. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
+#: src/application.vala:488
+msgid "GBC, GBA, NDS Color Correction Shaders"
+msgstr "Senčilniki za popravo barv GBC, GBA, NDS"
 
 #: src/controller-manager.vala:53
 #, c-format
