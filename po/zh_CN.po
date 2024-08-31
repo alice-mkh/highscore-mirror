@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-27 21:58+0000\n"
-"PO-Revision-Date: 2024-08-28 08:54+0800\n"
+"POT-Creation-Date: 2024-08-29 12:52+0000\n"
+"PO-Revision-Date: 2024-08-31 14:04+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -727,19 +727,19 @@ msgstr "关闭(_C)"
 msgid "Save Screenshot"
 msgstr "保存截图"
 
-#: src/display/video-filter.vala:54
+#: src/display/video-filter.vala:55
 msgid "Nearest"
 msgstr "最邻近"
 
-#: src/display/video-filter.vala:56
+#: src/display/video-filter.vala:57
 msgid "Anti-Aliased"
 msgstr "抗锯齿"
 
-#: src/display/video-filter.vala:58
+#: src/display/video-filter.vala:59
 msgid "Bicubic"
 msgstr "双立方"
 
-#: src/display/video-filter.vala:60
+#: src/display/video-filter.vala:61
 msgid "Smooth"
 msgstr "平滑"
 
@@ -2230,15 +2230,20 @@ msgstr "聊天(_C)"
 
 #. Translators: about dialog legal section title for video filters
 #. Example: AANN Shader (Smart Filter)
-#: src/application.vala:469
+#: src/application.vala:471
 #, c-format
 msgid "%s (%s Filter)"
 msgstr "%s（%s 滤镜）"
 
-#: src/application.vala:475
+#: src/application.vala:481
 #, c-format
 msgid "By %s"
 msgstr "作者 %s"
+
+#. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
+#: src/application.vala:488
+msgid "GBC, GBA, NDS Color Correction Shaders"
+msgstr "GBC、GBA、NDS 颜色校正着色器"
 
 #: src/controller-manager.vala:53
 #, c-format
