@@ -1,7 +1,3 @@
-:root {
-  --accent-bg-color: var(--accent-yellow);
-}
-
 @import url("display/display.css");
 @import url("display/overlay-menu/overlay-menu.css");
 @import url("gamepad/gamepad.css");
