@@ -1,0 +1,100 @@
+// This file is part of Highscore. License: GPL-3.0+.
+
+public class Highscore.VideoFilterRegister : Object {
+    private static VideoFilterRegister instance;
+    private HashTable<string, VideoFilterDescription> filters;
+
+    private VideoFilterRegister () {
+        filters = new HashTable<string, VideoFilterDescription> (str_hash, str_equal);
+
+        try {
+            var system_dir = File.new_for_path (Config.FILTERS_DIR);
+            var user_dir = File.new_build_filename (
+                Environment.get_user_data_dir (), "highscore", "filters"
+            );
+
+            assert (system_dir.query_exists ());
+
+            try {
+                user_dir.make_directory_with_parents ();
+            } catch (IOError.EXISTS e) {
+            }
+
+            enumerate_dir (system_dir);
+            enumerate_dir (user_dir);
+        } catch (Error e) {
+            critical ("%s", e.message);
+        }
+
+        assert (get_filter ("nearest") != null);
+        assert (get_filter ("aann")    != null);
+        assert (get_filter ("bicubic") != null);
+        assert (get_filter ("xbrz")    != null);
+    }
+
+    private void enumerate_dir (File dir) throws Error {
+        var enumerator = dir.enumerate_children (FileAttribute.STANDARD_NAME, 0);
+
+        FileInfo info;
+        while ((info = enumerator.next_file ()) != null) {
+            var name = info.get_name ();
+            if (!name.has_suffix (".filter"))
+                continue;
+
+            // Remove the ".filter" suffix
+            name = name.substring (0, name.length - 7);
+
+            if (name in filters) {
+                critical ("Duplicate filter: %s", name);
+                return;
+            }
+
+            try {
+                filters[name] = new VideoFilterDescription (dir, name);
+            } catch (Error e) {
+                critical (
+                    "Error when parsing '%s' filter: %s", name, e.message
+                );
+            }
+        }
+    }
+
+    public static VideoFilterRegister get_instance () {
+        if (instance == null)
+            instance = new VideoFilterRegister ();
+
+        return instance;
+    }
+
+    public VideoFilterDescription? get_filter (string name) {
+        return filters[name];
+    }
+
+    public VideoFilterDescription[] get_internal_filters () {
+        var values = filters.get_values ();
+        var result = new Gee.ArrayList<VideoFilterDescription> ();
+
+        foreach (var filter in values) {
+            if (filter.is_internal)
+                result.add (filter);
+        }
+
+        result.sort (VideoFilterDescription.compare);
+
+        return result.to_array ();
+    }
+
+    public VideoFilterDescription[] get_user_filters () {
+        var values = filters.get_values ();
+        var result = new Gee.ArrayList<VideoFilterDescription> ();
+
+        foreach (var filter in values) {
+            if (!filter.is_internal)
+                result.add (filter);
+        }
+
+        result.sort (VideoFilterDescription.compare);
+
+        return result.to_array ();
+    }
+}

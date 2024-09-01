@@ -32,6 +32,9 @@ namespace Highscore.DebugInfo {
         builder.append ("\n");
 
         append_gamepads (builder);
+        builder.append ("\n");
+
+        append_filters (builder);
 
         return builder.free_and_steal ();
     }
@@ -279,6 +282,24 @@ namespace Highscore.DebugInfo {
 
             if (connected && gamepad.supports_rumble)
                 builder.append ("  - Supports rumble\n");
+        }
+    }
+
+    private void append_filters (StringBuilder builder) {
+        var register = VideoFilterRegister.get_instance ();
+
+        builder.append ("Filters:\n");
+
+        foreach (var filter in register.get_internal_filters ()) {
+            var name = filter.name;
+
+            builder.append (@"- $name\n");
+        }
+
+        foreach (var filter in register.get_user_filters ()) {
+            var name = filter.name;
+
+            builder.append (@"- $name\n");
         }
     }
 }

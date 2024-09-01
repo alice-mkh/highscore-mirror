@@ -6,6 +6,11 @@
     <property name="name">general</property>
     <property name="title" translatable="yes">General</property>
     <property name="icon-name">preferences-general-symbolic</property>
+    <binding name="video-filter">
+      <lookup name="id" type="HighscoreVideoFilterModelItem">
+        <lookup name="selected-item">video_filter_row</lookup>
+      </lookup>
+    </binding>
     <child>
       <object class="AdwPreferencesGroup">
         <property name="title" translatable="yes">Library</property>
@@ -63,15 +68,30 @@
         <child>
           <object class="AdwComboRow" id="video_filter_row">
             <property name="title" translatable="yes">Filter</property>
+            <property name="expression">
+              <lookup name="name" type="HighscoreVideoFilterModelItem"/>
+            </property>
             <property name="model">
-              <object class="AdwEnumListModel">
-                <property name="enum-type">HighscoreVideoFilter</property>
+              <object class="HighscoreVideoFilterModel" id="video_filter_model"/>
+            </property>
+            <property name="header-factory">
+              <object class="GtkBuilderListItemFactory">
+                <property name="bytes"><![CDATA[
+                  <?xml version="1.0" encoding="UTF-8"?>
+                  <interface>
+                    <template class="GtkListHeader">
+                      <property name="child">
+                        <object class="GtkSeparator">
+                          <binding name="visible">
+                            <lookup name="start">GtkListHeader</lookup>
+                          </binding>
+                        </object>
+                      </property>
+                    </template>
+                  </interface>
+                ]]></property>
               </object>
             </property>
-            <property name="expression">
-              <closure type="gchararray" function="get_video_filter_name"/>
-            </property>
-            <property name="selected" bind-source="HighscorePreferencesGeneralPage" bind-property="video-filter" bind-flags="sync-create|bidirectional"/>
           </object>
         </child>
       </object>

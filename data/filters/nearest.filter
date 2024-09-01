@@ -1,0 +1,7 @@
+[Metadata]
+Name=Nearest
+Internal=true
+Passes=1
+
+[Pass1]
+Filter=nearest

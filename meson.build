@@ -47,6 +47,7 @@ config_h.set_quoted('VERSION_SUFFIX', version_suffix)
 config_h.set_quoted('VCS_TAG', vcs_tag)
 config_h.set_quoted('PROFILE', profile)
 config_h.set_quoted('CORES_DIR', libdir / 'highscore' / 'cores')
+config_h.set_quoted('FILTERS_DIR', datadir / 'highscore' / 'filters')
 config_h.set_quoted('RUNNER_PATH', libexecdir / 'highscore-runner')
 
 configure_file(output: 'config.h', configuration: config_h)

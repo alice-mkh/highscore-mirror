@@ -9,7 +9,12 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
     public bool load_state_on_startup { get; set; }
     public bool autosave { get; set; }
 
-    public VideoFilter video_filter { get; set; }
+    public string video_filter { get; set; }
+
+    [GtkChild]
+    private unowned Adw.ComboRow video_filter_row;
+    [GtkChild]
+    private unowned VideoFilterModel video_filter_model;
 
     private Settings settings;
 
@@ -23,7 +28,13 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         settings.bind ("load-state-on-startup", this, "load-state-on-startup", DEFAULT);
         settings.bind ("autosave", this, "autosave", DEFAULT);
 
-        VideoFilter.bind_settings (settings, "video-filter", this, "video-filter", DEFAULT);
+        settings.bind ("video-filter", this, "video-filter", DEFAULT);
+
+        video_filter_row.selected = video_filter_model.find_by_id (video_filter);
+
+        notify["video-filter"].connect (() => {
+            video_filter_row.selected = video_filter_model.find_by_id (video_filter);
+        });
     }
 
     static construct {
@@ -54,12 +65,5 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         }
 
         settings.set_string ("library-dir", folder.get_path ());
-    }
-
-    [GtkCallback]
-    private static string get_video_filter_name (Adw.EnumListItem item) {
-        var filter = (VideoFilter) item.get_value ();
-
-        return filter.get_name ();
     }
 }

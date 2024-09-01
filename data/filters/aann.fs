@@ -2,13 +2,6 @@
 // Authors: nyanpasu64, wareya
 // License: MIT
 
-#ifdef VERTEX
-
-void hs_main() {
-}
-
-#else // FRAGMENT
-
 #define NOT(fl) (1.0 - fl)
 #define YES(fl) fl
 
@@ -78,5 +71,3 @@ vec4 hs_main() {
   // convert back to srgb; lqv -> lrgb -> srgb
   return vpow(vec4(fromLQV(LQVresult), 1), 1.0 / cheapsrgb);
 }
-
-#endif

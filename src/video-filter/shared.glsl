@@ -31,7 +31,7 @@ uniform vec2 u_targetSize;
 void hs_main();
 
 void main() {
-  uv = vec2(0, 1) + vec2(1, -1) * texCoord;
+  uv = texCoord;
 
   gl_Position = u_mvp * vec4(position, 0, 1);
 
@@ -50,7 +50,7 @@ uniform sampler2D u_textures[2];
 uniform int u_nTextures;
 uniform vec2 u_textureSize;
 uniform vec2 u_targetSize;
-
+uniform int u_phase;
 uniform float u_opacity;
 
 vec4 hs_main();

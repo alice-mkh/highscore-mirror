@@ -15,7 +15,6 @@ highscore_sources = [
   'display/rumble-indicator.vala',
   'display/screenshot.vala',
   'display/secondary-window.vala',
-  'display/video-filter.vala',
 
   'firmware/firmware.vala',
   'firmware/firmware-list.vala',
@@ -223,15 +222,16 @@ highscore_sources = [
   'runner/layouts/single-layout.vala',
   'runner/layouts/vertical-layout.vala',
 
-  'runner/rotation.vala',
+  'runner/screen/rotation.vala',
+  'runner/screen/screen.vala',
+  'runner/screen/screen-layout.vala',
+  'runner/screen/screen-set.vala',
+
   'runner/runner.vala',
   'runner/runner-delegate.vala',
   'runner/runner-error.vala',
   'runner/runner-process.vala',
   'runner/runner-proxy.vala',
-  'runner/screen.vala',
-  'runner/screen-layout.vala',
-  'runner/screen-set.vala',
 
   'snapshot/snapshot.vala',
   'snapshot/snapshot-list.vala',
@@ -271,6 +271,11 @@ highscore_sources = [
   'utils/resource-utils.vala',
   'utils/vector-utils.vala',
   'utils/widget-utils.vala',
+
+  'video-filter/video-filter.vala',
+  'video-filter/video-filter-description.vala',
+  'video-filter/video-filter-model.vala',
+  'video-filter/video-filter-register.vala',
 
   'welcome/welcome-dialog.vala',
   'welcome/welcome-finish-page.vala',

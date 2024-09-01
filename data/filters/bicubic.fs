@@ -20,15 +20,6 @@ the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 http://www.gnu.org/copyleft/gpl.html
 */
 
-// Source: https://github.com/libretro/glsl-shaders/blob/master/cubic/shaders/bicubic.glsl
-
-#ifdef VERTEX
-
-void hs_main() {
-}
-
-#else // FRAGMENT
-
 // Default to Mitchel-Netravali coefficients for best psychovisual result
 #define B 0.3333
 #define C 0.3333
@@ -108,5 +99,3 @@ vec4 hs_main() {
     1
   );
 }
-
-#endif

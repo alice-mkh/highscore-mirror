@@ -1,3 +1,11 @@
 .controllers-list separator {
   margin: 6px;
 }
+
+.menu header {
+  padding: 0;
+}
+
+.menu header separator {
+  margin: 6px;
+}

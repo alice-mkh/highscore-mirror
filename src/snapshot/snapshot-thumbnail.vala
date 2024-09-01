@@ -345,7 +345,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
     private void create_platform_filter () {
         var shared = ResourceUtils.load_to_string (
-            "/app/drey/Highscore/display/glsl/platform/shared.glsl"
+            "/app/drey/Highscore/runner/screen/platform-shared.glsl"
         );
 
         var main = ResourceUtils.load_to_string (

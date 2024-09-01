@@ -1,0 +1,103 @@
+# Description file example:
+
+```ini
+# An example filter description
+[Metadata]
+
+# Filter name
+Name=Example
+
+# Set to true if this shader is internal and shouldn't be shown in the UI
+# Internal=false
+
+# List of authors, separated with semicolons. If not present, the information will not be shown
+Authors=Jane Doe;
+
+# Copyright info, list of lines separated with semicolons. If not present, the information will not be shown
+Copyright=Copyright (C) 2024 Jane Doe;
+
+# SPDX license identifier. Supported licenses:
+#   GPL-2.0-only, GPL-3.0-only, LGPL-3.0-only, LGPL-2.1-only, AGPL-3.0-only,
+#   GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.1-or-later, LGPL-3.0-or-later, AGPL-3.0-or-later,
+#   0BSD, BSD-2-Clause, BSD-3-Clause, MIT, Artistic-2.0, Apache-2.0 MPL-2.0
+# For other licences, or multi-licensing, use LicencePath instead
+License=GPL-3.0-or-later
+
+# Custom license path. Use if the license isn't in the list above
+# LicencePath=example.license
+
+# Link to the original shader(s) if they are ported from elsewhere, separated with semicolons
+Sources=https://example.org;
+
+# Number of shader passes. Add a [Pass$i] group for each of them, see [Pass1] below for an example
+# If not present, assume 1 pass
+# Passes=1
+
+
+[Pass1]
+# Width of the output relative to the input, or "fill" to fill the entire width
+# Width=fill
+
+# Height of the output relative to the input, or "fill" to fill the entire height
+# Height=fill
+
+# Filter of the input texture. Values: "nearest" (pixelated) or "linear" (blurred)
+# Filter=linear
+
+# Wrap mode of the input texture, determines how sampling it outside the [0-1] range is handled
+# Values: "border" (use a border color), "edge" (clamp texture coordinates), repeat" (repeat the texture)
+# Wrap=border
+
+# The number of frames before phase is reset to 0
+# Modulo=300
+
+# Vertex shader. If omitted, uses a minimal shader
+# Vertex=example.vs
+
+# Fragment shader. If omitted, uses a minimal shader
+# Fragment=example.fs
+```
+
+# Available uniforms:
+
+```glsl
+uniform vec2 u_textureSize; // Source texture size
+uniform vec2 u_targetSize; // Output size
+uniform int u_phase; // A number that gets incremented every frame
+```
+
+# Default fragment shader inputs:
+
+```glsl
+vec2 uv; // Texture coords in [0-1] range
+```
+
+# Helper functions
+
+```glsl
+vec4 hs_texture(vec2 uv); // Get the source texture
+```
+
+# Minimal shader:
+
+```glsl
+#ifdef VERTEX
+
+void hs_main() {
+}
+
+#else // FRAGMENT
+
+vec4 hs_main() {
+  return hs_texture(uv);
+}
+
+#endif
+```
+
+The main function in both shaders is called `hs_main()`.
+
+For vertex shader the gl position and `uv` are calculated automatically, so
+filters only need to calculate custom parameters to pass to the fragment shader.
+
+Fragment shader returns the resulting color directly from `hs_main()`.

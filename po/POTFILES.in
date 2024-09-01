@@ -17,7 +17,6 @@ src/display/overlay-menu/overlay-menu.ui
 src/display/screenshot.vala
 src/display/secondary-window.ui
 src/display/secondary-window.vala
-src/display/video-filter.vala
 src/gamepad/gamepad-map-button-popover.vala
 src/gamepad/gamepad-map-button-section.vala
 src/gamepad/gamepad-map-dpad-popover.vala
@@ -91,6 +90,7 @@ src/snapshot/snapshot-list.ui
 src/snapshot/snapshot-manager.vala
 src/snapshot/snapshot-row.ui
 src/snapshot/snapshot-row.vala
+src/video-filter/video-filter-model.vala
 src/welcome/welcome-dialog.ui
 src/welcome/welcome-finish-page.ui
 src/welcome/welcome-library-page.ui

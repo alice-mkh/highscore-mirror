@@ -10,5 +10,6 @@ namespace Config {
     public const string VCS_TAG;
     public const string PROFILE;
     public const string CORES_DIR;
+    public const string FILTERS_DIR;
     public const string RUNNER_PATH;
 }

@@ -461,26 +461,28 @@ public class Highscore.Application : Adw.Application {
             );
         }
 
-        foreach (var filter in VideoFilter.all ()) {
-            var attr = filter.get_attribution ();
-            if (attr == null)
-                continue;
+        var filters = VideoFilterRegister.get_instance ().get_internal_filters ();
 
-            // Translators: about dialog legal section title for video filters
-            // Example: AANN Shader (Smart Filter)
-            var title = _("%s (%s Filter)").printf (
-                attr.shader_name, filter.get_name ()
-            );
+        foreach (var filter in filters) {
+            var title = _("%s Shader").printf (filter.display_name);
+            var authors = filter.authors;
+            var copyright = filter.copyright;
+            var license = filter.license;
+            var license_text = filter.license_text;
 
-            about.add_credit_section (title, attr.authors);
+            if (authors != null)
+                about.add_credit_section (title, authors);
 
-            string? copyright_str = null;
-            if (attr.copyright != null)
-                copyright_str = string.joinv ("\n", attr.copyright);
-            else if (attr.authors.length > 0)
-                copyright_str = _("By %s").printf (string.joinv (", ", attr.authors));
+            if (authors != null || copyright != null || license != UNKNOWN || license_text != null) {
+                string? copyright_str = null;
 
-            about.add_legal_section (title, copyright_str, attr.license, attr.license_text);
+                if (copyright != null)
+                    copyright_str = string.joinv ("\n", copyright);
+                else if (authors != null)
+                    copyright_str = _("By %s").printf (string.joinv (", ", authors));
+
+                about.add_legal_section (title, copyright_str, license, license_text);
+            }
         }
 
         about.add_credit_section (

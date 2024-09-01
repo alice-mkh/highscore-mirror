@@ -34,13 +34,6 @@
 
 // Source: https://github.com/libretro/glsl-shaders/blob/master/xbrz/shaders/xbrz-freescale.glsl
 
-#ifdef VERTEX
-
-void hs_main() {
-}
-
-#else // FRAGMENT
-
 #define BLEND_NONE 0
 #define BLEND_NORMAL 1
 #define BLEND_DOMINANT 2
@@ -269,5 +262,3 @@ vec4 hs_main() {
 
   return vec4(res, 1.0);
 }
-
-#endif

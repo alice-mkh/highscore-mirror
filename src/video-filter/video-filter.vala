@@ -1,0 +1,380 @@
+// This file is part of Highscore. License: GPL-3.0+.
+
+using GL;
+
+public class Highscore.VideoFilter : Object {
+    public const string DEFAULT_VERTEX_SHADER = """
+        void hs_main() {}
+    """;
+
+    public const string DEFAULT_FRAGMENT_SHADER = """
+        vec4 hs_main() {
+            return hs_texture(uv);
+        }
+    """;
+
+    public VideoFilterDescription description { get; construct; }
+
+    public int n_passes {
+        get { return passes.length; }
+    }
+
+    public GLFilterMode filter_mode {
+        get { return description.get_passes ()[0].filter_mode; }
+    }
+
+    public GLWrapMode wrap_mode {
+        get { return description.get_passes ()[0].wrap_mode; }
+    }
+
+    private class ScreenData {
+        public Graphene.Matrix mvp;
+        public double opacity;
+
+        public GLFramebuffer framebuffer;
+        public GLFramebuffer last_framebuffer;
+    }
+
+    private class PassScreenData {
+        public GLFramebuffer? framebuffer;
+
+        public int input_width;
+        public int input_height;
+
+        public int output_width;
+        public int output_height;
+    }
+
+    private class PassData {
+        public int phase;
+
+        public string vertex;
+        public string fragment;
+
+        public GLShader shader;
+
+        public PassScreenData[] screens;
+
+        public bool is_final;
+    }
+
+    private int view_width;
+    private int view_height;
+
+    private ScreenData[] screens;
+    private PassData[] passes;
+    private int n_screens;
+
+    private bool realized;
+
+    public VideoFilter (VideoFilterDescription description) {
+        Object (description: description);
+    }
+
+    construct {
+        foreach (var desc in description.get_passes ()) {
+            var data = new PassData ();
+
+            if (desc.vertex != null) {
+                try {
+                    data.vertex = description.read_file (desc.vertex);
+                } catch (Error e) {
+                    critical (
+                        "Failed to read vertex shader %s: %s",
+                        desc.vertex, e.message
+                    );
+
+                    data.vertex = DEFAULT_VERTEX_SHADER;
+                }
+            } else {
+                data.vertex = DEFAULT_VERTEX_SHADER;
+            }
+
+            if (desc.fragment != null) {
+                try {
+                    data.fragment = description.read_file (desc.fragment);
+                } catch (Error e) {
+                    critical (
+                        "Failed to read fragment shader %s: %s",
+                        desc.fragment, e.message
+                    );
+
+                    data.fragment = DEFAULT_FRAGMENT_SHADER;
+                }
+            } else {
+                data.fragment = DEFAULT_FRAGMENT_SHADER;
+            }
+
+            data.is_final = false;
+
+            passes += data;
+            data.screens = {};
+        }
+
+        passes[passes.length - 1].is_final = true;
+
+        screens = {};
+    }
+
+    public void realize (Gdk.GLContext context) {
+        var shared = ResourceUtils.load_to_string (
+            "/app/drey/Highscore/video-filter/shared.glsl"
+        );
+
+        for (int i = 0; i < passes.length; i++) {
+            var data = passes[i];
+
+            var builder = new StringBuilder ();
+
+            builder.append (shared);
+
+            builder.append ("\n\n");
+            builder.append ("#ifdef VERTEX");
+            builder.append ("\n\n");
+
+            builder.append (data.vertex);
+
+            builder.append ("\n\n");
+            builder.append ("#else // FRAGMENT");
+            builder.append ("\n\n");
+
+            builder.append (data.fragment);
+
+            builder.append ("\n\n");
+            builder.append ("#endif");
+
+            data.shader = new GLShader (context, builder.free_and_steal ());
+        }
+
+        realized = true;
+    }
+
+    public void unrealize () {
+        for (int i = 0; i < passes.length; i++) {
+            var data = passes[i];
+
+            data.shader = null;
+            data.screens = {};
+        }
+
+        screens = {};
+        n_screens = 0;
+
+        realized = false;
+    }
+
+    private void set_n_screens (int n) {
+        if (n_screens == n)
+            return;
+
+        n_screens = n;
+
+        if (n_screens > screens.length) {
+            for (int i = screens.length; i < n_screens; i++) {
+                screens += new ScreenData ();
+
+                foreach (var pass in passes) {
+                    var data = new PassScreenData ();
+
+                    if (!pass.is_final)
+                        data.framebuffer = new GLFramebuffer ();
+
+                    pass.screens += data;
+                }
+            }
+        } else if (n_screens < screens.length) {
+            screens = screens[:n_screens];
+
+            foreach (var pass in passes)
+                pass.screens = pass.screens[:n_screens];
+        }
+    }
+
+    public struct ScreenSize {
+        int width;
+        int height;
+        int output_width;
+        int output_height;
+    }
+
+    public void resize (int view_width, int view_height, ScreenSize[] screen_sizes) requires (realized) {
+        float[] widths = {};
+        float[] heights = {};
+
+        set_n_screens (screen_sizes.length);
+
+        foreach (var s in screen_sizes) {
+            widths += s.width;
+            heights += s.height;
+        }
+
+        this.view_width = view_width;
+        this.view_height = view_height;
+
+        for (int i = 0; i < passes.length; i++) {
+            var desc = description.get_passes ()[i];
+            var data = passes[i];
+
+            for (int j = 0; j < data.screens.length; j++) {
+                var screen = data.screens[j];
+
+                screen.input_width = (int) Math.ceil (widths[j]);
+                screen.input_height = (int) Math.ceil (heights[j]);
+
+                if (desc.width < 0)
+                    widths[j] = screen_sizes[j].output_width;
+                else
+                    widths[j] *= desc.width;
+
+                if (desc.height < 0)
+                    heights[j] = screen_sizes[j].output_height;
+                else
+                    heights[j] *= desc.height;
+
+                int prev_output_width = screen.output_width;
+                int prev_output_height = screen.output_height;
+
+                screen.output_width = (int) Math.ceil (widths[j]);
+                screen.output_height = (int) Math.ceil (heights[j]);
+
+                if (data.is_final)
+                    continue;
+
+                var next_desc = description.get_passes ()[i + 1];
+
+                if (screen.output_width != prev_output_width ||
+                    screen.output_height != prev_output_height) {
+                    screen.framebuffer.bind ();
+                    screen.framebuffer.create_texture (
+                        screen.output_width, screen.output_height,
+                        next_desc.filter_mode, next_desc.filter_mode,
+                        next_desc.wrap_mode
+                    );
+                    screen.framebuffer.unbind ();
+                }
+            }
+        }
+    }
+
+    public void update_phase () requires (realized) {
+        for (int i = 0; i < passes.length; i++) {
+            var desc = description.get_passes ()[i];
+            var data = passes[i];
+
+            data.phase = (data.phase + 1) % desc.modulo;
+        }
+    }
+
+    public void bind (int pass) requires (realized) {
+        var data = passes[pass];
+
+        data.shader.bind ();
+        data.shader.set_attribute_pointer ("position", 2, GL_FLOAT);
+        data.shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
+    }
+
+    public void unbind (int pass) requires (realized) {
+        var data = passes[pass];
+
+        data.shader.unbind ();
+    }
+
+    public void start_render (int pass, int screen) requires (realized) {
+        var screen_data = screens[screen];
+        var pass_data = passes[pass];
+        var pass_screen_data = pass_data.screens[screen];
+        var shader = pass_data.shader;
+
+        if (pass == 0) {
+            GLUtils.set_active_texture (0);
+            screen_data.framebuffer.bind_texture ();
+
+            if (screen_data.last_framebuffer != null) {
+                GLUtils.set_active_texture (1);
+                screen_data.last_framebuffer.bind_texture ();
+
+                shader.set_uniform_int_array ("u_textures", { 0, 1 });
+                shader.set_uniform_int ("u_nTextures", 2);
+            } else {
+                shader.set_uniform_int_array ("u_textures", { 0, 0 });
+                shader.set_uniform_int ("u_nTextures", 1);
+            }
+        } else {
+            var prev_pass_data = passes[pass - 1];
+            var prev_pass_screen_data = prev_pass_data.screens[screen];
+
+            GLUtils.set_active_texture (0);
+            prev_pass_screen_data.framebuffer.bind_texture ();
+
+            shader.set_uniform_int_array ("u_textures", { 0, 0 });
+            shader.set_uniform_int ("u_nTextures", 1);
+        }
+
+        if (pass_data.is_final) {
+            glViewport (0, 0, view_width, view_height);
+
+            shader.set_uniform_matrix ("u_mvp", screen_data.mvp);
+
+            shader.set_uniform_float ("u_opacity", (float) screen_data.opacity);
+        } else {
+            pass_screen_data.framebuffer.bind (GL_DRAW_FRAMEBUFFER);
+
+            glViewport (0, 0, pass_screen_data.output_width, pass_screen_data.output_height);
+
+            Graphene.Matrix mvp = {};
+            mvp.init_identity ();
+            mvp.scale (2, 2, 1);
+            mvp.translate ({ -1, -1, 0 });
+            shader.set_uniform_matrix ("u_mvp", mvp);
+
+            shader.set_uniform_float ("u_opacity", 1.0f);
+        }
+
+        Graphene.Vec2 texture_size = {};
+        texture_size.init (pass_screen_data.input_width, pass_screen_data.input_height);
+        shader.set_uniform_vec2 ("u_textureSize", texture_size);
+
+        Graphene.Vec2 target_size = {};
+        target_size.init (pass_screen_data.output_width, pass_screen_data.output_height);
+        shader.set_uniform_vec2 ("u_targetSize", target_size);
+
+        shader.set_uniform_int ("u_phase", pass_data.phase);
+    }
+
+    public void end_render (int pass, int screen) requires (realized) {
+        var pass_data = passes[pass];
+        var pass_screen_data = pass_data.screens[screen];
+        var screen_data = screens[screen];
+
+        if (pass == 0) {
+            if (screen_data.last_framebuffer != null) {
+                GLUtils.set_active_texture (1);
+                screen_data.last_framebuffer.unbind_texture ();
+            }
+
+            GLUtils.set_active_texture (0);
+            screen_data.framebuffer.unbind_texture ();
+        } else {
+            var prev_pass_data = passes[pass - 1];
+            var prev_pass_screen_data = prev_pass_data.screens[screen];
+
+            prev_pass_screen_data.framebuffer.bind_texture ();
+        }
+
+        if (!pass_data.is_final)
+            pass_screen_data.framebuffer.unbind (GL_DRAW_FRAMEBUFFER);
+    }
+
+    public void set_mvp (int screen, Graphene.Matrix? mvp) requires (realized) {
+        screens[screen].mvp = mvp;
+    }
+
+    public void set_opacity (int screen, double opacity) requires (realized) {
+        screens[screen].opacity = opacity;
+    }
+
+    public void set_input_framebuffers (int screen, GLFramebuffer fb, GLFramebuffer? last_fb) requires (realized) {
+        screens[screen].framebuffer = fb;
+        screens[screen].last_framebuffer = last_fb;
+    }
+}

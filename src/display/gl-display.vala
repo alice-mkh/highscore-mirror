@@ -84,6 +84,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private int last_width;
     private int last_height;
 
+    private int last_widget_width;
+    private int last_widget_height;
+
     private bool context_recreated;
     private bool will_clear_snapshot;
 
@@ -91,7 +94,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private GLVertexBuffer vertex_buffer;
     private GLElementBuffer element_buffer;
     private GLShader platform_shader;
-    private GLShader shader;
     private GLTexture texture;
     private GLTexture last_texture;
     private GLFramebuffer[] framebuffers;
@@ -114,24 +116,22 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private bool platform_filter_changed;
     private bool platform_filter_recreated;
 
-    public VideoFilter video_filter { get; set; }
+    private VideoFilter video_filter;
+    private VideoFilter? last_filter;
+    public string video_filter_name { get; set; }
     public bool interframe_blending { get; set; }
 
     construct {
         settings = new Settings ("app.drey.Highscore");
 
-        VideoFilter.bind_settings (settings, "video-filter", this, "video-filter", GET);
+        settings.bind ("video-filter", this, "video-filter-name", GET);
 
-        notify["video-filter"].connect (() => {
-            filter_changed = true;
-            queue_render ();
-        });
+        notify["video-filter-name"].connect (update_filter);
         notify["interframe-blending"].connect (queue_render);
         notify["top-inset"].connect (queue_render);
         notify["bottom-inset"].connect (queue_render);
         notify["left-inset"].connect (queue_render);
         notify["right-inset"].connect (queue_render);
-
         notify["scale-factor"].connect (queue_render);
 
         screen_layout_animation = new Adw.SpringAnimation (
@@ -145,6 +145,28 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         );
         screen_layout_animation.epsilon /= 10;
         screen_layout_animation.done.connect (() => prev_screen_layout = null);
+
+        update_filter ();
+        filter_changed = true;
+    }
+
+    private void update_filter () {
+        var register = VideoFilterRegister.get_instance ();
+
+        var desc = register.get_filter (video_filter_name);
+        if (desc == null) {
+            warning (
+                "No such filter: %s, using nearest instead", video_filter_name
+            );
+
+            desc = register.get_filter ("nearest");
+            assert (desc != null);
+        }
+
+        video_filter = new VideoFilter (desc);
+        filter_changed = true;
+
+        queue_render ();
     }
 
     ~GLDisplay () {
@@ -205,8 +227,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         texture = new GLTexture ();
         last_texture = new GLTexture ();
 
-        update_filter ();
-
         framebuffers = {};
         last_framebuffers = {};
 
@@ -221,10 +241,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return;
         }
 
+        video_filter.unrealize ();
+        last_filter = null;
+        filter_changed = true;
+
         vertex_array = null;
         vertex_buffer = null;
         element_buffer = null;
-        shader = null;
         platform_shader = null;
         texture = null;
         last_texture = null;
@@ -239,8 +262,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (error != null)
             critical (error.message);
 
-        if (filter_changed)
-            update_filter ();
+        if (filter_changed) {
+            if (last_filter != null)
+                last_filter.unrealize ();
+
+            last_filter = video_filter;
+            video_filter.realize (context);
+        }
 
         glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
         glClear (GL_COLOR_BUFFER_BIT);
@@ -248,6 +276,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         draw_frame ();
 
         glFlush ();
+
+        video_filter.update_phase ();
 
         return Gdk.EVENT_STOP;
     }
@@ -316,6 +346,26 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
 
+        double[] opacities;
+        var layout_result = ScreenLayout.interpolate (
+            prev_screen_layout,
+            screen_layout,
+            screen_layout_animation.value,
+            {
+                widget_width,
+                widget_height,
+                top_inset * scale_factor,
+                bottom_inset * scale_factor,
+                left_inset * scale_factor,
+                right_inset * scale_factor,
+            },
+            (float) aspect_ratio,
+            screens,
+            out opacities
+        );
+
+        assert (screens.length == layout_result.length);
+
         if ((screens_changed || context_recreated) &&
             screens != null &&
             framebuffers.length != screens.length) {
@@ -347,19 +397,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 int w = (int) Math.ceil (last_width * screen.area.size.width);
                 int h = (int) Math.ceil (last_height * screen.area.size.height);
 
-                var min_filter = video_filter.get_texture_min_filter ();
-                var mag_filter = video_filter.get_texture_mag_filter ();
-                var wrap = video_filter.get_texture_wrap ();
+                var filter_mode = video_filter.filter_mode;
+                var wrap_mode = video_filter.wrap_mode;
 
                 framebuffers[i].bind ();
                 framebuffers[i].create_texture (
-                    w, h, min_filter, mag_filter, wrap
+                    w, h, filter_mode, filter_mode, wrap_mode
                 );
                 framebuffers[i].unbind ();
 
                 last_framebuffers[i].bind ();
                 last_framebuffers[i].create_texture (
-                    w, h, min_filter, mag_filter, wrap
+                    w, h, filter_mode, filter_mode, wrap_mode
                 );
                 last_framebuffers[i].unbind ();
             }
@@ -369,25 +418,34 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             framebuffers_recreated = true;
         }
 
-        double[] opacities;
-        var layout_result = ScreenLayout.interpolate (
-            prev_screen_layout,
-            screen_layout,
-            screen_layout_animation.value,
-            {
-                widget_width,
-                widget_height,
-                top_inset * scale_factor,
-                bottom_inset * scale_factor,
-                left_inset * scale_factor,
-                right_inset * scale_factor,
-            },
-            (float) aspect_ratio,
-            screens,
-            out opacities
-        );
+        if (current_frame.width != last_width ||
+            current_frame.height != last_height ||
+            widget_width != last_widget_width ||
+            widget_height != last_widget_height ||
+            screens_changed ||
+            filter_changed) {
+            VideoFilter.ScreenSize[] sizes = {};
 
-        assert (screens.length == layout_result.length);
+            for (int i = 0; i < screens.length; i++) {
+                var screen = screens[i];
+
+                int w = (int) Math.ceil (last_width * screen.area.size.width);
+                int h = (int) Math.ceil (last_height * screen.area.size.height);
+
+                var result = layout_result[i];
+                VideoFilter.ScreenSize size = {
+                    w, h,
+                    (int) Math.ceil (result.width),
+                    (int) Math.ceil (result.height)
+                };
+                sizes += size;
+            }
+
+            video_filter.resize (widget_width, widget_height, sizes);
+        }
+
+        last_widget_width = widget_width;
+        last_widget_height = widget_height;
 
         int[] indices = new int[screens.length];
         for (int i = 0; i < screens.length; i++)
@@ -439,17 +497,17 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         attach_buffers ();
 
-        shader.bind ();
-        shader.set_attribute_pointer ("position", 2, GL_FLOAT);
-        shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
+        bool[] screen_visible = {};
+
+        bool blend_frames = last_frame != null && interframe_blending;
 
         for (int i = 0; i < screens.length; i++) {
-            var screen = screens[indices[i]];
             var result = layout_result[indices[i]];
-            double opacity = opacities[indices[i]];
 
-            if (!result.visible)
+            if (!result.visible) {
+                screen_visible += false;
                 continue;
+            }
 
             var transform = new Gsk.Transform ();
             transform = transform.translate ({ -1, 1 });
@@ -472,57 +530,53 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             });
 
             transform = transform.transform (result.transform);
+            transform = transform.scale (1, -1);
+            transform = transform.translate ({ 0, -result.height });
             transform = transform.scale (result.width, result.height);
 
             Graphene.Rect rect = {{ 0, 0 }, { 1, 1 }};
             var transformed_rect = transform.transform_bounds (rect);
 
-            if (!transformed_rect.intersection ({{ -1, -1 }, { 2, 2 }}, null))
+            if (!transformed_rect.intersection ({{ -1, -1 }, { 2, 2 }}, null)) {
+                screen_visible += false;
                 continue;
+            }
 
-            var mvp = transform.to_matrix ();
+            screen_visible += true;
 
-            Graphene.Vec2 texture_size = {}, target_size = {};
-            texture_size.init (
-                last_width * screen.area.size.width,
-                last_height * screen.area.size.height
-            );
-            target_size.init (result.width, result.height);
-
-            bool blend_frames = last_frame != null && interframe_blending;
-
-            GLUtils.set_active_texture (0);
-            framebuffers[indices[i]].bind_texture ();
-            shader.set_uniform_int ("u_nTextures", blend_frames ? 2 : 1);
-
+            video_filter.set_mvp (indices[i], transform.to_matrix ());
+            video_filter.set_opacity (indices[i], opacities[indices[i]]);
             if (blend_frames) {
-                GLUtils.set_active_texture (1);
-                last_framebuffers[indices[i]].bind_texture ();
-
-                shader.set_uniform_int_array ("u_textures", { 0, 1 });
+                video_filter.set_input_framebuffers (
+                    indices[i], framebuffers[indices[i]], last_framebuffers[indices[i]]
+                );
             } else {
-                shader.set_uniform_int_array ("u_textures", { 0, 0 });
+                video_filter.set_input_framebuffers (
+                    indices[i], framebuffers[indices[i]], null
+                );
             }
-
-            glViewport (0, 0, widget_width, widget_height);
-
-            shader.set_uniform_matrix ("u_mvp", mvp);
-            shader.set_uniform_vec2 ("u_textureSize", texture_size);
-            shader.set_uniform_vec2 ("u_targetSize", target_size);
-            shader.set_uniform_float ("u_opacity", (float) opacity);
-
-            element_buffer.draw ();
-
-            if (blend_frames) {
-                GLUtils.set_active_texture (1);
-                last_framebuffers[indices[i]].unbind_texture ();
-            }
-
-            GLUtils.set_active_texture (0);
-            framebuffers[indices[i]].unbind_texture ();
         }
 
-        shader.unbind ();
+        int n_passes = video_filter.n_passes;
+        for (int pass = 0; pass < n_passes; pass++) {
+            if (pass == n_passes - 1)
+                attach_buffers ();
+
+            video_filter.bind (pass);
+
+            for (int i = 0; i < screens.length; i++) {
+                if (!screen_visible[i])
+                    continue;
+
+                video_filter.start_render (pass, indices[i]);
+
+                element_buffer.draw ();
+
+                video_filter.end_render (pass, indices[i]);
+            }
+
+            video_filter.unbind (pass);
+        }
 
         frame_changed = false;
         filter_changed = false;
@@ -691,24 +745,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         queue_render ();
     }
 
-    private void update_filter () {
-        var context = get_context ();
-
-        string dir = "/app/drey/Highscore/display/glsl/filters";
-        var shared = ResourceUtils.load_to_string (
-            @"$dir/shared.glsl"
-        );
-
-        var main = ResourceUtils.load_to_string (
-            video_filter.get_shader_path ()
-        );
-
-        shader = new GLShader (context, @"$shared\n\n$main");
-    }
-
     private void create_platform_filter () {
         var shared = ResourceUtils.load_to_string (
-            "/app/drey/Highscore/display/glsl/platform/shared.glsl"
+            "/app/drey/Highscore/runner/screen/platform-shared.glsl"
         );
 
         var main = ResourceUtils.load_to_string (

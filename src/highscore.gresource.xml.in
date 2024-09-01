@@ -57,14 +57,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-virtual-boy-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-symbolic.svg</file>
 
-    <file>display/glsl/filters/aann.glsl</file>
-    <file>display/glsl/filters/bicubic.glsl</file>
-    <file>display/glsl/filters/nearest.glsl</file>
-    <file>display/glsl/filters/shared.glsl</file>
-    <file>display/glsl/filters/xbrz.glsl</file>
-
-    <file>display/glsl/platform/default.glsl</file>
-    <file>display/glsl/platform/shared.glsl</file>
+    <file>video-filter/shared.glsl</file>
 
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu.ui</file>
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu-page.ui</file>
@@ -119,6 +112,9 @@
     <file preprocess="xml-stripblanks">preferences/preferences-general-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-input-page.ui</file>
     <file>preferences/preferences.css</file>
+
+    <file>runner/screen/platform-default.glsl</file>
+    <file>runner/screen/platform-shared.glsl</file>
 
     <file preprocess="xml-stripblanks">snapshot/snapshot-list.ui</file>
     <file preprocess="xml-stripblanks">snapshot/snapshot-placeholder-row.ui</file>
