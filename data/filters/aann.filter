@@ -4,9 +4,8 @@ Internal=true
 Authors=nyanpasu64;wareya;
 License=MIT
 Sources=https://github.com/hizzlekizzle/quark-shaders/tree/master/AANN.shader;
-Passes=1
 
-[Pass1]
+[Pass 1]
 Filter=nearest
 Wrap=edge
 Fragment=aann.fs

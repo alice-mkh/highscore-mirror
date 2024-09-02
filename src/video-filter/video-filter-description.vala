@@ -136,7 +136,7 @@ public class Highscore.VideoFilterDescription : Object {
 
     private Pass try_parse_pass (KeyFile keyfile, int i) throws KeyFileError, VideoFilterError {
         Pass ret = {};
-        var group_name = @"Pass$(i + 1)";
+        var group_name = @"Pass $(i + 1)";
 
         if (keyfile.has_key (group_name, "Width")) {
             string width_str = keyfile.get_string (group_name, "Width");

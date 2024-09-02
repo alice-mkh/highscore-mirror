@@ -5,9 +5,8 @@ Authors=Team XBMC;Stefanos A;
 License=GPL-2.0-or-later
 Copyright=Copyright (C) 2010 Team XBMC;Copyright (C) 2011 Stefanos A.;
 Sources=https://github.com/libretro/glsl-shaders/blob/master/cubic/shaders/bicubic.glsl;
-Passes=1
 
-[Pass1]
+[Pass 1]
 Filter=linear
 Wrap=edge
 Fragment=bicubic.fs

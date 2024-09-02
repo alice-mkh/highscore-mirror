@@ -29,12 +29,12 @@ License=GPL-3.0-or-later
 # Link to the original shader(s) if they are ported from elsewhere, separated with semicolons
 Sources=https://example.org;
 
-# Number of shader passes. Add a [Pass$i] group for each of them, see [Pass1] below for an example
+# Number of shader passes. Add a [Pass $i] group for each of them, see [Pass 1] below for an example
 # If not present, assume 1 pass
 # Passes=1
 
 
-[Pass1]
+[Pass 1]
 # Width of the output relative to the input, or "fill" to fill the entire width
 # Width=fill
 
