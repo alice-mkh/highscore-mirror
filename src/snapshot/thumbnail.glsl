@@ -1,7 +1,4 @@
-#ifdef CORE
-#  define _OUT_ out
-#  define _IN_ in
-#else
+#ifdef LEGACY
 #  define _OUT_ varying
 
 #  ifdef VERTEX
@@ -11,6 +8,9 @@
 #  endif
 
 #  define texture texture2D
+#else
+#  define _OUT_ out
+#  define _IN_ in
 #endif
 
 #if !defined(LEGACY)
@@ -36,17 +36,17 @@ void main() {
 
 _IN_ vec2 uv;
 
-#ifdef CORE
+#ifndef LEGACY
 _OUT_ vec4 outputColor;
 #endif
 
 uniform sampler2D u_texture;
 
 void main() {
-#ifdef CORE
-  outputColor = texture(u_texture, uv);
-#else
+#ifdef LEGACY
   gl_FragColor = texture(u_texture, uv);
+#else
+  outputColor = texture(u_texture, uv);
 #endif
 }
 

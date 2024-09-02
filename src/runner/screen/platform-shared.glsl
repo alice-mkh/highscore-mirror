@@ -1,7 +1,4 @@
-#ifdef CORE
-#  define _OUT_ out
-#  define _IN_ in
-#else
+#ifdef LEGACY
 #  define _OUT_ varying
 
 #  ifdef VERTEX
@@ -11,6 +8,9 @@
 #  endif
 
 #  define texture texture2D
+#else
+#  define _OUT_ out
+#  define _IN_ in
 #endif
 
 #if !defined(LEGACY)
@@ -48,7 +48,7 @@ void main() {
 
 _IN_ vec2 uv;
 
-#ifdef CORE
+#ifndef LEGACY
 _OUT_ vec4 outputColor;
 #endif
 
@@ -61,11 +61,11 @@ vec4 hs_texture(vec2 uv) {
 }
 
 void main() {
-#ifdef CORE
-  outputColor = hs_main();
-#else
+#ifdef LEGACY
   gl_FragColor = hs_main();
   gl_FragColor = vec4(gl_FragColor.rgb, 1);
+#else
+  outputColor = hs_main();
 #endif
 }
 

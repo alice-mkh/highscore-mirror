@@ -32,7 +32,9 @@ public class Highscore.GLShader : Object {
 
         if (legacy)
             sources += "#version 130\n";
-        else if (!es)
+        else if (es)
+            sources += "#version 300 es\n";
+        else
             sources += "#version 330\n";
 
         if (es)
