@@ -33,6 +33,9 @@ public class Highscore.VideoFilter : Object {
 
         public GLFramebuffer framebuffer;
         public GLFramebuffer last_framebuffer;
+
+        public int output_width;
+        public int output_height;
     }
 
     private class PassScreenData {
@@ -214,6 +217,11 @@ public class Highscore.VideoFilter : Object {
             heights += s.height;
         }
 
+        for (int i = 0; i < screens.length; i++) {
+            screens[i].output_width = screen_sizes[i].output_width;
+            screens[i].output_height = screen_sizes[i].output_height;
+        }
+
         this.view_width = view_width;
         this.view_height = view_height;
 
@@ -344,6 +352,10 @@ public class Highscore.VideoFilter : Object {
         Graphene.Vec2 target_size = {};
         target_size.init (pass_screen_data.output_width, pass_screen_data.output_height);
         shader.set_uniform_vec2 ("u_targetSize", target_size);
+
+        Graphene.Vec2 output_size = {};
+        output_size.init (screen_data.output_width, screen_data.output_height);
+        shader.set_uniform_vec2 ("u_outputSize", output_size);
 
         shader.set_uniform_int ("u_phase", pass_data.phase);
 

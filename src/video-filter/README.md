@@ -72,7 +72,8 @@ Sources=https://example.org;
 
 ```glsl
 uniform vec2 u_textureSize; // Source texture size
-uniform vec2 u_targetSize; // Output size
+uniform vec2 u_targetSize; // Target size for this shader
+uniform vec2 u_outputSize; // Output size after the last shaders passes
 uniform int u_phase; // A number that gets incremented every frame
 ```
 
