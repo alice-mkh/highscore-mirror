@@ -126,8 +126,6 @@ public class Highscore.VideoFilterDescription : Object {
         var last_pass = passes[passes.length - 1];
 
         if (last_pass.width >= 0 || last_pass.height >= 0) {
-            print ("Adding another pass\n");
-
             Pass final_pass = {
                 -1, -1, DEFAULT_FILTER, DEFAULT_WRAP, DEFAULT_MODULO, null, null
             };
