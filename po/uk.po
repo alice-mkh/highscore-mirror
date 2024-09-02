@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-29 12:52+0000\n"
-"PO-Revision-Date: 2024-08-29 16:08+0300\n"
+"POT-Creation-Date: 2024-09-02 12:43+0000\n"
+"PO-Revision-Date: 2024-09-02 21:37+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -28,7 +28,7 @@ msgid "Lists custom palettes for use in Game Boy games."
 msgstr "Виводить список нетипових палітр для використання в іграх Game Boy."
 
 #: data/platforms/game-boy.gschema.xml:23
-#: data/app.drey.Highscore.gschema.xml:61
+#: data/app.drey.Highscore.gschema.xml:55
 #: src/gamepad/gamepad-mapping-view.ui:12
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
 msgid "Name"
@@ -238,76 +238,76 @@ msgstr ""
 "game;videogame;video game;player;retro;гра;відеогра;відео;гравець;програвач;"
 "ретро;застарілі;"
 
-#: data/app.drey.Highscore.gschema.xml:12
+#: data/app.drey.Highscore.gschema.xml:6
 msgid "Library Directory"
 msgstr "Каталог бібліотек"
 
-#: data/app.drey.Highscore.gschema.xml:13
+#: data/app.drey.Highscore.gschema.xml:7
 msgid "The directory containing the game library."
 msgstr "Каталог, у якому міститься бібліотека ігор."
 
-#: data/app.drey.Highscore.gschema.xml:17
-#: src/preferences/preferences-general-page.ui:30
+#: data/app.drey.Highscore.gschema.xml:11
+#: src/preferences/preferences-general-page.ui:35
 msgid "Show Empty Platforms"
 msgstr "Показувати порожні платформи"
 
-#: data/app.drey.Highscore.gschema.xml:18
+#: data/app.drey.Highscore.gschema.xml:12
 msgid "Whether to show platforms with no found games in the sidebar."
 msgstr ""
 "Визначає, чи слід показувати платформи, для яких не знайдено ігор, на бічній "
 "панелі."
 
-#: data/app.drey.Highscore.gschema.xml:22
-#: src/preferences/preferences-general-page.ui:41
+#: data/app.drey.Highscore.gschema.xml:16
+#: src/preferences/preferences-general-page.ui:46
 msgid "Pause When Inactive"
 msgstr "Призупиняти при бездіяльності"
 
-#: data/app.drey.Highscore.gschema.xml:23
+#: data/app.drey.Highscore.gschema.xml:17
 msgid "Whether to pause the game when the window is not focused."
 msgstr "Визначає, чи слід призупиняти гру, якщо вікно втратило фокусування."
 
-#: data/app.drey.Highscore.gschema.xml:27
-#: src/preferences/preferences-general-page.ui:47
+#: data/app.drey.Highscore.gschema.xml:21
+#: src/preferences/preferences-general-page.ui:52
 msgid "Load State on Startup"
 msgstr "Завантажувати стан при запуску"
 
-#: data/app.drey.Highscore.gschema.xml:28
+#: data/app.drey.Highscore.gschema.xml:22
 msgid "Whether to load the last save state when starting a game."
 msgstr ""
 "Визначає, чи слід завантажувати останній збережений стан при запуску гри."
 
-#: data/app.drey.Highscore.gschema.xml:32
+#: data/app.drey.Highscore.gschema.xml:26
 #: src/snapshot/snapshot-manager.vala:170 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "Автозбереження"
 
-#: data/app.drey.Highscore.gschema.xml:33
+#: data/app.drey.Highscore.gschema.xml:27
 msgid "Whether to automatically take a snapshot every few minutes."
 msgstr "Визначає, чи слід робити знімок кожні декілька хвилин."
 
-#: data/app.drey.Highscore.gschema.xml:37
+#: data/app.drey.Highscore.gschema.xml:31
 msgid "Video Filter"
 msgstr "Відеофільтр"
 
-#: data/app.drey.Highscore.gschema.xml:38
+#: data/app.drey.Highscore.gschema.xml:32
 msgid "The filter used for the games."
 msgstr "Фільтр для ігор."
 
-#: data/app.drey.Highscore.gschema.xml:42
+#: data/app.drey.Highscore.gschema.xml:36
 #: src/preferences/preferences-input-page.ui:11
 msgid "Gamepads"
 msgstr "Ігрові пульти"
 
-#: data/app.drey.Highscore.gschema.xml:43
+#: data/app.drey.Highscore.gschema.xml:37
 msgid "List of gamepads."
 msgstr "Список ігрових пультів."
 
-#: data/app.drey.Highscore.gschema.xml:47
+#: data/app.drey.Highscore.gschema.xml:41
 #: src/preferences/preferences-input-page.ui:40
 msgid "Controllers"
 msgstr "Контролери"
 
-#: data/app.drey.Highscore.gschema.xml:48
+#: data/app.drey.Highscore.gschema.xml:42
 msgid ""
 "Controllers for each player, as a string array. The possible values are: "
 "'auto', 'none', 'keyboard' or a gamepad's guid"
@@ -315,138 +315,138 @@ msgstr ""
 "Контролери для кожного гравця, як масив рядків. Можливі значення: «auto», "
 "«none», «keyboard» або guid ігрового пульта"
 
-#: data/app.drey.Highscore.gschema.xml:54
+#: data/app.drey.Highscore.gschema.xml:48
 msgid "Interframe Blending"
 msgstr "Розмивання між кадрами"
 
-#: data/app.drey.Highscore.gschema.xml:55
+#: data/app.drey.Highscore.gschema.xml:49
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Визначає, чи слід імітувати подвоєння зображення для ігор, де воно "
 "використовувалося."
 
-#: data/app.drey.Highscore.gschema.xml:62
+#: data/app.drey.Highscore.gschema.xml:56
 msgid "Determines the gamepad's name."
 msgstr "Визначає назву ігрового пульта."
 
-#: data/app.drey.Highscore.gschema.xml:66
+#: data/app.drey.Highscore.gschema.xml:60
 msgid "Gamepad Type"
 msgstr "Тип ігрового пульта"
 
-#: data/app.drey.Highscore.gschema.xml:67
+#: data/app.drey.Highscore.gschema.xml:61
 msgid "Determines the gamepad layout and button labels."
 msgstr "Визначає розкладку ігрового пульта та мітки кнопок."
 
-#: data/app.drey.Highscore.gschema.xml:71
+#: data/app.drey.Highscore.gschema.xml:65
 msgid "Missing Controls"
 msgstr "Ел. керування, яких немає"
 
-#: data/app.drey.Highscore.gschema.xml:72
+#: data/app.drey.Highscore.gschema.xml:66
 msgid "Lists the controls missing from this gamepad."
 msgstr ""
 "Показує список елементів керування, яких немає на цьому ігровому пульті."
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:72
 msgid "Main window maximized"
 msgstr "Головне вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:73
 msgid "Last maximized state for the main window."
 msgstr "Останній максимізований стан головного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:77
 msgid "Main window width"
 msgstr "Ширина головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Last width for the main window."
 msgstr "Остання ширина основного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:82
 msgid "Main window height"
 msgstr "Висота головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:83
 msgid "Last height for the main window."
 msgstr "Остання висота основного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:87
 msgid "Main window fullscreen"
 msgstr "Повноекранний режим для головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Whether the main window is fullscreen."
 msgstr "Визначає, чи слід розгортати головне вікно на увесь екран."
 
-#: data/app.drey.Highscore.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:92
 msgid "Secondary window maximized"
 msgstr "Вторинне вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:93
 msgid "Last maximized state for secondary windows."
 msgstr "Останній стан максимізації для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:97
 msgid "Secondary window width"
 msgstr "Ширина вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:98
 msgid "Last width for secondary windows."
 msgstr "Остання ширина для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:102
 msgid "Secondary window height"
 msgstr "Висота вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:103
 msgid "Last height for secondary windows."
 msgstr "Остання висота для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:113
+#: data/app.drey.Highscore.gschema.xml:107
 msgid "Secondary window fullscreen"
 msgstr "Повноекранний режим вторинних вікон"
 
-#: data/app.drey.Highscore.gschema.xml:114
+#: data/app.drey.Highscore.gschema.xml:108
 msgid "Whether the secondary window is fullscreen."
 msgstr "Визначає, чи слід розгортати вторинні вікна на увесь екран."
 
-#: data/app.drey.Highscore.gschema.xml:118
+#: data/app.drey.Highscore.gschema.xml:112
 msgid "Secondary window monitor"
 msgstr "Монітор вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:119
+#: data/app.drey.Highscore.gschema.xml:113
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Монітор, на якому розгортатимуться на увесь екран вторинні вікна."
 
-#: data/app.drey.Highscore.gschema.xml:123
+#: data/app.drey.Highscore.gschema.xml:117
 msgid "Standalone window maximized"
 msgstr "Окреме вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:124
+#: data/app.drey.Highscore.gschema.xml:118
 msgid "Last maximized state for standalone windows."
 msgstr "Останній стан максимізації для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:128
+#: data/app.drey.Highscore.gschema.xml:122
 msgid "Standalone window width"
 msgstr "Ширина окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:129
+#: data/app.drey.Highscore.gschema.xml:123
 msgid "Last width for standalone windows."
 msgstr "Остання ширина для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:133
+#: data/app.drey.Highscore.gschema.xml:127
 msgid "Standalone window height"
 msgstr "Висота окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:134
+#: data/app.drey.Highscore.gschema.xml:128
 msgid "Last height for standalone windows."
 msgstr "Остання висота для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:138
+#: data/app.drey.Highscore.gschema.xml:132
 msgid "Standalone window fullscreen"
 msgstr "Повноекранний режим для окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:139
+#: data/app.drey.Highscore.gschema.xml:133
 msgid "Whether the standalone window is fullscreen."
 msgstr ""
 "Визначає, чи слід використовувати повноекранний режим для окремого вікна."
@@ -566,7 +566,7 @@ msgid "WonderSwan"
 msgstr "WonderSwan"
 
 #: src/display/display-page.ui:91 src/display/display-page.ui:157
-#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:11
+#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:16
 msgid "Library"
 msgstr "Бібліотека"
 
@@ -744,22 +744,6 @@ msgstr "_Закрити"
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
 msgstr "Зберегти знімок екрана"
-
-#: src/display/video-filter.vala:55
-msgid "Nearest"
-msgstr "Найближче"
-
-#: src/display/video-filter.vala:57
-msgid "Anti-Aliased"
-msgstr "Згладжування"
-
-#: src/display/video-filter.vala:59
-msgid "Bicubic"
-msgstr "Бікубічне"
-
-#: src/display/video-filter.vala:61
-msgid "Smooth"
-msgstr "Згладжування"
 
 #: src/gamepad/gamepad-map-button-popover.vala:15
 #, c-format
@@ -2021,40 +2005,40 @@ msgstr "Не є мікропрограмою"
 msgid "General"
 msgstr "Загальні"
 
-#: src/preferences/preferences-general-page.ui:14
+#: src/preferences/preferences-general-page.ui:19
 msgid "Library Folder"
 msgstr "Тека бібліотеки"
 
-#: src/preferences/preferences-general-page.ui:16
+#: src/preferences/preferences-general-page.ui:21
 msgid "Browse…"
 msgstr "Вибрати…"
 
-#: src/preferences/preferences-general-page.ui:38
+#: src/preferences/preferences-general-page.ui:43
 msgid "Game"
 msgstr "Гра"
 
-#: src/preferences/preferences-general-page.ui:53
+#: src/preferences/preferences-general-page.ui:58
 msgid "Automatic Saving"
 msgstr "Автоматичне збереження"
 
-#: src/preferences/preferences-general-page.ui:54
+#: src/preferences/preferences-general-page.ui:59
 msgid "Take a snapshot every 5 minutes while the game is running."
 msgstr "Робити знімки кожні 5 хвилин, доки відбувається гра."
 
-#: src/preferences/preferences-general-page.ui:62
+#: src/preferences/preferences-general-page.ui:67
 msgid "Video"
 msgstr "Відео"
 
-#: src/preferences/preferences-general-page.ui:65
+#: src/preferences/preferences-general-page.ui:70
 msgid "Filter"
 msgstr "Фільтр"
 
-#: src/preferences/preferences-general-page.vala:39
+#: src/preferences/preferences-general-page.vala:50
 #: src/welcome/welcome-library-page.vala:30
 msgid "Select Library Folder"
 msgstr "Виберіть теку бібліотеки"
 
-#: src/preferences/preferences-general-page.vala:51
+#: src/preferences/preferences-general-page.vala:62
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Не вдалося вибрати теку бібліотеки: %s"
@@ -2149,6 +2133,22 @@ msgstr "%-e %b %X"
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
+
+#: src/video-filter/video-filter-model.vala:22
+msgid "Nearest"
+msgstr "Найближче"
+
+#: src/video-filter/video-filter-model.vala:23
+msgid "Anti-Aliased"
+msgstr "Згладжування"
+
+#: src/video-filter/video-filter-model.vala:24
+msgid "Bicubic"
+msgstr "Бікубічне"
+
+#: src/video-filter/video-filter-model.vala:25
+msgid "Smooth"
+msgstr "Згладжування"
 
 #: src/welcome/welcome-dialog.ui:20
 msgid "Previous"
@@ -2246,20 +2246,18 @@ msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 msgid "_Chat"
 msgstr "_Обговорення"
 
-#. Translators: about dialog legal section title for video filters
-#. Example: AANN Shader (Smart Filter)
-#: src/application.vala:471
+#: src/application.vala:467
 #, c-format
-msgid "%s (%s Filter)"
-msgstr "%s (фільтр %s)"
+msgid "%s Shader"
+msgstr "Шейдер %s"
 
-#: src/application.vala:481
+#: src/application.vala:482
 #, c-format
 msgid "By %s"
 msgstr "Автор: %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:488
+#: src/application.vala:490
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "Шейдери виправлення кольорів GBC, GBA, NDS"
 
@@ -2276,6 +2274,10 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "Додано гру"
+
+#, c-format
+#~ msgid "%s (%s Filter)"
+#~ msgstr "%s (фільтр %s)"
 
 #~ msgid "Clean"
 #~ msgstr "Очистити"
