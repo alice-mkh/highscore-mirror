@@ -280,7 +280,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
                 platform_shader.set_uniform_vec2 ("u_screenPosition", position);
                 platform_shader.set_uniform_vec2 ("u_screenSize", size);
-                platform_shader.set_uniform_bool ("u_flipped", !flipped);
+                platform_shader.set_uniform_bool ("u_flipped", flipped);
                 platform_shader.set_uniform_matrix ("u_mvp", mvp);
 
                 screen_set.setup_filter (platform_shader, screen.id);

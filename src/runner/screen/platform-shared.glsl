@@ -32,7 +32,7 @@ uniform mat4 u_mvp;
 void hs_main();
 
 void main() {
-  if (!u_flipped)
+  if (u_flipped)
     uv = vec2(0, 1) + vec2(1, -1) * texCoord;
   else
     uv = texCoord;

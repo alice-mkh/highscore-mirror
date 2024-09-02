@@ -149,8 +149,8 @@ public class Highscore.GameBoy.PaletteThumbnail : Gtk.GLArea {
 
         Graphene.Matrix mvp = {};
         mvp.init_identity ();
-        mvp.scale (2, 2, 1);
-        mvp.translate ({ -1, -1, 0 });
+        mvp.scale (2, -2, 1);
+        mvp.translate ({ -1, 1, 0 });
 
         shader.set_uniform_vec2 ("u_screenPosition", position);
         shader.set_uniform_vec2 ("u_screenSize", size);

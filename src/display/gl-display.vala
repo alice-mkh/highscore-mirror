@@ -530,8 +530,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             });
 
             transform = transform.transform (result.transform);
-            transform = transform.scale (1, -1);
-            transform = transform.translate ({ 0, -result.height });
             transform = transform.scale (result.width, result.height);
 
             Graphene.Rect rect = {{ 0, 0 }, { 1, 1 }};
@@ -822,9 +820,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             });
 
             snapshot.transform (result.transform);
-
-            snapshot.scale (1, -1);
-            snapshot.translate ({ 0, -texture.height });
 
             Graphene.Rect rect = {
                 { 0, 0 }, { result.width, result.height }
