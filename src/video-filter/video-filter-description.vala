@@ -218,45 +218,45 @@ public class Highscore.VideoFilterDescription : Object {
         ret.int_uniforms = new HashTable<string, int?> (str_hash, str_equal);
         ret.bool_uniforms = new HashTable<string, bool?> (str_hash, str_equal);
 
-        string param_group = @"Pass $(i + 1) Uniforms";
+        var keys = keyfile.get_keys (group_name);
 
-        if (keyfile.has_group (param_group)) {
-            var keys = keyfile.get_keys (param_group);
+        foreach (var key in keys) {
+            if (!key.has_prefix ("Uniform "))
+                continue;
 
-            foreach (var key in keys) {
-                var str_value = keyfile.get_string (param_group, key).strip ();
+            var param_name = key.substring (8).strip ();
+            var str_value = keyfile.get_string (group_name, key).strip ();
 
-                if (str_value == "true") {
-                    ret.bool_uniforms[key] = true;
-                    continue;
-                }
-
-                if (str_value == "false") {
-                    ret.bool_uniforms[key] = false;
-                    continue;
-                }
-
-                try {
-                    int value = keyfile.get_integer (param_group, key);
-
-                    ret.int_uniforms[key] = value;
-                    continue;
-                } catch (Error e) {
-                    // Do nothing, we should try it as double as well
-                }
-
-                try {
-                    double value = keyfile.get_double (param_group, key);
-
-                    ret.float_uniforms[key] = (float) value;
-                    continue;
-                } catch (Error e) {
-                }
-
-                throw new VideoFilterError.INVALID_UNIFORM (
-                    "Uniform %s for pass %d has invalid value: %s", key, i + 1, str_value
-                );
+            if (str_value == "true") {
+                ret.bool_uniforms[param_name] = true;
+                continue;
             }
+
+            if (str_value == "false") {
+                ret.bool_uniforms[param_name] = false;
+                continue;
+            }
+
+            try {
+                int value = keyfile.get_integer (group_name, key);
+
+                ret.int_uniforms[param_name] = value;
+                continue;
+            } catch (Error e) {
+                // Do nothing, we should try it as double as well
+            }
+
+            try {
+                double value = keyfile.get_double (group_name, key);
+
+                ret.float_uniforms[param_name] = (float) value;
+                continue;
+            } catch (Error e) {
+            }
+
+            throw new VideoFilterError.INVALID_UNIFORM (
+                "Uniform %s for pass %d has invalid value: %s", key, i + 1, str_value
+            );
         }
 
         return ret;

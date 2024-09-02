@@ -59,18 +59,13 @@ Sources=https://example.org;
 # Fragment shader. If omitted, uses a minimal shader
 # Fragment=example.fs
 
-
-# If present, the [Pass $i Uniforms] group contains uniforms to set on the shader
+# Keys that start from "Uniform" define uniforms
 # Supported types: boolean, integer, float
-[Pass 1 Uniforms]
-
 # boolean values can be: true, false
-# BooleanValue = true
-
-# IntValue = 10
-
 # float values must have a point, otherwise it will be interpreted as integer
-# FloatValue = 0.1
+# Uniform BooleanValue = true
+# Uniform IntValue = 10
+# Uniform FloatValue = 0.1
 ```
 
 # Available uniforms:
