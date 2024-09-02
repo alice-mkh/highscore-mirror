@@ -34,7 +34,9 @@ Sources=https://example.org;
 # Passes=1
 
 
+# Data for the first pass
 [Pass 1]
+
 # Width of the output relative to the input, or "fill" to fill the entire width
 # Width=fill
 
@@ -56,6 +58,19 @@ Sources=https://example.org;
 
 # Fragment shader. If omitted, uses a minimal shader
 # Fragment=example.fs
+
+
+# If present, the [Pass $i Uniforms] group contains uniforms to set on the shader
+# Supported types: boolean, integer, float
+[Pass 1 Uniforms]
+
+# boolean values can be: true, false
+# BooleanValue = true
+
+# IntValue = 10
+
+# float values must have a point, otherwise it will be interpreted as integer
+# FloatValue = 0.1
 ```
 
 # Available uniforms:

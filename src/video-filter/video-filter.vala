@@ -287,6 +287,7 @@ public class Highscore.VideoFilter : Object {
 
     public void start_render (int pass, int screen) requires (realized) {
         var screen_data = screens[screen];
+        var desc = description.get_passes ()[pass];
         var pass_data = passes[pass];
         var pass_screen_data = pass_data.screens[screen];
         var shader = pass_data.shader;
@@ -345,6 +346,30 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_vec2 ("u_targetSize", target_size);
 
         shader.set_uniform_int ("u_phase", pass_data.phase);
+
+        if (desc.bool_uniforms != null) {
+            foreach (var key in desc.bool_uniforms.get_keys ()) {
+                bool val = desc.bool_uniforms[key];
+
+                shader.set_uniform_bool (key, val);
+            }
+        }
+
+        if (desc.int_uniforms != null) {
+            foreach (var key in desc.int_uniforms.get_keys ()) {
+                int val = desc.int_uniforms[key];
+
+                shader.set_uniform_int (key, val);
+            }
+        }
+
+        if (desc.float_uniforms != null) {
+            foreach (var key in desc.float_uniforms.get_keys ()) {
+                float val = desc.float_uniforms[key];
+
+                shader.set_uniform_float (key, val);
+            }
+        }
     }
 
     public void end_render (int pass, int screen) requires (realized) {

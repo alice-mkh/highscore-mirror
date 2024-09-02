@@ -10,3 +10,7 @@ Sources=https://github.com/libretro/glsl-shaders/blob/master/cubic/shaders/bicub
 Filter=linear
 Wrap=edge
 Fragment=bicubic.fs
+
+[Pass 1 Uniforms]
+B=0.3333
+C=0.3333
