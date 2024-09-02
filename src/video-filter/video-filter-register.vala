@@ -33,11 +33,20 @@ public class Highscore.VideoFilterRegister : Object {
     }
 
     private void enumerate_dir (File dir) throws Error {
-        var enumerator = dir.enumerate_children (FileAttribute.STANDARD_NAME, 0);
+        var enumerator = dir.enumerate_children (
+            FileAttribute.STANDARD_NAME + "," + FileAttribute.STANDARD_TYPE, 0
+        );
 
         FileInfo info;
         while ((info = enumerator.next_file ()) != null) {
             var name = info.get_name ();
+
+            if (info.get_file_type () == FileType.DIRECTORY) {
+                enumerate_dir (dir.get_child (name));
+
+                continue;
+            }
+
             if (!name.has_suffix (".filter"))
                 continue;
 
