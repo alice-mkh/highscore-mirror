@@ -74,7 +74,11 @@ public class Highscore.GameBoy.PaletteThumbnail : Gtk.GLArea {
             "/app/drey/Highscore/platforms/game-boy/game-boy.glsl"
         );
 
-        shader = new GLShader (context, @"$shared\n\n$main");
+        try {
+            shader = new GLShader (context, @"$shared\n\n$main");
+        } catch (GLShaderError e) {
+            error ("Error in Game Boy shader: %s", e.message);
+        }
 
         context_recreated = true;
     }

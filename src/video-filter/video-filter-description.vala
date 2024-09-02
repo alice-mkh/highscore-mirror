@@ -9,6 +9,7 @@ public errordomain Highscore.VideoFilterError {
     INVALID_WRAP_MODE,
     INVALID_MODULO,
     INVALID_FILE,
+    COMPILE_FAILURE,
 }
 
 public class Highscore.VideoFilterDescription : Object {

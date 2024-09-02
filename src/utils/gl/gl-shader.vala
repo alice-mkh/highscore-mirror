@@ -2,12 +2,17 @@
 
 using GL;
 
+public errordomain Highscore.GLShaderError {
+    COMPILE_FAILURE,
+    LINKING_FAILURE,
+}
+
 public class Highscore.GLShader : Object {
     public string source { get; construct; }
 
     private GLuint program;
 
-    public GLShader (Gdk.GLContext context, string source) {
+    public GLShader (Gdk.GLContext context, string source) throws GLShaderError {
         Object (source: source);
 
         bool es = context.get_use_es ();
@@ -20,7 +25,7 @@ public class Highscore.GLShader : Object {
         glDeleteProgram (program);
     }
 
-    private GLuint create_shader (GLenum type, bool es, bool legacy) {
+    private GLuint create_shader (GLenum type, bool es, bool legacy) throws GLShaderError {
         GLuint shader;
         GLint status = GL_FALSE;
         string[] sources = {};
@@ -60,19 +65,18 @@ public class Highscore.GLShader : Object {
             var buffer = new GL.GLubyte[log_len + 1];
             glGetShaderInfoLog (shader, log_len, (GLsizei[]) null, buffer);
 
-            error (
+            throw new GLShaderError.COMPILE_FAILURE (
                 "Compile failure in %s shader:\n%sSource:\n%s",
                  type == GL_VERTEX_SHADER ? "vertex" : "fragment",
                  (string) buffer,
                  string.joinv ("", sources)
              );
-
         }
 
         return shader;
     }
 
-    private GLuint init_shader (bool es, bool legacy) {
+    private GLuint init_shader (bool es, bool legacy) throws GLShaderError {
         GLuint vertex, fragment;
         GLuint program = 0;
         GLint status = GL_FALSE;
@@ -102,7 +106,10 @@ public class Highscore.GLShader : Object {
             var buffer = new GL.GLubyte[log_len + 1];
             glGetProgramInfoLog (program, log_len, (GLsizei[]) null, buffer);
 
-            error ("Linking failure:\n%s", (string) buffer);
+            throw new GLShaderError.LINKING_FAILURE (
+                "Linking failure:\n%s",
+                 (string) buffer
+             );
         }
 
         glDetachShader (program, vertex);

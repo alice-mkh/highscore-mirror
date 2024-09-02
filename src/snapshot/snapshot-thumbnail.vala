@@ -132,7 +132,12 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         var shader_path = "/app/drey/Highscore/snapshot/thumbnail.glsl";
         var shader_src = ResourceUtils.load_to_string (shader_path);
-        shader = new GLShader (get_context (), shader_src);
+
+        try {
+            shader = new GLShader (get_context (), shader_src);
+        } catch (GLShaderError e) {
+            error ("Error in thumbnail shader: %s", e.message);
+        }
 
         framebuffer = new GLFramebuffer ();
 
@@ -352,6 +357,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             screen_set.get_filter_path ()
         );
 
-        platform_shader = new GLShader (context, @"$shared\n\n$main");
+        try {
+            platform_shader = new GLShader (context, @"$shared\n\n$main");
+        } catch (GLShaderError e) {
+            error ("Error in platform shader: %s", e.message);
+        }
     }
 }

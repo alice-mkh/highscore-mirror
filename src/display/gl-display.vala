@@ -150,22 +150,24 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         filter_changed = true;
     }
 
-    private void update_filter () {
+    private VideoFilter create_filter (string name) {
         var register = VideoFilterRegister.get_instance ();
 
-        var desc = register.get_filter (video_filter_name);
+        var desc = register.get_filter (name);
         if (desc == null) {
             warning (
-                "No such filter: %s, using nearest instead", video_filter_name
+                "No such filter: %s, using nearest instead", name
             );
 
-            desc = register.get_filter ("nearest");
-            assert (desc != null);
+            return create_filter ("nearest");
         }
 
-        video_filter = new VideoFilter (desc);
-        filter_changed = true;
+        return new VideoFilter (desc);
+    }
 
+    private void update_filter () {
+        video_filter = create_filter (video_filter_name);
+        filter_changed = true;
         queue_render ();
     }
 
@@ -258,16 +260,33 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     public override bool render (Gdk.GLContext context) {
-        var error = get_error ();
-        if (error != null)
-            critical (error.message);
+        var gl_error = get_error ();
+        if (gl_error != null)
+            critical (gl_error.message);
 
         if (filter_changed) {
             if (last_filter != null)
                 last_filter.unrealize ();
 
             last_filter = video_filter;
-            video_filter.realize (context);
+
+            try {
+                video_filter.realize (context);
+            } catch (Error e) {
+                if (video_filter_name == "nearest") {
+                    // Nearest is our fallback shader. If it's broken, nothing we can do
+                    error ("%s", e.message);
+                } else {
+                    warning ("%s", e.message);
+                    last_filter = video_filter = create_filter ("nearest");
+
+                    try {
+                        video_filter.realize (context);
+                    } catch (Error e2) {
+                        error ("%s", e2.message);
+                    }
+                }
+            }
         }
 
         glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
@@ -752,7 +771,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             screen_set.get_filter_path ()
         );
 
-        platform_shader = new GLShader (context, @"$shared\n\n$main");
+        try {
+            platform_shader = new GLShader (context, @"$shared\n\n$main");
+        } catch (GLShaderError e) {
+            error ("Error in platform shader: %s", e.message);
+        }
     }
 
     private Gdk.Texture get_screen_texture (Screen screen) {

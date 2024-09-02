@@ -116,7 +116,7 @@ public class Highscore.VideoFilter : Object {
         screens = {};
     }
 
-    public void realize (Gdk.GLContext context) {
+    public void realize (Gdk.GLContext context) throws VideoFilterError {
         var shared = ResourceUtils.load_to_string (
             "/app/drey/Highscore/video-filter/shared.glsl"
         );
@@ -143,7 +143,13 @@ public class Highscore.VideoFilter : Object {
             builder.append ("\n\n");
             builder.append ("#endif");
 
-            data.shader = new GLShader (context, builder.free_and_steal ());
+            try {
+                data.shader = new GLShader (context, builder.free_and_steal ());
+            } catch (GLShaderError e) {
+                throw new VideoFilterError.COMPILE_FAILURE (
+                    "Error in %s filter: %s", description.name, e.message
+                );
+            }
         }
 
         realized = true;
