@@ -25,6 +25,10 @@ fullscreen-view .top-bar:not(.raised) {
   -gtk-icon-shadow: 0 0 16px rgb(0 0 0 / 70%);
 }
 
+fullscreen-view .top-bar.raised.border {
+  margin-bottom: 1px;
+}
+
 .loading {
   background: rgb(0 0 0 / 50%);
 }
