@@ -437,31 +437,24 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             framebuffers_recreated = true;
         }
 
-        if (current_frame.width != last_width ||
-            current_frame.height != last_height ||
-            widget_width != last_widget_width ||
-            widget_height != last_widget_height ||
-            screens_changed ||
-            filter_changed) {
-            VideoFilter.ScreenSize[] sizes = {};
+        VideoFilter.ScreenSize[] sizes = {};
 
-            for (int i = 0; i < screens.length; i++) {
-                var screen = screens[i];
+        for (int i = 0; i < screens.length; i++) {
+            var screen = screens[i];
 
-                int w = (int) Math.ceil (last_width * screen.area.size.width);
-                int h = (int) Math.ceil (last_height * screen.area.size.height);
+            int w = (int) Math.ceil (last_width * screen.area.size.width);
+            int h = (int) Math.ceil (last_height * screen.area.size.height);
 
-                var result = layout_result[i];
-                VideoFilter.ScreenSize size = {
-                    w, h,
-                    (int) Math.ceil (result.width),
-                    (int) Math.ceil (result.height)
-                };
-                sizes += size;
-            }
-
-            video_filter.resize (widget_width, widget_height, sizes);
+            var result = layout_result[i];
+            VideoFilter.ScreenSize size = {
+                w, h,
+                (int) Math.ceil (result.width),
+                (int) Math.ceil (result.height)
+            };
+            sizes += size;
         }
+
+        video_filter.resize (widget_width, widget_height, sizes);
 
         last_widget_width = widget_width;
         last_widget_height = widget_height;
