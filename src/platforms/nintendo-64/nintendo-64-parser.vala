@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://n64brew.dev/wiki/ROM_Header
 public class Highscore.Nintendo64.Parser : GameParser {

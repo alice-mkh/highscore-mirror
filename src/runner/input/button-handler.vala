@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.ButtonHandler : ControlHandler {
     private const double STICK_DEADZONE = 0.5;

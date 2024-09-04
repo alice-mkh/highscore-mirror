@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.PlatformRegister : Object {
     private static PlatformRegister instance;

@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.GameCover : Gtk.Widget {
     private const int MAX_COVER_SIZE = 256;

@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.ControlHelpers {
     public delegate void SetButtonPressedFunc (Runner runner, uint player, int button, bool pressed);

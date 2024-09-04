@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/nintendo-64/nintendo-64-properties.ui")]
 public class Highscore.Nintendo64.Properties : PlatformProperties {

@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 // vala-lint=skip-file
 
 public class Highscore.AtariLynx.FirmwareList : Highscore.FirmwareList {

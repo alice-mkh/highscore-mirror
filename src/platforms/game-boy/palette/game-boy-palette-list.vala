@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/palette/game-boy-palette-list.ui")]
 public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {

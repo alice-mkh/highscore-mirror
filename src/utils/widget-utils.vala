@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.WidgetUtils {
     public async void change_stack_child (Gtk.Stack stack, Gtk.Widget child) {

@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.ColorUtils {
     public Graphene.Vec3 rgb_to_vec3 (int rgb) {

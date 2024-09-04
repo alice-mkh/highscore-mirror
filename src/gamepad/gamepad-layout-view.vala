@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadLayoutView : Gtk.Widget {
     private const double PRESSED_BUTTON_SCALE = 0.85;

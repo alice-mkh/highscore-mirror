@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
     private const uint N_INTERNAL = 4;

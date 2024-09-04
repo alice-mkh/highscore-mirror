@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://gbdev.io/pandocs/The_Cartridge_Header.html
 public class Highscore.GameBoy.Parser : GameParser {

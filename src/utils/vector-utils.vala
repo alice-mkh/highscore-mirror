@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.VectorUtils {
     private inline Graphene.Vec3 pow3 (Graphene.Vec3 vec, float power) {

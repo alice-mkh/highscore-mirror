@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.CdUtils {
     public string[] get_disc_extra_paths (string original, Mirage.Disc disc) {

@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 // Reference: http://koti.kapsi.fi/~antime/sega/files/ST-040-R4-051795.pdf
 public class Highscore.SegaSaturn.Parser : GameParser {

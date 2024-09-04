@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.DatabaseUtils {
     public void exec (Sqlite.Database database, string query, Sqlite.Callback? callback) throws DatabaseError {

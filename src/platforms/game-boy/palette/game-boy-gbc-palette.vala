@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://tcrf.net/Notes:Game_Boy_Color_Bootstrap_ROM
 namespace Highscore.GameBoy {

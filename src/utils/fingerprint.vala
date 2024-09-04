@@ -1,4 +1,4 @@
-// This file is part of Highscore. License: GPL-3.0+.
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.Fingerprint {
     private string get_for_file (File file, size_t start, size_t? length) throws Error {
