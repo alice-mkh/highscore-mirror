@@ -122,13 +122,13 @@ public class Highscore.SearchProvider : Gtk.Application {
         if (!cache_dir.query_exists ())
             return null;
 
-        var enumerator = yield cache_dir.enumerate_children_async (
-            FileAttribute.STANDARD_NAME + "," + FileAttribute.STANDARD_TYPE,
-            FileQueryInfoFlags.NONE
-        );
-
         if (sizes == null) {
             sizes = {};
+
+            var enumerator = yield cache_dir.enumerate_children_async (
+                FileAttribute.STANDARD_NAME + "," + FileAttribute.STANDARD_TYPE,
+                FileQueryInfoFlags.NONE
+            );
 
             FileInfo info;
             while ((info = enumerator.next_file (null)) != null) {
