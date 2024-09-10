@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-08-15 05:01+0000\n"
-"PO-Revision-Date: 2024-08-15 15:14+1000\n"
+"POT-Creation-Date: 2024-09-03 19:38+0000\n"
+"PO-Revision-Date: 2024-09-04 22:27+1000\n"
 "Last-Translator: Ser82-png <asvmail.as@gmail.com>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -29,7 +29,7 @@ msgstr ""
 "Содержит список пользовательских палитр для использования в играх Game Boy."
 
 #: data/platforms/game-boy.gschema.xml:23
-#: data/app.drey.Highscore.gschema.xml:61
+#: data/app.drey.Highscore.gschema.xml:55
 #: src/gamepad/gamepad-mapping-view.ui:12
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
 msgid "Name"
@@ -70,10 +70,18 @@ msgid "Determines the game's palette."
 msgstr "Определяет палитру игры."
 
 #: data/platforms/game-boy.gschema.xml:46
+msgid "Correct GBC Colors"
+msgstr "Исправить цвета GBC"
+
+#: data/platforms/game-boy.gschema.xml:47
+msgid "Simulate the GBC screen colors"
+msgstr "Имитировать цвета экрана GBC"
+
+#: data/platforms/game-boy.gschema.xml:51
 msgid "Super Game Boy border"
 msgstr "Рамка Super Game Boy"
 
-#: data/platforms/game-boy.gschema.xml:47
+#: data/platforms/game-boy.gschema.xml:52
 msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
 msgstr "Определяет, показывать ли рамку SGB (только в режимах SGB и SGB2)"
 
@@ -155,6 +163,17 @@ msgstr ""
 "Определяет, следует ли переворачивать экраны при использовании книжного "
 "режима."
 
+#: data/platforms/nintendo-ds.gschema.xml:34
+#: src/platforms/game-boy/game-boy-properties.ui:53
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
+msgid "Correct Colors"
+msgstr "Исправить цвета"
+
+#: data/platforms/nintendo-ds.gschema.xml:35
+msgid "Simulate the DS screen colors"
+msgstr "Имитировать цвета экрана DS"
+
 #: data/platforms/pc-engine.gschema.xml:6
 #: src/platforms/pc-engine/pc-engine-properties.ui:11
 msgid "Use 6 Button Controller"
@@ -197,7 +216,7 @@ msgstr "Определяет, следует ли показывать игру 
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
-#: src/library/library-page.ui:112 src/main-window.ui:6 src/main-window.vala:58
+#: src/library/library-page.ui:112 src/main-window.ui:6 src/main-window.vala:61
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "Highscore"
@@ -227,7 +246,7 @@ msgid "The directory containing the game library."
 msgstr "Каталог, содержащий подборку игр."
 
 #: data/app.drey.Highscore.gschema.xml:11
-#: src/preferences/preferences-general-page.ui:30
+#: src/preferences/preferences-general-page.ui:35
 msgid "Show Empty Platforms"
 msgstr "Показывать пустые платформы"
 
@@ -238,7 +257,7 @@ msgstr ""
 "игр."
 
 #: data/app.drey.Highscore.gschema.xml:16
-#: src/preferences/preferences-general-page.ui:41
+#: src/preferences/preferences-general-page.ui:46
 msgid "Pause When Inactive"
 msgstr "Ставить на паузу при бездействии"
 
@@ -249,7 +268,7 @@ msgstr ""
 "фокус."
 
 #: data/app.drey.Highscore.gschema.xml:21
-#: src/preferences/preferences-general-page.ui:47
+#: src/preferences/preferences-general-page.ui:52
 msgid "Load State on Startup"
 msgstr "Загружать состояние при запуске"
 
@@ -270,13 +289,12 @@ msgstr ""
 "Определяет, следует ли автоматически делать снапшот каждые несколько минут."
 
 #: data/app.drey.Highscore.gschema.xml:31
-#: src/preferences/preferences-general-page.ui:65
-msgid "Bilinear Filtering"
-msgstr "Билинейная фильтрация"
+msgid "Video Filter"
+msgstr "Видеофильтр"
 
 #: data/app.drey.Highscore.gschema.xml:32
-msgid "Whether to smooth the game view."
-msgstr "Определяет, следует ли сглаживать изображение игры."
+msgid "The filter used for the games."
+msgstr "Фильтр, используемый для игр."
 
 #: data/app.drey.Highscore.gschema.xml:36
 #: src/preferences/preferences-input-page.ui:11
@@ -301,7 +319,7 @@ msgstr ""
 "массива строк. Возможные значения: «auto», «none», «keyboard» или guid "
 "геймпада"
 
-#: data/app.drey.Highscore.gschema.xml:48 src/library/properties-dialog.ui:168
+#: data/app.drey.Highscore.gschema.xml:48
 msgid "Interframe Blending"
 msgstr "Межкадровое смешивание"
 
@@ -311,127 +329,127 @@ msgstr ""
 "Определяет, следует ли имитировать удвоение изображения для игр, в которых "
 "оно использовалось."
 
-#: data/app.drey.Highscore.gschema.xml:62
+#: data/app.drey.Highscore.gschema.xml:56
 msgid "Determines the gamepad's name."
 msgstr "Определяет название геймпада."
 
-#: data/app.drey.Highscore.gschema.xml:66
+#: data/app.drey.Highscore.gschema.xml:60
 msgid "Gamepad Type"
 msgstr "Тип геймпада"
 
-#: data/app.drey.Highscore.gschema.xml:67
+#: data/app.drey.Highscore.gschema.xml:61
 msgid "Determines the gamepad layout and button labels."
 msgstr "Определяет раскладку геймпада и метки кнопок."
 
-#: data/app.drey.Highscore.gschema.xml:71
+#: data/app.drey.Highscore.gschema.xml:65
 msgid "Missing Controls"
 msgstr "Отсутствующие элементы управления"
 
-#: data/app.drey.Highscore.gschema.xml:72
+#: data/app.drey.Highscore.gschema.xml:66
 msgid "Lists the controls missing from this gamepad."
 msgstr "Содержит список элементов управления, отсутствующих в этом геймпаде."
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:72
 msgid "Main window maximized"
 msgstr "Главное окно развёрнуто"
 
-#: data/app.drey.Highscore.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:73
 msgid "Last maximized state for the main window."
 msgstr "Последнее состояние максимизации главного окна."
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:77
 msgid "Main window width"
 msgstr "Ширина главного окна"
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Last width for the main window."
 msgstr "Последняя ширина главного окна."
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:82
 msgid "Main window height"
 msgstr "Высота главного окна"
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:83
 msgid "Last height for the main window."
 msgstr "Последняя высота главного окна."
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:87
 msgid "Main window fullscreen"
 msgstr "Главное окно во весь экран"
 
-#: data/app.drey.Highscore.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Whether the main window is fullscreen."
 msgstr "Определяет, следует ли развернуть главное окно во весь экран."
 
-#: data/app.drey.Highscore.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:92
 msgid "Secondary window maximized"
 msgstr "Вторичное окно развёрнуто"
 
-#: data/app.drey.Highscore.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:93
 msgid "Last maximized state for secondary windows."
 msgstr "Последнее состояние максимизации для вторичных окон."
 
-#: data/app.drey.Highscore.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:97
 msgid "Secondary window width"
 msgstr "Ширина вторичного окна"
 
-#: data/app.drey.Highscore.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:98
 msgid "Last width for secondary windows."
 msgstr "Последняя ширина для вторичных окон."
 
-#: data/app.drey.Highscore.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:102
 msgid "Secondary window height"
 msgstr "Высота вторичного окна"
 
-#: data/app.drey.Highscore.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:103
 msgid "Last height for secondary windows."
 msgstr "Последняя высота для вторичных окон."
 
-#: data/app.drey.Highscore.gschema.xml:113
+#: data/app.drey.Highscore.gschema.xml:107
 msgid "Secondary window fullscreen"
 msgstr "Вторичное окно во весь экран"
 
-#: data/app.drey.Highscore.gschema.xml:114
+#: data/app.drey.Highscore.gschema.xml:108
 msgid "Whether the secondary window is fullscreen."
 msgstr "Определяет, следует ли развернуть вторичное окно во весь экран."
 
-#: data/app.drey.Highscore.gschema.xml:118
+#: data/app.drey.Highscore.gschema.xml:112
 msgid "Secondary window monitor"
 msgstr "Монитор вторичного окна"
 
-#: data/app.drey.Highscore.gschema.xml:119
+#: data/app.drey.Highscore.gschema.xml:113
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Монитор для разворачивания во весь экран вторичных окон."
 
-#: data/app.drey.Highscore.gschema.xml:123
+#: data/app.drey.Highscore.gschema.xml:117
 msgid "Standalone window maximized"
 msgstr "Автономное окно развёрнуто"
 
-#: data/app.drey.Highscore.gschema.xml:124
+#: data/app.drey.Highscore.gschema.xml:118
 msgid "Last maximized state for standalone windows."
 msgstr "Последнее состояние максимизации для автономных окон."
 
-#: data/app.drey.Highscore.gschema.xml:128
+#: data/app.drey.Highscore.gschema.xml:122
 msgid "Standalone window width"
 msgstr "Ширина автономного окна"
 
-#: data/app.drey.Highscore.gschema.xml:129
+#: data/app.drey.Highscore.gschema.xml:123
 msgid "Last width for standalone windows."
 msgstr "Последняя ширина для автономных окон."
 
-#: data/app.drey.Highscore.gschema.xml:133
+#: data/app.drey.Highscore.gschema.xml:127
 msgid "Standalone window height"
 msgstr "Высота автономного окна"
 
-#: data/app.drey.Highscore.gschema.xml:134
+#: data/app.drey.Highscore.gschema.xml:128
 msgid "Last height for standalone windows."
 msgstr "Последняя высота для автономных окон."
 
-#: data/app.drey.Highscore.gschema.xml:138
+#: data/app.drey.Highscore.gschema.xml:132
 msgid "Standalone window fullscreen"
 msgstr "Автономное окно во весь экран"
 
-#: data/app.drey.Highscore.gschema.xml:139
+#: data/app.drey.Highscore.gschema.xml:133
 msgid "Whether the standalone window is fullscreen."
 msgstr "Определяет, следует ли развернуть автономное окно во весь экран."
 
@@ -450,7 +468,7 @@ msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:341
+#: src/platforms/platform-register.vala:344
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -465,24 +483,25 @@ msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
 #: src/platforms/platform-register.vala:130
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:141
+#: src/platforms/platform-register.vala:143
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:15
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:152
+#: src/platforms/platform-register.vala:154
 msgid "Master System"
 msgstr "Master System"
 
 #: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:164
+#: src/platforms/platform-register.vala:166
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -490,41 +509,42 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:180
+#: src/platforms/platform-register.vala:182
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:196
+#: src/platforms/platform-register.vala:198
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:210
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
+#: src/platforms/platform-register.vala:212
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:225
+#: src/platforms/platform-register.vala:228
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:354
+#: src/platforms/platform-register.vala:357
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:259
+#: src/platforms/platform-register.vala:262
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:283
+#: src/platforms/platform-register.vala:286
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -533,120 +553,144 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:298
+#: src/platforms/platform-register.vala:301
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:308
+#: src/platforms/platform-register.vala:311
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:321
+#: src/platforms/platform-register.vala:324
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/display/display-page.ui:89 src/display/display-page.ui:155
-#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:11
+#: src/display/display-page.ui:91 src/display/display-page.ui:157
+#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:16
 msgid "Library"
 msgstr "Библиотека"
 
-#: src/display/display-page.ui:92 src/display/display-page.ui:158
-#: src/display/overlay-menu/overlay-menu.vala:43
+#: src/display/display-page.ui:94 src/display/display-page.ui:160
+#: src/display/overlay-menu/overlay-menu.vala:40
 #: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
 #: src/library/library-page.vala:592
 msgid "Back"
 msgstr "Назад"
 
-#: src/display/display-page.ui:103 src/display/display-page.ui:169
+#: src/display/display-page.ui:105 src/display/display-page.ui:171
 msgid "_Add to Library"
 msgstr "_Добавить в библиотеку"
 
-#: src/display/display-page.ui:114 src/display/display-page.ui:185
+#: src/display/display-page.ui:116 src/display/display-page.ui:187
 #: src/display/secondary-window.ui:34 src/display/secondary-window.ui:73
 msgid "Restore"
 msgstr "Восстановить"
 
-#: src/display/display-page.ui:134 src/display/display-page.ui:207
+#: src/display/display-page.ui:136 src/display/display-page.ui:209
 #: src/display/secondary-window.ui:47 src/display/secondary-window.ui:88
 msgid "Fullscreen"
 msgstr "Во весь экран"
 
-#: src/display/display-page.ui:314 src/display/display-page.ui:342
+#: src/display/display-page.ui:318 src/display/display-page.ui:352
 msgid "_Reset"
 msgstr "С_бросить"
 
-#: src/display/display-page.ui:319 src/display/display-page.ui:347
+#: src/display/display-page.ui:323 src/display/display-page.ui:357
 msgid "_Snapshots"
 msgstr "_Снапшоты"
 
-#: src/display/display-page.ui:326 src/display/display-page.ui:354
+#: src/display/display-page.ui:330 src/display/display-page.ui:364
 #: src/display/secondary-window.ui:172
 msgid "_Screenshot"
 msgstr "_Снимок экрана"
 
-#: src/display/display-page.ui:333 src/display/display-page.ui:361
+#: src/display/display-page.ui:337 src/display/display-page.ui:371
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "_Свойства"
 
-#: src/display/display-page.ui:368 src/library/library-page.ui:298
+#: src/display/display-page.ui:344 src/display/display-page.ui:384
+#: src/library/library-page.ui:310 src/standalone-window.ui:94
+msgid "_Preferences"
+msgstr "_Параметры"
+
+#: src/display/display-page.ui:378 src/library/library-page.ui:298
 #: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "_Открыть игру"
 
-#: src/display/display-page.ui:374 src/library/library-page.ui:310
-#: src/standalone-window.ui:94
-msgid "_Preferences"
-msgstr "_Параметры"
-
-#: src/display/display-page.ui:378 src/library/library-page.ui:314
+#: src/display/display-page.ui:388 src/library/library-page.ui:314
 #: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "_Комбинации клавиш"
 
-#: src/display/display-page.ui:382 src/library/library-page.ui:318
+#: src/display/display-page.ui:392 src/library/library-page.ui:318
 #: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "_О приложении"
 
-#: src/display/display-page.vala:332
-msgid "Failed to load save state"
-msgstr "Не удалось загрузить сохранённое состояние"
+#: src/display/display-page.vala:302
+#, c-format
+msgid "Failed to save the game: %s"
+msgstr "Не удалось сохранить игру: %s"
 
-#: src/display/display-page.vala:463 src/display/display-page.vala:517
+#: src/display/display-page.vala:315
+#, c-format
+msgid "Failed to save before loading: %s"
+msgstr "Не удалось сохранить до загрузки: %s"
+
+#: src/display/display-page.vala:336 src/display/display-page.vala:572
+#, c-format
+msgid "Failed to load snapshot: %s"
+msgstr "Не удалось загрузить снапшот: %s"
+
+#: src/display/display-page.vala:477 src/display/display-page.vala:548
 #: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "Не удалось запустить игру"
 
-#: src/display/display-page.vala:464
+#: src/display/display-page.vala:478
 msgid "No matching core found"
 msgstr "Не найдено подходящего ядра"
 
-#: src/display/display-page.vala:481 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:495 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "Игра завершила работу аварийно"
 
-#: src/display/display-page.vala:518
+#: src/display/display-page.vala:534
+msgid "Missing Firmware"
+msgstr "Прошивка отсутствует"
+
+#: src/display/display-page.vala:535
+#, c-format
+msgid "Install %s firmware to run the game"
+msgstr "Установите прошивку %s, чтобы начать игру"
+
+#: src/display/display-page.vala:537
+msgid "Install _Firmware"
+msgstr "Установить _прошивку"
+
+#: src/display/display-page.vala:549
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не удалось запустить игру: %s"
 
-#: src/display/display-page.vala:536
-msgid "Failed to load state"
-msgstr "Не удалось загрузить состояние"
+#: src/display/display-page.vala:578
+msgid "Failed to reset the game"
+msgstr "Не удалось сбросить игру"
 
-#: src/display/display-page.vala:613 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:657 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Приостановлена"
 
-#: src/display/display-page.vala:615 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:659 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "Приостановлено"
 
-#: src/display/display-page.vala:639 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:683 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -654,12 +698,12 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:674
+#: src/display/display-page.vala:718
 #, c-format
 msgid "Playing %s"
 msgstr "Играем в %s"
 
-#: src/display/overlay-menu/overlay-menu.vala:42
+#: src/display/overlay-menu/overlay-menu.vala:39
 #: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:585
 #: src/platforms/atari-2600/atari-2600-controls.vala:119
 #: src/platforms/atari-7800/atari-7800-controls.vala:66
@@ -718,25 +762,25 @@ msgstr "_Восстановить"
 msgid "Press %s"
 msgstr "Нажмите %s"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:61
+#: src/gamepad/gamepad-map-stick-popover.vala:57
 msgid "Horizontal"
 msgstr "Горизонтально"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:61
+#: src/gamepad/gamepad-map-stick-popover.vala:57
 msgid "Move the stick horizontally"
 msgstr "Переместите стик горизонтально"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:66
+#: src/gamepad/gamepad-map-stick-popover.vala:62
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
 msgid "Vertical"
 msgstr "Вертикально"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:71
+#: src/gamepad/gamepad-map-stick-popover.vala:67
 msgid "Press"
 msgstr "Нажатие"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:71
+#: src/gamepad/gamepad-map-stick-popover.vala:67
 msgid "Press the stick"
 msgstr "Нажмите на стик"
 
@@ -1025,7 +1069,7 @@ msgstr "L1"
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:156 src/platforms/platform-register.vala:244
+#: src/gamepad/gamepad-type.vala:156 src/platforms/platform-register.vala:247
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1114,6 +1158,7 @@ msgid "_Rescan Library"
 msgstr "_Пересканировать библиотеку"
 
 #: src/library/library-page.vala:21 src/library/library-page.vala:469
+#: src/application.vala:171
 msgid "All Games"
 msgstr "Все игры"
 
@@ -1160,6 +1205,14 @@ msgstr "Изменить название…"
 msgid "_Controls"
 msgstr "_Управление"
 
+#: src/library/properties-dialog.ui:168
+msgid "Blend Frames"
+msgstr "Смешать кадры"
+
+#: src/library/properties-dialog.ui:169
+msgid "Simulate screen ghosting to reduce flicker"
+msgstr "Имитировать удвоение изображения для уменьшения мигания"
+
 #: src/library/properties-dialog.vala:65
 msgid "Edit Title"
 msgstr "Изменить название"
@@ -1169,8 +1222,8 @@ msgid "Enter a new title for this game"
 msgstr "Введите новое название игры"
 
 #: src/library/properties-dialog.vala:69
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:185
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:371
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:347
 #: src/snapshot/snapshot-row.vala:37
 msgid "_Cancel"
 msgstr "_Отменить"
@@ -1397,12 +1450,13 @@ msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:56
+#: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:69
-#: src/platforms/game-boy/game-boy-properties.ui:50
+#: src/platforms/game-boy/game-boy-properties.ui:63
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1410,62 +1464,62 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:150
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
 msgid "Brown"
 msgstr "Коричневый"
 
 #. UP
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:151
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
 msgid "Blue"
 msgstr "Синий"
 
 #. LEFT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:152
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:162
 msgid "Pale Yellow"
 msgstr "Бледно-жёлтый"
 
 #. DOWN
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:153
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:163
 msgid "Green"
 msgstr "Зелёный"
 
 #. RIGHT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:154
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:164
 msgid "Red"
 msgstr "Красный"
 
 #. UP_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:155
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:165
 msgid "Dark Blue"
 msgstr "Тёмно-синий"
 
 #. LEFT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:156
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:166
 msgid "Orange"
 msgstr "Оранжевый"
 
 #. DOWN_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:157
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:167
 msgid "Dark Green"
 msgstr "Тёмно-зелёный"
 
 #. RIGHT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:158
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:168
 msgid "Dark Brown"
 msgstr "Тёмно-коричневый"
 
 #. UP_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:159
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:169
 msgid "Gray"
 msgstr "Серый"
 
 #. LEFT_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:170
 msgid "Yellow"
 msgstr "Жёлтый"
 
 #. DOWN_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:171
 msgid "Reverse"
 msgstr "Реверс"
 
@@ -1503,28 +1557,28 @@ msgstr "_Ввести пароль SGB…"
 msgid "Color %u"
 msgstr "Цвет %u"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:64
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:62
 msgid "New Palette"
 msgstr "Новая палитра"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:83
 msgid "Edit Palette"
 msgstr "Редактировать палитру"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:85
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:83
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:92
 msgid "Add Palette"
 msgstr "Добавить палитру"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:186
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:184
 msgid "_Enter"
 msgstr "_Ввести"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:194
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:192
 msgid "Password"
 msgstr "Пароль"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:220
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:218
 msgid "Invalid password"
 msgstr "Неверный пароль"
 
@@ -1532,37 +1586,37 @@ msgstr "Неверный пароль"
 msgid "Custom"
 msgstr "Пользовательский"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:113
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:124
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:97
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:108
 #, c-format
 msgid "%s (Default)"
 msgstr "%s (По умолчанию)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:134
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:118
 msgid "Special (Game Boy Color)"
 msgstr "Особый (Game Boy Color)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:147
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:131
 #, c-format
 msgid "Special (Super Game Boy, %d-%c)"
 msgstr "Особый (Super Game Boy, %d-%c)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:316
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:319
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:294
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:297
 #, c-format
 msgid "%s (Copy)"
 msgstr "%s (копия)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:367
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:343
 #, c-format
 msgid "Delete “%s”?"
 msgstr "Удалить «%s»?"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:368
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:344
 msgid "Deleted palettes cannot be restored"
 msgstr "Удалённые палитры не могут быть восстановлены"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:372
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:348
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
 #: src/snapshot/snapshot-row.ui:89
 msgid "_Delete"
@@ -1585,9 +1639,25 @@ msgstr "Потребуется сбросить"
 msgid "_Palette"
 msgstr "_Палитра"
 
-#: src/platforms/game-boy/game-boy-properties.ui:53
+#: src/platforms/game-boy/game-boy-properties.ui:54
+msgid "Desaturate colors to emulate Game Boy Color screen"
+msgstr "Снизить насыщенность цветов для имитирования экрана Game Boy Color"
+
+#: src/platforms/game-boy/game-boy-properties.ui:66
 msgid "_Enable Border"
 msgstr "_Включить рамку"
+
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:12
+msgid "Desaturate colors to emulate Game Boy Advance screen"
+msgstr "Снизить насыщенность цветов для имитирования экрана Game Boy Advance"
+
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:18
+msgid "Darken Colors"
+msgstr "Затемнить цвета"
+
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:19
+msgid "Compensate for overly bright palettes"
+msgstr "Компенсировать слишком яркие палитры"
 
 #. 2 button controller
 #: src/platforms/master-system/master-system-controls.vala:7
@@ -1650,7 +1720,7 @@ msgid "Z"
 msgstr "Z"
 
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/preferences-controller-row.vala:57
+#: src/preferences/preferences-controller-row.vala:55
 #: src/controller-manager.vala:41
 msgid "None"
 msgstr "Отсутствует"
@@ -1715,6 +1785,12 @@ msgstr "Один экран"
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:31
 msgid "Separate Windows"
 msgstr "Отдельные окна"
+
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
+msgid "Darken and desaturate colors to emulate Nintendo DS screens"
+msgstr ""
+"Затемнить или снизить насыщенность цветов для имитирования экранов Nintendo "
+"DS"
 
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
@@ -1858,11 +1934,11 @@ msgstr "Y4"
 msgid "Rotate"
 msgstr "Повернуть"
 
-#: src/platforms/wonderswan/wonderswan-orientation-button.vala:29
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
 msgid "Rotate to Landscape"
 msgstr "Повернуть в ландшафтную ориентацию"
 
-#: src/platforms/wonderswan/wonderswan-orientation-button.vala:32
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
 msgid "Rotate to Portrait"
 msgstr "Повернуть в портретную ориентацию"
 
@@ -1874,7 +1950,7 @@ msgstr "Atari Lynx"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:188
+#: src/platforms/platform-register.vala:190
 msgid "nes"
 msgstr "nes"
 
@@ -1882,19 +1958,19 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:233
+#: src/platforms/platform-register.vala:236
 msgid "turbografx-16"
 msgstr "turbografx-16"
 
-#: src/platforms/platform-register.vala:269
+#: src/platforms/platform-register.vala:272
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: src/preferences/preferences-controller-row.vala:56
+#: src/preferences/preferences-controller-row.vala:54
 msgid "Auto"
 msgstr "Автоматически"
 
-#: src/preferences/preferences-controller-row.vala:58
+#: src/preferences/preferences-controller-row.vala:56
 #: src/controller-manager.vala:43
 msgid "Keyboard"
 msgstr "Клавиатура"
@@ -1931,36 +2007,40 @@ msgstr "Не прошивка"
 msgid "General"
 msgstr "Общее"
 
-#: src/preferences/preferences-general-page.ui:14
+#: src/preferences/preferences-general-page.ui:19
 msgid "Library Folder"
 msgstr "Папка библиотеки"
 
-#: src/preferences/preferences-general-page.ui:16
+#: src/preferences/preferences-general-page.ui:21
 msgid "Browse…"
 msgstr "Обзор…"
 
-#: src/preferences/preferences-general-page.ui:38
+#: src/preferences/preferences-general-page.ui:43
 msgid "Game"
 msgstr "Игра"
 
-#: src/preferences/preferences-general-page.ui:53
+#: src/preferences/preferences-general-page.ui:58
 msgid "Automatic Saving"
 msgstr "Автоматическое сохранение"
 
-#: src/preferences/preferences-general-page.ui:54
+#: src/preferences/preferences-general-page.ui:59
 msgid "Take a snapshot every 5 minutes while the game is running."
 msgstr "Во время игры делать снапшот каждые 5 минут."
 
-#: src/preferences/preferences-general-page.ui:62
+#: src/preferences/preferences-general-page.ui:67
 msgid "Video"
 msgstr "Видео"
 
-#: src/preferences/preferences-general-page.vala:39
+#: src/preferences/preferences-general-page.ui:70
+msgid "Filter"
+msgstr "Фильтр"
+
+#: src/preferences/preferences-general-page.vala:50
 #: src/welcome/welcome-library-page.vala:30
 msgid "Select Library Folder"
 msgstr "Выбрать папку библиотеки"
 
-#: src/preferences/preferences-general-page.vala:51
+#: src/preferences/preferences-general-page.vala:62
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Не удалось выбрать папку библиотеки: %s"
@@ -2056,6 +2136,22 @@ msgstr "%-e %b %X"
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
 
+#: src/video-filter/video-filter-model.vala:22
+msgid "Nearest"
+msgstr "Ближайший"
+
+#: src/video-filter/video-filter-model.vala:23
+msgid "Anti-Aliased"
+msgstr "Сглаживание (Anti-Aliased)"
+
+#: src/video-filter/video-filter-model.vala:24
+msgid "Bicubic"
+msgstr "Бикубическое"
+
+#: src/video-filter/video-filter-model.vala:25
+msgid "Smooth"
+msgstr "Сглаживание (Smooth)"
+
 #: src/welcome/welcome-dialog.ui:20
 msgid "Previous"
 msgstr "Предыдущий"
@@ -2113,48 +2209,59 @@ msgstr "Показать текущую версию Highscore"
 msgid "[FILE…]"
 msgstr "[ФАЙЛ…]"
 
-#: src/application.vala:180
-msgid "Games"
-msgstr "Игры"
-
-#: src/application.vala:184
+#: src/application.vala:190
 msgid "Open Game"
 msgstr "Открыть игру"
 
-#: src/application.vala:192
+#: src/application.vala:198
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Не удалось открыть файл: %s"
 
-#: src/application.vala:280
+#: src/application.vala:286
 msgid "No matching platform found"
 msgstr "Подходящая платформа не найдена"
 
-#: src/application.vala:409
+#: src/application.vala:415
 #, c-format
 msgid "disc %d"
 msgstr "диск %d"
 
-#: src/application.vala:415
+#: src/application.vala:421
 #, c-format
 msgid "Missing the following media: %s"
 msgstr "Отсутствуют следующие носители: %s"
 
-#: src/application.vala:421
+#: src/application.vala:427
 msgid "Unsupported format"
 msgstr "Неподдерживаемый формат"
 
-#: src/application.vala:432
+#: src/application.vala:438
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:438
+#: src/application.vala:444
 msgid "translator-credits"
 msgstr "Ser82-png <asvmail.as@gmail.com>, 2024"
 
-#: src/application.vala:443
+#: src/application.vala:449
 msgid "_Chat"
 msgstr "_Чат"
+
+#: src/application.vala:467
+#, c-format
+msgid "%s Shader"
+msgstr "Шейдер %s"
+
+#: src/application.vala:482
+#, c-format
+msgid "By %s"
+msgstr "Автор %s"
+
+#. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
+#: src/application.vala:490
+msgid "GBC, GBA, NDS Color Correction Shaders"
+msgstr "Шейдеры цветокоррекции GBC, GBA, NDS"
 
 #: src/controller-manager.vala:53
 #, c-format
@@ -2169,6 +2276,20 @@ msgstr "Не удалось добавить игру: %s"
 #: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "Игра добавлена"
+
+#, c-format
+#~| msgid "%s (%s)"
+#~ msgid "%s (%s Filter)"
+#~ msgstr "%s (фильтр %s)"
+
+#~ msgid "Whether to smooth the game view."
+#~ msgstr "Определяет, следует ли сглаживать изображение игры."
+
+#~ msgid "Failed to load save state"
+#~ msgstr "Не удалось загрузить сохранённое состояние"
+
+#~ msgid "Games"
+#~ msgstr "Игры"
 
 #~ msgid "Allow Rotation"
 #~ msgstr "Разрешить вращение"
@@ -2188,9 +2309,6 @@ msgstr "Игра добавлена"
 
 #~ msgid "Special"
 #~ msgstr "Специальное"
-
-#~ msgid "Failed to reset game"
-#~ msgstr "Не удалось сбросить игру"
 
 #, c-format
 #~ msgid "%u game scanned"
