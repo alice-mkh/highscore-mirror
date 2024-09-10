@@ -7,5 +7,55 @@
             "url" : "https://github.com/alice-mkh/mupen64plus-highscore.git",
             "branch" : "highscore"
         }
+    ],
+    "modules": [
+        {
+            "name" : "mupen64plus-core",
+            "buildsystem" : "simple",
+            "subdir" : "projects/unix",
+            "build-commands" : [
+                "make all -j $FLATPAK_BUILDER_N_JOBS OSD=0 NEW_DYNAREC=1",
+                "make PREFIX=/app OSD=0 NEW_DYNAREC=1 install"
+            ],
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://github.com/mupen64plus/mupen64plus-core.git",
+                    "branch" : "master"
+                }
+            ]
+        },
+        {
+            "name" : "mupen64plus-rsp-hle",
+            "buildsystem" : "simple",
+            "subdir" : "projects/unix",
+            "build-commands" : [
+                "make all -j $FLATPAK_BUILDER_N_JOBS APIDIR=/app/include/mupen64plus",
+                "make PREFIX=/app install APIDIR=/app/include/mupen64plus"
+            ],
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://github.com/mupen64plus/mupen64plus-rsp-hle.git",
+                    "branch" : "master"
+                }
+            ]
+        },
+        {
+            "name" : "mupen64plus-video-GLideN64",
+            "buildsystem" : "cmake-ninja",
+            "subdir" : "src",
+            "config-opts": [
+                "-DMUPENPLUSAPI=1",
+                "-DCMAKE_BUILD_TYPE=Release"
+            ],
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://github.com/gonetz/GLideN64.git",
+                    "branch" : "master"
+                }
+            ]
+        }
     ]
 }
