@@ -86,7 +86,6 @@ public class Highscore.ContextMenuBin : Adw.Bin {
         gesture.set_state (CLAIMED);
     }
 
-    [GtkCallback]
     private void long_pressed_cb (Gtk.GestureLongPress gesture, double x, double y) {
         if (!contains (x, y)) {
             gesture.set_state (DENIED);
