@@ -101,6 +101,10 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         SDL.quit_subsystem (SDL.InitFlag.VIDEO);
     }
 
+    public uint get_default_framebuffer () {
+        return 0;
+    }
+
     public void* get_proc_address (string name) {
         return SDL.Video.GL.get_proc_address (name);
     }
