@@ -121,9 +121,6 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         if (window == null)
             return;
 
-        int width, height;
-        window.get_size (out width, out height);
-
         if (!(DIRECT_FB_ACCESS in flags)) {
             uint read_buffer = GL_FRONT;
             glGetIntegerv (GL_READ_BUFFER, (GLint[]) &read_buffer);
