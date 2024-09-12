@@ -24,6 +24,8 @@ public class Highscore.Runner : Object {
             );
 
             runner.renderer = renderer;
+            runner.set_dmabuf_data (null);
+
             return renderer;
         }
 
@@ -36,6 +38,10 @@ public class Highscore.Runner : Object {
             var renderer = new OpenGLRenderer (
                 runner.video_buffer, profile, major_version, minor_version, flags
             );
+
+            renderer.set_dmabuf_data.connect (data => {
+                runner.set_dmabuf_data (data);
+            });
 
             runner.renderer = renderer;
             return renderer;
@@ -78,6 +84,7 @@ public class Highscore.Runner : Object {
     }
 
     public signal void redraw ();
+    public signal void set_dmabuf_data (DmabufUtils.Data? data);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude);
 
     public Hs.Core core { get; private set; }

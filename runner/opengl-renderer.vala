@@ -1,9 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 using GL;
+using EGL;
 
 public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
+    public signal void set_dmabuf_data (DmabufUtils.Data? data);
+
     private SharedVideoBuffer buffer;
+    private DmabufUtils.Data? dmabuf;
 
     private Hs.GLProfile profile;
     private int major_version;
@@ -96,6 +100,11 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
         glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
+        if (!(DIRECT_FB_ACCESS in flags) && DmabufUtils.check_available ())
+            dmabuf = DmabufUtils.export (texture);
+        else
+            dmabuf = null;
+
         glFramebufferTexture2D (
             GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0,
             GL_TEXTURE_2D, texture, 0
@@ -140,8 +149,14 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         );
 
         buffer.lock ();
-        buffer.resize (height * width * 4);
+
+        if (dmabuf != null)
+            buffer.resize (0);
+        else
+            buffer.resize (height * width * 4);
+
         buffer.unlock ();
+        set_dmabuf_data (dmabuf);
     }
 
     public void unrealize () {
@@ -175,12 +190,22 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void* acquire_framebuffer () {
+        if (dmabuf != null) {
+            critical ("Direct framebuffer access is not allowed when using dmabuf");
+            return null;
+        }
+
         buffer.lock ();
 
         return buffer.get_pixels ();
     }
 
     public void release_framebuffer () {
+        if (dmabuf != null) {
+            critical ("Direct framebuffer access is not allowed when using dmabuf");
+            return;
+        }
+
         buffer.unlock ();
 
         AtomicInt.set (ref invalidated, 1);
@@ -190,12 +215,22 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         if (window == null)
             return;
 
-        if (!(DIRECT_FB_ACCESS in flags)) {
-            glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
+        if (dmabuf != null) {
+            // UI process already got the data, nothing to do here
+            glFlush ();
 
-            var buffer = acquire_framebuffer ();
-            glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) buffer);
-            release_framebuffer ();
+            AtomicInt.set (ref invalidated, 1);
+        } else {
+            // Slow path, read pixels into the same framebuffer as for
+            // software rendering
+
+            if (!(DIRECT_FB_ACCESS in flags)) {
+                glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
+
+                var buffer = acquire_framebuffer ();
+                glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) buffer);
+                release_framebuffer ();
+            }
         }
 
         SDL.Video.GL.swap_window (window);

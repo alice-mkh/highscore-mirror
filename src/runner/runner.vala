@@ -8,6 +8,7 @@ public class Highscore.Runner : Object {
 
     public signal void stopped (string? error);
     public signal void redraw ();
+    public signal void dmabuf_data_changed ();
     public signal void loading_snapshot (Snapshot snapshot);
     public signal void rumble_indicators_changed ();
 
@@ -44,7 +45,10 @@ public class Highscore.Runner : Object {
     public int n_rumble_indicators { get; private set; }
 
     private SharedVideoBuffer video_buffer;
+    public DmabufUtils.Data? dmabuf_data { get; private set; }
     private double aspect_ratio;
+
+    private bool changing_render_mode;
 
     private File save_location;
     private File? combined_media_file;
@@ -124,10 +128,14 @@ public class Highscore.Runner : Object {
         input_buffer = new SharedInputBuffer (yield proxy.get_input_buffer ());
         video_buffer = new SharedVideoBuffer (yield proxy.get_video_buffer ());
 
+        proxy.render_mode_changed.connect (is_dmabuf => {
+            change_render_mode.begin (is_dmabuf);
+        });
+
         running = true;
 
         proxy.redraw.connect (() => {
-            if (redraw_idle_id > 0)
+            if (redraw_idle_id > 0 || changing_render_mode)
                 return;
 
             redraw_idle_id = Idle.add_once (handle_redraw);
@@ -164,10 +172,37 @@ public class Highscore.Runner : Object {
             handle_redraw ();
     }
 
+    private async void change_render_mode (bool is_dmabuf) {
+        changing_render_mode = true;
+
+        try {
+            if (is_dmabuf) {
+                int width, height, fourcc, offset, stride;
+                uint64 modifier;
+                int fd = unwrap_fd (yield proxy.get_video_dmabuf (
+                    out width, out height, out fourcc,
+                    out modifier, out offset, out stride
+                ));
+
+                dmabuf_data = {
+                    width, height, fourcc, modifier, offset, stride, fd
+                };
+            } else {
+                dmabuf_data = null;
+            }
+
+            dmabuf_data_changed ();
+        } catch (Error e) {
+            critical ("Failed to change video mode: %s", e.message); // TODO
+        }
+
+        changing_render_mode = false;
+    }
+
     private void handle_redraw () {
         redraw_idle_id = 0;
 
-        if (loading_state)
+        if (loading_state || changing_render_mode)
             return;
 
         video_buffer.lock ();
@@ -179,6 +214,17 @@ public class Highscore.Runner : Object {
 
         aspect_ratio = video_buffer.get_aspect_ratio ();
         flipped = video_buffer.get_flipped ();
+
+        if (dmabuf_data != null) {
+            video_buffer.unlock ();
+
+            texture = null;
+
+            if (!block_redraw)
+                redraw ();
+
+            return;
+        }
 
         var area = video_buffer.get_area ();
         var row_stride = video_buffer.get_row_stride ();

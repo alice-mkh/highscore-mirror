@@ -1,5 +1,7 @@
 shared_sources = files([
   'debug.vala',
+  'dmabuf-utils.c',
+  'dmabuf-utils.vala',
   'memfd-util.c',
   'platform-server-factory.vala',
   'shared-input-buffer.vala',
@@ -10,6 +12,7 @@ shared_sources = files([
 shared_deps = [
   config_dep,
   libhighscore,
+  dependency('egl'),
   dependency('epoxy'),
   dependency('gl'),
   valac.find_library('posix-ext', dirs: vapidir),

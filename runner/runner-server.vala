@@ -3,12 +3,14 @@
 [DBus (name = "app.drey.Highscore.Runner")]
 public class Highscore.RunnerServer : Object {
     public signal void redraw ();
+    public signal void render_mode_changed (bool dmabuf);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude);
     public signal void current_media_changed (uint media);
 
     private Runner runner;
     private SharedVideoBuffer video_buffer;
     private SharedInputBuffer input_buffer;
+    private DmabufUtils.Data? dmabuf_data;
 
     private CoreModule module;
 
@@ -30,6 +32,11 @@ public class Highscore.RunnerServer : Object {
         runner = new Runner (core, video_buffer, input_buffer, game_title);
 
         runner.redraw.connect (() => redraw ());
+
+        runner.set_dmabuf_data.connect (data => {
+            dmabuf_data = data;
+            render_mode_changed (data != null);
+        });
 
         runner.rumble.connect ((player, strong_magnitude, weak_magnitude) => {
             rumble (player, strong_magnitude, weak_magnitude);
@@ -71,6 +78,24 @@ public class Highscore.RunnerServer : Object {
 
     public async UnixInputStream get_video_buffer () throws Error {
         return wrap_fd (video_buffer.get_fd ());
+    }
+
+    public async UnixInputStream get_video_dmabuf (
+        out int width,
+        out int height,
+        out int fourcc,
+        out uint64 modifier,
+        out int offset,
+        out int stride
+    ) throws Error {
+        width = dmabuf_data.width;
+        height = dmabuf_data.height;
+        fourcc = dmabuf_data.fourcc;
+        modifier = dmabuf_data.modifier;
+        offset = dmabuf_data.offset;
+        stride = dmabuf_data.stride;
+
+        return wrap_fd (dmabuf_data.fd);
     }
 
     public async void stop () throws Error {
