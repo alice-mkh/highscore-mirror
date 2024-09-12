@@ -53,8 +53,8 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://github.com/gonetz/GLideN64.git",
-                    "branch" : "master"
+                    "url" : "https://github.com/alice-mkh/GLideN64.git",
+                    "branch" : "fix-2803"
                 }
             ]
         }
