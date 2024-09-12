@@ -36,7 +36,6 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         fd = unwrap_fd (stream);
 
         resize (0);
-        resize (metadata.size);
     }
 #endif
 
