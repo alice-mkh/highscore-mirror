@@ -10,14 +10,14 @@ namespace Highscore {
     [CCode (cname="highscore_create_bytes_real")]
     public extern Bytes create_bytes (void* data, size_t size);
 
-    public UnixInputStream wrap_fd (FileDescriptorBased fd_based) {
-        return new UnixInputStream (fd_based.get_fd (), false);
+    public UnixInputStream wrap_fd (int fd) {
+        return new UnixInputStream (fd, false);
     }
 
     public int unwrap_fd (UnixInputStream stream) {
         stream.close_fd = false;
 
-        var fd = stream.get_fd ();
+        int fd = stream.get_fd ();
 
         try {
             stream.close ();
