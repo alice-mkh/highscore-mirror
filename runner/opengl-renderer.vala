@@ -12,6 +12,9 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
     private SDL.Video.Window? window;
     private SDL.Video.GL.Context? context;
+    private GLuint framebuffer;
+    private GLuint texture;
+    private GLuint renderbuffer;
 
     private int width;
     private int height;
@@ -53,11 +56,6 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         SDL.Video.GL.set_attribute (CONTEXT_MAJOR_VERSION, major_version);
         SDL.Video.GL.set_attribute (CONTEXT_MINOR_VERSION, minor_version);
 
-        if ((flags | Hs.GLFlags.DEPTH) > 0)
-            SDL.Video.GL.set_attribute (DEPTH_SIZE, 16);
-        if ((flags | Hs.GLFlags.STENCIL) > 0)
-            SDL.Video.GL.set_attribute (STENCIL_SIZE, 8);
-
         SDL.init_subsystem (SDL.InitFlag.VIDEO);
     }
 
@@ -82,6 +80,59 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         this.width = (int) width;
         this.height = (int) height;
 
+        int w = this.width, h = this.height;
+
+        glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
+
+        glGenFramebuffers (1, (GLuint[]) &framebuffer);
+        glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
+
+        glGenTextures (1, (GLuint[]) &texture);
+
+        glBindTexture (GL_TEXTURE_2D, texture);
+        glTexStorage2D (GL_TEXTURE_2D, 1, GL_RGBA8, w, h);
+
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+        glFramebufferTexture2D (
+            GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0,
+            GL_TEXTURE_2D, texture, 0
+        );
+
+        if (DEPTH in flags) {
+            glGenRenderbuffers (1, (GLuint[]) &renderbuffer);
+
+            glBindRenderbuffer (GL_RENDERBUFFER, renderbuffer);
+            if (STENCIL in flags)
+                glRenderbufferStorage (GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, w, h);
+            else
+                glRenderbufferStorage (GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, w, h);
+            glBindRenderbuffer (GL_RENDERBUFFER, 0);
+
+            if (STENCIL in flags) {
+                glFramebufferRenderbuffer (
+                    GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT,
+                    GL_RENDERBUFFER, renderbuffer
+                );
+            } else {
+                glFramebufferRenderbuffer (
+                    GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT,
+                    GL_RENDERBUFFER, renderbuffer
+                );
+            }
+        } else {
+            renderbuffer = 0;
+        }
+
+        var status = glCheckFramebufferStatus (GL_FRAMEBUFFER);
+        if (status != GL_FRAMEBUFFER_COMPLETE)
+            critical ("Framebuffer not complete: %d", (int) status);
+
+        glBindTexture (GL_TEXTURE_2D, 0);
+
         glClearColor (0, 0, 0, 1);
         glClear (
             GL_COLOR_BUFFER_BIT |
@@ -95,6 +146,21 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void unrealize () {
+        if (texture > 0) {
+            glDeleteTextures (1, (GLuint[]) &texture);
+            texture = 0;
+        }
+
+        if (renderbuffer > 0) {
+            glDeleteRenderbuffers (1, (GLuint[]) &renderbuffer);
+            renderbuffer = 0;
+        }
+
+        if (framebuffer > 0) {
+            glDeleteFramebuffers (1, (GLuint[]) &framebuffer);
+            framebuffer = 0;
+        }
+
         window.destroy ();
         window = null;
         context = null;
@@ -102,7 +168,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public uint get_default_framebuffer () {
-        return 0;
+        return framebuffer;
     }
 
     public void* get_proc_address (string name) {
@@ -126,16 +192,11 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             return;
 
         if (!(DIRECT_FB_ACCESS in flags)) {
-            uint read_buffer = GL_FRONT;
-            glGetIntegerv (GL_READ_BUFFER, (GLint[]) &read_buffer);
+            glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
 
-            if (read_buffer == GL_BACK) {
-                var buffer = acquire_framebuffer ();
-                glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) buffer);
-                release_framebuffer ();
-            } else {
-                // The game is likely displaying garbage, so just show black screen
-            }
+            var buffer = acquire_framebuffer ();
+            glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) buffer);
+            release_framebuffer ();
         }
 
         SDL.Video.GL.swap_window (window);
