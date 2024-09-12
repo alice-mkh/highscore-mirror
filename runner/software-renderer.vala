@@ -35,12 +35,15 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         return buffer.get_pixels ();
     }
 
-    public bool run_frame () {
-        buffer.set_frame_data (format, area, row_stride, false);
-        return true;
+    // Frontend functions
+
+    public void start_frame () {
+        buffer.lock ();
     }
 
-    public bool lock_during_frame () {
+    public bool end_frame () {
+        buffer.set_frame_data (format, area, row_stride, false);
+        buffer.unlock ();
         return true;
     }
 }

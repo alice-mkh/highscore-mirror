@@ -184,25 +184,18 @@ public class Highscore.Runner : Object {
 
         scheduled_adjusts = new List<void*> ();
 
-        if (renderer != null && renderer.lock_during_frame ())
-            video_buffer.lock ();
+        if (renderer != null)
+            renderer.start_frame ();
 
         core.poll_input (state);
         core.run_frame ();
 
-        if (renderer != null) {
-            if (!renderer.lock_during_frame ())
-                video_buffer.lock ();
-
-            bool updated = renderer.run_frame ();
-
-            if (updated)
-                video_buffer.set_aspect_ratio (core.get_aspect_ratio ());
-
+        if (renderer != null && renderer.end_frame ()) {
+            video_buffer.lock ();
+            video_buffer.set_aspect_ratio (core.get_aspect_ratio ());
             video_buffer.unlock ();
 
-            if (updated)
-                redraw ();
+            redraw ();
         }
 
         uint8 channels = (uint8) core.get_channels ();

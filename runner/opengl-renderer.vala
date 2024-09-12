@@ -202,18 +202,21 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         SDL.Video.GL.swap_window (window);
     }
 
-    public bool run_frame () {
+    // Frontend functions
+
+    public void start_frame () {
+    }
+
+    public bool end_frame () {
         bool invalidated = AtomicInt.compare_and_exchange (ref this.invalidated, 1, 0);
 
         if (invalidated) {
             Hs.Rectangle area = { 0, 0, width, height };
+            buffer.lock ();
             buffer.set_frame_data (XRGB8888, area, width * 4, FLIPPED in flags);
+            buffer.unlock ();
         }
 
         return invalidated;
-    }
-
-    public bool lock_during_frame () {
-        return false;
     }
 }
