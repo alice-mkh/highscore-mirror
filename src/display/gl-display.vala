@@ -84,9 +84,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private int last_width;
     private int last_height;
 
-    private int last_widget_width;
-    private int last_widget_height;
-
     private bool context_recreated;
     private bool will_clear_snapshot;
 
@@ -324,9 +321,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (!result.visible)
                 continue;
 
-            int w = (int) Math.ceil (last_width * screen.area.size.width);
-            int h = (int) Math.ceil (last_height * screen.area.size.height);
-
             Graphene.Matrix mvp = {};
             mvp.init_identity ();
             mvp.scale (2, 2, 1);
@@ -344,7 +338,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             screen_set.setup_filter (platform_shader, screen.id);
 
             framebuffers[i].bind (GL_DRAW_FRAMEBUFFER);
-            glViewport (0, 0, w, h);
+            glViewport (0, 0, framebuffers[i].width, framebuffers[i].height);
 
             glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
             glClear (GL_COLOR_BUFFER_BIT);
@@ -361,6 +355,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private void draw_frame () {
         if (current_frame == null)
             return;
+
+        bool framebuffers_recreated = false;
 
         int widget_width = get_width () * scale_factor;
         int widget_height = get_height () * scale_factor;
@@ -400,15 +396,37 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (platform_filter_recreated || context_recreated)
             create_platform_filter ();
 
-        bool framebuffers_recreated = false;
+        if (frame_changed || context_recreated) {
+            if (last_frame != null && !context_recreated) {
+                for (int i = 0; i < screens.length; i++) {
+                    var tmp = last_framebuffers[i];
+                    last_framebuffers[i] = framebuffers[i];
+                    framebuffers[i] = tmp;
+                }
 
-        if (current_frame.width != last_width ||
-            current_frame.height != last_height ||
+                var tmp = last_texture;
+                last_texture = texture;
+                texture = tmp;
+            }
+
+            texture.bind ();
+            texture.upload (current_frame);
+            texture.unbind ();
+
+            if (context_recreated && last_frame != null) {
+                last_texture.bind ();
+                last_texture.upload (last_frame);
+                last_texture.unbind ();
+            }
+        }
+
+        if (texture.width != last_width ||
+            texture.height != last_height ||
             screens_changed ||
             filter_changed ||
             context_recreated) {
-            last_width = current_frame.width;
-            last_height = current_frame.height;
+            last_width = texture.width;
+            last_height = texture.height;
 
             for (int i = 0; i < screens.length; i++) {
                 var screen = screens[i];
@@ -441,13 +459,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         for (int i = 0; i < screens.length; i++) {
             var screen = screens[i];
-
-            int w = (int) Math.ceil (last_width * screen.area.size.width);
-            int h = (int) Math.ceil (last_height * screen.area.size.height);
-
             var result = layout_result[i];
+
             VideoFilter.ScreenSize size = {
-                w, h,
+                framebuffers[i].width, framebuffers[i].height,
                 (int) Math.ceil (result.width),
                 (int) Math.ceil (result.height)
             };
@@ -455,9 +470,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
 
         video_filter.resize (widget_width, widget_height, sizes);
-
-        last_widget_width = widget_width;
-        last_widget_height = widget_height;
 
         int[] indices = new int[screens.length];
         for (int i = 0; i < screens.length; i++)
@@ -470,30 +482,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 return 1;
             return 0;
         });
-
-        if (frame_changed || context_recreated) {
-            if (last_frame != null && !context_recreated) {
-                for (int i = 0; i < screens.length; i++) {
-                    var tmp = last_framebuffers[i];
-                    last_framebuffers[i] = framebuffers[i];
-                    framebuffers[i] = tmp;
-                }
-
-                var tmp = last_texture;
-                last_texture = texture;
-                texture = tmp;
-            }
-
-            texture.bind ();
-            texture.upload (current_frame);
-            texture.unbind ();
-
-            if (context_recreated && last_frame != null) {
-                last_texture.bind ();
-                last_texture.upload (last_frame);
-                last_texture.unbind ();
-            }
-        }
 
         draw_first_pass (texture, framebuffers, screens, layout_result);
 
@@ -786,8 +774,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         var builder = new Gdk.GLTextureBuilder ();
         builder.context = context;
         builder.format = R8G8B8X8;
-        builder.width = (int) Math.ceil (last_width * screen.area.size.width);
-        builder.height = (int) Math.ceil (last_height * screen.area.size.height);
+        builder.width = (int) Math.ceil (framebuffers[index].width);
+        builder.height = (int) Math.ceil (framebuffers[index].height);
         builder.id = framebuffers[index].get_texture_id ();
 
         return builder.build (null, null);
