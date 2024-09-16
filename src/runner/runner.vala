@@ -348,7 +348,11 @@ public class Highscore.Runner : Object {
         return true;
     }
 
-    public async void save_into_snapshot (Snapshot snapshot, string? name) throws Error requires (running) {
+    public async void save_into_snapshot (
+        Snapshot snapshot,
+        string? name,
+        ScreenshotProvider provider
+    ) throws Error requires (running) {
         // Save
         yield proxy.sync_save ();
         yield snapshot.save_data (save_location);
@@ -358,7 +362,8 @@ public class Highscore.Runner : Object {
         yield proxy.save_state (savestate_path);
 
         // Screenshot
-        snapshot.save_screenshot (texture);
+        var screenshot = provider.take_raw_screenshot ();
+        snapshot.save_screenshot (screenshot);
 
         // Metadata
         var platform_metadata = new SnapshotPlatformMetadata ();

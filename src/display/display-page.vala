@@ -246,7 +246,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     public async void save () {
         try {
-            yield snapshot_manager.save_snapshot (runner, MARK_AS_AUTOLOAD);
+            yield snapshot_manager.save_snapshot (runner, view, MARK_AS_AUTOLOAD);
             reset_autosave ();
         } catch (Error e) {
             critical ("Failed to save state: %s", e.message);
@@ -264,7 +264,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         try {
             stop_autosave ();
             yield runner.pause ();
-            yield snapshot_manager.save_snapshot (runner, AUTOMATIC);
+            yield snapshot_manager.save_snapshot (runner, view, AUTOMATIC);
             yield snapshot_manager.trim_autosaves ();
             yield runner.stop ();
             view.runner = null;
@@ -280,7 +280,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private async void save_and_reset () {
         try {
             stop_autosave ();
-            yield snapshot_manager.save_snapshot (runner, AUTOMATIC | MARK_AS_AUTOLOAD);
+            yield snapshot_manager.save_snapshot (
+                runner, view, AUTOMATIC | MARK_AS_AUTOLOAD
+            );
             yield snapshot_manager.trim_autosaves ();
             yield runner.reset ();
             update_autosave ();
@@ -293,7 +295,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     private async void auto_save () {
         try {
-            yield snapshot_manager.save_snapshot (runner, AUTOMATIC);
+            yield snapshot_manager.save_snapshot (runner, view, AUTOMATIC);
             yield snapshot_manager.trim_autosaves ();
         } catch (Error e) {
             critical ("Failed to save the game: %s", e.message);
@@ -307,7 +309,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private async void load (Snapshot snapshot, SnapshotList? snapshot_list) {
         if (snapshot_list == null || !snapshot_list.has_just_saved ()) {
             try {
-                yield snapshot_manager.save_snapshot (runner, AUTOMATIC);
+                yield snapshot_manager.save_snapshot (runner, view, AUTOMATIC);
             } catch (Error e) {
                 critical ("Failed to save before loading: %s", e.message);
 
@@ -726,7 +728,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     private void show_snapshots () {
-        var snapshot_list = new SnapshotList (snapshot_manager, runner);
+        var snapshot_list = new SnapshotList (snapshot_manager, view, runner);
 
         bind_property ("compact", snapshot_list, "compact", SYNC_CREATE);
 

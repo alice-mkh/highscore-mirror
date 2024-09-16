@@ -793,6 +793,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         return builder.build (null, null);
     }
 
+    public Gdk.Texture take_raw_screenshot () {
+        return current_frame;
+    }
+
     public Gdk.Texture take_screenshot () {
         var snapshot = new Gtk.Snapshot ();
 

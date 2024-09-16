@@ -7,6 +7,7 @@ public class Highscore.SnapshotList : Adw.Bin {
     public signal void preview (Snapshot? snapshot);
 
     public unowned SnapshotManager manager { get; construct; }
+    public unowned ScreenshotProvider provider { get; construct; }
     public unowned Runner runner { get; construct; }
     public bool compact { get; set; }
 
@@ -17,8 +18,8 @@ public class Highscore.SnapshotList : Adw.Bin {
 
     private unowned Snapshot? new_snapshot;
 
-    public SnapshotList (SnapshotManager manager, Runner runner) {
-        Object (manager: manager, runner: runner);
+    public SnapshotList (SnapshotManager manager, ScreenshotProvider provider, Runner runner) {
+        Object (manager: manager, provider: provider, runner: runner);
     }
 
     construct {
@@ -109,7 +110,9 @@ public class Highscore.SnapshotList : Adw.Bin {
 
     private async void save () {
         try {
-            new_snapshot = yield manager.save_snapshot (runner, MARK_AS_AUTOLOAD);
+            new_snapshot = yield manager.save_snapshot (
+                runner, provider, MARK_AS_AUTOLOAD
+            );
 
             /* Select the new snapshot */
             uint n = selection.get_n_items ();

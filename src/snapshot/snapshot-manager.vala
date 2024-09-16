@@ -99,14 +99,18 @@ public class Highscore.SnapshotManager : Object {
         return snapshot;
     }
 
-    public async Snapshot save_snapshot (Runner runner, SaveFlags flags) throws Error requires (!readonly) {
+    public async Snapshot save_snapshot (
+        Runner runner,
+        ScreenshotProvider provider,
+        SaveFlags flags
+    ) throws Error requires (!readonly) {
         var snapshot = create_snapshot ();
 
         string? name = null;
         if (!(AUTOMATIC in flags))
             name = make_name ();
 
-        yield runner.save_into_snapshot (snapshot, name);
+        yield runner.save_into_snapshot (snapshot, name, provider);
 
         snapshots.insert_sorted (
             snapshot, (CompareDataFunc<Object>) Snapshot.compare

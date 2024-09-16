@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameView : Adw.Bin {
+public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
     private const int CURSOR_HIDE_TIMEOUT = 1000;
 
     public bool secondary { get; set; }
@@ -292,6 +292,10 @@ public class Highscore.GameView : Adw.Bin {
 
     public void clear_snapshot (bool now) {
         display.clear_snapshot (now);
+    }
+
+    public Gdk.Texture take_raw_screenshot () {
+        return display.take_raw_screenshot ();
     }
 
     public Gdk.Texture take_screenshot () {

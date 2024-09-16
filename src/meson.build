@@ -232,6 +232,7 @@ highscore_sources = [
   'runner/runner-error.vala',
   'runner/runner-process.vala',
   'runner/runner-proxy.vala',
+  'runner/screenshot-provider.vala',
 
   'snapshot/snapshot.vala',
   'snapshot/snapshot-list.vala',
