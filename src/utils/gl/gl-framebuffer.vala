@@ -3,6 +3,9 @@
 using GL;
 
 public class Highscore.GLFramebuffer : Object {
+    public int width { get; private set; }
+    public int height { get; private set; }
+
     private GLuint fbo;
     private GLuint texture;
 
@@ -57,6 +60,9 @@ public class Highscore.GLFramebuffer : Object {
 
         glGenTextures (1, (GLuint[]) &texture);
         glBindTexture (GL_TEXTURE_2D, texture);
+
+        this.width = width;
+        this.height = height;
 
         glTexImage2D (
             GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0,

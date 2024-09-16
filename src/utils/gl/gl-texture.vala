@@ -3,6 +3,9 @@
 using GL;
 
 public class Highscore.GLTexture : Object {
+    public int width { get; private set; }
+    public int height { get; private set; }
+
     private GLuint tex;
 
     public GLTexture () {
@@ -56,13 +59,16 @@ public class Highscore.GLTexture : Object {
         size_t stride;
         var bytes = downloader.download_bytes (out stride);
 
+        width = texture.width;
+        height = texture.height;
+
         glPixelStorei (GL_UNPACK_ROW_LENGTH, (GLint) stride / pixel_size);
         glTexImage2D (
             GL_TEXTURE_2D,
             0,
             (GLint) internal_format,
-            texture.width,
-            texture.height,
+            width,
+            height,
             0,
             gl_format,
             GL_UNSIGNED_BYTE,
