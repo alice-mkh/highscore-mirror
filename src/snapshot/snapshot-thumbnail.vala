@@ -64,12 +64,6 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     private ScreenLayout screen_layout;
     private bool screen_layout_changed;
 
-    private int layout_width;
-    private int layout_height;
-
-    private int last_layout_width;
-    private int last_layout_height;
-
     private double aspect_ratio;
     private bool flipped;
 
@@ -191,11 +185,11 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 current_frame.width, current_frame.height, screens, out w, out h
             );
 
-            layout_width = (int) Math.ceil (w);
-            layout_height = (int) Math.ceil (h);
+            int layout_width = (int) Math.ceil (w);
+            int layout_height = (int) Math.ceil (h);
 
-            if (last_layout_width != layout_width ||
-                last_layout_height != layout_height ||
+            if (layout_width != framebuffer.width ||
+                layout_height != framebuffer.height ||
                 context_recreated) {
                 framebuffer.bind ();
                 framebuffer.create_texture (
@@ -204,9 +198,6 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 framebuffer.unbind ();
 
                 attach_buffers ();
-
-                last_layout_width = layout_width;
-                last_layout_height = layout_height;
             }
         }
 
@@ -214,11 +205,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             create_platform_filter ();
 
         var layout_result = screen_layout.layout (
-            {
-                layout_width,
-                layout_height,
-                0, 0, 0, 0,
-            },
+            { framebuffer.width, framebuffer.height, 0, 0, 0, 0, },
             (float) current_frame.width / current_frame.height,
             screens
         );
@@ -237,7 +224,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             context_recreated) {
             framebuffer.bind (GL_DRAW_FRAMEBUFFER);
 
-            glViewport (0, 0, layout_width, layout_height);
+            glViewport (0, 0, framebuffer.width, framebuffer.height);
 
             glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
             glClear (GL_COLOR_BUFFER_BIT);
@@ -262,11 +249,11 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 var transform = new Gsk.Transform ();
                 transform = transform.translate ({ -1, 1 });
                 transform = transform.scale (2, -2);
-                transform = transform.scale (1.0f / layout_width, 1.0f / layout_height);
+                transform = transform.scale (1.0f / framebuffer.width, 1.0f / framebuffer.height);
 
-                transform = transform.translate ({ layout_width / 2.0f, layout_height / 2.0f });
+                transform = transform.translate ({ framebuffer.width / 2.0f, framebuffer.height / 2.0f });
                 transform = transform.rotate (result.angle);
-                transform = transform.translate ({ -layout_width / 2.0f, -layout_height / 2.0f });
+                transform = transform.translate ({ -framebuffer.width / 2.0f, -framebuffer.height / 2.0f });
 
                 transform = transform.transform (result.transform);
                 transform = transform.scale (result.width, result.height);
@@ -314,10 +301,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         transform = transform.scale (2, 2);
 
         float widget_aspect_ratio = (float) widget_width / widget_height;
-        float layout_aspect_ratio = (float) layout_width / layout_height;
+        float layout_aspect_ratio = (float) framebuffer.width / framebuffer.height;
 
         layout_aspect_ratio *= (float) aspect_ratio;
-        layout_aspect_ratio /= (float) current_frame.width / current_frame.height;
+        layout_aspect_ratio /= (float) texture.width / texture.height;
 
         float w = 1, h = 1;
 
@@ -332,7 +319,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         var mvp = transform.to_matrix ();
 
         Graphene.Vec2 texture_size = {};
-        texture_size.init (layout_width, layout_height);
+        texture_size.init (framebuffer.width, framebuffer.height);
         shader.set_uniform_vec2 ("u_textureSize", texture_size);
         shader.set_uniform_matrix ("u_mvp", mvp);
 
