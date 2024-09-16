@@ -785,7 +785,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         var builder = new Gdk.GLTextureBuilder ();
         builder.context = context;
-        builder.format = R8G8B8A8_PREMULTIPLIED;
+        builder.format = R8G8B8X8;
         builder.width = (int) Math.ceil (last_width * screen.area.size.width);
         builder.height = (int) Math.ceil (last_height * screen.area.size.height);
         builder.id = framebuffers[index].get_texture_id ();

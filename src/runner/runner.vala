@@ -199,10 +199,10 @@ public class Highscore.Runner : Object {
                 gdk_format = R8G8B8;
                 break;
             case XRGB8888:
-                gdk_format = R8G8B8A8_PREMULTIPLIED;
+                gdk_format = R8G8B8X8;
                 break;
             case XRGB8888_REV:
-                gdk_format = B8G8R8A8_PREMULTIPLIED;
+                gdk_format = B8G8R8X8;
                 break;
             default:
                 assert_not_reached ();
