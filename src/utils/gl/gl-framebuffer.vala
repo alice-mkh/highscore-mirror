@@ -7,7 +7,7 @@ public class Highscore.GLFramebuffer : Object {
     public int height { get; private set; }
 
     private GLuint fbo;
-    private GLuint texture;
+    private GLTexture? texture;
 
     private bool texture_bound;
 
@@ -18,7 +18,7 @@ public class Highscore.GLFramebuffer : Object {
     ~GLFramebuffer () {
         glDeleteFramebuffers (1, (GLuint[]) &fbo);
 
-        glDeleteTextures (1, (GLuint[]) &texture);
+        texture = null;
     }
 
     public void bind (GLenum dest = GL_FRAMEBUFFER) {
@@ -28,24 +28,22 @@ public class Highscore.GLFramebuffer : Object {
     public void unbind (GLenum dest = GL_FRAMEBUFFER) {
         glBindFramebuffer (dest, 0);
 
-        if (texture_bound) {
-            glBindTexture (GL_TEXTURE_2D, 0);
-            texture_bound = false;
-        }
+        if (texture_bound)
+            unbind_texture ();
     }
 
     public void bind_texture () {
-        glBindTexture (GL_TEXTURE_2D, texture);
+        texture.bind ();
         texture_bound = true;
     }
 
     public void unbind_texture () {
-        glBindTexture (GL_TEXTURE_2D, 0);
+        texture.unbind ();
         texture_bound = false;
     }
 
     public uint get_texture_id () {
-        return texture;
+        return texture.get_id ();
     }
 
     public void create_texture (
@@ -55,11 +53,8 @@ public class Highscore.GLFramebuffer : Object {
         GLFilterMode mag_filter,
         GLWrapMode wrap
     ) {
-        if (texture > 0)
-            glDeleteTextures (1, (GLuint[]) &texture);
-
-        glGenTextures (1, (GLuint[]) &texture);
-        glBindTexture (GL_TEXTURE_2D, texture);
+        texture = new GLTexture ();
+        texture.bind ();
 
         this.width = width;
         this.height = height;
@@ -69,15 +64,13 @@ public class Highscore.GLFramebuffer : Object {
             GL_RGBA, GL_UNSIGNED_BYTE, null
         );
 
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, (GLint) min_filter.to_gl_enum ());
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, (GLint) mag_filter.to_gl_enum ());
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, (GLint) wrap.to_gl_enum ());
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, (GLint) wrap.to_gl_enum ());
+        texture.set_params (min_filter, mag_filter, wrap);
 
         glFramebufferTexture2D (
-            GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0
+            GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+            texture.get_id (), 0
         );
 
-        glBindTexture (GL_TEXTURE_2D, 0);
+        texture.unbind ();
     }
 }
