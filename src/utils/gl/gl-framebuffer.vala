@@ -56,21 +56,39 @@ public class Highscore.GLFramebuffer : Object {
         texture = new GLTexture ();
         texture.bind ();
 
-        this.width = width;
-        this.height = height;
-
-        glTexImage2D (
-            GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0,
-            GL_RGBA, GL_UNSIGNED_BYTE, null
-        );
-
+        texture.set_storage (width, height, GL_RGBA, GL_RGBA, GL_UNSIGNED_BYTE);
         texture.set_params (min_filter, mag_filter, wrap);
 
+        attach_texture (texture);
+
+        texture.unbind ();
+    }
+
+    public void attach_texture (GLTexture texture) {
+        width = texture.width;
+        height = texture.height;
+
+        texture.bind ();
         glFramebufferTexture2D (
             GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
             texture.get_id (), 0
         );
-
         texture.unbind ();
+
+        this.texture = texture;
+    }
+
+    public void release_texture () {
+        width = 0;
+        height = 0;
+
+        texture.bind ();
+        glFramebufferTexture2D (
+            GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+            0, 0
+        );
+        texture.unbind ();
+
+        texture = null;
     }
 }

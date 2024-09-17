@@ -77,6 +77,23 @@ public class Highscore.GLTexture : Object {
         glPixelStorei (GL_UNPACK_ROW_LENGTH, 0);
     }
 
+    public void set_storage (int width, int height, GLint internal_format, GLint format, GLint textype) {
+        this.width = width;
+        this.height = height;
+
+        glTexImage2D (
+            GL_TEXTURE_2D,
+            0,
+            internal_format,
+            width,
+            height,
+            0,
+            format,
+            textype,
+            null
+        );
+    }
+
     public void set_params (GLFilterMode min_filter, GLFilterMode mag_filter, GLWrapMode wrap) {
         glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, (GLint) wrap.to_gl_enum ());
         glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, (GLint) wrap.to_gl_enum ());
