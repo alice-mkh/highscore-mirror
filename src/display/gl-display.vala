@@ -39,7 +39,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
                     next_texture = runner.texture;
-                    will_advance_history = true;
 
                     if (will_clear_snapshot) {
                         set_screen_set (runner.screen_set);
@@ -57,7 +56,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
                     next_texture = runner.texture;
-                    will_advance_history = true;
 
                     frame_changed = true;
                 }
@@ -115,6 +113,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private FrameData? current_frame;
     private FrameData?[] frame_history;
     private bool will_advance_history;
+    private bool will_clear_history;
 
     private bool frame_changed;
 
@@ -417,8 +416,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             }
         }
 
-        if (frame_changed && will_advance_history)
+        if (frame_changed)
             advance_history ();
+
+        if (will_clear_history)
+            clear_history ();
 
         if (current_frame == null)
             return;
@@ -628,7 +630,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         platform_filter_changed = false;
         platform_filter_recreated = false;
         context_recreated = false;
-        will_advance_history = false;
+        will_clear_history = false;
     }
 
     private void transform_coords_do (
@@ -723,8 +725,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             flipped = snapshot.screenshot_flipped;
 
             next_texture = snapshot.get_screenshot ();
-            will_advance_history = false;
-            clear_history ();
+            will_clear_history = false;
 
             frame_changed = true;
         } catch (Error e) {
@@ -743,10 +744,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             flipped = runner.flipped;
 
             next_texture = runner.texture;
-            will_advance_history = false;
-            clear_history ();
 
             frame_changed = true;
+            will_clear_history = false;
 
             set_screen_set (runner.screen_set);
 
@@ -833,7 +833,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     public Gdk.Texture take_raw_screenshot () {
-        return next_texture;
+        if (runner == null)
+            return null;
+
+        return runner.texture;
     }
 
     public Gdk.Texture take_screenshot () {
