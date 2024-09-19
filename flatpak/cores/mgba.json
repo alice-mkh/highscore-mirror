@@ -5,6 +5,7 @@
         "-DENABLE_DEBUGGERS=OFF",
         "-DUSE_EDITLINE=OFF",
         "-DENABLE_GDB_STUB=OFF",
+        "-DUSE_FFMPEG=OFF",
         "-DUSE_ZLIB=OFF",
         "-DUSE_MINIZIP=OFF",
         "-DUSE_PNG=OFF",
