@@ -39,7 +39,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         this.flags = flags;
     }
 
-    public void realize () {
+    public bool realize () throws Error {
         SDL.Video.GL.ProfileType profile_type;
 
         switch (profile) {
@@ -61,9 +61,25 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         SDL.Video.GL.set_attribute (CONTEXT_MINOR_VERSION, minor_version);
 
         SDL.init_subsystem (SDL.InitFlag.VIDEO);
+
+        recreate_context (1, 1);
+
+        int version = Epoxy.gl_version ();
+
+        if (major_version * 10 + minor_version > version) {
+            unrealize ();
+
+            throw new Hs.GLContextError.INCOMPATIBLE_VERSION (
+                "Mismatching GL version: requested %d.%d, available %d.%d",
+                major_version, minor_version,
+                version / 10, version % 10
+            );
+        }
+
+        return true;
     }
 
-    public void set_size (uint width, uint height) {
+    private void recreate_context (uint width, uint height) {
         if (window != null) {
             window.destroy ();
             window = null;
@@ -83,6 +99,10 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         this.width = (int) width;
         this.height = (int) height;
+    }
+
+    public void set_size (uint width, uint height) {
+        recreate_context (width, height);
 
         int w = this.width, h = this.height;
 
