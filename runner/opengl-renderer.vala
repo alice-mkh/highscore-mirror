@@ -1,7 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 using GL;
-using EGL;
 
 public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     public signal void set_dmabuf_data (DmabufUtils.Data? data);
