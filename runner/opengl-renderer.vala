@@ -61,9 +61,13 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         SDL.Video.GL.set_attribute (CONTEXT_MINOR_VERSION, minor_version);
 
         SDL.init_subsystem (SDL.InitFlag.VIDEO);
+
+        recreate_context (1, 1);
+
+        print ("%d\n", Epoxy.gl_version());
     }
 
-    public void set_size (uint width, uint height) {
+    private void recreate_context (uint width, uint height) {
         if (window != null) {
             window.destroy ();
             window = null;
@@ -83,6 +87,10 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         this.width = (int) width;
         this.height = (int) height;
+    }
+
+    public void set_size (uint width, uint height) {
+        recreate_context (width, height);
 
         int w = this.width, h = this.height;
 
