@@ -62,7 +62,19 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         SDL.init_subsystem (SDL.InitFlag.VIDEO);
 
-        recreate_context (1, 1);
+        width = 1;
+        height = 1;
+
+        window = new SDL.Video.Window (
+            "Highscore OpenGL renderer",
+            0, 0, width, height,
+            SDL.Video.WindowFlags.OPENGL |
+            SDL.Video.WindowFlags.HIDDEN |
+            SDL.Video.WindowFlags.BORDERLESS
+        );
+
+        context = SDL.Video.GL.Context.create (window);
+        SDL.Video.GL.make_current (window, context);
 
         int version = Epoxy.gl_version ();
 
@@ -79,31 +91,11 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         return true;
     }
 
-    private void recreate_context (uint width, uint height) {
+    public void set_size (uint width, uint height) {
         this.width = (int) width;
         this.height = (int) height;
 
-        if (window == null) {
-            window = new SDL.Video.Window (
-                "Highscore OpenGL renderer",
-                0, 0, (int) width, (int) height,
-                SDL.Video.WindowFlags.OPENGL |
-                SDL.Video.WindowFlags.HIDDEN |
-                SDL.Video.WindowFlags.BORDERLESS
-            );
-
-            context = SDL.Video.GL.Context.create (window);
-        } else {
-            window.set_size (this.width, this.height);
-        }
-
-        SDL.Video.GL.make_current (window, context);
-    }
-
-    public void set_size (uint width, uint height) {
-        recreate_context (width, height);
-
-        int w = this.width, h = this.height;
+        window.set_size (this.width, this.height);
 
         glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
 
@@ -113,7 +105,11 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         glGenTextures (1, (GLuint[]) &texture);
         glBindTexture (GL_TEXTURE_2D, texture);
 
-        glTexImage2D (GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, null);
+        glTexImage2D (
+            GL_TEXTURE_2D, 0, GL_RGBA8,
+            this.width, this.height,
+            0, GL_RGBA, GL_UNSIGNED_BYTE, null
+        );
         glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
         glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
         glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
@@ -130,26 +126,25 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         );
 
         if (DEPTH in flags) {
-            glGenRenderbuffers (1, (GLuint[]) &renderbuffer);
-
-            glBindRenderbuffer (GL_RENDERBUFFER, renderbuffer);
-            if (STENCIL in flags)
-                glRenderbufferStorage (GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, w, h);
-            else
-                glRenderbufferStorage (GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, w, h);
-            glBindRenderbuffer (GL_RENDERBUFFER, 0);
+            GLenum format, attachment;
 
             if (STENCIL in flags) {
-                glFramebufferRenderbuffer (
-                    GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT,
-                    GL_RENDERBUFFER, renderbuffer
-                );
+                format = GL_DEPTH24_STENCIL8;
+                attachment = GL_DEPTH_STENCIL_ATTACHMENT;
             } else {
-                glFramebufferRenderbuffer (
-                    GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT,
-                    GL_RENDERBUFFER, renderbuffer
-                );
+                format = GL_DEPTH_COMPONENT24;
+                attachment = GL_DEPTH_ATTACHMENT;
             }
+
+            glGenRenderbuffers (1, (GLuint[]) &renderbuffer);
+            glBindRenderbuffer (GL_RENDERBUFFER, renderbuffer);
+            glRenderbufferStorage (GL_RENDERBUFFER, format, this.width, this.height);
+            glBindRenderbuffer (GL_RENDERBUFFER, 0);
+
+            glFramebufferRenderbuffer (
+                GL_FRAMEBUFFER, attachment,
+                GL_RENDERBUFFER, renderbuffer
+            );
         } else {
             renderbuffer = 0;
         }
