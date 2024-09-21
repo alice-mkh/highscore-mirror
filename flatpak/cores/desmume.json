@@ -9,7 +9,7 @@
         {
             "type" : "git",
             "url" : "https://github.com/alice-mkh/desmume.git",
-            "branch" : "highscore"
+            "branch" : "wip/alice/aarch64-test"
         }
     ]
 }
