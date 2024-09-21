@@ -18,11 +18,7 @@ highscore_dmabuf_utils_check_available (void)
   if (context == EGL_NO_CONTEXT)
     return FALSE;
 
-  if (epoxy_egl_version (display) < 14)
-    return FALSE;
-
-  if (epoxy_egl_version (display) < 15 &&
-      !epoxy_has_egl_extension (display, "EGL_KHR_image_base"))
+  if (epoxy_egl_version (display) < 15)
     return FALSE;
 
   if (!epoxy_has_egl_extension (display, "EGL_MESA_image_dma_buf_export"))
