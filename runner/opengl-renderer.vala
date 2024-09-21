@@ -80,25 +80,24 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     private void recreate_context (uint width, uint height) {
-        if (window != null) {
-            window.destroy ();
-            window = null;
-            context = null;
-        }
-
-        window = new SDL.Video.Window (
-            "Highscore OpenGL renderer",
-            0, 0, (int) width, (int) height,
-            SDL.Video.WindowFlags.OPENGL |
-            SDL.Video.WindowFlags.HIDDEN |
-            SDL.Video.WindowFlags.BORDERLESS
-        );
-
-        context = SDL.Video.GL.Context.create (window);
-        SDL.Video.GL.make_current (window, context);
-
         this.width = (int) width;
         this.height = (int) height;
+
+        if (window == null) {
+            window = new SDL.Video.Window (
+                "Highscore OpenGL renderer",
+                0, 0, (int) width, (int) height,
+                SDL.Video.WindowFlags.OPENGL |
+                SDL.Video.WindowFlags.HIDDEN |
+                SDL.Video.WindowFlags.BORDERLESS
+            );
+
+            context = SDL.Video.GL.Context.create (window);
+        } else {
+            window.set_size (this.width, this.height);
+        }
+
+        SDL.Video.GL.make_current (window, context);
     }
 
     public void set_size (uint width, uint height) {
