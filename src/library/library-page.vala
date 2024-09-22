@@ -125,6 +125,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
     private bool focusing_sidebar;
 
+    private Cancellable? rescan_cancellable;
+
     construct {
         settings = new Settings ("app.drey.Highscore");
 
@@ -308,6 +310,11 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             self.rescan.begin ();
         });
 
+        install_action ("library.cancel-rescan", null, widget => {
+            var self = widget as LibraryPage;
+            self.cancel_rescan ();
+        });
+
         install_action ("library.open-firmware-preferences", null, widget => {
             var self = widget as LibraryPage;
 
@@ -371,6 +378,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     }
 
     private void update_scan_progress (uint n_games, double scan_progress) {
+        if (rescan_cancellable == null || rescan_cancellable.is_cancelled ())
+            return;
+
         progress_label.label = ngettext (
             "Found %u game",
             "Found %u games",
@@ -381,12 +391,20 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     }
 
     private async void rescan () {
+        rescan_cancellable = new Cancellable ();
+
         var library = Library.get_instance ();
 
         progress_label.visible = true;
         update_scan_progress (0, 0);
 
         yield WidgetUtils.change_stack_child_by_name (loading_stack, "scanning");
+
+        if (rescan_cancellable.is_cancelled ()) {
+            loading_stack.visible_child_name = "content";
+            rescan_cancellable = null;
+            return;
+        }
 
         if (model_items_changed_id > 0) {
             model.disconnect (model_items_changed_id);
@@ -400,9 +418,20 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         grid_view.model = null;
         model = null;
 
-        yield library.rescan (update_scan_progress);
+        yield library.rescan (update_scan_progress, rescan_cancellable);
 
         show_games ();
+
+        rescan_cancellable = null;
+    }
+
+    private void cancel_rescan () {
+        if (rescan_cancellable == null)
+            return;
+
+        rescan_cancellable.cancel ();
+
+        progress_label.label = _("Cancelling…");
     }
 
     public void show_games () {
