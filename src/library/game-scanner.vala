@@ -18,7 +18,10 @@ public class Highscore.GameScanner : Object {
 
     private Gee.TreeSet<string> mime_types;
 
+    private List<File> found_files;
     private HashTable<string, GameParser> media_set_parsers;
+
+    private Mutex game_lock;
 
     public GameScanner (File library_dir, GameCallback game_cb, ProgressCallback progress_cb) {
         this.library_dir = library_dir;
@@ -31,12 +34,27 @@ public class Highscore.GameScanner : Object {
         n_files = 0;
         n_scanned = 0;
         n_games = 0;
+        found_files = new List<File> ();
         media_set_parsers = new HashTable<string, GameParser> (str_hash, str_equal);
 
         mime_types = PlatformRegister.get_register ().list_mime_types ();
 
-        scan_directory (library_dir, count_file);
-        scan_directory (library_dir, scan_file);
+        try {
+            var pool = new ThreadPool<File>.with_owned_data (
+                file => scan_file (file), (int) get_num_processors (), true
+            );
+
+            scan_directory (library_dir, count_file);
+
+            found_files.reverse ();
+
+            foreach (var file in found_files)
+                pool.add (file);
+
+            ThreadPool.free ((owned) pool, false, true);
+        } catch (ThreadError e) {
+            critical ("Thread error: %s", e.message);
+        }
 
         combine_media_sets ();
     }
@@ -96,14 +114,24 @@ public class Highscore.GameScanner : Object {
             return;
 
         n_files++;
+        found_files.prepend (file);
     }
 
-    private void scan_file (File file, FileInfo info) {
-        var content_type = info.get_content_type ();
-        var mime_type = ContentType.get_mime_type (content_type);
+    private void scan_file (File file) {
+        string mime_type;
 
-        if (!(mime_type in mime_types))
+        try {
+            var info = file.query_info (
+                FileAttribute.STANDARD_CONTENT_TYPE, NOFOLLOW_SYMLINKS
+            );
+            var content_type = info.get_content_type ();
+            mime_type = ContentType.get_mime_type (content_type);
+        } catch (Error e) {
+            critical (
+                "Failed to get MIME type from %s: %s", file.get_path (), e.message
+            );
             return;
+        }
 
         n_scanned++;
 
@@ -152,7 +180,9 @@ public class Highscore.GameScanner : Object {
         game.cover = LibraryUtils.find_cover (game, cancellable);
         n_games++;
 
+        game_lock.lock ();
         game_cb (game);
+        game_lock.unlock ();
     }
 
     private void report_progress () {
