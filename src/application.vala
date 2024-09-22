@@ -256,17 +256,11 @@ public class Highscore.Application : Adw.Application {
         if (LibraryUtils.has_library_dir ())
             yield load_games ();
 
-        new Thread<void> ("game-load-thread", () => {
-            try {
-                game = create_game_from_files (files);
-            } catch (Error e) {
-                error = e;
-            }
-
-            run_files.callback ();
-        });
-
-        yield;
+        try {
+            game = yield create_game_from_files (files);
+        } catch (Error e) {
+            error = e;
+        }
 
         if (!window.visible) {
             release ();
@@ -336,98 +330,132 @@ public class Highscore.Application : Adw.Application {
         yield run_game_standalone (game);
     }
 
-    private Game? create_game_from_files (File[] files) throws Error requires (files.length > 0) {
-        var library = Library.get_instance ();
+    private async Game? create_game_from_files (File[] files) throws Error requires (files.length > 0) {
+        Mutex mutex = {};
+
+        File main_file = files[0];
 
         Game game = null;
+        var media_set_parsers = new HashTable<string, GameParser> (str_hash, str_equal);
+        GameParser main_parser = null;
 
-        var info = files[0].query_info (
-            FileAttribute.STANDARD_CONTENT_TYPE,
-            NONE
+        var pool = new ThreadPool<File>.with_owned_data (
+            file => {
+                string mime_type;
+
+                try {
+                    var info = file.query_info (
+                        FileAttribute.STANDARD_CONTENT_TYPE,
+                        NONE
+                    );
+
+                    var content_type = info.get_content_type ();
+                    mime_type = ContentType.get_mime_type (content_type);
+                } catch (Error e) {
+                    critical (
+                        "Failed to get MIME type from %s: %s\n",
+                        file.get_path (), e.message
+                    );
+
+                    return;
+                }
+
+                var platforms = PlatformRegister.get_register ().list_platforms_for_mime_type (mime_type);
+
+                foreach (var platform in platforms) {
+                    try {
+                        var parser = GameParser.create (platform, file);
+
+                        if (parser.parse ()) {
+                            if (parser.get_incomplete ()) {
+                                mutex.lock ();
+
+                                if (parser.current_media in media_set_parsers) {
+                                    mutex.unlock ();
+                                    return;
+                                }
+
+                                if (file == main_file)
+                                    main_parser = parser;
+
+                                media_set_parsers[parser.current_media] = parser;
+                                mutex.unlock ();
+                                return;
+                            }
+
+                            var media = parser.create_media ();
+                            var local_game = parser.create_game ({ media });
+
+                            mutex.lock ();
+
+                            if (game == null && local_game != null)
+                                game = local_game;
+
+                            mutex.unlock ();
+
+                            return;
+                        }
+                    } catch (Error e) {
+                        critical (
+                            "Failed to parse the game %s: %s\n",
+                            file.get_path (), e.message
+                        );
+                        continue;
+                    }
+                }
+            }, int.min ((int) get_num_processors (), files.length), true
         );
 
-        var content_type = info.get_content_type ();
-        var mime_type = ContentType.get_mime_type (content_type);
+        foreach (var file in files)
+            pool.add (file);
 
-        var platforms = PlatformRegister.get_register ().list_platforms_for_mime_type (mime_type);
+        new Thread<void> ("wait-thread", () => {
+            ThreadPool.free ((owned) pool, false, true);
+            create_game_from_files.callback ();
+        });
 
-        foreach (var platform in platforms) {
-            if (game != null)
-                break;
+        yield;
 
-            Media[]? media = null;
-            string[]? media_set = null;
-            GameParser? first_parser = null;
+        if (main_parser != null) {
+            Media[] media = {};
 
-            foreach (var file in files) {
-                var parser = GameParser.create (platform, file);
+            var media_set = main_parser.get_media_set ();
+            foreach (var id in media_set) {
+                if (!(id in media_set_parsers)) {
+                    media += null;
+                    continue;
+                }
 
-                if (parser.parse ()) {
-                    var m = parser.create_media ();
-
-                    game = library.find_game_by_media (m);
-                    if (game != null)
-                        break;
-
-                    if (parser.get_incomplete ()) {
-                        if (media_set == null)
-                            media_set = parser.get_media_set ();
-
-                        if (media == null)
-                            media = new Media[media_set.length];
-
-                        for (int i = 0; i < media_set.length; i++) {
-                            if (media[i] == null && parser.current_media == media_set[i]) {
-                                media[i] = m;
-
-                                if (i == 0)
-                                    first_parser = parser;
-
-                                break;
-                            }
-                        }
-
-                        bool has_all_media = true;
-
-                        for (int i = 0; i < media.length; i++) {
-                            if (media[i] == null) {
-                                has_all_media = false;
-                                break;
-                            }
-                        }
-
-                        if (has_all_media) {
-                            game = first_parser.create_game (media);
-                            break;
-                        }
-                    } else {
-                        game = parser.create_game ({ m });
-                        break;
-                    }
+                try {
+                    media += media_set_parsers[id].create_media ();
+                } catch (Error e) {
+                    critical ("Failed to create media: %s", e.message);
                 }
             }
 
-            if (game == null && media_set != null) {
-                string[] missing_media = {};
+            string[] missing_media = {};
+            for (int i = 0; i < media.length; i++) {
+                if (media[i] == null)
+                    missing_media += _("disc %d").printf (i + 1);
+            }
 
-                for (int i = 0; i < media_set.length; i++) {
-                    if (media[i] == null)
-                        missing_media += _("disc %d").printf (i + 1);
-                }
-
+            if (missing_media.length > 0) {
                 var joined = string.joinv (", ", missing_media);
 
                 throw new RunGameError.MISSING_MEDIA (
                     _("Missing the following media: %s"), joined
                 );
             }
+
+            game = main_parser.create_game (media);
         }
 
         if (game == null)
             throw new RunGameError.NOT_A_GAME (_("Unsupported format"));
 
-        game.title = library.find_title (game) ?? game.default_title;
+        var library = Library.get_instance ();
 
+        game.title = library.find_title (game) ?? game.default_title;
         game.cover = LibraryUtils.find_cover (game, null);
 
         return game;
