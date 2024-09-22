@@ -58,7 +58,7 @@ public class Highscore.Library : Object {
         this.games_table = games_table;
     }
 
-    public async void rescan (ScanProgressCallback? callback) {
+    public async void rescan (ScanProgressCallback? callback, Cancellable? cancellable = null) {
         var settings = new Settings ("app.drey.Highscore");
         var library_path = settings.get_string ("library-dir");
         var library_dir = File.new_for_path (library_path);
@@ -77,8 +77,13 @@ public class Highscore.Library : Object {
             if (cache_dir.query_exists ()) {
                 try {
                     var enumerator = cache_dir.enumerate_children (
-                        FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+                        FileAttribute.STANDARD_NAME,
+                        FileQueryInfoFlags.NONE,
+                        cancellable
                     );
+
+                    if (cancellable.is_cancelled ())
+                        return;
 
                     for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ())
                         sizes += info.get_name ();
@@ -87,7 +92,7 @@ public class Highscore.Library : Object {
                 }
             }
 
-            var scanner = new GameScanner (library_dir, game => {
+            var scanner = new GameScanner (library_dir, cancellable, game => {
                 if (game.uid in new_games_table)
                     return;
 
@@ -132,6 +137,11 @@ public class Highscore.Library : Object {
             });
 
             scanner.scan ();
+
+            if (cancellable != null && cancellable.is_cancelled ()) {
+                rescan.callback ();
+                return;
+            }
 
             new_games.sort ((CompareDataFunc<Object>) Game.compare_id);
 
@@ -188,6 +198,9 @@ public class Highscore.Library : Object {
         });
 
         yield;
+
+        if (cancellable != null && cancellable.is_cancelled ())
+            return;
 
         model.set_games (new_games);
         games = new_games;

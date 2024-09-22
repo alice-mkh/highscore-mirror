@@ -23,14 +23,19 @@ public class Highscore.GameScanner : Object {
 
     private Mutex game_lock;
 
-    public GameScanner (File library_dir, GameCallback game_cb, ProgressCallback progress_cb) {
+    public GameScanner (
+        File library_dir,
+        Cancellable? cancellable,
+        GameCallback game_cb,
+        ProgressCallback progress_cb
+    ) {
         this.library_dir = library_dir;
+        this.cancellable = cancellable;
         this.game_cb = game_cb;
         this.progress_cb = progress_cb;
     }
 
     public void scan () {
-        cancellable = new Cancellable ();
         n_files = 0;
         n_scanned = 0;
         n_games = 0;
@@ -39,10 +44,19 @@ public class Highscore.GameScanner : Object {
 
         mime_types = PlatformRegister.get_register ().list_mime_types ();
 
+        if (cancellable != null && cancellable.is_cancelled ())
+            return;
+
         try {
             var pool = new ThreadPool<File>.with_owned_data (
                 file => scan_file (file), (int) get_num_processors (), true
             );
+
+            if (cancellable != null) {
+                cancellable.cancelled.connect (() => {
+                    ThreadPool.free ((owned) pool, true, false);
+                });
+            }
 
             scan_directory (library_dir, count_file);
 
@@ -51,16 +65,13 @@ public class Highscore.GameScanner : Object {
             foreach (var file in found_files)
                 pool.add (file);
 
-            ThreadPool.free ((owned) pool, false, true);
+            if (cancellable != null && !cancellable.is_cancelled ())
+                ThreadPool.free ((owned) pool, false, true);
         } catch (ThreadError e) {
             critical ("Thread error: %s", e.message);
         }
 
         combine_media_sets ();
-    }
-
-    public void stop () {
-        cancellable.cancel ();
     }
 
     private void scan_directory (File directory, ScanFunc func) {
@@ -93,7 +104,10 @@ public class Highscore.GameScanner : Object {
                 );
             }
 
-            if (info == null || cancellable.is_cancelled ())
+            if (info == null)
+                break;
+
+            if (cancellable != null && cancellable.is_cancelled ())
                 break;
 
             var name = info.get_name ();
@@ -120,9 +134,14 @@ public class Highscore.GameScanner : Object {
     private void scan_file (File file) {
         string mime_type;
 
+        if (cancellable != null && cancellable.is_cancelled ())
+            return;
+
         try {
             var info = file.query_info (
-                FileAttribute.STANDARD_CONTENT_TYPE, NOFOLLOW_SYMLINKS
+                FileAttribute.STANDARD_CONTENT_TYPE,
+                NOFOLLOW_SYMLINKS,
+                cancellable
             );
             var content_type = info.get_content_type ();
             mime_type = ContentType.get_mime_type (content_type);
@@ -168,6 +187,9 @@ public class Highscore.GameScanner : Object {
                 continue;
             }
         }
+
+        if (cancellable != null && cancellable.is_cancelled ())
+            return;
 
         add_game (game);
         report_progress ();

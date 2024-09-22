@@ -41,6 +41,9 @@ namespace Highscore.LibraryUtils {
         if (cover != null)
             return cover;
 
+        if (cancellable != null && cancellable.is_cancelled ())
+            return null;
+
         File? main_parent = null;
 
         foreach (var path in media.extra_paths) {
@@ -67,6 +70,9 @@ namespace Highscore.LibraryUtils {
     public File? find_cover_for_file (File file, Cancellable? cancellable) {
         var parent = file.get_parent ();
         if (parent == null)
+            return null;
+
+        if (cancellable != null && cancellable.is_cancelled ())
             return null;
 
         FileEnumerator enumerator;
