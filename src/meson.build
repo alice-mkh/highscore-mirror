@@ -46,6 +46,7 @@ highscore_sources = [
   'library/database-error.vala',
   'library/database-utils.vala',
   'library/game-cover.vala',
+  'library/game-loader.vala',
   'library/game-scanner.vala',
   'library/library.vala',
   'library/library-grid-item.vala',
