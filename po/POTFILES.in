@@ -27,7 +27,6 @@ src/gamepad/gamepad-mapping-view.vala
 src/gamepad/gamepad-type.vala
 src/gtk/help-overlay.ui
 src/library/library-grid-item.ui
-src/library/library-loader.vala
 src/library/library-page.ui
 src/library/library-page.vala
 src/library/properties-dialog.ui
