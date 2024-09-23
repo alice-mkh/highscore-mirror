@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-09-22 19:30+0000\n"
-"PO-Revision-Date: 2024-09-23 15:49+0800\n"
+"POT-Creation-Date: 2024-09-23 07:50+0000\n"
+"PO-Revision-Date: 2024-09-23 15:53+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -1167,13 +1167,13 @@ msgstr "所有游戏"
 msgid "Firmware Missing"
 msgstr "缺少固件"
 
-#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:94
+#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:100
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "找到 %u 个游戏"
 
-#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:86
+#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:92
 msgid "Cancelling…"
 msgstr "正在取消…"
 
@@ -2030,7 +2030,7 @@ msgid "Filter"
 msgstr "滤镜"
 
 #: src/preferences/preferences-general-page.vala:50
-#: src/welcome/welcome-library-page.vala:37
+#: src/welcome/welcome-library-page.vala:39
 msgid "Select Library Folder"
 msgstr "选择游戏库文件夹"
 
@@ -2174,7 +2174,11 @@ msgstr "选择(_S)"
 msgid "Library Scanned"
 msgstr "游戏库已扫描"
 
-#: src/welcome/welcome-library-page.vala:70
+#: src/welcome/welcome-library-page.ui:93
+msgid "_Change Folder"
+msgstr "更改文件夹(_C)"
+
+#: src/welcome/welcome-library-page.vala:74
 #, c-format
 msgid "Found %u games"
 msgstr "找到 %u 个游戏"
