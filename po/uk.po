@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-09-02 12:43+0000\n"
-"PO-Revision-Date: 2024-09-02 21:37+0300\n"
+"POT-Creation-Date: 2024-09-23 07:50+0000\n"
+"PO-Revision-Date: 2024-09-23 19:05+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -217,7 +217,7 @@ msgstr "Визначає, чи слід показувати гру у книж�
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
-#: src/library/library-page.ui:112 src/main-window.ui:6 src/main-window.vala:58
+#: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:61
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "Highscore"
@@ -277,7 +277,7 @@ msgstr ""
 "Визначає, чи слід завантажувати останній збережений стан при запуску гри."
 
 #: data/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:170 src/snapshot/snapshot-row.vala:92
+#: src/snapshot/snapshot-manager.vala:174 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "Автозбереження"
 
@@ -572,8 +572,8 @@ msgstr "Бібліотека"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
 #: src/display/overlay-menu/overlay-menu.vala:40
-#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
-#: src/library/library-page.vala:592
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:618
+#: src/library/library-page.vala:621
 msgid "Back"
 msgstr "Назад"
 
@@ -610,85 +610,85 @@ msgid "_Properties"
 msgstr "В_ластивості"
 
 #: src/display/display-page.ui:344 src/display/display-page.ui:384
-#: src/library/library-page.ui:310 src/standalone-window.ui:94
+#: src/library/library-page.ui:322 src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "_Налаштування"
 
-#: src/display/display-page.ui:378 src/library/library-page.ui:298
+#: src/display/display-page.ui:378 src/library/library-page.ui:310
 #: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "_Відкрити гру"
 
-#: src/display/display-page.ui:388 src/library/library-page.ui:314
+#: src/display/display-page.ui:388 src/library/library-page.ui:326
 #: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-#: src/display/display-page.ui:392 src/library/library-page.ui:318
+#: src/display/display-page.ui:392 src/library/library-page.ui:330
 #: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
 
-#: src/display/display-page.vala:302
+#: src/display/display-page.vala:308
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Не вдалося зберегти гру: %s"
 
-#: src/display/display-page.vala:315
+#: src/display/display-page.vala:321
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
-#: src/display/display-page.vala:336 src/display/display-page.vala:572
+#: src/display/display-page.vala:342 src/display/display-page.vala:578
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:477 src/display/display-page.vala:548
+#: src/display/display-page.vala:483 src/display/display-page.vala:554
 #: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:478
+#: src/display/display-page.vala:484
 msgid "No matching core found"
 msgstr "Не знайдено відповідного ядра"
 
-#: src/display/display-page.vala:495 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:501 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:534
+#: src/display/display-page.vala:540
 msgid "Missing Firmware"
 msgstr "Немає мікропрограми"
 
-#: src/display/display-page.vala:535
+#: src/display/display-page.vala:541
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Встановіть мікропрограму %s, щоб почати гру"
 
-#: src/display/display-page.vala:537
+#: src/display/display-page.vala:543
 msgid "Install _Firmware"
 msgstr "Встановити _мікропрограму"
 
-#: src/display/display-page.vala:549
+#: src/display/display-page.vala:555
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:578
+#: src/display/display-page.vala:584
 msgid "Failed to reset the game"
 msgstr "Не вдалося скинути гру"
 
-#: src/display/display-page.vala:657 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:663 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:659 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:665 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:683 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:689 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -696,13 +696,13 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:718
+#: src/display/display-page.vala:724
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
 #: src/display/overlay-menu/overlay-menu.vala:39
-#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:585
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:614
 #: src/platforms/atari-2600/atari-2600-controls.vala:119
 #: src/platforms/atari-7800/atari-7800-controls.vala:66
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
@@ -1115,6 +1115,20 @@ msgctxt "shortcut window"
 msgid "Quit App"
 msgstr "Вийти з програми"
 
+#: src/library/game-loader.vala:110
+#, c-format
+msgid "disc %d"
+msgstr "диск %d"
+
+#: src/library/game-loader.vala:117
+#, c-format
+msgid "Missing the following media: %s"
+msgstr "Не вистачає таких носіїв: %s"
+
+#: src/library/game-loader.vala:125
+msgid "Unsupported format"
+msgstr "Непідтримуваний формат"
+
 #: src/library/library-grid-item.ui:40
 msgid "_Open in New Window"
 msgstr "_Відкрити у новому вікні"
@@ -1123,39 +1137,46 @@ msgstr "_Відкрити у новому вікні"
 msgid "Scanning…"
 msgstr "Сканування…"
 
-#: src/library/library-page.ui:147
+#: src/library/library-page.ui:72 src/library/properties-dialog.vala:69
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:347
+#: src/snapshot/snapshot-row.vala:37 src/welcome/welcome-library-page.ui:64
+msgid "_Cancel"
+msgstr "_Скасувати"
+
+#: src/library/library-page.ui:159
 msgid "Show Sidebar"
 msgstr "Показати бічну панель"
 
-#: src/library/library-page.ui:165
+#: src/library/library-page.ui:177
 msgid "Search"
 msgstr "Пошук"
 
-#: src/library/library-page.ui:179
+#: src/library/library-page.ui:191
 msgid "Search games"
 msgstr "Пошук ігор"
 
-#: src/library/library-page.ui:198 src/library/library-page.ui:237
+#: src/library/library-page.ui:210 src/library/library-page.ui:249
 msgid "No Games Found"
 msgstr "Не знайдено жодної гри"
 
-#: src/library/library-page.ui:199
+#: src/library/library-page.ui:211
 msgid "Add some games to your library"
 msgstr "Додайте якісь ігри до вашої бібліотеки"
 
-#: src/library/library-page.ui:210
+#: src/library/library-page.ui:222
 msgid "Open Library Folder"
 msgstr "Відкрити теку бібліотеки"
 
-#: src/library/library-page.ui:238
+#: src/library/library-page.ui:250
 msgid "Try a different search"
 msgstr "Спробувати інші критерії пошуку"
 
-#: src/library/library-page.ui:304
+#: src/library/library-page.ui:316
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:469
+#: src/library/library-page.vala:21 src/library/library-page.vala:498
 #: src/application.vala:171
 msgid "All Games"
 msgstr "Усі ігри"
@@ -1164,7 +1185,7 @@ msgstr "Усі ігри"
 msgid "Firmware Missing"
 msgstr "Бракує мікропрограми"
 
-#: src/library/library-page.vala:375 src/welcome/welcome-library-page.vala:70
+#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:100
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1173,12 +1194,17 @@ msgstr[1] "Знайдено %u гри"
 msgstr[2] "Знайдено %u ігор"
 msgstr[3] "Знайдено %u гру"
 
-#: src/library/library-page.vala:459
+#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:92
+#| msgid "Scanning…"
+msgid "Cancelling…"
+msgstr "Скасування…"
+
+#: src/library/library-page.vala:488
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Суфікси назв файлів гри: %s"
 
-#: src/library/library-page.vala:591
+#: src/library/library-page.vala:620
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
@@ -1219,13 +1245,6 @@ msgstr "Змінити заголовок"
 #: src/library/properties-dialog.vala:66
 msgid "Enter a new title for this game"
 msgstr "Введіть нову назву для цієї гри"
-
-#: src/library/properties-dialog.vala:69
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:347
-#: src/snapshot/snapshot-row.vala:37
-msgid "_Cancel"
-msgstr "_Скасувати"
 
 #: src/library/properties-dialog.vala:70 src/snapshot/snapshot-row.ui:85
 #: src/snapshot/snapshot-row.vala:38
@@ -2034,7 +2053,7 @@ msgid "Filter"
 msgstr "Фільтр"
 
 #: src/preferences/preferences-general-page.vala:50
-#: src/welcome/welcome-library-page.vala:30
+#: src/welcome/welcome-library-page.vala:39
 msgid "Select Library Folder"
 msgstr "Виберіть теку бібліотеки"
 
@@ -2075,8 +2094,8 @@ msgstr "Збережіть знімок, щоб почати"
 msgid "_New Snapshot"
 msgstr "_Новий знімок"
 
-#: src/snapshot/snapshot-manager.vala:188
-#: src/snapshot/snapshot-manager.vala:220
+#: src/snapshot/snapshot-manager.vala:192
+#: src/snapshot/snapshot-manager.vala:224
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Новий знімок %s"
@@ -2174,11 +2193,15 @@ msgstr "Виберіть теку бібліотеки, щоб продовжи�
 msgid "_Select"
 msgstr "_Вибрати"
 
-#: src/welcome/welcome-library-page.ui:77
+#: src/welcome/welcome-library-page.ui:89
 msgid "Library Scanned"
 msgstr "Виконано сканування бібліотеки"
 
-#: src/welcome/welcome-library-page.vala:61
+#: src/welcome/welcome-library-page.ui:93
+msgid "_Change Folder"
+msgstr "З_мінити теку"
+
+#: src/welcome/welcome-library-page.vala:74
 #, c-format
 msgid "Found %u games"
 msgstr "Знайдено %u ігор"
@@ -2216,48 +2239,34 @@ msgstr "Відкрити гру"
 msgid "Failed to open file: %s"
 msgstr "Не вдалося відкрити файл: %s"
 
-#: src/application.vala:286
+#: src/application.vala:281
 msgid "No matching platform found"
 msgstr "Не знайдено відповідної платформи"
 
-#: src/application.vala:415
-#, c-format
-msgid "disc %d"
-msgstr "диск %d"
-
-#: src/application.vala:421
-#, c-format
-msgid "Missing the following media: %s"
-msgstr "Не вистачає таких носіїв: %s"
-
-#: src/application.vala:427
-msgid "Unsupported format"
-msgstr "Непідтримуваний формат"
-
-#: src/application.vala:438
+#: src/application.vala:337
 msgid "Alice Mikhaylenko"
 msgstr "Еліс Михайленко"
 
-#: src/application.vala:444
+#: src/application.vala:343
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 
-#: src/application.vala:449
+#: src/application.vala:348
 msgid "_Chat"
 msgstr "_Обговорення"
 
-#: src/application.vala:467
+#: src/application.vala:366
 #, c-format
 msgid "%s Shader"
 msgstr "Шейдер %s"
 
-#: src/application.vala:482
+#: src/application.vala:381
 #, c-format
 msgid "By %s"
 msgstr "Автор: %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:490
+#: src/application.vala:389
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "Шейдери виправлення кольорів GBC, GBA, NDS"
 
