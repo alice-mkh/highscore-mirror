@@ -13,7 +13,7 @@
             <property name="transition-type">crossfade</property>
             <property name="halign">start</property>
             <property name="valign">center</property>
-            <property name="margin-start">18</property>
+            <property name="margin-start">12</property>
             <property name="child">
               <object class="GtkButton" id="prev_button">
                 <property name="icon-name">go-previous-symbolic</property>
@@ -33,13 +33,13 @@
             <property name="transition-type">crossfade</property>
             <property name="halign">end</property>
             <property name="valign">center</property>
-            <property name="margin-end">18</property>
+            <property name="margin-end">12</property>
             <property name="child">
               <object class="GtkButton" id="next_button">
                 <property name="icon-name">go-next-symbolic</property>
                 <property name="tooltip-text" translatable="yes">Next</property>
                 <property name="action-name">welcome.next-page</property>
-                <style>
+]                <style>
                   <class name="circular"/>
                   <class name="suggested-action"/>
                   <class name="welcome-page-button"/>
