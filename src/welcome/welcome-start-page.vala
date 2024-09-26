@@ -7,7 +7,5 @@ public class Highscore.WelcomeStartPage : WelcomePage {
 
     construct {
         status_page.icon_name = Config.APPLICATION_ID;
-
-        block_next = true;
     }
 }

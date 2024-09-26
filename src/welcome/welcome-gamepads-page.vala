@@ -46,8 +46,6 @@ public class Highscore.WelcomeGamepadsPage : WelcomePage {
     private unowned Gtk.ListBox gamepads_list;
 
     construct {
-        block_next = true;
-
         // FIXME: Stop using status page here
         var swindow = status_page.get_first_child () as Gtk.ScrolledWindow;
         swindow.vadjustment.value_changed.connect (() => {

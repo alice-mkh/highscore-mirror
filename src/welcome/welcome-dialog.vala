@@ -2,7 +2,6 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/welcome/welcome-dialog.ui")]
 public class Highscore.WelcomeDialog : Adw.Dialog {
-    public bool block_next { get; set; }
     public bool block_prev { get; set; }
 
     [GtkChild]
@@ -16,15 +15,10 @@ public class Highscore.WelcomeDialog : Adw.Dialog {
         bindings = new BindingGroup ();
 
         bindings.bind (
-            "block-next", this,
-            "block-next", SYNC_CREATE
-        );
-        bindings.bind (
             "block-prev", this,
             "block-prev", SYNC_CREATE
         );
 
-        notify["block-next"].connect (update_navigation);
         notify["block-prev"].connect (update_navigation);
 
         notify_visible_child_cb ();
@@ -35,12 +29,6 @@ public class Highscore.WelcomeDialog : Adw.Dialog {
             var self = widget as WelcomeDialog;
 
             self.previous_page ();
-        });
-
-        install_action ("welcome.next-page", null, widget => {
-            var self = widget as WelcomeDialog;
-
-            self.next_page ();
         });
 
         install_action ("welcome.close", null, widget => {
@@ -60,9 +48,8 @@ public class Highscore.WelcomeDialog : Adw.Dialog {
         bool has_next = index != Gtk.INVALID_LIST_POSITION && index < n - 1;
 
         action_set_enabled ("welcome.prev-page", has_prev && !block_prev);
-        action_set_enabled ("welcome.next-page", has_next && !block_next);
 
-        can_close = !has_next && !block_next && !block_prev;
+        can_close = !has_next && !block_prev;
     }
 
     [GtkCallback]

@@ -16,10 +16,6 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
 
     private bool dir_selected;
 
-    construct {
-        block_next = true;
-    }
-
     static construct {
         install_action ("welcome.select-library-dir", null, widget => {
             var page = widget as WelcomeLibraryPage;
@@ -54,7 +50,6 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
         }
 
         block_prev = true;
-        block_next = true;
 
         var settings = new Settings ("app.drey.Highscore");
         settings.set_string ("library-dir", folder.get_path ());
@@ -69,16 +64,12 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
 
         if (scan_cancellable.is_cancelled ()) {
             stack.visible_child_name = dir_selected ? "done" : "select-dir";
-            block_next = !dir_selected;
         } else {
             done_page.description = _("Found %u games").printf (n_games);
             stack.visible_child_name = "done";
-            block_next = false;
 
             dir_selected = true;
         }
-
-        block_prev = false;
 
         scan_cancellable = null;
     }

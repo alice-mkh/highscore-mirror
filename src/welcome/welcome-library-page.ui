@@ -88,14 +88,31 @@
                 <property name="icon-name">folder-symbolic</property>
                 <property name="title" translatable="yes">Library Scanned</property>
                 <property name="child">
-                  <object class="GtkButton">
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">12</property>
                     <property name="halign">center</property>
-                    <property name="label" translatable="yes">_Change Folder</property>
-                    <property name="use-underline">True</property>
-                    <property name="action-name">welcome.select-library-dir</property>
-                    <style>
-                      <class name="pill"/>
-                    </style>
+                    <child>
+                      <object class="GtkButton">
+                        <property name="label" translatable="yes">_Continue</property>
+                        <property name="use-underline">True</property>
+                        <property name="action-name">welcome.continue</property>
+                        <style>
+                          <class name="suggested-action"/>
+                          <class name="pill"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton">
+                        <property name="label" translatable="yes">_Change Folder</property>
+                        <property name="use-underline">True</property>
+                        <property name="action-name">welcome.select-library-dir</property>
+                        <style>
+                          <class name="pill"/>
+                        </style>
+                      </object>
+                    </child>
                   </object>
                 </property>
               </object>
