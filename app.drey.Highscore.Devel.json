@@ -9,13 +9,12 @@
     "desktop-file-name-suffix" : " (Rewrite)",
     "command" : "highscore",
     "finish-args" : [
-        "--share=network",
         "--share=ipc",
         "--socket=fallback-x11",
         "--device=dri",
         "--socket=wayland",
         "--socket=pulseaudio",
-        "--device=all",
+        "--device=input",
         "--filesystem=home"
     ],
     "build-options" : {
