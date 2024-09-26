@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-09-23 07:50+0000\n"
-"PO-Revision-Date: 2024-09-23 15:53+0800\n"
+"POT-Creation-Date: 2024-09-26 01:44+0000\n"
+"PO-Revision-Date: 2024-09-26 12:27+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -281,6 +281,7 @@ msgstr "用于游戏的滤镜。"
 
 #: data/app.drey.Highscore.gschema.xml:36
 #: src/preferences/preferences-input-page.ui:11
+#: src/welcome/welcome-gamepads-page.ui:12
 msgid "Gamepads"
 msgstr "游戏手柄"
 
@@ -1167,13 +1168,13 @@ msgstr "所有游戏"
 msgid "Firmware Missing"
 msgstr "缺少固件"
 
-#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:100
+#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "找到 %u 个游戏"
 
-#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:92
+#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "正在取消…"
 
@@ -2030,7 +2031,7 @@ msgid "Filter"
 msgstr "滤镜"
 
 #: src/preferences/preferences-general-page.vala:50
-#: src/welcome/welcome-library-page.vala:39
+#: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "选择游戏库文件夹"
 
@@ -2146,17 +2147,28 @@ msgstr "双立方"
 msgid "Smooth"
 msgstr "平滑"
 
-#: src/welcome/welcome-dialog.ui:20
+#: src/welcome/welcome-dialog.ui:22
 msgid "Previous"
 msgstr "上页"
-
-#: src/welcome/welcome-dialog.ui:40
-msgid "Next"
-msgstr "下页"
 
 #: src/welcome/welcome-finish-page.ui:9
 msgid "All Done"
 msgstr "全部完成"
+
+#: src/welcome/welcome-gamepads-page.ui:13
+msgid "Connect your gamepads"
+msgstr "连接您的游戏手柄"
+
+#: src/welcome/welcome-gamepads-page.ui:35
+msgid "_Skip"
+msgstr "跳过(_S)"
+
+#: src/welcome/welcome-gamepads-page.ui:47
+#: src/welcome/welcome-library-page.ui:97
+#: src/welcome/welcome-platforms-page.ui:20
+#: src/welcome/welcome-start-page.ui:11
+msgid "_Continue"
+msgstr "继续(_C)"
 
 #: src/welcome/welcome-library-page.ui:15
 msgid "Set Library Folder"
@@ -2174,22 +2186,28 @@ msgstr "选择(_S)"
 msgid "Library Scanned"
 msgstr "游戏库已扫描"
 
-#: src/welcome/welcome-library-page.ui:93
+#: src/welcome/welcome-library-page.ui:108
 msgid "_Change Folder"
 msgstr "更改文件夹(_C)"
 
-#: src/welcome/welcome-library-page.vala:74
+#: src/welcome/welcome-library-page.vala:68
 #, c-format
 msgid "Found %u games"
 msgstr "找到 %u 个游戏"
 
+#: src/welcome/welcome-platforms-page.ui:12
+msgid "Platforms"
+msgstr "平台"
+
+#: src/welcome/welcome-platforms-page.ui:13
+msgid ""
+"Highscore lets you play games from the following platforms with the matching "
+"game file extensions"
+msgstr "高分榜使用匹配的游戏文件扩展可让您游玩来自下列平台的游戏"
+
 #: src/welcome/welcome-start-page.ui:8
 msgid "Welcome to Highscore"
 msgstr "欢迎使用高分榜"
-
-#: src/welcome/welcome-start-page.ui:11
-msgid "_Continue"
-msgstr "继续(_C)"
 
 #: src/application.vala:33
 msgid "Launch the game with specified uid"
@@ -2264,6 +2282,9 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Next"
+#~ msgstr "下页"
 
 #, c-format
 #~ msgid "%s (%s Filter)"
@@ -2464,9 +2485,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Cancel"
 #~ msgstr "取消"
-
-#~ msgid "Skip"
-#~ msgstr "跳过"
 
 #, c-format
 #~ msgid "Testing %s"
