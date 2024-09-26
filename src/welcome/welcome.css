@@ -8,6 +8,6 @@
   opacity: .75;
 }
 
-.gamepads viewport {
+.welcome-padded-page > scrolledwindow > viewport {
   padding-top: 50px;
 }

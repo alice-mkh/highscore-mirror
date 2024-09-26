@@ -80,12 +80,4 @@ public class Highscore.WelcomeGamepadsPage : WelcomePage {
         if (gamepads.n_items > 0)
             has_gamepads = true;
     }
-
-    static construct {
-        install_action ("welcome.continue", null, widget => {
-            var self = widget as WelcomeGamepadsPage;
-
-            self.next_page ();
-        });
-    }
 }

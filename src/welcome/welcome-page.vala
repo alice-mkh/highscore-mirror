@@ -5,4 +5,12 @@ public class Highscore.WelcomePage : Adw.Bin {
 
     public bool block_next { get; set; }
     public bool block_prev { get; set; }
+
+    static construct {
+        install_action ("welcome.continue", null, widget => {
+            var self = widget as WelcomePage;
+
+            self.next_page ();
+        });
+    }
 }

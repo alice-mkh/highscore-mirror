@@ -10,12 +10,4 @@ public class Highscore.WelcomeStartPage : WelcomePage {
 
         block_next = true;
     }
-
-    static construct {
-        install_action ("welcome.continue", null, widget => {
-            var self = widget as WelcomeStartPage;
-
-            self.next_page ();
-        });
-    }
 }
