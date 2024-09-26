@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-09-23 07:50+0000\n"
-"PO-Revision-Date: 2024-09-23 19:05+0300\n"
+"POT-Creation-Date: 2024-09-26 01:44+0000\n"
+"PO-Revision-Date: 2024-09-26 13:36+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -295,6 +295,7 @@ msgstr "Фільтр для ігор."
 
 #: data/app.drey.Highscore.gschema.xml:36
 #: src/preferences/preferences-input-page.ui:11
+#: src/welcome/welcome-gamepads-page.ui:12
 msgid "Gamepads"
 msgstr "Ігрові пульти"
 
@@ -1185,7 +1186,7 @@ msgstr "Усі ігри"
 msgid "Firmware Missing"
 msgstr "Бракує мікропрограми"
 
-#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:100
+#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1194,8 +1195,7 @@ msgstr[1] "Знайдено %u гри"
 msgstr[2] "Знайдено %u ігор"
 msgstr[3] "Знайдено %u гру"
 
-#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:92
-#| msgid "Scanning…"
+#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "Скасування…"
 
@@ -2053,7 +2053,7 @@ msgid "Filter"
 msgstr "Фільтр"
 
 #: src/preferences/preferences-general-page.vala:50
-#: src/welcome/welcome-library-page.vala:39
+#: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "Виберіть теку бібліотеки"
 
@@ -2169,17 +2169,30 @@ msgstr "Бікубічне"
 msgid "Smooth"
 msgstr "Згладжування"
 
-#: src/welcome/welcome-dialog.ui:20
+#: src/welcome/welcome-dialog.ui:22
 msgid "Previous"
 msgstr "Назад"
-
-#: src/welcome/welcome-dialog.ui:40
-msgid "Next"
-msgstr "Далі"
 
 #: src/welcome/welcome-finish-page.ui:9
 msgid "All Done"
 msgstr "Завершено"
+
+#: src/welcome/welcome-gamepads-page.ui:13
+#| msgid "List of gamepads."
+msgid "Connect your gamepads"
+msgstr "З'єднайте ваші ігрові пульти"
+
+#: src/welcome/welcome-gamepads-page.ui:35
+#| msgid "Skip"
+msgid "_Skip"
+msgstr "_Пропустити"
+
+#: src/welcome/welcome-gamepads-page.ui:47
+#: src/welcome/welcome-library-page.ui:97
+#: src/welcome/welcome-platforms-page.ui:20
+#: src/welcome/welcome-start-page.ui:11
+msgid "_Continue"
+msgstr "П_родовжити"
 
 #: src/welcome/welcome-library-page.ui:15
 msgid "Set Library Folder"
@@ -2197,22 +2210,31 @@ msgstr "_Вибрати"
 msgid "Library Scanned"
 msgstr "Виконано сканування бібліотеки"
 
-#: src/welcome/welcome-library-page.ui:93
+#: src/welcome/welcome-library-page.ui:108
 msgid "_Change Folder"
 msgstr "З_мінити теку"
 
-#: src/welcome/welcome-library-page.vala:74
+#: src/welcome/welcome-library-page.vala:68
 #, c-format
 msgid "Found %u games"
 msgstr "Знайдено %u ігор"
 
+#: src/welcome/welcome-platforms-page.ui:12
+#| msgid "Show Empty Platforms"
+msgid "Platforms"
+msgstr "Платформи"
+
+#: src/welcome/welcome-platforms-page.ui:13
+msgid ""
+"Highscore lets you play games from the following platforms with the matching "
+"game file extensions"
+msgstr ""
+"За допомогою «Highscore» ви можете грати в ігри з вказаних нижче платформ із"
+" відповідними файлами ігор"
+
 #: src/welcome/welcome-start-page.ui:8
 msgid "Welcome to Highscore"
 msgstr "Вітаємо у «Highscore»"
-
-#: src/welcome/welcome-start-page.ui:11
-msgid "_Continue"
-msgstr "П_родовжити"
 
 #: src/application.vala:33
 msgid "Launch the game with specified uid"
@@ -2283,6 +2305,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Next"
+#~ msgstr "Далі"
 
 #, c-format
 #~ msgid "%s (%s Filter)"
@@ -2514,9 +2539,6 @@ msgstr "Додано гру"
 
 #~ msgid "Cancel"
 #~ msgstr "Скасувати"
-
-#~ msgid "Skip"
-#~ msgstr "Пропустити"
 
 #, c-format
 #~ msgid "Testing %s"
