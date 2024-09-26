@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-09-23 07:50+0000\n"
-"PO-Revision-Date: 2024-09-23 17:32+0200\n"
+"POT-Creation-Date: 2024-09-26 01:44+0000\n"
+"PO-Revision-Date: 2024-09-26 11:41+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -287,6 +287,7 @@ msgstr "Filter, ki se uporablja za igre."
 
 #: data/app.drey.Highscore.gschema.xml:36
 #: src/preferences/preferences-input-page.ui:11
+#: src/welcome/welcome-gamepads-page.ui:12
 msgid "Gamepads"
 msgstr "Igralne konzole"
 
@@ -1176,7 +1177,7 @@ msgstr "Vse igre"
 msgid "Firmware Missing"
 msgstr "Manjka strojna programska oprema"
 
-#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:100
+#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1185,7 +1186,7 @@ msgstr[1] "Najdena %u igra"
 msgstr[2] "Najdeni %u igri"
 msgstr[3] "Najdene %u igre"
 
-#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:92
+#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "V postopku preklica …"
 
@@ -2045,7 +2046,7 @@ msgid "Filter"
 msgstr "Filter"
 
 #: src/preferences/preferences-general-page.vala:50
-#: src/welcome/welcome-library-page.vala:39
+#: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "Izberite mapo knjižnice"
 
@@ -2161,17 +2162,28 @@ msgstr "Bikubično"
 msgid "Smooth"
 msgstr "Zgladi"
 
-#: src/welcome/welcome-dialog.ui:20
+#: src/welcome/welcome-dialog.ui:22
 msgid "Previous"
 msgstr "Predhodni"
-
-#: src/welcome/welcome-dialog.ui:40
-msgid "Next"
-msgstr "Naslednji"
 
 #: src/welcome/welcome-finish-page.ui:9
 msgid "All Done"
 msgstr "Vse opravljeno"
+
+#: src/welcome/welcome-gamepads-page.ui:13
+msgid "Connect your gamepads"
+msgstr "Povežite svoje igralne konzole"
+
+#: src/welcome/welcome-gamepads-page.ui:35
+msgid "_Skip"
+msgstr "Pre_skoči"
+
+#: src/welcome/welcome-gamepads-page.ui:47
+#: src/welcome/welcome-library-page.ui:97
+#: src/welcome/welcome-platforms-page.ui:20
+#: src/welcome/welcome-start-page.ui:11
+msgid "_Continue"
+msgstr "_Nadaljuj"
 
 #: src/welcome/welcome-library-page.ui:15
 msgid "Set Library Folder"
@@ -2189,22 +2201,30 @@ msgstr "_Izberi"
 msgid "Library Scanned"
 msgstr "Knjižnica pregledana"
 
-#: src/welcome/welcome-library-page.ui:93
+#: src/welcome/welcome-library-page.ui:108
 msgid "_Change Folder"
 msgstr "_Spremeni mapo"
 
-#: src/welcome/welcome-library-page.vala:74
+#: src/welcome/welcome-library-page.vala:68
 #, c-format
 msgid "Found %u games"
 msgstr "Najdeno %u iger"
 
+#: src/welcome/welcome-platforms-page.ui:12
+msgid "Platforms"
+msgstr "Platforme"
+
+#: src/welcome/welcome-platforms-page.ui:13
+msgid ""
+"Highscore lets you play games from the following platforms with the matching "
+"game file extensions"
+msgstr ""
+"Visok rezultat vam omogoča igranje iger z naslednjih platform z ustreznimi "
+"priponami datotek iger"
+
 #: src/welcome/welcome-start-page.ui:8
 msgid "Welcome to Highscore"
 msgstr "Dobrodošli v Visok rezultat"
-
-#: src/welcome/welcome-start-page.ui:11
-msgid "_Continue"
-msgstr "_Nadaljuj"
 
 #: src/application.vala:33
 msgid "Launch the game with specified uid"
