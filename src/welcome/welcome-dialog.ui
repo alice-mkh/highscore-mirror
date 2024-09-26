@@ -8,12 +8,14 @@
     <property name="child">
       <object class="GtkOverlay">
         <child type="overlay">
-          <object class="GtkRevealer">
+          <object class="GtkRevealer" id="prev_revealer">
             <property name="reveal-child" bind-source="prev_button" bind-property="sensitive" bind-flags="sync-create"/>
             <property name="transition-type">crossfade</property>
             <property name="halign">start</property>
             <property name="valign">center</property>
-            <property name="margin-start">12</property>
+            <property name="margin-start">18</property>
+            <property name="overflow">visible</property>
+            <property name="can-target" bind-source="prev_revealer" bind-property="child-revealed" bind-flags="sync-create"/>
             <property name="child">
               <object class="GtkButton" id="prev_button">
                 <property name="icon-name">go-previous-symbolic</property>
