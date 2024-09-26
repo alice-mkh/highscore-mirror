@@ -78,10 +78,11 @@ public class Highscore.Nes.Controls : PlatformControls {
     }
 
     private static void set_toggle_mic_button_pressed (Runner runner, bool pressed) {
-        if (!pressed)
-            return;
-
         var delegate = runner.delegate as RunnerDelegate;
-        delegate.toggle_mic ();
+
+        if (pressed)
+            delegate.mic_level = LOUD;
+        else
+            delegate.mic_level = QUIET;
     }
 }
