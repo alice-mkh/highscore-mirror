@@ -281,6 +281,7 @@ highscore_sources = [
 
   'welcome/welcome-dialog.vala',
   'welcome/welcome-finish-page.vala',
+  'welcome/welcome-gamepads-page.vala',
   'welcome/welcome-library-page.vala',
   'welcome/welcome-page.vala',
   'welcome/welcome-start-page.vala',

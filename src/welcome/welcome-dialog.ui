@@ -59,6 +59,9 @@
               <object class="HighscoreWelcomeLibraryPage"/>
             </child>
             <child>
+              <object class="HighscoreWelcomeGamepadsPage"/>
+            </child>
+            <child>
               <object class="HighscoreWelcomeFinishPage"/>
             </child>
           </object>

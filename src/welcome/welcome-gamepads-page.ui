@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreWelcomeGamepadsPage" parent="HighscoreWelcomePage">
+    <style>
+      <class name="gamepads"/>
+    </style>
+    <property name="child">
+      <object class="AdwStatusPage" id="status_page">
+        <property name="icon-name">preferences-input-symbolic</property>
+        <property name="title" translatable="yes">Gamepads</property>
+        <property name="description" translatable="yes">Connect your gamepads</property>
+        <property name="child">
+          <object class="AdwClamp">
+            <property name="maximum-size">400</property>
+            <property name="tightening-threshold">300</property>
+            <property name="child">
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">12</property>
+                <child>
+                  <object class="GtkListBox" id="gamepads_list">
+                    <property name="visible" bind-source="HighscoreWelcomeGamepadsPage" bind-property="has-gamepads" bind-flags="sync-create"/>
+                    <property name="selection-mode">none</property>
+                    <style>
+                      <class name="boxed-list"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton">
+                    <property name="visible" bind-source="HighscoreWelcomeGamepadsPage" bind-property="has-gamepads" bind-flags="sync-create|invert-boolean"/>
+                    <property name="halign">center</property>
+                    <property name="label" translatable="yes">_Skip</property>
+                    <property name="use-underline">True</property>
+                    <property name="action-name">welcome.continue</property>
+                    <style>
+                      <class name="pill"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton">
+                    <property name="visible" bind-source="HighscoreWelcomeGamepadsPage" bind-property="has-gamepads" bind-flags="sync-create"/>
+                    <property name="halign">center</property>
+                    <property name="label" translatable="yes">_Continue</property>
+                    <property name="use-underline">True</property>
+                    <property name="action-name">welcome.continue</property>
+                    <style>
+                      <class name="suggested-action"/>
+                      <class name="pill"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>
