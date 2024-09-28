@@ -488,7 +488,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         if (load_state)
             view.show_snapshot (snapshot);
 
-        var runner = new Runner (core.filename, game, snapshot, load_state);
+        var runner = new Runner (core, game, snapshot, load_state);
         runner.stopped.connect (error => {
             uninhibit (LOGOUT);
 

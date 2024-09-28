@@ -30,7 +30,7 @@ public class Highscore.Runner : Object {
     public bool flipped { get; private set; }
     public Gdk.Texture? texture { get; private set; }
 
-    private string core_name;
+    private unowned Core core;
     private RunnerProcess process;
     private RunnerProxy proxy;
     private InputHandler input_handler;
@@ -61,14 +61,14 @@ public class Highscore.Runner : Object {
 
     private uint redraw_idle_id;
 
-    public Runner (string core_name, Game game, Snapshot? initial_snapshot, bool will_show_snapshot) {
+    public Runner (Core core, Game game, Snapshot? initial_snapshot, bool will_show_snapshot) {
         Object (game: game);
 
-        this.core_name = core_name;
+        this.core = core;
         this.initial_snapshot = initial_snapshot;
 
         process = new RunnerProcess (
-            game.title, core_name, game.platform.platform.get_name ()
+            game.title, core.filename, game.platform.platform.get_name ()
         );
 
         process.stopped.connect (error => {
@@ -421,7 +421,7 @@ public class Highscore.Runner : Object {
 
         snapshot.save_metadata (
             new DateTime.now (),
-            core_name,
+            core.filename,
             name,
             flipped,
             get_aspect_ratio (),
