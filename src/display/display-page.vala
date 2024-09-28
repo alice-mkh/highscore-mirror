@@ -264,7 +264,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         try {
             stop_autosave ();
             yield runner.pause ();
-            yield snapshot_manager.save_snapshot (runner, view, AUTOMATIC);
             var snapshot = yield snapshot_manager.save_snapshot (
                 runner, view, AUTOMATIC
             );
