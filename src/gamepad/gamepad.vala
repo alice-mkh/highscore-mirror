@@ -233,6 +233,7 @@ public class Highscore.Gamepad : Object {
 
         uint16 strong_mag = (uint16) (strong_magnitude * uint16.MAX);
         uint16 weak_mag = (uint16) (weak_magnitude * uint16.MAX);
+        milliseconds = uint16.min (milliseconds, int16.MAX);
 
         device.rumble (strong_mag, weak_mag, milliseconds);
     }
