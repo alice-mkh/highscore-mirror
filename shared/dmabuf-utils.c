@@ -138,7 +138,6 @@ highscore_dmabuf_utils_import_dmabuf (GLint        width,
   glBindTexture (GL_TEXTURE_2D, 0);
 
   eglDestroyImageKHR (display, image);
-  close (fd);
 
   return texture;
 }

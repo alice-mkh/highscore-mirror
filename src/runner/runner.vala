@@ -187,6 +187,9 @@ public class Highscore.Runner : Object {
                     out modifier, out offset, out stride
                 ));
 
+                if (dmabuf_data != null)
+                    Posix.close (dmabuf_data.fd);
+
                 dmabuf_data = {
                     width, height, fourcc, modifier, offset, stride, fd
                 };
@@ -311,6 +314,11 @@ public class Highscore.Runner : Object {
     public async void stop () throws Error {
         if (!running)
             return;
+
+        if (dmabuf_data != null) {
+            Posix.close (dmabuf_data.fd);
+            dmabuf_data = null;
+        }
 
         input_handler.stop_rumble ();
 
