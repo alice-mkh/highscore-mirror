@@ -37,6 +37,12 @@ public class Highscore.GameBoy.PaletteThumbnail : Gtk.GLArea {
         set_css_name ("palette-thumbnail");
     }
 
+    public override void css_changed (Gtk.CssStyleChange change) {
+        base.css_changed (change);
+
+        queue_render ();
+    }
+
     public override void realize () {
         base.realize ();
 

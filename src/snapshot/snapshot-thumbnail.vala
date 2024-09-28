@@ -95,6 +95,12 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         queue_render ();
     }
 
+    public override void css_changed (Gtk.CssStyleChange change) {
+        base.css_changed (change);
+
+        queue_render ();
+    }
+
     public override void realize () {
         base.realize ();
 

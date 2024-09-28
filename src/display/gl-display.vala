@@ -338,6 +338,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         attach_buffers ();
     }
 
+    public override void css_changed (Gtk.CssStyleChange change) {
+        base.css_changed (change);
+
+        queue_render ();
+    }
+
     public override void realize () {
         base.realize ();
 
