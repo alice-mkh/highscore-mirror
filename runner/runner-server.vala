@@ -4,7 +4,7 @@
 public class Highscore.RunnerServer : Object {
     public signal void redraw ();
     public signal void render_mode_changed (bool dmabuf);
-    public signal void rumble (uint player, double strong_magnitude, double weak_magnitude);
+    public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
     public signal void current_media_changed (uint media);
 
     private Runner runner;
@@ -38,8 +38,8 @@ public class Highscore.RunnerServer : Object {
             render_mode_changed (data != null);
         });
 
-        runner.rumble.connect ((player, strong_magnitude, weak_magnitude) => {
-            rumble (player, strong_magnitude, weak_magnitude);
+        runner.rumble.connect ((player, strong_magnitude, weak_magnitude, milliseconds) => {
+            rumble (player, strong_magnitude, weak_magnitude, milliseconds);
         });
 
         runner.notify["current-media"].connect (() => {

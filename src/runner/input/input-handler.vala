@@ -261,19 +261,19 @@ public class Highscore.InputHandler : Object {
             return;
 
         if (!enabled)
-            handler.rumble (0, 0);
+            handler.rumble (0, 0, 0);
 
         update_rumble_indicator ();
         rumble_indicators_changed ();
     }
 
-    public void rumble (uint player, double strong_magnitude, double weak_magnitude) {
+    public void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds) {
         var handler = player_handlers[player];
 
         if (handler == null)
             return;
 
-        handler.rumble (strong_magnitude, weak_magnitude);
+        handler.rumble (strong_magnitude, weak_magnitude, milliseconds);
 
         if (handler in needs_rumble_indicator)
             rumble_indicators_changed ();
@@ -284,7 +284,7 @@ public class Highscore.InputHandler : Object {
             if (handler == null)
                 continue;
 
-            handler.rumble (0, 0);
+            handler.rumble (0, 0, 0);
         }
 
         rumble_indicators_changed ();

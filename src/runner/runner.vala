@@ -141,9 +141,12 @@ public class Highscore.Runner : Object {
             redraw_idle_id = Idle.add_once (handle_redraw);
         });
 
-        proxy.rumble.connect ((player, strong_magnitude, weak_magnitude) => {
-            if (!paused)
-                input_handler.rumble (player, strong_magnitude, weak_magnitude);
+        proxy.rumble.connect ((player, strong_magnitude, weak_magnitude, milliseconds) => {
+            if (!paused) {
+                input_handler.rumble (
+                    player, strong_magnitude, weak_magnitude, milliseconds
+                );
+            }
         });
 
         proxy.current_media_changed.connect (media => {

@@ -227,14 +227,14 @@ public class Highscore.Gamepad : Object {
         return axes[stick * 2 + 1];
     }
 
-    public void rumble (double strong_magnitude, double weak_magnitude) {
+    public void rumble (double strong_magnitude, double weak_magnitude, uint16 milliseconds) {
         if (!connected)
             return;
 
         uint16 strong_mag = (uint16) (strong_magnitude * uint16.MAX);
         uint16 weak_mag = (uint16) (weak_magnitude * uint16.MAX);
 
-        device.rumble (strong_mag, weak_mag, int16.MAX);
+        device.rumble (strong_mag, weak_mag, milliseconds);
     }
 
     private void button_pressed_cb (Manette.Event event) {

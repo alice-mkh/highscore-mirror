@@ -14,8 +14,8 @@ public class Highscore.Runner : Object {
             runner.player.add_samples (samples);
         }
 
-        public void rumble (uint player, double strong_magnitude, double weak_magnitude) {
-            runner.rumble (player, strong_magnitude, weak_magnitude);
+        public void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds) {
+            runner.rumble (player, strong_magnitude, weak_magnitude, milliseconds);
         }
 
         public Hs.SoftwareContext? create_software_context (uint width, uint height, Hs.PixelFormat format) {
@@ -85,7 +85,7 @@ public class Highscore.Runner : Object {
 
     public signal void redraw ();
     public signal void set_dmabuf_data (DmabufUtils.Data? data);
-    public signal void rumble (uint player, double strong_magnitude, double weak_magnitude);
+    public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
 
     public Hs.Core core { get; private set; }
     public bool running { get; private set; }
