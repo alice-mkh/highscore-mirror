@@ -80,6 +80,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <template class="GtkListItem">
+    <binding name="activatable">
+      <lookup name="compatible" type="HighscoreSnapshot">
+        <lookup name="object" type="HighscorePlaceholderModelItem">
+          <lookup name="item">GtkListItem</lookup>
+        </lookup>
+      </lookup>
+    </binding>
+    <binding name="selectable">
+      <lookup name="compatible" type="HighscoreSnapshot">
+        <lookup name="object" type="HighscorePlaceholderModelItem">
+          <lookup name="item">GtkListItem</lookup>
+        </lookup>
+      </lookup>
+    </binding>
     <property name="child">
       <object class="GtkStack">
         <binding name="visible-child-name">

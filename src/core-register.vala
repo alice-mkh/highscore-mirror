@@ -1,11 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private errordomain Highscore.CoreError {
+public errordomain Highscore.CoreError {
     INVALID_CORE_DESCRIPTOR,
     NOT_A_CORE,
 }
 
-private class Highscore.Core : Object {
+public class Highscore.Core : Object {
     public string filename { get; private set; }
     public string name { get; private set; }
     public string[] authors { get; private set; }
@@ -52,7 +52,7 @@ private class Highscore.Core : Object {
     }
 }
 
-private class Highscore.CoreRegister : Object {
+public class Highscore.CoreRegister : Object {
     private static CoreRegister instance;
     private HashTable<string, Core> cores;
 

@@ -8,6 +8,7 @@ public class Highscore.Snapshot : Object {
     public string core_name { get; private set; }
     public string? name { get; set; }
     public bool automatic { get; private set; }
+    public bool compatible { get; private set; default = true; }
 
     public bool screenshot_flipped { get; private set; }
     public double screenshot_aspect_ratio { get; private set; }
@@ -222,6 +223,10 @@ public class Highscore.Snapshot : Object {
             metadata_file.@delete ();
 
         keyfile.save_to_file (metadata_file.get_path ());
+    }
+
+    public void set_incompatible () {
+        compatible = false;
     }
 
     public async void delete_files () throws Error {

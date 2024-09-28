@@ -10,6 +10,7 @@ public class Highscore.SnapshotManager : Object {
     }
 
     public Game game { get; construct; }
+    public unowned Core? core { get; construct; }
     public bool readonly { get; construct; }
 
     public Snapshot? autoload_snapshot { get; set; }
@@ -18,8 +19,8 @@ public class Highscore.SnapshotManager : Object {
 
     private static Regex new_snapshot_regex = null;
 
-    public SnapshotManager (Game game, bool readonly = false) {
-        Object (game: game, readonly: readonly);
+    public SnapshotManager (Game game, Core? core, bool readonly = false) {
+        Object (game: game, core: core, readonly: readonly);
     }
 
     private File get_save_dir () {
@@ -62,6 +63,9 @@ public class Highscore.SnapshotManager : Object {
                     continue;
                 }
 
+                if (core != null && core.filename != snapshot.core_name)
+                    snapshot.set_incompatible ();
+
                 snapshots.append (snapshot);
             }
 
@@ -71,13 +75,17 @@ public class Highscore.SnapshotManager : Object {
         }
     }
 
-    public Snapshot? get_latest () {
-        var item = snapshots.get_item (0);
+    public Snapshot? get_latest (bool include_incompatible) {
+        uint n = snapshots.get_n_items ();
 
-        if (item == null)
-            return null;
+        for (uint i = 0; i < n; i++) {
+            var snapshot = snapshots.get_item (i) as Snapshot;
 
-        return item as Snapshot;
+            if (snapshot.compatible || include_incompatible)
+                return snapshot;
+        }
+
+        return null;
     }
 
     public ListStore get_snapshots () {
@@ -150,7 +158,6 @@ public class Highscore.SnapshotManager : Object {
             i--;
             n--;
         }
-
     }
 
     public async void delete_snapshot (Snapshot snapshot) throws Error requires (!readonly) {

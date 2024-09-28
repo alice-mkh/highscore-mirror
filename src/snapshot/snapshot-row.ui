@@ -3,12 +3,24 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="HighscoreSnapshotRow" parent="AdwBin">
+    <binding name="tooltip-text">
+      <closure type="gchararray" function="get_tooltip">
+        <lookup name="compatible" type="HighscoreSnapshot">
+          <lookup name="snapshot">HighscoreSnapshotRow</lookup>
+        </lookup>
+      </closure>
+    </binding>
     <property name="child">
       <object class="GtkBox">
         <property name="orientation">horizontal</property>
         <property name="hexpand">False</property>
         <child>
           <object class="HighscoreSnapshotThumbnail">
+            <binding name="sensitive">
+              <lookup name="compatible" type="HighscoreSnapshot">
+                <lookup name="snapshot">HighscoreSnapshotRow</lookup>
+              </lookup>
+            </binding>
             <property name="width-request">64</property>
             <property name="height-request">64</property>
             <property name="valign">start</property>
@@ -17,6 +29,11 @@
         </child>
         <child>
           <object class="GtkBox">
+            <binding name="sensitive">
+              <lookup name="compatible" type="HighscoreSnapshot">
+                <lookup name="snapshot">HighscoreSnapshotRow</lookup>
+              </lookup>
+            </binding>
             <property name="hexpand">True</property>
             <property name="orientation">vertical</property>
             <property name="valign">center</property>

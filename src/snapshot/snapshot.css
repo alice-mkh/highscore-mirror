@@ -12,6 +12,10 @@ snapshot-thumbnail {
   background: black;
 }
 
+snapshot-thumbnail:disabled {
+  opacity: var(--disabled-opacity);
+}
+
 .new-snapshot-icon {
   background: color-mix(in srgb, currentColor 10%, transparent);
   border-radius: 6px;

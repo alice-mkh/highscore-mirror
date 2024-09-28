@@ -190,7 +190,7 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
     }
 
     private async Gdk.Texture? get_thumbnail_from_snapshots () {
-        var manager = new SnapshotManager (game, true);
+        var manager = new SnapshotManager (game, null, true);
 
         yield manager.scan ();
 

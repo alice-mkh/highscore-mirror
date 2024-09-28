@@ -462,19 +462,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     public async void start_game () {
         bool load_state = settings.get_boolean ("load-state-on-startup");
 
-        if (snapshot_manager == null) {
-            snapshot_manager = new SnapshotManager (game);
-            snapshot_manager.notify["autoload-snapshot"].connect (update_actions);
-            yield snapshot_manager.scan ();
-        }
-
-        var snapshot = snapshot_manager.get_latest ();
-        if (snapshot == null)
-            load_state = false;
-
-        if (load_state)
-            view.show_snapshot (snapshot);
-
         var cores = CoreRegister.get_register ().find_cores_for_platform (
             game.platform.platform
         );
@@ -486,7 +473,22 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             return;
         }
 
-        var runner = new Runner (cores[0].filename, game, snapshot, load_state);
+        var core = cores[0];
+
+        if (snapshot_manager == null) {
+            snapshot_manager = new SnapshotManager (game, core);
+            snapshot_manager.notify["autoload-snapshot"].connect (update_actions);
+            yield snapshot_manager.scan ();
+        }
+
+        var snapshot = snapshot_manager.get_latest (true);
+        if (snapshot == null || !snapshot.compatible)
+            load_state = false;
+
+        if (load_state)
+            view.show_snapshot (snapshot);
+
+        var runner = new Runner (core.filename, game, snapshot, load_state);
         runner.stopped.connect (error => {
             uninhibit (LOGOUT);
 
@@ -567,7 +569,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             return;
         }
 
-        if (load_state && snapshot != null) {
+        if (load_state) {
             try {
                 if (!yield runner.load_snapshot (snapshot, false))
                     yield runner.reset ();

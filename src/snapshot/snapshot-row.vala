@@ -100,6 +100,14 @@ public class Highscore.SnapshotRow : Adw.Bin {
         return date.format (get_date_format (date));
     }
 
+    [GtkCallback]
+    private string get_tooltip (bool compatible) {
+        if (compatible)
+            return "";
+
+        return _("This snapshot is incompatible");
+    }
+
     // Adapted from nautilus-file.c, nautilus_file_get_date_as_string()
     private string get_date_format (DateTime date) {
         var date_midnight = new DateTime.local (date.get_year (),
