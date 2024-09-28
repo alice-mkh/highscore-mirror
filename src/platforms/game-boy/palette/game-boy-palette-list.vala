@@ -325,13 +325,6 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
             dialog.pop_page ();
         });
 
-        editor.hiding.connect (() => {
-            closing_editor = true;
-
-            // FIXME: GtkGLArea really should redraw on its own
-            Idle.add_once (() => thumbnail.queue_render ());
-        });
-
         dialog.push_page (editor);
     }
 
