@@ -24,15 +24,6 @@ git merge master
 cd ..
 echo
 
-echo 'Syncing DeSmuME...'
-cd desmume
-git checkout master
-git pull upstream master
-git checkout highscore
-git merge master
-cd ..
-echo
-
 echo 'Syncing Gearsystem...'
 cd Gearsystem
 git checkout master
@@ -55,6 +46,14 @@ else
 fi
 cd ..
 echo
+
+echo 'Syncing melonDS...'
+cd melonDS
+git checkout master
+git pull upstream master
+git checkout highscore
+git merge master
+cd ..
 
 echo 'Syncing mGBA...'
 cd mgba
