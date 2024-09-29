@@ -25,7 +25,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.Bin platform_area;
     [GtkChild]
-    private unowned Adw.StatusPage error_page;
+    private unowned ErrorPage error_page;
     [GtkChild]
     private unowned Gtk.MenuButton primary_menu_button;
     [GtkChild]
@@ -466,8 +466,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         );
 
         if (cores.length == 0) {
-            error_page.title = _("Unable to run the game");
-            error_page.description = _("No matching core found");
+            error_page.show_error (
+                _("Unable to run the game"),
+                _("No matching core found")
+            );
             set_page ("error");
             return;
         }
@@ -499,8 +501,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             if (error == null)
                 return;
 
-            error_page.title = _("Game Crashed");
-            error_page.description = error;
+            error_page.show_error (_("Game Crashed"), error);
             set_page ("error");
         });
 
@@ -538,22 +539,18 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             var remote = DBusError.get_remote_error (e);
 
             if (remote == "org.gnome.gitlab.alicem.libhighscore.Error.MissingBIOS") {
-                error_page.title = _("Missing Firmware");
-                error_page.description = _("Install %s firmware to run the game").printf (game.platform.name);
-
-                var button = new Gtk.Button.with_label (_("Install _Firmware")) {
-                    halign = CENTER,
-                    can_shrink = true,
-                    use_underline = true,
-                    action_name = "game.install-firmware",
-                };
-                button.add_css_class ("pill");
-                button.add_css_class ("suggested-action");
-
-                error_page.child = button;
+                error_page.show_error (
+                    _("Missing Firmware"),
+                    _("Install %s firmware to run the game").printf (game.platform.name),
+                    "preferences-firmware-symbolic",
+                    _("Install _Firmware"),
+                    "game.install-firmware"
+                );
             } else {
-                error_page.title = _("Unable to run the game");
-                error_page.description = _("Failed to start the game: %s").printf (e.message);
+                error_page.show_error (
+                    _("Unable to run the game"),
+                    _("Failed to start the game: %s").printf (e.message)
+                );
             }
 
             set_page ("error");
@@ -582,8 +579,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 try {
                     yield runner.reset ();
                 } catch (Error e) {
-                    error_page.title = _("Failed to reset the game");
-                    error_page.description = e.message;
+                    error_page.show_error (
+                        _("Failed to reset the game"),
+                        e.message
+                    );
                     set_page ("error");
                     try {
                         yield runner.stop ();

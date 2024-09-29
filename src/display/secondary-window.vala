@@ -9,7 +9,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     [GtkChild]
     private unowned GameView view;
     [GtkChild]
-    private unowned Adw.StatusPage error_page;
+    private unowned ErrorPage error_page;
     [GtkChild]
     private unowned Gtk.MenuButton menu_button;
     [GtkChild]
@@ -170,8 +170,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
 
     private void game_stopped (string? error) {
         if (error != null) {
-            error_page.title = _("Game Crashed");
-            error_page.description = error;
+            error_page.show_error (_("Game Crashed"), error);
             stack.visible_child_name = "error";
 
             fullscreened = false;

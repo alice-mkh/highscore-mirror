@@ -11,7 +11,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned Gtk.Revealer loading_revealer;
     [GtkChild]
-    private unowned Adw.StatusPage error_page;
+    private unowned ErrorPage error_page;
 
     private DisplayPage? display_page;
 
@@ -51,8 +51,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     public void show_error (string message) {
-        error_page.title = _("Unable to run the game");
-        error_page.description = message;
+        error_page.show_error (_("Unable to run the game"), message);
         stack.visible_child_name = "error";
         fullscreened = false;
     }

@@ -69,9 +69,7 @@
                       </object>
                     </child>
                     <property name="content">
-                      <object class="AdwStatusPage" id="error_page">
-                        <property name="icon-name">dialog-error-symbolic</property>
-                      </object>
+                      <object class="HighscoreErrorPage" id="error_page"/>
                     </property>
                   </object>
                 </property>
