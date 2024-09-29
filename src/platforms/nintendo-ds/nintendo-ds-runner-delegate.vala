@@ -6,6 +6,8 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
 
+    public bool mic_active { get; set; }
+
     public LayoutMode last_layout_mode = VERTICAL;
 
     private Settings settings;
@@ -18,6 +20,12 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
                 last_layout_mode = layout_mode;
         });
         notify["show-bottom-screen"].connect (update_view_names);
+
+        notify["mic-active"].connect (() => {
+            runner.input_buffer.modify_input_state (state => {
+                state->nintendo_ds.mic_active = mic_active;
+            });
+        });
 
         var game_settings = new GameSettings (runner.game);
 
@@ -81,6 +89,17 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {
+        var box = new Gtk.Box (HORIZONTAL, 6);
+
+        var mic_button = new Gtk.ToggleButton () {
+            icon_name = "audio-input-microphone-symbolic",
+        };
+
+        bind_property (
+            "mic-active", mic_button, "active",
+            SYNC_CREATE | BIDIRECTIONAL
+        );
+
         var switcher = new LayoutSwitcher ();
 
         switcher.track_fullscreen (view);
@@ -98,7 +117,10 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
             "show-bottom-screen", switcher, "show-bottom-screen", SYNC_CREATE | BIDIRECTIONAL
         );
 
-        return switcher;
+        box.append (mic_button);
+        box.append (switcher);
+
+        return box;
     }
 
     public override OverlayMenuAddin? create_overlay_menu () {

@@ -61,16 +61,23 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("shortcuts", _("Shortcuts"));
+
         var shortcut = new ButtonControl ("swap-screens", _("Swap Screens"));
         shortcut.activate.connect (swap_screens_cb);
         global_controller.add_control (shortcut);
 
+        shortcut = new ButtonControl ("toggle-mic", _("Toggle Mic"));
+        shortcut.activate.connect (toggle_mic_cb);
+        global_controller.add_control (shortcut);
+
         kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_SPACE, "swap-screens");
+        kbd_mapping.map (Linux.Input.KEY_M, "toggle-mic");
         global_controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
         gamepad_mapping.map_button (L2, "swap-screens");
+        gamepad_mapping.map_button (R2, "toggle-mic");
         global_controller.default_gamepad_mapping = gamepad_mapping;
     }
 
@@ -86,5 +93,11 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
 
         var delegate = runner.delegate as RunnerDelegate;
         delegate.swap_screens ();
+    }
+
+    private static void toggle_mic_cb (Runner runner, uint player, bool pressed) {
+        var delegate = runner.delegate as RunnerDelegate;
+
+        delegate.mic_active = pressed;
     }
 }
