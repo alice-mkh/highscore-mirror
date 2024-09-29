@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-09-03 19:38+0000\n"
-"PO-Revision-Date: 2024-09-04 22:27+1000\n"
+"POT-Creation-Date: 2024-09-29 00:41+0000\n"
+"PO-Revision-Date: 2024-09-30 00:44+1000\n"
 "Last-Translator: Ser82-png <asvmail.as@gmail.com>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -216,7 +216,7 @@ msgstr "Определяет, следует ли показывать игру 
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
-#: src/library/library-page.ui:112 src/main-window.ui:6 src/main-window.vala:61
+#: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:61
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "Highscore"
@@ -279,14 +279,15 @@ msgstr ""
 "запуске."
 
 #: data/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:170 src/snapshot/snapshot-row.vala:92
+#: src/snapshot/snapshot-manager.vala:181 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "Автосохранение"
 
 #: data/app.drey.Highscore.gschema.xml:27
 msgid "Whether to automatically take a snapshot every few minutes."
 msgstr ""
-"Определяет, следует ли автоматически делать снапшот каждые несколько минут."
+"Определяет, следует ли автоматически делать снимок состояния каждые "
+"несколько минут."
 
 #: data/app.drey.Highscore.gschema.xml:31
 msgid "Video Filter"
@@ -298,6 +299,7 @@ msgstr "Фильтр, используемый для игр."
 
 #: data/app.drey.Highscore.gschema.xml:36
 #: src/preferences/preferences-input-page.ui:11
+#: src/welcome/welcome-gamepads-page.ui:12
 msgid "Gamepads"
 msgstr "Геймпады"
 
@@ -574,8 +576,8 @@ msgstr "Библиотека"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
 #: src/display/overlay-menu/overlay-menu.vala:40
-#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:589
-#: src/library/library-page.vala:592
+#: src/gamepad/gamepad-type.vala:50 src/library/library-page.vala:618
+#: src/library/library-page.vala:621
 msgid "Back"
 msgstr "Назад"
 
@@ -599,7 +601,7 @@ msgstr "С_бросить"
 
 #: src/display/display-page.ui:323 src/display/display-page.ui:357
 msgid "_Snapshots"
-msgstr "_Снапшоты"
+msgstr "_Снимки состояния"
 
 #: src/display/display-page.ui:330 src/display/display-page.ui:364
 #: src/display/secondary-window.ui:172
@@ -612,85 +614,85 @@ msgid "_Properties"
 msgstr "_Свойства"
 
 #: src/display/display-page.ui:344 src/display/display-page.ui:384
-#: src/library/library-page.ui:310 src/standalone-window.ui:94
+#: src/library/library-page.ui:322 src/standalone-window.ui:94
 msgid "_Preferences"
 msgstr "_Параметры"
 
-#: src/display/display-page.ui:378 src/library/library-page.ui:298
+#: src/display/display-page.ui:378 src/library/library-page.ui:310
 #: src/standalone-window.ui:88
 msgid "_Open Game"
 msgstr "_Открыть игру"
 
-#: src/display/display-page.ui:388 src/library/library-page.ui:314
+#: src/display/display-page.ui:388 src/library/library-page.ui:326
 #: src/standalone-window.ui:98
 msgid "_Keyboard Shortcuts"
 msgstr "_Комбинации клавиш"
 
-#: src/display/display-page.ui:392 src/library/library-page.ui:318
+#: src/display/display-page.ui:392 src/library/library-page.ui:330
 #: src/standalone-window.ui:102
 msgid "_About Highscore"
 msgstr "_О приложении"
 
-#: src/display/display-page.vala:302
+#: src/display/display-page.vala:307
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Не удалось сохранить игру: %s"
 
-#: src/display/display-page.vala:315
+#: src/display/display-page.vala:320
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Не удалось сохранить до загрузки: %s"
 
-#: src/display/display-page.vala:336 src/display/display-page.vala:572
+#: src/display/display-page.vala:341 src/display/display-page.vala:579
 #, c-format
 msgid "Failed to load snapshot: %s"
-msgstr "Не удалось загрузить снапшот: %s"
+msgstr "Не удалось загрузить снимок состояния: %s"
 
-#: src/display/display-page.vala:477 src/display/display-page.vala:548
+#: src/display/display-page.vala:469 src/display/display-page.vala:555
 #: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "Не удалось запустить игру"
 
-#: src/display/display-page.vala:478
+#: src/display/display-page.vala:470
 msgid "No matching core found"
 msgstr "Не найдено подходящего ядра"
 
-#: src/display/display-page.vala:495 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:502 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "Игра завершила работу аварийно"
 
-#: src/display/display-page.vala:534
+#: src/display/display-page.vala:541
 msgid "Missing Firmware"
 msgstr "Прошивка отсутствует"
 
-#: src/display/display-page.vala:535
+#: src/display/display-page.vala:542
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Установите прошивку %s, чтобы начать игру"
 
-#: src/display/display-page.vala:537
+#: src/display/display-page.vala:544
 msgid "Install _Firmware"
 msgstr "Установить _прошивку"
 
-#: src/display/display-page.vala:549
+#: src/display/display-page.vala:556
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не удалось запустить игру: %s"
 
-#: src/display/display-page.vala:578
+#: src/display/display-page.vala:585
 msgid "Failed to reset the game"
 msgstr "Не удалось сбросить игру"
 
-#: src/display/display-page.vala:657 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:664 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Приостановлена"
 
-#: src/display/display-page.vala:659 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:666 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "Приостановлено"
 
-#: src/display/display-page.vala:683 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:690 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -698,13 +700,13 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:718
+#: src/display/display-page.vala:725
 #, c-format
 msgid "Playing %s"
 msgstr "Играем в %s"
 
 #: src/display/overlay-menu/overlay-menu.vala:39
-#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:585
+#: src/gamepad/gamepad-type.vala:98 src/library/library-page.vala:614
 #: src/platforms/atari-2600/atari-2600-controls.vala:119
 #: src/platforms/atari-7800/atari-7800-controls.vala:66
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
@@ -734,7 +736,7 @@ msgid "_Save"
 msgstr "_Сохранить"
 
 #: src/display/overlay-menu/overlay-menu.ui:45
-#: src/snapshot/snapshot-list.ui:132
+#: src/snapshot/snapshot-list.ui:146
 msgid "_Load"
 msgstr "_Загрузить"
 
@@ -1117,6 +1119,20 @@ msgctxt "shortcut window"
 msgid "Quit App"
 msgstr "Закрыть приложение"
 
+#: src/library/game-loader.vala:110
+#, c-format
+msgid "disc %d"
+msgstr "диск %d"
+
+#: src/library/game-loader.vala:117
+#, c-format
+msgid "Missing the following media: %s"
+msgstr "Отсутствуют следующие носители: %s"
+
+#: src/library/game-loader.vala:125
+msgid "Unsupported format"
+msgstr "Неподдерживаемый формат"
+
 #: src/library/library-grid-item.ui:40
 msgid "_Open in New Window"
 msgstr "_Открыть в новом окне"
@@ -1125,39 +1141,46 @@ msgstr "_Открыть в новом окне"
 msgid "Scanning…"
 msgstr "Сканирование…"
 
-#: src/library/library-page.ui:147
+#: src/library/library-page.ui:72 src/library/properties-dialog.vala:69
+#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:340
+#: src/snapshot/snapshot-row.vala:37 src/welcome/welcome-library-page.ui:64
+msgid "_Cancel"
+msgstr "_Отменить"
+
+#: src/library/library-page.ui:159
 msgid "Show Sidebar"
 msgstr "Показывать боковую панель"
 
-#: src/library/library-page.ui:165
+#: src/library/library-page.ui:177
 msgid "Search"
 msgstr "Поиск"
 
-#: src/library/library-page.ui:179
+#: src/library/library-page.ui:191
 msgid "Search games"
 msgstr "Поиск игр"
 
-#: src/library/library-page.ui:198 src/library/library-page.ui:237
+#: src/library/library-page.ui:210 src/library/library-page.ui:249
 msgid "No Games Found"
 msgstr "Игры не найдены"
 
-#: src/library/library-page.ui:199
+#: src/library/library-page.ui:211
 msgid "Add some games to your library"
 msgstr "Добавьте какие-нибудь игры в свою библиотеку"
 
-#: src/library/library-page.ui:210
+#: src/library/library-page.ui:222
 msgid "Open Library Folder"
 msgstr "Открыть папку библиотеки"
 
-#: src/library/library-page.ui:238
+#: src/library/library-page.ui:250
 msgid "Try a different search"
 msgstr "Попробуйте изменить поисковой запрос"
 
-#: src/library/library-page.ui:304
+#: src/library/library-page.ui:316
 msgid "_Rescan Library"
 msgstr "_Пересканировать библиотеку"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:469
+#: src/library/library-page.vala:21 src/library/library-page.vala:498
 #: src/application.vala:171
 msgid "All Games"
 msgstr "Все игры"
@@ -1166,7 +1189,7 @@ msgstr "Все игры"
 msgid "Firmware Missing"
 msgstr "Прошивка отсутствует"
 
-#: src/library/library-page.vala:375 src/welcome/welcome-library-page.vala:70
+#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1174,12 +1197,16 @@ msgstr[0] "Найдена %u игра"
 msgstr[1] "Найдено %u игр"
 msgstr[2] "Найдено %u игр"
 
-#: src/library/library-page.vala:459
+#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:83
+msgid "Cancelling…"
+msgstr "Отмена…"
+
+#: src/library/library-page.vala:488
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Расширения игровых файлов: %s"
 
-#: src/library/library-page.vala:591
+#: src/library/library-page.vala:620
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
@@ -1221,14 +1248,7 @@ msgstr "Изменить название"
 msgid "Enter a new title for this game"
 msgstr "Введите новое название игры"
 
-#: src/library/properties-dialog.vala:69
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:347
-#: src/snapshot/snapshot-row.vala:37
-msgid "_Cancel"
-msgstr "_Отменить"
-
-#: src/library/properties-dialog.vala:70 src/snapshot/snapshot-row.ui:85
+#: src/library/properties-dialog.vala:70 src/snapshot/snapshot-row.ui:102
 #: src/snapshot/snapshot-row.vala:38
 msgid "_Rename"
 msgstr "Переи_меновать"
@@ -1607,18 +1627,18 @@ msgstr "Особый (Super Game Boy, %d-%c)"
 msgid "%s (Copy)"
 msgstr "%s (копия)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:343
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:336
 #, c-format
 msgid "Delete “%s”?"
 msgstr "Удалить «%s»?"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:344
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:337
 msgid "Deleted palettes cannot be restored"
 msgstr "Удалённые палитры не могут быть восстановлены"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:348
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:341
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
-#: src/snapshot/snapshot-row.ui:89
+#: src/snapshot/snapshot-row.ui:106
 msgid "_Delete"
 msgstr "_Удалить"
 
@@ -2025,7 +2045,7 @@ msgstr "Автоматическое сохранение"
 
 #: src/preferences/preferences-general-page.ui:59
 msgid "Take a snapshot every 5 minutes while the game is running."
-msgstr "Во время игры делать снапшот каждые 5 минут."
+msgstr "Во время игры делать снимки состояния каждые 5 минут."
 
 #: src/preferences/preferences-general-page.ui:67
 msgid "Video"
@@ -2036,7 +2056,7 @@ msgid "Filter"
 msgstr "Фильтр"
 
 #: src/preferences/preferences-general-page.vala:50
-#: src/welcome/welcome-library-page.vala:30
+#: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "Выбрать папку библиотеки"
 
@@ -2063,33 +2083,33 @@ msgstr "Закрыть"
 
 #: src/snapshot/snapshot-list.ui:22
 msgid "Snapshots"
-msgstr "Снапшоты"
+msgstr "Снимки состояния"
 
 #: src/snapshot/snapshot-list.ui:35
 msgid "No Snapshots"
-msgstr "Нет снапшотов"
+msgstr "Нет снимков состояния"
 
 #: src/snapshot/snapshot-list.ui:36
 msgid "Save a snapshot to start"
-msgstr "Сохранить снапшот для последующего запуска"
+msgstr "Сохранить снимок состояния для последующего запуска"
 
 #: src/snapshot/snapshot-list.ui:40
 msgid "_New Snapshot"
-msgstr "_Новый снапшот"
+msgstr "_Новый снимок состояния"
 
-#: src/snapshot/snapshot-manager.vala:188
-#: src/snapshot/snapshot-manager.vala:220
+#: src/snapshot/snapshot-manager.vala:199
+#: src/snapshot/snapshot-manager.vala:231
 #, c-format
 msgid "New Snapshot %s"
-msgstr "Новый снапшот %s"
+msgstr "Новый снимок состояния %s"
 
-#: src/snapshot/snapshot-row.ui:68
+#: src/snapshot/snapshot-row.ui:85
 msgid "More"
 msgstr "Ещё"
 
 #: src/snapshot/snapshot-row.vala:31
 msgid "Enter a name for this snapshot"
-msgstr "Введите название для этого снапшота"
+msgstr "Введите название для этого снимка состояния"
 
 #: src/snapshot/snapshot-row.vala:33
 #, c-format
@@ -2100,22 +2120,26 @@ msgstr "Введите новое название для %s"
 msgid "Rename"
 msgstr "Переименовать"
 
+#: src/snapshot/snapshot-row.vala:108
+msgid "This snapshot is incompatible"
+msgstr "Несовместимый снимок состояния"
+
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:118
+#: src/snapshot/snapshot-row.vala:126
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:124
+#: src/snapshot/snapshot-row.vala:132
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "Вчера %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:130
+#: src/snapshot/snapshot-row.vala:138
 #, no-c-format
 msgid "%a %X"
 msgstr "%a %X"
@@ -2123,7 +2147,7 @@ msgstr "%a %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:137
+#: src/snapshot/snapshot-row.vala:145
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e %b %X"
@@ -2131,7 +2155,7 @@ msgstr "%-e %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:144
+#: src/snapshot/snapshot-row.vala:152
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
@@ -2152,17 +2176,28 @@ msgstr "Бикубическое"
 msgid "Smooth"
 msgstr "Сглаживание (Smooth)"
 
-#: src/welcome/welcome-dialog.ui:20
+#: src/welcome/welcome-dialog.ui:22
 msgid "Previous"
 msgstr "Предыдущий"
-
-#: src/welcome/welcome-dialog.ui:40
-msgid "Next"
-msgstr "Следующий"
 
 #: src/welcome/welcome-finish-page.ui:9
 msgid "All Done"
 msgstr "Всё выполнено"
+
+#: src/welcome/welcome-gamepads-page.ui:13
+msgid "Connect your gamepads"
+msgstr "Подключение геймпадов"
+
+#: src/welcome/welcome-gamepads-page.ui:35
+msgid "_Skip"
+msgstr "П_ропустить"
+
+#: src/welcome/welcome-gamepads-page.ui:47
+#: src/welcome/welcome-library-page.ui:97
+#: src/welcome/welcome-platforms-page.ui:20
+#: src/welcome/welcome-start-page.ui:11
+msgid "_Continue"
+msgstr "_Продолжить"
 
 #: src/welcome/welcome-library-page.ui:15
 msgid "Set Library Folder"
@@ -2176,22 +2211,34 @@ msgstr "Прежде чем продолжить, выберите папку б
 msgid "_Select"
 msgstr "_Выбрать"
 
-#: src/welcome/welcome-library-page.ui:77
+#: src/welcome/welcome-library-page.ui:89
 msgid "Library Scanned"
 msgstr "Библиотека просканирована"
 
-#: src/welcome/welcome-library-page.vala:61
+#: src/welcome/welcome-library-page.ui:108
+msgid "_Change Folder"
+msgstr "_Изменить папку"
+
+#: src/welcome/welcome-library-page.vala:68
 #, c-format
 msgid "Found %u games"
 msgstr "Найдено %u игр"
 
+#: src/welcome/welcome-platforms-page.ui:12
+msgid "Platforms"
+msgstr "Платформы"
+
+#: src/welcome/welcome-platforms-page.ui:13
+msgid ""
+"Highscore lets you play games from the following platforms with the matching "
+"game file extensions"
+msgstr ""
+"Highscore позволяет вам играть в игры на следующих платформах с "
+"соответствующими расширениями игровых файлов"
+
 #: src/welcome/welcome-start-page.ui:8
 msgid "Welcome to Highscore"
 msgstr "Добро пожаловать в Highscore"
-
-#: src/welcome/welcome-start-page.ui:11
-msgid "_Continue"
-msgstr "_Продолжить"
 
 #: src/application.vala:33
 msgid "Launch the game with specified uid"
@@ -2218,48 +2265,34 @@ msgstr "Открыть игру"
 msgid "Failed to open file: %s"
 msgstr "Не удалось открыть файл: %s"
 
-#: src/application.vala:286
+#: src/application.vala:281
 msgid "No matching platform found"
 msgstr "Подходящая платформа не найдена"
 
-#: src/application.vala:415
-#, c-format
-msgid "disc %d"
-msgstr "диск %d"
-
-#: src/application.vala:421
-#, c-format
-msgid "Missing the following media: %s"
-msgstr "Отсутствуют следующие носители: %s"
-
-#: src/application.vala:427
-msgid "Unsupported format"
-msgstr "Неподдерживаемый формат"
-
-#: src/application.vala:438
+#: src/application.vala:337
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:444
+#: src/application.vala:343
 msgid "translator-credits"
 msgstr "Ser82-png <asvmail.as@gmail.com>, 2024"
 
-#: src/application.vala:449
+#: src/application.vala:348
 msgid "_Chat"
 msgstr "_Чат"
 
-#: src/application.vala:467
+#: src/application.vala:366
 #, c-format
 msgid "%s Shader"
 msgstr "Шейдер %s"
 
-#: src/application.vala:482
+#: src/application.vala:381
 #, c-format
 msgid "By %s"
 msgstr "Автор %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:490
+#: src/application.vala:389
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "Шейдеры цветокоррекции GBC, GBA, NDS"
 
@@ -2276,6 +2309,9 @@ msgstr "Не удалось добавить игру: %s"
 #: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "Игра добавлена"
+
+#~ msgid "Next"
+#~ msgstr "Следующий"
 
 #, c-format
 #~| msgid "%s (%s)"
