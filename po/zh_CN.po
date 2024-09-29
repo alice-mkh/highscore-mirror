@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-09-26 01:44+0000\n"
-"PO-Revision-Date: 2024-09-26 12:27+0800\n"
+"POT-Creation-Date: 2024-09-28 21:03+0000\n"
+"PO-Revision-Date: 2024-09-29 08:40+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -263,7 +263,7 @@ msgid "Whether to load the last save state when starting a game."
 msgstr "启动游戏时是否加载上次保存的状态。"
 
 #: data/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:174 src/snapshot/snapshot-row.vala:92
+#: src/snapshot/snapshot-manager.vala:181 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "自动保存"
 
@@ -612,66 +612,66 @@ msgstr "键盘快捷键(_K)"
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:308
+#: src/display/display-page.vala:307
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "保存游戏失败：%s"
 
-#: src/display/display-page.vala:321
+#: src/display/display-page.vala:320
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:342 src/display/display-page.vala:578
+#: src/display/display-page.vala:341 src/display/display-page.vala:579
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:483 src/display/display-page.vala:554
+#: src/display/display-page.vala:469 src/display/display-page.vala:555
 #: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:484
+#: src/display/display-page.vala:470
 msgid "No matching core found"
 msgstr "未找到匹配核心"
 
-#: src/display/display-page.vala:501 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:502 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:540
+#: src/display/display-page.vala:541
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:541
+#: src/display/display-page.vala:542
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "安装 %s 固件以运行游戏"
 
-#: src/display/display-page.vala:543
+#: src/display/display-page.vala:544
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:555
+#: src/display/display-page.vala:556
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:584
+#: src/display/display-page.vala:585
 msgid "Failed to reset the game"
 msgstr "重置游戏失败"
 
-#: src/display/display-page.vala:663 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:664 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:665 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:666 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:689 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:690 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -679,7 +679,7 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:724
+#: src/display/display-page.vala:725
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
@@ -715,7 +715,7 @@ msgid "_Save"
 msgstr "保存(_S)"
 
 #: src/display/overlay-menu/overlay-menu.ui:45
-#: src/snapshot/snapshot-list.ui:132
+#: src/snapshot/snapshot-list.ui:146
 msgid "_Load"
 msgstr "载入(_L)"
 
@@ -1122,7 +1122,7 @@ msgstr "正在扫描…"
 
 #: src/library/library-page.ui:72 src/library/properties-dialog.vala:69
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:347
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:340
 #: src/snapshot/snapshot-row.vala:37 src/welcome/welcome-library-page.ui:64
 msgid "_Cancel"
 msgstr "取消(_C)"
@@ -1225,7 +1225,7 @@ msgstr "编辑标题"
 msgid "Enter a new title for this game"
 msgstr "为该游戏输入新标题"
 
-#: src/library/properties-dialog.vala:70 src/snapshot/snapshot-row.ui:85
+#: src/library/properties-dialog.vala:70 src/snapshot/snapshot-row.ui:102
 #: src/snapshot/snapshot-row.vala:38
 msgid "_Rename"
 msgstr "重命名(_R)"
@@ -1604,18 +1604,18 @@ msgstr "特殊（Super Game Boy，%d-%c）"
 msgid "%s (Copy)"
 msgstr "%s（副本）"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:343
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:336
 #, c-format
 msgid "Delete “%s”?"
 msgstr "删除“%s”吗？"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:344
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:337
 msgid "Deleted palettes cannot be restored"
 msgstr "已删除的色板无法恢复"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:348
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:341
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
-#: src/snapshot/snapshot-row.ui:89
+#: src/snapshot/snapshot-row.ui:106
 msgid "_Delete"
 msgstr "删除(_D)"
 
@@ -2072,13 +2072,13 @@ msgstr "保存快照以开始"
 msgid "_New Snapshot"
 msgstr "新建快照(_N)"
 
-#: src/snapshot/snapshot-manager.vala:192
-#: src/snapshot/snapshot-manager.vala:224
+#: src/snapshot/snapshot-manager.vala:199
+#: src/snapshot/snapshot-manager.vala:231
 #, c-format
 msgid "New Snapshot %s"
 msgstr "新建快照 %s"
 
-#: src/snapshot/snapshot-row.ui:68
+#: src/snapshot/snapshot-row.ui:85
 msgid "More"
 msgstr "更多"
 
@@ -2095,22 +2095,26 @@ msgstr "为 %s 输入新名称"
 msgid "Rename"
 msgstr "重命名"
 
+#: src/snapshot/snapshot-row.vala:108
+msgid "This snapshot is incompatible"
+msgstr "不兼容此快照"
+
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:118
+#: src/snapshot/snapshot-row.vala:126
 #, no-c-format
 msgid "%X"
 msgstr "%-H:%M:%S"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:124
+#: src/snapshot/snapshot-row.vala:132
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "昨天 %-H:%M:%S"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:130
+#: src/snapshot/snapshot-row.vala:138
 #, no-c-format
 msgid "%a %X"
 msgstr "%A %-H:%M:%S"
@@ -2118,7 +2122,7 @@ msgstr "%A %-H:%M:%S"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:137
+#: src/snapshot/snapshot-row.vala:145
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-m月%-e日 %-H:%M:%S"
@@ -2126,7 +2130,7 @@ msgstr "%-m月%-e日 %-H:%M:%S"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:144
+#: src/snapshot/snapshot-row.vala:152
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%Y年%-m月%-e日 %-H:%M:%S"
