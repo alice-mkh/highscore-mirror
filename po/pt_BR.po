@@ -10,10 +10,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-09-23 07:50+0000\n"
+"POT-Creation-Date: 2024-09-28 21:03+0000\n"
 "PO-Revision-Date: 2024-09-24 09:34-0300\n"
 "Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
-"Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>>\n"
+"Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -267,7 +267,7 @@ msgid "Whether to load the last save state when starting a game."
 msgstr "Se deve carregar o último estado salvo ao iniciar um jogo."
 
 #: data/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:174 src/snapshot/snapshot-row.vala:92
+#: src/snapshot/snapshot-manager.vala:181 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "Salvamento automático"
 
@@ -285,6 +285,7 @@ msgstr "O filtro usado para os jogos."
 
 #: data/app.drey.Highscore.gschema.xml:36
 #: src/preferences/preferences-input-page.ui:11
+#: src/welcome/welcome-gamepads-page.ui:12
 msgid "Gamepads"
 msgstr "Gamepads"
 
@@ -616,66 +617,66 @@ msgstr "Atalhos de _teclado"
 msgid "_About Highscore"
 msgstr "_Sobre o Highscore"
 
-#: src/display/display-page.vala:308
+#: src/display/display-page.vala:307
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Falha ao salvar o jogo: %s"
 
-#: src/display/display-page.vala:321
+#: src/display/display-page.vala:320
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Falha ao salvar antes do carregamento: %s"
 
-#: src/display/display-page.vala:342 src/display/display-page.vala:578
+#: src/display/display-page.vala:341 src/display/display-page.vala:579
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Falha ao carregar estado: %s"
 
-#: src/display/display-page.vala:483 src/display/display-page.vala:554
+#: src/display/display-page.vala:469 src/display/display-page.vala:555
 #: src/standalone-window.vala:54
 msgid "Unable to run the game"
 msgstr "Não foi possível jogar o jogo"
 
-#: src/display/display-page.vala:484
+#: src/display/display-page.vala:470
 msgid "No matching core found"
 msgstr "Nenhum núcleo correspondente encontrado"
 
-#: src/display/display-page.vala:501 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:502 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "Jogo travou"
 
-#: src/display/display-page.vala:540
+#: src/display/display-page.vala:541
 msgid "Missing Firmware"
 msgstr "Faltando firmware"
 
-#: src/display/display-page.vala:541
+#: src/display/display-page.vala:542
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Instale o firmware %s para rodar o jogo"
 
-#: src/display/display-page.vala:543
+#: src/display/display-page.vala:544
 msgid "Install _Firmware"
 msgstr "Instalar _firmware"
 
-#: src/display/display-page.vala:555
+#: src/display/display-page.vala:556
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Falha ao iniciar o jogo: %s"
 
-#: src/display/display-page.vala:584
+#: src/display/display-page.vala:585
 msgid "Failed to reset the game"
 msgstr "Falha ao reiniciar o jogo"
 
-#: src/display/display-page.vala:663 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:664 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Pausado"
 
-#: src/display/display-page.vala:665 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:666 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "Pausado"
 
-#: src/display/display-page.vala:689 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:690 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -683,7 +684,7 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:724
+#: src/display/display-page.vala:725
 #, c-format
 msgid "Playing %s"
 msgstr "Jogando %s"
@@ -719,7 +720,7 @@ msgid "_Save"
 msgstr "_Salvar"
 
 #: src/display/overlay-menu/overlay-menu.ui:45
-#: src/snapshot/snapshot-list.ui:132
+#: src/snapshot/snapshot-list.ui:146
 msgid "_Load"
 msgstr "_Carregar"
 
@@ -1126,7 +1127,7 @@ msgstr "Buscando…"
 
 #: src/library/library-page.ui:72 src/library/properties-dialog.vala:69
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:347
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:340
 #: src/snapshot/snapshot-row.vala:37 src/welcome/welcome-library-page.ui:64
 msgid "_Cancel"
 msgstr "_Cancelar"
@@ -1172,14 +1173,14 @@ msgstr "Todos os jogos"
 msgid "Firmware Missing"
 msgstr "Faltando firmware"
 
-#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:100
+#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "Encontrado %u jogo"
 msgstr[1] "Encontrados %u jogos"
 
-#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:92
+#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "Cancelando…"
 
@@ -1230,7 +1231,7 @@ msgstr "Editar título"
 msgid "Enter a new title for this game"
 msgstr "Insira um novo título para este jogo"
 
-#: src/library/properties-dialog.vala:70 src/snapshot/snapshot-row.ui:85
+#: src/library/properties-dialog.vala:70 src/snapshot/snapshot-row.ui:102
 #: src/snapshot/snapshot-row.vala:38
 msgid "_Rename"
 msgstr "_Renomear"
@@ -1609,18 +1610,18 @@ msgstr "Especial (Super Game Boy, %d-%c)"
 msgid "%s (Copy)"
 msgstr "%s (Copiar)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:343
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:336
 #, c-format
 msgid "Delete “%s”?"
 msgstr "Excluir “%s”?"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:344
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:337
 msgid "Deleted palettes cannot be restored"
 msgstr "Paletas excluídas não podem ser restauradas"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:348
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:341
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
-#: src/snapshot/snapshot-row.ui:89
+#: src/snapshot/snapshot-row.ui:106
 msgid "_Delete"
 msgstr "E_xcluir"
 
@@ -2038,7 +2039,7 @@ msgid "Filter"
 msgstr "Filtrar"
 
 #: src/preferences/preferences-general-page.vala:50
-#: src/welcome/welcome-library-page.vala:39
+#: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "Selecionar a pasta da biblioteca"
 
@@ -2079,13 +2080,13 @@ msgstr "Salve uma captura para iniciar"
 msgid "_New Snapshot"
 msgstr "_Nova captura de estado"
 
-#: src/snapshot/snapshot-manager.vala:192
-#: src/snapshot/snapshot-manager.vala:224
+#: src/snapshot/snapshot-manager.vala:199
+#: src/snapshot/snapshot-manager.vala:231
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Nova captura de estado %s"
 
-#: src/snapshot/snapshot-row.ui:68
+#: src/snapshot/snapshot-row.ui:85
 msgid "More"
 msgstr "Mais"
 
@@ -2102,22 +2103,26 @@ msgstr "Insira um novo nome para %s"
 msgid "Rename"
 msgstr "Renomear"
 
+#: src/snapshot/snapshot-row.vala:108
+msgid "This snapshot is incompatible"
+msgstr ""
+
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:118
+#: src/snapshot/snapshot-row.vala:126
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:124
+#: src/snapshot/snapshot-row.vala:132
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "Ontem %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:130
+#: src/snapshot/snapshot-row.vala:138
 #, no-c-format
 msgid "%a %X"
 msgstr "%a %X"
@@ -2125,7 +2130,7 @@ msgstr "%a %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:137
+#: src/snapshot/snapshot-row.vala:145
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e %b %X"
@@ -2133,7 +2138,7 @@ msgstr "%-e %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:144
+#: src/snapshot/snapshot-row.vala:152
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
@@ -2154,17 +2159,30 @@ msgstr "Bi-cúbico"
 msgid "Smooth"
 msgstr "Suave"
 
-#: src/welcome/welcome-dialog.ui:20
+#: src/welcome/welcome-dialog.ui:22
 msgid "Previous"
 msgstr "Anterior"
-
-#: src/welcome/welcome-dialog.ui:40
-msgid "Next"
-msgstr "Próximo"
 
 #: src/welcome/welcome-finish-page.ui:9
 msgid "All Done"
 msgstr "Tudo pronto"
+
+#: src/welcome/welcome-gamepads-page.ui:13
+#, fuzzy
+#| msgid "List of gamepads."
+msgid "Connect your gamepads"
+msgstr "Lista de gamepads."
+
+#: src/welcome/welcome-gamepads-page.ui:35
+msgid "_Skip"
+msgstr ""
+
+#: src/welcome/welcome-gamepads-page.ui:47
+#: src/welcome/welcome-library-page.ui:97
+#: src/welcome/welcome-platforms-page.ui:20
+#: src/welcome/welcome-start-page.ui:11
+msgid "_Continue"
+msgstr "_Continuar"
 
 #: src/welcome/welcome-library-page.ui:15
 msgid "Set Library Folder"
@@ -2182,22 +2200,30 @@ msgstr "_Selecionar"
 msgid "Library Scanned"
 msgstr "Biblioteca escaneada"
 
-#: src/welcome/welcome-library-page.ui:93
+#: src/welcome/welcome-library-page.ui:108
 msgid "_Change Folder"
 msgstr "_Alterar pasta"
 
-#: src/welcome/welcome-library-page.vala:74
+#: src/welcome/welcome-library-page.vala:68
 #, c-format
 msgid "Found %u games"
 msgstr "Encontrados %u jogos"
 
+#: src/welcome/welcome-platforms-page.ui:12
+#, fuzzy
+#| msgid "Show Empty Platforms"
+msgid "Platforms"
+msgstr "Mostrar plataformas vazias"
+
+#: src/welcome/welcome-platforms-page.ui:13
+msgid ""
+"Highscore lets you play games from the following platforms with the matching "
+"game file extensions"
+msgstr ""
+
 #: src/welcome/welcome-start-page.ui:8
 msgid "Welcome to Highscore"
 msgstr "Boas vindas ao Highscore"
-
-#: src/welcome/welcome-start-page.ui:11
-msgid "_Continue"
-msgstr "_Continuar"
 
 #: src/application.vala:33
 msgid "Launch the game with specified uid"
@@ -2271,6 +2297,9 @@ msgstr "Falha ao adicionar jogo: %s"
 #: src/standalone-window.vala:123
 msgid "Game Added"
 msgstr "Jogo adicionado"
+
+#~ msgid "Next"
+#~ msgstr "Próximo"
 
 #~ msgid "Whether to smooth the game view."
 #~ msgstr "Se deve suavizar a visualização do jogo."
