@@ -436,6 +436,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             var dialog = new PreferencesDialog ();
             dialog.visible_page_name = "firmware";
             dialog.present (self);
+            dialog.closed.connect (() => {
+                if (dialog.firmware_installed) {
+                    self.set_page ("game");
+                    self.start_game.begin ();
+                }
+            });
         });
     }
 

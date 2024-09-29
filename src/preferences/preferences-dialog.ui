@@ -11,7 +11,7 @@
       <object class="HighscorePreferencesInputPage"/>
     </child>
     <child>
-      <object class="HighscorePreferencesFirmwarePage"/>
+      <object class="HighscorePreferencesFirmwarePage" id="firmware_page"/>
     </child>
   </template>
 </interface>

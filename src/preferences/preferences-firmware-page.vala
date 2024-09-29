@@ -38,6 +38,8 @@ private class Highscore.PreferencesFirmwareRow : Adw.ActionRow {
 }
 
 public class Highscore.PreferencesFirmwarePage : PreferencesPage {
+    public bool firmware_installed { get; private set; }
+
     private HashTable<Firmware, PreferencesFirmwareRow> rows;
     private Firmware[] all_firmware;
 
@@ -190,6 +192,8 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
             rows[f].installed = true;
 
             install_group.visible = !check_complete ();
+
+            firmware_installed = true;
 
             return;
         }
