@@ -2,8 +2,6 @@
 <gresources>
   <gresource prefix="/app/drey/Highscore">
     <file preprocess="xml-stripblanks">icons/scalable/actions/anaglyph-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/firmware-installed-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/firmware-missing-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-map-button-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-map-down-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-map-horizontal-symbolic.svg</file>
@@ -12,7 +10,6 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-map-up-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-map-vertical-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/nintendo-ds-layouts-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/palettes-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/remove-custom-cover-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/screen-rotate-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/snapshot-symbolic.svg</file>
