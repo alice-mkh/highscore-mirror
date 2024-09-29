@@ -249,6 +249,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             yield snapshot_manager.save_snapshot (runner, view, MARK_AS_AUTOLOAD);
             reset_autosave ();
         } catch (Error e) {
+            DBusError.strip_remote_error (e);
             critical ("Failed to save state: %s", e.message);
             view.runner = null;
             runner = null;
@@ -274,6 +275,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             runner = null;
             update_secondary_window ();
         } catch (Error e) {
+            DBusError.strip_remote_error (e);
             critical ("Failed to save state and close: %s", e.message);
             view.runner = null;
             runner = null;
@@ -290,6 +292,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             yield runner.reset ();
             update_autosave ();
         } catch (Error e) {
+            DBusError.strip_remote_error (e);
             critical ("Failed to save state and reset: %s", e.message);
         }
 
@@ -301,6 +304,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             yield snapshot_manager.save_snapshot (runner, view, AUTOMATIC);
             yield snapshot_manager.trim_autosaves ();
         } catch (Error e) {
+            DBusError.strip_remote_error (e);
             critical ("Failed to save the game: %s", e.message);
 
             toast_overlay.add_toast (new Adw.Toast.format (
@@ -314,6 +318,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             try {
                 yield snapshot_manager.save_snapshot (runner, view, AUTOMATIC);
             } catch (Error e) {
+                DBusError.strip_remote_error (e);
                 critical ("Failed to save before loading: %s", e.message);
 
                 toast_overlay.add_toast (new Adw.Toast.format (
@@ -335,6 +340,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         try {
             yield runner.load_snapshot (snapshot, true);
         } catch (Error e) {
+            DBusError.strip_remote_error (e);
             critical ("Failed to load snapshot: %s", e.message);
 
             toast_overlay.add_toast (new Adw.Toast.format (
@@ -547,6 +553,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                     "game.install-firmware"
                 );
             } else {
+                DBusError.strip_remote_error (e);
                 error_page.show_error (
                     _("Unable to run the game"),
                     _("Failed to start the game: %s").printf (e.message)
@@ -557,6 +564,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             try {
                 yield runner.stop ();
             } catch (Error e2) {
+                DBusError.strip_remote_error (e2);
                 critical ("Failed to stop core: %s", e2.message);
             }
             view.runner = null;
@@ -570,6 +578,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 if (!yield runner.load_snapshot (snapshot, false))
                     yield runner.reset ();
             } catch (Error e) {
+                DBusError.strip_remote_error (e);
                 critical ("Failed to load snapshot: %s", e.message);
 
                 toast_overlay.add_toast (new Adw.Toast.format (
@@ -579,6 +588,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 try {
                     yield runner.reset ();
                 } catch (Error e) {
+                    DBusError.strip_remote_error (e);
                     error_page.show_error (
                         _("Failed to reset the game"),
                         e.message
@@ -587,6 +597,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                     try {
                         yield runner.stop ();
                     } catch (Error e2) {
+                        DBusError.strip_remote_error (e2);
                         critical ("Failed to stop core: %s", e2.message);
                     }
                     view.runner = null;
@@ -602,6 +613,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             if (settings.get_boolean ("pause-when-inactive") && !get_is_active ())
                 yield runner.pause ();
         } catch (Error e) {
+            DBusError.strip_remote_error (e);
             critical ("Failed to pause the game: %s", e.message);
         }
 
