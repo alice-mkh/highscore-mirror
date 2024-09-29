@@ -1,7 +1,33 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.GameLoader {
-    public async Game? try_load (File[] files) throws Error requires (files.length > 0) {
+errordomain Highscore.GameLoaderError {
+    NOT_A_GAME,
+    MISSING_MEDIA,
+}
+
+private class Highscore.GameLoader : Object {
+    private File[] files;
+
+    private GenericSet<string> uris;
+
+    construct {
+        files = {};
+        uris = new GenericSet<string> (str_hash, str_equal);
+    }
+
+    public void add_files (File[] new_files) {
+        foreach (var f in new_files) {
+            var uri = f.get_uri ();
+
+            if (uri in uris)
+                continue;
+
+            files += f;
+            uris.add (uri);
+        }
+    }
+
+    public async Game try_load () throws Error requires (files.length > 0) {
         Mutex mutex = {};
 
         File main_file = files[0];
@@ -113,7 +139,7 @@ private class Highscore.GameLoader {
             if (missing_media.length > 0) {
                 var joined = string.joinv (", ", missing_media);
 
-                throw new RunGameError.MISSING_MEDIA (
+                throw new GameLoaderError.MISSING_MEDIA (
                     _("Missing the following media: %s"), joined
                 );
             }
@@ -122,7 +148,7 @@ private class Highscore.GameLoader {
         }
 
         if (game == null)
-            throw new RunGameError.NOT_A_GAME (_("Unsupported format"));
+            throw new GameLoaderError.NOT_A_GAME (_("Unsupported format"));
 
         var library = Library.get_instance ();
 

@@ -1,10 +1,5 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-errordomain Highscore.RunGameError {
-    NOT_A_GAME,
-    MISSING_MEDIA,
-}
-
 public class Highscore.Application : Adw.Application {
     private bool games_loaded;
 
@@ -161,6 +156,17 @@ public class Highscore.Application : Adw.Application {
     }
 
     private async void open_action_do () {
+        try {
+            var files = yield open_files ();
+            yield run_files (files);
+        } catch (Error e) {
+            var window = new StandaloneWindow (this);
+            window.show_error (_("Failed to open file: %s").printf (e.message));
+            window.present ();
+        }
+    }
+
+    private async File[] open_files () throws Error {
         var dialog = new Gtk.FileDialog ();
         ListModel? files_model = null;
 
@@ -192,23 +198,18 @@ public class Highscore.Application : Adw.Application {
         try {
             files_model = yield dialog.open_multiple (active_window, null);
         } catch (Gtk.DialogError e) {
-            return;
-        } catch (Error e) {
-            var window = new StandaloneWindow (this);
-            window.show_error (_("Failed to open file: %s").printf (e.message));
-            window.present ();
-            return;
+            return {};
         }
 
         if (files_model == null)
-            return;
+            return {};
 
         File[] files = {};
 
         for (uint i = 0; i < files_model.get_n_items (); i++)
             files += files_model.get_item (i) as File;
 
-        yield run_files (files);
+        return files;
     }
 
     public RunnerWindow? get_window_for_game (Game game) {
@@ -244,9 +245,18 @@ public class Highscore.Application : Adw.Application {
         return true;
     }
 
+    private async void run_files_error_clicked (GameLoader loader, StandaloneWindow window) {
+        try {
+            var new_files = yield open_files ();
+
+            loader.add_files (new_files);
+        } catch (Error e) {
+            window.show_error (_("Failed to open file: %s").printf (e.message));
+        }
+    }
+
     private async void run_files (owned File[] files) {
         Game? game = null;
-        Error? error = null;
 
         hold ();
 
@@ -256,30 +266,52 @@ public class Highscore.Application : Adw.Application {
         if (LibraryUtils.has_library_dir ())
             yield load_games ();
 
-        try {
-            var loader = new GameLoader ();
-            game = yield loader.try_load (files);
-        } catch (Error e) {
-            error = e;
-        }
+        var loader = new GameLoader ();
+        loader.add_files (files);
 
-        if (!window.visible) {
-            release ();
-            return;
-        }
+        window.error_clicked.connect (() => {
+            run_files_error_clicked.begin (loader, window, () => {
+                run_files.callback ();
+            });
+        });
 
-        if (game != null && try_focus_existing_window (game)) {
+        do {
+            window.reset ();
+
+            Error? error = null;
+
+            try {
+                game = yield loader.try_load ();
+            } catch (Error e) {
+                error = e;
+            }
+
+            if (!window.visible) {
+                release ();
+                return;
+            }
+
+            if (error != null) {
+                try {
+                    throw error;
+                } catch (GameLoaderError.MISSING_MEDIA e) {
+                    window.show_error_with_button (
+                        e.message,
+                        _("_Add Files")
+                    );
+
+                    yield;
+                } catch (Error e) {
+                    window.show_error (e.message);
+
+                    release ();
+                    return;
+                }
+            }
+        } while (game == null);
+
+        if (try_focus_existing_window (game)) {
             window.close ();
-            release ();
-            return;
-        }
-
-        if (error != null || game == null) {
-            if (error != null)
-                window.show_error (error.message);
-            else
-                window.show_error (_("No matching platform found"));
-
             release ();
             return;
         }
