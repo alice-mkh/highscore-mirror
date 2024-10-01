@@ -13,6 +13,7 @@ public class Highscore.GamepadType : Object {
     public Gamepad.Button select_button { get; set; }
     public Gamepad.Button cancel_button { get; set; }
 
+    private string? dpad_name;
     private string[] button_names;
     private string[] button_icons;
     private string[] stick_names;
@@ -39,10 +40,7 @@ public class Highscore.GamepadType : Object {
             return;
 
         var type = new GamepadType ("xbox-360", _("XBox 360"));
-        type.add_button (UP,     _("Up"));
-        type.add_button (DOWN,   _("Down"));
-        type.add_button (LEFT,   _("Left"));
-        type.add_button (RIGHT,  _("Right"));
+        type.set_dpad (_("D-pad"));
         type.add_button (SOUTH,  _("A"), "a");
         type.add_button (EAST,   _("B"), "b");
         type.add_button (WEST,   _("X"), "x");
@@ -63,10 +61,7 @@ public class Highscore.GamepadType : Object {
         xbox_360 = type;
 
         type = new GamepadType ("xbox-one", _("XBox One"));
-        type.add_button (UP,     _("Up"));
-        type.add_button (DOWN,   _("Down"));
-        type.add_button (LEFT,   _("Left"));
-        type.add_button (RIGHT,  _("Right"));
+        type.set_dpad (_("D-pad"));
         type.add_button (SOUTH,  _("A"), "a");
         type.add_button (EAST,   _("B"), "b");
         type.add_button (WEST,   _("X"), "x");
@@ -87,10 +82,7 @@ public class Highscore.GamepadType : Object {
         xbox_one = type;
 
         type = new GamepadType ("8bitdo", _("8BitDo"));
-        type.add_button (UP,     _("Up"));
-        type.add_button (DOWN,   _("Down"));
-        type.add_button (LEFT,   _("Left"));
-        type.add_button (RIGHT,  _("Right"));
+        type.set_dpad (_("D-pad"));
         type.add_button (EAST,   _("A"), "a");
         type.add_button (SOUTH,  _("B"), "b");
         type.add_button (NORTH,  _("X"), "x");
@@ -113,10 +105,7 @@ public class Highscore.GamepadType : Object {
         eight_bitdo = type;
 
         type = new GamepadType ("switch-pro", _("Switch Pro Controller"));
-        type.add_button (UP,     _("Up"));
-        type.add_button (DOWN,   _("Down"));
-        type.add_button (LEFT,   _("Left"));
-        type.add_button (RIGHT,  _("Right"));
+        type.set_dpad (_("D-pad"));
         type.add_button (EAST,   _("A"), "a");
         type.add_button (SOUTH,  _("B"), "b");
         type.add_button (NORTH,  _("X"), "x");
@@ -137,10 +126,7 @@ public class Highscore.GamepadType : Object {
         switch_pro = type;
 
         type = new GamepadType ("dualshock4", _("DualShock 4"));
-        type.add_button (UP,     _("Up"));
-        type.add_button (DOWN,   _("Down"));
-        type.add_button (LEFT,   _("Left"));
-        type.add_button (RIGHT,  _("Right"));
+        type.set_dpad (_("D-pad"));
         type.add_button (EAST,   _("Circle"),   "circle");
         type.add_button (SOUTH,  _("Cross"),    "cross");
         type.add_button (NORTH,  _("Triangle"), "triangle");
@@ -201,6 +187,15 @@ public class Highscore.GamepadType : Object {
         return null;
     }
 
+    protected void set_dpad (string dpad_name) {
+        this.dpad_name = dpad_name;
+
+        button_names[Gamepad.Button.UP]    = _("Up");
+        button_names[Gamepad.Button.DOWN]  = _("Down");
+        button_names[Gamepad.Button.LEFT]  = _("Left");
+        button_names[Gamepad.Button.RIGHT] = _("Right");
+    }
+
     protected void add_button (Gamepad.Button button, string name, string? icon_name = null) {
         button_names[button] = name;
 
@@ -218,6 +213,10 @@ public class Highscore.GamepadType : Object {
 
     public string? get_button_icon_name (Gamepad.Button button) {
         return button_icons[button];
+    }
+
+    public string? get_dpad_name () {
+        return dpad_name;
     }
 
     public string get_stick_name (Gamepad.Stick stick) {

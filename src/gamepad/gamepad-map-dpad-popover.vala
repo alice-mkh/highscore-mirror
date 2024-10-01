@@ -11,10 +11,18 @@ public class Highscore.GamepadMapDpadPopover : GamepadMapPopover {
         Gamepad.Button button,
         string icon_name
     ) {
-        var name = gamepad_type.get_button_name (button);
+        var dpad_name = gamepad_type.get_dpad_name ();
+        var btn_name = gamepad_type.get_button_name (button);
+
+        string label;
+
+        if (dpad_name != null)
+            label = _("Press the %s (%s)").printf (dpad_name, btn_name);
+        else
+            label = _("Press %s").printf (btn_name);
 
         var section = new GamepadMapButtonSection (
-            editor, button, icon_name, _("Press %s").printf (name)
+            editor, button, icon_name, label
         );
 
         var page = stack.add_child (section);
