@@ -158,6 +158,10 @@ public class Highscore.Application : Adw.Application {
     private async void open_action_do () {
         try {
             var files = yield open_files ();
+
+            if (files.length == 0)
+                return;
+
             yield run_files (files);
         } catch (Error e) {
             var window = new StandaloneWindow (this);
