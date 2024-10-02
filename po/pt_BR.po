@@ -3,22 +3,22 @@
 # This file is distributed under the same license as the highscore package.
 # (Credits extracted from the predecessor GNOME Games) 
 # Enrico Nicoletto <liverig@gmail.com>, 2016, 2020.
-# Rafael Fontenelle <rafaelff@gnome.org>, 2021-2024.
 # Juliano de Souza Camargo <julianosc@pm.me>, 2024.
+# Rafael Fontenelle <rafaelff@gnome.org>, 2021-2024.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-09-28 21:03+0000\n"
-"PO-Revision-Date: 2024-09-24 09:34-0300\n"
-"Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
+"POT-Creation-Date: 2024-09-29 20:21+0000\n"
+"PO-Revision-Date: 2024-10-01 21:59-0300\n"
+"Last-Translator: Rafael Fontenelle <rafaelff@gnome.org>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Plural-Forms: nplurals=2; plural=(n > 1)\n"
 "X-Generator: Gtranslator 46.1\n"
 
 #: data/platforms/game-boy.gschema.xml:15
@@ -579,104 +579,104 @@ msgstr "Restaurar"
 msgid "Fullscreen"
 msgstr "Tela cheia"
 
-#: src/display/display-page.ui:318 src/display/display-page.ui:352
+#: src/display/display-page.ui:316 src/display/display-page.ui:350
 msgid "_Reset"
 msgstr "_Redefinir"
 
-#: src/display/display-page.ui:323 src/display/display-page.ui:357
+#: src/display/display-page.ui:321 src/display/display-page.ui:355
 msgid "_Snapshots"
 msgstr "_Capturas de estado"
 
-#: src/display/display-page.ui:330 src/display/display-page.ui:364
-#: src/display/secondary-window.ui:172
+#: src/display/display-page.ui:328 src/display/display-page.ui:362
+#: src/display/secondary-window.ui:170
 msgid "_Screenshot"
 msgstr "Captura de _tela"
 
-#: src/display/display-page.ui:337 src/display/display-page.ui:371
+#: src/display/display-page.ui:335 src/display/display-page.ui:369
 #: src/library/library-grid-item.ui:46
 msgid "_Properties"
 msgstr "_Propriedades"
 
-#: src/display/display-page.ui:344 src/display/display-page.ui:384
-#: src/library/library-page.ui:322 src/standalone-window.ui:94
+#: src/display/display-page.ui:342 src/display/display-page.ui:382
+#: src/library/library-page.ui:322 src/standalone-window.ui:92
 msgid "_Preferences"
 msgstr "_Preferências"
 
-#: src/display/display-page.ui:378 src/library/library-page.ui:310
-#: src/standalone-window.ui:88
+#: src/display/display-page.ui:376 src/library/library-page.ui:310
+#: src/standalone-window.ui:86
 msgid "_Open Game"
 msgstr "_Abrir jogo"
 
-#: src/display/display-page.ui:388 src/library/library-page.ui:326
-#: src/standalone-window.ui:98
+#: src/display/display-page.ui:386 src/library/library-page.ui:326
+#: src/standalone-window.ui:96
 msgid "_Keyboard Shortcuts"
 msgstr "Atalhos de _teclado"
 
-#: src/display/display-page.ui:392 src/library/library-page.ui:330
-#: src/standalone-window.ui:102
+#: src/display/display-page.ui:390 src/library/library-page.ui:330
+#: src/standalone-window.ui:100
 msgid "_About Highscore"
 msgstr "_Sobre o Highscore"
 
-#: src/display/display-page.vala:307
+#: src/display/display-page.vala:311
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Falha ao salvar o jogo: %s"
 
-#: src/display/display-page.vala:320
+#: src/display/display-page.vala:325
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Falha ao salvar antes do carregamento: %s"
 
-#: src/display/display-page.vala:341 src/display/display-page.vala:579
+#: src/display/display-page.vala:347 src/display/display-page.vala:591
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Falha ao carregar estado: %s"
 
-#: src/display/display-page.vala:469 src/display/display-page.vala:555
-#: src/standalone-window.vala:54
+#: src/display/display-page.vala:482 src/display/display-page.vala:564
+#: src/standalone-window.vala:68 src/standalone-window.vala:75
 msgid "Unable to run the game"
 msgstr "Não foi possível jogar o jogo"
 
-#: src/display/display-page.vala:470
+#: src/display/display-page.vala:483
 msgid "No matching core found"
 msgstr "Nenhum núcleo correspondente encontrado"
 
-#: src/display/display-page.vala:502 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:516 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "Jogo travou"
 
-#: src/display/display-page.vala:541
+#: src/display/display-page.vala:555
 msgid "Missing Firmware"
 msgstr "Faltando firmware"
 
-#: src/display/display-page.vala:542
+#: src/display/display-page.vala:556
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Instale o firmware %s para rodar o jogo"
 
-#: src/display/display-page.vala:544
+#: src/display/display-page.vala:558
 msgid "Install _Firmware"
 msgstr "Instalar _firmware"
 
-#: src/display/display-page.vala:556
+#: src/display/display-page.vala:565
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Falha ao iniciar o jogo: %s"
 
-#: src/display/display-page.vala:585
+#: src/display/display-page.vala:599
 msgid "Failed to reset the game"
 msgstr "Falha ao reiniciar o jogo"
 
-#: src/display/display-page.vala:664 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:681 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Pausado"
 
-#: src/display/display-page.vala:666 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:683 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "Pausado"
 
-#: src/display/display-page.vala:690 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:707 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -684,7 +684,7 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:725
+#: src/display/display-page.vala:742
 #, c-format
 msgid "Playing %s"
 msgstr "Jogando %s"
@@ -1103,17 +1103,17 @@ msgctxt "shortcut window"
 msgid "Quit App"
 msgstr "Sai do aplicativo"
 
-#: src/library/game-loader.vala:110
+#: src/library/game-loader.vala:136
 #, c-format
 msgid "disc %d"
 msgstr "disco %d"
 
-#: src/library/game-loader.vala:117
+#: src/library/game-loader.vala:143
 #, c-format
 msgid "Missing the following media: %s"
 msgstr "Faltando a seguinte mídia: %s"
 
-#: src/library/game-loader.vala:125
+#: src/library/game-loader.vala:151
 msgid "Unsupported format"
 msgstr "Formato não suportado"
 
@@ -1165,7 +1165,7 @@ msgid "_Rescan Library"
 msgstr "_Procurar novamente na biblioteca"
 
 #: src/library/library-page.vala:21 src/library/library-page.vala:498
-#: src/application.vala:171
+#: src/application.vala:177
 msgid "All Games"
 msgstr "Todos os jogos"
 
@@ -1986,23 +1986,23 @@ msgstr "Instalado"
 msgid "Missing"
 msgstr "Ausente"
 
-#: src/preferences/preferences-firmware-page.vala:48
+#: src/preferences/preferences-firmware-page.vala:50
 msgid "Firmware"
 msgstr "Firmware"
 
-#: src/preferences/preferences-firmware-page.vala:106
+#: src/preferences/preferences-firmware-page.vala:108
 msgid "_Install Firmware"
 msgstr "_Instalar firmware"
 
-#: src/preferences/preferences-firmware-page.vala:131
+#: src/preferences/preferences-firmware-page.vala:133
 msgid "Select Firmware"
 msgstr "Selecionar firmware"
 
-#: src/preferences/preferences-firmware-page.vala:175
+#: src/preferences/preferences-firmware-page.vala:177
 msgid "Already installed"
 msgstr "Já instalado"
 
-#: src/preferences/preferences-firmware-page.vala:197
+#: src/preferences/preferences-firmware-page.vala:201
 msgid "Not a firmware"
 msgstr "Não é um firmware"
 
@@ -2105,7 +2105,7 @@ msgstr "Renomear"
 
 #: src/snapshot/snapshot-row.vala:108
 msgid "This snapshot is incompatible"
-msgstr ""
+msgstr "Esta captura é incompatível"
 
 #. Translators: Time in locale format
 #: src/snapshot/snapshot-row.vala:126
@@ -2168,14 +2168,12 @@ msgid "All Done"
 msgstr "Tudo pronto"
 
 #: src/welcome/welcome-gamepads-page.ui:13
-#, fuzzy
-#| msgid "List of gamepads."
 msgid "Connect your gamepads"
-msgstr "Lista de gamepads."
+msgstr "Conecte seus gamepads"
 
 #: src/welcome/welcome-gamepads-page.ui:35
 msgid "_Skip"
-msgstr ""
+msgstr "_Ignorar"
 
 #: src/welcome/welcome-gamepads-page.ui:47
 #: src/welcome/welcome-library-page.ui:97
@@ -2210,77 +2208,77 @@ msgid "Found %u games"
 msgstr "Encontrados %u jogos"
 
 #: src/welcome/welcome-platforms-page.ui:12
-#, fuzzy
-#| msgid "Show Empty Platforms"
 msgid "Platforms"
-msgstr "Mostrar plataformas vazias"
+msgstr "Plataformas"
 
 #: src/welcome/welcome-platforms-page.ui:13
 msgid ""
 "Highscore lets you play games from the following platforms with the matching "
 "game file extensions"
 msgstr ""
+"O Highscore permite que você jogue jogos das seguintes plataformas com as "
+"extensões de arquivo de jogo correspondentes"
 
 #: src/welcome/welcome-start-page.ui:8
 msgid "Welcome to Highscore"
 msgstr "Boas vindas ao Highscore"
 
-#: src/application.vala:33
+#: src/application.vala:28
 msgid "Launch the game with specified uid"
 msgstr "Inicia o jogo com o uid especificado"
 
-#: src/application.vala:34
+#: src/application.vala:29
 msgid "Show games with the given filter"
 msgstr "Mostra jogos com o filtro dado"
 
-#: src/application.vala:35
+#: src/application.vala:30
 msgid "Show the current version of Highscore"
 msgstr "Mostra a versão atual do Highscore"
 
-#: src/application.vala:36
+#: src/application.vala:31
 msgid "[FILE…]"
 msgstr "[ARQUIVO…]"
 
-#: src/application.vala:190
-msgid "Open Game"
-msgstr "Abrir jogo"
-
-#: src/application.vala:198
+#: src/application.vala:164 src/application.vala:254
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Falha ao abrir arquivo: %s"
 
-#: src/application.vala:281
-msgid "No matching platform found"
-msgstr "Nenhuma plataforma correspondente encontrada"
+#: src/application.vala:196
+msgid "Open Game"
+msgstr "Abrir jogo"
 
-#: src/application.vala:337
+#: src/application.vala:300
+msgid "_Add Files"
+msgstr "_Adicionar arquivos"
+
+#: src/application.vala:369
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:343
+#: src/application.vala:375
 msgid "translator-credits"
 msgstr ""
 "Enrico Nicoletto <liverig@gmail.com>\n"
 "Rafael Fontenelle <rafaelff@gnome.org>\n"
 "Juliano de Souza Camargo <julianosc@pm.me>"
 
-#: src/application.vala:348
+#: src/application.vala:380
 msgid "_Chat"
 msgstr "_Bate-papo"
 
-#: src/application.vala:366
+#: src/application.vala:398
 #, c-format
 msgid "%s Shader"
 msgstr "%s Shader"
 
-#: src/application.vala:381
+#: src/application.vala:413
 #, c-format
 msgid "By %s"
 msgstr "Por %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:389
+#: src/application.vala:421
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "GBC, GBA, NDS Shaders corretores de cores"
 
@@ -2289,14 +2287,17 @@ msgstr "GBC, GBA, NDS Shaders corretores de cores"
 msgid "Auto (%s)"
 msgstr "Auto (%s)"
 
-#: src/standalone-window.vala:116
+#: src/standalone-window.vala:142
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "Falha ao adicionar jogo: %s"
 
-#: src/standalone-window.vala:123
+#: src/standalone-window.vala:149
 msgid "Game Added"
 msgstr "Jogo adicionado"
+
+#~ msgid "No matching platform found"
+#~ msgstr "Nenhuma plataforma correspondente encontrada"
 
 #~ msgid "Next"
 #~ msgstr "Próximo"
