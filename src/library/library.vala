@@ -202,6 +202,8 @@ public class Highscore.Library : Object {
         if (cancellable != null && cancellable.is_cancelled ())
             return;
 
+        callback (n_games, (double) n_scanned / (double) n_files);
+
         model.set_games (new_games);
         games = new_games;
         games_table = new_games_table;
