@@ -65,6 +65,7 @@
     <file preprocess="xml-stripblanks">display/secondary-window.ui</file>
     <file>display/blit.glsl</file>
     <file>display/display.css</file>
+    <file>display/display-hc.css</file>
 
     <file preprocess="xml-stripblanks">gamepad/layouts/8bitdo.svg</file>
     <file preprocess="xml-stripblanks">gamepad/layouts/dualshock4.svg</file>
