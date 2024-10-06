@@ -11,9 +11,4 @@ public class Highscore.GameBoy.Server : PlatformServer {
         var gb_core = core as Hs.GameBoyCore;
         gb_core.set_palette (colors);
     }
-
-    public async void set_show_sgb_borders (bool show_borders) throws Error {
-        var gb_core = core as Hs.GameBoyCore;
-        gb_core.set_show_sgb_borders (show_borders);
-    }
 }
