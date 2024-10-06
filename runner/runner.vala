@@ -18,7 +18,7 @@ public class Highscore.Runner : Object {
             runner.rumble (player, strong_magnitude, weak_magnitude, milliseconds);
         }
 
-        public Hs.SoftwareContext? create_software_context (uint width, uint height, Hs.PixelFormat format) {
+        public Hs.SoftwareContext create_software_context (uint width, uint height, Hs.PixelFormat format) {
             var renderer = new SoftwareRenderer (
                 runner.video_buffer, width, height, format
             );
@@ -29,7 +29,7 @@ public class Highscore.Runner : Object {
             return renderer;
         }
 
-        public Hs.GLContext? create_gl_context (
+        public Hs.GLContext create_gl_context (
             Hs.GLProfile profile,
             int major_version,
             int minor_version,
