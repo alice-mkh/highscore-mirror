@@ -247,13 +247,13 @@ public class Highscore.Runner : Object {
         Gdk.MemoryFormat gdk_format;
 
         switch (format) {
-            case RGB888:
+            case R8G8B8:
                 gdk_format = R8G8B8;
                 break;
-            case XRGB8888:
+            case R8G8B8X8:
                 gdk_format = R8G8B8X8;
                 break;
-            case XRGB8888_REV:
+            case B8G8R8X8:
                 gdk_format = B8G8R8X8;
                 break;
             default:

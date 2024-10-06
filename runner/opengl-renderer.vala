@@ -260,7 +260,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         if (invalidated) {
             Hs.Rectangle area = { 0, 0, width, height };
             buffer.lock ();
-            buffer.set_frame_data (XRGB8888, area, width * 4, FLIPPED in flags);
+            buffer.set_frame_data (R8G8B8X8, area, width * 4, FLIPPED in flags);
             buffer.unlock ();
         }
 
