@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-02 23:08+0000\n"
-"PO-Revision-Date: 2024-10-03 12:52+0200\n"
+"POT-Creation-Date: 2024-10-07 14:27+0000\n"
+"PO-Revision-Date: 2024-10-07 20:13+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -31,7 +31,7 @@ msgid "Lists custom palettes for use in Game Boy games."
 msgstr "Navede palete po meri za uporabo v igrah Game Boy."
 
 #: data/platforms/game-boy.gschema.xml:23
-#: data/app.drey.Highscore.gschema.xml:55
+#: data/app.drey.Highscore.gschema.xml:62
 #: src/gamepad/gamepad-mapping-view.ui:12
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
 msgid "Name"
@@ -310,136 +310,148 @@ msgstr ""
 "konzole"
 
 #: data/app.drey.Highscore.gschema.xml:48
+msgid "Preferred Core"
+msgstr "Prednostno jedro"
+
+#: data/app.drey.Highscore.gschema.xml:49
+msgid ""
+"The core to use for this platform. If set to \"auto\", selects the first "
+"available core."
+msgstr ""
+"Jedro, ki ga je želite uporabiti za to platformo. Če je nastavljeno na "
+"»samodejno«, izbere prvo razpoložljivo jedro."
+
+#: data/app.drey.Highscore.gschema.xml:55
 msgid "Interframe Blending"
 msgstr "Zlivanje med sličicami"
 
-#: data/app.drey.Highscore.gschema.xml:49
+#: data/app.drey.Highscore.gschema.xml:56
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Ali simulirati prikazovanje zakasnitve slikovnih točk zaslona za igre, ki se "
 "zanašajo nanje."
 
-#: data/app.drey.Highscore.gschema.xml:56
+#: data/app.drey.Highscore.gschema.xml:63
 msgid "Determines the gamepad's name."
 msgstr "Določa ime igralne konzole."
 
-#: data/app.drey.Highscore.gschema.xml:60
+#: data/app.drey.Highscore.gschema.xml:67
 msgid "Gamepad Type"
 msgstr "Vrsta igralne konzole"
 
-#: data/app.drey.Highscore.gschema.xml:61
+#: data/app.drey.Highscore.gschema.xml:68
 msgid "Determines the gamepad layout and button labels."
 msgstr "Določa postavitev igralne konzole in oznak gumbov."
 
-#: data/app.drey.Highscore.gschema.xml:65
+#: data/app.drey.Highscore.gschema.xml:72
 msgid "Missing Controls"
 msgstr "Manjkajoči kontrolniki"
 
-#: data/app.drey.Highscore.gschema.xml:66
+#: data/app.drey.Highscore.gschema.xml:73
 msgid "Lists the controls missing from this gamepad."
 msgstr "Izpiše kontrolnike, ki manjkajo na tej igralni konzoli."
 
-#: data/app.drey.Highscore.gschema.xml:72
+#: data/app.drey.Highscore.gschema.xml:79
 msgid "Main window maximized"
 msgstr "Razpeto glavno okno"
 
-#: data/app.drey.Highscore.gschema.xml:73
+#: data/app.drey.Highscore.gschema.xml:80
 msgid "Last maximized state for the main window."
 msgstr "Zadnje razpeto stanje glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:77
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Main window width"
 msgstr "Širina glavnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:85
 msgid "Last width for the main window."
 msgstr "Zadnja širina glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:82
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Main window height"
 msgstr "Višina glavnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:90
 msgid "Last height for the main window."
 msgstr "Zadnja višina glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:87
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Main window fullscreen"
 msgstr "Glavno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:95
 msgid "Whether the main window is fullscreen."
 msgstr "Ali je glavno okno celozaslonsko."
 
-#: data/app.drey.Highscore.gschema.xml:92
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Secondary window maximized"
 msgstr "Razpeto sekundarno okno"
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:100
 msgid "Last maximized state for secondary windows."
 msgstr "Zadnje razpeto stanje za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:97
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Secondary window width"
 msgstr "Širina sekundarnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:105
 msgid "Last width for secondary windows."
 msgstr "Zadnja širina za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:102
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Secondary window height"
 msgstr "Višina sekundarnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:110
 msgid "Last height for secondary windows."
 msgstr "Zadnja višina za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:107
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "Secondary window fullscreen"
 msgstr "Sekundarno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:115
 msgid "Whether the secondary window is fullscreen."
 msgstr "Ali naj bo sekundarno okno v celozaslonskem načinu."
 
-#: data/app.drey.Highscore.gschema.xml:112
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "Secondary window monitor"
 msgstr "Zaslon za sekundarno okno"
 
-#: data/app.drey.Highscore.gschema.xml:113
+#: data/app.drey.Highscore.gschema.xml:120
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Zaslon, na katerem so sekundarna okna na celotnem zaslonu."
 
-#: data/app.drey.Highscore.gschema.xml:117
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Standalone window maximized"
 msgstr "Razpeto samostojno okno"
 
-#: data/app.drey.Highscore.gschema.xml:118
+#: data/app.drey.Highscore.gschema.xml:125
 msgid "Last maximized state for standalone windows."
 msgstr "Zadnje razpeto stanje za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:122
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Standalone window width"
 msgstr "Samostojna širina oken"
 
-#: data/app.drey.Highscore.gschema.xml:123
+#: data/app.drey.Highscore.gschema.xml:130
 msgid "Last width for standalone windows."
 msgstr "Zadnja širina za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:127
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Standalone window height"
 msgstr "Višina samostojnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:128
+#: data/app.drey.Highscore.gschema.xml:135
 msgid "Last height for standalone windows."
 msgstr "Zadnja višina za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:132
+#: data/app.drey.Highscore.gschema.xml:139
 msgid "Standalone window fullscreen"
 msgstr "Samostojno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:133
+#: data/app.drey.Highscore.gschema.xml:140
 msgid "Whether the standalone window is fullscreen."
 msgstr "Ali je samostojno okno celozaslonsko."
 
@@ -631,12 +643,12 @@ msgstr "Igre ni bilo mogoče shraniti: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:347 src/display/display-page.vala:591
+#: src/display/display-page.vala:347 src/display/display-page.vala:589
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka ni uspelo: %s"
 
-#: src/display/display-page.vala:482 src/display/display-page.vala:564
+#: src/display/display-page.vala:482 src/display/display-page.vala:562
 #: src/standalone-window.vala:68 src/standalone-window.vala:75
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
@@ -645,42 +657,42 @@ msgstr "Igre ni mogoče zagnati"
 msgid "No matching core found"
 msgstr "Ujemajoče se jedro ni najdeno"
 
-#: src/display/display-page.vala:516 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:514 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:555
+#: src/display/display-page.vala:553
 msgid "Missing Firmware"
 msgstr "Manjka vdelana programska oprema"
 
-#: src/display/display-page.vala:556
+#: src/display/display-page.vala:554
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Namestite %s vdelano programsko opremo za zagon igre"
 
-#: src/display/display-page.vala:558
+#: src/display/display-page.vala:556
 msgid "Install _Firmware"
 msgstr "Namesti s_trojno programsko opremo"
 
-#: src/display/display-page.vala:565
+#: src/display/display-page.vala:563
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:599
+#: src/display/display-page.vala:597
 msgid "Failed to reset the game"
 msgstr "Ponastavitev igre ni uspela"
 
-#: src/display/display-page.vala:681 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:679 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:683 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:681 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:707 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:705 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -688,7 +700,7 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:742
+#: src/display/display-page.vala:740
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
