@@ -226,31 +226,27 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         }
 
         buffer.unlock ();
-
-        AtomicInt.set (ref invalidated, 1);
     }
 
     public void swap_buffers () {
         if (window == null)
             return;
 
-        if (dmabuf != null) {
-            // UI process already got the data, nothing to do here
-            glFlush ();
+        glFlush ();
 
-            AtomicInt.set (ref invalidated, 1);
+        if (dmabuf != null || DIRECT_FB_ACCESS in flags) {
+            // UI process already got the data, nothing to do here
         } else {
             // Slow path, read pixels into the same framebuffer as for
             // software rendering
+            glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
 
-            if (!(DIRECT_FB_ACCESS in flags)) {
-                glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
-
-                var buffer = acquire_framebuffer ();
-                glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) buffer);
-                release_framebuffer ();
-            }
+            var buffer = acquire_framebuffer ();
+            glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) buffer);
+            release_framebuffer ();
         }
+
+        AtomicInt.set (ref invalidated, 1);
 
         SDL.Video.GL.swap_window (window);
     }
