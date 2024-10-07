@@ -21,7 +21,7 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
         );
 
         runner.set_renderer (renderer);
-        runner.set_dmabuf_data (null);
+        runner.set_dmabuf (null);
 
         return renderer;
     }
@@ -36,8 +36,8 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
             runner.video_buffer, profile, major_version, minor_version, flags
         );
 
-        renderer.set_dmabuf_data.connect (data => {
-            runner.set_dmabuf_data (data);
+        renderer.set_dmabuf.connect (dmabuf => {
+            runner.set_dmabuf (dmabuf);
         });
 
         runner.set_renderer (renderer);

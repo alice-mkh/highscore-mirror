@@ -336,6 +336,7 @@ highscore_sources += gnome.compile_resources('highscore-resources',
 )
 
 highscore_c_args = [
+  '-DUI_PROCESS',
   '-DGETTEXT_PACKAGE="' + meson.project_name () + '"',
   '-DG_LOG_DOMAIN="Highscore"',
 ]

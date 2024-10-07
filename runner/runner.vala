@@ -4,7 +4,7 @@ public class Highscore.Runner : Object {
     public delegate void AdjustInputStateFunc (Hs.InputState* state);
 
     public signal void redraw ();
-    public signal void set_dmabuf_data (DmabufUtils.Data? data);
+    public signal void set_dmabuf (Dmabuf? dmabuf);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
 
     public Hs.Core core { get; construct; }

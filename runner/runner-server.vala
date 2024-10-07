@@ -10,7 +10,7 @@ public class Highscore.RunnerServer : Object {
     private Runner runner;
     private SharedVideoBuffer video_buffer;
     private SharedInputBuffer input_buffer;
-    private DmabufUtils.Data? dmabuf_data;
+    private Dmabuf? dmabuf;
 
     private CoreModule module;
 
@@ -33,9 +33,9 @@ public class Highscore.RunnerServer : Object {
 
         runner.redraw.connect (() => redraw ());
 
-        runner.set_dmabuf_data.connect (data => {
-            dmabuf_data = data;
-            render_mode_changed (data != null);
+        runner.set_dmabuf.connect (dmabuf => {
+            this.dmabuf = dmabuf;
+            render_mode_changed (dmabuf != null);
         });
 
         runner.rumble.connect ((player, strong_magnitude, weak_magnitude, milliseconds) => {
@@ -88,14 +88,11 @@ public class Highscore.RunnerServer : Object {
         out int offset,
         out int stride
     ) throws Error {
-        width = dmabuf_data.width;
-        height = dmabuf_data.height;
-        fourcc = dmabuf_data.fourcc;
-        modifier = dmabuf_data.modifier;
-        offset = dmabuf_data.offset;
-        stride = dmabuf_data.stride;
+        dmabuf.get_metadata (
+            out width, out height, out fourcc, out modifier, out offset, out stride
+        );
 
-        return wrap_fd (dmabuf_data.fd);
+        return wrap_fd (dmabuf.get_fd ());
     }
 
     public async void stop () throws Error {

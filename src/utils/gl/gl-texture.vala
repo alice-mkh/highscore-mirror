@@ -7,17 +7,23 @@ public class Highscore.GLTexture : Object {
     public int height { get; private set; }
 
     private GLuint tex;
-    private bool dmabuf;
+    private bool is_dmabuf;
 
     public GLTexture () {
         glGenTextures (1, (GLuint[]) &tex);
     }
 
-    public GLTexture.from_dmabuf (DmabufUtils.Data data) {
-        tex = DmabufUtils.import (data);
-        width = data.width;
-        height = data.height;
-        dmabuf = true;
+    public GLTexture.from_dmabuf (Dmabuf dmabuf) {
+        dmabuf.import ();
+
+        int w, h;
+        dmabuf.get_metadata (out w, out h, null, null, null, null);
+
+        width = w;
+        height = h;
+        tex = dmabuf.texture;
+
+        is_dmabuf = true;
     }
 
     ~GLTexture () {
@@ -36,7 +42,7 @@ public class Highscore.GLTexture : Object {
         return tex;
     }
 
-    public void upload (Gdk.Texture texture) requires (!dmabuf) {
+    public void upload (Gdk.Texture texture) requires (!is_dmabuf) {
         var downloader = new Gdk.TextureDownloader (texture);
 
         var format = texture.get_format ();

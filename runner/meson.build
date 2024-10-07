@@ -40,6 +40,7 @@ runner_deps = [
 ]
 
 runner_c_args = [
+  '-DRUNNER_PROCESS',
   '-DGETTEXT_PACKAGE="' + meson.project_name () + '"',
   '-DG_LOG_DOMAIN="Highscore-Runner"',
   '-Wno-unused-parameter',

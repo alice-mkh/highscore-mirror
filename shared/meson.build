@@ -1,7 +1,7 @@
 shared_sources = files([
   'debug.vala',
-  'dmabuf-utils.c',
-  'dmabuf-utils.vala',
+  'dmabuf.c',
+  'dmabuf.vala',
   'memfd-util.c',
   'platform-server-factory.vala',
   'shared-input-buffer.vala',

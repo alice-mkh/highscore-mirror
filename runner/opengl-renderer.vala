@@ -3,10 +3,10 @@
 using GL;
 
 public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
-    public signal void set_dmabuf_data (DmabufUtils.Data? data);
+    public signal void set_dmabuf (Dmabuf? dmabuf);
 
     private SharedVideoBuffer buffer;
-    private DmabufUtils.Data? dmabuf;
+    private Dmabuf? dmabuf;
 
     private Hs.GLProfile profile;
     private int major_version;
@@ -114,10 +114,16 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
         glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
-        if (!(DIRECT_FB_ACCESS in flags) && DmabufUtils.check_available ())
-            dmabuf = DmabufUtils.export (texture);
-        else
+        if (!(DIRECT_FB_ACCESS in flags)) {
+            try {
+                dmabuf = new Dmabuf.export (texture);
+            } catch (Error e) {
+                debug (e.message);
+                dmabuf = null;
+            }
+        } else {
             dmabuf = null;
+        }
 
         glFramebufferTexture2D (
             GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0,
@@ -169,7 +175,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             buffer.resize (height * width * 4);
 
         buffer.unlock ();
-        set_dmabuf_data (dmabuf);
+        set_dmabuf (dmabuf);
     }
 
     public void unrealize () {

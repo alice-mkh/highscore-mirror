@@ -6,8 +6,10 @@
 #include <epoxy/egl.h>
 #include <unistd.h>
 
+#if RUNNER_PROCESS
+
 gboolean
-highscore_dmabuf_utils_check_available (void)
+highscore_dmabuf_check_available (void)
 {
   EGLDisplay display = eglGetCurrentDisplay ();
   EGLContext context = eglGetCurrentContext ();
@@ -34,14 +36,14 @@ highscore_dmabuf_utils_check_available (void)
 }
 
 gboolean
-highscore_dmabuf_utils_export_dmabuf (GLuint        texture,
-                                      GLint        *width,
-                                      GLint        *height,
-                                      EGLint       *fourcc,
-                                      EGLuint64KHR *modifier,
-                                      EGLint       *offset,
-                                      EGLint       *stride,
-                                      int          *fd)
+highscore_dmabuf_export_dmabuf (GLuint        texture,
+                                GLint        *width,
+                                GLint        *height,
+                                EGLint       *fourcc,
+                                EGLuint64KHR *modifier,
+                                EGLint       *offset,
+                                EGLint       *stride,
+                                int          *fd)
 {
   EGLDisplay display = eglGetCurrentDisplay ();
   EGLContext context = eglGetCurrentContext ();
@@ -99,14 +101,16 @@ highscore_dmabuf_utils_export_dmabuf (GLuint        texture,
   return TRUE;
 }
 
+#else
+
 GLuint
-highscore_dmabuf_utils_import_dmabuf (GLint        width,
-                                      GLint        height,
-                                      EGLint       fourcc,
-                                      EGLuint64KHR modifier,
-                                      EGLint       offset,
-                                      EGLint       stride,
-                                      int          fd)
+highscore_dmabuf_import_dmabuf (GLint        width,
+                                GLint        height,
+                                EGLint       fourcc,
+                                EGLuint64KHR modifier,
+                                EGLint       offset,
+                                EGLint       stride,
+                                int          fd)
 {
   EGLDisplay display = eglGetCurrentDisplay ();
   GLuint texture;
@@ -141,3 +145,5 @@ highscore_dmabuf_utils_import_dmabuf (GLint        width,
 
   return texture;
 }
+
+#endif

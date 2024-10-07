@@ -8,7 +8,6 @@ public class Highscore.Runner : Object {
 
     public signal void stopped (string? error);
     public signal void redraw ();
-    public signal void dmabuf_data_changed ();
     public signal void loading_snapshot (Snapshot snapshot);
     public signal void rumble_indicators_changed ();
 
@@ -45,7 +44,7 @@ public class Highscore.Runner : Object {
     public int n_rumble_indicators { get; private set; }
 
     private SharedVideoBuffer video_buffer;
-    public DmabufUtils.Data? dmabuf_data { get; private set; }
+    public Dmabuf? dmabuf { get; private set; }
     private double aspect_ratio;
 
     private bool changing_render_mode;
@@ -187,17 +186,12 @@ public class Highscore.Runner : Object {
                     out modifier, out offset, out stride
                 ));
 
-                if (dmabuf_data != null)
-                    Posix.close (dmabuf_data.fd);
-
-                dmabuf_data = {
+                dmabuf = new Dmabuf (
                     width, height, fourcc, modifier, offset, stride, fd
-                };
+                );
             } else {
-                dmabuf_data = null;
+                dmabuf = null;
             }
-
-            dmabuf_data_changed ();
         } catch (Error e) {
             critical ("Failed to change video mode: %s", e.message); // TODO
         }
@@ -221,7 +215,7 @@ public class Highscore.Runner : Object {
         aspect_ratio = video_buffer.get_aspect_ratio ();
         flipped = video_buffer.get_flipped ();
 
-        if (dmabuf_data != null) {
+        if (dmabuf != null) {
             video_buffer.unlock ();
 
             texture = null;
@@ -315,10 +309,7 @@ public class Highscore.Runner : Object {
         if (!running)
             return;
 
-        if (dmabuf_data != null) {
-            Posix.close (dmabuf_data.fd);
-            dmabuf_data = null;
-        }
+        dmabuf = null;
 
         input_handler.stop_rumble ();
 

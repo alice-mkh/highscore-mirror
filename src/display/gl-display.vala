@@ -17,7 +17,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (runner != null) {
                 runner.weak_unref (runner_weak_notify_cb);
 
-                runner.dmabuf_data_changed.disconnect (update_dmabuf);
+                runner.notify["dmabuf"].disconnect (update_dmabuf);
 
                 runner.disconnect (redraw_id);
                 redraw_id = 0;
@@ -35,7 +35,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                 set_screen_set (runner.screen_set);
 
-                runner.dmabuf_data_changed.connect (update_dmabuf);
+                runner.notify["dmabuf"].connect (update_dmabuf);
 
                 redraw_id = runner.redraw.connect (() => {
                     aspect_ratio = runner.get_aspect_ratio ();
@@ -55,7 +55,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                 load_id = runner.loading_snapshot.connect (show_snapshot);
 
-                if (runner.texture != null || runner.dmabuf_data != null) {
+                if (runner.texture != null || runner.dmabuf != null) {
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
                     next_texture = runner.texture;
@@ -555,11 +555,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             }
         }
 
-        if (dmabuf_changed) {
-            var data = runner.dmabuf_data;
-
-            if (data != null)
-                dmabuf_texture = new GLTexture.from_dmabuf (data);
+        if (runner != null && dmabuf_changed) {
+            if (runner.dmabuf != null)
+                dmabuf_texture = new GLTexture.from_dmabuf (runner.dmabuf);
             else
                 dmabuf_texture = null;
 
