@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-02 23:08+0000\n"
-"PO-Revision-Date: 2024-10-03 11:35+0300\n"
+"POT-Creation-Date: 2024-10-07 14:27+0000\n"
+"PO-Revision-Date: 2024-10-07 17:44+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -28,7 +28,7 @@ msgid "Lists custom palettes for use in Game Boy games."
 msgstr "Виводить список нетипових палітр для використання в іграх Game Boy."
 
 #: data/platforms/game-boy.gschema.xml:23
-#: data/app.drey.Highscore.gschema.xml:55
+#: data/app.drey.Highscore.gschema.xml:62
 #: src/gamepad/gamepad-mapping-view.ui:12
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
 msgid "Name"
@@ -317,137 +317,150 @@ msgstr ""
 "«none», «keyboard» або guid ігрового пульта"
 
 #: data/app.drey.Highscore.gschema.xml:48
+#| msgid "Preferred core"
+msgid "Preferred Core"
+msgstr "Бажане ядро"
+
+#: data/app.drey.Highscore.gschema.xml:49
+msgid ""
+"The core to use for this platform. If set to \"auto\", selects the first "
+"available core."
+msgstr ""
+"Ядро, яким слід скористатися для цієї платформи. Якщо встановлено значення"
+" «auto», буде вибрано перше доступне ядро."
+
+#: data/app.drey.Highscore.gschema.xml:55
 msgid "Interframe Blending"
 msgstr "Розмивання між кадрами"
 
-#: data/app.drey.Highscore.gschema.xml:49
+#: data/app.drey.Highscore.gschema.xml:56
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Визначає, чи слід імітувати подвоєння зображення для ігор, де воно "
 "використовувалося."
 
-#: data/app.drey.Highscore.gschema.xml:56
+#: data/app.drey.Highscore.gschema.xml:63
 msgid "Determines the gamepad's name."
 msgstr "Визначає назву ігрового пульта."
 
-#: data/app.drey.Highscore.gschema.xml:60
+#: data/app.drey.Highscore.gschema.xml:67
 msgid "Gamepad Type"
 msgstr "Тип ігрового пульта"
 
-#: data/app.drey.Highscore.gschema.xml:61
+#: data/app.drey.Highscore.gschema.xml:68
 msgid "Determines the gamepad layout and button labels."
 msgstr "Визначає розкладку ігрового пульта та мітки кнопок."
 
-#: data/app.drey.Highscore.gschema.xml:65
+#: data/app.drey.Highscore.gschema.xml:72
 msgid "Missing Controls"
 msgstr "Ел. керування, яких немає"
 
-#: data/app.drey.Highscore.gschema.xml:66
+#: data/app.drey.Highscore.gschema.xml:73
 msgid "Lists the controls missing from this gamepad."
 msgstr ""
 "Показує список елементів керування, яких немає на цьому ігровому пульті."
 
-#: data/app.drey.Highscore.gschema.xml:72
+#: data/app.drey.Highscore.gschema.xml:79
 msgid "Main window maximized"
 msgstr "Головне вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:73
+#: data/app.drey.Highscore.gschema.xml:80
 msgid "Last maximized state for the main window."
 msgstr "Останній максимізований стан головного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:77
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Main window width"
 msgstr "Ширина головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:85
 msgid "Last width for the main window."
 msgstr "Остання ширина основного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:82
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Main window height"
 msgstr "Висота головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:90
 msgid "Last height for the main window."
 msgstr "Остання висота основного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:87
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Main window fullscreen"
 msgstr "Повноекранний режим для головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:95
 msgid "Whether the main window is fullscreen."
 msgstr "Визначає, чи слід розгортати головне вікно на увесь екран."
 
-#: data/app.drey.Highscore.gschema.xml:92
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Secondary window maximized"
 msgstr "Вторинне вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:100
 msgid "Last maximized state for secondary windows."
 msgstr "Останній стан максимізації для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:97
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Secondary window width"
 msgstr "Ширина вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:105
 msgid "Last width for secondary windows."
 msgstr "Остання ширина для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:102
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Secondary window height"
 msgstr "Висота вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:110
 msgid "Last height for secondary windows."
 msgstr "Остання висота для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:107
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "Secondary window fullscreen"
 msgstr "Повноекранний режим вторинних вікон"
 
-#: data/app.drey.Highscore.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:115
 msgid "Whether the secondary window is fullscreen."
 msgstr "Визначає, чи слід розгортати вторинні вікна на увесь екран."
 
-#: data/app.drey.Highscore.gschema.xml:112
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "Secondary window monitor"
 msgstr "Монітор вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:113
+#: data/app.drey.Highscore.gschema.xml:120
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Монітор, на якому розгортатимуться на увесь екран вторинні вікна."
 
-#: data/app.drey.Highscore.gschema.xml:117
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Standalone window maximized"
 msgstr "Окреме вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:118
+#: data/app.drey.Highscore.gschema.xml:125
 msgid "Last maximized state for standalone windows."
 msgstr "Останній стан максимізації для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:122
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Standalone window width"
 msgstr "Ширина окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:123
+#: data/app.drey.Highscore.gschema.xml:130
 msgid "Last width for standalone windows."
 msgstr "Остання ширина для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:127
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Standalone window height"
 msgstr "Висота окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:128
+#: data/app.drey.Highscore.gschema.xml:135
 msgid "Last height for standalone windows."
 msgstr "Остання висота для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:132
+#: data/app.drey.Highscore.gschema.xml:139
 msgid "Standalone window fullscreen"
 msgstr "Повноекранний режим для окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:133
+#: data/app.drey.Highscore.gschema.xml:140
 msgid "Whether the standalone window is fullscreen."
 msgstr ""
 "Визначає, чи слід використовувати повноекранний режим для окремого вікна."
@@ -640,12 +653,12 @@ msgstr "Не вдалося зберегти гру: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
-#: src/display/display-page.vala:347 src/display/display-page.vala:591
+#: src/display/display-page.vala:347 src/display/display-page.vala:589
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:482 src/display/display-page.vala:564
+#: src/display/display-page.vala:482 src/display/display-page.vala:562
 #: src/standalone-window.vala:68 src/standalone-window.vala:75
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
@@ -654,42 +667,42 @@ msgstr "Не вдалося запустити гру"
 msgid "No matching core found"
 msgstr "Не знайдено відповідного ядра"
 
-#: src/display/display-page.vala:516 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:514 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:555
+#: src/display/display-page.vala:553
 msgid "Missing Firmware"
 msgstr "Немає мікропрограми"
 
-#: src/display/display-page.vala:556
+#: src/display/display-page.vala:554
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Встановіть мікропрограму %s, щоб почати гру"
 
-#: src/display/display-page.vala:558
+#: src/display/display-page.vala:556
 msgid "Install _Firmware"
 msgstr "Встановити _мікропрограму"
 
-#: src/display/display-page.vala:565
+#: src/display/display-page.vala:563
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:599
+#: src/display/display-page.vala:597
 msgid "Failed to reset the game"
 msgstr "Не вдалося скинути гру"
 
-#: src/display/display-page.vala:681 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:679 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:683 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:681 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:707 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:705 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -697,7 +710,7 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:742
+#: src/display/display-page.vala:740
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
@@ -758,7 +771,6 @@ msgstr "_Скасувати"
 
 #: src/gamepad/gamepad-map-dpad-popover.vala:20
 #, c-format
-#| msgid "Press the %s button"
 msgid "Press the %s (%s)"
 msgstr "Натисніть %s (%s)"
 
@@ -2424,9 +2436,6 @@ msgstr "Додано гру"
 
 #~ msgid "Window size (width and height)."
 #~ msgstr "Розмір вікна (ширина і висота)."
-
-#~ msgid "Preferred core"
-#~ msgstr "Бажане ядро"
 
 #~ msgid ""
 #~ "Preferred Libretro core to be used for running games. A different core "
