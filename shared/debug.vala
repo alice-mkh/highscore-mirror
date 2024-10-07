@@ -5,7 +5,8 @@ namespace Highscore.Debug {
     public enum Flags {
         BACKTRACE,
         VALGRIND,
-        WELCOME;
+        WELCOME,
+        NO_DMABUF;
 
         public string get_name () {
             switch (this) {
@@ -15,6 +16,8 @@ namespace Highscore.Debug {
                     return "valgrind";
                 case WELCOME:
                     return "welcome";
+                case NO_DMABUF:
+                    return "no-dmabuf";
                 default:
                     assert_not_reached ();
             }
@@ -28,6 +31,8 @@ namespace Highscore.Debug {
                     return "Run subprocess in Valgrind";
                 case WELCOME:
                     return "Always show the welcome dialog";
+                case NO_DMABUF:
+                    return "Disable dmabuf rendering";
                 default:
                     assert_not_reached ();
             }
@@ -40,12 +45,14 @@ namespace Highscore.Debug {
                 return VALGRIND;
             if (name == "welcome")
                 return WELCOME;
+            if (name == "no-dmabuf")
+                return NO_DMABUF;
 
             return null;
         }
 
         public static Flags[] all () {
-            return { BACKTRACE, VALGRIND, WELCOME };
+            return { BACKTRACE, VALGRIND, WELCOME, NO_DMABUF };
         }
     }
 

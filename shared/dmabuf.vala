@@ -19,6 +19,9 @@ public class Highscore.Dmabuf : Object, FileDescriptorBased {
 
 #if RUNNER_PROCESS
     public Dmabuf.export (GLuint texture) throws DmabufError {
+        if (NO_DMABUF in Debug.get_flags ())
+            throw new DmabufError.UNAVAILABLE ("Dmabuf support disabled");
+
         if (!check_available ())
             throw new DmabufError.UNAVAILABLE ("Dmabuf support unavailable");
 
