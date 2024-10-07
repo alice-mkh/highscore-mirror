@@ -126,4 +126,3 @@ public class Highscore.RunnerServer : Object {
         runner.current_media = media;
     }
 }
-
