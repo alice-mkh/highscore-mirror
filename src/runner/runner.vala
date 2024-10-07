@@ -179,16 +179,10 @@ public class Highscore.Runner : Object {
 
         try {
             if (is_dmabuf) {
-                int width, height, fourcc, offset, stride;
-                uint64 modifier;
-                int fd = unwrap_fd (yield proxy.get_video_dmabuf (
-                    out width, out height, out fourcc,
-                    out modifier, out offset, out stride
-                ));
+                Variant metadata;
+                int fd = unwrap_fd (yield proxy.get_dmabuf (out metadata));
 
-                dmabuf = new Dmabuf (
-                    width, height, fourcc, modifier, offset, stride, fd
-                );
+                dmabuf = new Dmabuf (fd, metadata);
             } else {
                 dmabuf = null;
             }

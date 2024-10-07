@@ -43,22 +43,14 @@ public class Highscore.Dmabuf : Object, FileDescriptorBased {
         debug ("Exported a %d×%d dmabuf texture", width, height);
     }
 #else
-    public Dmabuf (
-        int width,
-        int height,
-        int fourcc,
-        uint64 modifier,
-        int offset,
-        int stride,
-        int fd
-    ) {
-        this.width = width;
-        this.height = height;
-        this.fourcc = fourcc;
-        this.modifier = modifier;
-        this.offset = offset;
-        this.stride = stride;
+    public Dmabuf (int fd, Variant metadata) {
         this.fd = fd;
+
+        metadata.@get (
+            "(iiitii)",
+            out width, out height, out fourcc,
+            out modifier, out offset, out stride
+        );
     }
 
     public void import () {
@@ -75,20 +67,20 @@ public class Highscore.Dmabuf : Object, FileDescriptorBased {
             Posix.close (fd);
     }
 
-    public void get_metadata (
-        out int width,
-        out int height,
-        out int fourcc,
-        out uint64 modifier,
-        out int offset,
-        out int stride
-    ) {
-        width = this.width;
-        height = this.height;
-        fourcc = this.fourcc;
-        modifier = this.modifier;
-        offset = this.offset;
-        stride = this.stride;
+#if RUNNER_PROCESS
+    public Variant serialize_metadata () {
+        return new Variant (
+            "(iiitii)", width, height, fourcc, modifier, offset, stride
+        );
+    }
+#endif
+
+    public int get_width () {
+        return width;
+    }
+
+    public int get_height () {
+        return height;
     }
 
     public int get_fd () {

@@ -80,17 +80,8 @@ public class Highscore.RunnerServer : Object {
         return wrap_fd (video_buffer);
     }
 
-    public async UnixInputStream get_video_dmabuf (
-        out int width,
-        out int height,
-        out int fourcc,
-        out uint64 modifier,
-        out int offset,
-        out int stride
-    ) throws Error {
-        dmabuf.get_metadata (
-            out width, out height, out fourcc, out modifier, out offset, out stride
-        );
+    public async UnixInputStream get_dmabuf (out Variant metadata) throws Error {
+        metadata = dmabuf.serialize_metadata ();
 
         return wrap_fd (dmabuf);
     }
@@ -135,3 +126,4 @@ public class Highscore.RunnerServer : Object {
         runner.current_media = media;
     }
 }
+

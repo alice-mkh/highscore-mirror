@@ -25,13 +25,5 @@ public interface Highscore.RunnerProxy : Object {
 
     public abstract async UnixInputStream get_input_buffer () throws Error;
     public abstract async UnixInputStream get_video_buffer () throws Error;
-    public abstract async UnixInputStream get_video_dmabuf (
-        out int width,
-        out int height,
-        out int fourcc,
-        out uint64 modifier,
-        out int offset,
-        out int stride
-    ) throws Error;
-    public abstract async UnixInputStream get_video_dmabuf_sync () throws Error;
+    public abstract async UnixInputStream get_dmabuf (out Variant metadata) throws Error;
 }

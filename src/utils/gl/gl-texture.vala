@@ -16,11 +16,8 @@ public class Highscore.GLTexture : Object {
     public GLTexture.from_dmabuf (Dmabuf dmabuf) {
         dmabuf.import ();
 
-        int w, h;
-        dmabuf.get_metadata (out w, out h, null, null, null, null);
-
-        width = w;
-        height = h;
+        width = dmabuf.get_width ();
+        height = dmabuf.get_height ();
         tex = dmabuf.texture;
 
         is_dmabuf = true;
