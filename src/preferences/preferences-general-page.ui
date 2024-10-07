@@ -8,90 +8,94 @@
         <lookup name="selected-item">video_filter_row</lookup>
       </lookup>
     </binding>
-    <child>
-      <object class="AdwPreferencesGroup">
-        <property name="title" translatable="yes">Library</property>
+    <property name="child">
+      <object class="AdwPreferencesPage">
         <child>
-          <object class="AdwActionRow">
-            <property name="title" translatable="yes">Library Folder</property>
-            <property name="subtitle" bind-source="HighscorePreferencesGeneralPage" bind-property="library-dir"/>
-            <property name="tooltip-text" translatable="yes">Browse…</property>
-            <property name="activatable">True</property>
-            <property name="action-name">preferences.select-library-folder</property>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Library</property>
             <child>
-              <object class="GtkImage">
-                <property name="icon-name">folder-symbolic</property>
-                <property name="margin-start">6</property>
-                <property name="margin-end">6</property>
+              <object class="AdwActionRow">
+                <property name="title" translatable="yes">Library Folder</property>
+                <property name="subtitle" bind-source="HighscorePreferencesGeneralPage" bind-property="library-dir"/>
+                <property name="tooltip-text" translatable="yes">Browse…</property>
+                <property name="activatable">True</property>
+                <property name="action-name">preferences.select-library-folder</property>
+                <child>
+                  <object class="GtkImage">
+                    <property name="icon-name">folder-symbolic</property>
+                    <property name="margin-start">6</property>
+                    <property name="margin-end">6</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwSwitchRow">
+                <property name="title" translatable="yes">Show Empty Platforms</property>
+                <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="show-empty-platforms" bind-flags="bidirectional"/>
               </object>
             </child>
           </object>
         </child>
         <child>
-          <object class="AdwSwitchRow">
-            <property name="title" translatable="yes">Show Empty Platforms</property>
-            <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="show-empty-platforms" bind-flags="bidirectional"/>
-          </object>
-        </child>
-      </object>
-    </child>
-    <child>
-      <object class="AdwPreferencesGroup">
-        <property name="title" translatable="yes">Game</property>
-        <child>
-          <object class="AdwSwitchRow">
-            <property name="title" translatable="yes">Pause When Inactive</property>
-            <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="pause-when-inactive" bind-flags="bidirectional"/>
-          </object>
-        </child>
-        <child>
-          <object class="AdwSwitchRow">
-            <property name="title" translatable="yes">Load State on Startup</property>
-            <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="load-state-on-startup" bind-flags="bidirectional"/>
-          </object>
-        </child>
-        <child>
-          <object class="AdwSwitchRow">
-            <property name="title" translatable="yes">Automatic Saving</property>
-            <property name="subtitle" translatable="yes">Take a snapshot every 5 minutes while the game is running.</property>
-            <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="autosave" bind-flags="bidirectional"/>
-          </object>
-        </child>
-      </object>
-    </child>
-    <child>
-      <object class="AdwPreferencesGroup">
-        <property name="title" translatable="yes">Video</property>
-        <child>
-          <object class="AdwComboRow" id="video_filter_row">
-            <property name="title" translatable="yes">Filter</property>
-            <property name="expression">
-              <lookup name="name" type="HighscoreVideoFilterModelItem"/>
-            </property>
-            <property name="model">
-              <object class="HighscoreVideoFilterModel" id="video_filter_model"/>
-            </property>
-            <property name="header-factory">
-              <object class="GtkBuilderListItemFactory">
-                <property name="bytes"><![CDATA[
-                  <?xml version="1.0" encoding="UTF-8"?>
-                  <interface>
-                    <template class="GtkListHeader">
-                      <property name="child">
-                        <object class="GtkSeparator">
-                          <binding name="visible">
-                            <lookup name="start">GtkListHeader</lookup>
-                          </binding>
-                        </object>
-                      </property>
-                    </template>
-                  </interface>
-                ]]></property>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Game</property>
+            <child>
+              <object class="AdwSwitchRow">
+                <property name="title" translatable="yes">Pause When Inactive</property>
+                <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="pause-when-inactive" bind-flags="bidirectional"/>
               </object>
-            </property>
+            </child>
+            <child>
+              <object class="AdwSwitchRow">
+                <property name="title" translatable="yes">Load State on Startup</property>
+                <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="load-state-on-startup" bind-flags="bidirectional"/>
+              </object>
+            </child>
+            <child>
+              <object class="AdwSwitchRow">
+                <property name="title" translatable="yes">Automatic Saving</property>
+                <property name="subtitle" translatable="yes">Take a snapshot every 5 minutes while the game is running.</property>
+                <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="autosave" bind-flags="bidirectional"/>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Video</property>
+            <child>
+              <object class="AdwComboRow" id="video_filter_row">
+                <property name="title" translatable="yes">Filter</property>
+                <property name="expression">
+                  <lookup name="name" type="HighscoreVideoFilterModelItem"/>
+                </property>
+                <property name="model">
+                  <object class="HighscoreVideoFilterModel" id="video_filter_model"/>
+                </property>
+                <property name="header-factory">
+                  <object class="GtkBuilderListItemFactory">
+                    <property name="bytes"><![CDATA[
+                      <?xml version="1.0" encoding="UTF-8"?>
+                      <interface>
+                        <template class="GtkListHeader">
+                          <property name="child">
+                            <object class="GtkSeparator">
+                              <binding name="visible">
+                                <lookup name="start">GtkListHeader</lookup>
+                              </binding>
+                            </object>
+                          </property>
+                        </template>
+                      </interface>
+                    ]]></property>
+                  </object>
+                </property>
+              </object>
+            </child>
           </object>
         </child>
       </object>
-    </child>
+    </property>
   </template>
 </interface>

@@ -37,7 +37,11 @@ private class Highscore.PreferencesFirmwareRow : Adw.ActionRow {
     }
 }
 
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-firmware-page.ui")]
 public class Highscore.PreferencesFirmwarePage : PreferencesPage {
+    [GtkChild]
+    private unowned Adw.PreferencesPage contents;
+
     public bool firmware_installed { get; private set; }
 
     private HashTable<Firmware, PreferencesFirmwareRow> rows;
@@ -91,7 +95,7 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
                 all_firmware += f;
             }
 
-            add (group);
+            contents.add (group);
         }
 
         install_group = new Adw.PreferencesGroup () {
@@ -107,7 +111,7 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
 
         install_group.add (btn);
 
-        add (install_group);
+        contents.add (install_group);
     }
 
     private bool check_complete () {

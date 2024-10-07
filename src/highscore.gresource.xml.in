@@ -107,6 +107,7 @@
     <file>platforms/wonderswan/wonderswan.css</file>
 
     <file preprocess="xml-stripblanks">preferences/preferences-dialog.ui</file>
+    <file preprocess="xml-stripblanks">preferences/preferences-firmware-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-gamepad-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-general-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-input-page.ui</file>

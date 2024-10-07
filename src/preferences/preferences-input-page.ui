@@ -3,39 +3,43 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="HighscorePreferencesInputPage" parent="HighscorePreferencesPage">
-    <child>
-      <object class="AdwPreferencesGroup">
-        <property name="title" translatable="yes">Gamepads</property>
+    <property name="child">
+      <object class="AdwPreferencesPage">
         <child>
-          <object class="GtkListBox" id="gamepads_list">
-            <property name="selection-mode">none</property>
-            <style>
-              <class name="boxed-list"/>
-            </style>
-          </object>
-        </child>
-        <child>
-          <object class="AdwPreferencesRow" id="no_gamepads_row">
-            <property name="height-request">54</property>
-            <property name="child">
-              <object class="GtkLabel">
-                <property name="label" translatable="true">No Gamepads</property>
-                <property name="justify">center</property>
-                <property name="wrap">True</property>
-                <property name="wrap-mode">word-char</property>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Gamepads</property>
+            <child>
+              <object class="GtkListBox" id="gamepads_list">
+                <property name="selection-mode">none</property>
                 <style>
-                  <class name="dim-label"/>
+                  <class name="boxed-list"/>
                 </style>
               </object>
-            </property>
+            </child>
+            <child>
+              <object class="AdwPreferencesRow" id="no_gamepads_row">
+                <property name="height-request">54</property>
+                <property name="child">
+                  <object class="GtkLabel">
+                    <property name="label" translatable="true">No Gamepads</property>
+                    <property name="justify">center</property>
+                    <property name="wrap">True</property>
+                    <property name="wrap-mode">word-char</property>
+                    <style>
+                      <class name="dim-label"/>
+                    </style>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup" id="controllers_group">
+            <property name="title" translatable="yes">Controllers</property>
           </object>
         </child>
       </object>
-    </child>
-    <child>
-      <object class="AdwPreferencesGroup" id="controllers_group">
-        <property name="title" translatable="yes">Controllers</property>
-      </object>
-    </child>
+    </property>
   </template>
 </interface>
