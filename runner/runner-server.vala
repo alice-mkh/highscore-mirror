@@ -73,11 +73,11 @@ public class Highscore.RunnerServer : Object {
     }
 
     public async UnixInputStream get_input_buffer () throws Error {
-        return wrap_fd (input_buffer.get_fd ());
+        return wrap_fd (input_buffer);
     }
 
     public async UnixInputStream get_video_buffer () throws Error {
-        return wrap_fd (video_buffer.get_fd ());
+        return wrap_fd (video_buffer);
     }
 
     public async UnixInputStream get_video_dmabuf (
@@ -92,7 +92,7 @@ public class Highscore.RunnerServer : Object {
             out width, out height, out fourcc, out modifier, out offset, out stride
         );
 
-        return wrap_fd (dmabuf.get_fd ());
+        return wrap_fd (dmabuf);
     }
 
     public async void stop () throws Error {
