@@ -3,91 +3,15 @@
 public class Highscore.Runner : Object {
     public delegate void AdjustInputStateFunc (Hs.InputState* state);
 
-    private class Frontend : Object, Hs.Frontend {
-        private weak Runner runner;
-
-        public Frontend (Runner runner) {
-            this.runner = runner;
-        }
-
-        public void play_samples (int16[] samples) {
-            runner.player.add_samples (samples);
-        }
-
-        public void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds) {
-            runner.rumble (player, strong_magnitude, weak_magnitude, milliseconds);
-        }
-
-        public Hs.SoftwareContext create_software_context (uint width, uint height, Hs.PixelFormat format) {
-            var renderer = new SoftwareRenderer (
-                runner.video_buffer, width, height, format
-            );
-
-            runner.renderer = renderer;
-            runner.set_dmabuf_data (null);
-
-            return renderer;
-        }
-
-        public Hs.GLContext create_gl_context (
-            Hs.GLProfile profile,
-            int major_version,
-            int minor_version,
-            Hs.GLFlags flags
-        ) {
-            var renderer = new OpenGLRenderer (
-                runner.video_buffer, profile, major_version, minor_version, flags
-            );
-
-            renderer.set_dmabuf_data.connect (data => {
-                runner.set_dmabuf_data (data);
-            });
-
-            runner.renderer = renderer;
-            return renderer;
-        }
-
-        public string get_cache_path () {
-            return Path.build_filename (
-                Environment.get_user_cache_dir (),
-                "highscore",
-                runner.core.name,
-                null
-            );
-        }
-
-        public void log (Hs.LogLevel level, string message) {
-            LogLevelFlags flags;
-
-            switch (level) {
-                case DEBUG:
-                    flags = LEVEL_DEBUG;
-                    break;
-                case INFO:
-                    flags = LEVEL_INFO;
-                    break;
-                case MESSAGE:
-                    flags = LEVEL_MESSAGE;
-                    break;
-                case WARNING:
-                    flags = LEVEL_WARNING;
-                    break;
-                case CRITICAL:
-                    flags = LEVEL_CRITICAL;
-                    break;
-                default:
-                    assert_not_reached ();
-            }
-
-            log_structured (runner.core.name, flags, "MESSAGE", message);
-        }
-    }
-
     public signal void redraw ();
     public signal void set_dmabuf_data (DmabufUtils.Data? data);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
 
-    public Hs.Core core { get; private set; }
+    public Hs.Core core { get; construct; }
+    public SharedVideoBuffer video_buffer { get; construct; }
+    public SharedInputBuffer input_buffer { get; construct; }
+    public string game_title { get; construct; }
+
     public bool running { get; private set; }
     public uint current_media { get; set; }
 
@@ -95,15 +19,13 @@ public class Highscore.Runner : Object {
 
     private uint main_loop;
 
-    private SharedVideoBuffer video_buffer;
-    private SharedInputBuffer input_buffer;
     private Renderer? renderer;
 
     private PaPlayer player;
     private uint32 sample_rate;
     private uint8 channels;
 
-    private Frontend frontend;
+    private FrontendImpl frontend;
 
     private List<void*> scheduled_adjusts;
 
@@ -113,15 +35,20 @@ public class Highscore.Runner : Object {
         SharedInputBuffer input_buffer,
         string game_title
     ) {
-        this.core = core;
-        this.video_buffer = video_buffer;
-        this.input_buffer = input_buffer;
+        Object (
+            core: core,
+            video_buffer: video_buffer,
+            input_buffer: input_buffer,
+            game_title: game_title
+        );
+    }
 
+    construct {
         core.bind_property (
             "current-media", this, "current-media", SYNC_CREATE | BIDIRECTIONAL
         );
 
-        frontend = new Frontend (this);
+        frontend = new FrontendImpl (this);
         core.frontend = frontend;
 
         player = new PaPlayer (game_title);
@@ -268,5 +195,13 @@ public class Highscore.Runner : Object {
 
     public void schedule_adjust_input_state (AdjustInputStateFunc func) {
         scheduled_adjusts.append ((void*) func);
+    }
+
+    public void play_samples (int16[] samples) {
+        player.add_samples (samples);
+    }
+
+    public void set_renderer (Renderer renderer) {
+        this.renderer = renderer;
     }
 }

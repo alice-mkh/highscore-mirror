@@ -16,6 +16,7 @@ runner_sources = [
 
   'core-module.vala',
   'frame-source.vala',
+  'frontend-impl.vala',
   'main.vala',
   'opengl-renderer.vala',
   'pa-player.vala',
