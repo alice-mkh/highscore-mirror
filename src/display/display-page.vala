@@ -434,7 +434,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             var self = widget as DisplayPage;
 
             var dialog = new PreferencesDialog ();
-            dialog.visible_page_name = "firmware";
+            dialog.show_page ("firmware");
             dialog.present (self);
             dialog.closed.connect (() => {
                 if (dialog.firmware_installed) {

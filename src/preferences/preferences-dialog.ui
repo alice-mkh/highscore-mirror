@@ -2,16 +2,89 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
-  <template class="HighscorePreferencesDialog" parent="AdwPreferencesDialog">
+  <template class="HighscorePreferencesDialog" parent="AdwDialog">
+    <property name="title" translatable="yes">Preferences</property>
+    <property name="content-width">640</property>
     <property name="content-height">692</property>
-    <child>
-      <object class="HighscorePreferencesGeneralPage"/>
-    </child>
-    <child>
-      <object class="HighscorePreferencesInputPage"/>
-    </child>
-    <child>
-      <object class="HighscorePreferencesFirmwarePage" id="firmware_page"/>
-    </child>
+    <property name="child">
+      <object class="AdwToastOverlay" id="toast_overlay">
+        <property name="child">
+          <object class="AdwNavigationView" id="nav_view">
+            <child>
+              <object class="AdwNavigationPage">
+                <property name="title" translatable="yes">Preferences</property>
+                <property name="child">
+                  <object class="AdwBreakpointBin">
+                    <property name="width-request">360</property>
+                    <property name="height-request">150</property>
+                    <child>
+                      <object class="AdwBreakpoint">
+                        <!-- the first one is 110pt * number of pages -->
+                        <condition>max-width: 330pt or max-width: 400px</condition>
+                        <setter object="header_bar" property="title-widget"/>
+                        <setter object="view_switcher_bar" property="reveal">True</setter>
+                      </object>
+                    </child>
+                    <property name="child">
+                      <object class="AdwToolbarView">
+                        <child type="top">
+                          <object class="AdwHeaderBar" id="header_bar">
+                            <property name="title-widget">
+                              <object class="AdwViewSwitcher">
+                                <property name="policy">wide</property>
+                                <property name="stack">stack</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child type="bottom">
+                          <object class="AdwViewSwitcherBar" id="view_switcher_bar">
+                            <property name="stack">stack</property>
+                          </object>
+                        </child>
+                        <property name="content">
+                          <object class="AdwViewStack" id="stack">
+                            <child>
+                              <object class="AdwViewStackPage">
+                                <property name="name">general</property>
+                                <property name="title" translatable="yes">General</property>
+                                <property name="icon-name">preferences-general-symbolic</property>
+                                <property name="child">
+                                  <object class="HighscorePreferencesGeneralPage"/>
+                                </property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwViewStackPage">
+                                <property name="name">input</property>
+                                <property name="title" translatable="yes">Input</property>
+                                <property name="icon-name">preferences-input-symbolic</property>
+                                <property name="child">
+                                  <object class="HighscorePreferencesInputPage"/>
+                                </property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwViewStackPage">
+                                <property name="name">firmware</property>
+                                <property name="title" translatable="yes">Firmware</property>
+                                <property name="icon-name">preferences-firmware-symbolic</property>
+                                <property name="child">
+                                  <object class="HighscorePreferencesFirmwarePage" id="firmware_page"/>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
   </template>
 </interface>

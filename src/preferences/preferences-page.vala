@@ -2,7 +2,7 @@
 
 public abstract class Highscore.PreferencesPage : Adw.PreferencesPage {
     protected void show_toast (Adw.Toast toast) {
-        var dialog = get_ancestor (typeof (Adw.PreferencesDialog) )as Adw.PreferencesDialog;
+        var dialog = get_ancestor (typeof (PreferencesDialog)) as PreferencesDialog;
 
         assert (dialog != null);
 
@@ -10,7 +10,7 @@ public abstract class Highscore.PreferencesPage : Adw.PreferencesPage {
     }
 
     protected void push_subpage (Adw.NavigationPage page) {
-        var dialog = get_ancestor (typeof (Adw.PreferencesDialog)) as Adw.PreferencesDialog;
+        var dialog = get_ancestor (typeof (PreferencesDialog)) as PreferencesDialog;
 
         assert (dialog != null);
 

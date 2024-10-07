@@ -3,9 +3,6 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="HighscorePreferencesGeneralPage" parent="HighscorePreferencesPage">
-    <property name="name">general</property>
-    <property name="title" translatable="yes">General</property>
-    <property name="icon-name">preferences-general-symbolic</property>
     <binding name="video-filter">
       <lookup name="id" type="HighscoreVideoFilterModelItem">
         <lookup name="selected-item">video_filter_row</lookup>

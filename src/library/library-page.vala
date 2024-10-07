@@ -319,7 +319,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             var self = widget as LibraryPage;
 
             var dialog = new PreferencesDialog ();
-            dialog.visible_page_name = "firmware";
+            dialog.show_page ("firmware");
             dialog.present (self);
         });
 

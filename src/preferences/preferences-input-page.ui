@@ -3,9 +3,6 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="HighscorePreferencesInputPage" parent="HighscorePreferencesPage">
-    <property name="name">input</property>
-    <property name="title" translatable="yes">Input</property>
-    <property name="icon-name">preferences-input-symbolic</property>
     <child>
       <object class="AdwPreferencesGroup">
         <property name="title" translatable="yes">Gamepads</property>

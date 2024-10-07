@@ -45,12 +45,6 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
 
     private Adw.PreferencesGroup install_group;
 
-    construct {
-        name = "firmware";
-        title = _("Firmware");
-        icon_name = "preferences-firmware-symbolic";
-    }
-
     static construct {
         install_action ("firmware.install", null, widget => {
             var self = widget as PreferencesFirmwarePage;
