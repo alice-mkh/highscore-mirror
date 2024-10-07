@@ -17,14 +17,10 @@ public class Highscore.Dmabuf : Object, FileDescriptorBased {
     private int stride;
     private int fd;
 
-    public GLuint texture { get; private set; }
-
 #if RUNNER_PROCESS
     public Dmabuf.export (GLuint texture) throws DmabufError {
         if (!check_available ())
             throw new DmabufError.UNAVAILABLE ("Dmabuf support unavailable");
-
-        this.texture = texture;
 
         bool ret = export_dmabuf (
             texture,
@@ -53,12 +49,14 @@ public class Highscore.Dmabuf : Object, FileDescriptorBased {
         );
     }
 
-    public void import () {
-        texture = import_dmabuf (
+    public GLuint import () {
+        GLuint tex = import_dmabuf (
             width, height, fourcc, modifier, offset, stride, fd
         );
 
         debug ("Imported a %d×%d dmabuf texture", width, height);
+
+        return tex;
     }
 #endif
 
