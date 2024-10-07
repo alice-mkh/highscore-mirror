@@ -218,6 +218,9 @@ highscore_sources = [
   'runner/input/player-handler.vala',
   'runner/input/stick-control.vala',
   'runner/input/stick-handler.vala',
+  'runner/input/wheel-control.vala',
+  'runner/input/wheel-direction.vala',
+  'runner/input/wheel-handler.vala',
 
   'runner/layouts/focus-layout.vala',
   'runner/layouts/horizontal-layout.vala',

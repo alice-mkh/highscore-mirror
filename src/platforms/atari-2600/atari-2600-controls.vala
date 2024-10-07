@@ -77,9 +77,9 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         controller = new PlatformController ("driving", _("Driving"));
 
-        knob = new StickControl ("knob", _("Knob"), true, false);
-        knob.moved.connect (driving_moved_cb);
-        controller.add_control (knob);
+        var driving = new WheelControl ("wheel", _("Wheel"));
+        driving.rotated.connect (driving_rotated_cb);
+        controller.add_control (driving);
 
         button = new ButtonControl ("fire", _("Fire"));
         button.activate.connect (driving_fire_cb);
@@ -88,15 +88,15 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         add_controller (controller);
 
         kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "knob:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "knob:right");
+        kbd_mapping.map (Linux.Input.KEY_LEFT,  "wheel:left");
+        kbd_mapping.map (Linux.Input.KEY_RIGHT, "wheel:right");
         kbd_mapping.map (Linux.Input.KEY_S,     "fire");
         controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_stick (LEFT,  "knob");
-        gamepad_mapping.map_button (LEFT,  "knob:left");
-        gamepad_mapping.map_button (RIGHT, "knob:right");
+        gamepad_mapping.map_stick (LEFT,  "wheel");
+        gamepad_mapping.map_button (LEFT,  "wheel:left");
+        gamepad_mapping.map_button (RIGHT, "wheel:right");
         gamepad_mapping.map_button (SOUTH, "fire");
         controller.default_gamepad_mapping = gamepad_mapping;
 
@@ -210,12 +210,12 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         });
     }
 
-    private void driving_moved_cb (Runner runner, uint player, double x, double y) {
+    private void driving_rotated_cb (Runner runner, uint player, double delta) {
         if (player > Hs.ATARI_2600_MAX_PLAYERS)
             return;
 
         runner.input_buffer.modify_input_state (state => {
-            state->atari_2600.driving_axis[player] = x;
+            state->atari_2600.driving_axis[player] = delta;
         });
     }
 
