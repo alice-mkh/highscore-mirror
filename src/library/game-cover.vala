@@ -40,6 +40,7 @@ private class Highscore.GameCover : Gtk.Widget {
 
     private uint map_idle_id;
     private Cancellable cancellable;
+    private bool has_cover;
 
     construct {
         overflow = HIDDEN;
@@ -76,6 +77,8 @@ private class Highscore.GameCover : Gtk.Widget {
     }
 
     private void reload_cover_cb () {
+        has_cover = false;
+
         if (get_mapped ())
             start_loading_cover.begin ();
     }
@@ -98,10 +101,15 @@ private class Highscore.GameCover : Gtk.Widget {
             new_cover.paintable = texture;
             stack.visible_child = new_cover;
         }
+
+        has_cover = true;
     }
 
     protected override void map () {
         base.map ();
+
+        if (has_cover)
+            return;
 
         map_idle_id = Idle.add_once (() => {
             map_idle_id = 0;
