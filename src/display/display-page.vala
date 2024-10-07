@@ -473,11 +473,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     public async void start_game () {
         bool load_state = settings.get_boolean ("load-state-on-startup");
 
-        var cores = CoreRegister.get_register ().find_cores_for_platform (
-            game.platform.platform
+        var core = CoreRegister.get_register ().get_core_for_platform (
+            game.platform
         );
 
-        if (cores.length == 0) {
+        if (core == null) {
             error_page.show_error (
                 _("Unable to run the game"),
                 _("No matching core found")
@@ -485,8 +485,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             set_page ("error");
             return;
         }
-
-        var core = cores[0];
 
         if (snapshot_manager == null) {
             snapshot_manager = new SnapshotManager (game, core);

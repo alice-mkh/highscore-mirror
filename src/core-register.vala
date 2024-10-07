@@ -105,19 +105,39 @@ public class Highscore.CoreRegister : Object {
         return result.to_array ();
     }
 
-    public Core[] find_cores_for_platform (Hs.Platform platform) {
+    public Core[] find_cores_for_platform (Platform platform) {
         var values = cores.get_values ();
         var result = new Gee.ArrayList<Core> ();
 
         foreach (var core in values) {
             var platforms = core.get_platforms ();
 
-            if (platform in platforms)
+            if (platform.platform in platforms)
                 result.add (core);
         }
 
         result.sort (Core.compare);
 
         return result.to_array ();
+    }
+
+    public Core? get_core_for_platform (Platform platform) {
+        var settings = new Settings.with_path (
+            "app.drey.Highscore.platform",
+            @"/app/drey/Highscore/platform/$(platform.id)/"
+        );
+
+        var preferred_core = settings.get_string ("preferred-core");
+
+        if (preferred_core == "auto") {
+            var cores = find_cores_for_platform (platform);
+
+            if (cores.length > 0)
+                return cores[0];
+
+            return null;
+        }
+
+        return cores[preferred_core];
     }
 }

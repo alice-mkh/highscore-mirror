@@ -42,6 +42,13 @@
       <description>Controllers for each player, as a string array. The possible values are: 'auto', 'none', 'keyboard' or a gamepad's guid</description>
     </key>
   </schema>
+  <schema id="app.drey.Highscore.platform">
+    <key name="preferred-core" type="s">
+      <default>'auto'</default>
+      <summary>Preferred Core</summary>
+      <description>The core to use for this platform. If set to "auto", selects the first available core.</description>
+    </key>
+  </schema>
   <schema id="app.drey.Highscore.game" path="/app/drey/Highscore/game/">
     <key name="interframe-blending" type="b">
       <default>false</default>
