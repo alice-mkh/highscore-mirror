@@ -83,6 +83,7 @@ src/platforms/wonderswan/wonderswan-orientation-button.vala
 src/platforms/platform-register.vala
 src/preferences/preferences-controller-row.vala
 src/preferences/preferences-dialog.ui
+src/preferences/preferences-firmware-page.ui
 src/preferences/preferences-firmware-page.vala
 src/preferences/preferences-general-page.ui
 src/preferences/preferences-general-page.vala

@@ -47,22 +47,7 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
     private HashTable<Firmware, PreferencesFirmwareRow> rows;
     private Firmware[] all_firmware;
 
-    private Adw.PreferencesGroup install_group;
-
-    static construct {
-        install_action ("firmware.install", null, widget => {
-            var self = widget as PreferencesFirmwarePage;
-
-            self.install_firmware.begin ();
-        });
-    }
-
-    public override void map () {
-        base.map ();
-
-        if (all_firmware != null)
-            return;
-
+    construct {
         all_firmware = {};
         rows = new HashTable<Firmware, PreferencesFirmwareRow> (direct_hash, direct_equal);
 
@@ -98,20 +83,15 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
             contents.add (group);
         }
 
-        install_group = new Adw.PreferencesGroup () {
-            visible = !check_complete (),
-        };
+        action_set_enabled ("firmware.install", !check_complete ());
+    }
 
-        var btn = new Adw.ButtonRow () {
-            title = _("_Install Firmware"),
-            use_underline = true,
-            end_icon_name = "go-next-symbolic",
-            action_name = "firmware.install",
-        };
+    static construct {
+        install_action ("firmware.install", null, widget => {
+            var self = widget as PreferencesFirmwarePage;
 
-        install_group.add (btn);
-
-        contents.add (install_group);
+            self.install_firmware.begin ();
+        });
     }
 
     private bool check_complete () {
@@ -189,7 +169,7 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
 
             rows[f].installed = true;
 
-            install_group.visible = !check_complete ();
+            action_set_enabled ("firmware.install", !check_complete ());
 
             firmware_installed = true;
 
