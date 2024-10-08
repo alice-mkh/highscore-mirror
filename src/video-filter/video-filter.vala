@@ -2,6 +2,12 @@
 
 using GL;
 
+public enum Highscore.VideoFilterDimensionType {
+    FILL,
+    PERCENTAGE,
+    ABSOLUTE
+}
+
 public class Highscore.VideoFilter : Object {
     public const string DEFAULT_VERTEX_SHADER = """
         void hs_main() {}
@@ -235,15 +241,29 @@ public class Highscore.VideoFilter : Object {
                 screen.input_width = (int) Math.ceil (widths[j]);
                 screen.input_height = (int) Math.ceil (heights[j]);
 
-                if (desc.width < 0)
-                    widths[j] = screen_sizes[j].output_width;
-                else
-                    widths[j] *= desc.width;
+                switch (desc.width_type) {
+                    case FILL:
+                        widths[j] = screen_sizes[j].output_width;
+                        break;
+                    case PERCENTAGE:
+                        widths[j] *= desc.width;
+                        break;
+                    case ABSOLUTE:
+                        widths[j] = desc.width;
+                        break;
+                }
 
-                if (desc.height < 0)
-                    heights[j] = screen_sizes[j].output_height;
-                else
-                    heights[j] *= desc.height;
+                switch (desc.height_type) {
+                    case FILL:
+                        heights[j] = screen_sizes[j].output_height;
+                        break;
+                    case PERCENTAGE:
+                        heights[j] *= desc.height;
+                        break;
+                    case ABSOLUTE:
+                        heights[j] = desc.height;
+                        break;
+                }
 
                 int prev_output_width = screen.output_width;
                 int prev_output_height = screen.output_height;

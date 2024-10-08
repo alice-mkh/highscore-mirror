@@ -17,6 +17,7 @@ public errordomain Highscore.VideoFilterError {
 public class Highscore.VideoFilterDescription : Object {
     private static Regex? dimension_regex = null;
 
+    private const VideoFilterDimensionType DEFAULT_DIMENSION = FILL;
     private const GLFilterMode DEFAULT_FILTER = NEAREST;
     private const GLWrapMode DEFAULT_WRAP = BORDER;
     private const GLInternalTextureFormat DEFAULT_FORMAT = RGBA8;
@@ -35,7 +36,9 @@ public class Highscore.VideoFilterDescription : Object {
     private Pass[] passes;
 
     public struct Pass {
+        VideoFilterDimensionType width_type;
         float width;
+        VideoFilterDimensionType height_type;
         float height;
         GLFilterMode filter_mode;
         GLWrapMode wrap_mode;
@@ -132,9 +135,10 @@ public class Highscore.VideoFilterDescription : Object {
 
         var last_pass = passes[passes.length - 1];
 
-        if (last_pass.width >= 0 || last_pass.height >= 0) {
+        if (last_pass.width_type != FILL || last_pass.height_type != FILL) {
             Pass final_pass = {
-                -1, -1, DEFAULT_FILTER, DEFAULT_WRAP, DEFAULT_FORMAT, DEFAULT_MODULO
+                DEFAULT_DIMENSION, 0, DEFAULT_DIMENSION, 0,
+                DEFAULT_FILTER, DEFAULT_WRAP, DEFAULT_FORMAT, DEFAULT_MODULO
             };
 
             passes += final_pass;
@@ -147,16 +151,18 @@ public class Highscore.VideoFilterDescription : Object {
 
         if (keyfile.has_key (group_name, "Width")) {
             string width_str = keyfile.get_string (group_name, "Width");
-            ret.width = parse_dimension (width_str);
+            ret.width = parse_dimension (width_str, out ret.width_type);
         } else {
-            ret.width = -1;
+            ret.width = 0;
+            ret.width_type = FILL;
         }
 
         if (keyfile.has_key (group_name, "Height")) {
             string height_str = keyfile.get_string (group_name, "Height");
-            ret.height = parse_dimension (height_str);
+            ret.height = parse_dimension (height_str, out ret.height_type);
         } else {
             ret.height = -1;
+            ret.height_type = FILL;
         }
 
         if (keyfile.has_key (group_name, "Filter")) {
@@ -280,15 +286,20 @@ public class Highscore.VideoFilterDescription : Object {
         return ret;
     }
 
-    private float parse_dimension (string dimension_str) throws VideoFilterError {
-        if (dimension_str == "fill")
-            return -1;
+    private float parse_dimension (
+        string dimension_str,
+        out VideoFilterDimensionType dimension_type
+    ) throws VideoFilterError {
+        if (dimension_str == "fill") {
+            dimension_type = FILL;
+            return 0;
+        }
 
-        float percentage = 0;
+        float value = 0;
 
         if (dimension_regex == null) {
             try {
-                dimension_regex = new Regex ("^([0-9]+(\\.[0-9]+)?)%$");
+                dimension_regex = new Regex ("^([0-9]+(\\.[0-9]+)?)(%|px)$");
             } catch (Error e) {
                 error ("Invalid regex: %s", e.message);
             }
@@ -296,16 +307,25 @@ public class Highscore.VideoFilterDescription : Object {
 
         MatchInfo info;
         if (dimension_regex.match (dimension_str, 0, out info)) {
-            string percentages_str = info.fetch (1);
+            string value_str = info.fetch (1);
+            string prefix = info.fetch (3);
 
-            percentage = float.parse (percentages_str);
+            if (prefix == "%")
+                dimension_type = PERCENTAGE;
+            else
+                dimension_type = ABSOLUTE;
+
+            value = float.parse (value_str);
         } else {
             throw new VideoFilterError.INVALID_DIMENSION (
                 "Invalid dimension: %s", dimension_str
             );
         }
 
-        return percentage / 100.0f;
+        if (dimension_type == PERCENTAGE)
+            return value / 100.0f;
+
+        return value;
     }
 
     public string read_file (string file_path) throws Error {

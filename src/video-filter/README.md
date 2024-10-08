@@ -37,10 +37,12 @@ Sources=https://example.org;
 # Data for the first pass
 [Pass 1]
 
-# Width of the output relative to the input, or "fill" to fill the entire width
+# Width of the output: "fill" to fill the entire width, a percentage of the
+# input height or an absolute value ending in px. Examples: fill, 200%, 1024px
 # Width=fill
 
-# Height of the output relative to the input, or "fill" to fill the entire height
+# Height of the output: "fill" to fill the entire height, a percentage of the
+# input width or an absolute value ending in px. Examples: fill, 200%, 1024px
 # Height=fill
 
 # Filter of the input texture. Values: "nearest" (pixelated) or "linear" (blurred)
