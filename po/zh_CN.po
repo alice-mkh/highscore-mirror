@@ -10,15 +10,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-02 23:08+0000\n"
-"PO-Revision-Date: 2024-10-03 10:54+0800\n"
+"POT-Creation-Date: 2024-10-07 23:31+0000\n"
+"PO-Revision-Date: 2024-10-08 08:15+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Gtranslator 46.1\n"
+"X-Generator: Gtranslator 47.0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: data/platforms/game-boy.gschema.xml:15
@@ -30,7 +30,7 @@ msgid "Lists custom palettes for use in Game Boy games."
 msgstr "列出在 Game Boy 游戏中使用的自定义色板。"
 
 #: data/platforms/game-boy.gschema.xml:23
-#: data/app.drey.Highscore.gschema.xml:55
+#: data/app.drey.Highscore.gschema.xml:62
 #: src/gamepad/gamepad-mapping-view.ui:12
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
 msgid "Name"
@@ -236,7 +236,7 @@ msgid "The directory containing the game library."
 msgstr "包含游戏库的目录。"
 
 #: data/app.drey.Highscore.gschema.xml:11
-#: src/preferences/preferences-general-page.ui:35
+#: src/preferences/preferences-general-page.ui:34
 msgid "Show Empty Platforms"
 msgstr "显示空平台"
 
@@ -245,7 +245,7 @@ msgid "Whether to show platforms with no found games in the sidebar."
 msgstr "是否在侧边栏中显示未找到游戏的平台。"
 
 #: data/app.drey.Highscore.gschema.xml:16
-#: src/preferences/preferences-general-page.ui:46
+#: src/preferences/preferences-general-page.ui:45
 msgid "Pause When Inactive"
 msgstr "不活动时暂停"
 
@@ -254,7 +254,7 @@ msgid "Whether to pause the game when the window is not focused."
 msgstr "当窗口失去焦点时是否暂停游戏。"
 
 #: data/app.drey.Highscore.gschema.xml:21
-#: src/preferences/preferences-general-page.ui:52
+#: src/preferences/preferences-general-page.ui:51
 msgid "Load State on Startup"
 msgstr "启动时加载状态"
 
@@ -280,7 +280,7 @@ msgid "The filter used for the games."
 msgstr "用于游戏的滤镜。"
 
 #: data/app.drey.Highscore.gschema.xml:36
-#: src/preferences/preferences-input-page.ui:11
+#: src/preferences/preferences-input-page.ui:10
 #: src/welcome/welcome-gamepads-page.ui:12
 msgid "Gamepads"
 msgstr "游戏手柄"
@@ -290,7 +290,7 @@ msgid "List of gamepads."
 msgstr "游戏手柄列表。"
 
 #: data/app.drey.Highscore.gschema.xml:41
-#: src/preferences/preferences-input-page.ui:40
+#: src/preferences/preferences-input-page.ui:39
 msgid "Controllers"
 msgstr "控制器"
 
@@ -303,134 +303,144 @@ msgstr ""
 "为：“auto”、“none”、“keyboard”或游戏手柄的 guid"
 
 #: data/app.drey.Highscore.gschema.xml:48
+msgid "Preferred Core"
+msgstr "首选核心"
+
+#: data/app.drey.Highscore.gschema.xml:49
+msgid ""
+"The core to use for this platform. If set to \"auto\", selects the first "
+"available core."
+msgstr "用于该平台的核心。如果设为“auto”，将选择首个可用核心。"
+
+#: data/app.drey.Highscore.gschema.xml:55
 msgid "Interframe Blending"
 msgstr "帧间混合"
 
-#: data/app.drey.Highscore.gschema.xml:49
+#: data/app.drey.Highscore.gschema.xml:56
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr "是否模拟屏幕拖影以用于依赖它的游戏。"
 
-#: data/app.drey.Highscore.gschema.xml:56
+#: data/app.drey.Highscore.gschema.xml:63
 msgid "Determines the gamepad's name."
 msgstr "决定游戏手柄的名称"
 
-#: data/app.drey.Highscore.gschema.xml:60
+#: data/app.drey.Highscore.gschema.xml:67
 msgid "Gamepad Type"
 msgstr "游戏手柄类型"
 
-#: data/app.drey.Highscore.gschema.xml:61
+#: data/app.drey.Highscore.gschema.xml:68
 msgid "Determines the gamepad layout and button labels."
 msgstr "决定游戏手柄布局和按钮标签。"
 
-#: data/app.drey.Highscore.gschema.xml:65
+#: data/app.drey.Highscore.gschema.xml:72
 msgid "Missing Controls"
 msgstr "缺少控制"
 
-#: data/app.drey.Highscore.gschema.xml:66
+#: data/app.drey.Highscore.gschema.xml:73
 msgid "Lists the controls missing from this gamepad."
 msgstr "列出该游戏手柄缺少的控制。"
 
-#: data/app.drey.Highscore.gschema.xml:72
+#: data/app.drey.Highscore.gschema.xml:79
 msgid "Main window maximized"
 msgstr "主窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:73
+#: data/app.drey.Highscore.gschema.xml:80
 msgid "Last maximized state for the main window."
 msgstr "主窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:77
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Main window width"
 msgstr "主窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:85
 msgid "Last width for the main window."
 msgstr "主窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:82
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Main window height"
 msgstr "主窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:90
 msgid "Last height for the main window."
 msgstr "主窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:87
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Main window fullscreen"
 msgstr "主窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:95
 msgid "Whether the main window is fullscreen."
 msgstr "主窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:92
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Secondary window maximized"
 msgstr "次级窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:100
 msgid "Last maximized state for secondary windows."
 msgstr "次级窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:97
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Secondary window width"
 msgstr "次级窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:98
+#: data/app.drey.Highscore.gschema.xml:105
 msgid "Last width for secondary windows."
 msgstr "次级窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:102
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Secondary window height"
 msgstr "次级窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:103
+#: data/app.drey.Highscore.gschema.xml:110
 msgid "Last height for secondary windows."
 msgstr "次级窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:107
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "Secondary window fullscreen"
 msgstr "次级窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:108
+#: data/app.drey.Highscore.gschema.xml:115
 msgid "Whether the secondary window is fullscreen."
 msgstr "次级窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:112
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "Secondary window monitor"
 msgstr "次级窗口监视器"
 
-#: data/app.drey.Highscore.gschema.xml:113
+#: data/app.drey.Highscore.gschema.xml:120
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "次级窗口全屏显示所在的监视器。"
 
-#: data/app.drey.Highscore.gschema.xml:117
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Standalone window maximized"
 msgstr "独立窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:118
+#: data/app.drey.Highscore.gschema.xml:125
 msgid "Last maximized state for standalone windows."
 msgstr "独立窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:122
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Standalone window width"
 msgstr "独立窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:123
+#: data/app.drey.Highscore.gschema.xml:130
 msgid "Last width for standalone windows."
 msgstr "独立窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:127
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Standalone window height"
 msgstr "独立窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:128
+#: data/app.drey.Highscore.gschema.xml:135
 msgid "Last height for standalone windows."
 msgstr "独立窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:132
+#: data/app.drey.Highscore.gschema.xml:139
 msgid "Standalone window fullscreen"
 msgstr "独立窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:133
+#: data/app.drey.Highscore.gschema.xml:140
 msgid "Whether the standalone window is fullscreen."
 msgstr "独立窗口是否是全屏状态。"
 
@@ -549,7 +559,7 @@ msgid "WonderSwan"
 msgstr "神奇天鹅"
 
 #: src/display/display-page.ui:91 src/display/display-page.ui:157
-#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:16
+#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:15
 msgid "Library"
 msgstr "游戏库"
 
@@ -622,12 +632,12 @@ msgstr "保存游戏失败：%s"
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:347 src/display/display-page.vala:591
+#: src/display/display-page.vala:347 src/display/display-page.vala:589
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:482 src/display/display-page.vala:564
+#: src/display/display-page.vala:482 src/display/display-page.vala:562
 #: src/standalone-window.vala:68 src/standalone-window.vala:75
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
@@ -636,42 +646,42 @@ msgstr "无法运行游戏"
 msgid "No matching core found"
 msgstr "未找到匹配核心"
 
-#: src/display/display-page.vala:516 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:514 src/display/secondary-window.vala:173
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:555
+#: src/display/display-page.vala:553
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:556
+#: src/display/display-page.vala:554
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "安装 %s 固件以运行游戏"
 
-#: src/display/display-page.vala:558
+#: src/display/display-page.vala:556
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:565
+#: src/display/display-page.vala:563
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:599
+#: src/display/display-page.vala:597
 msgid "Failed to reset the game"
 msgstr "重置游戏失败"
 
-#: src/display/display-page.vala:681 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:679 src/display/secondary-window.vala:139
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:683 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:681 src/display/secondary-window.vala:141
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:707 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:705 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -679,7 +689,7 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:742
+#: src/display/display-page.vala:740
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
@@ -774,11 +784,11 @@ msgstr "按下摇杆"
 msgid "Type"
 msgstr "类型"
 
-#: src/gamepad/gamepad-mapping-view.ui:39
+#: src/gamepad/gamepad-mapping-view.ui:40
 msgid "Click on the controls to remap them"
 msgstr "点击控制来重新映射它们"
 
-#: src/gamepad/gamepad-mapping-view.ui:49
+#: src/gamepad/gamepad-mapping-view.ui:50
 msgid "Connect the gamepad to remap controls"
 msgstr "连接游戏手柄来重新映射控制"
 
@@ -1310,7 +1320,6 @@ msgid "Paddle"
 msgstr "拨杆"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:53
-#: src/platforms/atari-2600/atari-2600-controls.vala:80
 msgid "Knob"
 msgstr "旋钮"
 
@@ -1318,6 +1327,10 @@ msgstr "旋钮"
 #: src/platforms/atari-2600/atari-2600-controls.vala:78
 msgid "Driving"
 msgstr "驾驶控制器"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:80
+msgid "Wheel"
+msgstr "方向盘"
 
 #. global
 #: src/platforms/atari-2600/atari-2600-controls.vala:105
@@ -1970,6 +1983,27 @@ msgstr "自动"
 msgid "Keyboard"
 msgstr "键盘"
 
+#: src/preferences/preferences-dialog.ui:6
+#: src/preferences/preferences-dialog.ui:15
+msgid "Preferences"
+msgstr "首选项"
+
+#: src/preferences/preferences-dialog.ui:50
+msgid "General"
+msgstr "常规"
+
+#: src/preferences/preferences-dialog.ui:60
+msgid "Input"
+msgstr "输入"
+
+#: src/preferences/preferences-dialog.ui:70
+msgid "Firmware"
+msgstr "固件"
+
+#: src/preferences/preferences-firmware-page.ui:19
+msgid "_Install Firmware"
+msgstr "安装固件(_I)"
+
 #: src/preferences/preferences-firmware-page.vala:29
 msgid "Installed"
 msgstr "已安装"
@@ -1978,55 +2012,43 @@ msgstr "已安装"
 msgid "Missing"
 msgstr "缺失"
 
-#: src/preferences/preferences-firmware-page.vala:50
-msgid "Firmware"
-msgstr "固件"
-
-#: src/preferences/preferences-firmware-page.vala:108
-msgid "_Install Firmware"
-msgstr "安装固件(_I)"
-
-#: src/preferences/preferences-firmware-page.vala:133
+#: src/preferences/preferences-firmware-page.vala:111
 msgid "Select Firmware"
 msgstr "选择固件"
 
-#: src/preferences/preferences-firmware-page.vala:177
+#: src/preferences/preferences-firmware-page.vala:155
 msgid "Already installed"
 msgstr "已经安装"
 
-#: src/preferences/preferences-firmware-page.vala:201
+#: src/preferences/preferences-firmware-page.vala:179
 msgid "Not a firmware"
 msgstr "不是固件"
 
-#: src/preferences/preferences-general-page.ui:7
-msgid "General"
-msgstr "常规"
-
-#: src/preferences/preferences-general-page.ui:19
+#: src/preferences/preferences-general-page.ui:18
 msgid "Library Folder"
 msgstr "游戏库文件夹"
 
-#: src/preferences/preferences-general-page.ui:21
+#: src/preferences/preferences-general-page.ui:20
 msgid "Browse…"
 msgstr "浏览…"
 
-#: src/preferences/preferences-general-page.ui:43
+#: src/preferences/preferences-general-page.ui:42
 msgid "Game"
 msgstr "游戏"
 
-#: src/preferences/preferences-general-page.ui:58
+#: src/preferences/preferences-general-page.ui:57
 msgid "Automatic Saving"
 msgstr "自动保存"
 
-#: src/preferences/preferences-general-page.ui:59
+#: src/preferences/preferences-general-page.ui:58
 msgid "Take a snapshot every 5 minutes while the game is running."
 msgstr "在游戏运行时每 5 分钟建立一次快照。"
 
-#: src/preferences/preferences-general-page.ui:67
+#: src/preferences/preferences-general-page.ui:66
 msgid "Video"
 msgstr "视频"
 
-#: src/preferences/preferences-general-page.ui:70
+#: src/preferences/preferences-general-page.ui:69
 msgid "Filter"
 msgstr "滤镜"
 
@@ -2040,11 +2062,7 @@ msgstr "选择游戏库文件夹"
 msgid "Failed to select library folder: %s"
 msgstr "选择游戏库文件夹失败：%s"
 
-#: src/preferences/preferences-input-page.ui:7
-msgid "Input"
-msgstr "输入"
-
-#: src/preferences/preferences-input-page.ui:25
+#: src/preferences/preferences-input-page.ui:24
 msgid "No Gamepads"
 msgstr "无游戏手柄"
 
@@ -2388,9 +2406,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Window size (width and height)."
 #~ msgstr "窗口大小（宽度和高度）。"
-
-#~ msgid "Preferred core"
-#~ msgstr "首选核心"
 
 #~ msgid ""
 #~ "Preferred Libretro core to be used for running games. A different core "
