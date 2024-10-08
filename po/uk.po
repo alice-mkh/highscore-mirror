@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-07 14:27+0000\n"
-"PO-Revision-Date: 2024-10-07 17:44+0300\n"
+"POT-Creation-Date: 2024-10-07 23:31+0000\n"
+"PO-Revision-Date: 2024-10-08 21:25+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -247,7 +247,7 @@ msgid "The directory containing the game library."
 msgstr "Каталог, у якому міститься бібліотека ігор."
 
 #: data/app.drey.Highscore.gschema.xml:11
-#: src/preferences/preferences-general-page.ui:35
+#: src/preferences/preferences-general-page.ui:34
 msgid "Show Empty Platforms"
 msgstr "Показувати порожні платформи"
 
@@ -258,7 +258,7 @@ msgstr ""
 "панелі."
 
 #: data/app.drey.Highscore.gschema.xml:16
-#: src/preferences/preferences-general-page.ui:46
+#: src/preferences/preferences-general-page.ui:45
 msgid "Pause When Inactive"
 msgstr "Призупиняти при бездіяльності"
 
@@ -267,7 +267,7 @@ msgid "Whether to pause the game when the window is not focused."
 msgstr "Визначає, чи слід призупиняти гру, якщо вікно втратило фокусування."
 
 #: data/app.drey.Highscore.gschema.xml:21
-#: src/preferences/preferences-general-page.ui:52
+#: src/preferences/preferences-general-page.ui:51
 msgid "Load State on Startup"
 msgstr "Завантажувати стан при запуску"
 
@@ -294,7 +294,7 @@ msgid "The filter used for the games."
 msgstr "Фільтр для ігор."
 
 #: data/app.drey.Highscore.gschema.xml:36
-#: src/preferences/preferences-input-page.ui:11
+#: src/preferences/preferences-input-page.ui:10
 #: src/welcome/welcome-gamepads-page.ui:12
 msgid "Gamepads"
 msgstr "Ігрові пульти"
@@ -304,7 +304,7 @@ msgid "List of gamepads."
 msgstr "Список ігрових пультів."
 
 #: data/app.drey.Highscore.gschema.xml:41
-#: src/preferences/preferences-input-page.ui:40
+#: src/preferences/preferences-input-page.ui:39
 msgid "Controllers"
 msgstr "Контролери"
 
@@ -317,7 +317,6 @@ msgstr ""
 "«none», «keyboard» або guid ігрового пульта"
 
 #: data/app.drey.Highscore.gschema.xml:48
-#| msgid "Preferred core"
 msgid "Preferred Core"
 msgstr "Бажане ядро"
 
@@ -326,8 +325,8 @@ msgid ""
 "The core to use for this platform. If set to \"auto\", selects the first "
 "available core."
 msgstr ""
-"Ядро, яким слід скористатися для цієї платформи. Якщо встановлено значення"
-" «auto», буде вибрано перше доступне ядро."
+"Ядро, яким слід скористатися для цієї платформи. Якщо встановлено значення "
+"«auto», буде вибрано перше доступне ядро."
 
 #: data/app.drey.Highscore.gschema.xml:55
 msgid "Interframe Blending"
@@ -580,7 +579,7 @@ msgid "WonderSwan"
 msgstr "WonderSwan"
 
 #: src/display/display-page.ui:91 src/display/display-page.ui:157
-#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:16
+#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:15
 msgid "Library"
 msgstr "Бібліотека"
 
@@ -805,11 +804,11 @@ msgstr "Натисніть стік"
 msgid "Type"
 msgstr "Тип"
 
-#: src/gamepad/gamepad-mapping-view.ui:39
+#: src/gamepad/gamepad-mapping-view.ui:40
 msgid "Click on the controls to remap them"
 msgstr "Клацніть на елементі керування, щоб перепризначити його"
 
-#: src/gamepad/gamepad-mapping-view.ui:49
+#: src/gamepad/gamepad-mapping-view.ui:50
 msgid "Connect the gamepad to remap controls"
 msgstr "З'єднайте ігровий пульт з комп'ютером, щоб перепризначити кнопки"
 
@@ -1344,7 +1343,6 @@ msgid "Paddle"
 msgstr "Лопатка"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:53
-#: src/platforms/atari-2600/atari-2600-controls.vala:80
 msgid "Knob"
 msgstr "Ручка"
 
@@ -1352,6 +1350,10 @@ msgstr "Ручка"
 #: src/platforms/atari-2600/atari-2600-controls.vala:78
 msgid "Driving"
 msgstr "Керування"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:80
+msgid "Wheel"
+msgstr "Коліща"
 
 #. global
 #: src/platforms/atari-2600/atari-2600-controls.vala:105
@@ -2005,6 +2007,28 @@ msgstr "Авто"
 msgid "Keyboard"
 msgstr "Клавіатура"
 
+#: src/preferences/preferences-dialog.ui:6
+#: src/preferences/preferences-dialog.ui:15
+#| msgid "_Preferences"
+msgid "Preferences"
+msgstr "Налаштування"
+
+#: src/preferences/preferences-dialog.ui:50
+msgid "General"
+msgstr "Загальні"
+
+#: src/preferences/preferences-dialog.ui:60
+msgid "Input"
+msgstr "Введення"
+
+#: src/preferences/preferences-dialog.ui:70
+msgid "Firmware"
+msgstr "Мікропрограма"
+
+#: src/preferences/preferences-firmware-page.ui:19
+msgid "_Install Firmware"
+msgstr "_Встановити мікропрограму"
+
 #: src/preferences/preferences-firmware-page.vala:29
 msgid "Installed"
 msgstr "Встановлено"
@@ -2013,55 +2037,43 @@ msgstr "Встановлено"
 msgid "Missing"
 msgstr "Немає"
 
-#: src/preferences/preferences-firmware-page.vala:50
-msgid "Firmware"
-msgstr "Мікропрограма"
-
-#: src/preferences/preferences-firmware-page.vala:108
-msgid "_Install Firmware"
-msgstr "_Встановити мікропрограму"
-
-#: src/preferences/preferences-firmware-page.vala:133
+#: src/preferences/preferences-firmware-page.vala:111
 msgid "Select Firmware"
 msgstr "Виберіть мікропрограми"
 
-#: src/preferences/preferences-firmware-page.vala:177
+#: src/preferences/preferences-firmware-page.vala:155
 msgid "Already installed"
 msgstr "Вже встановлено"
 
-#: src/preferences/preferences-firmware-page.vala:201
+#: src/preferences/preferences-firmware-page.vala:179
 msgid "Not a firmware"
 msgstr "Не є мікропрограмою"
 
-#: src/preferences/preferences-general-page.ui:7
-msgid "General"
-msgstr "Загальні"
-
-#: src/preferences/preferences-general-page.ui:19
+#: src/preferences/preferences-general-page.ui:18
 msgid "Library Folder"
 msgstr "Тека бібліотеки"
 
-#: src/preferences/preferences-general-page.ui:21
+#: src/preferences/preferences-general-page.ui:20
 msgid "Browse…"
 msgstr "Вибрати…"
 
-#: src/preferences/preferences-general-page.ui:43
+#: src/preferences/preferences-general-page.ui:42
 msgid "Game"
 msgstr "Гра"
 
-#: src/preferences/preferences-general-page.ui:58
+#: src/preferences/preferences-general-page.ui:57
 msgid "Automatic Saving"
 msgstr "Автоматичне збереження"
 
-#: src/preferences/preferences-general-page.ui:59
+#: src/preferences/preferences-general-page.ui:58
 msgid "Take a snapshot every 5 minutes while the game is running."
 msgstr "Робити знімки кожні 5 хвилин, доки відбувається гра."
 
-#: src/preferences/preferences-general-page.ui:67
+#: src/preferences/preferences-general-page.ui:66
 msgid "Video"
 msgstr "Відео"
 
-#: src/preferences/preferences-general-page.ui:70
+#: src/preferences/preferences-general-page.ui:69
 msgid "Filter"
 msgstr "Фільтр"
 
@@ -2075,11 +2087,7 @@ msgstr "Виберіть теку бібліотеки"
 msgid "Failed to select library folder: %s"
 msgstr "Не вдалося вибрати теку бібліотеки: %s"
 
-#: src/preferences/preferences-input-page.ui:7
-msgid "Input"
-msgstr "Введення"
-
-#: src/preferences/preferences-input-page.ui:25
+#: src/preferences/preferences-input-page.ui:24
 msgid "No Gamepads"
 msgstr "Немає ігрових пультів"
 
