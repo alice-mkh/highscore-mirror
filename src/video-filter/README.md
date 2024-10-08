@@ -50,6 +50,10 @@ Sources=https://example.org;
 # Values: "border" (use a border color), "edge" (clamp texture coordinates), repeat" (repeat the texture)
 # Wrap=border
 
+# Format of the output texture. Values: "rgba8", "rgb10a2", "rgba12", "rgba16", "rgba16f", "rgba32f"
+# Only change the format if you need higher quality than the default format
+# Format=rgba8
+
 # The number of frames before phase is reset to 0
 # Modulo=300
 

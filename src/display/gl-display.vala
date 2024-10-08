@@ -285,7 +285,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             next_history_frame.texture.bind ();
             next_history_frame.texture.set_storage (
                 current_frame.texture.width, current_frame.texture.height,
-                RGBA8, GL_RGBA, GL_UNSIGNED_BYTE
+                RGBA8, GL_RGBA
             );
             next_history_frame.texture.set_params (NEAREST, NEAREST, EDGE);
             next_history_frame.texture.unbind ();

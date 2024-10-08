@@ -7,6 +7,7 @@ public errordomain Highscore.VideoFilterError {
     INVALID_DIMENSION,
     INVALID_FILTER_MODE,
     INVALID_WRAP_MODE,
+    INVALID_FORMAT,
     INVALID_MODULO,
     INVALID_FILE,
     INVALID_UNIFORM,
@@ -18,6 +19,7 @@ public class Highscore.VideoFilterDescription : Object {
 
     private const GLFilterMode DEFAULT_FILTER = NEAREST;
     private const GLWrapMode DEFAULT_WRAP = BORDER;
+    private const GLInternalTextureFormat DEFAULT_FORMAT = RGBA8;
     private const int DEFAULT_MODULO = 300;
 
     public File dir { get; construct; }
@@ -37,6 +39,7 @@ public class Highscore.VideoFilterDescription : Object {
         float height;
         GLFilterMode filter_mode;
         GLWrapMode wrap_mode;
+        GLInternalTextureFormat format;
         int modulo;
         string? vertex;
         string? fragment;
@@ -131,7 +134,7 @@ public class Highscore.VideoFilterDescription : Object {
 
         if (last_pass.width >= 0 || last_pass.height >= 0) {
             Pass final_pass = {
-                -1, -1, DEFAULT_FILTER, DEFAULT_WRAP, DEFAULT_MODULO
+                -1, -1, DEFAULT_FILTER, DEFAULT_WRAP, DEFAULT_FORMAT, DEFAULT_MODULO
             };
 
             passes += final_pass;
@@ -184,6 +187,21 @@ public class Highscore.VideoFilterDescription : Object {
             }
         } else {
             ret.wrap_mode = DEFAULT_WRAP;
+        }
+
+        if (keyfile.has_key (group_name, "Format")) {
+            string format_str = keyfile.get_string (group_name, "Format");
+            var format = GLInternalTextureFormat.from_string (format_str);
+
+            if (format == null) {
+                throw new VideoFilterError.INVALID_FORMAT (
+                    "Invalid format: %s", format_str
+                );
+            } else {
+                ret.format = format;
+            }
+        } else {
+            ret.format = DEFAULT_FORMAT;
         }
 
         if (keyfile.has_key (group_name, "Modulo")) {
