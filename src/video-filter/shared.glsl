@@ -26,6 +26,7 @@ _OUT_ vec2 uv;
 
 uniform mat4 u_mvp;
 uniform vec2 u_textureSize;
+uniform vec2 u_outputSize;
 uniform vec2 u_targetSize;
 
 void hs_main();
@@ -49,6 +50,7 @@ _OUT_ vec4 outputColor;
 uniform sampler2D u_textures[2];
 uniform int u_nTextures;
 uniform vec2 u_textureSize;
+uniform vec2 u_outputSize;
 uniform vec2 u_targetSize;
 uniform int u_phase;
 uniform float u_opacity;
