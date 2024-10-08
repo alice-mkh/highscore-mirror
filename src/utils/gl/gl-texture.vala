@@ -90,19 +90,24 @@ public class Highscore.GLTexture : Object {
         glPixelStorei (GL_UNPACK_ROW_LENGTH, 0);
     }
 
-    public void set_storage (int width, int height, GLint internal_format, GLint format, GLint textype) {
+    public void set_storage (
+        int width,
+        int height,
+        GLInternalTextureFormat internal_format,
+        GLint format
+    ) {
         this.width = width;
         this.height = height;
 
         glTexImage2D (
             GL_TEXTURE_2D,
             0,
-            internal_format,
+            (GLint) internal_format.to_gl_enum (),
             width,
             height,
             0,
             format,
-            textype,
+            internal_format.to_textype (),
             null
         );
     }

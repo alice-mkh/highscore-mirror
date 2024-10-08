@@ -199,7 +199,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 context_recreated) {
                 framebuffer.bind ();
                 framebuffer.create_texture (
-                    layout_width, layout_height, LINEAR, LINEAR, BORDER
+                    layout_width, layout_height, LINEAR, LINEAR, BORDER, RGBA8
                 );
                 framebuffer.unbind ();
 

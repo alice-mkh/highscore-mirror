@@ -268,7 +268,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                 frame.framebuffers[i].bind ();
                 frame.framebuffers[i].create_texture (
-                    w, h, filter_mode, filter_mode, wrap_mode
+                    w, h, filter_mode, filter_mode, wrap_mode, RGBA8
                 );
                 frame.framebuffers[i].unbind ();
             }
@@ -285,7 +285,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             next_history_frame.texture.bind ();
             next_history_frame.texture.set_storage (
                 current_frame.texture.width, current_frame.texture.height,
-                GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE
+                RGBA8, GL_RGBA, GL_UNSIGNED_BYTE
             );
             next_history_frame.texture.set_params (NEAREST, NEAREST, EDGE);
             next_history_frame.texture.unbind ();
@@ -620,7 +620,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                 current_frame.framebuffers[i].bind ();
                 current_frame.framebuffers[i].create_texture (
-                    w, h, filter_mode, filter_mode, wrap_mode
+                    w, h, filter_mode, filter_mode, wrap_mode, RGBA8
                 );
                 current_frame.framebuffers[i].unbind ();
 
@@ -630,7 +630,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                     frame.framebuffers[i].bind ();
                     frame.framebuffers[i].create_texture (
-                        w, h, filter_mode, filter_mode, wrap_mode
+                        w, h, filter_mode, filter_mode, wrap_mode, RGBA8
                     );
                     frame.framebuffers[i].unbind ();
                 }

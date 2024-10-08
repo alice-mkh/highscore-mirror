@@ -262,7 +262,7 @@ public class Highscore.VideoFilter : Object {
                     screen.framebuffer.create_texture (
                         screen.output_width, screen.output_height,
                         next_desc.filter_mode, next_desc.filter_mode,
-                        next_desc.wrap_mode
+                        next_desc.wrap_mode, RGBA8
                     );
                     screen.framebuffer.unbind ();
                 }

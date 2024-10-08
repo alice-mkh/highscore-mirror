@@ -85,3 +85,72 @@ public enum Highscore.GLFilterMode {
         return null;
     }
 }
+
+public enum Highscore.GLInternalTextureFormat {
+    RGBA8,
+    RGBA16,
+    RGBA16F,
+    RGBA32F;
+
+    public GLenum to_gl_enum () {
+        switch (this) {
+            case RGBA8:
+                return GL_RGBA8;
+            case RGBA16:
+                return GL_RGBA16;
+            case RGBA16F:
+                return GL_RGBA16F;
+            case RGBA32F:
+                return GL_RGBA32F;
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public GLenum to_textype () {
+        switch (this) {
+            case RGBA8:
+                return GL_UNSIGNED_BYTE;
+            case RGBA16:
+                return GL_UNSIGNED_SHORT;
+            case RGBA16F:
+                return GL_HALF_FLOAT;
+            case RGBA32F:
+                return GL_FLOAT;
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public string to_string () {
+        switch (this) {
+            case RGBA8:
+                return "rgba8";
+            case RGBA16:
+                return "rgba16";
+            case RGBA16F:
+                return "rgba16f";
+            case RGBA32F:
+                return "rgba32f";
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public static GLInternalTextureFormat? from_string (string format_str) {
+        if (format_str == "rgba8")
+            return RGBA8;
+
+        if (format_str == "rgba16")
+            return RGBA16;
+
+        if (format_str == "rgba16f")
+            return RGBA16F;
+
+        if (format_str == "rgba32f")
+            return RGBA32F;
+
+        warning ("Unknown internal texture format: %s", format_str);
+        return null;
+    }
+}

@@ -51,12 +51,13 @@ public class Highscore.GLFramebuffer : Object {
         int height,
         GLFilterMode min_filter,
         GLFilterMode mag_filter,
-        GLWrapMode wrap
+        GLWrapMode wrap,
+        GLInternalTextureFormat internal_format
     ) {
         texture = new GLTexture ();
         texture.bind ();
 
-        texture.set_storage (width, height, GL_RGBA, GL_RGBA, GL_UNSIGNED_BYTE);
+        texture.set_storage (width, height, internal_format, GL_RGBA);
         texture.set_params (min_filter, mag_filter, wrap);
 
         attach_texture (texture);
