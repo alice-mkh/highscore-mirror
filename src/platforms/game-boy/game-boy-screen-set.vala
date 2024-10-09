@@ -131,7 +131,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
             { small_x, small_y }, { small_w, small_h }
         });
 
-        return ({ whole_screen, sgb_with_border,sgb_without_border });
+        return ({ whole_screen, sgb_with_border, sgb_without_border });
     }
 
     public override string get_filter_path () {
