@@ -35,7 +35,7 @@ public class Highscore.HorizontalLayout : ScreenLayout {
 
         float total_aspect_ratio = 0;
         foreach (var screen in screens) {
-            float screen_aspect_ratio = aspect_ratio * screen.area.size.width / screen.area.size.height;
+            float screen_aspect_ratio = screen.get_effective_aspect_ratio (aspect_ratio);
 
             total_aspect_ratio += screen_aspect_ratio;
         }
@@ -54,7 +54,7 @@ public class Highscore.HorizontalLayout : ScreenLayout {
             pos = width - pos;
 
         foreach (var screen in screens) {
-            float screen_aspect_ratio = aspect_ratio * screen.area.size.width / screen.area.size.height;
+            float screen_aspect_ratio = screen.get_effective_aspect_ratio (aspect_ratio);
             float screen_width = Math.ceilf (max_height * screen_aspect_ratio);
             float screen_height = Math.ceilf (max_height);
 

@@ -62,7 +62,7 @@ public class Highscore.SingleLayout : ScreenLayout {
                 continue;
             }
 
-            float screen_aspect_ratio = aspect_ratio * screen.area.size.width / screen.area.size.height;
+            float screen_aspect_ratio = screen.get_effective_aspect_ratio (aspect_ratio);
 
             if (rotation.is_perpendicular ())
                 screen_aspect_ratio = 1 / screen_aspect_ratio;

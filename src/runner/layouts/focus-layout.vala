@@ -40,7 +40,7 @@ public class Highscore.FocusLayout : ScreenLayout {
     }
 
     private Result layout_screen (Screen screen, float width, float height, float aspect_ratio) {
-        float screen_aspect_ratio = aspect_ratio * screen.area.size.width / screen.area.size.height;
+        float screen_aspect_ratio = screen.get_effective_aspect_ratio (aspect_ratio);
         float view_aspect_ratio = width / height;
 
         float screen_width, screen_height;
