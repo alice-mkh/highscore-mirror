@@ -93,6 +93,28 @@ public class Highscore.VideoFilterRegister : Object {
         return result.to_array ();
     }
 
+    public VideoFilterDescription[] get_unique_internal_filters () {
+        var all_filters = get_internal_filters ();
+        VideoFilterDescription[] ret = {};
+
+        var names = new GenericSet<string> (str_hash, str_equal);
+
+        foreach (var filter in all_filters) {
+            var name = filter.internal_name;
+
+            if (name != null) {
+                if (name in names)
+                    continue;
+
+                names.add (name);
+            }
+
+            ret += filter;
+        }
+
+        return ret;
+    }
+
     public VideoFilterDescription[] get_user_filters () {
         var values = filters.get_values ();
         var result = new Gee.ArrayList<VideoFilterDescription> ();

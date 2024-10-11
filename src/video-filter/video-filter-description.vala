@@ -27,6 +27,7 @@ public class Highscore.VideoFilterDescription : Object {
     public string name { get; construct; }
     public string display_name { get; private set; }
     public bool is_internal { get; private set; }
+    public string? internal_name { get; private set; }
     public string[]? authors { get; private set; }
     public string[]? copyright { get; private set; }
     public Gtk.License license { get; private set; }
@@ -68,6 +69,11 @@ public class Highscore.VideoFilterDescription : Object {
                 is_internal = keyfile.get_boolean ("Metadata", "Internal");
             else
                 is_internal = false;
+
+            if (keyfile.has_key ("Metadata", "InternalName"))
+                internal_name = keyfile.get_string ("Metadata", "InternalName");
+            else
+                internal_name = null;
 
             if (keyfile.has_key ("Metadata", "Authors"))
                 authors = keyfile.get_string_list ("Metadata", "Authors");
