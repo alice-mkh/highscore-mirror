@@ -89,7 +89,7 @@ public class Highscore.VideoFilterDescription : Object {
                 var license_path = keyfile.get_string ("Metadata", "LicencePath");
 
                 try {
-                    license_text = read_file (license_path);
+                    license_text = read_file (license_path).strip ();
                 } catch (Error e) {
                     throw new VideoFilterError.INVALID_FILE (
                         "Failed to read license: %s", e.message
