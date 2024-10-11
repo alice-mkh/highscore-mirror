@@ -326,7 +326,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         Graphene.Vec2 texture_size = {};
         texture_size.init (framebuffer.width, framebuffer.height);
-        shader.set_uniform_vec2 ("u_textureSize", texture_size);
+        shader.set_uniform_vec2 ("u_inputSize", texture_size);
         shader.set_uniform_matrix ("u_mvp", mvp);
 
         element_buffer.draw ();

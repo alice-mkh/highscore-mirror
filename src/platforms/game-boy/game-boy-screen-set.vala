@@ -43,14 +43,19 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
             }
 
             palette_changed ();
+            screen_type_changed ();
         });
 
         notify["model"].connect (() => {
             update_layout ();
             filter_changed ();
+            screen_type_changed ();
         });
 
-        notify["sgb-border"].connect (() => update_layout ());
+        notify["sgb-border"].connect (() => {
+            update_layout ();
+            screen_type_changed ();
+        });
 
         settings.bind ("palette", this, "palette", DEFAULT);
         settings.bind ("sgb-border", this, "sgb-border", GET);
@@ -144,5 +149,30 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         shader.set_uniform_bool ("u_correctColors", is_gbc || is_gba);
         shader.set_uniform_bool ("u_isGBA", is_gba);
         shader.set_uniform_vec3_array ("u_palette", shader_colors);
+    }
+
+    public override ScreenType get_screen_type (double aspect_ratio) {
+        bool is_sgb = model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2;
+        bool is_gbc = model == GAME_BOY_COLOR;
+        bool is_gba = model == GAME_BOY_ADVANCE;
+
+        if (is_sgb && sgb_border)
+            return NTSC_3PHASE;
+
+        if (is_gba)
+            return LCD_GAME_BOY_ADVANCE;
+
+        if (is_gbc || is_sgb)
+            return LCD_GAME_BOY_COLOR;
+
+        if (palette == "grayscale" ||
+            palette == "dmg" ||
+            palette == "pocket" ||
+            palette == "light") {
+            // TODO dotmatrix for monochrome palettes
+            return UNKNOWN;
+        }
+
+        return LCD_GAME_BOY_COLOR;
     }
 }

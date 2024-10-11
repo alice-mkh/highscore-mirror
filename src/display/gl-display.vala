@@ -144,6 +144,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private VideoFilter video_filter;
     private VideoFilter? last_filter;
     public string video_filter_name { get; set; }
+    public TVMode tv_mode { get; set; }
     public bool interframe_blending { get; set; }
 
     public bool dmabuf_changed;
@@ -153,8 +154,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings = new Settings ("app.drey.Highscore");
 
         settings.bind ("video-filter", this, "video-filter-name", GET);
+        TVMode.bind_settings (settings, "tv-mode", this, "tv-mode", GET);
 
         notify["video-filter-name"].connect (update_filter);
+        notify["tv-mode"].connect (update_filter);
         notify["interframe-blending"].connect (() => {
             will_clear_history = true;
             queue_render ();
@@ -177,9 +180,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         screen_layout_animation.epsilon /= 10;
         screen_layout_animation.done.connect (() => prev_screen_layout = null);
 
-        update_filter ();
-        filter_changed = true;
-
         enable_frame_history = true;
     }
 
@@ -187,6 +187,19 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         dmabuf_changed = true;
 
         queue_render ();
+    }
+
+    private string get_effective_filter () {
+        if (video_filter_name == "faithful") {
+            if (screen_set == null)
+                return "nearest";
+
+            var type = screen_set.get_screen_type (aspect_ratio);
+
+            return type.get_filter (tv_mode);
+        }
+
+        return video_filter_name;
     }
 
     private VideoFilter create_filter (string name) {
@@ -205,7 +218,16 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void update_filter () {
-        video_filter = create_filter (video_filter_name);
+        string current_name = null;
+        if (video_filter != null)
+            current_name = video_filter.name;
+
+        var new_name = get_effective_filter ();
+
+        if (current_name == new_name)
+            return;
+
+        video_filter = create_filter (new_name);
         filter_changed = true;
         queue_render ();
     }
@@ -938,9 +960,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             queue_render ();
         });
 
+        screen_set.screen_type_changed.connect (update_filter);
+
         platform_filter_recreated = true;
         platform_filter_changed = true;
 
+        update_filter ();
         queue_render ();
     }
 

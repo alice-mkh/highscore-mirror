@@ -19,4 +19,14 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
 
         settings.bind ("rotated", this, "rotated", GET);
     }
+
+    public override ScreenType get_screen_type (double aspect_ratio) {
+        var metadata = game.metadata as Metadata;
+
+        if (metadata.color)
+            return LCD_RGB;
+
+        // TODO dotmatrix for monochrome games
+        return UNKNOWN;
+    }
 }

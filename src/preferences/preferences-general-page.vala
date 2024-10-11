@@ -10,9 +10,12 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
     public bool autosave { get; set; }
 
     public string video_filter { get; set; }
+    public TVMode tv_mode { get; set; }
 
     [GtkChild]
     private unowned Adw.ComboRow video_filter_row;
+    [GtkChild]
+    private unowned Adw.ComboRow tv_mode_row;
     [GtkChild]
     private unowned VideoFilterModel video_filter_model;
 
@@ -29,11 +32,14 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         settings.bind ("autosave", this, "autosave", DEFAULT);
 
         settings.bind ("video-filter", this, "video-filter", DEFAULT);
+        TVMode.bind_settings (settings, "tv-mode", this, "tv-mode", DEFAULT);
 
         video_filter_row.selected = video_filter_model.find_by_id (video_filter);
+        tv_mode_row.visible = (video_filter == "faithful");
 
         notify["video-filter"].connect (() => {
             video_filter_row.selected = video_filter_model.find_by_id (video_filter);
+            tv_mode_row.visible = (video_filter == "faithful");
         });
     }
 
@@ -43,6 +49,13 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
 
             self.select_library_folder.begin ();
         });
+    }
+
+    [GtkCallback]
+    private static string get_tv_mode_name (Adw.EnumListItem item) {
+        var tv_mode = (TVMode) item.value;
+
+        return tv_mode.get_display_name ();
     }
 
     private async void select_library_folder () {

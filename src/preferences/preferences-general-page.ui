@@ -93,6 +93,21 @@
                 </property>
               </object>
             </child>
+            <child>
+              <object class="AdwComboRow" id="tv_mode_row">
+                <property name="title" translatable="yes">TV Mode</property>
+                <property name="selected" bind-source="HighscorePreferencesGeneralPage"
+                          bind-property="tv-mode" bind-flags="sync-create | bidirectional"/>
+                <property name="expression">
+                  <closure type="gchararray" function="get_tv_mode_name"/>
+                </property>
+                <property name="model">
+                  <object class="AdwEnumListModel">
+                    <property name="enum-type">HighscoreTVMode</property>
+                  </object>
+                </property>
+              </object>
+            </child>
           </object>
         </child>
       </object>

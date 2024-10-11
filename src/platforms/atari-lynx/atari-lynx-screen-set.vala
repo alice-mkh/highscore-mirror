@@ -18,4 +18,8 @@ public class Highscore.AtariLynx.ScreenSet : Highscore.ScreenSet {
                 assert_not_reached ();
         }
     }
+
+    public override ScreenType get_screen_type (double aspect_ratio) {
+        return LCD_RGB;
+    }
 }

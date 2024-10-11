@@ -21,6 +21,10 @@ public class Highscore.VideoFilter : Object {
 
     public VideoFilterDescription description { get; construct; }
 
+    public string name {
+        get { return description.name; }
+    }
+
     public int n_passes {
         get { return passes.length; }
     }

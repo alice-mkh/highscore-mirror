@@ -8,7 +8,10 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
     construct {
         settings = new GameSettings (game).get_platform ();
 
-        notify["backlight"].connect (() => filter_changed ());
+        notify["backlight"].connect (() => {
+            filter_changed ();
+            screen_type_changed ();
+        });
 
         settings.bind ("backlight", this, "backlight", GET);
     }
@@ -19,5 +22,12 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
 
     public override void setup_filter (GLShader shader, int screen_id) {
         shader.set_uniform_bool ("u_backlight", backlight);
+    }
+
+    public override ScreenType get_screen_type (double aspect_ratio) {
+        if (backlight)
+            return LCD_GAME_BOY_ADVANCE_BACKLIT;
+
+        return LCD_GAME_BOY_ADVANCE;
     }
 }

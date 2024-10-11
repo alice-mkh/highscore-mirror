@@ -51,6 +51,11 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
         shader.set_uniform_matrix ("u_colorMatrix", matrix);
     }
 
+    public override ScreenType get_screen_type (double aspect_ratio) {
+        // TODO find a filter for VB
+        return UNKNOWN;
+    }
+
     private Graphene.Matrix get_color_matrix (int screen_id) {
         Graphene.Matrix matrix = {};
 

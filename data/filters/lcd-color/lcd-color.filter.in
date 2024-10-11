@@ -1,0 +1,26 @@
+[Metadata]
+Name=LCD (@display_name@)
+Internal=true
+InternalName=LCD Grid v2
+Authors=cgwg;
+License=GPL-2.0-or-later
+Sources=https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/lcd-cgwg/lcd-grid-v2.slang;
+
+[Pass 1]
+Filter=nearest
+Fragment=lcd-grid-v2.fs
+Uniform RSUBPIX_R=@rr@
+Uniform RSUBPIX_G=0.0
+Uniform RSUBPIX_B=0.0
+Uniform GSUBPIX_R=0.0
+Uniform GSUBPIX_G=@gg@
+Uniform GSUBPIX_B=0.0
+Uniform BSUBPIX_R=0.0
+Uniform BSUBPIX_G=0.0
+Uniform BSUBPIX_B=@bb@
+Uniform Gain=@gain@
+Uniform Gamma=@gamma@
+Uniform OutGamma=2.2
+Uniform BlackLevel=0.0
+Uniform Ambient=0.0
+Uniform BGR=@bgr@

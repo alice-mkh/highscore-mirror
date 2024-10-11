@@ -6,6 +6,7 @@ public class Highscore.ScreenSet : Object {
     public signal void layout_changed (bool animate);
     public signal void secondary_layout_changed (bool animate);
     public signal void filter_changed ();
+    public signal void screen_type_changed ();
 
     public Game game { get; construct; }
     public unowned Runner? runner { get; construct; }
@@ -29,6 +30,10 @@ public class Highscore.ScreenSet : Object {
     }
 
     public virtual void setup_filter (GLShader shader, int screen_id) {
+    }
+
+    public virtual ScreenType get_screen_type (double aspect_ratio) {
+        return UNKNOWN;
     }
 
     public static ScreenSet? create (

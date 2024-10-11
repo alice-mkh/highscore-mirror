@@ -40,7 +40,7 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
 
         if (controllers[0] == LIGHTGUN || controllers[1] == LIGHTGUN) {
             runner.uses_pointer = true;
-            runner.set_cursor (ScreenSet.DEFAULT_SCREEN, CROSSHAIR);
+            runner.set_cursor (Highscore.ScreenSet.DEFAULT_SCREEN, CROSSHAIR);
         }
 
         left_difficulty = yield proxy.get_default_difficulty (0);

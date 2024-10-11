@@ -1,0 +1,46 @@
+[Metadata]
+Name=NTSC (@phases@-phase, @display_name@)
+Internal=true
+InternalName=NTSC
+Authors=Themaister;
+License=GPL-3.0-only
+Sources=https://github.com/libretro/slang-shaders/tree/master/ntsc/shaders/maister;
+Passes=3
+
+[Pass 1]
+Width=@width@px
+Height=100%
+Filter=nearest
+Format=rgba16f
+Modulo=2
+Vertex=ntsc-pass1.vs
+Fragment=ntsc-pass1.fs
+Uniform Phases=@phases@
+Uniform Saturation=@saturation@
+Uniform Brightness=1.0
+Uniform Artifacting=@artifacting@
+Uniform Fringing=@fringing@
+
+[Pass 2]
+Width=50%
+Height=100%
+Filter=nearest
+Vertex=ntsc-pass2.vs
+Fragment=ntsc-pass2.fs
+Uniform Phases=@phases@
+Uniform CrtGamma=2.5
+Uniform MonitorGamma=2.5
+
+[Pass 3]
+Filter=linear
+Wrap=border
+Vertex=../crt-simple/crt-simple.vs
+Fragment=../crt-simple/crt-simple.fs
+Uniform Distortion=0.0
+Uniform ScanlineWeight=0.4
+Uniform Downscale=1.0
+Uniform InputGamma=2.5
+Uniform OutputGamma=2.2
+Uniform MaskBrightness=0.7
+Uniform MaskSize=1.0
+Uniform Monochrome=@monochrome@

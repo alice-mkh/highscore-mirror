@@ -1,0 +1,21 @@
+[Metadata]
+Name=CRT-Simple
+Internal=true
+InternalName=CRT-Simple
+Authors=DOLLS;cgwg;DariusG;
+License=GPL-2.0-or-later
+Sources=https://github.com/libretro/slang-shaders/blob/master/crt/crt-simple.slangp;
+
+[Pass 1]
+Filter=linear
+Wrap=border
+Vertex=crt-simple.vs
+Fragment=crt-simple.fs
+Uniform Distortion=0
+Uniform ScanlineWeight=0.35
+Uniform Downscale=1.0
+Uniform InputGamma=2.4
+Uniform OutputGamma=2.2
+Uniform MaskBrightness=0.7
+Uniform MaskSize=1.0
+Uniform Monochrome=false

@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
+  <enum id="app.drey.Highscore.tv-mode">
+    <value nick="svideo" value="0"/>
+    <value nick="composite" value="1"/>
+    <value nick="monochrome" value="2"/>
+  </enum>
+
   <schema id="app.drey.Highscore" path="/app/drey/Highscore/">
     <key name="library-dir" type="s">
       <default>''</default>
@@ -30,6 +36,11 @@
       <default>'aann'</default>
       <summary>Video Filter</summary>
       <description>The filter used for the games.</description>
+    </key>
+    <key name="tv-mode" enum="app.drey.Highscore.tv-mode">
+      <default>'svideo'</default>
+      <summary>TV Mode</summary>
+      <description>TV mode used for the Faithful filter. Every value other than 'monochrome' is treated as color for PAL.</description>
     </key>
     <key name="gamepads" type="as">
       <default>[]</default>

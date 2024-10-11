@@ -60,11 +60,13 @@ highscore_sources = [
   'platforms/atari-2600/atari-2600-controls.vala',
   'platforms/atari-2600/atari-2600-proxy.vala',
   'platforms/atari-2600/atari-2600-runner-delegate.vala',
+  'platforms/atari-2600/atari-2600-screen-set.vala',
   'platforms/atari-2600/atari-2600-switch-menu.vala',
 
   'platforms/atari-7800/atari-7800-controls.vala',
   'platforms/atari-7800/atari-7800-proxy.vala',
   'platforms/atari-7800/atari-7800-runner-delegate.vala',
+  'platforms/atari-7800/atari-7800-screen-set.vala',
   'platforms/atari-7800/atari-7800-switch-menu.vala',
 
   'platforms/atari-lynx/atari-lynx-controls.vala',
@@ -108,20 +110,24 @@ highscore_sources = [
   'platforms/game-boy-advance/game-boy-advance-screen-set.vala',
 
   'platforms/game-gear/game-gear-controls.vala',
+  'platforms/game-gear/game-gear-screen-set.vala',
 
   'platforms/master-system/master-system-controls.vala',
   'platforms/master-system/master-system-properties.vala',
   'platforms/master-system/master-system-proxy.vala',
   'platforms/master-system/master-system-runner-delegate.vala',
+  'platforms/master-system/master-system-screen-set.vala',
 
   'platforms/neo-geo-pocket/neo-geo-pocket-controls.vala',
   'platforms/neo-geo-pocket/neo-geo-pocket-metadata.vala',
   'platforms/neo-geo-pocket/neo-geo-pocket-overrides.vala',
   'platforms/neo-geo-pocket/neo-geo-pocket-parser.vala',
+  'platforms/neo-geo-pocket/neo-geo-pocket-screen-set.vala',
 
   'platforms/nes/nes-controls.vala',
   'platforms/nes/nes-proxy.vala',
   'platforms/nes/nes-runner-delegate.vala',
+  'platforms/nes/nes-screen-set.vala',
 
   'platforms/nintendo-64/nintendo-64-controls.vala',
   'platforms/nintendo-64/nintendo-64-game-data.vala',
@@ -132,6 +138,7 @@ highscore_sources = [
   'platforms/nintendo-64/nintendo-64-properties.vala',
   'platforms/nintendo-64/nintendo-64-proxy.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
+  'platforms/nintendo-64/nintendo-64-screen-set.vala',
 
   'platforms/nintendo-ds/nintendo-ds-controls.vala',
   'platforms/nintendo-ds/nintendo-ds-metadata.vala',
@@ -148,6 +155,7 @@ highscore_sources = [
   'platforms/pc-engine/pc-engine-parser.vala',
   'platforms/pc-engine/pc-engine-properties.vala',
   'platforms/pc-engine/pc-engine-runner-delegate.vala',
+  'platforms/pc-engine/pc-engine-screen-set.vala',
 
   'platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala',
   'platforms/pc-engine-cd/pc-engine-cd-parser.vala',
@@ -162,8 +170,10 @@ highscore_sources = [
   'platforms/playstation/playstation-parser.vala',
   'platforms/playstation/playstation-proxy.vala',
   'platforms/playstation/playstation-runner-delegate.vala',
+  'platforms/playstation/playstation-screen-set.vala',
 
   'platforms/sega-genesis/sega-genesis-controls.vala',
+  'platforms/sega-genesis/sega-genesis-screen-set.vala',
 
   'platforms/sega-saturn/sega-saturn-controls.vala',
   'platforms/sega-saturn/sega-saturn-firmware-list.vala',
@@ -171,12 +181,15 @@ highscore_sources = [
   'platforms/sega-saturn/sega-saturn-parser.vala',
   'platforms/sega-saturn/sega-saturn-proxy.vala',
   'platforms/sega-saturn/sega-saturn-runner-delegate.vala',
+  'platforms/sega-saturn/sega-saturn-screen-set.vala',
 
   'platforms/sg-1000/sg-1000-controls.vala',
   'platforms/sg-1000/sg-1000-proxy.vala',
   'platforms/sg-1000/sg-1000-runner-delegate.vala',
+  'platforms/sg-1000/sg-1000-screen-set.vala',
 
   'platforms/super-nes/super-nes-controls.vala',
+  'platforms/super-nes/super-nes-screen-set.vala',
 
   'platforms/virtual-boy/virtual-boy-controls.vala',
   'platforms/virtual-boy/virtual-boy-parser.vala',
@@ -281,6 +294,8 @@ highscore_sources = [
   'utils/vector-utils.vala',
   'utils/widget-utils.vala',
 
+  'video-filter/screen-type.vala',
+  'video-filter/tv-mode.vala',
   'video-filter/video-filter.vala',
   'video-filter/video-filter-description.vala',
   'video-filter/video-filter-model.vala',

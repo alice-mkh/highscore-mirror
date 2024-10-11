@@ -1,0 +1,33 @@
+[Metadata]
+Name=PAL (Monochrome)
+Internal=true
+InternalName=PAL
+Authors=r57shell;
+LicencePath=pal.license
+Sources=https://github.com/libretro/glsl-shaders/blob/master/pal/shaders/pal-r57shell.glsl;
+Passes=2
+
+[Pass 1]
+Height=100%
+Filter=nearest
+Fragment=pal.fs
+Uniform Gamma=2.5
+Uniform Brightness=0.0
+Uniform Contrast=1.0
+Uniform Saturation=0.0
+Uniform HueShift=-2.5
+Uniform HueRotation=2.0
+
+[Pass 2]
+Filter=linear
+Wrap=border
+Vertex=../crt-simple/crt-simple.vs
+Fragment=../crt-simple/crt-simple.fs
+Uniform Distortion=0
+Uniform ScanlineWeight=0.4
+Uniform Downscale=1.0
+Uniform InputGamma=2.5
+Uniform OutputGamma=2.2
+Uniform MaskBrightness=0.7
+Uniform MaskSize=1.0
+Uniform Monochrome=false

@@ -1,7 +1,9 @@
 filters = [
   'aann',
   'bicubic',
+  'crt-simple',
   'nearest',
+  'pal',
   'xbrz',
 ]
 
@@ -10,3 +12,6 @@ foreach filter : filters
     install_dir: datadir / 'highscore' / 'filters'
   )
 endforeach
+
+subdir('lcd-color')
+subdir('ntsc')

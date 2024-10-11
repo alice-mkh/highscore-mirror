@@ -89,4 +89,8 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public override void setup_filter (GLShader shader, int screen_id) {
         shader.set_uniform_bool ("u_dsPhatColors", ds_phat_colors);
     }
+
+    public override ScreenType get_screen_type (double aspect_ratio) {
+        return LCD_NINTENDO_DS;
+    }
 }

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
-    private const uint N_INTERNAL = 4;
+    private const uint N_INTERNAL = 5;
 
     public class Item : Object {
         public string id { get; set; }
@@ -19,10 +19,11 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
 
         data = new ListStore (typeof (Item));
 
-        data.append (new Item ("nearest", _("Nearest")));
-        data.append (new Item ("aann",    _("Anti-Aliased")));
-        data.append (new Item ("bicubic", _("Bicubic")));
-        data.append (new Item ("xbrz",    _("Smooth")));
+        data.append (new Item ("nearest",  _("Nearest")));
+        data.append (new Item ("aann",     _("Anti-Aliased")));
+        data.append (new Item ("bicubic",  _("Bicubic")));
+        data.append (new Item ("xbrz",     _("Smooth")));
+        data.append (new Item ("faithful", _("Faithful")));
 
         assert (data.get_n_items () == N_INTERNAL);
 
