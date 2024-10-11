@@ -69,10 +69,6 @@ install_data('app.drey.Highscore.gschema.xml',
   install_dir: datadir / 'glib-2.0'/ 'schemas'
 )
 
-install_subdir('filters',
-  install_dir: datadir / 'highscore'
-)
-
 compile_schemas = find_program('glib-compile-schemas', required: false)
 if compile_schemas.found()
   test('Validate schema file',
@@ -90,5 +86,6 @@ configure_file(
   install_dir: datadir / 'dbus-1' / 'services'
 )
 
+subdir('filters')
 subdir('icons')
 subdir('platforms')
