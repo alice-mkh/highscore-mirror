@@ -352,6 +352,6 @@ public class Highscore.VideoFilterDescription : Object {
     }
 
     public static int compare (VideoFilterDescription a, VideoFilterDescription b) {
-        return a.name.collate (b.name);
+        return a.display_name.collate (b.display_name);
     }
 }
