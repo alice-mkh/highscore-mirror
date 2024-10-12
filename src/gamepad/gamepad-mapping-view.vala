@@ -6,9 +6,11 @@ public class Highscore.GamepadMappingView : Adw.Bin {
     public GamepadType gamepad_type { get; set; }
 
     [GtkChild]
+    private unowned Adw.EntryRow name_row;
+    [GtkChild]
     private unowned Adw.ComboRow type_row;
     [GtkChild]
-    private unowned Adw.EntryRow name_row;
+    private unowned Adw.SwitchRow swap_select_cancel_row;
     [GtkChild]
     private unowned GamepadLayoutView layout_view;
     [GtkChild]
@@ -61,6 +63,10 @@ public class Highscore.GamepadMappingView : Adw.Bin {
                 to_value.take_object (type_row.selected_item);
                 return true;
             }
+        );
+        gamepad_bindings.bind (
+            "swap-select-cancel", swap_select_cancel_row,
+            "active", SYNC_CREATE | BIDIRECTIONAL
         );
 
         bind_property ("gamepad",      layout_view, "gamepad",      DEFAULT);

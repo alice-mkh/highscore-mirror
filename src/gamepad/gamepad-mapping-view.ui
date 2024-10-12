@@ -20,6 +20,12 @@
                 </property>
               </object>
             </child>
+            <child>
+              <object class="AdwSwitchRow" id="swap_select_cancel_row">
+                <property name="title" translatable="yes">Invert Navigation</property>
+                <property name="subtitle" translatable="yes">Swap select and cancel buttons</property>
+              </object>
+            </child>
           </object>
         </child>
         <child>

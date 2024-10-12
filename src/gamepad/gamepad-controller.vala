@@ -6,6 +6,8 @@ public class Highscore.GamepadController : Object {
     private const int REPEAT_INTERVAL_FAST = 50;
     private const double STICK_DEADZONE = 0.3;
 
+    public signal void buttons_changed ();
+
     public signal void navigate (InputDirection direction);
     public signal void select ();
     public signal void cancel ();
@@ -23,6 +25,7 @@ public class Highscore.GamepadController : Object {
     public GamepadType? main_gamepad_type { get; private set; }
 
     private ulong gamepad_type_id;
+    private ulong swapped_id;
 
     private uint repeat_delay_cb_id;
     private uint repeat_cb_id;
@@ -80,6 +83,7 @@ public class Highscore.GamepadController : Object {
         widget.unrealize.connect (unrealize_cb);
 
         notify["enabled"].connect (check_input_enabled);
+        notify["main-gamepad-type"].connect (() => buttons_changed ());
 
         if (widget.get_realized ())
             realize_cb ();
@@ -101,6 +105,11 @@ public class Highscore.GamepadController : Object {
         if (gamepad_type_id > 0) {
             main_gamepad.disconnect (gamepad_type_id);
             gamepad_type_id = 0;
+        }
+
+        if (swapped_id > 0) {
+            main_gamepad.disconnect (swapped_id);
+            swapped_id = 0;
         }
 
         base.dispose ();
@@ -145,14 +154,13 @@ public class Highscore.GamepadController : Object {
             }
         }
 
-
-        if (button == gamepad.gamepad_type.select_button) {
+        if (button == gamepad.select_button) {
             var data = find_player_data (gamepad);
             data.button_pressed[Button.SELECT] = true;
             return;
         }
 
-        if (button == gamepad.gamepad_type.cancel_button) {
+        if (button == gamepad.cancel_button) {
             var data = find_player_data (gamepad);
             data.button_pressed[Button.CANCEL] = true;
             return;
@@ -181,7 +189,7 @@ public class Highscore.GamepadController : Object {
             }
         }
 
-        if (button == gamepad.gamepad_type.select_button) {
+        if (button == gamepad.select_button) {
             var data = find_player_data (gamepad);
             data.button_pressed[Button.SELECT] = false;
 
@@ -190,7 +198,7 @@ public class Highscore.GamepadController : Object {
             return;
         }
 
-        if (button == gamepad.gamepad_type.cancel_button) {
+        if (button == gamepad.cancel_button) {
             var data = find_player_data (gamepad);
             data.button_pressed[Button.CANCEL] = false;
 
@@ -420,6 +428,9 @@ public class Highscore.GamepadController : Object {
         if (main_gamepad != null) {
             main_gamepad.disconnect (gamepad_type_id);
             gamepad_type_id = 0;
+
+            main_gamepad.disconnect (swapped_id);
+            swapped_id = 0;
         }
 
         main_gamepad = new_main_gamepad;
@@ -427,6 +438,10 @@ public class Highscore.GamepadController : Object {
         if (main_gamepad != null) {
             gamepad_type_id = main_gamepad.notify["gamepad-type"].connect (() => {
                 main_gamepad_type = main_gamepad.gamepad_type;
+            });
+
+            swapped_id = main_gamepad.notify["swap-select-cancel"].connect (() => {
+                buttons_changed ();
             });
 
             main_gamepad_type = main_gamepad.gamepad_type;
@@ -438,5 +453,19 @@ public class Highscore.GamepadController : Object {
             widget.add_css_class ("gamepad-available");
         else
             widget.remove_css_class ("gamepad-available");
+    }
+
+    public string get_select_icon_name () {
+        if (main_gamepad_type == null)
+            return "";
+
+        return main_gamepad_type.get_button_icon_name (main_gamepad.select_button);
+    }
+
+    public string get_cancel_icon_name () {
+        if (main_gamepad_type == null)
+            return "";
+
+        return main_gamepad_type.get_button_icon_name (main_gamepad.cancel_button);
     }
 }

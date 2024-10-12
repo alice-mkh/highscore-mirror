@@ -27,7 +27,7 @@ public class Highscore.GamepadHintBar : Adw.Bin {
                 return;
 
             if (controller != null) {
-                controller.notify["main-gamepad-type"].disconnect (update_ui);
+                controller.buttons_changed.disconnect (update_ui);
 
                 action_bar.revealed = false;
             }
@@ -35,7 +35,7 @@ public class Highscore.GamepadHintBar : Adw.Bin {
             _controller = value;
 
             if (controller != null) {
-                controller.notify["main-gamepad-type"].connect (update_ui);
+                controller.buttons_changed.connect (update_ui);
 
                 update_ui ();
             }
@@ -75,20 +75,14 @@ public class Highscore.GamepadHintBar : Adw.Bin {
     }
 
     private void update_ui () {
-        var gamepad_type = controller.main_gamepad_type;
-
-        if (gamepad_type == null) {
+        var gamepad = controller.main_gamepad;
+        if (gamepad == null) {
             action_bar.revealed = false;
             return;
         }
 
-        select_icon.icon_name = gamepad_type.get_button_icon_name (
-            gamepad_type.select_button
-        );
-
-        cancel_icon.icon_name = gamepad_type.get_button_icon_name (
-            gamepad_type.cancel_button
-        );
+        select_icon.icon_name = controller.get_select_icon_name ();
+        cancel_icon.icon_name = controller.get_cancel_icon_name ();
 
         action_bar.revealed = true;
     }
