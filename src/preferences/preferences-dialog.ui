@@ -5,7 +5,7 @@
   <template class="HighscorePreferencesDialog" parent="AdwDialog">
     <property name="title" translatable="yes">Preferences</property>
     <property name="content-width">640</property>
-    <property name="content-height">692</property>
+    <property name="content-height">750</property>
     <property name="child">
       <object class="AdwToastOverlay" id="toast_overlay">
         <property name="child">
