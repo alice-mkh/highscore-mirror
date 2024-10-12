@@ -83,7 +83,7 @@ vec4 hs_main() {
   //                       x|G|H|I|x
   //                       -|x|x|x|-
 
-  vec2 scale = u_targetSize.xy / u_textureSize;
+  vec2 scale = u_outputSize.xy / u_textureSize;
   vec2 pos = fract(uv * u_textureSize) - vec2(0.5, 0.5);
   vec2 coord = uv - pos / u_textureSize;
 
