@@ -25,6 +25,7 @@ _IN_ vec2 texCoord;
 _OUT_ vec2 uv;
 
 uniform mat4 u_mvp;
+uniform vec2 u_originalSize;
 uniform vec2 u_inputSize;
 uniform vec2 u_outputSize;
 uniform vec2 u_viewportSize;
@@ -49,6 +50,7 @@ _OUT_ vec4 outputColor;
 
 uniform sampler2D u_textures[2];
 uniform int u_nTextures;
+uniform vec2 u_originalSize;
 uniform vec2 u_inputSize;
 uniform vec2 u_outputSize;
 uniform vec2 u_viewportSize;

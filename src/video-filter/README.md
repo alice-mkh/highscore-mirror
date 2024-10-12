@@ -82,6 +82,7 @@ Sources=https://example.org;
 # Available uniforms:
 
 ```glsl
+uniform vec2 u_originalSize; // Size of the original texture
 uniform vec2 u_inputSize; // Input size for this pass
 uniform vec2 u_outputSize; // Output size for this pass
 uniform vec2 u_viewportSize; // Final viewport size after the last pass
