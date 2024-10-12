@@ -73,7 +73,7 @@ vec3 line_run(float ypos, vec4 xpos, vec4 linetaps) {
 }
 
 vec4 hs_main() {
-  vec2 stepxy = 1.0 / u_textureSize.xy;
+  vec2 stepxy = 1.0 / u_inputSize.xy;
   vec2 pos = uv.xy + stepxy * 0.5;
   vec2 f = fract(pos / stepxy);
 

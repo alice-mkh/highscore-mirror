@@ -365,9 +365,9 @@ public class Highscore.VideoFilter : Object {
             shader.set_uniform_float ("u_opacity", 1.0f);
         }
 
-        Graphene.Vec2 texture_size = {};
-        texture_size.init (pass_screen_data.input_width, pass_screen_data.input_height);
-        shader.set_uniform_vec2 ("u_textureSize", texture_size);
+        Graphene.Vec2 input_size = {};
+        input_size.init (pass_screen_data.input_width, pass_screen_data.input_height);
+        shader.set_uniform_vec2 ("u_inputSize", input_size);
 
         Graphene.Vec2 output_size = {};
         output_size.init (pass_screen_data.output_width, pass_screen_data.output_height);
