@@ -15,9 +15,9 @@ namespace Highscore.NeoGeoPocket.Overrides {
     };
 
     public bool? get_color_override (uint16 catalog, uint8 subcatalog) {
-        foreach (var @override in COLOR_OVERRIDES) {
-            if (@override.catalog == catalog && @override.subcatalog == subcatalog)
-                return @override.color;
+        foreach (var o in COLOR_OVERRIDES) {
+            if (o.catalog == catalog && o.subcatalog == subcatalog)
+                return o.color;
         }
 
         return null;
