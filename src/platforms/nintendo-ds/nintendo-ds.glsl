@@ -1,6 +1,7 @@
 // Shader that replicates the LCD dynamics from a GameBoy Advance
 // Author: hunterk, Pokefan531
-// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/nds-color.slang
+// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/nds-color.slang (DS Phat)
+// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/sp101-color.slang (DS Lite)
 // License: Public domain
 
 #ifdef VERTEX
@@ -10,7 +11,7 @@ void hs_main() {
 
 #else // FRAGMENT
 
-uniform bool u_correctColors;
+uniform bool u_dsPhatColors;
 
 #define WHITE_BALANCE
 
@@ -18,21 +19,37 @@ uniform bool u_correctColors;
 #define display_gamma 2.0
 
 vec4 ds_correct_color(vec4 rgba) {
+  mat4 profile;
+
+  if (u_dsPhatColors) {
+    profile = mat4(
 #ifdef WHITE_BALANCE
-  mat4 profile = mat4(
-     0.815, 0.10, 0.1075, 0.0,  //red channel
-     0.275, 0.64, 0.1725, 0.0,  //green channel
-    -0.09,  0.26, 0.72,   0.0,  //blue channel
-     0.0,   0.0,   0.0,   0.915 //alpha
-  );
+      0.815, 0.10, 0.1075, 0.0,  //red channel
+      0.275, 0.64, 0.1725, 0.0,  //green channel
+     -0.09,  0.26, 0.72,   0.0,  //blue channel
+      0.0,   0.0,   0.0,   0.915 //alpha
 #else
-  mat4 profile = mat4(
-     0.705, 0.09,  0.1075, 0.0, //red channel
-     0.235, 0.585, 0.1725, 0.0, //green channel
-    -0.075, 0.24,  0.72,   0.0, //blue channel
-     0.0,   0.0,   0.0,    1.0  //alpha
-  );
+      0.705, 0.09,  0.1075, 0.0, //red channel
+      0.235, 0.585, 0.1725, 0.0, //green channel
+     -0.075, 0.24,  0.72,   0.0, //blue channel
+      0.0,   0.0,   0.0,    1.0  //alpha
 #endif
+    );
+  } else {
+    profile = mat4(
+#ifdef WHITE_BALANCE
+      0.955, 0.0375,  0.0025, 0.0, //red channel
+      0.11,  0.885,  -0.03,   0.0, //green channel
+     -0.065, 0.0775,  1.0275, 0.0, //blue channel
+      0.0,   0.0,     0.0,    0.94 //alpha channel
+#else
+      0.80,  0.135, 0.195, 0.0, //red channel
+      0.275, 0.64,  0.155, 0.0, //green channel
+     -0.075, 0.225, 0.65,  0.0, //blue channel
+      0.0,   0.0,   0.0,   0.93 //alpha
+#endif
+    );
+  }
 
   // bring out our stored luminance value
   float lum = profile[3].w;
@@ -47,10 +64,7 @@ vec4 ds_correct_color(vec4 rgba) {
 }
 
 vec4 hs_main() {
-  if (u_correctColors)
-    return ds_correct_color(hs_texture(uv));
-
-  return hs_texture(uv);
+  return ds_correct_color(hs_texture(uv));
 }
 
 #endif

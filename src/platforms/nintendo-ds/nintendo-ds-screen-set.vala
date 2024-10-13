@@ -8,7 +8,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
     public bool flipped { get; set; }
-    public bool correct_colors { get; set; }
+    public bool ds_phat_colors { get; set; }
 
     private Settings settings;
 
@@ -17,7 +17,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         notify["bottom-screen-left"].connect (() => update_layout (true));
         notify["show-bottom-screen"].connect (() => update_layout (true));
         notify["flipped"].connect (() => update_layout (true));
-        notify["correct-colors"].connect (() => filter_changed ());
+        notify["ds-phat-colors"].connect (() => filter_changed ());
 
         update_layout (false);
 
@@ -30,7 +30,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         settings.bind ("bottom-screen-left", this, "bottom-screen-left", GET);
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", GET);
         settings.bind ("flipped",            this, "flipped",            GET);
-        settings.bind ("correct-colors",     this, "correct-colors",     GET);
+        settings.bind ("ds-phat-colors",     this, "ds-phat-colors",     GET);
     }
 
     private void update_layout (bool animate) {
@@ -87,6 +87,6 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     }
 
     public override void setup_filter (GLShader shader, int screen_id) {
-        shader.set_uniform_bool ("u_correctColors", correct_colors);
+        shader.set_uniform_bool ("u_dsPhatColors", ds_phat_colors);
     }
 }

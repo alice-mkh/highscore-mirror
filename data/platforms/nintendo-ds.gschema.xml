@@ -8,6 +8,11 @@
     <value nick="separate-windows" value="4"/>
   </enum>
 
+  <enum id="app.drey.Highscore.platforms.nintendo-ds.model">
+    <value nick="ds-phat" value="0"/>
+    <value nick="ds-lite" value="1"/>
+  </enum>
+
   <schema id="app.drey.Highscore.game.platforms.nintendo-ds" path="/app/drey/Highscore/game/platforms/nintendo-ds/">
     <key name="layout-mode" enum="app.drey.Highscore.platforms.nintendo-ds.layout-mode">
       <default>'vertical'</default>
@@ -29,10 +34,10 @@
       <summary>Flipped</summary>
       <description>Whether to flip the screens when using book mode.</description>
     </key>
-    <key name="correct-colors" type="b">
+    <key name="ds-phat-colors" type="b">
       <default>false</default>
-      <summary>Correct Colors</summary>
-      <description>Simulate the DS screen colors</description>
+      <summary>Original DS Colors</summary>
+      <description>Simulate colors from the original DS model</description>
     </key>
   </schema>
 </schemalist>

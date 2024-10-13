@@ -8,9 +8,9 @@
         <property name="title" translatable="yes">Nintendo DS</property>
         <child>
           <object class="AdwSwitchRow">
-            <property name="title" translatable="yes">Correct Colors</property>
-            <property name="subtitle" translatable="yes">Darken and desaturate colors to emulate Nintendo DS screens</property>
-            <property name="active" bind-source="HighscoreNintendoDsProperties" bind-property="correct-colors" bind-flags="bidirectional"/>
+            <property name="title" translatable="yes">Original DS Colors</property>
+            <property name="subtitle" translatable="yes">Desaturate colors to emulate the original Nintendo DS screens</property>
+            <property name="active" bind-source="HighscoreNintendoDsProperties" bind-property="ds-phat-colors" bind-flags="bidirectional"/>
           </object>
         </child>
       </object>

@@ -4,11 +4,11 @@
 public class Highscore.NintendoDs.Properties : PlatformProperties {
     private Settings settings;
 
-    public bool correct_colors { get; set; }
+    public bool ds_phat_colors { get; set; }
 
     construct {
         settings = new GameSettings (game).get_platform ();
 
-        settings.bind ("correct-colors", this, "correct-colors", DEFAULT);
+        settings.bind ("ds-phat-colors", this, "ds-phat-colors", DEFAULT);
     }
 }
