@@ -7,6 +7,7 @@ public class Highscore.WonderSwan.Parser : GameParser {
     private const uint8 MAGIC_NUMBER = 0xEA;
     private const size_t FLAGS_OFFSET = 0xC;
 
+    private bool color;
     private bool vertical;
 
     public Parser (Platform platform, File file) {
@@ -16,11 +17,18 @@ public class Highscore.WonderSwan.Parser : GameParser {
     public override bool parse () throws Error {
         var stream = new DataInputStream (file.read ());
 
-        var info = file.query_info (FileAttribute.STANDARD_SIZE, NONE);
+        var info = file.query_info (
+            FileAttribute.STANDARD_SIZE + "," +
+            FileAttribute.STANDARD_CONTENT_TYPE,
+            NONE
+        );
         int64 size = info.get_size ();
 
         if (size < HEADER_LENGTH)
             return false;
+
+        var content_type = info.get_content_type ();
+        var mime_type = ContentType.get_mime_type (content_type);
 
         stream.seek (size - HEADER_LENGTH, SET);
 
@@ -33,11 +41,12 @@ public class Highscore.WonderSwan.Parser : GameParser {
         uint8 flags = stream.read_byte ();
 
         vertical = (flags & 1) > 0;
+        color = mime_type == "application/x-wonderswan-color-rom";
 
         return true;
     }
 
     public override GameMetadata? get_metadata () throws Error {
-        return new Metadata (vertical);
+        return new Metadata (vertical, color);
     }
 }
