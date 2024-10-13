@@ -1,6 +1,6 @@
 // Shader that replicates the LCD dynamics from a GameBoy Advance
 // Author: hunterk, Pokefan531
-// Source: https://github.com/libretro/glsl-shaders/blob/master/handheld/shaders/color/nds-color.glsl
+// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/nds-color.slang
 // License: Public domain
 
 #ifdef VERTEX
@@ -12,49 +12,36 @@ void hs_main() {
 
 uniform bool u_correctColors;
 
-#define target_gamma 1.91
-#define display_gamma 1.91
-#define sat 1.0
-#define lum 0.89
-#define contrast 1.0
-#define blr 0.0
-#define blg 0.0
-#define blb 0.0
-#define rr 0.87
-#define gg 0.645
-#define bb 0.73
-#define rg 0.10
-#define rb 0.10
-#define gr 0.255
-#define gb 0.17
-#define br -0.125
-#define bg 0.255
-#define ar 0.3086
-#define ag 0.6094
-#define ab 0.0820
+#define WHITE_BALANCE
+
+#define target_gamma 2.0
+#define display_gamma 2.0
 
 vec4 ds_correct_color(vec4 rgba) {
+#ifdef WHITE_BALANCE
+  mat4 profile = mat4(
+     0.815, 0.10, 0.1075, 0.0,  //red channel
+     0.275, 0.64, 0.1725, 0.0,  //green channel
+    -0.09,  0.26, 0.72,   0.0,  //blue channel
+     0.0,   0.0,   0.0,   0.915 //alpha
+  );
+#else
+  mat4 profile = mat4(
+     0.705, 0.09,  0.1075, 0.0, //red channel
+     0.235, 0.585, 0.1725, 0.0, //green channel
+    -0.075, 0.24,  0.72,   0.0, //blue channel
+     0.0,   0.0,   0.0,    1.0  //alpha
+  );
+#endif
+
+  // bring out our stored luminance value
+  float lum = profile[3].w;
+
+  // our adjustments need to happen in linear gamma
   vec4 screen = pow(rgba, vec4(target_gamma)).rgba;
-  vec4 avglum = vec4(0.5);
-  screen = mix(screen, avglum, (1.0 - contrast));
 
-  mat4 color = mat4(
-    rr,  rg,  rb,  0.0, //red
-    gr,  gg,  gb,  0.0, //green
-    br,  bg,  bb,  0.0, //blue
-    blr, blg, blb, 0.0  //alpha
-  );
-
-  mat4 adjust = mat4(
-    (1.0 - sat) * ar + sat, (1.0 - sat) * ar,       (1.0 - sat) * ar,       1.0,
-    (1.0 - sat) * ag,       (1.0 - sat) * ag + sat, (1.0 - sat) * ag,       1.0,
-    (1.0 - sat) * ab,       (1.0 - sat) * ab,       (1.0 - sat) * ab + sat, 1.0,
-    0.0,                    0.0,                    0.0,                    1.0
-  );
-
-  color *= adjust;
   screen = clamp(screen * lum, 0.0, 1.0);
-  screen = color * screen;
+  screen = profile * screen;
 
   return pow(screen, vec4(1.0 / display_gamma));
 }

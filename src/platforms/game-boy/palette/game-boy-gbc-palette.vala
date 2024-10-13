@@ -173,49 +173,22 @@ namespace Highscore.GameBoy {
 
     public const ManualGbcPalette DEFAULT_GBC_PALETTE = RIGHT_A;
 
-    // Adapted from https://github.com/libretro/glsl-shaders/blob/master/handheld/shaders/color/gbc-color.glsl
+    // Adapted from https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gbc-color.slang
     // Authors: hunterk, Pokefan531
     // License: Public domain
     private int[] correct_gbc_colors (int[] colors) {
-        const float LIGHTEN_INTENSITY = 1.0f;
+        const float LIGHTEN_INTENSITY = 0.5f;
         const float TARGET_GAMMA = 2.2f;
         const float DISPLAY_GAMMA = 2.2f;
-        const float SAT = 1.0f;
-        const float LUM = 0.94f;
-        const float CONTRAST = 1.0f;
-        const float RR = 0.82f;
-        const float RG = 0.125f;
-        const float RB = 0.195f;
-        const float GR = 0.24f;
-        const float GG = 0.665f;
-        const float GB = 0.075f;
-        const float BR = -0.06f;
-        const float BG = 0.21f;
-        const float BB = 0.73f;
-        const float AR = 0.3086f;
-        const float AG = 0.6094f;
-        const float AB = 0.0820f;
-
-        Graphene.Vec3 avglum = {};
-        avglum.init (0.5f, 0.5f, 0.5f);
+        const float LUM = 0.93f;
 
         Graphene.Matrix color_matrix = {};
         color_matrix.init_from_float ({
-            RR,   RG,   RB,   0.0f,
-            GR,   GG,   GB,   0.0f,
-            BR,   BG,   BB,   0.0f,
-            0.0f, 0.0f, 0.0f, 0.0f
+             0.80f,  0.135f, 0.195f, 0.0f, // red
+             0.275f, 0.64f,  0.155f, 0.0f, // green
+            -0.075f, 0.225f, 0.65f,  0.0f, // blue
+             0.0f,   0.0f,   0.0f,   0.0f, // alpha
         });
-
-        Graphene.Matrix adjust_matrix = {};
-        adjust_matrix.init_from_float ({
-            (1.0f - SAT) * AR + SAT, (1.0f - SAT) * AR,       (1.0f - SAT) * AR,       1.0f,
-            (1.0f - SAT) * AG,       (1.0f - SAT) * AG + SAT, (1.0f - SAT) * AG,       1.0f,
-            (1.0f - SAT) * AB,       (1.0f - SAT) * AB,       (1.0f - SAT) * AB + SAT, 1.0f,
-            0.0f,                    0.0f,                    0.0f,                    1.0f
-        });
-
-        color_matrix = color_matrix.multiply (adjust_matrix);
 
         int[] ret = {};
 
@@ -223,7 +196,6 @@ namespace Highscore.GameBoy {
             var screen = ColorUtils.rgb_to_vec3 (color);
 
             screen = VectorUtils.pow3 (screen, TARGET_GAMMA - LIGHTEN_INTENSITY);
-            screen = screen.interpolate (avglum, (1.0 - CONTRAST));
             screen = screen.scale (LUM);
             screen = VectorUtils.clamp3 (screen, 0.0f, 1.0f);
             screen = color_matrix.transform_vec3 (screen);
