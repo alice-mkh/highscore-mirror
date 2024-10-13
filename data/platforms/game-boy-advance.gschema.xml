@@ -1,15 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
   <schema id="app.drey.Highscore.game.platforms.game-boy-advance" path="/app/drey/Highscore/game/platforms/game-boy-advance/">
-    <key name="correct-colors" type="b">
-      <default>false</default>
-      <summary>Correct Colors</summary>
-      <description>Simulate the GBA screen colors</description>
-    </key>
-    <key name="darken-colors" type="b">
-      <default>false</default>
-      <summary>Darken Colors</summary>
-      <description>Darken colors to compensate for brights palettes in some games</description>
+    <key name="backlight" type="b">
+      <default>true</default>
+      <summary>Backlight</summary>
+      <description>Simulate a newer backlit Game Boy Advance model</description>
     </key>
   </schema>
 </schemalist>

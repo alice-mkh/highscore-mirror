@@ -8,17 +8,9 @@
         <property name="title" translatable="yes">Game Boy Advance</property>
         <child>
           <object class="AdwSwitchRow">
-            <property name="title" translatable="yes">Correct Colors</property>
-            <property name="subtitle" translatable="yes">Desaturate colors to emulate Game Boy Advance screen</property>
-            <property name="active" bind-source="HighscoreGameBoyAdvanceProperties" bind-property="correct-colors" bind-flags="bidirectional"/>
-          </object>
-        </child>
-        <child>
-          <object class="AdwSwitchRow">
-            <property name="title" translatable="yes">Darken Colors</property>
-            <property name="subtitle" translatable="yes">Compensate for overly bright palettes</property>
-            <property name="active" bind-source="HighscoreGameBoyAdvanceProperties" bind-property="darken-colors" bind-flags="bidirectional"/>
-            <property name="sensitive" bind-source="HighscoreGameBoyAdvanceProperties" bind-property="correct-colors" bind-flags="sync-create|bidirectional"/>
+            <property name="title" translatable="yes">Backlight</property>
+            <property name="subtitle" translatable="yes">Simulate a newer backlit Game Boy Advance model</property>
+            <property name="active" bind-source="HighscoreGameBoyAdvanceProperties" bind-property="backlight" bind-flags="bidirectional"/>
           </object>
         </child>
       </object>
