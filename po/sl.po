@@ -9,18 +9,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-07 23:31+0000\n"
-"PO-Revision-Date: 2024-10-08 11:13+0200\n"
+"POT-Creation-Date: 2024-10-12 15:22+0000\n"
+"PO-Revision-Date: 2024-10-13 10:06+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
-"%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
+"n%100==4 ? 3 : 0);\n"
 "X-Poedit-SourceCharset: utf-8\n"
-"X-Generator: Poedit 2.2.1\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: data/platforms/game-boy.gschema.xml:15
 msgid "Custom Palettes"
@@ -351,107 +351,119 @@ msgstr "Manjkajoči kontrolniki"
 msgid "Lists the controls missing from this gamepad."
 msgstr "Izpiše kontrolnike, ki manjkajo na tej igralni konzoli."
 
-#: data/app.drey.Highscore.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:77
+msgid "Swap Select and Cancel"
+msgstr "Zamenjaj Izberi in Prekliči"
+
+#: data/app.drey.Highscore.gschema.xml:78
+msgid ""
+"Swap the select and cancel buttons. For example, with an XBox layout, use B "
+"as select and A as cancel"
+msgstr ""
+"Zamenjajte gumba za izbor in preklic. Primer: pri postavitvi XBox uporabite "
+"B kot Izberi in A kot Prekliči"
+
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Main window maximized"
 msgstr "Razpeto glavno okno"
 
-#: data/app.drey.Highscore.gschema.xml:80
+#: data/app.drey.Highscore.gschema.xml:85
 msgid "Last maximized state for the main window."
 msgstr "Zadnje razpeto stanje glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Main window width"
 msgstr "Širina glavnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:85
+#: data/app.drey.Highscore.gschema.xml:90
 msgid "Last width for the main window."
 msgstr "Zadnja širina glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Main window height"
 msgstr "Višina glavnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:90
+#: data/app.drey.Highscore.gschema.xml:95
 msgid "Last height for the main window."
 msgstr "Zadnja višina glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Main window fullscreen"
 msgstr "Glavno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:95
+#: data/app.drey.Highscore.gschema.xml:100
 msgid "Whether the main window is fullscreen."
 msgstr "Ali je glavno okno celozaslonsko."
 
-#: data/app.drey.Highscore.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Secondary window maximized"
 msgstr "Razpeto sekundarno okno"
 
-#: data/app.drey.Highscore.gschema.xml:100
+#: data/app.drey.Highscore.gschema.xml:105
 msgid "Last maximized state for secondary windows."
 msgstr "Zadnje razpeto stanje za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Secondary window width"
 msgstr "Širina sekundarnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:105
+#: data/app.drey.Highscore.gschema.xml:110
 msgid "Last width for secondary windows."
 msgstr "Zadnja širina za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "Secondary window height"
 msgstr "Višina sekundarnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:110
+#: data/app.drey.Highscore.gschema.xml:115
 msgid "Last height for secondary windows."
 msgstr "Zadnja višina za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:114
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "Secondary window fullscreen"
 msgstr "Sekundarno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:115
+#: data/app.drey.Highscore.gschema.xml:120
 msgid "Whether the secondary window is fullscreen."
 msgstr "Ali naj bo sekundarno okno v celozaslonskem načinu."
 
-#: data/app.drey.Highscore.gschema.xml:119
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Secondary window monitor"
 msgstr "Zaslon za sekundarno okno"
 
-#: data/app.drey.Highscore.gschema.xml:120
+#: data/app.drey.Highscore.gschema.xml:125
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Zaslon, na katerem so sekundarna okna na celotnem zaslonu."
 
-#: data/app.drey.Highscore.gschema.xml:124
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Standalone window maximized"
 msgstr "Razpeto samostojno okno"
 
-#: data/app.drey.Highscore.gschema.xml:125
+#: data/app.drey.Highscore.gschema.xml:130
 msgid "Last maximized state for standalone windows."
 msgstr "Zadnje razpeto stanje za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:129
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Standalone window width"
 msgstr "Samostojna širina oken"
 
-#: data/app.drey.Highscore.gschema.xml:130
+#: data/app.drey.Highscore.gschema.xml:135
 msgid "Last width for standalone windows."
 msgstr "Zadnja širina za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:134
+#: data/app.drey.Highscore.gschema.xml:139
 msgid "Standalone window height"
 msgstr "Višina samostojnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:135
+#: data/app.drey.Highscore.gschema.xml:140
 msgid "Last height for standalone windows."
 msgstr "Zadnja višina za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:139
+#: data/app.drey.Highscore.gschema.xml:144
 msgid "Standalone window fullscreen"
 msgstr "Samostojno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:140
+#: data/app.drey.Highscore.gschema.xml:145
 msgid "Whether the standalone window is fullscreen."
 msgstr "Ali je samostojno okno celozaslonsko."
 
@@ -795,11 +807,19 @@ msgstr "Pritisnite palico"
 msgid "Type"
 msgstr "Vrsta"
 
-#: src/gamepad/gamepad-mapping-view.ui:40
+#: src/gamepad/gamepad-mapping-view.ui:25
+msgid "Invert Navigation"
+msgstr "Preobrni krmarjenje"
+
+#: src/gamepad/gamepad-mapping-view.ui:26
+msgid "Swap select and cancel buttons"
+msgstr "Zamenjaj gumba za izbor in preklic"
+
+#: src/gamepad/gamepad-mapping-view.ui:46
 msgid "Click on the controls to remap them"
 msgstr "Kliknite kontrolnike, da jih preslikate"
 
-#: src/gamepad/gamepad-mapping-view.ui:50
+#: src/gamepad/gamepad-mapping-view.ui:56
 msgid "Connect the gamepad to remap controls"
 msgstr "Priključite igralno konzolo za preslikavo kontrolnikov"
 
