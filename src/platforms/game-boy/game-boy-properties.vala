@@ -7,14 +7,11 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
     [GtkChild]
     private unowned Adw.PreferencesGroup gb_group;
     [GtkChild]
-    private unowned Adw.PreferencesGroup gbc_group;
-    [GtkChild]
     private unowned Adw.PreferencesGroup sgb_group;
 
     private Settings settings;
 
     public Hs.GameBoyModel model { get; set; }
-    public bool correct_gbc_colors { get; set; }
     public bool sgb_border { get; set; }
 
     construct {
@@ -28,7 +25,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         setup_model_group ();
 
         settings.bind ("model", this, "model", DEFAULT);
-        settings.bind ("correct-gbc-colors", this, "correct-gbc-colors", DEFAULT);
         settings.bind ("sgb-border", this, "sgb-border", DEFAULT);
     }
 
@@ -78,19 +74,15 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
             if (m == GAME_BOY || m == GAME_BOY_POCKET)
                 gb_group.visible = true;
 
-            if (m == GAME_BOY_COLOR || m == GAME_BOY_ADVANCE)
-                gbc_group.visible = true;
-
             if (m == SUPER_GAME_BOY || m == SUPER_GAME_BOY_2)
                 sgb_group.visible = true;
         }
 
-        visible = model_group.visible || gb_group.visible || gbc_group.visible || sgb_group.visible;
+        visible = model_group.visible || gb_group.visible || sgb_group.visible;
     }
 
     private void update_sensitivity () {
         gb_group.sensitive = (model == GAME_BOY || model == GAME_BOY_POCKET);
-        gbc_group.sensitive = (model == GAME_BOY_COLOR || model == GAME_BOY_ADVANCE);
         sgb_group.sensitive = (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2);
     }
 }

@@ -41,11 +41,6 @@
       <summary>Palette</summary>
       <description>Determines the game's palette.</description>
     </key>
-    <key name="correct-gbc-colors" type="b">
-      <default>false</default>
-      <summary>Correct GBC Colors</summary>
-      <description>Simulate the GBC screen colors</description>
-    </key>
     <key name="sgb-border" type="b">
       <default>false</default>
       <summary>Super Game Boy border</summary>
