@@ -115,6 +115,9 @@ highscore_sources = [
   'platforms/master-system/master-system-runner-delegate.vala',
 
   'platforms/neo-geo-pocket/neo-geo-pocket-controls.vala',
+  'platforms/neo-geo-pocket/neo-geo-pocket-metadata.vala',
+  'platforms/neo-geo-pocket/neo-geo-pocket-overrides.vala',
+  'platforms/neo-geo-pocket/neo-geo-pocket-parser.vala',
 
   'platforms/nes/nes-controls.vala',
   'platforms/nes/nes-proxy.vala',

@@ -171,6 +171,8 @@ private class Highscore.PlatformRegister : Object {
             { "ngp", "ngc" }
         );
         platform.controls_type = typeof (NeoGeoPocket.Controls);
+        platform.metadata_type = typeof (NeoGeoPocket.Metadata);
+        platform.parser_type = typeof (NeoGeoPocket.Parser);
         add_platform (platform);
 
         platform = new Platform (
