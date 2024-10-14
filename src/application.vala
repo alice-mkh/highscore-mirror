@@ -396,10 +396,10 @@ public class Highscore.Application : Adw.Application {
             );
         }
 
-        var filters = VideoFilterRegister.get_instance ().get_internal_filters ();
+        var filters = VideoFilterRegister.get_instance ().get_unique_internal_filters ();
 
         foreach (var filter in filters) {
-            var title = _("%s Shader").printf (filter.display_name);
+            var title = _("%s Shader").printf (filter.internal_name ?? filter.display_name);
             var authors = filter.authors;
             var copyright = filter.copyright;
             var license = filter.license;
