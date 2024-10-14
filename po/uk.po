@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-12 15:22+0000\n"
-"PO-Revision-Date: 2024-10-12 18:54+0300\n"
+"POT-Creation-Date: 2024-10-13 23:34+0000\n"
+"PO-Revision-Date: 2024-10-14 22:22+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -69,18 +69,10 @@ msgid "Determines the game's palette."
 msgstr "Визначає палітру гри."
 
 #: data/platforms/game-boy.gschema.xml:46
-msgid "Correct GBC Colors"
-msgstr "Виправити кольори GBC"
-
-#: data/platforms/game-boy.gschema.xml:47
-msgid "Simulate the GBC screen colors"
-msgstr "Імітувати кольори екрана GBC"
-
-#: data/platforms/game-boy.gschema.xml:51
 msgid "Super Game Boy border"
 msgstr "Межа Super Game Boy"
 
-#: data/platforms/game-boy.gschema.xml:52
+#: data/platforms/game-boy.gschema.xml:47
 msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
 msgstr "Визначає, чи слід показувати межу SGB (лише у режимах SGB і SGB2)"
 
@@ -129,52 +121,51 @@ msgid "Determines which controller accessory to use for player 4."
 msgstr ""
 "Визначає, який інструмент контролера слід використовувати для гравця 4."
 
-#: data/platforms/nintendo-ds.gschema.xml:14
+#: data/platforms/nintendo-ds.gschema.xml:19
 msgid "Layout Mode"
 msgstr "Режим компонування"
 
-#: data/platforms/nintendo-ds.gschema.xml:15
+#: data/platforms/nintendo-ds.gschema.xml:20
 msgid "Determines how to present the two Nintendo DS screens."
 msgstr "Визначає спосіб показу двох екранів DS Nintendo."
 
-#: data/platforms/nintendo-ds.gschema.xml:19
+#: data/platforms/nintendo-ds.gschema.xml:24
 msgid "Bottom Screen on the Left"
 msgstr "Нижній екран ліворуч"
 
-#: data/platforms/nintendo-ds.gschema.xml:20
+#: data/platforms/nintendo-ds.gschema.xml:25
 msgid "Show bottom screen on the left in side-by-side mode."
 msgstr "Показувати нижній екран ліворуч у режимі паралельного показу."
 
-#: data/platforms/nintendo-ds.gschema.xml:24
+#: data/platforms/nintendo-ds.gschema.xml:29
 msgid "Show Bottom Screen"
 msgstr "Показувати нижній екран"
 
-#: data/platforms/nintendo-ds.gschema.xml:25
+#: data/platforms/nintendo-ds.gschema.xml:30
 msgid ""
 "Show bottom screen instead of the top one when using single screen mode."
 msgstr ""
 "Показувати нижній екран замість верхнього, коли використовується режим "
 "одного екрана."
 
-#: data/platforms/nintendo-ds.gschema.xml:29
+#: data/platforms/nintendo-ds.gschema.xml:34
 msgid "Flipped"
 msgstr "Віддзеркалене"
 
-#: data/platforms/nintendo-ds.gschema.xml:30
+#: data/platforms/nintendo-ds.gschema.xml:35
 msgid "Whether to flip the screens when using book mode."
 msgstr ""
 "Визначає, чи слід віддзеркалювати екрани при використанні книжкового режиму."
 
-#: data/platforms/nintendo-ds.gschema.xml:34
-#: src/platforms/game-boy/game-boy-properties.ui:53
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
+#: data/platforms/nintendo-ds.gschema.xml:39
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
-msgid "Correct Colors"
-msgstr "Виправити кольори"
+#| msgid "Gray Colors"
+msgid "Original DS Colors"
+msgstr "Оригінальні кольори DS"
 
-#: data/platforms/nintendo-ds.gschema.xml:35
-msgid "Simulate the DS screen colors"
-msgstr "Імітувати кольори екрана DS"
+#: data/platforms/nintendo-ds.gschema.xml:40
+msgid "Simulate colors from the original DS model"
+msgstr "Імітувати кольори з оригінальної моделі DS"
 
 #: data/platforms/pc-engine.gschema.xml:6
 #: src/platforms/pc-engine/pc-engine-properties.ui:11
@@ -368,8 +359,8 @@ msgid ""
 "Swap the select and cancel buttons. For example, with an XBox layout, use B "
 "as select and A as cancel"
 msgstr ""
-"Поміняти місцями кнопки вибору і скасування. Наприклад, із розкладкою XBox"
-" використовувати B для вибору і A для скасовування"
+"Поміняти місцями кнопки вибору і скасування. Наприклад, із розкладкою XBox "
+"використовувати B для вибору і A для скасовування"
 
 #: data/app.drey.Highscore.gschema.xml:84
 msgid "Main window maximized"
@@ -491,7 +482,7 @@ msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:344
+#: src/platforms/platform-register.vala:346
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -532,42 +523,42 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:182
+#: src/platforms/platform-register.vala:184
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:198
+#: src/platforms/platform-register.vala:200
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:19
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
-#: src/platforms/platform-register.vala:212
+#: src/platforms/platform-register.vala:214
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:228
+#: src/platforms/platform-register.vala:230
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:357
+#: src/platforms/platform-register.vala:359
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:262
+#: src/platforms/platform-register.vala:264
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:286
+#: src/platforms/platform-register.vala:288
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -576,17 +567,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:301
+#: src/platforms/platform-register.vala:303
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:311
+#: src/platforms/platform-register.vala:313
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:324
+#: src/platforms/platform-register.vala:326
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -1105,7 +1096,7 @@ msgstr "L1"
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:142 src/platforms/platform-register.vala:247
+#: src/gamepad/gamepad-type.vala:142 src/platforms/platform-register.vala:249
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1503,13 +1494,12 @@ msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:56
-#: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:69
-#: src/platforms/game-boy/game-boy-properties.ui:63
+#: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1692,25 +1682,18 @@ msgstr "Потребує скидання"
 msgid "_Palette"
 msgstr "П_алітра"
 
-#: src/platforms/game-boy/game-boy-properties.ui:54
-msgid "Desaturate colors to emulate Game Boy Color screen"
-msgstr "Знизити насиченість кольорів з метою імітувати екран Game Boy Color"
-
-#: src/platforms/game-boy/game-boy-properties.ui:66
+#: src/platforms/game-boy/game-boy-properties.ui:53
 msgid "_Enable Border"
 msgstr "_Увімкнути межу"
 
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
+#| msgid "Back"
+msgid "Backlight"
+msgstr "Підсвічування"
+
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:12
-msgid "Desaturate colors to emulate Game Boy Advance screen"
-msgstr "Знизити насиченість кольорів, щоб імітувати екран Game Boy Advance"
-
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:18
-msgid "Darken Colors"
-msgstr "Затемнити кольори"
-
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:19
-msgid "Compensate for overly bright palettes"
-msgstr "Компенсувати надмірно яскраві палітри"
+msgid "Simulate a newer backlit Game Boy Advance model"
+msgstr "Імітувати новішу модель Game Boy Advance з підсвічуванням"
 
 #. 2 button controller
 #: src/platforms/master-system/master-system-controls.vala:7
@@ -1840,9 +1823,10 @@ msgid "Separate Windows"
 msgstr "Окремі вікна"
 
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
-msgid "Darken and desaturate colors to emulate Nintendo DS screens"
+#| msgid "Darken and desaturate colors to emulate Nintendo DS screens"
+msgid "Desaturate colors to emulate the original Nintendo DS screens"
 msgstr ""
-"Затемнити або знизити насиченість кольорів, щоб імітувати екрани DS Nintendo"
+"Знизити насиченість кольорів, щоб імітувати оригінальні екрани DS Nintendo"
 
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
@@ -2002,7 +1986,7 @@ msgstr "Atari Lynx"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:190
+#: src/platforms/platform-register.vala:192
 msgid "nes"
 msgstr "nes"
 
@@ -2010,11 +1994,11 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:236
+#: src/platforms/platform-register.vala:238
 msgid "turbografx-16"
 msgstr "turbografx-16"
 
-#: src/platforms/platform-register.vala:272
+#: src/platforms/platform-register.vala:274
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
@@ -2346,6 +2330,30 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:149
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Correct GBC Colors"
+#~ msgstr "Виправити кольори GBC"
+
+#~ msgid "Simulate the GBC screen colors"
+#~ msgstr "Імітувати кольори екрана GBC"
+
+#~ msgid "Correct Colors"
+#~ msgstr "Виправити кольори"
+
+#~ msgid "Simulate the DS screen colors"
+#~ msgstr "Імітувати кольори екрана DS"
+
+#~ msgid "Desaturate colors to emulate Game Boy Color screen"
+#~ msgstr "Знизити насиченість кольорів з метою імітувати екран Game Boy Color"
+
+#~ msgid "Desaturate colors to emulate Game Boy Advance screen"
+#~ msgstr "Знизити насиченість кольорів, щоб імітувати екран Game Boy Advance"
+
+#~ msgid "Darken Colors"
+#~ msgstr "Затемнити кольори"
+
+#~ msgid "Compensate for overly bright palettes"
+#~ msgstr "Компенсувати надмірно яскраві палітри"
 
 #~ msgid "No matching platform found"
 #~ msgstr "Не знайдено відповідної платформи"
