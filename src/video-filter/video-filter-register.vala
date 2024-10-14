@@ -129,4 +129,3 @@ public class Highscore.VideoFilterRegister : Object {
         return result.to_array ();
     }
 }
-
