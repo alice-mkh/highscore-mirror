@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-07 23:31+0000\n"
-"PO-Revision-Date: 2024-10-08 08:15+0800\n"
+"POT-Creation-Date: 2024-10-13 23:34+0000\n"
+"PO-Revision-Date: 2024-10-14 08:10+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -69,18 +69,10 @@ msgid "Determines the game's palette."
 msgstr "决定该游戏的调色板。"
 
 #: data/platforms/game-boy.gschema.xml:46
-msgid "Correct GBC Colors"
-msgstr "校正 GBC 颜色"
-
-#: data/platforms/game-boy.gschema.xml:47
-msgid "Simulate the GBC screen colors"
-msgstr "模拟 GBC 屏幕颜色"
-
-#: data/platforms/game-boy.gschema.xml:51
 msgid "Super Game Boy border"
 msgstr "Super Game Boy 边框"
 
-#: data/platforms/game-boy.gschema.xml:52
+#: data/platforms/game-boy.gschema.xml:47
 msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
 msgstr "决定是否显示 SGB 边框（仅在 SGB 和 SGB2 模式中）"
 
@@ -125,49 +117,47 @@ msgstr "包 4"
 msgid "Determines which controller accessory to use for player 4."
 msgstr "决定为玩家 4 使用哪个控制器配件。"
 
-#: data/platforms/nintendo-ds.gschema.xml:14
+#: data/platforms/nintendo-ds.gschema.xml:19
 msgid "Layout Mode"
 msgstr "布局模式"
 
-#: data/platforms/nintendo-ds.gschema.xml:15
+#: data/platforms/nintendo-ds.gschema.xml:20
 msgid "Determines how to present the two Nintendo DS screens."
 msgstr "决定如何呈现两块 NDS 屏幕。"
 
-#: data/platforms/nintendo-ds.gschema.xml:19
+#: data/platforms/nintendo-ds.gschema.xml:24
 msgid "Bottom Screen on the Left"
 msgstr "底部屏幕在左侧"
 
-#: data/platforms/nintendo-ds.gschema.xml:20
+#: data/platforms/nintendo-ds.gschema.xml:25
 msgid "Show bottom screen on the left in side-by-side mode."
 msgstr "在并排模式中将底部屏幕显示在左侧。"
 
-#: data/platforms/nintendo-ds.gschema.xml:24
+#: data/platforms/nintendo-ds.gschema.xml:29
 msgid "Show Bottom Screen"
 msgstr "显示底部屏幕"
 
-#: data/platforms/nintendo-ds.gschema.xml:25
+#: data/platforms/nintendo-ds.gschema.xml:30
 msgid ""
 "Show bottom screen instead of the top one when using single screen mode."
 msgstr "使用单屏幕模式时显示底部屏幕而不是顶部屏幕。"
 
-#: data/platforms/nintendo-ds.gschema.xml:29
+#: data/platforms/nintendo-ds.gschema.xml:34
 msgid "Flipped"
 msgstr "已翻转"
 
-#: data/platforms/nintendo-ds.gschema.xml:30
+#: data/platforms/nintendo-ds.gschema.xml:35
 msgid "Whether to flip the screens when using book mode."
 msgstr "使用书籍模式时是否翻转屏幕。"
 
-#: data/platforms/nintendo-ds.gschema.xml:34
-#: src/platforms/game-boy/game-boy-properties.ui:53
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
+#: data/platforms/nintendo-ds.gschema.xml:39
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
-msgid "Correct Colors"
-msgstr "校正颜色"
+msgid "Original DS Colors"
+msgstr "原始 DS 颜色"
 
-#: data/platforms/nintendo-ds.gschema.xml:35
-msgid "Simulate the DS screen colors"
-msgstr "模拟 DS 屏幕颜色"
+#: data/platforms/nintendo-ds.gschema.xml:40
+msgid "Simulate colors from the original DS model"
+msgstr "模拟来自原始 DS 型号的颜色"
 
 #: data/platforms/pc-engine.gschema.xml:6
 #: src/platforms/pc-engine/pc-engine-properties.ui:11
@@ -340,107 +330,117 @@ msgstr "缺少控制"
 msgid "Lists the controls missing from this gamepad."
 msgstr "列出该游戏手柄缺少的控制。"
 
-#: data/app.drey.Highscore.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:77
+msgid "Swap Select and Cancel"
+msgstr "交换选择和取消"
+
+#: data/app.drey.Highscore.gschema.xml:78
+msgid ""
+"Swap the select and cancel buttons. For example, with an XBox layout, use B "
+"as select and A as cancel"
+msgstr "交换选择和取消按钮。比如使用 XBox 布局，使用 B 作为选择而 A 为取消"
+
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Main window maximized"
 msgstr "主窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:80
+#: data/app.drey.Highscore.gschema.xml:85
 msgid "Last maximized state for the main window."
 msgstr "主窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Main window width"
 msgstr "主窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:85
+#: data/app.drey.Highscore.gschema.xml:90
 msgid "Last width for the main window."
 msgstr "主窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Main window height"
 msgstr "主窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:90
+#: data/app.drey.Highscore.gschema.xml:95
 msgid "Last height for the main window."
 msgstr "主窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Main window fullscreen"
 msgstr "主窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:95
+#: data/app.drey.Highscore.gschema.xml:100
 msgid "Whether the main window is fullscreen."
 msgstr "主窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Secondary window maximized"
 msgstr "次级窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:100
+#: data/app.drey.Highscore.gschema.xml:105
 msgid "Last maximized state for secondary windows."
 msgstr "次级窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Secondary window width"
 msgstr "次级窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:105
+#: data/app.drey.Highscore.gschema.xml:110
 msgid "Last width for secondary windows."
 msgstr "次级窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "Secondary window height"
 msgstr "次级窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:110
+#: data/app.drey.Highscore.gschema.xml:115
 msgid "Last height for secondary windows."
 msgstr "次级窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:114
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "Secondary window fullscreen"
 msgstr "次级窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:115
+#: data/app.drey.Highscore.gschema.xml:120
 msgid "Whether the secondary window is fullscreen."
 msgstr "次级窗口是否是全屏状态。"
 
-#: data/app.drey.Highscore.gschema.xml:119
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Secondary window monitor"
 msgstr "次级窗口监视器"
 
-#: data/app.drey.Highscore.gschema.xml:120
+#: data/app.drey.Highscore.gschema.xml:125
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "次级窗口全屏显示所在的监视器。"
 
-#: data/app.drey.Highscore.gschema.xml:124
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Standalone window maximized"
 msgstr "独立窗口最大化"
 
-#: data/app.drey.Highscore.gschema.xml:125
+#: data/app.drey.Highscore.gschema.xml:130
 msgid "Last maximized state for standalone windows."
 msgstr "独立窗口上次的最大化状态。"
 
-#: data/app.drey.Highscore.gschema.xml:129
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Standalone window width"
 msgstr "独立窗口宽度"
 
-#: data/app.drey.Highscore.gschema.xml:130
+#: data/app.drey.Highscore.gschema.xml:135
 msgid "Last width for standalone windows."
 msgstr "独立窗口上次的宽度。"
 
-#: data/app.drey.Highscore.gschema.xml:134
+#: data/app.drey.Highscore.gschema.xml:139
 msgid "Standalone window height"
 msgstr "独立窗口高度"
 
-#: data/app.drey.Highscore.gschema.xml:135
+#: data/app.drey.Highscore.gschema.xml:140
 msgid "Last height for standalone windows."
 msgstr "独立窗口上次的高度。"
 
-#: data/app.drey.Highscore.gschema.xml:139
+#: data/app.drey.Highscore.gschema.xml:144
 msgid "Standalone window fullscreen"
 msgstr "独立窗口全屏"
 
-#: data/app.drey.Highscore.gschema.xml:140
+#: data/app.drey.Highscore.gschema.xml:145
 msgid "Whether the standalone window is fullscreen."
 msgstr "独立窗口是否是全屏状态。"
 
@@ -459,7 +459,7 @@ msgstr "雅达利 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:344
+#: src/platforms/platform-register.vala:346
 msgid "Famicom Disk System"
 msgstr "红白机磁盘系统"
 
@@ -500,42 +500,42 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:182
+#: src/platforms/platform-register.vala:184
 msgid "Nintendo (NES)"
 msgstr "任天堂（NES）"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:198
+#: src/platforms/platform-register.vala:200
 msgid "Nintendo 64"
 msgstr "任天堂 64"
 
 #: search-provider/platform-list.vala:19
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
-#: src/platforms/platform-register.vala:212
+#: src/platforms/platform-register.vala:214
 msgid "Nintendo DS"
 msgstr "任天堂 DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:228
+#: src/platforms/platform-register.vala:230
 msgid "TurboGrafx-16"
 msgstr "PC Engine"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:357
+#: src/platforms/platform-register.vala:359
 msgid "TurboGrafx-CD"
 msgstr "CD-ROM²"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:262
+#: src/platforms/platform-register.vala:264
 msgid "Sega Genesis"
 msgstr "世嘉 Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:286
+#: src/platforms/platform-register.vala:288
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -544,17 +544,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:301
+#: src/platforms/platform-register.vala:303
 msgid "Super Nintendo (SNES)"
 msgstr "超级任天堂（SNES）"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:311
+#: src/platforms/platform-register.vala:313
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:324
+#: src/platforms/platform-register.vala:326
 msgid "WonderSwan"
 msgstr "神奇天鹅"
 
@@ -784,11 +784,19 @@ msgstr "按下摇杆"
 msgid "Type"
 msgstr "类型"
 
-#: src/gamepad/gamepad-mapping-view.ui:40
+#: src/gamepad/gamepad-mapping-view.ui:25
+msgid "Invert Navigation"
+msgstr "反转导航"
+
+#: src/gamepad/gamepad-mapping-view.ui:26
+msgid "Swap select and cancel buttons"
+msgstr "交换选择和取消按钮"
+
+#: src/gamepad/gamepad-mapping-view.ui:46
 msgid "Click on the controls to remap them"
 msgstr "点击控制来重新映射它们"
 
-#: src/gamepad/gamepad-mapping-view.ui:50
+#: src/gamepad/gamepad-mapping-view.ui:56
 msgid "Connect the gamepad to remap controls"
 msgstr "连接游戏手柄来重新映射控制"
 
@@ -1065,7 +1073,7 @@ msgstr "L1"
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:142 src/platforms/platform-register.vala:247
+#: src/gamepad/gamepad-type.vala:142 src/platforms/platform-register.vala:249
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1460,13 +1468,12 @@ msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:56
-#: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:69
-#: src/platforms/game-boy/game-boy-properties.ui:63
+#: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1649,25 +1656,17 @@ msgstr "需要重置"
 msgid "_Palette"
 msgstr "色板(_P)"
 
-#: src/platforms/game-boy/game-boy-properties.ui:54
-msgid "Desaturate colors to emulate Game Boy Color screen"
-msgstr "降低颜色饱和度以模拟 Game Boy Color 屏幕"
-
-#: src/platforms/game-boy/game-boy-properties.ui:66
+#: src/platforms/game-boy/game-boy-properties.ui:53
 msgid "_Enable Border"
 msgstr "启用边框(_E)"
 
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
+msgid "Backlight"
+msgstr "背光"
+
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:12
-msgid "Desaturate colors to emulate Game Boy Advance screen"
-msgstr "降低颜色饱和度以模拟 Game Boy Advance 屏幕"
-
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:18
-msgid "Darken Colors"
-msgstr "颜色变暗"
-
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:19
-msgid "Compensate for overly bright palettes"
-msgstr "补偿过于明亮的色板"
+msgid "Simulate a newer backlit Game Boy Advance model"
+msgstr "模拟新的背光 Game Boy Advance 型号"
 
 #. 2 button controller
 #: src/platforms/master-system/master-system-controls.vala:7
@@ -1797,8 +1796,8 @@ msgid "Separate Windows"
 msgstr "独立窗口"
 
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
-msgid "Darken and desaturate colors to emulate Nintendo DS screens"
-msgstr "使颜色变暗和降低饱和度以模拟任天堂 DS 屏幕"
+msgid "Desaturate colors to emulate the original Nintendo DS screens"
+msgstr "降低颜色饱和度以仿真原始任天堂 DS 屏幕"
 
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
@@ -1958,7 +1957,7 @@ msgstr "雅达利 Lynx"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:190
+#: src/platforms/platform-register.vala:192
 msgid "nes"
 msgstr "famicom"
 
@@ -1966,11 +1965,11 @@ msgstr "famicom"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:236
+#: src/platforms/platform-register.vala:238
 msgid "turbografx-16"
 msgstr "pc-engine"
 
-#: src/platforms/platform-register.vala:272
+#: src/platforms/platform-register.vala:274
 msgid "Sega Saturn"
 msgstr "世嘉土星"
 
@@ -2304,6 +2303,30 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:149
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Correct GBC Colors"
+#~ msgstr "校正 GBC 颜色"
+
+#~ msgid "Simulate the GBC screen colors"
+#~ msgstr "模拟 GBC 屏幕颜色"
+
+#~ msgid "Correct Colors"
+#~ msgstr "校正颜色"
+
+#~ msgid "Simulate the DS screen colors"
+#~ msgstr "模拟 DS 屏幕颜色"
+
+#~ msgid "Desaturate colors to emulate Game Boy Color screen"
+#~ msgstr "降低颜色饱和度以模拟 Game Boy Color 屏幕"
+
+#~ msgid "Desaturate colors to emulate Game Boy Advance screen"
+#~ msgstr "降低颜色饱和度以模拟 Game Boy Advance 屏幕"
+
+#~ msgid "Darken Colors"
+#~ msgstr "颜色变暗"
+
+#~ msgid "Compensate for overly bright palettes"
+#~ msgstr "补偿过于明亮的色板"
 
 #~ msgid "No matching platform found"
 #~ msgstr "未找到匹配的平台"
