@@ -190,6 +190,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private string get_effective_filter () {
+        if (video_filter_name == "antialiased")
+            return "aann";
+
+        if (video_filter_name == "sharp")
+            return "nearest";
+
+        if (video_filter_name == "blurry")
+            return "bicubic";
+
+        if (video_filter_name == "smooth")
+            return "xbrz";
+
         if (video_filter_name == "faithful") {
             if (screen_set == null)
                 return "nearest";

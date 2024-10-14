@@ -33,7 +33,7 @@
       <description>Whether to automatically take a snapshot every few minutes.</description>
     </key>
     <key name="video-filter" type="s">
-      <default>'aann'</default>
+      <default>'antialiased'</default>
       <summary>Video Filter</summary>
       <description>The filter used for the games.</description>
     </key>

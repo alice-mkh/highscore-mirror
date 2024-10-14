@@ -19,11 +19,11 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
 
         data = new ListStore (typeof (Item));
 
-        data.append (new Item ("nearest",  _("Nearest")));
-        data.append (new Item ("aann",     _("Anti-Aliased")));
-        data.append (new Item ("bicubic",  _("Bicubic")));
-        data.append (new Item ("xbrz",     _("Smooth")));
-        data.append (new Item ("faithful", _("Faithful")));
+        data.append (new Item ("antialiased", _("Anti-Aliased")));
+        data.append (new Item ("sharp",       _("Sharp")));
+        data.append (new Item ("blurry",      _("Blurry")));
+        data.append (new Item ("smooth",      _("Smooth")));
+        data.append (new Item ("faithful",    _("Faithful")));
 
         assert (data.get_n_items () == N_INTERNAL);
 
