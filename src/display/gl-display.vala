@@ -378,6 +378,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         queue_render ();
     }
 
+    public override void map () {
+        base.map ();
+
+        frame_changed = true;
+        queue_render ();
+    }
+
     public override void realize () {
         base.realize ();
 
