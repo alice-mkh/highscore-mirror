@@ -1,28 +1,25 @@
-#ifdef CORE
-#  define _OUT_ out
-#  define _IN_ in
-#else
-#  define _OUT_ varying
+#ifndef CORE
+#  define out varying
 
 #  ifdef VERTEX
-#    define _IN_ attribute
+#    define in attribute
 #  else
-#    define _IN_ varying
+#    define in varying
 #  endif
 
 #  define texture texture2D
 #endif
 
-#if !defined(LEGACY)
+#ifndef LEGACY
 precision mediump float;
 #endif
 
 #ifdef VERTEX
 
-_IN_ vec2 position;
-_IN_ vec2 texCoord;
+in vec2 position;
+in vec2 texCoord;
 
-_OUT_ vec2 uv;
+out vec2 v_texCoord;
 
 uniform vec2 u_screenPosition;
 uniform vec2 u_screenSize;
@@ -33,11 +30,11 @@ void hs_main();
 
 void main() {
   if (u_flipped)
-    uv = vec2(0, 1) + vec2(1, -1) * texCoord;
+    v_texCoord = vec2(0, 1) + vec2(1, -1) * texCoord;
   else
-    uv = texCoord;
+    v_texCoord = texCoord;
 
-  uv = u_screenPosition + uv * u_screenSize;
+  v_texCoord = u_screenPosition + v_texCoord * u_screenSize;
 
   gl_Position = u_mvp * vec4(position, 0, 1);
 
@@ -46,19 +43,15 @@ void main() {
 
 #else // FRAGMENT
 
-_IN_ vec2 uv;
+in vec2 v_texCoord;
 
 #ifdef CORE
-_OUT_ vec4 outputColor;
+out vec4 outputColor;
 #endif
 
 uniform sampler2D u_texture;
 
 vec4 hs_main();
-
-vec4 hs_texture(vec2 uv) {
-  return texture(u_texture, uv);
-}
 
 void main() {
 #ifdef CORE

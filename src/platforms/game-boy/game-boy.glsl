@@ -5,8 +5,7 @@
 
 #ifdef VERTEX
 
-void hs_main() {
-}
+void hs_main() {}
 
 #else // FRAGMENT
 
@@ -85,7 +84,7 @@ vec4 gb_apply_palette(vec4 rgba) {
 }
 
 vec4 hs_main() {
-  vec4 rgba = hs_texture(uv);
+  vec4 rgba = texture(u_texture, v_texCoord);
 
   if (u_recolor)
     rgba = gb_apply_palette(rgba);

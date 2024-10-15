@@ -1,12 +1,11 @@
 #ifdef VERTEX
 
-void hs_main() {
-}
+void hs_main() {}
 
 #else // FRAGMENT
 
 vec4 hs_main() {
-  return hs_texture(uv);
+  return texture(u_texture, v_texCoord);
 }
 
 #endif

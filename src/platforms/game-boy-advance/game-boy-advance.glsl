@@ -6,8 +6,7 @@
 
 #ifdef VERTEX
 
-void hs_main() {
-}
+void hs_main() {}
 
 #else // FRAGMENT
 
@@ -59,7 +58,7 @@ vec4 gba_correct_color(vec4 rgba) {
 }
 
 vec4 hs_main() {
-  return gba_correct_color(hs_texture(uv));
+  return gba_correct_color(texture(u_texture, v_texCoord));
 }
 
 #endif
