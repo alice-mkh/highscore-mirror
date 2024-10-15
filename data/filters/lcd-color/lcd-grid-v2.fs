@@ -1,18 +1,12 @@
-uniform float RSUBPIX_R;  // 1.0
-uniform float RSUBPIX_G;  // 0.0
-uniform float RSUBPIX_B;  // 0.0
-uniform float GSUBPIX_R;  // 0.0
-uniform float GSUBPIX_G;  // 1.0
-uniform float GSUBPIX_B;  // 0.0
-uniform float BSUBPIX_R;  // 0.0
-uniform float BSUBPIX_G;  // 0.0
-uniform float BSUBPIX_B;  // 1.0
-uniform float Gain;       // 1.0
-uniform float Gamma;      // 3.0
-uniform float OutGamma;   // 2.2
-uniform float BlackLevel; // 0.05
-uniform float Ambient;    // 0.0
-uniform bool BGR;         // false
+uniform vec3 RedSubpixel;   // vec3(1.0, 0.0, 0.0)
+uniform vec3 GreenSubpixel; // vec3(0.0, 1.0, 0.0)
+uniform vec3 BlueSubpixel;  // vec3(0.0, 0.0, 1.0)
+uniform float Gain;         // 1.0
+uniform float Gamma;        // 3.0
+uniform float OutGamma;     // 2.2
+uniform float BlackLevel;   // 0.05
+uniform float Ambient;      // 0.0
+uniform bool BGR;           // false
 
 #define fetch_offset(coord) (pow(vec3(Gain) * get_texel(coord).rgb + vec3(BlackLevel), vec3(Gamma)) + vec3(Ambient))
 
@@ -65,9 +59,9 @@ vec4 hs_main()
     vec2 texelSize = 1.0 / u_inputSize.xy;
     vec2 range = u_inputSize.xy / (u_outputSize.xy * u_inputSize.xy);
 
-    vec3 cred   = pow(vec3(RSUBPIX_R, RSUBPIX_G, RSUBPIX_B), vec3(OutGamma));
-    vec3 cgreen = pow(vec3(GSUBPIX_R, GSUBPIX_G, GSUBPIX_B), vec3(OutGamma));
-    vec3 cblue  = pow(vec3(BSUBPIX_R, BSUBPIX_G, BSUBPIX_B), vec3(OutGamma));
+    vec3 cred   = pow(RedSubpixel, vec3(OutGamma));
+    vec3 cgreen = pow(GreenSubpixel, vec3(OutGamma));
+    vec3 cblue  = pow(BlueSubpixel, vec3(OutGamma));
 
     vec2 tli = vec2(floor(uv/texelSize-vec2(0.4999)));
 
