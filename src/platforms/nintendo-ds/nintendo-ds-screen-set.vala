@@ -91,6 +91,6 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     }
 
     public override ScreenType get_screen_type (double aspect_ratio) {
-        return LCD_NINTENDO_DS;
+        return NINTENDO_DS;
     }
 }

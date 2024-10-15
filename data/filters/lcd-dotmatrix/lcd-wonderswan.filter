@@ -1,0 +1,26 @@
+[Metadata]
+Name=LCD (WonderSwan)
+Internal=true
+InternalName=LCD (Dot matrix)
+Authors=Alice Mikhaylenko;
+License=GPL-3.0-or-later
+Passes=2
+
+[Pass 1]
+Filter=nearest
+Vertex=lcd-dotmatrix1.vs
+Fragment=lcd-dotmatrix1.fs
+Uniform GridStrength=0.25
+Uniform MinInputLuminance=0.0
+Uniform MaxInputLuminance=1.0
+Uniform Gamma=0.8
+
+[Pass 2]
+Filter=linear
+Wrap=edge
+Vertex=lcd-dotmatrix2.vs
+Fragment=lcd-dotmatrix2.fs
+# #83a388, #6f886a, #22231b
+Uniform BackgroundColor=vec3(0.5137254901960784, 0.6392156862745098, 0.5333333333333333)
+Uniform LightForegroundColor=vec3(0.43529411764705883, 0.5333333333333333, 0.41568627450980394)
+Uniform DarkForegroundColor=vec3(0.13333333333333333, 0.13725490196078433, 0.10588235294117647)

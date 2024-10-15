@@ -1,0 +1,26 @@
+[Metadata]
+Name=LCD (Game Boy, Grayscale to DMG)
+Internal=true
+InternalName=LCD (Dot matrix)
+Authors=Alice Mikhaylenko;
+License=GPL-3.0-or-later
+Passes=2
+
+[Pass 1]
+Filter=nearest
+Vertex=lcd-dotmatrix1.vs
+Fragment=lcd-dotmatrix1.fs
+Uniform GridStrength=0.25
+Uniform MinInputLuminance=0.0
+Uniform MaxInputLuminance=1.0
+Uniform Gamma=1.6
+
+[Pass 2]
+Filter=linear
+Wrap=edge
+Vertex=lcd-dotmatrix2.vs
+Fragment=lcd-dotmatrix2.fs
+# #9cb300, #7b8210, #294139
+Uniform BackgroundColor=vec3(0.611764705882353, 0.7019607843137254, 0.0)
+Uniform LightForegroundColor=vec3(0.4823529411764706, 0.5098039215686274, 0.06274509803921569)
+Uniform DarkForegroundColor=vec3(0.1607843137254902, 0.2549019607843137, 0.2235294117647059)

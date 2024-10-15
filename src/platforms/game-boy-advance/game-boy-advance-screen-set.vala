@@ -26,8 +26,8 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
 
     public override ScreenType get_screen_type (double aspect_ratio) {
         if (backlight)
-            return LCD_GAME_BOY_ADVANCE_BACKLIT;
+            return GAME_BOY_ADVANCE_BACKLIT;
 
-        return LCD_GAME_BOY_ADVANCE;
+        return GAME_BOY_ADVANCE;
     }
 }

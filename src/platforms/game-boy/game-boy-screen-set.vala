@@ -160,19 +160,23 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
             return NTSC_3PHASE;
 
         if (is_gba)
-            return LCD_GAME_BOY_ADVANCE;
+            return GAME_BOY_ADVANCE;
 
         if (is_gbc || is_sgb)
-            return LCD_GAME_BOY_COLOR;
+            return GAME_BOY_COLOR;
 
-        if (palette == "grayscale" ||
-            palette == "dmg" ||
-            palette == "pocket" ||
-            palette == "light") {
-            // TODO dotmatrix for monochrome palettes
-            return UNKNOWN;
-        }
+        if (palette == "grayscale")
+            return GAME_BOY_RAW;
 
-        return LCD_GAME_BOY_COLOR;
+        if (palette == "dmg")
+            return GAME_BOY_DMG;
+
+        if (palette == "pocket")
+            return GAME_BOY_POCKET;
+
+        if (palette == "light")
+            return GAME_BOY_LIGHT;
+
+        return GAME_BOY_COLOR;
     }
 }

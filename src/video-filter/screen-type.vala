@@ -8,15 +8,22 @@ public enum Highscore.ScreenType {
     NTSC_2PHASE,
     PAL,
 
-    // Handhelds (generic)
+    // LCD (dotmatrix)
+    GAME_BOY_RAW,
+    GAME_BOY_DMG,
+    GAME_BOY_POCKET,
+    GAME_BOY_LIGHT,
+    NEO_GEO_POCKET,
+    WONDERSWAN,
+
+    // LCD (color)
     LCD_RGB,
     LCD_BGR,
 
-    // Handhelds (specific)
-    LCD_GAME_BOY_COLOR,
-    LCD_GAME_BOY_ADVANCE,
-    LCD_GAME_BOY_ADVANCE_BACKLIT,
-    LCD_NINTENDO_DS;
+    GAME_BOY_COLOR,
+    GAME_BOY_ADVANCE,
+    GAME_BOY_ADVANCE_BACKLIT,
+    NINTENDO_DS;
 
     public string get_filter (TVMode tv_mode) {
         var ntsc_type = tv_mode.get_ntsc_type ();
@@ -29,17 +36,32 @@ public enum Highscore.ScreenType {
                 return @"ntsc-2phase-$ntsc_type";
             case PAL:
                 return (pal_type == "") ? "pal" : @"pal-$pal_type";
+
+            case GAME_BOY_RAW:
+                return "lcd-game-boy";
+            case GAME_BOY_DMG:
+                return "lcd-game-boy-dmg";
+            case GAME_BOY_POCKET:
+                return "lcd-game-boy-pocket";
+            case GAME_BOY_LIGHT:
+                return "lcd-game-boy-light";
+            case NEO_GEO_POCKET:
+                return "lcd-neo-geo-pocket";
+            case WONDERSWAN:
+                return "lcd-wonderswan";
+
             case LCD_RGB:
                 return "lcd-color-rgb";
             case LCD_BGR:
                 return "lcd-color-bgr";
-            case LCD_GAME_BOY_COLOR:
+
+            case GAME_BOY_COLOR:
                 return "lcd-color-gbc";
-            case LCD_GAME_BOY_ADVANCE:
+            case GAME_BOY_ADVANCE:
                 return "lcd-color-gba";
-            case LCD_GAME_BOY_ADVANCE_BACKLIT:
+            case GAME_BOY_ADVANCE_BACKLIT:
                 return "lcd-color-gba-backlit";
-            case LCD_NINTENDO_DS:
+            case NINTENDO_DS:
                 return "lcd-color-ds";
             case UNKNOWN:
                 return "aann";

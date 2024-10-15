@@ -7,7 +7,6 @@ public class Highscore.NeoGeoPocket.ScreenSet : Highscore.ScreenSet {
         if (metadata.color)
             return LCD_RGB;
 
-        // TODO dotmatrix for monochrome games
-        return UNKNOWN;
+        return NEO_GEO_POCKET;
     }
 }
