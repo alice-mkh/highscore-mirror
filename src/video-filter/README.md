@@ -83,7 +83,9 @@ Sources=https://example.org;
 # Uniform Vec4Value = vec4(1.0, 1.0, 1.0, 1.0)
 ```
 
-# Available uniforms:
+# Uniforms
+
+These uniforms are always available both from the vertex and fragment shader.
 
 ```glsl
 uniform vec2 u_originalSize; // Size of the original texture
@@ -93,38 +95,70 @@ uniform vec2 u_viewportSize; // Final viewport size after the last pass
 uniform int u_phase; // A number that gets incremented every frame
 ```
 
-# Default fragment shader inputs:
+# Vector shader
+
+The position and `v_texCoord` are calculated automatically, so filters only need
+to calculate custom parameters to pass to the fragment shader.
+
+## Additional uniforms
 
 ```glsl
-vec2 v_texCoord; // Texture coords in [0-1] range
+uniform mat4 u_mvp; // The transform matrix for this screen
+```
+
+## Inputs
+
+```glsl
+_IN_ vec2 position; // Vertex position
+_IN_ vec2 texCoord; // Texture coordinates in [0-1] range
+```
+
+## Outputs
+
+```glsl
+_OUT_ vec2 v_texCoord; // Texture coordinates in [0-1] range
+```
+
+## Minimal implementation
+
+If a vertex shader is not specified, the following will be used:
+
+```glsl
+void hs_main() {}
+```
+
+## Overriding default values
+
+The default value are calculated as follows. Filters are allowed to change them
+from `hs_main()`, though it's rarely needed.
+
+```glsl
+  v_texCoord = texCoord;
+  gl_Position = u_mvp * vec4(position, 0, 1);
+```
+
+# Fragment shader
+
+## Inputs:
+
+```glsl
+_IN_ vec2 v_texCoord; // Texture coordinates in [0-1] range
 ```
 
 # Helper functions
 
 ```glsl
-vec4 hs_texture(vec2 uv); // Get the source texture
+vec4 hs_texture(vec2 uv); // Get the input texture
 ```
 
-# Minimal shader:
+## Minimal implementation
+
+If a vertex shader is not specified, the following will be used:
 
 ```glsl
-#ifdef VERTEX
-
-void hs_main() {
-}
-
-#else // FRAGMENT
-
 vec4 hs_main() {
   return hs_texture(uv);
 }
-
-#endif
 ```
-
-The main function in both shaders is called `hs_main()`.
-
-For vertex shader the gl position and `uv` are calculated automatically, so
-filters only need to calculate custom parameters to pass to the fragment shader.
 
 Fragment shader returns the resulting color directly from `hs_main()`.
