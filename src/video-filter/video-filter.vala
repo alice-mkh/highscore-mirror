@@ -385,51 +385,30 @@ public class Highscore.VideoFilter : Object {
 
         shader.set_uniform_int ("u_phase", pass_data.phase);
 
-        if (desc.bool_uniforms != null) {
-            foreach (var key in desc.bool_uniforms.get_keys ()) {
-                bool val = desc.bool_uniforms[key];
+        foreach (var key in desc.uniforms.get_keys ()) {
+            unowned var uniform = desc.uniforms[key];
 
-                shader.set_uniform_bool (key, val);
-            }
-        }
-
-        if (desc.int_uniforms != null) {
-            foreach (var key in desc.int_uniforms.get_keys ()) {
-                int val = desc.int_uniforms[key];
-
-                shader.set_uniform_int (key, val);
-            }
-        }
-
-        if (desc.float_uniforms != null) {
-            foreach (var key in desc.float_uniforms.get_keys ()) {
-                float val = desc.float_uniforms[key];
-
-                shader.set_uniform_float (key, val);
-            }
-        }
-
-        if (desc.vec2_uniforms != null) {
-            foreach (var key in desc.vec2_uniforms.get_keys ()) {
-                Graphene.Vec2 val = desc.vec2_uniforms[key];
-
-                shader.set_uniform_vec2 (key, val);
-            }
-        }
-
-        if (desc.vec3_uniforms != null) {
-            foreach (var key in desc.vec3_uniforms.get_keys ()) {
-                Graphene.Vec3 val = desc.vec3_uniforms[key];
-
-                shader.set_uniform_vec3 (key, val);
-            }
-        }
-
-        if (desc.vec4_uniforms != null) {
-            foreach (var key in desc.vec4_uniforms.get_keys ()) {
-                Graphene.Vec4 val = desc.vec4_uniforms[key];
-
-                shader.set_uniform_vec4 (key, val);
+            switch (uniform.get_type ()) {
+                case BOOLEAN:
+                    shader.set_uniform_bool (key, uniform.get_bool ());
+                    break;
+                case INT:
+                    shader.set_uniform_int (key, uniform.get_int ());
+                    break;
+                case FLOAT:
+                    shader.set_uniform_float (key, uniform.get_float ());
+                    break;
+                case VEC2:
+                    shader.set_uniform_vec2 (key, uniform.get_vec2 ());
+                    break;
+                case VEC3:
+                    shader.set_uniform_vec3 (key, uniform.get_vec3 ());
+                    break;
+                case VEC4:
+                    shader.set_uniform_vec4 (key, uniform.get_vec4 ());
+                    break;
+                default:
+                    assert_not_reached ();
             }
         }
     }

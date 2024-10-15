@@ -52,12 +52,7 @@ public class Highscore.VideoFilterDescription : Object {
         int modulo;
         string? vertex;
         string? fragment;
-        HashTable<string, float?> float_uniforms;
-        HashTable<string, int?> int_uniforms;
-        HashTable<string, bool?> bool_uniforms;
-        HashTable<string, Graphene.Vec2?> vec2_uniforms;
-        HashTable<string, Graphene.Vec3?> vec3_uniforms;
-        HashTable<string, Graphene.Vec4?> vec4_uniforms;
+        HashTable<string, VideoFilterUniform> uniforms;
     }
 
     public VideoFilterDescription (File dir, string name) throws VideoFilterError {
@@ -252,12 +247,7 @@ public class Highscore.VideoFilterDescription : Object {
             ret.fragment = null;
         }
 
-        ret.float_uniforms = new HashTable<string, float?> (str_hash, str_equal);
-        ret.int_uniforms = new HashTable<string, int?> (str_hash, str_equal);
-        ret.bool_uniforms = new HashTable<string, bool?> (str_hash, str_equal);
-        ret.vec2_uniforms = new HashTable<string, Graphene.Vec2?> (str_hash, str_equal);
-        ret.vec3_uniforms = new HashTable<string, Graphene.Vec3?> (str_hash, str_equal);
-        ret.vec4_uniforms = new HashTable<string, Graphene.Vec4?> (str_hash, str_equal);
+        ret.uniforms = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
 
         var keys = keyfile.get_keys (group_name);
 
@@ -269,28 +259,28 @@ public class Highscore.VideoFilterDescription : Object {
             var str_value = keyfile.get_string (group_name, key).strip ();
 
             if (str_value == "true") {
-                ret.bool_uniforms[param_name] = true;
+                ret.uniforms[param_name] = new VideoFilterUniform.bool (true);
                 continue;
             }
 
             if (str_value == "false") {
-                ret.bool_uniforms[param_name] = false;
+                ret.uniforms[param_name] = new VideoFilterUniform.bool (false);
                 continue;
             }
 
             try {
                 int value = keyfile.get_integer (group_name, key);
 
-                ret.int_uniforms[param_name] = value;
+                ret.uniforms[param_name] = new VideoFilterUniform.int (value);
                 continue;
             } catch (Error e) {
                 // Do nothing, we should try it as double as well
             }
 
             try {
-                double value = keyfile.get_double (group_name, key);
+                float value = (float) keyfile.get_double (group_name, key);
 
-                ret.float_uniforms[param_name] = (float) value;
+                ret.uniforms[param_name] = new VideoFilterUniform.float (value);
                 continue;
             } catch (Error e) {
             }
@@ -298,21 +288,21 @@ public class Highscore.VideoFilterDescription : Object {
             if (str_value.has_prefix ("vec2")) {
                 var vec = parse_vec2 (str_value);
 
-                ret.vec2_uniforms[param_name] = vec;
+                ret.uniforms[param_name] = new VideoFilterUniform.vec2 (vec);
                 continue;
             }
 
             if (str_value.has_prefix ("vec3")) {
                 var vec = parse_vec3 (str_value);
 
-                ret.vec3_uniforms[param_name] = vec;
+                ret.uniforms[param_name] = new VideoFilterUniform.vec3 (vec);
                 continue;
             }
 
             if (str_value.has_prefix ("vec4")) {
                 var vec = parse_vec4 (str_value);
 
-                ret.vec4_uniforms[param_name] = vec;
+                ret.uniforms[param_name] = new VideoFilterUniform.vec4 (vec);
                 continue;
             }
 

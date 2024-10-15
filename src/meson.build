@@ -300,6 +300,7 @@ highscore_sources = [
   'video-filter/video-filter-description.vala',
   'video-filter/video-filter-model.vala',
   'video-filter/video-filter-register.vala',
+  'video-filter/video-filter-uniform.vala',
 
   'welcome/welcome-dialog.vala',
   'welcome/welcome-finish-page.vala',
