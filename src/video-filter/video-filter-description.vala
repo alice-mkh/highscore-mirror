@@ -366,7 +366,7 @@ public class Highscore.VideoFilterDescription : Object {
         return value;
     }
 
-    private Graphene.Vec2 parse_vec2(string str) throws VideoFilterError {
+    private Graphene.Vec2 parse_vec2 (string str) throws VideoFilterError {
         if (vec2_regex == null) {
             try {
                 vec2_regex = new Regex (
@@ -403,7 +403,7 @@ public class Highscore.VideoFilterDescription : Object {
         return ret;
     }
 
-    private Graphene.Vec3 parse_vec3(string str) throws VideoFilterError {
+    private Graphene.Vec3 parse_vec3 (string str) throws VideoFilterError {
         if (vec3_regex == null) {
             try {
                 vec3_regex = new Regex (
@@ -441,7 +441,7 @@ public class Highscore.VideoFilterDescription : Object {
         return ret;
     }
 
-    private Graphene.Vec4 parse_vec4(string str) throws VideoFilterError {
+    private Graphene.Vec4 parse_vec4 (string str) throws VideoFilterError {
         if (vec4_regex == null) {
             try {
                 vec4_regex = new Regex (
