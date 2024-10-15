@@ -22,7 +22,7 @@ precision mediump float;
 _IN_ vec2 position;
 _IN_ vec2 texCoord;
 
-_OUT_ vec2 uv;
+_OUT_ vec2 v_texCoord;
 
 uniform mat4 u_mvp;
 uniform vec2 u_originalSize;
@@ -33,7 +33,7 @@ uniform vec2 u_viewportSize;
 void hs_main();
 
 void main() {
-  uv = texCoord;
+  v_texCoord = texCoord;
 
   gl_Position = u_mvp * vec4(position, 0, 1);
 
@@ -42,7 +42,7 @@ void main() {
 
 #else // FRAGMENT
 
-_IN_ vec2 uv;
+_IN_ vec2 v_texCoord;
 
 #ifdef CORE
 _OUT_ vec4 outputColor;

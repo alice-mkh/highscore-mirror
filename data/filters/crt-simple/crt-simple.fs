@@ -67,9 +67,9 @@ vec4 hs_main() {
   vec2 xy;
 
 #ifdef CURVATURE
-  xy = Distort(uv); float xblur = xy.x;
+  xy = Distort(v_texCoord); float xblur = xy.x;
 #else
-  xy = uv;
+  xy = v_texCoord;
 #endif
   // Of all the pixels that are mapped onto the texel we are
   // currently rendering, which pixel are we currently rendering?
@@ -92,7 +92,7 @@ vec4 hs_main() {
   vec4 weights2 = scanlineWeights(1.0 - uv_ratio.y, col2);
 
   vec3 mul_res  = (col * weights + col2 * weights2).rgb;
-  vec2 fragCoord = uv*u_outputSize;
+  vec2 fragCoord = v_texCoord*u_outputSize;
 
   if (!Monochrome) {
     // dot-mask emulation:

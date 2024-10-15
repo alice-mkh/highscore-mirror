@@ -63,10 +63,10 @@ vec4 hs_main()
     vec3 cgreen = pow(GreenSubpixel, vec3(OutGamma));
     vec3 cblue  = pow(BlueSubpixel, vec3(OutGamma));
 
-    vec2 tli = vec2(floor(uv/texelSize-vec2(0.4999)));
+    vec2 tli = vec2(floor(v_texCoord/texelSize-vec2(0.4999)));
 
     vec3 lcol, rcol;
-    float subpix = (uv.x/texelSize.x - 0.4999 - tli.x)*3.0;
+    float subpix = (v_texCoord.x/texelSize.x - 0.4999 - tli.x)*3.0;
     float rsubpix = range.x/texelSize.x * 3.0;
 
     lcol = vec3(intsmear(subpix+1.0, rsubpix, 1.5, coeffs_x),
@@ -82,7 +82,7 @@ vec4 hs_main()
     }
 
     float tcol, bcol;
-    subpix = uv.y/texelSize.y - 0.4999 - tli.y;
+    subpix = v_texCoord.y/texelSize.y - 0.4999 - tli.y;
     rsubpix = range.y/texelSize.y;
     tcol = intsmear(subpix    ,rsubpix, 0.63, coeffs_y);
     bcol = intsmear(subpix-1.0,rsubpix, 0.63, coeffs_y);

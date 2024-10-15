@@ -12,5 +12,5 @@
  */
 
 void hs_main() {
-  uv = uv * 1.0001;
+  v_texCoord = v_texCoord * 1.0001;
 }

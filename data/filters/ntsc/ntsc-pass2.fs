@@ -3,7 +3,7 @@ uniform float MonitorGamma; // 2.2
 uniform int Phases; // 3 (256px, Nintendo consoles) or 2 (320px, everything else)
 
 #define fetch_offset(offset, one_x) \
-  hs_texture(uv + vec2((offset) * (one_x), 0.0)).xyz
+  hs_texture(v_texCoord + vec2((offset) * (one_x), 0.0)).xyz
 
 #pragma format R8G8B8A8_SRGB
 
@@ -160,7 +160,7 @@ vec4 hs_main() {
     signal += sums * vec3(luma_filter[i], chroma_filter[i], chroma_filter[i]);
   }
 
-  signal += hs_texture(uv).xyz *
+  signal += hs_texture(v_texCoord).xyz *
             vec3(luma_filter[taps], chroma_filter[taps], chroma_filter[taps]);
 
   vec3 rgb = yiq2rgb(signal);

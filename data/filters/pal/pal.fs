@@ -226,5 +226,5 @@ vec3 monitor(vec2 p)
 }
 
 vec4 hs_main() {
-  return vec4(monitor(uv), 1.);
+  return vec4(monitor(v_texCoord), 1.);
 }

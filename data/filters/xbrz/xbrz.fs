@@ -84,8 +84,8 @@ vec4 hs_main() {
   //                       -|x|x|x|-
 
   vec2 scale = u_outputSize.xy / u_inputSize;
-  vec2 pos = fract(uv * u_inputSize) - vec2(0.5, 0.5);
-  vec2 coord = uv - pos / u_inputSize;
+  vec2 pos = fract(v_texCoord * u_inputSize) - vec2(0.5, 0.5);
+  vec2 coord = v_texCoord - pos / u_inputSize;
 
   vec3 A = P(-1.,-1.);
   vec3 B = P( 0.,-1.);

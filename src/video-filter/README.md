@@ -96,7 +96,7 @@ uniform int u_phase; // A number that gets incremented every frame
 # Default fragment shader inputs:
 
 ```glsl
-vec2 uv; // Texture coords in [0-1] range
+vec2 v_texCoord; // Texture coords in [0-1] range
 ```
 
 # Helper functions

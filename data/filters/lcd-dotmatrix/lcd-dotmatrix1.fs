@@ -41,8 +41,8 @@ float calculatePixelOpacity(vec2 pos) {
 }
 
 vec4 hs_main() {
-  vec2 pos = uv * integerSize;
-  vec2 posWithinPixel = mod(uv * integerSize, pixelSize);
+  vec2 pos = v_texCoord * integerSize;
+  vec2 posWithinPixel = mod(v_texCoord * integerSize, pixelSize);
 
   float pixelOpacity = calculatePixelOpacity(pos);
   float gridOpacity = 0.0;
