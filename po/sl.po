@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-14 19:36+0000\n"
-"PO-Revision-Date: 2024-10-14 22:25+0200\n"
+"POT-Creation-Date: 2024-10-14 21:10+0000\n"
+"PO-Revision-Date: 2024-10-15 21:22+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -2193,16 +2193,16 @@ msgid "Composite"
 msgstr "Kompozitno"
 
 #: src/video-filter/video-filter-model.vala:22
-msgid "Nearest"
-msgstr "Najbližji"
-
-#: src/video-filter/video-filter-model.vala:23
 msgid "Anti-Aliased"
 msgstr "Z glajenimi robovi"
 
+#: src/video-filter/video-filter-model.vala:23
+msgid "Sharp"
+msgstr "Ostro"
+
 #: src/video-filter/video-filter-model.vala:24
-msgid "Bicubic"
-msgstr "Bikubično"
+msgid "Blurry"
+msgstr "Neostro"
 
 #: src/video-filter/video-filter-model.vala:25
 msgid "Smooth"
