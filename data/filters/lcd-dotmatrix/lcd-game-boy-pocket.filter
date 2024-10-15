@@ -11,8 +11,8 @@ Filter=nearest
 Vertex=lcd-dotmatrix1.vs
 Fragment=lcd-dotmatrix1.fs
 Uniform GridStrength=0.25
-Uniform MinInputLuminance=0.31352941176470583
-Uniform MaxInputLuminance=0.7178431372549018
+Uniform MinInputLuminance=0.19227450980392158
+Uniform MaxInputLuminance=0.4254117647058823
 Uniform Gamma=1.0
 
 [Pass 2]
@@ -20,7 +20,7 @@ Filter=linear
 Wrap=edge
 Vertex=lcd-dotmatrix2.vs
 Fragment=lcd-dotmatrix2.fs
-# #b9d2af, #a8c3a0, #4c5445
-Uniform BackgroundColor=vec3(0.7254901960784313, 0.8235294117647058, 0.6862745098039216)
-Uniform LightForegroundColor=vec3(0.6588235294117647, 0.7647058823529411, 0.6274509803921569)
-Uniform DarkForegroundColor=vec3(0.2980392156862745, 0.32941176470588235, 0.27058823529411763)
+# #61784e, #61784e, #263a1f
+Uniform BackgroundColor=vec3(0.3803921568627451, 0.47058823529411764, 0.3058823529411765)
+Uniform LightForegroundColor=vec3(0.3803921568627451, 0.47058823529411764, 0.3058823529411765)
+Uniform DarkForegroundColor=vec3(0.14901960784313725, 0.22745098039215686, 0.12156862745098039)
