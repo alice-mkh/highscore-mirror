@@ -111,14 +111,14 @@ uniform mat4 u_mvp; // The transform matrix for this screen
 ## Inputs
 
 ```glsl
-_IN_ vec2 position; // Vertex position
-_IN_ vec2 texCoord; // Texture coordinates in [0-1] range
+in vec2 position; // Vertex position
+in vec2 texCoord; // Texture coordinates in [0-1] range
 ```
 
 ## Outputs
 
 ```glsl
-_OUT_ vec2 v_texCoord; // Texture coordinates in [0-1] range
+out vec2 v_texCoord; // Texture coordinates in [0-1] range
 ```
 
 ## Minimal implementation
@@ -144,7 +144,7 @@ from `hs_main()`, though it's rarely needed.
 ## Inputs:
 
 ```glsl
-_IN_ vec2 v_texCoord; // Texture coordinates in [0-1] range
+in vec2 v_texCoord; // Texture coordinates in [0-1] range
 ```
 
 # Helper functions

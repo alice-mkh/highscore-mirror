@@ -9,7 +9,7 @@
 // LightForegroundColor (opacity 0), while BackgroundColor will be used for the
 // grid lines
 
-_IN_ vec2 integerSize;
+in vec2 integerSize;
 
 uniform vec3 BackgroundColor;
 uniform vec3 LightForegroundColor;

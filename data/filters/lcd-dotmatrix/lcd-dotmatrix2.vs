@@ -3,7 +3,7 @@
 // This shader emulates a monochrome LCD screen
 // License: GPL-3.0-or-later
 
-_OUT_ vec2 integerSize;
+out vec2 integerSize;
 
 void hs_main() {
   float scaleFactor = max(floor((u_outputSize.y + 1.0) / u_originalSize.y), 1.0);

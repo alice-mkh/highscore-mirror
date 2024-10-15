@@ -7,9 +7,9 @@
 // R and G channels representing opacity of the current pixel and the grid line
 // intensity respectively
 
-_IN_ vec2 integerSize;
-_IN_ vec2 pixelSize;
-_IN_ float scaleFactor;
+in vec2 integerSize;
+in vec2 pixelSize;
+in float scaleFactor;
 
 // Input may be monochrome or colored, the shader will convert it to monochrome
 // according to the NTSC luminance formula. You can specify the minimum and

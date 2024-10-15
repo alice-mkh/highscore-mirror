@@ -8,7 +8,7 @@ uniform int Phases;        // 3 (256px, Nintendo consoles) or 2 (320px, everythi
 
 #pragma format R8G8B8A8_SRGB
 
-_IN_ vec2 pix_no;
+in vec2 pix_no;
 
 const mat3 yiq_mat = mat3(
   0.2989, 0.5870, 0.1140,
