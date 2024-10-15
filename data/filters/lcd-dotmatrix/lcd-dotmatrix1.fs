@@ -1,9 +1,24 @@
+// Dotmatrix shader
+// Author: Alice Mikhaylenko
+// This shader emulates a monochrome LCD screen
+// License: GPL-3.0-or-later
+
+// The first pass returns an intermediate image, integer scaled and with
+// R and G channels representing opacity of the current pixel and the grid line
+// intensity respectively
+
 _IN_ vec2 integerSize;
 _IN_ vec2 pixelSize;
-_IN_ float viewportPixelSize;
+_IN_ float scaleFactor;
 
+// Input may be monochrome or colored, the shader will convert it to monochrome
+// according to the NTSC luminance formula. You can specify the minimum and
+// maximum luminance that everything will get mapped into. This can be useful
+// when the input already has a palette applied to it that needs to be undone
+// first.
 uniform float MinInputLuminance;
 uniform float MaxInputLuminance;
+
 uniform float Gamma;
 uniform float GridStrength;
 
@@ -14,11 +29,11 @@ float calculatePixelOpacity(vec2 pos) {
 
   vec3 color = hs_texture(pixelCenter / integerSize).rgb;
 
-  float luminance = 0.3 * color.r + 0.59 * color.g + 0.11 * color.b;
+  float luminance = 0.299 * color.r + 0.587 * color.g + 0.114 * color.b;
 
+  luminance = clamp(luminance, MinInputLuminance, MaxInputLuminance);
   luminance = (luminance - MinInputLuminance) / (MaxInputLuminance - MinInputLuminance);
 
-  // Game Boy pixels are dark rather than light
   float opacity = 1.0 - luminance;
   opacity = pow(opacity, 1.0 / Gamma);
 
@@ -33,12 +48,11 @@ vec4 hs_main() {
   float gridOpacity = 0.0;
 
   if (floor(posWithinPixel.x) < 0.5 || floor(posWithinPixel.y) < 0.5) {
-    float gridMultiplier = min(viewportPixelSize / FULL_SIZE, 1.0);
+    // When the output is small the lines will get thicker; compensate for that
+    float gridMultiplier = min(scaleFactor / FULL_SIZE, 1.0);
 
     gridOpacity = mix(0.0, GridStrength, gridMultiplier);
   }
 
-  float totalOpacity = pixelOpacity * (1.0 - gridOpacity);
-
-  return vec4(pixelOpacity, gridOpacity, totalOpacity, 0.0);
+  return vec4(pixelOpacity, gridOpacity, 0.0, 0.0);
 }

@@ -1,3 +1,8 @@
+// Dotmatrix shader
+// Author: Alice Mikhaylenko
+// This shader emulates a monochrome LCD screen
+// License: GPL-3.0-or-later
+
 _OUT_ vec2 integerSize;
 
 void hs_main() {
