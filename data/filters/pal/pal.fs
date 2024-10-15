@@ -132,7 +132,7 @@ float coss(float x)
 
 vec3 monitor(vec2 p)
 {
-   vec2 size = u_inputSize;
+   vec2 size = u_inputSize.xy;
   // align vertical coord to center of texel
   vec2 uv = vec2(
 #ifdef COMPENSATE_WIDTH

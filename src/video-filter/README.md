@@ -88,10 +88,12 @@ Sources=https://example.org;
 These uniforms are always available both from the vertex and fragment shader.
 
 ```glsl
-uniform vec2 u_originalSize; // Size of the original texture
-uniform vec2 u_inputSize; // Input size for this pass
-uniform vec2 u_outputSize; // Output size for this pass
-uniform vec2 u_viewportSize; // Final viewport size after the last pass
+// All of the following vectors contain the following values:
+// width, height, 1.0 / width, 1.0 / height
+uniform vec4 u_originalSize; // Size of the original texture
+uniform vec4 u_inputSize; // Input size for this pass
+uniform vec4 u_outputSize; // Output size for this pass
+uniform vec4 u_viewportSize; // Final viewport size after the last pass
 uniform int u_phase; // A number that gets incremented every frame
 ```
 

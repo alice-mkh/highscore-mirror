@@ -12,7 +12,7 @@ uniform bool BGR;           // false
 
 vec4 get_texel(vec2 coord)
 {
-    return hs_texture((coord + vec2(0.5, 0.5)) / u_inputSize);
+    return hs_texture((coord + vec2(0.5, 0.5)) * u_inputSize.zw);
 }
 
 float intsmear_func(float z, float coeffs[7])

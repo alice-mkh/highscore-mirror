@@ -369,19 +369,39 @@ public class Highscore.VideoFilter : Object {
             shader.set_uniform_float ("u_opacity", 1.0f);
         }
 
-        Graphene.Vec2 size = {};
+        Graphene.Vec4 size = {};
 
-        size.init (screen_data.framebuffer.width, screen_data.framebuffer.height);
-        shader.set_uniform_vec2 ("u_originalSize", size);
+        size.init (
+            screen_data.framebuffer.width,
+            screen_data.framebuffer.height,
+            1.0f / screen_data.framebuffer.width,
+            1.0f / screen_data.framebuffer.height
+        );
+        shader.set_uniform_vec4 ("u_originalSize", size);
 
-        size.init (pass_screen_data.input_width, pass_screen_data.input_height);
-        shader.set_uniform_vec2 ("u_inputSize", size);
+        size.init (
+            pass_screen_data.input_width,
+            pass_screen_data.input_height,
+            1.0f / pass_screen_data.input_width,
+            1.0f / pass_screen_data.input_height
+        );
+        shader.set_uniform_vec4 ("u_inputSize", size);
 
-        size.init (pass_screen_data.output_width, pass_screen_data.output_height);
-        shader.set_uniform_vec2 ("u_outputSize", size);
+        size.init (
+            pass_screen_data.output_width,
+            pass_screen_data.output_height,
+            1.0f / pass_screen_data.output_width,
+            1.0f / pass_screen_data.output_height
+        );
+        shader.set_uniform_vec4 ("u_outputSize", size);
 
-        size.init (screen_data.output_width, screen_data.output_height);
-        shader.set_uniform_vec2 ("u_viewportSize", size);
+        size.init (
+            screen_data.output_width,
+            screen_data.output_height,
+            1.0f / screen_data.output_width,
+            1.0f / screen_data.output_height
+        );
+        shader.set_uniform_vec4 ("u_viewportSize", size);
 
         shader.set_uniform_int ("u_phase", pass_data.phase);
 

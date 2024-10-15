@@ -73,17 +73,17 @@ vec4 hs_main() {
 #endif
   // Of all the pixels that are mapped onto the texel we are
   // currently rendering, which pixel are we currently rendering?
-  vec2 ratio_scale = xy * u_inputSize - 0.5;
+  vec2 ratio_scale = xy * u_inputSize.xy - 0.5;
   vec2 uv_ratio = fract(ratio_scale/Downscale);
 
   // Snap to the center of the underlying texel.
-  xy = (floor(ratio_scale) + 0.5) / u_inputSize;
+  xy = (floor(ratio_scale) + 0.5) / u_inputSize.xy;
   xy.x = xblur;
   // Calculate the effective colour of the current and next
   // scanlines at the horizontal location of the current pixel.
   vec4 col  = hs_texture(xy);
   col=pow(col,vec4(InputGamma));
-  vec4 col2 = hs_texture(xy + vec2(0.0, 1.0 / u_inputSize.y));
+  vec4 col2 = hs_texture(xy + vec2(0.0, u_inputSize.w));
   col2=pow(col2,vec4(InputGamma));
 
   // Calculate the influence of the current and next scanlines on
@@ -92,7 +92,7 @@ vec4 hs_main() {
   vec4 weights2 = scanlineWeights(1.0 - uv_ratio.y, col2);
 
   vec3 mul_res  = (col * weights + col2 * weights2).rgb;
-  vec2 fragCoord = v_texCoord*u_outputSize;
+  vec2 fragCoord = v_texCoord*u_outputSize.xy;
 
   if (!Monochrome) {
     // dot-mask emulation:
