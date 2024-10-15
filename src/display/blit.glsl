@@ -1,50 +1,47 @@
-#ifdef CORE
-#  define _OUT_ out
-#  define _IN_ in
-#else
-#  define _OUT_ varying
+#ifndef CORE
+#  define out varying
 
 #  ifdef VERTEX
-#    define _IN_ attribute
+#    define in attribute
 #  else
-#    define _IN_ varying
+#    define in varying
 #  endif
 
 #  define texture texture2D
 #endif
 
-#if !defined(LEGACY)
+#ifndef LEGACY
 precision mediump float;
 #endif
 
 #ifdef VERTEX
 
-_IN_ vec2 position;
-_IN_ vec2 texCoord;
+in vec2 position;
+in vec2 texCoord;
 
-_OUT_ vec2 uv;
+out vec2 v_texCoord;
 
 void main() {
-  uv = texCoord;
+  v_texCoord = texCoord;
 
-  gl_Position = vec4(position.x * 2.0 - 1.0, position.y * 2.0 - 1.0, 0.0, 1.0);
+  gl_Position = vec4(position * 2.0 - 1.0, 0.0, 1.0);
 }
 
 #else // FRAGMENT
 
-_IN_ vec2 uv;
+in vec2 v_texCoord;
 
 #ifdef CORE
-_OUT_ vec4 outputColor;
+out vec4 outputColor;
 #endif
 
 uniform sampler2D u_texture;
 
 void main() {
 #ifdef CORE
-  outputColor = texture(u_texture, uv);
+  outputColor = texture(u_texture, v_texCoord);
 #else
-  gl_FragColor = texture(u_texture, uv);
+  gl_FragColor = texture(u_texture, v_texCoord);
 #endif
 }
 
