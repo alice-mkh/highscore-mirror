@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-13 23:34+0000\n"
-"PO-Revision-Date: 2024-10-14 22:22+0300\n"
+"POT-Creation-Date: 2024-10-14 21:10+0000\n"
+"PO-Revision-Date: 2024-10-15 21:18+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -28,7 +28,7 @@ msgid "Lists custom palettes for use in Game Boy games."
 msgstr "Виводить список нетипових палітр для використання в іграх Game Boy."
 
 #: data/platforms/game-boy.gschema.xml:23
-#: data/app.drey.Highscore.gschema.xml:62
+#: data/app.drey.Highscore.gschema.xml:73
 #: src/gamepad/gamepad-mapping-view.ui:12
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
 msgid "Name"
@@ -159,7 +159,6 @@ msgstr ""
 
 #: data/platforms/nintendo-ds.gschema.xml:39
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
-#| msgid "Gray Colors"
 msgid "Original DS Colors"
 msgstr "Оригінальні кольори DS"
 
@@ -229,77 +228,91 @@ msgstr ""
 "game;videogame;video game;player;retro;гра;відеогра;відео;гравець;програвач;"
 "ретро;застарілі;"
 
-#: data/app.drey.Highscore.gschema.xml:6
+#: data/app.drey.Highscore.gschema.xml:12
 msgid "Library Directory"
 msgstr "Каталог бібліотек"
 
-#: data/app.drey.Highscore.gschema.xml:7
+#: data/app.drey.Highscore.gschema.xml:13
 msgid "The directory containing the game library."
 msgstr "Каталог, у якому міститься бібліотека ігор."
 
-#: data/app.drey.Highscore.gschema.xml:11
+#: data/app.drey.Highscore.gschema.xml:17
 #: src/preferences/preferences-general-page.ui:34
 msgid "Show Empty Platforms"
 msgstr "Показувати порожні платформи"
 
-#: data/app.drey.Highscore.gschema.xml:12
+#: data/app.drey.Highscore.gschema.xml:18
 msgid "Whether to show platforms with no found games in the sidebar."
 msgstr ""
 "Визначає, чи слід показувати платформи, для яких не знайдено ігор, на бічній "
 "панелі."
 
-#: data/app.drey.Highscore.gschema.xml:16
+#: data/app.drey.Highscore.gschema.xml:22
 #: src/preferences/preferences-general-page.ui:45
 msgid "Pause When Inactive"
 msgstr "Призупиняти при бездіяльності"
 
-#: data/app.drey.Highscore.gschema.xml:17
+#: data/app.drey.Highscore.gschema.xml:23
 msgid "Whether to pause the game when the window is not focused."
 msgstr "Визначає, чи слід призупиняти гру, якщо вікно втратило фокусування."
 
-#: data/app.drey.Highscore.gschema.xml:21
+#: data/app.drey.Highscore.gschema.xml:27
 #: src/preferences/preferences-general-page.ui:51
 msgid "Load State on Startup"
 msgstr "Завантажувати стан при запуску"
 
-#: data/app.drey.Highscore.gschema.xml:22
+#: data/app.drey.Highscore.gschema.xml:28
 msgid "Whether to load the last save state when starting a game."
 msgstr ""
 "Визначає, чи слід завантажувати останній збережений стан при запуску гри."
 
-#: data/app.drey.Highscore.gschema.xml:26
+#: data/app.drey.Highscore.gschema.xml:32
 #: src/snapshot/snapshot-manager.vala:181 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "Автозбереження"
 
-#: data/app.drey.Highscore.gschema.xml:27
+#: data/app.drey.Highscore.gschema.xml:33
 msgid "Whether to automatically take a snapshot every few minutes."
 msgstr "Визначає, чи слід робити знімок кожні декілька хвилин."
 
-#: data/app.drey.Highscore.gschema.xml:31
+#: data/app.drey.Highscore.gschema.xml:37
 msgid "Video Filter"
 msgstr "Відеофільтр"
 
-#: data/app.drey.Highscore.gschema.xml:32
+#: data/app.drey.Highscore.gschema.xml:38
 msgid "The filter used for the games."
 msgstr "Фільтр для ігор."
 
-#: data/app.drey.Highscore.gschema.xml:36
+#: data/app.drey.Highscore.gschema.xml:42
+#: src/preferences/preferences-general-page.ui:98
+#| msgid "Mode"
+msgid "TV Mode"
+msgstr "Режим ТБ"
+
+#: data/app.drey.Highscore.gschema.xml:43
+msgid ""
+"TV mode used for the Faithful filter. Every value other than 'monochrome' is "
+"treated as color for PAL."
+msgstr ""
+"Режим ТБ, який буде використано для фільтра Faithful. Усі значення, окрім"
+" «чорно-білий», буде оброблено як колір для PAL."
+
+#: data/app.drey.Highscore.gschema.xml:47
 #: src/preferences/preferences-input-page.ui:10
 #: src/welcome/welcome-gamepads-page.ui:12
 msgid "Gamepads"
 msgstr "Ігрові пульти"
 
-#: data/app.drey.Highscore.gschema.xml:37
+#: data/app.drey.Highscore.gschema.xml:48
 msgid "List of gamepads."
 msgstr "Список ігрових пультів."
 
-#: data/app.drey.Highscore.gschema.xml:41
+#: data/app.drey.Highscore.gschema.xml:52
 #: src/preferences/preferences-input-page.ui:39
 msgid "Controllers"
 msgstr "Контролери"
 
-#: data/app.drey.Highscore.gschema.xml:42
+#: data/app.drey.Highscore.gschema.xml:53
 msgid ""
 "Controllers for each player, as a string array. The possible values are: "
 "'auto', 'none', 'keyboard' or a gamepad's guid"
@@ -307,11 +320,11 @@ msgstr ""
 "Контролери для кожного гравця, як масив рядків. Можливі значення: «auto», "
 "«none», «keyboard» або guid ігрового пульта"
 
-#: data/app.drey.Highscore.gschema.xml:48
+#: data/app.drey.Highscore.gschema.xml:59
 msgid "Preferred Core"
 msgstr "Бажане ядро"
 
-#: data/app.drey.Highscore.gschema.xml:49
+#: data/app.drey.Highscore.gschema.xml:60
 msgid ""
 "The core to use for this platform. If set to \"auto\", selects the first "
 "available core."
@@ -319,42 +332,42 @@ msgstr ""
 "Ядро, яким слід скористатися для цієї платформи. Якщо встановлено значення "
 "«auto», буде вибрано перше доступне ядро."
 
-#: data/app.drey.Highscore.gschema.xml:55
+#: data/app.drey.Highscore.gschema.xml:66
 msgid "Interframe Blending"
 msgstr "Розмивання між кадрами"
 
-#: data/app.drey.Highscore.gschema.xml:56
+#: data/app.drey.Highscore.gschema.xml:67
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Визначає, чи слід імітувати подвоєння зображення для ігор, де воно "
 "використовувалося."
 
-#: data/app.drey.Highscore.gschema.xml:63
+#: data/app.drey.Highscore.gschema.xml:74
 msgid "Determines the gamepad's name."
 msgstr "Визначає назву ігрового пульта."
 
-#: data/app.drey.Highscore.gschema.xml:67
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Gamepad Type"
 msgstr "Тип ігрового пульта"
 
-#: data/app.drey.Highscore.gschema.xml:68
+#: data/app.drey.Highscore.gschema.xml:79
 msgid "Determines the gamepad layout and button labels."
 msgstr "Визначає розкладку ігрового пульта та мітки кнопок."
 
-#: data/app.drey.Highscore.gschema.xml:72
+#: data/app.drey.Highscore.gschema.xml:83
 msgid "Missing Controls"
 msgstr "Ел. керування, яких немає"
 
-#: data/app.drey.Highscore.gschema.xml:73
+#: data/app.drey.Highscore.gschema.xml:84
 msgid "Lists the controls missing from this gamepad."
 msgstr ""
 "Показує список елементів керування, яких немає на цьому ігровому пульті."
 
-#: data/app.drey.Highscore.gschema.xml:77
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Swap Select and Cancel"
 msgstr "Поміняти місцями «Вибрати» і «Скасувати»"
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:89
 msgid ""
 "Swap the select and cancel buttons. For example, with an XBox layout, use B "
 "as select and A as cancel"
@@ -362,107 +375,107 @@ msgstr ""
 "Поміняти місцями кнопки вибору і скасування. Наприклад, із розкладкою XBox "
 "використовувати B для вибору і A для скасовування"
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:95
 msgid "Main window maximized"
 msgstr "Головне вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:85
+#: data/app.drey.Highscore.gschema.xml:96
 msgid "Last maximized state for the main window."
 msgstr "Останній максимізований стан головного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:100
 msgid "Main window width"
 msgstr "Ширина головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:90
+#: data/app.drey.Highscore.gschema.xml:101
 msgid "Last width for the main window."
 msgstr "Остання ширина основного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:105
 msgid "Main window height"
 msgstr "Висота головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:95
+#: data/app.drey.Highscore.gschema.xml:106
 msgid "Last height for the main window."
 msgstr "Остання висота основного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:110
 msgid "Main window fullscreen"
 msgstr "Повноекранний режим для головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:100
+#: data/app.drey.Highscore.gschema.xml:111
 msgid "Whether the main window is fullscreen."
 msgstr "Визначає, чи слід розгортати головне вікно на увесь екран."
 
-#: data/app.drey.Highscore.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:115
 msgid "Secondary window maximized"
 msgstr "Вторинне вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:105
+#: data/app.drey.Highscore.gschema.xml:116
 msgid "Last maximized state for secondary windows."
 msgstr "Останній стан максимізації для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:120
 msgid "Secondary window width"
 msgstr "Ширина вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:110
+#: data/app.drey.Highscore.gschema.xml:121
 msgid "Last width for secondary windows."
 msgstr "Остання ширина для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:114
+#: data/app.drey.Highscore.gschema.xml:125
 msgid "Secondary window height"
 msgstr "Висота вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:115
+#: data/app.drey.Highscore.gschema.xml:126
 msgid "Last height for secondary windows."
 msgstr "Остання висота для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:119
+#: data/app.drey.Highscore.gschema.xml:130
 msgid "Secondary window fullscreen"
 msgstr "Повноекранний режим вторинних вікон"
 
-#: data/app.drey.Highscore.gschema.xml:120
+#: data/app.drey.Highscore.gschema.xml:131
 msgid "Whether the secondary window is fullscreen."
 msgstr "Визначає, чи слід розгортати вторинні вікна на увесь екран."
 
-#: data/app.drey.Highscore.gschema.xml:124
+#: data/app.drey.Highscore.gschema.xml:135
 msgid "Secondary window monitor"
 msgstr "Монітор вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:125
+#: data/app.drey.Highscore.gschema.xml:136
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Монітор, на якому розгортатимуться на увесь екран вторинні вікна."
 
-#: data/app.drey.Highscore.gschema.xml:129
+#: data/app.drey.Highscore.gschema.xml:140
 msgid "Standalone window maximized"
 msgstr "Окреме вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:130
+#: data/app.drey.Highscore.gschema.xml:141
 msgid "Last maximized state for standalone windows."
 msgstr "Останній стан максимізації для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:134
+#: data/app.drey.Highscore.gschema.xml:145
 msgid "Standalone window width"
 msgstr "Ширина окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:135
+#: data/app.drey.Highscore.gschema.xml:146
 msgid "Last width for standalone windows."
 msgstr "Остання ширина для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:139
+#: data/app.drey.Highscore.gschema.xml:150
 msgid "Standalone window height"
 msgstr "Висота окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:140
+#: data/app.drey.Highscore.gschema.xml:151
 msgid "Last height for standalone windows."
 msgstr "Остання висота для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:144
+#: data/app.drey.Highscore.gschema.xml:155
 msgid "Standalone window fullscreen"
 msgstr "Повноекранний режим для окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:145
+#: data/app.drey.Highscore.gschema.xml:156
 msgid "Whether the standalone window is fullscreen."
 msgstr ""
 "Визначає, чи слід використовувати повноекранний режим для окремого вікна."
@@ -476,13 +489,13 @@ msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:86
+#: src/platforms/platform-register.vala:87
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:346
+#: src/platforms/platform-register.vala:359
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -491,31 +504,31 @@ msgstr "Famicom Disk System"
 #: src/platforms/game-boy/palette/game-boy-palette.vala:13
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
 #: src/platforms/game-boy/game-boy-properties.ui:30
-#: src/platforms/platform-register.vala:112
+#: src/platforms/platform-register.vala:114
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
-#: src/platforms/platform-register.vala:130
+#: src/platforms/platform-register.vala:132
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:143
+#: src/platforms/platform-register.vala:145
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:15
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:154
+#: src/platforms/platform-register.vala:157
 msgid "Master System"
 msgstr "Master System"
 
 #: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:166
+#: src/platforms/platform-register.vala:170
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -523,42 +536,42 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:184
+#: src/platforms/platform-register.vala:189
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:200
+#: src/platforms/platform-register.vala:206
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:19
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
-#: src/platforms/platform-register.vala:214
+#: src/platforms/platform-register.vala:221
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:230
+#: src/platforms/platform-register.vala:237
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:359
+#: src/platforms/platform-register.vala:372
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:264
+#: src/platforms/platform-register.vala:273
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:288
+#: src/platforms/platform-register.vala:299
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -567,17 +580,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:303
+#: src/platforms/platform-register.vala:315
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:313
+#: src/platforms/platform-register.vala:326
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:326
+#: src/platforms/platform-register.vala:339
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -1096,7 +1109,7 @@ msgstr "L1"
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:142 src/platforms/platform-register.vala:249
+#: src/gamepad/gamepad-type.vala:142 src/platforms/platform-register.vala:257
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1409,6 +1422,7 @@ msgid "Color"
 msgstr "Кольоровий"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:32
+#: src/video-filter/tv-mode.vala:40
 msgid "Black & White"
 msgstr "Чорно-білий"
 
@@ -1687,7 +1701,6 @@ msgid "_Enable Border"
 msgstr "_Увімкнути межу"
 
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
-#| msgid "Back"
 msgid "Backlight"
 msgstr "Підсвічування"
 
@@ -1823,7 +1836,6 @@ msgid "Separate Windows"
 msgstr "Окремі вікна"
 
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
-#| msgid "Darken and desaturate colors to emulate Nintendo DS screens"
 msgid "Desaturate colors to emulate the original Nintendo DS screens"
 msgstr ""
 "Знизити насиченість кольорів, щоб імітувати оригінальні екрани DS Nintendo"
@@ -1978,7 +1990,7 @@ msgstr "Обертати до альбомної"
 msgid "Rotate to Portrait"
 msgstr "Обертати до книжкової"
 
-#: src/platforms/platform-register.vala:97
+#: src/platforms/platform-register.vala:99
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
@@ -1986,7 +1998,7 @@ msgstr "Atari Lynx"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:192
+#: src/platforms/platform-register.vala:197
 msgid "nes"
 msgstr "nes"
 
@@ -1994,11 +2006,11 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:238
+#: src/platforms/platform-register.vala:245
 msgid "turbografx-16"
 msgstr "turbografx-16"
 
-#: src/platforms/platform-register.vala:274
+#: src/platforms/platform-register.vala:284
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
@@ -2080,12 +2092,12 @@ msgstr "Відео"
 msgid "Filter"
 msgstr "Фільтр"
 
-#: src/preferences/preferences-general-page.vala:50
+#: src/preferences/preferences-general-page.vala:63
 #: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "Виберіть теку бібліотеки"
 
-#: src/preferences/preferences-general-page.vala:62
+#: src/preferences/preferences-general-page.vala:75
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Не вдалося вибрати теку бібліотеки: %s"
@@ -2181,21 +2193,35 @@ msgstr "%-e %b %X"
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
 
-#: src/video-filter/video-filter-model.vala:22
-msgid "Nearest"
-msgstr "Найближче"
+#: src/video-filter/tv-mode.vala:36
+#| msgid "Video"
+msgid "S-Video"
+msgstr "S-відео"
 
-#: src/video-filter/video-filter-model.vala:23
+#: src/video-filter/tv-mode.vala:38
+msgid "Composite"
+msgstr "Суміщення"
+
+#: src/video-filter/video-filter-model.vala:22
 msgid "Anti-Aliased"
 msgstr "Згладжування"
 
+#: src/video-filter/video-filter-model.vala:23
+#| msgid "Share"
+msgid "Sharp"
+msgstr "Різкість"
+
 #: src/video-filter/video-filter-model.vala:24
-msgid "Bicubic"
-msgstr "Бікубічне"
+msgid "Blurry"
+msgstr "Розмитість"
 
 #: src/video-filter/video-filter-model.vala:25
 msgid "Smooth"
 msgstr "Згладжування"
+
+#: src/video-filter/video-filter-model.vala:26
+msgid "Faithful"
+msgstr "Faithful"
 
 #: src/welcome/welcome-dialog.ui:22
 msgid "Previous"
@@ -2330,6 +2356,12 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:149
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Nearest"
+#~ msgstr "Найближче"
+
+#~ msgid "Bicubic"
+#~ msgstr "Бікубічне"
 
 #~ msgid "Correct GBC Colors"
 #~ msgstr "Виправити кольори GBC"
