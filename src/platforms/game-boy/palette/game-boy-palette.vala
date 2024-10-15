@@ -9,7 +9,7 @@ namespace Highscore.GameBoy.Palette {
 
     // Values copied from mGBA
     private const SimplePaletteInfo[] SIMPLE_PALETTES = {
-        {{ 0xF8F8F8, 0xA8A8A8, 0x505050, 0x000000 }, "grayscale", N_("Grayscale") },
+        {{ 0xFFFFFF, 0xAAAAAA, 0x555555, 0x000000 }, "grayscale", N_("Grayscale") },
         {{ 0x88A048, 0x486830, 0x284020, 0x182808 }, "dmg",       N_("Game Boy") },
         {{ 0xA0B0A0, 0x809880, 0x486050, 0x182820 }, "pocket",    N_("Game Boy Pocket") },
         {{ 0x78F0F8, 0x58E0E0, 0x18B0A8, 0x007870 }, "light",     N_("Game Boy Light") },
