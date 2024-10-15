@@ -408,6 +408,30 @@ public class Highscore.VideoFilter : Object {
                 shader.set_uniform_float (key, val);
             }
         }
+
+        if (desc.vec2_uniforms != null) {
+            foreach (var key in desc.vec2_uniforms.get_keys ()) {
+                Graphene.Vec2 val = desc.vec2_uniforms[key];
+
+                shader.set_uniform_vec2 (key, val);
+            }
+        }
+
+        if (desc.vec3_uniforms != null) {
+            foreach (var key in desc.vec3_uniforms.get_keys ()) {
+                Graphene.Vec3 val = desc.vec3_uniforms[key];
+
+                shader.set_uniform_vec3 (key, val);
+            }
+        }
+
+        if (desc.vec4_uniforms != null) {
+            foreach (var key in desc.vec4_uniforms.get_keys ()) {
+                Graphene.Vec4 val = desc.vec4_uniforms[key];
+
+                shader.set_uniform_vec4 (key, val);
+            }
+        }
     }
 
     public void end_render (int pass, int screen) requires (realized) {

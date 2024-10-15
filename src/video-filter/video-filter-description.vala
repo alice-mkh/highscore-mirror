@@ -5,6 +5,7 @@ public errordomain Highscore.VideoFilterError {
     MISSING_NAME,
     INVALID_PASSES,
     INVALID_DIMENSION,
+    INVALID_VECTOR,
     INVALID_FILTER_MODE,
     INVALID_WRAP_MODE,
     INVALID_FORMAT,
@@ -16,6 +17,10 @@ public errordomain Highscore.VideoFilterError {
 
 public class Highscore.VideoFilterDescription : Object {
     private static Regex? dimension_regex = null;
+    private static Regex? vec2_regex = null;
+    private static Regex? vec3_regex = null;
+    private static Regex? vec4_regex = null;
+    private const string FLOAT_REGEX = "(-?[0-9]+\\.[0-9]+)";
 
     private const VideoFilterDimensionType DEFAULT_DIMENSION = FILL;
     private const GLFilterMode DEFAULT_FILTER = NEAREST;
@@ -50,6 +55,9 @@ public class Highscore.VideoFilterDescription : Object {
         HashTable<string, float?> float_uniforms;
         HashTable<string, int?> int_uniforms;
         HashTable<string, bool?> bool_uniforms;
+        HashTable<string, Graphene.Vec2?> vec2_uniforms;
+        HashTable<string, Graphene.Vec3?> vec3_uniforms;
+        HashTable<string, Graphene.Vec4?> vec4_uniforms;
     }
 
     public VideoFilterDescription (File dir, string name) throws VideoFilterError {
@@ -247,6 +255,9 @@ public class Highscore.VideoFilterDescription : Object {
         ret.float_uniforms = new HashTable<string, float?> (str_hash, str_equal);
         ret.int_uniforms = new HashTable<string, int?> (str_hash, str_equal);
         ret.bool_uniforms = new HashTable<string, bool?> (str_hash, str_equal);
+        ret.vec2_uniforms = new HashTable<string, Graphene.Vec2?> (str_hash, str_equal);
+        ret.vec3_uniforms = new HashTable<string, Graphene.Vec3?> (str_hash, str_equal);
+        ret.vec4_uniforms = new HashTable<string, Graphene.Vec4?> (str_hash, str_equal);
 
         var keys = keyfile.get_keys (group_name);
 
@@ -284,8 +295,29 @@ public class Highscore.VideoFilterDescription : Object {
             } catch (Error e) {
             }
 
+            if (str_value.has_prefix ("vec2")) {
+                var vec = parse_vec2 (str_value);
+
+                ret.vec2_uniforms[param_name] = vec;
+                continue;
+            }
+
+            if (str_value.has_prefix ("vec3")) {
+                var vec = parse_vec3 (str_value);
+
+                ret.vec3_uniforms[param_name] = vec;
+                continue;
+            }
+
+            if (str_value.has_prefix ("vec4")) {
+                var vec = parse_vec4 (str_value);
+
+                ret.vec4_uniforms[param_name] = vec;
+                continue;
+            }
+
             throw new VideoFilterError.INVALID_UNIFORM (
-                "Uniform %s for pass %d has invalid value: %s", key, i + 1, str_value
+                "Uniform %s for pass %d has invalid value: %s", param_name, i + 1, str_value
             );
         }
 
@@ -332,6 +364,122 @@ public class Highscore.VideoFilterDescription : Object {
             return value / 100.0f;
 
         return value;
+    }
+
+    private Graphene.Vec2 parse_vec2(string str) throws VideoFilterError {
+        if (vec2_regex == null) {
+            try {
+                vec2_regex = new Regex (
+                    "^vec2\\(\\s*" +
+                        FLOAT_REGEX + "\\s*,\\s*" +
+                        FLOAT_REGEX +
+                    "\\s*\\)$"
+                );
+            } catch (Error e) {
+                error ("Invalid regex: %s", e.message);
+            }
+        }
+
+        float x, y;
+
+        MatchInfo info;
+        if (vec2_regex.match (str, 0, out info)) {
+            string x_str = info.fetch (1);
+            string y_str = info.fetch (2);
+
+            x = float.parse (x_str);
+            y = float.parse (y_str);
+
+            print ("WTF? %f %f\n", x, y);
+        } else {
+            throw new VideoFilterError.INVALID_VECTOR (
+                "Invalid vec2: %s", str
+            );
+        }
+
+        Graphene.Vec2 ret = {};
+        ret.init (x, y);
+
+        return ret;
+    }
+
+    private Graphene.Vec3 parse_vec3(string str) throws VideoFilterError {
+        if (vec3_regex == null) {
+            try {
+                vec3_regex = new Regex (
+                    "^vec3\\(\\s*" +
+                        FLOAT_REGEX + "\\s*,\\s*" +
+                        FLOAT_REGEX + "\\s*,\\s*" +
+                        FLOAT_REGEX +
+                    "\\s*\\)$"
+                );
+            } catch (Error e) {
+                error ("Invalid regex: %s", e.message);
+            }
+        }
+
+        float x, y, z;
+
+        MatchInfo info;
+        if (vec3_regex.match (str, 0, out info)) {
+            string x_str = info.fetch (1);
+            string y_str = info.fetch (2);
+            string z_str = info.fetch (3);
+
+            x = float.parse (x_str);
+            y = float.parse (y_str);
+            z = float.parse (z_str);
+        } else {
+            throw new VideoFilterError.INVALID_VECTOR (
+                "Invalid vec3: %s", str
+            );
+        }
+
+        Graphene.Vec3 ret = {};
+        ret.init (x, y, z);
+
+        return ret;
+    }
+
+    private Graphene.Vec4 parse_vec4(string str) throws VideoFilterError {
+        if (vec4_regex == null) {
+            try {
+                vec4_regex = new Regex (
+                    "^vec4\\(\\s*" +
+                        FLOAT_REGEX + "\\s*,\\s*" +
+                        FLOAT_REGEX + "\\s*,\\s*" +
+                        FLOAT_REGEX + "\\s*,\\s*" +
+                        FLOAT_REGEX +
+                    "\\s*\\)$"
+                );
+            } catch (Error e) {
+                error ("Invalid regex: %s", e.message);
+            }
+        }
+
+        float x, y, z, w;
+
+        MatchInfo info;
+        if (vec4_regex.match (str, 0, out info)) {
+            string x_str = info.fetch (1);
+            string y_str = info.fetch (2);
+            string z_str = info.fetch (3);
+            string w_str = info.fetch (4);
+
+            x = float.parse (x_str);
+            y = float.parse (y_str);
+            z = float.parse (z_str);
+            w = float.parse (w_str);
+        } else {
+            throw new VideoFilterError.INVALID_VECTOR (
+                "Invalid vec4: %s", str
+            );
+        }
+
+        Graphene.Vec4 ret = {};
+        ret.init (x, y, z, w);
+
+        return ret;
     }
 
     public string read_file (string file_path) throws Error {
