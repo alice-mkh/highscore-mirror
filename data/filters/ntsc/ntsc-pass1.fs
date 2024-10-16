@@ -6,8 +6,6 @@ uniform int Phases;        // 3 (256px, Nintendo consoles) or 2 (320px, everythi
 
 #define PI 3.14159265
 
-#pragma format R8G8B8A8_SRGB
-
 in vec2 pix_no;
 
 const mat3 yiq_mat = mat3(

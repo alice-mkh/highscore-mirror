@@ -5,8 +5,6 @@ uniform int Phases; // 3 (256px, Nintendo consoles) or 2 (320px, everything else
 #define fetch_offset(offset, one_x) \
   hs_texture(v_texCoord + vec2((offset) * (one_x), 0.0)).xyz
 
-#pragma format R8G8B8A8_SRGB
-
 const mat3 yiq2rgb_mat = mat3(
   1.0, 0.956, 0.6210,
   1.0, -0.2720, -0.6474,
