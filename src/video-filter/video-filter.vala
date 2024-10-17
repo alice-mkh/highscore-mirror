@@ -50,9 +50,6 @@ public class Highscore.VideoFilter : Object {
     private class PassScreenData {
         public GLFramebuffer? framebuffer;
 
-        public int source_width;
-        public int source_height;
-
         public int output_width;
         public int output_height;
     }
@@ -241,9 +238,6 @@ public class Highscore.VideoFilter : Object {
             for (int j = 0; j < data.screens.length; j++) {
                 var screen = data.screens[j];
 
-                screen.source_width = (int) Math.ceil (widths[j]);
-                screen.source_height = (int) Math.ceil (heights[j]);
-
                 switch (desc.width_type) {
                     case FILL:
                         widths[j] = screen_sizes[j].output_width;
@@ -316,6 +310,24 @@ public class Highscore.VideoFilter : Object {
         data.shader.unbind ();
     }
 
+    private inline void bind_fb_texture (GLShader shader, int tex, string name, GLFramebuffer framebuffer) {
+        GLUtils.set_active_texture (tex);
+        framebuffer.bind_texture ();
+        shader.set_uniform_int (name, tex);
+
+        int width = framebuffer.width;
+        int height = framebuffer.height;
+
+        Graphene.Vec4 size = {};
+        size.init (width, height, 1.0f / width, 1.0f / height);
+        shader.set_uniform_vec4 (@"$(name)Size", size);
+    }
+
+    private inline void unbind_fb_texture (int tex, GLFramebuffer framebuffer) {
+        GLUtils.set_active_texture (tex);
+        framebuffer.unbind_texture ();
+    }
+
     public void start_render (int pass, int screen) requires (realized) {
         var screen_data = screens[screen];
         var desc = description.get_passes ()[pass];
@@ -323,19 +335,16 @@ public class Highscore.VideoFilter : Object {
         var pass_screen_data = pass_data.screens[screen];
         var shader = pass_data.shader;
 
-        GLUtils.set_active_texture (0);
-        screen_data.framebuffer.bind_texture ();
-        shader.set_uniform_int ("u_original", 0);
+        bind_fb_texture (shader, 0, "u_original", screen_data.framebuffer);
 
         if (pass > 0) {
-            GLUtils.set_active_texture (1);
             var prev_pass_data = passes[pass - 1];
             var prev_pass_screen_data = prev_pass_data.screens[screen];
-
-            prev_pass_screen_data.framebuffer.bind_texture ();
-            shader.set_uniform_int ("u_source", 1);
+            bind_fb_texture (
+                shader, 1, "u_source", prev_pass_screen_data.framebuffer
+            );
         } else {
-            shader.set_uniform_int ("u_source", 0);
+            bind_fb_texture (shader, 0, "u_source", screen_data.framebuffer);
         }
 
         if (pass_data.is_final) {
@@ -358,22 +367,6 @@ public class Highscore.VideoFilter : Object {
         }
 
         Graphene.Vec4 size = {};
-
-        size.init (
-            screen_data.framebuffer.width,
-            screen_data.framebuffer.height,
-            1.0f / screen_data.framebuffer.width,
-            1.0f / screen_data.framebuffer.height
-        );
-        shader.set_uniform_vec4 ("u_originalSize", size);
-
-        size.init (
-            pass_screen_data.source_width,
-            pass_screen_data.source_height,
-            1.0f / pass_screen_data.source_width,
-            1.0f / pass_screen_data.source_height
-        );
-        shader.set_uniform_vec4 ("u_sourceSize", size);
 
         size.init (
             pass_screen_data.output_width,
@@ -428,15 +421,12 @@ public class Highscore.VideoFilter : Object {
         var pass_screen_data = pass_data.screens[screen];
         var screen_data = screens[screen];
 
-        GLUtils.set_active_texture (0);
-        screen_data.framebuffer.unbind_texture ();
+        unbind_fb_texture (0, screen_data.framebuffer);
 
         if (pass > 0) {
-            GLUtils.set_active_texture (1);
             var prev_pass_data = passes[pass - 1];
             var prev_pass_screen_data = prev_pass_data.screens[screen];
-
-            prev_pass_screen_data.framebuffer.unbind_texture ();
+            unbind_fb_texture (1, prev_pass_screen_data.framebuffer);
         }
 
         GLUtils.set_active_texture (0);
