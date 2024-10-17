@@ -47,17 +47,13 @@ in vec2 v_texCoord;
 out vec4 outputColor;
 #endif
 
-uniform sampler2D u_textures[2];
-uniform int u_nTextures;
+uniform sampler2D u_texture;
 uniform float u_opacity;
 
 vec4 hs_main();
 
 vec4 hs_texture(vec2 uv) {
-  if (u_nTextures == 2)
-    return mix(texture(u_textures[0], uv), texture(u_textures[1], uv), 0.5);
-
-  return texture(u_textures[0], uv);
+  return texture(u_texture, uv);
 }
 
 void main() {

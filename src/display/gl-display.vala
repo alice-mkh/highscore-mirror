@@ -97,20 +97,38 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private class FrameData {
         public GLTexture texture;
         public GLFramebuffer[] framebuffers;
+        public GLFramebuffer[] blended_framebuffers;
 
-        public FrameData (GLTexture texture, int n) {
+        public FrameData (GLTexture texture, int n, bool blending) {
             this.texture = texture;
             framebuffers = {};
 
-            set_n_screens (n);
+            if (blending)
+                blended_framebuffers = {};
+
+            set_n_screens (n, blending);
         }
 
-        public void set_n_screens (int n) {
+        public void set_n_screens (int n, bool blending) {
             if (n > framebuffers.length) {
                 for (int i = framebuffers.length; i < n; i++)
                     framebuffers += new GLFramebuffer ();
             } else if (n < framebuffers.length) {
                 framebuffers = framebuffers[:n];
+            }
+
+            if (blending) {
+                if (blended_framebuffers == null)
+                    blended_framebuffers = {};
+
+                if (n > blended_framebuffers.length) {
+                    for (int i = blended_framebuffers.length; i < n; i++)
+                        blended_framebuffers += new GLFramebuffer ();
+                } else if (n < blended_framebuffers.length) {
+                    blended_framebuffers = blended_framebuffers[:n];
+                }
+            } else {
+                blended_framebuffers = null;
             }
         }
     }
@@ -123,6 +141,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private GLFramebuffer? history_framebuffer;
     private GLShader? history_shader;
     private FrameData? next_history_frame;
+
+    private GLShader? blend_shader;
 
     private bool frame_changed;
 
@@ -140,6 +160,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private bool filter_changed;
     private bool platform_filter_changed;
     private bool platform_filter_recreated;
+
+    private bool blending_changed;
 
     private VideoFilter video_filter;
     private VideoFilter? last_filter;
@@ -159,7 +181,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["video-filter-name"].connect (update_filter);
         notify["tv-mode"].connect (update_filter);
         notify["interframe-blending"].connect (() => {
-            will_clear_history = true;
+            blending_changed = true;
             queue_render ();
         });
         notify["top-inset"].connect (queue_render);
@@ -272,23 +294,41 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         screen_layout_animation.play ();
     }
 
+    private void update_history () {
+        int length = 0;
+
+        if (interframe_blending)
+            length++;
+
+        set_history_length (length);
+    }
+
+    private void set_history_length (int length) {
+        if (frame_history.length == length)
+            return;
+
+        if (length < frame_history.length) {
+            frame_history = frame_history[:length];
+            return;
+        }
+
+        int n = length - frame_history.length;
+        for (int i = 0; i < n; i++)
+            frame_history += null;
+    }
+
     private void clear_history () {
         if (frame_history.length > 0 && frame_history[0] == null)
             return;
 
-        int length = interframe_blending ? 1 : 0;
+        for (int i = 0; i < frame_history.length; i++)
+            frame_history = null;
 
-        if (length == 0 && frame_history.length == 0)
-            return;
-
-        frame_history = {};
-
-        for (int i = 0; i < length; i++)
-            frame_history += null;
+        update_history ();
     }
 
     private FrameData create_frame (GLTexture texture) {
-        var frame = new FrameData (texture, screens.length);
+        var frame = new FrameData (texture, screens.length, interframe_blending);
 
         if (video_filter != null) {
             for (int i = 0; i < screens.length; i++) {
@@ -305,6 +345,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     w, h, filter_mode, filter_mode, wrap_mode, RGBA8
                 );
                 frame.framebuffers[i].unbind ();
+
+                if (interframe_blending) {
+                    frame.blended_framebuffers[i].bind ();
+                    frame.blended_framebuffers[i].create_texture (
+                        w, h, filter_mode, filter_mode, wrap_mode, RGBA8
+                    );
+                    frame.blended_framebuffers[i].unbind ();
+                }
             }
 
             attach_buffers ();
@@ -336,7 +384,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             try {
                 history_shader = new GLShader (context, src);
             } catch (GLShaderError e) {
-                error ("Error in platform shader: %s", e.message);
+                error ("Error in the blit shader: %s", e.message);
             }
         }
 
@@ -357,7 +405,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             0, 0, history_framebuffer.width, history_framebuffer.height
         );
 
-        glClearColor (1.0f, 0.0f, 0.0f, 1.0f);
+        glClearColor (0.0f, 0.0f, 0.0f, 1.0f);
         glClear (GL_COLOR_BUFFER_BIT);
 
         element_buffer.draw ();
@@ -412,7 +460,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             2, 3, 0
         });
 
-        clear_history ();
+        update_history ();
 
         context_recreated = true;
     }
@@ -438,6 +486,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         frame_history = {};
         history_framebuffer = null;
         history_shader = null;
+
+        blend_shader = null;
 
         base.unrealize ();
     }
@@ -583,16 +633,67 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         platform_shader.unbind ();
     }
 
+    private void blend_frames (FrameData new_frame, FrameData old_frame) {
+        if (blend_shader == null) {
+            var src = ResourceUtils.load_to_string (
+                "/app/drey/Highscore/display/blend.glsl"
+            );
+
+            try {
+                blend_shader = new GLShader (context, src);
+            } catch (GLShaderError e) {
+                error ("Error in the blend shader: %s", e.message);
+            }
+        }
+
+        blend_shader.bind ();
+        blend_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
+        blend_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
+
+        for (int i = 0; i < new_frame.blended_framebuffers.length; i++) {
+            var target_fb = new_frame.blended_framebuffers[i];
+
+            GLUtils.set_active_texture (0);
+            old_frame.framebuffers[i].bind_texture ();
+            blend_shader.set_uniform_int ("u_frame1", 0);
+
+            GLUtils.set_active_texture (1);
+            new_frame.framebuffers[i].bind_texture ();
+            blend_shader.set_uniform_int ("u_frame2", 1);
+
+            target_fb.bind (GL_DRAW_FRAMEBUFFER);
+            glViewport (0, 0, target_fb.width, target_fb.height);
+
+            glClearColor (0.0f, 0.0f, 0.0f, 1.0f);
+            glClear (GL_COLOR_BUFFER_BIT);
+
+            element_buffer.draw ();
+
+            target_fb.unbind (GL_DRAW_FRAMEBUFFER);
+
+            GLUtils.set_active_texture (1);
+            new_frame.framebuffers[i].unbind ();
+
+            GLUtils.set_active_texture (0);
+            old_frame.framebuffers[i].unbind ();
+        }
+
+        blend_shader.unbind ();
+    }
+
     private void draw_frame () {
-        if ((screens_changed || context_recreated) && screens != null) {
+        if (blending_changed)
+            update_history ();
+
+        if ((screens_changed || context_recreated || blending_changed) && screens != null) {
             if (current_frame != null)
-                current_frame.set_n_screens (screens.length);
+                current_frame.set_n_screens (screens.length, interframe_blending);
 
             foreach (var frame in frame_history) {
                 if (frame == null)
                     continue;
 
-                frame.set_n_screens (screens.length);
+                frame.set_n_screens (screens.length, interframe_blending);
             }
         }
 
@@ -646,6 +747,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             current_frame.texture.height != last_height ||
             screens_changed ||
             filter_changed ||
+            blending_changed ||
             context_recreated) {
             last_width = current_frame.texture.width;
             last_height = current_frame.texture.height;
@@ -665,6 +767,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 );
                 current_frame.framebuffers[i].unbind ();
 
+                if (interframe_blending) {
+                    current_frame.blended_framebuffers[i].bind ();
+                    current_frame.blended_framebuffers[i].create_texture (
+                        w, h, filter_mode, filter_mode, wrap_mode, RGBA8
+                    );
+                    current_frame.blended_framebuffers[i].unbind ();
+                }
+
                 foreach (var frame in frame_history) {
                     if (frame == null)
                         continue;
@@ -674,6 +784,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                         w, h, filter_mode, filter_mode, wrap_mode, RGBA8
                     );
                     frame.framebuffers[i].unbind ();
+
+                    if (interframe_blending) {
+                        frame.blended_framebuffers[i].bind ();
+                        frame.blended_framebuffers[i].create_texture (
+                            w, h, filter_mode, filter_mode, wrap_mode, RGBA8
+                        );
+                        frame.blended_framebuffers[i].unbind ();
+                    }
                 }
             }
 
@@ -725,6 +843,21 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 if (frame_history.length > 0 && frame_history[0] != null)
                     draw_first_pass (frame_history[0], screens, layout_result);
             }
+
+            if (interframe_blending && frame_history.length > 0) {
+                if (frame_history[0] != null)
+                    blend_frames (current_frame, frame_history[0]);
+
+                if (blending_changed || screens_changed || platform_filter_changed ||
+                    context_recreated || framebuffers_recreated) {
+                    for (int i = 0; i < frame_history.length - 1; i++) {
+                        if (frame_history[i] == null || frame_history[i + 1] == null)
+                            continue;
+
+                        blend_frames (frame_history[i], frame_history[i + 1]);
+                    }
+                }
+            }
         }
 
         attach_buffers ();
@@ -775,22 +908,17 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             video_filter.set_mvp (indices[i], transform.to_matrix ());
             video_filter.set_opacity (indices[i], opacities[indices[i]]);
 
-            FrameData? prev_frame = null;
-
-            if (interframe_blending && frame_history.length > 0)
-                prev_frame = frame_history[0];
-
-            if (prev_frame != null) {
+            if (interframe_blending &&
+                frame_history.length > 0 &&
+                frame_history[0] != null) {
                 video_filter.set_input_framebuffers (
                     indices[i],
-                    current_frame.framebuffers[indices[i]],
-                    prev_frame.framebuffers[indices[i]]
+                    current_frame.blended_framebuffers[indices[i]]
                 );
             } else {
                 video_filter.set_input_framebuffers (
                     indices[i],
-                    current_frame.framebuffers[indices[i]],
-                    null
+                    current_frame.framebuffers[indices[i]]
                 );
             }
         }
@@ -821,6 +949,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         screens_changed = false;
         platform_filter_changed = false;
         platform_filter_recreated = false;
+        blending_changed = false;
         context_recreated = false;
         will_clear_history = false;
     }

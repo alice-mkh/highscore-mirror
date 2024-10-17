@@ -42,7 +42,6 @@ public class Highscore.VideoFilter : Object {
         public double opacity;
 
         public GLFramebuffer framebuffer;
-        public GLFramebuffer last_framebuffer;
 
         public int output_width;
         public int output_height;
@@ -324,30 +323,18 @@ public class Highscore.VideoFilter : Object {
         var pass_screen_data = pass_data.screens[screen];
         var shader = pass_data.shader;
 
+        GLUtils.set_active_texture (0);
+
         if (pass == 0) {
-            GLUtils.set_active_texture (0);
             screen_data.framebuffer.bind_texture ();
-
-            if (screen_data.last_framebuffer != null) {
-                GLUtils.set_active_texture (1);
-                screen_data.last_framebuffer.bind_texture ();
-
-                shader.set_uniform_int_array ("u_textures", { 0, 1 });
-                shader.set_uniform_int ("u_nTextures", 2);
-            } else {
-                shader.set_uniform_int_array ("u_textures", { 0, 0 });
-                shader.set_uniform_int ("u_nTextures", 1);
-            }
         } else {
             var prev_pass_data = passes[pass - 1];
             var prev_pass_screen_data = prev_pass_data.screens[screen];
 
-            GLUtils.set_active_texture (0);
             prev_pass_screen_data.framebuffer.bind_texture ();
-
-            shader.set_uniform_int_array ("u_textures", { 0, 0 });
-            shader.set_uniform_int ("u_nTextures", 1);
         }
+
+        shader.set_uniform_int ("u_texture", 0);
 
         if (pass_data.is_final) {
             glViewport (0, 0, view_width, view_height);
@@ -441,11 +428,6 @@ public class Highscore.VideoFilter : Object {
         var screen_data = screens[screen];
 
         if (pass == 0) {
-            if (screen_data.last_framebuffer != null) {
-                GLUtils.set_active_texture (1);
-                screen_data.last_framebuffer.unbind_texture ();
-            }
-
             GLUtils.set_active_texture (0);
             screen_data.framebuffer.unbind_texture ();
         } else {
@@ -467,8 +449,7 @@ public class Highscore.VideoFilter : Object {
         screens[screen].opacity = opacity;
     }
 
-    public void set_input_framebuffers (int screen, GLFramebuffer fb, GLFramebuffer? last_fb) requires (realized) {
+    public void set_input_framebuffers (int screen, GLFramebuffer fb) requires (realized) {
         screens[screen].framebuffer = fb;
-        screens[screen].last_framebuffer = last_fb;
     }
 }
