@@ -140,9 +140,21 @@ public class Highscore.VideoFilter : Object {
             builder.append ("\n\n");
 
             // Append params
-            for (int j = 1; j <= i; j++) {
-                builder.append_printf ("uniform sampler2D u_passOutput%d;\n", j);
-                builder.append_printf ("uniform vec4 u_passOutput%dSize;\n", j);
+            for (int j = 0; j < i; j++) {
+                builder.append_printf ("uniform sampler2D u_passOutput%d;\n", j + 1);
+                builder.append_printf ("uniform vec4 u_passOutput%dSize;\n", j + 1);
+                builder.append ("\n");
+
+                var nth_pass_desc = description.get_passes ()[j];
+                if (nth_pass_desc.name != null) {
+                    builder.append_printf (
+                        "uniform sampler2D u_passOutput%s;\n", nth_pass_desc.name
+                    );
+                    builder.append_printf (
+                        "uniform vec4 u_passOutput%sSize;\n", nth_pass_desc.name
+                    );
+                }
+
                 builder.append ("\n");
             }
 
@@ -348,6 +360,7 @@ public class Highscore.VideoFilter : Object {
 
         if (pass > 0) {
             var prev_pass_data = passes[pass - 1];
+            var prev_pass_desc = description.get_passes ()[pass - 1];
             var prev_pass_screen_data = prev_pass_data.screens[screen];
             bind_fb_texture (
                 shader, ++next_texture, "u_source",
@@ -358,14 +371,31 @@ public class Highscore.VideoFilter : Object {
                 prev_pass_screen_data.framebuffer
             );
 
+            if (prev_pass_desc.name != null) {
+                bind_fb_texture (
+                    shader, next_texture, @"u_passOutput$(prev_pass_desc.name)",
+                    prev_pass_screen_data.framebuffer
+                );
+            }
+
             for (int i = 0; i < pass - 1; i++) {
                 var nth_pass_data = passes[i];
+                var nth_pass_desc = description.get_passes ()[i];
                 var nth_pass_screen_data = nth_pass_data.screens[screen];
 
+                next_texture++;
+
                 bind_fb_texture (
-                    shader, ++next_texture, @"u_passOutput$(i+1)",
+                    shader, next_texture, @"u_passOutput$(i+1)",
                     nth_pass_screen_data.framebuffer
                 );
+
+                if (nth_pass_desc.name != null) {
+                    bind_fb_texture (
+                        shader, next_texture, @"u_passOutput$(nth_pass_desc.name)",
+                        nth_pass_screen_data.framebuffer
+                    );
+                }
             }
         } else {
             bind_fb_texture (shader, next_texture, "u_source", screen_data.framebuffer);

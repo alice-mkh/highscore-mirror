@@ -42,6 +42,11 @@ Sources=https://example.org;
 # Data for the first pass
 [Pass 1]
 
+# Name of the pass - allows the pass output to be referenced in future passes by name
+# If omitted, the output can only be referenced by number
+# Names must be unique between different passes
+# Name=Example
+
 # Width of the output: "fill" to fill the entire width, a percentage of the
 # source height or an absolute value ending in px. Examples: fill, 200%, 1024px
 # Width=fill
@@ -105,6 +110,12 @@ uniform vec4 u_sourceSize;
 // as in the filter file
 uniform sampler2D u_passOutput$N;
 uniform vec4 u_passOutput$NSize;
+
+// Output from named passes can also be accessed by their name. For example, if
+// a pass is called Example, the texture is u_passOutputExample and the size
+// is u_passOutputExampleSize.
+uniform sampler2D u_passOutput$(NAME);
+uniform vec4 u_passOutput$(NAME)Size;
 
 uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass

@@ -2,6 +2,7 @@
 
 public errordomain Highscore.VideoFilterError {
     INVALID_FILTER,
+    DUPLICATE_PASS_NAME,
     MISSING_NAME,
     INVALID_PASSES,
     INVALID_DIMENSION,
@@ -42,6 +43,7 @@ public class Highscore.VideoFilterDescription : Object {
     private Pass[] passes;
 
     public struct Pass {
+        string? name;
         VideoFilterDimensionType width_type;
         float width;
         VideoFilterDimensionType height_type;
@@ -133,9 +135,23 @@ public class Highscore.VideoFilterDescription : Object {
             }
 
             passes = {};
+            var pass_names = new GenericSet<string> (str_hash, str_equal);
 
-            for (int i = 0; i < n_passes; i++)
-                passes += try_parse_pass (keyfile, i);
+            for (int i = 0; i < n_passes; i++) {
+                var pass = try_parse_pass (keyfile, i);
+
+                if (pass.name != null) {
+                    if (pass.name in pass_names) {
+                        throw new VideoFilterError.DUPLICATE_PASS_NAME (
+                            "Duplicate pass name: %s", pass.name
+                        );
+                    }
+
+                    pass_names.add (pass.name);
+                }
+
+                passes += pass;
+            }
         } catch (KeyFileError e) {
             throw new VideoFilterError.INVALID_FILTER ("Invalid filter: %s", e.message);
         } catch (FileError e) {
@@ -146,7 +162,7 @@ public class Highscore.VideoFilterDescription : Object {
 
         if (last_pass.width_type != FILL || last_pass.height_type != FILL) {
             Pass final_pass = {
-                DEFAULT_DIMENSION, 0, DEFAULT_DIMENSION, 0,
+                null, DEFAULT_DIMENSION, 0, DEFAULT_DIMENSION, 0,
                 DEFAULT_FILTER, DEFAULT_WRAP, DEFAULT_FORMAT, DEFAULT_MODULO
             };
 
@@ -157,6 +173,11 @@ public class Highscore.VideoFilterDescription : Object {
     private Pass try_parse_pass (KeyFile keyfile, int i) throws KeyFileError, VideoFilterError {
         Pass ret = {};
         var group_name = @"Pass $(i + 1)";
+
+        if (keyfile.has_key (group_name, "Name"))
+            ret.name = keyfile.get_string (group_name, "Name").strip ();
+        else
+            ret.name = null;
 
         if (keyfile.has_key (group_name, "Width")) {
             string width_str = keyfile.get_string (group_name, "Width");
