@@ -37,13 +37,13 @@ in vec2 v_texCoord;
 out vec4 outputColor;
 #endif
 
-uniform sampler2D u_texture;
+uniform sampler2D u_source;
 
 void main() {
 #ifdef CORE
-  outputColor = texture(u_texture, v_texCoord);
+  outputColor = texture(u_source, v_texCoord);
 #else
-  gl_FragColor = texture(u_texture, v_texCoord);
+  gl_FragColor = texture(u_source, v_texCoord);
 #endif
 }
 

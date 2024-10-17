@@ -243,7 +243,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
             GLUtils.set_active_texture (0);
             texture.set_params (NEAREST, NEAREST, EDGE);
-            platform_shader.set_uniform_int ("u_texture", 0);
+            platform_shader.set_uniform_int ("u_source", 0);
 
             for (int i = 0; i < screens.length; i++) {
                 var screen = screens[i];
@@ -300,7 +300,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
 
         framebuffer.bind_texture ();
-        shader.set_uniform_int ("u_texture", 0);
+        shader.set_uniform_int ("u_source", 0);
 
         var transform = new Gsk.Transform ();
         transform = transform.translate ({ -1, -1 });
