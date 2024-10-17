@@ -4,6 +4,7 @@ public errordomain Highscore.VideoFilterError {
     INVALID_FILTER,
     DUPLICATE_PASS_NAME,
     MISSING_NAME,
+    INVALID_HISTORY,
     INVALID_PASSES,
     INVALID_DIMENSION,
     INVALID_VECTOR,
@@ -39,6 +40,7 @@ public class Highscore.VideoFilterDescription : Object {
     public Gtk.License license { get; private set; }
     public string? license_text { get; private set; }
     public string[]? sources { get; private set; }
+    public int history_frames { get; private set; }
 
     private Pass[] passes;
 
@@ -132,6 +134,19 @@ public class Highscore.VideoFilterDescription : Object {
                         "Filter must have 1 or more passes, specified %d", n_passes
                     );
                 }
+            }
+
+            if (keyfile.has_key ("Metadata", "HistoryFrames")) {
+                history_frames = keyfile.get_integer ("Metadata", "HistoryFrames");
+
+                if (history_frames < 0) {
+                    throw new VideoFilterError.INVALID_HISTORY (
+                        "Filter cannot have a negative number of history " +
+                        "frames, specified %d", n_passes
+                    );
+                }
+            } else {
+                history_frames = 0;
             }
 
             passes = {};

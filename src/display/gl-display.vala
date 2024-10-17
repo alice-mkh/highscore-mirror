@@ -263,6 +263,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         video_filter = create_filter (new_name);
         filter_changed = true;
+
+        update_history ();
+
         queue_render ();
     }
 
@@ -296,6 +299,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private void update_history () {
         int length = 0;
+
+        if (video_filter != null)
+            length = video_filter.history_frames;
 
         if (interframe_blending)
             length++;
@@ -925,7 +931,22 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 fb = current_frame.framebuffers[indices[i]];
             }
 
-            video_filter.set_screen_framebuffer (indices[i], fb);
+            GLFramebuffer[] history = {};
+
+            for (int j = 0; j < video_filter.history_frames; j++) {
+                if (frame_history[j] == null)
+                    break;
+
+                if (interframe_blending &&
+                    frame_history.length > j + 1 &&
+                    frame_history[j + 1] != null) {
+                    history += frame_history[j].blended_framebuffers[indices[i]];
+                } else {
+                    history += frame_history[j].framebuffers[indices[i]];
+                }
+            }
+
+            video_filter.set_screen_framebuffers (indices[i], fb, history);
         }
 
         int n_passes = video_filter.n_passes;

@@ -34,6 +34,9 @@ License=GPL-3.0-or-later
 # Link to the original shader(s) if they are ported from elsewhere, separated with semicolons
 Sources=https://example.org;
 
+# Number of history frames to pass to the shaders. If not specified, assume 0 frames
+# HistoryFrames=2
+
 # Number of shader passes. Add a [Pass $i] group for each of them, see [Pass 1] below for an example
 # If not present, assume 1 pass
 # Passes=1
@@ -116,6 +119,12 @@ uniform vec4 u_passOutput$NSize;
 // is u_passOutputExampleSize.
 uniform sampler2D u_passOutput$(NAME);
 uniform vec4 u_passOutput$(NAME)Size;
+
+// History of the original texture. u_history1 corresponds to the previous frame,
+// u_history2 to the one before that and so on. The number of available frames
+// is determined by the HistoryFrames value in the metadata
+uniform sampler2D u_history$N;
+uniform vec4 u_history$NSize;
 
 uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass

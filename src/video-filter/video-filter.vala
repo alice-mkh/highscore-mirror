@@ -37,11 +37,16 @@ public class Highscore.VideoFilter : Object {
         get { return description.get_passes ()[0].wrap_mode; }
     }
 
+    public int history_frames {
+        get { return description.history_frames; }
+    }
+
     private class ScreenData {
         public Graphene.Matrix mvp;
         public double opacity;
 
         public GLFramebuffer framebuffer;
+        public GLFramebuffer[] history;
 
         public int viewport_width;
         public int viewport_height;
@@ -139,7 +144,6 @@ public class Highscore.VideoFilter : Object {
 
             builder.append ("\n\n");
 
-            // Append params
             for (int j = 0; j < i; j++) {
                 builder.append_printf ("uniform sampler2D u_passOutput%d;\n", j + 1);
                 builder.append_printf ("uniform vec4 u_passOutput%dSize;\n", j + 1);
@@ -155,6 +159,12 @@ public class Highscore.VideoFilter : Object {
                     );
                     builder.append ("\n");
                 }
+            }
+
+            for (int j = 0; j < history_frames; j++) {
+                builder.append_printf ("uniform sampler2D u_history%d;\n", j + 1);
+                builder.append_printf ("uniform vec4 u_history%dSize;\n", j + 1);
+                builder.append ("\n");
             }
 
             builder.append ("#ifdef VERTEX");
@@ -391,6 +401,19 @@ public class Highscore.VideoFilter : Object {
             bind_fb_texture (shader, next_texture, "u_source", screen_data.framebuffer);
         }
 
+        for (int j = 0; j < history_frames; j++) {
+            GLFramebuffer fb;
+
+            if (screen_data.history.length == 0)
+                fb = screen_data.framebuffer;
+            else if (j >= screen_data.history.length)
+                fb = screen_data.history[screen_data.history.length - 1];
+            else
+                fb = screen_data.history[j];
+
+            bind_fb_texture (shader, ++next_texture, @"u_history$(j+1)", fb);
+        }
+
         if (pass_data.is_final) {
             glViewport (0, 0, view_width, view_height);
 
@@ -508,7 +531,12 @@ public class Highscore.VideoFilter : Object {
         screens[screen].opacity = opacity;
     }
 
-    public void set_screen_framebuffer (int screen, GLFramebuffer fb) requires (realized) {
-        screens[screen].framebuffer = fb;
+    public void set_screen_framebuffers (
+        int screen,
+        GLFramebuffer framebuffer,
+        GLFramebuffer[] history
+    ) requires (realized) {
+        screens[screen].framebuffer = framebuffer;
+        screens[screen].history = history;
     }
 }
