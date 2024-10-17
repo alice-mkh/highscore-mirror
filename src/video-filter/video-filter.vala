@@ -138,6 +138,14 @@ public class Highscore.VideoFilter : Object {
             builder.append (shared);
 
             builder.append ("\n\n");
+
+            // Append params
+            for (int j = 1; j <= i; j++) {
+                builder.append_printf ("uniform sampler2D u_passOutput%d;\n", j);
+                builder.append_printf ("uniform vec4 u_passOutput%dSize;\n", j);
+                builder.append ("\n");
+            }
+
             builder.append ("#ifdef VERTEX");
             builder.append ("\n\n");
 
@@ -335,16 +343,32 @@ public class Highscore.VideoFilter : Object {
         var pass_screen_data = pass_data.screens[screen];
         var shader = pass_data.shader;
 
-        bind_fb_texture (shader, 0, "u_original", screen_data.framebuffer);
+        int next_texture = 0;
+        bind_fb_texture (shader, next_texture, "u_original", screen_data.framebuffer);
 
         if (pass > 0) {
             var prev_pass_data = passes[pass - 1];
             var prev_pass_screen_data = prev_pass_data.screens[screen];
             bind_fb_texture (
-                shader, 1, "u_source", prev_pass_screen_data.framebuffer
+                shader, ++next_texture, "u_source",
+                prev_pass_screen_data.framebuffer
             );
+            bind_fb_texture (
+                shader, next_texture, @"u_passOutput$(pass)",
+                prev_pass_screen_data.framebuffer
+            );
+
+            for (int i = 0; i < pass - 1; i++) {
+                var nth_pass_data = passes[i];
+                var nth_pass_screen_data = nth_pass_data.screens[screen];
+
+                bind_fb_texture (
+                    shader, ++next_texture, @"u_passOutput$(i+1)",
+                    nth_pass_screen_data.framebuffer
+                );
+            }
         } else {
-            bind_fb_texture (shader, 0, "u_source", screen_data.framebuffer);
+            bind_fb_texture (shader, next_texture, "u_source", screen_data.framebuffer);
         }
 
         if (pass_data.is_final) {
@@ -421,12 +445,24 @@ public class Highscore.VideoFilter : Object {
         var pass_screen_data = pass_data.screens[screen];
         var screen_data = screens[screen];
 
-        unbind_fb_texture (0, screen_data.framebuffer);
+        int next_texture = 0;
+        unbind_fb_texture (next_texture, screen_data.framebuffer);
 
         if (pass > 0) {
             var prev_pass_data = passes[pass - 1];
             var prev_pass_screen_data = prev_pass_data.screens[screen];
-            unbind_fb_texture (1, prev_pass_screen_data.framebuffer);
+            unbind_fb_texture (
+                ++next_texture, prev_pass_screen_data.framebuffer
+            );
+
+            for (int i = 0; i < pass - 1; i++) {
+                var nth_pass_data = passes[i];
+                var nth_pass_screen_data = nth_pass_data.screens[screen];
+
+                unbind_fb_texture (
+                    ++next_texture, nth_pass_screen_data.framebuffer
+                );
+            }
         }
 
         GLUtils.set_active_texture (0);

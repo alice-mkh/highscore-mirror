@@ -91,11 +91,20 @@ These uniforms are always available both from the vertex and fragment shader.
 // All of the following vectors contain the following values:
 // width, height, 1.0 / width, 1.0 / height
 
-uniform sampler2D u_original; // Original texture
-uniform vec4 u_originalSize; // Size of the original texture
+// Original texture
+uniform sampler2D u_original;
+uniform vec4 u_originalSize;
 
-uniform sampler2D u_source; // Source texture for this pass
-uniform vec4 u_sourceSize; // Source size for this pass
+// Source texture for this pass - same as original texture for the first pass,
+// output of the previous pass for later passes
+uniform sampler2D u_source;
+uniform vec4 u_sourceSize;
+
+// Output of the pass $N, for example u_passOutput1 is output from pass 1 with
+// its size being u_passOutput1Size, and so on. Passes are counted from 1, same
+// as in the filter file
+uniform sampler2D u_passOutput$N;
+uniform vec4 u_passOutput$NSize;
 
 uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass
