@@ -5,28 +5,20 @@ Authors=Hyllian;Zenju;
 LicencePath=xbrz.license
 Copyright=Copyright (C) 2010 Team XBMC;Copyright (C) 2011 Stefanos A.;
 Sources=https://github.com/libretro/slang-shaders/tree/master/edge-smoothing/xbrz/shaders/xbrz-freescale-multipass;
-Passes=1
+Passes=2
 
 [Pass 1]
+Width=100%
+Height=100%
 Filter=nearest
 Wrap=edge
-Fragment=xbrz.fs
+Fragment=xbrz-freescale-pass0.fs
+Uniform BlendNone=0
+Uniform BlendNormal=1
+Uniform BlendDominant=2
 
 [Pass 2]
-Name=Refpass
-
-[Pass 3]
 Filter=nearest
 Wrap=edge
-Fragment=xbrz-freescale1.fs
+Fragment=xbrz-freescale-pass1.fs
 Uniform BlendNone=0
-Uniform BlendNormal=1
-Uniform BlendDominant=2
-
-[Pass 4]
-Filter=nearest
-Wrap=edge
-Fragment=xbrz-freescale2.fs
-Uniform BlendNone=0
-Uniform BlendNormal=1
-Uniform BlendDominant=2
