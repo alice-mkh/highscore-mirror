@@ -401,7 +401,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         current_frame.texture.bind ();
         GLUtils.set_active_texture (0);
-        history_shader.set_uniform_int ("u_texture", 0);
+        history_shader.set_uniform_int ("u_source", 0);
 
         history_framebuffer.bind (GL_DRAW_FRAMEBUFFER);
         glViewport (
