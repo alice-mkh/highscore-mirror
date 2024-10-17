@@ -334,7 +334,7 @@ public class Highscore.VideoFilter : Object {
             prev_pass_screen_data.framebuffer.bind_texture ();
         }
 
-        shader.set_uniform_int ("u_texture", 0);
+        shader.set_uniform_int ("u_source", 0);
 
         if (pass_data.is_final) {
             glViewport (0, 0, view_width, view_height);

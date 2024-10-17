@@ -15,7 +15,10 @@ precision mediump float;
 #endif
 
 uniform vec4 u_originalSize;
+
+uniform sampler2D u_source;
 uniform vec4 u_sourceSize;
+
 uniform vec4 u_outputSize;
 uniform vec4 u_viewportSize;
 uniform int u_phase;
@@ -47,13 +50,12 @@ in vec2 v_texCoord;
 out vec4 outputColor;
 #endif
 
-uniform sampler2D u_texture;
 uniform float u_opacity;
 
 vec4 hs_main();
 
 vec4 hs_texture(vec2 uv) {
-  return texture(u_texture, uv);
+  return texture(u_source, uv);
 }
 
 void main() {
