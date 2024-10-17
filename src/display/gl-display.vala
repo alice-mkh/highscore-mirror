@@ -534,6 +534,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         video_filter.update_phase ();
 
+        frame_changed = false;
+        filter_changed = false;
+        screens_changed = false;
+        platform_filter_changed = false;
+        platform_filter_recreated = false;
+        blending_changed = false;
+        context_recreated = false;
+        will_clear_history = false;
+
         return Gdk.EVENT_STOP;
     }
 
@@ -797,6 +806,24 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return 0;
         });
 
+        render_first_pass_and_blend (
+            layout_result,
+            framebuffers_recreated
+        );
+
+        render_filter_passes (
+            widget_width,
+            widget_height,
+            layout_result,
+            opacities,
+            indices
+        );
+    }
+
+    private void render_first_pass_and_blend (
+        ScreenLayout.Result[] layout_result,
+        bool framebuffers_recreated
+    ) {
         draw_first_pass (current_frame, screens, layout_result);
 
         if (enable_frame_history && frame_history.length > 0) {
@@ -813,24 +840,35 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     draw_first_pass (frame_history[0], screens, layout_result);
             }
 
-            if (interframe_blending && frame_history.length > 0) {
-                if (frame_history[0] != null)
-                    blend_frames (current_frame, frame_history[0]);
-
-                if (blending_changed || screens_changed || platform_filter_changed ||
-                    context_recreated || framebuffers_recreated) {
-                    for (int i = 0; i < frame_history.length - 1; i++) {
-                        if (frame_history[i] == null || frame_history[i + 1] == null)
-                            continue;
-
-                        blend_frames (frame_history[i], frame_history[i + 1]);
-                    }
-                }
-            }
+            if (interframe_blending && frame_history.length > 0)
+                do_blending (framebuffers_recreated);
         }
 
         attach_buffers ();
+    }
 
+    private void do_blending (bool framebuffers_recreated) {
+        if (frame_history[0] != null)
+            blend_frames (current_frame, frame_history[0]);
+
+        if (blending_changed || screens_changed || platform_filter_changed ||
+            context_recreated || framebuffers_recreated) {
+            for (int i = 0; i < frame_history.length - 1; i++) {
+                if (frame_history[i] == null || frame_history[i + 1] == null)
+                    continue;
+
+                blend_frames (frame_history[i], frame_history[i + 1]);
+            }
+        }
+    }
+
+    private void render_filter_passes (
+        int widget_width,
+        int widget_height,
+        ScreenLayout.Result[] layout_result,
+        double[] opacities,
+        int[] indices
+    ) {
         bool[] screen_visible = {};
 
         for (int i = 0; i < screens.length; i++) {
@@ -912,15 +950,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             video_filter.unbind (pass);
         }
-
-        frame_changed = false;
-        filter_changed = false;
-        screens_changed = false;
-        platform_filter_changed = false;
-        platform_filter_recreated = false;
-        blending_changed = false;
-        context_recreated = false;
-        will_clear_history = false;
     }
 
     private void transform_coords_do (
