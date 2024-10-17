@@ -7,7 +7,7 @@ void hs_main() {}
 uniform mat4 u_colorMatrix;
 
 vec4 hs_main() {
-  return u_colorMatrix * texture(u_texture, v_texCoord);
+  return u_colorMatrix * texture(u_source, v_texCoord);
 }
 
 #endif

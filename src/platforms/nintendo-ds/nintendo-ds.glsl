@@ -63,7 +63,7 @@ vec4 ds_correct_color(vec4 rgba) {
 }
 
 vec4 hs_main() {
-  return ds_correct_color(texture(u_texture, v_texCoord));
+  return ds_correct_color(texture(u_source, v_texCoord));
 }
 
 #endif

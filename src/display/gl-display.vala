@@ -603,7 +603,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         GLUtils.set_active_texture (0);
         frame.texture.set_params (NEAREST, NEAREST, EDGE);
-        platform_shader.set_uniform_int ("u_texture", 0);
+        platform_shader.set_uniform_int ("u_source", 0);
 
         for (int i = 0; i < screens.length; i++) {
             var screen = screens[i];

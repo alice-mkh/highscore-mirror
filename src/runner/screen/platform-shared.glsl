@@ -49,7 +49,7 @@ in vec2 v_texCoord;
 out vec4 outputColor;
 #endif
 
-uniform sampler2D u_texture;
+uniform sampler2D u_source;
 
 vec4 hs_main();
 

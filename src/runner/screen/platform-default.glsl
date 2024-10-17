@@ -5,7 +5,7 @@ void hs_main() {}
 #else // FRAGMENT
 
 vec4 hs_main() {
-  return texture(u_texture, v_texCoord);
+  return texture(u_source, v_texCoord);
 }
 
 #endif
