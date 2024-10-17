@@ -324,23 +324,24 @@ public class Highscore.VideoFilter : Object {
         var shader = pass_data.shader;
 
         GLUtils.set_active_texture (0);
+        screen_data.framebuffer.bind_texture ();
+        shader.set_uniform_int ("u_original", 0);
 
-        if (pass == 0) {
-            screen_data.framebuffer.bind_texture ();
-        } else {
+        if (pass > 0) {
+            GLUtils.set_active_texture (1);
             var prev_pass_data = passes[pass - 1];
             var prev_pass_screen_data = prev_pass_data.screens[screen];
 
             prev_pass_screen_data.framebuffer.bind_texture ();
+            shader.set_uniform_int ("u_source", 1);
+        } else {
+            shader.set_uniform_int ("u_source", 0);
         }
-
-        shader.set_uniform_int ("u_source", 0);
 
         if (pass_data.is_final) {
             glViewport (0, 0, view_width, view_height);
 
             shader.set_uniform_matrix ("u_mvp", screen_data.mvp);
-
             shader.set_uniform_float ("u_opacity", (float) screen_data.opacity);
         } else {
             pass_screen_data.framebuffer.bind (GL_DRAW_FRAMEBUFFER);
@@ -427,15 +428,18 @@ public class Highscore.VideoFilter : Object {
         var pass_screen_data = pass_data.screens[screen];
         var screen_data = screens[screen];
 
-        if (pass == 0) {
-            GLUtils.set_active_texture (0);
-            screen_data.framebuffer.unbind_texture ();
-        } else {
+        GLUtils.set_active_texture (0);
+        screen_data.framebuffer.unbind_texture ();
+
+        if (pass > 0) {
+            GLUtils.set_active_texture (1);
             var prev_pass_data = passes[pass - 1];
             var prev_pass_screen_data = prev_pass_data.screens[screen];
 
-            prev_pass_screen_data.framebuffer.bind_texture ();
+            prev_pass_screen_data.framebuffer.unbind_texture ();
         }
+
+        GLUtils.set_active_texture (0);
 
         if (!pass_data.is_final)
             pass_screen_data.framebuffer.unbind (GL_DRAW_FRAMEBUFFER);

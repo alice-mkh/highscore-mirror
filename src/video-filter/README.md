@@ -91,9 +91,12 @@ These uniforms are always available both from the vertex and fragment shader.
 // All of the following vectors contain the following values:
 // width, height, 1.0 / width, 1.0 / height
 
+uniform sampler2D u_original; // Original texture
 uniform vec4 u_originalSize; // Size of the original texture
+
 uniform sampler2D u_source; // Source texture for this pass
 uniform vec4 u_sourceSize; // Source size for this pass
+
 uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass
 uniform int u_phase; // A number that gets incremented every frame

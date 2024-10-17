@@ -14,6 +14,7 @@
 precision mediump float;
 #endif
 
+uniform sampler2D u_original;
 uniform vec4 u_originalSize;
 
 uniform sampler2D u_source;
