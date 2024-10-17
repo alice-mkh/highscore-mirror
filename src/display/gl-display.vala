@@ -915,19 +915,17 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             video_filter.set_mvp (indices[i], transform.to_matrix ());
             video_filter.set_opacity (indices[i], opacities[indices[i]]);
 
+            GLFramebuffer fb;
+
             if (interframe_blending &&
                 frame_history.length > 0 &&
                 frame_history[0] != null) {
-                video_filter.set_input_framebuffers (
-                    indices[i],
-                    current_frame.blended_framebuffers[indices[i]]
-                );
+                fb = current_frame.blended_framebuffers[indices[i]];
             } else {
-                video_filter.set_input_framebuffers (
-                    indices[i],
-                    current_frame.framebuffers[indices[i]]
-                );
+                fb = current_frame.framebuffers[indices[i]];
             }
+
+            video_filter.set_screen_framebuffer (indices[i], fb);
         }
 
         int n_passes = video_filter.n_passes;

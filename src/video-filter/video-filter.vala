@@ -50,8 +50,8 @@ public class Highscore.VideoFilter : Object {
     private class PassScreenData {
         public GLFramebuffer? framebuffer;
 
-        public int input_width;
-        public int input_height;
+        public int source_width;
+        public int source_height;
 
         public int output_width;
         public int output_height;
@@ -241,8 +241,8 @@ public class Highscore.VideoFilter : Object {
             for (int j = 0; j < data.screens.length; j++) {
                 var screen = data.screens[j];
 
-                screen.input_width = (int) Math.ceil (widths[j]);
-                screen.input_height = (int) Math.ceil (heights[j]);
+                screen.source_width = (int) Math.ceil (widths[j]);
+                screen.source_height = (int) Math.ceil (heights[j]);
 
                 switch (desc.width_type) {
                     case FILL:
@@ -367,10 +367,10 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_vec4 ("u_originalSize", size);
 
         size.init (
-            pass_screen_data.input_width,
-            pass_screen_data.input_height,
-            1.0f / pass_screen_data.input_width,
-            1.0f / pass_screen_data.input_height
+            pass_screen_data.source_width,
+            pass_screen_data.source_height,
+            1.0f / pass_screen_data.source_width,
+            1.0f / pass_screen_data.source_height
         );
         shader.set_uniform_vec4 ("u_sourceSize", size);
 
@@ -449,7 +449,7 @@ public class Highscore.VideoFilter : Object {
         screens[screen].opacity = opacity;
     }
 
-    public void set_input_framebuffers (int screen, GLFramebuffer fb) requires (realized) {
+    public void set_screen_framebuffer (int screen, GLFramebuffer fb) requires (realized) {
         screens[screen].framebuffer = fb;
     }
 }
