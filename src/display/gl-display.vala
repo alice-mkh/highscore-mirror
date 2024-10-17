@@ -532,7 +532,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         glFlush ();
 
-        video_filter.update_phase ();
+        video_filter.end_frame ();
 
         frame_changed = false;
         filter_changed = false;

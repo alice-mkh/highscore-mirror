@@ -153,9 +153,8 @@ public class Highscore.VideoFilter : Object {
                     builder.append_printf (
                         "uniform vec4 u_passOutput%sSize;\n", nth_pass_desc.name
                     );
+                    builder.append ("\n");
                 }
-
-                builder.append ("\n");
             }
 
             builder.append ("#ifdef VERTEX");
@@ -304,15 +303,6 @@ public class Highscore.VideoFilter : Object {
                     screen.framebuffer.unbind ();
                 }
             }
-        }
-    }
-
-    public void update_phase () requires (realized) {
-        for (int i = 0; i < passes.length; i++) {
-            var desc = description.get_passes ()[i];
-            var data = passes[i];
-
-            data.phase = (data.phase + 1) % desc.modulo;
         }
     }
 
@@ -499,6 +489,15 @@ public class Highscore.VideoFilter : Object {
 
         if (!pass_data.is_final)
             pass_screen_data.framebuffer.unbind (GL_DRAW_FRAMEBUFFER);
+    }
+
+    public void end_frame () requires (realized) {
+        for (int i = 0; i < passes.length; i++) {
+            var desc = description.get_passes ()[i];
+            var data = passes[i];
+
+            data.phase = (data.phase + 1) % desc.modulo;
+        }
     }
 
     public void set_mvp (int screen, Graphene.Matrix? mvp) requires (realized) {
