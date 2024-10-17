@@ -15,7 +15,7 @@ public class Highscore.VideoFilter : Object {
 
     public const string DEFAULT_FRAGMENT_SHADER = """
         vec4 hs_main() {
-            return hs_texture(v_texCoord);
+            return texture(u_source, v_texCoord);
         }
     """;
 

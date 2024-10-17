@@ -17,7 +17,7 @@ uniform vec3 DarkForegroundColor;
 
 vec4 hs_main() {
   // Not a color, red and green channel are opacities
-  vec4 inputData = hs_texture(v_texCoord * u_outputSize.zw * integerSize);
+  vec4 inputData = texture(u_source, v_texCoord * u_outputSize.zw * integerSize);
 
   float pixelOpacity = inputData.r;
   float gridOpacity = inputData.g;

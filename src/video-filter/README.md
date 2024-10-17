@@ -90,7 +90,9 @@ These uniforms are always available both from the vertex and fragment shader.
 ```glsl
 // All of the following vectors contain the following values:
 // width, height, 1.0 / width, 1.0 / height
+
 uniform vec4 u_originalSize; // Size of the original texture
+uniform sampler2D u_source; // Source texture for this pass
 uniform vec4 u_sourceSize; // Source size for this pass
 uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass
@@ -147,19 +149,13 @@ from `hs_main()`, though it's rarely needed.
 in vec2 v_texCoord; // Texture coordinates in [0-1] range
 ```
 
-# Helper functions
-
-```glsl
-vec4 hs_texture(vec2 uv); // Get the source texture
-```
-
 ## Minimal implementation
 
 If a vertex shader is not specified, the following will be used:
 
 ```glsl
 vec4 hs_main() {
-  return hs_texture(uv);
+  return texture(u_source, v_texCoord);
 }
 ```
 

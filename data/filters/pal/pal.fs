@@ -171,12 +171,12 @@ vec3 monitor(vec2 p)
   float ysum = 0., usum = 0., vsum = 0.;
   for (int i=0; i<Mwidth; ++i)
   {
-    vec4 res = hs_texture(uv);
+    vec4 res = texture(u_source, uv);
       vec3 yuv = mul(RGB_to_YUV, res.xyz);
     float a1 = alpha+(HueShift+2.5)*2.-yuv.x*ss*HueRotation;
     float sig = yuv.x+dot(yuv.yz,sign(vec2(sinn(a1),coss(a1))));
 #ifdef USE_DELAY_LINE
-    vec4 res1 = hs_texture(uv+sh);
+    vec4 res1 = texture(u_source, uv+sh);
     vec3 yuv1 = mul(RGB_to_YUV, res1.xyz);
     float a2 = (HueShift+2.5)*2.+12012.0-alpha+yuv.x*ss*HueRotation;
     float sig1 = yuv1.x+dot(yuv1.yz,sign(vec2(sinn(a2),coss(a2))));

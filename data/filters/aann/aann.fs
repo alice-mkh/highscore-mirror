@@ -47,10 +47,10 @@ vec4 hs_main() {
   float ykeep = ystuff[0];
 
   // get points to interpolate across, in linear rgb
-  vec4 a = getLQV(vpow(hs_texture(vec2(xstuff[1], ystuff[1])), cheapsrgb).rgb);
-  vec4 b = getLQV(vpow(hs_texture(vec2(xstuff[2], ystuff[1])), cheapsrgb).rgb);
-  vec4 c = getLQV(vpow(hs_texture(vec2(xstuff[1], ystuff[2])), cheapsrgb).rgb);
-  vec4 d = getLQV(vpow(hs_texture(vec2(xstuff[2], ystuff[2])), cheapsrgb).rgb);
+  vec4 a = getLQV(vpow(texture(u_source, vec2(xstuff[1], ystuff[1])), cheapsrgb).rgb);
+  vec4 b = getLQV(vpow(texture(u_source, vec2(xstuff[2], ystuff[1])), cheapsrgb).rgb);
+  vec4 c = getLQV(vpow(texture(u_source, vec2(xstuff[1], ystuff[2])), cheapsrgb).rgb);
+  vec4 d = getLQV(vpow(texture(u_source, vec2(xstuff[2], ystuff[2])), cheapsrgb).rgb);
 
   // use perceptual gamma for luminance component
   a.w = pow(a.w, 1.0 / gamma);

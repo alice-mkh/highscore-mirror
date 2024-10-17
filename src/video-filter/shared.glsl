@@ -54,10 +54,6 @@ uniform float u_opacity;
 
 vec4 hs_main();
 
-vec4 hs_texture(vec2 uv) {
-  return texture(u_source, uv);
-}
-
 void main() {
   vec4 result = hs_main() * u_opacity;
 

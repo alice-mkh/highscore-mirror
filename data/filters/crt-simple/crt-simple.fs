@@ -81,9 +81,9 @@ vec4 hs_main() {
   xy.x = xblur;
   // Calculate the effective colour of the current and next
   // scanlines at the horizontal location of the current pixel.
-  vec4 col  = hs_texture(xy);
+  vec4 col  = texture(u_source, xy);
   col=pow(col,vec4(InputGamma));
-  vec4 col2 = hs_texture(xy + vec2(0.0, u_sourceSize.w));
+  vec4 col2 = texture(u_source, xy + vec2(0.0, u_sourceSize.w));
   col2=pow(col2,vec4(InputGamma));
 
   // Calculate the influence of the current and next scanlines on

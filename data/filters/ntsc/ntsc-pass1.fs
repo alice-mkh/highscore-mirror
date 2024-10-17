@@ -25,7 +25,7 @@ vec4 hs_main() {
     Artifacting, 0.0, 2.0 * Saturation
   );
 
-  vec3 col = hs_texture(v_texCoord).rgb;
+  vec3 col = texture(u_source, v_texCoord).rgb;
   vec3 yiq = rgb2yiq(col);
 
   float chroma_phase, chroma_mod_freq;

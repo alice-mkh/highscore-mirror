@@ -73,7 +73,7 @@ float get_left_ratio(vec2 center, vec2 origin, vec2 direction, vec2 scale) {
 #define eq(a,b)  (a == b)
 #define neq(a,b) (a != b)
 
-#define P(x,y) hs_texture(coord + vec2(x, y) * u_sourceSize.zw).rgb
+#define P(x,y) texture(u_source, coord + vec2(x, y) * u_sourceSize.zw).rgb
 
 vec4 hs_main() {
   //---------------------------------------

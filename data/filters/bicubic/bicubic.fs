@@ -61,7 +61,7 @@ vec4 weight4(float x) {
 }
 
 vec3 pixel(float xpos, float ypos) {
-  return hs_texture(vec2(xpos, ypos)).rgb;
+  return texture(u_source, vec2(xpos, ypos)).rgb;
 }
 
 vec3 line_run(float ypos, vec4 xpos, vec4 linetaps) {

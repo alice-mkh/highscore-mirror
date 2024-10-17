@@ -27,7 +27,7 @@ uniform float GridStrength;
 float calculatePixelOpacity(vec2 pos) {
   vec2 pixelCenter = floor(pos) + vec2(0.5) - 1.0;
 
-  vec3 color = hs_texture(pixelCenter / integerSize).rgb;
+  vec3 color = texture(u_source, pixelCenter / integerSize).rgb;
 
   float luminance = 0.299 * color.r + 0.587 * color.g + 0.114 * color.b;
 
