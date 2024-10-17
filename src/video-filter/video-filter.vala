@@ -43,8 +43,8 @@ public class Highscore.VideoFilter : Object {
 
         public GLFramebuffer framebuffer;
 
-        public int output_width;
-        public int output_height;
+        public int viewport_width;
+        public int viewport_height;
     }
 
     private class PassScreenData {
@@ -208,8 +208,8 @@ public class Highscore.VideoFilter : Object {
     public struct ScreenSize {
         int width;
         int height;
-        int output_width;
-        int output_height;
+        int viewport_width;
+        int viewport_height;
     }
 
     public void resize (int view_width, int view_height, ScreenSize[] screen_sizes) requires (realized) {
@@ -224,8 +224,8 @@ public class Highscore.VideoFilter : Object {
         }
 
         for (int i = 0; i < screens.length; i++) {
-            screens[i].output_width = screen_sizes[i].output_width;
-            screens[i].output_height = screen_sizes[i].output_height;
+            screens[i].viewport_width = screen_sizes[i].viewport_width;
+            screens[i].viewport_height = screen_sizes[i].viewport_height;
         }
 
         this.view_width = view_width;
@@ -240,7 +240,7 @@ public class Highscore.VideoFilter : Object {
 
                 switch (desc.width_type) {
                     case FILL:
-                        widths[j] = screen_sizes[j].output_width;
+                        widths[j] = screen_sizes[j].viewport_width;
                         break;
                     case PERCENTAGE:
                         widths[j] *= desc.width;
@@ -252,7 +252,7 @@ public class Highscore.VideoFilter : Object {
 
                 switch (desc.height_type) {
                     case FILL:
-                        heights[j] = screen_sizes[j].output_height;
+                        heights[j] = screen_sizes[j].viewport_height;
                         break;
                     case PERCENTAGE:
                         heights[j] *= desc.height;
@@ -377,10 +377,10 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_vec4 ("u_outputSize", size);
 
         size.init (
-            screen_data.output_width,
-            screen_data.output_height,
-            1.0f / screen_data.output_width,
-            1.0f / screen_data.output_height
+            screen_data.viewport_width,
+            screen_data.viewport_height,
+            1.0f / screen_data.viewport_width,
+            1.0f / screen_data.viewport_height
         );
         shader.set_uniform_vec4 ("u_viewportSize", size);
 
