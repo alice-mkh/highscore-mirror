@@ -327,34 +327,37 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         update_history ();
     }
 
+    private void recreate_frame_framebuffers (FrameData frame) {
+        var filter_mode = video_filter.filter_mode;
+        var wrap_mode = video_filter.wrap_mode;
+
+        for (int i = 0; i < screens.length; i++) {
+            var screen = screens[i];
+
+            int w = (int) Math.ceil (last_width * screen.area.size.width);
+            int h = (int) Math.ceil (last_height * screen.area.size.height);
+
+            frame.framebuffers[i].bind ();
+            frame.framebuffers[i].create_texture (
+                w, h, filter_mode, filter_mode, wrap_mode, RGBA8
+            );
+            frame.framebuffers[i].unbind ();
+
+            if (interframe_blending) {
+                frame.blended_framebuffers[i].bind ();
+                frame.blended_framebuffers[i].create_texture (
+                    w, h, filter_mode, filter_mode, wrap_mode, RGBA8
+                );
+                frame.blended_framebuffers[i].unbind ();
+            }
+        }
+    }
+
     private FrameData create_frame (GLTexture texture) {
         var frame = new FrameData (texture, screens.length, interframe_blending);
 
         if (video_filter != null) {
-            for (int i = 0; i < screens.length; i++) {
-                var screen = screens[i];
-
-                int w = (int) Math.ceil (last_width * screen.area.size.width);
-                int h = (int) Math.ceil (last_height * screen.area.size.height);
-
-                var filter_mode = video_filter.filter_mode;
-                var wrap_mode = video_filter.wrap_mode;
-
-                frame.framebuffers[i].bind ();
-                frame.framebuffers[i].create_texture (
-                    w, h, filter_mode, filter_mode, wrap_mode, RGBA8
-                );
-                frame.framebuffers[i].unbind ();
-
-                if (interframe_blending) {
-                    frame.blended_framebuffers[i].bind ();
-                    frame.blended_framebuffers[i].create_texture (
-                        w, h, filter_mode, filter_mode, wrap_mode, RGBA8
-                    );
-                    frame.blended_framebuffers[i].unbind ();
-                }
-            }
-
+            recreate_frame_framebuffers (frame);
             attach_buffers ();
         }
 
@@ -752,47 +755,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             last_width = current_frame.texture.width;
             last_height = current_frame.texture.height;
 
-            for (int i = 0; i < screens.length; i++) {
-                var screen = screens[i];
+            recreate_frame_framebuffers (current_frame);
 
-                int w = (int) Math.ceil (last_width * screen.area.size.width);
-                int h = (int) Math.ceil (last_height * screen.area.size.height);
+            foreach (var frame in frame_history) {
+                if (frame == null)
+                    continue;
 
-                var filter_mode = video_filter.filter_mode;
-                var wrap_mode = video_filter.wrap_mode;
-
-                current_frame.framebuffers[i].bind ();
-                current_frame.framebuffers[i].create_texture (
-                    w, h, filter_mode, filter_mode, wrap_mode, RGBA8
-                );
-                current_frame.framebuffers[i].unbind ();
-
-                if (interframe_blending) {
-                    current_frame.blended_framebuffers[i].bind ();
-                    current_frame.blended_framebuffers[i].create_texture (
-                        w, h, filter_mode, filter_mode, wrap_mode, RGBA8
-                    );
-                    current_frame.blended_framebuffers[i].unbind ();
-                }
-
-                foreach (var frame in frame_history) {
-                    if (frame == null)
-                        continue;
-
-                    frame.framebuffers[i].bind ();
-                    frame.framebuffers[i].create_texture (
-                        w, h, filter_mode, filter_mode, wrap_mode, RGBA8
-                    );
-                    frame.framebuffers[i].unbind ();
-
-                    if (interframe_blending) {
-                        frame.blended_framebuffers[i].bind ();
-                        frame.blended_framebuffers[i].create_texture (
-                            w, h, filter_mode, filter_mode, wrap_mode, RGBA8
-                        );
-                        frame.blended_framebuffers[i].unbind ();
-                    }
-                }
+                recreate_frame_framebuffers (frame);
             }
 
             attach_buffers ();
