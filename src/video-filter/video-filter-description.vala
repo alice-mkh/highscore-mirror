@@ -400,8 +400,6 @@ public class Highscore.VideoFilterDescription : Object {
 
             x = float.parse (x_str);
             y = float.parse (y_str);
-
-            print ("WTF? %f %f\n", x, y);
         } else {
             throw new VideoFilterError.INVALID_VECTOR (
                 "Invalid vec2: %s", str
