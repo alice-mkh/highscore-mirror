@@ -5,6 +5,7 @@ filters = [
   'lcd-dotmatrix',
   'nearest',
   'pal',
+  'response-time',
   'xbrz',
 ]
 

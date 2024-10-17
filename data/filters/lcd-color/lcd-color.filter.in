@@ -5,8 +5,17 @@ InternalName=LCD Grid v2
 Authors=cgwg;
 License=GPL-2.0-or-later
 Sources=https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/lcd-cgwg/lcd-grid-v2.slang;
+HistoryFrames=7
+Passes=2
 
 [Pass 1]
+Width=100%
+Height=100%
+Filter=nearest
+Fragment=../response-time/response-time.fs
+Uniform ResponseTime=@response_time@
+
+[Pass 2]
 Filter=nearest
 Fragment=lcd-grid-v2.fs
 Uniform RedSubpixel=vec3(@rr@, 0.0, 0.0)

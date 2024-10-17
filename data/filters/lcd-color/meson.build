@@ -3,29 +3,31 @@ lcd_color_files = [
 ]
 
 lcd_color_variants = {
-  # Variant: rr, gg, bb, gain, gamma, bgr, display name
+  # Variant: response time, rr, gg, bb, gain, gamma, bgr, display name
 
   # Platform-specific versions
-  'gbc':         [ '1.0',  '1.0',  '1.0',  '1.0', '1.6', 'false', 'Game Boy Color' ],
-  'gba':         [ '1.0',  '1.0',  '1.0',  '1.0', '2.6', 'true',  'Game Boy Advance' ],
-  'gba-backlit': [ '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Game Boy Advance SP, Backlit' ],
-  'ds':          [ '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Nintendo DS' ],
+  'gbc':         [ '0.5',   '1.0',  '1.0',  '1.0',  '1.0', '1.6', 'false', 'Game Boy Color' ],
+  'gba':         [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.6', 'true',  'Game Boy Advance' ],
+  'gba-backlit': [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Game Boy Advance SP, Backlit' ],
+  'ds':          [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Nintendo DS' ],
 
   # Generic fallbacks
-  'rgb': [ '0.75', '0.75', '0.75', '1.5', '2.2', 'false', 'RGB' ],
-  'bgr': [ '0.75', '0.75', '0.75', '1.5', '2.2', 'true',  'BGR' ],
+  'rgb':         [ '0.333', '0.75', '0.75', '0.75', '1.5', '2.2', 'false', 'RGB' ],
+  'bgr':         [ '0.333', '0.75', '0.75', '0.75', '1.5', '2.2', 'true',  'BGR' ],
 }
 
 foreach variant, variant_values : lcd_color_variants
-  rr = variant_values[0]
-  gg = variant_values[1]
-  bb = variant_values[2]
-  gain = variant_values[3]
-  gamma = variant_values[4]
-  bgr = variant_values[5]
-  display_name = variant_values[6]
+  response_time = variant_values[0]
+  rr = variant_values[1]
+  gg = variant_values[2]
+  bb = variant_values[3]
+  gain = variant_values[4]
+  gamma = variant_values[5]
+  bgr = variant_values[6]
+  display_name = variant_values[7]
 
   lcd_color_filter_conf = configuration_data()
+  lcd_color_filter_conf.set('response_time', response_time)
   lcd_color_filter_conf.set('rr', rr)
   lcd_color_filter_conf.set('gg', gg)
   lcd_color_filter_conf.set('bb', bb)

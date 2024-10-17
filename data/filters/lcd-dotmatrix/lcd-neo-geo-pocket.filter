@@ -4,9 +4,17 @@ Internal=true
 InternalName=LCD (Dot matrix)
 Authors=Alice Mikhaylenko;
 License=GPL-3.0-or-later
-Passes=2
+HistoryFrames=7
+Passes=3
 
 [Pass 1]
+Width=100%
+Height=100%
+Filter=nearest
+Fragment=../response-time/response-time.fs
+Uniform ResponseTime=0.5
+
+[Pass 2]
 Filter=nearest
 Vertex=lcd-dotmatrix1.vs
 Fragment=lcd-dotmatrix1.fs
@@ -15,7 +23,7 @@ Uniform MinInputLuminance=0.066666667
 Uniform MaxInputLuminance=1.0
 Uniform Gamma=1.0
 
-[Pass 2]
+[Pass 3]
 Filter=linear
 Wrap=edge
 Vertex=lcd-dotmatrix2.vs
