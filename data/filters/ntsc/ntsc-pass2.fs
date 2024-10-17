@@ -146,7 +146,7 @@ vec4 hs_main() {
     chroma_filter[24] = 0.079052396;
   }
 
-  float one_x = 1.0 / u_inputSize.x;
+  float one_x = 1.0 / u_sourceSize.x;
   vec3 signal = vec3(0.0);
 
   for (int i = 0; i < taps; i++) {

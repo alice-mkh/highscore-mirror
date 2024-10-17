@@ -372,7 +372,7 @@ public class Highscore.VideoFilter : Object {
             1.0f / pass_screen_data.input_width,
             1.0f / pass_screen_data.input_height
         );
-        shader.set_uniform_vec4 ("u_inputSize", size);
+        shader.set_uniform_vec4 ("u_sourceSize", size);
 
         size.init (
             pass_screen_data.output_width,

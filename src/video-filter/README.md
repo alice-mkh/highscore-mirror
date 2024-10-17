@@ -43,17 +43,17 @@ Sources=https://example.org;
 [Pass 1]
 
 # Width of the output: "fill" to fill the entire width, a percentage of the
-# input height or an absolute value ending in px. Examples: fill, 200%, 1024px
+# source height or an absolute value ending in px. Examples: fill, 200%, 1024px
 # Width=fill
 
 # Height of the output: "fill" to fill the entire height, a percentage of the
-# input width or an absolute value ending in px. Examples: fill, 200%, 1024px
+# source width or an absolute value ending in px. Examples: fill, 200%, 1024px
 # Height=fill
 
-# Filter of the input texture. Values: "nearest" (pixelated) or "linear" (blurred)
+# Filter of the source texture. Values: "nearest" (pixelated) or "linear" (blurred)
 # Filter=linear
 
-# Wrap mode of the input texture, determines how sampling it outside the [0-1] range is handled
+# Wrap mode of the source texture, determines how sampling it outside the [0-1] range is handled
 # Values: "border" (use a border color), "edge" (clamp texture coordinates), repeat" (repeat the texture)
 # Wrap=border
 
@@ -91,7 +91,7 @@ These uniforms are always available both from the vertex and fragment shader.
 // All of the following vectors contain the following values:
 // width, height, 1.0 / width, 1.0 / height
 uniform vec4 u_originalSize; // Size of the original texture
-uniform vec4 u_inputSize; // Input size for this pass
+uniform vec4 u_sourceSize; // Source size for this pass
 uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass
 uniform int u_phase; // A number that gets incremented every frame
@@ -150,7 +150,7 @@ in vec2 v_texCoord; // Texture coordinates in [0-1] range
 # Helper functions
 
 ```glsl
-vec4 hs_texture(vec2 uv); // Get the input texture
+vec4 hs_texture(vec2 uv); // Get the source texture
 ```
 
 ## Minimal implementation

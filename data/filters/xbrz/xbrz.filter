@@ -4,9 +4,29 @@ Internal=true
 Authors=Hyllian;Zenju;
 LicencePath=xbrz.license
 Copyright=Copyright (C) 2010 Team XBMC;Copyright (C) 2011 Stefanos A.;
-Sources=https://github.com/libretro/glsl-shaders/blob/master/xbrz/shaders/xbrz-freescale.glsl;
+Sources=https://github.com/libretro/slang-shaders/tree/master/edge-smoothing/xbrz/shaders/xbrz-freescale-multipass;
+Passes=1
 
 [Pass 1]
 Filter=nearest
 Wrap=edge
 Fragment=xbrz.fs
+
+[Pass 2]
+Name=Refpass
+
+[Pass 3]
+Filter=nearest
+Wrap=edge
+Fragment=xbrz-freescale1.fs
+Uniform BlendNone=0
+Uniform BlendNormal=1
+Uniform BlendDominant=2
+
+[Pass 4]
+Filter=nearest
+Wrap=edge
+Fragment=xbrz-freescale2.fs
+Uniform BlendNone=0
+Uniform BlendNormal=1
+Uniform BlendDominant=2

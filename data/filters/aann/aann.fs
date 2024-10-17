@@ -40,8 +40,8 @@ vec3 percent(float ssize, float tsize, float coord) {
 vec4 hs_main() {
   float cheapsrgb = 2.1;
   float gamma = 3.0;
-  vec3 xstuff = percent(u_inputSize.x, u_outputSize.x, v_texCoord.x);
-  vec3 ystuff = percent(u_inputSize.y, u_outputSize.y, v_texCoord.y);
+  vec3 xstuff = percent(u_sourceSize.x, u_outputSize.x, v_texCoord.x);
+  vec3 ystuff = percent(u_sourceSize.y, u_outputSize.y, v_texCoord.y);
 
   float xkeep = xstuff[0];
   float ykeep = ystuff[0];

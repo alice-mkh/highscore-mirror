@@ -132,7 +132,7 @@ float coss(float x)
 
 vec3 monitor(vec2 p)
 {
-   vec2 size = u_inputSize.xy;
+   vec2 size = u_sourceSize.xy;
   // align vertical coord to center of texel
   vec2 uv = vec2(
 #ifdef COMPENSATE_WIDTH
@@ -140,26 +140,26 @@ vec3 monitor(vec2 p)
 #else
     p.x,
 #endif
-    (floor(p.y*u_inputSize.y)+0.5)/u_inputSize.y);
+    (floor(p.y*u_sourceSize.y)+0.5)/u_sourceSize.y);
 #ifdef USE_DELAY_LINE
-  vec2 sh = (u_inputSize.xy/u_inputSize.xy/size)*vec2(14./10.,-1.0);
+  vec2 sh = (u_sourceSize.xy/u_sourceSize.xy/size)*vec2(14./10.,-1.0);
 #endif
-  vec2 pc = uv*u_inputSize.xy/u_inputSize.xy*size*vec2(10.,1.);
+  vec2 pc = uv*u_sourceSize.xy/u_sourceSize.xy*size*vec2(10.,1.);
   float alpha = dot(floor(vec2(pc.x,pc.y)),vec2(2.,Phase_Y*2.));
   alpha += Phase_One*2.;
 
-  // 1/size.x of screen in uv coords = u_inputSize.x/u_inputSize.x/size.x;
+  // 1/size.x of screen in uv coords = u_sourceSize.x/u_sourceSize.x/size.x;
   // then 1/10*size.x of screen:
-  float ustep = u_inputSize.x/u_inputSize.x/size.x/10.;
+  float ustep = u_sourceSize.x/u_sourceSize.x/size.x/10.;
 
-  float border = u_inputSize.x/u_inputSize.x;
+  float border = u_sourceSize.x/u_sourceSize.x;
   float ss = 2.0;
 #ifdef SWAP_VSIGN
 #define PAL_SWITCH(A) A < 1.
 #else
 #define PAL_SWITCH(A) A > 1.
 #endif
-  if (PAL_SWITCH(mod(uv.y*u_inputSize.y/u_inputSize.y*size.y,2.0)))
+  if (PAL_SWITCH(mod(uv.y*u_sourceSize.y/u_sourceSize.y*size.y,2.0)))
   {
     // cos(pi-alpha) = -cos(alpha)
     // sin(pi-alpha) = sin(alpha)

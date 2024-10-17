@@ -12,7 +12,7 @@ uniform bool BGR;           // false
 
 vec4 get_texel(vec2 coord)
 {
-    return hs_texture((coord + vec2(0.5, 0.5)) * u_inputSize.zw);
+    return hs_texture((coord + vec2(0.5, 0.5)) * u_sourceSize.zw);
 }
 
 float intsmear_func(float z, float coeffs[7])
@@ -56,8 +56,8 @@ vec4 hs_main()
     coeffs_y[5] = -4.0/11.0;
     coeffs_y[6] = 1.0/13.0;
 
-    vec2 texelSize = 1.0 / u_inputSize.xy;
-    vec2 range = u_inputSize.xy / (u_outputSize.xy * u_inputSize.xy);
+    vec2 texelSize = 1.0 / u_sourceSize.xy;
+    vec2 range = u_sourceSize.xy / (u_outputSize.xy * u_sourceSize.xy);
 
     vec3 cred   = pow(RedSubpixel, vec3(OutGamma));
     vec3 cgreen = pow(GreenSubpixel, vec3(OutGamma));

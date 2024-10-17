@@ -15,7 +15,7 @@ precision mediump float;
 #endif
 
 uniform vec4 u_originalSize;
-uniform vec4 u_inputSize;
+uniform vec4 u_sourceSize;
 uniform vec4 u_outputSize;
 uniform vec4 u_viewportSize;
 uniform int u_phase;

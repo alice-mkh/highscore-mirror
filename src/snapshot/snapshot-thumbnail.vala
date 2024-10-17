@@ -324,9 +324,9 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         var mvp = transform.to_matrix ();
 
-        Graphene.Vec2 texture_size = {};
-        texture_size.init (framebuffer.width, framebuffer.height);
-        shader.set_uniform_vec2 ("u_inputSize", texture_size);
+        Graphene.Vec2 source_size = {};
+        source_size.init (framebuffer.width, framebuffer.height);
+        shader.set_uniform_vec2 ("u_sourceSize", source_size);
         shader.set_uniform_matrix ("u_mvp", mvp);
 
         element_buffer.draw ();
