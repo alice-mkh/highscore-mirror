@@ -4,7 +4,7 @@ Internal=true
 InternalName=Monochrome LCD
 Authors=Alice Mikhaylenko;
 License=GPL-3.0-or-later
-HistoryFrames=7
+HistoryFrames=15
 Passes=6
 
 [Pass 1]

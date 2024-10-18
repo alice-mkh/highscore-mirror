@@ -8,7 +8,7 @@
     any later version.
 */
 
-uniform float ResponseTime; // 0.333, goes from 0.0 to 0.777
+uniform float ResponseTime; // 0.333, goes from 0.0 to 1.0
 
 // Frame sampling definitions
 #define curr_rgb  texture(u_source,   v_texCoord).rgb
@@ -19,6 +19,14 @@ uniform float ResponseTime; // 0.333, goes from 0.0 to 0.777
 #define prev4_rgb texture(u_history5, v_texCoord).rgb
 #define prev5_rgb texture(u_history6, v_texCoord).rgb
 #define prev6_rgb texture(u_history7, v_texCoord).rgb
+#define prev7_rgb texture(u_history8, v_texCoord).rgb
+#define prev8_rgb texture(u_history9, v_texCoord).rgb
+#define prev9_rgb texture(u_history10, v_texCoord).rgb
+#define prev10_rgb texture(u_history11, v_texCoord).rgb
+#define prev11_rgb texture(u_history12, v_texCoord).rgb
+#define prev12_rgb texture(u_history13, v_texCoord).rgb
+#define prev13_rgb texture(u_history14, v_texCoord).rgb
+#define prev14_rgb texture(u_history15, v_texCoord).rgb
 
 vec4 hs_main()
 {
@@ -32,6 +40,14 @@ vec4 hs_main()
     input_rgb += (prev4_rgb - input_rgb) * pow(ResponseTime, 5.0);
     input_rgb += (prev5_rgb - input_rgb) * pow(ResponseTime, 6.0);
     input_rgb += (prev6_rgb - input_rgb) * pow(ResponseTime, 7.0);
+    input_rgb += (prev7_rgb - input_rgb) * pow(ResponseTime, 8.0);
+    input_rgb += (prev8_rgb - input_rgb) * pow(ResponseTime, 9.0);
+    input_rgb += (prev9_rgb - input_rgb) * pow(ResponseTime, 10.0);
+    input_rgb += (prev10_rgb - input_rgb) * pow(ResponseTime, 11.0);
+    input_rgb += (prev11_rgb - input_rgb) * pow(ResponseTime, 12.0);
+    input_rgb += (prev12_rgb - input_rgb) * pow(ResponseTime, 13.0);
+    input_rgb += (prev13_rgb - input_rgb) * pow(ResponseTime, 14.0);
+    input_rgb += (prev14_rgb - input_rgb) * pow(ResponseTime, 15.0);
 
     return vec4(input_rgb, 0.0);
 }
