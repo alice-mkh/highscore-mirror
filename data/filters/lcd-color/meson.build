@@ -6,7 +6,7 @@ lcd_color_variants = {
   # Variant: response time, rr, gg, bb, gain, gamma, bgr, display name
 
   # Platform-specific versions
-  'gbc':         [ '0.5',   '1.0',  '1.0',  '1.0',  '1.0', '1.6', 'false', 'Game Boy Color' ],
+  'gbc':         [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '1.6', 'false', 'Game Boy Color' ],
   'gba':         [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.6', 'true',  'Game Boy Advance' ],
   'gba-backlit': [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Game Boy Advance SP, Backlit' ],
   'ds':          [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Nintendo DS' ],
