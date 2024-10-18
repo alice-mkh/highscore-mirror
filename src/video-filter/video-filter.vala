@@ -386,7 +386,7 @@ public class Highscore.VideoFilter : Object {
                 next_texture++;
 
                 bind_fb_texture (
-                    shader, next_texture, @"u_passOutput$(i+1)",
+                    shader, next_texture, @"u_passOutput$(i + 1)",
                     nth_pass_screen_data.framebuffer
                 );
 
@@ -411,7 +411,7 @@ public class Highscore.VideoFilter : Object {
             else
                 fb = screen_data.history[j];
 
-            bind_fb_texture (shader, ++next_texture, @"u_history$(j+1)", fb);
+            bind_fb_texture (shader, ++next_texture, @"u_history$(j + 1)", fb);
         }
 
         if (pass_data.is_final) {
