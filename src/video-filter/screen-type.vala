@@ -8,7 +8,7 @@ public enum Highscore.ScreenType {
     NTSC_2PHASE,
     PAL,
 
-    // LCD (dotmatrix)
+    // LCD (monochrome)
     GAME_BOY_RAW,
     GAME_BOY_DMG,
     GAME_BOY_POCKET,

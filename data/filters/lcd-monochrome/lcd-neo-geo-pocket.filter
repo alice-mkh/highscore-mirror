@@ -1,7 +1,7 @@
 [Metadata]
 Name=LCD (Neo-Geo Pocket)
 Internal=true
-InternalName=LCD (Dot matrix)
+InternalName=Monochrome LCD
 Authors=Alice Mikhaylenko;
 License=GPL-3.0-or-later
 HistoryFrames=7
@@ -19,7 +19,7 @@ Width=100%
 Height=100%
 Name=Decolor
 Filter=nearest
-Fragment=lcd-dotmatrix-decolor.fs
+Fragment=lcd-monochrome-decolor.fs
 Uniform MinInputLuminance=0.066666667
 Uniform MaxInputLuminance=1.0
 Uniform Gamma=1.0
@@ -27,15 +27,15 @@ Uniform Gamma=1.0
 [Pass 3]
 Name=Grid
 Filter=nearest
-Vertex=lcd-dotmatrix-grid.vs
-Fragment=lcd-dotmatrix-grid.fs
+Vertex=lcd-monochrome-grid.vs
+Fragment=lcd-monochrome-grid.fs
 Uniform GridStrength=0.25
 
 [Pass 4]
 Filter=linear
 Wrap=edge
-Vertex=lcd-dotmatrix-combine.vs
-Fragment=lcd-dotmatrix-combine-inverted.fs
+Vertex=lcd-monochrome-combine.vs
+Fragment=lcd-monochrome-combine-inverted.fs
 # #8b9a08, #294139
 Uniform BackgroundColor=vec3(0.16470588235294117, 0.16470588235294117, 0.14901960784313725)
 Uniform ForegroundColor=vec3(0.5333333333333333, 0.596078431372549, 0.5372549019607843)

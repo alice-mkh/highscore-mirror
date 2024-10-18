@@ -1,9 +1,9 @@
-// Dotmatrix shader
+// Monochrome LCD shader
 // Author: Alice Mikhaylenko
 // This shader emulates a monochrome LCD screen
 // License: GPL-3.0-or-later
 
-// Converts input to monochrome and adjusts gamma to work on a dotmatrix LCD
+// Converts input to monochrome and adjusts gamma to work on a monochrome LCD
 
 // Input may be monochrome or colored, the shader will convert it to monochrome
 // according to the NTSC luminance formula. You can specify the minimum and

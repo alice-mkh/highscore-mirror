@@ -1,4 +1,4 @@
-// Dotmatrix shader
+// Monochrome LCD shader
 // Author: Alice Mikhaylenko
 // This shader emulates a monochrome LCD screen
 // License: GPL-3.0-or-later

@@ -1,7 +1,7 @@
 [Metadata]
-Name=LCD (Game Boy, Grayscale to DMG)
+Name=LCD (Game Boy Pocket)
 Internal=true
-InternalName=LCD (Dot matrix)
+InternalName=Monochrome LCD
 Authors=Alice Mikhaylenko;
 License=GPL-3.0-or-later
 HistoryFrames=7
@@ -19,10 +19,10 @@ Width=100%
 Height=100%
 Name=Decolor
 Filter=nearest
-Fragment=lcd-dotmatrix-decolor.fs
-Uniform MinInputLuminance=0.0
-Uniform MaxInputLuminance=1.0
-Uniform Gamma=1.6
+Fragment=lcd-monochrome-decolor.fs
+Uniform MinInputLuminance=0.19227450980392158
+Uniform MaxInputLuminance=0.4254117647058823
+Uniform Gamma=1.0
 
 [Pass 3]
 Height=100%
@@ -43,19 +43,19 @@ Uniform Sigma=0.5
 [Pass 5]
 Name=Grid
 Filter=nearest
-Vertex=lcd-dotmatrix-grid.vs
-Fragment=lcd-dotmatrix-grid.fs
+Vertex=lcd-monochrome-grid.vs
+Fragment=lcd-monochrome-grid.fs
 Uniform GridStrength=0.5
 
 [Pass 6]
 Filter=linear
 Wrap=edge
-Vertex=lcd-dotmatrix-combine.vs
-Fragment=lcd-dotmatrix-combine-shadow.fs
-# #8b9a08, #294139
-Uniform BackgroundColor=vec3(0.547058824, 0.605882353, 0.031372549)
-Uniform ForegroundColor=vec3(0.160784314, 0.254901961, 0.223529412)
+Vertex=lcd-monochrome-combine.vs
+Fragment=lcd-monochrome-combine-shadow.fs
+# #61784e, #263a1f
+Uniform BackgroundColor=vec3(0.3803921568627451, 0.47058823529411764, 0.3058823529411765)
+Uniform ForegroundColor=vec3(0.14901960784313725, 0.22745098039215686, 0.12156862745098039)
 Uniform OutputGamma=2.2
-Uniform MinimumOpacity=0.25
+Uniform MinimumOpacity=0.0
 Uniform ShadowStrength=0.4
 Uniform ShadowOffset=vec2(0.0, 1.0)

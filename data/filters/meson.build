@@ -3,7 +3,7 @@ filters = [
   'bicubic',
   'crt-simple',
   'gaussian-blur',
-  'lcd-dotmatrix',
+  'lcd-monochrome',
   'nearest',
   'pal',
   'response-time',
