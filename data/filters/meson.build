@@ -1,12 +1,10 @@
 filters = [
   'aann',
   'bicubic',
-  'crt-simple',
-  'gaussian-blur',
   'lcd-monochrome',
   'nearest',
   'pal',
-  'response-time',
+  'shared',
   'xbrz',
 ]
 

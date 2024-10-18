@@ -11,7 +11,7 @@ Passes=4
 Width=100%
 Height=100%
 Filter=nearest
-Fragment=../response-time/response-time.fs
+Fragment=../shared/response-time/response-time.fs
 Uniform ResponseTime=0.33
 
 [Pass 2]

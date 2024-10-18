@@ -34,8 +34,8 @@ Uniform MonitorGamma=2.5
 [Pass 3]
 Filter=linear
 Wrap=border
-Vertex=../crt-simple/crt-simple.vs
-Fragment=../crt-simple/crt-simple.fs
+Vertex=../shared/crt-simple/crt-simple.vs
+Fragment=../shared/crt-simple/crt-simple.fs
 Uniform Distortion=0.0
 Uniform ScanlineWeight=0.4
 Uniform Downscale=1.0

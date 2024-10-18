@@ -21,8 +21,8 @@ Uniform HueRotation=2.0
 [Pass 2]
 Filter=linear
 Wrap=border
-Vertex=../crt-simple/crt-simple.vs
-Fragment=../crt-simple/crt-simple.fs
+Vertex=../shared/crt-simple/crt-simple.vs
+Fragment=../shared/crt-simple/crt-simple.fs
 Uniform Distortion=0
 Uniform ScanlineWeight=0.4
 Uniform Downscale=1.0
