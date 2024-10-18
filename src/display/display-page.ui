@@ -170,6 +170,7 @@
                                                 <property name="icon-name">list-add-symbolic</property>
                                                 <property name="label" translatable="yes">_Add to Library</property>
                                                 <property name="use-underline">True</property>
+                                                <property name="can-shrink">True</property>
                                               </object>
                                             </property>
                                           </object>
