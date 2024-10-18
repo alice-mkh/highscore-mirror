@@ -6,7 +6,7 @@
 out vec2 integerSize;
 
 void hs_main() {
-  float scaleFactor = max(floor((u_outputSize.y + 1.0) / u_originalSize.y), 1.0);
+  float scaleFactor = max(floor((u_outputSize.y + 1.0) / u_passOutputDecolorSize.y), 1.0);
 
-  integerSize = u_originalSize.xy * scaleFactor - vec2(1.0);
+  integerSize = u_passOutputDecolorSize.xy * scaleFactor - vec2(1.0);
 }

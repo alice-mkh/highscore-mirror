@@ -8,9 +8,9 @@ out vec2 pixelSize;
 out float scaleFactor;
 
 void hs_main() {
-  scaleFactor = max(floor((u_outputSize.y + 1.0) / u_sourceSize.y), 1.0);
+  scaleFactor = max(floor((u_outputSize.y + 1.0) / u_passOutputDecolorSize.y), 1.0);
 
-  integerSize = u_sourceSize.xy * scaleFactor;
+  integerSize = u_passOutputDecolorSize.xy * scaleFactor;
   pixelSize = vec2(scaleFactor);
 
   gl_Position = u_mvp * vec4((position * integerSize - vec2(1.0)) * u_outputSize.zw, 0, 1);

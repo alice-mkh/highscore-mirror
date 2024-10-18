@@ -5,30 +5,38 @@ InternalName=LCD (Dot matrix)
 Authors=Alice Mikhaylenko;
 License=GPL-3.0-or-later
 HistoryFrames=7
-Passes=3
+Passes=4
 
 [Pass 1]
 Width=100%
 Height=100%
 Filter=nearest
 Fragment=../response-time/response-time.fs
-Uniform ResponseTime=0.5
+Uniform ResponseTime=0.33
 
 [Pass 2]
+Width=100%
+Height=100%
+Name=Decolor
 Filter=nearest
-Vertex=lcd-dotmatrix1.vs
-Fragment=lcd-dotmatrix1.fs
-Uniform GridStrength=0.25
+Fragment=lcd-dotmatrix-decolor.fs
 Uniform MinInputLuminance=0.066666667
 Uniform MaxInputLuminance=1.0
 Uniform Gamma=1.0
 
 [Pass 3]
+Name=Grid
+Filter=nearest
+Vertex=lcd-dotmatrix-grid.vs
+Fragment=lcd-dotmatrix-grid.fs
+Uniform GridStrength=0.25
+
+[Pass 4]
 Filter=linear
 Wrap=edge
-Vertex=lcd-dotmatrix2.vs
-Fragment=lcd-dotmatrix2.fs
-# #2a2a26, #889889, #2a2a26
+Vertex=lcd-dotmatrix-combine.vs
+Fragment=lcd-dotmatrix-combine-inverted.fs
+# #8b9a08, #294139
 Uniform BackgroundColor=vec3(0.16470588235294117, 0.16470588235294117, 0.14901960784313725)
-Uniform LightForegroundColor=vec3(0.5333333333333333, 0.596078431372549, 0.5372549019607843)
-Uniform DarkForegroundColor=vec3(0.16470588235294117, 0.16470588235294117, 0.14901960784313725)
+Uniform ForegroundColor=vec3(0.5333333333333333, 0.596078431372549, 0.5372549019607843)
+Uniform OutputGamma=1.0

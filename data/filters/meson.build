@@ -2,6 +2,7 @@ filters = [
   'aann',
   'bicubic',
   'crt-simple',
+  'gaussian-blur',
   'lcd-dotmatrix',
   'nearest',
   'pal',

@@ -5,30 +5,57 @@ InternalName=LCD (Dot matrix)
 Authors=Alice Mikhaylenko;
 License=GPL-3.0-or-later
 HistoryFrames=7
-Passes=3
+Passes=6
 
 [Pass 1]
 Width=100%
 Height=100%
 Filter=nearest
 Fragment=../response-time/response-time.fs
-Uniform ResponseTime=0.5
+Uniform ResponseTime=0.33
 
 [Pass 2]
+Width=100%
+Height=100%
+Name=Decolor
 Filter=nearest
-Vertex=lcd-dotmatrix1.vs
-Fragment=lcd-dotmatrix1.fs
-Uniform GridStrength=0.25
+Fragment=lcd-dotmatrix-decolor.fs
 Uniform MinInputLuminance=0.19227450980392158
 Uniform MaxInputLuminance=0.4254117647058823
 Uniform Gamma=1.0
 
 [Pass 3]
+Height=100%
+Filter=nearest
+Wrap=edge
+Fragment=../gaussian-blur/gaussian-horizontal.fs
+Uniform Size=5.0
+Uniform Sigma=0.5
+
+[Pass 4]
+Name=Shadow
+Filter=nearest
+Wrap=edge
+Fragment=../gaussian-blur/gaussian-vertical.fs
+Uniform Size=5.0
+Uniform Sigma=0.5
+
+[Pass 5]
+Name=Grid
+Filter=nearest
+Vertex=lcd-dotmatrix-grid.vs
+Fragment=lcd-dotmatrix-grid.fs
+Uniform GridStrength=0.5
+
+[Pass 6]
 Filter=linear
 Wrap=edge
-Vertex=lcd-dotmatrix2.vs
-Fragment=lcd-dotmatrix2.fs
-# #61784e, #61784e, #263a1f
+Vertex=lcd-dotmatrix-combine.vs
+Fragment=lcd-dotmatrix-combine-shadow.fs
+# #61784e, #263a1f
 Uniform BackgroundColor=vec3(0.3803921568627451, 0.47058823529411764, 0.3058823529411765)
-Uniform LightForegroundColor=vec3(0.3803921568627451, 0.47058823529411764, 0.3058823529411765)
-Uniform DarkForegroundColor=vec3(0.14901960784313725, 0.22745098039215686, 0.12156862745098039)
+Uniform ForegroundColor=vec3(0.14901960784313725, 0.22745098039215686, 0.12156862745098039)
+Uniform OutputGamma=2.2
+Uniform MinimumOpacity=0.0
+Uniform ShadowStrength=0.4
+Uniform ShadowOffset=vec2(0.0, 1.0)
