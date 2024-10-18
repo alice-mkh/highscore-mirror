@@ -37,7 +37,7 @@ Sources=https://example.org;
 # Number of history frames to pass to the shaders. If not specified, assume 0 frames
 # HistoryFrames=2
 
-# Number of shader passes. Add a [Pass $i] group for each of them, see [Pass 1] below for an example
+# Number of shader passes. Add a [Pass N] group for each of them, see [Pass 1] below for an example
 # If not present, assume 1 pass
 # Passes=1
 
@@ -108,30 +108,30 @@ uniform vec4 u_originalSize;
 uniform sampler2D u_source;
 uniform vec4 u_sourceSize;
 
-// Output of the pass $N, for example u_passOutput1 is output from pass 1 with
+// Output of the pass N, for example u_passOutput1 is output from pass 1 with
 // its size being u_passOutput1Size, and so on. Passes are counted from 1, same
 // as in the filter file
-uniform sampler2D u_passOutput$N;
-uniform vec4 u_passOutput$NSize;
+uniform sampler2D u_passOutputN;
+uniform vec4 u_passOutputNSize;
 
 // Output from named passes can also be accessed by their name. For example, if
 // a pass is called Example, the texture is u_passOutputExample and the size
 // is u_passOutputExampleSize.
-uniform sampler2D u_passOutput$(NAME);
-uniform vec4 u_passOutput$(NAME)Size;
+uniform sampler2D u_passOutputNAME;
+uniform vec4 u_passOutputNAMESize;
 
 // History of the original texture. u_history1 corresponds to the previous frame,
 // u_history2 to the one before that and so on. The number of available frames
 // is determined by the HistoryFrames value in the metadata
-uniform sampler2D u_history$N;
-uniform vec4 u_history$NSize;
+uniform sampler2D u_historyN;
+uniform vec4 u_historyNSize;
 
 uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass
 uniform int u_phase; // A number that gets incremented every frame
 ```
 
-# Vector shader
+# Vertex shader
 
 The position and `v_texCoord` are calculated automatically, so filters only need
 to calculate custom parameters to pass to the fragment shader.
