@@ -51,11 +51,11 @@ Sources=https://example.org;
 # Name=Example
 
 # Width of the output: "fill" to fill the entire width, a percentage of the
-# source height or an absolute value ending in px. Examples: fill, 200%, 1024px
+# source width or an absolute value ending in px. Examples: fill, 200%, 1024px
 # Width=fill
 
 # Height of the output: "fill" to fill the entire height, a percentage of the
-# source width or an absolute value ending in px. Examples: fill, 200%, 1024px
+# source height or an absolute value ending in px. Examples: fill, 200%, 1024px
 # Height=fill
 
 # Filter of the source texture. Values: "nearest" (pixelated) or "linear" (blurred)
@@ -79,11 +79,11 @@ Sources=https://example.org;
 # Fragment=example.fs
 
 # Keys that start from "Uniform" define uniforms
-# Supported types: boolean, integer, float, vec2, vec3, vec4
-# boolean values can be: true, false
-# float values must have a point, otherwise it will be interpreted as integer
+# Supported types: bool, int, float, vec2, vec3, vec4
+# bool values can be: true, false
+# float values must have a point, otherwise it will be interpreted as int
 # vector types must have float components
-# Uniform BooleanValue = true
+# Uniform BoolValue = true
 # Uniform IntValue = 10
 # Uniform FloatValue = 0.1
 # Uniform Vec2Value = vec2(1.0, 2.0)
