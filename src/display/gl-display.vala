@@ -605,18 +605,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         platform_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
         platform_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
 
-        frame.texture.bind ();
-
-        GLUtils.set_active_texture (0);
-        frame.texture.set_params (NEAREST, NEAREST, EDGE);
-        platform_shader.set_uniform_int ("u_source", 0);
-
         for (int i = 0; i < screens.length; i++) {
             var screen = screens[i];
             var result = layout_result[i];
 
             if (!result.visible)
                 continue;
+
+            frame.texture.bind ();
+
+            GLUtils.set_active_texture (0);
+            frame.texture.set_params (NEAREST, NEAREST, EDGE);
+            platform_shader.set_uniform_int ("u_source", 0);
 
             Graphene.Matrix mvp = {};
             mvp.init_identity ();
@@ -639,15 +639,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 0, 0, frame.framebuffers[i].width, frame.framebuffers[i].height
             );
 
-            glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
+            glClearColor (1.0f, 0.0f, 0.0f, 1.0f);
             glClear (GL_COLOR_BUFFER_BIT);
 
             element_buffer.draw ();
 
             frame.framebuffers[i].unbind (GL_DRAW_FRAMEBUFFER);
+            frame.texture.unbind ();
         }
 
-        frame.texture.unbind ();
         platform_shader.unbind ();
     }
 
