@@ -6,10 +6,10 @@ lcd_color_variants = {
   # Variant: response time, rr, gg, bb, gain, gamma, bgr, display name
 
   # Platform-specific versions
-  'gbc':         [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '1.6', 'false', 'Game Boy Color' ],
-  'gba':         [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.6', 'true',  'Game Boy Advance' ],
-  'gba-backlit': [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Game Boy Advance SP, Backlit' ],
-  'ds':          [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Nintendo DS' ],
+  'game-boy-color':           [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '1.6', 'false', 'Game Boy Color' ],
+  'game-boy-advance':         [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.6', 'true',  'Game Boy Advance' ],
+  'game-boy-advance-backlit': [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Game Boy Advance SP, Backlit' ],
+  'nintendo-ds':              [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Nintendo DS' ],
 
   # Generic fallbacks
   'rgb':         [ '0.333', '0.75', '0.75', '0.75', '1.5', '2.2', 'false', 'RGB' ],
@@ -38,7 +38,7 @@ foreach variant, variant_values : lcd_color_variants
 
   lcd_color_files += configure_file(
     input: 'lcd-color.filter.in',
-    output: 'lcd-color-@0@.filter'.format(variant),
+    output: 'lcd-@0@.filter'.format(variant),
     configuration: lcd_color_filter_conf
   )
 endforeach

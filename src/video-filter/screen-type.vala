@@ -51,18 +51,18 @@ public enum Highscore.ScreenType {
                 return "lcd-wonderswan";
 
             case LCD_RGB:
-                return "lcd-color-rgb";
+                return "lcd-rgb";
             case LCD_BGR:
-                return "lcd-color-bgr";
+                return "lcd-bgr";
 
             case GAME_BOY_COLOR:
-                return "lcd-color-gbc";
+                return "lcd-game-boy-color";
             case GAME_BOY_ADVANCE:
-                return "lcd-color-gba";
+                return "lcd-game-boy-advance";
             case GAME_BOY_ADVANCE_BACKLIT:
-                return "lcd-color-gba-backlit";
+                return "lcd-game-boy-advance-backlit";
             case NINTENDO_DS:
-                return "lcd-color-ds";
+                return "lcd-nintendo-ds";
             case UNKNOWN:
                 return "aann";
             default:
