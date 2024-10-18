@@ -20,8 +20,8 @@ Height=100%
 Name=Decolor
 Filter=nearest
 Fragment=lcd-monochrome-decolor.fs
-Uniform MinInputLuminance=0.19227450980392158
-Uniform MaxInputLuminance=0.4254117647058823
+Uniform MinInputLuminance=0.12780392156862744
+Uniform MaxInputLuminance=0.5043921568627451
 Uniform Gamma=1.0
 
 [Pass 3]
@@ -52,9 +52,9 @@ Filter=linear
 Wrap=edge
 Vertex=lcd-monochrome-combine.vs
 Fragment=lcd-monochrome-combine-shadow.fs
-# #61784e, #263a1f
-Uniform BackgroundColor=vec3(0.3803921568627451, 0.47058823529411764, 0.3058823529411765)
-Uniform ForegroundColor=vec3(0.14901960784313725, 0.22745098039215686, 0.12156862745098039)
+# #6e8d71, #172813
+Uniform BackgroundColor=vec3(0.43137254901960786, 0.5529411764705883, 0.44313725490196076)
+Uniform ForegroundColor=vec3(0.09019607843137255, 0.1568627450980392, 0.07450980392156863)
 Uniform OutputGamma=2.2
 Uniform MinimumOpacity=0.0
 Uniform ShadowStrength=0.4
