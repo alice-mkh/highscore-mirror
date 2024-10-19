@@ -124,7 +124,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (L5,     _("L5"));
         type.add_button (R5,     _("R5"));
         type.add_button (HOME,   _("Steam"));
-        type.add_button (MISC1,  _("Quick Access Menu"));
+        // Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
+        type.add_button (MISC1,  _("QAM"));
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
         type.select_button = SOUTH;
