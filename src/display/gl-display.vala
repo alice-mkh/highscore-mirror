@@ -585,17 +585,26 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     frame_history[i] = frame_history[i - 1];
             }
 
+            bool last_frame_copied = false;
+
             if (current_frame == null)
                 current_frame = create_frame (dmabuf_texture);
 
-            if (current_frame.texture != dmabuf_texture)
+            if (current_frame.texture != dmabuf_texture) {
+                if (enable_frame_history && frame_history.length > 0) {
+                    copy_current_frame ();
+                    last_frame_copied = true;
+                }
+
                 current_frame.texture = dmabuf_texture;
+            }
 
             if (enable_frame_history && frame_history.length > 0) {
                 frame_history[0] = next_history_frame;
                 next_history_frame = last_frame;
 
-                copy_current_frame ();
+                if (!last_frame_copied)
+                    copy_current_frame ();
             }
         }
     }
@@ -707,6 +716,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (current_frame != null)
                 current_frame.set_n_screens (screens.length, interframe_blending);
 
+            if (next_history_frame != null)
+                next_history_frame.set_n_screens (screens.length, interframe_blending);
+
             foreach (var frame in frame_history) {
                 if (frame == null)
                     continue;
@@ -771,6 +783,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             last_height = current_frame.texture.height;
 
             recreate_frame_framebuffers (current_frame);
+
+            if (next_history_frame != null)
+                recreate_frame_framebuffers (next_history_frame);
 
             foreach (var frame in frame_history) {
                 if (frame == null)
@@ -841,8 +856,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                     draw_first_pass (frame, screens, layout_result);
                 }
-            } else if (dmabuf_texture != null) {
-                if (frame_history.length > 0 && frame_history[0] != null)
+            } else if (dmabuf_texture != null &&
+                       frame_history.length > 0 &&
+                       frame_history[0] != null) {
                     draw_first_pass (frame_history[0], screens, layout_result);
             }
 
@@ -865,7 +881,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                 blend_frames (frame_history[i], frame_history[i + 1]);
             }
-        }
+        } else if (dmabuf_texture != null &&
+                   frame_history.length > 1 &&
+                   frame_history[0] != null &&
+                   frame_history[1] != null) {
+            blend_frames (frame_history[0], frame_history[1]);
+       }
     }
 
     private void render_filter_passes (
