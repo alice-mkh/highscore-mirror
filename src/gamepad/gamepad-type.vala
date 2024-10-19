@@ -4,6 +4,7 @@ public class Highscore.GamepadType : Object {
     private static GamepadType xbox_360;
     private static GamepadType xbox_one;
     private static GamepadType eight_bitdo;
+    private static GamepadType steam_deck;
     private static GamepadType switch_pro;
     private static GamepadType dualshock4;
 
@@ -104,6 +105,32 @@ public class Highscore.GamepadType : Object {
         type.cancel_button = SOUTH;
         eight_bitdo = type;
 
+        type = new GamepadType ("steam-deck", _("Steam Deck"));
+        type.set_dpad (_("D-pad"));
+        type.add_button (EAST,   _("B"), "b");
+        type.add_button (SOUTH,  _("A"), "a");
+        type.add_button (NORTH,  _("Y"), "y");
+        type.add_button (WEST,   _("X"), "x");
+        type.add_button (SELECT, _("View"));
+        type.add_button (START,  _("Menu"));
+        type.add_button (L,      _("L1"));
+        type.add_button (R,      _("R1"));
+        type.add_button (L2,     _("L2"));
+        type.add_button (R2,     _("R2"));
+        type.add_button (L3,     _("Left Stick"));
+        type.add_button (R3,     _("Right Stick"));
+        type.add_button (L4,     _("L4"));
+        type.add_button (R4,     _("R4"));
+        type.add_button (L5,     _("L5"));
+        type.add_button (R5,     _("R5"));
+        type.add_button (HOME,   _("Steam"));
+        type.add_button (MISC1,  _("Quick Access Menu"));
+        type.add_stick (LEFT,    _("Left Stick"));
+        type.add_stick (RIGHT,   _("Right Stick"));
+        type.select_button = SOUTH;
+        type.cancel_button = EAST;
+        steam_deck = type;
+
         type = new GamepadType ("switch-pro", _("Switch Pro Controller"));
         type.set_dpad (_("D-pad"));
         type.add_button (EAST,   _("A"), "a");
@@ -169,6 +196,7 @@ public class Highscore.GamepadType : Object {
         store.append (xbox_360);
         store.append (xbox_one);
         store.append (eight_bitdo);
+        store.append (steam_deck);
         store.append (switch_pro);
         store.append (dualshock4);
 
@@ -241,6 +269,9 @@ public class Highscore.GamepadType : Object {
 
         if (lower.contains ("nintendo"))
             return switch_pro;
+
+        if (lower.contains ("steam deck"))
+            return steam_deck;
 
         if (lower.contains ("dualshock") ||
             lower.contains ("sony") ||

@@ -70,6 +70,7 @@
 
     <file preprocess="xml-stripblanks">gamepad/layouts/8bitdo.svg</file>
     <file preprocess="xml-stripblanks">gamepad/layouts/dualshock4.svg</file>
+    <file preprocess="xml-stripblanks">gamepad/layouts/steam-deck.svg</file>
     <file preprocess="xml-stripblanks">gamepad/layouts/switch-pro.svg</file>
     <file preprocess="xml-stripblanks">gamepad/layouts/xbox-360.svg</file>
     <file preprocess="xml-stripblanks">gamepad/layouts/xbox-one.svg</file>
