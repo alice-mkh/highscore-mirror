@@ -63,6 +63,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         }
 
         runner = page.runner;
+        view.runner = runner;
+        view.clear_snapshot (false);
 
         if (page.loading) {
             var settings = new Settings ("app.drey.Highscore");
@@ -82,14 +84,11 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
                 if (page.loading)
                     return;
 
-                view.runner = runner;
-
                 header_stack.visible_child_name = "game";
                 loading_revealer.reveal_child = false;
                 loading = false;
             });
         } else {
-            view.runner = runner;
             header_stack.visible_child_name = "game";
             loading_revealer.reveal_child = false;
         }
