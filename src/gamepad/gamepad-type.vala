@@ -123,7 +123,7 @@ public class Highscore.GamepadType : Object {
         type.add_button (R4,     _("R4"));
         type.add_button (L5,     _("L5"));
         type.add_button (R5,     _("R5"));
-        // Steam button on Steam Deck
+        // Translators: Steam button on Steam Deck
         type.add_button (HOME,   _("Steam"));
         // Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
         type.add_button (MISC1,  _("QAM"));
