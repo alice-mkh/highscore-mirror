@@ -242,65 +242,57 @@ public class Highscore.VideoFilter : Object {
     }
 
     public void resize (int view_width, int view_height, ScreenSize[] screen_sizes) requires (realized) {
-        float[] widths = {};
-        float[] heights = {};
-
         set_n_screens (screen_sizes.length);
-
-        foreach (var s in screen_sizes) {
-            widths += s.width;
-            heights += s.height;
-        }
-
-        for (int i = 0; i < screens.length; i++) {
-            screens[i].viewport_width = screen_sizes[i].viewport_width;
-            screens[i].viewport_height = screen_sizes[i].viewport_height;
-        }
 
         this.view_width = view_width;
         this.view_height = view_height;
 
-        for (int i = 0; i < passes.length; i++) {
-            var desc = description.get_passes ()[i];
-            var data = passes[i];
+        for (int i = 0; i < screens.length; i++) {
+            float width = screen_sizes[i].width;
+            float height = screen_sizes[i].height;
 
-            for (int j = 0; j < data.screens.length; j++) {
-                var screen = data.screens[j];
+            screens[i].viewport_width = screen_sizes[i].viewport_width;
+            screens[i].viewport_height = screen_sizes[i].viewport_height;
+
+            for (int j = 0; j < passes.length; j++) {
+                var desc = description.get_passes ()[j];
+                var data = passes[j];
+                var screen = data.screens[i];
 
                 switch (desc.width_type) {
                     case FILL:
-                        widths[j] = screen_sizes[j].viewport_width;
+                        width = screen_sizes[i].viewport_width;
                         break;
                     case PERCENTAGE:
-                        widths[j] *= desc.width;
+                        width *= desc.width;
                         break;
                     case ABSOLUTE:
-                        widths[j] = desc.width;
+                        width = desc.width;
                         break;
                 }
 
                 switch (desc.height_type) {
                     case FILL:
-                        heights[j] = screen_sizes[j].viewport_height;
+                        height = screen_sizes[i].viewport_height;
                         break;
                     case PERCENTAGE:
-                        heights[j] *= desc.height;
+                        height *= desc.height;
                         break;
                     case ABSOLUTE:
-                        heights[j] = desc.height;
+                        height = desc.height;
                         break;
                 }
 
                 int prev_output_width = screen.output_width;
                 int prev_output_height = screen.output_height;
 
-                screen.output_width = (int) Math.ceil (widths[j]);
-                screen.output_height = (int) Math.ceil (heights[j]);
+                screen.output_width = (int) Math.ceil (width);
+                screen.output_height = (int) Math.ceil (height);
 
                 if (data.is_final)
                     continue;
 
-                var next_desc = description.get_passes ()[i + 1];
+                var next_desc = description.get_passes ()[j + 1];
 
                 if (screen.output_width != prev_output_width ||
                     screen.output_height != prev_output_height) {
