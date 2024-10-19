@@ -1,5 +1,6 @@
 [Metadata]
 Name=Gaussian Blur
+Internal=true
 Authors=guest(r);
 Copyright=Copyright (C) 2020 guest(r) - guest.r@gmail.com;
 License=GPL-2.0-or-later
