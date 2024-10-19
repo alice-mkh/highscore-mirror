@@ -4,7 +4,7 @@ Internal=true
 Authors=Harlequin;
 License=GPL-2.0-or-later
 Sources=https://github.com/libretro/slang-shaders/blob/master/motionblur/shaders/response-time.slang;
-HistoryFrames=7
+HistoryFrames=15
 
 [Pass 1]
 Filter=nearest
