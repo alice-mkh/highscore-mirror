@@ -126,6 +126,7 @@ public class Highscore.Gamepad : Object {
     public unowned GamepadType gamepad_type { get; set; }
     public string name { get; set; }
     public bool supports_rumble { get; private set; }
+    public bool supports_mapping { get; private set; }
     public bool swap_select_cancel { get; set; }
 
     public Button select_button {
@@ -216,6 +217,8 @@ public class Highscore.Gamepad : Object {
         settings.bind ("name", this, "name", DEFAULT);
 
         settings.changed["missing-controls"].connect (update_missing);
+
+        supports_mapping = settings.get_boolean ("supports-mapping");
 
         notify["gamepad-type"].connect (() => notify_property ("modified"));
         notify["swap-select-cancel"].connect (() => notify_property ("modified"));
@@ -332,7 +335,12 @@ public class Highscore.Gamepad : Object {
 
         this.device = device;
 
-        if (settings.get_user_value ("missing-controls") == null) {
+        supports_mapping = device.supports_mapping ();
+
+        if (settings.get_user_value ("supports-mapping") == null)
+            settings.set_boolean ("supports-mapping", device.supports_mapping ());
+
+        if (supports_mapping && settings.get_user_value ("missing-controls") == null) {
             string[] ids = {};
 
             GamepadMappingUtils.parse_mapping (this, (id, value) => {
@@ -342,6 +350,8 @@ public class Highscore.Gamepad : Object {
             var missing = GamepadMappingUtils.get_missing_controls (ids);
 
             set_missing (missing);
+        } else if (settings.get_user_value ("missing-controls") != null) {
+            settings.reset ("missing-controls");
         }
 
         device.button_press_event.connect (button_pressed_cb);
@@ -349,7 +359,16 @@ public class Highscore.Gamepad : Object {
         device.absolute_axis_event.connect (absolute_axis_cb);
 
         default_name = device.get_name ().strip ();
-        default_type = GamepadType.detect (default_name) ?? GamepadType.get_default ();
+
+        var device_type = device.get_device_type ();
+
+        default_type = GamepadType.get_for_device_type (device_type);
+
+        if (default_type == null)
+            default_type = GamepadType.detect (default_name);
+
+        if (default_type == null)
+            default_type = GamepadType.get_default ();
 
         if (settings.get_user_value ("name") == null)
             settings.set_string ("name", default_name);

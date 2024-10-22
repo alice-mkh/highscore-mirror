@@ -273,12 +273,18 @@ namespace Highscore.DebugInfo {
             builder.append (@"  - Type: $gamepad_type\n");
 
             if (connected) {
-                builder.append ("  - Connected\n");
-                builder.append ("  - Mapping:\n");
+                var manette_type = gamepad.device.get_device_type ();
 
-                GamepadMappingUtils.parse_mapping (gamepad, (id, value) => {
-                    builder.append (@"    - $id: $value\n");
-                });
+                builder.append ("  - Connected\n");
+                builder.append (@"  - Libmanette type: $manette_type\n");
+
+                if (gamepad.supports_mapping) {
+                    builder.append ("  - Mapping:\n");
+
+                    GamepadMappingUtils.parse_mapping (gamepad, (id, value) => {
+                        builder.append (@"    - $id: $value\n");
+                    });
+                }
             }
 
             var missing = gamepad.get_missing_controls ();

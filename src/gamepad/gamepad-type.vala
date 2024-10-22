@@ -253,7 +253,7 @@ public class Highscore.GamepadType : Object {
         return stick_names[stick];
     }
 
-    public static GamepadType? detect (string name) {
+    public static unowned GamepadType? detect (string name) {
         var lower = name.strip ().ascii_down ();
 
         if (lower.contains ("xbox")) {
@@ -284,7 +284,17 @@ public class Highscore.GamepadType : Object {
         return null;
    }
 
-    public static GamepadType get_default () {
+    public static unowned GamepadType get_default () {
         return xbox_360;
+    }
+
+    public static unowned GamepadType? get_for_device_type (Manette.DeviceType device_type) {
+        switch (device_type) {
+            case STEAM_DECK:
+                return steam_deck;
+            case GENERIC:
+            default:
+                return null;
+        }
     }
 }

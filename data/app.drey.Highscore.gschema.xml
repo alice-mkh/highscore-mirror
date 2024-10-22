@@ -78,6 +78,11 @@
       <summary>Gamepad Type</summary>
       <description>Determines the gamepad layout and button labels.</description>
     </key>
+    <key name="supports-mapping" type="b">
+      <default>true</default>
+      <summary>Supports Mapping</summary>
+      <description>Whether the gamepad supports mapping.</description>
+    </key>
     <key name="missing-controls" type="as">
       <default>[]</default>
       <summary>Missing Controls</summary>

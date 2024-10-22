@@ -30,6 +30,15 @@ public class Highscore.GamepadMappingView : Adw.Bin {
         get { return (editor != null && editor.modified) || gamepad.modified; }
     }
 
+    public bool supports_mapping {
+        get {
+            if (gamepad != null)
+                return gamepad.supports_mapping;
+
+            return false;
+        }
+    }
+
     construct {
         type_row.model = GamepadType.list_types ();
         type_row.bind_property ("selected-item", this, "gamepad-type", SYNC_CREATE);
@@ -91,6 +100,8 @@ public class Highscore.GamepadMappingView : Adw.Bin {
                 modified_cb_id = gamepad.notify["modified"].connect (() => {
                     notify_property ("modified");
                 });
+
+                notify_property ("supports-mapping");
             }
 
             update_editor ();
@@ -131,7 +142,7 @@ public class Highscore.GamepadMappingView : Adw.Bin {
             editor_modified_cb_id = 0;
         }
 
-        if (gamepad != null && gamepad.device != null)
+        if (gamepad != null && gamepad.device != null && supports_mapping)
             editor = new GamepadMappingEditor (gamepad);
         else
             editor = null;
@@ -144,7 +155,7 @@ public class Highscore.GamepadMappingView : Adw.Bin {
 
         notify_property ("modified");
 
-        layout_view.sensitive = (editor != null);
+        layout_view.sensitive = (gamepad != null && gamepad.device != null);
         hint_label.visible = (editor != null);
         connect_label.visible = (editor == null);
     }
@@ -164,7 +175,8 @@ public class Highscore.GamepadMappingView : Adw.Bin {
     }
 
     public void reset () {
-        editor.reset_mapping ();
+        if (supports_mapping)
+            editor.reset_mapping ();
         gamepad.reset_type ();
         gamepad.reset_name ();
     }
