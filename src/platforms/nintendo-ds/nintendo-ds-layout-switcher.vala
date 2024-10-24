@@ -8,38 +8,33 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     public bool show_bottom_screen { get; set; }
 
     [GtkChild]
-    private unowned Gtk.Revealer extra_button_revealer;
-    [GtkChild]
-    private unowned Gtk.Stack extra_button_stack;
-    [GtkChild]
-    private unowned Gtk.Button screen_button;
-    [GtkChild]
-    private unowned Gtk.Button flip_button;
-    [GtkChild]
-    private unowned Gtk.Button swap_button;
-    [GtkChild]
     private unowned Gtk.MenuButton menu_button;
 
     construct {
         update_state ();
 
         notify["layout-mode"].connect (update_state);
-
-        notify["show-bottom-screen"].connect (() => {
-            if (show_bottom_screen)
-                screen_button.add_css_class ("flipped");
-            else
-                screen_button.remove_css_class ("flipped");
-        });
     }
 
     static construct {
         install_property_action ("ds.layout-mode", "layout-mode");
-        install_property_action ("ds.bottom-screen-left", "bottom-screen-left");
-        install_property_action ("ds.toggle-screen", "show-bottom-screen");
-        install_property_action ("ds.flip", "flipped");
 
         install_action ("ds.swap-screens", null, widget => {
+            var switcher = widget as LayoutSwitcher;
+
+            if (switcher.layout_mode == SIDE_BY_SIDE)
+                switcher.bottom_screen_left = !switcher.bottom_screen_left;
+            else
+                switcher.show_bottom_screen = !switcher.show_bottom_screen;
+        });
+
+        install_action ("ds.flip", null, widget => {
+            var switcher = widget as LayoutSwitcher;
+
+            switcher.flipped = !switcher.flipped;
+        });
+
+        install_action ("ds.change-screen", null, widget => {
             var switcher = widget as LayoutSwitcher;
 
             switcher.show_bottom_screen = !switcher.show_bottom_screen;
@@ -47,19 +42,12 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     }
 
     private void update_state () {
-        action_set_enabled ("ds.swap-screens", layout_mode == SEPARATE_WINDOWS);
-
-        bool show_rotate = layout_mode == BOOK;
-        bool show_toggle = layout_mode == SINGLE_SCREEN;
-        bool show_swap = layout_mode == SIDE_BY_SIDE;
-
-        extra_button_revealer.reveal_child = show_toggle || show_rotate || show_swap;
-        if (show_toggle)
-            extra_button_stack.visible_child = screen_button;
-        else if (show_rotate)
-            extra_button_stack.visible_child = flip_button;
-        else if (show_swap)
-            extra_button_stack.visible_child = swap_button;
+        action_set_enabled (
+            "ds.swap-screens",
+            layout_mode == SIDE_BY_SIDE || layout_mode == SEPARATE_WINDOWS
+        );
+        action_set_enabled ("ds.flip", layout_mode == BOOK);
+        action_set_enabled ("ds.change-screen", layout_mode == SINGLE_SCREEN);
     }
 
     public void track_fullscreen (FullscreenView view) {

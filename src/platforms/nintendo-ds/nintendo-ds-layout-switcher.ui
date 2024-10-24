@@ -4,50 +4,11 @@
   <requires lib="Adw" version="1.0"/>
   <template class="HighscoreNintendoDsLayoutSwitcher" parent="AdwBin">
     <property name="child">
-      <object class="GtkBox">
-        <child>
-          <object class="GtkRevealer" id="extra_button_revealer">
-            <property name="transition-type">slide-left</property>
-            <property name="child">
-              <object class="GtkStack" id="extra_button_stack">
-                <property name="margin-end">6</property>
-                <property name="transition-type">crossfade</property>
-                <child>
-                  <object class="GtkButton" id="screen_button">
-                    <property name="icon-name">toggle-screen-symbolic</property>
-                    <property name="tooltip-text" translatable="yes">Change Screen</property>
-                    <property name="action-name">ds.toggle-screen</property>
-                    <style>
-                      <class name="toggle-screen"/>
-                    </style>
-                  </object>
-                </child>
-                <child>
-                  <object class="GtkButton" id="flip_button">
-                    <property name="icon-name">screen-rotate-symbolic</property>
-                    <property name="tooltip-text" translatable="yes">Flip</property>
-                    <property name="action-name">ds.flip</property>
-                  </object>
-                </child>
-                <child>
-                  <object class="GtkButton" id="swap_button">
-                    <property name="icon-name">object-flip-horizontal-symbolic</property>
-                    <property name="tooltip-text" translatable="yes">Swap Screens</property>
-                    <property name="action-name">ds.bottom-screen-left</property>
-                  </object>
-                </child>
-              </object>
-            </property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkMenuButton" id="menu_button">
-            <property name="icon-name">nintendo-ds-layouts-symbolic</property>
-            <property name="always-show-arrow">True</property>
-            <property name="tooltip-text" translatable="yes">Screen Layout</property>
-            <property name="menu-model">menu</property>
-          </object>
-        </child>
+      <object class="GtkMenuButton" id="menu_button">
+        <property name="icon-name">nintendo-ds-layouts-symbolic</property>
+        <property name="always-show-arrow">True</property>
+        <property name="tooltip-text" translatable="yes">Screen Layout</property>
+        <property name="menu-model">menu</property>
       </object>
     </property>
   </template>
@@ -83,6 +44,16 @@
       <item>
         <attribute name="label" translatable="yes">Swap Screens</attribute>
         <attribute name="action">ds.swap-screens</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Flip</attribute>
+        <attribute name="action">ds.flip</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Change Screen</attribute>
+        <attribute name="action">ds.change-screen</attribute>
         <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>
