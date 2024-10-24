@@ -290,6 +290,10 @@ public class Highscore.Application : Adw.Application {
                 error = e;
             }
 
+            var library_game = Library.get_instance ().find_game_by_uid (game.uid);
+            if (library_game != null)
+                game = library_game;
+
             if (!window.visible) {
                 release ();
                 return;
