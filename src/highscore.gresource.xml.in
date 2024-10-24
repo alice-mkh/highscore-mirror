@@ -11,9 +11,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-map-vertical-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/nintendo-ds-layouts-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/remove-custom-cover-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/screen-rotate-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/snapshot-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/toggle-screen-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/wonderswan-portrait-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-firmware-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-general-symbolic.svg</file>
@@ -101,7 +99,6 @@
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-overlay-menu.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-properties.ui</file>
-    <file>platforms/nintendo-ds/nintendo-ds.css</file>
     <file>platforms/nintendo-ds/nintendo-ds.glsl</file>
     <file preprocess="xml-stripblanks">platforms/pc-engine/pc-engine-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-overlay-menu.ui</file>
