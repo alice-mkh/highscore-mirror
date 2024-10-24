@@ -301,7 +301,18 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             }
         });
 
-        game_sorter = new Gtk.CustomSorter (compare_games);
+        game_sorter = new Gtk.CustomSorter ((a, b) => {
+            var game_a = a as Game;
+            var game_b = b as Game;
+
+            if (current_view_type == RECENT) {
+                int ret = Game.compare_recent (game_a, game_b);
+                if (ret != 0)
+                    return ret;
+            }
+
+            return Game.compare (game_a, game_b);
+        });
 
         all_games_row = new LibrarySidebarRow (ALL, null);
         sidebar.append (all_games_row);
@@ -732,15 +743,5 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         search_entry.text = terms;
         search_entry.set_position (-1);
         search_bar.search_mode_enabled = true;
-    }
-
-    private int compare_games (Game a, Game b) {
-        if (current_view_type == RECENT) {
-            int ret = Game.compare_recent (a, b);
-            if (ret != 0)
-                return ret;
-        }
-
-        return Game.compare (a, b);
     }
 }
