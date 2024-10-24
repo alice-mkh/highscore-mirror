@@ -2,6 +2,7 @@
 <interface>
   <template class="HighscoreLibraryGridItem" parent="HighscoreContextMenuBin">
     <property name="menu-model">context_menu</property>
+    <signal name="setup-menu" handler="setup_menu_cb"/>
     <property name="child">
       <object class="GtkBox">
         <property name="orientation">vertical</property>
@@ -39,6 +40,13 @@
       <item>
         <attribute name="label" translatable="yes">_Open in New Window</attribute>
         <attribute name="action">game.open-in-new-window</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Remove from Recent</attribute>
+        <attribute name="action">game.remove-from-recent</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>
     <section>

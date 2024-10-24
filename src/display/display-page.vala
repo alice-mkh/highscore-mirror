@@ -471,6 +471,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     public async void start_game () {
+        try {
+            Library.get_instance ().update_last_played (game);
+        } catch (Error e) {
+            critical ("Failed to update last played: %s", e.message);
+        }
+
         bool load_state = settings.get_boolean ("load-state-on-startup");
 
         var core = CoreRegister.get_register ().get_core_for_platform (

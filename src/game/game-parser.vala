@@ -67,7 +67,7 @@ public class Highscore.GameParser : Object {
         var title = get_title ();
         var metadata = get_metadata ();
 
-        return new Game (media, platform, uid, title, title, metadata);
+        return new Game (media, platform, uid, title, title, metadata, null);
     }
 
     public static GameParser create (Platform platform, File file) {

@@ -6,6 +6,7 @@ public class Highscore.Game : Object {
     public string uid { get; construct; }
     public Platform platform { get; construct; }
     public GameMetadata? metadata { get; construct; }
+    public DateTime? last_played { get; construct set; }
     public File? cover { get; set; }
 
     private Media[] media;
@@ -18,14 +19,16 @@ public class Highscore.Game : Object {
         string uid,
         string title,
         string default_title,
-        GameMetadata? metadata
+        GameMetadata? metadata,
+        DateTime? last_played
     ) {
         Object (
             platform: platform,
             uid: uid,
             title: title,
             default_title: default_title,
-            metadata: metadata
+            metadata: metadata,
+            last_played: last_played
         );
 
         this.media = media;
@@ -76,5 +79,22 @@ public class Highscore.Game : Object {
             return ret;
 
         return compare_id (a, b);
+    }
+
+    public static int compare_recent (Game a, Game b) {
+        if (a.last_played == null && b.last_played == null)
+            return 0;
+
+        if (a.last_played == null)
+            return 1;
+
+        if (b.last_played == null)
+            return -1;
+
+        var ret = a.last_played.compare (b.last_played);
+        if (ret != 0)
+            return -ret;
+
+        return 0;
     }
 }

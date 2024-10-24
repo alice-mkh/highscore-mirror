@@ -4,6 +4,7 @@ public class Highscore.Library : Object {
     public delegate void ScanProgressCallback (uint n_games, double percentage);
 
     public signal void game_renamed (Game game);
+    public signal void recent_changed ();
 
     private static Library instance;
 
@@ -432,7 +433,8 @@ public class Highscore.Library : Object {
             game.uid,
             game.title,
             game.default_title,
-            game.metadata
+            game.metadata,
+            game.last_played
         );
 
         imported_game.cover = game.cover;
@@ -445,6 +447,8 @@ public class Highscore.Library : Object {
         games_table[imported_game.uid] = imported_game;
 
         model.items_changed (pos, 0, 1);
+
+        recent_changed ();
     }
 
     public void rename_game (Game game, string? title) throws Error {
@@ -472,6 +476,22 @@ public class Highscore.Library : Object {
             return null;
 
         return find_game_by_uid (game_uid);
+    }
+
+    public void update_last_played (Game game) throws Error {
+        game.last_played = new DateTime.now_utc ();
+
+        database.update_last_played (game);
+
+        recent_changed ();
+    }
+
+    public void remove_from_recent (Game game) throws Error {
+        database.remove_from_recent (game);
+
+        game.last_played = null;
+
+        recent_changed ();
     }
 }
 

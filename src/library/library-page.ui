@@ -207,13 +207,11 @@
                                 <property name="name">empty</property>
                                 <property name="child">
                                   <object class="AdwStatusPage" id="empty_page">
-                                    <property name="title" translatable="yes">No Games Found</property>
-                                    <property name="description" translatable="yes">Add some games to your library</property>
                                     <style>
                                       <class name="platform-icon-page"/>
                                     </style>
                                     <property name="child">
-                                      <object class="GtkBox">
+                                      <object class="GtkBox" id="empty_page_child">
                                         <property name="orientation">vertical</property>
                                         <property name="spacing">12</property>
                                         <child>
