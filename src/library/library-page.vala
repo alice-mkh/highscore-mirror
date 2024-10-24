@@ -28,7 +28,7 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
                 break;
             case RECENT:
                 name = _("Recently Played");
-                icon_name = "document-open-recent-symbolic";
+                icon_name = "recent-games-symbolic";
                 break;
             case PLATFORM:
                 assert (platform != null);
@@ -555,7 +555,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             case RECENT:
                 current_platform = null;
                 content_title.title = _("Recently Played");
-                empty_page.icon_name = "document-open-recent-symbolic";
+                empty_page.icon_name = "recent-games-symbolic";
                 empty_page.title = _("No Recent Games");
                 empty_page.description = _("Games will appear here if you play them");
                 empty_page_child.visible = false;
