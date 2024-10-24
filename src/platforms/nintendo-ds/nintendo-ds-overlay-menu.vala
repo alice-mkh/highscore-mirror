@@ -8,6 +8,7 @@ public class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
 
     private SimpleAction flip_action;
     private SimpleAction swap_screens_action;
+    private SimpleAction change_screen_action;
 
     public override string get_action_prefix () {
         return "ds";
@@ -33,6 +34,12 @@ public class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
         });
         add_action (swap_screens_action);
 
+        change_screen_action = new SimpleAction ("change-screen", null);
+        change_screen_action.activate.connect (() => {
+            show_bottom_screen = !show_bottom_screen;
+        });
+        add_action (change_screen_action);
+
         notify["layout-mode"].connect (update_actions);
 
         update_actions ();
@@ -41,9 +48,8 @@ public class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
     private void update_actions () {
         flip_action.set_enabled (layout_mode == BOOK);
         swap_screens_action.set_enabled (
-            layout_mode == SIDE_BY_SIDE ||
-            layout_mode == SINGLE_SCREEN ||
-            layout_mode == SEPARATE_WINDOWS
+            layout_mode == SIDE_BY_SIDE || layout_mode == SEPARATE_WINDOWS
         );
+        change_screen_action.set_enabled (layout_mode == SINGLE_SCREEN);
     }
 }

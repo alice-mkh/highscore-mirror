@@ -44,6 +44,11 @@
             <attribute name="action">ds.swap-screens</attribute>
             <attribute name="hidden-when">action-disabled</attribute>
           </item>
+          <item>
+            <attribute name="label" translatable="yes">Change Screen</attribute>
+            <attribute name="action">ds.change-screen</attribute>
+            <attribute name="hidden-when">action-disabled</attribute>
+          </item>
         </section>
       </submenu>
     </section>
