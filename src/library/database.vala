@@ -111,12 +111,10 @@ private class Highscore.Database : Object {
         ORDER BY games.uid, media.position;
     """;
 
-    private const string ADD_TITLE_QUERY = """
-        INSERT INTO titles (uid, title) VALUES ($UID, $TITLE);
-    """;
-
     private const string UPDATE_TITLE_QUERY = """
-        UPDATE titles SET title = $TITLE WHERE uid = $UID;
+        INSERT INTO titles (uid, title)
+        VALUES ($UID, $TITLE)
+        ON CONFLICT(uid) DO UPDATE SET title = $TITLE;
     """;
 
     private const string REMOVE_TITLE_QUERY = """
@@ -139,7 +137,6 @@ private class Highscore.Database : Object {
     private Sqlite.Statement add_media_query;
     private Sqlite.Statement update_media_query;
 
-    private Sqlite.Statement add_title_query;
     private Sqlite.Statement update_title_query;
     private Sqlite.Statement remove_title_query;
     private Sqlite.Statement find_title_query;
@@ -224,7 +221,6 @@ private class Highscore.Database : Object {
         add_media_query = DatabaseUtils.prepare (database, ADD_MEDIA_QUERY);
         update_media_query = DatabaseUtils.prepare (database, UPDATE_MEDIA_QUERY);
 
-        add_title_query = DatabaseUtils.prepare (database, ADD_TITLE_QUERY);
         update_title_query = DatabaseUtils.prepare (database, UPDATE_TITLE_QUERY);
         remove_title_query = DatabaseUtils.prepare (database, REMOVE_TITLE_QUERY);
         find_title_query = DatabaseUtils.prepare (database, FIND_TITLE_QUERY);
@@ -540,28 +536,11 @@ private class Highscore.Database : Object {
     }
 
     public void rename_game (Game game, string title) throws DatabaseError {
-        add_title_query.reset ();
-        DatabaseUtils.bind_text (add_title_query, "$UID", game.uid);
-        DatabaseUtils.bind_text (add_title_query, "$TITLE", title);
+        update_title_query.reset ();
+        DatabaseUtils.bind_text (update_title_query, "$UID", game.uid);
+        DatabaseUtils.bind_text (update_title_query, "$TITLE", title);
 
-        var result = add_title_query.step ();
-
-        if (result == Sqlite.CONSTRAINT) {
-            update_title_query.reset ();
-            DatabaseUtils.bind_text (update_title_query, "$UID", game.uid);
-            DatabaseUtils.bind_text (update_title_query, "$TITLE", title);
-
-            result = update_title_query.step ();
-
-            if (result != Sqlite.DONE) {
-                throw new DatabaseError.EXECUTION_FAILED (
-                    "Couldn't rename game '%s' to '%s'",
-                    game.title, title
-                );
-            }
-
-            return;
-        }
+        var result = update_title_query.step ();
 
         if (result != Sqlite.DONE) {
             throw new DatabaseError.EXECUTION_FAILED (
