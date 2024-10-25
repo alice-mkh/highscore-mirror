@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-19 20:54+0000\n"
-"PO-Revision-Date: 2024-10-21 19:04+0800\n"
+"POT-Creation-Date: 2024-10-24 18:39+0000\n"
+"PO-Revision-Date: 2024-10-25 09:53+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -576,8 +576,8 @@ msgstr "游戏库"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
 #: src/display/overlay-menu/overlay-menu.vala:40
-#: src/gamepad/gamepad-type.vala:49 src/library/library-page.vala:618
-#: src/library/library-page.vala:621
+#: src/gamepad/gamepad-type.vala:49 src/library/library-page.vala:697
+#: src/library/library-page.vala:700
 msgid "Back"
 msgstr "返回"
 
@@ -609,26 +609,26 @@ msgid "_Screenshot"
 msgstr "截图(_S)"
 
 #: src/display/display-page.ui:336 src/display/display-page.ui:370
-#: src/library/library-grid-item.ui:46
+#: src/library/library-grid-item.ui:54
 msgid "_Properties"
 msgstr "属性(_P)"
 
 #: src/display/display-page.ui:343 src/display/display-page.ui:383
-#: src/library/library-page.ui:322 src/standalone-window.ui:92
+#: src/library/library-page.ui:320 src/standalone-window.ui:92
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.ui:377 src/library/library-page.ui:310
+#: src/display/display-page.ui:377 src/library/library-page.ui:308
 #: src/standalone-window.ui:86
 msgid "_Open Game"
 msgstr "打开游戏(_O)"
 
-#: src/display/display-page.ui:387 src/library/library-page.ui:326
+#: src/display/display-page.ui:387 src/library/library-page.ui:324
 #: src/standalone-window.ui:96
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.ui:391 src/library/library-page.ui:330
+#: src/display/display-page.ui:391 src/library/library-page.ui:328
 #: src/standalone-window.ui:100
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
@@ -643,56 +643,56 @@ msgstr "保存游戏失败：%s"
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:347 src/display/display-page.vala:589
+#: src/display/display-page.vala:347 src/display/display-page.vala:595
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:482 src/display/display-page.vala:562
+#: src/display/display-page.vala:488 src/display/display-page.vala:568
 #: src/standalone-window.vala:68 src/standalone-window.vala:75
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:483
+#: src/display/display-page.vala:489
 msgid "No matching core found"
 msgstr "未找到匹配核心"
 
-#: src/display/display-page.vala:514 src/display/secondary-window.vala:172
+#: src/display/display-page.vala:520 src/display/secondary-window.vala:172
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:553
+#: src/display/display-page.vala:559
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:554
+#: src/display/display-page.vala:560
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "安装 %s 固件以运行游戏"
 
-#: src/display/display-page.vala:556
+#: src/display/display-page.vala:562
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:563
+#: src/display/display-page.vala:569
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:603
 msgid "Failed to reset the game"
 msgstr "重置游戏失败"
 
-#: src/display/display-page.vala:679 src/display/secondary-window.vala:138
+#: src/display/display-page.vala:685 src/display/secondary-window.vala:138
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:681 src/display/secondary-window.vala:140
+#: src/display/display-page.vala:687 src/display/secondary-window.vala:140
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:705 src/display/secondary-window.vala:152
+#: src/display/display-page.vala:711 src/display/secondary-window.vala:152
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -700,13 +700,13 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:740
+#: src/display/display-page.vala:746
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
 #: src/display/overlay-menu/overlay-menu.vala:39
-#: src/gamepad/gamepad-type.vala:91 src/library/library-page.vala:614
+#: src/gamepad/gamepad-type.vala:91 src/library/library-page.vala:693
 #: src/platforms/atari-2600/atari-2600-controls.vala:119
 #: src/platforms/atari-7800/atari-7800-controls.vala:66
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
@@ -1056,7 +1056,7 @@ msgstr "L5"
 msgid "R5"
 msgstr "R5"
 
-#. Steam button on Steam Deck
+#. Translators: Steam button on Steam Deck
 #: src/gamepad/gamepad-type.vala:127
 msgid "Steam"
 msgstr "Steam"
@@ -1200,9 +1200,13 @@ msgstr "缺失媒体：%s"
 msgid "Unsupported format"
 msgstr "不支持的格式"
 
-#: src/library/library-grid-item.ui:40
+#: src/library/library-grid-item.ui:41
 msgid "_Open in New Window"
 msgstr "在新窗口中打开(_O)"
+
+#: src/library/library-grid-item.ui:47
+msgid "_Remove from Recent"
+msgstr "从最近列表移除(_R)"
 
 #: src/library/library-page.ui:51 src/welcome/welcome-library-page.ui:43
 msgid "Scanning…"
@@ -1227,51 +1231,64 @@ msgstr "搜索"
 msgid "Search games"
 msgstr "搜索游戏"
 
-#: src/library/library-page.ui:210 src/library/library-page.ui:249
-msgid "No Games Found"
-msgstr "未找到游戏"
-
-#: src/library/library-page.ui:211
-msgid "Add some games to your library"
-msgstr "将一些游戏添加到您的游戏库"
-
-#: src/library/library-page.ui:222
+#: src/library/library-page.ui:220
 msgid "Open Library Folder"
 msgstr "打开游戏库文件夹"
 
-#: src/library/library-page.ui:250
+#: src/library/library-page.ui:247 src/library/library-page.vala:549
+#: src/library/library-page.vala:569
+msgid "No Games Found"
+msgstr "未找到游戏"
+
+#: src/library/library-page.ui:248
 msgid "Try a different search"
 msgstr "尝试不同的搜索"
 
-#: src/library/library-page.ui:316
+#: src/library/library-page.ui:314
 msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:498
+#: src/library/library-page.vala:26 src/library/library-page.vala:547
 #: src/application.vala:181
 msgid "All Games"
 msgstr "所有游戏"
 
-#: src/library/library-page.vala:48
+#: src/library/library-page.vala:30 src/library/library-page.vala:557
+msgid "Recently Played"
+msgstr "最近玩过"
+
+#: src/library/library-page.vala:65
 msgid "Firmware Missing"
 msgstr "缺少固件"
 
-#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:91
+#: src/library/library-page.vala:426 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "找到 %u 个游戏"
 
-#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:83
+#: src/library/library-page.vala:475 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "正在取消…"
 
-#: src/library/library-page.vala:488
+#: src/library/library-page.vala:529
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "游戏文件扩展名：%s"
 
-#: src/library/library-page.vala:620
+#: src/library/library-page.vala:550 src/library/library-page.vala:570
+msgid "Add some games to your library"
+msgstr "将一些游戏添加到您的游戏库"
+
+#: src/library/library-page.vala:559
+msgid "No Recent Games"
+msgstr "无最近游戏"
+
+#: src/library/library-page.vala:560
+msgid "Games will appear here if you play them"
+msgstr "您游玩过的游戏会出现在这里"
+
+#: src/library/library-page.vala:699
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
@@ -2316,15 +2333,15 @@ msgstr "打开文件失败：%s"
 msgid "Open Game"
 msgstr "打开游戏"
 
-#: src/application.vala:304
+#: src/application.vala:308
 msgid "_Add Files"
 msgstr "添加文件(_A)"
 
-#: src/application.vala:373
+#: src/application.vala:377
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:379
+#: src/application.vala:383
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
@@ -2332,22 +2349,22 @@ msgstr ""
 "Dingzhong Chen <wsxy162@gmail.com>, 2020.\n"
 "lumingzh <lumingzh@qq.com>, 2022-2024."
 
-#: src/application.vala:384
+#: src/application.vala:388
 msgid "_Chat"
 msgstr "聊天(_C)"
 
-#: src/application.vala:402
+#: src/application.vala:406
 #, c-format
 msgid "%s Shader"
 msgstr "%s 着色器"
 
-#: src/application.vala:417
+#: src/application.vala:421
 #, c-format
 msgid "By %s"
 msgstr "作者 %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:425
+#: src/application.vala:429
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "GBC、GBA、NDS 颜色校正着色器"
 
@@ -2509,9 +2526,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Favorites"
 #~ msgstr "收藏夹"
-
-#~ msgid "Recently Played"
-#~ msgstr "最近玩过"
 
 #, c-format
 #~ msgid "The system “%s” isn’t supported yet, but full support is planned."
