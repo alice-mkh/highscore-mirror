@@ -53,6 +53,33 @@ public class Highscore.Nes.Controls : PlatformControls {
         controller = new PlatformController ("zapper", _("Zapper"));
         add_controller (controller);
 
+        // Arkanoid paddle controller
+
+        controller = new PlatformController ("paddle", _("Paddle"));
+
+        var paddle = new RotaryControl ("paddle", _("Paddle"));
+        paddle.rotated.connect (paddle_rotated_cb);
+        controller.add_control (paddle);
+
+        var button = new ButtonControl ("button", _("Button"));
+        button.activate.connect (paddle_button_cb);
+        controller.add_control (button);
+
+        add_controller (controller);
+
+        kbd_mapping = new PlatformKeyboardMapping ();
+        kbd_mapping.map (Linux.Input.KEY_LEFT,  "paddle:left");
+        kbd_mapping.map (Linux.Input.KEY_RIGHT, "paddle:right");
+        kbd_mapping.map (Linux.Input.KEY_S,     "button");
+        controller.default_keyboard_mapping = kbd_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_stick (LEFT,   "paddle");
+        gamepad_mapping.map_button (LEFT,  "paddle:left");
+        gamepad_mapping.map_button (RIGHT, "paddle:right");
+        gamepad_mapping.map_button (SOUTH, "button");
+        controller.default_gamepad_mapping = gamepad_mapping;
+
         // global
 
         global_controller = new PlatformController ("shortcuts", _("Shortcuts"));
@@ -84,5 +111,18 @@ public class Highscore.Nes.Controls : PlatformControls {
             delegate.mic_level = LOUD;
         else
             delegate.mic_level = QUIET;
+    }
+
+    private void paddle_rotated_cb (Runner runner, uint player, double delta) {
+        runner.input_buffer.modify_input_state (state => {
+            state->nes.paddle_speed = delta * 3;
+            state->nes.paddle_position = double.NAN;
+        });
+    }
+
+    private void paddle_button_cb (Runner runner, uint player, bool pressed) {
+        runner.input_buffer.modify_input_state (state => {
+            state->nes.paddle_button = pressed;
+        });
     }
 }
