@@ -199,11 +199,9 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
         uint n = snapshots.get_n_items ();
         for (uint i = 0; i < n; i++) {
             var snapshot = snapshots.get_item (i) as Snapshot;
-            var metadata = snapshot.platform_metadata;
+            var metadata = snapshot.platform_metadata as SnapshotMetadata;
 
-            var model_str = metadata.@get ("Game Boy", "Model") ?? "game-boy";
-            var model = Model.from_string (model_str);
-
+            var model = metadata.model;
             if (model != GAME_BOY && model != GAME_BOY_POCKET)
                 continue;
 

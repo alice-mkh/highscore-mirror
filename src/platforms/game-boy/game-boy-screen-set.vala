@@ -61,10 +61,8 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         settings.bind ("sgb-border", this, "sgb-border", GET);
 
         if (snapshot != null) {
-            var metadata = snapshot.platform_metadata;
-            var model_str = metadata.@get ("Game Boy", "Model") ?? "game-boy";
-
-            model = Model.from_string (model_str);
+            var metadata = snapshot.platform_metadata as SnapshotMetadata;
+            model = metadata.model;
 
             if (runner != null) {
                 var delegate = runner.delegate as RunnerDelegate;

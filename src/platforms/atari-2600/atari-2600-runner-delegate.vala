@@ -96,78 +96,20 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
         right_difficulty = yield proxy.get_default_difficulty (1);
     }
 
-    public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
-        var tv_type_str = "";
+    public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
+        var platform_metadata = metadata as SnapshotMetadata;
 
-        switch (tv_type) {
-            case COLOR:
-                tv_type_str = "Color";
-                break;
-            case BLACK_WHITE:
-                tv_type_str = "Black & White";
-                break;
-            default:
-                assert_not_reached ();
-        }
-
-        metadata.@set ("Atari 2600", "TV Type", tv_type_str);
-
-        string[] names = { "Left", "Right" };
-        for (int i = 0; i < Hs.ATARI_2600_MAX_PLAYERS; i++) {
-            var name = names[i];
-            var diff_str = "";
-
-            switch (difficulty[i]) {
-                case ADVANCED:
-                    diff_str = "Advanced";
-                    break;
-                case BEGINNER:
-                    diff_str = "Beginner";
-                    break;
-                default:
-                    assert_not_reached ();
-            }
-
-            metadata.@set ("Atari 2600", @"$name Difficulty", diff_str);
-        }
+        tv_type = platform_metadata.tv_type;
+        left_difficulty = platform_metadata.left_difficulty;
+        right_difficulty = platform_metadata.right_difficulty;
     }
 
-    public override async void load_state (SnapshotPlatformMetadata metadata) throws Error {
-        string tv_type_str;
+    public override async void save_state (SnapshotPlatformMetadata? metadata) throws Error {
+        var platform_metadata = metadata as SnapshotMetadata;
 
-        tv_type_str = metadata.@get ("Atari 2600", "TV Type") ?? "Color";
-
-        if (tv_type_str == "Color") {
-            tv_type = COLOR;
-        } else if (tv_type_str == "Black & White") {
-            tv_type = BLACK_WHITE;
-        } else {
-            warning ("Unsupported Atari 2600 TV type: %s", tv_type_str);
-            tv_type = COLOR;
-        }
-
-        string[] names = { "Left", "Right" };
-        for (int i = 0; i < Hs.ATARI_2600_MAX_PLAYERS; i++) {
-            var name = names[i];
-            Hs.Atari2600Difficulty diff;
-            string diff_str;
-
-            diff_str = metadata.@get ("Atari 2600", @"$name Difficulty") ?? "Advanced";
-
-            if (diff_str == "Advanced") {
-                diff = ADVANCED;
-            } else if (diff_str == "Beginner") {
-                diff = BEGINNER;
-            } else {
-                warning ("Unsupported Atari 2600 difficulty: %s", diff_str);
-                diff = ADVANCED;
-            }
-
-            if (i == 0)
-                left_difficulty = diff;
-            else
-                right_difficulty = diff;
-        }
+        platform_metadata.tv_type = tv_type;
+        platform_metadata.left_difficulty = left_difficulty;
+        platform_metadata.right_difficulty = right_difficulty;
     }
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {

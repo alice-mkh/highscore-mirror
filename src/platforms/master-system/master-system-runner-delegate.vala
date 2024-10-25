@@ -20,17 +20,19 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_enable_fm_audio (enable_fm_audio);
     }
 
-    public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
-        metadata.@set ("Master System", "FM Audio", enable_fm_audio ? "true" : "false");
-    }
+    public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
+        var platform_metadata = metadata as SnapshotMetadata;
 
-    public override async void load_state (SnapshotPlatformMetadata metadata) throws Error {
-        var fm_audio_str = metadata.@get ("Master System", "FM Audio") ?? "true";
-
-        enable_fm_audio = fm_audio_str == "true";
+        enable_fm_audio = platform_metadata.enable_fm_audio;
 
         var proxy = runner.platform_proxy as Proxy;
         yield proxy.set_enable_fm_audio (enable_fm_audio);
+    }
+
+    public override async void save_state (SnapshotPlatformMetadata? metadata) throws Error {
+        var platform_metadata = metadata as SnapshotMetadata;
+
+        platform_metadata.enable_fm_audio = enable_fm_audio;
     }
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {

@@ -40,18 +40,21 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield reset_model ();
     }
 
-    public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
-        metadata.@set ("Game Boy", "Model", Model.to_string (model));
-    }
+    public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
+        var platform_metadata = metadata as SnapshotMetadata;
 
-    public override async void load_state (SnapshotPlatformMetadata metadata) throws Error {
-        var proxy = runner.platform_proxy as Proxy;
-        var model_str = metadata.@get ("Game Boy", "Model") ?? "game-boy";
-
-        model = Model.from_string (model_str);
+        model = platform_metadata.model;
 
         yield update_palette ();
+
+        var proxy = runner.platform_proxy as Proxy;
         yield proxy.set_model (model);
+    }
+
+    public override async void save_state (SnapshotPlatformMetadata? metadata) throws Error {
+        var platform_metadata = metadata as SnapshotMetadata;
+
+        platform_metadata.model = model;
     }
 
     private async void reset_model () throws Error {

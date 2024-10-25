@@ -13,7 +13,7 @@ public class Highscore.Snapshot : Object {
     public bool screenshot_flipped { get; private set; }
     public double screenshot_aspect_ratio { get; private set; }
 
-    public SnapshotPlatformMetadata platform_metadata { get; private set; }
+    public SnapshotPlatformMetadata? platform_metadata { get; private set; }
 
     private bool block_metadata_writes;
 
@@ -156,8 +156,9 @@ public class Highscore.Snapshot : Object {
         screenshot_flipped = keyfile.get_boolean ("Screenshot", "Flipped");
         screenshot_aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
 
-        platform_metadata = new SnapshotPlatformMetadata ();
-        platform_metadata.load (keyfile);
+        platform_metadata = SnapshotPlatformMetadata.create (manager.game);
+        if (platform_metadata != null)
+            platform_metadata.load (keyfile);
     }
 
     public void save_metadata (
@@ -166,7 +167,7 @@ public class Highscore.Snapshot : Object {
         string? name,
         bool screenshot_flipped,
         double screenshot_aspect_ratio,
-        SnapshotPlatformMetadata platform_metadata
+        SnapshotPlatformMetadata? platform_metadata
     ) throws Error {
         block_metadata_writes = true;
 
@@ -195,7 +196,8 @@ public class Highscore.Snapshot : Object {
         keyfile.set_boolean ("Screenshot", "Flipped", screenshot_flipped);
         keyfile.set_double ("Screenshot", "Aspect Ratio", screenshot_aspect_ratio);
 
-        platform_metadata.write (keyfile);
+        if (platform_metadata != null)
+            platform_metadata.save (keyfile);
 
         var metadata_file = get_metadata_file ();
 

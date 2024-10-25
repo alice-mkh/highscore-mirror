@@ -61,12 +61,14 @@ highscore_sources = [
   'platforms/atari-2600/atari-2600-proxy.vala',
   'platforms/atari-2600/atari-2600-runner-delegate.vala',
   'platforms/atari-2600/atari-2600-screen-set.vala',
+  'platforms/atari-2600/atari-2600-snapshot-metadata.vala',
   'platforms/atari-2600/atari-2600-switch-menu.vala',
 
   'platforms/atari-7800/atari-7800-controls.vala',
   'platforms/atari-7800/atari-7800-proxy.vala',
   'platforms/atari-7800/atari-7800-runner-delegate.vala',
   'platforms/atari-7800/atari-7800-screen-set.vala',
+  'platforms/atari-7800/atari-7800-snapshot-metadata.vala',
   'platforms/atari-7800/atari-7800-switch-menu.vala',
 
   'platforms/atari-lynx/atari-lynx-controls.vala',
@@ -103,6 +105,7 @@ highscore_sources = [
   'platforms/game-boy/game-boy-proxy.vala',
   'platforms/game-boy/game-boy-runner-delegate.vala',
   'platforms/game-boy/game-boy-screen-set.vala',
+  'platforms/game-boy/game-boy-snapshot-metadata.vala',
 
   'platforms/game-boy-advance/game-boy-advance-controls.vala',
   'platforms/game-boy-advance/game-boy-advance-properties.vala',
@@ -117,6 +120,7 @@ highscore_sources = [
   'platforms/master-system/master-system-proxy.vala',
   'platforms/master-system/master-system-runner-delegate.vala',
   'platforms/master-system/master-system-screen-set.vala',
+  'platforms/master-system/master-system-snapshot-metadata.vala',
 
   'platforms/neo-geo-pocket/neo-geo-pocket-controls.vala',
   'platforms/neo-geo-pocket/neo-geo-pocket-metadata.vala',

@@ -54,50 +54,18 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
         right_difficulty = yield proxy.get_default_difficulty (1);
     }
 
-    public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
-        string[] names = { "Left", "Right" };
-        for (int i = 0; i < Hs.ATARI_7800_MAX_PLAYERS; i++) {
-            var name = names[i];
-            var diff_str = "";
+    public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
+        var platform_metadata = metadata as SnapshotMetadata;
 
-            switch (difficulty[0]) {
-                case ADVANCED:
-                    diff_str = "Advanced";
-                    break;
-                case BEGINNER:
-                    diff_str = "Beginner";
-                    break;
-                default:
-                    assert_not_reached ();
-            }
-
-            metadata.@set ("Atari 7800", @"$name Difficulty", diff_str);
-        }
+        left_difficulty = platform_metadata.left_difficulty;
+        right_difficulty = platform_metadata.right_difficulty;
     }
 
-    public override async void load_state (SnapshotPlatformMetadata metadata) throws Error {
-        string[] names = { "Left", "Right" };
-        for (int i = 0; i < Hs.ATARI_7800_MAX_PLAYERS; i++) {
-            var name = names[i];
-            Hs.Atari7800Difficulty diff;
-            string diff_str;
+    public override async void save_state (SnapshotPlatformMetadata? metadata) throws Error {
+        var platform_metadata = metadata as SnapshotMetadata;
 
-            diff_str = metadata.@get ("Atari 7800", @"$name Difficulty") ?? "Advanced";
-
-            if (diff_str == "Advanced") {
-                diff = ADVANCED;
-            } else if (diff_str == "Beginner") {
-                diff = BEGINNER;
-            } else {
-                warning ("Unsupported Atari 7800 difficulty: %s", diff_str);
-                diff = ADVANCED;
-            }
-
-            if (i == 0)
-                left_difficulty = diff;
-            else
-                right_difficulty = diff;
-        }
+        platform_metadata.left_difficulty = left_difficulty;
+        platform_metadata.right_difficulty = right_difficulty;
     }
 
     private void set_lightgun_state (bool fire, double x, double y) {

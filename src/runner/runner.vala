@@ -406,7 +406,7 @@ public class Highscore.Runner : Object {
         snapshot.save_screenshot (screenshot);
 
         // Metadata
-        var platform_metadata = new SnapshotPlatformMetadata ();
+        var platform_metadata = SnapshotPlatformMetadata.create (game);
 
         yield delegate.save_state (platform_metadata);
 

@@ -13,8 +13,8 @@ public class Highscore.RunnerDelegate : Object {
     public virtual async void after_load () throws Error {}
     public virtual async void before_reset () throws Error {}
     public virtual async void after_reset () throws Error {}
-    public virtual async void load_state (SnapshotPlatformMetadata metadata) throws Error {}
-    public virtual async void save_state (SnapshotPlatformMetadata metadata) throws Error {}
+    public virtual async void load_state (SnapshotPlatformMetadata? metadata) throws Error {}
+    public virtual async void save_state (SnapshotPlatformMetadata? metadata) throws Error {}
     public virtual async void pause () {}
     public virtual async void resume () {}
 
