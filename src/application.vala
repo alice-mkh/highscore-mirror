@@ -290,10 +290,6 @@ public class Highscore.Application : Adw.Application {
                 error = e;
             }
 
-            var library_game = Library.get_instance ().find_game_by_uid (game.uid);
-            if (library_game != null)
-                game = library_game;
-
             if (!window.visible) {
                 release ();
                 return;
@@ -317,6 +313,10 @@ public class Highscore.Application : Adw.Application {
                 }
             }
         } while (game == null);
+
+        var library_game = Library.get_instance ().find_game_by_uid (game.uid);
+        if (library_game != null)
+            game = library_game;
 
         if (try_focus_existing_window (game)) {
             window.close ();
