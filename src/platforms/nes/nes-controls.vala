@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Nes.Controls : PlatformControls {
+    private const double PADDLE_SPEED = 4;
+
     construct {
         n_players = Hs.NES_MAX_PLAYERS;
 
@@ -144,7 +146,7 @@ public class Highscore.Nes.Controls : PlatformControls {
 
     private void paddle_rotated_cb (Runner runner, uint player, double delta) {
         runner.input_buffer.modify_input_state (state => {
-            state->nes.paddle_speed = delta * 3;
+            state->nes.paddle_speed = delta * PADDLE_SPEED;
             state->nes.paddle_position = double.NAN;
         });
     }

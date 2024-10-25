@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Atari2600.Controls : PlatformControls {
-    private const double PADDLE_SPEED = 3;
+    private const double PADDLE_SPEED = 4;
 
     construct {
         // There are two paddles for each slot, so there are twice as many players
