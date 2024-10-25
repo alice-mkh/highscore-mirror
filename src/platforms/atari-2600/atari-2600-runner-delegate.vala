@@ -2,7 +2,6 @@
 
 public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
     private Hs.Atari2600Difficulty difficulty[Hs.ATARI_2600_MAX_PLAYERS];
-    private double paddle_position[Hs.ATARI_2600_MAX_PLAYERS * 2];
 
     private Hs.Atari2600TVType _tv_type;
     public Hs.Atari2600TVType tv_type {
@@ -198,12 +197,9 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public void paddle_turned (uint player, double value) {
-        paddle_position[player] += value * 0.1;
-
-        paddle_position[player] = paddle_position[player].clamp (-1, 1);
-
         runner.input_buffer.modify_input_state (state => {
-            state->atari_2600.paddle_axis[player] = paddle_position[player];
+            state->atari_2600.paddle_speed[player] = value * 3;
+            state->atari_2600.paddle_axis[player] = double.NAN;
         });
     }
 }
