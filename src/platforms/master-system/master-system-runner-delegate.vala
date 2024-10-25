@@ -29,7 +29,7 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_enable_fm_audio (enable_fm_audio);
     }
 
-    public override async void save_state (SnapshotPlatformMetadata? metadata) throws Error {
+    public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
         var platform_metadata = metadata as SnapshotMetadata;
 
         platform_metadata.enable_fm_audio = enable_fm_audio;

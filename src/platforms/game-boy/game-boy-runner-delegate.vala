@@ -51,7 +51,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_model (model);
     }
 
-    public override async void save_state (SnapshotPlatformMetadata? metadata) throws Error {
+    public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
         var platform_metadata = metadata as SnapshotMetadata;
 
         platform_metadata.model = model;

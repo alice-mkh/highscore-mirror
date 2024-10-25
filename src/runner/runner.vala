@@ -357,7 +357,10 @@ public class Highscore.Runner : Object {
         }
     }
 
-    public async bool load_snapshot (Snapshot snapshot, bool reload_data) throws Error requires (running) {
+    public async bool load_snapshot (
+        Snapshot snapshot,
+        bool reload_data
+    ) throws Error requires (running) {
         if (!snapshot.is_valid ())
             return false;
 
@@ -375,7 +378,9 @@ public class Highscore.Runner : Object {
                 yield snapshot.load_data (save_location);
                 yield proxy.reload_save (save_location.get_path ());
 
-                yield FileUtils.delete_recursively (old_save_location.get_parent ());
+                yield FileUtils.delete_recursively (
+                    old_save_location.get_parent ()
+                );
             }
 
             var savestate_path = snapshot.get_savestate_path ();
@@ -410,8 +415,8 @@ public class Highscore.Runner : Object {
 
         // Metadata
         var platform_metadata = SnapshotPlatformMetadata.create (game);
-
-        yield delegate.save_state (platform_metadata);
+        if (platform_metadata != null)
+            yield delegate.save_state (platform_metadata);
 
         snapshot.save_metadata (
             new DateTime.now (),
