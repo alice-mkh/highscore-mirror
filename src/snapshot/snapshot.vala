@@ -10,6 +10,8 @@ public class Highscore.Snapshot : Object {
     public bool automatic { get; private set; }
     public bool compatible { get; private set; default = true; }
 
+    public Hs.Region region { get; private set; }
+
     public bool screenshot_flipped { get; private set; }
     public double screenshot_aspect_ratio { get; private set; }
 
@@ -153,6 +155,19 @@ public class Highscore.Snapshot : Object {
         else
             automatic = true;
 
+        if (keyfile.has_key ("Metadata", "Region")) {
+            var region_str = keyfile.get_string ("Metadata", "Region");
+
+            if (region_str == "NTSC")
+                region = NTSC;
+            else if (region_str == "PAL")
+                region = PAL;
+            else
+                region = UNKNOWN;
+        } else {
+            region = UNKNOWN;
+        }
+
         screenshot_flipped = keyfile.get_boolean ("Screenshot", "Flipped");
         screenshot_aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
 
@@ -165,6 +180,7 @@ public class Highscore.Snapshot : Object {
         DateTime creation_date,
         string core_name,
         string? name,
+        Hs.Region region,
         bool screenshot_flipped,
         double screenshot_aspect_ratio,
         SnapshotPlatformMetadata? platform_metadata
@@ -175,6 +191,7 @@ public class Highscore.Snapshot : Object {
         this.core_name = core_name;
         this.name = name;
         this.automatic = name == null;
+        this.region = region;
         this.screenshot_flipped = screenshot_flipped;
         this.screenshot_aspect_ratio = screenshot_aspect_ratio;
         this.platform_metadata = platform_metadata;
@@ -190,8 +207,20 @@ public class Highscore.Snapshot : Object {
         keyfile.set_string ("Metadata", "Creation Date", creation_date.to_string ());
         keyfile.set_string ("Metadata", "Core", core_name);
         keyfile.set_boolean ("Metadata", "Automatic", automatic);
+
         if (name != null)
             keyfile.set_string ("Metadata", "Name", name);
+
+        switch (region) {
+            case NTSC:
+                keyfile.set_string ("Metadata", "Region", "NTSC");
+                break;
+            case PAL:
+                keyfile.set_string ("Metadata", "Region", "PAL");
+                break;
+            default:
+                break;
+        }
 
         keyfile.set_boolean ("Screenshot", "Flipped", screenshot_flipped);
         keyfile.set_double ("Screenshot", "Aspect Ratio", screenshot_aspect_ratio);

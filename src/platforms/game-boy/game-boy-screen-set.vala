@@ -149,7 +149,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         shader.set_uniform_vec3_array ("u_palette", shader_colors);
     }
 
-    public override ScreenType get_screen_type (double aspect_ratio) {
+    public override ScreenType get_screen_type (Hs.Region region) {
         bool is_sgb = model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2;
         bool is_gbc = model == GAME_BOY_COLOR;
         bool is_gba = model == GAME_BOY_ADVANCE;

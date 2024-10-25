@@ -19,7 +19,7 @@ public class Highscore.AtariLynx.ScreenSet : Highscore.ScreenSet {
         }
     }
 
-    public override ScreenType get_screen_type (double aspect_ratio) {
+    public override ScreenType get_screen_type (Hs.Region region) {
         return LCD_RGB;
     }
 }

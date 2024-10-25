@@ -20,7 +20,7 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
         settings.bind ("rotated", this, "rotated", GET);
     }
 
-    public override ScreenType get_screen_type (double aspect_ratio) {
+    public override ScreenType get_screen_type (Hs.Region region) {
         var metadata = game.metadata as Metadata;
 
         if (metadata.color)

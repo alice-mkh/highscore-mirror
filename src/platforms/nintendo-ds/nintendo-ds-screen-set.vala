@@ -90,7 +90,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         shader.set_uniform_bool ("u_dsPhatColors", ds_phat_colors);
     }
 
-    public override ScreenType get_screen_type (double aspect_ratio) {
+    public override ScreenType get_screen_type (Hs.Region region) {
         return NINTENDO_DS;
     }
 }

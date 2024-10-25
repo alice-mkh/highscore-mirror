@@ -24,7 +24,7 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
         shader.set_uniform_bool ("u_backlight", backlight);
     }
 
-    public override ScreenType get_screen_type (double aspect_ratio) {
+    public override ScreenType get_screen_type (Hs.Region region) {
         if (backlight)
             return GAME_BOY_ADVANCE_BACKLIT;
 

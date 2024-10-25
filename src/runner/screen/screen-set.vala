@@ -32,7 +32,7 @@ public class Highscore.ScreenSet : Object {
     public virtual void setup_filter (GLShader shader, int screen_id) {
     }
 
-    public virtual ScreenType get_screen_type (double aspect_ratio) {
+    public virtual ScreenType get_screen_type (Hs.Region region) {
         return UNKNOWN;
     }
 

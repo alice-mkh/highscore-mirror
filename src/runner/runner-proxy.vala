@@ -20,6 +20,8 @@ public interface Highscore.RunnerProxy : Object {
     public abstract async void save_state (string path) throws Error;
     public abstract async void load_state (string path) throws Error;
 
+    public abstract async Hs.Region get_region () throws Error;
+
     public abstract async uint get_current_media () throws Error;
     public abstract async void set_current_media (uint media) throws Error;
 

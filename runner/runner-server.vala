@@ -118,6 +118,10 @@ public class Highscore.RunnerServer : Object {
         yield runner.load_state (path);
     }
 
+    public async Hs.Region get_region () throws Error {
+        return runner.get_region ();
+    }
+
     public async uint get_current_media () throws Error {
         return runner.current_media;
     }

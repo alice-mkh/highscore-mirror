@@ -26,6 +26,7 @@ public class Highscore.Runner : Object {
     public bool loading { get; private set; }
     public ScreenSet screen_set { get; private set; }
 
+    public Hs.Region region { get; private set; }
     public bool flipped { get; private set; }
     public Gdk.Texture? texture { get; private set; }
 
@@ -292,6 +293,8 @@ public class Highscore.Runner : Object {
 
         yield proxy.load_rom (rom_paths, save_location.get_path ());
 
+        region = yield proxy.get_region ();
+
         yield delegate.after_load ();
 
         yield proxy.start ();
@@ -414,6 +417,7 @@ public class Highscore.Runner : Object {
             new DateTime.now (),
             core.filename,
             name,
+            region,
             flipped,
             get_aspect_ratio (),
             platform_metadata

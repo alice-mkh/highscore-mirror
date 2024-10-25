@@ -38,6 +38,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 runner.notify["dmabuf"].connect (update_dmabuf);
 
                 redraw_id = runner.redraw.connect (() => {
+                    region = runner.region;
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
                     next_texture = runner.texture;
@@ -56,6 +57,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 load_id = runner.loading_snapshot.connect (show_snapshot);
 
                 if (runner.texture != null || runner.dmabuf != null) {
+                    region = runner.region;
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
                     next_texture = runner.texture;
@@ -80,6 +82,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private bool screens_changed;
 
+    private Hs.Region region;
     private double aspect_ratio;
     private bool flipped;
 
@@ -228,7 +231,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (screen_set == null)
                 return "nearest";
 
-            var type = screen_set.get_screen_type (aspect_ratio);
+            var type = screen_set.get_screen_type (region);
 
             return type.get_filter (tv_mode);
         }
@@ -1080,6 +1083,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     public void show_snapshot (Snapshot snapshot) {
         try {
+            region = snapshot.region;
             aspect_ratio = snapshot.screenshot_aspect_ratio;
             flipped = snapshot.screenshot_flipped;
 
@@ -1100,6 +1104,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return;
 
         if (now) {
+            region = runner.region;
             aspect_ratio = runner.get_aspect_ratio ();
             flipped = runner.flipped;
 

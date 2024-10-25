@@ -193,6 +193,10 @@ public class Highscore.Runner : Object {
         yield core.load_state (path, null);
     }
 
+    public Hs.Region get_region () {
+        return core.get_region ();
+    }
+
     public void schedule_adjust_input_state (AdjustInputStateFunc func) {
         scheduled_adjusts.append ((void*) func);
     }
