@@ -133,7 +133,7 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
             proxy.flick_select.begin ();
         });
         menu.reset.connect (() => {
-            runner.reset (false);
+            runner.reset.begin (false);
         });
 
         return menu;

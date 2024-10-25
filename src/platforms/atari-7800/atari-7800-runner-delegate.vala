@@ -115,7 +115,7 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
             proxy.press_select.begin ();
         });
         menu.reset.connect (() => {
-            runner.reset (false);
+            runner.reset.begin (false);
         });
 
         return menu;
