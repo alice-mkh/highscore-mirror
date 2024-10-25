@@ -157,21 +157,7 @@ public class Highscore.Snapshot : Object {
         screenshot_aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
 
         platform_metadata = new SnapshotPlatformMetadata ();
-
-        var groups = keyfile.get_groups ();
-
-        foreach (var group in groups) {
-            if (group == "Metadata" || group == "Screenshot")
-                continue;
-
-            var keys = keyfile.get_keys (group);
-
-            foreach (var key in keys) {
-                var value = keyfile.get_string (group, key);
-
-                platform_metadata.@set (group, key, value);
-            }
-        }
+        platform_metadata.load (keyfile);
     }
 
     public void save_metadata (
@@ -209,13 +195,7 @@ public class Highscore.Snapshot : Object {
         keyfile.set_boolean ("Screenshot", "Flipped", screenshot_flipped);
         keyfile.set_double ("Screenshot", "Aspect Ratio", screenshot_aspect_ratio);
 
-        foreach (var key in platform_metadata.get_keys ()) {
-            var platform = key.platform;
-            var name = key.name;
-            var value = platform_metadata.@get (platform, name);
-
-            keyfile.set_string (platform, name, value);
-        }
+        platform_metadata.write (keyfile);
 
         var metadata_file = get_metadata_file ();
 

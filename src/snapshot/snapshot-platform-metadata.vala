@@ -23,6 +23,33 @@ public class SnapshotPlatformMetadata {
         return data[key];
     }
 
+    public void load (KeyFile keyfile) throws Error {
+        var groups = keyfile.get_groups ();
+
+        foreach (var group in groups) {
+            if (group == "Metadata" || group == "Screenshot")
+                continue;
+
+            var keys = keyfile.get_keys (group);
+
+            foreach (var key in keys) {
+                var value = keyfile.get_string (group, key);
+
+                @set (group, key, value);
+            }
+        }
+    }
+
+    public void write (KeyFile keyfile) throws Error {
+        foreach (var key in get_keys ()) {
+            var platform = key.platform;
+            var name = key.name;
+            var value = @get (platform, name);
+
+            keyfile.set_string (platform, name, value);
+        }
+    }
+
     internal struct Key {
         string platform;
         string name;
