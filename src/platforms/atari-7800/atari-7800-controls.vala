@@ -131,6 +131,7 @@ public class Highscore.Atari7800.Controls : PlatformControls {
     }
 
     private static void reset_cb (Runner runner, uint player, bool pressed) {
-        runner.reset (false);
+        if (pressed)
+            runner.reset (false);
     }
 }
