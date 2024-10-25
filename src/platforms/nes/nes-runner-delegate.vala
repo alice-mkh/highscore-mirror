@@ -37,11 +37,11 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
     private void set_zapper (bool fire, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
-            state->nes.accessory_zapper_fire = fire;
+            state->nes.zapper_fire = fire;
 
             if (fire) {
-                state->nes.accessory_zapper_x = x;
-                state->nes.accessory_zapper_y = y;
+                state->nes.zapper_x = x;
+                state->nes.zapper_y = y;
             }
         });
     }
