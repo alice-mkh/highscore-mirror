@@ -51,7 +51,25 @@ public class Highscore.Nes.Controls : PlatformControls {
         // Zapper
 
         controller = new PlatformController ("zapper", _("Zapper"));
+
+        ControlHelpers.add_buttons (
+            controller, set_pressed,
+            "select", _("Select"), Hs.NesButton.SELECT,
+            "start",  _("Start"),  Hs.NesButton.START,
+            null
+        );
+
         add_controller (controller);
+
+        kbd_mapping = new PlatformKeyboardMapping ();
+        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
+        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
+        controller.default_keyboard_mapping = kbd_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_button (SELECT, "select");
+        gamepad_mapping.map_button (START,  "start");
+        controller.default_gamepad_mapping = gamepad_mapping;
 
         // Arkanoid paddle controller
 
@@ -65,19 +83,30 @@ public class Highscore.Nes.Controls : PlatformControls {
         button.activate.connect (paddle_button_cb);
         controller.add_control (button);
 
+        ControlHelpers.add_buttons (
+            controller, set_pressed,
+            "select", _("Select"), Hs.NesButton.SELECT,
+            "start",  _("Start"),  Hs.NesButton.START,
+            null
+        );
+
         add_controller (controller);
 
         kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "paddle:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "paddle:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "button");
+        kbd_mapping.map (Linux.Input.KEY_LEFT,      "paddle:left");
+        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "paddle:right");
+        kbd_mapping.map (Linux.Input.KEY_S,         "button");
+        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
+        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
         controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_stick (LEFT,   "paddle");
-        gamepad_mapping.map_button (LEFT,  "paddle:left");
-        gamepad_mapping.map_button (RIGHT, "paddle:right");
-        gamepad_mapping.map_button (SOUTH, "button");
+        gamepad_mapping.map_stick (LEFT,    "paddle");
+        gamepad_mapping.map_button (LEFT,   "paddle:left");
+        gamepad_mapping.map_button (RIGHT,  "paddle:right");
+        gamepad_mapping.map_button (SOUTH,  "button");
+        gamepad_mapping.map_button (SELECT, "select");
+        gamepad_mapping.map_button (START,  "start");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         // global
