@@ -20,12 +20,6 @@ public class Highscore.StickHandler : ControlHandler {
         if (direction == null)
             return false;
 
-        var stick = control as StickControl;
-        if (!stick.enable_x && (direction == LEFT || direction == RIGHT))
-            return false;
-        if (!stick.enable_y && (direction == UP || direction == DOWN))
-            return false;
-
         if (pressed_keys == null) {
             pressed_keys = new Gee.HashSet<int> ();
             key_directions = new HashTable<int, InputDirection> (direct_hash, direct_equal);
@@ -38,12 +32,6 @@ public class Highscore.StickHandler : ControlHandler {
     public override bool add_button (GamepadButtonPair pair, string? qualifier) {
         var direction = InputDirection.from_string (qualifier);
         if (direction == null)
-            return false;
-
-        var stick = control as StickControl;
-        if (!stick.enable_x && (direction == LEFT || direction == RIGHT))
-            return false;
-        if (!stick.enable_y && (direction == UP || direction == DOWN))
             return false;
 
         if (pressed_buttons == null) {
@@ -135,11 +123,6 @@ public class Highscore.StickHandler : ControlHandler {
             x /= length;
             y /= length;
         }
-
-        if (!stick.enable_x)
-            x = 0;
-        if (!stick.enable_y)
-            y = 0;
 
         stick.moved (runner, player, x, y);
     }
