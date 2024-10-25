@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-19 20:54+0000\n"
-"PO-Revision-Date: 2024-10-20 13:56+0200\n"
+"POT-Creation-Date: 2024-10-24 18:39+0000\n"
+"PO-Revision-Date: 2024-10-25 08:40+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -591,8 +591,8 @@ msgstr "Knjižnica"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
 #: src/display/overlay-menu/overlay-menu.vala:40
-#: src/gamepad/gamepad-type.vala:49 src/library/library-page.vala:618
-#: src/library/library-page.vala:621
+#: src/gamepad/gamepad-type.vala:49 src/library/library-page.vala:697
+#: src/library/library-page.vala:700
 msgid "Back"
 msgstr "Nazaj"
 
@@ -624,26 +624,26 @@ msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
 #: src/display/display-page.ui:336 src/display/display-page.ui:370
-#: src/library/library-grid-item.ui:46
+#: src/library/library-grid-item.ui:54
 msgid "_Properties"
 msgstr "_Lastnosti"
 
 #: src/display/display-page.ui:343 src/display/display-page.ui:383
-#: src/library/library-page.ui:322 src/standalone-window.ui:92
+#: src/library/library-page.ui:320 src/standalone-window.ui:92
 msgid "_Preferences"
 msgstr "_Možnosti"
 
-#: src/display/display-page.ui:377 src/library/library-page.ui:310
+#: src/display/display-page.ui:377 src/library/library-page.ui:308
 #: src/standalone-window.ui:86
 msgid "_Open Game"
 msgstr "_Odpri igro"
 
-#: src/display/display-page.ui:387 src/library/library-page.ui:326
+#: src/display/display-page.ui:387 src/library/library-page.ui:324
 #: src/standalone-window.ui:96
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: src/display/display-page.ui:391 src/library/library-page.ui:330
+#: src/display/display-page.ui:391 src/library/library-page.ui:328
 #: src/standalone-window.ui:100
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
@@ -658,56 +658,56 @@ msgstr "Igre ni bilo mogoče shraniti: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:347 src/display/display-page.vala:589
+#: src/display/display-page.vala:347 src/display/display-page.vala:595
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka ni uspelo: %s"
 
-#: src/display/display-page.vala:482 src/display/display-page.vala:562
+#: src/display/display-page.vala:488 src/display/display-page.vala:568
 #: src/standalone-window.vala:68 src/standalone-window.vala:75
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:483
+#: src/display/display-page.vala:489
 msgid "No matching core found"
 msgstr "Ujemajoče se jedro ni najdeno"
 
-#: src/display/display-page.vala:514 src/display/secondary-window.vala:172
+#: src/display/display-page.vala:520 src/display/secondary-window.vala:172
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:553
+#: src/display/display-page.vala:559
 msgid "Missing Firmware"
 msgstr "Manjka vdelana programska oprema"
 
-#: src/display/display-page.vala:554
+#: src/display/display-page.vala:560
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Namestite %s vdelano programsko opremo za zagon igre"
 
-#: src/display/display-page.vala:556
+#: src/display/display-page.vala:562
 msgid "Install _Firmware"
 msgstr "Namesti s_trojno programsko opremo"
 
-#: src/display/display-page.vala:563
+#: src/display/display-page.vala:569
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:603
 msgid "Failed to reset the game"
 msgstr "Ponastavitev igre ni uspela"
 
-#: src/display/display-page.vala:679 src/display/secondary-window.vala:138
+#: src/display/display-page.vala:685 src/display/secondary-window.vala:138
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:681 src/display/secondary-window.vala:140
+#: src/display/display-page.vala:687 src/display/secondary-window.vala:140
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:705 src/display/secondary-window.vala:152
+#: src/display/display-page.vala:711 src/display/secondary-window.vala:152
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -715,13 +715,13 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:740
+#: src/display/display-page.vala:746
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
 #: src/display/overlay-menu/overlay-menu.vala:39
-#: src/gamepad/gamepad-type.vala:91 src/library/library-page.vala:614
+#: src/gamepad/gamepad-type.vala:91 src/library/library-page.vala:693
 #: src/platforms/atari-2600/atari-2600-controls.vala:119
 #: src/platforms/atari-7800/atari-7800-controls.vala:66
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
@@ -1071,7 +1071,7 @@ msgstr "L5"
 msgid "R5"
 msgstr "R5"
 
-#. Steam button on Steam Deck
+#. Translators: Steam button on Steam Deck
 #: src/gamepad/gamepad-type.vala:127
 msgid "Steam"
 msgstr "Steam"
@@ -1215,9 +1215,13 @@ msgstr "Manjkajo naslednji mediji: %s"
 msgid "Unsupported format"
 msgstr "Nepodprta oblika zapisa"
 
-#: src/library/library-grid-item.ui:40
+#: src/library/library-grid-item.ui:41
 msgid "_Open in New Window"
 msgstr "Odpri v novem _oknu"
+
+#: src/library/library-grid-item.ui:47
+msgid "_Remove from Recent"
+msgstr "_Odstrani iz nedavnih"
 
 #: src/library/library-page.ui:51 src/welcome/welcome-library-page.ui:43
 msgid "Scanning…"
@@ -1242,36 +1246,37 @@ msgstr "Poišči"
 msgid "Search games"
 msgstr "Iskanje iger"
 
-#: src/library/library-page.ui:210 src/library/library-page.ui:249
-msgid "No Games Found"
-msgstr "Ni najdenih iger"
-
-#: src/library/library-page.ui:211
-msgid "Add some games to your library"
-msgstr "Dodajajte nekatere igre v knjižnico"
-
-#: src/library/library-page.ui:222
+#: src/library/library-page.ui:220
 msgid "Open Library Folder"
 msgstr "Odpri mapo knjižnice"
 
-#: src/library/library-page.ui:250
+#: src/library/library-page.ui:247 src/library/library-page.vala:549
+#: src/library/library-page.vala:569
+msgid "No Games Found"
+msgstr "Ni najdenih iger"
+
+#: src/library/library-page.ui:248
 msgid "Try a different search"
 msgstr "Poskusite drugačno iskanje"
 
-#: src/library/library-page.ui:316
+#: src/library/library-page.ui:314
 msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:498
+#: src/library/library-page.vala:26 src/library/library-page.vala:547
 #: src/application.vala:181
 msgid "All Games"
 msgstr "Vse igre"
 
-#: src/library/library-page.vala:48
+#: src/library/library-page.vala:30 src/library/library-page.vala:557
+msgid "Recently Played"
+msgstr "Nedavno predvajano"
+
+#: src/library/library-page.vala:65
 msgid "Firmware Missing"
 msgstr "Manjka strojna programska oprema"
 
-#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:91
+#: src/library/library-page.vala:426 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1280,16 +1285,28 @@ msgstr[1] "Najdena %u igra"
 msgstr[2] "Najdeni %u igri"
 msgstr[3] "Najdene %u igre"
 
-#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:83
+#: src/library/library-page.vala:475 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "V postopku preklica …"
 
-#: src/library/library-page.vala:488
+#: src/library/library-page.vala:529
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Pripone datotek iger: %s"
 
-#: src/library/library-page.vala:620
+#: src/library/library-page.vala:550 src/library/library-page.vala:570
+msgid "Add some games to your library"
+msgstr "Dodajajte nekatere igre v knjižnico"
+
+#: src/library/library-page.vala:559
+msgid "No Recent Games"
+msgstr "Ni nedavnih iger"
+
+#: src/library/library-page.vala:560
+msgid "Games will appear here if you play them"
+msgstr "Igre se bodo prikazale tukaj, če jih boste igrali"
+
+#: src/library/library-page.vala:699
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
@@ -2338,36 +2355,36 @@ msgstr "Odpiranje datoteke ni uspelo: %s"
 msgid "Open Game"
 msgstr "Odpri igro"
 
-#: src/application.vala:304
+#: src/application.vala:308
 msgid "_Add Files"
 msgstr "_Dodaj datoteke"
 
-#: src/application.vala:373
+#: src/application.vala:377
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:379
+#: src/application.vala:383
 msgid "translator-credits"
 msgstr ""
 "Matej Urbančič <mateju@src@gnome.org>\n"
 "Martin Srebotnjak <miles@filmsi.net>"
 
-#: src/application.vala:384
+#: src/application.vala:388
 msgid "_Chat"
 msgstr "_Klepetaj"
 
-#: src/application.vala:402
+#: src/application.vala:406
 #, c-format
 msgid "%s Shader"
 msgstr "Senčilnik %s"
 
-#: src/application.vala:417
+#: src/application.vala:421
 #, c-format
 msgid "By %s"
 msgstr "Avtor/ica %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:425
+#: src/application.vala:429
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "Senčilniki za popravo barv GBC, GBA, NDS"
 
