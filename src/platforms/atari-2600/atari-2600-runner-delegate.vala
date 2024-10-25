@@ -195,11 +195,4 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
 
         return menu;
     }
-
-    public void paddle_turned (uint player, double value) {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_2600.paddle_speed[player] = value * 3;
-            state->atari_2600.paddle_axis[player] = double.NAN;
-        });
-    }
 }

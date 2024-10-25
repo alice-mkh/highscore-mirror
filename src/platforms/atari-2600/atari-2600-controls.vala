@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Atari2600.Controls : PlatformControls {
+    private const double PADDLE_SPEED = 3;
+
     construct {
         // There are two paddles for each slot, so there are twice as many players
         n_players = Hs.ATARI_2600_MAX_PLAYERS * 2;
@@ -50,8 +52,8 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         controller = new PlatformController ("paddle", _("Paddle"));
 
-        var knob = new StickControl ("knob", _("Knob"), true, false);
-        knob.moved.connect (paddle_moved_cb);
+        var knob = new WheelControl ("knob", _("Knob"));
+        knob.rotated.connect (paddle_rotated_cb);
         controller.add_control (knob);
 
         var button = new ButtonControl ("fire", _("Fire"));
@@ -198,10 +200,11 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         });
     }
 
-    private void paddle_moved_cb (Runner runner, uint player, double x, double y) {
-        var delegate = runner.delegate as RunnerDelegate;
-
-        delegate.paddle_turned (player, x);
+    private void paddle_rotated_cb (Runner runner, uint player, double delta) {
+        runner.input_buffer.modify_input_state (state => {
+            state->atari_2600.paddle_speed[player] = delta * PADDLE_SPEED;
+            state->atari_2600.paddle_axis[player] = double.NAN;
+        });
     }
 
     private void paddle_fire_cb (Runner runner, uint player, bool pressed) {
