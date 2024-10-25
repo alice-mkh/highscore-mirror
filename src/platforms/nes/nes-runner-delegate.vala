@@ -31,7 +31,7 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         has_mic = yield proxy.get_has_mic ();
     }
 
-    public override async void after_reset () throws Error {
+    public override async void after_reset (bool hard) throws Error {
         mic_level = QUIET;
     }
 

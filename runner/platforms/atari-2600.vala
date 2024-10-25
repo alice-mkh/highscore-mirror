@@ -17,10 +17,4 @@ public class Highscore.Atari2600.Server : PlatformServer {
             state->atari_2600.select_switch = true;
         });
     }
-
-    public async void flick_reset () throws Error {
-        runner.schedule_adjust_input_state (state => {
-            state->atari_2600.reset_switch = true;
-        });
-    }
 }

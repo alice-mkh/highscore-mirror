@@ -47,11 +47,13 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
         right_difficulty = yield proxy.get_default_difficulty (1);
     }
 
-    public override async void after_reset () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+    public override async void after_reset (bool hard) throws Error {
+        if (hard) {
+            var proxy = runner.platform_proxy as Proxy;
 
-        left_difficulty = yield proxy.get_default_difficulty (0);
-        right_difficulty = yield proxy.get_default_difficulty (1);
+            left_difficulty = yield proxy.get_default_difficulty (0);
+            right_difficulty = yield proxy.get_default_difficulty (1);
+        }
     }
 
     public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
@@ -113,8 +115,7 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
             proxy.press_select.begin ();
         });
         menu.reset.connect (() => {
-            var proxy = runner.platform_proxy as Proxy;
-            proxy.press_reset.begin ();
+            runner.reset (false);
         });
 
         return menu;

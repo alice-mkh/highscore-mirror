@@ -195,9 +195,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
     }
 
     private static void reset_cb (Runner runner, uint player, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_2600.reset_switch = pressed;
-        });
+        runner.reset (false);
     }
 
     private void paddle_rotated_cb (Runner runner, uint player, double delta) {

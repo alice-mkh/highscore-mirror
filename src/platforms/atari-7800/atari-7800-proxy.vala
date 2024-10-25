@@ -6,5 +6,4 @@ public interface Highscore.Atari7800.Proxy : Object {
     public abstract async Hs.Atari7800Difficulty get_default_difficulty (uint player) throws Error;
     public abstract async void press_pause () throws Error;
     public abstract async void press_select () throws Error;
-    public abstract async void press_reset () throws Error;
 }

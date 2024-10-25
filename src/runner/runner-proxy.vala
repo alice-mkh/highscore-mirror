@@ -10,7 +10,7 @@ public interface Highscore.RunnerProxy : Object {
     public abstract async void load_rom (string[] rom_paths, string save_path) throws Error;
     public abstract async void start () throws Error;
     public abstract async void stop () throws Error;
-    public abstract async void reset () throws Error;
+    public abstract async void reset (bool hard) throws Error;
 
     public abstract async void pause () throws Error;
     public abstract async void resume () throws Error;

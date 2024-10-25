@@ -88,12 +88,14 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
-    public override async void after_reset () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+    public override async void after_reset (bool hard) throws Error {
+        if (hard) {
+            var proxy = runner.platform_proxy as Proxy;
 
-        tv_type = COLOR;
-        left_difficulty = yield proxy.get_default_difficulty (0);
-        right_difficulty = yield proxy.get_default_difficulty (1);
+            tv_type = COLOR;
+            left_difficulty = yield proxy.get_default_difficulty (0);
+            right_difficulty = yield proxy.get_default_difficulty (1);
+        }
     }
 
     public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
@@ -131,8 +133,7 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
             proxy.flick_select.begin ();
         });
         menu.reset.connect (() => {
-            var proxy = runner.platform_proxy as Proxy;
-            proxy.flick_reset.begin ();
+            runner.reset (false);
         });
 
         return menu;

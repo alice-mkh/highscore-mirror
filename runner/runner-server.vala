@@ -90,8 +90,8 @@ public class Highscore.RunnerServer : Object {
         runner.stop ();
     }
 
-    public async void reset () throws Error {
-        runner.reset ();
+    public async void reset (bool hard) throws Error {
+        runner.reset (hard);
     }
 
     public async void pause () throws Error {

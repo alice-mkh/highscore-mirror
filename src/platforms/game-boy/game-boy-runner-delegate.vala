@@ -36,7 +36,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield reset_model ();
     }
 
-    public override async void before_reset () throws Error {
+    public override async void before_reset (bool hard) throws Error {
         yield reset_model ();
     }
 

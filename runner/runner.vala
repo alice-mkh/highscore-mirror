@@ -101,8 +101,8 @@ public class Highscore.Runner : Object {
         running = false;
     }
 
-    public void reset () {
-        core.reset ();
+    public void reset (bool hard) {
+        core.reset (hard);
     }
 
     private bool run_frame () {

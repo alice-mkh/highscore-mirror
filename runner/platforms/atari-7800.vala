@@ -23,10 +23,4 @@ public class Highscore.Atari7800.Server : PlatformServer {
             state->atari_7800.select_button = true;
         });
     }
-
-    public async void press_reset () throws Error {
-        runner.schedule_adjust_input_state (state => {
-            state->atari_7800.reset_button = true;
-        });
-    }
 }

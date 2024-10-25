@@ -325,12 +325,12 @@ public class Highscore.Runner : Object {
         }
     }
 
-    public async void reset () throws Error requires (running) {
+    public async void reset (bool hard) throws Error requires (running) {
         input_handler.stop_rumble ();
 
-        yield delegate.before_reset ();
-        yield proxy.reset ();
-        yield delegate.after_reset ();
+        yield delegate.before_reset (hard);
+        yield proxy.reset (hard);
+        yield delegate.after_reset (hard);
     }
 
     public async void pause () throws Error requires (running) {

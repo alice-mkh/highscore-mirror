@@ -289,7 +289,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 runner, view, AUTOMATIC | MARK_AS_AUTOLOAD
             );
             yield snapshot_manager.trim_autosaves ();
-            yield runner.reset ();
+            yield runner.reset (true);
             update_autosave ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
@@ -586,7 +586,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         if (load_state) {
             try {
                 if (!yield runner.load_snapshot (snapshot, false))
-                    yield runner.reset ();
+                    yield runner.reset (true);
             } catch (Error e) {
                 DBusError.strip_remote_error (e);
                 critical ("Failed to load snapshot: %s", e.message);
@@ -596,7 +596,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 );
 
                 try {
-                    yield runner.reset ();
+                    yield runner.reset (true);
                 } catch (Error e) {
                     DBusError.strip_remote_error (e);
                     error_page.show_error (

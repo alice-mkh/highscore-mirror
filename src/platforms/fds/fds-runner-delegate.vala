@@ -19,10 +19,11 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
         n_sides = yield proxy.get_n_sides ();
     }
 
-    public override async void after_reset () throws Error {
-        yield base.after_reset ();
+    public override async void after_reset (bool hard) throws Error {
+        yield base.after_reset (hard);
 
-        side = 0;
+        if (hard)
+            side = 0;
     }
 
     public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {

@@ -131,8 +131,6 @@ public class Highscore.Atari7800.Controls : PlatformControls {
     }
 
     private static void reset_cb (Runner runner, uint player, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_7800.reset_button = pressed;
-        });
+        runner.reset (false);
     }
 }
