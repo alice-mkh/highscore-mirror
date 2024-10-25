@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-19 20:54+0000\n"
-"PO-Revision-Date: 2024-10-20 21:28+0300\n"
+"POT-Creation-Date: 2024-10-25 13:47+0000\n"
+"PO-Revision-Date: 2024-10-25 22:32+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -600,8 +600,8 @@ msgstr "Бібліотека"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
 #: src/display/overlay-menu/overlay-menu.vala:40
-#: src/gamepad/gamepad-type.vala:49 src/library/library-page.vala:618
-#: src/library/library-page.vala:621
+#: src/gamepad/gamepad-type.vala:49 src/library/library-page.vala:708
+#: src/library/library-page.vala:711
 msgid "Back"
 msgstr "Назад"
 
@@ -633,26 +633,26 @@ msgid "_Screenshot"
 msgstr "З_німок вікна"
 
 #: src/display/display-page.ui:336 src/display/display-page.ui:370
-#: src/library/library-grid-item.ui:46
+#: src/library/library-grid-item.ui:54
 msgid "_Properties"
 msgstr "В_ластивості"
 
 #: src/display/display-page.ui:343 src/display/display-page.ui:383
-#: src/library/library-page.ui:322 src/standalone-window.ui:92
+#: src/library/library-page.ui:320 src/standalone-window.ui:92
 msgid "_Preferences"
 msgstr "_Налаштування"
 
-#: src/display/display-page.ui:377 src/library/library-page.ui:310
+#: src/display/display-page.ui:377 src/library/library-page.ui:308
 #: src/standalone-window.ui:86
 msgid "_Open Game"
 msgstr "_Відкрити гру"
 
-#: src/display/display-page.ui:387 src/library/library-page.ui:326
+#: src/display/display-page.ui:387 src/library/library-page.ui:324
 #: src/standalone-window.ui:96
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-#: src/display/display-page.ui:391 src/library/library-page.ui:330
+#: src/display/display-page.ui:391 src/library/library-page.ui:328
 #: src/standalone-window.ui:100
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
@@ -667,56 +667,56 @@ msgstr "Не вдалося зберегти гру: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
-#: src/display/display-page.vala:347 src/display/display-page.vala:589
+#: src/display/display-page.vala:347 src/display/display-page.vala:595
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:482 src/display/display-page.vala:562
+#: src/display/display-page.vala:488 src/display/display-page.vala:568
 #: src/standalone-window.vala:68 src/standalone-window.vala:75
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:483
+#: src/display/display-page.vala:489
 msgid "No matching core found"
 msgstr "Не знайдено відповідного ядра"
 
-#: src/display/display-page.vala:514 src/display/secondary-window.vala:172
+#: src/display/display-page.vala:520 src/display/secondary-window.vala:172
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:553
+#: src/display/display-page.vala:559
 msgid "Missing Firmware"
 msgstr "Немає мікропрограми"
 
-#: src/display/display-page.vala:554
+#: src/display/display-page.vala:560
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Встановіть мікропрограму %s, щоб почати гру"
 
-#: src/display/display-page.vala:556
+#: src/display/display-page.vala:562
 msgid "Install _Firmware"
 msgstr "Встановити _мікропрограму"
 
-#: src/display/display-page.vala:563
+#: src/display/display-page.vala:569
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:603
 msgid "Failed to reset the game"
 msgstr "Не вдалося скинути гру"
 
-#: src/display/display-page.vala:679 src/display/secondary-window.vala:138
+#: src/display/display-page.vala:685 src/display/secondary-window.vala:138
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:681 src/display/secondary-window.vala:140
+#: src/display/display-page.vala:687 src/display/secondary-window.vala:140
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:705 src/display/secondary-window.vala:152
+#: src/display/display-page.vala:711 src/display/secondary-window.vala:152
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -724,14 +724,14 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:740
+#: src/display/display-page.vala:746
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
 #: src/display/overlay-menu/overlay-menu.vala:39
-#: src/gamepad/gamepad-type.vala:91 src/library/library-page.vala:614
-#: src/platforms/atari-2600/atari-2600-controls.vala:119
+#: src/gamepad/gamepad-type.vala:91 src/library/library-page.vala:704
+#: src/platforms/atari-2600/atari-2600-controls.vala:121
 #: src/platforms/atari-7800/atari-7800-controls.vala:66
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
 #: src/platforms/game-boy/game-boy-controls.vala:18
@@ -802,7 +802,7 @@ msgid "Move the stick horizontally"
 msgstr "Пересуньте стік горизонтально"
 
 #: src/gamepad/gamepad-map-stick-popover.vala:62
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
 msgid "Vertical"
 msgstr "Вертикально"
@@ -1039,7 +1039,6 @@ msgid "P1"
 msgstr "P1"
 
 #: src/gamepad/gamepad-type.vala:108
-#| msgid "Steam"
 msgid "Steam Deck"
 msgstr "Steam Deck"
 
@@ -1066,26 +1065,22 @@ msgid "Right Stick"
 msgstr "Правий стік"
 
 #: src/gamepad/gamepad-type.vala:122
-#| msgid "L"
 msgid "L4"
 msgstr "L4"
 
 #: src/gamepad/gamepad-type.vala:123
-#| msgid "R"
 msgid "R4"
 msgstr "R4"
 
 #: src/gamepad/gamepad-type.vala:124
-#| msgid "L"
 msgid "L5"
 msgstr "L5"
 
 #: src/gamepad/gamepad-type.vala:125
-#| msgid "R"
 msgid "R5"
 msgstr "R5"
 
-#. Steam button on Steam Deck
+#. Translators: Steam button on Steam Deck
 #: src/gamepad/gamepad-type.vala:127
 msgid "Steam"
 msgstr "Steam"
@@ -1229,9 +1224,13 @@ msgstr "Не вистачає таких носіїв: %s"
 msgid "Unsupported format"
 msgstr "Непідтримуваний формат"
 
-#: src/library/library-grid-item.ui:40
+#: src/library/library-grid-item.ui:41
 msgid "_Open in New Window"
 msgstr "_Відкрити у новому вікні"
+
+#: src/library/library-grid-item.ui:47
+msgid "_Remove from Recent"
+msgstr "Ви_лучити із нещодавніх"
 
 #: src/library/library-page.ui:51 src/welcome/welcome-library-page.ui:43
 msgid "Scanning…"
@@ -1256,36 +1255,37 @@ msgstr "Пошук"
 msgid "Search games"
 msgstr "Пошук ігор"
 
-#: src/library/library-page.ui:210 src/library/library-page.ui:249
-msgid "No Games Found"
-msgstr "Не знайдено жодної гри"
-
-#: src/library/library-page.ui:211
-msgid "Add some games to your library"
-msgstr "Додайте якісь ігри до вашої бібліотеки"
-
-#: src/library/library-page.ui:222
+#: src/library/library-page.ui:220
 msgid "Open Library Folder"
 msgstr "Відкрити теку бібліотеки"
 
-#: src/library/library-page.ui:250
+#: src/library/library-page.ui:247 src/library/library-page.vala:560
+#: src/library/library-page.vala:580
+msgid "No Games Found"
+msgstr "Не знайдено жодної гри"
+
+#: src/library/library-page.ui:248
 msgid "Try a different search"
 msgstr "Спробувати інші критерії пошуку"
 
-#: src/library/library-page.ui:316
+#: src/library/library-page.ui:314
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:498
+#: src/library/library-page.vala:26 src/library/library-page.vala:558
 #: src/application.vala:181
 msgid "All Games"
 msgstr "Усі ігри"
 
-#: src/library/library-page.vala:48
+#: src/library/library-page.vala:30 src/library/library-page.vala:568
+msgid "Recently Played"
+msgstr "Нещодавно зіграні"
+
+#: src/library/library-page.vala:65
 msgid "Firmware Missing"
 msgstr "Бракує мікропрограми"
 
-#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:91
+#: src/library/library-page.vala:437 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1294,16 +1294,29 @@ msgstr[1] "Знайдено %u гри"
 msgstr[2] "Знайдено %u ігор"
 msgstr[3] "Знайдено %u гру"
 
-#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:83
+#: src/library/library-page.vala:486 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "Скасування…"
 
-#: src/library/library-page.vala:488
+#: src/library/library-page.vala:540
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Суфікси назв файлів гри: %s"
 
-#: src/library/library-page.vala:620
+#: src/library/library-page.vala:561 src/library/library-page.vala:581
+msgid "Add some games to your library"
+msgstr "Додайте якісь ігри до вашої бібліотеки"
+
+#: src/library/library-page.vala:570
+#| msgid "No Gamepads"
+msgid "No Recent Games"
+msgstr "Немає нещодавніх ігор"
+
+#: src/library/library-page.vala:571
+msgid "Games will appear here if you play them"
+msgstr "Тут буде показано ігри, у які ви зіграли"
+
+#: src/library/library-page.vala:710
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
@@ -1382,73 +1395,76 @@ msgid "Failed to remove custom cover: %s"
 msgstr "Не вдалося вилучити нетипову обкладинку: %s"
 
 #. There are two paddles for each slot, so there are twice as many players
-#: src/platforms/atari-2600/atari-2600-controls.vala:8
-#: src/platforms/atari-2600/atari-2600-controls.vala:11
+#: src/platforms/atari-2600/atari-2600-controls.vala:10
+#: src/platforms/atari-2600/atari-2600-controls.vala:13
 #: src/platforms/atari-7800/atari-7800-controls.vala:7
 #: src/platforms/atari-7800/atari-7800-controls.vala:10
 msgid "Joystick"
 msgstr "Джойстик"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:19
-#: src/platforms/atari-2600/atari-2600-controls.vala:57
-#: src/platforms/atari-2600/atari-2600-controls.vala:84
+#: src/platforms/atari-2600/atari-2600-controls.vala:21
+#: src/platforms/atari-2600/atari-2600-controls.vala:59
+#: src/platforms/atari-2600/atari-2600-controls.vala:86
 msgid "Fire"
 msgstr "Вогонь"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:20
+#: src/platforms/atari-2600/atari-2600-controls.vala:22
 msgid "2nd Fire"
 msgstr "2-ий вогонь"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:21
+#: src/platforms/atari-2600/atari-2600-controls.vala:23
 msgid "3rd Fire"
 msgstr "3-й вогонь"
 
 #. paddle
-#: src/platforms/atari-2600/atari-2600-controls.vala:51
+#. Arkanoid paddle controller
+#: src/platforms/atari-2600/atari-2600-controls.vala:53
+#: src/platforms/nes/nes-controls.vala:58
+#: src/platforms/nes/nes-controls.vala:60
 msgid "Paddle"
 msgstr "Лопатка"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:53
+#: src/platforms/atari-2600/atari-2600-controls.vala:55
 msgid "Knob"
 msgstr "Ручка"
 
 #. driving
-#: src/platforms/atari-2600/atari-2600-controls.vala:78
+#: src/platforms/atari-2600/atari-2600-controls.vala:80
 msgid "Driving"
 msgstr "Керування"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:80
+#: src/platforms/atari-2600/atari-2600-controls.vala:82
 msgid "Wheel"
 msgstr "Коліща"
 
 #. global
-#: src/platforms/atari-2600/atari-2600-controls.vala:105
+#: src/platforms/atari-2600/atari-2600-controls.vala:107
 #: src/platforms/atari-7800/atari-7800-controls.vala:52
 #: src/platforms/master-system/master-system-controls.vala:47
 #: src/platforms/sg-1000/sg-1000-controls.vala:47
 msgid "Built-in"
 msgstr "Вбудований"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:107
+#: src/platforms/atari-2600/atari-2600-controls.vala:109
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:25
 msgid "TV Type"
 msgstr "Тип ТБ"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:111
+#: src/platforms/atari-2600/atari-2600-controls.vala:113
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:38
 #: src/platforms/atari-7800/atari-7800-controls.vala:54
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:25
 msgid "Left Difficulty"
 msgstr "Ліва складність"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:115
+#: src/platforms/atari-2600/atari-2600-controls.vala:117
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:51
 #: src/platforms/atari-7800/atari-7800-controls.vala:58
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
 msgid "Right Difficulty"
 msgstr "Права складність"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:123
+#: src/platforms/atari-2600/atari-2600-controls.vala:125
 #: src/platforms/atari-7800/atari-7800-controls.vala:70
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
 msgid "Reset"
@@ -1772,14 +1788,20 @@ msgstr "Параметр"
 msgid "Zapper"
 msgstr "Зепер"
 
+#: src/platforms/nes/nes-controls.vala:64
+#| msgid "6 Button Pad"
+msgid "Button"
+msgstr "Кнопка"
+
 #. global
-#: src/platforms/nes/nes-controls.vala:58
+#: src/platforms/nes/nes-controls.vala:85
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
 #: src/platforms/wonderswan/wonderswan-controls.vala:104
 msgid "Shortcuts"
 msgstr "Скорочення"
 
-#: src/platforms/nes/nes-controls.vala:59
+#: src/platforms/nes/nes-controls.vala:86
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:69
 msgid "Toggle Mic"
 msgstr "Увімкнути або вимкнути мікрофон"
 
@@ -1833,61 +1855,61 @@ msgstr "Інструменти"
 msgid "Player %u"
 msgstr "Гравець %u"
 
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:65
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:45
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:43
 msgid "Swap Screens"
 msgstr "Поміняти місцями екрани"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
-msgid "Change Screen"
-msgstr "Змінити екран"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:38
-msgid "Flip"
-msgstr "Віддзеркалити"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:10
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:8
 msgid "Screen Layout"
 msgstr "Компонування екрана"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:62
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:23
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:16
 msgid "Book"
 msgstr "Книга"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:67
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:21
 #: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:31
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:38
 msgid "Side by Side"
 msgstr "Обабіч"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:72
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:33
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:26
 msgid "Single Screen"
 msgstr "Один екран"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:77
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:38
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:31
 msgid "Separate Windows"
 msgstr "Окремі вікна"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:50
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:38
+msgid "Flip"
+msgstr "Віддзеркалити"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:55
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:48
+msgid "Change Screen"
+msgstr "Змінити екран"
 
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
 msgid "Desaturate colors to emulate the original Nintendo DS screens"
 msgstr ""
 "Знизити насиченість кольорів, щоб імітувати оригінальні екрани DS Nintendo"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:52
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:53
 msgid "Bottom Screen"
 msgstr "Нижній екран"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:52
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:53
 msgid "Top Screen"
 msgstr "Верхній екран"
 
@@ -2355,30 +2377,30 @@ msgstr "Відкрити гру"
 msgid "_Add Files"
 msgstr "_Додати файли"
 
-#: src/application.vala:373
+#: src/application.vala:377
 msgid "Alice Mikhaylenko"
 msgstr "Еліс Михайленко"
 
-#: src/application.vala:379
+#: src/application.vala:383
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 
-#: src/application.vala:384
+#: src/application.vala:388
 msgid "_Chat"
 msgstr "_Обговорення"
 
-#: src/application.vala:402
+#: src/application.vala:406
 #, c-format
 msgid "%s Shader"
 msgstr "Шейдер %s"
 
-#: src/application.vala:417
+#: src/application.vala:421
 #, c-format
 msgid "By %s"
 msgstr "Автор: %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:425
+#: src/application.vala:429
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "Шейдери виправлення кольорів GBC, GBA, NDS"
 
@@ -2588,9 +2610,6 @@ msgstr "Додано гру"
 
 #~ msgid "Favorites"
 #~ msgstr "Улюблені"
-
-#~ msgid "Recently Played"
-#~ msgstr "Нещодавно зіграні"
 
 #~ msgid "Use the game’s own window to play it"
 #~ msgstr "Використовуйте власне вікно гри для ігрового процесу"
