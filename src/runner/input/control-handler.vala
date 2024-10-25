@@ -29,8 +29,8 @@ public abstract class Highscore.ControlHandler {
                 return new DpadHandler (runner, player, control);
             case STICK:
                 return new StickHandler (runner, player, control);
-            case WHEEL:
-                return new WheelHandler (runner, player, control);
+            case ROTARY:
+                return new RotaryHandler (runner, player, control);
             default:
                 assert_not_reached ();
         }

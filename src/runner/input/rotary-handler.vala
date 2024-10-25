@@ -1,27 +1,27 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.WheelHandler : ControlHandler {
+public class Highscore.RotaryHandler : ControlHandler {
     private Gee.HashSet<int>? pressed_keys;
-    private HashTable<int, WheelDirection> key_directions;
+    private HashTable<int, RotaryDirection> key_directions;
 
     private Gee.HashSet<GamepadButtonPair>? pressed_buttons;
-    private HashTable<GamepadButtonPair, WheelDirection> button_directions;
+    private HashTable<GamepadButtonPair, RotaryDirection> button_directions;
     private double stick_x[Gamepad.N_STICKS];
 
-    public WheelHandler (Runner runner, uint player, Control control) {
+    public RotaryHandler (Runner runner, uint player, Control control) {
         this.runner = runner;
         this.player = player;
         this.control = control;
     }
 
     public override bool add_key (int keycode, string? qualifier) {
-        var direction = WheelDirection.from_string (qualifier);
+        var direction = RotaryDirection.from_string (qualifier);
         if (direction == null)
             return false;
 
         if (pressed_keys == null) {
             pressed_keys = new Gee.HashSet<int> ();
-            key_directions = new HashTable<int, WheelDirection> (direct_hash, direct_equal);
+            key_directions = new HashTable<int, RotaryDirection> (direct_hash, direct_equal);
         }
 
         key_directions[keycode] = direction;
@@ -29,7 +29,7 @@ public class Highscore.WheelHandler : ControlHandler {
     }
 
     public override bool add_button (GamepadButtonPair pair, string? qualifier) {
-        var direction = WheelDirection.from_string (qualifier);
+        var direction = RotaryDirection.from_string (qualifier);
         if (direction == null)
             return false;
 
@@ -37,7 +37,7 @@ public class Highscore.WheelHandler : ControlHandler {
             pressed_buttons = new Gee.HashSet<GamepadButtonPair> (
                 GamepadButtonPair.hash, GamepadButtonPair.equal
             );
-            button_directions = new HashTable<GamepadButtonPair, WheelDirection> (
+            button_directions = new HashTable<GamepadButtonPair, RotaryDirection> (
                 GamepadButtonPair.hash, GamepadButtonPair.equal
             );
         }
@@ -83,7 +83,7 @@ public class Highscore.WheelHandler : ControlHandler {
     }
 
     private void notify_control () {
-        var wheel = control as WheelControl;
+        var rotary = control as RotaryControl;
         double delta = 0;
         double length = 0;
 
@@ -115,6 +115,6 @@ public class Highscore.WheelHandler : ControlHandler {
         if (length > 0)
             delta /= length;
 
-        wheel.rotated (runner, player, delta);
+        rotary.rotated (runner, player, delta);
     }
 }

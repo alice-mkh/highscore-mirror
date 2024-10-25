@@ -1,12 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public enum Highscore.WheelDirection {
+public enum Highscore.RotaryDirection {
     LEFT,
     RIGHT;
 
     public const int N_DIRECTIONS = 2;
 
-    public static WheelDirection? from_string (string str) {
+    public static RotaryDirection? from_string (string str) {
         if (str == "left")
             return LEFT;
         if (str == "right")
@@ -36,7 +36,7 @@ public enum Highscore.WheelDirection {
         }
     }
 
-    public static WheelDirection[] all () {
+    public static RotaryDirection[] all () {
         return { LEFT, RIGHT };
     }
 }

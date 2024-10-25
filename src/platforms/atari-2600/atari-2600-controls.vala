@@ -52,7 +52,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         controller = new PlatformController ("paddle", _("Paddle"));
 
-        var knob = new WheelControl ("knob", _("Knob"));
+        var knob = new RotaryControl ("knob", _("Knob"));
         knob.rotated.connect (paddle_rotated_cb);
         controller.add_control (knob);
 
@@ -79,7 +79,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         controller = new PlatformController ("driving", _("Driving"));
 
-        var driving = new WheelControl ("wheel", _("Wheel"));
+        var driving = new RotaryControl ("wheel", _("Wheel"));
         driving.rotated.connect (driving_rotated_cb);
         controller.add_control (driving);
 

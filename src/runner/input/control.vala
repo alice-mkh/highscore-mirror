@@ -5,7 +5,7 @@ public abstract class Highscore.Control : Object {
         BUTTON,
         DPAD,
         STICK,
-        WHEEL,
+        ROTARY,
     }
 
     public string id { get; construct; }
