@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-24 18:39+0000\n"
-"PO-Revision-Date: 2024-10-25 08:40+0200\n"
+"POT-Creation-Date: 2024-10-25 13:47+0000\n"
+"PO-Revision-Date: 2024-10-25 18:17+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -591,8 +591,8 @@ msgstr "Knjižnica"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
 #: src/display/overlay-menu/overlay-menu.vala:40
-#: src/gamepad/gamepad-type.vala:49 src/library/library-page.vala:697
-#: src/library/library-page.vala:700
+#: src/gamepad/gamepad-type.vala:49 src/library/library-page.vala:708
+#: src/library/library-page.vala:711
 msgid "Back"
 msgstr "Nazaj"
 
@@ -721,8 +721,8 @@ msgid "Playing %s"
 msgstr "Igranje %s"
 
 #: src/display/overlay-menu/overlay-menu.vala:39
-#: src/gamepad/gamepad-type.vala:91 src/library/library-page.vala:693
-#: src/platforms/atari-2600/atari-2600-controls.vala:119
+#: src/gamepad/gamepad-type.vala:91 src/library/library-page.vala:704
+#: src/platforms/atari-2600/atari-2600-controls.vala:121
 #: src/platforms/atari-7800/atari-7800-controls.vala:66
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
 #: src/platforms/game-boy/game-boy-controls.vala:18
@@ -793,7 +793,7 @@ msgid "Move the stick horizontally"
 msgstr "Premakni palico vodoravno"
 
 #: src/gamepad/gamepad-map-stick-popover.vala:62
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
 msgid "Vertical"
 msgstr "Navpična"
@@ -1250,8 +1250,8 @@ msgstr "Iskanje iger"
 msgid "Open Library Folder"
 msgstr "Odpri mapo knjižnice"
 
-#: src/library/library-page.ui:247 src/library/library-page.vala:549
-#: src/library/library-page.vala:569
+#: src/library/library-page.ui:247 src/library/library-page.vala:560
+#: src/library/library-page.vala:580
 msgid "No Games Found"
 msgstr "Ni najdenih iger"
 
@@ -1263,12 +1263,12 @@ msgstr "Poskusite drugačno iskanje"
 msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
-#: src/library/library-page.vala:26 src/library/library-page.vala:547
+#: src/library/library-page.vala:26 src/library/library-page.vala:558
 #: src/application.vala:181
 msgid "All Games"
 msgstr "Vse igre"
 
-#: src/library/library-page.vala:30 src/library/library-page.vala:557
+#: src/library/library-page.vala:30 src/library/library-page.vala:568
 msgid "Recently Played"
 msgstr "Nedavno predvajano"
 
@@ -1276,7 +1276,7 @@ msgstr "Nedavno predvajano"
 msgid "Firmware Missing"
 msgstr "Manjka strojna programska oprema"
 
-#: src/library/library-page.vala:426 src/welcome/welcome-library-page.vala:91
+#: src/library/library-page.vala:437 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1285,28 +1285,28 @@ msgstr[1] "Najdena %u igra"
 msgstr[2] "Najdeni %u igri"
 msgstr[3] "Najdene %u igre"
 
-#: src/library/library-page.vala:475 src/welcome/welcome-library-page.vala:83
+#: src/library/library-page.vala:486 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "V postopku preklica …"
 
-#: src/library/library-page.vala:529
+#: src/library/library-page.vala:540
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Pripone datotek iger: %s"
 
-#: src/library/library-page.vala:550 src/library/library-page.vala:570
+#: src/library/library-page.vala:561 src/library/library-page.vala:581
 msgid "Add some games to your library"
 msgstr "Dodajajte nekatere igre v knjižnico"
 
-#: src/library/library-page.vala:559
+#: src/library/library-page.vala:570
 msgid "No Recent Games"
 msgstr "Ni nedavnih iger"
 
-#: src/library/library-page.vala:560
+#: src/library/library-page.vala:571
 msgid "Games will appear here if you play them"
 msgstr "Igre se bodo prikazale tukaj, če jih boste igrali"
 
-#: src/library/library-page.vala:699
+#: src/library/library-page.vala:710
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Run"
@@ -1387,73 +1387,76 @@ msgid "Failed to remove custom cover: %s"
 msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
 
 #. There are two paddles for each slot, so there are twice as many players
-#: src/platforms/atari-2600/atari-2600-controls.vala:8
-#: src/platforms/atari-2600/atari-2600-controls.vala:11
+#: src/platforms/atari-2600/atari-2600-controls.vala:10
+#: src/platforms/atari-2600/atari-2600-controls.vala:13
 #: src/platforms/atari-7800/atari-7800-controls.vala:7
 #: src/platforms/atari-7800/atari-7800-controls.vala:10
 msgid "Joystick"
 msgstr "Krmilna palica"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:19
-#: src/platforms/atari-2600/atari-2600-controls.vala:57
-#: src/platforms/atari-2600/atari-2600-controls.vala:84
+#: src/platforms/atari-2600/atari-2600-controls.vala:21
+#: src/platforms/atari-2600/atari-2600-controls.vala:59
+#: src/platforms/atari-2600/atari-2600-controls.vala:86
 msgid "Fire"
 msgstr "Ogenj"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:20
+#: src/platforms/atari-2600/atari-2600-controls.vala:22
 msgid "2nd Fire"
 msgstr "2. ogenj"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:21
+#: src/platforms/atari-2600/atari-2600-controls.vala:23
 msgid "3rd Fire"
 msgstr "3. ogenj"
 
 #. paddle
-#: src/platforms/atari-2600/atari-2600-controls.vala:51
+#. Arkanoid paddle controller
+#: src/platforms/atari-2600/atari-2600-controls.vala:53
+#: src/platforms/nes/nes-controls.vala:58
+#: src/platforms/nes/nes-controls.vala:60
 msgid "Paddle"
 msgstr "Veslo"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:53
+#: src/platforms/atari-2600/atari-2600-controls.vala:55
 msgid "Knob"
 msgstr "Gumb"
 
 #. driving
-#: src/platforms/atari-2600/atari-2600-controls.vala:78
+#: src/platforms/atari-2600/atari-2600-controls.vala:80
 msgid "Driving"
 msgstr "Vožnja"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:80
+#: src/platforms/atari-2600/atari-2600-controls.vala:82
 msgid "Wheel"
 msgstr "Kolo"
 
 #. global
-#: src/platforms/atari-2600/atari-2600-controls.vala:105
+#: src/platforms/atari-2600/atari-2600-controls.vala:107
 #: src/platforms/atari-7800/atari-7800-controls.vala:52
 #: src/platforms/master-system/master-system-controls.vala:47
 #: src/platforms/sg-1000/sg-1000-controls.vala:47
 msgid "Built-in"
 msgstr "Vgrajeno"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:107
+#: src/platforms/atari-2600/atari-2600-controls.vala:109
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:25
 msgid "TV Type"
 msgstr "Vrsta televizorja"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:111
+#: src/platforms/atari-2600/atari-2600-controls.vala:113
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:38
 #: src/platforms/atari-7800/atari-7800-controls.vala:54
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:25
 msgid "Left Difficulty"
 msgstr "Zahtevnost leve"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:115
+#: src/platforms/atari-2600/atari-2600-controls.vala:117
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:51
 #: src/platforms/atari-7800/atari-7800-controls.vala:58
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
 msgid "Right Difficulty"
 msgstr "Zahtevnost desne"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:123
+#: src/platforms/atari-2600/atari-2600-controls.vala:125
 #: src/platforms/atari-7800/atari-7800-controls.vala:70
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
 msgid "Reset"
@@ -1777,14 +1780,19 @@ msgstr "Možnost"
 msgid "Zapper"
 msgstr "Zapper"
 
+#: src/platforms/nes/nes-controls.vala:64
+msgid "Button"
+msgstr "Gumb"
+
 #. global
-#: src/platforms/nes/nes-controls.vala:58
+#: src/platforms/nes/nes-controls.vala:85
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
 #: src/platforms/wonderswan/wonderswan-controls.vala:104
 msgid "Shortcuts"
 msgstr "Tipkovne bližnjice"
 
-#: src/platforms/nes/nes-controls.vala:59
+#: src/platforms/nes/nes-controls.vala:86
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:69
 msgid "Toggle Mic"
 msgstr "Preklopi mikrofon"
 
@@ -1838,60 +1846,60 @@ msgstr "Pripomočki"
 msgid "Player %u"
 msgstr "Igralec %u"
 
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:65
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:45
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:43
 msgid "Swap Screens"
 msgstr "Zamenjaj zaslone"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
-msgid "Change Screen"
-msgstr "Zamenjaj zaslon"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:38
-msgid "Flip"
-msgstr "Preobrni"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:10
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:8
 msgid "Screen Layout"
 msgstr "Zaslonska razporeditev"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:62
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:23
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:16
 msgid "Book"
 msgstr "Knjiga"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:67
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:21
 #: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:31
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:38
 msgid "Side by Side"
 msgstr "Eden ob drugem"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:72
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:33
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:26
 msgid "Single Screen"
 msgstr "Enojni zaslon"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:77
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:38
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:31
 msgid "Separate Windows"
 msgstr "Ločena okna"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:50
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:38
+msgid "Flip"
+msgstr "Preobrni"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:55
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:48
+msgid "Change Screen"
+msgstr "Zamenjaj zaslon"
 
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
 msgid "Desaturate colors to emulate the original Nintendo DS screens"
 msgstr "Zmanjšajte nasičenost barv, da posnemate zaslone Nintendo DS"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:52
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:53
 msgid "Bottom Screen"
 msgstr "Spodnji zaslon"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:52
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:53
 msgid "Top Screen"
 msgstr "Zgornji zaslon"
 
@@ -2355,7 +2363,7 @@ msgstr "Odpiranje datoteke ni uspelo: %s"
 msgid "Open Game"
 msgstr "Odpri igro"
 
-#: src/application.vala:308
+#: src/application.vala:304
 msgid "_Add Files"
 msgstr "_Dodaj datoteke"
 
