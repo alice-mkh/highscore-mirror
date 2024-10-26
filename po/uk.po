@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-25 13:47+0000\n"
-"PO-Revision-Date: 2024-10-25 22:32+0300\n"
+"POT-Creation-Date: 2024-10-25 21:51+0000\n"
+"PO-Revision-Date: 2024-10-26 18:32+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -354,19 +354,27 @@ msgid "Determines the gamepad layout and button labels."
 msgstr "Визначає розкладку ігрового пульта та мітки кнопок."
 
 #: data/app.drey.Highscore.gschema.xml:83
+msgid "Supports Mapping"
+msgstr "Підтримує прив'язку"
+
+#: data/app.drey.Highscore.gschema.xml:84
+msgid "Whether the gamepad supports mapping."
+msgstr "Визначає, чи підтримує ігровий пульт прив'язку."
+
+#: data/app.drey.Highscore.gschema.xml:88
 msgid "Missing Controls"
 msgstr "Ел. керування, яких немає"
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Lists the controls missing from this gamepad."
 msgstr ""
 "Показує список елементів керування, яких немає на цьому ігровому пульті."
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:93
 msgid "Swap Select and Cancel"
 msgstr "Поміняти місцями «Вибрати» і «Скасувати»"
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:94
 msgid ""
 "Swap the select and cancel buttons. For example, with an XBox layout, use B "
 "as select and A as cancel"
@@ -374,107 +382,107 @@ msgstr ""
 "Поміняти місцями кнопки вибору і скасування. Наприклад, із розкладкою XBox "
 "використовувати B для вибору і A для скасовування"
 
-#: data/app.drey.Highscore.gschema.xml:95
+#: data/app.drey.Highscore.gschema.xml:100
 msgid "Main window maximized"
 msgstr "Головне вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:96
+#: data/app.drey.Highscore.gschema.xml:101
 msgid "Last maximized state for the main window."
 msgstr "Останній максимізований стан головного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:100
+#: data/app.drey.Highscore.gschema.xml:105
 msgid "Main window width"
 msgstr "Ширина головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:101
+#: data/app.drey.Highscore.gschema.xml:106
 msgid "Last width for the main window."
 msgstr "Остання ширина основного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:105
+#: data/app.drey.Highscore.gschema.xml:110
 msgid "Main window height"
 msgstr "Висота головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:106
+#: data/app.drey.Highscore.gschema.xml:111
 msgid "Last height for the main window."
 msgstr "Остання висота основного вікна."
 
-#: data/app.drey.Highscore.gschema.xml:110
+#: data/app.drey.Highscore.gschema.xml:115
 msgid "Main window fullscreen"
 msgstr "Повноекранний режим для головного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:111
+#: data/app.drey.Highscore.gschema.xml:116
 msgid "Whether the main window is fullscreen."
 msgstr "Визначає, чи слід розгортати головне вікно на увесь екран."
 
-#: data/app.drey.Highscore.gschema.xml:115
+#: data/app.drey.Highscore.gschema.xml:120
 msgid "Secondary window maximized"
 msgstr "Вторинне вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:116
+#: data/app.drey.Highscore.gschema.xml:121
 msgid "Last maximized state for secondary windows."
 msgstr "Останній стан максимізації для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:120
+#: data/app.drey.Highscore.gschema.xml:125
 msgid "Secondary window width"
 msgstr "Ширина вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:121
+#: data/app.drey.Highscore.gschema.xml:126
 msgid "Last width for secondary windows."
 msgstr "Остання ширина для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:125
+#: data/app.drey.Highscore.gschema.xml:130
 msgid "Secondary window height"
 msgstr "Висота вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:126
+#: data/app.drey.Highscore.gschema.xml:131
 msgid "Last height for secondary windows."
 msgstr "Остання висота для вторинних вікон."
 
-#: data/app.drey.Highscore.gschema.xml:130
+#: data/app.drey.Highscore.gschema.xml:135
 msgid "Secondary window fullscreen"
 msgstr "Повноекранний режим вторинних вікон"
 
-#: data/app.drey.Highscore.gschema.xml:131
+#: data/app.drey.Highscore.gschema.xml:136
 msgid "Whether the secondary window is fullscreen."
 msgstr "Визначає, чи слід розгортати вторинні вікна на увесь екран."
 
-#: data/app.drey.Highscore.gschema.xml:135
+#: data/app.drey.Highscore.gschema.xml:140
 msgid "Secondary window monitor"
 msgstr "Монітор вторинного вікна"
 
-#: data/app.drey.Highscore.gschema.xml:136
+#: data/app.drey.Highscore.gschema.xml:141
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Монітор, на якому розгортатимуться на увесь екран вторинні вікна."
 
-#: data/app.drey.Highscore.gschema.xml:140
+#: data/app.drey.Highscore.gschema.xml:145
 msgid "Standalone window maximized"
 msgstr "Окреме вікно розгорнуто"
 
-#: data/app.drey.Highscore.gschema.xml:141
+#: data/app.drey.Highscore.gschema.xml:146
 msgid "Last maximized state for standalone windows."
 msgstr "Останній стан максимізації для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:145
+#: data/app.drey.Highscore.gschema.xml:150
 msgid "Standalone window width"
 msgstr "Ширина окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:146
+#: data/app.drey.Highscore.gschema.xml:151
 msgid "Last width for standalone windows."
 msgstr "Остання ширина для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:150
+#: data/app.drey.Highscore.gschema.xml:155
 msgid "Standalone window height"
 msgstr "Висота окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:151
+#: data/app.drey.Highscore.gschema.xml:156
 msgid "Last height for standalone windows."
 msgstr "Остання висота для окремих вікон."
 
-#: data/app.drey.Highscore.gschema.xml:155
+#: data/app.drey.Highscore.gschema.xml:160
 msgid "Standalone window fullscreen"
 msgstr "Повноекранний режим для окремого вікна"
 
-#: data/app.drey.Highscore.gschema.xml:156
+#: data/app.drey.Highscore.gschema.xml:161
 msgid "Whether the standalone window is fullscreen."
 msgstr ""
 "Визначає, чи слід використовувати повноекранний режим для окремого вікна."
@@ -488,13 +496,13 @@ msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:87
+#: src/platforms/platform-register.vala:88
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:359
+#: src/platforms/platform-register.vala:363
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -503,31 +511,31 @@ msgstr "Famicom Disk System"
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
 #: src/platforms/game-boy/game-boy-properties.ui:30
-#: src/platforms/platform-register.vala:114
+#: src/platforms/platform-register.vala:116
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
-#: src/platforms/platform-register.vala:132
+#: src/platforms/platform-register.vala:135
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:145
+#: src/platforms/platform-register.vala:148
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:15
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:157
+#: src/platforms/platform-register.vala:160
 msgid "Master System"
 msgstr "Master System"
 
 #: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:170
+#: src/platforms/platform-register.vala:174
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -535,42 +543,42 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:189
+#: src/platforms/platform-register.vala:193
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:206
+#: src/platforms/platform-register.vala:210
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:19
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
-#: src/platforms/platform-register.vala:221
+#: src/platforms/platform-register.vala:225
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:237
+#: src/platforms/platform-register.vala:241
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:372
+#: src/platforms/platform-register.vala:376
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:273
+#: src/platforms/platform-register.vala:277
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:299
+#: src/platforms/platform-register.vala:303
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -579,17 +587,17 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:315
+#: src/platforms/platform-register.vala:319
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:326
+#: src/platforms/platform-register.vala:330
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:339
+#: src/platforms/platform-register.vala:343
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -815,23 +823,23 @@ msgstr "Натискання"
 msgid "Press the stick"
 msgstr "Натисніть стік"
 
-#: src/gamepad/gamepad-mapping-view.ui:17
+#: src/gamepad/gamepad-mapping-view.ui:18
 msgid "Type"
 msgstr "Тип"
 
-#: src/gamepad/gamepad-mapping-view.ui:25
+#: src/gamepad/gamepad-mapping-view.ui:26
 msgid "Invert Navigation"
 msgstr "Обернена навігація"
 
-#: src/gamepad/gamepad-mapping-view.ui:26
+#: src/gamepad/gamepad-mapping-view.ui:27
 msgid "Swap select and cancel buttons"
 msgstr "Поміняти місцями кнопки «Вибрати» і «Скасувати»"
 
-#: src/gamepad/gamepad-mapping-view.ui:46
+#: src/gamepad/gamepad-mapping-view.ui:48
 msgid "Click on the controls to remap them"
 msgstr "Клацніть на елементі керування, щоб перепризначити його"
 
-#: src/gamepad/gamepad-mapping-view.ui:56
+#: src/gamepad/gamepad-mapping-view.ui:58
 msgid "Connect the gamepad to remap controls"
 msgstr "З'єднайте ігровий пульт з комп'ютером, щоб перепризначити кнопки"
 
@@ -1146,7 +1154,7 @@ msgstr "Оприлюднення"
 msgid "Options"
 msgstr "Параметри"
 
-#: src/gamepad/gamepad-type.vala:171 src/platforms/platform-register.vala:257
+#: src/gamepad/gamepad-type.vala:171 src/platforms/platform-register.vala:261
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1238,7 +1246,7 @@ msgstr "Сканування…"
 
 #: src/library/library-page.ui:72 src/library/properties-dialog.vala:69
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:340
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:338
 #: src/snapshot/snapshot-row.vala:37 src/welcome/welcome-library-page.ui:64
 msgid "_Cancel"
 msgstr "_Скасувати"
@@ -1308,7 +1316,6 @@ msgid "Add some games to your library"
 msgstr "Додайте якісь ігри до вашої бібліотеки"
 
 #: src/library/library-page.vala:570
-#| msgid "No Gamepads"
 msgid "No Recent Games"
 msgstr "Немає нещодавніх ігор"
 
@@ -1530,7 +1537,7 @@ msgstr "Світлова рушниця"
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:68
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:116
 #: src/platforms/master-system/master-system-controls.vala:48
-#: src/platforms/master-system/master-system-runner-delegate.vala:39
+#: src/platforms/master-system/master-system-runner-delegate.vala:41
 #: src/platforms/sg-1000/sg-1000-controls.vala:48
 #: src/platforms/sg-1000/sg-1000-runner-delegate.vala:7
 msgid "Pause"
@@ -1548,14 +1555,14 @@ msgstr "Параметр 1"
 msgid "Option 2"
 msgstr "Параметр 2"
 
-#: src/platforms/fds/fds-runner-delegate.vala:42
-#: src/platforms/fds/fds-runner-delegate.vala:63
+#: src/platforms/fds/fds-runner-delegate.vala:43
+#: src/platforms/fds/fds-runner-delegate.vala:64
 #, c-format
 msgid "Side %c"
 msgstr "Сторона %c"
 
-#: src/platforms/fds/fds-runner-delegate.vala:44
-#: src/platforms/fds/fds-runner-delegate.vala:65
+#: src/platforms/fds/fds-runner-delegate.vala:45
+#: src/platforms/fds/fds-runner-delegate.vala:66
 msgid "Switch Disk Side"
 msgstr "Перемкнути бік диска"
 
@@ -1715,22 +1722,22 @@ msgstr "Особливий (Game Boy Color)"
 msgid "Special (Super Game Boy, %d-%c)"
 msgstr "Особливий (Super Game Boy, %d-%c)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:294
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:297
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:292
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:295
 #, c-format
 msgid "%s (Copy)"
 msgstr "%s (копія)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:336
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:334
 #, c-format
 msgid "Delete “%s”?"
 msgstr "Вилучити «%s»?"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:337
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:335
 msgid "Deleted palettes cannot be restored"
 msgstr "Вилучені палітри не можна буде відновити"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:341
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:339
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
 #: src/snapshot/snapshot-row.ui:106
 msgid "_Delete"
@@ -1789,7 +1796,6 @@ msgid "Zapper"
 msgstr "Зепер"
 
 #: src/platforms/nes/nes-controls.vala:64
-#| msgid "6 Button Pad"
 msgid "Button"
 msgstr "Кнопка"
 
@@ -2053,7 +2059,7 @@ msgstr "Обертати до альбомної"
 msgid "Rotate to Portrait"
 msgstr "Обертати до книжкової"
 
-#: src/platforms/platform-register.vala:99
+#: src/platforms/platform-register.vala:101
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
@@ -2061,7 +2067,7 @@ msgstr "Atari Lynx"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:197
+#: src/platforms/platform-register.vala:201
 msgid "nes"
 msgstr "nes"
 
@@ -2069,11 +2075,11 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:245
+#: src/platforms/platform-register.vala:249
 msgid "turbografx-16"
 msgstr "turbografx-16"
 
-#: src/platforms/platform-register.vala:284
+#: src/platforms/platform-register.vala:288
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
