@@ -37,6 +37,14 @@ public class Highscore.Gamepad : Object {
                 HOME, TOUCHPAD, MISC1, MISC2, MISC3, MISC4, MISC5, MISC6,
             };
         }
+
+        public static uint hash (Button button) {
+            return button;
+        }
+
+        public static bool equal (Button a, Button b) {
+            return a == b;
+        }
     }
 
     private const ButtonData[] BUTTON_DATA = {

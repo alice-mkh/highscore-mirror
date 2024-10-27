@@ -14,11 +14,6 @@ public class Highscore.PlayerHandler {
     public double rumble_strong { get; private set; }
     public double rumble_weak { get; private set; }
 
-    private class ButtonData {
-        public ControlHandler? handler;
-        public HashTable<Gamepad.Button, ControlHandler>? modifiers;
-    }
-
     private class StickData {
         public ControlHandler? handler;
         public ControlHandler? direction_handlers[InputDirection.N_DIRECTIONS];
@@ -42,11 +37,26 @@ public class Highscore.PlayerHandler {
         }
     }
 
+    private class LayerData {
+        public Gamepad.Button? button;
+        public int index;
+        public bool active;
+
+        public HashTable<Gamepad.Button, ControlHandler> button_handlers;
+        public HashTable<Gamepad.Stick, StickData> stick_data;
+
+        public LayerData (int index, Gamepad.Button? button) {
+            this.index = index;
+            this.button = button;
+
+            button_handlers = new HashTable<Gamepad.Button, ControlHandler> (direct_hash, direct_equal);
+            stick_data = new HashTable<Gamepad.Stick, StickData> (direct_hash, direct_equal);
+        }
+    }
+
     private HashTable<Control, ControlHandler> control_handlers;
     private HashTable<int, ControlHandler> key_handlers;
-    private HashTable<Gamepad.Button, ButtonData> button_data;
-    private Gee.HashMultiMap<Gamepad.Button, Gamepad.Button> modifier_buttons;
-    private HashTable<Gamepad.Stick, StickData> stick_data;
+    private LayerData[] layers;
 
     public PlayerHandler (
         InputHandler input_handler,
@@ -70,11 +80,14 @@ public class Highscore.PlayerHandler {
         else
             supports_rumble = false;
 
+        layers = {};
+
+        layers += new LayerData (0, null);
+
+        layers[0].active = true;
+
         control_handlers = new HashTable<Control, ControlHandler> (direct_hash, direct_equal);
         key_handlers = new HashTable<int, ControlHandler> (direct_hash, direct_equal);
-        button_data = new HashTable<Gamepad.Button, ButtonData> (direct_hash, direct_equal);
-        modifier_buttons = new Gee.HashMultiMap<Gamepad.Button, Gamepad.Button> ();
-        stick_data = new HashTable<Gamepad.Stick, StickData> (direct_hash, direct_equal);
 
         var controller = controls.get_controller (controller_type);
 
@@ -91,7 +104,7 @@ public class Highscore.PlayerHandler {
             var gamepad_mapping = controller.default_gamepad_mapping;
             if (gamepad_mapping != null) {
                 try {
-                    load_gamepad_mapping (controller, gamepad_mapping);
+                    load_gamepad_mapping (controller, gamepad_mapping, layers[0]);
                 } catch (MappingError e) {
                     error ("Failed to load default gamepad mapping: %s", e.message);
                 }
@@ -113,12 +126,14 @@ public class Highscore.PlayerHandler {
             var gamepad_mapping = controller.default_gamepad_mapping;
             if (gamepad_mapping != null) {
                 try {
-                    load_gamepad_mapping (controller, gamepad_mapping);
+                    load_gamepad_mapping (controller, gamepad_mapping, layers[0]);
                 } catch (MappingError e) {
                     error ("Failed to load default gamepad mapping: %s", e.message);
                 }
             }
         }
+
+        set_layer_active (layers[0], true);
     }
 
     private ControlHandler ensure_handler (Control control) {
@@ -179,18 +194,19 @@ public class Highscore.PlayerHandler {
 
     private void load_gamepad_mapping (
         PlatformController controller,
-        PlatformGamepadMapping mapping
+        PlatformGamepadMapping mapping,
+        LayerData layer
     ) throws MappingError {
         if (gamepad == null)
             return;
 
         foreach (var button in mapping.list_button_mappings ())
-            load_button_mapping (controller, button.pair, button.control);
+            load_button_mapping (controller, layer, button.button, button.control);
 
         foreach (var stick in mapping.list_stick_mappings ()) {
-            if (stick.stick in stick_data) {
+            if (stick.stick in layer.stick_data) {
                 var stick_id = stick.stick.get_id ();
-                var control1 = stick_data[stick.stick].to_string ();
+                var control1 = layer.stick_data[stick.stick].to_string ();
                 var control2 = stick.control;
                 throw new MappingError.DUPLICATE_MAPPING (
                     "Stick '%s' cannot be mapped to both '%s' and '%s'",
@@ -209,15 +225,28 @@ public class Highscore.PlayerHandler {
             }
 
             if (mapping_parts.length == 1)
-                load_stick_to_single_control_mapping (controller, stick.stick, mapping_parts[0]);
+                load_stick_to_single_control_mapping (controller, layer, stick.stick, mapping_parts[0]);
             else
-                load_stick_to_buttons_mapping (controller, stick.stick, mapping_parts);
+                load_stick_to_buttons_mapping (controller, layer, stick.stick, mapping_parts);
+        }
+
+        foreach (var l in mapping.list_layers ()) {
+            if (layer.index != 0) {
+                throw new MappingError.INVALID_LAYER (
+                    "Non-default layers cannot contain other layers"
+                );
+            }
+
+            var layer_data = new LayerData (layers.length, l.button);
+            load_gamepad_mapping (controller, l.mapping, layer_data);
+            layers += layer_data;
         }
     }
 
     private void load_button_mapping (
         PlatformController controller,
-        GamepadButtonPair pair,
+        LayerData layer,
+        Gamepad.Button button,
         string dest
     ) throws MappingError {
         var parts = dest.split (":", 2);
@@ -231,11 +260,8 @@ public class Highscore.PlayerHandler {
             );
         }
 
-        var button = pair.button;
-        var modifier = pair.modifier;
-
         var handler = ensure_handler (control);
-        if (!handler.add_button (pair, qualifier)) {
+        if (!handler.add_button (button, qualifier)) {
             if (qualifier == null) {
                 throw new MappingError.INVALID_QUALIFIER (
                     "'%s' needs a qualifier", handler.get_id ()
@@ -248,64 +274,22 @@ public class Highscore.PlayerHandler {
             }
         }
 
-        if (button in button_data) {
-            var data = button_data[button];
-
-            if (modifier == null && data.handler != null) {
-                var button_id = button.get_id ();
-                var control1 = data.handler.get_id ();
-                var control2 = handler.get_id ();
-                throw new MappingError.DUPLICATE_MAPPING (
-                    "Button '%s' cannot be mapped to both '%s' and '%s'",
-                    button_id, control1, control2
-                );
-            } else if (data.modifiers != null && modifier in data.modifiers) {
-                var button_id = button.get_id ();
-                var modifier_id = modifier.get_id ();
-                var control1 = data.handler.get_id ();
-                var control2 = handler.get_id ();
-                throw new MappingError.DUPLICATE_MAPPING (
-                    "Combo '%s' + '%s' cannot be mapped to both '%s' and '%s'",
-                    modifier_id, button_id, control1, control2
-                );
-            }
-        } else {
-            button_data[button] = new ButtonData ();
-        }
-
-        if (modifier != null && modifier in button_data) {
-            var modifier_id = modifier.get_id ();
-            throw new MappingError.INVALID_MAPPING (
-                "Button '%s' is already in use and cannot be a modifier",
-                modifier_id
-            );
-        }
-
-        if (button in modifier_buttons) {
+        if (button in layer.button_handlers) {
             var button_id = button.get_id ();
-            throw new MappingError.INVALID_MAPPING (
-                "Button '%s' is already used as a modifier", button_id
+            var control1 = layer.button_handlers[button].get_id ();
+            var control2 = handler.get_id ();
+            throw new MappingError.DUPLICATE_MAPPING (
+                "Button '%s' cannot be mapped to both '%s' and '%s'",
+                button_id, control1, control2
             );
-        }
-
-        var data = button_data[button];
-
-        if (modifier == null) {
-            data.handler = handler;
         } else {
-            if (data.modifiers == null) {
-                data.modifiers = new HashTable<Gamepad.Button, ControlHandler> (
-                    direct_hash, direct_equal
-                );
-            }
-            data.modifiers[modifier] = handler;
-
-            modifier_buttons[modifier] = button;
+            layer.button_handlers[button] = handler;
         }
     }
 
     private void load_stick_to_single_control_mapping (
         PlatformController controller,
+        LayerData layer,
         Gamepad.Stick stick,
         string dest
     ) throws MappingError {
@@ -344,11 +328,12 @@ public class Highscore.PlayerHandler {
         StickData data = new StickData ();
         data.handler = handler;
 
-        stick_data[stick] = data;
+        layer.stick_data[stick] = data;
     }
 
     private void load_stick_to_buttons_mapping (
         PlatformController controller,
+        LayerData layer,
         Gamepad.Stick stick,
         string[] dest
     ) throws MappingError {
@@ -390,143 +375,166 @@ public class Highscore.PlayerHandler {
             data.direction_handlers[i] = handler;
         }
 
-        stick_data[stick] = data;
+        layer.stick_data[stick] = data;
+    }
+
+    private LayerData? find_layer_for_button (Gamepad.Button button) {
+        for (int i = 1; i < layers.length; i++) {
+            if (layers[i].button == button)
+                return layers[i];
+        }
+
+        return null;
+    }
+
+    private LayerData? find_topmost_layer_for_button (Gamepad.Button button) {
+        for (int i = layers.length - 1; i >= 0; i--) {
+            var layer = layers[i];
+
+            if (!layer.active)
+                continue;
+
+            if (!(button in layer.button_handlers))
+                continue;
+
+            return layer;
+        }
+
+        return null;
+    }
+
+    private LayerData? find_topmost_layer_for_stick (Gamepad.Stick stick) {
+        for (int i = layers.length - 1; i >= 0; i--) {
+            var layer = layers[i];
+
+            if (!layer.active)
+                continue;
+
+            if (!(stick in layer.stick_data))
+                continue;
+
+            return layer;
+        }
+
+        return null;
     }
 
     public void button_pressed (Gamepad.Button button) {
-        if (button in modifier_buttons) {
-            modifier_pressed (button);
+        var layer_for_button = find_layer_for_button (button);
+        if (layer_for_button != null) {
+            set_layer_active (layer_for_button, true);
             return;
         }
 
-        var data = button_data[button];
-
-        if (data == null)
+        var layer = find_topmost_layer_for_button (button);
+        if (layer == null)
             return;
 
-        int n_modifiers_pressed = 0;
+        var handler = layer.button_handlers[button];
+        if (handler == null)
+            return;
 
-        if (data.modifiers != null) {
-            foreach (var key in data.modifiers.get_keys ()) {
-                if (gamepad.get_button_pressed (key))
-                    n_modifiers_pressed++;
-            }
-
-            foreach (var key in data.modifiers.get_keys ()) {
-                var handler = data.modifiers[key];
-
-                if (n_modifiers_pressed == 1 && gamepad.get_button_pressed (key))
-                    handler.button_pressed (new GamepadButtonPair (button, key));
-                else
-                    handler.button_released (new GamepadButtonPair (button, key));
-            }
-        }
-
-        if (data.handler != null && n_modifiers_pressed == 0)
-            data.handler.button_pressed (new GamepadButtonPair (button, null));
+        handler.button_pressed (button);
     }
 
     public void button_released (Gamepad.Button button) {
-        if (button in modifier_buttons) {
-            modifier_released (button);
+        var layer_for_button = find_layer_for_button (button);
+        if (layer_for_button != null) {
+            set_layer_active (layer_for_button, false);
             return;
         }
 
-        var data = button_data[button];
-
-        if (data == null)
+        var layer = find_topmost_layer_for_button (button);
+        if (layer == null)
             return;
 
-        if (data.handler != null)
-            data.handler.button_released (new GamepadButtonPair (button, null));
+        var handler = layer.button_handlers[button];
+        if (handler == null)
+            return;
 
-        if (data.modifiers != null) {
-            foreach (var key in data.modifiers.get_keys ()) {
-                var handler = data.modifiers[key];
-
-                if (gamepad.get_button_pressed (key))
-                    handler.button_released (new GamepadButtonPair (button, key));
-            }
-        }
-    }
-
-    private void modifier_pressed (Gamepad.Button modifier) {
-        foreach (var button in modifier_buttons[modifier]) {
-            if (!gamepad.get_button_pressed (button))
-                continue;
-
-            var data = button_data[button];
-
-            assert (data.modifiers != null);
-            assert (modifier in data.modifiers);
-
-            if (data.handler != null)
-                data.handler.button_released (new GamepadButtonPair (button, null));
-
-            int n_pressed = 0;
-            foreach (var key in data.modifiers.get_keys ()) {
-                if (gamepad.get_button_pressed (key))
-                    n_pressed++;
-            }
-
-            foreach (var key in data.modifiers.get_keys ()) {
-                var handler = data.modifiers[key];
-
-                if (n_pressed == 1 && gamepad.get_button_pressed (key))
-                    handler.button_pressed (new GamepadButtonPair (button, key));
-                else
-                    handler.button_released (new GamepadButtonPair (button, key));
-            }
-        }
-    }
-
-    private void modifier_released (Gamepad.Button modifier) {
-        foreach (var button in modifier_buttons[modifier]) {
-            if (!gamepad.get_button_pressed (button))
-                continue;
-
-            var data = button_data[button];
-
-            assert (data.modifiers != null);
-            assert (modifier in data.modifiers);
-
-            int n_pressed = 0;
-            foreach (var key in data.modifiers.get_keys ()) {
-                if (gamepad.get_button_pressed (key))
-                    n_pressed++;
-            }
-
-            foreach (var key in data.modifiers.get_keys ()) {
-                var handler = data.modifiers[key];
-
-                if (n_pressed == 1 && gamepad.get_button_pressed (key))
-                    handler.button_pressed (new GamepadButtonPair (button, key));
-                else
-                    handler.button_released (new GamepadButtonPair (button, key));
-            }
-
-            if (data.handler != null && n_pressed == 0)
-                data.handler.button_pressed (new GamepadButtonPair (button, null));
-        }
+        handler.button_released (button);
     }
 
     public void stick_moved (Gamepad.Stick stick, double x, double y) {
-        var data = stick_data[stick];
-
-        if (data == null)
+        var layer = find_topmost_layer_for_stick (stick);
+        if (layer == null)
             return;
 
+        stick_moved_for_handler (layer.stick_data[stick], stick, x, y);
+    }
+
+    private void stick_moved_for_handler (StickData data, Gamepad.Stick stick, double x, double y) {
         if (data.handler != null) {
             data.handler.stick_moved (stick, x, y);
             return;
         }
 
         for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
-            if (data.direction_handlers[i] == null)
+            var handler = data.direction_handlers[i];
+
+            handler.stick_moved (stick, x, y);
+        }
+    }
+
+    private void set_layer_active (LayerData layer, bool active) {
+        if (!active)
+            layer.active = false;
+
+        foreach (var button in layer.button_handlers.get_keys ()) {
+            if (!gamepad.get_button_pressed (button))
                 continue;
 
-            data.direction_handlers[i].stick_moved (stick, x, y);
+            var prev_layer = find_topmost_layer_for_button (button);
+            if (prev_layer == null) {
+                if (active)
+                    layer.button_handlers[button].button_pressed (button);
+                else
+                    layer.button_handlers[button].button_released (button);
+
+                continue;
+            }
+
+            if (prev_layer.index < layer.index) {
+                if (active) {
+                    prev_layer.button_handlers[button].button_released (button);
+                    layer.button_handlers[button].button_pressed (button);
+                } else {
+                    layer.button_handlers[button].button_released (button);
+                    prev_layer.button_handlers[button].button_pressed (button);
+                }
+            }
         }
+
+        foreach (var stick in layer.stick_data.get_keys ()) {
+            double x = gamepad.get_stick_x (stick);
+            double y = gamepad.get_stick_y (stick);
+
+            var data = layer.stick_data[stick];
+
+            var prev_layer = find_topmost_layer_for_stick (stick);
+            if (prev_layer == null) {
+                stick_moved_for_handler (
+                    data, stick, active ? x : 0, active ? y : 0
+                );
+
+                continue;
+            }
+
+            if (prev_layer.index < layer.index) {
+                var prev_data = prev_layer.stick_data[stick];
+
+                if (active) {
+                    stick_moved_for_handler (prev_data, stick, 0, 0);
+                    stick_moved_for_handler (data, stick, x, y);
+                } else {
+                    stick_moved_for_handler (data, stick, 0, 0);
+                    stick_moved_for_handler (prev_data, stick, x, y);
+                }
+            }
+        }
+
+        if (active)
+            layer.active = true;
     }
 
     public bool key_pressed (int keycode) {
@@ -563,51 +571,47 @@ public class Highscore.PlayerHandler {
         }
 
         if (gamepad != null) {
-            foreach (var button in button_data.get_keys ()) {
-                var data = button_data[button];
+            for (int i = 1; i < layers.length; i++) {
+                var layer = layers[i];
 
-                if (!gamepad.get_button_pressed (button))
-                    continue;
-
-                if (data.handler != null) {
-                    var pair = new GamepadButtonPair (button, null);
-
-                    if (active)
-                        data.handler.button_pressed (pair);
-                    else
-                        data.handler.button_released (pair);
-                }
-
-                if (data.modifiers != null) {
-                    foreach (var key in data.modifiers.get_keys ()) {
-                        var handler = data.modifiers[key];
-                        var pair = new GamepadButtonPair (button, key);
-
-                        if (active)
-                            handler.button_pressed (pair);
-                        else
-                            handler.button_released (pair);
-                    }
-                }
+                set_layer_active (
+                    layer, active && gamepad.get_button_pressed (layer.button)
+                );
             }
 
-            foreach (var stick in stick_data.get_keys ()) {
-                var data = stick_data[stick];
+            foreach (var layer in layers) {
+                foreach (var button in layer.button_handlers.get_keys ()) {
+                    var handler = layer.button_handlers[button];
 
-                if (data.handler != null)
-                    data.handler.stick_moved (stick, 0, 0);
+                    if (!gamepad.get_button_pressed (button))
+                        continue;
 
-                if (data.direction_handlers != null) {
-                    for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
-                        var handler = data.direction_handlers[i];
+                    if (handler != null) {
+                        if (active)
+                            handler.button_pressed (button);
+                        else
+                            handler.button_released (button);
+                    }
+                }
 
-                        if (handler == null)
-                            continue;
+                foreach (var stick in layer.stick_data.get_keys ()) {
+                    var data = layer.stick_data[stick];
 
-                        double x = active ? gamepad.get_stick_x (stick) : 0;
-                        double y = active ? gamepad.get_stick_y (stick) : 0;
+                    if (data.handler != null)
+                        data.handler.stick_moved (stick, 0, 0);
 
-                        handler.stick_moved (stick, x, y);
+                    if (data.direction_handlers != null) {
+                        for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
+                            var handler = data.direction_handlers[i];
+
+                            if (handler == null)
+                                continue;
+
+                            double x = active ? gamepad.get_stick_x (stick) : 0;
+                            double y = active ? gamepad.get_stick_y (stick) : 0;
+
+                            handler.stick_moved (stick, x, y);
+                        }
                     }
                 }
             }

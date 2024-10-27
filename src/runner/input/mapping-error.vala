@@ -5,4 +5,5 @@ public errordomain Highscore.MappingError {
     INVALID_QUALIFIER,
     DUPLICATE_MAPPING,
     INVALID_MAPPING,
+    INVALID_LAYER,
 }

@@ -19,7 +19,7 @@ public class Highscore.ButtonHandler : ControlHandler {
     }
 
     private Gee.HashSet<int>? pressed_keys;
-    private Gee.HashSet<GamepadButtonPair>? pressed_buttons;
+    private Gee.HashSet<Gamepad.Button>? pressed_buttons;
     private StickData? sticks[Gamepad.N_STICKS];
 
     public ButtonHandler (Runner runner, uint player, Control control) {
@@ -38,13 +38,13 @@ public class Highscore.ButtonHandler : ControlHandler {
         return true;
     }
 
-    public override bool add_button (GamepadButtonPair pair, string? qualifier) {
+    public override bool add_button (Gamepad.Button button, string? qualifier) {
         if (qualifier != null)
             return false;
 
         if (pressed_buttons == null) {
-            pressed_buttons = new Gee.HashSet<GamepadButtonPair> (
-                GamepadButtonPair.hash, GamepadButtonPair.equal
+            pressed_buttons = new Gee.HashSet<Gamepad.Button> (
+                Gamepad.Button.hash, Gamepad.Button.equal
             );
         }
 
@@ -85,23 +85,23 @@ public class Highscore.ButtonHandler : ControlHandler {
             notify_control ();
     }
 
-    public override void button_pressed (GamepadButtonPair pair) {
+    public override void button_pressed (Gamepad.Button button) {
         if (pressed_buttons == null)
             return;
 
         bool was_active = is_active ();
 
-        pressed_buttons.add (pair);
+        pressed_buttons.add (button);
 
         if (!was_active)
             notify_control ();
     }
 
-    public override void button_released (GamepadButtonPair pair) {
+    public override void button_released (Gamepad.Button button) {
         if (pressed_buttons == null)
             return;
 
-        pressed_buttons.remove (pair);
+        pressed_buttons.remove (button);
 
         if (!is_active ())
             notify_control ();

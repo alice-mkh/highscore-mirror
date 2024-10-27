@@ -2,7 +2,7 @@
 
 public class Highscore.PlatformGamepadMapping : Object {
     public struct Button {
-        GamepadButtonPair pair;
+        Gamepad.Button button;
         string control;
     }
 
@@ -11,26 +11,23 @@ public class Highscore.PlatformGamepadMapping : Object {
         string control;
     }
 
+    public struct Layer {
+        Gamepad.Button button;
+        PlatformGamepadMapping mapping;
+    }
+
     private Button[] buttons;
     private Stick[] sticks;
+    private Layer[] layers;
 
     construct {
         buttons = {};
         sticks = {};
+        layers = {};
     }
 
     public void map_button (Gamepad.Button button, string control) {
-        Button mapping = { new GamepadButtonPair (button, null), control };
-
-        buttons += mapping;
-    }
-
-    public void map_button_with_modifier (
-        Gamepad.Button modifier,
-        Gamepad.Button button,
-        string control
-    ) {
-        Button mapping = { new GamepadButtonPair (button, modifier), control };
+        Button mapping = { button, control };
 
         buttons += mapping;
     }
@@ -60,11 +57,21 @@ public class Highscore.PlatformGamepadMapping : Object {
         sticks += mapping;
     }
 
+    public void add_layer (Gamepad.Button button, PlatformGamepadMapping mapping) {
+        Layer layer = { button, mapping };
+
+        layers += layer;
+    }
+
     public Button[] list_button_mappings () {
         return buttons;
     }
 
     public Stick[] list_stick_mappings () {
         return sticks;
+    }
+
+    public Layer[] list_layers () {
+        return layers;
     }
 }

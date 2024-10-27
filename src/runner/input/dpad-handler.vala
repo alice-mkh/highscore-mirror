@@ -14,11 +14,11 @@ public class Highscore.DpadHandler : ControlHandler {
     private Gee.HashSet<int>? right_keys;
     private HashTable<int, InputDirection> key_directions;
 
-    private Gee.HashSet<GamepadButtonPair>? up_buttons;
-    private Gee.HashSet<GamepadButtonPair>? down_buttons;
-    private Gee.HashSet<GamepadButtonPair>? left_buttons;
-    private Gee.HashSet<GamepadButtonPair>? right_buttons;
-    private HashTable<GamepadButtonPair, InputDirection> button_directions;
+    private Gee.HashSet<Gamepad.Button>? up_buttons;
+    private Gee.HashSet<Gamepad.Button>? down_buttons;
+    private Gee.HashSet<Gamepad.Button>? left_buttons;
+    private Gee.HashSet<Gamepad.Button>? right_buttons;
+    private HashTable<Gamepad.Button, InputDirection> button_directions;
     private StickData? sticks[Gamepad.N_STICKS];
 
     public DpadHandler (Runner runner, uint player, Control control) {
@@ -42,7 +42,7 @@ public class Highscore.DpadHandler : ControlHandler {
         }
     }
 
-    private Gee.HashSet<GamepadButtonPair>? get_buttons_for_direction (InputDirection direction) {
+    private Gee.HashSet<Gamepad.Button>? get_buttons_for_direction (InputDirection direction) {
         switch (direction) {
             case UP:
                 return up_buttons;
@@ -74,30 +74,30 @@ public class Highscore.DpadHandler : ControlHandler {
         return true;
     }
 
-    public override bool add_button (GamepadButtonPair pair, string? qualifier) {
+    public override bool add_button (Gamepad.Button button, string? qualifier) {
         var direction = InputDirection.from_string (qualifier);
         if (direction == null)
             return false;
 
         if (up_buttons == null) {
-            up_buttons = new Gee.HashSet<GamepadButtonPair> (
-                GamepadButtonPair.hash, GamepadButtonPair.equal
+            up_buttons = new Gee.HashSet<Gamepad.Button> (
+                Gamepad.Button.hash, Gamepad.Button.equal
             );
-            down_buttons = new Gee.HashSet<GamepadButtonPair> (
-                GamepadButtonPair.hash, GamepadButtonPair.equal
+            down_buttons = new Gee.HashSet<Gamepad.Button> (
+                Gamepad.Button.hash, Gamepad.Button.equal
             );
-            left_buttons = new Gee.HashSet<GamepadButtonPair> (
-                GamepadButtonPair.hash, GamepadButtonPair.equal
+            left_buttons = new Gee.HashSet<Gamepad.Button> (
+                Gamepad.Button.hash, Gamepad.Button.equal
             );
-            right_buttons = new Gee.HashSet<GamepadButtonPair> (
-                GamepadButtonPair.hash, GamepadButtonPair.equal
+            right_buttons = new Gee.HashSet<Gamepad.Button> (
+                Gamepad.Button.hash, Gamepad.Button.equal
             );
-            button_directions = new HashTable<GamepadButtonPair, InputDirection> (
-                GamepadButtonPair.hash, GamepadButtonPair.equal
+            button_directions = new HashTable<Gamepad.Button, InputDirection> (
+                Gamepad.Button.hash, Gamepad.Button.equal
             );
         }
 
-        button_directions[pair] = direction;
+        button_directions[button] = direction;
         return true;
     }
 
@@ -137,28 +137,28 @@ public class Highscore.DpadHandler : ControlHandler {
             notify_control (direction);
     }
 
-    public override void button_pressed (GamepadButtonPair pair) {
-        if (!(pair in button_directions))
+    public override void button_pressed (Gamepad.Button button) {
+        if (!(button in button_directions))
             return;
 
-        var direction = button_directions[pair];
+        var direction = button_directions[button];
         bool was_active = is_active (direction);
         var buttons = get_buttons_for_direction (direction);
 
-        buttons.add (pair);
+        buttons.add (button);
 
         if (!was_active)
             notify_control (direction);
     }
 
-    public override void button_released (GamepadButtonPair pair) {
-        if (!(pair in button_directions))
+    public override void button_released (Gamepad.Button button) {
+        if (!(button in button_directions))
             return;
 
-        var direction = button_directions[pair];
+        var direction = button_directions[button];
         var buttons = get_buttons_for_direction (direction);
 
-        buttons.remove (pair);
+        buttons.remove (button);
 
         if (!is_active (direction))
             notify_control (direction);

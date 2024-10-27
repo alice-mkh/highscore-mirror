@@ -4,8 +4,8 @@ public class Highscore.RotaryHandler : ControlHandler {
     private Gee.HashSet<int>? pressed_keys;
     private HashTable<int, RotaryDirection> key_directions;
 
-    private Gee.HashSet<GamepadButtonPair>? pressed_buttons;
-    private HashTable<GamepadButtonPair, RotaryDirection> button_directions;
+    private Gee.HashSet<Gamepad.Button>? pressed_buttons;
+    private HashTable<Gamepad.Button, RotaryDirection> button_directions;
     private double stick_x[Gamepad.N_STICKS];
 
     public RotaryHandler (Runner runner, uint player, Control control) {
@@ -28,21 +28,21 @@ public class Highscore.RotaryHandler : ControlHandler {
         return true;
     }
 
-    public override bool add_button (GamepadButtonPair pair, string? qualifier) {
+    public override bool add_button (Gamepad.Button button, string? qualifier) {
         var direction = RotaryDirection.from_string (qualifier);
         if (direction == null)
             return false;
 
         if (pressed_buttons == null) {
-            pressed_buttons = new Gee.HashSet<GamepadButtonPair> (
-                GamepadButtonPair.hash, GamepadButtonPair.equal
+            pressed_buttons = new Gee.HashSet<Gamepad.Button> (
+                Gamepad.Button.hash, Gamepad.Button.equal
             );
-            button_directions = new HashTable<GamepadButtonPair, RotaryDirection> (
-                GamepadButtonPair.hash, GamepadButtonPair.equal
+            button_directions = new HashTable<Gamepad.Button, RotaryDirection> (
+                Gamepad.Button.hash, Gamepad.Button.equal
             );
         }
 
-        button_directions[pair] = direction;
+        button_directions[button] = direction;
         return true;
     }
 
@@ -64,14 +64,14 @@ public class Highscore.RotaryHandler : ControlHandler {
         notify_control ();
     }
 
-    public override void button_pressed (GamepadButtonPair pair) {
-        pressed_buttons.add (pair);
+    public override void button_pressed (Gamepad.Button button) {
+        pressed_buttons.add (button);
 
         notify_control ();
     }
 
-    public override void button_released (GamepadButtonPair pair) {
-        pressed_buttons.remove (pair);
+    public override void button_released (Gamepad.Button button) {
+        pressed_buttons.remove (button);
 
         notify_control ();
     }
@@ -97,8 +97,8 @@ public class Highscore.RotaryHandler : ControlHandler {
         }
 
         if (pressed_buttons != null) {
-            foreach (var pair in pressed_buttons) {
-                var direction = button_directions[pair];
+            foreach (var button in pressed_buttons) {
+                var direction = button_directions[button];
 
                 delta += direction.get_direction ();
                 length++;

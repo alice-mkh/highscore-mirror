@@ -10,14 +10,14 @@ public abstract class Highscore.ControlHandler {
     }
 
     public abstract bool add_key (int keycode, string? qualifier);
-    public abstract bool add_button (GamepadButtonPair pair, string? qualifier);
+    public abstract bool add_button (Gamepad.Button button, string? qualifier);
     public abstract bool add_stick (Gamepad.Stick stick, InputDirection? direction, string? qualifier);
 
     public abstract void key_pressed (int keycode);
     public abstract void key_released (int keycode);
 
-    public abstract void button_pressed (GamepadButtonPair pair);
-    public abstract void button_released (GamepadButtonPair pair);
+    public abstract void button_pressed (Gamepad.Button button);
+    public abstract void button_released (Gamepad.Button button);
 
     public abstract void stick_moved (Gamepad.Stick stick, double x, double y);
 

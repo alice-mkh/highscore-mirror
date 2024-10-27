@@ -67,11 +67,15 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         gamepad_mapping.map_button (R,     "r");
         gamepad_mapping.map_button (L2,    "z");
         gamepad_mapping.map_button (START, "start");
-        gamepad_mapping.map_button_with_modifier (R2, NORTH, "c-up");
-        gamepad_mapping.map_button_with_modifier (R2, SOUTH, "c-down");
-        gamepad_mapping.map_button_with_modifier (R2, WEST,  "c-left");
-        gamepad_mapping.map_button_with_modifier (R2, EAST,  "c-right");
         gamepad_mapping.map_stick_to_buttons (RIGHT, "c-up", "c-down", "c-left", "c-right");
+
+        var c_buttons_layer = new PlatformGamepadMapping ();
+        c_buttons_layer.map_button (NORTH, "c-up");
+        c_buttons_layer.map_button (SOUTH, "c-down");
+        c_buttons_layer.map_button (WEST,  "c-left");
+        c_buttons_layer.map_button (EAST,  "c-right");
+        gamepad_mapping.add_layer (R2, c_buttons_layer);
+
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);
