@@ -228,7 +228,6 @@ highscore_sources = [
   'runner/input/control-helpers.vala',
   'runner/input/dpad-control.vala',
   'runner/input/dpad-handler.vala',
-  'runner/input/gamepad-button-pair.vala',
   'runner/input/input-handler.vala',
   'runner/input/mapping-error.vala',
   'runner/input/platform-controller.vala',
