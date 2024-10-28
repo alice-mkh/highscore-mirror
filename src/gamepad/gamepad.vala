@@ -239,7 +239,7 @@ public class Highscore.Gamepad : Object {
     private void update_missing () {
         missing_controls.remove_all ();
 
-        var missing = settings.get_strv ("missing-controls");
+        var missing = get_missing_controls ();
         foreach (var control in missing)
             missing_controls.add (control);
 
@@ -358,7 +358,7 @@ public class Highscore.Gamepad : Object {
             var missing = GamepadMappingUtils.get_missing_controls (ids);
 
             set_missing (missing);
-        } else if (settings.get_user_value ("missing-controls") != null) {
+        } else if (!supports_mapping && settings.get_user_value ("missing-controls") != null) {
             settings.reset ("missing-controls");
         }
 
