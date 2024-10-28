@@ -32,6 +32,13 @@ public class Highscore.PlatformGamepadMapping : Object {
         buttons += mapping;
     }
 
+    public void map_dpad (string dpad) {
+        map_button (UP,    @"$dpad:up");
+        map_button (DOWN,  @"$dpad:down");
+        map_button (LEFT,  @"$dpad:left");
+        map_button (RIGHT, @"$dpad:right");
+    }
+
     public void map_stick (Gamepad.Stick stick, string control) {
         Stick mapping = { stick, control };
 

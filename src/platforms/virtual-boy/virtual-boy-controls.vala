@@ -48,10 +48,7 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_button (UP,     "ldpad:up");
-        gamepad_mapping.map_button (DOWN,   "ldpad:down");
-        gamepad_mapping.map_button (LEFT,   "ldpad:left");
-        gamepad_mapping.map_button (RIGHT,  "ldpad:right");
+        gamepad_mapping.map_dpad ("ldpad");
         gamepad_mapping.map_button (SOUTH,  "b");
         gamepad_mapping.map_button (EAST,   "a");
         gamepad_mapping.map_button (L,      "l");

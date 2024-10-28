@@ -36,10 +36,7 @@ public class Highscore.GameBoyAdvance.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_button (UP,     "dpad:up");
-        gamepad_mapping.map_button (DOWN,   "dpad:down");
-        gamepad_mapping.map_button (LEFT,   "dpad:left");
-        gamepad_mapping.map_button (RIGHT,  "dpad:right");
+        gamepad_mapping.map_dpad ("dpad");
         gamepad_mapping.map_button (SOUTH,  "b");
         gamepad_mapping.map_button (EAST,   "a");
         gamepad_mapping.map_button (L,      "l");
