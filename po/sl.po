@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-29 00:19+0000\n"
-"PO-Revision-Date: 2024-10-29 12:42+0100\n"
+"POT-Creation-Date: 2024-10-29 11:43+0000\n"
+"PO-Revision-Date: 2024-10-29 22:21+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -1311,7 +1311,6 @@ msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
 
 #. There are two paddles for each slot, so there are twice as many players
 #: src/platforms/atari-2600/atari-2600-controls.vala:10
-#, fuzzy
 msgid "Joystick Controller"
 msgstr "Krmilnik igralne palice"
 
@@ -1444,7 +1443,6 @@ msgstr "Svetlobna pištola"
 #: src/platforms/atari-7800/atari-7800-controls.vala:59
 #: src/platforms/master-system/master-system-controls.vala:45
 #: src/platforms/sg-1000/sg-1000-controls.vala:45
-#, fuzzy
 msgid "Pause Button"
 msgstr "Gumb »Ustavi«"
 
@@ -1452,7 +1450,6 @@ msgstr "Gumb »Ustavi«"
 #: src/platforms/pc-engine/pc-engine-controls.vala:22
 #: src/platforms/pc-engine/pc-engine-controls.vala:69
 #: src/platforms/playstation/playstation-controls.vala:26
-#, fuzzy
 msgid "Select Button"
 msgstr "Gumb »Izberi«"
 
@@ -1476,7 +1473,6 @@ msgstr "Počisti"
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:8
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:53
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:98
-#, fuzzy
 msgid "Joypad"
 msgstr "Igralna konzola"
 
@@ -1544,7 +1540,6 @@ msgstr "Preklopi stran diska"
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:7
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:7
 #: src/platforms/super-nes/super-nes-controls.vala:10
-#, fuzzy
 msgid "Control Pad"
 msgstr "Krmilna plošča"
 
@@ -1774,7 +1769,6 @@ msgstr "Simuliraj novejši model Game Boy Advance z osvetlitvijo od zadaj"
 #: src/platforms/master-system/master-system-controls.vala:10
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:10
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:10
-#, fuzzy
 msgid "Directional Button"
 msgstr "Smerni gumb"
 
@@ -1787,7 +1781,6 @@ msgid "Start Button"
 msgstr "Gumb za zagon"
 
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:18
-#, fuzzy
 msgid "Option Button"
 msgstr "Gumb »Možnost«"
 
@@ -1826,22 +1819,18 @@ msgid "Control Stick"
 msgstr "Krmilna palica"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:26
-#, fuzzy
 msgid "Up C Button"
 msgstr "Gumb C navzgor"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:27
-#, fuzzy
 msgid "Down C Button"
 msgstr "Gumb C navzdol"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:28
-#, fuzzy
 msgid "Left C Button"
 msgstr "Gumb C levo"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:29
-#, fuzzy
 msgid "Right C Button"
 msgstr "Gumb C desno"
 
@@ -1942,13 +1931,11 @@ msgstr "Zgornji zaslon"
 
 #. 2 button controller
 #: src/platforms/pc-engine/pc-engine-controls.vala:8
-#, fuzzy
 msgid "TurboPad"
 msgstr "TurboPad"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:11
 #: src/platforms/pc-engine/pc-engine-controls.vala:54
-#, fuzzy
 msgid "Direction Key"
 msgstr "Smerna tipka"
 
@@ -1964,7 +1951,6 @@ msgstr "Gumb II"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
 #: src/platforms/pc-engine/pc-engine-controls.vala:68
-#, fuzzy
 msgid "Run Button"
 msgstr "Gumb »Zaženi«"
 
@@ -1990,7 +1976,6 @@ msgid "Button VI"
 msgstr "Gumb VI"
 
 #: src/platforms/playstation/playstation-controls.vala:10
-#, fuzzy
 msgid "Directional Buttons"
 msgstr "Smerni gumbi"
 
@@ -2019,12 +2004,10 @@ msgid "L2 Button"
 msgstr "Gumb L2"
 
 #: src/platforms/playstation/playstation-controls.vala:24
-#, fuzzy
 msgid "R1 Button"
 msgstr "Gumb D1"
 
 #: src/platforms/playstation/playstation-controls.vala:25
-#, fuzzy
 msgid "R2 Button"
 msgstr "Gumb D2"
 
@@ -2074,7 +2057,6 @@ msgid "Button Z"
 msgstr "Gumb Z"
 
 #: src/platforms/sega-genesis/sega-genesis-controls.vala:25
-#, fuzzy
 msgid "Mode Button"
 msgstr "Gumb »Način«"
 
@@ -2083,17 +2065,14 @@ msgid "Button L"
 msgstr "Gumb L"
 
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:25
-#, fuzzy
 msgid "Button R"
 msgstr "Gumb D"
 
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:8
-#, fuzzy
 msgid "Left Control Pad"
 msgstr "Leva nadzorna plošča"
 
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:16
-#, fuzzy
 msgid "Right Control Pad"
 msgstr "Desna nadzorna plošča"
 
