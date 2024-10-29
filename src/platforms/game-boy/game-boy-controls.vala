@@ -5,7 +5,7 @@ public class Highscore.GameBoy.Controls : PlatformControls {
         var controller = new PlatformController ("gb", "");
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Control Pad"),
             Hs.GameBoyButton.UP,
             Hs.GameBoyButton.DOWN,
             Hs.GameBoyButton.LEFT,
@@ -13,10 +13,10 @@ public class Highscore.GameBoy.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "a",      _("A"),      Hs.GameBoyButton.A,
-            "b",      _("B"),      Hs.GameBoyButton.B,
-            "select", _("Select"), Hs.GameBoyButton.SELECT,
-            "start",  _("Start"),  Hs.GameBoyButton.START,
+            "a",      _("A Button"), Hs.GameBoyButton.A,
+            "b",      _("B Button"), Hs.GameBoyButton.B,
+            "select", _("Select"),   Hs.GameBoyButton.SELECT,
+            "start",  _("Start"),    Hs.GameBoyButton.START,
             null
         );
 
@@ -32,7 +32,7 @@ public class Highscore.GameBoy.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (SOUTH,  "b");
         gamepad_mapping.map_button (EAST,   "a");
         gamepad_mapping.map_button (SELECT, "select");

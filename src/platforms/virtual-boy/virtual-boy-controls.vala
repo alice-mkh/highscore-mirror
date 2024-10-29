@@ -5,7 +5,7 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
         var controller = new PlatformController ("vb", "");
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "ldpad", _("Left D-pad"),
+            "ldpad", _("Left Control Pad"),
             Hs.VirtualBoyButton.L_UP,
             Hs.VirtualBoyButton.L_DOWN,
             Hs.VirtualBoyButton.L_LEFT,
@@ -13,7 +13,7 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
         );
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "rdpad", _("Right D-pad"),
+            "rdpad", _("Right Control Pad"),
             Hs.VirtualBoyButton.R_UP,
             Hs.VirtualBoyButton.R_DOWN,
             Hs.VirtualBoyButton.R_LEFT,
@@ -21,12 +21,11 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "a",      _("A"),      Hs.VirtualBoyButton.A,
-            "b",      _("B"),      Hs.VirtualBoyButton.B,
-            "l",      _("L"),      Hs.VirtualBoyButton.L,
-            "r",      _("R"),      Hs.VirtualBoyButton.R,
-            "select", _("Select"), Hs.VirtualBoyButton.SELECT,
-            "start",  _("Start"),  Hs.VirtualBoyButton.START,
+            "a",      _("A Button"), Hs.VirtualBoyButton.A,
+            "b",      _("B Button"), Hs.VirtualBoyButton.B,
+            "l",      _("L Button"), Hs.VirtualBoyButton.L,
+            "r",      _("R Button"), Hs.VirtualBoyButton.R,
+            "select", _("Select"),   Hs.VirtualBoyButton.SELECT,
             null
         );
 
@@ -48,15 +47,15 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("ldpad");
+        gamepad_mapping.map_dpad   ("ldpad");
         gamepad_mapping.map_button (SOUTH,  "b");
         gamepad_mapping.map_button (EAST,   "a");
         gamepad_mapping.map_button (L,      "l");
         gamepad_mapping.map_button (R,      "r");
         gamepad_mapping.map_button (SELECT, "select");
         gamepad_mapping.map_button (START,  "start");
-        gamepad_mapping.map_stick (LEFT,   "ldpad");
-        gamepad_mapping.map_stick (RIGHT,  "rdpad");
+        gamepad_mapping.map_stick  (LEFT,   "ldpad");
+        gamepad_mapping.map_stick  (RIGHT,  "rdpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

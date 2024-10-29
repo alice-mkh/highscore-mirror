@@ -15,8 +15,8 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "one", _("One"), Hs.Atari7800JoystickButton.ONE,
-            "two", _("Two"), Hs.Atari7800JoystickButton.TWO,
+            "left",  _("Left Button"),  Hs.Atari7800JoystickButton.ONE,
+            "right", _("Right Button"), Hs.Atari7800JoystickButton.TWO,
             null
         );
 
@@ -25,17 +25,14 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         kbd_mapping.map (Linux.Input.KEY_DOWN,  "joystick:down");
         kbd_mapping.map (Linux.Input.KEY_LEFT,  "joystick:left");
         kbd_mapping.map (Linux.Input.KEY_RIGHT, "joystick:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "one");
-        kbd_mapping.map (Linux.Input.KEY_D,     "two");
+        kbd_mapping.map (Linux.Input.KEY_S,     "left");
+        kbd_mapping.map (Linux.Input.KEY_D,     "right");
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_button (UP,    "joystick:up");
-        gamepad_mapping.map_button (DOWN,  "joystick:down");
-        gamepad_mapping.map_button (LEFT,  "joystick:left");
-        gamepad_mapping.map_button (RIGHT, "joystick:right");
-        gamepad_mapping.map_button (SOUTH, "one");
-        gamepad_mapping.map_button (EAST,  "two");
+        gamepad_mapping.map_dpad   ("joystick");
+        gamepad_mapping.map_button (SOUTH, "left");
+        gamepad_mapping.map_button (EAST,  "right");
         gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
@@ -59,15 +56,15 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         button.activate.connect (right_difficulty_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("pause", _("Pause"));
+        button = new ButtonControl ("pause", _("Pause Button"));
         button.activate.connect (pause_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("select", _("Select"));
+        button = new ButtonControl ("select", _("Select Button"));
         button.activate.connect (select_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("reset", _("Reset"));
+        button = new ButtonControl ("reset", _("Reset Button"));
         button.activate.connect (reset_cb);
         global_controller.add_control (button);
 

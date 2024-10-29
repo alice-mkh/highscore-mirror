@@ -7,7 +7,7 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         var controller = new PlatformController ("pad", _("Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Directional Buttons"),
             Hs.PlayStationButton.UP,
             Hs.PlayStationButton.DOWN,
             Hs.PlayStationButton.LEFT,
@@ -15,16 +15,16 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "triangle", _("Triangle"), Hs.PlayStationButton.TRIANGLE,
-            "square",   _("Square"),   Hs.PlayStationButton.SQUARE,
-            "circle",   _("Circle"),   Hs.PlayStationButton.CIRCLE,
-            "cross",    _("Cross"),    Hs.PlayStationButton.CROSS,
-            "l1",       _("L1"),       Hs.PlayStationButton.L1,
-            "l2",       _("L2"),       Hs.PlayStationButton.L2,
-            "r1",       _("R1"),       Hs.PlayStationButton.R1,
-            "r2",       _("R2"),       Hs.PlayStationButton.R2,
-            "select",   _("Select"),   Hs.PlayStationButton.SELECT,
-            "start",    _("Start"),    Hs.PlayStationButton.START,
+            "triangle", _("△ Button"),      Hs.PlayStationButton.TRIANGLE,
+            "square",   _("□ Button"),      Hs.PlayStationButton.SQUARE,
+            "circle",   _("○ Button"),      Hs.PlayStationButton.CIRCLE,
+            "cross",    _("❌︎ Button"),      Hs.PlayStationButton.CROSS,
+            "l1",       _("L1 Button"),     Hs.PlayStationButton.L1,
+            "l2",       _("L2 Button"),     Hs.PlayStationButton.L2,
+            "r1",       _("R1 Button"),     Hs.PlayStationButton.R1,
+            "r2",       _("R2 Button"),     Hs.PlayStationButton.R2,
+            "select",   _("Select Button"), Hs.PlayStationButton.SELECT,
+            "start",    _("Start Button"),  Hs.PlayStationButton.START,
             null
         );
 
@@ -46,7 +46,7 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (SOUTH,  "cross");
         gamepad_mapping.map_button (EAST,   "circle");
         gamepad_mapping.map_button (WEST,   "square");

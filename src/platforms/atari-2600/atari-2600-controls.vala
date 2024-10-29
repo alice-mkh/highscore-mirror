@@ -7,7 +7,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         // There are two paddles for each slot, so there are twice as many players
         n_players = Hs.ATARI_2600_MAX_PLAYERS * 2;
 
-        var controller = new PlatformController ("joystick", _("Joystick"));
+        var controller = new PlatformController ("joystick", _("Joystick Controller"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "joystick", _("Joystick"),
@@ -18,9 +18,9 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "fire",  _("Fire"),     Hs.Atari2600JoystickButton.FIRE,
-            "fire5", _("2nd Fire"), Hs.Atari2600JoystickButton.FIRE_5,
-            "fire9", _("3rd Fire"), Hs.Atari2600JoystickButton.FIRE_9,
+            "one",   _("Button 1"), Hs.Atari2600JoystickButton.FIRE,
+            "two",   _("Button 2"), Hs.Atari2600JoystickButton.FIRE_5,
+            "three", _("Button 3"), Hs.Atari2600JoystickButton.FIRE_9,
             null
         );
 
@@ -29,19 +29,16 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         kbd_mapping.map (Linux.Input.KEY_DOWN,  "joystick:down");
         kbd_mapping.map (Linux.Input.KEY_LEFT,  "joystick:left");
         kbd_mapping.map (Linux.Input.KEY_RIGHT, "joystick:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "fire");
-        kbd_mapping.map (Linux.Input.KEY_D,     "fire5");
-        kbd_mapping.map (Linux.Input.KEY_A,     "fire9");
+        kbd_mapping.map (Linux.Input.KEY_S,     "one");
+        kbd_mapping.map (Linux.Input.KEY_D,     "two");
+        kbd_mapping.map (Linux.Input.KEY_A,     "three");
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_button (UP,    "joystick:up");
-        gamepad_mapping.map_button (DOWN,  "joystick:down");
-        gamepad_mapping.map_button (LEFT,  "joystick:left");
-        gamepad_mapping.map_button (RIGHT, "joystick:right");
-        gamepad_mapping.map_button (SOUTH, "fire");
-        gamepad_mapping.map_button (EAST,  "fire5");
-        gamepad_mapping.map_button (WEST,  "fire9");
+        gamepad_mapping.map_dpad   ("joystick");
+        gamepad_mapping.map_button (SOUTH, "one");
+        gamepad_mapping.map_button (EAST,  "two");
+        gamepad_mapping.map_button (WEST,  "three");
         gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
@@ -50,14 +47,14 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         // paddle
 
-        controller = new PlatformController ("paddle", _("Paddle"));
+        controller = new PlatformController ("paddle", _("Paddle Controller"));
 
         var knob = new RotaryControl ("knob", _("Knob"));
         knob.rotated.connect (paddle_rotated_cb);
         controller.add_control (knob);
 
-        var button = new ButtonControl ("fire", _("Fire"));
-        button.activate.connect (paddle_fire_cb);
+        var button = new ButtonControl ("button", _("Button"));
+        button.activate.connect (paddle_button_cb);
         controller.add_control (button);
 
         add_controller (controller);
@@ -65,41 +62,41 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_LEFT,  "knob:left");
         kbd_mapping.map (Linux.Input.KEY_RIGHT, "knob:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "fire");
+        kbd_mapping.map (Linux.Input.KEY_S,     "button");
         controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_stick (LEFT,  "knob");
+        gamepad_mapping.map_stick  (LEFT,  "knob");
         gamepad_mapping.map_button (LEFT,  "knob:left");
         gamepad_mapping.map_button (RIGHT, "knob:right");
-        gamepad_mapping.map_button (SOUTH, "fire");
+        gamepad_mapping.map_button (SOUTH, "button");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         // driving
 
         controller = new PlatformController ("driving", _("Driving"));
 
-        var driving = new RotaryControl ("wheel", _("Wheel"));
+        var driving = new RotaryControl ("knob", _("Knob"));
         driving.rotated.connect (driving_rotated_cb);
         controller.add_control (driving);
 
-        button = new ButtonControl ("fire", _("Fire"));
-        button.activate.connect (driving_fire_cb);
+        button = new ButtonControl ("button", _("Button"));
+        button.activate.connect (driving_button_cb);
         controller.add_control (button);
 
         add_controller (controller);
 
         kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "wheel:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "wheel:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "fire");
+        kbd_mapping.map (Linux.Input.KEY_LEFT,  "knob:left");
+        kbd_mapping.map (Linux.Input.KEY_RIGHT, "knob:right");
+        kbd_mapping.map (Linux.Input.KEY_S,     "button");
         controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_stick (LEFT,  "wheel");
-        gamepad_mapping.map_button (LEFT,  "wheel:left");
-        gamepad_mapping.map_button (RIGHT, "wheel:right");
-        gamepad_mapping.map_button (SOUTH, "fire");
+        gamepad_mapping.map_stick  (LEFT,  "knob");
+        gamepad_mapping.map_button (LEFT,  "knob:left");
+        gamepad_mapping.map_button (RIGHT, "knob:right");
+        gamepad_mapping.map_button (SOUTH, "button");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         // global
@@ -118,11 +115,11 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         button.activate.connect (right_difficulty_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("select", _("Select"));
+        button = new ButtonControl ("select", _("Game Select"));
         button.activate.connect (select_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("reset", _("Reset"));
+        button = new ButtonControl ("reset", _("Game Reset"));
         button.activate.connect (reset_cb);
         global_controller.add_control (button);
 
@@ -206,7 +203,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         });
     }
 
-    private void paddle_fire_cb (Runner runner, uint player, bool pressed) {
+    private void paddle_button_cb (Runner runner, uint player, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             state->atari_2600.paddle_fire[player] = pressed;
         });
@@ -221,7 +218,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         });
     }
 
-    private void driving_fire_cb (Runner runner, uint player, bool pressed) {
+    private void driving_button_cb (Runner runner, uint player, bool pressed) {
         if (player > Hs.ATARI_2600_MAX_PLAYERS)
             return;
 

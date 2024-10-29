@@ -9,7 +9,7 @@ public class Highscore.Nes.Controls : PlatformControls {
         var controller = new PlatformController ("pad", _("Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Control Pad"),
             Hs.NesButton.UP,
             Hs.NesButton.DOWN,
             Hs.NesButton.LEFT,
@@ -17,10 +17,10 @@ public class Highscore.Nes.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "a",      _("A"),      Hs.NesButton.A,
-            "b",      _("B"),      Hs.NesButton.B,
-            "select", _("Select"), Hs.NesButton.SELECT,
-            "start",  _("Start"),  Hs.NesButton.START,
+            "a",      _("A Button"), Hs.NesButton.A,
+            "b",      _("B Button"), Hs.NesButton.B,
+            "select", _("Select"),   Hs.NesButton.SELECT,
+            "start",  _("Start"),    Hs.NesButton.START,
             null
         );
 
@@ -36,7 +36,7 @@ public class Highscore.Nes.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (SOUTH,  "b");
         gamepad_mapping.map_button (EAST,   "a");
         gamepad_mapping.map_button (SELECT, "select");

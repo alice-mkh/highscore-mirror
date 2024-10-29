@@ -5,7 +5,7 @@ public class Highscore.GameGear.Controls : PlatformControls {
         var controller = new PlatformController ("gg", "");
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Directional Button"),
             Hs.GameGearButton.UP,
             Hs.GameGearButton.DOWN,
             Hs.GameGearButton.LEFT,
@@ -13,9 +13,9 @@ public class Highscore.GameGear.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "one",    _("One"),   Hs.GameGearButton.ONE,
-            "two",    _("Two"),   Hs.GameGearButton.TWO,
-            "start",  _("Start"), Hs.GameGearButton.START,
+            "one",    _("Button 1"),     Hs.GameGearButton.ONE,
+            "two",    _("Button 2"),     Hs.GameGearButton.TWO,
+            "start",  _("Start Button"), Hs.GameGearButton.START,
             null
         );
 
@@ -30,7 +30,7 @@ public class Highscore.GameGear.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (SOUTH, "one");
         gamepad_mapping.map_button (EAST,  "two");
         gamepad_mapping.map_button (START, "start");

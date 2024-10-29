@@ -4,10 +4,10 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
     construct {
         n_players = Hs.MASTER_SYSTEM_MAX_PLAYERS;
 
-        var controller = new PlatformController ("pad", _("Pad"));
+        var controller = new PlatformController ("pad", _("Control Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Directional Button"),
             Hs.MasterSystemButton.UP,
             Hs.MasterSystemButton.DOWN,
             Hs.MasterSystemButton.LEFT,
@@ -15,8 +15,8 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "one",    _("One / Start"), Hs.MasterSystemButton.ONE,
-            "two",    _("Two"),         Hs.MasterSystemButton.TWO,
+            "one", _("Button 1"), Hs.MasterSystemButton.ONE,
+            "two", _("Button 2"), Hs.MasterSystemButton.TWO,
             null
         );
 
@@ -30,7 +30,7 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (SOUTH, "one");
         gamepad_mapping.map_button (EAST,  "two");
         gamepad_mapping.map_stick  (LEFT,  "dpad");
@@ -42,7 +42,7 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("console", _("Built-in"));
-        var pause_button = new ButtonControl ("pause", _("Pause"));
+        var pause_button = new ButtonControl ("pause", _("Pause Button"));
         pause_button.activate.connect ((runner, player, pressed) => {
             set_pause_button_pressed (runner, pressed);
         });

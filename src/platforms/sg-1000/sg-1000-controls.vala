@@ -7,7 +7,7 @@ public class Highscore.Sg1000.Controls : PlatformControls {
         var controller = new PlatformController ("pad", _("Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "joystick", _("Joystick"),
             Hs.Sg1000Button.UP,
             Hs.Sg1000Button.DOWN,
             Hs.Sg1000Button.LEFT,
@@ -15,25 +15,25 @@ public class Highscore.Sg1000.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "one",    _("One"),   Hs.Sg1000Button.ONE,
-            "two",    _("Two"),   Hs.Sg1000Button.TWO,
+            "one", _("Left Button"),  Hs.Sg1000Button.ONE,
+            "two", _("Right Button"), Hs.Sg1000Button.TWO,
             null
         );
 
         var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,    "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,  "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "dpad:right");
+        kbd_mapping.map (Linux.Input.KEY_UP,    "joystick:up");
+        kbd_mapping.map (Linux.Input.KEY_DOWN,  "joystick:down");
+        kbd_mapping.map (Linux.Input.KEY_LEFT,  "joystick:left");
+        kbd_mapping.map (Linux.Input.KEY_RIGHT, "joystick:right");
         kbd_mapping.map (Linux.Input.KEY_S,     "one");
         kbd_mapping.map (Linux.Input.KEY_D,     "two");
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("joystick");
         gamepad_mapping.map_button (SOUTH, "one");
         gamepad_mapping.map_button (EAST,  "two");
-        gamepad_mapping.map_stick  (LEFT,  "dpad");
+        gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);
@@ -42,7 +42,7 @@ public class Highscore.Sg1000.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("console", _("Built-in"));
-        var pause_button = new ButtonControl ("pause", _("Pause"));
+        var pause_button = new ButtonControl ("pause", _("Pause Button"));
         pause_button.activate.connect ((runner, player, pressed) => {
             set_pause_button_pressed (runner, pressed);
         });

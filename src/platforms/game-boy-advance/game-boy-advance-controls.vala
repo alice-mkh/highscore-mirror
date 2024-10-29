@@ -5,7 +5,7 @@ public class Highscore.GameBoyAdvance.Controls : PlatformControls {
         var controller = new PlatformController ("gba", "");
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Control Pad"),
             Hs.GameBoyAdvanceButton.UP,
             Hs.GameBoyAdvanceButton.DOWN,
             Hs.GameBoyAdvanceButton.LEFT,
@@ -13,12 +13,12 @@ public class Highscore.GameBoyAdvance.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "a",      _("A"),      Hs.GameBoyAdvanceButton.A,
-            "b",      _("B"),      Hs.GameBoyAdvanceButton.B,
-            "l",      _("L"),      Hs.GameBoyAdvanceButton.L,
-            "r",      _("R"),      Hs.GameBoyAdvanceButton.R,
-            "select", _("Select"), Hs.GameBoyAdvanceButton.SELECT,
-            "start",  _("Start"),  Hs.GameBoyAdvanceButton.START,
+            "a",      _("A Button"), Hs.GameBoyAdvanceButton.A,
+            "b",      _("B Button"), Hs.GameBoyAdvanceButton.B,
+            "l",      _("L Button"), Hs.GameBoyAdvanceButton.L,
+            "r",      _("R Button"), Hs.GameBoyAdvanceButton.R,
+            "select", _("Select"),   Hs.GameBoyAdvanceButton.SELECT,
+            "start",  _("Start"),    Hs.GameBoyAdvanceButton.START,
             null
         );
 
@@ -36,7 +36,7 @@ public class Highscore.GameBoyAdvance.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (SOUTH,  "b");
         gamepad_mapping.map_button (EAST,   "a");
         gamepad_mapping.map_button (L,      "l");

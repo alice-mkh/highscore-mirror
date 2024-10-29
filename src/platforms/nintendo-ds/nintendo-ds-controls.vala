@@ -5,7 +5,7 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         var controller = new PlatformController ("ds", "");
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Control Pad"),
             Hs.NintendoDsButton.UP,
             Hs.NintendoDsButton.DOWN,
             Hs.NintendoDsButton.LEFT,
@@ -13,14 +13,14 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "a",      _("A"),      Hs.NintendoDsButton.A,
-            "b",      _("B"),      Hs.NintendoDsButton.B,
-            "x",      _("X"),      Hs.NintendoDsButton.X,
-            "y",      _("Y"),      Hs.NintendoDsButton.Y,
-            "l",      _("L"),      Hs.NintendoDsButton.L,
-            "r",      _("R"),      Hs.NintendoDsButton.R,
-            "select", _("Select"), Hs.NintendoDsButton.SELECT,
-            "start",  _("Start"),  Hs.NintendoDsButton.START,
+            "a",      _("A Button"), Hs.NintendoDsButton.A,
+            "b",      _("B Button"), Hs.NintendoDsButton.B,
+            "x",      _("X Button"), Hs.NintendoDsButton.X,
+            "y",      _("Y Button"), Hs.NintendoDsButton.Y,
+            "l",      _("L Button"), Hs.NintendoDsButton.L,
+            "r",      _("R Button"), Hs.NintendoDsButton.R,
+            "select", _("Select"),   Hs.NintendoDsButton.SELECT,
+            "start",  _("Start"),    Hs.NintendoDsButton.START,
             null
         );
 
@@ -40,7 +40,7 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (SOUTH,  "b");
         gamepad_mapping.map_button (EAST,   "a");
         gamepad_mapping.map_button (WEST,   "y");

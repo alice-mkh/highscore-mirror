@@ -5,7 +5,7 @@ public class Highscore.NeoGeoPocket.Controls : PlatformControls {
         var controller = new PlatformController ("ngp", "");
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "joystick", _("Joystick"),
             Hs.NeoGeoPocketButton.UP,
             Hs.NeoGeoPocketButton.DOWN,
             Hs.NeoGeoPocketButton.LEFT,
@@ -13,28 +13,28 @@ public class Highscore.NeoGeoPocket.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "a",      _("A"),      Hs.NeoGeoPocketButton.A,
-            "b",      _("B"),      Hs.NeoGeoPocketButton.B,
-            "option", _("Option"), Hs.NeoGeoPocketButton.OPTION,
+            "a",      _("A Button"),      Hs.NeoGeoPocketButton.A,
+            "b",      _("B Button"),      Hs.NeoGeoPocketButton.B,
+            "option", _("Option Button"), Hs.NeoGeoPocketButton.OPTION,
             null
         );
 
         var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,    "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,  "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "dpad:right");
+        kbd_mapping.map (Linux.Input.KEY_UP,    "joystick:up");
+        kbd_mapping.map (Linux.Input.KEY_DOWN,  "joystick:down");
+        kbd_mapping.map (Linux.Input.KEY_LEFT,  "joystick:left");
+        kbd_mapping.map (Linux.Input.KEY_RIGHT, "joystick:right");
         kbd_mapping.map (Linux.Input.KEY_S,     "a");
         kbd_mapping.map (Linux.Input.KEY_D,     "b");
         kbd_mapping.map (Linux.Input.KEY_ENTER, "option");
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("joystick");
         gamepad_mapping.map_button (SOUTH, "a");
         gamepad_mapping.map_button (EAST,  "b");
         gamepad_mapping.map_button (START, "option");
-        gamepad_mapping.map_stick  (LEFT,  "dpad");
+        gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

@@ -5,10 +5,10 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         n_players = Hs.PC_ENGINE_MAX_PLAYERS;
 
         // 2 button controller
-        var controller = new PlatformController ("pad", _("Pad"));
+        var controller = new PlatformController ("pad", _("TurboPad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Direction Key"),
             Hs.PcEngineButton.UP,
             Hs.PcEngineButton.DOWN,
             Hs.PcEngineButton.LEFT,
@@ -16,10 +16,10 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "i",      _("I"),      Hs.PcEngineButton.I,
-            "ii",     _("II"),     Hs.PcEngineButton.II,
-            "run",    _("Run"),    Hs.PcEngineButton.RUN,
-            "select", _("Select"), Hs.PcEngineButton.SELECT,
+            "i",      _("Button I"),      Hs.PcEngineButton.I,
+            "ii",     _("Button II"),     Hs.PcEngineButton.II,
+            "run",    _("Run Button"),    Hs.PcEngineButton.RUN,
+            "select", _("Select Button"), Hs.PcEngineButton.SELECT,
             null
         );
 
@@ -35,7 +35,7 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (EAST,   "i");
         gamepad_mapping.map_button (SOUTH,  "ii");
         gamepad_mapping.map_button (START,  "run");
@@ -51,7 +51,7 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         controller = new PlatformController ("six-button-pad", _("6 Button Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Direction Key"),
             Hs.PcEngineButton.UP,
             Hs.PcEngineButton.DOWN,
             Hs.PcEngineButton.LEFT,
@@ -59,14 +59,14 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "i",      _("I"),      Hs.PcEngineButton.I,
-            "ii",     _("II"),     Hs.PcEngineButton.II,
-            "iii",    _("III"),    Hs.PcEngineButton.III,
-            "iv",     _("IV"),     Hs.PcEngineButton.IV,
-            "v",      _("V"),      Hs.PcEngineButton.V,
-            "vi",     _("VI"),     Hs.PcEngineButton.VI,
-            "run",    _("Run"),    Hs.PcEngineButton.RUN,
-            "select", _("Select"), Hs.PcEngineButton.SELECT,
+            "i",      _("Button I"),      Hs.PcEngineButton.I,
+            "ii",     _("Button II"),     Hs.PcEngineButton.II,
+            "iii",    _("Button III"),    Hs.PcEngineButton.III,
+            "iv",     _("Button IV"),     Hs.PcEngineButton.IV,
+            "v",      _("Button V"),      Hs.PcEngineButton.V,
+            "vi",     _("Button VI"),     Hs.PcEngineButton.VI,
+            "run",    _("Run Button"),    Hs.PcEngineButton.RUN,
+            "select", _("Select Button"), Hs.PcEngineButton.SELECT,
             null
         );
 

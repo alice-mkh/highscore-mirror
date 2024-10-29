@@ -4,10 +4,10 @@ public class Highscore.SegaGenesis.Controls : PlatformControls {
     construct {
         n_players = Hs.SEGA_GENESIS_MAX_PLAYERS;
 
-        var controller = new PlatformController ("pad", "");
+        var controller = new PlatformController ("pad", _("Control Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Directional Button"),
             Hs.SegaGenesisButton.UP,
             Hs.SegaGenesisButton.DOWN,
             Hs.SegaGenesisButton.LEFT,
@@ -15,14 +15,14 @@ public class Highscore.SegaGenesis.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "a",      _("A"),      Hs.SegaGenesisButton.A,
-            "b",      _("B"),      Hs.SegaGenesisButton.B,
-            "c",      _("C"),      Hs.SegaGenesisButton.C,
-            "x",      _("X"),      Hs.SegaGenesisButton.X,
-            "y",      _("Y"),      Hs.SegaGenesisButton.Y,
-            "z",      _("Z"),      Hs.SegaGenesisButton.Z,
-            "start",  _("Start"),  Hs.SegaGenesisButton.START,
-            "mode",   _("Mode"),   Hs.SegaGenesisButton.MODE,
+            "a",      _("Button A"),      Hs.SegaGenesisButton.A,
+            "b",      _("Button B"),      Hs.SegaGenesisButton.B,
+            "c",      _("Button C"),      Hs.SegaGenesisButton.C,
+            "x",      _("Button X"),      Hs.SegaGenesisButton.X,
+            "y",      _("Button Y"),      Hs.SegaGenesisButton.Y,
+            "z",      _("Button Z"),      Hs.SegaGenesisButton.Z,
+            "start",  _("Start Button"),  Hs.SegaGenesisButton.START,
+            "mode",   _("Mode Button"),   Hs.SegaGenesisButton.MODE,
             null
         );
 
@@ -42,7 +42,7 @@ public class Highscore.SegaGenesis.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (WEST,   "a");
         gamepad_mapping.map_button (SOUTH,  "b");
         gamepad_mapping.map_button (EAST,   "c");

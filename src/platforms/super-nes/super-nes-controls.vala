@@ -7,7 +7,7 @@ public class Highscore.SuperNes.Controls : PlatformControls {
         var controller = new PlatformController ("pad", _("Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Control Pad"),
             Hs.SuperNesButton.UP,
             Hs.SuperNesButton.DOWN,
             Hs.SuperNesButton.LEFT,
@@ -15,14 +15,14 @@ public class Highscore.SuperNes.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "a",      _("A"),      Hs.SuperNesButton.A,
-            "b",      _("B"),      Hs.SuperNesButton.B,
-            "x",      _("X"),      Hs.SuperNesButton.X,
-            "y",      _("Y"),      Hs.SuperNesButton.Y,
-            "l",      _("L"),      Hs.SuperNesButton.L,
-            "r",      _("R"),      Hs.SuperNesButton.R,
-            "select", _("Select"), Hs.SuperNesButton.SELECT,
-            "start",  _("Start"),  Hs.SuperNesButton.START,
+            "a",      _("A Button"), Hs.SuperNesButton.A,
+            "b",      _("B Button"), Hs.SuperNesButton.B,
+            "x",      _("X Button"), Hs.SuperNesButton.X,
+            "y",      _("Y Button"), Hs.SuperNesButton.Y,
+            "l",      _("L Button"), Hs.SuperNesButton.L,
+            "r",      _("R Button"), Hs.SuperNesButton.R,
+            "select", _("Select"),   Hs.SuperNesButton.SELECT,
+            "start",  _("Start"),    Hs.SuperNesButton.START,
             null
         );
 
@@ -42,7 +42,7 @@ public class Highscore.SuperNes.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (SOUTH,  "b");
         gamepad_mapping.map_button (EAST,   "a");
         gamepad_mapping.map_button (WEST,   "y");

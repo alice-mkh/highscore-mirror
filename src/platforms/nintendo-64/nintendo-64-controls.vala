@@ -12,7 +12,7 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
 
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Control Pad"),
             Hs.Nintendo64Button.UP,
             Hs.Nintendo64Button.DOWN,
             Hs.Nintendo64Button.LEFT,
@@ -21,16 +21,16 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
 
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "a",       _("A"),         Hs.Nintendo64Button.A,
-            "b",       _("B"),         Hs.Nintendo64Button.B,
-            "c-up",    _("C (Up)"),    Hs.Nintendo64Button.C_UP,
-            "c-down",  _("C (Down)"),  Hs.Nintendo64Button.C_DOWN,
-            "c-left",  _("C (Left)"),  Hs.Nintendo64Button.C_LEFT,
-            "c-right", _("C (Right)"), Hs.Nintendo64Button.C_RIGHT,
-            "l",       _("L"),         Hs.Nintendo64Button.L,
-            "r",       _("R"),         Hs.Nintendo64Button.R,
-            "z",       _("Z"),         Hs.Nintendo64Button.Z,
-            "start",   _("Start"),     Hs.Nintendo64Button.START,
+            "a",       _("A Button"),       Hs.Nintendo64Button.A,
+            "b",       _("B Button"),       Hs.Nintendo64Button.B,
+            "c-up",    _("Up C Button"),    Hs.Nintendo64Button.C_UP,
+            "c-down",  _("Down C Button"),  Hs.Nintendo64Button.C_DOWN,
+            "c-left",  _("Left C Button"),  Hs.Nintendo64Button.C_LEFT,
+            "c-right", _("Right C Button"), Hs.Nintendo64Button.C_RIGHT,
+            "l",       _("L Button"),       Hs.Nintendo64Button.L,
+            "r",       _("R Button"),       Hs.Nintendo64Button.R,
+            "z",       _("Z Button"),       Hs.Nintendo64Button.Z,
+            "start",   _("Start"),          Hs.Nintendo64Button.START,
             null
         );
 
@@ -56,8 +56,8 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
-        gamepad_mapping.map_stick (LEFT,  "stick");
+        gamepad_mapping.map_dpad   ("dpad");
+        gamepad_mapping.map_stick  (LEFT,  "stick");
         gamepad_mapping.map_button (SOUTH, "a");
         gamepad_mapping.map_button (WEST,  "b");
         gamepad_mapping.map_button (L,     "l");

@@ -4,10 +4,10 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
     construct {
         n_players = Hs.SEGA_SATURN_MAX_PLAYERS;
 
-        var controller = new PlatformController ("pad", "");
+        var controller = new PlatformController ("pad", _("Control Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
-            "dpad", _("D-pad"),
+            "dpad", _("Directional Button"),
             Hs.SegaSaturnButton.UP,
             Hs.SegaSaturnButton.DOWN,
             Hs.SegaSaturnButton.LEFT,
@@ -15,15 +15,15 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "a",     _("A"),     Hs.SegaSaturnButton.A,
-            "b",     _("B"),     Hs.SegaSaturnButton.B,
-            "c",     _("C"),     Hs.SegaSaturnButton.C,
-            "x",     _("X"),     Hs.SegaSaturnButton.X,
-            "y",     _("Y"),     Hs.SegaSaturnButton.Y,
-            "z",     _("Z"),     Hs.SegaSaturnButton.Z,
-            "l",     _("L"),     Hs.SegaSaturnButton.L,
-            "r",     _("R"),     Hs.SegaSaturnButton.R,
-            "start", _("Start"), Hs.SegaSaturnButton.START,
+            "a",     _("Button A"),     Hs.SegaSaturnButton.A,
+            "b",     _("Button B"),     Hs.SegaSaturnButton.B,
+            "c",     _("Button C"),     Hs.SegaSaturnButton.C,
+            "x",     _("Button X"),     Hs.SegaSaturnButton.X,
+            "y",     _("Button Y"),     Hs.SegaSaturnButton.Y,
+            "z",     _("Button Z"),     Hs.SegaSaturnButton.Z,
+            "l",     _("Button L"),     Hs.SegaSaturnButton.L,
+            "r",     _("Button R"),     Hs.SegaSaturnButton.R,
+            "start", _("Start Button"), Hs.SegaSaturnButton.START,
             null
         );
 
@@ -44,7 +44,7 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
+        gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (WEST,   "a");
         gamepad_mapping.map_button (SOUTH,  "b");
         gamepad_mapping.map_button (EAST,   "c");
