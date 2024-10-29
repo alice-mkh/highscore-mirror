@@ -5,17 +5,13 @@ public class Highscore.GamepadHintBar : Adw.Bin {
     [GtkChild]
     private unowned Gtk.ActionBar action_bar;
     [GtkChild]
-    private unowned Gtk.Box select_box;
+    private unowned Gtk.Button select_btn;
     [GtkChild]
-    private unowned Gtk.Image select_icon;
+    private unowned Adw.ButtonContent select_content;
     [GtkChild]
-    private unowned Gtk.Label select_label;
+    private unowned Gtk.Button cancel_btn;
     [GtkChild]
-    private unowned Gtk.Box cancel_box;
-    [GtkChild]
-    private unowned Gtk.Image cancel_icon;
-    [GtkChild]
-    private unowned Gtk.Label cancel_label;
+    private unowned Adw.ButtonContent cancel_content;
 
     private BindingGroup controller_bindings;
 
@@ -46,11 +42,11 @@ public class Highscore.GamepadHintBar : Adw.Bin {
         controller_bindings = new BindingGroup ();
 
         controller_bindings.bind_property (
-            "select-label", select_label, "label", SYNC_CREATE
+            "select-label", select_content, "label", SYNC_CREATE
         );
 
         controller_bindings.bind_property (
-            "select-label", select_box, "visible", SYNC_CREATE,
+            "select-label", select_btn, "visible", SYNC_CREATE,
             (binding, from_value, ref to_value) => {
                 var str = from_value.get_string ();
                 to_value = (str != "");
@@ -59,11 +55,11 @@ public class Highscore.GamepadHintBar : Adw.Bin {
         );
 
         controller_bindings.bind_property (
-            "cancel-label", cancel_label, "label", SYNC_CREATE
+            "cancel-label", cancel_content, "label", SYNC_CREATE
         );
 
         controller_bindings.bind_property (
-            "cancel-label", cancel_box, "visible", SYNC_CREATE,
+            "cancel-label", cancel_btn, "visible", SYNC_CREATE,
             (binding, from_value, ref to_value) => {
                 var str = from_value.get_string ();
                 to_value = (str != "");
@@ -81,9 +77,19 @@ public class Highscore.GamepadHintBar : Adw.Bin {
             return;
         }
 
-        select_icon.icon_name = controller.get_select_icon_name ();
-        cancel_icon.icon_name = controller.get_cancel_icon_name ();
+        select_content.icon_name = controller.get_select_icon_name ();
+        cancel_content.icon_name = controller.get_cancel_icon_name ();
 
         action_bar.revealed = true;
+    }
+
+    [GtkCallback]
+    private void select_click_cb () {
+        controller.select ();
+    }
+
+    [GtkCallback]
+    private void cancel_click_cb () {
+        controller.cancel ();
     }
 }
