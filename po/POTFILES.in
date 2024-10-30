@@ -89,10 +89,12 @@ src/preferences/preferences-general-page.ui
 src/preferences/preferences-general-page.vala
 src/preferences/preferences-input-page.ui
 src/preferences/preferences-input-page.vala
+src/runner/input/rotary-direction.vala
 src/snapshot/snapshot-list.ui
 src/snapshot/snapshot-manager.vala
 src/snapshot/snapshot-row.ui
 src/snapshot/snapshot-row.vala
+src/utils/input-direction.vala
 src/video-filter/tv-mode.vala
 src/video-filter/video-filter-model.vala
 src/welcome/welcome-dialog.ui
@@ -102,6 +104,7 @@ src/welcome/welcome-library-page.ui
 src/welcome/welcome-library-page.vala
 src/welcome/welcome-platforms-page.ui
 src/welcome/welcome-start-page.ui
+src/widgets/icon-label.vala
 src/application.vala
 src/controller-manager.vala
 src/main-window.ui
