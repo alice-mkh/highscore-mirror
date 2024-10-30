@@ -15,16 +15,20 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed,
-            "triangle", _("△ Button"),      Hs.PlayStationButton.TRIANGLE,
-            "square",   _("□ Button"),      Hs.PlayStationButton.SQUARE,
-            "circle",   _("○ Button"),      Hs.PlayStationButton.CIRCLE,
-            "cross",    _("❌︎ Button"),      Hs.PlayStationButton.CROSS,
-            "l1",       _("L1 Button"),     Hs.PlayStationButton.L1,
-            "l2",       _("L2 Button"),     Hs.PlayStationButton.L2,
-            "r1",       _("R1 Button"),     Hs.PlayStationButton.R1,
-            "r2",       _("R2 Button"),     Hs.PlayStationButton.R2,
-            "select",   _("Select Button"), Hs.PlayStationButton.SELECT,
-            "start",    _("Start Button"),  Hs.PlayStationButton.START,
+            // Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
+            "triangle", _("@PS_TRIANGLE@ Button"), Hs.PlayStationButton.TRIANGLE,
+            // Translators: @PS_SQUARE@ will be shown as an icon, don't change it
+            "square",   _("@PS_SQUARE@ Button"),   Hs.PlayStationButton.SQUARE,
+            // Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
+            "circle",   _("@PS_CIRCLE@ Button"),   Hs.PlayStationButton.CIRCLE,
+            // Translators: @PS_X@ will be shown as an icon, don't change it
+            "x",        _("@PS_X@ Button"),        Hs.PlayStationButton.CROSS,
+            "l1",       _("L1 Button"),            Hs.PlayStationButton.L1,
+            "l2",       _("L2 Button"),            Hs.PlayStationButton.L2,
+            "r1",       _("R1 Button"),            Hs.PlayStationButton.R1,
+            "r2",       _("R2 Button"),            Hs.PlayStationButton.R2,
+            "select",   _("Select Button"),        Hs.PlayStationButton.SELECT,
+            "start",    _("Start Button"),         Hs.PlayStationButton.START,
             null
         );
 
@@ -35,7 +39,7 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         kbd_mapping.map (Linux.Input.KEY_RIGHT,     "dpad:right");
         kbd_mapping.map (Linux.Input.KEY_W,         "triangle");
         kbd_mapping.map (Linux.Input.KEY_A,         "square");
-        kbd_mapping.map (Linux.Input.KEY_S,         "cross");
+        kbd_mapping.map (Linux.Input.KEY_S,         "x");
         kbd_mapping.map (Linux.Input.KEY_D,         "circle");
         kbd_mapping.map (Linux.Input.KEY_Q,         "l1");
         kbd_mapping.map (Linux.Input.KEY_E,         "r1");
@@ -47,7 +51,7 @@ public class Highscore.PlayStation.Controls : PlatformControls {
 
         var gamepad_mapping = new PlatformGamepadMapping ();
         gamepad_mapping.map_dpad   ("dpad");
-        gamepad_mapping.map_button (SOUTH,  "cross");
+        gamepad_mapping.map_button (SOUTH,  "x");
         gamepad_mapping.map_button (EAST,   "circle");
         gamepad_mapping.map_button (WEST,   "square");
         gamepad_mapping.map_button (NORTH,  "triangle");

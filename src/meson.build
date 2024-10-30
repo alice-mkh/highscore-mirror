@@ -315,6 +315,7 @@ highscore_sources = [
 
   'widgets/context-menu-bin.vala',
   'widgets/fade-in-spinner.vala',
+  'widgets/icon-label.vala',
   'widgets/media-switcher.vala',
   'widgets/switch-icon.vala',
 
