@@ -10,4 +10,14 @@ public class Highscore.RotaryControl : Control {
     public override ControlType get_control_type () {
         return ROTARY;
     }
+
+    public override string get_name_for_qualifier (string qualifier) {
+        var direction = RotaryDirection.from_string (qualifier);
+        if (direction == null)
+            return name;
+
+        var dir_name = direction.get_display_name ();
+
+        return "%s %s".printf (name, dir_name);
+    }
 }

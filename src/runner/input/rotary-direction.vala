@@ -25,6 +25,17 @@ public enum Highscore.RotaryDirection {
         }
     }
 
+    public string get_display_name () {
+        switch (this) {
+            case LEFT:
+                return _("Left");
+            case RIGHT:
+                return _("Right");
+            default:
+                assert_not_reached ();
+        }
+    }
+
     public double get_direction () {
         switch (this) {
             case LEFT:

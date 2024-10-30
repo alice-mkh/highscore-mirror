@@ -10,4 +10,8 @@ public class Highscore.ButtonControl : Control {
     public override ControlType get_control_type () {
         return BUTTON;
     }
+
+    public override string get_name_for_qualifier (string qualifier) {
+        return name;
+    }
 }

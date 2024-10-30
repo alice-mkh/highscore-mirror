@@ -12,4 +12,6 @@ public abstract class Highscore.Control : Object {
     public string name { get; construct; }
 
     public abstract ControlType get_control_type ();
+
+    public abstract string get_name_for_qualifier (string qualifier);
 }
