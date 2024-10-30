@@ -26,6 +26,7 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
             "l",      _("L Button"), Hs.VirtualBoyButton.L,
             "r",      _("R Button"), Hs.VirtualBoyButton.R,
             "select", _("Select"),   Hs.VirtualBoyButton.SELECT,
+            "start",  _("Start"),    Hs.VirtualBoyButton.START,
             null
         );
 
