@@ -53,6 +53,10 @@ public class Highscore.InputHandler : Object {
         manager.controller_changed.disconnect (refresh_player);
     }
 
+    public string? get_controller_type (uint player) {
+        return controller_types[player];
+    }
+
     public void set_controller_type (uint player, string? type) {
         controller_types[player] = type;
 

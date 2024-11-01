@@ -10,6 +10,7 @@ public class Highscore.Runner : Object {
     public signal void redraw ();
     public signal void loading_snapshot (Snapshot snapshot);
     public signal void rumble_indicators_changed ();
+    public signal void controller_type_changed (uint player);
 
     public signal void home_pressed ();
 
@@ -433,8 +434,14 @@ public class Highscore.Runner : Object {
         return aspect_ratio;
     }
 
+    public string? get_controller_type (uint player) {
+        return input_handler.get_controller_type (player);
+    }
+
     public void set_controller_type (uint player, string? type) {
         input_handler.set_controller_type (player, type);
+
+        controller_type_changed (player);
     }
 
     public bool key_pressed (int keycode) {
