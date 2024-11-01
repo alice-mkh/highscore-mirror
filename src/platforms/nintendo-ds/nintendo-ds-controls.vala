@@ -12,15 +12,23 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
             Hs.NintendoDsButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",      _("A Button"), Hs.NintendoDsButton.A,
-            "b",      _("B Button"), Hs.NintendoDsButton.B,
-            "x",      _("X Button"), Hs.NintendoDsButton.X,
-            "y",      _("Y Button"), Hs.NintendoDsButton.Y,
-            "l",      _("L Button"), Hs.NintendoDsButton.L,
-            "r",      _("R Button"), Hs.NintendoDsButton.R,
-            "select", _("Select"),   Hs.NintendoDsButton.SELECT,
-            "start",  _("Start"),    Hs.NintendoDsButton.START,
+            controller, set_pressed, "face-buttons",
+            "a", _("A Button"), Hs.NintendoDsButton.A,
+            "b", _("B Button"), Hs.NintendoDsButton.B,
+            "x", _("X Button"), Hs.NintendoDsButton.X,
+            "y", _("Y Button"), Hs.NintendoDsButton.Y,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "shoulder-buttons",
+            "l", _("L Button"), Hs.NintendoDsButton.L,
+            "r", _("R Button"), Hs.NintendoDsButton.R,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
+            "select", _("Select"), Hs.NintendoDsButton.SELECT,
+            "start",  _("Start"),  Hs.NintendoDsButton.START,
             null
         );
 
@@ -59,11 +67,11 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
 
         global_controller = new PlatformController ("shortcuts", _("Shortcuts"));
 
-        var shortcut = new ButtonControl ("swap-screens", _("Swap Screens"));
+        var shortcut = new ButtonControl ("shortcuts", "swap-screens", _("Swap Screens"));
         shortcut.activate.connect (swap_screens_cb);
         global_controller.add_control (shortcut);
 
-        shortcut = new ButtonControl ("toggle-mic", _("Toggle Mic"));
+        shortcut = new ButtonControl ("shortcuts", "toggle-mic", _("Toggle Mic"));
         shortcut.activate.connect (toggle_mic_cb);
         global_controller.add_control (shortcut);
 

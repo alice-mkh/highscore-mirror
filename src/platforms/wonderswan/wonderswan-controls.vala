@@ -4,17 +4,29 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
     construct {
         var controller = new PlatformController ("wswan-landscape", "");
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "x1",    _("X1 Button"),    Hs.WonderSwanButton.X1,
-            "x2",    _("X2 Button"),    Hs.WonderSwanButton.X2,
-            "x3",    _("X3 Button"),    Hs.WonderSwanButton.X3,
-            "x4",    _("X4 Button"),    Hs.WonderSwanButton.X4,
-            "y1",    _("Y1 Button"),    Hs.WonderSwanButton.Y1,
-            "y2",    _("Y2 Button"),    Hs.WonderSwanButton.Y2,
-            "y3",    _("Y3 Button"),    Hs.WonderSwanButton.Y3,
-            "y4",    _("Y4 Button"),    Hs.WonderSwanButton.Y4,
-            "a",     _("A Button"),     Hs.WonderSwanButton.A,
-            "b",     _("B Button"),     Hs.WonderSwanButton.B,
+            controller, set_pressed, "x",
+            "x1", _("X1 Button"), Hs.WonderSwanButton.X1,
+            "x2", _("X2 Button"), Hs.WonderSwanButton.X2,
+            "x3", _("X3 Button"), Hs.WonderSwanButton.X3,
+            "x4", _("X4 Button"), Hs.WonderSwanButton.X4,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "y",
+            "y1", _("Y1 Button"), Hs.WonderSwanButton.Y1,
+            "y2", _("Y2 Button"), Hs.WonderSwanButton.Y2,
+            "y3", _("Y3 Button"), Hs.WonderSwanButton.Y3,
+            "y4", _("Y4 Button"), Hs.WonderSwanButton.Y4,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "ab",
+            "a", _("A Button"), Hs.WonderSwanButton.A,
+            "b", _("B Button"), Hs.WonderSwanButton.B,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
             "start", _("Start Button"), Hs.WonderSwanButton.START,
             null
         );
@@ -50,18 +62,30 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
 
         controller = new PlatformController ("wswan-portrait", "");
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "x1",    _("X1 Button"), Hs.WonderSwanButton.X1,
-            "x2",    _("X2 Button"), Hs.WonderSwanButton.X2,
-            "x3",    _("X3 Button"), Hs.WonderSwanButton.X3,
-            "x4",    _("X4 Button"), Hs.WonderSwanButton.X4,
-            "y1",    _("Y1 Button"), Hs.WonderSwanButton.Y1,
-            "y2",    _("Y2 Button"), Hs.WonderSwanButton.Y2,
-            "y3",    _("Y3 Button"), Hs.WonderSwanButton.Y3,
-            "y4",    _("Y4 Button"), Hs.WonderSwanButton.Y4,
-            "a",     _("A Button"),  Hs.WonderSwanButton.A,
-            "b",     _("B Button"),  Hs.WonderSwanButton.B,
-            "start", _("Start"),     Hs.WonderSwanButton.START,
+            controller, set_pressed, "x",
+            "x1", _("X1 Button"), Hs.WonderSwanButton.X1,
+            "x2", _("X2 Button"), Hs.WonderSwanButton.X2,
+            "x3", _("X3 Button"), Hs.WonderSwanButton.X3,
+            "x4", _("X4 Button"), Hs.WonderSwanButton.X4,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "y",
+            "y1", _("Y1 Button"), Hs.WonderSwanButton.Y1,
+            "y2", _("Y2 Button"), Hs.WonderSwanButton.Y2,
+            "y3", _("Y3 Button"), Hs.WonderSwanButton.Y3,
+            "y4", _("Y4 Button"), Hs.WonderSwanButton.Y4,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "ab",
+            "a", _("A Button"), Hs.WonderSwanButton.A,
+            "b", _("B Button"), Hs.WonderSwanButton.B,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
+            "start", _("Start Button"), Hs.WonderSwanButton.START,
             null
         );
 
@@ -102,7 +126,7 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("shortcuts", _("Shortcuts"));
-        var shortcut = new ButtonControl ("rotate", _("Rotate Screen"));
+        var shortcut = new ButtonControl ("shortcuts", "rotate", _("Rotate Screen"));
         shortcut.activate.connect (rotate_cb);
         global_controller.add_control (shortcut);
 

@@ -12,9 +12,13 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
             Hs.AtariLynxButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",       _("A Button"), Hs.AtariLynxButton.A,
-            "b",       _("B Button"), Hs.AtariLynxButton.B,
+            controller, set_pressed, "face-buttons",
+            "a", _("A Button"), Hs.AtariLynxButton.A,
+            "b", _("B Button"), Hs.AtariLynxButton.B,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
             "option1", _("Option 1"), Hs.AtariLynxButton.OPTION1,
             "option2", _("Option 2"), Hs.AtariLynxButton.OPTION2,
             "pause",   _("Pause"),    Hs.AtariLynxButton.PAUSE,
@@ -57,9 +61,13 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
             Hs.AtariLynxButton.UP
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",       _("A Button"), Hs.AtariLynxButton.A,
-            "b",       _("B Button"), Hs.AtariLynxButton.B,
+            controller, set_pressed, "face-buttons",
+            "a", _("A Button"), Hs.AtariLynxButton.A,
+            "b", _("B Button"), Hs.AtariLynxButton.B,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
             "option1", _("Option 1"), Hs.AtariLynxButton.OPTION1,
             "option2", _("Option 2"), Hs.AtariLynxButton.OPTION2,
             "pause",   _("Pause"),    Hs.AtariLynxButton.PAUSE,
@@ -102,9 +110,13 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
             Hs.AtariLynxButton.DOWN
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",       _("A Button"), Hs.AtariLynxButton.A,
-            "b",       _("B Button"), Hs.AtariLynxButton.B,
+            controller, set_pressed, "face-buttons",
+            "a", _("A Button"), Hs.AtariLynxButton.A,
+            "b", _("B Button"), Hs.AtariLynxButton.B,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
             "option1", _("Option 1"), Hs.AtariLynxButton.OPTION1,
             "option2", _("Option 2"), Hs.AtariLynxButton.OPTION2,
             "pause",   _("Pause"),    Hs.AtariLynxButton.PAUSE,

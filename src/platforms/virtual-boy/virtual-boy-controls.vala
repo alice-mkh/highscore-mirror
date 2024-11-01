@@ -20,13 +20,21 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
             Hs.VirtualBoyButton.R_RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",      _("A Button"), Hs.VirtualBoyButton.A,
-            "b",      _("B Button"), Hs.VirtualBoyButton.B,
-            "l",      _("L Button"), Hs.VirtualBoyButton.L,
-            "r",      _("R Button"), Hs.VirtualBoyButton.R,
-            "select", _("Select"),   Hs.VirtualBoyButton.SELECT,
-            "start",  _("Start"),    Hs.VirtualBoyButton.START,
+            controller, set_pressed, "face-buttons",
+            "a", _("A Button"), Hs.VirtualBoyButton.A,
+            "b", _("B Button"), Hs.VirtualBoyButton.B,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "shoulder-buttons",
+            "l", _("L Button"), Hs.VirtualBoyButton.L,
+            "r", _("R Button"), Hs.VirtualBoyButton.R,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
+            "select", _("Select"), Hs.VirtualBoyButton.SELECT,
+            "start",  _("Start"),  Hs.VirtualBoyButton.START,
             null
         );
 

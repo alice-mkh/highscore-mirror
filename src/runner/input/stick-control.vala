@@ -3,8 +3,8 @@
 public class Highscore.StickControl : Control {
     public signal void moved (Runner runner, uint player, double x, double y);
 
-    public StickControl (string id, string name) {
-        Object (id: id, name: name);
+    public StickControl (string section, string id, string name) {
+        Object (section: section, id: id, name: name);
     }
 
     public override ControlType get_control_type () {

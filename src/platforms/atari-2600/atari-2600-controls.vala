@@ -17,7 +17,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
             Hs.Atari2600JoystickButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
+            controller, set_pressed, "buttons",
             "one",   _("Button 1"), Hs.Atari2600JoystickButton.FIRE,
             "two",   _("Button 2"), Hs.Atari2600JoystickButton.FIRE_5,
             "three", _("Button 3"), Hs.Atari2600JoystickButton.FIRE_9,
@@ -49,11 +49,11 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         controller = new PlatformController ("paddle", _("Paddle Controller"));
 
-        var knob = new RotaryControl ("knob", _("Knob"));
+        var knob = new RotaryControl ("knob", "knob", _("Knob"));
         knob.rotated.connect (paddle_rotated_cb);
         controller.add_control (knob);
 
-        var button = new ButtonControl ("button", _("Button"));
+        var button = new ButtonControl ("button", "button", _("Button"));
         button.activate.connect (paddle_button_cb);
         controller.add_control (button);
 
@@ -76,11 +76,11 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         controller = new PlatformController ("driving", _("Driving"));
 
-        var driving = new RotaryControl ("knob", _("Knob"));
+        var driving = new RotaryControl ("knob", "knob", _("Knob"));
         driving.rotated.connect (driving_rotated_cb);
         controller.add_control (driving);
 
-        button = new ButtonControl ("button", _("Button"));
+        button = new ButtonControl ("button", "button", _("Button"));
         button.activate.connect (driving_button_cb);
         controller.add_control (button);
 
@@ -103,23 +103,23 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         global_controller = new PlatformController ("console", _("Built-in"));
 
-        button = new ButtonControl ("tv-type", _("TV Type"));
+        button = new ButtonControl ("system", "tv-type", _("TV Type"));
         button.activate.connect (tv_type_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("left-difficulty", _("Left Difficulty"));
+        button = new ButtonControl ("system", "left-difficulty", _("Left Difficulty"));
         button.activate.connect (left_difficulty_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("right-difficulty", _("Right Difficulty"));
+        button = new ButtonControl ("system", "right-difficulty", _("Right Difficulty"));
         button.activate.connect (right_difficulty_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("select", _("Game Select"));
+        button = new ButtonControl ("system", "select", _("Game Select"));
         button.activate.connect (select_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("reset", _("Game Reset"));
+        button = new ButtonControl ("system", "reset", _("Game Reset"));
         button.activate.connect (reset_cb);
         global_controller.add_control (button);
 

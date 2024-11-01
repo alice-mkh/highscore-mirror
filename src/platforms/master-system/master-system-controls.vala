@@ -14,7 +14,7 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
             Hs.MasterSystemButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
+            controller, set_pressed, "buttons",
             "one", _("Button 1"), Hs.MasterSystemButton.ONE,
             "two", _("Button 2"), Hs.MasterSystemButton.TWO,
             null
@@ -42,7 +42,7 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("console", _("Built-in"));
-        var pause_button = new ButtonControl ("pause", _("Pause Button"));
+        var pause_button = new ButtonControl ("system", "pause", _("Pause Button"));
         pause_button.activate.connect ((runner, player, pressed) => {
             set_pause_button_pressed (runner, pressed);
         });

@@ -6,6 +6,7 @@ namespace Highscore.ControlHelpers {
     public void add_buttons (
         PlatformController controller,
         SetButtonPressedFunc callback,
+        string section,
         ...
     ) {
         var l = va_list ();
@@ -18,7 +19,7 @@ namespace Highscore.ControlHelpers {
             string name = l.arg ();
             int button = l.arg ();
 
-            var control = new ButtonControl (id, name);
+            var control = new ButtonControl (section, id, name);
             control.activate.connect ((runner, player, pressed) => callback (runner, player, button, pressed));
             controller.add_control (control);
         }
@@ -34,7 +35,7 @@ namespace Highscore.ControlHelpers {
         int left_button,
         int right_button
     ) {
-        var control = new DpadControl (id, name);
+        var control = new DpadControl (id, id, name);
         control.activate.connect ((runner, player, direction, pressed) => {
             switch (direction) {
                 case UP:

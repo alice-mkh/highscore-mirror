@@ -12,9 +12,13 @@ public class Highscore.NeoGeoPocket.Controls : PlatformControls {
             Hs.NeoGeoPocketButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",      _("A Button"),      Hs.NeoGeoPocketButton.A,
-            "b",      _("B Button"),      Hs.NeoGeoPocketButton.B,
+            controller, set_pressed, "face-buttons",
+            "a", _("A Button"), Hs.NeoGeoPocketButton.A,
+            "b", _("B Button"), Hs.NeoGeoPocketButton.B,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
             "option", _("Option Button"), Hs.NeoGeoPocketButton.OPTION,
             null
         );

@@ -8,6 +8,7 @@ public abstract class Highscore.Control : Object {
         ROTARY,
     }
 
+    public string section { get; construct; }
     public string id { get; construct; }
     public string name { get; construct; }
 

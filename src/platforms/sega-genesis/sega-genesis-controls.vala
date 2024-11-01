@@ -14,15 +14,23 @@ public class Highscore.SegaGenesis.Controls : PlatformControls {
             Hs.SegaGenesisButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",      _("Button A"),      Hs.SegaGenesisButton.A,
-            "b",      _("Button B"),      Hs.SegaGenesisButton.B,
-            "c",      _("Button C"),      Hs.SegaGenesisButton.C,
-            "x",      _("Button X"),      Hs.SegaGenesisButton.X,
-            "y",      _("Button Y"),      Hs.SegaGenesisButton.Y,
-            "z",      _("Button Z"),      Hs.SegaGenesisButton.Z,
-            "start",  _("Start Button"),  Hs.SegaGenesisButton.START,
-            "mode",   _("Mode Button"),   Hs.SegaGenesisButton.MODE,
+            controller, set_pressed, "face-buttons",
+            "a", _("Button A"), Hs.SegaGenesisButton.A,
+            "b", _("Button B"), Hs.SegaGenesisButton.B,
+            "c", _("Button C"), Hs.SegaGenesisButton.C,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "face-buttons-ext",
+            "x", _("Button X"), Hs.SegaGenesisButton.X,
+            "y", _("Button Y"), Hs.SegaGenesisButton.Y,
+            "z", _("Button Z"), Hs.SegaGenesisButton.Z,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
+            "start", _("Start Button"), Hs.SegaGenesisButton.START,
+            "mode",  _("Mode Button"),  Hs.SegaGenesisButton.MODE,
             null
         );
 

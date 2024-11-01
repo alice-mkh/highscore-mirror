@@ -14,15 +14,23 @@ public class Highscore.SuperNes.Controls : PlatformControls {
             Hs.SuperNesButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",      _("A Button"), Hs.SuperNesButton.A,
-            "b",      _("B Button"), Hs.SuperNesButton.B,
-            "x",      _("X Button"), Hs.SuperNesButton.X,
-            "y",      _("Y Button"), Hs.SuperNesButton.Y,
-            "l",      _("L Button"), Hs.SuperNesButton.L,
-            "r",      _("R Button"), Hs.SuperNesButton.R,
-            "select", _("Select"),   Hs.SuperNesButton.SELECT,
-            "start",  _("Start"),    Hs.SuperNesButton.START,
+            controller, set_pressed, "menu-buttons",
+            "a", _("A Button"), Hs.SuperNesButton.A,
+            "b", _("B Button"), Hs.SuperNesButton.B,
+            "x", _("X Button"), Hs.SuperNesButton.X,
+            "y", _("Y Button"), Hs.SuperNesButton.Y,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "shoulder-buttons",
+            "l", _("L Button"), Hs.SuperNesButton.L,
+            "r", _("R Button"), Hs.SuperNesButton.R,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
+            "select", _("Select"), Hs.SuperNesButton.SELECT,
+            "start",  _("Start"),  Hs.SuperNesButton.START,
             null
         );
 

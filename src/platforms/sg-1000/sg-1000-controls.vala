@@ -14,7 +14,7 @@ public class Highscore.Sg1000.Controls : PlatformControls {
             Hs.Sg1000Button.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
+            controller, set_pressed, "buttons",
             "one", _("Left Button"),  Hs.Sg1000Button.ONE,
             "two", _("Right Button"), Hs.Sg1000Button.TWO,
             null
@@ -42,7 +42,7 @@ public class Highscore.Sg1000.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("console", _("Built-in"));
-        var pause_button = new ButtonControl ("pause", _("Pause Button"));
+        var pause_button = new ButtonControl ("system", "pause", _("Pause Button"));
         pause_button.activate.connect ((runner, player, pressed) => {
             set_pause_button_pressed (runner, pressed);
         });

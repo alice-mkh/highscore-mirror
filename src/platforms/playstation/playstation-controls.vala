@@ -14,7 +14,7 @@ public class Highscore.PlayStation.Controls : PlatformControls {
             Hs.PlayStationButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
+            controller, set_pressed, "face-buttons",
             // Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
             "triangle", _("@PS_TRIANGLE@ Button"), Hs.PlayStationButton.TRIANGLE,
             // Translators: @PS_SQUARE@ will be shown as an icon, don't change it
@@ -23,12 +23,20 @@ public class Highscore.PlayStation.Controls : PlatformControls {
             "circle",   _("@PS_CIRCLE@ Button"),   Hs.PlayStationButton.CIRCLE,
             // Translators: @PS_X@ will be shown as an icon, don't change it
             "x",        _("@PS_X@ Button"),        Hs.PlayStationButton.CROSS,
-            "l1",       _("L1 Button"),            Hs.PlayStationButton.L1,
-            "l2",       _("L2 Button"),            Hs.PlayStationButton.L2,
-            "r1",       _("R1 Button"),            Hs.PlayStationButton.R1,
-            "r2",       _("R2 Button"),            Hs.PlayStationButton.R2,
-            "select",   _("Select Button"),        Hs.PlayStationButton.SELECT,
-            "start",    _("Start Button"),         Hs.PlayStationButton.START,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "shoulder-buttons",
+            "l1", _("L1 Button"), Hs.PlayStationButton.L1,
+            "l2", _("L2 Button"), Hs.PlayStationButton.L2,
+            "r1", _("R1 Button"), Hs.PlayStationButton.R1,
+            "r2", _("R2 Button"), Hs.PlayStationButton.R2,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
+            "select", _("Select Button"), Hs.PlayStationButton.SELECT,
+            "start",  _("Start Button"),  Hs.PlayStationButton.START,
             null
         );
 

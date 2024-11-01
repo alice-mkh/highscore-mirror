@@ -15,11 +15,15 @@ public class Highscore.PcEngine.Controls : PlatformControls {
             Hs.PcEngineButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "i",      _("Button I"),      Hs.PcEngineButton.I,
-            "ii",     _("Button II"),     Hs.PcEngineButton.II,
-            "run",    _("Run Button"),    Hs.PcEngineButton.RUN,
+            controller, set_pressed, "face-buttons",
+            "i",  _("Button I"),  Hs.PcEngineButton.I,
+            "ii", _("Button II"), Hs.PcEngineButton.II,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
             "select", _("Select Button"), Hs.PcEngineButton.SELECT,
+            "run",    _("Run Button"),    Hs.PcEngineButton.RUN,
             null
         );
 
@@ -30,16 +34,16 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         kbd_mapping.map (Linux.Input.KEY_RIGHT,     "dpad:right");
         kbd_mapping.map (Linux.Input.KEY_D,         "i");
         kbd_mapping.map (Linux.Input.KEY_S,         "ii");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "run");
         kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
+        kbd_mapping.map (Linux.Input.KEY_ENTER,     "run");
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
         gamepad_mapping.map_dpad   ("dpad");
         gamepad_mapping.map_button (EAST,   "i");
         gamepad_mapping.map_button (SOUTH,  "ii");
-        gamepad_mapping.map_button (START,  "run");
         gamepad_mapping.map_button (SELECT, "select");
+        gamepad_mapping.map_button (START,  "run");
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
@@ -58,13 +62,17 @@ public class Highscore.PcEngine.Controls : PlatformControls {
             Hs.PcEngineButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "i",      _("Button I"),      Hs.PcEngineButton.I,
-            "ii",     _("Button II"),     Hs.PcEngineButton.II,
-            "iii",    _("Button III"),    Hs.PcEngineButton.III,
-            "iv",     _("Button IV"),     Hs.PcEngineButton.IV,
-            "v",      _("Button V"),      Hs.PcEngineButton.V,
-            "vi",     _("Button VI"),     Hs.PcEngineButton.VI,
+            controller, set_pressed, "face-buttons",
+            "i",   _("Button I"),   Hs.PcEngineButton.I,
+            "ii",  _("Button II"),  Hs.PcEngineButton.II,
+            "iii", _("Button III"), Hs.PcEngineButton.III,
+            "iv",  _("Button IV"),  Hs.PcEngineButton.IV,
+            "v",   _("Button V"),   Hs.PcEngineButton.V,
+            "vi",  _("Button VI"),  Hs.PcEngineButton.VI,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
             "run",    _("Run Button"),    Hs.PcEngineButton.RUN,
             "select", _("Select Button"), Hs.PcEngineButton.SELECT,
             null
@@ -81,8 +89,8 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         kbd_mapping.map (Linux.Input.KEY_Q,         "iv");
         kbd_mapping.map (Linux.Input.KEY_W,         "v");
         kbd_mapping.map (Linux.Input.KEY_E,         "vi");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "run");
         kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
+        kbd_mapping.map (Linux.Input.KEY_ENTER,     "run");
         controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
@@ -93,8 +101,8 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         gamepad_mapping.map_button (NORTH,  "iv");
         gamepad_mapping.map_button (L,      "v");
         gamepad_mapping.map_button (R,      "vi");
-        gamepad_mapping.map_button (START,  "run");
         gamepad_mapping.map_button (SELECT, "select");
+        gamepad_mapping.map_button (START,  "run");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

@@ -3,8 +3,8 @@
 public class Highscore.ButtonControl : Control {
     public signal void activate (Runner runner, uint player, bool pressed);
 
-    public ButtonControl (string id, string name) {
-        Object (id: id, name: name);
+    public ButtonControl (string section, string id, string name) {
+        Object (section: section, id: id, name: name);
     }
 
     public override ControlType get_control_type () {

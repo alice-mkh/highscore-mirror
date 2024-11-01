@@ -6,7 +6,7 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
 
         var controller = new PlatformController ("pad", "");
 
-        var stick = new StickControl ("stick", _("Control Stick"));
+        var stick = new StickControl ("stick", "stick", _("Control Stick"));
         stick.moved.connect (control_stick_moved_cb);
         controller.add_control (stick);
 
@@ -20,17 +20,29 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         );
 
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",       _("A Button"),       Hs.Nintendo64Button.A,
-            "b",       _("B Button"),       Hs.Nintendo64Button.B,
+            controller, set_pressed, "face-buttons",
+            "a", _("A Button"), Hs.Nintendo64Button.A,
+            "b", _("B Button"), Hs.Nintendo64Button.B,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "c-buttons",
             "c-up",    _("Up C Button"),    Hs.Nintendo64Button.C_UP,
             "c-down",  _("Down C Button"),  Hs.Nintendo64Button.C_DOWN,
             "c-left",  _("Left C Button"),  Hs.Nintendo64Button.C_LEFT,
             "c-right", _("Right C Button"), Hs.Nintendo64Button.C_RIGHT,
-            "l",       _("L Button"),       Hs.Nintendo64Button.L,
-            "r",       _("R Button"),       Hs.Nintendo64Button.R,
-            "z",       _("Z Button"),       Hs.Nintendo64Button.Z,
-            "start",   _("Start"),          Hs.Nintendo64Button.START,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "shoulder-buttons",
+            "l", _("L Button"), Hs.Nintendo64Button.L,
+            "r", _("R Button"), Hs.Nintendo64Button.R,
+            "z", _("Z Button"), Hs.Nintendo64Button.Z,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
+            "start", _("Start"), Hs.Nintendo64Button.START,
             null
         );
 
@@ -71,7 +83,7 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         c_buttons_layer.map_button (SOUTH, "c-down");
         c_buttons_layer.map_button (WEST,  "c-left");
         c_buttons_layer.map_button (EAST,  "c-right");
-        gamepad_mapping.add_layer (R2, c_buttons_layer);
+        gamepad_mapping.add_layer (R2, _("C Buttons"), c_buttons_layer);
 
         controller.default_gamepad_mapping = gamepad_mapping;
 

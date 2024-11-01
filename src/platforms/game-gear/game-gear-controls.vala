@@ -12,10 +12,14 @@ public class Highscore.GameGear.Controls : PlatformControls {
             Hs.GameGearButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "one",    _("Button 1"),     Hs.GameGearButton.ONE,
-            "two",    _("Button 2"),     Hs.GameGearButton.TWO,
-            "start",  _("Start Button"), Hs.GameGearButton.START,
+            controller, set_pressed, "face-buttons",
+            "one", _("Button 1"), Hs.GameGearButton.ONE,
+            "two", _("Button 2"), Hs.GameGearButton.TWO,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
+            "start", _("Start Button"), Hs.GameGearButton.START,
             null
         );
 

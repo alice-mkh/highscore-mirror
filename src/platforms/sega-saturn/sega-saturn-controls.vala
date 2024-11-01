@@ -14,15 +14,27 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
             Hs.SegaSaturnButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",     _("Button A"),     Hs.SegaSaturnButton.A,
-            "b",     _("Button B"),     Hs.SegaSaturnButton.B,
-            "c",     _("Button C"),     Hs.SegaSaturnButton.C,
-            "x",     _("Button X"),     Hs.SegaSaturnButton.X,
-            "y",     _("Button Y"),     Hs.SegaSaturnButton.Y,
-            "z",     _("Button Z"),     Hs.SegaSaturnButton.Z,
-            "l",     _("Button L"),     Hs.SegaSaturnButton.L,
-            "r",     _("Button R"),     Hs.SegaSaturnButton.R,
+            controller, set_pressed, "face-buttons-abc",
+            "a", _("Button A"), Hs.SegaSaturnButton.A,
+            "b", _("Button B"), Hs.SegaSaturnButton.B,
+            "c", _("Button C"), Hs.SegaSaturnButton.C,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "face-buttons-xyz",
+            "x", _("Button X"), Hs.SegaSaturnButton.X,
+            "y", _("Button Y"), Hs.SegaSaturnButton.Y,
+            "z", _("Button Z"), Hs.SegaSaturnButton.Z,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "shoulder-buttons",
+            "l", _("Button L"), Hs.SegaSaturnButton.L,
+            "r", _("Button R"), Hs.SegaSaturnButton.R,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
             "start", _("Start Button"), Hs.SegaSaturnButton.START,
             null
         );

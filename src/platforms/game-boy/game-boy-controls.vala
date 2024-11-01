@@ -12,11 +12,15 @@ public class Highscore.GameBoy.Controls : PlatformControls {
             Hs.GameBoyButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",      _("A Button"), Hs.GameBoyButton.A,
-            "b",      _("B Button"), Hs.GameBoyButton.B,
-            "select", _("Select"),   Hs.GameBoyButton.SELECT,
-            "start",  _("Start"),    Hs.GameBoyButton.START,
+            controller, set_pressed, "face-buttons",
+            "a", _("A Button"), Hs.GameBoyButton.A,
+            "b", _("B Button"), Hs.GameBoyButton.B,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
+            "select", _("Select"), Hs.GameBoyButton.SELECT,
+            "start",  _("Start"),  Hs.GameBoyButton.START,
             null
         );
 

@@ -16,11 +16,15 @@ public class Highscore.Nes.Controls : PlatformControls {
             Hs.NesButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
-            "a",      _("A Button"), Hs.NesButton.A,
-            "b",      _("B Button"), Hs.NesButton.B,
-            "select", _("Select"),   Hs.NesButton.SELECT,
-            "start",  _("Start"),    Hs.NesButton.START,
+            controller, set_pressed, "face-buttons",
+            "a", _("A Button"), Hs.NesButton.A,
+            "b", _("B Button"), Hs.NesButton.B,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
+            "select", _("Select"), Hs.NesButton.SELECT,
+            "start",  _("Start"),  Hs.NesButton.START,
             null
         );
 
@@ -52,7 +56,7 @@ public class Highscore.Nes.Controls : PlatformControls {
         controller = new PlatformController ("zapper", _("Zapper"));
 
         ControlHelpers.add_buttons (
-            controller, set_pressed,
+            controller, set_pressed, "menu",
             "select", _("Select"), Hs.NesButton.SELECT,
             "start",  _("Start"),  Hs.NesButton.START,
             null
@@ -74,16 +78,16 @@ public class Highscore.Nes.Controls : PlatformControls {
 
         controller = new PlatformController ("paddle", _("Paddle"));
 
-        var paddle = new RotaryControl ("paddle", _("Paddle"));
+        var paddle = new RotaryControl ("paddle", "paddle", _("Paddle"));
         paddle.rotated.connect (paddle_rotated_cb);
         controller.add_control (paddle);
 
-        var button = new ButtonControl ("button", _("Button"));
+        var button = new ButtonControl ("button", "button", _("Button"));
         button.activate.connect (paddle_button_cb);
         controller.add_control (button);
 
         ControlHelpers.add_buttons (
-            controller, set_pressed,
+            controller, set_pressed, "menu",
             "select", _("Select"), Hs.NesButton.SELECT,
             "start",  _("Start"),  Hs.NesButton.START,
             null
@@ -111,7 +115,7 @@ public class Highscore.Nes.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("shortcuts", _("Shortcuts"));
-        var toggle_mic_button = new ButtonControl ("toggle-mic", _("Toggle Mic"));
+        var toggle_mic_button = new ButtonControl ("shortcuts", "toggle-mic", _("Toggle Mic"));
         toggle_mic_button.activate.connect ((runner, player, pressed) => {
             set_toggle_mic_button_pressed (runner, pressed);
         });

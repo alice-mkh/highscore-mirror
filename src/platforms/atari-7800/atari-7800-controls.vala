@@ -14,7 +14,7 @@ public class Highscore.Atari7800.Controls : PlatformControls {
             Hs.Atari7800JoystickButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed,
+            controller, set_pressed, "buttons",
             "left",  _("Left Button"),  Hs.Atari7800JoystickButton.ONE,
             "right", _("Right Button"), Hs.Atari7800JoystickButton.TWO,
             null
@@ -48,23 +48,23 @@ public class Highscore.Atari7800.Controls : PlatformControls {
 
         global_controller = new PlatformController ("console", _("Built-in"));
 
-        var button = new ButtonControl ("left-difficulty", _("Left Difficulty"));
+        var button = new ButtonControl ("system", "left-difficulty", _("Left Difficulty"));
         button.activate.connect (left_difficulty_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("right-difficulty", _("Right Difficulty"));
+        button = new ButtonControl ("system", "right-difficulty", _("Right Difficulty"));
         button.activate.connect (right_difficulty_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("pause", _("Pause Button"));
+        button = new ButtonControl ("system", "pause", _("Pause Button"));
         button.activate.connect (pause_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("select", _("Select Button"));
+        button = new ButtonControl ("system", "select", _("Select Button"));
         button.activate.connect (select_cb);
         global_controller.add_control (button);
 
-        button = new ButtonControl ("reset", _("Reset Button"));
+        button = new ButtonControl ("system", "reset", _("Reset Button"));
         button.activate.connect (reset_cb);
         global_controller.add_control (button);
 
