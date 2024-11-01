@@ -60,7 +60,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         add_controller (gesture);
 
         notify["scale-factor"].connect (queue_draw);
-        notify["show-hidden"].connect (queue_draw);
+        notify["show-hidden"].connect (queue_resize);
     }
 
     static construct {
@@ -69,6 +69,72 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
 
     protected override Gtk.SizeRequestMode get_request_mode () {
         return HEIGHT_FOR_WIDTH;
+    }
+
+    private inline void union (ref Rsvg.Rectangle? rect1, Rsvg.Rectangle? rect2) {
+        if (rect2 == null)
+            return;
+
+        if (rect1 == null) {
+            rect1 = rect2;
+            return;
+        }
+
+        double right1 = rect1.x + rect1.width;
+        double right2 = rect2.x + rect2.width;
+        double bottom1 = rect1.y + rect1.height;
+        double bottom2 = rect2.y + rect2.height;
+
+        rect1.x = double.min (rect1.x, rect2.x);
+        rect1.y = double.min (rect1.y, rect2.y);
+        rect1.width = double.max (right1, right2) - rect1.x;
+        rect1.height = double.max (bottom1, bottom2) - rect1.y;
+    }
+
+    private Rsvg.Rectangle? get_element_logical_bounds (string element, Rsvg.Rectangle viewport) {
+        Rsvg.Rectangle? ink_rect = null;
+        var id = @"#$element";
+
+        try {
+            handle.get_geometry_for_layer (id, viewport, null, out ink_rect);
+        } catch (Error e) {
+            return null;
+        }
+
+        return ink_rect;
+    }
+
+    private Rsvg.Rectangle get_real_bounds (Rsvg.Rectangle viewport) {
+        Rsvg.Rectangle? ret = null;
+
+        if (show_hidden || gamepad.has_dpad ()) {
+            union (ref ret, get_element_logical_bounds ("dpad", viewport));
+            union (ref ret, get_element_logical_bounds ("dpad-base", viewport));
+        }
+
+        foreach (var button in Gamepad.Button.all ()) {
+            if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
+                continue;
+
+            if (!show_hidden && !gamepad.has_button (button))
+                continue;
+
+            var id = button.get_id ();
+
+            union (ref ret, get_element_logical_bounds (id, viewport));
+        }
+
+        foreach (var stick in Gamepad.Stick.all ()) {
+            if (!show_hidden && !gamepad.has_stick (stick))
+                continue;
+
+            var id = stick.get_id ();
+
+            union (ref ret, get_element_logical_bounds (id, viewport));
+            union (ref ret, get_element_logical_bounds (@"$id-base", viewport));
+        }
+
+        return ret;
     }
 
     protected override void measure (
@@ -83,15 +149,28 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         handle.get_intrinsic_size_in_pixels (out image_width, out image_height);
 
         if (orientation == HORIZONTAL) {
-            minimum = 0;
-            natural = (int) Math.ceil (image_width);
-        } else {
-            minimum = 0;
+            var bounds = get_real_bounds ({ 0, 0, image_width, image_height });
 
-            if (for_size < 0)
-                natural = (int) Math.ceil (image_height);
-            else
-                natural = (int) Math.ceil (for_size / image_width * image_height);
+            minimum = 0;
+            natural = (int) Math.ceil (bounds.width);
+        } else {
+            Rsvg.Rectangle viewport = {};
+
+            viewport.x = 0;
+            viewport.y = 0;
+
+            if (for_size < 0) {
+                viewport.width = image_width;
+                viewport.height = image_height;
+            } else {
+                viewport.width = for_size;
+                viewport.height = image_height * (double) for_size / image_width;
+            }
+
+            var bounds = get_real_bounds (viewport);
+
+            minimum = 0;
+            natural = (int) Math.ceil (bounds.height);
         }
 
         minimum_baseline = natural_baseline = -1;
@@ -102,15 +181,15 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
 
         handle.get_intrinsic_size_in_pixels (out image_width, out image_height);
 
+        viewport = get_real_bounds ({ 0, 0, image_width, image_height });
+
         global_scale = double.min (
-            (double) height / image_height,
-            (double) width / image_width
+            (double) height / viewport.height,
+            (double) width / viewport.width
         );
 
-        viewport = {};
-
-        viewport.width = image_width * global_scale;
-        viewport.height = image_height * global_scale;
+        viewport.width *= global_scale;
+        viewport.height *= global_scale;
 
         viewport.x = Math.round ((width - viewport.width) / 2 * scale_factor) / scale_factor;
         viewport.y = Math.round ((height - viewport.height) / 2 * scale_factor) / scale_factor;
