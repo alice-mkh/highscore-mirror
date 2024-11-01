@@ -13,6 +13,7 @@ public class Highscore.PlatformGamepadMapping : Object {
 
     public struct Layer {
         Gamepad.Button button;
+        string name;
         PlatformGamepadMapping mapping;
     }
 
@@ -64,8 +65,8 @@ public class Highscore.PlatformGamepadMapping : Object {
         sticks += mapping;
     }
 
-    public void add_layer (Gamepad.Button button, PlatformGamepadMapping mapping) {
-        Layer layer = { button, mapping };
+    public void add_layer (Gamepad.Button button, string name, PlatformGamepadMapping mapping) {
+        Layer layer = { button, name, mapping };
 
         layers += layer;
     }
