@@ -21,10 +21,12 @@ public class Highscore.OverlayMenu : Adw.Bin {
     private ActionGroup? platform_group;
     private Settings settings;
 
+    private GamepadController controller;
+
     construct {
         settings = new Settings ("app.drey.Highscore");
 
-        var controller = new GamepadController (this);
+        controller = new GamepadController (this);
         gamepad_hint_bar.controller = controller;
 
         settings.bind (
@@ -35,11 +37,12 @@ public class Highscore.OverlayMenu : Adw.Bin {
         controller.navigate.connect (navigate);
         controller.select.connect (select);
         controller.cancel.connect (cancel);
+        controller.left_page.connect (left_page);
+        controller.right_page.connect (right_page);
 
-        controller.select_label = _("Select");
         controller.cancel_label = _("Back");
 
-        root_page = new OverlayMenuPageMenu (null, menu_model);
+        root_page = new OverlayMenuPageMenu (controller, null, menu_model);
 
         root_page.open_submenu.connect (open_submenu);
         root_page.close.connect (() => resume ());
@@ -47,6 +50,8 @@ public class Highscore.OverlayMenu : Adw.Bin {
         page_stack.add_child (root_page);
 
         current_page = root_page;
+
+        connect_page (root_page);
     }
 
     static construct {
@@ -94,6 +99,14 @@ public class Highscore.OverlayMenu : Adw.Bin {
         current_page.cancel ();
     }
 
+    public void left_page () {
+        current_page.left_page ();
+    }
+
+    public void right_page () {
+        current_page.right_page ();
+    }
+
     protected override void map () {
         base.map ();
 
@@ -129,12 +142,20 @@ public class Highscore.OverlayMenu : Adw.Bin {
         return current_page.grab_focus ();
     }
 
-    private void open_submenu (string title, MenuModel model) {
-        var page = new OverlayMenuPageMenu (title, model);
+    private void open_submenu (string title, MenuModel model, string? special) {
+        OverlayMenuPage page;
+
+        if (special == "controls")
+            page = new OverlayMenuPageControls (controller, runner);
+        else
+            page = new OverlayMenuPageMenu (controller, title, model);
+
         var prev_page = current_page;
 
         page.open_submenu.connect (open_submenu);
         page.close.connect (() => {
+            disconnect_page (current_page);
+
             prev_page.add_css_class ("slide-left");
 
             current_page = prev_page;
@@ -142,7 +163,11 @@ public class Highscore.OverlayMenu : Adw.Bin {
 
             page.add_css_class ("slide-right");
             prev_page.remove_css_class ("slide-left");
+
+            connect_page (prev_page);
         });
+
+        disconnect_page (current_page);
 
         page.add_css_class ("slide-right");
         current_page.add_css_class ("slide-left");
@@ -152,9 +177,13 @@ public class Highscore.OverlayMenu : Adw.Bin {
         page_stack.visible_child = current_page;
 
         page.remove_css_class ("slide-right");
+
+        connect_page (page);
     }
 
     public void reset () {
+        disconnect_page (current_page);
+
         root_page.remove_css_class ("slide-left");
         root_page.remove_css_class ("slide-right");
 
@@ -162,6 +191,8 @@ public class Highscore.OverlayMenu : Adw.Bin {
         page_stack.visible_child = current_page;
 
         root_page.reset ();
+
+        connect_page (root_page);
     }
 
     public unowned VariantType? get_action_state_type (string action_name) {
@@ -227,6 +258,22 @@ public class Highscore.OverlayMenu : Adw.Bin {
 
             page_stack.remove (page.get_child ());
         }
+    }
+
+    private void disconnect_page (OverlayMenuPage page) {
+        page.notify["enable-select"].disconnect (update_select_label);
+    }
+
+    private void connect_page (OverlayMenuPage page) {
+        update_select_label (page, null);
+
+        page.notify["enable-select"].connect (update_select_label);
+    }
+
+    private void update_select_label (Object object, ParamSpec? pspec) {
+        var page = object as OverlayMenuPage;
+
+        controller.select_label = (page.enable_select) ? _("Select") : "";
     }
 
     [GtkCallback]

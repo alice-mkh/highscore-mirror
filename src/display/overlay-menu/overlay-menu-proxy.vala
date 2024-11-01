@@ -23,6 +23,8 @@ public class Highscore.OverlayMenuProxy : Adw.Bin {
         controller.navigate.connect (menu.navigate);
         controller.select.connect (menu.select);
         controller.cancel.connect (menu.cancel);
+        controller.left_page.connect (menu.left_page);
+        controller.right_page.connect (menu.right_page);
 
         var shortcut_controller = new Gtk.ShortcutController ();
 

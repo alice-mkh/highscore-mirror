@@ -2,6 +2,7 @@
 <gresources>
   <gresource prefix="/app/drey/Highscore">
     <file preprocess="xml-stripblanks">icons/scalable/actions/anaglyph-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/controller-missing-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-map-button-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-map-down-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-map-horizontal-symbolic.svg</file>
@@ -105,10 +106,12 @@
 
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu.ui</file>
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu-page.ui</file>
+    <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu-page-controls.ui</file>
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu-page-menu.ui</file>
     <file>display/overlay-menu/overlay-menu.css</file>
     <file>display/overlay-menu/overlay-menu-hc.css</file>
 
+    <file preprocess="xml-stripblanks">display/controls-preview.ui</file>
     <file preprocess="xml-stripblanks">display/display-page.ui</file>
     <file preprocess="xml-stripblanks">display/secondary-window.ui</file>
     <file>display/blend.glsl</file>
@@ -122,10 +125,14 @@
     <file preprocess="xml-stripblanks">gamepad/layouts/switch-pro.svg</file>
     <file preprocess="xml-stripblanks">gamepad/layouts/xbox-360.svg</file>
     <file preprocess="xml-stripblanks">gamepad/layouts/xbox-one.svg</file>
-    <file>gamepad/gamepad.css</file>
 
     <file preprocess="xml-stripblanks">gamepad/gamepad-hint-bar.ui</file>
+    <file preprocess="xml-stripblanks">gamepad/gamepad-mapping-preview.ui</file>
     <file preprocess="xml-stripblanks">gamepad/gamepad-mapping-view.ui</file>
+    <file>gamepad/gamepad.css</file>
+
+    <file preprocess="xml-stripblanks">keyboard/keyboard-mapping-preview.ui</file>
+    <file>keyboard/keyboard.css</file>
 
     <file preprocess="xml-stripblanks">library/library-grid-item.ui</file>
     <file preprocess="xml-stripblanks">library/library-page.ui</file>

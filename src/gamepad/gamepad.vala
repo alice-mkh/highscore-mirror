@@ -422,15 +422,24 @@ public class Highscore.Gamepad : Object {
     }
 
     public bool has_dpad () {
-        return has_control ("dpad");
+        if (!has_control ("dpad"))
+            return false;
+
+        return gamepad_type.has_dpad ();
     }
 
     public bool has_button (Button button) {
-        return has_control (button.get_id ());
+        if (!has_control (button.get_id ()))
+            return false;
+
+        return gamepad_type.has_button (button);
     }
 
     public bool has_stick (Stick stick) {
-        return has_control (stick.get_id ());
+        if (!has_control (stick.get_id ()))
+            return false;
+
+        return gamepad_type.has_stick (stick);
     }
 
     public string[] get_missing_controls () {

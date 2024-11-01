@@ -1,0 +1,15 @@
+keyboard-mapping-preview {
+  font-weight: bold;
+}
+
+keyboard-mapping-preview .keycap {
+  font-weight: 800;
+  color: white;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.shortcut-mask-bin {
+  border-radius: 6px;
+}

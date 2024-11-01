@@ -21,7 +21,7 @@
   transform: translateX(150px);
 }
 
-.overlay-menu page clamp {
+.overlay-menu page > scrolledwindow > viewport > clamp {
   padding: 12px;
 }
 

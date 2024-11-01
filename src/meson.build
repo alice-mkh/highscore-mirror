@@ -5,10 +5,12 @@ highscore_sources = [
   'display/overlay-menu/overlay-menu-addin.vala',
   'display/overlay-menu/overlay-menu-media-switcher.vala',
   'display/overlay-menu/overlay-menu-page.vala',
+  'display/overlay-menu/overlay-menu-page-controls.vala',
   'display/overlay-menu/overlay-menu-page-menu.vala',
   'display/overlay-menu/overlay-menu-proxy.vala',
   'display/overlay-menu/overlay-menu-row.vala',
 
+  'display/controls-preview.vala',
   'display/display-page.vala',
   'display/fullscreen-view.vala',
   'display/error-page.vala',
@@ -40,9 +42,13 @@ highscore_sources = [
   'gamepad/gamepad-map-stick-popover.vala',
   'gamepad/gamepad-map-stick-section.vala',
   'gamepad/gamepad-mapping-editor.vala',
+  'gamepad/gamepad-mapping-preview.vala',
   'gamepad/gamepad-mapping-utils.vala',
   'gamepad/gamepad-mapping-view.vala',
   'gamepad/gamepad-type.vala',
+
+  'keyboard/keyboard-mapping-preview.vala',
+  'keyboard/keyboard-utils.vala',
 
   'library/cover-loader.vala',
   'library/database.vala',
@@ -323,6 +329,7 @@ highscore_sources = [
   'widgets/context-menu-bin.vala',
   'widgets/fade-in-spinner.vala',
   'widgets/icon-label.vala',
+  'widgets/mask-bin.vala',
   'widgets/media-switcher.vala',
   'widgets/switch-icon.vala',
 

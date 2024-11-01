@@ -266,6 +266,16 @@
                                     </property>
                                   </object>
                                 </child>
+                                <child type="overlay">
+                                  <object class="GtkRevealer" id="controls_revealer">
+                                    <property name="can-focus" bind-source="controls_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
+                                    <property name="can-target" bind-source="controls_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
+                                    <property name="margin-top" bind-source="view" bind-property="top-inset"/>
+                                    <property name="margin-bottom" bind-source="view" bind-property="bottom-inset"/>
+                                    <property name="transition-type">crossfade</property>
+                                    <property name="transition-duration">200</property>
+                                  </object>
+                                </child>
                               </object>
                             </property>
                           </object>

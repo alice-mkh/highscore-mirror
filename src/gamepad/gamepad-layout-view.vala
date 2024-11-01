@@ -12,6 +12,8 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
     private Rsvg.Rectangle viewport;
     private double global_scale;
 
+    private string[] dimmed_controls;
+
     public bool show_hidden { get; set; }
 
     private bool _show_input;
@@ -259,6 +261,8 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             double left_value = button_animations[Gamepad.Button.LEFT].value;
             double right_value = button_animations[Gamepad.Button.RIGHT].value;
 
+            has_dpad &= !("dpad" in dimmed_controls);
+
             float x_tilt = (float) (right_value - left_value);
             float y_tilt = (float) (up_value - down_value);
 
@@ -286,6 +290,8 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             if (!show_hidden && !has_button)
                 continue;
 
+            has_button &= !(button.get_id () in dimmed_controls);
+
             float scale = (float) Adw.lerp (
                 1,
                 PRESSED_BUTTON_SCALE,
@@ -305,6 +311,8 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             bool has_stick = gamepad.has_stick (stick);
             if (!show_hidden && !has_stick)
                 continue;
+
+            has_stick &= !(stick.get_id () in dimmed_controls);
 
             string id = stick.get_id ();
             string base_id = @"$id-base";
@@ -495,5 +503,11 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             anim.value_to = 0;
             anim.reset ();
         }
+    }
+
+    public void set_dimmed_controls (string[] controls) {
+        dimmed_controls = controls;
+
+        queue_draw ();
     }
 }

@@ -16,8 +16,8 @@ private class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
 
     private GenericSet<string> state_actions;
 
-    public OverlayMenuPageMenu (string? title, MenuModel model) {
-        Object (title: title, model: model);
+    public OverlayMenuPageMenu (GamepadController controller, string? title, MenuModel model) {
+        Object (controller: controller, title: title, model: model);
     }
 
     construct {
@@ -153,7 +153,11 @@ private class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
             var submenu = section_model.get_item_link (i, "submenu");
             if (submenu != null) {
                 row = new OverlayMenuRow (SUBMENU, label);
-                row.activated.connect (() => open_submenu (label, submenu));
+
+                string? special;
+                section_model.get_item_attribute (i, "special", "s", out special);
+
+                row.activated.connect (() => open_submenu (label, submenu, special));
                 listbox.append (row);
             } else {
                 string? action;

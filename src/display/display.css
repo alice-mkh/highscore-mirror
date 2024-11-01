@@ -38,3 +38,33 @@ rumble-indicator {
   -gtk-icon-size: 32px;
   -gtk-icon-shadow: 0 0 3px black;
 }
+
+controls-preview controls-preview-page {
+  transition: transform 200ms ease-out;
+}
+
+controls-preview-page.slide-left:dir(ltr),
+controls-preview-page.slide-right:dir(rtl) {
+  transform: translateX(-150px);
+}
+
+controls-preview-page.slide-right:dir(ltr),
+controls-preview-page.slide-left:dir(rtl) {
+  transform: translateX(150px);
+}
+
+controls-overlay {
+  background: rgb(0 0 0 / 50%);
+  color: white;
+}
+
+controls-overlay actionbar > revealer > box {
+  padding: 12px;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+
+controls-overlay actionbar > revealer > box > * {
+  filter: none;
+}

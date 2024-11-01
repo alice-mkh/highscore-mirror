@@ -1,6 +1,7 @@
 @import url("display/display.css");
 @import url("display/overlay-menu/overlay-menu.css");
 @import url("gamepad/gamepad.css");
+@import url("keyboard/keyboard.css");
 @import url("library/library.css");
 @import url("snapshot/snapshot.css");
 @import url("preferences/preferences.css");
