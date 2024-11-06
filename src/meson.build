@@ -29,6 +29,7 @@ highscore_sources = [
   'gamepad/gamepad.vala',
   'gamepad/gamepad-controller.vala',
   'gamepad/gamepad-hint-bar.vala',
+  'gamepad/gamepad-hint-icon.vala',
   'gamepad/gamepad-layout-view.vala',
   'gamepad/gamepad-manager.vala',
   'gamepad/gamepad-map-button-popover.vala',
