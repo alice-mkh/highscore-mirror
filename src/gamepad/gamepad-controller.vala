@@ -12,6 +12,8 @@ public class Highscore.GamepadController : Object {
     public signal void select ();
     public signal void cancel ();
     public signal void home ();
+    public signal void left_page ();
+    public signal void right_page ();
 
     public Gtk.Widget widget { get; construct; }
 
@@ -34,6 +36,8 @@ public class Highscore.GamepadController : Object {
         SELECT,
         CANCEL,
         HOME,
+        L,
+        R
     }
 
     private const int N_BUTTONS = 3;
@@ -171,6 +175,22 @@ public class Highscore.GamepadController : Object {
             data.button_pressed[Button.HOME] = true;
             return;
         }
+
+        if (button == L) {
+            var data = find_player_data (gamepad);
+            if (!get_button_pressed (L))
+                left_page ();
+            data.button_pressed[Button.L] = true;
+            return;
+        }
+
+        if (button == R) {
+            var data = find_player_data (gamepad);
+            if (!get_button_pressed (R))
+                right_page ();
+            data.button_pressed[Button.R] = true;
+            return;
+        }
     }
 
     private void button_released_cb (Gamepad gamepad, Gamepad.Button button) {
@@ -213,6 +233,18 @@ public class Highscore.GamepadController : Object {
 
             if (!get_button_pressed (HOME))
                 home ();
+            return;
+        }
+
+        if (button == L) {
+            var data = find_player_data (gamepad);
+            data.button_pressed[Button.L] = false;
+            return;
+        }
+
+        if (button == R) {
+            var data = find_player_data (gamepad);
+            data.button_pressed[Button.R] = false;
             return;
         }
 
