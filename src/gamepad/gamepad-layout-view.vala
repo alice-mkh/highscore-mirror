@@ -14,25 +14,33 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
 
     public bool show_hidden { get; set; }
 
+    private bool _show_input;
+    public bool show_input {
+        get { return _show_input; }
+        set {
+            if (gamepad != null && show_input)
+                unregister_input ();
+
+            _show_input = value;
+
+            if (gamepad != null && show_input)
+                register_input ();
+
+            queue_draw ();
+        }
+    }
+
     private Gamepad? _gamepad;
     public Gamepad gamepad {
         get { return _gamepad; }
         set {
-            if (gamepad != null) {
-                gamepad.button_pressed.disconnect (button_changed);
-                gamepad.button_released.disconnect (button_changed);
-                gamepad.stick_moved.disconnect (queue_draw);
-                gamepad.missing_changed.disconnect (queue_draw);
-            }
+            if (gamepad != null && show_input)
+                unregister_input ();
 
             _gamepad = value;
 
-            if (gamepad != null) {
-                gamepad.button_pressed.connect (button_changed);
-                gamepad.button_released.connect (button_changed);
-                gamepad.stick_moved.connect (queue_draw);
-                gamepad.missing_changed.connect (queue_draw);
-            }
+            if (gamepad != null && show_input)
+                register_input ();
         }
     }
 
@@ -65,6 +73,11 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
 
     static construct {
         set_css_name ("gamepad-layout-view");
+    }
+
+    ~GamepadLayoutView () {
+        if (gamepad != null && show_input)
+            unregister_input ();
     }
 
     protected override Gtk.SizeRequestMode get_request_mode () {
@@ -293,10 +306,16 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             if (!show_hidden && !has_stick)
                 continue;
 
-            float x = (float) gamepad.get_stick_x (stick);
-            float y = (float) gamepad.get_stick_y (stick);
             string id = stick.get_id ();
             string base_id = @"$id-base";
+            float x, y;
+
+            if (show_input) {
+                x = (float) gamepad.get_stick_x (stick);
+                y = (float) gamepad.get_stick_y (stick);
+            } else {
+                x = y = 0;
+            }
 
             try {
                 Rsvg.Rectangle base_rect, rect;
@@ -453,6 +472,28 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
                 stick_clicked (stick, center_x, center_y);
                 return;
             }
+        }
+    }
+
+    private void register_input () {
+        gamepad.button_pressed.connect (button_changed);
+        gamepad.button_released.connect (button_changed);
+        gamepad.stick_moved.connect (queue_draw);
+        gamepad.missing_changed.connect (queue_draw);
+    }
+
+    private void unregister_input () {
+        gamepad.button_pressed.disconnect (button_changed);
+        gamepad.button_released.disconnect (button_changed);
+        gamepad.stick_moved.disconnect (queue_draw);
+        gamepad.missing_changed.disconnect (queue_draw);
+
+        foreach (var button in Gamepad.Button.all ()) {
+            var anim = button_animations[button];
+
+            anim.pause ();
+            anim.value_to = 0;
+            anim.reset ();
         }
     }
 }

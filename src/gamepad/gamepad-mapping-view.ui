@@ -33,6 +33,7 @@
           <object class="AdwPreferencesGroup">
             <child>
               <object class="HighscoreGamepadLayoutView" id="layout_view">
+                <property name="show-input">True</property>
                 <property name="show-hidden">True</property>
                 <property name="vexpand">True</property>
                 <property name="height-request">350</property>
