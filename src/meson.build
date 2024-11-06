@@ -5,6 +5,7 @@ highscore_sources = [
   'display/overlay-menu/overlay-menu-addin.vala',
   'display/overlay-menu/overlay-menu-media-switcher.vala',
   'display/overlay-menu/overlay-menu-page.vala',
+  'display/overlay-menu/overlay-menu-page-menu.vala',
   'display/overlay-menu/overlay-menu-proxy.vala',
   'display/overlay-menu/overlay-menu-row.vala',
 

@@ -13,7 +13,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
     public MenuModel menu_model { get; set; }
 
     private OverlayMenuPage current_page;
-    private OverlayMenuPage root_page;
+    private OverlayMenuPageMenu root_page;
 
     private OverlayMenuAddin platform_addin;
 
@@ -39,7 +39,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
         controller.select_label = _("Select");
         controller.cancel_label = _("Back");
 
-        root_page = new OverlayMenuPage (null, menu_model);
+        root_page = new OverlayMenuPageMenu (null, menu_model);
 
         root_page.open_submenu.connect (open_submenu);
         root_page.close.connect (() => resume ());
@@ -130,7 +130,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
     }
 
     private void open_submenu (string title, MenuModel model) {
-        var page = new OverlayMenuPage (title, model);
+        var page = new OverlayMenuPageMenu (title, model);
         var prev_page = current_page;
 
         page.open_submenu.connect (open_submenu);
