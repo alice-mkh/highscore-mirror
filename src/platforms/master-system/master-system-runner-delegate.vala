@@ -2,8 +2,13 @@
 
 public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
     private bool enable_fm_audio;
+    private uint n_players;
 
     public override async void after_load () throws Error {
+        var proxy = runner.platform_proxy as Proxy;
+
+        n_players = yield proxy.get_players ();
+
         yield reset_fm_audio ();
     }
 
@@ -33,6 +38,10 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
         var platform_metadata = metadata as SnapshotMetadata;
 
         platform_metadata.enable_fm_audio = enable_fm_audio;
+    }
+
+    public override uint get_n_players () {
+        return n_players;
     }
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {

@@ -2,5 +2,6 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 public interface Highscore.Sg1000.Proxy : Object {
+    public abstract async uint get_players () throws Error;
     public abstract async void press_pause () throws Error;
 }

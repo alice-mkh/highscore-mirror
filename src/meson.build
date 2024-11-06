@@ -158,6 +158,7 @@ highscore_sources = [
   'platforms/pc-engine/pc-engine-controls.vala',
   'platforms/pc-engine/pc-engine-parser.vala',
   'platforms/pc-engine/pc-engine-properties.vala',
+  'platforms/pc-engine/pc-engine-proxy.vala',
   'platforms/pc-engine/pc-engine-runner-delegate.vala',
   'platforms/pc-engine/pc-engine-screen-set.vala',
 
@@ -177,6 +178,8 @@ highscore_sources = [
   'platforms/playstation/playstation-screen-set.vala',
 
   'platforms/sega-genesis/sega-genesis-controls.vala',
+  'platforms/sega-genesis/sega-genesis-proxy.vala',
+  'platforms/sega-genesis/sega-genesis-runner-delegate.vala',
   'platforms/sega-genesis/sega-genesis-screen-set.vala',
 
   'platforms/sega-saturn/sega-saturn-controls.vala',
@@ -193,6 +196,8 @@ highscore_sources = [
   'platforms/sg-1000/sg-1000-screen-set.vala',
 
   'platforms/super-nes/super-nes-controls.vala',
+  'platforms/super-nes/super-nes-proxy.vala',
+  'platforms/super-nes/super-nes-runner-delegate.vala',
   'platforms/super-nes/super-nes-screen-set.vala',
 
   'platforms/virtual-boy/virtual-boy-controls.vala',

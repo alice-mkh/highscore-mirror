@@ -3,6 +3,7 @@
 public class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
     public bool six_button_controller { get; set; }
 
+    private uint n_players;
     private Settings settings;
 
     construct {
@@ -32,6 +33,14 @@ public class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
+        var proxy = runner.platform_proxy as Proxy;
+
+        n_players = yield proxy.get_players ();
+
         update_pad_mode ();
+    }
+
+    public override uint get_n_players () {
+        return n_players;
     }
 }

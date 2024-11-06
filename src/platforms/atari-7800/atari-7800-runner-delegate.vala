@@ -3,6 +3,7 @@
 public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
     private Hs.Atari7800Controller controllers[2];
     private Hs.Atari7800Difficulty difficulty[2];
+    private uint n_players;
 
     public Hs.Atari7800Difficulty left_difficulty {
         get { return difficulty[0]; }
@@ -42,6 +43,8 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
             runner.uses_pointer = true;
             runner.set_cursor (Highscore.ScreenSet.DEFAULT_SCREEN, CROSSHAIR);
         }
+
+        n_players = (controllers[1] == NONE) ? 1 : 2;
 
         left_difficulty = yield proxy.get_default_difficulty (0);
         right_difficulty = yield proxy.get_default_difficulty (1);
@@ -93,6 +96,10 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
     public override void drag_end (double x, double y) {
         if (controllers[0] == LIGHTGUN || controllers[1] == LIGHTGUN)
             set_lightgun_state (false, x, y);
+    }
+
+    public override uint get_n_players () {
+        return n_players;
     }
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {

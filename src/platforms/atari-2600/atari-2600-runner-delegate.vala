@@ -46,6 +46,8 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
+    private uint n_players;
+
     public override async void after_load () throws Error {
         var proxy = runner.platform_proxy as Proxy;
 
@@ -67,6 +69,13 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
 
         if (right_controller == PADDLES)
             runner.set_controller_type (port++, right_type);
+
+        n_players = (left_controller == PADDLES) ? 2 : 1;
+
+        if (right_controller == PADDLES)
+            n_players += 2;
+        else if (right_controller != NONE)
+            n_players++;
 
         tv_type = COLOR;
         left_difficulty = yield proxy.get_default_difficulty (0);
@@ -112,6 +121,10 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
         platform_metadata.tv_type = tv_type;
         platform_metadata.left_difficulty = left_difficulty;
         platform_metadata.right_difficulty = right_difficulty;
+    }
+
+    public override uint get_n_players () {
+        return n_players;
     }
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {

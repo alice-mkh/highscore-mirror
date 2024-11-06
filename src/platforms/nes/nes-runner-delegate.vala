@@ -2,6 +2,7 @@
 
 public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
     private Hs.NesAccessory accessory;
+    private uint n_players;
 
     public bool has_mic { get; private set; }
     public Hs.NesMicLevel mic_level { get; set; default = QUIET; }
@@ -16,6 +17,8 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override async void after_load () throws Error {
         var proxy = runner.platform_proxy as Proxy;
+
+        n_players = yield proxy.get_players ();
 
         accessory = yield proxy.get_accessory ();
 
@@ -70,6 +73,10 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         default:
             assert_not_reached ();
         }
+    }
+
+    public override uint get_n_players () {
+        return n_players;
     }
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {

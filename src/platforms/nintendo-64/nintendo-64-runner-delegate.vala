@@ -2,6 +2,7 @@
 
 public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings settings;
+    private uint n_players;
 
     private Hs.Nintendo64Pak paks[4];
     public Hs.Nintendo64Pak pak1 {
@@ -42,7 +43,9 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
 
         var metadata = runner.game.metadata as Metadata;
 
-        for (uint p = 0; p < metadata.players; p++) {
+        n_players = metadata.players;
+
+        for (uint p = 0; p < n_players; p++) {
             var name = @"pak$(p + 1)";
             if (settings.get_user_value (name) == null) {
                 var pak = Pak.get_auto_for_game (runner.game, p);
@@ -60,13 +63,10 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     private void controller_changed_cb (uint player) {
-        var metadata = runner.game.metadata as Metadata;
-
-        if (player >= metadata.players || !runner.running)
+        if (player >= n_players || !runner.running)
             return;
 
         var manager = ControllerManager.get_instance ();
-
         var proxy = runner.platform_proxy as Proxy;
 
         var type = manager.get_controller_type (player);
@@ -82,15 +82,13 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
-        var metadata = runner.game.metadata as Metadata;
-
         var manager = ControllerManager.get_instance ();
+        var proxy = runner.platform_proxy as Proxy;
 
         for (uint p = 0; p < Hs.NINTENDO_64_MAX_PLAYERS; p++) {
             ControllerManager.ControllerType type;
 
-            if (p < metadata.players)
+            if (p < n_players)
                 type = manager.get_controller_type (p);
             else
                 type = NONE;
@@ -104,5 +102,9 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
                 runner.set_rumble_enabled (p, pak == RUMBLE_PAK);
             }
         }
+    }
+
+    public override uint get_n_players () {
+        return n_players;
     }
 }

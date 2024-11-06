@@ -521,4 +521,8 @@ public class Highscore.Runner : Object {
     public void get_rumble_indicator (int i, out double strong_magnitude, out double weak_magnitude) {
         input_handler.get_rumble_indicator (i, out strong_magnitude, out weak_magnitude);
     }
+
+    public uint get_n_players () {
+        return delegate.get_n_players ();
+    }
 }

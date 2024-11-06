@@ -47,6 +47,11 @@ namespace Highscore {
                 return connection.register_object<Nintendo64.Server> (
                     @"$path$name", server
                 );
+            case PC_ENGINE:
+                var server = Object.new (typeof (PcEngine.Server), runner: runner, core: core, null) as PcEngine.Server;
+                return connection.register_object<PcEngine.Server> (
+                    @"$path$name", server
+                );
             case PC_ENGINE_CD:
                 var server = Object.new (typeof (PcEngineCd.Server), runner: runner, core: core, null) as PcEngineCd.Server;
                 return connection.register_object<PcEngineCd.Server> (
@@ -62,9 +67,19 @@ namespace Highscore {
                 return connection.register_object<SegaSaturn.Server> (
                     @"$path$name", server
                 );
+            case SEGA_GENESIS:
+                var server = Object.new (typeof (SegaGenesis.Server), runner: runner, core: core, null) as SegaGenesis.Server;
+                return connection.register_object<SegaGenesis.Server> (
+                    @"$path$name", server
+                );
             case SG1000:
                 var server = Object.new (typeof (Sg1000.Server), runner: runner, core: core, null) as Sg1000.Server;
                 return connection.register_object<Sg1000.Server> (
+                    @"$path$name", server
+                );
+            case SUPER_NES:
+                var server = Object.new (typeof (SuperNes.Server), runner: runner, core: core, null) as SuperNes.Server;
+                return connection.register_object<SuperNes.Server> (
                     @"$path$name", server
                 );
             default:
@@ -110,6 +125,10 @@ namespace Highscore {
                 return yield connection.get_proxy<Nintendo64.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
+            case PC_ENGINE:
+                return yield connection.get_proxy<PcEngine.Proxy> (
+                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
+                );
             case PC_ENGINE_CD:
                 return yield connection.get_proxy<PcEngineCd.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
@@ -118,12 +137,20 @@ namespace Highscore {
                 return yield connection.get_proxy<PlayStation.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
+            case SEGA_GENESIS:
+                return yield connection.get_proxy<SegaGenesis.Proxy> (
+                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
+                );
             case SEGA_SATURN:
                 return yield connection.get_proxy<SegaSaturn.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case SG1000:
                 return yield connection.get_proxy<Sg1000.Proxy> (
+                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
+                );
+            case SUPER_NES:
+                return yield connection.get_proxy<SuperNes.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             default:
