@@ -16,7 +16,7 @@ public class Highscore.Gamepad : Object {
     public enum Button {
         UP, DOWN, LEFT, RIGHT, NORTH, SOUTH, WEST, EAST,
         SELECT, START, L, R, L2, R2, L3, R3, L4, R4, L5, R5,
-        HOME, TOUCHPAD, MISC1, MISC2, MISC3, MISC4, MISC5, MISC6;
+        HOME, MISC1, MISC2, MISC3, MISC4, MISC5, MISC6, TOUCHPAD;
 
         public string get_id () {
             return BUTTON_DATA[this].id;
@@ -34,7 +34,7 @@ public class Highscore.Gamepad : Object {
             return {
                 UP, DOWN, LEFT, RIGHT, NORTH, SOUTH, WEST, EAST,
                 SELECT, START, L, R, L2, R2, L3, R3, L4, R4, L5, R5,
-                HOME, TOUCHPAD, MISC1, MISC2, MISC3, MISC4, MISC5, MISC6,
+                HOME, MISC1, MISC2, MISC3, MISC4, MISC5, MISC6, TOUCHPAD,
             };
         }
 
