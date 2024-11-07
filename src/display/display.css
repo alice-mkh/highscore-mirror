@@ -54,7 +54,7 @@ controls-preview-page.slide-left:dir(rtl) {
 }
 
 controls-overlay {
-  background: rgb(0 0 0 / 50%);
+  background: rgb(0 0 0 / 75%);
   color: white;
 }
 
