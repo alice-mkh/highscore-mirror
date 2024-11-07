@@ -25,7 +25,6 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         if (accessory == ZAPPER) {
             runner.uses_pointer = true;
             runner.set_cursor (Highscore.ScreenSet.DEFAULT_SCREEN, CROSSHAIR);
-            runner.set_controller_type (0, "zapper");
         }
 
         if (accessory == PADDLE)
