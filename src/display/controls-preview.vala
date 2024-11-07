@@ -140,7 +140,7 @@ public class Highscore.ControlsPreview : Adw.Bin {
             preview.controller_type = runner.get_controller_type (i);
 
             var page = stack.add (preview);
-            page.name = @"player-$(i+1)";
+            page.name = @"player-$(i + 1)";
             page.title = _("Player %u").printf (i + 1);
 
             if (i > 0)
