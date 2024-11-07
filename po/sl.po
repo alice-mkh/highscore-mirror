@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-11-01 18:55+0000\n"
-"PO-Revision-Date: 2024-11-01 19:57+0100\n"
+"POT-Creation-Date: 2024-11-07 16:20+0000\n"
+"PO-Revision-Date: 2024-11-07 18:54+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -487,13 +487,13 @@ msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:88
+#: src/platforms/platform-register.vala:90
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:363
+#: src/platforms/platform-register.vala:377
 msgid "Famicom Disk System"
 msgstr "Sistem Famicom"
 
@@ -502,31 +502,31 @@ msgstr "Sistem Famicom"
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
 #: src/platforms/game-boy/game-boy-properties.ui:30
-#: src/platforms/platform-register.vala:116
+#: src/platforms/platform-register.vala:119
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
-#: src/platforms/platform-register.vala:135
+#: src/platforms/platform-register.vala:138
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:148
+#: src/platforms/platform-register.vala:151
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:15
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:160
+#: src/platforms/platform-register.vala:163
 msgid "Master System"
 msgstr "Master System"
 
 #: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:174
+#: src/platforms/platform-register.vala:178
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -534,42 +534,42 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:193
+#: src/platforms/platform-register.vala:197
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:210
+#: src/platforms/platform-register.vala:215
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:19
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
-#: src/platforms/platform-register.vala:225
+#: src/platforms/platform-register.vala:231
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:241
+#: src/platforms/platform-register.vala:247
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:376
+#: src/platforms/platform-register.vala:391
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:285
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:303
+#: src/platforms/platform-register.vala:314
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -578,19 +578,37 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:319
+#: src/platforms/platform-register.vala:331
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:330
+#: src/platforms/platform-register.vala:344
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:343
+#: src/platforms/platform-register.vala:357
 msgid "WonderSwan"
 msgstr "WonderSwan"
+
+#: src/display/controls-preview.vala:23 src/display/controls-preview.vala:136
+#: src/display/controls-preview.vala:144
+#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
+#: src/preferences/preferences-controller-row.vala:21
+#, c-format
+msgid "Player %u"
+msgstr "Igralec %u"
+
+#: src/display/controls-preview.vala:92
+#: src/preferences/preferences-controller-row.vala:56
+#: src/controller-manager.vala:43
+msgid "Keyboard"
+msgstr "Tipkovnica"
+
+#: src/display/controls-preview.vala:101
+msgid "No Controller"
+msgstr "Brez krmilnika"
 
 #: src/display/display-page.ui:91 src/display/display-page.ui:157
 #: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:15
@@ -598,7 +616,7 @@ msgid "Library"
 msgstr "Knjižnica"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
-#: src/display/overlay-menu/overlay-menu.vala:40
+#: src/display/overlay-menu/overlay-menu.vala:43
 #: src/gamepad/gamepad-type.vala:65 src/library/library-page.vala:708
 #: src/library/library-page.vala:711
 msgid "Back"
@@ -618,40 +636,40 @@ msgstr "Obnovi"
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
-#: src/display/display-page.ui:317 src/display/display-page.ui:351
+#: src/display/display-page.ui:327 src/display/display-page.ui:361
 msgid "_Reset"
 msgstr "Po_nastavi"
 
-#: src/display/display-page.ui:322 src/display/display-page.ui:356
+#: src/display/display-page.ui:332 src/display/display-page.ui:366
 msgid "_Snapshots"
 msgstr "_Zajemi zaslonske slike"
 
-#: src/display/display-page.ui:329 src/display/display-page.ui:363
+#: src/display/display-page.ui:339 src/display/display-page.ui:373
 #: src/display/secondary-window.ui:170
 msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
-#: src/display/display-page.ui:336 src/display/display-page.ui:370
+#: src/display/display-page.ui:346 src/display/display-page.ui:380
 #: src/library/library-grid-item.ui:54
 msgid "_Properties"
 msgstr "_Lastnosti"
 
-#: src/display/display-page.ui:343 src/display/display-page.ui:383
+#: src/display/display-page.ui:353 src/display/display-page.ui:393
 #: src/library/library-page.ui:320 src/standalone-window.ui:92
 msgid "_Preferences"
 msgstr "_Možnosti"
 
-#: src/display/display-page.ui:377 src/library/library-page.ui:308
+#: src/display/display-page.ui:387 src/library/library-page.ui:308
 #: src/standalone-window.ui:86
 msgid "_Open Game"
 msgstr "_Odpri igro"
 
-#: src/display/display-page.ui:387 src/library/library-page.ui:324
+#: src/display/display-page.ui:397 src/library/library-page.ui:324
 #: src/standalone-window.ui:96
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: src/display/display-page.ui:391 src/library/library-page.ui:328
+#: src/display/display-page.ui:401 src/library/library-page.ui:328
 #: src/standalone-window.ui:100
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
@@ -728,14 +746,13 @@ msgstr "%s (%s)"
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/overlay-menu/overlay-menu.vala:39
+#: src/display/overlay-menu/overlay-menu.vala:276
 #: src/gamepad/gamepad-type.vala:109 src/library/library-page.vala:704
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
 #: src/platforms/game-boy/game-boy-controls.vala:22
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:28
 #: src/platforms/nes/nes-controls.vala:26
-#: src/platforms/nes/nes-controls.vala:60
-#: src/platforms/nes/nes-controls.vala:91
+#: src/platforms/nes/nes-controls.vala:74
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:30
 #: src/platforms/super-nes/super-nes-controls.vala:32
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:36
@@ -751,19 +768,27 @@ msgid "R_eset"
 msgstr "P_onastavi"
 
 #: src/display/overlay-menu/overlay-menu.ui:41
+msgid "Con_trols"
+msgstr "Kon_trolniki"
+
+#: src/display/overlay-menu/overlay-menu.ui:47
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
 msgid "_Save"
 msgstr "_Shrani"
 
-#: src/display/overlay-menu/overlay-menu.ui:45
+#: src/display/overlay-menu/overlay-menu.ui:51
 #: src/snapshot/snapshot-list.ui:146
 msgid "_Load"
 msgstr "_Naloži"
 
-#: src/display/overlay-menu/overlay-menu.ui:54
+#: src/display/overlay-menu/overlay-menu.ui:60
 #: src/welcome/welcome-finish-page.ui:13
 msgid "_Close"
 msgstr "_Zapri"
+
+#: src/display/overlay-menu/overlay-menu-page-controls.ui:29
+msgid "Controls"
+msgstr "Kontrolniki"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
@@ -811,6 +836,15 @@ msgstr "Pritisni"
 msgid "Press the stick"
 msgstr "Pritisnite palico"
 
+#: src/gamepad/gamepad-mapping-preview.vala:353
+msgid "Open Menu"
+msgstr "Odpri meni"
+
+#: src/gamepad/gamepad-mapping-preview.vala:450
+#, fuzzy
+msgid "Face Buttons"
+msgstr "Obrazni gumbi"
+
 #: src/gamepad/gamepad-mapping-view.ui:18
 msgid "Type"
 msgstr "Vrsta"
@@ -823,11 +857,11 @@ msgstr "Preobrni krmarjenje"
 msgid "Swap select and cancel buttons"
 msgstr "Zamenjaj gumba za izbor in preklic"
 
-#: src/gamepad/gamepad-mapping-view.ui:48
+#: src/gamepad/gamepad-mapping-view.ui:49
 msgid "Click on the controls to remap them"
 msgstr "Kliknite kontrolnike, da jih preslikate"
 
-#: src/gamepad/gamepad-mapping-view.ui:58
+#: src/gamepad/gamepad-mapping-view.ui:59
 msgid "Connect the gamepad to remap controls"
 msgstr "Priključite igralno konzolo za preslikavo kontrolnikov"
 
@@ -868,8 +902,7 @@ msgstr "Y"
 #: src/platforms/game-boy/game-boy-controls.vala:23
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:29
 #: src/platforms/nes/nes-controls.vala:27
-#: src/platforms/nes/nes-controls.vala:61
-#: src/platforms/nes/nes-controls.vala:92
+#: src/platforms/nes/nes-controls.vala:75
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:45
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:31
 #: src/platforms/super-nes/super-nes-controls.vala:33
@@ -1088,7 +1121,7 @@ msgstr "Deli"
 msgid "Options"
 msgstr "Možnosti"
 
-#: src/gamepad/gamepad-type.vala:195 src/platforms/platform-register.vala:261
+#: src/gamepad/gamepad-type.vala:195 src/platforms/platform-register.vala:268
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1360,7 +1393,7 @@ msgstr "Gumb"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:56
 #: src/platforms/atari-2600/atari-2600-controls.vala:83
-#: src/platforms/nes/nes-controls.vala:85
+#: src/platforms/nes/nes-controls.vala:68
 msgid "Button"
 msgstr "Gumb"
 
@@ -1470,8 +1503,8 @@ msgstr "Gumb za ponastavitev"
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:24
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:73
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:122
-#: src/platforms/master-system/master-system-runner-delegate.vala:41
-#: src/platforms/sg-1000/sg-1000-runner-delegate.vala:7
+#: src/platforms/master-system/master-system-runner-delegate.vala:50
+#: src/platforms/sg-1000/sg-1000-runner-delegate.vala:19
 msgid "Pause"
 msgstr "Premor"
 
@@ -1795,19 +1828,19 @@ msgid "Zapper"
 msgstr "Zapper"
 
 #. Arkanoid paddle controller
-#: src/platforms/nes/nes-controls.vala:79
-#: src/platforms/nes/nes-controls.vala:81
+#: src/platforms/nes/nes-controls.vala:62
+#: src/platforms/nes/nes-controls.vala:64
 msgid "Paddle"
 msgstr "Veslo"
 
 #. global
-#: src/platforms/nes/nes-controls.vala:117
+#: src/platforms/nes/nes-controls.vala:100
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:68
 #: src/platforms/wonderswan/wonderswan-controls.vala:128
 msgid "Shortcuts"
 msgstr "Tipkovne bližnjice"
 
-#: src/platforms/nes/nes-controls.vala:118
+#: src/platforms/nes/nes-controls.vala:101
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:74
 msgid "Toggle Mic"
 msgstr "Preklopi mikrofon"
@@ -1857,12 +1890,6 @@ msgstr "Rumble Pak"
 #: src/platforms/nintendo-64/nintendo-64-properties.ui:9
 msgid "Accessories"
 msgstr "Pripomočki"
-
-#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
-#: src/preferences/preferences-controller-row.vala:21
-#, c-format
-msgid "Player %u"
-msgstr "Igralec %u"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
 #: src/platforms/super-nes/super-nes-controls.vala:20
@@ -2017,18 +2044,18 @@ msgstr "Gumb D1"
 msgid "R2 Button"
 msgstr "Gumb D2"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:12
-#: src/platforms/playstation/playstation-runner-delegate.vala:33
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:12
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:33
+#: src/platforms/playstation/playstation-runner-delegate.vala:24
+#: src/platforms/playstation/playstation-runner-delegate.vala:45
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:24
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:45
 #, c-format
 msgid "Disc %u"
 msgstr "Disk %u"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:14
-#: src/platforms/playstation/playstation-runner-delegate.vala:35
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:14
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:35
+#: src/platforms/playstation/playstation-runner-delegate.vala:26
+#: src/platforms/playstation/playstation-runner-delegate.vala:47
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:26
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:47
 msgid "Switch Disc"
 msgstr "Preklopi disk"
 
@@ -2159,7 +2186,7 @@ msgstr "Zasukaj v ležečo"
 msgid "Rotate to Portrait"
 msgstr "Zasukaj v pokončno"
 
-#: src/platforms/platform-register.vala:101
+#: src/platforms/platform-register.vala:104
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
@@ -2167,7 +2194,7 @@ msgstr "Atari Lynx"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:201
+#: src/platforms/platform-register.vala:206
 msgid "nes"
 msgstr "nes"
 
@@ -2175,22 +2202,17 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:249
+#: src/platforms/platform-register.vala:256
 msgid "turbografx-16"
 msgstr "Turbografx-16"
 
-#: src/platforms/platform-register.vala:288
+#: src/platforms/platform-register.vala:298
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: src/preferences/preferences-controller-row.vala:54
 msgid "Auto"
 msgstr "Samodejna"
-
-#: src/preferences/preferences-controller-row.vala:56
-#: src/controller-manager.vala:43
-msgid "Keyboard"
-msgstr "Tipkovnica"
 
 #: src/preferences/preferences-dialog.ui:6
 #: src/preferences/preferences-dialog.ui:15
