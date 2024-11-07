@@ -62,7 +62,7 @@
     </section>
     <section>
       <submenu>
-        <attribute name="label" translatable="yes">Con_trols</attribute>
+        <attribute name="label" translatable="yes">Show Con_trols</attribute>
         <attribute name="special">controls</attribute>
       </submenu>
     </section>

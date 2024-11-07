@@ -58,6 +58,24 @@ controls-overlay {
   color: white;
 }
 
+controls-overlay .suggested-action-mask {
+  border-radius: 99px;
+}
+
+controls-overlay .suggested-action-mask .suggested-action {
+  background: transparent;
+  color: black;
+}
+
+controls-overlay .suggested-action-mask .suggested-action:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+controls-overlay .suggested-action-mask .suggested-action:active,
+controls-overlay .suggested-action-mask .suggested-action.keyboard-activating {
+  background: rgb(255 255 255 / 20%);
+}
+
 controls-overlay actionbar > revealer > box {
   padding: 12px;
   background: none;

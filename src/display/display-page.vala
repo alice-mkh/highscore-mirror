@@ -18,6 +18,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     [GtkChild]
     private unowned OverlayMenu overlay_menu;
     [GtkChild]
+    private unowned Gtk.Revealer controls_revealer;
+    [GtkChild]
     private unowned FullscreenView fullscreen_view;
     [GtkChild]
     private unowned Gtk.Overlay main_overlay;
@@ -77,6 +79,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
         view.bind_property ("top-inset",    menu_revealer, "margin-top",    SYNC_CREATE);
         view.bind_property ("bottom-inset", menu_revealer, "margin-bottom", SYNC_CREATE);
+
+        view.bind_property ("top-inset",    controls_revealer, "margin-top",    SYNC_CREATE);
+        view.bind_property ("bottom-inset", controls_revealer, "margin-bottom", SYNC_CREATE);
 
         settings = new Settings ("app.drey.Highscore");
 
@@ -422,6 +427,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             self.show_snapshots ();
         });
 
+        install_action ("game.show-controls", null, widget => {
+            var self = widget as DisplayPage;
+
+            self.show_controls ();
+        });
+
         install_action ("game.screenshot", null, widget => {
             var self = widget as DisplayPage;
 
@@ -667,7 +678,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private bool get_is_active () {
         assert (get_root () is Adw.ApplicationWindow);
 
-        if (snapshots_open || menu_revealer.reveal_child)
+        if (snapshots_open || menu_revealer.reveal_child || controls_revealer.reveal_child)
             return false;
 
         if (!settings.get_boolean ("pause-when-inactive"))
@@ -732,6 +743,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private void menu_revealed_cb () {
         if (!menu_revealer.child_revealed)
             overlay_menu.reset ();
+    }
+
+    [GtkCallback]
+    private void controls_revealed_cb () {
+        if (!controls_revealer.child_revealed)
+            controls_revealer.child = null;
     }
 
     private void inhibit (Gtk.ApplicationInhibitFlags flags) {
@@ -808,6 +825,23 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         snapshots_open = true;
 
         snapshot_list.grab_focus ();
+    }
+
+    private void show_controls () {
+        close_menu ();
+
+        var overlay = new ControlsOverlay (runner);
+        overlay.dismiss.connect (() => {
+            controls_revealer.reveal_child = false;
+            update_active ();
+            view.grab_focus ();
+        });
+
+        controls_revealer.child = overlay;
+        controls_revealer.reveal_child = true;
+
+        update_active ();
+        overlay.grab_focus ();
     }
 
     private void update_compact () {

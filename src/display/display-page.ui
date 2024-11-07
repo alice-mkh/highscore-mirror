@@ -257,6 +257,15 @@
                                 </property>
                               </object>
                             </child>
+                            <child type="overlay">
+                              <object class="GtkRevealer" id="controls_revealer">
+                                <property name="can-focus" bind-source="controls_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
+                                <property name="can-target" bind-source="controls_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
+                                <property name="transition-type">crossfade</property>
+                                <property name="transition-duration">200</property>
+                                <signal name="notify::child-revealed" handler="controls_revealed_cb"/>
+                              </object>
+                            </child>
                           </object>
                         </property>
                       </object>
@@ -315,6 +324,13 @@
     </section>
     <section>
       <item>
+        <attribute name="label" translatable="yes">Show Con_trols</attribute>
+        <attribute name="action">game.show-controls</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
         <attribute name="label" translatable="yes">_Screenshot</attribute>
         <attribute name="action">game.screenshot</attribute>
         <attribute name="hidden-when">action-disabled</attribute>
@@ -344,6 +360,13 @@
       <item>
         <attribute name="label" translatable="yes">_Snapshots</attribute>
         <attribute name="action">game.snapshots</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Show Con_trols</attribute>
+        <attribute name="action">game.show-controls</attribute>
         <attribute name="hidden-when">action-disabled</attribute>
       </item>
     </section>
