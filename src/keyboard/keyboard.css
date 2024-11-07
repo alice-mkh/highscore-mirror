@@ -13,3 +13,35 @@ keyboard-mapping-preview .keycap {
 .shortcut-mask-bin {
   border-radius: 6px;
 }
+
+.keyboard-hint {
+  min-height: 34px;
+  padding: 0 5px;
+  border-spacing: 6px;
+  -gtk-icon-size: 24px;
+}
+
+.keyboard-hint > box {
+  border-spacing: 6px;
+}
+
+.keyboard-hint shortcut > label {
+  min-height: 0;
+  padding: 0 6px;
+}
+
+.keyboard-hint shortcut {
+  min-height: 24px;
+}
+
+.keyboard-hint mask-bin {
+  border-radius: 6px;
+}
+
+.keyboard-hint > box > label:dir(ltr) {
+  margin-right: 3px;
+}
+
+.keyboard-hint > box > label:dir(rtl) {
+  margin-right: 3px;
+}

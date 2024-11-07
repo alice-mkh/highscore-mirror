@@ -131,6 +131,7 @@
     <file preprocess="xml-stripblanks">gamepad/gamepad-mapping-view.ui</file>
     <file>gamepad/gamepad.css</file>
 
+    <file preprocess="xml-stripblanks">keyboard/keyboard-hint-bar.ui</file>
     <file preprocess="xml-stripblanks">keyboard/keyboard-mapping-preview.ui</file>
     <file>keyboard/keyboard.css</file>
 

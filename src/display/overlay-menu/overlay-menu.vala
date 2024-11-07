@@ -7,6 +7,8 @@ public class Highscore.OverlayMenu : Adw.Bin {
     [GtkChild]
     private unowned GamepadHintBar gamepad_hint_bar;
     [GtkChild]
+    private unowned KeyboardHintBar keyboard_hint_bar;
+    [GtkChild]
     private unowned Gtk.Stack page_stack;
 
     public unowned Runner runner { get; set; }
@@ -28,6 +30,13 @@ public class Highscore.OverlayMenu : Adw.Bin {
 
         controller = new GamepadController (this);
         gamepad_hint_bar.controller = controller;
+
+        controller.bind_property (
+            "select-label", keyboard_hint_bar, "select-label", DEFAULT
+        );
+        controller.bind_property (
+            "cancel-label", keyboard_hint_bar, "cancel-label", DEFAULT
+        );
 
         settings.bind (
             "pause-when-inactive", controller, "disable-when-unfocused", GET
@@ -91,10 +100,12 @@ public class Highscore.OverlayMenu : Adw.Bin {
         current_page.navigate (direction);
     }
 
+    [GtkCallback]
     public void select () {
         current_page.select ();
     }
 
+    [GtkCallback]
     public void cancel () {
         current_page.cancel ();
     }

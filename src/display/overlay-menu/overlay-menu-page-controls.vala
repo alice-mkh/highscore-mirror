@@ -5,7 +5,7 @@ private class Highscore.OverlayMenuPageControls : OverlayMenuPage {
     public unowned Runner? runner { get; construct; }
 
     [GtkChild]
-    private unowned Adw.Bin preview_bin;
+    private unowned Adw.Clamp preview_bin;
 
     private ControlsPreview preview;
 
@@ -52,10 +52,5 @@ private class Highscore.OverlayMenuPageControls : OverlayMenuPage {
             preview.next_player ();
         else
             preview.prev_player ();
-    }
-
-    [GtkCallback]
-    private void row_activated_cb (Gtk.ListBoxRow row) {
-        close ();
     }
 }

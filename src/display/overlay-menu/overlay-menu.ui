@@ -20,7 +20,16 @@
           </object>
         </child>
         <child>
-          <object class="HighscoreGamepadHintBar" id="gamepad_hint_bar"/>
+          <object class="HighscoreGamepadHintBar" id="gamepad_hint_bar">
+            <property name="animate">False</property>
+          </object>
+        </child>
+        <child>
+          <object class="HighscoreKeyboardHintBar" id="keyboard_hint_bar">
+            <property name="visible" bind-source="gamepad_hint_bar" bind-property="visible" bind-flags="sync-create|invert-boolean"/>
+            <signal name="select" handler="select"/>
+            <signal name="cancel" handler="cancel"/>
+          </object>
         </child>
       </object>
     </property>

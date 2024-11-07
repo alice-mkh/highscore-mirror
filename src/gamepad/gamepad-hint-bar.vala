@@ -13,6 +13,8 @@ public class Highscore.GamepadHintBar : Adw.Bin {
     [GtkChild]
     private unowned Adw.ButtonContent cancel_content;
 
+    public bool animate { get; set; default = true; }
+
     private BindingGroup controller_bindings;
 
     private GamepadController? _controller;
@@ -25,7 +27,7 @@ public class Highscore.GamepadHintBar : Adw.Bin {
             if (controller != null) {
                 controller.buttons_changed.disconnect (update_ui);
 
-                action_bar.revealed = false;
+                set_revealed (false);
             }
 
             _controller = value;
@@ -68,19 +70,29 @@ public class Highscore.GamepadHintBar : Adw.Bin {
         );
 
         bind_property ("controller", controller_bindings, "source", DEFAULT);
+
+        notify["animate"].connect (() => {
+            if (animate) {
+                action_bar.revealed = visible;
+                visible = true;
+            } else {
+                visible = action_bar.revealed;
+                action_bar.revealed = true;
+            }
+        });
     }
 
     private void update_ui () {
         var gamepad = controller.main_gamepad;
         if (gamepad == null) {
-            action_bar.revealed = false;
+            set_revealed (false);
             return;
         }
 
         select_content.icon_name = controller.get_select_icon_name ();
         cancel_content.icon_name = controller.get_cancel_icon_name ();
 
-        action_bar.revealed = true;
+        set_revealed (true);
     }
 
     [GtkCallback]
@@ -91,5 +103,12 @@ public class Highscore.GamepadHintBar : Adw.Bin {
     [GtkCallback]
     private void cancel_click_cb () {
         controller.cancel ();
+    }
+
+    private void set_revealed (bool revealed) {
+        if (animate)
+            action_bar.revealed = revealed;
+        else
+            visible = revealed;
     }
 }
