@@ -21,6 +21,8 @@ public class Highscore.DpadHandler : ControlHandler {
     private HashTable<Gamepad.Button, InputDirection> button_directions;
     private StickData? sticks[Gamepad.N_STICKS];
 
+    private bool last_active[InputDirection.N_DIRECTIONS];
+
     public DpadHandler (Runner runner, uint player, Control control) {
         this.runner = runner;
         this.player = player;
@@ -121,7 +123,7 @@ public class Highscore.DpadHandler : ControlHandler {
         keys.add (keycode);
 
         if (!was_active)
-            notify_control (direction);
+            notify_control ();
     }
 
     public override void key_released (int keycode) {
@@ -134,7 +136,7 @@ public class Highscore.DpadHandler : ControlHandler {
         keys.remove (keycode);
 
         if (!is_active (direction))
-            notify_control (direction);
+            notify_control ();
     }
 
     public override void button_pressed (Gamepad.Button button) {
@@ -148,7 +150,7 @@ public class Highscore.DpadHandler : ControlHandler {
         buttons.add (button);
 
         if (!was_active)
-            notify_control (direction);
+            notify_control ();
     }
 
     public override void button_released (Gamepad.Button button) {
@@ -161,11 +163,10 @@ public class Highscore.DpadHandler : ControlHandler {
         buttons.remove (button);
 
         if (!is_active (direction))
-            notify_control (direction);
+            notify_control ();
     }
 
     public override void stick_moved (Gamepad.Stick stick, double x, double y) {
-        var old_directions = sticks[stick].active_directions;
         double length = Math.sqrt (x * x + y * y);
         double angle = Math.atan2 (y, x);
 
@@ -176,14 +177,7 @@ public class Highscore.DpadHandler : ControlHandler {
             sticks[stick].active_directions[i] = active;
         }
 
-        // We have to calculate all directions first, otherwise we might miss
-        // the opposite direction being active
-        for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
-            if (sticks[stick].active_directions[i] == old_directions[i])
-                continue;
-
-            notify_control (i);
-        }
+        notify_control ();
     }
 
     private bool is_active (InputDirection direction) {
@@ -202,15 +196,35 @@ public class Highscore.DpadHandler : ControlHandler {
                (buttons != null && buttons.size > 0);
     }
 
-    private void notify_control (InputDirection direction) {
+    private void notify_control () {
+        notify_for_directions (UP, DOWN);
+        notify_for_directions (LEFT, RIGHT);
+    }
+
+    private void notify_for_directions (InputDirection dir1, InputDirection dir2) {
         var dpad = control as DpadControl;
 
-        bool active = is_active (direction);
-        var opposite = direction.opposite ();
+        bool old_active1 = last_active[dir1];
+        bool old_active2 = last_active[dir2];
 
-        if (is_active (opposite))
-            dpad.activate (runner, player, opposite, !active);
-        else
-            dpad.activate (runner, player, direction, active);
+        bool new_active1 = is_active (dir1);
+        bool new_active2 = is_active (dir2);
+
+        if (old_active1 == new_active1 && old_active2 == new_active2)
+            return;
+
+        if (new_active1 && new_active2) {
+            new_active1 = false;
+            new_active2 = false;
+        }
+
+        if (old_active1 != new_active1)
+            dpad.activate (runner, player, dir1, new_active1);
+
+        if (old_active2 != new_active2)
+            dpad.activate (runner, player, dir2, new_active2);
+
+        last_active[dir1] = new_active1;
+        last_active[dir2] = new_active2;
     }
 }
