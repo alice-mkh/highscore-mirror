@@ -217,9 +217,13 @@
                               </object>
                             </child>
                             <child>
-                              <object class="AdwLayoutSlot">
-                                <property name="id">preview</property>
+                              <object class="AdwClamp">
                                 <property name="vexpand">True</property>
+                                <property name="child">
+                                  <object class="AdwLayoutSlot">
+                                    <property name="id">preview</property>
+                                  </object>
+                                </property>
                                 <layout>
                                   <property name="column">0</property>
                                   <property name="row">1</property>
