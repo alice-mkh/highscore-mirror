@@ -2,7 +2,7 @@
 
 public class Highscore.DpadHandler : ControlHandler {
     private const double STICK_DEADZONE = 0.5;
-    private const double DIAGONAL_AREA = Math.PI / 4;
+    private const double DIAGONAL_AREA = Math.PI / 5;
 
     private struct StickData {
         bool active_directions[InputDirection.N_DIRECTIONS];
