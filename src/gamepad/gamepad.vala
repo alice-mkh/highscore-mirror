@@ -280,6 +280,9 @@ public class Highscore.Gamepad : Object {
 
         var button = button_mapping[button_code];
 
+        if (buttons[button])
+            return;
+
         buttons[button] = true;
 
         button_pressed (button);
@@ -295,6 +298,9 @@ public class Highscore.Gamepad : Object {
             return;
 
         var button = button_mapping[button_code];
+
+        if (!buttons[button])
+            return;
 
         buttons[button] = false;
 
