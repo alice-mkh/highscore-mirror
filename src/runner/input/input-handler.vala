@@ -115,7 +115,7 @@ public class Highscore.InputHandler : Object {
         if (type == null) {
             handler = null;
         } else {
-            handler = new PlayerHandler (this, controls, type, player, true, gamepad);
+            handler = new PlayerHandler (this, controls, type, player, keyboard, gamepad);
 
             if (gamepad != null) {
                 gamepad_handlers[gamepad] = handler;
