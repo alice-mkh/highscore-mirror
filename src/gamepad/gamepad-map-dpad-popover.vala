@@ -5,7 +5,7 @@ public class Highscore.GamepadMapDpadPopover : GamepadMapPopover {
         Object (editor: editor, gamepad_type: gamepad_type);
     }
 
-    private unowned Gtk.Stack stack;
+    private unowned Adw.ViewStack stack;
 
     private void add_page (
         Gamepad.Button button,
@@ -25,8 +25,8 @@ public class Highscore.GamepadMapDpadPopover : GamepadMapPopover {
             editor, button, icon_name, label
         );
 
-        var page = stack.add_child (section);
-        page.title = name;
+        var page = stack.add (section);
+        page.title = label;
         page.icon_name = icon_name;
 
         section.save_and_close.connect (() => editor.save_mapping ());
@@ -35,8 +35,9 @@ public class Highscore.GamepadMapDpadPopover : GamepadMapPopover {
     construct {
         var box = new Gtk.Box (VERTICAL, 6);
 
-        var stack = new Gtk.Stack () {
+        var stack = new Adw.ViewStack () {
             vhomogeneous = false,
+            enable_transitions = true,
         };
 
         this.stack = stack;
@@ -46,8 +47,9 @@ public class Highscore.GamepadMapDpadPopover : GamepadMapPopover {
         add_page (LEFT,  "gamepad-map-left-symbolic");
         add_page (RIGHT, "gamepad-map-right-symbolic");
 
-        var switcher = new Gtk.StackSwitcher () {
+        var switcher = new Adw.InlineViewSwitcher () {
             stack = stack,
+            display_mode = ICONS,
         };
 
         box.append (switcher);

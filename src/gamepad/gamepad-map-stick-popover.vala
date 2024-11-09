@@ -3,7 +3,7 @@
 public class Highscore.GamepadMapStickPopover : GamepadMapPopover {
     public Gamepad.Stick stick { get; construct; }
 
-    private unowned Gtk.Stack stack;
+    private unowned Adw.ViewStack stack;
 
     public GamepadMapStickPopover (GamepadMappingEditor editor, GamepadType gamepad_type, Gamepad.Stick stick) {
         Object (editor: editor, gamepad_type: gamepad_type, stick: stick);
@@ -19,8 +19,8 @@ public class Highscore.GamepadMapStickPopover : GamepadMapPopover {
             editor, button, icon_name, label
         );
 
-        var page = stack.add_child (section);
-        page.title = name;
+        var page = stack.add (section);
+        page.title = label;
         page.icon_name = icon_name;
 
         section.save_and_close.connect (() => editor.save_mapping ());
@@ -36,8 +36,8 @@ public class Highscore.GamepadMapStickPopover : GamepadMapPopover {
             editor, stick, horiz, icon_name, label
         );
 
-        var page = stack.add_child (section);
-        page.title = name;
+        var page = stack.add (section);
+        page.title = label;
         page.icon_name = icon_name;
 
         section.save_and_close.connect (() => editor.save_mapping ());
@@ -46,8 +46,9 @@ public class Highscore.GamepadMapStickPopover : GamepadMapPopover {
     construct {
         var box = new Gtk.Box (VERTICAL, 6);
 
-        var stack = new Gtk.Stack () {
+        var stack = new Adw.ViewStack () {
             vhomogeneous = false,
+            enable_transitions = true,
         };
 
         this.stack = stack;
@@ -67,8 +68,9 @@ public class Highscore.GamepadMapStickPopover : GamepadMapPopover {
             _("Press"), _("Press the stick")
         );
 
-        var switcher = new Gtk.StackSwitcher () {
+        var switcher = new Adw.InlineViewSwitcher () {
             stack = stack,
+            display_mode = ICONS,
         };
 
         box.append (switcher);
