@@ -11,9 +11,9 @@
       <object class="GtkBox">
         <property name="orientation">vertical</property>
         <child>
-          <object class="GtkStack" id="page_stack">
+          <object class="AdwViewStack" id="page_stack">
             <property name="vexpand">True</property>
-            <property name="transition-type">crossfade</property>
+            <property name="enable-transitions">True</property>
             <property name="transition-duration">150</property>
             <signal name="notify::transition-running" handler="notify_transition_running_cb"/>
             <signal name="notify::visible-child" handler="notify_visible_child_cb"/>

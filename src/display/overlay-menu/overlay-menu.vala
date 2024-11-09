@@ -9,7 +9,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
     [GtkChild]
     private unowned KeyboardHintBar keyboard_hint_bar;
     [GtkChild]
-    private unowned Gtk.Stack page_stack;
+    private unowned Adw.ViewStack page_stack;
 
     public unowned Runner runner { get; set; }
     public MenuModel menu_model { get; set; }
@@ -56,7 +56,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
         root_page.open_submenu.connect (open_submenu);
         root_page.close.connect (() => resume ());
 
-        page_stack.add_child (root_page);
+        page_stack.add (root_page);
 
         current_page = root_page;
 
@@ -183,7 +183,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
         page.add_css_class ("slide-right");
         current_page.add_css_class ("slide-left");
 
-        page_stack.add_child (page).title = title;
+        page_stack.add (page).title = title;
         current_page = page;
         page_stack.visible_child = current_page;
 
@@ -241,7 +241,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
         uint n = pages.get_n_items ();
 
         for (uint i = 0; i < n; i++) {
-            var page = pages.get_item (i) as Gtk.StackPage;
+            var page = pages.get_item (i) as Adw.ViewStackPage;
             var menu_page = page.get_child () as OverlayMenuPage;
 
             menu_page.action_state_changed (full_name, state);
@@ -255,7 +255,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
         uint page_index = n;
 
         for (uint i = 0; i < n; i++) {
-            var page = pages.get_item (i) as Gtk.StackPage;
+            var page = pages.get_item (i) as Adw.ViewStackPage;
             var menu_page = page.get_child () as OverlayMenuPage;
 
             if (menu_page == current_page) {
@@ -265,7 +265,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
         }
 
         for (uint i = page_index + 1; i < n; i++) {
-            var page = pages.get_item (page_index + 1) as Gtk.StackPage;
+            var page = pages.get_item (page_index + 1) as Adw.ViewStackPage;
 
             page_stack.remove (page.get_child ());
         }
