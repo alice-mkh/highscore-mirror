@@ -38,6 +38,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 runner.notify["dmabuf"].connect (update_dmabuf);
 
                 redraw_id = runner.redraw.connect (() => {
+                    frame_number = runner.get_frame_number ();
                     region = runner.region;
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
@@ -57,6 +58,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 load_id = runner.loading_snapshot.connect (show_snapshot);
 
                 if (runner.texture != null || runner.dmabuf != null) {
+                    frame_number = runner.get_frame_number ();
                     region = runner.region;
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
@@ -174,6 +176,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     public bool dmabuf_changed;
     private GLTexture? dmabuf_texture;
+
+    private uint frame_number;
+    private uint last_frame_number;
 
     construct {
         settings = new Settings ("app.drey.Highscore");
@@ -509,6 +514,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (gl_error != null)
             critical (gl_error.message);
 
+        uint frames_elapsed;
+
+        if (frame_number >= last_frame_number)
+            frames_elapsed = frame_number - last_frame_number;
+        else
+            frames_elapsed = SharedVideoBuffer.MAX_FRAME_NUMBER - last_frame_number + frame_number;
+
+        last_frame_number = frame_number;
+
         if (filter_changed) {
             if (last_filter != null)
                 last_filter.unrealize ();
@@ -541,7 +555,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         glFlush ();
 
-        video_filter.end_frame ();
+        video_filter.end_frame (frames_elapsed);
 
         frame_changed = false;
         filter_changed = false;
@@ -1107,6 +1121,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             region = runner.region;
             aspect_ratio = runner.get_aspect_ratio ();
             flipped = runner.flipped;
+            frame_number = runner.get_frame_number ();
 
             next_texture = runner.texture;
 

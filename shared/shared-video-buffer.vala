@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
+    public const uint MAX_FRAME_NUMBER = 1000;
+
     private int fd;
     private void* data;
     private size_t size;
@@ -9,7 +11,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         PosixExt.Semaphore semaphore;
         size_t size;
 
-        bool invalidated;
+        uint frame_number;
 
         Hs.PixelFormat format;
         Hs.Rectangle area;
@@ -117,8 +119,8 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         return metadata.flipped;
     }
 
-    public bool get_invalidated () {
-        return metadata.invalidated;
+    public uint get_frame_number () {
+        return metadata.frame_number;
     }
 
     public bool is_empty () {
@@ -129,8 +131,6 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
     public uint8* get_pixels () {
 #if UI_PROCESS
         resize (metadata.size);
-
-        metadata.invalidated = false;
 #endif
 
         return pixels;
@@ -143,7 +143,10 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         uint row_stride,
         bool flipped
     ) {
-        metadata.invalidated = true;
+        metadata.frame_number++;
+
+        if (metadata.frame_number == MAX_FRAME_NUMBER)
+            metadata.frame_number = 0;
 
         metadata.format = format;
         metadata.area = area;

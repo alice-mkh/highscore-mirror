@@ -62,6 +62,8 @@ public class Highscore.Runner : Object {
 
     private uint redraw_idle_id;
 
+    private uint frame_number;
+
     public Runner (Core core, Game game, Snapshot? initial_snapshot, bool will_show_snapshot) {
         Object (game: game);
 
@@ -203,11 +205,13 @@ public class Highscore.Runner : Object {
 
         video_buffer.lock ();
 
-        if (!video_buffer.get_invalidated ()) {
+        uint new_frame_number = video_buffer.get_frame_number ();
+        if (new_frame_number == frame_number) {
             video_buffer.unlock ();
             return;
         }
 
+        frame_number = new_frame_number;
         aspect_ratio = video_buffer.get_aspect_ratio ();
         flipped = video_buffer.get_flipped ();
 
@@ -524,5 +528,9 @@ public class Highscore.Runner : Object {
 
     public uint get_n_players () {
         return delegate.get_n_players ();
+    }
+
+    public uint get_frame_number () {
+        return frame_number;
     }
 }
