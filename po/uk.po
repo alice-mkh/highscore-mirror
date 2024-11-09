@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-11-01 18:17+0000\n"
-"PO-Revision-Date: 2024-11-01 20:57+0200\n"
+"POT-Creation-Date: 2024-11-09 11:09+0000\n"
+"PO-Revision-Date: 2024-11-09 15:28+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -496,13 +496,13 @@ msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:88
+#: src/platforms/platform-register.vala:90
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:363
+#: src/platforms/platform-register.vala:377
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -511,31 +511,31 @@ msgstr "Famicom Disk System"
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
 #: src/platforms/game-boy/game-boy-properties.ui:30
-#: src/platforms/platform-register.vala:116
+#: src/platforms/platform-register.vala:119
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
-#: src/platforms/platform-register.vala:135
+#: src/platforms/platform-register.vala:138
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:148
+#: src/platforms/platform-register.vala:151
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:15
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:160
+#: src/platforms/platform-register.vala:163
 msgid "Master System"
 msgstr "Master System"
 
 #: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:174
+#: src/platforms/platform-register.vala:178
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -543,42 +543,42 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:193
+#: src/platforms/platform-register.vala:197
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:210
+#: src/platforms/platform-register.vala:215
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:19
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
-#: src/platforms/platform-register.vala:225
+#: src/platforms/platform-register.vala:231
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:20
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:241
+#: src/platforms/platform-register.vala:247
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:376
+#: src/platforms/platform-register.vala:391
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:277
+#: src/platforms/platform-register.vala:285
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:303
+#: src/platforms/platform-register.vala:314
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -587,19 +587,38 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:319
+#: src/platforms/platform-register.vala:331
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:330
+#: src/platforms/platform-register.vala:344
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:343
+#: src/platforms/platform-register.vala:357
 msgid "WonderSwan"
 msgstr "WonderSwan"
+
+#: src/display/controls-preview.vala:23 src/display/controls-preview.vala:136
+#: src/display/controls-preview.vala:144
+#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
+#: src/preferences/preferences-controller-row.vala:21
+#, c-format
+msgid "Player %u"
+msgstr "Гравець %u"
+
+#: src/display/controls-preview.vala:92
+#: src/preferences/preferences-controller-row.vala:56
+#: src/controller-manager.vala:43
+msgid "Keyboard"
+msgstr "Клавіатура"
+
+#: src/display/controls-preview.vala:101
+#| msgid "Controllers"
+msgid "No Controller"
+msgstr "Немає контролера"
 
 #: src/display/display-page.ui:91 src/display/display-page.ui:157
 #: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:15
@@ -607,7 +626,7 @@ msgid "Library"
 msgstr "Бібліотека"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
-#: src/display/overlay-menu/overlay-menu.vala:40
+#: src/display/overlay-menu/overlay-menu.vala:52
 #: src/gamepad/gamepad-type.vala:65 src/library/library-page.vala:708
 #: src/library/library-page.vala:711
 msgid "Back"
@@ -737,39 +756,43 @@ msgstr "%s (%s)"
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/overlay-menu/overlay-menu.vala:39
+#: src/display/overlay-menu/overlay-menu.vala:287
 #: src/gamepad/gamepad-type.vala:109 src/library/library-page.vala:704
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
 #: src/platforms/game-boy/game-boy-controls.vala:22
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:28
 #: src/platforms/nes/nes-controls.vala:26
-#: src/platforms/nes/nes-controls.vala:60
-#: src/platforms/nes/nes-controls.vala:91
+#: src/platforms/nes/nes-controls.vala:74
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:30
 #: src/platforms/super-nes/super-nes-controls.vala:32
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:36
 msgid "Select"
 msgstr "Вибрати"
 
-#: src/display/overlay-menu/overlay-menu.ui:31
+#: src/display/overlay-menu/overlay-menu.ui:42
 msgid "_Resume"
 msgstr "_Відновити"
 
-#: src/display/overlay-menu/overlay-menu.ui:35
+#: src/display/overlay-menu/overlay-menu.ui:46
 msgid "R_eset"
 msgstr "С_кинути"
 
-#: src/display/overlay-menu/overlay-menu.ui:41
+#: src/display/overlay-menu/overlay-menu.ui:52
+#| msgid "_Controls"
+msgid "Con_trols"
+msgstr "_Керування"
+
+#: src/display/overlay-menu/overlay-menu.ui:58
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
 msgid "_Save"
 msgstr "З_берегти"
 
-#: src/display/overlay-menu/overlay-menu.ui:45
+#: src/display/overlay-menu/overlay-menu.ui:62
 #: src/snapshot/snapshot-list.ui:146
 msgid "_Load"
 msgstr "_Завантажити"
 
-#: src/display/overlay-menu/overlay-menu.ui:54
+#: src/display/overlay-menu/overlay-menu.ui:71
 #: src/welcome/welcome-finish-page.ui:13
 msgid "_Close"
 msgstr "_Закрити"
@@ -788,37 +811,43 @@ msgstr "Натисніть кнопку %s"
 msgid "_Unset"
 msgstr "_Скасувати"
 
-#: src/gamepad/gamepad-map-dpad-popover.vala:20
+#: src/gamepad/gamepad-map-dpad-popover.vala:15
 #, c-format
-msgid "Press the %s (%s)"
-msgstr "Натисніть %s (%s)"
+msgid "Move %s"
+msgstr "Пересунути %s"
 
-#: src/gamepad/gamepad-map-dpad-popover.vala:22
-#, c-format
-msgid "Press %s"
-msgstr "Натисніть %s"
-
-#: src/gamepad/gamepad-map-stick-popover.vala:57
+#: src/gamepad/gamepad-map-stick-popover.vala:58
 msgid "Horizontal"
 msgstr "Горизонтально"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:57
+#: src/gamepad/gamepad-map-stick-popover.vala:58
 msgid "Move the stick horizontally"
 msgstr "Пересуньте стік горизонтально"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:62
+#: src/gamepad/gamepad-map-stick-popover.vala:63
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
 msgid "Vertical"
 msgstr "Вертикально"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:67
+#: src/gamepad/gamepad-map-stick-popover.vala:68
 msgid "Press"
 msgstr "Натискання"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:67
+#: src/gamepad/gamepad-map-stick-popover.vala:68
 msgid "Press the stick"
 msgstr "Натисніть стік"
+
+#: src/gamepad/gamepad-mapping-preview.vala:353
+#| msgctxt "shortcut window"
+#| msgid "Open Menu"
+msgid "Open Menu"
+msgstr "Відкрити меню"
+
+#: src/gamepad/gamepad-mapping-preview.vala:450
+#| msgid "C Buttons"
+msgid "Face Buttons"
+msgstr "Кнопки переднього боку"
 
 #: src/gamepad/gamepad-mapping-view.ui:18
 msgid "Type"
@@ -832,11 +861,11 @@ msgstr "Обернена навігація"
 msgid "Swap select and cancel buttons"
 msgstr "Поміняти місцями кнопки «Вибрати» і «Скасувати»"
 
-#: src/gamepad/gamepad-mapping-view.ui:48
+#: src/gamepad/gamepad-mapping-view.ui:49
 msgid "Click on the controls to remap them"
 msgstr "Клацніть на елементі керування, щоб перепризначити його"
 
-#: src/gamepad/gamepad-mapping-view.ui:58
+#: src/gamepad/gamepad-mapping-view.ui:59
 msgid "Connect the gamepad to remap controls"
 msgstr "З'єднайте ігровий пульт з комп'ютером, щоб перепризначити кнопки"
 
@@ -877,8 +906,7 @@ msgstr "Y"
 #: src/platforms/game-boy/game-boy-controls.vala:23
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:29
 #: src/platforms/nes/nes-controls.vala:27
-#: src/platforms/nes/nes-controls.vala:61
-#: src/platforms/nes/nes-controls.vala:92
+#: src/platforms/nes/nes-controls.vala:75
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:45
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:31
 #: src/platforms/super-nes/super-nes-controls.vala:33
@@ -1097,7 +1125,7 @@ msgstr "Оприлюднення"
 msgid "Options"
 msgstr "Параметри"
 
-#: src/gamepad/gamepad-type.vala:195 src/platforms/platform-register.vala:261
+#: src/gamepad/gamepad-type.vala:195 src/platforms/platform-register.vala:268
 msgid "PlayStation"
 msgstr "PlayStation"
 
@@ -1367,7 +1395,7 @@ msgstr "Ручка"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:56
 #: src/platforms/atari-2600/atari-2600-controls.vala:83
-#: src/platforms/nes/nes-controls.vala:85
+#: src/platforms/nes/nes-controls.vala:68
 msgid "Button"
 msgstr "Кнопка"
 
@@ -1477,8 +1505,8 @@ msgstr "Кнопка скидання"
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:24
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:73
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:122
-#: src/platforms/master-system/master-system-runner-delegate.vala:41
-#: src/platforms/sg-1000/sg-1000-runner-delegate.vala:7
+#: src/platforms/master-system/master-system-runner-delegate.vala:50
+#: src/platforms/sg-1000/sg-1000-runner-delegate.vala:19
 msgid "Pause"
 msgstr "Пауза"
 
@@ -1802,19 +1830,19 @@ msgid "Zapper"
 msgstr "Зепер"
 
 #. Arkanoid paddle controller
-#: src/platforms/nes/nes-controls.vala:79
-#: src/platforms/nes/nes-controls.vala:81
+#: src/platforms/nes/nes-controls.vala:62
+#: src/platforms/nes/nes-controls.vala:64
 msgid "Paddle"
 msgstr "Лопатка"
 
 #. global
-#: src/platforms/nes/nes-controls.vala:117
+#: src/platforms/nes/nes-controls.vala:100
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:68
 #: src/platforms/wonderswan/wonderswan-controls.vala:128
 msgid "Shortcuts"
 msgstr "Скорочення"
 
-#: src/platforms/nes/nes-controls.vala:118
+#: src/platforms/nes/nes-controls.vala:101
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:74
 msgid "Toggle Mic"
 msgstr "Увімкнути або вимкнути мікрофон"
@@ -1844,7 +1872,6 @@ msgid "Z Button"
 msgstr "Кнопка Z"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:86
-#| msgid "A Button"
 msgid "C Buttons"
 msgstr "Кнопки C"
 
@@ -1865,12 +1892,6 @@ msgstr "Rumble Pak"
 #: src/platforms/nintendo-64/nintendo-64-properties.ui:9
 msgid "Accessories"
 msgstr "Інструменти"
-
-#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
-#: src/preferences/preferences-controller-row.vala:21
-#, c-format
-msgid "Player %u"
-msgstr "Гравець %u"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
 #: src/platforms/super-nes/super-nes-controls.vala:20
@@ -2026,18 +2047,18 @@ msgstr "Кнопка R1"
 msgid "R2 Button"
 msgstr "Кнопка R2"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:12
-#: src/platforms/playstation/playstation-runner-delegate.vala:33
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:12
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:33
+#: src/platforms/playstation/playstation-runner-delegate.vala:24
+#: src/platforms/playstation/playstation-runner-delegate.vala:45
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:24
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:45
 #, c-format
 msgid "Disc %u"
 msgstr "Диск %u"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:14
-#: src/platforms/playstation/playstation-runner-delegate.vala:35
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:14
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:35
+#: src/platforms/playstation/playstation-runner-delegate.vala:26
+#: src/platforms/playstation/playstation-runner-delegate.vala:47
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:26
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:47
 msgid "Switch Disc"
 msgstr "Перемкнути диск"
 
@@ -2168,7 +2189,7 @@ msgstr "Обертати до альбомної"
 msgid "Rotate to Portrait"
 msgstr "Обертати до книжкової"
 
-#: src/platforms/platform-register.vala:101
+#: src/platforms/platform-register.vala:104
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
@@ -2176,7 +2197,7 @@ msgstr "Atari Lynx"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:201
+#: src/platforms/platform-register.vala:206
 msgid "nes"
 msgstr "nes"
 
@@ -2184,22 +2205,17 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:249
+#: src/platforms/platform-register.vala:256
 msgid "turbografx-16"
 msgstr "turbografx-16"
 
-#: src/platforms/platform-register.vala:288
+#: src/platforms/platform-register.vala:298
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: src/preferences/preferences-controller-row.vala:54
 msgid "Auto"
 msgstr "Авто"
-
-#: src/preferences/preferences-controller-row.vala:56
-#: src/controller-manager.vala:43
-msgid "Keyboard"
-msgstr "Клавіатура"
 
 #: src/preferences/preferences-dialog.ui:6
 #: src/preferences/preferences-dialog.ui:15
@@ -2548,6 +2564,14 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:149
 msgid "Game Added"
 msgstr "Додано гру"
+
+#, c-format
+#~ msgid "Press the %s (%s)"
+#~ msgstr "Натисніть %s (%s)"
+
+#, c-format
+#~ msgid "Press %s"
+#~ msgstr "Натисніть %s"
 
 #~ msgid "D-pad"
 #~ msgstr "D-панель"
