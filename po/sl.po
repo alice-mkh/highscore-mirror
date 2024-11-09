@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-11-07 16:20+0000\n"
-"PO-Revision-Date: 2024-11-07 18:54+0100\n"
+"POT-Creation-Date: 2024-11-09 11:09+0000\n"
+"PO-Revision-Date: 2024-11-09 21:10+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -616,7 +616,7 @@ msgid "Library"
 msgstr "Knjižnica"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
-#: src/display/overlay-menu/overlay-menu.vala:43
+#: src/display/overlay-menu/overlay-menu.vala:52
 #: src/gamepad/gamepad-type.vala:65 src/library/library-page.vala:708
 #: src/library/library-page.vala:711
 msgid "Back"
@@ -636,40 +636,40 @@ msgstr "Obnovi"
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
-#: src/display/display-page.ui:327 src/display/display-page.ui:361
+#: src/display/display-page.ui:317 src/display/display-page.ui:351
 msgid "_Reset"
 msgstr "Po_nastavi"
 
-#: src/display/display-page.ui:332 src/display/display-page.ui:366
+#: src/display/display-page.ui:322 src/display/display-page.ui:356
 msgid "_Snapshots"
 msgstr "_Zajemi zaslonske slike"
 
-#: src/display/display-page.ui:339 src/display/display-page.ui:373
+#: src/display/display-page.ui:329 src/display/display-page.ui:363
 #: src/display/secondary-window.ui:170
 msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
-#: src/display/display-page.ui:346 src/display/display-page.ui:380
+#: src/display/display-page.ui:336 src/display/display-page.ui:370
 #: src/library/library-grid-item.ui:54
 msgid "_Properties"
 msgstr "_Lastnosti"
 
-#: src/display/display-page.ui:353 src/display/display-page.ui:393
+#: src/display/display-page.ui:343 src/display/display-page.ui:383
 #: src/library/library-page.ui:320 src/standalone-window.ui:92
 msgid "_Preferences"
 msgstr "_Možnosti"
 
-#: src/display/display-page.ui:387 src/library/library-page.ui:308
+#: src/display/display-page.ui:377 src/library/library-page.ui:308
 #: src/standalone-window.ui:86
 msgid "_Open Game"
 msgstr "_Odpri igro"
 
-#: src/display/display-page.ui:397 src/library/library-page.ui:324
+#: src/display/display-page.ui:387 src/library/library-page.ui:324
 #: src/standalone-window.ui:96
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: src/display/display-page.ui:401 src/library/library-page.ui:328
+#: src/display/display-page.ui:391 src/library/library-page.ui:328
 #: src/standalone-window.ui:100
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
@@ -746,7 +746,7 @@ msgstr "%s (%s)"
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/overlay-menu/overlay-menu.vala:276
+#: src/display/overlay-menu/overlay-menu.vala:287
 #: src/gamepad/gamepad-type.vala:109 src/library/library-page.vala:704
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
 #: src/platforms/game-boy/game-boy-controls.vala:22
@@ -759,36 +759,32 @@ msgstr "Igranje %s"
 msgid "Select"
 msgstr "Izberi"
 
-#: src/display/overlay-menu/overlay-menu.ui:31
+#: src/display/overlay-menu/overlay-menu.ui:42
 msgid "_Resume"
 msgstr "Na_daljuj"
 
-#: src/display/overlay-menu/overlay-menu.ui:35
+#: src/display/overlay-menu/overlay-menu.ui:46
 msgid "R_eset"
 msgstr "P_onastavi"
 
-#: src/display/overlay-menu/overlay-menu.ui:41
+#: src/display/overlay-menu/overlay-menu.ui:52
 msgid "Con_trols"
 msgstr "Kon_trolniki"
 
-#: src/display/overlay-menu/overlay-menu.ui:47
+#: src/display/overlay-menu/overlay-menu.ui:58
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
 msgid "_Save"
 msgstr "_Shrani"
 
-#: src/display/overlay-menu/overlay-menu.ui:51
+#: src/display/overlay-menu/overlay-menu.ui:62
 #: src/snapshot/snapshot-list.ui:146
 msgid "_Load"
 msgstr "_Naloži"
 
-#: src/display/overlay-menu/overlay-menu.ui:60
+#: src/display/overlay-menu/overlay-menu.ui:71
 #: src/welcome/welcome-finish-page.ui:13
 msgid "_Close"
 msgstr "_Zapri"
-
-#: src/display/overlay-menu/overlay-menu-page-controls.ui:29
-msgid "Controls"
-msgstr "Kontrolniki"
 
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
@@ -804,35 +800,30 @@ msgstr "Pritisnite gumb %s"
 msgid "_Unset"
 msgstr "Odstrani nastavitev"
 
-#: src/gamepad/gamepad-map-dpad-popover.vala:20
+#: src/gamepad/gamepad-map-dpad-popover.vala:15
 #, c-format
-msgid "Press the %s (%s)"
-msgstr "Pritisnite %s (%s)"
+msgid "Move %s"
+msgstr "Premakni %s"
 
-#: src/gamepad/gamepad-map-dpad-popover.vala:22
-#, c-format
-msgid "Press %s"
-msgstr "Pritisnite %s"
-
-#: src/gamepad/gamepad-map-stick-popover.vala:57
+#: src/gamepad/gamepad-map-stick-popover.vala:58
 msgid "Horizontal"
 msgstr "Vodoravno"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:57
+#: src/gamepad/gamepad-map-stick-popover.vala:58
 msgid "Move the stick horizontally"
 msgstr "Premakni palico vodoravno"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:62
+#: src/gamepad/gamepad-map-stick-popover.vala:63
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
 msgid "Vertical"
 msgstr "Navpična"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:67
+#: src/gamepad/gamepad-map-stick-popover.vala:68
 msgid "Press"
 msgstr "Pritisni"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:67
+#: src/gamepad/gamepad-map-stick-popover.vala:68
 msgid "Press the stick"
 msgstr "Pritisnite palico"
 
