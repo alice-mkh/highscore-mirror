@@ -9,7 +9,7 @@
         <property name="height-request">100</property>
         <child>
           <object class="AdwBreakpoint">
-            <condition>max-width: 1400px and min-height: 600px</condition>
+            <condition>max-width: 1400px and min-height: 700px</condition>
             <setter object="multi_layout" property="layout-name">medium</setter>
             <setter object="face_top_left_section" property="autohide">False</setter>
             <setter object="face_top_right_section" property="autohide">False</setter>
@@ -27,7 +27,7 @@
         </child>
         <child>
           <object class="AdwBreakpoint">
-            <condition>max-height: 500px or (max-height: 600px and max-width: 900px)</condition>
+            <condition>max-height: 500px or (max-height: 700px and max-width: 900px)</condition>
             <setter object="multi_layout" property="layout-name">wide</setter>
             <setter object="wide_hbox" property="spacing">24</setter>
             <setter object="wide_left_vbox" property="spacing">24</setter>
