@@ -1,26 +1,40 @@
-uniform float CrtGamma; // 2.5
-uniform float MonitorGamma; // 2.2
-uniform int Phases; // 3 (256px, Nintendo consoles) or 2 (320px, everything else)
+uniform float Scale;       // 1.0, goes from 0.2 to 2.5
+uniform int Taps;          // 32, goes from 6 to 32
+uniform float ChromaScaling2; // 1.0, goes from 0.5 to 4.0
+uniform float ChromaScaling3; // 1.0, goes from 0.2 to 2.25
+uniform float AntiRinging; // 0.5, goes from 0.0 to 1.0
 
-#define fetch_offset(offset, one_x) \
-  texture(u_source, v_texCoord + vec2((offset) * (one_x), 0.0)).xyz
+in float auto_res;
+in float effective_phase;
 
-const mat3 yiq2rgb_mat = mat3(
-  1.0, 0.956, 0.6210,
-  1.0, -0.2720, -0.6474,
-  1.0, -1.1060, 1.7046
+vec3 fetch_offset2(vec2 dx) {
+  return texture(u_source, v_texCoord + dx).xyz +
+         texture(u_source, v_texCoord - dx).xyz;
+}
+
+vec3 fetch_offset3(vec3 dx) {
+  return vec3(texture(u_source, v_texCoord + dx.xz).x +
+              texture(u_source, v_texCoord - dx.xz).x,
+              texture(u_source, v_texCoord + dx.yz).yz +
+              texture(u_source, v_texCoord - dx.yz).yz);
+}
+
+const mat3 yiq_mat = mat3(
+  0.2989, 0.5870, 0.1140,
+  0.5959, -0.2744, -0.3216,
+  0.2115, -0.5229, 0.3114
 );
 
-vec3 yiq2rgb(vec3 yiq) {
-  return yiq * yiq2rgb_mat;
+vec3 rgb2yiq(vec3 col) {
+  return col * yiq_mat;
 }
 
 vec4 hs_main() {
   int taps;
   float luma_filter[33];
-  float chroma_filter[33];
+  float chroma_filter[25];
 
-  if (Phases == 2) {
+  if (effective_phase < 2.5) {
     taps = 32;
 
     luma_filter[0] = -0.000174844;
@@ -56,40 +70,34 @@ vec4 hs_main() {
     luma_filter[30] = 0.139044281;
     luma_filter[31] = 0.168055832;
     luma_filter[32] = 0.178571429;
+  } else if (effective_phase > 3.5) {
+    taps = 24;
 
-    chroma_filter[0] = 0.001384762;
-    chroma_filter[1] = 0.001678312;
-    chroma_filter[2] = 0.002021715;
-    chroma_filter[3] = 0.002420562;
-    chroma_filter[4] = 0.002880460;
-    chroma_filter[5] = 0.003406879;
-    chroma_filter[6] = 0.004004985;
-    chroma_filter[7] = 0.004679445;
-    chroma_filter[8] = 0.005434218;
-    chroma_filter[9] = 0.006272332;
-    chroma_filter[10] = 0.007195654;
-    chroma_filter[11] = 0.008204665;
-    chroma_filter[12] = 0.009298238;
-    chroma_filter[13] = 0.010473450;
-    chroma_filter[14] = 0.011725413;
-    chroma_filter[15] = 0.013047155;
-    chroma_filter[16] = 0.014429548;
-    chroma_filter[17] = 0.015861306;
-    chroma_filter[18] = 0.017329037;
-    chroma_filter[19] = 0.018817382;
-    chroma_filter[20] = 0.020309220;
-    chroma_filter[21] = 0.021785952;
-    chroma_filter[22] = 0.023227857;
-    chroma_filter[23] = 0.024614500;
-    chroma_filter[24] = 0.025925203;
-    chroma_filter[25] = 0.027139546;
-    chroma_filter[26] = 0.028237893;
-    chroma_filter[27] = 0.029201910;
-    chroma_filter[28] = 0.030015081;
-    chroma_filter[29] = 0.030663170;
-    chroma_filter[30] = 0.031134640;
-    chroma_filter[31] = 0.031420995;
-    chroma_filter[32] = 0.031517031;
+    luma_filter[0] = -0.000472644;
+    luma_filter[1] = -0.000252236;
+    luma_filter[2] = 0.000198929;
+    luma_filter[3] = 0.000687058;
+    luma_filter[4] = 0.000944112;
+    luma_filter[5] = 0.000803467;
+    luma_filter[6] = 0.000363199;
+    luma_filter[7] = 0.000013422;
+    luma_filter[8] = 0.000253402;
+    luma_filter[9] = 0.001339461;
+    luma_filter[10] = 0.002932972;
+    luma_filter[11] = 0.003983485;
+    luma_filter[12] = 0.003026683;
+    luma_filter[13] = -0.001102056;
+    luma_filter[14] = -0.008373026;
+    luma_filter[15] = -0.016897700;
+    luma_filter[16] = -0.022914480;
+    luma_filter[17] = -0.021642347;
+    luma_filter[18] = -0.028863273;
+    luma_filter[19] = 0.027271957;
+    luma_filter[20] = 0.054921920;
+    luma_filter[21] = 0.098342579;
+    luma_filter[22] = 0.139044281;
+    luma_filter[23] = 0.168055832;
+    luma_filter[24] = 0.178571429;
   } else {
     taps = 24;
 
@@ -118,49 +126,100 @@ vec4 hs_main() {
     luma_filter[22] = 0.135563500;
     luma_filter[23] = 0.175261268;
     luma_filter[24] = 0.190176552;
-
-    chroma_filter[0] = -0.000118847;
-    chroma_filter[1] = -0.000271306;
-    chroma_filter[2] = -0.000502642;
-    chroma_filter[3] = -0.000930833;
-    chroma_filter[4] = -0.001451013;
-    chroma_filter[5] = -0.002064744;
-    chroma_filter[6] = -0.002700432;
-    chroma_filter[7] = -0.003241276;
-    chroma_filter[8] = -0.003524948;
-    chroma_filter[9] = -0.003350284;
-    chroma_filter[10] = -0.002491729;
-    chroma_filter[11] = -0.000721149;
-    chroma_filter[12] = 0.002164659;
-    chroma_filter[13] = 0.006313635;
-    chroma_filter[14] = 0.011789103;
-    chroma_filter[15] = 0.018545660;
-    chroma_filter[16] = 0.026414396;
-    chroma_filter[17] = 0.035100710;
-    chroma_filter[18] = 0.044196567;
-    chroma_filter[19] = 0.053207202;
-    chroma_filter[20] = 0.061590275;
-    chroma_filter[21] = 0.068803602;
-    chroma_filter[22] = 0.074356193;
-    chroma_filter[23] = 0.077856564;
-    chroma_filter[24] = 0.079052396;
   }
 
-  float one_x = 1.0 / u_sourceSize.x;
+  chroma_filter[0] = -0.000118847;
+  chroma_filter[1] = -0.000271306;
+  chroma_filter[2] = -0.000502642;
+  chroma_filter[3] = -0.000930833;
+  chroma_filter[4] = -0.001451013;
+  chroma_filter[5] = -0.002064744;
+  chroma_filter[6] = -0.002700432;
+  chroma_filter[7] = -0.003241276;
+  chroma_filter[8] = -0.003524948;
+  chroma_filter[9] = -0.003350284;
+  chroma_filter[10] = -0.002491729;
+  chroma_filter[11] = -0.000721149;
+  chroma_filter[12] = 0.002164659;
+  chroma_filter[13] = 0.006313635;
+  chroma_filter[14] = 0.011789103;
+  chroma_filter[15] = 0.018545660;
+  chroma_filter[16] = 0.026414396;
+  chroma_filter[17] = 0.035100710;
+  chroma_filter[18] = 0.044196567;
+  chroma_filter[19] = 0.053207202;
+  chroma_filter[20] = 0.061590275;
+  chroma_filter[21] = 0.068803602;
+  chroma_filter[22] = 0.074356193;
+  chroma_filter[23] = 0.077856564;
+  chroma_filter[24] = 0.079052396;
+
+  float res = Scale * auto_res;
+  vec2 one_x = 0.25*u_originalSize.zz / res;
   vec3 signal = vec3(0.0);
 
-  for (int i = 0; i < taps; i++) {
-    float offset = float(i);
+  float offset = 0.0; float tf = 0.0; int i = 0; float j = 0.0;
+  vec3 wsum = vec3(0.0);
+  vec3 sums = wsum;
+  vec3 tmp  = wsum;
 
-    vec3 sums = fetch_offset(offset - float(taps), one_x) +
-                fetch_offset(float(taps) - offset, one_x);
+  if (effective_phase < 2.5) {
+    vec2 dx = vec2(one_x.x, 0.0); vec2 dx1 = dx;
+    float iloop = max(float(Taps), 8.0);
+    int loopstart = taps - int(iloop);
 
-    signal += sums * vec3(luma_filter[i], chroma_filter[i], chroma_filter[i]);
+    float ltap = float(Taps) + 1.0;
+    float cs_sub = iloop - iloop / ChromaScaling2;
+    float ctap = 0.0;
+
+    for (i = loopstart; i < 32; i++) {
+      offset = float(i-loopstart); j = offset + 1.0; dx1 = (offset - iloop)*dx;
+      sums = fetch_offset2(dx1); ctap = max(j-cs_sub, 0.0);
+      tmp = vec3(luma_filter[i], vec2(ctap));
+      wsum = wsum + tmp;
+      signal += sums * tmp;
+    }
+
+    ctap = ltap - cs_sub;
+    tmp = vec3(luma_filter[taps], vec2(ctap));
+    wsum = wsum + wsum + tmp;
+    signal += texture(u_source, v_texCoord).xyz * tmp;
+    signal = signal / wsum;
+  } else {
+    one_x.y = one_x.y/ChromaScaling3;
+    vec3 dx = vec3(one_x.x, one_x.y, 0.0); vec3 dx1 = dx;
+
+    float iloop = min(float(Taps), float(taps));
+    int loopstart = int(24.0 - iloop);
+
+    for (i = loopstart; i < 24; i++) {
+      offset = float(i-loopstart); j = offset + 1.0; dx1.xy = (offset - iloop)*dx.xy;
+      sums = fetch_offset3(dx1);
+      tmp = vec3(luma_filter[i], vec2(chroma_filter[i]));
+      wsum = wsum + tmp;
+      signal += sums * tmp;
+    }
+
+    tmp = vec3(luma_filter[taps], chroma_filter[taps], chroma_filter[taps]);
+    wsum = wsum + wsum + tmp;
+    signal += texture(u_source, v_texCoord).xyz * tmp;
+    signal = signal / wsum;
   }
 
-  signal += texture(u_source, v_texCoord).xyz *
-            vec3(luma_filter[taps], chroma_filter[taps], chroma_filter[taps]);
+  if (AntiRinging > 0.05) {
+    vec2 dx = vec2(u_originalSize.z / min(res, 1.0), 0.0);
+    float a = texture(u_source, v_texCoord - 1.5*dx).a;
+    float b = texture(u_source, v_texCoord - 0.5*dx).a;
+    float c = texture(u_source, v_texCoord + 1.5*dx).a;
+    float d = texture(u_source, v_texCoord + 0.5*dx).a;
+    float e = texture(u_source, v_texCoord         ).a;
+    signal.x = mix(signal.x, clamp(signal.x, min(min(min(a,b),min(c,d)),e), max(max(max(a,b),max(c,d)),e)), AntiRinging);
+  }
 
-  vec3 rgb = yiq2rgb(signal);
-  return vec4(pow(rgb, vec3(CrtGamma / MonitorGamma)), 1.0);
+  vec3 orig = rgb2yiq(texture(u_original, v_texCoord).rgb);
+
+  signal.x = clamp(signal.x, -1.0, 1.0);
+  vec3 rgb = signal;
+
+  return vec4(rgb, orig.x);
 }

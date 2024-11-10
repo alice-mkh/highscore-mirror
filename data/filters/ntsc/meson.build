@@ -3,6 +3,8 @@ ntsc_files = [
   'ntsc-pass1.vs',
   'ntsc-pass2.fs',
   'ntsc-pass2.vs',
+  'ntsc-pass3.fs',
+  'ntsc-pass3.vs',
 ]
 
 ntsc_phases = {
