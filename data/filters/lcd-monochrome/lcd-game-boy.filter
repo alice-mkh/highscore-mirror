@@ -3,6 +3,7 @@ Name=LCD (Game Boy, Grayscale to DMG)
 Internal=true
 InternalName=Monochrome LCD
 Authors=Alice Mikhaylenko;
+Copyright=Copyright (C) 2024 Alice Mikhaylenko;
 License=GPL-3.0-or-later
 HistoryFrames=15
 Passes=6
