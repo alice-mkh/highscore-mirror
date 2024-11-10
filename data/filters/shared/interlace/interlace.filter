@@ -12,13 +12,11 @@ Passes=2
 Width=100%
 Height=100%
 Filter=nearest
-Wrap=edge
+Wrap=border
 Modulo=2
 Vertex=interlace.vs
 Fragment=interlace.fs
 Uniform BlendStrength=0.8
 
 [Pass 2]
-Width=100%
-Height=100%
 Vertex=interlace-finalize.vs

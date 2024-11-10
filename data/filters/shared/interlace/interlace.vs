@@ -1,8 +1,5 @@
-out float interlacedHeight;
+out float interlace;
 
 void hs_main() {
-  if (u_originalSize.y > 360.0)
-    interlacedHeight = u_originalSize.y / 2.0;
-  else
-    interlacedHeight = -1.0;
+  interlace = (u_originalSize.y > 360.0) ? 1.0 : 0.0;
 }
