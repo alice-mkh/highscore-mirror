@@ -11,6 +11,8 @@
  *
  */
 
+in float interlaceScale;
+
 uniform float Distortion; // 0.12, goes from 0 to 0.3
 uniform float ScanlineWeight; // 0.3, goes from 0.2 to 0.6
 uniform float Downscale; // 1.0, goes from 1.0 to 2.0
@@ -48,6 +50,8 @@ vec4 scanlineWeights(float distance, vec4 color) {
 }
 
 vec2 Distort(vec2 coord) {
+  coord.y /= interlaceScale;
+
   vec2 CURVATURE_DISTORTION = vec2(Distortion, Distortion*1.5);
   // Barrel distortion shrinks the display area a bit, this will allow us to counteract that.
   vec2 barrelScale = 1.0 - (0.23 * CURVATURE_DISTORTION);
@@ -59,6 +63,8 @@ vec2 Distort(vec2 coord) {
     coord = vec2(-1.0); // If out of bounds, return an invalid value.
   else
     coord += vec2(0.5);
+
+  coord.y *= interlaceScale;
 
   return coord;
 }

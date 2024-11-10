@@ -5,9 +5,20 @@ InternalName=PAL
 Authors=r57shell;
 LicencePath=pal.license
 Sources=https://github.com/libretro/glsl-shaders/blob/master/pal/shaders/pal-r57shell.glsl;
-Passes=2
+HistoryFrames=1
+Passes=3
 
 [Pass 1]
+Width=100%
+Height=100%
+Filter=nearest
+Wrap=edge
+Modulo=2
+Vertex=../shared/interlace/interlace.vs
+Fragment=../shared/interlace/interlace.fs
+Uniform BlendStrength=0.8
+
+[Pass 2]
 Height=100%
 Filter=nearest
 Fragment=pal.fs
@@ -18,7 +29,7 @@ Uniform Saturation=1.0
 Uniform HueShift=-2.5
 Uniform HueRotation=2.0
 
-[Pass 2]
+[Pass 3]
 Filter=linear
 Wrap=border
 Vertex=../shared/crt-simple/crt-simple.vs
