@@ -5,6 +5,6 @@ public class Highscore.Nes.ScreenSet : Highscore.ScreenSet {
         if (region == PAL)
             return PAL;
 
-        return NTSC_3PHASE;
+        return NTSC;
     }
 }

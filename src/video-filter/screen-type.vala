@@ -4,8 +4,7 @@ public enum Highscore.ScreenType {
     UNKNOWN,
 
     // TV
-    NTSC_3PHASE,
-    NTSC_2PHASE,
+    NTSC,
     PAL,
 
     // LCD (monochrome)
@@ -30,10 +29,8 @@ public enum Highscore.ScreenType {
         var pal_type = tv_mode.get_pal_type ();
 
         switch (this) {
-            case NTSC_3PHASE:
-                return @"ntsc-3phase-$ntsc_type";
-            case NTSC_2PHASE:
-                return @"ntsc-2phase-$ntsc_type";
+            case NTSC:
+                return @"ntsc-$ntsc_type";
             case PAL:
                 return (pal_type == "") ? "pal" : @"pal-$pal_type";
 

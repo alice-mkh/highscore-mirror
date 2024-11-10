@@ -5,6 +5,6 @@ public class Highscore.SegaGenesis.ScreenSet : Highscore.ScreenSet {
         if (region == PAL)
             return PAL;
 
-        return NTSC_2PHASE;
+        return NTSC;
     }
 }
