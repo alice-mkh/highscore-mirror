@@ -7,11 +7,7 @@ ntsc_files = [
   'ntsc-pass3.vs',
 ]
 
-ntsc_phases = {
-  # Phases: buffer width
-  '2': 1280,
-  '3': 1024,
-}
+ntsc_phases = [ '2', '3' ]
 
 ntsc_variants = {
   # Variant: artifacting, fringing, saturation, monochrome, display name
@@ -20,7 +16,7 @@ ntsc_variants = {
   'monochrome': [ '0.0', '0.0', '0.0', 'true',  'Monochrome' ],
 }
 
-foreach phases, width : ntsc_phases
+foreach phases : ntsc_phases
   foreach variant, variant_values : ntsc_variants
     artifacting = variant_values[0]
     fringing = variant_values[1]
@@ -30,7 +26,6 @@ foreach phases, width : ntsc_phases
 
     ntsc_filter_conf = configuration_data()
     ntsc_filter_conf.set('phases', phases)
-    ntsc_filter_conf.set('width', width)
     ntsc_filter_conf.set('variant', variant)
     ntsc_filter_conf.set('artifacting', artifacting)
     ntsc_filter_conf.set('fringing', fringing)
