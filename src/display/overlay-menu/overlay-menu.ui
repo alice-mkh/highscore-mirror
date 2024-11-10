@@ -48,12 +48,6 @@
       </item>
     </section>
     <section>
-      <submenu>
-        <attribute name="label" translatable="yes">Con_trols</attribute>
-        <attribute name="special">controls</attribute>
-      </submenu>
-    </section>
-    <section>
       <item>
         <attribute name="label" translatable="yes">_Save</attribute>
         <attribute name="action">game.save</attribute>
@@ -65,6 +59,12 @@
     </section>
     <section>
       <attribute name="special">platform</attribute>
+    </section>
+    <section>
+      <submenu>
+        <attribute name="label" translatable="yes">Con_trols</attribute>
+        <attribute name="special">controls</attribute>
+      </submenu>
     </section>
     <section>
       <item>
