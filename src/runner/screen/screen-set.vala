@@ -33,7 +33,16 @@ public class Highscore.ScreenSet : Object {
     }
 
     public virtual ScreenType get_screen_type (Hs.Region region) {
-        return UNKNOWN;
+        switch (region) {
+            case NTSC:
+                return NTSC;
+            case PAL:
+                return PAL;
+            case UNKNOWN:
+                return UNKNOWN;
+            default:
+                assert_not_reached ();
+        }
     }
 
     public static ScreenSet? create (
