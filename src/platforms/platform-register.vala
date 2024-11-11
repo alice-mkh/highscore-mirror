@@ -284,6 +284,7 @@ private class Highscore.PlatformRegister : Object {
         platform.max_players = Hs.SEGA_GENESIS_MAX_PLAYERS;
         platform.controls_type = typeof (SegaGenesis.Controls);
         platform.runner_delegate_type = typeof (SegaGenesis.RunnerDelegate);
+        platform.screen_set_type = typeof (SegaGenesis.ScreenSet);
         add_platform (platform);
 
         platform = new Platform (

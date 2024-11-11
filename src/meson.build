@@ -184,6 +184,7 @@ highscore_sources = [
   'platforms/sega-genesis/sega-genesis-controls.vala',
   'platforms/sega-genesis/sega-genesis-proxy.vala',
   'platforms/sega-genesis/sega-genesis-runner-delegate.vala',
+  'platforms/sega-genesis/sega-genesis-screen-set.vala',
 
   'platforms/sega-saturn/sega-saturn-controls.vala',
   'platforms/sega-saturn/sega-saturn-firmware-list.vala',
