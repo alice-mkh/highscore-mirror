@@ -1,3 +1,6 @@
+// NTSC-Adaptive
+// based on Themaister's NTSC shader
+
 uniform float Sharpness;      // 0.0, goes from -10.0 to 10.0, negative - adaptive
 uniform float SharpnessShape; // 0.75, goes from 0.5 to 1.0
 uniform float Gamma;          // 1.0, goes from 0.25 to 2.5

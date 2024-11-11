@@ -1,3 +1,6 @@
+// NTSC-Adaptive
+// based on Themaister's NTSC shader
+
 uniform float Scale;       // 1.0, goes from 0.2 to 2.5
 uniform int Taps;          // 32, goes from 6 to 32
 uniform float ChromaScaling2; // 1.0, goes from 0.5 to 4.0

@@ -1,3 +1,6 @@
+// NTSC-Adaptive
+// based on Themaister's NTSC shader
+
 uniform float Scale;       // 1.0, goes from 0.2 to 2.5
 uniform int Phases;        // -1 - Auto, 2 - 320px, 3 - 256px, 4 - Mixed
 uniform int MergeFields;   // -1 - Auto, 0 - No, 1 - Yes

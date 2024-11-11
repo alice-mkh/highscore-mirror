@@ -1,3 +1,6 @@
+// NTSC-Adaptive
+// based on Themaister's NTSC shader
+
 out float auto_res;
 
 void hs_main() {

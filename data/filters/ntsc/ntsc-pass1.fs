@@ -1,3 +1,6 @@
+// NTSC-Adaptive
+// based on Themaister's NTSC shader
+
 uniform float Scale;   // 1.0, goes from 0.2 to 2.5
 uniform float Gamma;   // 1.0
 uniform float Rainbow; // 0.0, goes from -1.0 to 1.0
