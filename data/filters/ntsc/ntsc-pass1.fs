@@ -124,7 +124,7 @@ vec4 hs_main() {
     yiq.x = dot(yiqz, mix_mat[0]); // Cross-talk.
   }
 
-  if (effective_phase == 4.0)
+  if (effective_phase > 3.5)
     yiq.x = lum; yiq2.x = lum;
 
   yiq = (merge_fields < 0.5) ? yiq : 0.5*(yiq+yiq2);

@@ -205,7 +205,6 @@ vec4 hs_main() {
     signal += texture(u_source, v_texCoord).xyz * tmp;
     signal = signal / wsum;
   }
-
   if (AntiRinging > 0.05) {
     vec2 dx = vec2(u_originalSize.z / min(res, 1.0), 0.0);
     float a = texture(u_source, v_texCoord - 1.5*dx).a;
