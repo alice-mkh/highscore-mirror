@@ -29,11 +29,11 @@ public enum Highscore.ScreenType {
     public string get_filter () {
         switch (this) {
             case NTSC:
-                return @"ntsc-auto";
+                return "ntsc-auto";
             case NTSC_2PHASE:
-                return @"ntsc-2phase";
+                return "ntsc-2phase";
             case NTSC_3PHASE:
-                return @"ntsc-3phase";
+                return "ntsc-3phase";
             case PAL:
                 return "pal";
 
