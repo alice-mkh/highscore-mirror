@@ -317,4 +317,8 @@ public class Highscore.InputHandler : Object {
         strong_magnitude = needs_rumble_indicator[i].rumble_strong;
         weak_magnitude = needs_rumble_indicator[i].rumble_weak;
     }
+
+    public uint get_max_players () {
+        return controls.n_players;
+    }
 }

@@ -76,8 +76,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-atari-2600-rom" },
             { "a26" }
         );
-        // Paddle controller means we have 4 players max and not 2
-        platform.max_players = Hs.ATARI_2600_MAX_PLAYERS * 2;
         platform.controls_type = typeof (Atari2600.Controls);
         platform.runner_delegate_type = typeof (Atari2600.RunnerDelegate);
         platform.snapshot_metadata_type = typeof (Atari2600.SnapshotMetadata);
@@ -90,7 +88,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-atari-7800-rom" },
             { "a78" }
         );
-        platform.max_players = Hs.ATARI_7800_MAX_PLAYERS;
         platform.controls_type = typeof (Atari7800.Controls);
         platform.runner_delegate_type = typeof (Atari7800.RunnerDelegate);
         platform.snapshot_metadata_type = typeof (Atari7800.SnapshotMetadata);
@@ -162,7 +159,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-sms-rom" },
             { "sms" }
         );
-        platform.max_players = Hs.MASTER_SYSTEM_MAX_PLAYERS;
         platform.controls_type = typeof (MasterSystem.Controls);
         platform.runner_delegate_type = typeof (MasterSystem.RunnerDelegate);
         platform.properties_type = typeof (MasterSystem.Properties);
@@ -196,7 +192,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-nes-rom" },
             { "nes", "nez", "unf", "unif" }
         );
-        platform.max_players = Hs.NES_MAX_PLAYERS;
         /* translators: "NES" is known as "Famicom" in eastern Asia. This string
            must be *exactly* "nes" or "famicom" depending on which name you use
            elsewhere. This string selects an icon and only those two values are
@@ -213,7 +208,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-n64-rom" },
             { "n64", "z64", "v64" }
         );
-        platform.max_players = Hs.NINTENDO_64_MAX_PLAYERS;
         platform.controls_type = typeof (Nintendo64.Controls);
         platform.runner_delegate_type = typeof (Nintendo64.RunnerDelegate);
         platform.metadata_type = typeof (Nintendo64.Metadata);
@@ -245,7 +239,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-pc-engine-rom" },
             { "pce" }
         );
-        platform.max_players = Hs.PC_ENGINE_MAX_PLAYERS;
         /* translators: "TurboGrafx-16" is known as "PC Engine" in eastern Asia
            and France. This string must be *exactly* "turbografx-16" or
            "pc-engine" depending on which name you use elsewhere. This string
@@ -265,7 +258,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-cue" },
             { "bin+cue", "bin+cue+sbi" }
         );
-        platform.max_players = Hs.PLAYSTATION_MAX_PLAYERS;
         platform.controls_type = typeof (PlayStation.Controls);
         platform.firmware_list_type = typeof (PlayStation.FirmwareList);
         platform.metadata_type = typeof (PlayStation.Metadata);
@@ -281,7 +273,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-genesis-rom" },
             { "gen", "smd", "sgd" }
         );
-        platform.max_players = Hs.MEGA_DRIVE_MAX_PLAYERS;
         platform.controls_type = typeof (MegaDrive.Controls);
         platform.runner_delegate_type = typeof (MegaDrive.RunnerDelegate);
         platform.screen_set_type = typeof (MegaDrive.ScreenSet);
@@ -294,7 +285,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-cue" },
             { "bin+cue" }
         );
-        platform.max_players = Hs.SEGA_SATURN_MAX_PLAYERS;
         platform.controls_type = typeof (SegaSaturn.Controls);
         platform.firmware_list_type = typeof (SegaSaturn.FirmwareList);
         platform.metadata_type = typeof (SegaSaturn.Metadata);
@@ -309,7 +299,6 @@ private class Highscore.PlatformRegister : Object {
            {  "application/x-sg1000-rom" },
             { "sg" }
         );
-        platform.max_players = Hs.SG1000_MAX_PLAYERS;
         platform.controls_type = typeof (Sg1000.Controls);
         platform.runner_delegate_type = typeof (Sg1000.RunnerDelegate);
         platform.screen_set_type = typeof (Sg1000.ScreenSet);
@@ -326,7 +315,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/vnd.nintendo.snes.rom" },
             { "sfc", "smc" }
         );
-        platform.max_players = Hs.SUPER_NES_MAX_PLAYERS;
         platform.controls_type = typeof (SuperNes.Controls);
         platform.runner_delegate_type = typeof (SuperNes.RunnerDelegate);
         add_platform (platform);
@@ -371,7 +359,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-fds-disk" },
             { "fds" }
         );
-        platform.max_players = Hs.NES_MAX_PLAYERS;
         platform.firmware_list_type = typeof (Fds.FirmwareList);
         platform.runner_delegate_type = typeof (Fds.RunnerDelegate);
         platform.parent = get_platform ("nes");
@@ -386,7 +373,6 @@ private class Highscore.PlatformRegister : Object {
             { "bin+cue" }
         );
         /* translators: TODO */
-        platform.max_players = Hs.PC_ENGINE_MAX_PLAYERS;
         platform.icon_name = "platform-%s-cd-symbolic".printf (tg16_icon_name);
         platform.firmware_list_type = typeof (PcEngineCd.FirmwareList);
         platform.parser_type = typeof (PcEngineCd.Parser);

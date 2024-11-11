@@ -530,6 +530,10 @@ public class Highscore.Runner : Object {
         return delegate.get_n_players ();
     }
 
+    public uint get_max_players () {
+        return input_handler.get_max_players ();
+    }
+
     public uint get_frame_number () {
         return frame_number;
     }

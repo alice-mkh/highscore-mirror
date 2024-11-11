@@ -23,7 +23,7 @@ public class Highscore.RunnerDelegate : Object {
     public virtual void drag_end (double x, double y) {}
 
     public virtual uint get_n_players () {
-        return runner.game.platform.max_players;
+        return runner.get_max_players ();
     }
 
     public virtual Gtk.Widget? create_header_widget (FullscreenView view) {
