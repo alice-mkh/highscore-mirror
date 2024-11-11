@@ -147,6 +147,7 @@ highscore_sources = [
   'platforms/nintendo-64/nintendo-64-properties.vala',
   'platforms/nintendo-64/nintendo-64-proxy.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
+  'platforms/nintendo-64/nintendo-64-screen-set.vala',
 
   'platforms/nintendo-ds/nintendo-ds-controls.vala',
   'platforms/nintendo-ds/nintendo-ds-metadata.vala',

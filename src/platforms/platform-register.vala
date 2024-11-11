@@ -218,6 +218,7 @@ private class Highscore.PlatformRegister : Object {
         platform.metadata_type = typeof (Nintendo64.Metadata);
         platform.parser_type = typeof (Nintendo64.Parser);
         platform.properties_type = typeof (Nintendo64.Properties);
+        platform.screen_set_type = typeof (Nintendo64.ScreenSet);
         add_platform (platform);
 
         platform = new Platform (
