@@ -1,5 +1,5 @@
 [Metadata]
-Name=NTSC (@phase_display_name@, @variant_display_name@)
+Name=NTSC (@phase_display_name@)
 Internal=true
 InternalName=NTSC
 Authors=Themaister;
@@ -29,10 +29,10 @@ Fragment=ntsc-pass1.fs
 Uniform Scale=1.0
 Uniform Phases=@n_phases@
 Uniform MergeFields=-1
-Uniform Saturation=@saturation@
+Uniform Saturation=1.0
 Uniform Brightness=1.0
-Uniform Artifacting=@artifacting@
-Uniform Fringing=@fringing@
+Uniform Artifacting=0.0
+Uniform Fringing=0.0
 Uniform Gamma=1.0
 Uniform Rainbow=0.0
 Uniform Taps=32
@@ -74,4 +74,4 @@ Uniform InputGamma=2.2
 Uniform OutputGamma=2.2
 Uniform MaskBrightness=0.7
 Uniform MaskSize=1.0
-Uniform Monochrome=@monochrome@
+Uniform Monochrome=false

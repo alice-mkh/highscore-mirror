@@ -26,19 +26,16 @@ public enum Highscore.ScreenType {
     GAME_BOY_ADVANCE_BACKLIT,
     NINTENDO_DS;
 
-    public string get_filter (TVMode tv_mode) {
-        var ntsc_type = tv_mode.get_ntsc_type ();
-        var pal_type = tv_mode.get_pal_type ();
-
+    public string get_filter () {
         switch (this) {
             case NTSC:
-                return @"ntsc-auto-$ntsc_type";
+                return @"ntsc-auto";
             case NTSC_2PHASE:
-                return @"ntsc-2phase-$ntsc_type";
+                return @"ntsc-2phase";
             case NTSC_3PHASE:
-                return @"ntsc-3phase-$ntsc_type";
+                return @"ntsc-3phase";
             case PAL:
-                return (pal_type == "") ? "pal" : @"pal-$pal_type";
+                return "pal";
 
             case GAME_BOY_RAW:
                 return "lcd-game-boy";

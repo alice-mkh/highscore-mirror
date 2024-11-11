@@ -171,7 +171,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private VideoFilter video_filter;
     private VideoFilter? last_filter;
     public string video_filter_name { get; set; }
-    public TVMode tv_mode { get; set; }
     public bool interframe_blending { get; set; }
 
     public bool dmabuf_changed;
@@ -184,10 +183,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings = new Settings ("app.drey.Highscore");
 
         settings.bind ("video-filter", this, "video-filter-name", GET);
-        TVMode.bind_settings (settings, "tv-mode", this, "tv-mode", GET);
 
         notify["video-filter-name"].connect (update_filter);
-        notify["tv-mode"].connect (update_filter);
         notify["interframe-blending"].connect (() => {
             blending_changed = true;
             queue_render ();
@@ -238,7 +235,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             var type = screen_set.get_screen_type (region);
 
-            return type.get_filter (tv_mode);
+            return type.get_filter ();
         }
 
         return video_filter_name;

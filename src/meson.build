@@ -302,7 +302,6 @@ highscore_sources = [
   'utils/widget-utils.vala',
 
   'video-filter/screen-type.vala',
-  'video-filter/tv-mode.vala',
   'video-filter/video-filter.vala',
   'video-filter/video-filter-description.vala',
   'video-filter/video-filter-model.vala',
