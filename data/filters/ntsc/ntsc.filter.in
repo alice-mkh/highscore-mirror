@@ -14,7 +14,6 @@ Height=100%
 Filter=nearest
 Wrap=border
 Modulo=2
-Vertex=../shared/interlace/interlace.vs
 Fragment=../shared/interlace/interlace.fs
 Uniform BlendStrength=0.8
 

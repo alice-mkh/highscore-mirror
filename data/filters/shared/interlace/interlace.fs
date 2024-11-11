@@ -1,13 +1,11 @@
 uniform float BlendStrength;
 
-in float interlace;
-
 float snap_to_scanline(float y, float height, float offset) {
   return (floor(y * 2.0 * height + 0.5) + offset) / height;
 }
 
 vec4 hs_main() {
-  if (interlace < 0.5)
+  if (u_originalSize.y < 360.0)
     return texture(u_source, v_texCoord);
 
   vec2 uv1 = v_texCoord;
