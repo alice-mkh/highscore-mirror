@@ -314,8 +314,8 @@
   <menu id="secondary_menu">
     <section>
       <item>
-        <attribute name="label" translatable="yes">_Reset</attribute>
-        <attribute name="action">game.reset</attribute>
+        <attribute name="label" translatable="yes">_Restart</attribute>
+        <attribute name="action">game.restart</attribute>
         <attribute name="hidden-when">action-disabled</attribute>
       </item>
       <item>
@@ -348,8 +348,8 @@
   <menu id="primary_menu">
     <section>
       <item>
-        <attribute name="label" translatable="yes">_Reset</attribute>
-        <attribute name="action">game.reset</attribute>
+        <attribute name="label" translatable="yes">_Restart</attribute>
+        <attribute name="action">game.restart</attribute>
         <attribute name="hidden-when">action-disabled</attribute>
       </item>
       <item>

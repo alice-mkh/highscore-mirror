@@ -186,7 +186,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         bool error = stack.visible_child_name == "error";
         bool has_autoload = snapshot_manager != null && snapshot_manager.autoload_snapshot != null;
 
-        action_set_enabled ("game.reset",      !loading && !error);
+        action_set_enabled ("game.restart",    !loading && !error);
         action_set_enabled ("game.save",       !loading && !error);
         action_set_enabled ("game.load",       !loading && !error && has_autoload);
         action_set_enabled ("game.snapshots",  !loading && !error);
@@ -282,7 +282,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         }
     }
 
-    private async void save_and_reset () {
+    private async void save_and_restart () {
         try {
             stop_autosave ();
             yield snapshot_manager.save_snapshot (
@@ -293,7 +293,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             update_autosave ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
-            critical ("Failed to save state and reset: %s", e.message);
+            critical ("Failed to save state and restart: %s", e.message);
         }
 
         view.grab_focus ();
@@ -383,11 +383,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             self.save_and_pop.begin ();
         });
 
-        install_action ("game.reset", null, widget => {
+        install_action ("game.restart", null, widget => {
             var self = widget as DisplayPage;
 
             self.close_menu ();
-            self.save_and_reset.begin ();
+            self.save_and_restart.begin ();
         });
 
         install_action ("game.save", null, widget => {

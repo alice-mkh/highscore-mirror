@@ -43,8 +43,8 @@
         <attribute name="action">menu.resume</attribute>
       </item>
       <item>
-        <attribute name="label" translatable="yes">R_eset</attribute>
-        <attribute name="action">game.reset</attribute>
+        <attribute name="label" translatable="yes">R_estart</attribute>
+        <attribute name="action">game.restart</attribute>
       </item>
     </section>
     <section>
