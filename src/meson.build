@@ -129,6 +129,11 @@ highscore_sources = [
   'platforms/master-system/master-system-screen-set.vala',
   'platforms/master-system/master-system-snapshot-metadata.vala',
 
+  'platforms/mega-drive/mega-drive-controls.vala',
+  'platforms/mega-drive/mega-drive-proxy.vala',
+  'platforms/mega-drive/mega-drive-runner-delegate.vala',
+  'platforms/mega-drive/mega-drive-screen-set.vala',
+
   'platforms/neo-geo-pocket/neo-geo-pocket-controls.vala',
   'platforms/neo-geo-pocket/neo-geo-pocket-metadata.vala',
   'platforms/neo-geo-pocket/neo-geo-pocket-overrides.vala',
@@ -180,11 +185,6 @@ highscore_sources = [
   'platforms/playstation/playstation-parser.vala',
   'platforms/playstation/playstation-proxy.vala',
   'platforms/playstation/playstation-runner-delegate.vala',
-
-  'platforms/sega-genesis/sega-genesis-controls.vala',
-  'platforms/sega-genesis/sega-genesis-proxy.vala',
-  'platforms/sega-genesis/sega-genesis-runner-delegate.vala',
-  'platforms/sega-genesis/sega-genesis-screen-set.vala',
 
   'platforms/sega-saturn/sega-saturn-controls.vala',
   'platforms/sega-saturn/sega-saturn-firmware-list.vala',

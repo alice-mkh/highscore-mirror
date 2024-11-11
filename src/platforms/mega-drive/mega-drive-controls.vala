@@ -1,36 +1,36 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.SegaGenesis.Controls : PlatformControls {
+public class Highscore.MegaDrive.Controls : PlatformControls {
     construct {
-        n_players = Hs.SEGA_GENESIS_MAX_PLAYERS;
+        n_players = Hs.MEGA_DRIVE_MAX_PLAYERS;
 
         var controller = new PlatformController ("pad", _("Control Pad"));
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Directional Button"),
-            Hs.SegaGenesisButton.UP,
-            Hs.SegaGenesisButton.DOWN,
-            Hs.SegaGenesisButton.LEFT,
-            Hs.SegaGenesisButton.RIGHT
+            Hs.MegaDriveButton.UP,
+            Hs.MegaDriveButton.DOWN,
+            Hs.MegaDriveButton.LEFT,
+            Hs.MegaDriveButton.RIGHT
         );
         ControlHelpers.add_buttons (
             controller, set_pressed, "face-buttons",
-            "a", _("Button A"), Hs.SegaGenesisButton.A,
-            "b", _("Button B"), Hs.SegaGenesisButton.B,
-            "c", _("Button C"), Hs.SegaGenesisButton.C,
+            "a", _("Button A"), Hs.MegaDriveButton.A,
+            "b", _("Button B"), Hs.MegaDriveButton.B,
+            "c", _("Button C"), Hs.MegaDriveButton.C,
             null
         );
         ControlHelpers.add_buttons (
             controller, set_pressed, "face-buttons-ext",
-            "x", _("Button X"), Hs.SegaGenesisButton.X,
-            "y", _("Button Y"), Hs.SegaGenesisButton.Y,
-            "z", _("Button Z"), Hs.SegaGenesisButton.Z,
+            "x", _("Button X"), Hs.MegaDriveButton.X,
+            "y", _("Button Y"), Hs.MegaDriveButton.Y,
+            "z", _("Button Z"), Hs.MegaDriveButton.Z,
             null
         );
         ControlHelpers.add_buttons (
             controller, set_pressed, "menu",
-            "start", _("Start Button"), Hs.SegaGenesisButton.START,
-            "mode",  _("Mode Button"),  Hs.SegaGenesisButton.MODE,
+            "start", _("Start Button"), Hs.MegaDriveButton.START,
+            "mode",  _("Mode Button"),  Hs.MegaDriveButton.MODE,
             null
         );
 
@@ -68,7 +68,7 @@ public class Highscore.SegaGenesis.Controls : PlatformControls {
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->sega_genesis.pad_buttons[player], button, pressed);
+            set_bit (ref state->mega_drive.pad_buttons[player], button, pressed);
         });
     }
 }

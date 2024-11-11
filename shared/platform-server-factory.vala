@@ -42,6 +42,11 @@ namespace Highscore {
                 return connection.register_object<MasterSystem.Server> (
                     @"$path$name", server
                 );
+            case MEGA_DRIVE:
+                var server = Object.new (typeof (MegaDrive.Server), runner: runner, core: core, null) as MegaDrive.Server;
+                return connection.register_object<MegaDrive.Server> (
+                    @"$path$name", server
+                );
             case NINTENDO_64:
                 var server = Object.new (typeof (Nintendo64.Server), runner: runner, core: core, null) as Nintendo64.Server;
                 return connection.register_object<Nintendo64.Server> (
@@ -65,11 +70,6 @@ namespace Highscore {
             case SEGA_SATURN:
                 var server = Object.new (typeof (SegaSaturn.Server), runner: runner, core: core, null) as SegaSaturn.Server;
                 return connection.register_object<SegaSaturn.Server> (
-                    @"$path$name", server
-                );
-            case SEGA_GENESIS:
-                var server = Object.new (typeof (SegaGenesis.Server), runner: runner, core: core, null) as SegaGenesis.Server;
-                return connection.register_object<SegaGenesis.Server> (
                     @"$path$name", server
                 );
             case SG1000:
@@ -117,6 +117,10 @@ namespace Highscore {
                 return yield connection.get_proxy<MasterSystem.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
+            case MEGA_DRIVE:
+                return yield connection.get_proxy<MegaDrive.Proxy> (
+                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
+                );
             case NES:
                 return yield connection.get_proxy<Nes.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
@@ -135,10 +139,6 @@ namespace Highscore {
                 );
             case PLAYSTATION:
                 return yield connection.get_proxy<PlayStation.Proxy> (
-                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
-                );
-            case SEGA_GENESIS:
-                return yield connection.get_proxy<SegaGenesis.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case SEGA_SATURN:

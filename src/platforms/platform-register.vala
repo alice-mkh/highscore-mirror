@@ -274,17 +274,17 @@ private class Highscore.PlatformRegister : Object {
         add_platform (platform);
 
         platform = new Platform (
-            SEGA_GENESIS,
+            MEGA_DRIVE,
             "mega-drive",
             /* translators: known as "Mega Drive" in most of the world */
             _("Sega Genesis"),
             { "application/x-genesis-rom" },
             { "gen", "smd", "sgd" }
         );
-        platform.max_players = Hs.SEGA_GENESIS_MAX_PLAYERS;
-        platform.controls_type = typeof (SegaGenesis.Controls);
-        platform.runner_delegate_type = typeof (SegaGenesis.RunnerDelegate);
-        platform.screen_set_type = typeof (SegaGenesis.ScreenSet);
+        platform.max_players = Hs.MEGA_DRIVE_MAX_PLAYERS;
+        platform.controls_type = typeof (MegaDrive.Controls);
+        platform.runner_delegate_type = typeof (MegaDrive.RunnerDelegate);
+        platform.screen_set_type = typeof (MegaDrive.ScreenSet);
         add_platform (platform);
 
         platform = new Platform (
