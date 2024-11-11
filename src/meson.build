@@ -126,6 +126,7 @@ highscore_sources = [
   'platforms/master-system/master-system-properties.vala',
   'platforms/master-system/master-system-proxy.vala',
   'platforms/master-system/master-system-runner-delegate.vala',
+  'platforms/master-system/master-system-screen-set.vala',
   'platforms/master-system/master-system-snapshot-metadata.vala',
 
   'platforms/neo-geo-pocket/neo-geo-pocket-controls.vala',
@@ -194,6 +195,7 @@ highscore_sources = [
   'platforms/sg-1000/sg-1000-controls.vala',
   'platforms/sg-1000/sg-1000-proxy.vala',
   'platforms/sg-1000/sg-1000-runner-delegate.vala',
+  'platforms/sg-1000/sg-1000-screen-set.vala',
 
   'platforms/super-nes/super-nes-controls.vala',
   'platforms/super-nes/super-nes-proxy.vala',

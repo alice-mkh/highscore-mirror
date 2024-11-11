@@ -167,6 +167,7 @@ private class Highscore.PlatformRegister : Object {
         platform.runner_delegate_type = typeof (MasterSystem.RunnerDelegate);
         platform.properties_type = typeof (MasterSystem.Properties);
         platform.snapshot_metadata_type = typeof (MasterSystem.SnapshotMetadata);
+        platform.screen_set_type = typeof (MasterSystem.ScreenSet);
         add_platform (platform);
 
         platform = new Platform (
@@ -310,6 +311,7 @@ private class Highscore.PlatformRegister : Object {
         platform.max_players = Hs.SG1000_MAX_PLAYERS;
         platform.controls_type = typeof (Sg1000.Controls);
         platform.runner_delegate_type = typeof (Sg1000.RunnerDelegate);
+        platform.screen_set_type = typeof (Sg1000.ScreenSet);
         add_platform (platform);
 
         platform = new Platform (
