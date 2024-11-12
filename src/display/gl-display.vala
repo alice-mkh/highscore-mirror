@@ -338,7 +338,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         update_history ();
     }
 
-    private void recreate_frame_framebuffers (FrameData frame) {
+    private void recreate_frame_framebuffers (FrameData frame, Screen[] screens) {
         var filter_mode = video_filter.filter_mode;
         var wrap_mode = video_filter.wrap_mode;
 
@@ -354,7 +354,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             );
             frame.framebuffers[i].unbind ();
 
-            if (interframe_blending) {
+            if (interframe_blending && frame.blended_framebuffers != null) {
                 frame.blended_framebuffers[i].bind ();
                 frame.blended_framebuffers[i].create_texture (
                     w, h, filter_mode, filter_mode, wrap_mode, RGBA8
@@ -368,7 +368,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         var frame = new FrameData (texture, screens.length, interframe_blending);
 
         if (video_filter != null) {
-            recreate_frame_framebuffers (frame);
+            recreate_frame_framebuffers (frame, screens);
             attach_buffers ();
         }
 
@@ -623,7 +623,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
     }
 
-    private void draw_first_pass (FrameData frame, Screen[] screens, ScreenLayout.Result[] layout_result) {
+    private void draw_first_pass (
+        FrameData frame,
+        ScreenSet screen_set,
+        Screen[] screens,
+        ScreenLayout.Result[] layout_result
+    ) {
         platform_shader.bind ();
         platform_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
         platform_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
@@ -796,16 +801,16 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             last_width = current_frame.texture.width;
             last_height = current_frame.texture.height;
 
-            recreate_frame_framebuffers (current_frame);
+            recreate_frame_framebuffers (current_frame, screens);
 
             if (next_history_frame != null)
-                recreate_frame_framebuffers (next_history_frame);
+                recreate_frame_framebuffers (next_history_frame, screens);
 
             foreach (var frame in frame_history) {
                 if (frame == null)
                     continue;
 
-                recreate_frame_framebuffers (frame);
+                recreate_frame_framebuffers (frame, screens);
             }
 
             attach_buffers ();
@@ -859,7 +864,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         ScreenLayout.Result[] layout_result,
         bool framebuffers_recreated
     ) {
-        draw_first_pass (current_frame, screens, layout_result);
+        draw_first_pass (current_frame, screen_set, screens, layout_result);
 
         if (enable_frame_history && frame_history.length > 0) {
             if (screens_changed || platform_filter_changed ||
@@ -868,12 +873,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     if (frame == null)
                         continue;
 
-                    draw_first_pass (frame, screens, layout_result);
+                    draw_first_pass (frame, screen_set, screens, layout_result);
                 }
             } else if (dmabuf_texture != null &&
                        frame_history.length > 0 &&
                        frame_history[0] != null) {
-                    draw_first_pass (frame_history[0], screens, layout_result);
+                draw_first_pass (frame_history[0], screen_set, screens, layout_result);
             }
 
             if (interframe_blending && frame_history.length > 0)
@@ -1188,19 +1193,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
     }
 
-    private Gdk.Texture get_screen_texture (Screen screen) {
-        int index = -1;
-
-        for (int i = 0; i < screens.length; i++) {
-            if (screens[i] == screen) {
-                index = i;
-                break;
-            }
-        }
-
-        assert (index >= 0);
-
-        var fb = current_frame.framebuffers[index];
+    private Gdk.Texture get_screen_texture (FrameData data, int index) {
+        var fb = data.framebuffers[index];
 
         var builder = new Gdk.GLTextureBuilder ();
         builder.context = context;
@@ -1234,7 +1228,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (current_frame == null)
             return null;
 
-        var snapshot = new Gtk.Snapshot ();
+        var screenshot_screen_set = ScreenSet.create (SCREENSHOT, screen_set.runner, screen_set.snapshot);
+        var screens = screenshot_screen_set.get_screens ();
+
+        ScreenLayout screen_layout;
+
+        if (secondary)
+            screen_layout = screenshot_screen_set.secondary_layout ?? new SingleLayout (0);
+        else
+            screen_layout = screenshot_screen_set.layout;
 
         float screenshot_width, screenshot_height;
 
@@ -1256,14 +1258,22 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             screens
         );
 
+        make_current ();
+
+        var frame_data = new FrameData (current_frame.texture, screens.length, false);
+        recreate_frame_framebuffers (frame_data, screens);
+
+        draw_first_pass (frame_data, screenshot_screen_set, screens, layout_result);
+
+        var snapshot = new Gtk.Snapshot ();
+
         for (int i = 0; i < screens.length; i++) {
-            var screen = screens[i];
             var result = layout_result[i];
 
             if (!result.visible)
                 continue;
 
-            var texture = get_screen_texture (screen);
+            var texture = get_screen_texture (frame_data, i);
 
             snapshot.save ();
 
