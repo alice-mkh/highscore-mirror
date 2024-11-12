@@ -1,5 +1,5 @@
 [Metadata]
-Name=NTSC (@phase_display_name@)
+Name=NTSC
 Internal=true
 InternalName=NTSC
 Authors=Themaister;
@@ -26,7 +26,7 @@ Modulo=2
 Vertex=ntsc-pass1.vs
 Fragment=ntsc-pass1.fs
 Uniform Scale=1.0
-Uniform Phases=@n_phases@
+Uniform Phases=-1
 Uniform MergeFields=-1
 Uniform Saturation=1.0
 Uniform Brightness=1.0
@@ -43,7 +43,7 @@ Filter=nearest
 Format=rgba16f
 Vertex=ntsc-pass2.vs
 Fragment=ntsc-pass2.fs
-Uniform Phases=@n_phases@
+Uniform Phases=-1
 Uniform Scale=1.0
 Uniform Taps=32
 Uniform ChromaScaling2=1.0

@@ -3,6 +3,7 @@ filters = [
   'bicubic',
   'lcd-monochrome',
   'nearest',
+  'ntsc',
   'pal',
   'shared',
   'xbrz',
@@ -15,4 +16,3 @@ foreach filter : filters
 endforeach
 
 subdir('lcd-color')
-subdir('ntsc')

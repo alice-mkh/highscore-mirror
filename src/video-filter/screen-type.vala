@@ -28,7 +28,7 @@ public enum Highscore.ScreenType {
     public string get_filter () {
         switch (this) {
             case NTSC:
-                return "ntsc-auto";
+                return "ntsc";
             case NTSC_2PHASE:
                 return "ntsc-2phase";
             case NTSC_3PHASE:
