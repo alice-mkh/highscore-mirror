@@ -1107,7 +1107,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             critical ("Failed to show snapshot: %s", e.message);
         }
 
-        set_screen_set (ScreenSet.create (null, snapshot));
+        set_screen_set (ScreenSet.create (DISPLAY, null, snapshot));
     }
 
     public void clear_snapshot (bool now) {

@@ -96,7 +96,7 @@ public class Highscore.Runner : Object {
 
         delegate = create_delegate ();
 
-        screen_set = ScreenSet.create (this, will_show_snapshot ? initial_snapshot : null);
+        screen_set = ScreenSet.create (DISPLAY, this, will_show_snapshot ? initial_snapshot : null);
         screens = screen_set.get_screens ();
 
         screen_cursors = {};

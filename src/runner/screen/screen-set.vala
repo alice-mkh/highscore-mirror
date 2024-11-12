@@ -1,6 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.ScreenSet : Object {
+    public enum Mode {
+        DISPLAY,
+        THUMBNAIL,
+        SCREENSHOT,
+    }
+
     public const int DEFAULT_SCREEN = 0;
 
     public signal void layout_changed (bool animate);
@@ -8,6 +14,7 @@ public class Highscore.ScreenSet : Object {
     public signal void filter_changed ();
     public signal void screen_type_changed ();
 
+    public Mode mode { get; construct; }
     public Game game { get; construct; }
     public unowned Runner? runner { get; construct; }
     public Snapshot? snapshot { get; construct; }
@@ -46,6 +53,7 @@ public class Highscore.ScreenSet : Object {
     }
 
     public static ScreenSet? create (
+        Mode mode,
         Runner? runner,
         Snapshot? snapshot
     ) requires (runner != null || snapshot != null) {
@@ -64,7 +72,7 @@ public class Highscore.ScreenSet : Object {
             type = typeof (ScreenSet);
 
         return Object.new (
-            type, game: game, runner: runner, snapshot: snapshot
+            type, mode: mode, game: game, runner: runner, snapshot: snapshot
         ) as ScreenSet;
     }
 }
