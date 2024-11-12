@@ -199,6 +199,7 @@ private class Highscore.PlatformRegister : Object {
         platform.icon_name = "platform-%s-symbolic".printf (_("nes"));
         platform.controls_type = typeof (Nes.Controls);
         platform.runner_delegate_type = typeof (Nes.RunnerDelegate);
+        platform.screen_set_type = typeof (Nes.ScreenSet);
         add_platform (platform);
 
         platform = new Platform (

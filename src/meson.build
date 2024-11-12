@@ -143,6 +143,7 @@ highscore_sources = [
   'platforms/nes/nes-controls.vala',
   'platforms/nes/nes-proxy.vala',
   'platforms/nes/nes-runner-delegate.vala',
+  'platforms/nes/nes-screen-set.vala',
 
   'platforms/nintendo-64/nintendo-64-controls.vala',
   'platforms/nintendo-64/nintendo-64-game-data.vala',

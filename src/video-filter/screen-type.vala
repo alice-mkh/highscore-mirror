@@ -3,10 +3,13 @@
 public enum Highscore.ScreenType {
     UNKNOWN,
 
-    // TV
+    // NTSC
     NTSC,
     NTSC_2PHASE,
     NTSC_3PHASE,
+    NTSC_NES,
+
+    // PAL
     PAL,
 
     // LCD (monochrome)
@@ -33,6 +36,9 @@ public enum Highscore.ScreenType {
                 return "ntsc-2phase";
             case NTSC_3PHASE:
                 return "ntsc-3phase";
+            case NTSC_NES:
+                return "ntsc-nes";
+
             case PAL:
                 return "pal";
 
