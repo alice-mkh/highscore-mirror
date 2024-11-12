@@ -6,7 +6,8 @@ namespace Highscore.Debug {
         BACKTRACE,
         VALGRIND,
         WELCOME,
-        NO_DMABUF;
+        NO_DMABUF,
+        FILTERS;
 
         public string get_name () {
             switch (this) {
@@ -18,6 +19,8 @@ namespace Highscore.Debug {
                     return "welcome";
                 case NO_DMABUF:
                     return "no-dmabuf";
+                case FILTERS:
+                    return "filters";
                 default:
                     assert_not_reached ();
             }
@@ -33,6 +36,8 @@ namespace Highscore.Debug {
                     return "Always show the welcome dialog";
                 case NO_DMABUF:
                     return "Disable dmabuf rendering";
+                case FILTERS:
+                    return "Show internal video filters in preferences";
                 default:
                     assert_not_reached ();
             }
@@ -47,12 +52,14 @@ namespace Highscore.Debug {
                 return WELCOME;
             if (name == "no-dmabuf")
                 return NO_DMABUF;
+            if (name == "filters")
+                return FILTERS;
 
             return null;
         }
 
         public static Flags[] all () {
-            return { BACKTRACE, VALGRIND, WELCOME, NO_DMABUF };
+            return { BACKTRACE, VALGRIND, WELCOME, NO_DMABUF, FILTERS };
         }
     }
 
