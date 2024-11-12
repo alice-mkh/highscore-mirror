@@ -229,7 +229,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (video_filter_name == "smooth")
             return "xbrz";
 
-        if (video_filter_name == "faithful") {
+        if (video_filter_name == "accurate") {
             if (screen_set == null)
                 return "nearest";
 

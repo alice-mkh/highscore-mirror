@@ -23,7 +23,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
         data.append (new Item ("sharp",       _("Sharp")));
         data.append (new Item ("blurry",      _("Blurry")));
         data.append (new Item ("smooth",      _("Smooth")));
-        data.append (new Item ("faithful",    _("Faithful")));
+        data.append (new Item ("accurate",    _("Accurate")));
 
         assert (data.get_n_items () == N_INTERNAL);
 
