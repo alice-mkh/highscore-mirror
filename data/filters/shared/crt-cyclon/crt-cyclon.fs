@@ -56,7 +56,7 @@ uniform float ConvergenceStrength;   // 0.0, goes from 0.0 to 0.5
 uniform vec3 Convergence;            // vec3(0.0, 0.0, 0.0), RGB components, goes from -1.0 to 1.0
 uniform bool PotatoBoost;            // Simple gamma, adjust mask, default: false
 
-in float interlaceScale;
+in vec2 scale;
 
 #define pi 3.1415926535897932384626433
 
@@ -155,13 +155,13 @@ vec3 slot(vec2 pos) {
 }
 
 vec2 warp(vec2 pos) {
-  pos.y /= interlaceScale;
+  pos *= scale;
 
   pos = pos*2.0-1.0;
   pos *= vec2(1.0+pos.y*pos.y*Warp.x, 1.0+pos.x*pos.x*Warp.y);
   pos = pos*0.5+0.5;
 
-  pos.y *= interlaceScale;
+  pos /= scale;
 
   return pos;
 }
@@ -230,7 +230,7 @@ vec4 hs_main() {
   res *= weight + weight2;
 
   // Masks
-  vec2 xy = v_texCoord*u_outputSize.xy/MaskSize;
+  vec2 xy = v_texCoord*u_outputSize.xy*scale/MaskSize;
   float CGWG = mix(MaskBrightnessDark, MaskBrightnessBright, l);
   res *= Mask(xy, CGWG);
 

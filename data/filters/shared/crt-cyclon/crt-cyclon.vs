@@ -1,11 +1,10 @@
-out float interlaceScale;
+out vec2 scale;
 
 void hs_main() {
-  if (u_sourceSize.y > 360.0) {
-    interlaceScale = 0.5;
-  } else {
-    interlaceScale = 1.0;
-  }
+  scale = vec2(1.0, 1.0);
 
-  v_texCoord *= vec2(1.0, interlaceScale) * 1.0001;
+  if (u_sourceSize.y > 360.0)
+    scale.y = 2.0;
+
+  v_texCoord *= 1.0001 / scale;
 }
