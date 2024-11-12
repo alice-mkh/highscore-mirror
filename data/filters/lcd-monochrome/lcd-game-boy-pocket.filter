@@ -21,9 +21,9 @@ Height=100%
 Name=Decolor
 Filter=nearest
 Fragment=lcd-monochrome-decolor.fs
-Uniform MinInputLuminance=0.12780392156862744
-Uniform MaxInputLuminance=0.5043921568627451
-Uniform Gamma=1.0
+Uniform MinInputLuminance=0.0
+Uniform MaxInputLuminance=1.0
+Uniform Gamma=1.6
 
 [Pass 3]
 Height=100%

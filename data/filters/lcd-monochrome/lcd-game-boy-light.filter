@@ -21,9 +21,9 @@ Height=100%
 Name=Decolor
 Filter=nearest
 Fragment=lcd-monochrome-decolor.fs
-Uniform MinInputLuminance=0.37047058823529405
-Uniform MaxInputLuminance=0.593764705882353
-Uniform Gamma=1.0
+Uniform MinInputLuminance=0.0
+Uniform MaxInputLuminance=1.0
+Uniform Gamma=1.6
 
 [Pass 3]
 Name=Grid

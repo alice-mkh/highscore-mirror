@@ -21,13 +21,19 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     public Hs.GameBoyModel model { get; set; }
     public bool sgb_border { get; set; }
 
+    public string video_filter { get; set; }
+
+    public bool is_accurate { get; private set; }
+
     private Settings settings;
+    private Settings game_settings;
     private Graphene.Vec3 shader_colors[12];
 
     private CustomPalette custom_palette;
 
     construct {
-        settings = new GameSettings (game).get_platform ();
+        settings = new Settings ("app.drey.Highscore");
+        game_settings = new GameSettings (game).get_platform ();
 
         notify["palette"].connect (() => {
             if (custom_palette != null) {
@@ -57,8 +63,16 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
             screen_type_changed ();
         });
 
-        settings.bind ("palette", this, "palette", DEFAULT);
-        settings.bind ("sgb-border", this, "sgb-border", GET);
+        notify["video-filter"].connect (() => {
+            is_accurate = video_filter == "accurate";
+        });
+
+        notify["is-accurate"].connect (palette_changed);
+
+        settings.bind ("video-filter", this, "video-filter", GET);
+
+        game_settings.bind ("palette", this, "palette", DEFAULT);
+        game_settings.bind ("sgb-border", this, "sgb-border", GET);
 
         if (snapshot != null) {
             var metadata = snapshot.platform_metadata as SnapshotMetadata;
@@ -84,7 +98,17 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     private void palette_changed () {
-        var colors = Palette.get_colors (game, palette);
+        var effective_palette = palette;
+
+        if (is_accurate) {
+            if (mode == DISPLAY && (palette == "dmg" || palette == "pocket" || palette == "light"))
+                effective_palette = "grayscale";
+
+            if (mode == THUMBNAIL && palette == "grayscale")
+                effective_palette = "dmg";
+        }
+
+        var colors = Palette.get_colors (game, effective_palette);
 
         for (int i = 0; i < colors.length; i++) {
             var vec = ColorUtils.rgb_to_vec3 (colors[i]);
@@ -163,10 +187,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         if (is_gbc || is_sgb)
             return GAME_BOY_COLOR;
 
-        if (palette == "grayscale")
-            return GAME_BOY_RAW;
-
-        if (palette == "dmg")
+        if (palette == "grayscale" || palette == "dmg")
             return GAME_BOY_DMG;
 
         if (palette == "pocket")

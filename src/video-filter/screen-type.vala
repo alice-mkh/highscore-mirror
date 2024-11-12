@@ -10,7 +10,6 @@ public enum Highscore.ScreenType {
     PAL,
 
     // LCD (monochrome)
-    GAME_BOY_RAW,
     GAME_BOY_DMG,
     GAME_BOY_POCKET,
     GAME_BOY_LIGHT,
@@ -37,8 +36,6 @@ public enum Highscore.ScreenType {
             case PAL:
                 return "pal";
 
-            case GAME_BOY_RAW:
-                return "lcd-game-boy";
             case GAME_BOY_DMG:
                 return "lcd-game-boy-dmg";
             case GAME_BOY_POCKET:
