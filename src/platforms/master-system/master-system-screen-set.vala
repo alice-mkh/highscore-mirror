@@ -5,7 +5,6 @@ public class Highscore.MasterSystem.ScreenSet : Highscore.ScreenSet {
         if (region == PAL)
             return PAL;
 
-        // Automatic detects 3 phases because of overscan
-        return NTSC_2PHASE;
+        return NTSC_SEGA_8BIT;
     }
 }

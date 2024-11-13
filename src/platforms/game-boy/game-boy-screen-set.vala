@@ -22,7 +22,6 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     public bool sgb_border { get; set; }
 
     public string video_filter { get; set; }
-
     public bool is_accurate { get; private set; }
 
     private Settings settings;
@@ -179,7 +178,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         bool is_gba = model == GAME_BOY_ADVANCE;
 
         if (is_sgb && sgb_border)
-            return NTSC;
+            return NTSC_SNES;
 
         if (is_gba)
             return GAME_BOY_ADVANCE;

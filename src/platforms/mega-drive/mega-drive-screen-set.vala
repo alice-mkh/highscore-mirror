@@ -5,7 +5,6 @@ public class Highscore.MegaDrive.ScreenSet : Highscore.ScreenSet {
         if (region == PAL)
             return PAL;
 
-        // We always want 2 phases, even for 256 mode
-        return NTSC_2PHASE;
+        return NTSC_MEGA_DRIVE;
     }
 }

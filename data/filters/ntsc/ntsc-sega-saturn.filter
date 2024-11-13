@@ -1,0 +1,89 @@
+[Metadata]
+Name=NTSC (Sega Saturn)
+Internal=true
+InternalName=NTSC
+Authors=Themaister;
+License=GPL-3.0-only
+Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;
+HistoryFrames=1
+Passes=5
+
+[Pass 1]
+Width=100%
+Height=100%
+Filter=nearest
+Wrap=border
+Modulo=2
+Fragment=../shared/interlace/interlace.fs
+Uniform BlendStrength=0.8
+
+[Pass 2]
+Width=400%
+Height=100%
+Filter=nearest
+Format=rgba16f
+Modulo=1
+Vertex=ntsc-pass1.vs
+Fragment=ntsc-pass1.fs
+Uniform Scale=1.0
+Uniform Phases=2
+Uniform MergeFields=0
+Uniform Saturation=1.0
+Uniform Brightness=1.0
+Uniform Artifacting=0.5
+Uniform Fringing=0.0
+Uniform Gamma=1.0
+Uniform Rainbow=0.0
+Uniform Taps=32
+
+[Pass 3]
+Width=50%
+Height=100%
+Filter=nearest
+Format=rgba16f
+Vertex=ntsc-pass2.vs
+Fragment=ntsc-pass2.fs
+Uniform Phases=2
+Uniform Scale=1.0
+Uniform Taps=32
+Uniform ChromaScaling2=1.0
+Uniform ChromaScaling3=1.0
+Uniform AntiRinging=0.5
+
+[Pass 4]
+Width=100%
+Height=100%
+Filter=linear
+Wrap=border
+Vertex=ntsc-pass3.vs
+Fragment=ntsc-pass3.fs
+Uniform Sharpness=0.0
+Uniform SharpnessShape=0.75
+Uniform Gamma=1.0
+
+[Pass 5]
+Filter=linear
+Vertex=../shared/crt-cyclon/crt-cyclon.vs
+Fragment=../shared/crt-cyclon/crt-cyclon.fs
+Uniform ScanlineWeight=0.3
+Uniform MaskType=0
+Uniform MaskSize=1.0
+Uniform SlotMask=false
+Uniform SlotMaskWidth=2.0
+Uniform SubpixelBGR=false
+Uniform MaskBrightnessDark=0.3
+Uniform MaskBrightnessBright=0.75
+Uniform Zoom=vec2(0.0, 0.0)
+Uniform Center=vec2(0.0, 0.0)
+Uniform Warp=vec2(0.0, 0.0)
+Uniform Vignette=true
+Uniform ScanMaskBrightnessDep=0.2
+Uniform ColorSpace=2
+Uniform ExternalGamma=false
+Uniform Saturation=1.0
+Uniform Brightness=1.0
+Uniform BlackLevel=0.0
+Uniform HueAdjustment=vec3(0.0, 0.0, 0.0)
+Uniform ConvergenceStrength=0.0
+Uniform Convergence=vec3(0.0, 0.0, 0.0)
+Uniform PotatoBoost=false

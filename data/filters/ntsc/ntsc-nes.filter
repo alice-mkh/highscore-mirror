@@ -5,7 +5,6 @@ InternalName=NTSC
 Authors=Themaister;
 License=GPL-3.0-only
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;
-HistoryFrames=1
 Passes=4
 
 [Pass 1]
@@ -18,11 +17,11 @@ Vertex=ntsc-pass1.vs
 Fragment=ntsc-pass1.fs
 Uniform Scale=1.0
 Uniform Phases=3
-Uniform MergeFields=-1
+Uniform MergeFields=0
 Uniform Saturation=1.0
 Uniform Brightness=1.0
-Uniform Artifacting=0.0
-Uniform Fringing=0.0
+Uniform Artifacting=1.0
+Uniform Fringing=1.0
 Uniform Gamma=1.222222222
 Uniform Rainbow=0.0
 Uniform Taps=32
@@ -39,7 +38,7 @@ Uniform Scale=1.0
 Uniform Taps=32
 Uniform ChromaScaling2=1.0
 Uniform ChromaScaling3=1.0
-Uniform AntiRinging=0.5
+Uniform AntiRinging=0.0
 
 [Pass 3]
 Width=100%

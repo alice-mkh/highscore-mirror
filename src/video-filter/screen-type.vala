@@ -4,10 +4,15 @@ public enum Highscore.ScreenType {
     UNKNOWN,
 
     // NTSC
-    NTSC,
-    NTSC_2PHASE,
-    NTSC_3PHASE,
+    NTSC_ATARI,
     NTSC_NES,
+    NTSC_SNES,
+    NTSC_NINTENDO_64,
+    NTSC_PC_ENGINE,
+    NTSC_PLAYSTATION,
+    NTSC_SEGA_8BIT,
+    NTSC_MEGA_DRIVE,
+    NTSC_SEGA_SATURN,
 
     // PAL
     PAL,
@@ -30,14 +35,24 @@ public enum Highscore.ScreenType {
 
     public string get_filter () {
         switch (this) {
-            case NTSC:
-                return "ntsc";
-            case NTSC_2PHASE:
-                return "ntsc-2phase";
-            case NTSC_3PHASE:
-                return "ntsc-3phase";
+            case NTSC_ATARI:
+                return "ntsc-atari";
             case NTSC_NES:
                 return "ntsc-nes";
+            case NTSC_SNES:
+                return "ntsc-snes";
+            case NTSC_NINTENDO_64:
+                return "ntsc-nintendo-64";
+            case NTSC_PC_ENGINE:
+                return "ntsc-pc-engine";
+            case NTSC_PLAYSTATION:
+                return "ntsc-playstation";
+            case NTSC_SEGA_8BIT:
+                return "ntsc-sega-8bit";
+            case NTSC_MEGA_DRIVE:
+                return "ntsc-mega-drive";
+            case NTSC_SEGA_SATURN:
+                return "ntsc-sega-saturn";
 
             case PAL:
                 return "pal";

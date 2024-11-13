@@ -1,67 +1,57 @@
 [Metadata]
-Name=NTSC (3-phase)
+Name=NTSC (Atari)
 Internal=true
 InternalName=NTSC
 Authors=Themaister;
 License=GPL-3.0-only
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;
-HistoryFrames=1
-Passes=5
+Passes=4
 
 [Pass 1]
-Width=100%
-Height=100%
-Filter=nearest
-Wrap=border
-Modulo=2
-Fragment=../shared/interlace/interlace.fs
-Uniform BlendStrength=0.8
-
-[Pass 2]
-Width=400%
+Width=1280px
 Height=100%
 Filter=nearest
 Format=rgba16f
-Modulo=2
+Modulo=1
 Vertex=ntsc-pass1.vs
 Fragment=ntsc-pass1.fs
 Uniform Scale=1.0
-Uniform Phases=3
-Uniform MergeFields=-1
+Uniform Phases=2
+Uniform MergeFields=1
 Uniform Saturation=1.0
 Uniform Brightness=1.0
-Uniform Artifacting=0.0
+Uniform Artifacting=2.0
 Uniform Fringing=0.0
 Uniform Gamma=1.0
-Uniform Rainbow=0.0
+Uniform Rainbow=1.0
 Uniform Taps=32
 
-[Pass 3]
+[Pass 2]
 Width=50%
 Height=100%
 Filter=nearest
 Format=rgba16f
 Vertex=ntsc-pass2.vs
 Fragment=ntsc-pass2.fs
-Uniform Phases=3
+Uniform Phases=2
 Uniform Scale=1.0
 Uniform Taps=32
-Uniform ChromaScaling2=1.0
+Uniform ChromaScaling2=2.0
 Uniform ChromaScaling3=1.0
-Uniform AntiRinging=0.5
+Uniform AntiRinging=0.0
 
-[Pass 4]
+[Pass 3]
 Width=100%
 Height=100%
 Filter=linear
 Wrap=border
 Vertex=ntsc-pass3.vs
 Fragment=ntsc-pass3.fs
-Uniform Sharpness=0.0
+Uniform Sharpness=-5.0
 Uniform SharpnessShape=0.75
 Uniform Gamma=1.0
 
-[Pass 5]
+[Pass 4]
 Filter=linear
 Vertex=../shared/crt-cyclon/crt-cyclon.vs
 Fragment=../shared/crt-cyclon/crt-cyclon.fs
