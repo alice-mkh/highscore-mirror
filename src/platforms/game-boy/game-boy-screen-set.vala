@@ -178,7 +178,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         bool is_gba = model == GAME_BOY_ADVANCE;
 
         if (is_sgb && sgb_border)
-            return NTSC_SNES;
+            return NTSC_SUPER_NES;
 
         if (is_gba)
             return GAME_BOY_ADVANCE;

@@ -6,7 +6,7 @@ public enum Highscore.ScreenType {
     // NTSC
     NTSC_ATARI,
     NTSC_NES,
-    NTSC_SNES,
+    NTSC_SUPER_NES,
     NTSC_NINTENDO_64,
     NTSC_PC_ENGINE,
     NTSC_PLAYSTATION,
@@ -39,8 +39,8 @@ public enum Highscore.ScreenType {
                 return "ntsc-atari";
             case NTSC_NES:
                 return "ntsc-nes";
-            case NTSC_SNES:
-                return "ntsc-snes";
+            case NTSC_SUPER_NES:
+                return "ntsc-super-nes";
             case NTSC_NINTENDO_64:
                 return "ntsc-nintendo-64";
             case NTSC_PC_ENGINE:
