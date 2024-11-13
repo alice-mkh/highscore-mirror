@@ -22,7 +22,7 @@ Uniform Saturation=1.0
 Uniform Brightness=1.0
 Uniform Artifacting=1.0
 Uniform Fringing=1.0
-Uniform Gamma=1.222222222
+Uniform Gamma=1.0
 Uniform Rainbow=0.0
 Uniform Taps=32
 
