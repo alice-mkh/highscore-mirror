@@ -98,7 +98,6 @@ src/snapshot/snapshot-manager.vala
 src/snapshot/snapshot-row.ui
 src/snapshot/snapshot-row.vala
 src/utils/input-direction.vala
-src/video-filter/tv-mode.vala
 src/video-filter/video-filter-model.vala
 src/welcome/welcome-dialog.ui
 src/welcome/welcome-finish-page.ui
