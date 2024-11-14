@@ -76,7 +76,26 @@ public class Highscore.VideoFilterRegister : Object {
     }
 
     public VideoFilterDescription? get_filter (string name) {
-        return filters[name];
+        var parts = name.split ("|");
+
+        if (parts.length == 1)
+            return filters[name.strip ()];
+
+        VideoFilterDescription[] children = {};
+        foreach (var part in parts) {
+            var child = get_filter (part);
+            if (child == null)
+                return null;
+
+            children += child;
+        }
+
+        try {
+            return new VideoFilterDescription.concatenate (children);
+        } catch (Error e) {
+            critical ("Failed to combine filters '%s': %s", name, e.message);
+            return null;
+        }
     }
 
     public VideoFilterDescription[] get_internal_filters () {

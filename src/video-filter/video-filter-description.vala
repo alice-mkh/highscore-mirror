@@ -30,8 +30,7 @@ public class Highscore.VideoFilterDescription : Object {
     private const GLInternalTextureFormat DEFAULT_FORMAT = RGBA8;
     private const int DEFAULT_MODULO = 300;
 
-    public File dir { get; construct; }
-    public string name { get; construct; }
+    public string name { get; private set; }
     public string display_name { get; private set; }
     public bool is_internal { get; private set; }
     public string? internal_name { get; private set; }
@@ -57,10 +56,12 @@ public class Highscore.VideoFilterDescription : Object {
         string? vertex;
         string? fragment;
         HashTable<string, VideoFilterUniform> uniforms;
+        bool implicit;
+        File dir;
     }
 
     public VideoFilterDescription (File dir, string name) throws VideoFilterError {
-        Object (dir: dir, name: name);
+        this.name = name;
 
         try {
             var path = Path.build_filename (dir.peek_path (), @"$name.filter");
@@ -102,7 +103,7 @@ public class Highscore.VideoFilterDescription : Object {
                 var license_path = keyfile.get_string ("Metadata", "LicencePath");
 
                 try {
-                    license_text = read_file (license_path).strip ();
+                    license_text = read_file_with_dir (dir, license_path).strip ();
                 } catch (Error e) {
                     throw new VideoFilterError.INVALID_FILE (
                         "Failed to read license: %s", e.message
@@ -153,7 +154,7 @@ public class Highscore.VideoFilterDescription : Object {
             var pass_names = new GenericSet<string> (str_hash, str_equal);
 
             for (int i = 0; i < n_passes; i++) {
-                var pass = try_parse_pass (keyfile, i);
+                var pass = try_parse_pass (dir, keyfile, i);
 
                 if (pass.name != null) {
                     if (pass.name in pass_names) {
@@ -173,21 +174,123 @@ public class Highscore.VideoFilterDescription : Object {
             throw new VideoFilterError.INVALID_FILTER ("Invalid filter: %s", e.message);
         }
 
-        var last_pass = passes[passes.length - 1];
-
-        if (last_pass.width_type != FILL || last_pass.height_type != FILL) {
-            Pass final_pass = {
-                null, DEFAULT_DIMENSION, 0, DEFAULT_DIMENSION, 0,
-                DEFAULT_FILTER, DEFAULT_WRAP, DEFAULT_FORMAT, DEFAULT_MODULO
-            };
-
-            passes += final_pass;
-        }
+        add_final_pass ();
     }
 
-    private Pass try_parse_pass (KeyFile keyfile, int i) throws KeyFileError, VideoFilterError {
+    public VideoFilterDescription.concatenate (VideoFilterDescription[] children) throws VideoFilterError {
+        string[] names = {};
+
+        foreach (var child in children)
+            names += child.name;
+
+        name = string.joinv (":", names);
+
+        string[] display_names = {};
+        string[]? authors = null;
+        string[]? copyright = null;
+        string[]? license_texts = null;
+        string[]? sources = null;
+
+        history_frames = 0;
+        passes = {};
+
+        var pass_names = new GenericSet<string> (str_hash, str_equal);
+
+        foreach (var child in children) {
+            is_internal = true;
+
+            display_names += child.display_name;
+
+            if (child.authors != null) {
+                if (authors == null)
+                    authors = {};
+
+                foreach (var author in child.authors)
+                    authors += author;
+            }
+
+            if (child.copyright != null) {
+                if (copyright == null)
+                    copyright = {};
+
+                foreach (var copyright_line in child.copyright)
+                    copyright += copyright_line;
+            }
+
+            if (child.license != UNKNOWN) {
+                if (license_texts == null)
+                    license_texts = {};
+
+                license_texts += child.license.to_string ();
+            } else if (child.license_text != null) {
+                if (license_texts == null)
+                    license_texts = {};
+
+                license_texts += child.license_text;
+            }
+
+            if (child.sources != null) {
+                if (sources == null)
+                    sources = {};
+
+                foreach (var source in child.sources)
+                    sources += source;
+            }
+
+            history_frames = int.max (history_frames, child.history_frames);
+
+            foreach (var pass in child.passes) {
+                if (pass.implicit)
+                    continue;
+
+                if (pass.name != null) {
+                    if (pass.name in pass_names) {
+                        throw new VideoFilterError.DUPLICATE_PASS_NAME (
+                            "Duplicate pass name: %s", pass.name
+                        );
+                    }
+
+                    pass_names.add (pass.name);
+                }
+
+                passes += pass;
+            }
+        }
+
+        display_name = string.joinv (" + ", display_names);
+
+        this.authors = authors;
+        this.copyright = copyright;
+        this.sources = sources;
+
+        if (license_texts != null)
+            license_text = string.joinv ("\n\n", license_texts);
+
+        add_final_pass ();
+    }
+
+    private void add_final_pass () {
+        var last_pass = passes[passes.length - 1];
+
+        if (last_pass.width_type == FILL && last_pass.height_type == FILL)
+            return;
+
+        Pass final_pass = {
+            null, DEFAULT_DIMENSION, 0, DEFAULT_DIMENSION, 0,
+            DEFAULT_FILTER, DEFAULT_WRAP, DEFAULT_FORMAT, DEFAULT_MODULO
+        };
+
+        final_pass.implicit = true;
+        final_pass.dir = last_pass.dir;
+
+        passes += final_pass;
+    }
+
+    private Pass try_parse_pass (File dir, KeyFile keyfile, int i) throws KeyFileError, VideoFilterError {
         Pass ret = {};
         var group_name = @"Pass $(i + 1)";
+
+        ret.dir = dir;
 
         if (keyfile.has_key (group_name, "Name"))
             ret.name = keyfile.get_string (group_name, "Name").strip ();
@@ -270,7 +373,7 @@ public class Highscore.VideoFilterDescription : Object {
         if (keyfile.has_key (group_name, "Vertex")) {
             ret.vertex = keyfile.get_string (group_name, "Vertex");
 
-            ensure_file (ret.vertex);
+            ensure_file (dir, ret.vertex);
         } else {
             ret.vertex = null;
         }
@@ -278,7 +381,7 @@ public class Highscore.VideoFilterDescription : Object {
         if (keyfile.has_key (group_name, "Fragment")) {
             ret.fragment = keyfile.get_string (group_name, "Fragment");
 
-            ensure_file (ret.fragment);
+            ensure_file (dir, ret.fragment);
         } else {
             ret.fragment = null;
         }
@@ -506,7 +609,11 @@ public class Highscore.VideoFilterDescription : Object {
         return ret;
     }
 
-    public string read_file (string file_path) throws Error {
+    public string read_file (Pass pass, string file_path) throws Error {
+        return read_file_with_dir (pass.dir, file_path);
+    }
+
+    public string read_file_with_dir (File dir, string file_path) throws Error {
         var file = File.new_build_filename (dir.peek_path (), file_path);
 
         uint8[] contents;
@@ -515,7 +622,7 @@ public class Highscore.VideoFilterDescription : Object {
         return (string) contents;
     }
 
-    private void ensure_file (string file_path) throws VideoFilterError {
+    private void ensure_file (File dir, string file_path) throws VideoFilterError {
         var file = File.new_build_filename (dir.peek_path (), file_path);
 
         if (!file.query_exists ()) {
