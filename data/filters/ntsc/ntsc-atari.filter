@@ -23,7 +23,7 @@ Uniform Brightness=1.0
 Uniform Artifacting=2.0
 Uniform Fringing=0.0
 Uniform Gamma=1.0
-Uniform Rainbow=1.0
+Uniform Rainbow=0.0
 Uniform Taps=32
 
 [Pass 2]
