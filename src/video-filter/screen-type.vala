@@ -101,7 +101,7 @@ public enum Highscore.ScreenType {
     ) {
         const float TV_ASPECT_RATIO = 4.0f / 3.0f;
         const float WARP_X = 0;
-        const float WARP_Y = 0.02f;
+        const float WARP_Y = 0.01f;
 
         Graphene.Vec2 coords = {}, vec = {}, letterboxing = {};
 
