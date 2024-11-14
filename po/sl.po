@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-11-09 11:09+0000\n"
-"PO-Revision-Date: 2024-11-09 21:10+0100\n"
+"POT-Creation-Date: 2024-11-13 21:38+0000\n"
+"PO-Revision-Date: 2024-11-14 21:19+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -31,7 +31,7 @@ msgid "Lists custom palettes for use in Game Boy games."
 msgstr "Navede palete po meri za uporabo v igrah Game Boy."
 
 #: data/platforms/game-boy.gschema.xml:23
-#: data/app.drey.Highscore.gschema.xml:73
+#: data/app.drey.Highscore.gschema.xml:62
 #: src/gamepad/gamepad-mapping-view.ui:12
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
 msgid "Name"
@@ -222,88 +222,75 @@ msgstr "Igrajte retro igre"
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;igra;videoigra;igralec;zabava;igralnik;igranje;retro;"
 
-#: data/app.drey.Highscore.gschema.xml:12
+#: data/app.drey.Highscore.gschema.xml:6
 msgid "Library Directory"
 msgstr "Mapa knjižnice"
 
-#: data/app.drey.Highscore.gschema.xml:13
+#: data/app.drey.Highscore.gschema.xml:7
 msgid "The directory containing the game library."
 msgstr "Mapa, ki vsebuje knjižnico iger."
 
-#: data/app.drey.Highscore.gschema.xml:17
+#: data/app.drey.Highscore.gschema.xml:11
 #: src/preferences/preferences-general-page.ui:34
 msgid "Show Empty Platforms"
 msgstr "Pokaži prazne platforme"
 
-#: data/app.drey.Highscore.gschema.xml:18
+#: data/app.drey.Highscore.gschema.xml:12
 msgid "Whether to show platforms with no found games in the sidebar."
 msgstr ""
 "Ali naj bodo v stranski vrstici prikazane platforme brez najdenih iger."
 
-#: data/app.drey.Highscore.gschema.xml:22
+#: data/app.drey.Highscore.gschema.xml:16
 #: src/preferences/preferences-general-page.ui:45
 msgid "Pause When Inactive"
 msgstr "Premor ob neaktivnosti"
 
-#: data/app.drey.Highscore.gschema.xml:23
+#: data/app.drey.Highscore.gschema.xml:17
 msgid "Whether to pause the game when the window is not focused."
 msgstr "Ali želite začasno ustaviti igro, ko okno nima pozornosti."
 
-#: data/app.drey.Highscore.gschema.xml:27
+#: data/app.drey.Highscore.gschema.xml:21
 #: src/preferences/preferences-general-page.ui:51
 msgid "Load State on Startup"
 msgstr "Naloži stanje ob zagonu"
 
-#: data/app.drey.Highscore.gschema.xml:28
+#: data/app.drey.Highscore.gschema.xml:22
 msgid "Whether to load the last save state when starting a game."
 msgstr "Ali želite naložiti zadnje shranjeno stanje ob zagonu igre."
 
-#: data/app.drey.Highscore.gschema.xml:32
+#: data/app.drey.Highscore.gschema.xml:26
 #: src/snapshot/snapshot-manager.vala:181 src/snapshot/snapshot-row.vala:92
 msgid "Autosave"
 msgstr "Samodejno shranjevanje"
 
-#: data/app.drey.Highscore.gschema.xml:33
+#: data/app.drey.Highscore.gschema.xml:27
 msgid "Whether to automatically take a snapshot every few minutes."
 msgstr "Ali naj samodejno naredi posnetek zaslona vsakih nekaj minut."
 
-#: data/app.drey.Highscore.gschema.xml:37
+#: data/app.drey.Highscore.gschema.xml:31
 msgid "Video Filter"
 msgstr "Video filter"
 
-#: data/app.drey.Highscore.gschema.xml:38
+#: data/app.drey.Highscore.gschema.xml:32
 msgid "The filter used for the games."
 msgstr "Filter, ki se uporablja za igre."
 
-#: data/app.drey.Highscore.gschema.xml:42
-#: src/preferences/preferences-general-page.ui:98
-msgid "TV Mode"
-msgstr "TV-način"
-
-#: data/app.drey.Highscore.gschema.xml:43
-msgid ""
-"TV mode used for the Faithful filter. Every value other than 'monochrome' is "
-"treated as color for PAL."
-msgstr ""
-"Način TV, ki se uporablja za filter Faithful. Vsaka vrednost, razen "
-"»enobarvno«, se obravnava kot barva za PAL."
-
-#: data/app.drey.Highscore.gschema.xml:47
+#: data/app.drey.Highscore.gschema.xml:36
 #: src/preferences/preferences-input-page.ui:10
 #: src/welcome/welcome-gamepads-page.ui:12
 msgid "Gamepads"
 msgstr "Igralne konzole"
 
-#: data/app.drey.Highscore.gschema.xml:48
+#: data/app.drey.Highscore.gschema.xml:37
 msgid "List of gamepads."
 msgstr "Seznam igralnih konzol."
 
-#: data/app.drey.Highscore.gschema.xml:52
+#: data/app.drey.Highscore.gschema.xml:41
 #: src/preferences/preferences-input-page.ui:39
 msgid "Controllers"
 msgstr "Nadzorniki"
 
-#: data/app.drey.Highscore.gschema.xml:53
+#: data/app.drey.Highscore.gschema.xml:42
 msgid ""
 "Controllers for each player, as a string array. The possible values are: "
 "'auto', 'none', 'keyboard' or a gamepad's guid"
@@ -312,11 +299,11 @@ msgstr ""
 "»auto« (samodejno), »none« (brez), »keyboard« (tipkovnica) ali guid igralne "
 "konzole"
 
-#: data/app.drey.Highscore.gschema.xml:59
+#: data/app.drey.Highscore.gschema.xml:48
 msgid "Preferred Core"
 msgstr "Prednostno jedro"
 
-#: data/app.drey.Highscore.gschema.xml:60
+#: data/app.drey.Highscore.gschema.xml:49
 msgid ""
 "The core to use for this platform. If set to \"auto\", selects the first "
 "available core."
@@ -324,49 +311,49 @@ msgstr ""
 "Jedro, ki ga je želite uporabiti za to platformo. Če je nastavljeno na "
 "»samodejno«, izbere prvo razpoložljivo jedro."
 
-#: data/app.drey.Highscore.gschema.xml:66
+#: data/app.drey.Highscore.gschema.xml:55
 msgid "Interframe Blending"
 msgstr "Zlivanje med sličicami"
 
-#: data/app.drey.Highscore.gschema.xml:67
+#: data/app.drey.Highscore.gschema.xml:56
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Ali simulirati prikazovanje zakasnitve slikovnih točk zaslona za igre, ki se "
 "zanašajo nanje."
 
-#: data/app.drey.Highscore.gschema.xml:74
+#: data/app.drey.Highscore.gschema.xml:63
 msgid "Determines the gamepad's name."
 msgstr "Določa ime igralne konzole."
 
-#: data/app.drey.Highscore.gschema.xml:78
+#: data/app.drey.Highscore.gschema.xml:67
 msgid "Gamepad Type"
 msgstr "Vrsta igralne konzole"
 
-#: data/app.drey.Highscore.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:68
 msgid "Determines the gamepad layout and button labels."
 msgstr "Določa postavitev igralne konzole in oznak gumbov."
 
-#: data/app.drey.Highscore.gschema.xml:83
+#: data/app.drey.Highscore.gschema.xml:72
 msgid "Supports Mapping"
 msgstr "Podpira preslikovanje"
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:73
 msgid "Whether the gamepad supports mapping."
 msgstr "Ali igralna konzola podpira preslikovanje."
 
-#: data/app.drey.Highscore.gschema.xml:88
+#: data/app.drey.Highscore.gschema.xml:77
 msgid "Missing Controls"
 msgstr "Manjkajoči kontrolniki"
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Lists the controls missing from this gamepad."
 msgstr "Izpiše kontrolnike, ki manjkajo na tej igralni konzoli."
 
-#: data/app.drey.Highscore.gschema.xml:93
+#: data/app.drey.Highscore.gschema.xml:82
 msgid "Swap Select and Cancel"
 msgstr "Zamenjaj Izberi in Prekliči"
 
-#: data/app.drey.Highscore.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:83
 msgid ""
 "Swap the select and cancel buttons. For example, with an XBox layout, use B "
 "as select and A as cancel"
@@ -374,107 +361,107 @@ msgstr ""
 "Zamenjajte gumba za izbor in preklic. Primer: pri postavitvi XBox uporabite "
 "B kot Izberi in A kot Prekliči"
 
-#: data/app.drey.Highscore.gschema.xml:100
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Main window maximized"
 msgstr "Razpeto glavno okno"
 
-#: data/app.drey.Highscore.gschema.xml:101
+#: data/app.drey.Highscore.gschema.xml:90
 msgid "Last maximized state for the main window."
 msgstr "Zadnje razpeto stanje glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:105
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Main window width"
 msgstr "Širina glavnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:106
+#: data/app.drey.Highscore.gschema.xml:95
 msgid "Last width for the main window."
 msgstr "Zadnja širina glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:110
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Main window height"
 msgstr "Višina glavnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:111
+#: data/app.drey.Highscore.gschema.xml:100
 msgid "Last height for the main window."
 msgstr "Zadnja višina glavnega okna."
 
-#: data/app.drey.Highscore.gschema.xml:115
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Main window fullscreen"
 msgstr "Glavno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:116
+#: data/app.drey.Highscore.gschema.xml:105
 msgid "Whether the main window is fullscreen."
 msgstr "Ali je glavno okno celozaslonsko."
 
-#: data/app.drey.Highscore.gschema.xml:120
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Secondary window maximized"
 msgstr "Razpeto sekundarno okno"
 
-#: data/app.drey.Highscore.gschema.xml:121
+#: data/app.drey.Highscore.gschema.xml:110
 msgid "Last maximized state for secondary windows."
 msgstr "Zadnje razpeto stanje za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:125
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "Secondary window width"
 msgstr "Širina sekundarnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:126
+#: data/app.drey.Highscore.gschema.xml:115
 msgid "Last width for secondary windows."
 msgstr "Zadnja širina za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:130
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "Secondary window height"
 msgstr "Višina sekundarnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:131
+#: data/app.drey.Highscore.gschema.xml:120
 msgid "Last height for secondary windows."
 msgstr "Zadnja višina za sekundarna okna."
 
-#: data/app.drey.Highscore.gschema.xml:135
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Secondary window fullscreen"
 msgstr "Sekundarno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:136
+#: data/app.drey.Highscore.gschema.xml:125
 msgid "Whether the secondary window is fullscreen."
 msgstr "Ali naj bo sekundarno okno v celozaslonskem načinu."
 
-#: data/app.drey.Highscore.gschema.xml:140
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Secondary window monitor"
 msgstr "Zaslon za sekundarno okno"
 
-#: data/app.drey.Highscore.gschema.xml:141
+#: data/app.drey.Highscore.gschema.xml:130
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Zaslon, na katerem so sekundarna okna na celotnem zaslonu."
 
-#: data/app.drey.Highscore.gschema.xml:145
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Standalone window maximized"
 msgstr "Razpeto samostojno okno"
 
-#: data/app.drey.Highscore.gschema.xml:146
+#: data/app.drey.Highscore.gschema.xml:135
 msgid "Last maximized state for standalone windows."
 msgstr "Zadnje razpeto stanje za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:150
+#: data/app.drey.Highscore.gschema.xml:139
 msgid "Standalone window width"
 msgstr "Samostojna širina oken"
 
-#: data/app.drey.Highscore.gschema.xml:151
+#: data/app.drey.Highscore.gschema.xml:140
 msgid "Last width for standalone windows."
 msgstr "Zadnja širina za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:155
+#: data/app.drey.Highscore.gschema.xml:144
 msgid "Standalone window height"
 msgstr "Višina samostojnega okna"
 
-#: data/app.drey.Highscore.gschema.xml:156
+#: data/app.drey.Highscore.gschema.xml:145
 msgid "Last height for standalone windows."
 msgstr "Zadnja višina za samostojna okna."
 
-#: data/app.drey.Highscore.gschema.xml:160
+#: data/app.drey.Highscore.gschema.xml:149
 msgid "Standalone window fullscreen"
 msgstr "Samostojno okno v celozaslonskem načinu"
 
-#: data/app.drey.Highscore.gschema.xml:161
+#: data/app.drey.Highscore.gschema.xml:150
 msgid "Whether the standalone window is fullscreen."
 msgstr "Ali je samostojno okno celozaslonsko."
 
@@ -487,89 +474,104 @@ msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:90
+#: src/platforms/platform-register.vala:88
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
-#. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:377
+#: src/platforms/platform-register.vala:101
+msgid "Atari Lynx"
+msgstr "Atari Lynx"
+
+#. translators: only released in eastern Asia
+#: search-provider/platform-list.vala:12
+#: src/platforms/platform-register.vala:365
 msgid "Famicom Disk System"
 msgstr "Sistem Famicom"
 
-#: search-provider/platform-list.vala:12
+#: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
 #: src/platforms/game-boy/game-boy-properties.ui:30
-#: src/platforms/platform-register.vala:119
+#: src/platforms/platform-register.vala:116
 msgid "Game Boy"
 msgstr "Game Boy"
 
-#: search-provider/platform-list.vala:13
+#: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
-#: src/platforms/platform-register.vala:138
+#: src/platforms/platform-register.vala:135
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
-#: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:151
+#: search-provider/platform-list.vala:15
+#: src/platforms/platform-register.vala:148
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
-#: search-provider/platform-list.vala:15
+#: search-provider/platform-list.vala:16
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:163
+#: src/platforms/platform-register.vala:160
 msgid "Master System"
 msgstr "Master System"
 
-#: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:178
+#. translators: known as "Mega Drive" in most of the world
+#: search-provider/platform-list.vala:17
+#: src/platforms/platform-register.vala:277
+msgid "Sega Genesis"
+msgstr "Sega Genesis"
+
+#: search-provider/platform-list.vala:18
+#: src/platforms/platform-register.vala:174
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
 #. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
-#: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:197
+#: search-provider/platform-list.vala:19
+#: src/platforms/platform-register.vala:193
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
-#: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:215
+#: search-provider/platform-list.vala:20
+#: src/platforms/platform-register.vala:210
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
-#: search-provider/platform-list.vala:19
+#: search-provider/platform-list.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
-#: src/platforms/platform-register.vala:231
+#: src/platforms/platform-register.vala:225
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: search-provider/platform-list.vala:20
+#: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:247
+#: src/platforms/platform-register.vala:241
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:391
+#: search-provider/platform-list.vala:23
+#: src/platforms/platform-register.vala:378
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#. translators: known as "Mega Drive" in most of the world
-#: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:285
-msgid "Sega Genesis"
-msgstr "Sega Genesis"
+#: search-provider/platform-list.vala:24 src/gamepad/gamepad-type.vala:195
+#: src/platforms/platform-register.vala:261
+msgid "PlayStation"
+msgstr "PlayStation"
 
-#: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:314
+#: search-provider/platform-list.vala:25
+#: src/platforms/platform-register.vala:289
+msgid "Sega Saturn"
+msgstr "Sega Saturn"
+
+#: search-provider/platform-list.vala:26
+#: src/platforms/platform-register.vala:304
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -577,18 +579,18 @@ msgstr "SG-1000"
 #. "Super Nintendo (SNES)" is used instead of
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
-#: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:331
+#: search-provider/platform-list.vala:27
+#: src/platforms/platform-register.vala:320
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
-#: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:344
+#: search-provider/platform-list.vala:28
+#: src/platforms/platform-register.vala:332
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:357
+#: search-provider/platform-list.vala:29
+#: src/platforms/platform-register.vala:345
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -637,8 +639,8 @@ msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
 #: src/display/display-page.ui:317 src/display/display-page.ui:351
-msgid "_Reset"
-msgstr "Po_nastavi"
+msgid "_Restart"
+msgstr "_Ponovno zaženi"
 
 #: src/display/display-page.ui:322 src/display/display-page.ui:356
 msgid "_Snapshots"
@@ -764,22 +766,22 @@ msgid "_Resume"
 msgstr "Na_daljuj"
 
 #: src/display/overlay-menu/overlay-menu.ui:46
-msgid "R_eset"
-msgstr "P_onastavi"
+msgid "R_estart"
+msgstr "P_onovno zaženi"
 
 #: src/display/overlay-menu/overlay-menu.ui:52
-msgid "Con_trols"
-msgstr "Kon_trolniki"
-
-#: src/display/overlay-menu/overlay-menu.ui:58
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
 msgid "_Save"
 msgstr "_Shrani"
 
-#: src/display/overlay-menu/overlay-menu.ui:62
+#: src/display/overlay-menu/overlay-menu.ui:56
 #: src/snapshot/snapshot-list.ui:146
 msgid "_Load"
 msgstr "_Naloži"
+
+#: src/display/overlay-menu/overlay-menu.ui:65
+msgid "Con_trols"
+msgstr "Kon_trolniki"
 
 #: src/display/overlay-menu/overlay-menu.ui:71
 #: src/welcome/welcome-finish-page.ui:13
@@ -1055,10 +1057,10 @@ msgstr "Krmilnik Switch Pro"
 #: src/platforms/game-boy/game-boy-controls.vala:8
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:8
 #: src/platforms/master-system/master-system-controls.vala:7
+#: src/platforms/mega-drive/mega-drive-controls.vala:7
 #: src/platforms/nes/nes-controls.vala:12
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:15
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:8
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:7
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:7
 #: src/platforms/super-nes/super-nes-controls.vala:10
 msgid "Control Pad"
@@ -1111,10 +1113,6 @@ msgstr "Deli"
 #: src/gamepad/gamepad-type.vala:188
 msgid "Options"
 msgstr "Možnosti"
-
-#: src/gamepad/gamepad-type.vala:195 src/platforms/platform-register.vala:268
-msgid "PlayStation"
-msgstr "PlayStation"
 
 #. Translators: Up until PS5 PlayStation controllers used the ⭕ button
 #. as select and the ❌ button as cancel in Japan, and the other way
@@ -1440,7 +1438,6 @@ msgid "Color"
 msgstr "Barva"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:32
-#: src/video-filter/tv-mode.vala:40
 msgid "Black & White"
 msgstr "Črno-belo"
 
@@ -1751,8 +1748,8 @@ msgstr "Po_dvoji"
 
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
-msgid "Requires reset"
-msgstr "Zahteva ponastavitev"
+msgid "Requires restart"
+msgstr "Zahteva vnovični zagon"
 
 #: src/platforms/game-boy/game-boy-properties.ui:33
 msgid "_Palette"
@@ -1788,19 +1785,53 @@ msgstr "Simuliraj novejši model Game Boy Advance z osvetlitvijo od zadaj"
 
 #: src/platforms/game-gear/game-gear-controls.vala:8
 #: src/platforms/master-system/master-system-controls.vala:10
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:10
+#: src/platforms/mega-drive/mega-drive-controls.vala:10
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:10
 msgid "Directional Button"
 msgstr "Smerni gumb"
 
 #: src/platforms/game-gear/game-gear-controls.vala:22
+#: src/platforms/mega-drive/mega-drive-controls.vala:32
 #: src/platforms/playstation/playstation-controls.vala:39
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:32
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:38
 #: src/platforms/wonderswan/wonderswan-controls.vala:30
 #: src/platforms/wonderswan/wonderswan-controls.vala:88
 msgid "Start Button"
 msgstr "Gumb za zagon"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:18
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:18
+msgid "Button A"
+msgstr "Gumb A"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:19
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:19
+msgid "Button B"
+msgstr "Gumb B"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:20
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:20
+msgid "Button C"
+msgstr "Gumb C"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:25
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:25
+msgid "Button X"
+msgstr "Gumb X"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:26
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:26
+msgid "Button Y"
+msgstr "Gumb Y"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:27
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:27
+msgid "Button Z"
+msgstr "Gumb Z"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:33
+msgid "Mode Button"
+msgstr "Gumb »Način«"
 
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:22
 msgid "Option Button"
@@ -2050,40 +2081,6 @@ msgstr "Disk %u"
 msgid "Switch Disc"
 msgstr "Preklopi disk"
 
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:18
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:18
-msgid "Button A"
-msgstr "Gumb A"
-
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:19
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:19
-msgid "Button B"
-msgstr "Gumb B"
-
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:20
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:20
-msgid "Button C"
-msgstr "Gumb C"
-
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:25
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:25
-msgid "Button X"
-msgstr "Gumb X"
-
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:26
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:26
-msgid "Button Y"
-msgstr "Gumb Y"
-
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:27
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:27
-msgid "Button Z"
-msgstr "Gumb Z"
-
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:33
-msgid "Mode Button"
-msgstr "Gumb »Način«"
-
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:32
 msgid "Button L"
 msgstr "Gumb L"
@@ -2177,15 +2174,11 @@ msgstr "Zasukaj v ležečo"
 msgid "Rotate to Portrait"
 msgstr "Zasukaj v pokončno"
 
-#: src/platforms/platform-register.vala:104
-msgid "Atari Lynx"
-msgstr "Atari Lynx"
-
 #. translators: "NES" is known as "Famicom" in eastern Asia. This string
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:206
+#: src/platforms/platform-register.vala:201
 msgid "nes"
 msgstr "nes"
 
@@ -2193,13 +2186,9 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:256
+#: src/platforms/platform-register.vala:249
 msgid "turbografx-16"
 msgstr "Turbografx-16"
-
-#: src/platforms/platform-register.vala:298
-msgid "Sega Saturn"
-msgstr "Sega Saturn"
 
 #: src/preferences/preferences-controller-row.vala:54
 msgid "Auto"
@@ -2274,12 +2263,12 @@ msgstr "Video"
 msgid "Filter"
 msgstr "Filter"
 
-#: src/preferences/preferences-general-page.vala:63
+#: src/preferences/preferences-general-page.vala:50
 #: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "Izberite mapo knjižnice"
 
-#: src/preferences/preferences-general-page.vala:75
+#: src/preferences/preferences-general-page.vala:62
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Mapa knjižnice ni bila izbrana: %s"
@@ -2391,33 +2380,25 @@ msgstr "Navzgor"
 msgid "Down"
 msgstr "Navzdol"
 
-#: src/video-filter/tv-mode.vala:36
-msgid "S-Video"
-msgstr "S-video"
-
-#: src/video-filter/tv-mode.vala:38
-msgid "Composite"
-msgstr "Kompozitno"
-
-#: src/video-filter/video-filter-model.vala:22
+#: src/video-filter/video-filter-model.vala:23
 msgid "Anti-Aliased"
 msgstr "Z glajenimi robovi"
 
-#: src/video-filter/video-filter-model.vala:23
+#: src/video-filter/video-filter-model.vala:24
 msgid "Sharp"
 msgstr "Ostro"
 
-#: src/video-filter/video-filter-model.vala:24
+#: src/video-filter/video-filter-model.vala:25
 msgid "Blurry"
 msgstr "Neostro"
 
-#: src/video-filter/video-filter-model.vala:25
+#: src/video-filter/video-filter-model.vala:26
 msgid "Smooth"
 msgstr "Zgladi"
 
-#: src/video-filter/video-filter-model.vala:26
-msgid "Faithful"
-msgstr "Zvesto"
+#: src/video-filter/video-filter-model.vala:27
+msgid "Accurate"
+msgstr "Natančno"
 
 #: src/welcome/welcome-dialog.ui:22
 msgid "Previous"
