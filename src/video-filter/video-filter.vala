@@ -146,18 +146,13 @@ public class Highscore.VideoFilter : Object {
 
             builder.append ("\n\n");
 
-            for (int j = 0; j < i; j++) {
-                builder.append_printf ("uniform sampler2D u_passOutput%d;\n", j + 1);
-                builder.append_printf ("uniform vec4 u_passOutput%dSize;\n", j + 1);
-                builder.append ("\n");
-
-                var nth_pass_desc = description.get_passes ()[j];
-                if (nth_pass_desc.name != null) {
+            foreach (var pass_desc in description.get_passes ()) {
+                if (pass_desc.name != null) {
                     builder.append_printf (
-                        "uniform sampler2D u_passOutput%s;\n", nth_pass_desc.name
+                        "uniform sampler2D u_passOutput%s;\n", pass_desc.name
                     );
                     builder.append_printf (
-                        "uniform vec4 u_passOutput%sSize;\n", nth_pass_desc.name
+                        "uniform vec4 u_passOutput%sSize;\n", pass_desc.name
                     );
                     builder.append ("\n");
                 }

@@ -46,7 +46,6 @@ Sources=https://example.org;
 [Pass 1]
 
 # Name of the pass - allows the pass output to be referenced in future passes by name
-# If omitted, the output can only be referenced by number
 # Names must be unique between different passes
 # Name=Example
 
@@ -108,14 +107,8 @@ uniform vec4 u_originalSize;
 uniform sampler2D u_source;
 uniform vec4 u_sourceSize;
 
-// Output of the pass N, for example u_passOutput1 is output from pass 1 with
-// its size being u_passOutput1Size, and so on. Passes are counted from 1, same
-// as in the filter file
-uniform sampler2D u_passOutputN;
-uniform vec4 u_passOutputNSize;
-
-// Output from named passes can also be accessed by their name. For example, if
-// a pass is called Example, the texture is u_passOutputExample and the size
+// Output from the previous passes can be accessed by their name. For example,
+// if a pass is called Example, the texture is u_passOutputExample and the size
 // is u_passOutputExampleSize.
 uniform sampler2D u_passOutputNAME;
 uniform vec4 u_passOutputNAMESize;
