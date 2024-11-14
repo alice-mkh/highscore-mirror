@@ -137,7 +137,7 @@ namespace Highscore.DebugInfo {
 
             bool devel = false;
             if (keyfile.has_key ("Instance", "devel")
-                devel = keyfile.get_boolean ("Instance", "devel");
+                devel = keyfile.get_boolean ("Instance", "devel");)
 
             builder.append ("Flatpak:\n");
             builder.append (@"- Runtime: $runtime\n");
