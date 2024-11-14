@@ -87,4 +87,80 @@ public enum Highscore.ScreenType {
                 assert_not_reached ();
         }
     }
+
+    // Adapted from CRT-Cyclon shader
+    // See warp() in data/filters/shared/crt-cyclon/crt-cyclon.fs
+    private void warp_crt (
+        float width,
+        float height,
+        float aspect_ratio,
+        float x,
+        float y,
+        out float out_x,
+        out float out_y
+    ) {
+        const float TV_ASPECT_RATIO = 4.0f / 3.0f;
+        const float WARP_X = 0;
+        const float WARP_Y = 0.02f;
+
+        Graphene.Vec2 coords = {}, vec = {}, letterboxing = {};
+
+        coords.init (x, y);
+
+        if (aspect_ratio > TV_ASPECT_RATIO)
+            letterboxing.init (1, TV_ASPECT_RATIO / aspect_ratio);
+        else
+            letterboxing.init (aspect_ratio / TV_ASPECT_RATIO, 1);
+
+        coords = coords.scale (2);
+        coords = coords.subtract (Graphene.Vec2.one ());
+        coords = coords.multiply (letterboxing);
+
+        vec.init (
+            1 + coords.get_y () * coords.get_y () * WARP_X,
+            1 + coords.get_x () * coords.get_x () * WARP_Y
+        );
+        coords = coords.multiply (vec);
+
+        coords = coords.divide (letterboxing);
+        coords = coords.scale (0.5f);
+        vec.init (0.5f, 0.5f);
+        coords = coords.add (vec);
+
+        out_x = coords.get_x ();
+        out_y = coords.get_y ();
+    }
+
+    public bool warp_pointer (
+        float width,
+        float height,
+        float aspect_ratio,
+        float x,
+        float y,
+        out float out_x,
+        out float out_y
+    ) {
+        switch (this) {
+            case NTSC_ATARI:
+            case NTSC_NES:
+            case NTSC_SUPER_NES:
+            case NTSC_NINTENDO_64:
+            case NTSC_PC_ENGINE:
+            case NTSC_PLAYSTATION:
+            case NTSC_SEGA_8BIT:
+            case NTSC_MEGA_DRIVE:
+            case NTSC_SEGA_SATURN:
+            case PAL:
+                warp_crt (
+                    width, height, aspect_ratio,
+                    x, y, out out_x, out out_y
+                );
+                return true;
+
+            default:
+                out_x = -1;
+                out_y = -1;
+                return false;
+        }
+    }
 }

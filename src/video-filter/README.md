@@ -128,6 +128,8 @@ uniform vec4 u_historyNSize;
 
 uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass
+
+uniform float u_aspectRatio; // Aspect ratio of the game screen
 uniform int u_phase; // A number that gets incremented every frame
 ```
 

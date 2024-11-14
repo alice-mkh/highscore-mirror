@@ -57,6 +57,7 @@ uniform vec3 Convergence;            // vec3(0.0, 0.0, 0.0), RGB components, goe
 uniform bool PotatoBoost;            // Simple gamma, adjust mask, default: false
 
 in vec2 scale;
+in vec2 letterboxingScale;
 
 #define pi 3.1415926535897932384626433
 
@@ -158,7 +159,9 @@ vec2 warp(vec2 pos) {
   pos *= scale;
 
   pos = pos*2.0-1.0;
+  pos *= letterboxingScale;
   pos *= vec2(1.0+pos.y*pos.y*Warp.x, 1.0+pos.x*pos.x*Warp.y);
+  pos /= letterboxingScale;
   pos = pos*0.5+0.5;
 
   pos /= scale;

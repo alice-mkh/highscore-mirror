@@ -22,6 +22,7 @@ uniform vec4 u_sourceSize;
 
 uniform vec4 u_outputSize;
 uniform vec4 u_viewportSize;
+uniform float u_aspectRatio;
 uniform int u_phase;
 
 #ifdef VERTEX

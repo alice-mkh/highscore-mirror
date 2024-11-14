@@ -827,7 +827,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 current_frame.framebuffers[i].width,
                 current_frame.framebuffers[i].height,
                 (int) Math.ceil (result.width),
-                (int) Math.ceil (result.height)
+                (int) Math.ceil (result.height),
+                (float) screens[i].get_effective_aspect_ratio ((float) aspect_ratio),
             };
             sizes += size;
         }
@@ -1069,6 +1070,24 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             transform = transform.scale (scale_factor, scale_factor);
 
             var point = transform.transform_point ({ (float) in_x, (float) in_y });
+
+            if (video_filter_name == "accurate") {
+                var type = screen_set.get_screen_type (region);
+                float warped_x, warped_y;
+
+                bool warped = type.warp_pointer (
+                    last_width * screens[i].area.size.width,
+                    last_height * screens[i].area.size.height,
+                    (float) screens[i].get_effective_aspect_ratio ((float) aspect_ratio),
+                    (float) point.x, (float) point.y,
+                    out warped_x, out warped_y
+                );
+
+                if (warped) {
+                    point.x = warped_x;
+                    point.y = warped_y;
+                }
+            }
 
             if (screen_id == null && (point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1))
                 continue;
