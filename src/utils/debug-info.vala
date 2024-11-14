@@ -134,7 +134,10 @@ namespace Highscore.DebugInfo {
             var runtime_commit = keyfile.get_string ("Instance", "runtime-commit");
             var arch = keyfile.get_string ("Instance", "arch");
             var flatpak_version = keyfile.get_string ("Instance", "flatpak-version");
-            bool devel = keyfile.get_boolean ("Instance", "devel");
+
+            bool devel = false;
+            if (keyfile.has_key ("Instance", "devel")
+                devel = keyfile.get_boolean ("Instance", "devel");
 
             builder.append ("Flatpak:\n");
             builder.append (@"- Runtime: $runtime\n");
