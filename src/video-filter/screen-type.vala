@@ -37,26 +37,26 @@ public enum Highscore.ScreenType {
     public string get_filter () {
         switch (this) {
             case NTSC_ATARI:
-                return "ntsc-atari";
+                return "interlace | ntsc-atari | crt-cyclon-ntsc";
             case NTSC_NES:
-                return "ntsc-nes";
+                return "interlace | ntsc-nes | crt-cyclon-ntsc";
             case NTSC_SUPER_NES:
-                return "ntsc-super-nes";
+                return "interlace | ntsc-super-nes | crt-cyclon-ntsc";
             case NTSC_NINTENDO_64:
-                return "ntsc-nintendo-64";
+                return "interlace | ntsc-nintendo-64 | crt-cyclon-ntsc";
             case NTSC_PC_ENGINE:
-                return "ntsc-pc-engine";
+                return "interlace | ntsc-pc-engine | crt-cyclon-ntsc";
             case NTSC_PLAYSTATION:
-                return "ntsc-playstation";
+                return "interlace | ntsc-playstation | crt-cyclon-ntsc";
             case NTSC_SEGA_8BIT:
-                return "ntsc-sega-8bit";
+                return "interlace | ntsc-sega-8bit | crt-cyclon-ntsc";
             case NTSC_MEGA_DRIVE:
-                return "ntsc-mega-drive";
+                return "interlace | ntsc-mega-drive | crt-cyclon-ntsc";
             case NTSC_SEGA_SATURN:
-                return "ntsc-sega-saturn";
+                return "interlace | ntsc-sega-saturn | crt-cyclon-ntsc";
 
             case PAL:
-                return "pal";
+                return "interlace | pal | crt-cyclon-pal";
 
             case GAME_BOY_DMG:
                 return "lcd-game-boy-dmg";

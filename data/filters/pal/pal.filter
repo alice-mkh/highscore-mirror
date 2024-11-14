@@ -5,18 +5,8 @@ InternalName=PAL
 Authors=r57shell;
 LicencePath=pal.license
 Sources=https://github.com/libretro/glsl-shaders/blob/master/pal/shaders/pal-r57shell.glsl;
-HistoryFrames=1
-Passes=3
 
 [Pass 1]
-Width=100%
-Height=100%
-Filter=nearest
-Wrap=repeat
-Fragment=../shared/interlace/interlace.fs
-Uniform BlendStrength=0.8
-
-[Pass 2]
 Height=100%
 Filter=nearest
 Fragment=pal.fs
@@ -26,33 +16,3 @@ Uniform Contrast=1.0
 Uniform Saturation=1.0
 Uniform HueShift=-2.5
 Uniform HueRotation=2.0
-
-[Pass 3]
-Filter=linear
-Modulo=2
-Vertex=../shared/crt-cyclon/crt-cyclon.vs
-Fragment=../shared/crt-cyclon/crt-cyclon.fs
-Uniform ScanlineWeight=0.4
-Uniform MaskType=0
-Uniform MaskSize=1.0
-Uniform SlotMask=false
-Uniform SlotMaskWidth=2.0
-Uniform SubpixelBGR=false
-Uniform MaskBrightnessDark=0.3
-Uniform MaskBrightnessBright=0.75
-Uniform Zoom=vec2(0.0, 0.0)
-Uniform Center=vec2(0.0, 0.0)
-Uniform Warp=vec2(0.0, 0.01)
-Uniform Vignette=true
-Uniform ScanMaskBrightnessDep=0.2
-Uniform ColorSpace=1
-Uniform ExternalGamma=false
-Uniform Saturation=1.0
-Uniform Brightness=1.0
-Uniform BlackLevel=0.0
-Uniform HueAdjustment=vec3(0.0, 0.0, 0.0)
-Uniform ConvergenceStrength=0.0
-Uniform Convergence=vec3(0.0, 0.0, 0.0)
-Uniform PotatoBoost=false
-Uniform TVAspectRatio=1.333333333
-Uniform BlendStrength=0.8

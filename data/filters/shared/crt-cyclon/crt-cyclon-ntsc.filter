@@ -1,0 +1,37 @@
+[Metadata]
+Name=CRT-Cyclon (NTSC)
+Internal=true
+InternalName=CRT-Cyclon
+Authors=DariusG;
+License=GPL-2.0-or-later
+Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cyclon.slang;
+
+[Pass 1]
+Filter=linear
+Modulo=2
+Vertex=crt-cyclon.vs
+Fragment=crt-cyclon.fs
+Uniform ScanlineWeight=0.4
+Uniform MaskType=0
+Uniform MaskSize=1.0
+Uniform SlotMask=false
+Uniform SlotMaskWidth=2.0
+Uniform SubpixelBGR=false
+Uniform MaskBrightnessDark=0.3
+Uniform MaskBrightnessBright=0.75
+Uniform Zoom=vec2(0.0, 0.0)
+Uniform Center=vec2(0.0, 0.0)
+Uniform Warp=vec2(0.0, 0.01)
+Uniform Vignette=true
+Uniform ScanMaskBrightnessDep=0.2
+Uniform ColorSpace=2
+Uniform ExternalGamma=false
+Uniform Saturation=1.0
+Uniform Brightness=1.0
+Uniform BlackLevel=0.0
+Uniform HueAdjustment=vec3(0.0, 0.0, 0.0)
+Uniform ConvergenceStrength=0.0
+Uniform Convergence=vec3(0.0, 0.0, 0.0)
+Uniform PotatoBoost=false
+Uniform TVAspectRatio=1.333333333
+Uniform BlendStrength=0.8

@@ -167,21 +167,21 @@ vec2 warp(vec2 pos) {
 }
 
 vec3 process_field(float multiplier, float offset, float scanlineOffset) {
-  vec2 pos = warp(v_texCoord - vec2(0.0, scanlineOffset * u_sourceSize.w));
+  vec2 pos = warp(v_texCoord - vec2(0.0, scanlineOffset * u_originalSize.w));
   float bounds = 1.0;
 
-  float scanline = u_sourceSize.w * multiplier;
+  float scanline = u_originalSize.w * multiplier;
   bounds = max(0.0, min(1.0, min (pos.y, 1.0 - pos.y) / scanline + 0.5));
 
   pos.y = max(0.0, min(pos.y * multiplier + offset, 1.0));
 
   vec2 bpos = pos;
-  vec2 ps = u_sourceSize.zw;
+  vec2 ps = u_originalSize.zw;
   vec2 dx = vec2(ps.x,0.0);
 
   // Quilez
-  vec2 ogl2 = pos*u_sourceSize.xy;
-  vec2 i = floor(pos*u_sourceSize.xy) + 0.5;
+  vec2 ogl2 = pos*u_originalSize.xy;
+  vec2 i = floor(pos*u_originalSize.xy) + 0.5;
   float f = ogl2.y - i.y;
   pos.y = (i.y + 4.0*f*f*f)*ps.y; // smooth
   pos.x = mix(pos.x, i.x*ps.x, 0.2);
@@ -206,7 +206,7 @@ vec3 process_field(float multiplier, float offset, float scanlineOffset) {
 
   res = mix(vec3(0.0), res, vec3(bounds));
 
-  float s = fract(bpos.y*u_sourceSize.y-0.5);
+  float s = fract(bpos.y*u_originalSize.y-0.5);
   // Calculate CRT-Geom scanlines weight and apply
   float weight  = scanlineWeights(s, res, x);
   float weight2 = scanlineWeights(1.0-s, res, x);

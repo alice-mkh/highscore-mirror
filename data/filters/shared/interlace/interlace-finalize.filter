@@ -1,0 +1,13 @@
+[Metadata]
+Name=Interlace (Finalize)
+Internal=true
+InternalName=Interlace
+Authors=Alice Mikhaylenko;
+Copyright=Copyright (C) 2024 Alice Mikhaylenko;
+License=GPL-3.0-or-later
+
+[Pass 1]
+Filter=nearest
+Modulo=2
+Fragment=interlace-finalize.fs
+Uniform BlendStrength=0.8
