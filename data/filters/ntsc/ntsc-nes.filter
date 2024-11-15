@@ -28,6 +28,7 @@ Fragment=ntsc-pass1.fs
 Uniform Scale=1.0
 Uniform Phases=3
 Uniform MergeFields=1
+Uniform MergeFieldsStrength=0.8
 Uniform Saturation=1.0
 Uniform Brightness=1.0
 Uniform Artifacting=1.0

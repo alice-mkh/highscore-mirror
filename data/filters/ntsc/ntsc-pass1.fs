@@ -5,6 +5,7 @@ uniform float Scale;   // 1.0, goes from 0.2 to 2.5
 uniform float Gamma;   // 1.0
 uniform float Rainbow; // 0.0, goes from -1.0 to 1.0
 uniform int Taps;      // 32, goes from 6 to 32
+uniform float MergeFieldsStrength;
 
 #define PI 3.14159265
 
@@ -130,7 +131,7 @@ vec4 hs_main() {
   if (effective_phase > 3.5)
     yiq.x = lum; yiq2.x = lum;
 
-  yiq = (merge_fields < 0.5) ? yiq : 0.5*(yiq+yiq2);
+  yiq = (merge_fields < 0.5) ? yiq : mix(yiq, yiq2, MergeFieldsStrength * 0.5);
 
   return vec4(yiq, lum);
 }
