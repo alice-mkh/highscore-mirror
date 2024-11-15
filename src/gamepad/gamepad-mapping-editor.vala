@@ -69,6 +69,15 @@ public class Highscore.GamepadMappingEditor : Object {
 
     public void reset_mapping () {
         device.remove_user_mapping ();
+        gamepad.reset_missing ();
+
+        id_to_binding.remove_all ();
+        binding_to_id.remove_all ();
+
+        GamepadMappingUtils.parse_mapping (gamepad, (id, value) => {
+            id_to_binding[id] = value;
+            binding_to_id[value] = id;
+        });
 
         notify_property ("modified");
     }

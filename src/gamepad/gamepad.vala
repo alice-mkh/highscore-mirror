@@ -354,19 +354,9 @@ public class Highscore.Gamepad : Object {
         if (settings.get_user_value ("supports-mapping") == null)
             settings.set_boolean ("supports-mapping", device.supports_mapping ());
 
-        if (supports_mapping && settings.get_user_value ("missing-controls") == null) {
-            string[] ids = {};
-
-            GamepadMappingUtils.parse_mapping (this, (id, value) => {
-                ids += id;
-            });
-
-            var missing = GamepadMappingUtils.get_missing_controls (ids);
-
-            set_missing (missing);
-        } else if (!supports_mapping && settings.get_user_value ("missing-controls") != null) {
-            settings.reset ("missing-controls");
-        }
+        bool has_missing = settings.get_user_value ("missing-controls") != null;
+        if (supports_mapping != has_missing)
+            reset_missing ();
 
         device.button_press_event.connect (button_pressed_cb);
         device.button_release_event.connect (button_released_cb);
@@ -417,6 +407,22 @@ public class Highscore.Gamepad : Object {
         device = null;
 
         notify_property ("connected");
+    }
+
+    public void reset_missing () {
+        if (supports_mapping) {
+            string[] ids = {};
+
+            GamepadMappingUtils.parse_mapping (this, (id, value) => {
+                ids += id;
+            });
+
+            var missing = GamepadMappingUtils.get_missing_controls (ids);
+
+            set_missing (missing);
+        } else {
+            settings.reset ("missing-controls");
+        }
     }
 
     public void set_missing (string[] missing) {
