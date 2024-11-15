@@ -11,7 +11,7 @@
 #endif
 
 #if !defined(LEGACY)
-precision mediump float;
+precision highp float;
 #endif
 
 uniform sampler2D u_original;
