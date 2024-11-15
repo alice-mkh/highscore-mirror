@@ -45,8 +45,8 @@ vec4 hs_main() {
     float lm1 =  mix(lum2*lum2, lum1*lum1, 0.1*abs(Sharpness)); lm1 = sqrt(lm1);
     float lm2 =  mix(sqrt(lum2), sqrt(lum1), 0.1*abs(Sharpness)); lm2 = lm2*lm2;
 
-    float k1 = abs(lummix - lm1) + 0.001;
-    float k2 = abs(lummix - lm2) + 0.001;
+    float k1 = abs(lummix - lm1) + 0.00001;
+    float k2 = abs(lummix - lm2) + 0.00001;
 
     lummix = min((k2*lm1 + k1*lm2)/(k1+k2), 1.0);
 
