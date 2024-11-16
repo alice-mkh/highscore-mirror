@@ -53,8 +53,12 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://github.com/alice-mkh/GLideN64.git",
-                    "branch" : "fix-2803"
+                    "url" : "https://github.com/gonetz/GLideN64.git",
+                    "branch" : "master"
+                },
+                {
+                    "type" : "patch",
+                    "path" : "gliden64-framebuffer-fix.patch"
                 }
             ]
         }
