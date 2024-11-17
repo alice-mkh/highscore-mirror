@@ -88,6 +88,10 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
                 return null;
             case JOYSTICK:
                 return "joystick";
+            case GENESIS:
+                return "genesis";
+            case THREE_BUTTON:
+                return "3button";
             case DRIVING:
                 return "driving";
             case PADDLES:
