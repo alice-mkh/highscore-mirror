@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-11-13 21:38+0000\n"
-"PO-Revision-Date: 2024-11-14 19:02+0200\n"
+"POT-Creation-Date: 2024-11-21 17:45+0000\n"
+"PO-Revision-Date: 2024-11-21 21:55+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -775,7 +775,6 @@ msgid "_Resume"
 msgstr "_Відновити"
 
 #: src/display/overlay-menu/overlay-menu.ui:46
-#| msgid "_Restart"
 msgid "R_estart"
 msgstr "П_ерезапустити"
 
@@ -1354,6 +1353,8 @@ msgid "Joystick Controller"
 msgstr "Контролер джойстика"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:13
+#: src/platforms/atari-2600/atari-2600-controls.vala:47
+#: src/platforms/atari-2600/atari-2600-controls.vala:83
 #: src/platforms/atari-7800/atari-7800-controls.vala:7
 #: src/platforms/atari-7800/atari-7800-controls.vala:10
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:8
@@ -1362,75 +1363,90 @@ msgid "Joystick"
 msgstr "Джойстик"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:21
+#: src/platforms/atari-2600/atari-2600-controls.vala:125
+#: src/platforms/atari-2600/atari-2600-controls.vala:152
+#: src/platforms/nes/nes-controls.vala:68
+msgid "Button"
+msgstr "Кнопка"
+
+#. genesis controller (2 buttons)
+#: src/platforms/atari-2600/atari-2600-controls.vala:44
+#| msgid "Sega Genesis"
+msgid "Sega Genesis Controller"
+msgstr "Контролер Sega Genesis"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:55
+#: src/platforms/atari-2600/atari-2600-controls.vala:91
 #: src/platforms/game-gear/game-gear-controls.vala:16
 #: src/platforms/master-system/master-system-controls.vala:18
 msgid "Button 1"
 msgstr "Кнопка 1"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:22
+#: src/platforms/atari-2600/atari-2600-controls.vala:56
+#: src/platforms/atari-2600/atari-2600-controls.vala:92
 #: src/platforms/game-gear/game-gear-controls.vala:17
 #: src/platforms/master-system/master-system-controls.vala:19
 msgid "Button 2"
 msgstr "Кнопка 2"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:23
+#. 3-button joysticks (joy2bplus and boostergrip)
+#: src/platforms/atari-2600/atari-2600-controls.vala:80
+#| msgid "Left Joystick"
+msgid "Three-Button Joystick"
+msgstr "Трикнопковий джойстик"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:93
 msgid "Button 3"
 msgstr "Кнопка 3"
 
 #. paddle
-#: src/platforms/atari-2600/atari-2600-controls.vala:50
+#: src/platforms/atari-2600/atari-2600-controls.vala:119
 msgid "Paddle Controller"
 msgstr "Падл-контролер"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:52
-#: src/platforms/atari-2600/atari-2600-controls.vala:79
+#: src/platforms/atari-2600/atari-2600-controls.vala:121
+#: src/platforms/atari-2600/atari-2600-controls.vala:148
 msgid "Knob"
 msgstr "Ручка"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:56
-#: src/platforms/atari-2600/atari-2600-controls.vala:83
-#: src/platforms/nes/nes-controls.vala:68
-msgid "Button"
-msgstr "Кнопка"
-
 #. driving
-#: src/platforms/atari-2600/atari-2600-controls.vala:77
+#: src/platforms/atari-2600/atari-2600-controls.vala:146
 msgid "Driving"
 msgstr "Керування"
 
 #. global
-#: src/platforms/atari-2600/atari-2600-controls.vala:104
+#: src/platforms/atari-2600/atari-2600-controls.vala:173
 #: src/platforms/atari-7800/atari-7800-controls.vala:49
 #: src/platforms/master-system/master-system-controls.vala:44
 #: src/platforms/sg-1000/sg-1000-controls.vala:44
 msgid "Built-in"
 msgstr "Вбудований"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:106
+#: src/platforms/atari-2600/atari-2600-controls.vala:175
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:25
 msgid "TV Type"
 msgstr "Тип ТБ"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:110
+#: src/platforms/atari-2600/atari-2600-controls.vala:179
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:38
 #: src/platforms/atari-7800/atari-7800-controls.vala:51
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:25
 msgid "Left Difficulty"
 msgstr "Ліва складність"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:114
+#: src/platforms/atari-2600/atari-2600-controls.vala:183
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:51
 #: src/platforms/atari-7800/atari-7800-controls.vala:55
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
 msgid "Right Difficulty"
 msgstr "Права складність"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:118
+#: src/platforms/atari-2600/atari-2600-controls.vala:187
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:65
 msgid "Game Select"
 msgstr "Вибір гри"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:122
+#: src/platforms/atari-2600/atari-2600-controls.vala:191
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:69
 msgid "Game Reset"
 msgstr "Скидання гри"
@@ -1755,7 +1771,6 @@ msgstr "_Дублювати"
 
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
-#| msgid "Requires reset"
 msgid "Requires restart"
 msgstr "Потребує перезапуску"
 
