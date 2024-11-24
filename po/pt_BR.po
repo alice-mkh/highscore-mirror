@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-07 23:31+0000\n"
-"PO-Revision-Date: 2024-10-10 09:17-0300\n"
+"POT-Creation-Date: 2024-11-24 12:55+0000\n"
+"PO-Revision-Date: 2024-11-24 17:29-0300\n"
 "Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>\n"
 "Language: pt_BR\n"
@@ -71,18 +71,10 @@ msgid "Determines the game's palette."
 msgstr "Determina a paleta do jogo."
 
 #: data/platforms/game-boy.gschema.xml:46
-msgid "Correct GBC Colors"
-msgstr "Ajusta cores do GBC"
-
-#: data/platforms/game-boy.gschema.xml:47
-msgid "Simulate the GBC screen colors"
-msgstr "Simula as cores de tela do GBC"
-
-#: data/platforms/game-boy.gschema.xml:51
 msgid "Super Game Boy border"
 msgstr "Borda do Super Game Boy"
 
-#: data/platforms/game-boy.gschema.xml:52
+#: data/platforms/game-boy.gschema.xml:47
 msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
 msgstr "Determina se deve mostrar a borda SGB (apenas nos modos SGB e SGB2)"
 
@@ -127,49 +119,47 @@ msgstr "Pak 4"
 msgid "Determines which controller accessory to use for player 4."
 msgstr "Determina qual acessório de controle usar para o jogador 4."
 
-#: data/platforms/nintendo-ds.gschema.xml:14
+#: data/platforms/nintendo-ds.gschema.xml:19
 msgid "Layout Mode"
 msgstr "Modo de layout"
 
-#: data/platforms/nintendo-ds.gschema.xml:15
+#: data/platforms/nintendo-ds.gschema.xml:20
 msgid "Determines how to present the two Nintendo DS screens."
 msgstr "Determina como apresentar as duas telas do Nintendo DS."
 
-#: data/platforms/nintendo-ds.gschema.xml:19
+#: data/platforms/nintendo-ds.gschema.xml:24
 msgid "Bottom Screen on the Left"
 msgstr "Tela inferior à esquerda"
 
-#: data/platforms/nintendo-ds.gschema.xml:20
+#: data/platforms/nintendo-ds.gschema.xml:25
 msgid "Show bottom screen on the left in side-by-side mode."
 msgstr "Mostra a tela inferior à esquerda no modo lado a lado."
 
-#: data/platforms/nintendo-ds.gschema.xml:24
+#: data/platforms/nintendo-ds.gschema.xml:29
 msgid "Show Bottom Screen"
 msgstr "Mostrar tela inferior"
 
-#: data/platforms/nintendo-ds.gschema.xml:25
+#: data/platforms/nintendo-ds.gschema.xml:30
 msgid ""
 "Show bottom screen instead of the top one when using single screen mode."
 msgstr "Mostra a tela inferior em vez da superior ao usar o modo única."
 
-#: data/platforms/nintendo-ds.gschema.xml:29
+#: data/platforms/nintendo-ds.gschema.xml:34
 msgid "Flipped"
 msgstr "Virado"
 
-#: data/platforms/nintendo-ds.gschema.xml:30
+#: data/platforms/nintendo-ds.gschema.xml:35
 msgid "Whether to flip the screens when using book mode."
 msgstr "Se deseja virar as telas ao usar o modo livro."
 
-#: data/platforms/nintendo-ds.gschema.xml:34
-#: src/platforms/game-boy/game-boy-properties.ui:53
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
+#: data/platforms/nintendo-ds.gschema.xml:39
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
-msgid "Correct Colors"
-msgstr "Ajustar cores"
+msgid "Original DS Colors"
+msgstr "Cores originais do DS"
 
-#: data/platforms/nintendo-ds.gschema.xml:35
-msgid "Simulate the DS screen colors"
-msgstr "Simula as cores de tela do DS"
+#: data/platforms/nintendo-ds.gschema.xml:40
+msgid "Simulate colors from the original DS model"
+msgstr "Simula cores dum modelo DS original"
 
 #: data/platforms/pc-engine.gschema.xml:6
 #: src/platforms/pc-engine/pc-engine-properties.ui:11
@@ -340,114 +330,134 @@ msgid "Determines the gamepad layout and button labels."
 msgstr "Determina o layout do gamepad e os rótulos dos botões."
 
 #: data/app.drey.Highscore.gschema.xml:72
+msgid "Supports Mapping"
+msgstr "Suporta mapeamento"
+
+#: data/app.drey.Highscore.gschema.xml:73
+msgid "Whether the gamepad supports mapping."
+msgstr "Se o gamepad suporta mapeamento."
+
+#: data/app.drey.Highscore.gschema.xml:77
 msgid "Missing Controls"
 msgstr "Controles ausentes"
 
-#: data/app.drey.Highscore.gschema.xml:73
+#: data/app.drey.Highscore.gschema.xml:78
 msgid "Lists the controls missing from this gamepad."
 msgstr "Lista os controles ausentes neste gamepad."
 
-#: data/app.drey.Highscore.gschema.xml:79
+#: data/app.drey.Highscore.gschema.xml:82
+msgid "Swap Select and Cancel"
+msgstr "Trocar Selecionar e Cancelar"
+
+#: data/app.drey.Highscore.gschema.xml:83
+msgid ""
+"Swap the select and cancel buttons. For example, with an XBox layout, use B "
+"as select and A as cancel"
+msgstr ""
+"Troca os botões selecionar e cancelar. Por exemplo, com um leiaute Xbox, usa "
+"B como selecionar e A como cancelar"
+
+#: data/app.drey.Highscore.gschema.xml:89
 msgid "Main window maximized"
 msgstr "Janela principal maximizada"
 
-#: data/app.drey.Highscore.gschema.xml:80
+#: data/app.drey.Highscore.gschema.xml:90
 msgid "Last maximized state for the main window."
 msgstr "Último estado maximizado para a janela principal."
 
-#: data/app.drey.Highscore.gschema.xml:84
+#: data/app.drey.Highscore.gschema.xml:94
 msgid "Main window width"
 msgstr "Largura da janela principal"
 
-#: data/app.drey.Highscore.gschema.xml:85
+#: data/app.drey.Highscore.gschema.xml:95
 msgid "Last width for the main window."
 msgstr "Última largura para a janela principal."
 
-#: data/app.drey.Highscore.gschema.xml:89
+#: data/app.drey.Highscore.gschema.xml:99
 msgid "Main window height"
 msgstr "Altura da janela principal"
 
-#: data/app.drey.Highscore.gschema.xml:90
+#: data/app.drey.Highscore.gschema.xml:100
 msgid "Last height for the main window."
 msgstr "Última altura para a janela principal."
 
-#: data/app.drey.Highscore.gschema.xml:94
+#: data/app.drey.Highscore.gschema.xml:104
 msgid "Main window fullscreen"
 msgstr "Tela principal em tela cheia"
 
-#: data/app.drey.Highscore.gschema.xml:95
+#: data/app.drey.Highscore.gschema.xml:105
 msgid "Whether the main window is fullscreen."
 msgstr "Se a janela principal está em tela cheia."
 
-#: data/app.drey.Highscore.gschema.xml:99
+#: data/app.drey.Highscore.gschema.xml:109
 msgid "Secondary window maximized"
 msgstr "Janela secundária maximizada"
 
-#: data/app.drey.Highscore.gschema.xml:100
+#: data/app.drey.Highscore.gschema.xml:110
 msgid "Last maximized state for secondary windows."
 msgstr "Último estado maximizado para janelas secundárias."
 
-#: data/app.drey.Highscore.gschema.xml:104
+#: data/app.drey.Highscore.gschema.xml:114
 msgid "Secondary window width"
 msgstr "Largura da janela secundária"
 
-#: data/app.drey.Highscore.gschema.xml:105
+#: data/app.drey.Highscore.gschema.xml:115
 msgid "Last width for secondary windows."
 msgstr "Última largura para janelas secundárias."
 
-#: data/app.drey.Highscore.gschema.xml:109
+#: data/app.drey.Highscore.gschema.xml:119
 msgid "Secondary window height"
 msgstr "Altura da janela secundária"
 
-#: data/app.drey.Highscore.gschema.xml:110
+#: data/app.drey.Highscore.gschema.xml:120
 msgid "Last height for secondary windows."
 msgstr "Última altura para janelas secundárias."
 
-#: data/app.drey.Highscore.gschema.xml:114
+#: data/app.drey.Highscore.gschema.xml:124
 msgid "Secondary window fullscreen"
 msgstr "Tela secundária em tela cheia"
 
-#: data/app.drey.Highscore.gschema.xml:115
+#: data/app.drey.Highscore.gschema.xml:125
 msgid "Whether the secondary window is fullscreen."
 msgstr "Se a janela secundária está em tela cheia."
 
-#: data/app.drey.Highscore.gschema.xml:119
+#: data/app.drey.Highscore.gschema.xml:129
 msgid "Secondary window monitor"
 msgstr "Monitor da janela secundária"
 
-#: data/app.drey.Highscore.gschema.xml:120
+#: data/app.drey.Highscore.gschema.xml:130
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "As janelas secundárias do monitor estão em tela cheia."
 
-#: data/app.drey.Highscore.gschema.xml:124
+#: data/app.drey.Highscore.gschema.xml:134
 msgid "Standalone window maximized"
 msgstr "Janela autônoma maximizada"
 
-#: data/app.drey.Highscore.gschema.xml:125
+#: data/app.drey.Highscore.gschema.xml:135
 msgid "Last maximized state for standalone windows."
 msgstr "Último estado maximizado para janelas autônomas."
 
-#: data/app.drey.Highscore.gschema.xml:129
+#: data/app.drey.Highscore.gschema.xml:139
 msgid "Standalone window width"
 msgstr "Largura da janela autônoma"
 
-#: data/app.drey.Highscore.gschema.xml:130
+#: data/app.drey.Highscore.gschema.xml:140
 msgid "Last width for standalone windows."
 msgstr "Última largura para janelas autônomas."
 
-#: data/app.drey.Highscore.gschema.xml:134
+#: data/app.drey.Highscore.gschema.xml:144
 msgid "Standalone window height"
 msgstr "Altura da janela autônoma"
 
-#: data/app.drey.Highscore.gschema.xml:135
+#: data/app.drey.Highscore.gschema.xml:145
 msgid "Last height for standalone windows."
 msgstr "Última altura para janelas autônomas."
 
-#: data/app.drey.Highscore.gschema.xml:139
+#: data/app.drey.Highscore.gschema.xml:149
 msgid "Standalone window fullscreen"
 msgstr "Janela autônoma em tela cheia"
 
-#: data/app.drey.Highscore.gschema.xml:140
+#: data/app.drey.Highscore.gschema.xml:150
 msgid "Whether the standalone window is fullscreen."
 msgstr "Se a janela autônoma é em tela cheia."
 
@@ -460,89 +470,104 @@ msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:86
+#: src/platforms/platform-register.vala:88
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
-#. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:344
+#: src/platforms/platform-register.vala:101
+msgid "Atari Lynx"
+msgstr "Atari Lynx"
+
+#. translators: only released in eastern Asia
+#: search-provider/platform-list.vala:12
+#: src/platforms/platform-register.vala:365
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
-#: search-provider/platform-list.vala:12
+#: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/palette/game-boy-palette.vala:13
+#: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
 #: src/platforms/game-boy/game-boy-properties.ui:30
-#: src/platforms/platform-register.vala:112
+#: src/platforms/platform-register.vala:116
 msgid "Game Boy"
 msgstr "Game Boy"
 
-#: search-provider/platform-list.vala:13
+#: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
-#: src/platforms/platform-register.vala:130
+#: src/platforms/platform-register.vala:135
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
-#: search-provider/platform-list.vala:14
-#: src/platforms/platform-register.vala:143
+#: search-provider/platform-list.vala:15
+#: src/platforms/platform-register.vala:148
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
-#: search-provider/platform-list.vala:15
+#: search-provider/platform-list.vala:16
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:154
+#: src/platforms/platform-register.vala:160
 msgid "Master System"
 msgstr "Master System"
 
-#: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:166
+#. translators: known as "Mega Drive" in most of the world
+#: search-provider/platform-list.vala:17
+#: src/platforms/platform-register.vala:277
+msgid "Sega Genesis"
+msgstr "Sega Genesis"
+
+#: search-provider/platform-list.vala:18
+#: src/platforms/platform-register.vala:174
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
 #. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
-#: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:182
+#: search-provider/platform-list.vala:19
+#: src/platforms/platform-register.vala:193
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
-#: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:198
+#: search-provider/platform-list.vala:20
+#: src/platforms/platform-register.vala:210
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
-#: search-provider/platform-list.vala:19
+#: search-provider/platform-list.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
-#: src/platforms/platform-register.vala:212
+#: src/platforms/platform-register.vala:225
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: search-provider/platform-list.vala:20
+#: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:228
+#: src/platforms/platform-register.vala:241
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:357
+#: search-provider/platform-list.vala:23
+#: src/platforms/platform-register.vala:378
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#. translators: known as "Mega Drive" in most of the world
-#: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:262
-msgid "Sega Genesis"
-msgstr "Sega Genesis"
+#: search-provider/platform-list.vala:24 src/gamepad/gamepad-type.vala:195
+#: src/platforms/platform-register.vala:261
+msgid "PlayStation"
+msgstr "PlayStation"
 
-#: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:286
+#: search-provider/platform-list.vala:25
+#: src/platforms/platform-register.vala:289
+msgid "Sega Saturn"
+msgstr "Sega Saturn"
+
+#: search-provider/platform-list.vala:26
+#: src/platforms/platform-register.vala:304
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -550,20 +575,38 @@ msgstr "SG-1000"
 #. "Super Nintendo (SNES)" is used instead of
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
-#: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:301
+#: search-provider/platform-list.vala:27
+#: src/platforms/platform-register.vala:320
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
-#: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:311
+#: search-provider/platform-list.vala:28
+#: src/platforms/platform-register.vala:332
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:324
+#: search-provider/platform-list.vala:29
+#: src/platforms/platform-register.vala:345
 msgid "WonderSwan"
 msgstr "WonderSwan"
+
+#: src/display/controls-preview.vala:23 src/display/controls-preview.vala:136
+#: src/display/controls-preview.vala:144
+#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
+#: src/preferences/preferences-controller-row.vala:21
+#, c-format
+msgid "Player %u"
+msgstr "Jogador %u"
+
+#: src/display/controls-preview.vala:92
+#: src/preferences/preferences-controller-row.vala:56
+#: src/controller-manager.vala:43
+msgid "Keyboard"
+msgstr "Teclado"
+
+#: src/display/controls-preview.vala:101
+msgid "No Controller"
+msgstr "Sem controles"
 
 #: src/display/display-page.ui:91 src/display/display-page.ui:157
 #: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:15
@@ -571,9 +614,9 @@ msgid "Library"
 msgstr "Biblioteca"
 
 #: src/display/display-page.ui:94 src/display/display-page.ui:160
-#: src/display/overlay-menu/overlay-menu.vala:40
-#: src/gamepad/gamepad-type.vala:48 src/library/library-page.vala:618
-#: src/library/library-page.vala:621
+#: src/display/overlay-menu/overlay-menu.vala:52
+#: src/gamepad/gamepad-type.vala:65 src/library/library-page.vala:708
+#: src/library/library-page.vala:711
 msgid "Back"
 msgstr "Voltar"
 
@@ -581,50 +624,50 @@ msgstr "Voltar"
 msgid "_Add to Library"
 msgstr "_Adicionar à biblioteca"
 
-#: src/display/display-page.ui:116 src/display/display-page.ui:187
+#: src/display/display-page.ui:116 src/display/display-page.ui:188
 #: src/display/secondary-window.ui:34 src/display/secondary-window.ui:73
 msgid "Restore"
 msgstr "Restaurar"
 
-#: src/display/display-page.ui:136 src/display/display-page.ui:209
+#: src/display/display-page.ui:136 src/display/display-page.ui:210
 #: src/display/secondary-window.ui:47 src/display/secondary-window.ui:88
 msgid "Fullscreen"
 msgstr "Tela cheia"
 
-#: src/display/display-page.ui:316 src/display/display-page.ui:350
-msgid "_Reset"
-msgstr "_Redefinir"
+#: src/display/display-page.ui:317 src/display/display-page.ui:351
+msgid "_Restart"
+msgstr "_Reiniciar"
 
-#: src/display/display-page.ui:321 src/display/display-page.ui:355
+#: src/display/display-page.ui:322 src/display/display-page.ui:356
 msgid "_Snapshots"
 msgstr "_Capturas de estado"
 
-#: src/display/display-page.ui:328 src/display/display-page.ui:362
+#: src/display/display-page.ui:329 src/display/display-page.ui:363
 #: src/display/secondary-window.ui:170
 msgid "_Screenshot"
 msgstr "Captura de _tela"
 
-#: src/display/display-page.ui:335 src/display/display-page.ui:369
-#: src/library/library-grid-item.ui:46
+#: src/display/display-page.ui:336 src/display/display-page.ui:370
+#: src/library/library-grid-item.ui:54
 msgid "_Properties"
 msgstr "_Propriedades"
 
-#: src/display/display-page.ui:342 src/display/display-page.ui:382
-#: src/library/library-page.ui:322 src/standalone-window.ui:92
+#: src/display/display-page.ui:343 src/display/display-page.ui:383
+#: src/library/library-page.ui:320 src/standalone-window.ui:92
 msgid "_Preferences"
 msgstr "_Preferências"
 
-#: src/display/display-page.ui:376 src/library/library-page.ui:310
+#: src/display/display-page.ui:377 src/library/library-page.ui:308
 #: src/standalone-window.ui:86
 msgid "_Open Game"
 msgstr "_Abrir jogo"
 
-#: src/display/display-page.ui:386 src/library/library-page.ui:326
+#: src/display/display-page.ui:387 src/library/library-page.ui:324
 #: src/standalone-window.ui:96
 msgid "_Keyboard Shortcuts"
 msgstr "Atalhos de _teclado"
 
-#: src/display/display-page.ui:390 src/library/library-page.ui:330
+#: src/display/display-page.ui:391 src/library/library-page.ui:328
 #: src/standalone-window.ui:100
 msgid "_About Highscore"
 msgstr "_Sobre o Highscore"
@@ -639,56 +682,56 @@ msgstr "Falha ao salvar o jogo: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Falha ao salvar antes do carregamento: %s"
 
-#: src/display/display-page.vala:347 src/display/display-page.vala:589
+#: src/display/display-page.vala:347 src/display/display-page.vala:595
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Falha ao carregar estado: %s"
 
-#: src/display/display-page.vala:482 src/display/display-page.vala:562
+#: src/display/display-page.vala:488 src/display/display-page.vala:568
 #: src/standalone-window.vala:68 src/standalone-window.vala:75
 msgid "Unable to run the game"
 msgstr "Não foi possível jogar o jogo"
 
-#: src/display/display-page.vala:483
+#: src/display/display-page.vala:489
 msgid "No matching core found"
 msgstr "Nenhum núcleo correspondente encontrado"
 
-#: src/display/display-page.vala:514 src/display/secondary-window.vala:173
+#: src/display/display-page.vala:520 src/display/secondary-window.vala:172
 msgid "Game Crashed"
 msgstr "Jogo travou"
 
-#: src/display/display-page.vala:553
+#: src/display/display-page.vala:559
 msgid "Missing Firmware"
 msgstr "Faltando firmware"
 
-#: src/display/display-page.vala:554
+#: src/display/display-page.vala:560
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Instale o firmware %s para rodar o jogo"
 
-#: src/display/display-page.vala:556
+#: src/display/display-page.vala:562
 msgid "Install _Firmware"
 msgstr "Instalar _firmware"
 
-#: src/display/display-page.vala:563
+#: src/display/display-page.vala:569
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Falha ao iniciar o jogo: %s"
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:603
 msgid "Failed to reset the game"
 msgstr "Falha ao reiniciar o jogo"
 
-#: src/display/display-page.vala:679 src/display/secondary-window.vala:139
+#: src/display/display-page.vala:685 src/display/secondary-window.vala:138
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Pausado"
 
-#: src/display/display-page.vala:681 src/display/secondary-window.vala:141
+#: src/display/display-page.vala:687 src/display/secondary-window.vala:140
 msgid "Paused"
 msgstr "Pausado"
 
-#: src/display/display-page.vala:705 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:711 src/display/secondary-window.vala:152
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -696,47 +739,47 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:740
+#: src/display/display-page.vala:746
 #, c-format
 msgid "Playing %s"
 msgstr "Jogando %s"
 
-#: src/display/overlay-menu/overlay-menu.vala:39
-#: src/gamepad/gamepad-type.vala:90 src/library/library-page.vala:614
-#: src/platforms/atari-2600/atari-2600-controls.vala:119
-#: src/platforms/atari-7800/atari-7800-controls.vala:66
+#: src/display/overlay-menu/overlay-menu.vala:287
+#: src/gamepad/gamepad-type.vala:109 src/library/library-page.vala:704
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
-#: src/platforms/game-boy/game-boy-controls.vala:18
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
-#: src/platforms/nes/nes-controls.vala:20
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:72
-#: src/platforms/playstation/playstation-controls.vala:26
-#: src/platforms/super-nes/super-nes-controls.vala:24
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
+#: src/platforms/game-boy/game-boy-controls.vala:22
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:28
+#: src/platforms/nes/nes-controls.vala:26
+#: src/platforms/nes/nes-controls.vala:74
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:30
+#: src/platforms/super-nes/super-nes-controls.vala:32
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:36
 msgid "Select"
 msgstr "Selecionar"
 
-#: src/display/overlay-menu/overlay-menu.ui:31
+#: src/display/overlay-menu/overlay-menu.ui:42
 msgid "_Resume"
 msgstr "_Retomar"
 
-#: src/display/overlay-menu/overlay-menu.ui:35
-msgid "R_eset"
-msgstr "R_edefinir"
+#: src/display/overlay-menu/overlay-menu.ui:46
+msgid "R_estart"
+msgstr "R_einiciar"
 
-#: src/display/overlay-menu/overlay-menu.ui:41
+#: src/display/overlay-menu/overlay-menu.ui:52
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
 msgid "_Save"
 msgstr "_Salvar"
 
-#: src/display/overlay-menu/overlay-menu.ui:45
+#: src/display/overlay-menu/overlay-menu.ui:56
 #: src/snapshot/snapshot-list.ui:146
 msgid "_Load"
 msgstr "_Carregar"
 
-#: src/display/overlay-menu/overlay-menu.ui:54
+#: src/display/overlay-menu/overlay-menu.ui:65
+msgid "Con_trols"
+msgstr "_Controles"
+
+#: src/display/overlay-menu/overlay-menu.ui:71
 #: src/welcome/welcome-finish-page.ui:13
 msgid "_Close"
 msgstr "_Fechar"
@@ -755,351 +798,325 @@ msgstr "Pressione o botão %s"
 msgid "_Unset"
 msgstr "_Remover definição"
 
-#: src/gamepad/gamepad-map-dpad-popover.vala:20
+#: src/gamepad/gamepad-map-dpad-popover.vala:15
 #, c-format
-msgid "Press the %s (%s)"
-msgstr "Pressione o %s (%s)"
+msgid "Move %s"
+msgstr "Mover %s"
 
-#: src/gamepad/gamepad-map-dpad-popover.vala:22
-#, c-format
-msgid "Press %s"
-msgstr "Pressione %s"
-
-#: src/gamepad/gamepad-map-stick-popover.vala:57
+#: src/gamepad/gamepad-map-stick-popover.vala:58
 msgid "Horizontal"
 msgstr "Horizontal"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:57
+#: src/gamepad/gamepad-map-stick-popover.vala:58
 msgid "Move the stick horizontally"
 msgstr "Move a alavanca horizontalmente"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:62
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:57
+#: src/gamepad/gamepad-map-stick-popover.vala:63
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
 msgid "Vertical"
 msgstr "Vertical"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:67
+#: src/gamepad/gamepad-map-stick-popover.vala:68
 msgid "Press"
 msgstr "Pressionar"
 
-#: src/gamepad/gamepad-map-stick-popover.vala:67
+#: src/gamepad/gamepad-map-stick-popover.vala:68
 msgid "Press the stick"
 msgstr "Pressione a alavanca"
 
-#: src/gamepad/gamepad-mapping-view.ui:17
+#: src/gamepad/gamepad-mapping-preview.vala:353
+msgid "Open Menu"
+msgstr "Abre o menu"
+
+#: src/gamepad/gamepad-mapping-preview.vala:450
+msgid "Face Buttons"
+msgstr "Botões face"
+
+#: src/gamepad/gamepad-mapping-view.ui:18
 msgid "Type"
 msgstr "Tipo"
 
-#: src/gamepad/gamepad-mapping-view.ui:40
+#: src/gamepad/gamepad-mapping-view.ui:26
+msgid "Invert Navigation"
+msgstr "Inverter navegação"
+
+#: src/gamepad/gamepad-mapping-view.ui:27
+msgid "Swap select and cancel buttons"
+msgstr "Trocar botões selecionar e cancelar"
+
+#: src/gamepad/gamepad-mapping-view.ui:49
 msgid "Click on the controls to remap them"
 msgstr "Clique nos controles para remapeá-los"
 
-#: src/gamepad/gamepad-mapping-view.ui:50
+#: src/gamepad/gamepad-mapping-view.ui:59
 msgid "Connect the gamepad to remap controls"
 msgstr "Conecte o gamepad para remapear os controles"
 
-#: src/gamepad/gamepad-type.vala:42
+#: src/gamepad/gamepad-type.vala:59
 msgid "XBox 360"
 msgstr "XBox 360"
 
-#: src/gamepad/gamepad-type.vala:43 src/gamepad/gamepad-type.vala:64
-#: src/gamepad/gamepad-type.vala:85 src/gamepad/gamepad-type.vala:108
-#: src/gamepad/gamepad-type.vala:129
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:8
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:56
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:104
-#: src/platforms/game-boy/game-boy-controls.vala:8
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:8
-#: src/platforms/game-gear/game-gear-controls.vala:8
-#: src/platforms/master-system/master-system-controls.vala:10
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:8
-#: src/platforms/nes/nes-controls.vala:10
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:15
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:8
-#: src/platforms/pc-engine/pc-engine-controls.vala:11
-#: src/platforms/pc-engine/pc-engine-controls.vala:57
-#: src/platforms/playstation/playstation-controls.vala:10
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:10
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:10
-#: src/platforms/sg-1000/sg-1000-controls.vala:10
-#: src/platforms/super-nes/super-nes-controls.vala:10
-msgid "D-pad"
-msgstr "D-pad"
+#: src/gamepad/gamepad-type.vala:60 src/gamepad/gamepad-type.vala:82
+#: src/gamepad/gamepad-type.vala:128 src/gamepad/gamepad-type.vala:182
+msgid "Directional Pad"
+msgstr "Controlador direcional"
 
-#: src/gamepad/gamepad-type.vala:44 src/gamepad/gamepad-type.vala:65
-#: src/gamepad/gamepad-type.vala:86 src/gamepad/gamepad-type.vala:109
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:16
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:64
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:112
-#: src/platforms/game-boy/game-boy-controls.vala:16
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:16
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
-#: src/platforms/nes/nes-controls.vala:18
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:24
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:16
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:18
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:18
-#: src/platforms/super-nes/super-nes-controls.vala:18
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:24
-#: src/platforms/wonderswan/wonderswan-controls.vala:16
-#: src/platforms/wonderswan/wonderswan-controls.vala:62
+#: src/gamepad/gamepad-type.vala:61 src/gamepad/gamepad-type.vala:83
+#: src/gamepad/gamepad-type.vala:105 src/gamepad/gamepad-type.vala:130
+#: src/gamepad/gamepad-type.vala:160
 msgid "A"
 msgstr "A"
 
-#: src/gamepad/gamepad-type.vala:45 src/gamepad/gamepad-type.vala:66
-#: src/gamepad/gamepad-type.vala:87 src/gamepad/gamepad-type.vala:110
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:17
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:65
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:113
-#: src/platforms/game-boy/game-boy-controls.vala:17
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:17
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
-#: src/platforms/nes/nes-controls.vala:19
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:25
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:17
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:19
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:19
-#: src/platforms/super-nes/super-nes-controls.vala:19
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:25
-#: src/platforms/wonderswan/wonderswan-controls.vala:17
-#: src/platforms/wonderswan/wonderswan-controls.vala:63
+#: src/gamepad/gamepad-type.vala:62 src/gamepad/gamepad-type.vala:84
+#: src/gamepad/gamepad-type.vala:106 src/gamepad/gamepad-type.vala:129
+#: src/gamepad/gamepad-type.vala:161
 msgid "B"
 msgstr "B"
 
-#: src/gamepad/gamepad-type.vala:46 src/gamepad/gamepad-type.vala:67
-#: src/gamepad/gamepad-type.vala:88 src/gamepad/gamepad-type.vala:111
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:21
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:21
-#: src/platforms/super-nes/super-nes-controls.vala:20
+#: src/gamepad/gamepad-type.vala:63 src/gamepad/gamepad-type.vala:85
+#: src/gamepad/gamepad-type.vala:107 src/gamepad/gamepad-type.vala:132
+#: src/gamepad/gamepad-type.vala:162 src/widgets/icon-label.vala:62
 msgid "X"
 msgstr "X"
 
-#: src/gamepad/gamepad-type.vala:47 src/gamepad/gamepad-type.vala:68
-#: src/gamepad/gamepad-type.vala:89 src/gamepad/gamepad-type.vala:112
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:19
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:22
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:22
-#: src/platforms/super-nes/super-nes-controls.vala:21
+#: src/gamepad/gamepad-type.vala:64 src/gamepad/gamepad-type.vala:86
+#: src/gamepad/gamepad-type.vala:108 src/gamepad/gamepad-type.vala:131
+#: src/gamepad/gamepad-type.vala:163
 msgid "Y"
 msgstr "Y"
 
-#: src/gamepad/gamepad-type.vala:49 src/gamepad/gamepad-type.vala:91
-#: src/platforms/game-boy/game-boy-controls.vala:19
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:21
-#: src/platforms/game-gear/game-gear-controls.vala:18
-#: src/platforms/nes/nes-controls.vala:21
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:33
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
-#: src/platforms/playstation/playstation-controls.vala:27
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:24
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:26
-#: src/platforms/super-nes/super-nes-controls.vala:25
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:29
-#: src/platforms/wonderswan/wonderswan-controls.vala:18
-#: src/platforms/wonderswan/wonderswan-controls.vala:64
+#: src/gamepad/gamepad-type.vala:66 src/gamepad/gamepad-type.vala:110
+#: src/platforms/game-boy/game-boy-controls.vala:23
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:29
+#: src/platforms/nes/nes-controls.vala:27
+#: src/platforms/nes/nes-controls.vala:75
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:45
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:31
+#: src/platforms/super-nes/super-nes-controls.vala:33
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:37
 msgid "Start"
 msgstr "Iniciar"
 
-#: src/gamepad/gamepad-type.vala:50 src/gamepad/gamepad-type.vala:71
+#: src/gamepad/gamepad-type.vala:67 src/gamepad/gamepad-type.vala:89
 msgid "LB"
 msgstr "LB"
 
-#: src/gamepad/gamepad-type.vala:51 src/gamepad/gamepad-type.vala:72
+#: src/gamepad/gamepad-type.vala:68 src/gamepad/gamepad-type.vala:90
 msgid "RB"
 msgstr "RB"
 
-#: src/gamepad/gamepad-type.vala:52 src/gamepad/gamepad-type.vala:73
+#: src/gamepad/gamepad-type.vala:69 src/gamepad/gamepad-type.vala:91
 msgid "LT"
 msgstr "LT"
 
-#: src/gamepad/gamepad-type.vala:53 src/gamepad/gamepad-type.vala:74
+#: src/gamepad/gamepad-type.vala:70 src/gamepad/gamepad-type.vala:92
 msgid "RT"
 msgstr "RT"
 
-#: src/gamepad/gamepad-type.vala:54 src/gamepad/gamepad-type.vala:57
-#: src/gamepad/gamepad-type.vala:78 src/gamepad/gamepad-type.vala:92
-#: src/gamepad/gamepad-type.vala:101 src/gamepad/gamepad-type.vala:115
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:20
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:24
-#: src/platforms/super-nes/super-nes-controls.vala:22
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:26
+#: src/gamepad/gamepad-type.vala:71 src/gamepad/gamepad-type.vala:111
+#: src/gamepad/gamepad-type.vala:166
 msgid "L"
 msgstr "L"
 
-#: src/gamepad/gamepad-type.vala:55 src/gamepad/gamepad-type.vala:58
-#: src/gamepad/gamepad-type.vala:79 src/gamepad/gamepad-type.vala:93
-#: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:116
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:25
-#: src/platforms/super-nes/super-nes-controls.vala:23
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:27
+#: src/gamepad/gamepad-type.vala:72 src/gamepad/gamepad-type.vala:112
+#: src/gamepad/gamepad-type.vala:167
 msgid "R"
 msgstr "R"
 
-#: src/gamepad/gamepad-type.vala:56 src/gamepad/gamepad-type.vala:77
-msgid "XBox"
-msgstr "XBox"
+#: src/gamepad/gamepad-type.vala:73
+msgid "XBox Guide"
+msgstr "XBox Guia"
 
-#: src/gamepad/gamepad-type.vala:63
-msgid "XBox One"
-msgstr "XBox One"
-
-#: src/gamepad/gamepad-type.vala:69
-msgid "View"
-msgstr "Ver"
-
-#: src/gamepad/gamepad-type.vala:70
-msgid "Menu"
-msgstr "Menu"
-
-#: src/gamepad/gamepad-type.vala:75
-msgid "LS"
-msgstr "LS"
-
-#: src/gamepad/gamepad-type.vala:76
-msgid "RS"
-msgstr "RS"
-
-#: src/gamepad/gamepad-type.vala:84 src/gamepad/gamepad-type.vala:100
-msgid "8BitDo"
-msgstr "8BitDo"
-
-#: src/gamepad/gamepad-type.vala:94 src/gamepad/gamepad-type.vala:138
-#: src/platforms/playstation/playstation-controls.vala:23
-msgid "L2"
-msgstr "L2"
-
-#: src/gamepad/gamepad-type.vala:95 src/gamepad/gamepad-type.vala:139
-#: src/platforms/playstation/playstation-controls.vala:25
-msgid "R2"
-msgstr "R2"
-
-#: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:140
-msgid "L3"
-msgstr "L3"
-
-#: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:141
-msgid "R3"
-msgstr "R3"
-
-#: src/gamepad/gamepad-type.vala:98
-msgid "P2"
-msgstr "P2"
-
-#: src/gamepad/gamepad-type.vala:99
-msgid "P1"
-msgstr "P1"
-
-#: src/gamepad/gamepad-type.vala:107
-msgid "Switch Pro Controller"
-msgstr "Switch Pro Controller"
-
-#: src/gamepad/gamepad-type.vala:113
-msgid "-"
-msgstr "-"
-
-#: src/gamepad/gamepad-type.vala:114
-msgid "+"
-msgstr "+"
-
-#: src/gamepad/gamepad-type.vala:117
-msgid "ZL"
-msgstr "ZL"
-
-#: src/gamepad/gamepad-type.vala:118
-msgid "ZR"
-msgstr "ZR"
-
-#: src/gamepad/gamepad-type.vala:119 src/gamepad/gamepad-type.vala:122
-#: src/gamepad/gamepad-type.vala:143
+#: src/gamepad/gamepad-type.vala:74 src/gamepad/gamepad-type.vala:96
+#: src/gamepad/gamepad-type.vala:120 src/gamepad/gamepad-type.vala:170
+#: src/gamepad/gamepad-type.vala:173 src/gamepad/gamepad-type.vala:196
 msgid "Left Stick"
 msgstr "Alavanca da esquerda"
 
-#: src/gamepad/gamepad-type.vala:120 src/gamepad/gamepad-type.vala:123
-#: src/gamepad/gamepad-type.vala:144
+#: src/gamepad/gamepad-type.vala:75 src/gamepad/gamepad-type.vala:97
+#: src/gamepad/gamepad-type.vala:121 src/gamepad/gamepad-type.vala:171
+#: src/gamepad/gamepad-type.vala:174 src/gamepad/gamepad-type.vala:197
 msgid "Right Stick"
 msgstr "Alavanca da direita"
 
-#: src/gamepad/gamepad-type.vala:121
-msgid "HOME"
-msgstr "INÍCIO"
+#: src/gamepad/gamepad-type.vala:81
+msgid "XBox One"
+msgstr "XBox One"
 
-#: src/gamepad/gamepad-type.vala:128
-msgid "DualShock 4"
-msgstr "DualShock 4"
+#: src/gamepad/gamepad-type.vala:87 src/gamepad/gamepad-type.vala:133
+msgid "View"
+msgstr "Ver"
 
-#: src/gamepad/gamepad-type.vala:130
-#: src/platforms/playstation/playstation-controls.vala:20
-msgid "Circle"
-msgstr "Círculo"
+#: src/gamepad/gamepad-type.vala:88 src/gamepad/gamepad-type.vala:134
+msgid "Menu"
+msgstr "Menu"
 
-#: src/gamepad/gamepad-type.vala:131
-#: src/platforms/playstation/playstation-controls.vala:21
-msgid "Cross"
-msgstr "Xis"
+#: src/gamepad/gamepad-type.vala:93
+msgid "LS"
+msgstr "LS"
 
-#: src/gamepad/gamepad-type.vala:132
-#: src/platforms/playstation/playstation-controls.vala:18
-msgid "Triangle"
-msgstr "Triângulo"
+#: src/gamepad/gamepad-type.vala:94
+msgid "RS"
+msgstr "RS"
 
-#: src/gamepad/gamepad-type.vala:133
-#: src/platforms/playstation/playstation-controls.vala:19
-msgid "Square"
-msgstr "Quadrado"
+#: src/gamepad/gamepad-type.vala:95
+msgid "XBox"
+msgstr "XBox"
 
-#: src/gamepad/gamepad-type.vala:134
-msgid "Share"
-msgstr "Compartilhar"
+#: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:119
+msgid "8BitDo"
+msgstr "8BitDo"
 
-#: src/gamepad/gamepad-type.vala:135
-msgid "Options"
-msgstr "Opções"
+#: src/gamepad/gamepad-type.vala:104
+msgid "D-Pad"
+msgstr "D-Pad"
 
-#: src/gamepad/gamepad-type.vala:136
-#: src/platforms/playstation/playstation-controls.vala:22
+#: src/gamepad/gamepad-type.vala:113 src/gamepad/gamepad-type.vala:137
+#: src/gamepad/gamepad-type.vala:191
+msgid "L2"
+msgstr "L2"
+
+#: src/gamepad/gamepad-type.vala:114 src/gamepad/gamepad-type.vala:138
+#: src/gamepad/gamepad-type.vala:192
+msgid "R2"
+msgstr "R2"
+
+#: src/gamepad/gamepad-type.vala:115 src/gamepad/gamepad-type.vala:193
+msgid "L3"
+msgstr "L3"
+
+#: src/gamepad/gamepad-type.vala:116 src/gamepad/gamepad-type.vala:194
+msgid "R3"
+msgstr "R3"
+
+#: src/gamepad/gamepad-type.vala:117
+msgid "P2"
+msgstr "P2"
+
+#: src/gamepad/gamepad-type.vala:118
+msgid "P1"
+msgstr "P1"
+
+#: src/gamepad/gamepad-type.vala:127
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+#: src/gamepad/gamepad-type.vala:135 src/gamepad/gamepad-type.vala:189
 msgid "L1"
 msgstr "L1"
 
-#: src/gamepad/gamepad-type.vala:137
-#: src/platforms/playstation/playstation-controls.vala:24
+#: src/gamepad/gamepad-type.vala:136 src/gamepad/gamepad-type.vala:190
 msgid "R1"
 msgstr "R1"
 
-#: src/gamepad/gamepad-type.vala:142 src/platforms/platform-register.vala:247
-msgid "PlayStation"
-msgstr "PlayStation"
+#: src/gamepad/gamepad-type.vala:139 src/gamepad/gamepad-type.vala:149
+msgid "Left Joystick"
+msgstr "Alavanca da esquerda"
+
+#: src/gamepad/gamepad-type.vala:140 src/gamepad/gamepad-type.vala:150
+msgid "Right Joystick"
+msgstr "Alavanca da direita"
+
+#: src/gamepad/gamepad-type.vala:141
+msgid "L4"
+msgstr "L4"
+
+#: src/gamepad/gamepad-type.vala:142
+msgid "R4"
+msgstr "R4"
+
+#: src/gamepad/gamepad-type.vala:143
+msgid "L5"
+msgstr "L5"
+
+#: src/gamepad/gamepad-type.vala:144
+msgid "R5"
+msgstr "R5"
+
+#. Translators: Steam button on Steam Deck
+#: src/gamepad/gamepad-type.vala:146
+msgid "Steam"
+msgstr "Steam"
+
+#. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
+#: src/gamepad/gamepad-type.vala:148
+msgid "QAM"
+msgstr "QAM"
+
+#: src/gamepad/gamepad-type.vala:158
+msgid "Switch Pro Controller"
+msgstr "Switch Pro Controller"
+
+#: src/gamepad/gamepad-type.vala:159
+#: src/platforms/game-boy/game-boy-controls.vala:8
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:8
+#: src/platforms/master-system/master-system-controls.vala:7
+#: src/platforms/mega-drive/mega-drive-controls.vala:7
+#: src/platforms/nes/nes-controls.vala:12
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:15
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:8
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:7
+#: src/platforms/super-nes/super-nes-controls.vala:10
+msgid "Control Pad"
+msgstr "Controle Pad"
+
+#: src/gamepad/gamepad-type.vala:164
+msgid "-"
+msgstr "-"
+
+#: src/gamepad/gamepad-type.vala:165
+msgid "+"
+msgstr "+"
+
+#: src/gamepad/gamepad-type.vala:168
+msgid "ZL"
+msgstr "ZL"
+
+#: src/gamepad/gamepad-type.vala:169
+msgid "ZR"
+msgstr "ZR"
+
+#: src/gamepad/gamepad-type.vala:172
+msgid "Home"
+msgstr "Início"
+
+#: src/gamepad/gamepad-type.vala:181
+msgid "DualShock 4"
+msgstr "DualShock 4"
+
+#: src/gamepad/gamepad-type.vala:183 src/widgets/icon-label.vala:59
+msgid "Circle"
+msgstr "Círculo"
+
+#: src/gamepad/gamepad-type.vala:184
+msgid "Cross"
+msgstr "Xis"
+
+#: src/gamepad/gamepad-type.vala:185 src/widgets/icon-label.vala:53
+msgid "Triangle"
+msgstr "Triângulo"
+
+#: src/gamepad/gamepad-type.vala:186 src/widgets/icon-label.vala:56
+msgid "Square"
+msgstr "Quadrado"
+
+#: src/gamepad/gamepad-type.vala:187
+msgid "Share"
+msgstr "Compartilhar"
+
+#: src/gamepad/gamepad-type.vala:188
+msgid "Options"
+msgstr "Opções"
 
 #. Translators: Up until PS5 PlayStation controllers used the ⭕ button
 #. as select and the ❌ button as cancel in Japan, and the other way
 #. around in the rest of the world. This string can be "circle" if the
 #. ⭕ button should be used as select (Japan) or "cross" if ❌ is
 #. select. Other values are unsupported.
-#: src/gamepad/gamepad-type.vala:151
+#: src/gamepad/gamepad-type.vala:206
 msgid "cross"
 msgstr "cross"
-
-#: src/gamepad/gamepad-type.vala:193
-msgid "Up"
-msgstr "Cima"
-
-#: src/gamepad/gamepad-type.vala:194
-msgid "Down"
-msgstr "Baixo"
-
-#: src/gamepad/gamepad-type.vala:195
-msgid "Left"
-msgstr "Esquerda"
-
-#: src/gamepad/gamepad-type.vala:196
-msgid "Right"
-msgstr "Direita"
 
 #: src/gtk/help-overlay.ui:11
 msgctxt "shortcut window"
@@ -1150,9 +1167,13 @@ msgstr "Faltando a seguinte mídia: %s"
 msgid "Unsupported format"
 msgstr "Formato não suportado"
 
-#: src/library/library-grid-item.ui:40
+#: src/library/library-grid-item.ui:41
 msgid "_Open in New Window"
 msgstr "_Abrir em nova janela"
+
+#: src/library/library-grid-item.ui:47
+msgid "_Remove from Recent"
+msgstr "_Remover do Recentes"
 
 #: src/library/library-page.ui:51 src/welcome/welcome-library-page.ui:43
 msgid "Scanning…"
@@ -1160,7 +1181,7 @@ msgstr "Buscando…"
 
 #: src/library/library-page.ui:72 src/library/properties-dialog.vala:69
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:340
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:338
 #: src/snapshot/snapshot-row.vala:37 src/welcome/welcome-library-page.ui:64
 msgid "_Cancel"
 msgstr "_Cancelar"
@@ -1177,54 +1198,65 @@ msgstr "Pesquisar"
 msgid "Search games"
 msgstr "Pesquise por jogos"
 
-#: src/library/library-page.ui:210 src/library/library-page.ui:249
-msgid "No Games Found"
-msgstr "Nenhum jogo encontrado"
-
-#: src/library/library-page.ui:211
-msgid "Add some games to your library"
-msgstr "Adicione alguns jogos a sua biblioteca"
-
-#: src/library/library-page.ui:222
+#: src/library/library-page.ui:220
 msgid "Open Library Folder"
 msgstr "Abrir pasta da biblioteca"
 
-#: src/library/library-page.ui:250
+#: src/library/library-page.ui:247 src/library/library-page.vala:560
+#: src/library/library-page.vala:580
+msgid "No Games Found"
+msgstr "Nenhum jogo encontrado"
+
+#: src/library/library-page.ui:248
 msgid "Try a different search"
 msgstr "Tente uma pesquisa diferente"
 
-#: src/library/library-page.ui:316
+#: src/library/library-page.ui:314
 msgid "_Rescan Library"
 msgstr "_Procurar novamente na biblioteca"
 
-#: src/library/library-page.vala:21 src/library/library-page.vala:498
+#: src/library/library-page.vala:26 src/library/library-page.vala:558
 #: src/application.vala:181
 msgid "All Games"
 msgstr "Todos os jogos"
 
-#: src/library/library-page.vala:48
+#: src/library/library-page.vala:30 src/library/library-page.vala:568
+msgid "Recently Played"
+msgstr "Jogados recentemente"
+
+#: src/library/library-page.vala:65
 msgid "Firmware Missing"
 msgstr "Faltando firmware"
 
-#: src/library/library-page.vala:385 src/welcome/welcome-library-page.vala:91
+#: src/library/library-page.vala:437 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "Encontrado %u jogo"
 msgstr[1] "Encontrados %u jogos"
 
-#: src/library/library-page.vala:434 src/welcome/welcome-library-page.vala:83
+#: src/library/library-page.vala:486 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "Cancelando…"
 
-#: src/library/library-page.vala:488
+#: src/library/library-page.vala:540
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Extensões de arquivos de jogo: %s"
 
-#: src/library/library-page.vala:620
-#: src/platforms/pc-engine/pc-engine-controls.vala:21
-#: src/platforms/pc-engine/pc-engine-controls.vala:71
+#: src/library/library-page.vala:561 src/library/library-page.vala:581
+msgid "Add some games to your library"
+msgstr "Adicione alguns jogos a sua biblioteca"
+
+#: src/library/library-page.vala:570
+msgid "No Recent Games"
+msgstr "Sem jogos recentes"
+
+#: src/library/library-page.vala:571
+msgid "Games will appear here if you play them"
+msgstr "Os jogos aparecerão aqui se você os jogar"
+
+#: src/library/library-page.vala:710
 msgid "Run"
 msgstr "Executar"
 
@@ -1301,77 +1333,106 @@ msgid "Failed to remove custom cover: %s"
 msgstr "Falha ao remover capa personalizada: %s"
 
 #. There are two paddles for each slot, so there are twice as many players
-#: src/platforms/atari-2600/atari-2600-controls.vala:8
-#: src/platforms/atari-2600/atari-2600-controls.vala:11
+#: src/platforms/atari-2600/atari-2600-controls.vala:10
+msgid "Joystick Controller"
+msgstr "Controlador joystick"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:13
+#: src/platforms/atari-2600/atari-2600-controls.vala:47
+#: src/platforms/atari-2600/atari-2600-controls.vala:83
 #: src/platforms/atari-7800/atari-7800-controls.vala:7
 #: src/platforms/atari-7800/atari-7800-controls.vala:10
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:8
+#: src/platforms/sg-1000/sg-1000-controls.vala:10
 msgid "Joystick"
 msgstr "Joystick"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:19
-#: src/platforms/atari-2600/atari-2600-controls.vala:57
-#: src/platforms/atari-2600/atari-2600-controls.vala:84
-msgid "Fire"
-msgstr "Disparar"
-
-#: src/platforms/atari-2600/atari-2600-controls.vala:20
-msgid "2nd Fire"
-msgstr "2º Disparar"
-
 #: src/platforms/atari-2600/atari-2600-controls.vala:21
-msgid "3rd Fire"
-msgstr "3º Disparar"
+#: src/platforms/atari-2600/atari-2600-controls.vala:125
+#: src/platforms/atari-2600/atari-2600-controls.vala:152
+#: src/platforms/nes/nes-controls.vala:68
+msgid "Button"
+msgstr "Botão"
+
+#. genesis controller (2 buttons)
+#: src/platforms/atari-2600/atari-2600-controls.vala:44
+msgid "Sega Genesis Controller"
+msgstr "Controlador Sega Genesis"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:55
+#: src/platforms/atari-2600/atari-2600-controls.vala:91
+#: src/platforms/game-gear/game-gear-controls.vala:16
+#: src/platforms/master-system/master-system-controls.vala:18
+msgid "Button 1"
+msgstr "Botão 1"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:56
+#: src/platforms/atari-2600/atari-2600-controls.vala:92
+#: src/platforms/game-gear/game-gear-controls.vala:17
+#: src/platforms/master-system/master-system-controls.vala:19
+msgid "Button 2"
+msgstr "Botão 2"
+
+#. 3-button joysticks (joy2bplus and boostergrip)
+#: src/platforms/atari-2600/atari-2600-controls.vala:80
+msgid "Three-Button Joystick"
+msgstr "Joystick com três botões"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:93
+msgid "Button 3"
+msgstr "Botão 3"
 
 #. paddle
-#: src/platforms/atari-2600/atari-2600-controls.vala:51
-msgid "Paddle"
-msgstr "Paddle"
+#: src/platforms/atari-2600/atari-2600-controls.vala:119
+msgid "Paddle Controller"
+msgstr "Controlador paddle"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:53
+#: src/platforms/atari-2600/atari-2600-controls.vala:121
+#: src/platforms/atari-2600/atari-2600-controls.vala:148
 msgid "Knob"
 msgstr "Knob"
 
 #. driving
-#: src/platforms/atari-2600/atari-2600-controls.vala:78
+#: src/platforms/atari-2600/atari-2600-controls.vala:146
 msgid "Driving"
 msgstr "Direção"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:80
-msgid "Wheel"
-msgstr "Roda"
-
 #. global
-#: src/platforms/atari-2600/atari-2600-controls.vala:105
-#: src/platforms/atari-7800/atari-7800-controls.vala:52
-#: src/platforms/master-system/master-system-controls.vala:47
-#: src/platforms/sg-1000/sg-1000-controls.vala:47
+#: src/platforms/atari-2600/atari-2600-controls.vala:173
+#: src/platforms/atari-7800/atari-7800-controls.vala:49
+#: src/platforms/master-system/master-system-controls.vala:44
+#: src/platforms/sg-1000/sg-1000-controls.vala:44
 msgid "Built-in"
 msgstr "Embutida"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:107
+#: src/platforms/atari-2600/atari-2600-controls.vala:175
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:25
 msgid "TV Type"
 msgstr "Tipo de TV"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:111
+#: src/platforms/atari-2600/atari-2600-controls.vala:179
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:38
-#: src/platforms/atari-7800/atari-7800-controls.vala:54
+#: src/platforms/atari-7800/atari-7800-controls.vala:51
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:25
 msgid "Left Difficulty"
 msgstr "Dificuldade da esquerda"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:115
+#: src/platforms/atari-2600/atari-2600-controls.vala:183
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:51
-#: src/platforms/atari-7800/atari-7800-controls.vala:58
+#: src/platforms/atari-7800/atari-7800-controls.vala:55
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
 msgid "Right Difficulty"
 msgstr "Dificuldade da direita"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:123
-#: src/platforms/atari-7800/atari-7800-controls.vala:70
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
-msgid "Reset"
-msgstr "Reiniciar"
+#: src/platforms/atari-2600/atari-2600-controls.vala:187
+#: src/platforms/atari-2600/atari-2600-switch-menu.ui:65
+msgid "Game Select"
+msgstr "Selecionar jogo"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:191
+#: src/platforms/atari-2600/atari-2600-switch-menu.ui:69
+msgid "Game Reset"
+msgstr "Reiniciar jogo"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:15
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:15
@@ -1400,81 +1461,125 @@ msgstr "Avançado"
 msgid "Beginner"
 msgstr "Iniciante"
 
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:65
-msgid "Game Select"
-msgstr "Selecionar jogo"
-
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:69
-msgid "Game Reset"
-msgstr "Reiniciar jogo"
-
 #: src/platforms/atari-7800/atari-7800-controls.vala:18
-#: src/platforms/game-gear/game-gear-controls.vala:16
 #: src/platforms/sg-1000/sg-1000-controls.vala:18
-msgid "One"
-msgstr "Um"
+msgid "Left Button"
+msgstr "Botão esquerdo"
 
 #: src/platforms/atari-7800/atari-7800-controls.vala:19
-#: src/platforms/game-gear/game-gear-controls.vala:17
-#: src/platforms/master-system/master-system-controls.vala:19
 #: src/platforms/sg-1000/sg-1000-controls.vala:19
-msgid "Two"
-msgstr "Dois"
+msgid "Right Button"
+msgstr "Botão direito"
 
 #. lightgun
-#: src/platforms/atari-7800/atari-7800-controls.vala:47
+#: src/platforms/atari-7800/atari-7800-controls.vala:44
 msgid "Light Gun"
 msgstr "Pistola de luz"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:62
+#: src/platforms/atari-7800/atari-7800-controls.vala:59
+#: src/platforms/master-system/master-system-controls.vala:45
+#: src/platforms/sg-1000/sg-1000-controls.vala:45
+msgid "Pause Button"
+msgstr "Botão pause"
+
+#: src/platforms/atari-7800/atari-7800-controls.vala:63
+#: src/platforms/pc-engine/pc-engine-controls.vala:25
+#: src/platforms/pc-engine/pc-engine-controls.vala:77
+#: src/platforms/playstation/playstation-controls.vala:38
+msgid "Select Button"
+msgstr "Botão selecionar"
+
+#: src/platforms/atari-7800/atari-7800-controls.vala:67
+msgid "Reset Button"
+msgstr "Botão reiniciar"
+
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:20
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:68
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:116
-#: src/platforms/master-system/master-system-controls.vala:48
-#: src/platforms/master-system/master-system-runner-delegate.vala:39
-#: src/platforms/sg-1000/sg-1000-controls.vala:48
-#: src/platforms/sg-1000/sg-1000-runner-delegate.vala:7
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:24
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:73
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:122
+#: src/platforms/master-system/master-system-runner-delegate.vala:50
+#: src/platforms/sg-1000/sg-1000-runner-delegate.vala:19
 msgid "Pause"
 msgstr "Pausar"
 
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:18
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:66
+#: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
+msgid "Reset"
+msgstr "Reiniciar"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:8
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:57
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:106
+msgid "Joypad"
+msgstr "Joypad"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:16
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:65
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:114
+#: src/platforms/game-boy/game-boy-controls.vala:16
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:16
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
+#: src/platforms/nes/nes-controls.vala:20
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:24
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:16
+#: src/platforms/super-nes/super-nes-controls.vala:18
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:24
+#: src/platforms/wonderswan/wonderswan-controls.vala:24
+#: src/platforms/wonderswan/wonderswan-controls.vala:82
+msgid "A Button"
+msgstr "Botão A"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:17
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:66
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:115
+#: src/platforms/game-boy/game-boy-controls.vala:17
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:17
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
+#: src/platforms/nes/nes-controls.vala:21
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:25
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:17
+#: src/platforms/super-nes/super-nes-controls.vala:19
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:25
+#: src/platforms/wonderswan/wonderswan-controls.vala:25
+#: src/platforms/wonderswan/wonderswan-controls.vala:83
+msgid "B Button"
+msgstr "Botão B"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:22
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:71
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:120
 msgid "Option 1"
 msgstr "Opção 1"
 
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:19
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:67
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:115
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:23
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:72
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:121
 msgid "Option 2"
 msgstr "Opção 2"
 
-#: src/platforms/fds/fds-runner-delegate.vala:42
-#: src/platforms/fds/fds-runner-delegate.vala:63
+#: src/platforms/fds/fds-runner-delegate.vala:43
+#: src/platforms/fds/fds-runner-delegate.vala:64
 #, c-format
 msgid "Side %c"
 msgstr "Lado %c"
 
-#: src/platforms/fds/fds-runner-delegate.vala:44
-#: src/platforms/fds/fds-runner-delegate.vala:65
+#: src/platforms/fds/fds-runner-delegate.vala:45
+#: src/platforms/fds/fds-runner-delegate.vala:66
 msgid "Switch Disk Side"
 msgstr "Trocar lado do disco"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
-#: src/platforms/game-boy/palette/game-boy-palette.vala:14
+#: src/platforms/game-boy/palette/game-boy-palette.vala:13
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:56
-#: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:69
-#: src/platforms/game-boy/game-boy-properties.ui:63
+#: src/platforms/game-boy/game-boy-properties.ui:50
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1541,12 +1646,11 @@ msgstr "Amarelo"
 msgid "Reverse"
 msgstr "Inverter"
 
-#. Values copied from mGBA
-#: src/platforms/game-boy/palette/game-boy-palette.vala:12
+#: src/platforms/game-boy/palette/game-boy-palette.vala:11
 msgid "Grayscale"
 msgstr "Escala de cinza"
 
-#: src/platforms/game-boy/palette/game-boy-palette.vala:15
+#: src/platforms/game-boy/palette/game-boy-palette.vala:14
 msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
@@ -1619,22 +1723,22 @@ msgstr "Especial (Game Boy Color)"
 msgid "Special (Super Game Boy, %d-%c)"
 msgstr "Especial (Super Game Boy, %d-%c)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:294
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:297
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:292
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:295
 #, c-format
 msgid "%s (Copy)"
 msgstr "%s (Copiar)"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:336
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:334
 #, c-format
 msgid "Delete “%s”?"
 msgstr "Excluir “%s”?"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:337
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:335
 msgid "Deleted palettes cannot be restored"
 msgstr "Paletas excluídas não podem ser restauradas"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:341
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:339
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
 #: src/snapshot/snapshot-row.ui:106
 msgid "_Delete"
@@ -1650,65 +1754,123 @@ msgstr "_Duplicar"
 
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
-msgid "Requires reset"
+msgid "Requires restart"
 msgstr "Requer reinício"
 
 #: src/platforms/game-boy/game-boy-properties.ui:33
 msgid "_Palette"
 msgstr "_Paleta"
 
-#: src/platforms/game-boy/game-boy-properties.ui:54
-msgid "Desaturate colors to emulate Game Boy Color screen"
-msgstr "Reduzir a saturação de cores para emular uma tela de Game Boy Color"
-
-#: src/platforms/game-boy/game-boy-properties.ui:66
+#: src/platforms/game-boy/game-boy-properties.ui:53
 msgid "_Enable Border"
 msgstr "_Habilitar borda"
 
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:22
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:38
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:24
+#: src/platforms/super-nes/super-nes-controls.vala:26
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:30
+msgid "L Button"
+msgstr "Botão L"
+
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:23
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:39
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:25
+#: src/platforms/super-nes/super-nes-controls.vala:27
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:31
+msgid "R Button"
+msgstr "Botão R"
+
+#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
+msgid "Backlight"
+msgstr "Iluminação traseira"
+
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:12
-msgid "Desaturate colors to emulate Game Boy Advance screen"
-msgstr "Reduzir a saturação de cores para emular uma tela de Game Boy Advance"
+msgid "Simulate a newer backlit Game Boy Advance model"
+msgstr "Simula um novo modelo Game Boy Advance com iluminação traseira"
 
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:18
-msgid "Darken Colors"
-msgstr "Escurecer cores"
+#: src/platforms/game-gear/game-gear-controls.vala:8
+#: src/platforms/master-system/master-system-controls.vala:10
+#: src/platforms/mega-drive/mega-drive-controls.vala:10
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:10
+msgid "Directional Button"
+msgstr "Botão direcional"
 
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:19
-msgid "Compensate for overly bright palettes"
-msgstr "Compensar para paletas muito claras"
+#: src/platforms/game-gear/game-gear-controls.vala:22
+#: src/platforms/mega-drive/mega-drive-controls.vala:32
+#: src/platforms/playstation/playstation-controls.vala:39
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:38
+#: src/platforms/wonderswan/wonderswan-controls.vala:30
+#: src/platforms/wonderswan/wonderswan-controls.vala:88
+msgid "Start Button"
+msgstr "Botão iniciar"
 
-#. 2 button controller
-#: src/platforms/master-system/master-system-controls.vala:7
-#: src/platforms/nes/nes-controls.vala:7
-#: src/platforms/pc-engine/pc-engine-controls.vala:8
+#: src/platforms/mega-drive/mega-drive-controls.vala:18
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:18
+msgid "Button A"
+msgstr "Botão A"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:19
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:19
+msgid "Button B"
+msgstr "Botão B"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:20
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:20
+msgid "Button C"
+msgstr "Botão C"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:25
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:25
+msgid "Button X"
+msgstr "Botão X"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:26
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:26
+msgid "Button Y"
+msgstr "Botão Y"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:27
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:27
+msgid "Button Z"
+msgstr "Botão Z"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:33
+msgid "Mode Button"
+msgstr "Botão modo"
+
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:22
+msgid "Option Button"
+msgstr "Botão opção"
+
+#: src/platforms/nes/nes-controls.vala:9
 #: src/platforms/playstation/playstation-controls.vala:7
 #: src/platforms/sg-1000/sg-1000-controls.vala:7
 #: src/platforms/super-nes/super-nes-controls.vala:7
 msgid "Pad"
 msgstr "Pad"
 
-#: src/platforms/master-system/master-system-controls.vala:18
-msgid "One / Start"
-msgstr "Um / Início"
-
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:18
-msgid "Option"
-msgstr "Opção"
-
 # Pistola do Nintendinho
 #. Zapper
-#: src/platforms/nes/nes-controls.vala:53
+#: src/platforms/nes/nes-controls.vala:56
 msgid "Zapper"
 msgstr "Zapper"
 
+#. Arkanoid paddle controller
+#: src/platforms/nes/nes-controls.vala:62
+#: src/platforms/nes/nes-controls.vala:64
+msgid "Paddle"
+msgstr "Paddle"
+
 #. global
-#: src/platforms/nes/nes-controls.vala:58
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
-#: src/platforms/wonderswan/wonderswan-controls.vala:104
+#: src/platforms/nes/nes-controls.vala:100
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:68
+#: src/platforms/wonderswan/wonderswan-controls.vala:128
 msgid "Shortcuts"
 msgstr "Atalhos"
 
-#: src/platforms/nes/nes-controls.vala:59
+#: src/platforms/nes/nes-controls.vala:101
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:74
 msgid "Toggle Mic"
 msgstr "Alternar microfone"
 
@@ -1716,27 +1878,29 @@ msgstr "Alternar microfone"
 msgid "Control Stick"
 msgstr "Alavanca analógica"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:26
-msgid "C (Up)"
-msgstr "C (Cima)"
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
+msgid "Up C Button"
+msgstr "Botão C acima"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:27
-msgid "C (Down)"
-msgstr "C (Baixo)"
-
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:28
-msgid "C (Left)"
-msgstr "C (Esquerda)"
-
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:29
-msgid "C (Right)"
-msgstr "C (Direta)"
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
+msgid "Down C Button"
+msgstr "Botão C abaixo"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:32
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:23
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:23
-msgid "Z"
-msgstr "Z"
+msgid "Left C Button"
+msgstr "Botão C esquerda"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:33
+msgid "Right C Button"
+msgstr "Botão C direita"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:40
+msgid "Z Button"
+msgstr "Botão Z"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:86
+msgid "C Buttons"
+msgstr "Botões C"
 
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
 #: src/preferences/preferences-controller-row.vala:55
@@ -1756,132 +1920,189 @@ msgstr "Rumble Pak"
 msgid "Accessories"
 msgstr "Acessórios"
 
-#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
-#: src/preferences/preferences-controller-row.vala:21
-#, c-format
-msgid "Player %u"
-msgstr "Jogador %u"
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
+#: src/platforms/super-nes/super-nes-controls.vala:20
+msgid "X Button"
+msgstr "Botão X"
 
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:64
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:35
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:84
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:19
+#: src/platforms/super-nes/super-nes-controls.vala:21
+msgid "Y Button"
+msgstr "Botão Y"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:45
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:43
 msgid "Swap Screens"
 msgstr "Trocar telas"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
-msgid "Change Screen"
-msgstr "Alterar tela"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:38
-msgid "Flip"
-msgstr "Virar"
-
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:47
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:10
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:8
 msgid "Screen Layout"
 msgstr "Layout de tela"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:62
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:23
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:16
 msgid "Book"
 msgstr "Livro"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:67
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:21
 #: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:31
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:38
 msgid "Side by Side"
 msgstr "Lado a lado"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:72
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:33
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:26
 msgid "Single Screen"
 msgstr "Tela única"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:77
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:38
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:31
 msgid "Separate Windows"
 msgstr "Janelas separadas"
 
-#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
-msgid "Darken and desaturate colors to emulate Nintendo DS screens"
-msgstr ""
-"Escurece e reduz a saturação das cores para emular telas do Nintendo DS."
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:50
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:38
+msgid "Flip"
+msgstr "Virar"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:55
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:48
+msgid "Change Screen"
+msgstr "Alterar tela"
+
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
+msgid "Desaturate colors to emulate the original Nintendo DS screens"
+msgstr "Reduz a saturação das cores para emular telas do Nintendo DS"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:52
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:53
 msgid "Bottom Screen"
 msgstr "Tela inferior"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:44
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:45
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:52
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:53
 msgid "Top Screen"
 msgstr "Tela superior"
 
+#. 2 button controller
+#: src/platforms/pc-engine/pc-engine-controls.vala:8
+msgid "TurboPad"
+msgstr "Controle turbo"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:11
+#: src/platforms/pc-engine/pc-engine-controls.vala:58
+msgid "Direction Key"
+msgstr "Chave de direção"
+
 #: src/platforms/pc-engine/pc-engine-controls.vala:19
-#: src/platforms/pc-engine/pc-engine-controls.vala:65
-msgid "I"
-msgstr "I"
+#: src/platforms/pc-engine/pc-engine-controls.vala:66
+msgid "Button I"
+msgstr "Botão I"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:20
-#: src/platforms/pc-engine/pc-engine-controls.vala:66
-msgid "II"
-msgstr "II"
+#: src/platforms/pc-engine/pc-engine-controls.vala:67
+msgid "Button II"
+msgstr "Botão II"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:26
+#: src/platforms/pc-engine/pc-engine-controls.vala:76
+msgid "Run Button"
+msgstr "Botão rodar"
 
 #. 6 button controller
-#: src/platforms/pc-engine/pc-engine-controls.vala:54
+#: src/platforms/pc-engine/pc-engine-controls.vala:55
 msgid "6 Button Pad"
 msgstr "Controle de 6 botões"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:67
-msgid "III"
-msgstr "III"
-
 #: src/platforms/pc-engine/pc-engine-controls.vala:68
-msgid "IV"
-msgstr "IV"
+msgid "Button III"
+msgstr "Botão III"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:69
-msgid "V"
-msgstr "V"
+msgid "Button IV"
+msgstr "Botão IV"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:70
-msgid "VI"
-msgstr "VI"
+msgid "Button V"
+msgstr "Botão V"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:12
-#: src/platforms/playstation/playstation-runner-delegate.vala:33
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:12
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:33
+#: src/platforms/pc-engine/pc-engine-controls.vala:71
+msgid "Button VI"
+msgstr "Botão VI"
+
+#: src/platforms/playstation/playstation-controls.vala:10
+msgid "Directional Buttons"
+msgstr "Botões direcionais"
+
+#. Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:19
+msgid "@PS_TRIANGLE@ Button"
+msgstr "Botão @PS_TRIANGLE@"
+
+#. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:21
+msgid "@PS_SQUARE@ Button"
+msgstr "Botão @PS_SQUARE@"
+
+#. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:23
+msgid "@PS_CIRCLE@ Button"
+msgstr "Botão @PS_CIRCLE@"
+
+#. Translators: @PS_X@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:25
+msgid "@PS_X@ Button"
+msgstr "Botão @PS_X@"
+
+#: src/platforms/playstation/playstation-controls.vala:30
+msgid "L1 Button"
+msgstr "Botão L1"
+
+#: src/platforms/playstation/playstation-controls.vala:31
+msgid "L2 Button"
+msgstr "Botão L2"
+
+#: src/platforms/playstation/playstation-controls.vala:32
+msgid "R1 Button"
+msgstr "Botão R1"
+
+#: src/platforms/playstation/playstation-controls.vala:33
+msgid "R2 Button"
+msgstr "Botão R2"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:24
+#: src/platforms/playstation/playstation-runner-delegate.vala:45
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:24
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:45
 #, c-format
 msgid "Disc %u"
 msgstr "Disco %u"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:14
-#: src/platforms/playstation/playstation-runner-delegate.vala:35
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:14
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:35
+#: src/platforms/playstation/playstation-runner-delegate.vala:26
+#: src/platforms/playstation/playstation-runner-delegate.vala:47
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:26
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:47
 msgid "Switch Disc"
 msgstr "Trocar disco"
 
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:20
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:20
-msgid "C"
-msgstr "C"
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:32
+msgid "Button L"
+msgstr "Botão L"
 
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:25
-msgid "Mode"
-msgstr "Modo"
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:33
+msgid "Button R"
+msgstr "Botão R"
 
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:8
-msgid "Left D-pad"
-msgstr "D-pad esquerdo"
+msgid "Left Control Pad"
+msgstr "Controlador esquerdo digital"
 
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:16
-msgid "Right D-pad"
-msgstr "D-pad direito"
+msgid "Right Control Pad"
+msgstr "Controlador direito digital"
 
 #: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:8
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:10
@@ -1909,48 +2130,48 @@ msgid "Red & Cyan"
 msgstr "Vermelho & ciano"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:8
-#: src/platforms/wonderswan/wonderswan-controls.vala:54
-msgid "X1"
-msgstr "X1"
+#: src/platforms/wonderswan/wonderswan-controls.vala:66
+msgid "X1 Button"
+msgstr "Botão X1"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:9
-#: src/platforms/wonderswan/wonderswan-controls.vala:55
-msgid "X2"
-msgstr "X2"
+#: src/platforms/wonderswan/wonderswan-controls.vala:67
+msgid "X2 Button"
+msgstr "Botão X2"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:10
-#: src/platforms/wonderswan/wonderswan-controls.vala:56
-msgid "X3"
-msgstr "X3"
+#: src/platforms/wonderswan/wonderswan-controls.vala:68
+msgid "X3 Button"
+msgstr "Botão X3"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:11
-#: src/platforms/wonderswan/wonderswan-controls.vala:57
-msgid "X4"
-msgstr "X4"
+#: src/platforms/wonderswan/wonderswan-controls.vala:69
+msgid "X4 Button"
+msgstr "Botão X4"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:12
-#: src/platforms/wonderswan/wonderswan-controls.vala:58
-msgid "Y1"
-msgstr "Y1"
+#: src/platforms/wonderswan/wonderswan-controls.vala:16
+#: src/platforms/wonderswan/wonderswan-controls.vala:74
+msgid "Y1 Button"
+msgstr "Botão Y1"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:13
-#: src/platforms/wonderswan/wonderswan-controls.vala:59
-msgid "Y2"
-msgstr "Y2"
+#: src/platforms/wonderswan/wonderswan-controls.vala:17
+#: src/platforms/wonderswan/wonderswan-controls.vala:75
+msgid "Y2 Button"
+msgstr "Botão Y2"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:14
-#: src/platforms/wonderswan/wonderswan-controls.vala:60
-msgid "Y3"
-msgstr "Y3"
+#: src/platforms/wonderswan/wonderswan-controls.vala:18
+#: src/platforms/wonderswan/wonderswan-controls.vala:76
+msgid "Y3 Button"
+msgstr "Botão Y3"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:15
-#: src/platforms/wonderswan/wonderswan-controls.vala:61
-msgid "Y4"
-msgstr "Y4"
+#: src/platforms/wonderswan/wonderswan-controls.vala:19
+#: src/platforms/wonderswan/wonderswan-controls.vala:77
+msgid "Y4 Button"
+msgstr "Botão Y4"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:105
-msgid "Rotate"
-msgstr "Girar"
+#: src/platforms/wonderswan/wonderswan-controls.vala:129
+msgid "Rotate Screen"
+msgstr "Girar tela"
 
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
 msgid "Rotate to Landscape"
@@ -1960,15 +2181,11 @@ msgstr "Gorar para paisagem"
 msgid "Rotate to Portrait"
 msgstr "Gorar para retrato"
 
-#: src/platforms/platform-register.vala:97
-msgid "Atari Lynx"
-msgstr "Atari Lynx"
-
 #. translators: "NES" is known as "Famicom" in eastern Asia. This string
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:190
+#: src/platforms/platform-register.vala:201
 msgid "nes"
 msgstr "nes"
 
@@ -1976,22 +2193,13 @@ msgstr "nes"
 #. and France. This string must be *exactly* "turbografx-16" or
 #. "pc-engine" depending on which name you use elsewhere. This string
 #. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:236
+#: src/platforms/platform-register.vala:249
 msgid "turbografx-16"
 msgstr "turbografx-16"
-
-#: src/platforms/platform-register.vala:272
-msgid "Sega Saturn"
-msgstr "Sega Saturn"
 
 #: src/preferences/preferences-controller-row.vala:54
 msgid "Auto"
 msgstr "Auto"
-
-#: src/preferences/preferences-controller-row.vala:56
-#: src/controller-manager.vala:43
-msgid "Keyboard"
-msgstr "Teclado"
 
 #: src/preferences/preferences-dialog.ui:6
 #: src/preferences/preferences-dialog.ui:15
@@ -2080,6 +2288,14 @@ msgstr "Nenhum gamepad"
 msgid "Connected"
 msgstr "Conectado"
 
+#: src/runner/input/rotary-direction.vala:31 src/utils/input-direction.vala:45
+msgid "Left"
+msgstr "Esquerda"
+
+#: src/runner/input/rotary-direction.vala:33 src/utils/input-direction.vala:47
+msgid "Right"
+msgstr "Direita"
+
 #: src/snapshot/snapshot-list.ui:16
 msgid "Close"
 msgstr "Fechar"
@@ -2163,21 +2379,33 @@ msgstr "%-e %b %X"
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
 
-#: src/video-filter/video-filter-model.vala:22
-msgid "Nearest"
-msgstr "Mais próximo"
+#: src/utils/input-direction.vala:41
+msgid "Up"
+msgstr "Cima"
+
+#: src/utils/input-direction.vala:43
+msgid "Down"
+msgstr "Baixo"
 
 #: src/video-filter/video-filter-model.vala:23
 msgid "Anti-Aliased"
 msgstr "Anti-serrilhamento"
 
 #: src/video-filter/video-filter-model.vala:24
-msgid "Bicubic"
-msgstr "Bi-cúbico"
+msgid "Sharp"
+msgstr "Aguçada"
 
 #: src/video-filter/video-filter-model.vala:25
+msgid "Blurry"
+msgstr "Embaçada"
+
+#: src/video-filter/video-filter-model.vala:26
 msgid "Smooth"
 msgstr "Suave"
+
+#: src/video-filter/video-filter-model.vala:27
+msgid "Accurate"
+msgstr "Acurada"
 
 #: src/welcome/welcome-dialog.ui:22
 msgid "Previous"
@@ -2272,33 +2500,33 @@ msgstr "Abrir jogo"
 msgid "_Add Files"
 msgstr "_Adicionar arquivos"
 
-#: src/application.vala:373
+#: src/application.vala:377
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:379
+#: src/application.vala:383
 msgid "translator-credits"
 msgstr ""
 "Enrico Nicoletto <liverig@gmail.com>\n"
 "Rafael Fontenelle <rafaelff@gnome.org>\n"
 "Juliano de Souza Camargo <julianosc@pm.me>"
 
-#: src/application.vala:384
+#: src/application.vala:388
 msgid "_Chat"
 msgstr "_Bate-papo"
 
-#: src/application.vala:402
+#: src/application.vala:406
 #, c-format
 msgid "%s Shader"
 msgstr "%s Shader"
 
-#: src/application.vala:417
+#: src/application.vala:421
 #, c-format
 msgid "By %s"
 msgstr "Por %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:425
+#: src/application.vala:429
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "GBC, GBA, NDS Shaders corretores de cores"
 
@@ -2315,6 +2543,147 @@ msgstr "Falha ao adicionar jogo: %s"
 #: src/standalone-window.vala:149
 msgid "Game Added"
 msgstr "Jogo adicionado"
+
+#~ msgid "Correct GBC Colors"
+#~ msgstr "Ajusta cores do GBC"
+
+#~ msgid "Simulate the GBC screen colors"
+#~ msgstr "Simula as cores de tela do GBC"
+
+#~ msgid "Correct Colors"
+#~ msgstr "Ajustar cores"
+
+#~ msgid "Simulate the DS screen colors"
+#~ msgstr "Simula as cores de tela do DS"
+
+#, c-format
+#~ msgid "Press the %s (%s)"
+#~ msgstr "Pressione o %s (%s)"
+
+#, c-format
+#~ msgid "Press %s"
+#~ msgstr "Pressione %s"
+
+#~ msgid "D-pad"
+#~ msgstr "D-pad"
+
+#~ msgid "HOME"
+#~ msgstr "INÍCIO"
+
+#~ msgid "Fire"
+#~ msgstr "Disparar"
+
+#~ msgid "2nd Fire"
+#~ msgstr "2º Disparar"
+
+#~ msgid "3rd Fire"
+#~ msgstr "3º Disparar"
+
+#~ msgid "Wheel"
+#~ msgstr "Roda"
+
+#~ msgid "One"
+#~ msgstr "Um"
+
+#~ msgid "Two"
+#~ msgstr "Dois"
+
+#~ msgid "Desaturate colors to emulate Game Boy Color screen"
+#~ msgstr "Reduzir a saturação de cores para emular uma tela de Game Boy Color"
+
+#~ msgid "Desaturate colors to emulate Game Boy Advance screen"
+#~ msgstr ""
+#~ "Reduzir a saturação de cores para emular uma tela de Game Boy Advance"
+
+#~ msgid "Darken Colors"
+#~ msgstr "Escurecer cores"
+
+#~ msgid "Compensate for overly bright palettes"
+#~ msgstr "Compensar para paletas muito claras"
+
+#~ msgid "One / Start"
+#~ msgstr "Um / Início"
+
+#~ msgid "Option"
+#~ msgstr "Opção"
+
+#~ msgid "C (Up)"
+#~ msgstr "C (Cima)"
+
+#~ msgid "C (Down)"
+#~ msgstr "C (Baixo)"
+
+#~ msgid "C (Left)"
+#~ msgstr "C (Esquerda)"
+
+#~ msgid "C (Right)"
+#~ msgstr "C (Direta)"
+
+#~ msgid "Z"
+#~ msgstr "Z"
+
+#~ msgid "I"
+#~ msgstr "I"
+
+#~ msgid "II"
+#~ msgstr "II"
+
+#~ msgid "III"
+#~ msgstr "III"
+
+#~ msgid "IV"
+#~ msgstr "IV"
+
+#~ msgid "V"
+#~ msgstr "V"
+
+#~ msgid "VI"
+#~ msgstr "VI"
+
+#~ msgid "C"
+#~ msgstr "C"
+
+#~ msgid "Mode"
+#~ msgstr "Modo"
+
+#~ msgid "Left D-pad"
+#~ msgstr "D-pad esquerdo"
+
+#~ msgid "Right D-pad"
+#~ msgstr "D-pad direito"
+
+#~ msgid "X1"
+#~ msgstr "X1"
+
+#~ msgid "X2"
+#~ msgstr "X2"
+
+#~ msgid "X3"
+#~ msgstr "X3"
+
+#~ msgid "X4"
+#~ msgstr "X4"
+
+#~ msgid "Y1"
+#~ msgstr "Y1"
+
+#~ msgid "Y2"
+#~ msgstr "Y2"
+
+#~ msgid "Y3"
+#~ msgstr "Y3"
+
+#~ msgid "Y4"
+#~ msgstr "Y4"
+
+#~ msgid "Rotate"
+#~ msgstr "Girar"
+
+#~ msgid "Nearest"
+#~ msgstr "Mais próximo"
+
+#~ msgid "Bicubic"
+#~ msgstr "Bi-cúbico"
 
 #~ msgid "No matching platform found"
 #~ msgstr "Nenhuma plataforma correspondente encontrada"
