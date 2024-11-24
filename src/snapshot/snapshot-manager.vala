@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.SnapshotManager : Object {
-    private const uint MAX_AUTOSAVES = 5;
+    private const uint MAX_AUTOSAVES = 10;
 
     [Flags]
     public enum SaveFlags {
