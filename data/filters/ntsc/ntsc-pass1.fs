@@ -85,7 +85,7 @@ vec4 hs_main() {
   if (merge_fields > 0.5) {
     float chroma_phase2;
     if (effective_phase < 1.5)
-      chroma_phase2 = PI * mod(float(u_phase + 1), 2.);
+      chroma_phase2 = 0.0;
     else if (effective_phase < 2.5)
       chroma_phase2 = PI * (mod(pix_no.y, mod1) + mod(float(u_phase + 1), 2.));
     else
@@ -109,7 +109,7 @@ vec4 hs_main() {
 
   float chroma_phase;
   if (effective_phase < 1.5)
-    chroma_phase = PI * float(u_phase);
+    chroma_phase = 0.0;
   else if (effective_phase < 2.5)
     chroma_phase = PI * (mod(pix_no.y, mod1) + float(u_phase));
   else
