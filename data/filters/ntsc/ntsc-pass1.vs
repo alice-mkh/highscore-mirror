@@ -35,6 +35,8 @@ void hs_main() {
 
   if (Phases == -1)
     phase = (originalSize > 300.0) ? 2 : 3;
+  else if (Phases == 1)
+    phase = 1;
   else if (Phases == 2)
     phase = 2;
   else if (Phases == 3)
@@ -43,7 +45,13 @@ void hs_main() {
     phase = 4;
 
   effective_phase = float(phase);
-  chroma_mod_freq = (phase == 2) ? (4.0 * PI / 15.0) : (PI / 3.0);
+
+  if (phase == 1)
+    chroma_mod_freq = PI / 4.0 * auto_res;
+  else if (phase == 2)
+    chroma_mod_freq = 4.0 * PI / 15.0;
+  else
+    chroma_mod_freq = PI / 3.0;
 
   if (MergeFields == -1)
     merge_fields = (phase >= 3) ? 1.0 : 0.0;
