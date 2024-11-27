@@ -55,7 +55,6 @@ src/platforms/game-boy-advance/game-boy-advance-controls.vala
 src/platforms/game-boy-advance/game-boy-advance-properties.ui
 src/platforms/game-gear/game-gear-controls.vala
 src/platforms/master-system/master-system-controls.vala
-src/platforms/master-system/master-system-properties.ui
 src/platforms/master-system/master-system-runner-delegate.vala
 src/platforms/mega-drive/mega-drive-controls.vala
 src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala

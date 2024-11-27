@@ -17,9 +17,7 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     private async void reset_fm_audio () throws Error {
-        var settings = new GameSettings (runner.game).get_platform ();
-
-        enable_fm_audio = settings.get_boolean ("fm-audio");
+        enable_fm_audio = false;
 
         var proxy = runner.platform_proxy as Proxy;
         yield proxy.set_enable_fm_audio (enable_fm_audio);
