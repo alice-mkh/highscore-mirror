@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-11-21 17:45+0000\n"
-"PO-Revision-Date: 2024-11-21 23:05+0100\n"
+"POT-Creation-Date: 2024-11-24 12:55+0000\n"
+"PO-Revision-Date: 2024-11-27 16:02+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -834,9 +834,8 @@ msgid "Open Menu"
 msgstr "Odpri meni"
 
 #: src/gamepad/gamepad-mapping-preview.vala:450
-#, fuzzy
 msgid "Face Buttons"
-msgstr "Obrazni gumbi"
+msgstr "Gumbi, obrnjeni proti igralcu"
 
 #: src/gamepad/gamepad-mapping-view.ui:18
 msgid "Type"
