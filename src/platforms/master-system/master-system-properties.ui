@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreMasterSystemProperties" parent="HighscorePlatformProperties">
+    <property name="child">
+      <object class="AdwPreferencesGroup">
+        <property name="title" translatable="yes">Master System</property>
+        <child>
+          <object class="AdwSwitchRow">
+            <property name="title" translatable="yes">FM Audio</property>
+            <property name="active" bind-source="HighscoreMasterSystemProperties" bind-property="fm-audio" bind-flags="bidirectional"/>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel">
+            <property name="margin-top">12</property>
+            <property name="label" translatable="yes">Requires restart</property>
+            <property name="xalign">0</property>
+            <property name="wrap-mode">word-char</property>
+            <property name="wrap">True</property>
+            <style>
+              <class name="dim-label"/>
+            </style>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

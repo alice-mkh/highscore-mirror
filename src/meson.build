@@ -157,6 +157,7 @@ highscore_sources = [
   'platforms/game-gear/game-gear-screen-set.vala',
 
   'platforms/master-system/master-system-controls.vala',
+  'platforms/master-system/master-system-properties.vala',
   'platforms/master-system/master-system-proxy.vala',
   'platforms/master-system/master-system-runner-delegate.vala',
   'platforms/master-system/master-system-screen-set.vala',
