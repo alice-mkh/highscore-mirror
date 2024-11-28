@@ -9,11 +9,12 @@ lcd_color_variants = {
   'game-boy-color':           [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '1.6', 'false', 'Game Boy Color' ],
   'game-boy-advance':         [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.6', 'true',  'Game Boy Advance' ],
   'game-boy-advance-backlit': [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Game Boy Advance SP, Backlit' ],
+  'neo-geo-pocket-color':     [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Neo Geo Pocket Color' ],
   'nintendo-ds':              [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Nintendo DS' ],
 
   # Generic fallbacks
-  'rgb':         [ '0.333', '0.75', '0.75', '0.75', '1.5', '2.2', 'false', 'RGB' ],
-  'bgr':         [ '0.333', '0.75', '0.75', '0.75', '1.5', '2.2', 'true',  'BGR' ],
+  'rgb':                      [ '0.333', '0.75', '0.75', '0.75', '1.5', '2.2', 'false', 'RGB' ],
+  'bgr':                      [ '0.333', '0.75', '0.75', '0.75', '1.5', '2.2', 'true',  'BGR' ],
 }
 
 foreach variant, variant_values : lcd_color_variants

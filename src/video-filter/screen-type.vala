@@ -31,6 +31,7 @@ public enum Highscore.ScreenType {
     GAME_BOY_COLOR,
     GAME_BOY_ADVANCE,
     GAME_BOY_ADVANCE_BACKLIT,
+    NEO_GEO_POCKET_COLOR,
     NINTENDO_DS;
 
     public string get_filter () {
@@ -79,6 +80,8 @@ public enum Highscore.ScreenType {
                 return "lcd-game-boy-advance";
             case GAME_BOY_ADVANCE_BACKLIT:
                 return "lcd-game-boy-advance-backlit";
+            case NEO_GEO_POCKET_COLOR:
+                return "lcd-neo-geo-pocket-color";
             case NINTENDO_DS:
                 return "lcd-nintendo-ds";
             case UNKNOWN:
