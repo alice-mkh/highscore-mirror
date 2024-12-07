@@ -20,6 +20,9 @@
                 <property name="tooltip-text" translatable="yes">Browse…</property>
                 <property name="activatable">True</property>
                 <property name="action-name">preferences.select-library-folder</property>
+                <style>
+                  <class name="property"/>
+                </style>
                 <child>
                   <object class="GtkImage">
                     <property name="icon-name">folder-symbolic</property>
