@@ -126,9 +126,8 @@ public enum Highscore.ScreenType {
         coords = coords.multiply (vec);
 
         coords = coords.divide (letterboxing);
+        coords = coords.add (Graphene.Vec2.one ());
         coords = coords.scale (0.5f);
-        vec.init (0.5f, 0.5f);
-        coords = coords.add (vec);
 
         out_x = coords.get_x ();
         out_y = coords.get_y ();

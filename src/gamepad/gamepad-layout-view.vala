@@ -270,10 +270,8 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             Graphene.Vec3 vec = {};
 
             transform = transform.perspective (75);
-            vec.init (0, 1, 0);
-            transform = transform.rotate_3d (x_tilt * DPAD_TILT_ANGLE, vec);
-            vec.init (1, 0, 0);
-            transform = transform.rotate_3d (y_tilt * DPAD_TILT_ANGLE, vec);
+            transform = transform.rotate_3d (x_tilt * DPAD_TILT_ANGLE, Graphene.Vec3.y_axis ());
+            transform = transform.rotate_3d (y_tilt * DPAD_TILT_ANGLE, Graphene.Vec3.x_axis ());
 
             rgba = has_dpad ? fg_color : hidden_color;
 
