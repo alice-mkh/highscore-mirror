@@ -267,7 +267,6 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             float y_tilt = (float) (up_value - down_value);
 
             var transform = new Gsk.Transform ();
-            Graphene.Vec3 vec = {};
 
             transform = transform.perspective (75);
             transform = transform.rotate_3d (x_tilt * DPAD_TILT_ANGLE, Graphene.Vec3.y_axis ());
