@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadLayoutView : Gtk.Widget {
-    private const double PRESSED_BUTTON_SCALE = 0.85;
+    private const double PRESSED_BUTTON_SCALE = 0.9;
     private const float DPAD_TILT_ANGLE = 10;
 
     public signal void button_clicked (Gamepad.Button button, int x, int y);
@@ -59,9 +59,9 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             var target = new Adw.CallbackAnimationTarget (queue_draw);
 
             button_animations += new Adw.TimedAnimation (
-                this, 0, 1, 200, target
+                this, 0, 1, 100, target
             ) {
-                easing = EASE_OUT_EXPO,
+                easing = EASE_OUT,
             };
         }
 
@@ -234,8 +234,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             var data = bytes.get_data ();
 
             handle = new Rsvg.Handle.from_data (data);
-        }
-        catch (Error e) {
+        } catch (Error e) {
             error ("Failed to set up gamepad view: %s", e.message);
         }
 
