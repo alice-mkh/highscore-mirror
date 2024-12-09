@@ -75,6 +75,24 @@
             ]
         },
         {
+            "name" : "libfeedback",
+            "buildsystem" : "meson",
+            "config-opts" : [
+                "-Dudev=false",
+                "-Ddaemon=false",
+                "-Dtests=false",
+                "-Dintrospection=enabled",
+                "-Dvapi=true"
+            ],
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://source.puri.sm/Librem5/feedbackd",
+                    "branch" : "main"
+                }
+            ]
+        },
+        {
             "name" : "libmanette",
             "buildsystem" : "meson",
             "config-opts" : [

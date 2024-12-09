@@ -141,5 +141,16 @@ public class Highscore.OverlayDpad : OverlayControl {
             y_animation.value_to = y;
             y_animation.play ();
         }
+
+        if (x_changed || y_changed) {
+            bool released = true;
+
+            if (active[InputDirection.UP] != active[InputDirection.DOWN])
+                released = false;
+            if (active[InputDirection.LEFT] != active[InputDirection.RIGHT])
+                released = false;
+
+            haptic_feedback.begin (!released);
+        }
     }
 }

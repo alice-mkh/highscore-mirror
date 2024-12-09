@@ -367,6 +367,7 @@ highscore_deps = [
   dependency('gl'),
   dependency('librsvg-2.0'),
   dependency('libmirage'),
+  dependency('libfeedback-0.0'),
   valac.find_library('linux'),
   valac.find_library('linux-ext', dirs: vapidir),
 ]
@@ -389,6 +390,7 @@ highscore_c_args = [
   '-DUI_PROCESS',
   '-DGETTEXT_PACKAGE="' + meson.project_name () + '"',
   '-DG_LOG_DOMAIN="Highscore"',
+  '-DLIBFEEDBACK_USE_UNSTABLE_API',
 ]
 
 highscore_vala_args = [

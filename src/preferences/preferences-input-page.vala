@@ -41,6 +41,13 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
     private unowned Adw.PreferencesGroup controllers_group;
 
     public bool touch_controls { get; set; }
+    public bool touch_feedback { get; set; }
+
+    public bool touch_feedback_available {
+        get {
+            return Lfb.is_initted ();
+        }
+    }
 
     private Settings settings;
 
@@ -48,6 +55,7 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
         settings = new Settings ("app.drey.Highscore");
 
         settings.bind ("touch-controls", this, "touch-controls", DEFAULT);
+        settings.bind ("touch-feedback", this, "touch-feedback", DEFAULT);
 
         var gamepads = GamepadManager.get_instance ().gamepads;
 

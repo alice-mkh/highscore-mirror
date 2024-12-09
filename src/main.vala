@@ -8,7 +8,16 @@ int main (string[] args) {
     try {
         Mirage.initialize ();
     } catch (Error e) {
-        error ("Failed to initialize libMirage\n");
+        error ("Failed to initialize libMirage");
+    }
+
+    try {
+        Lfb.init (Config.APPLICATION_ID);
+
+        if (Lfb.get_feedback_profile () == null)
+            Lfb.uninit ();
+    } catch (Error e) {
+        error ("Failed to initialize libfeedback");
     }
 
     Highscore.Debug.parse (false);

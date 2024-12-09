@@ -12,6 +12,8 @@ public class Highscore.OverlayStick : OverlayControl {
     private double initial_x;
     private double initial_y;
 
+    private bool was_active;
+
     public OverlayStick (Rsvg.Handle handle, OverlayDescription.ControlData desc, string suffix) {
         Object (handle: handle, desc: desc, suffix: suffix);
     }
@@ -22,7 +24,7 @@ public class Highscore.OverlayStick : OverlayControl {
         add_css_class ("stick");
     }
 
-    private void get_stick_coords (out double x, out double y) {
+    private bool get_stick_coords (out double x, out double y) {
         x = (drag_x - initial_x);
         y = (drag_y - initial_y);
 
@@ -30,7 +32,7 @@ public class Highscore.OverlayStick : OverlayControl {
 
         if (distance < DEADZONE) {
             x = y = 0;
-            return;
+            return false;
         }
 
         distance = double.min (distance, MAX_DISTANCE);
@@ -39,6 +41,8 @@ public class Highscore.OverlayStick : OverlayControl {
 
         x = Math.cos (angle) * distance;
         y = Math.sin (angle) * distance;
+
+        return true;
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
@@ -77,9 +81,15 @@ public class Highscore.OverlayStick : OverlayControl {
     private void notify_moved () {
         double x, y;
 
-        get_stick_coords (out x, out y);
+        bool active = get_stick_coords (out x, out y);
 
         stick_moved (x / MAX_DISTANCE, y / MAX_DISTANCE);
         queue_draw ();
+
+        if (active != was_active) {
+            was_active = active;
+
+            haptic_feedback.begin (active);
+        }
     }
 }

@@ -44,6 +44,8 @@ public class Highscore.OverlayButton : OverlayControl {
         animation.value_from = animation.value;
         animation.value_to = pressed ? 1 : 0;
         animation.play ();
+
+        haptic_feedback.begin (pressed);
     }
 
     public override void pressed (double x, double y) {

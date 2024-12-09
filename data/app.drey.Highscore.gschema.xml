@@ -36,6 +36,11 @@
       <summary>Touch Controls</summary>
       <description>Whether to enable touchscreen overlay controls.</description>
     </key>
+    <key name="touch-feedback" type="b">
+      <default>true</default>
+      <summary>Touch Feedback</summary>
+      <description>Whether to enable haptic feedback for overlay controls.</description>
+    </key>
     <key name="gamepads" type="as">
       <default>[]</default>
       <summary>Gamepads</summary>

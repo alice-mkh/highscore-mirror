@@ -7,6 +7,8 @@ public abstract class Highscore.OverlayControl : Gtk.Widget {
 
     public bool grab_on_press { get; set; default = false; }
 
+    public bool feedback { get; set; }
+
     private GenericSet<Gdk.EventSequence> sequences;
     private bool active_pointer;
 
@@ -14,7 +16,13 @@ public abstract class Highscore.OverlayControl : Gtk.Widget {
     private int last_width;
     private int last_height;
 
+    private Settings settings;
+
     construct {
+        settings = new Settings ("app.drey.Highscore");
+
+        settings.bind ("touch-feedback", this, "feedback", GET);
+
         sequences = new GenericSet<Gdk.EventSequence> (direct_hash, direct_equal);
 
         if (desc.hitbox == ROUND)
@@ -89,4 +97,19 @@ public abstract class Highscore.OverlayControl : Gtk.Widget {
     public virtual void pressed (double x, double y) {}
     public virtual void moved (double x, double y) {}
     public virtual void released () {}
+
+    public async void haptic_feedback (bool pressed) {
+        if (!feedback || !Lfb.is_initted ())
+            return;
+
+        try {
+            var event = new Lfb.Event (
+                pressed ? "button-pressed" : "button-released"
+            );
+
+            yield event.trigger_feedback_async (null);
+        } catch (Error e) {
+            critical ("Error playing feedback: %s", e.message);
+        }
+    }
 }
