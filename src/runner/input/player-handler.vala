@@ -409,6 +409,9 @@ public class Highscore.PlayerHandler {
                     var control = controller.get_control (parts[0]);
                     var qualifier = parts.length > 1 ? parts[1] : null;
 
+                    if (parts[0] == "menu")
+                        continue;
+
                     if (control == null) {
                         throw new MappingError.INVALID_CONTROL (
                             "No such control: '%s'", parts[0]
