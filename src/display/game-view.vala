@@ -344,8 +344,10 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
             touch_overlay = null;
         }
 
-        if (runner.touch_overlay_name == null)
+        if (runner.touch_overlay_name == null) {
+            update_insets ();
             return;
+        }
 
         var register = OverlayRegister.get_instance ();
         var desc = register.get_overlay (runner.touch_overlay_name);
