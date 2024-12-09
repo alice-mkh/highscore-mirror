@@ -8,6 +8,7 @@ public class Highscore.InputHandler : Object {
     public bool paused { get; set; }
 
     public int n_rumble_indicators { get; private set; }
+    public string? touch_overlay_name { get; private set; }
 
     private Gee.HashSet<int> pressed_keys;
 
@@ -20,6 +21,7 @@ public class Highscore.InputHandler : Object {
 
     private HashTable<Gamepad, PlayerHandler> gamepad_handlers;
     private int keyboard_player;
+    private int touch_player;
 
     private PlayerHandler[] needs_rumble_indicator;
 
@@ -33,6 +35,7 @@ public class Highscore.InputHandler : Object {
             Gamepad.hash, Gamepad.equal
         );
         keyboard_player = -1;
+        touch_player = -1;
 
         controls = PlatformControls.create (runner.game.platform);
 
@@ -71,28 +74,33 @@ public class Highscore.InputHandler : Object {
 
         switch (manager.get_controller_type (player)) {
             case NONE:
-                setup_player (player, null, false, null);
+                setup_player (player, null, false, false, null);
                 break;
             case KEYBOARD:
-                setup_player (player, controller_types[player], true, null);
+                setup_player (player, controller_types[player], true, false, null);
+                break;
+            case TOUCHSCREEN:
+                setup_player (player, controller_types[player], false, true, null);
                 break;
             case GAMEPAD:
                 var gamepad = manager.get_gamepad (player);
-                setup_player (player, controller_types[player], false, gamepad);
+                setup_player (player, controller_types[player], false, false, gamepad);
                 break;
             default:
                 assert_not_reached ();
         }
 
+        update_touch_overlay ();
         update_rumble_indicator ();
     }
 
-    private void setup_player (uint player, string? type, bool keyboard, Gamepad? gamepad) {
+    private void setup_player (uint player, string? type, bool keyboard, bool touch, Gamepad? gamepad) {
         var handler = player_handlers[player];
 
         if (handler != null) {
             if (type == handler.get_controller_type () &&
                 keyboard == handler.enable_keyboard &&
+                touch == handler.enable_touch &&
                 gamepad == handler.gamepad) {
                 return;
             }
@@ -107,15 +115,21 @@ public class Highscore.InputHandler : Object {
 
             if (handler.enable_keyboard && keyboard_player == player)
                 keyboard_player = -1;
+
+            if (handler.enable_touch && touch_player == player)
+                touch_player = -1;
         }
 
         if (keyboard)
             keyboard_player = (int) player;
 
+        if (touch)
+            touch_player = (int) player;
+
         if (type == null) {
             handler = null;
         } else {
-            handler = new PlayerHandler (this, controls, type, player, keyboard, gamepad);
+            handler = new PlayerHandler (this, controls, type, player, keyboard, touch, gamepad);
 
             if (gamepad != null) {
                 gamepad_handlers[gamepad] = handler;
@@ -244,6 +258,38 @@ public class Highscore.InputHandler : Object {
         return keycode in pressed_keys;
     }
 
+    public void touch_button_pressed (string element) {
+        if (!running || paused || touch_player < 0)
+            return;
+
+        if (element == "menu")
+            return;
+
+        var handler = player_handlers[touch_player];
+        handler.touch_button_pressed (element);
+    }
+
+    public void touch_button_released (string element) {
+        if (!running || paused || touch_player < 0)
+            return;
+
+        if (element == "menu") {
+            home_pressed ();
+            return;
+        }
+
+        var handler = player_handlers[touch_player];
+        handler.touch_button_released (element);
+    }
+
+    public void touch_stick_moved (string element, double x, double y) {
+        if (!running || paused || touch_player < 0)
+            return;
+
+        var handler = player_handlers[touch_player];
+        handler.touch_stick_moved (element, x, y);
+    }
+
     public void start () {
         running = true;
 
@@ -292,6 +338,18 @@ public class Highscore.InputHandler : Object {
         }
 
         rumble_indicators_changed ();
+    }
+
+    private void update_touch_overlay () {
+        if (touch_player == -1) {
+            touch_overlay_name = null;
+            return;
+        }
+
+        var type = controller_types[touch_player];
+        var controller = controls.get_controller (type);
+
+        touch_overlay_name = controller.touch_overlay_name;
     }
 
     private void update_rumble_indicator () {

@@ -31,6 +31,11 @@
       <summary>Video Filter</summary>
       <description>The filter used for the games.</description>
     </key>
+    <key name="touch-controls" type="b">
+      <default>false</default>
+      <summary>Touch Controls</summary>
+      <description>Whether to enable touchscreen overlay controls.</description>
+    </key>
     <key name="gamepads" type="as">
       <default>[]</default>
       <summary>Gamepads</summary>

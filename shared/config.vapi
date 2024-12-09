@@ -11,5 +11,6 @@ namespace Config {
     public const string PROFILE;
     public const string CORES_DIR;
     public const string FILTERS_DIR;
+    public const string OVERLAYS_DIR;
     public const string RUNNER_PATH;
 }

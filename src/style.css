@@ -3,6 +3,7 @@
 @import url("gamepad/gamepad.css");
 @import url("keyboard/keyboard.css");
 @import url("library/library.css");
+@import url("overlay-controls/overlay-controls.css");
 @import url("snapshot/snapshot.css");
 @import url("preferences/preferences.css");
 @import url("welcome/welcome.css");

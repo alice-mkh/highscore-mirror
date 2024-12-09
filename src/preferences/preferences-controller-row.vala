@@ -12,6 +12,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
     private Gtk.ListBoxRow auto_row;
     private Gtk.ListBoxRow none_row;
     private Gtk.ListBoxRow keyboard_row;
+    private Gtk.ListBoxRow touchscreen_row;
 
     public PreferencesControllerRow (uint player) {
         Object (player: player);
@@ -54,6 +55,11 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         listbox.append (auto_row = make_row (_("Auto")));
         listbox.append (none_row = make_row (_("None")));
         listbox.append (keyboard_row = make_row (_("Keyboard")));
+        listbox.append (touchscreen_row = make_row (_("Touchscreen")));
+
+        update_touchscreen ();
+
+        manager.notify["touch-enabled"].connect (update_touchscreen);
 
         var gamepad_manager = GamepadManager.get_instance ();
         uint n = gamepad_manager.gamepads.n_items;
@@ -67,7 +73,8 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         gamepad_manager.gamepad_forgotten.connect (gamepad_forgotten);
 
         listbox.set_header_func ((row, before) => {
-            if (before == keyboard_row)
+            var last_row = touchscreen_row.visible ? touchscreen_row : keyboard_row;
+            if (before == last_row)
                 row.set_header (new Gtk.Separator (HORIZONTAL));
             else
                 row.set_header (null);
@@ -80,6 +87,8 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
                 set_controller (false, NONE, null);
             } else if (row == keyboard_row) {
                 set_controller (false, KEYBOARD, null);
+            } else if (row == touchscreen_row) {
+                set_controller (false, TOUCHSCREEN, null);
             } else {
                 var index = row.get_index () - 3; /* auto, none, keyboard */
                 var gamepad = gamepad_manager.gamepads.get_item (index) as Gamepad;
@@ -106,6 +115,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         gamepad_manager.gamepad_forgotten.disconnect (gamepad_forgotten);
 
         manager.controller_changed.disconnect (controller_changed);
+        manager.notify["touch-enabled"].disconnect (update_touchscreen);
     }
 
     private void controller_changed (uint p) {
@@ -166,6 +176,8 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
             selected_index = none_row.get_index ();
         } else if (manager.get_controller_type (player) == KEYBOARD) {
             selected_index = keyboard_row.get_index ();
+        } else if (manager.get_controller_type (player) == TOUCHSCREEN) {
+            selected_index = touchscreen_row.get_index ();
         } else {
             var gamepad = manager.get_gamepad (player);
             uint n = gamepad_manager.gamepads.n_items;
@@ -231,5 +243,9 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         popover.popup ();
 
         add_css_class ("has-open-popup");
+    }
+
+    private void update_touchscreen () {
+        touchscreen_row.visible = manager.touch_enabled;
     }
 }

@@ -8,6 +8,7 @@ public class Highscore.PlayerHandler {
 
     public uint player { get; private set; }
     public bool enable_keyboard { get; private set; }
+    public bool enable_touch { get; private set; }
     public Gamepad? gamepad { get; private set; }
 
     public bool supports_rumble { get; private set; }
@@ -56,6 +57,7 @@ public class Highscore.PlayerHandler {
 
     private HashTable<Control, ControlHandler> control_handlers;
     private HashTable<int, ControlHandler> key_handlers;
+    private HashTable<string, ControlHandler> touch_handlers;
     private LayerData[] layers;
 
     public PlayerHandler (
@@ -64,6 +66,7 @@ public class Highscore.PlayerHandler {
         string controller_type,
         uint player,
         bool enable_keyboard,
+        bool enable_touch,
         Gamepad? gamepad
     ) {
         this.input_handler = input_handler;
@@ -73,6 +76,7 @@ public class Highscore.PlayerHandler {
         this.controller_type = controller_type;
 
         this.enable_keyboard = enable_keyboard;
+        this.enable_touch = enable_touch;
         this.gamepad = gamepad;
 
         if (gamepad != null)
@@ -88,6 +92,7 @@ public class Highscore.PlayerHandler {
 
         control_handlers = new HashTable<Control, ControlHandler> (direct_hash, direct_equal);
         key_handlers = new HashTable<int, ControlHandler> (direct_hash, direct_equal);
+        touch_handlers = new HashTable<string, ControlHandler> (str_hash, str_equal);
 
         var controller = controls.get_controller (controller_type);
 
@@ -107,6 +112,15 @@ public class Highscore.PlayerHandler {
                     load_gamepad_mapping (controller, gamepad_mapping, layers[0]);
                 } catch (MappingError e) {
                     error ("Failed to load default gamepad mapping: %s", e.message);
+                }
+            }
+
+            var overlay_name = controller.touch_overlay_name;
+            if (overlay_name != null) {
+                try {
+                    load_touch_mapping (controller, overlay_name);
+                } catch (MappingError e) {
+                    error ("Failed to load touch overlay: %s", e.message);
                 }
             }
         }
@@ -378,6 +392,56 @@ public class Highscore.PlayerHandler {
         layer.stick_data[stick] = data;
     }
 
+    private void load_touch_mapping (PlatformController controller, string touch_overlay_name) throws MappingError {
+        if (!enable_touch)
+            return;
+
+        var overlay = OverlayRegister.get_instance ().get_overlay (touch_overlay_name);
+        if (overlay == null)
+            return;
+
+        var layouts = overlay.get_layouts ();
+        foreach (var layout_desc in layouts) {
+            foreach (var plane_desc in layout_desc.planes) {
+                foreach (var control_desc in plane_desc.controls) {
+                    var parts = control_desc.id.split (":", 2);
+
+                    var control = controller.get_control (parts[0]);
+                    var qualifier = parts.length > 1 ? parts[1] : null;
+
+                    if (control == null) {
+                        throw new MappingError.INVALID_CONTROL (
+                            "No such control: '%s'", parts[0]
+                        );
+                    }
+
+                    if (control_desc.element in touch_handlers)
+                        continue;
+
+                    var handler = ensure_handler (control);
+
+                    var element = control_desc.element;
+                    var type = control_desc.type;
+
+                    if (!handler.add_touch (element, type, qualifier)) {
+                        if (qualifier == null) {
+                            throw new MappingError.INVALID_QUALIFIER (
+                                "'%s' needs a qualifier", handler.get_id ()
+                            );
+                        } else {
+                            throw new MappingError.INVALID_QUALIFIER (
+                                "Qualifier '%s' is not valid for '%s'",
+                                qualifier, handler.get_id ()
+                            );
+                        }
+                    }
+
+                    touch_handlers[control_desc.element] = handler;
+                }
+            }
+        }
+    }
+
     private LayerData? find_layer_for_button (Gamepad.Button button) {
         for (int i = 1; i < layers.length; i++) {
             if (layers[i].button == button)
@@ -553,6 +617,37 @@ public class Highscore.PlayerHandler {
 
         if (handler != null)
             handler.key_released (keycode);
+    }
+
+    public void touch_button_pressed (string element) {
+        var parts = element.split (":", 2);
+
+        var handler = touch_handlers[parts[0]];
+        if (handler == null)
+            return;
+
+        var qualifier = parts.length > 1 ? parts[1] : null;
+
+        handler.touch_button_pressed (parts[0], qualifier);
+    }
+
+    public void touch_button_released (string element) {
+        var parts = element.split (":", 2);
+
+        var handler = touch_handlers[parts[0]];
+        if (handler == null)
+            return;
+
+        var qualifier = parts.length > 1 ? parts[1] : null;
+
+        handler.touch_button_released (parts[0], qualifier);
+    }
+
+    public void touch_stick_moved (string element, double x, double y) {
+        var handler = touch_handlers[element];
+
+        if (handler != null)
+            handler.touch_stick_moved (element, x, y);
     }
 
     private void ensure_state (bool active) {

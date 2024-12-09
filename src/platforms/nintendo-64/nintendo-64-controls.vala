@@ -85,6 +85,8 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         c_buttons_layer.map_button (EAST,  "c-right");
         gamepad_mapping.add_layer (R2, _("C Buttons"), c_buttons_layer);
 
+        controller.touch_overlay_name = "nintendo-64";
+
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);

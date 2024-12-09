@@ -66,6 +66,17 @@ highscore_sources = [
   'library/platform-properties.vala',
   'library/properties-dialog.vala',
 
+  'overlay-controls/overlay-button.vala',
+  'overlay-controls/overlay-control.vala',
+  'overlay-controls/overlay-decoration.vala',
+  'overlay-controls/overlay-description.vala',
+  'overlay-controls/overlay-dpad.vala',
+  'overlay-controls/overlay-layout-view.vala',
+  'overlay-controls/overlay-plane.vala',
+  'overlay-controls/overlay-register.vala',
+  'overlay-controls/overlay-stick.vala',
+  'overlay-controls/overlay-view.vala',
+
   'platforms/atari-2600/atari-2600-controls.vala',
   'platforms/atari-2600/atari-2600-proxy.vala',
   'platforms/atari-2600/atari-2600-runner-delegate.vala',

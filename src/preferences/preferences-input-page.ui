@@ -35,6 +35,17 @@
           </object>
         </child>
         <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Touchscreen</property>
+            <child>
+              <object class="AdwSwitchRow">
+                <property name="title" translatable="yes">On-Screen Gamepad</property>
+                <property name="active" bind-source="HighscorePreferencesInputPage" bind-property="touch-controls" bind-flags="bidirectional"/>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
           <object class="AdwPreferencesGroup" id="controllers_group">
             <property name="title" translatable="yes">Controllers</property>
           </object>

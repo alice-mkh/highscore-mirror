@@ -94,6 +94,18 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
         preview_bin.child = preview;
     }
 
+    public void show_touch () {
+        clear_gamepad ();
+
+        var page = new Adw.StatusPage () {
+            title = _("Touchscreen"),
+            icon_name = "touchscreen-symbolic",
+        };
+
+        subtitle.label = null;
+        preview_bin.child = page;
+    }
+
     public void clear () {
         clear_gamepad ();
 
@@ -235,6 +247,10 @@ public class Highscore.ControlsPreview : Adw.Bin {
                 break;
             case KEYBOARD:
                 preview.show_keyboard ();
+                stack.get_page (preview).visible = true;
+                break;
+            case TOUCHSCREEN:
+                preview.show_touch ();
                 stack.get_page (preview).visible = true;
                 break;
             case NONE:

@@ -40,7 +40,15 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
     [GtkChild]
     private unowned Adw.PreferencesGroup controllers_group;
 
+    public bool touch_controls { get; set; }
+
+    private Settings settings;
+
     construct {
+        settings = new Settings ("app.drey.Highscore");
+
+        settings.bind ("touch-controls", this, "touch-controls", DEFAULT);
+
         var gamepads = GamepadManager.get_instance ().gamepads;
 
         gamepads_list.bind_model (gamepads, item => {

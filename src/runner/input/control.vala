@@ -5,7 +5,23 @@ public abstract class Highscore.Control : Object {
         BUTTON,
         DPAD,
         STICK,
-        ROTARY,
+        ROTARY;
+
+        public static ControlType? from_string (string str) {
+            if (str == "button")
+                return BUTTON;
+
+            if (str == "dpad")
+                return DPAD;
+
+            if (str == "stick")
+                return STICK;
+
+            if (str == "rotary")
+                return ROTARY;
+
+            return null;
+        }
     }
 
     public string section { get; construct; }

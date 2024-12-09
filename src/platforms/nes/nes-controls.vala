@@ -48,12 +48,16 @@ public class Highscore.Nes.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        controller.touch_overlay_name = "nes";
+
         add_controller (controller);
         default_controller = "pad";
 
         // Zapper
 
         controller = new PlatformController ("zapper", _("Zapper"));
+
+        controller.touch_overlay_name = "nes";
 
         add_controller (controller);
 

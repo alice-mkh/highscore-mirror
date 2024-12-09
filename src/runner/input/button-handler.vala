@@ -21,6 +21,7 @@ public class Highscore.ButtonHandler : ControlHandler {
     private Gee.HashSet<int>? pressed_keys;
     private Gee.HashSet<Gamepad.Button>? pressed_buttons;
     private StickData? sticks[Gamepad.N_STICKS];
+    private GenericSet<string>? pressed_touch;
 
     public ButtonHandler (Runner runner, uint player, Control control) {
         this.runner = runner;
@@ -59,6 +60,16 @@ public class Highscore.ButtonHandler : ControlHandler {
 
         InputDirection dir = direction;
         sticks[stick].allowed_directions[dir] = true;
+
+        return true;
+    }
+
+    public override bool add_touch (string element, Control.ControlType control_type, string? qualifier) {
+        if (qualifier != null)
+            return false;
+
+        if (pressed_touch == null)
+            pressed_touch = new GenericSet<string> (str_hash, str_equal);
 
         return true;
     }
@@ -138,6 +149,31 @@ public class Highscore.ButtonHandler : ControlHandler {
         notify_control ();
     }
 
+    public override void touch_button_pressed (string element, string? qualifier) {
+        if (pressed_touch == null || qualifier != null)
+            return;
+
+        bool was_active = is_active ();
+
+        pressed_touch.add (element);
+
+        if (!was_active)
+            notify_control ();
+    }
+
+    public override void touch_button_released (string element, string? qualifier) {
+        if (pressed_touch == null || qualifier != null)
+            return;
+
+        pressed_touch.remove (element);
+
+        if (!is_active ())
+            notify_control ();
+    }
+
+    public override void touch_stick_moved (string element, double x, double y) {
+    }
+
     private bool is_active () {
         for (int i = 0; i < Gamepad.N_STICKS; i++) {
             if (sticks[i] == null)
@@ -148,7 +184,8 @@ public class Highscore.ButtonHandler : ControlHandler {
         }
 
         return (pressed_keys != null && pressed_keys.size > 0) ||
-               (pressed_buttons != null && pressed_buttons.size > 0);
+               (pressed_buttons != null && pressed_buttons.size > 0) ||
+               (pressed_touch != null && pressed_touch.length > 0);
     }
 
     private void notify_control () {

@@ -21,6 +21,13 @@ public class Highscore.DpadHandler : ControlHandler {
     private HashTable<Gamepad.Button, InputDirection> button_directions;
     private StickData? sticks[Gamepad.N_STICKS];
 
+    private GenericSet<string>? touch_up;
+    private GenericSet<string>? touch_down;
+    private GenericSet<string>? touch_left;
+    private GenericSet<string>? touch_right;
+    private HashTable<string, InputDirection> touch_directions;
+    private HashTable<string, StickData?> touch_sticks;
+
     private bool last_active[InputDirection.N_DIRECTIONS];
 
     public DpadHandler (Runner runner, uint player, Control control) {
@@ -54,6 +61,21 @@ public class Highscore.DpadHandler : ControlHandler {
                 return left_buttons;
             case RIGHT:
                 return right_buttons;
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    private GenericSet<string>? get_touch_for_direction (InputDirection direction) {
+        switch (direction) {
+            case UP:
+                return touch_up;
+            case DOWN:
+                return touch_down;
+            case LEFT:
+                return touch_left;
+            case RIGHT:
+                return touch_right;
             default:
                 assert_not_reached ();
         }
@@ -110,6 +132,44 @@ public class Highscore.DpadHandler : ControlHandler {
             sticks[stick] = {};
 
         return true;
+    }
+
+    public override bool add_touch (string element, Control.ControlType control_type, string? qualifier) {
+        if (control_type == DPAD || control_type == BUTTON) {
+            if (touch_up == null) {
+                touch_up = new GenericSet<string> (str_hash, str_equal);
+                touch_down = new GenericSet<string> (str_hash, str_equal);
+                touch_left = new GenericSet<string> (str_hash, str_equal);
+                touch_right = new GenericSet<string> (str_hash, str_equal);
+                touch_directions = new HashTable<string, InputDirection> (
+                    str_hash, str_equal
+                );
+            }
+
+            if (control_type == BUTTON) {
+                var direction = InputDirection.from_string (qualifier);
+                if (direction == null)
+                    return false;
+
+                touch_directions[element] = direction;
+            }
+
+            return true;
+        }
+
+        if (control_type == STICK) {
+            if (qualifier != null)
+                return false;
+
+            if (touch_sticks == null)
+                touch_sticks = new HashTable<string, StickData?> (str_hash, str_equal);
+
+            touch_sticks[element] = {};
+
+            return true;
+        }
+
+        return false;
     }
 
     public override void key_pressed (int keycode) {
@@ -180,6 +240,69 @@ public class Highscore.DpadHandler : ControlHandler {
         notify_control ();
     }
 
+    public override void touch_button_pressed (string element, string? qualifier) {
+        InputDirection direction;
+
+        if (qualifier != null) {
+            var dir = InputDirection.from_string (qualifier);
+            if (dir == null)
+                return;
+
+            direction = dir;
+        } else {
+            if (!(element in touch_directions))
+                return;
+
+            direction = touch_directions[element];
+        }
+
+        bool was_active = is_active (direction);
+        var touch = get_touch_for_direction (direction);
+
+        touch.add (element);
+
+        if (!was_active)
+            notify_control ();
+    }
+
+    public override void touch_button_released (string element, string? qualifier) {
+        InputDirection direction;
+
+        if (qualifier != null) {
+            var dir = InputDirection.from_string (qualifier);
+            if (dir == null)
+                return;
+
+            direction = dir;
+        } else {
+            if (!(element in touch_directions))
+                return;
+
+            direction = touch_directions[element];
+        }
+
+        var touch = get_touch_for_direction (direction);
+
+        touch.remove (element);
+
+        if (!is_active (direction))
+            notify_control ();
+    }
+
+    public override void touch_stick_moved (string element, double x, double y) {
+        double length = Math.sqrt (x * x + y * y);
+        double angle = Math.atan2 (y, x);
+
+        for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
+            bool active = length > STICK_DEADZONE &&
+                AnalogUtils.is_pointing_at_direction (angle, DIAGONAL_AREA, i);
+
+            touch_sticks[element].active_directions[i] = active;
+        }
+
+        notify_control ();
+    }
+
     private bool is_active (InputDirection direction) {
         for (int i = 0; i < Gamepad.N_STICKS; i++) {
             if (sticks[i] == null)
@@ -189,11 +312,20 @@ public class Highscore.DpadHandler : ControlHandler {
                 return true;
         }
 
+        if (touch_sticks != null) {
+            foreach (var data in touch_sticks.get_values ()) {
+                if (data.active_directions[direction])
+                    return true;
+            }
+        }
+
         var keys = get_keys_for_direction (direction);
         var buttons = get_buttons_for_direction (direction);
+        var touch = get_touch_for_direction (direction);
 
         return (keys != null && keys.size > 0) ||
-               (buttons != null && buttons.size > 0);
+               (buttons != null && buttons.size > 0) ||
+               (touch != null && touch.length > 0);
     }
 
     private void notify_control () {

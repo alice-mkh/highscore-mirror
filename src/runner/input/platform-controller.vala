@@ -5,6 +5,7 @@ public class Highscore.PlatformController : Object {
     public string name { get; construct; }
     public PlatformKeyboardMapping default_keyboard_mapping { get; set; }
     public PlatformGamepadMapping default_gamepad_mapping { get; set; }
+    public string touch_overlay_name { get; set; }
 
     private Control[] controls;
     private HashTable<string, Control> id_to_control;

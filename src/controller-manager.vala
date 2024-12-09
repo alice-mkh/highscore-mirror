@@ -8,7 +8,8 @@ public class Highscore.ControllerManager : Object {
     public enum ControllerType {
         NONE,
         KEYBOARD,
-        GAMEPAD
+        TOUCHSCREEN,
+        GAMEPAD,
     }
 
     private struct ControllerData {
@@ -25,6 +26,8 @@ public class Highscore.ControllerManager : Object {
                     return "none";
                 case KEYBOARD:
                     return "keyboard";
+                case TOUCHSCREEN:
+                    return "touchscreen";
                 case GAMEPAD:
                     return gamepad.guid;
                 default:
@@ -41,6 +44,8 @@ public class Highscore.ControllerManager : Object {
                     return _("None");
                 case KEYBOARD:
                     return _("Keyboard");
+                case TOUCHSCREEN:
+                    return _("Touchscreen");
                 case GAMEPAD:
                     return gamepad.name;
                 default:
@@ -61,6 +66,8 @@ public class Highscore.ControllerManager : Object {
     private Settings settings;
     private ControllerData controller_data[N_PLAYERS];
 
+    public bool touch_enabled { get; set; }
+
     public static ControllerManager get_instance () {
         if (instance == null)
             instance = new ControllerManager ();
@@ -70,6 +77,8 @@ public class Highscore.ControllerManager : Object {
 
     construct {
         settings = new Settings ("app.drey.Highscore");
+
+        settings.bind ("touch-controls", this, "touch-enabled", GET);
 
         var gamepad_manager = GamepadManager.get_instance ();
         var controllers = settings.get_strv ("controllers");
@@ -83,6 +92,8 @@ public class Highscore.ControllerManager : Object {
                 data.type = NONE;
             } else if (controllers[i] == "keyboard") {
                 data.type = KEYBOARD;
+            } else if (controllers[i] == "touchscreen") {
+                data.type = TOUCHSCREEN;
             } else {
                 var gamepad = gamepad_manager.find_gamepad (controllers[i]);
 
@@ -97,7 +108,9 @@ public class Highscore.ControllerManager : Object {
             controller_data[i] = data;
         }
 
-        refresh_auto_controllers ();
+        update_touch_cb ();
+
+        notify["touch-enabled"].connect (update_touch_cb);
 
         uint n = gamepad_manager.gamepads.n_items;
         for (uint i = 0; i < n; i++) {
@@ -146,7 +159,7 @@ public class Highscore.ControllerManager : Object {
             assert (gamepad == null);
         }
 
-        if (type == KEYBOARD || type == GAMEPAD) {
+        if (type == KEYBOARD || type == TOUCHSCREEN || type == GAMEPAD) {
             for (uint p = 0; p < N_PLAYERS; p++) {
                 if (p == player)
                     continue;
@@ -157,7 +170,7 @@ public class Highscore.ControllerManager : Object {
                 if (get_automatic (p) != automatic)
                     continue;
 
-                if (type == KEYBOARD || gamepad == get_gamepad (p)) {
+                if (type != GAMEPAD || gamepad == get_gamepad (p)) {
                     controller_data[p] = controller_data[player];
                     controller_changed (p);
                     break;
@@ -190,9 +203,8 @@ public class Highscore.ControllerManager : Object {
         gamepad.notify["connected"].disconnect (refresh_auto_controllers);
 
         for (uint p = 0; p < N_PLAYERS; p++) {
-            if (get_gamepad (p) == gamepad) {
+            if (get_gamepad (p) == gamepad)
                 set_controller (p, true, null, null);
-            }
         }
     }
 
@@ -200,6 +212,7 @@ public class Highscore.ControllerManager : Object {
         var gamepad_manager = GamepadManager.get_instance ();
         Gamepad[] used_gamepads = {}, available_gamepads = {};
         bool keyboard_available = true;
+        bool touchscreen_available = touch_enabled;
 
         for (uint player = 0; player < N_PLAYERS; player++) {
             if (get_automatic (player))
@@ -209,6 +222,11 @@ public class Highscore.ControllerManager : Object {
 
             if (type == KEYBOARD) {
                 keyboard_available = false;
+                continue;
+            }
+
+            if (type == TOUCHSCREEN) {
+                touchscreen_available = false;
                 continue;
             }
 
@@ -226,6 +244,9 @@ public class Highscore.ControllerManager : Object {
                 available_gamepads += gamepad;
         }
 
+        if (available_gamepads.length > 0)
+            touchscreen_available = false;
+
         uint index = 0;
         for (uint player = 0; player < N_PLAYERS; player++) {
             if (!get_automatic (player))
@@ -234,11 +255,15 @@ public class Highscore.ControllerManager : Object {
             ControllerData data = {};
             data.automatic = true;
 
-            if (index < available_gamepads.length) {
+            if (touchscreen_available && available_gamepads.length == 0) {
+                data.type = TOUCHSCREEN;
+                touchscreen_available = false;
+            } else if (index < available_gamepads.length) {
                 data.type = GAMEPAD;
                 data.gamepad = available_gamepads[index];
-            } else if (index == available_gamepads.length && keyboard_available) {
+            } else if (keyboard_available) {
                 data.type = KEYBOARD;
+                keyboard_available = false;
             } else {
                 data.type = NONE;
             }
@@ -251,5 +276,14 @@ public class Highscore.ControllerManager : Object {
 
             index++;
         }
+    }
+
+    private void update_touch_cb () {
+        if (!touch_enabled) {
+            for (int i = 0; i < N_PLAYERS; i++)
+                set_controller (i, true, null, null);
+        }
+
+        refresh_auto_controllers ();
     }
 }

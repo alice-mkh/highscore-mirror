@@ -25,6 +25,8 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
 
                 runner.disconnect (uses_pointer_id);
                 uses_pointer_id = 0;
+
+                runner.notify["touch-overlay-name"].disconnect (recreate_touch_overlay);
             }
 
             _runner = value;
@@ -45,20 +47,29 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
 
                     uses_pointer = runner.uses_pointer;
                 });
+
+                runner.notify["touch-overlay-name"].connect (recreate_touch_overlay);
             }
+
+            recreate_touch_overlay ();
         }
     }
 
+    private Gtk.Overlay overlay;
     private GLDisplay display;
+    private OverlayView? touch_overlay;
 
     private ulong uses_pointer_id;
 
     private Gtk.EventControllerMotion? motion_controller;
-    private Gtk.GestureDrag? drag_gesture;
     private int? active_screen_id;
     private Runner.CursorType current_cursor;
 
     private uint cursor_timeout_id;
+
+    private Gdk.EventSequence? first_sequence;
+    private bool has_sequence;
+    private bool pointer_pressed;
 
     construct {
         focusable = true;
@@ -68,16 +79,12 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
         display = new GLDisplay ();
         bind_property ("runner",       display, "runner",       SYNC_CREATE);
         bind_property ("secondary",    display, "secondary",    SYNC_CREATE);
-        bind_property ("top-inset",    display, "top-inset",    SYNC_CREATE);
-        bind_property ("bottom-inset", display, "bottom-inset", SYNC_CREATE);
-        bind_property ("left-inset",   display, "left-inset",   SYNC_CREATE);
-        bind_property ("right-inset",  display, "right-inset",  SYNC_CREATE);
 
         var offload = new Gtk.GraphicsOffload (display);
         // FIXME: offload.black_background = true; once vapi updates
         offload.@set ("black-background", true, null);
 
-        var overlay = new Gtk.Overlay ();
+        overlay = new Gtk.Overlay ();
         overlay.child = offload;
 
         var indicator = new RumbleIndicator () {
@@ -150,6 +157,171 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
         });
 
         add_controller (motion_controller);
+
+        var legacy_controller = new Gtk.EventControllerLegacy ();
+        legacy_controller.event.connect (event => {
+            var type = event.get_event_type ();
+            var sequence = event.get_event_sequence ();
+
+            double x, y;
+
+            if (event.get_position (out x, out y)) {
+                var native = get_native ();
+
+                double nx, ny;
+                native.get_surface_transform (out nx, out ny);
+
+                x -= nx;
+                y -= ny;
+
+                Graphene.Point point = {};
+                var root = get_root () as Gtk.Widget;
+                assert (root.compute_point (
+                    this,
+                    { (float) x, (float) y },
+                    out point
+                ));
+
+                x = point.x;
+                y = point.y;
+            }
+
+            if (type == BUTTON_PRESS || type == TOUCH_BEGIN) {
+                if (!has_sequence) {
+                    first_sequence = sequence;
+                    has_sequence = true;
+                }
+
+                if (type == BUTTON_PRESS)
+                    pointer_pressed = true;
+
+                if (runner.uses_pointer && has_sequence && first_sequence == sequence) {
+                    double screen_x, screen_y;
+                    var screen = display.find_screen (x, y);
+
+                    if (screen != null) {
+                        display.transform_coords (
+                            screen.id, x, y, out screen_x, out screen_y
+                        );
+
+                        if (runner.drag_begin (screen.id, screen_x, screen_y)) {
+                            active_screen_id = screen.id;
+                            update_cursor (runner.get_cursor (screen));
+
+                            return Gdk.EVENT_STOP;
+                        }
+                    }
+                }
+
+                if (touch_overlay != null) {
+                    Graphene.Point point = {};
+                    assert (compute_point (
+                        touch_overlay, { (float) x, (float) y }, out point
+                    ));
+                    touch_overlay.drag_begin (sequence, point.x, point.y);
+
+                    return Gdk.EVENT_STOP;
+                }
+
+                return Gdk.EVENT_PROPAGATE;
+            }
+
+            if (type == MOTION_NOTIFY || type == TOUCH_UPDATE) {
+                if (has_sequence &&
+                    first_sequence == sequence &&
+                    active_screen_id != null) {
+                    double screen_x, screen_y;
+                    display.transform_coords (
+                        active_screen_id, x, y, out screen_x, out screen_y
+                    );
+
+                    runner.drag_update (screen_x, screen_y);
+
+                    if (type == MOTION_NOTIFY)
+                        return Gdk.EVENT_PROPAGATE;
+
+                    return Gdk.EVENT_STOP;
+                }
+
+                if ((type == TOUCH_UPDATE || pointer_pressed) && touch_overlay != null) {
+                    Graphene.Point point = {};
+                    assert (compute_point (
+                        touch_overlay, { (float) x, (float) y }, out point
+                    ));
+                    touch_overlay.drag_update (sequence, point.x, point.y);
+
+                    if (type == MOTION_NOTIFY)
+                        return Gdk.EVENT_PROPAGATE;
+
+                    return Gdk.EVENT_STOP;
+                }
+
+                return Gdk.EVENT_PROPAGATE;
+            }
+
+            if (type == BUTTON_RELEASE || type == TOUCH_END) {
+                if (type == BUTTON_RELEASE)
+                    pointer_pressed = false;
+
+                if (has_sequence && first_sequence == sequence) {
+                    if (active_screen_id != null) {
+                        var screen = display.find_screen (x, y);
+
+                        double screen_x, screen_y;
+                        display.transform_coords (active_screen_id, x, y, out screen_x, out screen_y);
+
+                        runner.drag_end (screen_x, screen_y);
+
+                        if (screen == null || screen.id != active_screen_id)
+                            update_cursor (DEFAULT);
+
+                        active_screen_id = null;
+                        has_sequence = false;
+
+                        return Gdk.EVENT_STOP;
+                    }
+
+                    has_sequence = false;
+                }
+
+                if (touch_overlay != null) {
+                    touch_overlay.drag_end (sequence);
+                    return Gdk.EVENT_STOP;
+                }
+
+                return Gdk.EVENT_PROPAGATE;
+            }
+
+            if (type == TOUCH_CANCEL || type == GRAB_BROKEN) {
+                if (has_sequence && first_sequence == sequence) {
+                    if (active_screen_id != null) {
+                        runner.drag_end (-1, -1);
+                        active_screen_id = null;
+                        update_cursor (DEFAULT);
+                        has_sequence = false;
+
+                        return Gdk.EVENT_STOP;
+                    }
+
+                    has_sequence = false;
+                }
+
+                if (touch_overlay != null)
+                    touch_overlay.drag_end (sequence);
+
+                return Gdk.EVENT_PROPAGATE;
+            }
+
+            return Gdk.EVENT_PROPAGATE;
+        });
+        add_controller (legacy_controller);
+
+        notify["top-inset"].connect (update_insets);
+        notify["left-inset"].connect (update_insets);
+        notify["right-inset"].connect (update_insets);
+        notify["bottom-inset"].connect (update_insets);
+
+        update_insets ();
     }
 
     ~GameView () {
@@ -161,6 +333,68 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
 
     static construct {
         set_css_name ("game-view");
+    }
+
+    private void recreate_touch_overlay () {
+        if (runner == null)
+            return;
+
+        if (touch_overlay != null) {
+            overlay.remove_overlay (touch_overlay);
+            touch_overlay = null;
+        }
+
+        if (runner.touch_overlay_name == null)
+            return;
+
+        var register = OverlayRegister.get_instance ();
+        var desc = register.get_overlay (runner.touch_overlay_name);
+
+        if (desc == null)
+            return;
+
+        touch_overlay = new OverlayView (desc);
+
+        bind_property ("top-inset", touch_overlay, "margin-top", SYNC_CREATE);
+        bind_property ("bottom-inset", touch_overlay, "margin-bottom", SYNC_CREATE);
+
+        touch_overlay.notify["top-inset"].connect (update_insets);
+        touch_overlay.notify["bottom-inset"].connect (update_insets);
+        touch_overlay.notify["left-inset"].connect (update_insets);
+        touch_overlay.notify["right-inset"].connect (update_insets);
+
+        touch_overlay.button_pressed.connect (element => {
+            if (runner != null)
+                runner.touch_button_pressed (element);
+        });
+
+        touch_overlay.button_released.connect (element => {
+            if (runner != null)
+                runner.touch_button_released (element);
+        });
+
+        touch_overlay.stick_moved.connect ((element, x, y) => {
+            if (runner != null)
+                runner.touch_stick_moved (element, x, y);
+        });
+
+        overlay.add_overlay (touch_overlay);
+
+        update_insets ();
+    }
+
+    private void update_insets () {
+        if (touch_overlay != null) {
+            display.top_inset    = top_inset +    (int) Math.ceil (touch_overlay.top_inset);
+            display.left_inset   = left_inset +   (int) Math.ceil (touch_overlay.left_inset);
+            display.right_inset  = right_inset +  (int) Math.ceil (touch_overlay.right_inset);
+            display.bottom_inset = bottom_inset + (int) Math.ceil (touch_overlay.bottom_inset);
+        } else {
+            display.top_inset =    top_inset;
+            display.left_inset =   left_inset;
+            display.right_inset =  right_inset;
+            display.bottom_inset = bottom_inset;
+        }
     }
 
     private void runner_weak_notify_cb () {
@@ -208,79 +442,11 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
     }
 
     private void connect_pointer () {
-        if (uses_pointer)
-            return;
-
-        drag_gesture = new Gtk.GestureDrag ();
-        drag_gesture.drag_begin.connect ((x, y) => {
-            var screen = display.find_screen (x, y);
-
-            if (screen == null) {
-                drag_gesture.set_state (DENIED);
-                return;
-            }
-
-            display.transform_coords (screen.id, x, y, out x, out y);
-
-            if (runner.drag_begin (screen.id, x, y)) {
-                active_screen_id = screen.id;
-                drag_gesture.set_state (CLAIMED);
-                update_cursor (runner.get_cursor (screen));
-            } else {
-                drag_gesture.set_state (DENIED);
-            }
-        });
-        drag_gesture.drag_update.connect ((x, y) => {
-            if (active_screen_id == null)
-                return;
-
-            double start_x, start_y;
-
-            if (drag_gesture.get_start_point (out start_x, out start_y)) {
-                x += start_x;
-                y += start_y;
-            }
-
-            display.transform_coords (active_screen_id, x, y, out x, out y);
-            runner.drag_update (x, y);
-        });
-        drag_gesture.drag_end.connect ((x, y) => {
-            if (active_screen_id == null)
-                return;
-
-            double start_x, start_y;
-
-            if (drag_gesture.get_start_point (out start_x, out start_y)) {
-                x += start_x;
-                y += start_y;
-            }
-
-            var screen = display.find_screen (x, y);
-            display.transform_coords (active_screen_id, x, y, out x, out y);
-
-            runner.drag_end (x, y);
-
-            if (screen == null || screen.id != active_screen_id)
-                update_cursor (DEFAULT);
-            active_screen_id = null;
-        });
-        drag_gesture.cancel.connect (() => {
-            if (active_screen_id == null)
-                return;
-
-            runner.drag_end (-1, -1);
-            active_screen_id = null;
-            update_cursor (DEFAULT);
-        });
-        add_controller (drag_gesture);
     }
 
     private void disconnect_pointer () {
         if (!uses_pointer)
             return;
-
-        remove_controller (drag_gesture);
-        drag_gesture = null;
 
         active_screen_id = null;
         update_cursor (DEFAULT);
@@ -306,3 +472,4 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
         return true;
     }
 }
+

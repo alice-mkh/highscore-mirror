@@ -44,6 +44,7 @@ public class Highscore.Runner : Object {
     public string secondary_view_name { get; set; }
 
     public int n_rumble_indicators { get; private set; }
+    public string? touch_overlay_name { get; private set; }
 
     private SharedVideoBuffer video_buffer;
     public Dmabuf? dmabuf { get; private set; }
@@ -86,6 +87,12 @@ public class Highscore.Runner : Object {
         n_rumble_indicators = input_handler.n_rumble_indicators;
         input_handler.notify["n-rumble-indicators"].connect (() => {
             n_rumble_indicators = input_handler.n_rumble_indicators;
+        });
+
+        touch_overlay_name = input_handler.touch_overlay_name;
+
+        input_handler.notify["touch-overlay-name"].connect (() => {
+            touch_overlay_name = input_handler.touch_overlay_name;
         });
 
         input_handler.rumble_indicators_changed.connect (() => {
@@ -480,6 +487,21 @@ public class Highscore.Runner : Object {
     public void drag_end (double x, double y) {
         if (running)
             input_handler.drag_end (x, y);
+    }
+
+    public void touch_button_pressed (string element) {
+        if (running)
+            input_handler.touch_button_pressed (element);
+    }
+
+    public void touch_button_released (string element) {
+        if (running)
+            input_handler.touch_button_released (element);
+    }
+
+    public void touch_stick_moved (string element, double x, double y) {
+        if (running)
+            input_handler.touch_stick_moved (element, x, y);
     }
 
     public Gtk.Widget? create_header_widget (FullscreenView view) {

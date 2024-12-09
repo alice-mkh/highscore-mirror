@@ -7,11 +7,26 @@ public class Highscore.RotaryHandler : ControlHandler {
     private Gee.HashSet<Gamepad.Button>? pressed_buttons;
     private HashTable<Gamepad.Button, RotaryDirection> button_directions;
     private double stick_x[Gamepad.N_STICKS];
+    private GenericSet<string>? touch_left;
+    private GenericSet<string>? touch_right;
+    private HashTable<string, RotaryDirection> touch_directions;
+    private HashTable<string, double?> touch_sticks;
 
     public RotaryHandler (Runner runner, uint player, Control control) {
         this.runner = runner;
         this.player = player;
         this.control = control;
+    }
+
+    private GenericSet<string>? get_touch_for_direction (RotaryDirection direction) {
+        switch (direction) {
+            case LEFT:
+                return touch_left;
+            case RIGHT:
+                return touch_right;
+            default:
+                assert_not_reached ();
+        }
     }
 
     public override bool add_key (int keycode, string? qualifier) {
@@ -52,6 +67,42 @@ public class Highscore.RotaryHandler : ControlHandler {
         return true;
     }
 
+    public override bool add_touch (string element, Control.ControlType control_type, string? qualifier) {
+        if (control_type == DPAD || control_type == BUTTON) {
+            if (touch_left == null) {
+                touch_left = new GenericSet<string> (str_hash, str_equal);
+                touch_right = new GenericSet<string> (str_hash, str_equal);
+                touch_directions = new HashTable<string, RotaryDirection> (
+                    str_hash, str_equal
+                );
+            }
+
+            if (control_type == BUTTON) {
+                var direction = RotaryDirection.from_string (qualifier);
+                if (direction == null)
+                    return false;
+
+                touch_directions[element] = direction;
+            }
+
+            return true;
+        }
+
+        if (control_type == STICK) {
+            if (qualifier != null)
+                return false;
+
+            if (touch_sticks == null)
+                touch_sticks = new HashTable<string, double?> (str_hash, str_equal);
+
+            touch_sticks[element] = 0;
+
+            return true;
+        }
+
+        return false;
+    }
+
     public override void key_pressed (int keycode) {
         pressed_keys.add (keycode);
 
@@ -82,6 +133,58 @@ public class Highscore.RotaryHandler : ControlHandler {
         notify_control ();
     }
 
+    public override void touch_button_pressed (string element, string? qualifier) {
+        RotaryDirection direction;
+
+        if (qualifier != null) {
+            var dir = RotaryDirection.from_string (qualifier);
+            if (dir == null)
+                return;
+
+            direction = dir;
+        } else {
+            if (!(element in touch_directions))
+                return;
+
+            direction = touch_directions[element];
+        }
+
+        var touch = get_touch_for_direction (direction);
+
+        touch.add (element);
+
+        notify_control ();
+    }
+
+    public override void touch_button_released (string element, string? qualifier) {
+        RotaryDirection direction;
+
+        if (qualifier != null) {
+            var dir = RotaryDirection.from_string (qualifier);
+            if (dir == null)
+                return;
+
+            direction = dir;
+        } else {
+            if (!(element in touch_directions))
+                return;
+
+            direction = touch_directions[element];
+        }
+
+        var touch = get_touch_for_direction (direction);
+
+        touch.remove (element);
+
+        notify_control ();
+    }
+
+    public override void touch_stick_moved (string element, double x, double y) {
+        touch_sticks[element] = x;
+
+        notify_control ();
+    }
+
     private void notify_control () {
         var rotary = control as RotaryControl;
         double delta = 0;
@@ -105,11 +208,29 @@ public class Highscore.RotaryHandler : ControlHandler {
             }
         }
 
+        if (touch_directions != null) {
+            foreach (var direction in RotaryDirection.all ()) {
+                var touch = get_touch_for_direction (direction);
+
+                delta += touch.length * direction.get_direction ();
+                length += touch.length;
+            }
+        }
+
         for (int i = 0; i < Gamepad.N_STICKS; i++) {
             delta += stick_x[i];
 
             if (stick_x[i] != 0)
                 length++;
+        }
+
+        if (touch_sticks != null) {
+            foreach (double stick_delta in touch_sticks.get_values ()) {
+                delta += stick_delta;
+
+                if (stick_delta != 0)
+                    length++;
+            }
         }
 
         if (length > 0)

@@ -54,6 +54,8 @@ public class Highscore.GameBoyAdvance.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        controller.touch_overlay_name = "game-boy-advance";
+
         add_controller (controller);
         default_controller = "gba";
     }
