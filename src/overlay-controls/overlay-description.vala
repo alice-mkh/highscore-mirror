@@ -226,7 +226,11 @@ public class Highscore.OverlayDescription : Object {
         return ret;
     }
 
-    private PlaneData try_parse_plane (KeyFile keyfile, string layout_name, string name) throws KeyFileError, OverlayError {
+    private PlaneData try_parse_plane (
+        KeyFile keyfile,
+        string layout_name,
+        string name
+    ) throws KeyFileError, OverlayError {
         PlaneData ret = {};
         var group_name = @"Plane $layout_name:$name";
 
@@ -305,7 +309,11 @@ public class Highscore.OverlayDescription : Object {
         return ret;
     }
 
-    private ControlData try_parse_control (KeyFile keyfile, string plane_name, string control_name) throws KeyFileError, OverlayError {
+    private ControlData try_parse_control (
+        KeyFile keyfile,
+        string plane_name,
+        string control_name
+    ) throws KeyFileError, OverlayError {
         ControlData ret = {};
 
         ret.element = control_name;

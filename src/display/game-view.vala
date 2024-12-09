@@ -472,4 +472,3 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
         return true;
     }
 }
-
