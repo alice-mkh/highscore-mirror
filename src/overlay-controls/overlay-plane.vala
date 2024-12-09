@@ -147,6 +147,9 @@ public class Highscore.OverlayPlane : Gtk.Widget {
         foreach (var control in controls) {
             int child_min, child_nat;
 
+            if (!control.should_layout ())
+                continue;
+
             control.measure (
                 orientation, for_size,
                 out child_min, out child_nat, null, null
@@ -158,6 +161,9 @@ public class Highscore.OverlayPlane : Gtk.Widget {
 
         foreach (var decoration in decorations) {
             int child_min, child_nat;
+
+            if (!decoration.should_layout ())
+                continue;
 
             decoration.measure (
                 orientation, for_size,
@@ -193,6 +199,9 @@ public class Highscore.OverlayPlane : Gtk.Widget {
         Rsvg.Rectangle viewport,
         Rsvg.Rectangle? plane_rect
     ) {
+        if (!child.should_layout ())
+            return;
+
         var rect = get_element_logical_bounds (element, suffix, viewport);
 
         rect.x -= plane_rect.x;
@@ -307,6 +316,9 @@ public class Highscore.OverlayPlane : Gtk.Widget {
         bool grabbed = false;
 
         foreach (var control in controls) {
+            if (!control.should_layout ())
+                continue;
+
             Graphene.Point point = {};
 
             assert (compute_point (control, { (float) x, (float) y }, out point));
@@ -365,6 +377,9 @@ public class Highscore.OverlayPlane : Gtk.Widget {
         }
 
         foreach (var control in controls) {
+            if (!control.should_layout ())
+                continue;
+
             Graphene.Point point = {};
 
             assert (compute_point (control, { (float) x, (float) y }, out point));
@@ -404,6 +419,9 @@ public class Highscore.OverlayPlane : Gtk.Widget {
         }
 
         foreach (var control in controls) {
+            if (!control.should_layout ())
+                continue;
+
             if (control.is_active (sequence))
                 control.drag_end (sequence);
         }

@@ -86,6 +86,9 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
         minimum = natural = 0;
 
         foreach (var plane in planes) {
+            if (!plane.should_layout ())
+                continue;
+
             int child_min, child_nat;
 
             plane.measure (
@@ -113,6 +116,9 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
         int right = 0;
 
         foreach (var plane in planes) {
+            if (!plane.should_layout ())
+                continue;
+
             var plane_desc = plane.desc;
 
             var rect = get_element_logical_bounds (plane_desc.name, plane.suffix, viewport);
@@ -158,6 +164,9 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
             assert (!(sequence in grabbed_planes));
 
         foreach (var plane in planes) {
+            if (!plane.should_layout ())
+                continue;
+
             Graphene.Point point = {};
 
             assert (compute_point (plane, { (float) x, (float) y }, out point));
@@ -201,6 +210,9 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
         }
 
         foreach (var plane in planes) {
+            if (!plane.should_layout ())
+                continue;
+
             Graphene.Point point = {};
 
             assert (compute_point (plane, { (float) x, (float) y }, out point));
@@ -234,6 +246,9 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
         }
 
         foreach (var plane in planes) {
+            if (!plane.should_layout ())
+                continue;
+
             if (plane.is_active (sequence))
                 plane.drag_end (sequence);
         }
