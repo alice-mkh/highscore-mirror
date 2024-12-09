@@ -14,7 +14,10 @@ int main (string[] args) {
     try {
         Lfb.init (Config.APPLICATION_ID);
 
-        if (Lfb.get_feedback_profile () == null)
+        if (Lfb.get_feedback_profile () != null)
+            // We don't want sound effects on buttons, ever
+            Lfb.set_feedback_profile ("quiet");
+        else
             Lfb.uninit ();
     } catch (Error e) {
         error ("Failed to initialize libfeedback");
