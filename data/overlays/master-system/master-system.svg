@@ -26,9 +26,9 @@
      inkscape:deskcolor="#999999"
      inkscape:document-units="px"
      showgrid="true"
-     inkscape:zoom="0.42052868"
-     inkscape:cx="719.33263"
-     inkscape:cy="330.53631"
+     inkscape:zoom="0.78481499"
+     inkscape:cx="901.48635"
+     inkscape:cy="635.81864"
      inkscape:current-layer="layer1"
      showguides="true"
      inkscape:clip-to-page="false"
@@ -845,7 +845,7 @@
        id="bottom-short-wide"
        width="132.29166"
        height="48.947918"
-       x="-0.49202159"
+       x="8.5913935e-06"
        y="142.875"
        rx="0"
        ry="0" /><rect
@@ -1052,7 +1052,7 @@
            y="242.20855"
            id="tspan2">PAUSE</tspan></text></g><g
        id="two"
-       transform="matrix(0.73770102,0,0,0.73767603,214.97993,22.06095)"><rect
+       transform="matrix(0.73770102,0,0,0.73767603,214.71534,22.06095)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.721945;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect13"
          width="30.486036"
