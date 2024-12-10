@@ -26,9 +26,9 @@
      inkscape:deskcolor="#999999"
      inkscape:document-units="px"
      showgrid="true"
-     inkscape:zoom="0.59788372"
-     inkscape:cx="771.88923"
-     inkscape:cy="408.10611"
+     inkscape:zoom="2.06814"
+     inkscape:cx="362.88646"
+     inkscape:cy="650.34282"
      inkscape:current-layer="layer1"
      showguides="true"
      inkscape:clip-to-page="false"
@@ -687,9 +687,9 @@
        ry="0" /><rect
        style="fill:#ffffff;fill-opacity:0.1;stroke:none;stroke-width:0.529165;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5"
        id="right-notch"
-       width="43.656254"
+       width="44.979191"
        height="95.25"
-       x="300.30209"
+       x="298.97916"
        y="5.7222501e-06"
        rx="0"
        ry="0" /><g
@@ -728,9 +728,9 @@
          id="path11" /></g><rect
        style="fill:#ffffff;fill-opacity:0.1;stroke:none;stroke-width:0.529165;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5"
        id="right"
-       width="38.364574"
+       width="39.687504"
        height="95.25"
-       x="300.30209"
+       x="298.97916"
        y="5.7222501e-06"
        rx="0"
        ry="0" /><rect
@@ -830,7 +830,7 @@
            y="242.20855"
            id="tspan4">PAUSE</tspan></text></g><g
        id="two"
-       transform="matrix(0.73770102,0,0,0.73767603,214.97993,15.446244)"><rect
+       transform="matrix(0.73770102,0,0,0.73767603,214.97993,22.06095)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.721945;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect13"
          width="30.486036"
@@ -852,7 +852,7 @@
            y="122.32845"
            id="tspan5">2</tspan></text></g><g
        id="one"
-       transform="matrix(0.65633394,0,0,0.66115759,195.76025,41.287896)"><rect
+       transform="matrix(0.65633394,0,0,0.66115759,194.17275,41.287896)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect49"
          width="34.265461"
@@ -874,7 +874,7 @@
            y="124.67891"
            id="tspan6">1</tspan></text></g><g
        id="two-wide"
-       transform="matrix(0.73770102,0,0,0.73767603,7.017456,138.47738)"><rect
+       transform="matrix(0.73770102,0,0,0.73767603,7.017456,145.0922)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.721945;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect13-2"
          width="30.486036"
@@ -896,7 +896,7 @@
            y="122.32845"
            id="tspan7">2</tspan></text></g><g
        id="one-wide"
-       transform="matrix(0.65633394,0,0,0.66115759,-12.202224,164.31904)"><rect
+       transform="matrix(0.65633394,0,0,0.66115759,-13.525154,164.31904)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect49-7"
          width="34.265461"
@@ -918,7 +918,7 @@
            y="124.67891"
            id="tspan8">1</tspan></text></g><g
        id="two-portrait"
-       transform="matrix(0.73770102,0,0,0.73767603,-135.85756,106.72761)"><rect
+       transform="matrix(0.73770102,0,0,0.73767603,-135.85756,113.3422)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.721945;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect15"
          width="30.486036"
@@ -940,7 +940,7 @@
            y="122.32845"
            id="tspan9">2</tspan></text></g><g
        id="one-portrait"
-       transform="matrix(0.65633394,0,0,0.66115759,-155.07724,132.56927)"><rect
+       transform="matrix(0.65633394,0,0,0.66115759,-156.40017,132.56927)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect16"
          width="34.265461"
