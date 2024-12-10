@@ -55,6 +55,7 @@ public class Highscore.OverlayDescription : Object {
         string element;
         Control.ControlType type;
         HitboxType hitbox;
+        string? appearance;
         string id;
     }
 
@@ -352,6 +353,50 @@ public class Highscore.OverlayDescription : Object {
             } else {
                 ret.hitbox = RECT;
             }
+
+            if (keyfile.has_key (control_group_name, "Appearance"))
+                ret.appearance = keyfile.get_string (control_group_name, "Appearance");
+            else
+                ret.appearance = null;
+
+            if (keyfile.has_key (control_group_name, "ID")) {
+                ret.id = keyfile.get_string (control_group_name, "ID");
+                has_id = true;
+            }
+        }
+
+        if (keyfile.has_group (control_group_name)) {
+            if (keyfile.has_key (control_group_name, "Type")) {
+                var type_str = keyfile.get_string (control_group_name, "Type").strip ();
+                var type = Control.ControlType.from_string (type_str);
+
+                if (type == null) {
+                    throw new OverlayError.INVALID_CONTROL_TYPE (
+                        "Invalid control type: %s", type_str
+                    );
+                }
+
+                ret.type = type;
+                has_type = true;
+            }
+
+            if (keyfile.has_key (control_group_name, "Hitbox")) {
+                var hitbox = keyfile.get_string (control_group_name, "Hitbox").strip ();
+
+                if (hitbox == "rect")
+                    ret.hitbox = RECT;
+                else if (hitbox == "round")
+                    ret.hitbox = ROUND;
+                else
+                    throw new OverlayError.INVALID_HITBOX ("Invalid hitbox: %s", hitbox);
+            } else {
+                ret.hitbox = RECT;
+            }
+
+            if (keyfile.has_key (control_group_name, "Appearance"))
+                ret.appearance = keyfile.get_string (control_group_name, "Appearance");
+            else
+                ret.appearance = null;
 
             if (keyfile.has_key (control_group_name, "ID")) {
                 ret.id = keyfile.get_string (control_group_name, "ID");

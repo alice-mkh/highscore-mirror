@@ -41,6 +41,8 @@ public class Highscore.NeoGeoPocket.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        controller.touch_overlay_name = "neo-geo-pocket";
+
         add_controller (controller);
         default_controller = "ngp";
     }

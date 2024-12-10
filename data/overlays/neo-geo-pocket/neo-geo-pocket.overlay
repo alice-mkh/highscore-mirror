@@ -1,0 +1,132 @@
+[Metadata]
+Name=Neo Geo Pocket
+Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
+
+[Control joystick]
+Appearance=thumbstick
+
+[Control a]
+Hitbox=round
+
+[Control b]
+Hitbox=round
+
+
+
+# Phones (Landscape, e.g. 720x360)
+[Layout landscape]
+Path=neo-geo-pocket.svg
+Planes=left;right;
+
+[Plane left]
+XAlign=0.0
+YAlign=0.8
+Controls=joystick;
+Decorations=joystick-base;
+
+[Plane right]
+XAlign=1.0
+YAlign=0.8
+Controls=a;b;option;
+
+
+
+# Phones with notch (Landscape, e.g. 760x360)
+[Layout landscape-notch]
+Condition=min-width: 730px
+Path=neo-geo-pocket.svg
+Planes=left-notch;right-notch;
+
+[Plane left-notch]
+XAlign=0.0
+YAlign=0.8
+Controls=joystick;
+Decorations=joystick-base;
+
+[Plane right-notch]
+XAlign=1.0
+YAlign=0.8
+Controls=a;b;option;
+
+
+
+# Phones (portrait, e.g. 360x720)
+[Layout portrait]
+Condition=min-height: 400px and max-aspect-ratio: 3/4
+Path=neo-geo-pocket.svg
+Planes=bottom;
+BottomInsetPlane=bottom
+Suffix=-portrait
+
+[Plane portrait:bottom]
+YAlign=1.0
+Controls=joystick;a;b;option;
+Decorations=joystick-base;
+
+
+
+# Phones with notch (portrait, e.g. 360x760)
+[Layout portrait-tall]
+Condition=min-height: 400px and max-aspect-ratio: 360/650
+Path=neo-geo-pocket.svg
+Planes=bottom-tall;
+BottomInsetPlane=bottom-tall
+Suffix=-portrait
+
+[Plane bottom-tall]
+YAlign=1.0
+Controls=joystick;a;b;option;
+Decorations=joystick-base;
+
+
+
+# 16:10 tablets (portrait)
+[Layout portrait-large]
+Condition=min-height: 400px and min-width: 500px and min-aspect-ratio: 9/16
+Path=neo-geo-pocket.svg
+Planes=bottom;
+BottomInsetPlane=bottom
+Suffix=-wide
+
+[Plane portrait-large:bottom]
+YAlign=1.0
+MinScale=0.5
+Controls=joystick;a;b;option;
+Decorations=joystick-base;
+
+
+
+# 4:3 tablets (portrait)
+[Layout portrait-large-short]
+Condition=min-height: 400px and min-width: 500px and min-aspect-ratio: 3/4
+Path=neo-geo-pocket.svg
+Planes=bottom-short;
+BottomInsetPlane=bottom-short
+Suffix=-wide
+
+[Plane bottom-short]
+YAlign=1.0
+MinScale=0.5
+Controls=joystick;a;b;option;
+Decorations=joystick-base;
+
+
+
+# Tablets (Landscape)
+[Layout landscape-large]
+Condition=min-height: 400px and min-width: 600px and min-aspect-ratio: 4/3
+Path=neo-geo-pocket.svg
+Planes=left;right;
+
+[Plane landscape-large:left]
+XAlign=0.0
+YAlign=1.0
+MaxScale=1.6
+Controls=joystick;
+Decorations=joystick-base;
+
+[Plane landscape-large:right]
+XAlign=1.0
+YAlign=1.0
+MaxScale=1.6
+Controls=a;b;option;

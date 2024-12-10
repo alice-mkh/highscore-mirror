@@ -10,7 +10,6 @@ public class Highscore.OverlayDpad : OverlayControl {
     public signal void direction_pressed (InputDirection direction);
     public signal void direction_released (InputDirection direction);
 
-
     private Adw.TimedAnimation x_animation;
     private Adw.TimedAnimation y_animation;
 
@@ -39,15 +38,29 @@ public class Highscore.OverlayDpad : OverlayControl {
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
+        float x = (float) x_animation.value;
+        float y = (float) y_animation.value;
         int w = get_width ();
         int h = get_height ();
-        float size = (w + h) / 2.0f;
 
-        snapshot.translate ({ w / 2.0f, h / 2.0f });
-        snapshot.perspective (size * PERSPECTIVE_MULTIPLIER);
-        snapshot.rotate_3d ((float) x_animation.value * TILT_ANGLE, Graphene.Vec3.y_axis ());
-        snapshot.rotate_3d ((float) y_animation.value * TILT_ANGLE, Graphene.Vec3.x_axis ());
-        snapshot.translate ({ -w / 2.0f, -h / 2.0f });
+        if (desc.appearance == "thumbstick") {
+            float distance = float.max (x.abs (), y.abs ());
+            float angle = Math.atan2f (y, x);
+
+            x = Math.cosf (angle) * distance;
+            y = Math.sinf (angle) * distance;
+
+            float size = (w + h) / 24.0f;
+            snapshot.translate ({ x * size, y * size });
+        } else {
+            float size = (w + h) / 2.0f;
+
+            snapshot.translate ({ w / 2.0f, h / 2.0f });
+            snapshot.perspective (size * PERSPECTIVE_MULTIPLIER);
+            snapshot.rotate_3d (x * TILT_ANGLE, Graphene.Vec3.y_axis ());
+            snapshot.rotate_3d (-y * TILT_ANGLE, Graphene.Vec3.x_axis ());
+            snapshot.translate ({ -w / 2.0f, -h / 2.0f });
+        }
 
         base.snapshot (snapshot);
     }
@@ -131,9 +144,9 @@ public class Highscore.OverlayDpad : OverlayControl {
             double y = 0;
 
             if (active[InputDirection.UP])
-                y++;
-            if (active[InputDirection.DOWN])
                 y--;
+            if (active[InputDirection.DOWN])
+                y++;
 
             y_animation.pause ();
 
