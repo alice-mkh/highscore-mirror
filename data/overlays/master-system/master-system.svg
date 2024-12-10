@@ -26,9 +26,9 @@
      inkscape:deskcolor="#999999"
      inkscape:document-units="px"
      showgrid="true"
-     inkscape:zoom="0.78481499"
-     inkscape:cx="901.48635"
-     inkscape:cy="635.81864"
+     inkscape:zoom="2.3993024"
+     inkscape:cx="539.94862"
+     inkscape:cy="630.59997"
      inkscape:current-layer="layer1"
      showguides="true"
      inkscape:clip-to-page="false"
@@ -1096,7 +1096,7 @@
            y="124.67891"
            id="tspan4">1</tspan></text></g><g
        id="two-wide"
-       transform="matrix(0.73770102,0,0,0.73767603,7.017456,145.0922)"><rect
+       transform="matrix(0.73770102,0,0,0.73767603,8.3403687,145.0922)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.721945;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect13-2"
          width="30.486036"
@@ -1118,7 +1118,7 @@
            y="122.32845"
            id="tspan5">2</tspan></text></g><g
        id="one-wide"
-       transform="matrix(0.65633394,0,0,0.66115759,-13.525154,164.31904)"><rect
+       transform="matrix(0.65633394,0,0,0.66115759,-12.202241,164.31904)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect49-7"
          width="34.265461"
@@ -1140,7 +1140,7 @@
            y="124.67891"
            id="tspan6">1</tspan></text></g><g
        id="two-portrait"
-       transform="matrix(0.73770102,0,0,0.73767603,-135.85756,113.3422)"><rect
+       transform="matrix(0.73770102,0,0,0.73767603,-134.53465,113.3422)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.721945;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect15"
          width="30.486036"
@@ -1162,7 +1162,7 @@
            y="122.32845"
            id="tspan7">2</tspan></text></g><g
        id="one-portrait"
-       transform="matrix(0.65633394,0,0,0.66115759,-156.40017,132.56927)"><rect
+       transform="matrix(0.65633394,0,0,0.66115759,-155.07726,132.56927)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect16"
          width="34.265461"
