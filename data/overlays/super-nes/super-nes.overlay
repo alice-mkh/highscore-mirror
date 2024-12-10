@@ -55,8 +55,7 @@ Controls=r;a;b;x;y;start;
 [Layout portrait]
 Condition=min-height: 400px and max-aspect-ratio: 3/4
 Path=super-nes.svg
-Planes=bottom;top;
-TopInsetPlane=top
+Planes=bottom;
 BottomInsetPlane=bottom
 Suffix=-portrait
 
@@ -64,32 +63,19 @@ Suffix=-portrait
 YAlign=1.0
 Controls=l;r;dpad;a;b;x;y;select;start;
 
-[Plane top]
-XAlign=0.5
-YAlign=0.0
-MaxScale=1.0
-Controls=menu;
-
 
 
 # Phones with notch (portrait, e.g. 360x760)
 [Layout portrait-tall]
 Condition=min-height: 400px and max-aspect-ratio: 360/650
 Path=super-nes.svg
-Planes=bottom-tall;top-notch;
-TopInsetPlane=top-notch
+Planes=bottom-tall;
 BottomInsetPlane=bottom-tall
 Suffix=-portrait
 
 [Plane bottom-tall]
 YAlign=1.0
 Controls=l;r;dpad;a;b;x;y;select;start;
-
-[Plane top-notch]
-XAlign=0.5
-YAlign=0.0
-MaxScale=1.0
-Controls=menu;
 
 
 
