@@ -114,36 +114,36 @@ public class Highscore.PlayerHandler {
                     error ("Failed to load default gamepad mapping: %s", e.message);
                 }
             }
-
-            var overlay_name = controller.touch_overlay_name;
-            if (overlay_name != null) {
-                try {
-                    load_touch_mapping (controller, overlay_name);
-                } catch (MappingError e) {
-                    error ("Failed to load touch overlay: %s", e.message);
-                }
-            }
         }
 
-        controller = controls.global_controller;
+        var global_controller = controls.global_controller;
 
-        if (controller != null) {
-            var keyboard_mapping = controller.default_keyboard_mapping;
+        if (global_controller != null) {
+            var keyboard_mapping = global_controller.default_keyboard_mapping;
             if (keyboard_mapping != null) {
                 try {
-                    load_keyboard_mapping (controller, keyboard_mapping);
+                    load_keyboard_mapping (global_controller, keyboard_mapping);
                 } catch (MappingError e) {
                     error ("Failed to load default keyboard mapping: %s", e.message);
                 }
             }
 
-            var gamepad_mapping = controller.default_gamepad_mapping;
+            var gamepad_mapping = global_controller.default_gamepad_mapping;
             if (gamepad_mapping != null) {
                 try {
-                    load_gamepad_mapping (controller, gamepad_mapping, layers[0]);
+                    load_gamepad_mapping (global_controller, gamepad_mapping, layers[0]);
                 } catch (MappingError e) {
                     error ("Failed to load default gamepad mapping: %s", e.message);
                 }
+            }
+        }
+
+        var overlay_name = controller.touch_overlay_name;
+        if (overlay_name != null) {
+            try {
+                load_touch_mapping (controller, global_controller, overlay_name);
+            } catch (MappingError e) {
+                error ("Failed to load touch overlay: %s", e.message);
             }
         }
 
@@ -392,7 +392,11 @@ public class Highscore.PlayerHandler {
         layer.stick_data[stick] = data;
     }
 
-    private void load_touch_mapping (PlatformController controller, string touch_overlay_name) throws MappingError {
+    private void load_touch_mapping (
+        PlatformController controller,
+        PlatformController? global_controller,
+        string touch_overlay_name
+    ) throws MappingError {
         if (!enable_touch)
             return;
 
@@ -407,6 +411,9 @@ public class Highscore.PlayerHandler {
                     var parts = control_desc.id.split (":", 2);
 
                     var control = controller.get_control (parts[0]);
+                    if (control == null && global_controller != null)
+                        control = global_controller.get_control (parts[0]);
+
                     var qualifier = parts.length > 1 ? parts[1] : null;
 
                     if (parts[0] == "menu")
