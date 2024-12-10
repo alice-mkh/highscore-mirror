@@ -15,8 +15,8 @@ public class Highscore.Sg1000.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed, "buttons",
-            "one", _("Left Button"),  Hs.Sg1000Button.ONE,
-            "two", _("Right Button"), Hs.Sg1000Button.TWO,
+            "left", _("Left Button"),  Hs.Sg1000Button.ONE,
+            "right", _("Right Button"), Hs.Sg1000Button.TWO,
             null
         );
 
@@ -25,16 +25,18 @@ public class Highscore.Sg1000.Controls : PlatformControls {
         kbd_mapping.map (Linux.Input.KEY_DOWN,  "joystick:down");
         kbd_mapping.map (Linux.Input.KEY_LEFT,  "joystick:left");
         kbd_mapping.map (Linux.Input.KEY_RIGHT, "joystick:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "one");
-        kbd_mapping.map (Linux.Input.KEY_D,     "two");
+        kbd_mapping.map (Linux.Input.KEY_S,     "left");
+        kbd_mapping.map (Linux.Input.KEY_D,     "right");
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
         gamepad_mapping.map_dpad   ("joystick");
-        gamepad_mapping.map_button (SOUTH, "one");
-        gamepad_mapping.map_button (EAST,  "two");
+        gamepad_mapping.map_button (SOUTH, "left");
+        gamepad_mapping.map_button (EAST,  "right");
         gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
+
+        controller.touch_overlay_name = "sg-1000";
 
         add_controller (controller);
         default_controller = "pad";

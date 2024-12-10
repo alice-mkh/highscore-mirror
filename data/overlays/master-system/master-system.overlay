@@ -2,10 +2,10 @@
 Name=Game Boy
 Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
 
-[Control a]
+[Control one]
 Hitbox=round
 
-[Control b]
+[Control two]
 Hitbox=round
 
 
@@ -120,4 +120,3 @@ XAlign=1.0
 YAlign=1.0
 MaxScale=1.6
 Controls=one;two;pause;
-
