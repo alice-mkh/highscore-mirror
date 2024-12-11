@@ -107,6 +107,8 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         gamepad_mapping.map_button (START,  "run");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        controller.touch_overlay_name = "pc-engine-6button";
+
         add_controller (controller);
     }
 
