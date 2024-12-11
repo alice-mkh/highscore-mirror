@@ -128,6 +128,7 @@ private class Highscore.GameCover : Gtk.Widget {
         }
 
         cancellable.cancel ();
+        cancellable.reset ();
 
         base.unmap ();
     }
