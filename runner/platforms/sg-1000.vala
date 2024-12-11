@@ -6,10 +6,4 @@ public class Highscore.Sg1000.Server : PlatformServer {
         var sms_core = core as Hs.MasterSystemCore;
         return sms_core.get_players ();
     }
-
-    public async void press_pause () throws Error {
-        runner.schedule_adjust_input_state (state => {
-            state->sg1000.pause_button = true;
-        });
-    }
 }

@@ -11,10 +11,4 @@ public class Highscore.MasterSystem.Server : PlatformServer {
         var sms_core = core as Hs.MasterSystemCore;
         sms_core.set_enable_fm_audio (enable_fm_audio);
     }
-
-    public async void press_pause () throws Error {
-        runner.schedule_adjust_input_state (state => {
-            state->master_system.pause_button = true;
-        });
-    }
 }

@@ -4,5 +4,4 @@
 public interface Highscore.MasterSystem.Proxy : Object {
     public abstract async uint get_players () throws Error;
     public abstract async void set_enable_fm_audio (bool enable_fm_audio) throws Error;
-    public abstract async void press_pause () throws Error;
 }
