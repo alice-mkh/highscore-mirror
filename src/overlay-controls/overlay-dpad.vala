@@ -20,6 +20,8 @@ public class Highscore.OverlayDpad : OverlayControl {
     }
 
     construct {
+        grab_on_press = true;
+
         add_css_class ("dpad");
 
         x_animation = new Adw.TimedAnimation (
