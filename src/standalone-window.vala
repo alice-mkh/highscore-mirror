@@ -40,6 +40,10 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         fullscreened = settings.get_boolean ("standalone-window-fullscreen");
 
         action_set_enabled ("game.add-to-library", false);
+
+        var detector = TouchDetector.get_instance ();
+        if (detector != null)
+            detector.register (this);
     }
 
     static construct {

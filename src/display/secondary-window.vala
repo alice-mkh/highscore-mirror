@@ -38,6 +38,10 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     }
 
     construct {
+        var detector = TouchDetector.get_instance ();
+        if (detector != null)
+            detector.register (this);
+
         settings = new Settings ("app.drey.Highscore.state");
 
         settings.bind ("secondary-window-maximized",  this, "maximized",      GET | SET | GET_NO_CHANGES);

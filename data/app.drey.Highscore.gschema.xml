@@ -36,6 +36,11 @@
       <summary>Touch Controls</summary>
       <description>Whether to enable touchscreen overlay controls.</description>
     </key>
+    <key name="detecting-touch" type="b">
+      <default>true</default>
+      <summary>Detecting Touch</summary>
+      <description>When set to true, the touch controls will automatically be enabled or disabled depending on what input is used.</description>
+    </key>
     <key name="touch-feedback" type="b">
       <default>true</default>
       <summary>Touch Feedback</summary>

@@ -349,6 +349,7 @@ highscore_sources = [
   'main-window.vala',
   'runner-window.vala',
   'standalone-window.vala',
+  'touch-detector.vala',
 
   'main.vala',
 ]

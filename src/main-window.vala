@@ -28,6 +28,10 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
         settings.bind ("main-window-maximized", this, "maximized",      GET | SET | GET_NO_CHANGES);
         settings.bind ("main-window-width",     this, "default-width",  GET | SET | GET_NO_CHANGES);
         settings.bind ("main-window-height",    this, "default-height", GET | SET | GET_NO_CHANGES);
+
+        var detector = TouchDetector.get_instance ();
+        if (detector != null)
+            detector.register (this);
     }
 
     static construct {
