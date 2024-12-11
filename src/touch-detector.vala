@@ -17,15 +17,6 @@ public class Highscore.TouchDetector : Object {
     private TouchDetector () {
         settings = new Settings ("app.drey.Highscore");
         widget_data = {};
-
-        var gamepad_manager = GamepadManager.get_instance ();
-
-        if (gamepad_manager.gamepads.get_n_items () > 0) {
-            decide (false);
-            return;
-        }
-
-        gamepad_manager.gamepad_added.connect (decide_touch);
     }
 
     public void register (Gtk.Widget widget) {
@@ -52,10 +43,6 @@ public class Highscore.TouchDetector : Object {
         widget_data += data;
     }
 
-    private void decide_touch () {
-        decide (true);
-    }
-
     private void decide (bool is_touch) {
         if (decided)
             return;
@@ -74,9 +61,6 @@ public class Highscore.TouchDetector : Object {
     }
 
     private void cleanup () {
-        var gamepad_manager = GamepadManager.get_instance ();
-        gamepad_manager.gamepad_added.disconnect (decide_touch);
-
         foreach (var data in widget_data) {
             data.widget.remove_controller (data.key_controller);
             data.widget.remove_controller (data.click_gesture);
