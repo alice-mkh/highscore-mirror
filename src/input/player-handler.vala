@@ -81,6 +81,8 @@ public class Highscore.PlayerHandler {
 
         if (gamepad != null)
             supports_rumble = gamepad.supports_rumble;
+        else if (enable_touch)
+            supports_rumble = FeedbackdRumble.get_instance ().available;
         else
             supports_rumble = false;
 
@@ -745,8 +747,16 @@ public class Highscore.PlayerHandler {
         rumble_strong = strong_magnitude;
         rumble_weak = weak_magnitude;
 
-        if (gamepad == null || !supports_rumble)
+        if (!supports_rumble)
             return;
+
+        if (enable_touch) {
+            var mobile_rumble = FeedbackdRumble.get_instance ();
+            double magnitude = (strong_magnitude + weak_magnitude) / 2.0;
+
+            mobile_rumble.rumble.begin (magnitude, milliseconds);
+            return;
+        }
 
         gamepad.rumble (strong_magnitude, weak_magnitude, milliseconds);
     }

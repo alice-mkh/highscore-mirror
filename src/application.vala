@@ -40,6 +40,8 @@ public class Highscore.Application : Adw.Application {
         base.startup ();
 
         style_manager.color_scheme = PREFER_DARK;
+
+        FeedbackdRumble.get_instance ().start.begin ();
     }
 
     protected override int handle_local_options (VariantDict options) {
