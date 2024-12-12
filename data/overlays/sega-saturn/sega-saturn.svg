@@ -26,9 +26,9 @@
      inkscape:deskcolor="#999999"
      inkscape:document-units="px"
      showgrid="true"
-     inkscape:zoom="0.70742461"
-     inkscape:cx="57.249916"
-     inkscape:cy="269.99343"
+     inkscape:zoom="1.8417453"
+     inkscape:cx="108.32117"
+     inkscape:cy="413.19503"
      inkscape:current-layer="layer1"
      showguides="true"
      inkscape:clip-to-page="false"
@@ -103,7 +103,7 @@
        orientation="0,-1"
        id="guide5"
        inkscape:locked="false" /><sodipodi:guide
-       position="19.843758,75.406239"
+       position="19.843762,59.53124"
        orientation="0,-1"
        id="guide6"
        inkscape:locked="false" /><sodipodi:guide
@@ -1552,7 +1552,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:24px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect38-2);display:inline;stroke-width:1.51805"><tspan
            x="596.36133"
            y="242.20855"
-           id="tspan22">START</tspan></text></g><rect
+           id="tspan1">START</tspan></text></g><rect
        style="fill:#ffffff;fill-opacity:0.1;stroke:none;stroke-width:0.529165;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5"
        id="left-notch"
        width="43.656261"
@@ -1669,7 +1669,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:24px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect38-2-8);display:inline;stroke-width:1.51805"><tspan
            x="596.36133"
            y="242.20855"
-           id="tspan23">START</tspan></text></g><g
+           id="tspan2">START</tspan></text></g><g
        id="start"
        transform="matrix(0.65633335,0,0,0.66115386,209.36172,31.933263)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.770685;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1692,7 +1692,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:24px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect40);display:inline;stroke-width:1.51805"><tspan
            x="596.36133"
            y="242.20855"
-           id="tspan24">START</tspan></text></g><g
+           id="tspan3">START</tspan></text></g><g
        id="c"
        transform="matrix(0.65633394,0,0,0.66115759,215.33943,38.641944)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1714,7 +1714,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect91-6);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan25">C</tspan></text></g><g
+           id="tspan4">C</tspan></text></g><g
        id="b"
        transform="matrix(0.65633394,0,0,0.66115759,202.11027,42.610684)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1736,7 +1736,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect13-93);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan26">B</tspan></text></g><g
+           id="tspan5">B</tspan></text></g><g
        id="a"
        transform="matrix(0.65633394,0,0,0.66115759,188.8811,47.902348)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1758,7 +1758,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect15-7);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan27">A</tspan></text></g><g
+           id="tspan6">A</tspan></text></g><g
        id="z"
        transform="matrix(0.65633394,0,0,0.66115759,212.6936,25.412774)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1780,7 +1780,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect68-4);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan28">Z</tspan></text></g><g
+           id="tspan7">Z</tspan></text></g><g
        id="y"
        transform="matrix(0.65633394,0,0,0.66115759,199.46444,29.381514)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1802,7 +1802,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect69-5);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan29">Y</tspan></text></g><g
+           id="tspan8">Y</tspan></text></g><g
        id="x"
        transform="matrix(0.65633394,0,0,0.66115759,186.23527,34.673178)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1824,7 +1824,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect70-2);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan30">X</tspan></text></g><g
+           id="tspan9">X</tspan></text></g><g
        id="c-wide"
        transform="matrix(0.65633394,0,0,0.66115759,7.6415567,159.02738)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1846,7 +1846,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect91-6-7);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan31">C</tspan></text></g><g
+           id="tspan10">C</tspan></text></g><g
        id="b-wide"
        transform="matrix(0.65633394,0,0,0.66115759,-5.5876034,162.99612)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1868,7 +1868,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect13-93-2);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan32">B</tspan></text></g><g
+           id="tspan11">B</tspan></text></g><g
        id="a-wide"
        transform="matrix(0.65633394,0,0,0.66115759,-18.816773,168.28778)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1890,7 +1890,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect15-7-2);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan33">A</tspan></text></g><g
+           id="tspan12">A</tspan></text></g><g
        id="z-wide"
        transform="matrix(0.65633394,0,0,0.66115759,4.9957264,145.79821)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1912,7 +1912,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect68-4-6);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan34">Z</tspan></text></g><g
+           id="tspan13">Z</tspan></text></g><g
        id="y-wide"
        transform="matrix(0.65633394,0,0,0.66115759,-8.2334335,149.76695)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1934,7 +1934,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect69-5-1);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan35">Y</tspan></text></g><g
+           id="tspan14">Y</tspan></text></g><g
        id="x-wide"
        transform="matrix(0.65633394,0,0,0.66115759,-21.462603,155.05861)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1956,7 +1956,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect70-2-0);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan36">X</tspan></text></g><g
+           id="tspan15">X</tspan></text></g><g
        id="c-portrait"
        transform="matrix(0.65633394,0,0,0.66115759,-135.23346,137.8607)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1978,7 +1978,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect91-6-8);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan37">C</tspan></text></g><g
+           id="tspan16">C</tspan></text></g><g
        id="b-portrait"
        transform="matrix(0.65633394,0,0,0.66115759,-148.46262,141.82944)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -2000,7 +2000,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect13-93-5);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan38">B</tspan></text></g><g
+           id="tspan17">B</tspan></text></g><g
        id="a-portrait"
        transform="matrix(0.65633394,0,0,0.66115759,-161.69179,147.1211)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -2022,7 +2022,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect15-7-0);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan39">A</tspan></text></g><g
+           id="tspan18">A</tspan></text></g><g
        id="z-portrait"
        transform="matrix(0.65633394,0,0,0.66115759,-137.87929,124.63153)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -2044,7 +2044,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect68-4-9);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan40">Z</tspan></text></g><g
+           id="tspan19">Z</tspan></text></g><g
        id="y-portrait"
        transform="matrix(0.65633394,0,0,0.66115759,-151.10845,128.60027)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -2066,7 +2066,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect69-5-6);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan41">Y</tspan></text></g><g
+           id="tspan20">Y</tspan></text></g><g
        id="x-portrait"
        transform="matrix(0.65633394,0,0,0.66115759,-164.33762,133.89193)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -2088,7 +2088,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect70-2-3);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="122.32845"
-           id="tspan42">X</tspan></text></g><g
+           id="tspan21">X</tspan></text></g><g
        id="dpad-wide"
        transform="matrix(0.62827822,0,0,0.630727,3.6352335,145.69704)"><rect
          style="fill:#000000;fill-opacity:0;stroke:none;stroke-width:0.917184;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -2196,7 +2196,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect16-3);display:inline;stroke-width:1.38461"><tspan
            x="558"
            y="122.32845"
-           id="tspan43">R</tspan></text><rect
+           id="tspan22">R</tspan></text><rect
          style="fill:#000000;fill-opacity:0;stroke-width:0.264583"
          id="rr"
          width="41.010406"
@@ -2219,7 +2219,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect14-3-6);display:inline;stroke-width:1.38461"><tspan
            x="558"
            y="122.32845"
-           id="tspan44">L</tspan></text><rect
+           id="tspan23">L</tspan></text><rect
          style="fill:#000000;fill-opacity:0;stroke-width:0.264583"
          id="ll"
          width="41.010406"
@@ -2242,7 +2242,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect55-5);display:inline;stroke-width:1.38461"><tspan
            x="558"
            y="122.32845"
-           id="tspan45">R</tspan></text><rect
+           id="tspan24">R</tspan></text><rect
          style="fill:#000000;fill-opacity:0;stroke-width:0.264583"
          id="rect43-5"
          width="39.687492"
@@ -2265,7 +2265,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect56);display:inline;stroke-width:1.38461"><tspan
            x="558"
            y="122.32845"
-           id="tspan46">L</tspan></text><rect
+           id="tspan25">L</tspan></text><rect
          style="fill:#000000;fill-opacity:0;stroke-width:0.264583"
          id="rect45"
          width="39.687504"
@@ -2288,7 +2288,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect61-2);display:inline;stroke-width:1.38461"><tspan
            x="558"
            y="122.32845"
-           id="tspan47">R</tspan></text><rect
+           id="tspan26">R</tspan></text><rect
          style="fill:#000000;fill-opacity:0;stroke-width:0.264583"
          id="rect58"
          width="39.687489"
@@ -2311,7 +2311,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect62);display:inline;stroke-width:1.38461"><tspan
            x="558"
            y="122.32845"
-           id="tspan48">L</tspan></text><rect
+           id="tspan27">L</tspan></text><rect
          style="fill:#000000;fill-opacity:0;stroke-width:0.264583"
          id="rect60"
          width="39.687504"
