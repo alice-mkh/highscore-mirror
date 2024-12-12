@@ -23,12 +23,14 @@ Planes=left;right;
 
 [Plane left]
 XAlign=0.0
-YAlign=0.32
-Controls=l;dpad;select;
+YAlign=0.8
+MinScale=0.8
+Controls=l;dpad;select;toggle-mic;
 
 [Plane right]
 XAlign=1.0
-YAlign=0.32
+YAlign=0.8
+MinScale=0.8
 Controls=r;a;b;x;y;start;
 
 
@@ -41,12 +43,14 @@ Planes=left-notch;right-notch;
 
 [Plane left-notch]
 XAlign=0.0
-YAlign=0.32
-Controls=l;dpad;select;
+YAlign=0.8
+MinScale=0.8
+Controls=l;dpad;select;toggle-mic;
 
 [Plane right-notch]
 XAlign=1.0
-YAlign=0.32
+YAlign=0.8
+MinScale=0.8
 Controls=r;a;b;x;y;start;
 
 
@@ -61,7 +65,7 @@ Suffix=-portrait
 
 [Plane portrait:bottom-short]
 YAlign=1.0
-Controls=l;r;dpad;a;b;x;y;select;start;
+Controls=l;r;dpad;a;b;x;y;select;start;toggle-mic;
 
 
 
@@ -79,7 +83,7 @@ YAlign=0.0
 
 [Plane portrait-tall:bottom-short]
 YAlign=1.0
-Controls=l;r;dpad;a;b;x;y;select;start;
+Controls=l;r;dpad;a;b;x;y;select;start;toggle-mic;
 
 
 
@@ -94,7 +98,7 @@ Suffix=-wide
 [Plane portrait-large:bottom]
 YAlign=1.0
 MinScale=0.5
-Controls=l;r;dpad;a;b;x;y;select;start;
+Controls=l;r;dpad;a;b;x;y;select;start;toggle-mic;
 
 
 
@@ -109,7 +113,7 @@ Suffix=-wide
 [Plane bottom-short]
 YAlign=1.0
 MinScale=0.5
-Controls=l;r;dpad;a;b;x;y;select;start;
+Controls=l;r;dpad;a;b;x;y;select;start;toggle-mic;
 
 
 
@@ -123,7 +127,7 @@ Planes=left;right;
 XAlign=0.0
 YAlign=1.0
 MaxScale=1.6
-Controls=l;dpad;select;
+Controls=l;dpad;select;toggle-mic;
 
 [Plane landscape-large:right]
 XAlign=1.0
