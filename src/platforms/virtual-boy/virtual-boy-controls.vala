@@ -67,6 +67,8 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
         gamepad_mapping.map_stick  (RIGHT,  "rdpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        controller.touch_overlay_name = "virtual-boy";
+
         add_controller (controller);
         default_controller = "vb";
     }
