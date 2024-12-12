@@ -47,6 +47,8 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joypad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        controller.touch_overlay_name = "atari-lynx-landscape";
+
         add_controller (controller);
 
         // Portrait (left)
@@ -96,6 +98,8 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joypad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        controller.touch_overlay_name = "atari-lynx-portrait-left";
+
         add_controller (controller);
 
         // Portrait (right)
@@ -144,6 +148,8 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
         gamepad_mapping.map_button (START, "pause");
         gamepad_mapping.map_stick  (LEFT,  "joypad");
         controller.default_gamepad_mapping = gamepad_mapping;
+
+        controller.touch_overlay_name = "atari-lynx-portrait-right";
 
         add_controller (controller);
 
