@@ -147,7 +147,7 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
 
         add_controller (controller);
 
-        default_controller = "lynx-portrait";
+        default_controller = "lynx-landscape";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
