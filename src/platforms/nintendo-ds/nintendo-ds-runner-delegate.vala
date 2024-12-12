@@ -18,6 +18,11 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
 
             if (layout_mode != SEPARATE_WINDOWS)
                 last_layout_mode = layout_mode;
+
+            if (layout_mode == VERTICAL)
+                runner.set_controller_type (0, "ds-vertical");
+            else
+                runner.set_controller_type (0, "ds");
         });
         notify["show-bottom-screen"].connect (update_view_names);
 
