@@ -19,7 +19,6 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         var proxy = runner.platform_proxy as Proxy;
 
         n_players = yield proxy.get_players ();
-
         accessory = yield proxy.get_accessory ();
 
         if (accessory == ZAPPER) {
@@ -31,6 +30,13 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
             runner.set_controller_type (0, "paddle");
 
         has_mic = yield proxy.get_has_mic ();
+
+        if (has_mic) {
+            for (int i = 0; i < n_players; i++) {
+                if (runner.get_controller_type (i) == "pad")
+                    runner.set_controller_type (i, "pad-mic");
+            }
+        }
     }
 
     public override async void after_reset (bool hard) throws Error {
