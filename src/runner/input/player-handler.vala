@@ -138,12 +138,14 @@ public class Highscore.PlayerHandler {
             }
         }
 
-        var overlay_name = controller.touch_overlay_name;
-        if (overlay_name != null) {
-            try {
-                load_touch_mapping (controller, global_controller, overlay_name);
-            } catch (MappingError e) {
-                error ("Failed to load touch overlay: %s", e.message);
+        if (controller != null) {
+            var overlay_name = controller.touch_overlay_name;
+            if (overlay_name != null) {
+                try {
+                    load_touch_mapping (controller, global_controller, overlay_name);
+                } catch (MappingError e) {
+                    error ("Failed to load touch overlay: %s", e.message);
+                }
             }
         }
 
