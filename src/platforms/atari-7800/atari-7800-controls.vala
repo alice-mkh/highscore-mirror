@@ -39,6 +39,8 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         add_controller (controller);
         default_controller = "joystick";
 
+        controller.touch_overlay_name = "atari-7800";
+
         // lightgun
 
         controller = new PlatformController ("lightgun", _("Light Gun"));
