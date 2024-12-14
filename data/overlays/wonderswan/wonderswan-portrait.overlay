@@ -1,0 +1,156 @@
+[Metadata]
+Name=WonderSwan (portrait)
+Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
+
+[Control x1]
+Hitbox=round
+
+[Control x2]
+Hitbox=round
+
+[Control x3]
+Hitbox=round
+
+[Control x4]
+Hitbox=round
+
+[Control y1]
+Hitbox=round
+
+[Control y2]
+Hitbox=round
+
+[Control y3]
+Hitbox=round
+
+[Control y4]
+Hitbox=round
+
+[Control a]
+Hitbox=round
+
+[Control b]
+Hitbox=round
+
+
+
+# Phones (Landscape, e.g. 720x360)
+[Layout landscape]
+Path=wonderswan-portrait.svg
+Planes=left;right;
+
+[Plane left]
+XAlign=0.0
+YAlign=0.5
+MinScale=0.8
+Controls=y1;y2;y3;y4;
+
+[Plane right]
+XAlign=1.0
+YAlign=0.5
+MinScale=0.8
+Controls=x1;x2;x3;x4;a;b;start;
+
+
+
+# Phones with notch (Landscape, e.g. 760x360)
+[Layout landscape-notch]
+Condition=min-width: 730px
+Path=wonderswan-portrait.svg
+Planes=left-notch;right-notch;
+
+[Plane left-notch]
+XAlign=0.0
+YAlign=0.5
+MinScale=0.8
+Controls=y1;y2;y3;y4;
+
+[Plane right-notch]
+XAlign=1.0
+YAlign=0.5
+MinScale=0.8
+Controls=x1;x2;x3;x4;a;b;start;
+
+
+
+# Phones (portrait, e.g. 360x720)
+[Layout portrait]
+Condition=min-height: 400px and max-aspect-ratio: 3/4
+Path=wonderswan-portrait.svg
+Planes=top;bottom;
+TopInsetPlane=top
+BottomInsetPlane=bottom
+Suffix=-portrait
+
+[Plane top]
+YAlign=0.0
+Controls=a;b;
+
+[Plane portrait:bottom]
+YAlign=1.0
+Controls=x1;x2;x3;x4;y1;y2;y3;y4;start;
+
+
+
+# Phones with notch (portrait, e.g. 360x760)
+[Layout portrait-tall]
+Condition=min-height: 400px and max-aspect-ratio: 360/650
+Path=wonderswan-portrait.svg
+Planes=top;bottom;
+TopInsetPlane=top
+BottomInsetPlane=bottom
+Suffix=-portrait
+
+[Plane portrait-tall:bottom]
+YAlign=1.0
+Controls=x1;x2;x3;x4;y1;y2;y3;y4;start;
+
+
+
+# 16:10 tablets (portrait)
+[Layout portrait-large]
+Condition=min-height: 400px and min-width: 500px and min-aspect-ratio: 9/16
+Path=wonderswan-portrait.svg
+Planes=bottom;
+BottomInsetPlane=bottom
+Suffix=-wide
+
+[Plane portrait-large:bottom]
+YAlign=1.0
+MinScale=0.5
+Controls=x1;x2;x3;x4;y1;y2;y3;y4;a;b;start;
+
+
+
+# 4:3 tablets (portrait)
+[Layout portrait-large-short]
+Condition=min-height: 400px and min-width: 500px and min-aspect-ratio: 3/4
+Path=wonderswan-portrait.svg
+Planes=bottom;
+BottomInsetPlane=bottom
+Suffix=-wide
+
+[Plane portrait-large-short:bottom]
+YAlign=1.0
+MinScale=0.5
+Controls=x1;x2;x3;x4;y1;y2;y3;y4;a;b;start;
+
+
+
+# Tablets (Landscape)
+[Layout landscape-large]
+Condition=min-height: 400px and min-width: 600px and min-aspect-ratio: 4/3
+Path=wonderswan-portrait.svg
+Planes=left;right;
+
+[Plane landscape-large:left]
+XAlign=0.0
+YAlign=1.0
+MaxScale=1.6
+Controls=y1;y2;y3;y4;
+
+[Plane landscape-large:right]
+XAlign=1.0
+YAlign=1.0
+MaxScale=1.6
+Controls=x1;x2;x3;x4;a;b;start;

@@ -56,6 +56,8 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
         gamepad_mapping.map_stick_to_buttons (LEFT, "y1", "y3", "y4", "y2");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        controller.touch_overlay_name = "wonderswan-landscape";
+
         add_controller (controller);
 
         // portrait
@@ -118,6 +120,8 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
         gamepad_mapping.map_stick_to_buttons (LEFT, "y2", "y4", "y1", "y3");
         gamepad_mapping.map_stick_to_buttons (RIGHT, "x2", "x4", "x1", "x3");
         controller.default_gamepad_mapping = gamepad_mapping;
+
+        controller.touch_overlay_name = "wonderswan-portrait";
 
         add_controller (controller);
 
