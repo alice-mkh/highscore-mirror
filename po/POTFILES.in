@@ -90,7 +90,8 @@ src/preferences/preferences-general-page.vala
 src/preferences/preferences-input-page.ui
 src/preferences/preferences-input-page.vala
 src/properties/properties-dialog.ui
-src/properties/properties-dialog.vala
+src/properties/properties-main-page.ui
+src/properties/properties-main-page.vala
 src/runner/input/rotary-direction.vala
 src/snapshot/snapshot-list.ui
 src/snapshot/snapshot-manager.vala

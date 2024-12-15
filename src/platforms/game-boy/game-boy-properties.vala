@@ -33,7 +33,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         install_action ("gb.palette", null, widget => {
             var self = widget as Properties;
 
-            self.dialog.push_page (new PaletteList (self.game));
+            self.push_page (new PaletteList (self.game));
         });
     }
 

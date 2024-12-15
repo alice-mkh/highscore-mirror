@@ -53,7 +53,7 @@ public class Highscore.GameBoy.ColorLayerRow : Adw.ActionRow {
 }
 
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/palette/game-boy-palette-editor.ui")]
-public class Highscore.GameBoy.PaletteEditor : Adw.NavigationPage {
+public class Highscore.GameBoy.PaletteEditor : PropertiesPage {
     public signal void saved ();
 
     public CustomPalette palette { get; construct; }

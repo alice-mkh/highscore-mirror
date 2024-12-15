@@ -177,6 +177,7 @@
     <file>runner/screen/platform-shared.glsl</file>
 
     <file preprocess="xml-stripblanks">properties/properties-dialog.ui</file>
+    <file preprocess="xml-stripblanks">properties/properties-main-page.ui</file>
     <file>properties/properties.css</file>
 
     <file preprocess="xml-stripblanks">snapshot/snapshot-list.ui</file>

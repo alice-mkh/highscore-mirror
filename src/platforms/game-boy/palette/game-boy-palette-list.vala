@@ -1,9 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/palette/game-boy-palette-list.ui")]
-public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
-    public Game game { get; construct; }
-
+public class Highscore.GameBoy.PaletteList : PropertiesPage {
     private string? _palette;
     public string? palette {
         get { return _palette; }
@@ -312,18 +310,14 @@ public class Highscore.GameBoy.PaletteList : Adw.NavigationPage {
     }
 
     private void open_editor (CustomPalette palette, bool edit) {
-        var dialog = get_ancestor (typeof (PropertiesDialog)) as PropertiesDialog;
-
-        assert (dialog != null);
-
         var editor = new PaletteEditor (palette, thumbnail.frame, edit);
 
         editor.saved.connect (() => {
             select_palette (palette.id);
-            dialog.pop_page ();
+            pop ();
         });
 
-        dialog.push_page (editor);
+        push_page (editor);
     }
 
     private async void delete_palette (string id) {
