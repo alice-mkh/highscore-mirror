@@ -103,7 +103,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
             if (mode == DISPLAY && (palette == "dmg" || palette == "pocket" || palette == "light"))
                 effective_palette = "grayscale";
 
-            if (mode == THUMBNAIL && palette == "grayscale")
+            if (mode != DISPLAY && palette == "grayscale")
                 effective_palette = "dmg";
         }
 
