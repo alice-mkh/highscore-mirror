@@ -23,7 +23,15 @@ public class Highscore.NeoGeoPocket.ScreenSet : Highscore.ScreenSet {
     }
 
     public override void setup_filter (GLShader shader, int screen_id) {
-        shader.set_uniform_bool ("u_correctColors", is_accurate);
+        var metadata = game.metadata as Metadata;
+
+        if (metadata.color) {
+            shader.set_uniform_bool ("u_correctColors", is_accurate);
+            shader.set_uniform_bool ("u_monochromeColors", false);
+        } else {
+            shader.set_uniform_bool ("u_correctColors", false);
+            shader.set_uniform_bool ("u_monochromeColors", is_accurate && mode != DISPLAY);
+        }
     }
 
     public override ScreenType get_screen_type (Hs.Region region) {

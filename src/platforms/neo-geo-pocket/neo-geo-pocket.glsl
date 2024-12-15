@@ -10,9 +10,26 @@ void hs_main() {}
 #else // FRAGMENT
 
 uniform bool u_correctColors;
+uniform bool u_monochromeColors;
 
 #define TARGET_GAMMA 1.6
 #define DISPLAY_GAMMA 2.2
+
+#define MinInputLuminance 0.066666667
+#define MaxInputLuminance 1.0
+#define BackgroundColor vec3(0.16470588235294117, 0.16470588235294117, 0.14901960784313725)
+#define ForegroundColor vec3(0.5333333333333333, 0.596078431372549, 0.5372549019607843)
+
+vec4 apply_monochrome_colors (vec3 color) {
+  float luminance = 0.299 * color.r + 0.587 * color.g + 0.114 * color.b;
+
+  luminance = clamp(luminance, MinInputLuminance, MaxInputLuminance);
+  luminance = (luminance - MinInputLuminance) / (MaxInputLuminance - MinInputLuminance);
+
+  color = mix(BackgroundColor, ForegroundColor, luminance);
+
+  return vec4(color, 1.0);
+}
 
 vec4 correct_color(vec4 rgba) {
   float darken_intensity = 0.5;
@@ -35,10 +52,15 @@ vec4 correct_color(vec4 rgba) {
 }
 
 vec4 hs_main() {
-  if (u_correctColors)
-    return correct_color(texture(u_source, v_texCoord));
+  vec4 color = texture(u_source, v_texCoord);
 
-  return texture(u_source, v_texCoord);
+  if (u_correctColors)
+    return correct_color(color);
+
+  if (u_monochromeColors)
+    return apply_monochrome_colors(color.rgb);
+
+  return color;
 }
 
 #endif
