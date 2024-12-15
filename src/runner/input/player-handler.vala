@@ -412,14 +412,14 @@ public class Highscore.PlayerHandler {
                 foreach (var control_desc in plane_desc.controls) {
                     var parts = control_desc.id.split (":", 2);
 
+                    if (parts[0] == "menu")
+                        continue;
+
                     var control = controller.get_control (parts[0]);
                     if (control == null && global_controller != null)
                         control = global_controller.get_control (parts[0]);
 
                     var qualifier = parts.length > 1 ? parts[1] : null;
-
-                    if (parts[0] == "menu")
-                        continue;
 
                     if (control == null) {
                         throw new MappingError.INVALID_CONTROL (
@@ -634,7 +634,7 @@ public class Highscore.PlayerHandler {
     public void touch_button_pressed (string element) {
         var parts = element.split (":", 2);
 
-        var handler = touch_handlers[parts[0]];
+        var handler = touch_handlers[element];
         if (handler == null)
             return;
 
@@ -646,7 +646,7 @@ public class Highscore.PlayerHandler {
     public void touch_button_released (string element) {
         var parts = element.split (":", 2);
 
-        var handler = touch_handlers[parts[0]];
+        var handler = touch_handlers[element];
         if (handler == null)
             return;
 
