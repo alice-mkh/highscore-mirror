@@ -3,7 +3,9 @@
 public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
     private const int CURSOR_HIDE_TIMEOUT = 1000;
 
-    public bool secondary { get; set; }
+    public Game game { get; construct; }
+    public bool secondary { get; construct; }
+
     public bool uses_pointer { get; private set; }
 
     public int top_inset { get; set; }
@@ -71,14 +73,17 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
     private bool has_sequence;
     private bool pointer_pressed;
 
+    public GameView (Game game, bool secondary) {
+        Object (game: game, secondary: secondary);
+    }
+
     construct {
         focusable = true;
 
         overflow = HIDDEN;
 
-        display = new GLDisplay ();
-        bind_property ("runner",       display, "runner",       SYNC_CREATE);
-        bind_property ("secondary",    display, "secondary",    SYNC_CREATE);
+        display = new GLDisplay (game, secondary);
+        bind_property ("runner", display, "runner", SYNC_CREATE);
 
         var offload = new Gtk.GraphicsOffload (display);
         // FIXME: offload.black_background = true; once vapi updates

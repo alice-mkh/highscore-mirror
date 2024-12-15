@@ -7,7 +7,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     [GtkChild]
     private unowned FullscreenView fullscreen_view;
     [GtkChild]
-    private unowned GameView view;
+    private unowned Gtk.Overlay main_overlay;
     [GtkChild]
     private unowned ErrorPage error_page;
     [GtkChild]
@@ -20,6 +20,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     private unowned OverlayMenuProxy menu_proxy;
     [GtkChild]
     private unowned Gtk.Stack header_stack;
+
+    private GameView view;
 
     public unowned DisplayPage page { get; construct; }
     public string view_title { get; set; }
@@ -65,6 +67,15 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
                 }
             }
         }
+
+        view = new GameView (page.game, true);
+        main_overlay.child = view;
+
+        view.bind_property ("top-inset",    loading_revealer, "margin-top",    SYNC_CREATE);
+        view.bind_property ("bottom-inset", loading_revealer, "margin-bottom", SYNC_CREATE);
+
+        view.bind_property ("top-inset",    menu_revealer, "margin-top",    SYNC_CREATE);
+        view.bind_property ("bottom-inset", menu_revealer, "margin-bottom", SYNC_CREATE);
 
         runner = page.runner;
         view.runner = runner;

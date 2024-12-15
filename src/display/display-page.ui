@@ -223,17 +223,12 @@
                               </object>
                             </child>
                             <property name="content">
-                              <object class="GtkOverlay">
-                                <property name="child">
-                                  <object class="HighscoreGameView" id="view"/>
-                                </property>
+                              <object class="GtkOverlay" id="main_overlay">
                                 <child type="overlay">
                                   <object class="GtkRevealer" id="loading_revealer">
                                     <property name="can-target">False</property>
                                     <property name="transition-type">crossfade</property>
                                     <property name="transition-duration">200</property>
-                                    <property name="margin-top" bind-source="view" bind-property="top-inset"/>
-                                    <property name="margin-bottom" bind-source="view" bind-property="bottom-inset"/>
                                     <signal name="notify::child-revealed" handler="spinner_revealed_cb"/>
                                     <property name="child">
                                       <object class="AdwBin">
@@ -253,8 +248,6 @@
                                   <object class="GtkRevealer" id="menu_revealer">
                                     <property name="can-focus" bind-source="menu_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
                                     <property name="can-target" bind-source="menu_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
-                                    <property name="margin-top" bind-source="view" bind-property="top-inset"/>
-                                    <property name="margin-bottom" bind-source="view" bind-property="bottom-inset"/>
                                     <property name="transition-type">crossfade</property>
                                     <property name="transition-duration">200</property>
                                     <signal name="notify::child-revealed" handler="menu_revealed_cb"/>

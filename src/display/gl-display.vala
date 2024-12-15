@@ -3,7 +3,8 @@
 using GL;
 
 public class Highscore.GLDisplay : Gtk.GLArea {
-    public bool secondary { get; set; }
+    public Game game { get; construct; }
+    public bool secondary { get; construct; }
 
     public int top_inset { get; set; }
     public int bottom_inset { get; set; }
@@ -24,8 +25,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                 runner.disconnect (load_id);
                 load_id = 0;
-
-                game_settings = null;
             }
 
             _runner = value;
@@ -68,9 +67,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 }
 
                 update_dmabuf ();
-
-                game_settings = new GameSettings (runner.game).get_common ();
-                game_settings.bind ("interframe-blending", this, "interframe-blending", GET);
             }
 
             queue_render ();
@@ -159,8 +155,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private ulong load_id;
     private ulong screen_layout_id;
 
-    private Settings settings;
-    private Settings game_settings;
+    private GameSettings settings;
 
     private bool filter_changed;
     private bool platform_filter_changed;
@@ -179,10 +174,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private uint frame_number;
     private uint last_frame_number;
 
-    construct {
-        settings = new Settings ("app.drey.Highscore");
+    public GLDisplay (Game game, bool secondary) {
+        Object (game: game, secondary: secondary);
+    }
 
-        settings.bind ("video-filter", this, "video-filter-name", GET);
+    construct {
+        settings = new GameSettings (game);
+
+        settings.bind_property ("interframe-blending", this, "interframe-blending", SYNC_CREATE);
+        settings.bind_property ("video-filter", this, "video-filter-name", SYNC_CREATE);
 
         notify["video-filter-name"].connect (update_filter);
         notify["interframe-blending"].connect (() => {

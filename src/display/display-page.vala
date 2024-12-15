@@ -21,7 +21,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     [GtkChild]
     private unowned FullscreenView fullscreen_view;
     [GtkChild]
-    private unowned GameView view;
+    private unowned Gtk.Overlay main_overlay;
     [GtkChild]
     private unowned Adw.Bin platform_area;
     [GtkChild]
@@ -47,6 +47,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     public bool loading { get; set; }
 
+    private GameView view;
+
     private SecondaryWindow? secondary_window;
 
     private Settings settings;
@@ -68,6 +70,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     construct {
+        view = new GameView (game, false);
+        main_overlay.child = view;
+
+        view.bind_property ("top-inset",    loading_revealer, "margin-top",    SYNC_CREATE);
+        view.bind_property ("bottom-inset", loading_revealer, "margin-bottom", SYNC_CREATE);
+
+        view.bind_property ("top-inset",    menu_revealer, "margin-top",    SYNC_CREATE);
+        view.bind_property ("bottom-inset", menu_revealer, "margin-bottom", SYNC_CREATE);
+
         settings = new Settings ("app.drey.Highscore");
 
         settings.changed["pause-when-inactive"].connect (() => {

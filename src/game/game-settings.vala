@@ -5,6 +5,12 @@ public class Highscore.GameSettings : Object {
 
     private SettingsBackend backend;
 
+    private Settings settings;
+    private Settings game_settings;
+
+    public string video_filter { get; private set; }
+    public bool interframe_blending { get; private set; }
+
     public GameSettings (Game game) {
         Object (game: game);
     }
@@ -26,6 +32,18 @@ public class Highscore.GameSettings : Object {
             "/app/drey/Highscore/game/",
             "common"
         );
+
+        settings = new Settings ("app.drey.Highscore");
+
+        game_settings = new Settings.with_backend (
+            "app.drey.Highscore.game", backend
+        );
+
+        settings.changed["video-filter"].connect (update_video_filter);
+        game_settings.changed["interframe-blending"].connect (update_interframe_blending);
+
+        update_video_filter ();
+        update_interframe_blending ();
     }
 
     private File get_settings_dir () {
@@ -36,9 +54,7 @@ public class Highscore.GameSettings : Object {
     }
 
     public Settings get_common () {
-        return new Settings.with_backend (
-            "app.drey.Highscore.game", backend
-        );
+        return game_settings;
     }
 
     public Settings? get_platform () {
@@ -61,5 +77,13 @@ public class Highscore.GameSettings : Object {
         var schema = @"app.drey.Highscore.game.platforms.$id";
 
         return new Settings.with_backend (schema, backend);
+    }
+
+    private void update_video_filter () {
+        video_filter = settings.get_string ("video-filter");
+    }
+
+    private void update_interframe_blending () {
+        interframe_blending = game_settings.get_boolean ("interframe-blending");
     }
 }
