@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/app/drey/Highscore/gamepad/gamepad-hint-bar.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/input/gamepad/gamepad-hint-bar.ui")]
 public class Highscore.GamepadHintBar : Adw.Bin {
     [GtkChild]
     private unowned Gtk.ActionBar action_bar;

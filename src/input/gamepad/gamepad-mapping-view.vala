@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/app/drey/Highscore/gamepad/gamepad-mapping-view.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/input/gamepad/gamepad-mapping-view.ui")]
 public class Highscore.GamepadMappingView : Adw.Bin {
     public Gamepad? gamepad { get; set; }
     public GamepadType gamepad_type { get; set; }

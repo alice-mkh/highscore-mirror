@@ -544,7 +544,7 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
     }
 }
 
-[GtkTemplate (ui = "/app/drey/Highscore/gamepad/gamepad-mapping-preview.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/input/gamepad/gamepad-mapping-preview.ui")]
 public class Highscore.GamepadMappingPreview : Adw.Bin {
     public Game game { get; construct; }
     public Gamepad gamepad { get; construct; }

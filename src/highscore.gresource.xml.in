@@ -120,21 +120,21 @@
     <file>display/display.css</file>
     <file>display/display-hc.css</file>
 
-    <file preprocess="xml-stripblanks">gamepad/layouts/8bitdo.svg</file>
-    <file preprocess="xml-stripblanks">gamepad/layouts/dualshock4.svg</file>
-    <file preprocess="xml-stripblanks">gamepad/layouts/steam-deck.svg</file>
-    <file preprocess="xml-stripblanks">gamepad/layouts/switch-pro.svg</file>
-    <file preprocess="xml-stripblanks">gamepad/layouts/xbox-360.svg</file>
-    <file preprocess="xml-stripblanks">gamepad/layouts/xbox-one.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/layouts/8bitdo.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/layouts/dualshock4.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/layouts/steam-deck.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/layouts/switch-pro.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/layouts/xbox-360.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/layouts/xbox-one.svg</file>
 
-    <file preprocess="xml-stripblanks">gamepad/gamepad-hint-bar.ui</file>
-    <file preprocess="xml-stripblanks">gamepad/gamepad-mapping-preview.ui</file>
-    <file preprocess="xml-stripblanks">gamepad/gamepad-mapping-view.ui</file>
-    <file>gamepad/gamepad.css</file>
+    <file preprocess="xml-stripblanks">input/gamepad/gamepad-hint-bar.ui</file>
+    <file preprocess="xml-stripblanks">input/gamepad/gamepad-mapping-preview.ui</file>
+    <file preprocess="xml-stripblanks">input/gamepad/gamepad-mapping-view.ui</file>
+    <file>input/gamepad/gamepad.css</file>
 
-    <file preprocess="xml-stripblanks">keyboard/keyboard-hint-bar.ui</file>
-    <file preprocess="xml-stripblanks">keyboard/keyboard-mapping-preview.ui</file>
-    <file>keyboard/keyboard.css</file>
+    <file preprocess="xml-stripblanks">input/keyboard/keyboard-hint-bar.ui</file>
+    <file preprocess="xml-stripblanks">input/keyboard/keyboard-mapping-preview.ui</file>
+    <file>input/keyboard/keyboard.css</file>
 
     <file preprocess="xml-stripblanks">library/library-grid-item.ui</file>
     <file preprocess="xml-stripblanks">library/library-page.ui</file>
