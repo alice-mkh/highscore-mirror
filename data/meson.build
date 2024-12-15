@@ -65,17 +65,6 @@ if appstreamcli.found()
   )
 endif
 
-install_data('app.drey.Highscore.gschema.xml',
-  install_dir: datadir / 'glib-2.0'/ 'schemas'
-)
-
-compile_schemas = find_program('glib-compile-schemas', required: false)
-if compile_schemas.found()
-  test('Validate schema file',
-       compile_schemas,
-       args: ['--strict', '--dry-run', meson.current_source_dir()])
-endif
-
 service_conf = configuration_data()
 service_conf.set('appid', application_id)
 service_conf.set('bindir', bindir)
@@ -92,4 +81,4 @@ install_subdir('overlays',
 
 subdir('filters')
 subdir('icons')
-subdir('platforms')
+subdir('schemas')
