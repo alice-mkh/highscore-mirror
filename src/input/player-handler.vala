@@ -448,7 +448,7 @@ public class Highscore.PlayerHandler {
                         }
                     }
 
-                    touch_handlers[control_desc.element] = handler;
+                    touch_handlers[element] = handler;
                 }
             }
         }
@@ -636,6 +636,8 @@ public class Highscore.PlayerHandler {
 
         var handler = touch_handlers[element];
         if (handler == null)
+            handler = touch_handlers[parts[0]];
+        if (handler == null)
             return;
 
         var qualifier = parts.length > 1 ? parts[1] : null;
@@ -647,6 +649,8 @@ public class Highscore.PlayerHandler {
         var parts = element.split (":", 2);
 
         var handler = touch_handlers[element];
+        if (handler == null)
+            handler = touch_handlers[parts[0]];
         if (handler == null)
             return;
 
