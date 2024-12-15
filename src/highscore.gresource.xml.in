@@ -165,6 +165,7 @@
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>
     <file>platforms/virtual-boy/virtual-boy.glsl</file>
     <file>platforms/wonderswan/wonderswan.css</file>
+    <file>platforms/wonderswan/wonderswan.glsl</file>
 
     <file preprocess="xml-stripblanks">preferences/preferences-dialog.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-firmware-page.ui</file>
