@@ -1,0 +1,126 @@
+[Metadata]
+Name=Atari 2600 (Driving)
+Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
+
+[Control button]
+Hitbox=round
+
+
+
+# Phones (Landscape, e.g. 720x360)
+[Layout landscape]
+Path=atari-2600-paddle.svg
+Planes=left;right;
+
+[Plane left]
+XAlign=0.0
+YAlign=0.8
+Controls=knob:left;knob:right;select;tv-type;
+
+[Plane right]
+XAlign=1.0
+YAlign=0.8
+Controls=button;reset;left-difficulty;right-difficulty;
+Decorations=difficulty-label;
+
+
+
+# Phones with notch (Landscape, e.g. 760x360)
+[Layout landscape-notch]
+Condition=min-width: 730px
+Path=atari-2600-paddle.svg
+Planes=left-notch;right-notch;
+
+[Plane left-notch]
+XAlign=0.0
+YAlign=0.8
+Controls=knob:left;knob:right;select;tv-type;
+
+[Plane right-notch]
+XAlign=1.0
+YAlign=0.8
+Controls=button;reset;left-difficulty;right-difficulty;
+Decorations=difficulty-label;
+
+
+
+# Phones (portrait, e.g. 360x720)
+[Layout portrait]
+Condition=min-height: 400px and max-aspect-ratio: 3/4
+Path=atari-2600-paddle.svg
+Planes=bottom;
+BottomInsetPlane=bottom
+Suffix=-portrait
+
+[Plane portrait:bottom]
+YAlign=1.0
+Controls=knob:left;knob:right;button;select;reset;tv-type;left-difficulty;right-difficulty;
+Decorations=difficulty-label;
+
+
+
+# Phones with notch (portrait, e.g. 360x760)
+[Layout portrait-tall]
+Condition=min-height: 400px and max-aspect-ratio: 360/650
+Path=atari-2600-paddle.svg
+Planes=bottom-tall;
+BottomInsetPlane=bottom-tall
+Suffix=-portrait
+
+[Plane bottom-tall]
+YAlign=1.0
+Controls=knob:left;knob:right;button;select;reset;tv-type;left-difficulty;right-difficulty;
+Decorations=difficulty-label;
+
+
+
+# 16:10 tablets (portrait)
+[Layout portrait-large]
+Condition=min-height: 400px and min-width: 500px and min-aspect-ratio: 9/16
+Path=atari-2600-paddle.svg
+Planes=bottom;
+BottomInsetPlane=bottom
+Suffix=-wide
+
+[Plane portrait-large:bottom]
+YAlign=1.0
+MinScale=0.5
+Controls=knob:left;knob:right;button;select;reset;tv-type;left-difficulty;right-difficulty;
+Decorations=difficulty-label;
+
+
+
+# 4:3 tablets (portrait)
+[Layout portrait-large-short]
+Condition=min-height: 400px and min-width: 500px and min-aspect-ratio: 3/4
+Path=atari-2600-paddle.svg
+Planes=bottom-short;
+BottomInsetPlane=bottom-short
+Suffix=-wide
+
+[Plane bottom-short]
+YAlign=1.0
+MinScale=0.5
+Controls=knob:left;knob:right;button;select;reset;tv-type;left-difficulty;right-difficulty;
+Decorations=difficulty-label;
+
+
+
+# Tablets (Landscape)
+[Layout landscape-large]
+Condition=min-height: 400px and min-width: 600px and min-aspect-ratio: 4/3
+Path=atari-2600-paddle.svg
+Planes=left;right;
+
+[Plane landscape-large:left]
+XAlign=0.0
+YAlign=1.0
+MaxScale=1.6
+Controls=knob:left;knob:right;select;tv-type;
+
+[Plane landscape-large:right]
+XAlign=1.0
+YAlign=1.0
+MaxScale=1.6
+Controls=button;reset;left-difficulty;right-difficulty;
+Decorations=difficulty-label;
