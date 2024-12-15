@@ -85,8 +85,6 @@ highscore_sources = [
   'library/library-model.vala',
   'library/library-page.vala',
   'library/library-utils.vala',
-  'library/platform-properties.vala',
-  'library/properties-dialog.vala',
 
   'overlay-controls/overlay-button.vala',
   'overlay-controls/overlay-control.vala',
@@ -266,6 +264,9 @@ highscore_sources = [
   'preferences/preferences-general-page.vala',
   'preferences/preferences-input-page.vala',
   'preferences/preferences-page.vala',
+
+  'properties/platform-properties.vala',
+  'properties/properties-dialog.vala',
 
   'runner/layouts/focus-layout.vala',
   'runner/layouts/horizontal-layout.vala',

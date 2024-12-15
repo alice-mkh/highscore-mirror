@@ -33,8 +33,6 @@ src/library/game-loader.vala
 src/library/library-grid-item.ui
 src/library/library-page.ui
 src/library/library-page.vala
-src/library/properties-dialog.ui
-src/library/properties-dialog.vala
 src/platforms/atari-2600/atari-2600-controls.vala
 src/platforms/atari-2600/atari-2600-switch-menu.ui
 src/platforms/atari-7800/atari-7800-controls.vala
@@ -91,6 +89,8 @@ src/preferences/preferences-general-page.ui
 src/preferences/preferences-general-page.vala
 src/preferences/preferences-input-page.ui
 src/preferences/preferences-input-page.vala
+src/properties/properties-dialog.ui
+src/properties/properties-dialog.vala
 src/runner/input/rotary-direction.vala
 src/snapshot/snapshot-list.ui
 src/snapshot/snapshot-manager.vala
