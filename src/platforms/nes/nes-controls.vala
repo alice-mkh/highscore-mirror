@@ -127,6 +127,8 @@ public class Highscore.Nes.Controls : PlatformControls {
             null
         );
 
+        controller.touch_overlay_name = "nes-paddle";
+
         add_controller (controller);
 
         kbd_mapping = new PlatformKeyboardMapping ();
