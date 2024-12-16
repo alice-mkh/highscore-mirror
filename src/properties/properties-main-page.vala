@@ -7,8 +7,6 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
 
     public bool interframe_blending { get; set; }
 
-    private Settings settings;
-
     public PropertiesMainPage (Game game) {
         Object (game: game);
     }
@@ -19,10 +17,6 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
         if (platform_props != null)
             main_box.append (platform_props);
 
-        settings = new GameSettings (game).get_common ();
-
-        settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
-
         action_set_enabled (
             "game.remove-custom-cover",
             Library.get_instance ().has_cover_override (game)
@@ -30,6 +24,12 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
     }
 
     static construct {
+        install_action ("properties.video", null, widget => {
+            var self = widget as PropertiesMainPage;
+
+            self.push_page (new PropertiesVideoPage (self.game));
+        });
+
         install_action ("game.edit-title", null, widget => {
             var self = widget as PropertiesMainPage;
             self.edit_title.begin ();

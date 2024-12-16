@@ -154,10 +154,17 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSwitchRow">
-                            <property name="title" translatable="yes">Blend Frames</property>
-                            <property name="subtitle" translatable="yes">Simulate screen ghosting to reduce flicker</property>
-                            <property name="active" bind-source="HighscorePropertiesMainPage" bind-property="interframe-blending" bind-flags="bidirectional"/>
+                          <object class="AdwActionRow">
+                            <property name="title" translatable="yes">_Video</property>
+                            <property name="use-underline">True</property>
+                            <property name="activatable">True</property>
+                            <property name="action-name">properties.video</property>
+                            <child>
+                              <object class="GtkImage">
+                                <property name="icon-name">go-next-symbolic</property>
+                                <property name="accessible-role">presentation</property>
+                              </object>
+                            </child>
                           </object>
                         </child>
                       </object>
