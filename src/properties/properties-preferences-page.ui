@@ -2,13 +2,13 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
-  <template class="HighscorePropertiesVideoPage" parent="HighscorePropertiesPage">
+  <template class="HighscorePropertiesPreferencesPage" parent="HighscorePropertiesPage">
     <binding name="video-filter">
       <lookup name="id" type="HighscoreVideoFilterModelItem">
         <lookup name="selected-item">video_filter_row</lookup>
       </lookup>
     </binding>
-    <property name="title" translatable="yes">Video</property>
+    <property name="title" translatable="yes">Preferences</property>
     <property name="child">
       <object class="AdwToolbarView">
         <child type="top">
@@ -40,6 +40,7 @@
                     </child>
                     <child>
                       <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Video</property>
                         <child>
                           <object class="AdwComboRow" id="video_filter_row">
                             <property name="title" translatable="yes">_Filter</property>
@@ -77,7 +78,7 @@
                             <property name="title" translatable="yes">_Blend Frames</property>
                             <property name="use-underline">True</property>
                             <property name="subtitle" translatable="yes">Simulate screen ghosting to reduce flicker</property>
-                            <property name="active" bind-source="HighscorePropertiesVideoPage" bind-property="interframe-blending" bind-flags="bidirectional"/>
+                            <property name="active" bind-source="HighscorePropertiesPreferencesPage" bind-property="interframe-blending" bind-flags="bidirectional"/>
                           </object>
                         </child>
                       </object>

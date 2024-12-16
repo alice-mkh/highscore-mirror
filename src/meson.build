@@ -269,7 +269,7 @@ highscore_sources = [
   'properties/properties-dialog.vala',
   'properties/properties-main-page.vala',
   'properties/properties-page.vala',
-  'properties/properties-video-page.vala',
+  'properties/properties-preferences-page.vala',
 
   'runner/layouts/focus-layout.vala',
   'runner/layouts/horizontal-layout.vala',

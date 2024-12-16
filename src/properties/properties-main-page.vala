@@ -24,10 +24,10 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
     }
 
     static construct {
-        install_action ("properties.video", null, widget => {
+        install_action ("properties.preferences", null, widget => {
             var self = widget as PropertiesMainPage;
 
-            self.push_page (new PropertiesVideoPage (self.game));
+            self.push_page (new PropertiesPreferencesPage (self.game));
         });
 
         install_action ("game.edit-title", null, widget => {
@@ -68,7 +68,7 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
             text = initial_title,
         };
 
-        var reset_button = new Gtk.Button.from_icon_name ("document-revert-symbolic") {
+        var reset_button = new Gtk.Button.from_icon_name ("edit-undo-symbolic") {
             tooltip_text = _("Reset title"),
             valign = CENTER,
             sensitive = initial_title != game.default_title,
