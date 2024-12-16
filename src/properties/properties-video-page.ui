@@ -3,6 +3,11 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="HighscorePropertiesVideoPage" parent="HighscorePropertiesPage">
+    <binding name="video-filter">
+      <lookup name="id" type="HighscoreVideoFilterModelItem">
+        <lookup name="selected-item">video_filter_row</lookup>
+      </lookup>
+    </binding>
     <property name="title" translatable="yes">Video</property>
     <property name="child">
       <object class="AdwToolbarView">
@@ -24,10 +29,53 @@
                     <property name="margin-bottom">24</property>
                     <property name="spacing">24</property>
                     <child>
+                      <object class="GtkLabel" id="description">
+                        <property name="wrap">True</property>
+                        <property name="wrap-mode">word-char</property>
+                        <property name="xalign">0</property>
+                        <style>
+                          <class name="dimmed"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
                       <object class="AdwPreferencesGroup">
                         <child>
+                          <object class="AdwComboRow" id="video_filter_row">
+                            <property name="title" translatable="yes">_Filter</property>
+                            <property name="use-underline">True</property>
+                            <property name="expression">
+                              <lookup name="name" type="HighscoreVideoFilterModelItem"/>
+                            </property>
+                            <property name="model">
+                              <object class="HighscoreVideoFilterModel" id="video_filter_model">
+                                <property name="show-default">True</property>
+                              </object>
+                            </property>
+                            <property name="header-factory">
+                              <object class="GtkBuilderListItemFactory">
+                                <property name="bytes"><![CDATA[
+                                  <?xml version="1.0" encoding="UTF-8"?>
+                                  <interface>
+                                    <template class="GtkListHeader">
+                                      <property name="child">
+                                        <object class="GtkSeparator">
+                                          <binding name="visible">
+                                            <lookup name="start">GtkListHeader</lookup>
+                                          </binding>
+                                        </object>
+                                      </property>
+                                    </template>
+                                  </interface>
+                                ]]></property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
                           <object class="AdwSwitchRow">
-                            <property name="title" translatable="yes">Blend Frames</property>
+                            <property name="title" translatable="yes">_Blend Frames</property>
+                            <property name="use-underline">True</property>
                             <property name="subtitle" translatable="yes">Simulate screen ghosting to reduce flicker</property>
                             <property name="active" bind-source="HighscorePropertiesVideoPage" bind-property="interframe-blending" bind-flags="bidirectional"/>
                           </object>

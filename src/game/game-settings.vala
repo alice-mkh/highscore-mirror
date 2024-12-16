@@ -40,6 +40,8 @@ public class Highscore.GameSettings : Object {
         );
 
         settings.changed["video-filter"].connect (update_video_filter);
+
+        game_settings.changed["video-filter"].connect (update_video_filter);
         game_settings.changed["interframe-blending"].connect (update_interframe_blending);
 
         update_video_filter ();
@@ -80,7 +82,12 @@ public class Highscore.GameSettings : Object {
     }
 
     private void update_video_filter () {
-        video_filter = settings.get_string ("video-filter");
+        var local = game_settings.get_string ("video-filter");
+
+        if (local == "")
+            video_filter = settings.get_string ("video-filter");
+        else
+            video_filter = local;
     }
 
     private void update_interframe_blending () {

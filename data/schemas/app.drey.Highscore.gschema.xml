@@ -65,6 +65,11 @@
     </key>
   </schema>
   <schema id="app.drey.Highscore.game" path="/app/drey/Highscore/game/">
+    <key name="video-filter" type="s">
+      <default>''</default>
+      <summary>Video Filter</summary>
+      <description>The filter used for the games.</description>
+    </key>
     <key name="interframe-blending" type="b">
       <default>false</default>
       <summary>Interframe Blending</summary>

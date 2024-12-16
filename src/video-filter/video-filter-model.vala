@@ -15,10 +15,19 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
     private ListStore data;
     private int n_internal_filters;
 
+    public bool show_default { get; construct; default = false; }
+
+    public VideoFilterModel (bool show_default) {
+        Object (show_default: show_default);
+    }
+
     construct {
         var register = VideoFilterRegister.get_instance ();
 
         data = new ListStore (typeof (Item));
+
+        if (show_default)
+            data.append (new Item ("", _("Use Default")));
 
         data.append (new Item ("antialiased", _("Anti-Aliased")));
         data.append (new Item ("sharp",       _("Sharp")));
@@ -26,7 +35,10 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
         data.append (new Item ("smooth",      _("Smooth")));
         data.append (new Item ("accurate",    _("Accurate")));
 
-        assert (data.get_n_items () == N_BUILTIN);
+        if (show_default)
+            assert (data.get_n_items () == N_BUILTIN + 1);
+        else
+            assert (data.get_n_items () == N_BUILTIN);
 
         if (FILTERS in Debug.get_flags ()) {
             var internal_filters = register.get_internal_filters ();
@@ -56,19 +68,27 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
     }
 
     public void get_section (uint position, out uint start, out uint end) {
-        if (position < N_BUILTIN) {
+        if (show_default && position == 0) {
             start = 0;
-            end = N_BUILTIN;
+            end = 1;
             return;
         }
 
-        if (position < n_internal_filters + N_BUILTIN) {
-            start = N_BUILTIN;
-            end = n_internal_filters + N_BUILTIN;
+        int builtin_start = show_default ? 1 : 0;
+
+        if (position < N_BUILTIN + builtin_start) {
+            start = builtin_start;
+            end = builtin_start + N_BUILTIN;
             return;
         }
 
-        start = n_internal_filters + N_BUILTIN;
+        if (position < n_internal_filters + N_BUILTIN + builtin_start) {
+            start = builtin_start + N_BUILTIN;
+            end = builtin_start + n_internal_filters + N_BUILTIN;
+            return;
+        }
+
+        start = builtin_start + n_internal_filters + N_BUILTIN;
         end = get_n_items ();
     }
 
