@@ -74,11 +74,13 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSwitchRow">
+                          <object class="HighscoreResetSwitchRow">
                             <property name="title" translatable="yes">_Blend Frames</property>
                             <property name="use-underline">True</property>
                             <property name="subtitle" translatable="yes">Simulate screen ghosting to reduce flicker</property>
                             <property name="active" bind-source="HighscorePropertiesPreferencesPage" bind-property="interframe-blending" bind-flags="bidirectional"/>
+                            <property name="modified" bind-source="HighscorePropertiesPreferencesPage" bind-property="interframe-blending-modified" bind-flags="bidirectional"/>
+                            <signal name="reset" handler="reset_interframe_blending"/>
                           </object>
                         </child>
                       </object>

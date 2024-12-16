@@ -11,27 +11,43 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
 
     public string video_filter { get; set; }
     public bool interframe_blending { get; set; }
+    public bool interframe_blending_modified { get; set; }
 
     private GameSettings game_settings;
-    private Settings settings;
 
     public PropertiesPreferencesPage (Game game) {
         Object (game: game);
     }
 
     construct {
-        game_settings = new GameSettings (game);
-        settings = game_settings.get_common ();
+        description.label = _("Change preferences for %s").printf (game.title);
 
-        settings.bind ("video-filter", this, "video-filter", DEFAULT);
-        settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
+        game_settings = new GameSettings (game);
+
+        game_settings.bind_property (
+            "local-video-filter", this,
+            "video-filter", SYNC_CREATE | BIDIRECTIONAL
+        );
+
+        game_settings.bind_property (
+            "interframe-blending-modified", this,
+            "interframe-blending-modified", SYNC_CREATE
+        );
+
+        game_settings.bind_property (
+            "interframe-blending", this,
+            "interframe-blending", SYNC_CREATE | BIDIRECTIONAL
+        );
 
         video_filter_row.selected = video_filter_model.find_by_id (video_filter);
 
         notify["video-filter"].connect (() => {
             video_filter_row.selected = video_filter_model.find_by_id (video_filter);
         });
+    }
 
-        description.label = _("Change preferences for %s").printf (game.title);
+    [GtkCallback]
+    private void reset_interframe_blending () {
+        game_settings.reset_interframe_blending ();
     }
 }

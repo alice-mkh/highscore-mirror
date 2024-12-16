@@ -96,6 +96,14 @@
                 </property>
               </object>
             </child>
+            <child>
+              <object class="AdwSwitchRow">
+                <property name="title" translatable="yes">_Blend Frames</property>
+                <property name="use-underline">True</property>
+                <property name="subtitle" translatable="yes">Simulate screen ghosting to reduce flicker</property>
+                <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="interframe-blending" bind-flags="bidirectional"/>
+              </object>
+            </child>
           </object>
         </child>
       </object>

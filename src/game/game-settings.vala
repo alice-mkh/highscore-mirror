@@ -8,8 +8,38 @@ public class Highscore.GameSettings : Object {
     private Settings settings;
     private Settings game_settings;
 
-    public string video_filter { get; private set; }
-    public bool interframe_blending { get; private set; }
+    public string video_filter {
+        owned get {
+            var local = local_video_filter;
+            if (local != "")
+                return local;
+
+            return settings.get_string ("video-filter");
+        }
+    }
+
+    public string local_video_filter {
+        owned get {
+            return game_settings.get_string ("video-filter");
+        }
+        set {
+            game_settings.set_string ("video-filter", value);
+        }
+    }
+
+    public bool interframe_blending {
+        get {
+            if (interframe_blending_modified)
+                return game_settings.get_boolean ("interframe-blending");
+
+            return settings.get_boolean ("interframe-blending");
+        }
+        set {
+            game_settings.set_boolean ("interframe-blending", value);
+        }
+    }
+
+    public bool interframe_blending_modified { get; private set; }
 
     public GameSettings (Game game) {
         Object (game: game);
@@ -40,6 +70,7 @@ public class Highscore.GameSettings : Object {
         );
 
         settings.changed["video-filter"].connect (update_video_filter);
+        settings.changed["interframe-blending"].connect (update_interframe_blending);
 
         game_settings.changed["video-filter"].connect (update_video_filter);
         game_settings.changed["interframe-blending"].connect (update_interframe_blending);
@@ -53,10 +84,6 @@ public class Highscore.GameSettings : Object {
         var save_dir_path = Path.build_filename (data_dir, "highscore", "settings");
 
         return File.new_for_path (save_dir_path);
-    }
-
-    public Settings get_common () {
-        return game_settings;
     }
 
     public Settings? get_platform () {
@@ -82,15 +109,16 @@ public class Highscore.GameSettings : Object {
     }
 
     private void update_video_filter () {
-        var local = game_settings.get_string ("video-filter");
-
-        if (local == "")
-            video_filter = settings.get_string ("video-filter");
-        else
-            video_filter = local;
+        notify_property ("video-filter");
     }
 
     private void update_interframe_blending () {
-        interframe_blending = game_settings.get_boolean ("interframe-blending");
+        interframe_blending_modified = game_settings.get_user_value ("interframe-blending") != null;
+
+        notify_property ("interframe-blending");
+    }
+
+    public void reset_interframe_blending () {
+        game_settings.reset ("interframe-blending");
     }
 }
