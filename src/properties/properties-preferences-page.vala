@@ -9,7 +9,11 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     [GtkChild]
     private unowned VideoFilterModel video_filter_model;
 
+    public bool load_state_on_startup { get; set; }
+    public bool load_state_on_startup_modified { get; set; }
+
     public string video_filter { get; set; }
+
     public bool interframe_blending { get; set; }
     public bool interframe_blending_modified { get; set; }
 
@@ -25,13 +29,18 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         game_settings = new GameSettings (game);
 
         game_settings.bind_property (
-            "local-video-filter", this,
-            "video-filter", SYNC_CREATE | BIDIRECTIONAL
+            "load-state-on-startup", this,
+            "load-state-on-startup", SYNC_CREATE | BIDIRECTIONAL
         );
 
         game_settings.bind_property (
-            "interframe-blending-modified", this,
-            "interframe-blending-modified", SYNC_CREATE
+            "load-state-on-startup-modified", this,
+            "load-state-on-startup-modified", SYNC_CREATE
+        );
+
+        game_settings.bind_property (
+            "local-video-filter", this,
+            "video-filter", SYNC_CREATE | BIDIRECTIONAL
         );
 
         game_settings.bind_property (
@@ -39,11 +48,21 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             "interframe-blending", SYNC_CREATE | BIDIRECTIONAL
         );
 
+        game_settings.bind_property (
+            "interframe-blending-modified", this,
+            "interframe-blending-modified", SYNC_CREATE
+        );
+
         video_filter_row.selected = video_filter_model.find_by_id (video_filter);
 
         notify["video-filter"].connect (() => {
             video_filter_row.selected = video_filter_model.find_by_id (video_filter);
         });
+    }
+
+    [GtkCallback]
+    private void reset_load_state_on_startup () {
+        game_settings.reset_load_state_on_startup ();
     }
 
     [GtkCallback]

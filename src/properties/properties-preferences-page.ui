@@ -40,6 +40,19 @@
                     </child>
                     <child>
                       <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Game</property>
+                        <child>
+                          <object class="HighscoreResetSwitchRow">
+                            <property name="title" translatable="yes">Load State on Startup</property>
+                            <property name="active" bind-source="HighscorePropertiesPreferencesPage" bind-property="load-state-on-startup" bind-flags="bidirectional"/>
+                            <property name="modified" bind-source="HighscorePropertiesPreferencesPage" bind-property="load-state-on-startup-modified" bind-flags="bidirectional"/>
+                            <signal name="reset" handler="reset_load_state_on_startup"/>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
                         <property name="title" translatable="yes">Video</property>
                         <child>
                           <object class="AdwComboRow" id="video_filter_row">

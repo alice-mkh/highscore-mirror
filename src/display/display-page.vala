@@ -488,7 +488,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             critical ("Failed to update last played: %s", e.message);
         }
 
-        bool load_state = settings.get_boolean ("load-state-on-startup");
+        var game_settings = new GameSettings (game);
+        bool load_state = game_settings.load_state_on_startup;
 
         var core = CoreRegister.get_register ().get_core_for_platform (
             game.platform

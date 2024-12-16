@@ -82,8 +82,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         view.clear_snapshot (false);
 
         if (page.loading) {
-            var settings = new Settings ("app.drey.Highscore");
-            bool load_state = settings.get_boolean ("load-state-on-startup");
+            var game_settings = new GameSettings (page.game);
+            bool load_state = game_settings.load_state_on_startup;
             var snapshot = runner.initial_snapshot;
 
             loading = true;

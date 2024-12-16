@@ -8,6 +8,20 @@ public class Highscore.GameSettings : Object {
     private Settings settings;
     private Settings game_settings;
 
+    public bool load_state_on_startup {
+        get {
+            if (load_state_on_startup_modified)
+                return game_settings.get_boolean ("load-state-on-startup");
+
+            return settings.get_boolean ("load-state-on-startup");
+        }
+        set {
+            game_settings.set_boolean ("load-state-on-startup", value);
+        }
+    }
+
+    public bool load_state_on_startup_modified { get; private set; }
+
     public string video_filter {
         owned get {
             var local = local_video_filter;
@@ -69,12 +83,15 @@ public class Highscore.GameSettings : Object {
             "app.drey.Highscore.game", backend
         );
 
+        settings.changed["load-state-on-startup"].connect (update_load_state_on_startup);
         settings.changed["video-filter"].connect (update_video_filter);
         settings.changed["interframe-blending"].connect (update_interframe_blending);
 
+        game_settings.changed["load-state-on-startup"].connect (update_load_state_on_startup);
         game_settings.changed["video-filter"].connect (update_video_filter);
         game_settings.changed["interframe-blending"].connect (update_interframe_blending);
 
+        update_load_state_on_startup ();
         update_video_filter ();
         update_interframe_blending ();
     }
@@ -108,6 +125,12 @@ public class Highscore.GameSettings : Object {
         return new Settings.with_backend (schema, backend);
     }
 
+    private void update_load_state_on_startup () {
+        load_state_on_startup_modified = game_settings.get_user_value ("load-state-on-startup") != null;
+
+        notify_property ("load-state-on-startup");
+    }
+
     private void update_video_filter () {
         notify_property ("video-filter");
     }
@@ -116,6 +139,10 @@ public class Highscore.GameSettings : Object {
         interframe_blending_modified = game_settings.get_user_value ("interframe-blending") != null;
 
         notify_property ("interframe-blending");
+    }
+
+    public void reset_load_state_on_startup () {
+        game_settings.reset ("load-state-on-startup");
     }
 
     public void reset_interframe_blending () {
