@@ -2,12 +2,10 @@
 
 public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
     public bool rotated { get; set; }
+    public bool is_accurate { get; set; }
 
-    public string video_filter { get; set; }
-    public bool is_accurate { get; private set; }
-
-    private Settings settings;
-    private Settings game_settings;
+    private GameSettings game_settings;
+    private Settings platform_settings;
 
     construct {
         notify["rotated"].connect (() => {
@@ -19,18 +17,13 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
             layout_changed (true);
         });
 
-        notify["video-filter"].connect (() => {
-            is_accurate = video_filter == "accurate";
-        });
+        game_settings = new GameSettings (game);
+        game_settings.bind_property ("is-accurate-filter", this, "is-accurate", SYNC_CREATE);
+
+        platform_settings = game_settings.get_platform ();
+        platform_settings.bind ("rotated", this, "rotated", GET);
 
         notify["is-accurate"].connect (() => filter_changed ());
-
-        settings = new Settings ("app.drey.Highscore");
-        game_settings = new GameSettings (game).get_platform ();
-
-        game_settings.bind ("rotated", this, "rotated", GET);
-
-        settings.bind ("video-filter", this, "video-filter", GET);
     }
 
     public override string get_filter_path () {

@@ -1,21 +1,15 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.NeoGeoPocket.ScreenSet : Highscore.ScreenSet {
-    public string video_filter { get; set; }
-    public bool is_accurate { get; private set; }
+    public bool is_accurate { get; set; }
 
-    private Settings settings;
+    private GameSettings game_settings;
 
     construct {
-        settings = new Settings ("app.drey.Highscore");
-
-        notify["video-filter"].connect (() => {
-            is_accurate = video_filter == "accurate";
-        });
+        game_settings = new GameSettings (game);
+        game_settings.bind_property ("is-accurate-filter", this, "is-accurate", SYNC_CREATE);
 
         notify["is-accurate"].connect (() => filter_changed ());
-
-        settings.bind ("video-filter", this, "video-filter", GET);
     }
 
     public override string get_filter_path () {

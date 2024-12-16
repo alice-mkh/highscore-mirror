@@ -41,6 +41,12 @@ public class Highscore.GameSettings : Object {
         }
     }
 
+    public bool is_accurate_filter {
+        get {
+            return video_filter == "accurate";
+        }
+    }
+
     public bool interframe_blending {
         get {
             if (interframe_blending_modified)
@@ -133,6 +139,7 @@ public class Highscore.GameSettings : Object {
 
     private void update_video_filter () {
         notify_property ("video-filter");
+        notify_property ("is-accurate-filter");
     }
 
     private void update_interframe_blending () {

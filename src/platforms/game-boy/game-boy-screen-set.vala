@@ -21,19 +21,15 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     public Hs.GameBoyModel model { get; set; }
     public bool sgb_border { get; set; }
 
-    public string video_filter { get; set; }
-    public bool is_accurate { get; private set; }
+    public bool is_accurate { get; set; }
 
-    private Settings settings;
-    private Settings game_settings;
+    private GameSettings game_settings;
+    private Settings platform_settings;
     private Graphene.Vec3 shader_colors[12];
 
     private CustomPalette custom_palette;
 
     construct {
-        settings = new Settings ("app.drey.Highscore");
-        game_settings = new GameSettings (game).get_platform ();
-
         notify["palette"].connect (() => {
             if (custom_palette != null) {
                 custom_palette.changed.disconnect (palette_changed);
@@ -62,16 +58,14 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
             screen_type_changed ();
         });
 
-        notify["video-filter"].connect (() => {
-            is_accurate = video_filter == "accurate";
-        });
+        game_settings = new GameSettings (game);
+        game_settings.bind_property ("is-accurate-filter", this, "is-accurate", SYNC_CREATE);
+
+        platform_settings = game_settings.get_platform ();
+        platform_settings.bind ("palette", this, "palette", DEFAULT);
+        platform_settings.bind ("sgb-border", this, "sgb-border", GET);
 
         notify["is-accurate"].connect (palette_changed);
-
-        settings.bind ("video-filter", this, "video-filter", GET);
-
-        game_settings.bind ("palette", this, "palette", DEFAULT);
-        game_settings.bind ("sgb-border", this, "sgb-border", GET);
 
         if (snapshot != null) {
             var metadata = snapshot.platform_metadata as SnapshotMetadata;
