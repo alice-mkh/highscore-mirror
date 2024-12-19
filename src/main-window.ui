@@ -5,13 +5,17 @@
   <template class="HighscoreMainWindow" parent="AdwApplicationWindow">
     <property name="title" translatable="yes">Highscore</property>
     <property name="content">
-      <object class="AdwNavigationView" id="nav_view">
-        <child>
-          <object class="HighscoreLibraryPage" id="library_page">
-            <property name="tag">library</property>
-            <signal name="game-activated" handler="game_activated_cb"/>
+      <object class="AdwToastOverlay" id="toast_overlay">
+        <property name="child">
+          <object class="AdwNavigationView" id="nav_view">
+            <child>
+              <object class="HighscoreLibraryPage" id="library_page">
+                <property name="tag">library</property>
+                <signal name="game-activated" handler="game_activated_cb"/>
+              </object>
+            </child>
           </object>
-        </child>
+        </property>
       </object>
     </property>
   </template>

@@ -5,9 +5,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private const int AUTOSAVE_DELAY_MS = 5 * 60 * 1000;
 
     public signal void error ();
+    public signal void add_toast (Adw.Toast toast);
 
-    [GtkChild]
-    private unowned Adw.ToastOverlay toast_overlay;
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
@@ -318,7 +317,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             DBusError.strip_remote_error (e);
             critical ("Failed to save the game: %s", e.message);
 
-            toast_overlay.add_toast (new Adw.Toast.format (
+            add_toast (new Adw.Toast.format (
                 _("Failed to save the game: %s"), e.message)
             );
         }
@@ -332,7 +331,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 DBusError.strip_remote_error (e);
                 critical ("Failed to save before loading: %s", e.message);
 
-                toast_overlay.add_toast (new Adw.Toast.format (
+                add_toast (new Adw.Toast.format (
                     _("Failed to save before loading: %s"), e.message)
                 );
             }
@@ -354,7 +353,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             DBusError.strip_remote_error (e);
             critical ("Failed to load snapshot: %s", e.message);
 
-            toast_overlay.add_toast (new Adw.Toast.format (
+            add_toast (new Adw.Toast.format (
                 _("Failed to load snapshot: %s"), e.message)
             );
         }
@@ -603,7 +602,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
                 DBusError.strip_remote_error (e);
                 critical ("Failed to load snapshot: %s", e.message);
 
-                toast_overlay.add_toast (new Adw.Toast.format (
+                add_toast (new Adw.Toast.format (
                     _("Failed to load snapshot: %s"), e.message)
                 );
 

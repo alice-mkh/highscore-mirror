@@ -3,6 +3,8 @@
 [GtkTemplate (ui = "/app/drey/Highscore/main-window.ui")]
 public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
+    private unowned Adw.ToastOverlay toast_overlay;
+    [GtkChild]
     private unowned Adw.NavigationView nav_view;
     [GtkChild]
     private unowned LibraryPage library_page;
@@ -60,6 +62,7 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
             return;
 
         display_page = new DisplayPage (game, false);
+        display_page.add_toast.connect (add_toast);
         display_page.hidden.connect (() => {
             display_page = null;
             title = _("Highscore");
@@ -82,5 +85,9 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
 
     public async void run_game (Game game) {
         yield game_activated_cb (game);
+    }
+
+    private void add_toast (Adw.Toast toast) {
+        toast_overlay.add_toast (toast);
     }
 }
