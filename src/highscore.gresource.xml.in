@@ -196,6 +196,7 @@
     <file>welcome/welcome.css</file>
 
     <file preprocess="xml-stripblanks">widgets/media-switcher.ui</file>
+    <file>widgets/widgets.css</file>
 
     <file preprocess="xml-stripblanks">main-window.ui</file>
     <file preprocess="xml-stripblanks">standalone-window.ui</file>

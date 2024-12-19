@@ -90,7 +90,7 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
         install_action ("firmware.install", null, widget => {
             var self = widget as PreferencesFirmwarePage;
 
-            self.install_firmware.begin ();
+            self.open_and_install_firmware.begin ();
         });
     }
 
@@ -103,7 +103,7 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
         return true;
     }
 
-    private async void install_firmware () {
+    private async void open_and_install_firmware () {
         var root = get_root () as Gtk.Window;
         var dialog = new Gtk.FileDialog ();
         File? file = null;
@@ -122,6 +122,10 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
         if (file == null)
             return;
 
+        yield install_file (file);
+    }
+
+    private async void install_file (File file) {
         Bytes bytes;
 
         try {
@@ -177,5 +181,17 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
         }
 
         show_toast (new Adw.Toast (_("Not a firmware")));
+    }
+
+    private async void install_files (Gdk.FileList list) {
+        foreach (var file in list.get_files ())
+            yield install_file (file);
+    }
+
+    [GtkCallback]
+    private bool firmware_drop_cb (Gdk.FileList list) {
+        install_files.begin (list);
+
+        return true;
     }
 }

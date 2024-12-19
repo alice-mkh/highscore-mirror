@@ -8,6 +8,7 @@
 @import url("preferences/preferences.css");
 @import url("properties/properties.css");
 @import url("welcome/welcome.css");
+@import url("widgets/widgets.css");
 
 @import url("platforms/game-boy/game-boy.css");
 @import url("platforms/wonderswan/wonderswan.css");

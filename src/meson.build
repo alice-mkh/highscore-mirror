@@ -343,6 +343,7 @@ highscore_sources = [
   'welcome/welcome-start-page.vala',
 
   'widgets/context-menu-bin.vala',
+  'widgets/drop-overlay.vala',
   'widgets/fade-in-spinner.vala',
   'widgets/icon-label.vala',
   'widgets/mask-bin.vala',

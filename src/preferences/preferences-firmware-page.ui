@@ -7,7 +7,14 @@
       <object class="AdwToolbarView">
         <property name="reveal-bottom-bars" bind-source="install_button" bind-property="sensitive" bind-flags="sync-create"/>
         <property name="content">
-          <object class="AdwPreferencesPage" id="contents"/>
+          <object class="HighscoreDropOverlay">
+            <property name="icon-name">preferences-firmware-symbolic</property>
+            <property name="title" translatable="yes">Drop Firmware to Install</property>
+            <signal name="drop" handler="firmware_drop_cb"/>
+            <property name="child">
+              <object class="AdwPreferencesPage" id="contents"/>
+            </property>
+          </object>
         </property>
         <child type="bottom">
           <object class="AdwBin">
