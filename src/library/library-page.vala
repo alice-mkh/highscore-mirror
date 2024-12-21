@@ -773,7 +773,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         library.remove_from_recent (game);
 
-        grid_view.scroll_to (position, FOCUS, null);
+        if (n_items > 1)
+            grid_view.scroll_to (position, FOCUS, null);
 
         if (undo_toast == null) {
             var title = Markup.escape_text (game.title);
