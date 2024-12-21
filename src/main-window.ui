@@ -12,6 +12,7 @@
               <object class="HighscoreLibraryPage" id="library_page">
                 <property name="tag">library</property>
                 <signal name="game-activated" handler="game_activated_cb"/>
+                <signal name="add-toast" handler="add_toast"/>
               </object>
             </child>
           </object>

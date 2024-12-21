@@ -4,6 +4,8 @@ public class Highscore.Library : Object {
     public delegate void ScanProgressCallback (uint n_games, double percentage);
 
     public signal void game_renamed (Game game);
+    public signal void recent_added ();
+    public signal void recent_removed ();
     public signal void recent_changed ();
 
     private static Library instance;
@@ -12,6 +14,21 @@ public class Highscore.Library : Object {
 
     private ListStore games;
     private HashTable<string, Game> games_table;
+
+    public enum DeferredAction {
+        NONE,
+        REMOVE_FROM_RECENT,
+    }
+
+    private Game[] deferred_games;
+
+    public DeferredAction deferred_action {
+        get; private set; default = NONE;
+    }
+
+    public int n_deferred_games {
+        get { return deferred_games.length; }
+    }
 
     public LibraryModel model { get; private set; }
 
@@ -33,6 +50,8 @@ public class Highscore.Library : Object {
         }
 
         model = new LibraryModel ();
+
+        deferred_games = {};
     }
 
     public async void load_games () {
@@ -448,7 +467,7 @@ public class Highscore.Library : Object {
 
         model.items_changed (pos, 0, 1);
 
-        recent_changed ();
+        recent_added ();
     }
 
     public void rename_game (Game game, string? title) throws Error {
@@ -479,19 +498,69 @@ public class Highscore.Library : Object {
     }
 
     public void update_last_played (Game game) throws Error {
+        bool newly_added = game.last_played == null;
+
         game.last_played = new DateTime.now_utc ();
+
+        if (game.removing_from_recent) {
+            game.removing_from_recent = false;
+            recent_added ();
+        }
 
         database.update_last_played (game);
 
-        recent_changed ();
+        if (newly_added)
+            recent_added ();
+        else
+            recent_changed ();
     }
 
-    public void remove_from_recent (Game game) throws Error {
-        database.remove_from_recent (game);
+    public void remove_from_recent (Game game) {
+        if (deferred_action != REMOVE_FROM_RECENT) {
+            if (deferred_action != NONE)
+                commit ();
 
-        game.last_played = null;
+            deferred_action = REMOVE_FROM_RECENT;
+        }
 
-        recent_changed ();
+        game.removing_from_recent = true;
+        deferred_games += game;
+
+        recent_removed ();
+    }
+
+    public void undo () {
+        if (deferred_action == REMOVE_FROM_RECENT) {
+            foreach (var game in deferred_games)
+                game.removing_from_recent = false;
+
+            recent_added ();
+        }
+
+        deferred_games = {};
+        deferred_action = NONE;
+    }
+
+    public void commit () {
+        if (deferred_action == NONE)
+            return;
+
+        if (deferred_action == REMOVE_FROM_RECENT) {
+            foreach (var game in deferred_games) {
+                try {
+                    if (game.removing_from_recent)
+                        database.remove_from_recent (game);
+                } catch (Error e) {
+                    critical ("Failed to remove from recent: %s", e.message);
+                }
+
+                game.last_played = null;
+                game.removing_from_recent = false;
+            }
+        }
+
+        deferred_games = {};
+        deferred_action = NONE;
     }
 }
 

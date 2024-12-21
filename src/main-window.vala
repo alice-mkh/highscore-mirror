@@ -72,7 +72,9 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
 
         nav_view.push (display_page);
 
-        display_page.start_game.begin ();
+        toast_overlay.dismiss_all ();
+
+        yield display_page.start_game ();
     }
 
     public void show_games () {
@@ -87,6 +89,7 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
         yield game_activated_cb (game);
     }
 
+    [GtkCallback]
     private void add_toast (Adw.Toast toast) {
         toast_overlay.add_toast (toast);
     }

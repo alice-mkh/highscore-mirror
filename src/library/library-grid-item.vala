@@ -3,6 +3,7 @@
 [GtkTemplate (ui = "/app/drey/Highscore/library/library-grid-item.ui")]
 public class Highscore.LibraryGridItem : ContextMenuBin {
     public Game game { get; set; }
+    public uint position { get; set; }
 
     static construct {
         install_action ("game.open-in-new-window", null, widget => {
@@ -31,11 +32,8 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
 
     private void remove_from_recent () {
         Idle.add_once (() => {
-            try {
-                Library.get_instance ().remove_from_recent (game);
-            } catch (Error e) {
-                critical ("Failed to remove from recent: %s", e.message);
-            }
+            var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
+            library_page.remove_from_recent (game, position);
         });
     }
 

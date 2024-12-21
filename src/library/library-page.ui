@@ -276,6 +276,9 @@
         <binding name="game">
           <lookup name="item">GtkListItem</lookup>
         </binding>
+        <binding name="position">
+          <lookup name="position">GtkListItem</lookup>
+        </binding>
       </object>
     </property>
   </template>

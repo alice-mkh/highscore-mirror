@@ -90,6 +90,7 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
 [GtkTemplate (ui = "/app/drey/Highscore/library/library-page.ui")]
 public class Highscore.LibraryPage : Adw.NavigationPage {
     public signal void game_activated (Game game);
+    public signal void add_toast (Adw.Toast toast);
 
     [GtkChild]
     private unowned Gtk.Stack loading_stack;
@@ -147,6 +148,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     private bool focusing_sidebar;
 
     private Cancellable? rescan_cancellable;
+    private Adw.Toast? undo_toast;
 
     construct {
         settings = new Settings ("app.drey.Highscore");
@@ -293,7 +295,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 case ALL:
                     return true;
                 case RECENT:
-                    return game.last_played != null;
+                    return game.last_played != null && !game.removing_from_recent;
                 case PLATFORM:
                     return game.platform == current_platform;
                 default:
@@ -335,12 +337,17 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         sidebar_row_activated_cb (all_games_row);
 
         var library = Library.get_instance ();
+        library.recent_added.connect (() => {
+            if (current_view_type == RECENT)
+                view_filter.changed (LESS_STRICT);
+        });
         library.recent_changed.connect (() => {
-            if (current_view_type != RECENT)
-                return;
-
-            view_filter.changed (DIFFERENT);
-            game_sorter.changed (DIFFERENT);
+            if (current_view_type == RECENT)
+                game_sorter.changed (DIFFERENT);
+        });
+        library.recent_removed.connect (() => {
+            if (current_view_type == RECENT)
+                view_filter.changed (MORE_STRICT);
         });
         library.game_renamed.connect (() => {
             game_sorter.changed (DIFFERENT);
@@ -743,5 +750,49 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         search_entry.text = terms;
         search_entry.set_position (-1);
         search_bar.search_mode_enabled = true;
+    }
+
+    private void undo_cb () {
+        Library.get_instance ().undo ();
+
+        undo_toast = null;
+    }
+
+    private void undo_dismissed_cb () {
+        Library.get_instance ().commit ();
+
+        undo_toast = null;
+    }
+
+    public void remove_from_recent (Game game, uint position) {
+        var library = Library.get_instance ();
+        uint n_items = selection.get_n_items ();
+
+        if (n_items > 1 && position == n_items - 1)
+            position--;
+
+        library.remove_from_recent (game);
+
+        grid_view.scroll_to (position, FOCUS, null);
+
+        if (undo_toast == null) {
+            undo_toast = new Adw.Toast.format (_("‘%s’ removed from recent"), game.title) {
+                priority = HIGH,
+                button_label = _("_Undo"),
+            };
+
+            undo_toast.button_clicked.connect (undo_cb);
+            undo_toast.dismissed.connect (undo_dismissed_cb);
+
+            add_toast (undo_toast);
+        } else {
+            undo_toast.title = ngettext (
+                "<span font_features='tnum=1'>%d</span> game removed from recent",
+                "<span font_features='tnum=1'>%d</span> games removed from recent",
+                library.n_deferred_games
+            ).printf (library.n_deferred_games);
+
+            add_toast (undo_toast);
+        }
     }
 }

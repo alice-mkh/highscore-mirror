@@ -11,6 +11,8 @@ public class Highscore.Game : Object {
 
     private Media[] media;
 
+    public bool removing_from_recent { get; set; }
+
     public signal void cover_changed ();
 
     public Game (
