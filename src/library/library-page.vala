@@ -776,7 +776,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         grid_view.scroll_to (position, FOCUS, null);
 
         if (undo_toast == null) {
-            undo_toast = new Adw.Toast.format (_("‘%s’ removed from recent"), game.title) {
+            var title = Markup.escape_text (game.title);
+
+            undo_toast = new Adw.Toast.format (_("‘%s’ removed from recent"), title) {
                 priority = HIGH,
                 button_label = _("_Undo"),
             };
