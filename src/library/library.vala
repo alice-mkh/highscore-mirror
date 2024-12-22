@@ -610,7 +610,7 @@ public class Highscore.Library : Object {
                 } catch (Error error) {
                     deferred_error (
                         _("Failed to move '%s' to trash: %s").printf (
-                            game.title, error.message
+                            Markup.escape_text (game.title), error.message
                         ),
                         error
                     );

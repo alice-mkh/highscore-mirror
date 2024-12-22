@@ -904,7 +904,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 yield library.delete_game (game);
             } catch (Error e) {
                 add_toast (new Adw.Toast.format (
-                    "Failed to delete '%s': %s", game.title, e.message
+                    "Failed to delete '%s': %s",
+                    Markup.escape_text (game.title),
+                    e.message
                 ));
 
                 return;
