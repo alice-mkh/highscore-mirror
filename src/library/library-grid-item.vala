@@ -16,6 +16,11 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
             self.remove_from_recent ();
         });
 
+        install_action ("game.move-to-trash", null, widget => {
+            var self = widget as LibraryGridItem;
+            self.move_to_trash ();
+        });
+
         install_action ("game.properties", null, widget => {
             var self = widget as LibraryGridItem;
             self.open_properties ();
@@ -33,7 +38,14 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
     private void remove_from_recent () {
         Idle.add_once (() => {
             var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
-            library_page.remove_from_recent (game, position);
+            library_page.remove_from_recent.begin (game, position);
+        });
+    }
+
+    private void move_to_trash () {
+        Idle.add_once (() => {
+            var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
+            library_page.move_to_trash.begin (game, position);
         });
     }
 
@@ -53,5 +65,10 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
         bool is_recent = library_page.current_view_type == RECENT;
 
         action_set_enabled ("game.remove-from-recent", is_recent);
+
+        var app = GLib.Application.get_default () as Application;
+        var window = app.get_window_for_game (game);
+
+        action_set_enabled ("game.move-to-trash", window == null);
     }
 }

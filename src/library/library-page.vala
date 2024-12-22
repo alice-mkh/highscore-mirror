@@ -291,13 +291,16 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         view_filter = new Gtk.CustomFilter (item => {
             var game = item as Game;
 
+            bool trashing = game.deferred_action == MOVE_TO_TRASH;
+
             switch (current_view_type) {
                 case ALL:
-                    return true;
+                    return !trashing;
                 case RECENT:
-                    return game.last_played != null && !game.removing_from_recent;
+                    return !trashing && game.last_played != null &&
+                           game.deferred_action != REMOVE_FROM_RECENT;
                 case PLATFORM:
-                    return game.platform == current_platform;
+                    return !trashing && game.platform == current_platform;
                 default:
                     assert_not_reached ();
             }
@@ -337,6 +340,15 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         sidebar_row_activated_cb (all_games_row);
 
         var library = Library.get_instance ();
+        library.game_added.connect (() => {
+            view_filter.changed (LESS_STRICT);
+        });
+        library.game_renamed.connect (() => {
+            game_sorter.changed (DIFFERENT);
+        });
+        library.game_removed.connect (() => {
+            view_filter.changed (MORE_STRICT);
+        });
         library.recent_added.connect (() => {
             if (current_view_type == RECENT)
                 view_filter.changed (LESS_STRICT);
@@ -349,8 +361,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             if (current_view_type == RECENT)
                 view_filter.changed (MORE_STRICT);
         });
-        library.game_renamed.connect (() => {
-            game_sorter.changed (DIFFERENT);
+        library.deferred_error.connect ((message, error) => {
+            critical (message);
+            add_toast (new Adw.Toast (message));
         });
 
         set_focusing_sidebar (false);
@@ -759,27 +772,52 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     }
 
     private void undo_dismissed_cb () {
-        Library.get_instance ().commit ();
+        Library.get_instance ().commit.begin ();
 
         undo_toast = null;
     }
 
-    public void remove_from_recent (Game game, uint position) {
+    private async void start_deferred_action (
+        Game game,
+        uint position,
+        Library.DeferredAction action
+    ) {
         var library = Library.get_instance ();
         uint n_items = selection.get_n_items ();
 
         if (n_items > 1 && position == n_items - 1)
             position--;
 
-        library.remove_from_recent (game);
+        switch (action) {
+            case REMOVE_FROM_RECENT:
+                yield library.remove_from_recent (game);
+                break;
+            case MOVE_TO_TRASH:
+                yield library.move_to_trash (game);
+                break;
+            default:
+                assert_not_reached ();
+        }
 
         if (n_items > 1)
             grid_view.scroll_to (position, FOCUS, null);
 
         if (undo_toast == null) {
             var title = Markup.escape_text (game.title);
+            string str;
 
-            undo_toast = new Adw.Toast.format (_("‘%s’ removed from recent"), title) {
+            switch (action) {
+                case REMOVE_FROM_RECENT:
+                    str = _("‘%s’ removed from recent").printf (title);
+                    break;
+                case MOVE_TO_TRASH:
+                    str = _("‘%s’ moved to trash").printf (title);
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+
+            undo_toast = new Adw.Toast (str) {
                 priority = HIGH,
                 button_label = _("_Undo"),
             };
@@ -789,13 +827,91 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
             add_toast (undo_toast);
         } else {
-            undo_toast.title = ngettext (
-                "<span font_features='tnum=1'>%d</span> game removed from recent",
-                "<span font_features='tnum=1'>%d</span> games removed from recent",
-                library.n_deferred_games
-            ).printf (library.n_deferred_games);
+            switch (action) {
+                case REMOVE_FROM_RECENT:
+                    undo_toast.title = ngettext (
+                        "<span font_features='tnum=1'>%d</span> game removed from recent",
+                        "<span font_features='tnum=1'>%d</span> games removed from recent",
+                        library.n_deferred_games
+                    ).printf (library.n_deferred_games);
+                    break;
+                case MOVE_TO_TRASH:
+                    undo_toast.title = ngettext (
+                        "<span font_features='tnum=1'>%d</span> game moved to trash",
+                        "<span font_features='tnum=1'>%d</span> games moved to trash",
+                        library.n_deferred_games
+                    ).printf (library.n_deferred_games);
+                    break;
+                default:
+                    assert_not_reached ();
+            }
 
             add_toast (undo_toast);
+        }
+    }
+
+    public async void remove_from_recent (Game game, uint position) {
+        yield start_deferred_action (game, position, REMOVE_FROM_RECENT);
+    }
+
+    public async void move_to_trash (Game game, uint position) {
+        var app = GLib.Application.get_default () as Application;
+        var window = app.get_window_for_game (game);
+        if (window != null)
+            return;
+
+        bool can_trash;
+
+        try {
+            can_trash = yield Library.get_instance ().can_trash (game);
+        } catch (Error e) {
+            add_toast (new Adw.Toast.format (
+                _("Failed to move to trash: %s"), e.message
+            ));
+            return;
+        }
+
+        if (!can_trash) {
+            yield delete_game (game, position);
+            return;
+        }
+
+        yield start_deferred_action (game, position, MOVE_TO_TRASH);
+    }
+
+    private async void delete_game (Game game, uint position) {
+        var dialog = new Adw.AlertDialog (
+            _("Delete ‘%s’?").printf (game.title),
+            _("This game cannot be moved to trash. Permanently delete it instead?")
+        );
+
+        dialog.add_response ("cancel", _("_Cancel"));
+        dialog.add_response ("delete", _("_Delete"));
+
+        dialog.set_response_appearance ("delete", DESTRUCTIVE);
+        dialog.default_response = "delete";
+
+        var response = yield dialog.choose (this, null);
+
+        if (response == "delete") {
+            var library = Library.get_instance ();
+            uint n_items = selection.get_n_items ();
+
+            if (n_items > 1 && position == n_items - 1)
+                position--;
+
+            try {
+                yield library.delete_game (game);
+            } catch (Error e) {
+                add_toast (new Adw.Toast.format (
+                    "Failed to delete '%s': %s", game.title, e.message
+                ));
+
+                return;
+            }
+
+            if (n_items > 1)
+                grid_view.scroll_to (position, FOCUS, null);
         }
     }
 }

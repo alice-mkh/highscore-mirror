@@ -11,7 +11,7 @@ public class Highscore.Game : Object {
 
     private Media[] media;
 
-    public bool removing_from_recent { get; set; }
+    public Library.DeferredAction deferred_action { get; set; }
 
     public signal void cover_changed ();
 
@@ -51,6 +51,25 @@ public class Highscore.Game : Object {
                     return false;
 
         return true;
+    }
+
+    public File[] get_all_files () {
+        File[] ret = {};
+
+        foreach (var m in media) {
+            if (m.file != null)
+                ret += m.file;
+
+            if (m.extra_paths != null) {
+                foreach (var path in m.extra_paths)
+                    ret += File.new_for_path (path);
+            }
+        }
+
+        if (cover != null)
+            ret += cover;
+
+        return ret;
     }
 
     public static uint hash (Game key) {

@@ -438,8 +438,11 @@ private class Highscore.Database : Object {
         DatabaseUtils.exec (database, "COMMIT;", null);
     }
 
-    public void remove_game (Game game) throws DatabaseError {
+    public void remove_game (Game game, bool remove_metadata) throws DatabaseError {
         remove_game_by_uid (game.uid);
+
+        if (remove_metadata)
+            remove_from_recent (game);
     }
 
     public void load_games (
@@ -640,14 +643,13 @@ private class Highscore.Database : Object {
         }
     }
 
-    public void remove_from_recent (Game game) throws Error {
+    public void remove_from_recent (Game game) throws DatabaseError {
         remove_recent_query.reset ();
         DatabaseUtils.bind_text (remove_recent_query, "$UID", game.uid);
 
         if (remove_recent_query.step () != Sqlite.DONE) {
             throw new DatabaseError.EXECUTION_FAILED (
-                "Couldn't remove game '%' from recent",
-                game.title
+                "Couldn't remove game '%s' from recent", game.title
             );
         }
     }

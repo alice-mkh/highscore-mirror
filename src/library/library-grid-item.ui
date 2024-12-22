@@ -48,6 +48,10 @@
         <attribute name="action">game.remove-from-recent</attribute>
         <attribute name="hidden-when">action-disabled</attribute>
       </item>
+      <item>
+        <attribute name="label" translatable="yes">_Move to Trash</attribute>
+        <attribute name="action">game.move-to-trash</attribute>
+      </item>
     </section>
     <section>
       <item>

@@ -3,10 +3,15 @@
 public class Highscore.Library : Object {
     public delegate void ScanProgressCallback (uint n_games, double percentage);
 
+    public signal void game_added ();
     public signal void game_renamed (Game game);
+    public signal void game_removed ();
+
     public signal void recent_added ();
     public signal void recent_removed ();
     public signal void recent_changed ();
+
+    public signal void deferred_error (string message, Error e);
 
     private static Library instance;
 
@@ -18,6 +23,7 @@ public class Highscore.Library : Object {
     public enum DeferredAction {
         NONE,
         REMOVE_FROM_RECENT,
+        MOVE_TO_TRASH,
     }
 
     private Game[] deferred_games;
@@ -175,7 +181,7 @@ public class Highscore.Library : Object {
                     if (j >= new_games.get_n_items ()) {
                         i++;
                         try {
-                            database.remove_game (old_game);
+                            database.remove_game (old_game, false);
                         } catch (DatabaseError e) {
                             critical ("Failed to remove game: %s", e.message);
                         }
@@ -197,7 +203,7 @@ public class Highscore.Library : Object {
                     if (strcmp (new_game.uid, old_game.uid) > 0) {
                         i++;
                         try {
-                            database.remove_game (old_game);
+                            database.remove_game (old_game, false);
                         } catch (DatabaseError e) {
                             critical ("Failed to remove game: %s", e.message);
                         }
@@ -502,8 +508,8 @@ public class Highscore.Library : Object {
 
         game.last_played = new DateTime.now_utc ();
 
-        if (game.removing_from_recent) {
-            game.removing_from_recent = false;
+        if (game.deferred_action == REMOVE_FROM_RECENT) {
+            game.deferred_action = NONE;
             recent_added ();
         }
 
@@ -515,52 +521,134 @@ public class Highscore.Library : Object {
             recent_changed ();
     }
 
-    public void remove_from_recent (Game game) {
+    public async void remove_from_recent (Game game) {
         if (deferred_action != REMOVE_FROM_RECENT) {
             if (deferred_action != NONE)
-                commit ();
+                yield commit ();
 
             deferred_action = REMOVE_FROM_RECENT;
         }
 
-        game.removing_from_recent = true;
+        game.deferred_action = deferred_action;
         deferred_games += game;
 
         recent_removed ();
     }
 
-    public void undo () {
-        if (deferred_action == REMOVE_FROM_RECENT) {
-            foreach (var game in deferred_games)
-                game.removing_from_recent = false;
+    public async bool can_trash (Game game) throws Error {
+        var files = game.get_all_files ();
 
-            recent_added ();
+        foreach (var file in files) {
+            var info = yield file.query_info_async (
+                FileAttribute.ACCESS_CAN_TRASH,
+                NONE
+            );
+
+            if (!info.get_attribute_boolean (FileAttribute.ACCESS_CAN_TRASH))
+                return false;
         }
+
+        return true;
+    }
+
+    public async void move_to_trash (Game game) {
+        if (deferred_action != MOVE_TO_TRASH) {
+            if (deferred_action != NONE)
+                yield commit ();
+
+            deferred_action = MOVE_TO_TRASH;
+        }
+
+        game.deferred_action = deferred_action;
+        deferred_games += game;
+
+        game_removed ();
+    }
+
+    public void undo () {
+        foreach (var game in deferred_games)
+            game.deferred_action = NONE;
+
+        if (deferred_action == REMOVE_FROM_RECENT)
+            recent_added ();
+
+        if (deferred_action == MOVE_TO_TRASH)
+            game_added ();
 
         deferred_games = {};
         deferred_action = NONE;
     }
 
-    public void commit () {
+    public async void commit () {
         if (deferred_action == NONE)
             return;
 
-        if (deferred_action == REMOVE_FROM_RECENT) {
+        var deferred_games = this.deferred_games;
+        this.deferred_games = {};
+
+        var action = deferred_action;
+        deferred_action = NONE;
+
+        if (action == REMOVE_FROM_RECENT) {
             foreach (var game in deferred_games) {
                 try {
-                    if (game.removing_from_recent)
+                    if (game.deferred_action == REMOVE_FROM_RECENT)
                         database.remove_from_recent (game);
                 } catch (Error e) {
                     critical ("Failed to remove from recent: %s", e.message);
                 }
 
                 game.last_played = null;
-                game.removing_from_recent = false;
+                game.deferred_action = NONE;
             }
         }
 
-        deferred_games = {};
-        deferred_action = NONE;
+        if (action == MOVE_TO_TRASH) {
+            foreach (var game in deferred_games) {
+                try {
+                    yield trash_game (game);
+                } catch (Error error) {
+                    deferred_error (
+                        _("Failed to move '%s' to trash: %s").printf (
+                            game.title, error.message
+                        ),
+                        error
+                    );
+                }
+            }
+        }
+    }
+
+    private async void trash_game (Game game) throws Error {
+        uint position;
+
+        assert (games.find_with_equal_func (game, (EqualFunc<Game>) Game.equal, out position));
+        games.remove (position);
+
+        games_table.remove (game.uid);
+        database.remove_game (game, true);
+
+        var files = game.get_all_files ();
+        foreach (var file in files)
+            yield file.trash_async ();
+
+        model.items_changed (position, 1, 0);
+    }
+
+    public async void delete_game (Game game) throws Error {
+        uint position;
+
+        assert (games.find_with_equal_func (game, (EqualFunc<Game>) Game.equal, out position));
+        games.remove (position);
+
+        games_table.remove (game.uid);
+        database.remove_game (game, true);
+
+        var files = game.get_all_files ();
+        foreach (var file in files)
+            yield file.delete_async ();
+
+        model.items_changed (position, 1, 0);
     }
 }
 
