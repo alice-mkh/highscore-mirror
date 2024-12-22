@@ -31,6 +31,7 @@ src/input/gamepad/gamepad-mapping-view.ui
 src/input/gamepad/gamepad-type.vala
 src/input/rotary-direction.vala
 src/library/game-loader.vala
+src/library/library.vala
 src/library/library-grid-item.ui
 src/library/library-page.ui
 src/library/library-page.vala
