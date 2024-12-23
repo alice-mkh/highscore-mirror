@@ -31,8 +31,8 @@ Uniform MergeFields=false
 Uniform MergeFieldsStrength=1.0
 Uniform Saturation=1.0
 Uniform Brightness=1.0
-Uniform Artifacting=2.0
-Uniform Fringing=0.0
+Uniform Artifacting=1.0
+Uniform Fringing=1.0
 Uniform Gamma=1.0
 Uniform Taps=32
 
