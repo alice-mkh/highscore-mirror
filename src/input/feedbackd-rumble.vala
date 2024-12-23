@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [DBus (name = "org.sigxcpu.Feedback.Haptic")]
-public interface Highscore.FeedbackdHapticProxy : Object {
+public interface Highscore.FeedbackdHapticProxy : DBusProxy {
     public abstract async bool vibrate (
         string appid,
         [DBus (signature = "sa(du)")] Variant pattern
@@ -22,24 +22,33 @@ public class Highscore.FeedbackdRumble : Object {
             proxy = yield Bus.get_proxy<FeedbackdHapticProxy> (
                 SESSION, "org.sigxcpu.Feedback", "/org/sigxcpu/Feedback"
             );
+
+            yield try_rumble (0, 0);
+
             available = true;
         } catch (Error e) {
             available = false;
+            proxy = null;
         }
     }
 
-    public async bool rumble (double magnitude, uint32 duration) {
+    public async bool try_rumble (double magnitude, uint32 duration) throws Error {
         var child_type = new VariantType.tuple ({
             VariantType.DOUBLE, VariantType.UINT32
         });
         Variant[] children = {};
 
-        children += new Variant ("(du)", magnitude, duration);
+        if (duration > 0)
+            children += new Variant ("(du)", magnitude, duration);
 
         var pattern = new Variant.array (child_type, children);
 
+        return yield proxy.vibrate (Config.APPLICATION_ID, pattern);
+    }
+
+    public async bool rumble (double magnitude, uint32 duration) {
         try {
-            return yield proxy.vibrate (Config.APPLICATION_ID, pattern);
+            return yield try_rumble (magnitude, duration);
         } catch (Error e) {
             warning ("Failed to rumble: %s", e.message);
             return false;
