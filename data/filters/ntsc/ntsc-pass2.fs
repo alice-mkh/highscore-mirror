@@ -6,9 +6,15 @@ uniform int Taps;          // 32, goes from 6 to 32
 uniform float ChromaScaling2; // 1.0, goes from 0.5 to 4.0
 uniform float ChromaScaling3; // 1.0, goes from 0.2 to 2.25
 uniform float AntiRinging; // 0.5, goes from 0.0 to 1.0
+uniform int Mode;          // 1 - Atari, 2 - Sega, 3 - Nintendo, 4 - PC Engine, 5 - ???
 
 in float auto_res;
-in float effective_phase;
+
+#define MODE_ATARI 1
+#define MODE_SEGA 2
+#define MODE_NINTENDO 3
+#define MODE_PC_ENGINE 4
+#define MODE_4PHASE 5
 
 vec3 fetch_offset2(vec2 dx) {
   return texture(u_source, v_texCoord + dx).xyz +
@@ -37,7 +43,7 @@ vec4 hs_main() {
   float luma_filter[33];
   float chroma_filter[25];
 
-  if (effective_phase < 2.5) {
+  if (Mode == MODE_ATARI || Mode == MODE_SEGA || Mode == MODE_PC_ENGINE) {
     taps = 32;
 
     luma_filter[0] = -0.000174844;
@@ -73,35 +79,7 @@ vec4 hs_main() {
     luma_filter[30] = 0.139044281;
     luma_filter[31] = 0.168055832;
     luma_filter[32] = 0.178571429;
-  } else if (effective_phase > 3.5) {
-    taps = 24;
-
-    luma_filter[0] = -0.000472644;
-    luma_filter[1] = -0.000252236;
-    luma_filter[2] = 0.000198929;
-    luma_filter[3] = 0.000687058;
-    luma_filter[4] = 0.000944112;
-    luma_filter[5] = 0.000803467;
-    luma_filter[6] = 0.000363199;
-    luma_filter[7] = 0.000013422;
-    luma_filter[8] = 0.000253402;
-    luma_filter[9] = 0.001339461;
-    luma_filter[10] = 0.002932972;
-    luma_filter[11] = 0.003983485;
-    luma_filter[12] = 0.003026683;
-    luma_filter[13] = -0.001102056;
-    luma_filter[14] = -0.008373026;
-    luma_filter[15] = -0.016897700;
-    luma_filter[16] = -0.022914480;
-    luma_filter[17] = -0.021642347;
-    luma_filter[18] = -0.028863273;
-    luma_filter[19] = 0.027271957;
-    luma_filter[20] = 0.054921920;
-    luma_filter[21] = 0.098342579;
-    luma_filter[22] = 0.139044281;
-    luma_filter[23] = 0.168055832;
-    luma_filter[24] = 0.178571429;
-  } else {
+  } else if (Mode == MODE_NINTENDO) {
     taps = 24;
 
     luma_filter[0] = -0.000012020;
@@ -129,6 +107,34 @@ vec4 hs_main() {
     luma_filter[22] = 0.135563500;
     luma_filter[23] = 0.175261268;
     luma_filter[24] = 0.190176552;
+  } else if (Mode == MODE_4PHASE) {
+    taps = 24;
+
+    luma_filter[0] = -0.000472644;
+    luma_filter[1] = -0.000252236;
+    luma_filter[2] = 0.000198929;
+    luma_filter[3] = 0.000687058;
+    luma_filter[4] = 0.000944112;
+    luma_filter[5] = 0.000803467;
+    luma_filter[6] = 0.000363199;
+    luma_filter[7] = 0.000013422;
+    luma_filter[8] = 0.000253402;
+    luma_filter[9] = 0.001339461;
+    luma_filter[10] = 0.002932972;
+    luma_filter[11] = 0.003983485;
+    luma_filter[12] = 0.003026683;
+    luma_filter[13] = -0.001102056;
+    luma_filter[14] = -0.008373026;
+    luma_filter[15] = -0.016897700;
+    luma_filter[16] = -0.022914480;
+    luma_filter[17] = -0.021642347;
+    luma_filter[18] = -0.028863273;
+    luma_filter[19] = 0.027271957;
+    luma_filter[20] = 0.054921920;
+    luma_filter[21] = 0.098342579;
+    luma_filter[22] = 0.139044281;
+    luma_filter[23] = 0.168055832;
+    luma_filter[24] = 0.178571429;
   }
 
   chroma_filter[0] = -0.000118847;
@@ -166,7 +172,7 @@ vec4 hs_main() {
   vec3 sums = wsum;
   vec3 tmp  = wsum;
 
-  if (effective_phase < 2.5) {
+  if (Mode == MODE_ATARI || Mode == MODE_SEGA || Mode == MODE_PC_ENGINE) {
     vec2 dx = vec2(one_x.x, 0.0); vec2 dx1 = dx;
     float iloop = max(float(Taps), 8.0);
     int loopstart = taps - int(iloop);
