@@ -55,7 +55,7 @@ vec4 hs_main() {
   if (Mode == MODE_ATARI)
     chroma_mod_freq = PI / 4.0 * auto_res;
   else if (Mode == MODE_SEGA)
-    chroma_mod_freq = 4.0 * PI / 15.0 * 320.0 / u_originalSize.x;
+    chroma_mod_freq = 4.0 * PI / 15.0 * 320.0 / max(u_originalSize.x, 256.0);
   else if (Mode == MODE_NINTENDO)
     chroma_mod_freq = PI / 3.0;
 
@@ -78,7 +78,7 @@ vec4 hs_main() {
     if (Mode == MODE_ATARI)
       chroma_phase2 = 0.0;
     else if (Mode == MODE_SEGA)
-      chroma_phase2 = (320.0 - u_originalSize.x) / 2.0 * chroma_mod_freq;
+      chroma_phase2 = (320.0 - max(u_originalSize.x, 264.0)) / 2.0 * chroma_mod_freq;
     else if (Mode == MODE_PC_ENGINE)
       chroma_phase2 = PI * (mod(pix_no.y, mod1) + mod(float(u_phase + 1), 2.));
     else
@@ -104,7 +104,7 @@ vec4 hs_main() {
   if (Mode == MODE_ATARI)
     chroma_phase = 0.0;
   else if (Mode == MODE_SEGA)
-    chroma_phase = (320.0 - u_originalSize.x) / 2.0 * chroma_mod_freq;
+    chroma_phase = (320.0 - max(u_originalSize.x, 264.0)) / 2.0 * chroma_mod_freq;
   else if (Mode == MODE_PC_ENGINE)
     chroma_phase = PI * (mod(pix_no.y, mod1) + float(u_phase));
   else
