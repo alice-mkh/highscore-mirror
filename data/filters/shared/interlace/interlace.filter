@@ -6,16 +6,11 @@ Authors=Alice Mikhaylenko;
 Copyright=Copyright (C) 2024 Alice Mikhaylenko;
 License=GPL-3.0-or-later
 HistoryFrames=1
-Passes=2
 
 [Pass 1]
 Width=100%
 Height=100%
 Filter=nearest
-Wrap=border
-Modulo=2
+Wrap=repeat
 Fragment=interlace.fs
 Uniform BlendStrength=0.8
-
-[Pass 2]
-Vertex=interlace-finalize.vs

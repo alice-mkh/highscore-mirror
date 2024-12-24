@@ -56,7 +56,8 @@ uniform float ConvergenceStrength;   // 0.0, goes from 0.0 to 0.5
 uniform vec3 Convergence;            // vec3(0.0, 0.0, 0.0), RGB components, goes from -1.0 to 1.0
 uniform bool PotatoBoost;            // Simple gamma, adjust mask, default: false
 
-in vec2 scale;
+uniform float BlendStrength;
+
 in vec2 letterboxingScale;
 
 #define pi 3.1415926535897932384626433
@@ -156,17 +157,63 @@ vec3 slot(vec2 pos) {
 }
 
 vec2 warp(vec2 pos) {
-  pos *= scale;
-
   pos = pos*2.0-1.0;
   pos *= letterboxingScale;
   pos *= vec2(1.0+pos.y*pos.y*Warp.x, 1.0+pos.x*pos.x*Warp.y);
   pos /= letterboxingScale;
   pos = pos*0.5+0.5;
 
-  pos /= scale;
-
   return pos;
+}
+
+vec3 process_field(vec2 multiplier, vec2 offset, float scanlineOffset) {
+  vec2 pos = warp(v_texCoord - vec2(0.0, scanlineOffset * u_sourceSize.w));
+  float bounds = 1.0;
+
+  float scanline = u_sourceSize.w * multiplier.y;
+  bounds = max(0.0, min(1.0, min (pos.y, 1.0 - pos.y) / scanline + 0.5));
+
+  pos.y = max(0.0, min(pos.y, 1.0));
+  pos = pos * multiplier + offset;
+
+  vec2 bpos = pos;
+  vec2 ps = u_sourceSize.zw;
+  vec2 dx = vec2(ps.x,0.0);
+
+  // Quilez
+  vec2 ogl2 = pos*u_sourceSize.xy;
+  vec2 i = floor(pos*u_sourceSize.xy) + 0.5;
+  float f = ogl2.y - i.y;
+  pos.y = (i.y + 4.0*f*f*f)*ps.y; // smooth
+  pos.x = mix(pos.x, i.x*ps.x, 0.2);
+
+  // Vignette
+  float x = 0.0;
+  if (Vignette) {
+    x = v_texCoord.x-0.5;
+    x = x*x;
+  }
+
+  // Convergence
+  vec3  res0 = texture(u_source,pos).rgb;
+  float resr = texture(u_source,pos + dx*Convergence.r).r;
+  float resb = texture(u_source,pos + dx*Convergence.b).b;
+  float resg = texture(u_source,pos + dx*Convergence.g).g;
+
+  vec3 res = vec3(  res0.r*(1.0-ConvergenceStrength) +  resr*ConvergenceStrength,
+                    res0.g*(1.0-ConvergenceStrength) +  resg*ConvergenceStrength,
+                    res0.b*(1.0-ConvergenceStrength) +  resb*ConvergenceStrength
+                 );
+
+  res = mix(vec3(0.0), res, vec3(bounds));
+
+  float s = fract(bpos.y*u_sourceSize.y-0.5);
+  // Calculate CRT-Geom scanlines weight and apply
+  float weight  = scanlineWeights(s, res, x);
+  float weight2 = scanlineWeights(1.0-s, res, x);
+  res *= weight + weight2;
+
+  return res;
 }
 
 vec4 hs_main() {
@@ -180,35 +227,14 @@ vec4 hs_main() {
       RB, GB, 1.0
   );
 
-  vec2 pos = warp(v_texCoord);
+  vec3 res;
+  if (u_originalSize.y > 360.0) {
+    vec3 res0 = process_field(vec2(1.0, 0.5), vec2(0.0, u_phase == 0 ? 0.5 : 0.0), (u_phase == 0) ? 0.0 : 1.0);
+    vec3 res1 = process_field(vec2(1.0, 0.5), vec2(0.0, u_phase == 0 ? 0.0 : 0.5), (u_phase == 0) ? 1.0 : 0.0);
 
-  vec2 bpos = pos;
-  vec2 ps = u_sourceSize.zw;
-  vec2 dx = vec2(ps.x,0.0);
-
-  // Quilez
-  vec2 ogl2 = pos*u_sourceSize.xy;
-  vec2 i = floor(pos*u_sourceSize.xy) + 0.5;
-  float f = ogl2.y - i.y;
-  pos.y = (i.y + 4.0*f*f*f)*ps.y; // smooth
-  pos.x = mix(pos.x, i.x*ps.x, 0.2);
-
-  // Convergence
-  vec3  res0 = texture(u_source,pos).rgb;
-  float resr = texture(u_source,pos + dx*Convergence.r).r;
-  float resb = texture(u_source,pos + dx*Convergence.b).b;
-  float resg = texture(u_source,pos + dx*Convergence.g).g;
-
-  vec3 res = vec3(  res0.r*(1.0-ConvergenceStrength) +  resr*ConvergenceStrength,
-                    res0.g*(1.0-ConvergenceStrength) +  resg*ConvergenceStrength,
-                    res0.b*(1.0-ConvergenceStrength) +  resb*ConvergenceStrength
-                 );
-
-  // Vignette
-  float x = 0.0;
-  if (Vignette) {
-    x = v_texCoord.x-0.5;
-    x = x*x;
+    res = mix(res0, res1, BlendStrength * 0.5);
+  } else {
+    res = process_field(vec2(1.0), vec2(0.0), 0.0);
   }
 
   float l = dot(vec3(ScanMaskBrightnessDep),res);
@@ -226,14 +252,8 @@ vec4 hs_main() {
     res = clamp(res,0.0,1.0);
   }
 
-  float s = fract(bpos.y*u_sourceSize.y-0.5);
-  // Calculate CRT-Geom scanlines weight and apply
-  float weight  = scanlineWeights(s, res, x);
-  float weight2 = scanlineWeights(1.0-s, res, x);
-  res *= weight + weight2;
-
   // Masks
-  vec2 xy = v_texCoord*u_outputSize.xy*scale/MaskSize;
+  vec2 xy = v_texCoord*u_outputSize.xy/MaskSize;
   float CGWG = mix(MaskBrightnessDark, MaskBrightnessBright, l);
   res *= Mask(xy, CGWG);
 

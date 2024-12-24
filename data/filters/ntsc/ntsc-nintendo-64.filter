@@ -12,8 +12,7 @@ Passes=5
 Width=100%
 Height=100%
 Filter=nearest
-Wrap=border
-Modulo=2
+Wrap=repeat
 Fragment=../shared/interlace/interlace.fs
 Uniform BlendStrength=0.8
 
@@ -63,6 +62,7 @@ Uniform Gamma=1.0
 
 [Pass 5]
 Filter=linear
+Modulo=2
 Vertex=../shared/crt-cyclon/crt-cyclon.vs
 Fragment=../shared/crt-cyclon/crt-cyclon.fs
 Uniform ScanlineWeight=0.4
@@ -88,3 +88,4 @@ Uniform ConvergenceStrength=0.0
 Uniform Convergence=vec3(0.0, 0.0, 0.0)
 Uniform PotatoBoost=false
 Uniform TVAspectRatio=1.333333333
+Uniform BlendStrength=0.8

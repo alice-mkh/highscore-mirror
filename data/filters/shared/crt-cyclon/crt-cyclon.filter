@@ -5,9 +5,20 @@ InternalName=CRT-Cyclon
 Authors=DariusG;
 License=GPL-2.0-or-later
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cyclon.slang;
+HistoryFrames=1
+Passes=2
 
 [Pass 1]
+Width=100%
+Height=100%
+Filter=nearest
+Wrap=repeat
+Fragment=../interlace/interlace.fs
+Uniform BlendStrength=0.8
+
+[Pass 2]
 Filter=linear
+Modulo=2
 Vertex=crt-cyclon.vs
 Fragment=crt-cyclon.fs
 Uniform ScanlineWeight=0.4
@@ -33,3 +44,4 @@ Uniform ConvergenceStrength=0.0
 Uniform Convergence=vec3(0.0, 0.0, 0.0)
 Uniform PotatoBoost=false
 Uniform TVAspectRatio=1.333333333
+Uniform BlendStrength=0.8

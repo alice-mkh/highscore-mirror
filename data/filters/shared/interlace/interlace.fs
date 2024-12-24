@@ -5,13 +5,14 @@ float snap_to_scanline(float y, float height, float offset) {
 }
 
 vec4 hs_main() {
-  vec2 uv1 = v_texCoord;
-  vec2 uv2 = v_texCoord;
-
   if (u_originalSize.y > 360.0) {
-    uv1.y = snap_to_scanline(uv1.y, u_sourceSize.y,   (u_phase == 1) ? 0.0 : 1.0);
-    uv2.y = snap_to_scanline(uv2.y, u_history1Size.y, (u_phase == 1) ? 1.0 : 0.0);
+    vec2 uv = v_texCoord;
+    float offset = uv.y > 0.5 ? 0.0 : 1.0;
+
+    uv.y = snap_to_scanline(uv.y, u_sourceSize.y, offset);
+
+    return texture(u_source, uv);
   }
 
-  return mix(texture(u_source, uv1), texture(u_history1, uv2), BlendStrength * 0.5);
+  return mix(texture(u_source, v_texCoord), texture(u_history1, v_texCoord), BlendStrength * 0.5);
 }
