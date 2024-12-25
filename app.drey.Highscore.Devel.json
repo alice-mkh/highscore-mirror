@@ -88,7 +88,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://source.puri.sm/Librem5/feedbackd",
+                    "url" : "https://github.com/agx/feedbackd",
                     "branch" : "main"
                 }
             ]
