@@ -162,6 +162,8 @@ private class Highscore.PlatformRegister : Object {
             { "sms" }
         );
         platform.controls_type = typeof (MasterSystem.Controls);
+        platform.metadata_type = typeof (MasterSystem.Metadata);
+        platform.parser_type = typeof (MasterSystem.Parser);
         platform.runner_delegate_type = typeof (MasterSystem.RunnerDelegate);
         platform.properties_type = typeof (MasterSystem.Properties);
         platform.snapshot_metadata_type = typeof (MasterSystem.SnapshotMetadata);
