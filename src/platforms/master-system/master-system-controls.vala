@@ -41,6 +41,9 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         add_controller (controller);
         default_controller = "pad";
 
+        controller = new PlatformController ("light-phaser", _("Light Phaser"));
+        add_controller (controller);
+
         // global
 
         global_controller = new PlatformController ("console", _("Built-in"));

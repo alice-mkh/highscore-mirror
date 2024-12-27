@@ -18,4 +18,8 @@ public class Highscore.MasterSystem.Metadata : Object, GameMetadata {
     protected void deserialize (Variant variant) {
         id = variant.get_uint64 ();
     }
+
+    public bool supports_light_phaser () {
+        return Overrides.supports_light_phaser (id);
+    }
 }

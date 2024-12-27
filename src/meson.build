@@ -161,6 +161,7 @@ highscore_sources = [
 
   'platforms/master-system/master-system-controls.vala',
   'platforms/master-system/master-system-metadata.vala',
+  'platforms/master-system/master-system-overrides.vala',
   'platforms/master-system/master-system-parser.vala',
   'platforms/master-system/master-system-properties.vala',
   'platforms/master-system/master-system-proxy.vala',

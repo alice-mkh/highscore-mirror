@@ -11,4 +11,9 @@ public class Highscore.MasterSystem.Server : PlatformServer {
         var sms_core = core as Hs.MasterSystemCore;
         sms_core.set_enable_fm_audio (enable_fm_audio);
     }
+
+    public async void set_enable_light_phaser (bool enable_light_phaser) throws Error {
+        var sms_core = core as Hs.MasterSystemCore;
+        sms_core.set_enable_light_phaser (enable_light_phaser);
+    }
 }
