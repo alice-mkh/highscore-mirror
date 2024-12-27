@@ -16,12 +16,12 @@ Planes=left;right;
 
 [Plane left]
 XAlign=0.0
-YAlign=0.8
+YAlign=0.7
 Controls=dpad;select;
 
 [Plane right]
 XAlign=1.0
-YAlign=0.8
+YAlign=0.7
 Controls=a;b;start;toggle-mic;
 
 
