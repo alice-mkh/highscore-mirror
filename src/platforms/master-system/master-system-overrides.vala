@@ -28,11 +28,11 @@ namespace Highscore.MasterSystem.Overrides {
             sizeof (uint64),
             (a, b) => {
                 var needle = (uint64?) a;
-                var @override = (uint64?) b;
+                var override = (uint64?) b;
 
-                if (needle < @override)
+                if (needle < override)
                     return -1;
-                if (needle > @override)
+                if (needle > override)
                     return 1;
                 return 0;
             }
