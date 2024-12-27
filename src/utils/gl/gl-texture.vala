@@ -51,12 +51,14 @@ public class Highscore.GLTexture : Object {
                 gl_format = GL_RGB;
                 internal_format = GL_RGB;
                 break;
+            case R8G8B8A8:
             case R8G8B8A8_PREMULTIPLIED:
             case R8G8B8X8:
                 pixel_size = 4;
                 gl_format = GL_RGBA;
                 internal_format = GL_RGBA;
                 break;
+            case B8G8R8A8:
             case B8G8R8A8_PREMULTIPLIED:
             case B8G8R8X8:
                 pixel_size = 4;
