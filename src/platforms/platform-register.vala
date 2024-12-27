@@ -150,6 +150,8 @@ private class Highscore.PlatformRegister : Object {
             { "gg" }
         );
         platform.controls_type = typeof (GameGear.Controls);
+        platform.metadata_type = typeof (GameGear.Metadata);
+        platform.parser_type = typeof (GameGear.Parser);
         platform.screen_set_type = typeof (GameGear.ScreenSet);
         add_platform (platform);
 

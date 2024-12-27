@@ -155,6 +155,8 @@ highscore_sources = [
   'platforms/game-boy-advance/game-boy-advance-screen-set.vala',
 
   'platforms/game-gear/game-gear-controls.vala',
+  'platforms/game-gear/game-gear-metadata.vala',
+  'platforms/game-gear/game-gear-parser.vala',
   'platforms/game-gear/game-gear-screen-set.vala',
 
   'platforms/master-system/master-system-controls.vala',
