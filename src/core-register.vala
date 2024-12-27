@@ -11,6 +11,7 @@ public class Highscore.Core : Object {
     public string[] authors { get; private set; }
     public string[] copyright { get; private set; }
     public string license { get; private set; }
+    public int state_version { get; private set; }
 
     private Hs.Platform[] platforms;
 
@@ -32,6 +33,11 @@ public class Highscore.Core : Object {
             copyright = keyfile.get_string_list ("Highscore", "Copyright");
             license = keyfile.get_string ("Highscore", "License");
             var platform_names = keyfile.get_string_list ("Highscore", "Platforms");
+
+            if (keyfile.has_key ("Highscore", "StateVersion"))
+                state_version = keyfile.get_integer ("Highscore", "StateVersion");
+            else
+                state_version = 0;
 
             platforms = {};
 

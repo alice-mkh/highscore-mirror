@@ -432,7 +432,7 @@ public class Highscore.Runner : Object {
 
         snapshot.save_metadata (
             new DateTime.now (),
-            core.filename,
+            core,
             name,
             region,
             flipped,

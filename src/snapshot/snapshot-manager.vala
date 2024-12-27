@@ -63,8 +63,14 @@ public class Highscore.SnapshotManager : Object {
                     continue;
                 }
 
-                if (core != null && core.filename != snapshot.core_name)
-                    snapshot.set_incompatible ();
+                if (core != null) {
+                    if (core.filename != snapshot.core_name)
+                        snapshot.set_incompatible ();
+
+                    print ("Huh %d > %d\n", core.state_version, snapshot.state_version);
+                    if (core.state_version > snapshot.state_version)
+                        snapshot.set_incompatible ();
+                }
 
                 snapshots.append (snapshot);
             }

@@ -6,6 +6,7 @@ public class Highscore.Snapshot : Object {
 
     public DateTime creation_date { get; private set; }
     public string core_name { get; private set; }
+    public int state_version { get; private set; }
     public string? name { get; set; }
     public bool automatic { get; private set; }
     public bool compatible { get; private set; default = true; }
@@ -150,6 +151,11 @@ public class Highscore.Snapshot : Object {
             block_metadata_writes = false;
         }
 
+        if (keyfile.has_key ("Metadata", "State Version"))
+            state_version = keyfile.get_integer ("Metadata", "State Version");
+        else
+            state_version = 0;
+
         if (keyfile.has_key ("Metadata", "Automatic"))
             automatic = keyfile.get_boolean ("Metadata", "Automatic");
         else
@@ -178,7 +184,7 @@ public class Highscore.Snapshot : Object {
 
     public void save_metadata (
         DateTime creation_date,
-        string core_name,
+        Core core,
         string? name,
         Hs.Region region,
         bool screenshot_flipped,
@@ -188,7 +194,8 @@ public class Highscore.Snapshot : Object {
         block_metadata_writes = true;
 
         this.creation_date = creation_date;
-        this.core_name = core_name;
+        this.core_name = core.filename;
+        this.state_version = core.state_version;
         this.name = name;
         this.automatic = name == null;
         this.region = region;
@@ -210,6 +217,8 @@ public class Highscore.Snapshot : Object {
 
         if (name != null)
             keyfile.set_string ("Metadata", "Name", name);
+
+        keyfile.set_integer ("Metadata", "State Version", state_version);
 
         switch (region) {
             case NTSC:
