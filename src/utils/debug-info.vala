@@ -25,7 +25,10 @@ namespace Highscore.DebugInfo {
         append_env (builder);
         builder.append ("\n");
 
-        append_cores (builder);
+        append_available_cores (builder);
+        builder.append ("\n");
+
+        append_used_cores (builder);
         builder.append ("\n");
 
         append_firmware (builder);
@@ -184,31 +187,37 @@ namespace Highscore.DebugInfo {
         maybe_append_var (builder, "ADW_DISABLE_PORTAL");
     }
 
-    private void append_cores (StringBuilder builder) {
-        builder.append ("Cores:\n");
+    private void append_available_cores (StringBuilder builder) {
+        builder.append ("Available cores:\n");
 
+        var register = CoreRegister.get_register ();
+        var cores = register.get_cores ();
+        foreach (var core in cores) {
+            builder.append (@"- $(core.filename) $(core.version)");
+
+            if (core.commit != null)
+                builder.append (@" ($(core.commit))");
+
+            builder.append ("\n");
+        }
+    }
+
+    private void append_used_cores (StringBuilder builder) {
+        builder.append ("Used cores:\n");
+
+        var register = CoreRegister.get_register ();
         var platforms = PlatformRegister.get_register ().get_all_platforms ();
         foreach (var platform in platforms) {
-            var register = CoreRegister.get_register ();
-            var cores = register.find_cores_for_platform (platform);
             var used_core = register.get_core_for_platform (platform);
 
-            string[] core_names = {};
+            string name;
 
             if (used_core != null)
-                core_names += used_core.filename;
+                name = used_core.filename;
+            else
+                name = "(missing)";
 
-            foreach (var core in cores) {
-                if (core != used_core)
-                    core_names += core.filename;
-            }
-
-            var cores_str = string.joinv (", ", core_names);
-
-            if (cores_str == "")
-                cores_str = "(missing)";
-
-            builder.append (@"- $(platform.id): $cores_str\n");
+            builder.append (@"- $(platform.id): $name\n");
         }
     }
 

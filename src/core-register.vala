@@ -8,6 +8,8 @@ public errordomain Highscore.CoreError {
 public class Highscore.Core : Object {
     public string filename { get; private set; }
     public string name { get; private set; }
+    public string version { get; private set; }
+    public string? commit { get; private set; }
     public string[] authors { get; private set; }
     public string[] copyright { get; private set; }
     public string license { get; private set; }
@@ -29,6 +31,14 @@ public class Highscore.Core : Object {
             var keyfile = new KeyFile ();
             keyfile.load_from_file (keyfile_path, KeyFileFlags.NONE);
             name = keyfile.get_string ("Highscore", "Name");
+            version = keyfile.get_string ("Highscore", "Version");
+
+            if (keyfile.has_key ("Highscore", "Commit")) {
+                var commit = keyfile.get_string ("Highscore", "Commit");
+                if (commit != "")
+                    this.commit = commit;
+            }
+
             authors = keyfile.get_string_list ("Highscore", "Authors");
             copyright = keyfile.get_string_list ("Highscore", "Copyright");
             license = keyfile.get_string ("Highscore", "License");
