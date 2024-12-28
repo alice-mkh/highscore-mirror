@@ -79,6 +79,10 @@ public class Highscore.StickHandler : ControlHandler {
         return true;
     }
 
+    public override bool add_pointer (int screen_id) {
+        return false;
+    }
+
     public override bool add_touch (string element, Control.ControlType control_type, string? qualifier) {
         if (control_type == DPAD || control_type == BUTTON) {
             if (touch_up == null) {
@@ -146,6 +150,10 @@ public class Highscore.StickHandler : ControlHandler {
 
         notify_control ();
     }
+
+    public override void drag_begin (double x, double y) {}
+    public override void drag_update (double x, double y) {}
+    public override void drag_end () {}
 
     public override void touch_button_pressed (string element, string? qualifier) {
         InputDirection direction;

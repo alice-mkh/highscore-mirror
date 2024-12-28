@@ -8,12 +8,15 @@ public class Highscore.PlayerHandler {
 
     public uint player { get; private set; }
     public bool enable_keyboard { get; private set; }
+    public bool enable_pointer { get; private set; }
     public bool enable_touch { get; private set; }
     public Gamepad? gamepad { get; private set; }
 
     public bool supports_rumble { get; private set; }
     public double rumble_strong { get; private set; }
     public double rumble_weak { get; private set; }
+
+    public bool uses_pointer { get; private set; }
 
     private class StickData {
         public ControlHandler? handler;
@@ -57,8 +60,10 @@ public class Highscore.PlayerHandler {
 
     private HashTable<Control, ControlHandler> control_handlers;
     private HashTable<int, ControlHandler> key_handlers;
+    private HashTable<int, ControlHandler> pointer_handlers;
     private HashTable<string, ControlHandler> touch_handlers;
     private LayerData[] layers;
+    private int active_screen;
 
     public PlayerHandler (
         InputHandler input_handler,
@@ -66,6 +71,7 @@ public class Highscore.PlayerHandler {
         string controller_type,
         uint player,
         bool enable_keyboard,
+        bool enable_pointer,
         bool enable_touch,
         Gamepad? gamepad
     ) {
@@ -76,8 +82,11 @@ public class Highscore.PlayerHandler {
         this.controller_type = controller_type;
 
         this.enable_keyboard = enable_keyboard;
+        this.enable_pointer = enable_pointer;
         this.enable_touch = enable_touch;
         this.gamepad = gamepad;
+
+        this.active_screen = -1;
 
         if (gamepad != null)
             supports_rumble = gamepad.supports_rumble;
@@ -94,6 +103,7 @@ public class Highscore.PlayerHandler {
 
         control_handlers = new HashTable<Control, ControlHandler> (direct_hash, direct_equal);
         key_handlers = new HashTable<int, ControlHandler> (direct_hash, direct_equal);
+        pointer_handlers = new HashTable<int, ControlHandler> (direct_hash, direct_equal);
         touch_handlers = new HashTable<string, ControlHandler> (str_hash, str_equal);
 
         var controller = controls.get_controller (controller_type);
@@ -115,6 +125,12 @@ public class Highscore.PlayerHandler {
                 } catch (MappingError e) {
                     error ("Failed to load default gamepad mapping: %s", e.message);
                 }
+            }
+
+            try {
+                load_pointer_controls (controller);
+            } catch (MappingError e) {
+                error ("Failed to load pointer controls: %s", e.message);
             }
         }
 
@@ -138,6 +154,12 @@ public class Highscore.PlayerHandler {
                     error ("Failed to load default gamepad mapping: %s", e.message);
                 }
             }
+
+            try {
+                load_pointer_controls (global_controller);
+            } catch (MappingError e) {
+                error ("Failed to load pointer controls: %s", e.message);
+            }
         }
 
         if (controller != null) {
@@ -152,6 +174,7 @@ public class Highscore.PlayerHandler {
         }
 
         set_layer_active (layers[0], true);
+        uses_pointer = (pointer_handlers.size () > 0);
     }
 
     private ControlHandler ensure_handler (Control control) {
@@ -456,6 +479,25 @@ public class Highscore.PlayerHandler {
         }
     }
 
+    private void load_pointer_controls (PlatformController controller) throws MappingError {
+        var screens = controller.list_screens ();
+        foreach (var screen in screens) {
+            var control = controller.get_for_screen (screen);
+
+            if (screen in pointer_handlers) {
+                throw new MappingError.DUPLICATE_MAPPING (
+                    "Multiple pointer controls on the screen %d: %s and %s",
+                    screen, pointer_handlers[screen].get_id (), control.id
+                );
+            }
+
+            var handler = ensure_handler (control);
+            handler.add_pointer (screen);
+
+            pointer_handlers[screen] = handler;
+        }
+    }
+
     private LayerData? find_layer_for_button (Gamepad.Button button) {
         for (int i = 1; i < layers.length; i++) {
             if (layers[i].button == button)
@@ -633,6 +675,40 @@ public class Highscore.PlayerHandler {
             handler.key_released (keycode);
     }
 
+    public bool drag_begin (int screen_id, double x, double y) {
+        var handler = pointer_handlers[screen_id];
+
+        if (handler != null) {
+            handler.drag_begin (x, y);
+            active_screen = screen_id;
+            return Gdk.EVENT_STOP;
+        }
+
+        return Gdk.EVENT_PROPAGATE;
+    }
+
+    public void drag_update (double x, double y) {
+        if (active_screen < 0)
+            return;
+
+        var handler = pointer_handlers[active_screen];
+
+        if (handler != null)
+            handler.drag_update (x, y);
+    }
+
+    public void drag_end () {
+        if (active_screen < 0)
+            return;
+
+        var handler = pointer_handlers[active_screen];
+
+        if (handler != null)
+            handler.drag_end ();
+
+        active_screen = -1;
+    }
+
     public void touch_button_pressed (string element) {
         var parts = element.split (":", 2);
 
@@ -766,5 +842,9 @@ public class Highscore.PlayerHandler {
         }
 
         gamepad.rumble (strong_magnitude, weak_magnitude, milliseconds);
+    }
+
+    public bool handles_screen (int screen_id) {
+        return uses_pointer && (screen_id in pointer_handlers);
     }
 }

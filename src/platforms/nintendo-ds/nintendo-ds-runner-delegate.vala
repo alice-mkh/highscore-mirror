@@ -45,11 +45,6 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", DEFAULT);
     }
 
-    public override async void before_load () throws Error {
-        runner.uses_pointer = true;
-        runner.set_cursor (ScreenSet.TOUCH_ID, CROSSHAIR);
-    }
-
     private void update_view_names () {
         string name, secondary_name;
 
@@ -67,30 +62,6 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     public override void secondary_view_closed () {
         if (layout_mode == SEPARATE_WINDOWS)
             layout_mode = last_layout_mode;
-    }
-
-    private void set_touch_state (bool pressed, double x, double y) {
-        runner.input_buffer.modify_input_state (state => {
-            state->nintendo_ds.touch_pressed = pressed;
-            state->nintendo_ds.touch_x = x;
-            state->nintendo_ds.touch_y = y;
-        });
-    }
-
-    public override bool drag_begin (int screen_id, double x, double y) {
-        if (screen_id != ScreenSet.TOUCH_ID)
-            return false;
-
-        set_touch_state (true, x, y);
-        return true;
-    }
-
-    public override void drag_update (double x, double y) {
-        set_touch_state (true, x, y);
-    }
-
-    public override void drag_end (double x, double y) {
-        set_touch_state (false, 0, 0);
     }
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {

@@ -9,12 +9,14 @@ public class Highscore.PlatformController : Object {
 
     private Control[] controls;
     private HashTable<string, Control> id_to_control;
+    private HashTable<int, Control> pointer_controls;
 
     public PlatformController (string id, string name) {
         Object (id: id, name: name);
 
         controls = {};
         id_to_control = new HashTable<string, Control> (str_hash, str_equal);
+        pointer_controls = new HashTable<int, Control> (direct_hash, direct_equal);
     }
 
     public Control? get_control (string id) {
@@ -25,8 +27,20 @@ public class Highscore.PlatformController : Object {
         return controls;
     }
 
+    public int[] list_screens () {
+        return pointer_controls.get_keys_as_array ();
+    }
+
     public void add_control (Control control) requires (!(control.id in id_to_control)) {
         controls += control;
         id_to_control[control.id] = control;
+    }
+
+    public Control get_for_screen (int screen_id) {
+        return pointer_controls[screen_id];
+    }
+
+    public void set_for_screen (int screen_id, Control control) requires (control.id in id_to_control) {
+        pointer_controls[screen_id] = control;
     }
 }

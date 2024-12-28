@@ -272,10 +272,7 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
                     if (active_screen_id != null) {
                         var screen = display.find_screen (x, y);
 
-                        double screen_x, screen_y;
-                        display.transform_coords (active_screen_id, x, y, out screen_x, out screen_y);
-
-                        runner.drag_end (screen_x, screen_y);
+                        runner.drag_end ();
 
                         if (screen == null || screen.id != active_screen_id)
                             update_cursor (DEFAULT);
@@ -300,7 +297,7 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
             if (type == TOUCH_CANCEL || type == GRAB_BROKEN) {
                 if (has_sequence && first_sequence == sequence) {
                     if (active_screen_id != null) {
-                        runner.drag_end (-1, -1);
+                        runner.drag_end ();
                         active_screen_id = null;
                         update_cursor (DEFAULT);
                         has_sequence = false;

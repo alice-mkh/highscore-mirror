@@ -68,6 +68,8 @@ highscore_sources = [
   'input/platform-gamepad-mapping.vala',
   'input/platform-keyboard-mapping.vala',
   'input/player-handler.vala',
+  'input/pointer-control.vala',
+  'input/pointer-handler.vala',
   'input/rotary-control.vala',
   'input/rotary-direction.vala',
   'input/rotary-handler.vala',

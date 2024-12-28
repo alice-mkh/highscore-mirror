@@ -64,6 +64,10 @@ public class Highscore.ButtonHandler : ControlHandler {
         return true;
     }
 
+    public override bool add_pointer (int screen_id) {
+        return false;
+    }
+
     public override bool add_touch (string element, Control.ControlType control_type, string? qualifier) {
         if (qualifier != null)
             return false;
@@ -148,6 +152,10 @@ public class Highscore.ButtonHandler : ControlHandler {
 
         notify_control ();
     }
+
+    public override void drag_begin (double x, double y) {}
+    public override void drag_update (double x, double y) {}
+    public override void drag_end () {}
 
     public override void touch_button_pressed (string element, string? qualifier) {
         if (pressed_touch == null || qualifier != null)

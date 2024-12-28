@@ -42,6 +42,17 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         default_controller = "pad";
 
         controller = new PlatformController ("light-phaser", _("Light Phaser"));
+
+        var phaser = new PointerControl (
+            "phaser", "phaser", _("Light Phaser")
+        );
+        phaser.pressed.connect (phaser_fire_cb);
+        phaser.moved.connect (phaser_fire_cb);
+        phaser.released.connect (phaser_stop_cb);
+        controller.add_control (phaser);
+
+        controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, phaser);
+
         add_controller (controller);
 
         // global
@@ -65,6 +76,20 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->master_system.pad_buttons[player], button, pressed);
+        });
+    }
+
+    private static void phaser_fire_cb (Runner runner, uint player, double x, double y) {
+        runner.input_buffer.modify_input_state (state => {
+            state->master_system.light_phaser_fire = true;
+            state->master_system.light_phaser_x = x;
+            state->master_system.light_phaser_y = y;
+        });
+    }
+
+    private static void phaser_stop_cb (Runner runner, uint player) {
+        runner.input_buffer.modify_input_state (state => {
+            state->master_system.light_phaser_fire = false;
         });
     }
 

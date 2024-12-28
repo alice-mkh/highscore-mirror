@@ -21,7 +21,7 @@ public class Highscore.Runner : Object {
 
     public Game game { get; construct; }
 
-    public bool uses_pointer { get; set; }
+    public bool uses_pointer { get; private set; }
     public bool running { get; private set; }
     public bool paused { get; private set; }
     public bool loading { get; private set; }
@@ -89,6 +89,8 @@ public class Highscore.Runner : Object {
             n_rumble_indicators = input_handler.n_rumble_indicators;
         });
 
+        input_handler.pointer_input_changed.connect (update_pointer_input);
+
         touch_overlay_name = input_handler.touch_overlay_name;
 
         input_handler.notify["touch-overlay-name"].connect (() => {
@@ -109,6 +111,8 @@ public class Highscore.Runner : Object {
         screen_cursors = {};
         foreach (var screen in screens)
             screen_cursors += CursorType.DEFAULT;
+
+        update_pointer_input ();
     }
 
     ~Runner () {
@@ -126,6 +130,19 @@ public class Highscore.Runner : Object {
             type = typeof (RunnerDelegate);
 
         return Object.new (type, runner: this) as RunnerDelegate;
+    }
+
+    private void update_pointer_input () {
+        uses_pointer = input_handler.uses_pointer;
+
+        for (int i = 0; i < screens.length; i++) {
+            var screen = screens[i];
+
+            if (input_handler.handles_screen (screen.id))
+                screen_cursors[i] = CROSSHAIR;
+            else
+                screen_cursors[i] = DEFAULT;
+        }
     }
 
     private async void start_process () throws Error {
@@ -484,9 +501,9 @@ public class Highscore.Runner : Object {
             input_handler.drag_update (x, y);
     }
 
-    public void drag_end (double x, double y) {
+    public void drag_end () {
         if (running)
-            input_handler.drag_end (x, y);
+            input_handler.drag_end ();
     }
 
     public void touch_button_pressed (string element) {
@@ -530,21 +547,6 @@ public class Highscore.Runner : Object {
         }
 
         return screen_cursors[index];
-    }
-
-    public void set_cursor (int screen_id, CursorType cursor) {
-        int index = -1;
-
-        for (int i = 0; i < screens.length; i++) {
-            if (screens[i].id == screen_id) {
-                index = i;
-                break;
-            }
-        }
-
-        assert (index >= 0);
-
-        screen_cursors[index] = cursor;
     }
 
     public void set_rumble_enabled (uint player, bool enabled) {

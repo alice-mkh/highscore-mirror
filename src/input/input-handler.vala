@@ -3,12 +3,14 @@
 public class Highscore.InputHandler : Object {
     public signal void home_pressed ();
     public signal void rumble_indicators_changed ();
+    public signal void pointer_input_changed ();
 
     public unowned Runner runner { get; construct; }
     public bool paused { get; set; }
 
     public int n_rumble_indicators { get; private set; }
     public string? touch_overlay_name { get; private set; }
+    public bool uses_pointer { get; private set; }
 
     private Gee.HashSet<int> pressed_keys;
 
@@ -21,6 +23,7 @@ public class Highscore.InputHandler : Object {
 
     private HashTable<Gamepad, PlayerHandler> gamepad_handlers;
     private int keyboard_player;
+    private int pointer_player;
     private int touch_player;
 
     private PlayerHandler[] needs_rumble_indicator;
@@ -35,6 +38,7 @@ public class Highscore.InputHandler : Object {
             Gamepad.hash, Gamepad.equal
         );
         keyboard_player = -1;
+        pointer_player = -1;
         touch_player = -1;
 
         controls = PlatformControls.create (runner.game.platform);
@@ -71,20 +75,21 @@ public class Highscore.InputHandler : Object {
             return;
 
         var manager = ControllerManager.get_instance ();
+        bool pointer = player == 0;
 
         switch (manager.get_controller_type (player)) {
             case NONE:
-                setup_player (player, null, false, false, null);
+                setup_player (player, null, false, pointer, false, null);
                 break;
             case KEYBOARD:
-                setup_player (player, controller_types[player], true, false, null);
+                setup_player (player, controller_types[player], true, pointer, false, null);
                 break;
             case TOUCHSCREEN:
-                setup_player (player, controller_types[player], false, true, null);
+                setup_player (player, controller_types[player], false, pointer, true, null);
                 break;
             case GAMEPAD:
                 var gamepad = manager.get_gamepad (player);
-                setup_player (player, controller_types[player], false, false, gamepad);
+                setup_player (player, controller_types[player], false, pointer, false, gamepad);
                 break;
             default:
                 assert_not_reached ();
@@ -92,9 +97,10 @@ public class Highscore.InputHandler : Object {
 
         update_touch_overlay ();
         update_rumble_indicator ();
+        update_uses_pointer ();
     }
 
-    private void setup_player (uint player, string? type, bool keyboard, bool touch, Gamepad? gamepad) {
+    private void setup_player (uint player, string? type, bool keyboard, bool pointer, bool touch, Gamepad? gamepad) {
         var handler = player_handlers[player];
 
         if (handler != null) {
@@ -116,6 +122,9 @@ public class Highscore.InputHandler : Object {
             if (handler.enable_keyboard && keyboard_player == player)
                 keyboard_player = -1;
 
+            if (handler.enable_pointer && pointer_player == player)
+                pointer_player = -1;
+
             if (handler.enable_touch && touch_player == player)
                 touch_player = -1;
         }
@@ -123,13 +132,16 @@ public class Highscore.InputHandler : Object {
         if (keyboard)
             keyboard_player = (int) player;
 
+        if (pointer)
+            pointer_player = (int) player;
+
         if (touch)
             touch_player = (int) player;
 
         if (type == null) {
             handler = null;
         } else {
-            handler = new PlayerHandler (this, controls, type, player, keyboard, touch, gamepad);
+            handler = new PlayerHandler (this, controls, type, player, keyboard, pointer, touch, gamepad);
 
             if (gamepad != null) {
                 gamepad_handlers[gamepad] = handler;
@@ -234,24 +246,27 @@ public class Highscore.InputHandler : Object {
     }
 
     public bool drag_begin (int screen_id, double x, double y) {
-        if (paused)
+        if (!running || paused || pointer_player < 0)
             return Gdk.EVENT_PROPAGATE;
 
-        return runner.delegate.drag_begin (screen_id, x, y);
+        var handler = player_handlers[pointer_player];
+        return handler.drag_begin (screen_id, x, y);
     }
 
     public void drag_update (double x, double y) {
-        if (paused)
+        if (!running || paused || pointer_player < 0)
             return;
 
-        runner.delegate.drag_update (x, y);
+        var handler = player_handlers[pointer_player];
+        handler.drag_update (x, y);
     }
 
-    public void drag_end (double x, double y) {
-        if (paused)
+    public void drag_end () {
+        if (!running || paused || pointer_player < 0)
             return;
 
-        runner.delegate.drag_end (x, y);
+        var handler = player_handlers[pointer_player];
+        handler.drag_end ();
     }
 
     public bool get_key_pressed (int keycode) {
@@ -381,6 +396,32 @@ public class Highscore.InputHandler : Object {
         }
 
         n_rumble_indicators = needs_rumble_indicator.length;
+    }
+
+    private void update_uses_pointer () {
+        if (pointer_player < 0) {
+            uses_pointer = false;
+            pointer_input_changed ();
+            return;
+        }
+
+        var handler = player_handlers[pointer_player];
+        if (handler == null) {
+            uses_pointer = false;
+            pointer_input_changed ();
+            return;
+        }
+
+        uses_pointer = handler.uses_pointer;
+        pointer_input_changed ();
+    }
+
+    public bool handles_screen (int screen_id) {
+        if (!uses_pointer)
+            return false;
+
+        var handler = player_handlers[pointer_player];
+        return handler.handles_screen (screen_id);
     }
 
     public void get_rumble_indicator (int i, out double strong_magnitude, out double weak_magnitude) {

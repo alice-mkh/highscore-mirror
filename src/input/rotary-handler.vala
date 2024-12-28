@@ -67,6 +67,10 @@ public class Highscore.RotaryHandler : ControlHandler {
         return true;
     }
 
+    public override bool add_pointer (int screen_id) {
+        return false;
+    }
+
     public override bool add_touch (string element, Control.ControlType control_type, string? qualifier) {
         if (control_type == DPAD || control_type == BUTTON) {
             if (touch_left == null) {
@@ -132,6 +136,10 @@ public class Highscore.RotaryHandler : ControlHandler {
 
         notify_control ();
     }
+
+    public override void drag_begin (double x, double y) {}
+    public override void drag_update (double x, double y) {}
+    public override void drag_end () {}
 
     public override void touch_button_pressed (string element, string? qualifier) {
         RotaryDirection direction;

@@ -5,18 +5,18 @@ public abstract class Highscore.Control : Object {
         BUTTON,
         DPAD,
         STICK,
+        POINTER,
         ROTARY;
 
         public static ControlType? from_string (string str) {
             if (str == "button")
                 return BUTTON;
-
             if (str == "dpad")
                 return DPAD;
-
             if (str == "stick")
                 return STICK;
-
+            if (str == "pointer")
+                return POINTER;
             if (str == "rotary")
                 return ROTARY;
 

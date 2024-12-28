@@ -94,6 +94,16 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
             null
         );
 
+        var touchscreen = new PointerControl (
+            "touchscreen", "touchscreen", _("Touchscreen")
+        );
+        touchscreen.pressed.connect (touchscreen_moved_cb);
+        touchscreen.moved.connect (touchscreen_moved_cb);
+        touchscreen.released.connect (touchscreen_released_cb);
+        controller.add_control (touchscreen);
+
+        controller.set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
+
         kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
         kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
@@ -153,6 +163,20 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->nintendo_ds.buttons, button, pressed);
+        });
+    }
+
+    private static void touchscreen_moved_cb (Runner runner, uint player, double x, double y) {
+        runner.input_buffer.modify_input_state (state => {
+            state->nintendo_ds.touch_pressed = true;
+            state->nintendo_ds.touch_x = x;
+            state->nintendo_ds.touch_y = y;
+        });
+    }
+
+    private static void touchscreen_released_cb (Runner runner, uint player) {
+        runner.input_buffer.modify_input_state (state => {
+            state->nintendo_ds.touch_pressed = false;
         });
     }
 

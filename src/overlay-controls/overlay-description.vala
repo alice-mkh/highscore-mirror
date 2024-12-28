@@ -331,7 +331,7 @@ public class Highscore.OverlayDescription : Object {
                 var type_str = keyfile.get_string (control_group_name, "Type").strip ();
                 var type = Control.ControlType.from_string (type_str);
 
-                if (type == null) {
+                if (type == null || type == POINTER) {
                     throw new OverlayError.INVALID_CONTROL_TYPE (
                         "Invalid control type: %s", type_str
                     );
@@ -370,7 +370,7 @@ public class Highscore.OverlayDescription : Object {
                 var type_str = keyfile.get_string (control_group_name, "Type").strip ();
                 var type = Control.ControlType.from_string (type_str);
 
-                if (type == null) {
+                if (type == null || type == POINTER) {
                     throw new OverlayError.INVALID_CONTROL_TYPE (
                         "Invalid control type: %s", type_str
                     );

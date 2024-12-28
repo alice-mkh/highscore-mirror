@@ -134,6 +134,10 @@ public class Highscore.DpadHandler : ControlHandler {
         return true;
     }
 
+    public override bool add_pointer (int screen_id) {
+        return false;
+    }
+
     public override bool add_touch (string element, Control.ControlType control_type, string? qualifier) {
         if (control_type == DPAD || control_type == BUTTON) {
             if (touch_up == null) {
@@ -225,6 +229,10 @@ public class Highscore.DpadHandler : ControlHandler {
         if (!is_active (direction))
             notify_control ();
     }
+
+    public override void drag_begin (double x, double y) {}
+    public override void drag_update (double x, double y) {}
+    public override void drag_end () {}
 
     public override void stick_moved (Gamepad.Stick stick, double x, double y) {
         double length = Math.sqrt (x * x + y * y);

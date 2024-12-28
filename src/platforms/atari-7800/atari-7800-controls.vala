@@ -44,6 +44,17 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         // lightgun
 
         controller = new PlatformController ("lightgun", _("Light Gun"));
+
+        var lightgun = new PointerControl (
+            "lightgun", "lightgun", _("Light Gun")
+        );
+        lightgun.pressed.connect (lightgun_fire_cb);
+        lightgun.moved.connect (lightgun_fire_cb);
+        lightgun.released.connect (lightgun_stop_cb);
+        controller.add_control (lightgun);
+
+        controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, lightgun);
+
         add_controller (controller);
 
         // global
@@ -90,6 +101,20 @@ public class Highscore.Atari7800.Controls : PlatformControls {
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->atari_7800.joystick[player], button, pressed);
+        });
+    }
+
+    private static void lightgun_fire_cb (Runner runner, uint player, double x, double y) {
+        runner.input_buffer.modify_input_state (state => {
+            state->atari_7800.lightgun_fire = true;
+            state->atari_7800.lightgun_x = x;
+            state->atari_7800.lightgun_y = y;
+        });
+    }
+
+    private static void lightgun_stop_cb (Runner runner, uint player) {
+        runner.input_buffer.modify_input_state (state => {
+            state->atari_7800.lightgun_fire = false;
         });
     }
 

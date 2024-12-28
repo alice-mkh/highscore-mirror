@@ -1,7 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
-    private Hs.NesAccessory accessory;
     private uint n_players;
 
     public bool has_mic { get; private set; }
@@ -19,15 +18,19 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         var proxy = runner.platform_proxy as Proxy;
 
         n_players = yield proxy.get_players ();
-        accessory = yield proxy.get_accessory ();
 
-        if (accessory == ZAPPER) {
-            runner.uses_pointer = true;
-            runner.set_cursor (Highscore.ScreenSet.DEFAULT_SCREEN, CROSSHAIR);
+        var accessory = yield proxy.get_accessory ();
+        switch (accessory) {
+            case ZAPPER:
+                runner.set_controller_type (0, "zapper");
+                break;
+            case PADDLE:
+                runner.set_controller_type (0, "paddle");
+                break;
+            default:
+            case NONE:
+                break;
         }
-
-        if (accessory == PADDLE)
-            runner.set_controller_type (0, "paddle");
 
         has_mic = yield proxy.get_has_mic ();
 
@@ -45,39 +48,6 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
         mic_level = QUIET;
-    }
-
-    private void set_zapper (bool fire, double x, double y) {
-        runner.input_buffer.modify_input_state (state => {
-            state->nes.zapper_fire = fire;
-
-            if (fire) {
-                state->nes.zapper_x = x;
-                state->nes.zapper_y = y;
-            }
-        });
-    }
-
-    public override bool drag_begin (int screen_id, double x, double y) {
-        switch (accessory) {
-        case ZAPPER:
-            set_zapper (true, x, y);
-            break;
-        default:
-            assert_not_reached ();
-        }
-
-        return true;
-    }
-
-    public override void drag_end (double x, double y) {
-        switch (accessory) {
-        case ZAPPER:
-            set_zapper (false, 0, 0);
-            break;
-        default:
-            assert_not_reached ();
-        }
     }
 
     public override uint get_n_players () {

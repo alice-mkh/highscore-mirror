@@ -12,6 +12,7 @@ public abstract class Highscore.ControlHandler {
     public abstract bool add_key (int keycode, string? qualifier);
     public abstract bool add_button (Gamepad.Button button, string? qualifier);
     public abstract bool add_stick (Gamepad.Stick stick, InputDirection? direction, string? qualifier);
+    public abstract bool add_pointer (int screen_id);
     public abstract bool add_touch (string element, Control.ControlType control_type, string? qualifier);
 
     public abstract void key_pressed (int keycode);
@@ -20,6 +21,10 @@ public abstract class Highscore.ControlHandler {
     public abstract void button_pressed (Gamepad.Button button);
     public abstract void button_released (Gamepad.Button button);
     public abstract void stick_moved (Gamepad.Stick stick, double x, double y);
+
+    public abstract void drag_begin (double x, double y);
+    public abstract void drag_update (double x, double y);
+    public abstract void drag_end ();
 
     public abstract void touch_button_pressed (string element, string? qualifier);
     public abstract void touch_button_released (string element, string? qualifier);
@@ -34,6 +39,8 @@ public abstract class Highscore.ControlHandler {
                 return new DpadHandler (runner, player, control);
             case STICK:
                 return new StickHandler (runner, player, control);
+            case POINTER:
+                return new PointerHandler (runner, player, control);
             case ROTARY:
                 return new RotaryHandler (runner, player, control);
             default:
