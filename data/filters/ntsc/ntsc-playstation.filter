@@ -45,8 +45,7 @@ Fragment=ntsc-pass2.fs
 Uniform Mode=3
 Uniform Scale=1.0
 Uniform Taps=32
-Uniform ChromaScaling2=1.0
-Uniform ChromaScaling3=1.0
+Uniform ChromaScaling=1.0
 Uniform AntiRinging=0.5
 
 [Pass 4]

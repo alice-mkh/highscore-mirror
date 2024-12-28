@@ -3,8 +3,7 @@
 
 uniform float Scale;       // 1.0, goes from 0.2 to 2.5
 uniform int Taps;          // 32, goes from 6 to 32
-uniform float ChromaScaling2; // 1.0, goes from 0.5 to 4.0
-uniform float ChromaScaling3; // 1.0, goes from 0.2 to 2.25
+uniform float ChromaScaling; // 1.0, goes from 0.2 to 4.0
 uniform float AntiRinging; // 0.5, goes from 0.0 to 1.0
 uniform int Mode;          // 1 - Atari, 2 - Sega, 3 - Nintendo, 4 - PC Engine, 5 - ???
 
@@ -178,7 +177,7 @@ vec4 hs_main() {
     int loopstart = taps - int(iloop);
 
     float ltap = float(Taps) + 1.0;
-    float cs_sub = iloop - iloop / ChromaScaling2;
+    float cs_sub = iloop - iloop / ChromaScaling;
     float ctap = 0.0;
 
     for (i = loopstart; i < 32; i++) {
@@ -195,7 +194,7 @@ vec4 hs_main() {
     signal += texture(u_source, v_texCoord).xyz * tmp;
     signal = signal / wsum;
   } else {
-    one_x.y = one_x.y/ChromaScaling3;
+    one_x.y = one_x.y/ChromaScaling;
     vec3 dx = vec3(one_x.x, one_x.y, 0.0); vec3 dx1 = dx;
 
     float iloop = min(float(Taps), float(taps));
