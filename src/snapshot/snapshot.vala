@@ -6,6 +6,8 @@ public class Highscore.Snapshot : Object {
 
     public DateTime creation_date { get; private set; }
     public string core_name { get; private set; }
+    public string core_version { get; private set; }
+    public string? core_commit { get; private set; }
     public int state_version { get; private set; }
     public string? name { get; set; }
     public bool automatic { get; private set; }
@@ -140,6 +142,16 @@ public class Highscore.Snapshot : Object {
 
         core_name = keyfile.get_string ("Metadata", "Core");
 
+        if (keyfile.has_key ("Metadata", "Core Version"))
+            core_version = keyfile.get_string ("Metadata", "Core Version");
+        else
+            core_version = "";
+
+        if (keyfile.has_key ("Metadata", "Core Commit"))
+            core_commit = keyfile.get_string ("Metadata", "Core Commit");
+        else
+            core_commit = null;
+
         if (keyfile.has_key ("Metadata", "Name")) {
             block_metadata_writes = true;
             try {
@@ -195,6 +207,8 @@ public class Highscore.Snapshot : Object {
 
         this.creation_date = creation_date;
         this.core_name = core.filename;
+        this.core_version = core.version;
+        this.core_commit = core.commit;
         this.state_version = core.state_version;
         this.name = name;
         this.automatic = name == null;
@@ -213,6 +227,9 @@ public class Highscore.Snapshot : Object {
 
         keyfile.set_string ("Metadata", "Creation Date", creation_date.to_string ());
         keyfile.set_string ("Metadata", "Core", core_name);
+        keyfile.set_string ("Metadata", "Core Version", core_version);
+        if (core_commit != null)
+            keyfile.set_string ("Metadata", "Core Commit", core_commit);
         keyfile.set_boolean ("Metadata", "Automatic", automatic);
 
         if (name != null)
