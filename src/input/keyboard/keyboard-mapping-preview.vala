@@ -58,6 +58,11 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
 
         if (global_mapping != null)
             add_controls (global_controller, global_mapping);
+
+        if (section_widgets.size () >= 3)
+            controls_box.halign = FILL;
+        else
+            controls_box.halign = CENTER;
     }
 
     private void add_controls (PlatformController controller, PlatformKeyboardMapping mapping) {
@@ -67,7 +72,7 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
             add_control (control, mapping);
     }
 
-    private void add_control (Control control, PlatformKeyboardMapping mapping) {
+    private void add_control (Control control, PlatformKeyboardMapping? mapping) {
         if (!(control.section in section_widgets)) {
             var box = new Gtk.Box (VERTICAL, 12);
             box.add_css_class ("section");
@@ -88,6 +93,8 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
                 add_control_with_qualifier (control, "left",  mapping);
                 add_control_with_qualifier (control, "right", mapping);
                 add_control_with_qualifier (control, "down",  mapping);
+                break;
+            case POINTER:
                 break;
             case ROTARY:
                 add_control_with_qualifier (control, "left",  mapping);

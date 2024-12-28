@@ -10,7 +10,7 @@
         <child>
           <object class="AdwBreakpoint">
             <condition>max-width: 400px</condition>
-            <setter object="controls_box" property="halign">center</setter>
+            <setter object="clamp" property="halign">center</setter>
             <setter object="controls_box" property="row-spacing">24</setter>
             <setter object="controls_box" property="max-children-per-line">1</setter>
           </object>
@@ -19,7 +19,7 @@
           <object class="GtkScrolledWindow">
             <property name="hscrollbar-policy">never</property>
             <property name="child">
-              <object class="AdwClamp">
+              <object class="AdwClamp" id="clamp">
                 <property name="child">
                   <object class="GtkFlowBox" id="controls_box">
                     <property name="valign">center</property>
