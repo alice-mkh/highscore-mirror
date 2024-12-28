@@ -41,6 +41,8 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         add_controller (controller);
         default_controller = "pad";
 
+        // light phaser
+
         controller = new PlatformController ("light-phaser", _("Light Phaser"));
 
         var phaser = new PointerControl (
@@ -52,6 +54,12 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         controller.add_control (phaser);
 
         controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, phaser);
+
+        kbd_mapping = new PlatformKeyboardMapping ();
+        controller.default_keyboard_mapping = kbd_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);
 
