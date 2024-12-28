@@ -669,6 +669,13 @@ public class Highscore.PlayerHandler {
     }
 
     private void ensure_state (bool active) {
+        if (enable_touch && !active) {
+            foreach (var element in touch_handlers.get_keys ()) {
+                var handler = touch_handlers[element];
+                handler.touch_clear (element);
+            }
+        }
+
         if (enable_keyboard) {
             foreach (int keycode in key_handlers.get_keys ()) {
                 var handler = key_handlers[keycode];

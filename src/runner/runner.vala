@@ -504,6 +504,13 @@ public class Highscore.Runner : Object {
             input_handler.touch_stick_moved (element, x, y);
     }
 
+    public void clear_touch_controls () {
+        if (input_buffer == null)
+            return;
+
+        input_handler.clear_touch_controls ();
+    }
+
     public Gtk.Widget? create_header_widget (FullscreenView view) {
         return delegate.create_header_widget (view);
     }

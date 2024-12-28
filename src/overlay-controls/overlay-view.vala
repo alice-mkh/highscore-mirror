@@ -4,6 +4,7 @@ public class Highscore.OverlayView : Adw.Bin {
     public signal void button_pressed (string element);
     public signal void button_released (string element);
     public signal void stick_moved (string element, double x, double y);
+    public signal void clear_touch_controls ();
 
     public OverlayDescription desc { get; construct; }
 
@@ -55,6 +56,9 @@ public class Highscore.OverlayView : Adw.Bin {
             layout = desc.default_layout;
         else
             layout = layouts[bin.current_breakpoint];
+
+        if (current_view != null)
+            clear_touch_controls ();
 
         if (layout.file == null) {
             current_view = null;

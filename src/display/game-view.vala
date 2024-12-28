@@ -385,6 +385,11 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
                 runner.touch_stick_moved (element, x, y);
         });
 
+        touch_overlay.clear_touch_controls.connect (() => {
+            if (runner != null)
+                runner.clear_touch_controls ();
+        });
+
         overlay.add_overlay (touch_overlay);
 
         update_insets ();

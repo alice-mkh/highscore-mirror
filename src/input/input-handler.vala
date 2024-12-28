@@ -290,6 +290,13 @@ public class Highscore.InputHandler : Object {
         handler.touch_stick_moved (element, x, y);
     }
 
+    public void clear_touch_controls () {
+        foreach (var handler in player_handlers) {
+            if (handler != null)
+                handler.ensure_released ();
+        }
+    }
+
     public void start () {
         running = true;
 

@@ -19,12 +19,12 @@ public abstract class Highscore.ControlHandler {
 
     public abstract void button_pressed (Gamepad.Button button);
     public abstract void button_released (Gamepad.Button button);
-
     public abstract void stick_moved (Gamepad.Stick stick, double x, double y);
 
     public abstract void touch_button_pressed (string element, string? qualifier);
     public abstract void touch_button_released (string element, string? qualifier);
     public abstract void touch_stick_moved (string element, double x, double y);
+    public abstract void touch_clear (string element);
 
     public static ControlHandler create (Runner runner, uint player, Control control) {
         switch (control.get_control_type ()) {

@@ -165,13 +165,20 @@ public class Highscore.ButtonHandler : ControlHandler {
         if (pressed_touch == null || qualifier != null)
             return;
 
+        bool was_active = is_active ();
+
         pressed_touch.remove (element);
 
-        if (!is_active ())
+        if (!was_active)
             notify_control ();
     }
 
     public override void touch_stick_moved (string element, double x, double y) {
+    }
+
+    public override void touch_clear (string element) {
+        if (pressed_touch != null)
+            touch_button_released (element, null);
     }
 
     private bool is_active () {

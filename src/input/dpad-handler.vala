@@ -282,6 +282,8 @@ public class Highscore.DpadHandler : ControlHandler {
         }
 
         var touch = get_touch_for_direction (direction);
+        if (touch == null)
+            return;
 
         touch.remove (element);
 
@@ -301,6 +303,16 @@ public class Highscore.DpadHandler : ControlHandler {
         }
 
         notify_control ();
+    }
+
+    public override void touch_clear (string element) {
+        if (touch_directions != null) {
+            foreach (var direction in InputDirection.all ())
+                touch_button_released (element, direction.to_string ());
+        }
+
+        if (touch_sticks != null && element in touch_sticks)
+            touch_stick_moved (element, 0, 0);
     }
 
     private bool is_active (InputDirection direction) {
