@@ -251,4 +251,3 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         touchscreen_row.visible = manager.touch_enabled;
     }
 }
-
