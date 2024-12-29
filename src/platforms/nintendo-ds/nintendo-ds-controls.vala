@@ -32,6 +32,16 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
             null
         );
 
+        var touchscreen = new PointerControl (
+            "touchscreen", "touchscreen", _("Touchscreen")
+        );
+        touchscreen.pressed.connect (touchscreen_moved_cb);
+        touchscreen.moved.connect (touchscreen_moved_cb);
+        touchscreen.released.connect (touchscreen_released_cb);
+        controller.add_control (touchscreen);
+
+        controller.set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
+
         var kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
         kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
@@ -94,7 +104,7 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
             null
         );
 
-        var touchscreen = new PointerControl (
+        touchscreen = new PointerControl (
             "touchscreen", "touchscreen", _("Touchscreen")
         );
         touchscreen.pressed.connect (touchscreen_moved_cb);
