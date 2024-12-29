@@ -280,8 +280,10 @@ public class Highscore.ControllerManager : Object {
 
     private void update_touch_cb () {
         if (!touch_enabled) {
-            for (int i = 0; i < N_PLAYERS; i++)
-                set_controller (i, true, null, null);
+            for (int i = 0; i < N_PLAYERS; i++) {
+                if (controller_data[i].type == TOUCHSCREEN)
+                    set_controller (i, true, null, null);
+            }
         }
 
         refresh_auto_controllers ();
