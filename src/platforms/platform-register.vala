@@ -181,6 +181,8 @@ private class Highscore.PlatformRegister : Object {
             { "gen", "smd", "sgd" }
         );
         platform.controls_type = typeof (MegaDrive.Controls);
+        platform.metadata_type = typeof (MegaDrive.Metadata);
+        platform.parser_type = typeof (MegaDrive.Parser);
         platform.runner_delegate_type = typeof (MegaDrive.RunnerDelegate);
         platform.screen_set_type = typeof (MegaDrive.ScreenSet);
         add_platform (platform);

@@ -172,6 +172,8 @@ highscore_sources = [
   'platforms/master-system/master-system-snapshot-metadata.vala',
 
   'platforms/mega-drive/mega-drive-controls.vala',
+  'platforms/mega-drive/mega-drive-metadata.vala',
+  'platforms/mega-drive/mega-drive-parser.vala',
   'platforms/mega-drive/mega-drive-proxy.vala',
   'platforms/mega-drive/mega-drive-runner-delegate.vala',
   'platforms/mega-drive/mega-drive-screen-set.vala',
