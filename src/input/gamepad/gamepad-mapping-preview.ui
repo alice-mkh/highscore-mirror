@@ -152,6 +152,11 @@
                                     <property name="id">back-right</property>
                                   </object>
                                 </child>
+                                <child>
+                                  <object class="AdwLayoutSlot">
+                                    <property name="id">pointer</property>
+                                  </object>
+                                </child>
                               </object>
                             </child>
                           </object>
@@ -308,6 +313,15 @@
                                 <layout>
                                   <property name="column">3</property>
                                   <property name="row">3</property>
+                                </layout>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwLayoutSlot">
+                                <property name="id">pointer</property>
+                                <layout>
+                                  <property name="column">3</property>
+                                  <property name="row">4</property>
                                 </layout>
                               </object>
                             </child>
@@ -468,6 +482,15 @@
                             </layout>
                           </object>
                         </child>
+                        <child>
+                          <object class="AdwLayoutSlot">
+                            <property name="id">pointer</property>
+                            <layout>
+                              <property name="column">1</property>
+                              <property name="row">7</property>
+                            </layout>
+                          </object>
+                        </child>
                       </object>
                     </property>
                   </object>
@@ -541,6 +564,11 @@
                 <child type="back-right">
                   <object class="HighscoreGamepadMappingPreviewSection" id="back_right_section">
                     <property name="section-type">back-right</property>
+                  </object>
+                </child>
+                <child type="pointer">
+                  <object class="HighscoreGamepadMappingPreviewSection" id="pointer_section">
+                    <property name="section-type">pointer</property>
                   </object>
                 </child>
               </object>

@@ -10,6 +10,11 @@ keyboard-mapping-preview .keycap {
   box-shadow: none;
 }
 
+keyboard-mapping-preview .pointer-icon {
+  min-height: 32px;
+  -gtk-icon-size: 24px;
+}
+
 .shortcut-mask-bin {
   border-radius: 6px;
 }

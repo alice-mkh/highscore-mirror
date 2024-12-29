@@ -5,9 +5,16 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     public Game game { get; construct; }
     public string? controller_type { get; set; }
 
-    private PlatformControls controls;
-    private HashTable<string, Gtk.Box> section_widgets;
+    public bool compact { get; set; }
 
+    private PlatformControls controls;
+    private HashTable<string, Gtk.Box> sections;
+    private Gtk.Box[] pointer_controls;
+
+    [GtkChild]
+    private unowned Gtk.Box pointer_box;
+    [GtkChild]
+    private unowned Adw.Clamp controls_clamp;
     [GtkChild]
     private unowned Gtk.FlowBox controls_box;
 
@@ -19,9 +26,11 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         controls = PlatformControls.create (game.platform);
         controller_type = controls.default_controller;
 
-        section_widgets = new HashTable<string, Gtk.Box> (str_hash, str_equal);
+        sections = new HashTable<string, Gtk.Box> (str_hash, str_equal);
+        pointer_controls = {};
 
         notify["controller-type"].connect (update_ui);
+        notify["compact"].connect (update_flowboxes);
 
         update_ui ();
     }
@@ -48,21 +57,42 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         else
             mapping = null;
 
-        foreach (var section_widget in section_widgets.get_values ())
+        foreach (var section_widget in sections.get_values ())
             controls_box.remove (section_widget);
 
-        section_widgets.remove_all ();
+        foreach (var control in pointer_controls)
+            pointer_box.remove (control);
+
+        sections.remove_all ();
+        pointer_controls = {};
 
         if (mapping != null)
             add_controls (controller, mapping);
-
         if (global_mapping != null)
             add_controls (global_controller, global_mapping);
 
-        if (section_widgets.size () >= 3)
-            controls_box.halign = FILL;
-        else
+        if (controller != null)
+            add_pointer_controls (controller);
+        if (global_controller != null)
+            add_pointer_controls (global_controller);
+
+        controls_clamp.visible = sections.size () > 0;
+        pointer_box.visible = pointer_controls.length > 0;
+
+        update_flowboxes ();
+    }
+
+    private void update_flowboxes () {
+        if (compact) {
             controls_box.halign = CENTER;
+            controls_box.max_children_per_line = 1;
+        } else if (sections.size () < 3) {
+            controls_box.halign = CENTER;
+            controls_box.max_children_per_line = uint.max (1, sections.size ());
+        } else {
+            controls_box.halign = FILL;
+            controls_box.max_children_per_line = 3;
+        }
     }
 
     private void add_controls (PlatformController controller, PlatformKeyboardMapping mapping) {
@@ -72,18 +102,33 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
             add_control (control, mapping);
     }
 
+    private void add_pointer_controls (PlatformController controller) {
+        var screens = controller.list_screens ();
+        foreach (int screen_id in screens) {
+            var control = controller.get_for_screen (screen_id);
+            if (control == null)
+                continue;
+
+            add_pointer_control (control);
+        }
+    }
+
     private void add_control (Control control, PlatformKeyboardMapping? mapping) {
-        if (!(control.section in section_widgets)) {
+        var type = control.get_control_type ();
+        if (type == POINTER)
+            return;
+
+        if (!(control.section in sections)) {
             var box = new Gtk.Box (VERTICAL, 12);
             box.add_css_class ("section");
             box.add_css_class (control.section);
 
-            section_widgets[control.section] = box;
+            sections[control.section] = box;
 
             controls_box.append (box);
         }
 
-        switch (control.get_control_type ()) {
+        switch (type) {
             case BUTTON:
                 add_control_with_qualifier (control, null, mapping);
                 break;
@@ -94,12 +139,11 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
                 add_control_with_qualifier (control, "right", mapping);
                 add_control_with_qualifier (control, "down",  mapping);
                 break;
-            case POINTER:
-                break;
             case ROTARY:
                 add_control_with_qualifier (control, "left",  mapping);
                 add_control_with_qualifier (control, "right", mapping);
                 break;
+            case POINTER:
             default:
                 assert_not_reached ();
         }
@@ -129,7 +173,22 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         box.append (shortcut_mask);
         box.append (mapping_label);
 
-        var section_box = section_widgets[control.section];
+        var section_box = sections[control.section];
         section_box.append (box);
+    }
+
+    private void add_pointer_control (Control control) {
+        var box = new Gtk.Box (HORIZONTAL, 12);
+        var icon = new Gtk.Image.from_icon_name ("pointer-input-symbolic");
+        icon.add_css_class ("pointer-icon");
+
+        var mapping_label = new IconLabel (control.name);
+        mapping_label.add_css_class ("numeric");
+
+        box.append (icon);
+        box.append (mapping_label);
+
+        pointer_controls += box;
+        pointer_box.append (box);
     }
 }

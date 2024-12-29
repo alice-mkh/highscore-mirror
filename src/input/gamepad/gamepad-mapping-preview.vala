@@ -13,6 +13,7 @@ public enum Highscore.GamepadMappingPreviewSectionType {
     SYSTEM_BOTTOM_RIGHT,
     BACK_LEFT,
     BACK_RIGHT,
+    POINTER,
 }
 
 public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
@@ -161,6 +162,8 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
                 } else {
                     return get_stick_controls (RIGHT);
                 }
+            case POINTER:
+                return {};
             default:
                 assert_not_reached ();
         }
@@ -246,6 +249,12 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
                     try_add_face_buttons ();
                 else
                     try_add_stick (RIGHT);
+                break;
+            case POINTER:
+                if (controller != null)
+                    try_add_pointer (controller);
+                if (global_controller != null)
+                    try_add_pointer (global_controller);
                 break;
         }
 
@@ -523,6 +532,20 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
         }
     }
 
+    private void try_add_pointer (PlatformController controller) {
+        heading.label = _("Pointer");
+        heading.visible = true;
+
+        var screens = controller.list_screens ();
+        foreach (int screen_id in screens) {
+            var control = controller.get_for_screen (screen_id);
+            if (control == null)
+                continue;
+
+            add_control ("pointer-input-symbolic", _("Pointer"), control.name);
+        }
+    }
+
     public void set_layers (PlatformGamepadMapping[] layers, int[] active_layers) {
         this.layers = {};
 
@@ -577,6 +600,8 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
     private unowned GamepadMappingPreviewSection back_left_section;
     [GtkChild]
     private unowned GamepadMappingPreviewSection back_right_section;
+    [GtkChild]
+    private unowned GamepadMappingPreviewSection pointer_section;
 
     private PlatformControls controls;
     private GamepadMappingPreviewSection[] sections;
@@ -612,6 +637,7 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         sections += system_bottom_right_section;
         sections += back_left_section;
         sections += back_right_section;
+        sections += pointer_section;
 
         gamepad_view.gamepad = gamepad;
 
@@ -701,7 +727,6 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
                 layer_mappings += l.mapping;
             }
         }
-
 
         foreach (var section in sections)
             section.set_layers (layer_mappings, active_layers);

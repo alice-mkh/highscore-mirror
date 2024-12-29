@@ -28,7 +28,20 @@ public class Highscore.PlatformController : Object {
     }
 
     public int[] list_screens () {
-        return pointer_controls.get_keys_as_array ();
+        var ret = new GenericArray<int> (pointer_controls.size ());
+
+        foreach (int screen in pointer_controls.get_keys ())
+            ret.add (screen);
+
+        ret.sort ((a, b) => {
+            if (a < b)
+                return -1;
+            if (a > b)
+                return 1;
+            return 0;
+        });
+
+        return ret.steal ();
     }
 
     public void add_control (Control control) requires (!(control.id in id_to_control)) {
