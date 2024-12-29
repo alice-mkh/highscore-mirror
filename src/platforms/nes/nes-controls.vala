@@ -75,6 +75,12 @@ public class Highscore.Nes.Controls : PlatformControls {
             null
         );
 
+        var toggle_mic_button = new ButtonControl ("mic", "toggle-mic", _("Toggle Mic"));
+        toggle_mic_button.activate.connect ((runner, player, pressed) => {
+            set_toggle_mic_button_pressed (runner, pressed);
+        });
+        controller.add_control (toggle_mic_button);
+
         kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
         kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
@@ -84,6 +90,7 @@ public class Highscore.Nes.Controls : PlatformControls {
         kbd_mapping.map (Linux.Input.KEY_D,         "a");
         kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
         kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
+        kbd_mapping.map (Linux.Input.KEY_M, "toggle-mic");
         controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
@@ -93,6 +100,7 @@ public class Highscore.Nes.Controls : PlatformControls {
         gamepad_mapping.map_button (SELECT, "select");
         gamepad_mapping.map_button (START,  "start");
         gamepad_mapping.map_stick  (LEFT,   "dpad");
+        gamepad_mapping.map_button (L, "toggle-mic");
         controller.default_gamepad_mapping = gamepad_mapping;
 
         controller.touch_overlay_name = "nes-mic";
@@ -198,23 +206,6 @@ public class Highscore.Nes.Controls : PlatformControls {
         gamepad_mapping.map_button (SELECT, "select");
         gamepad_mapping.map_button (START,  "start");
         controller.default_gamepad_mapping = gamepad_mapping;
-
-        // global
-
-        global_controller = new PlatformController ("shortcuts", _("Shortcuts"));
-        var toggle_mic_button = new ButtonControl ("shortcuts", "toggle-mic", _("Toggle Mic"));
-        toggle_mic_button.activate.connect ((runner, player, pressed) => {
-            set_toggle_mic_button_pressed (runner, pressed);
-        });
-        global_controller.add_control (toggle_mic_button);
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_M, "toggle-mic");
-        global_controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_button (L, "toggle-mic");
-        global_controller.default_gamepad_mapping = gamepad_mapping;
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
