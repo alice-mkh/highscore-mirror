@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.PreferencesControllerRow : Adw.ActionRow {
+    private const int N_BUILTIN = 4;
+
     public uint player { get; construct; }
 
     private Adw.Bin dropdown_bin;
@@ -90,7 +92,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
             } else if (row == touchscreen_row) {
                 set_controller (false, TOUCHSCREEN, null);
             } else {
-                var index = row.get_index () - 3; /* auto, none, keyboard */
+                var index = row.get_index () - N_BUILTIN;
                 var gamepad = gamepad_manager.gamepads.get_item (index) as Gamepad;
 
                 set_controller (false, GAMEPAD, gamepad);
@@ -133,7 +135,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
     }
 
     private void gamepad_forgotten (Gamepad gamepad, uint index) {
-        var row = listbox.get_row_at_index ((int) index + 3); /* auto, none, keyboard */
+        var row = listbox.get_row_at_index ((int) index + N_BUILTIN);
 
         gamepad.notify["name"].disconnect (update_gamepad_row);
 
@@ -157,7 +159,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
 
         assert (index != Gtk.INVALID_LIST_POSITION);
 
-        var row = listbox.get_row_at_index ((int) index + 3); /* auto, none, keyboard */
+        var row = listbox.get_row_at_index ((int) index + N_BUILTIN);
         var label = row.get_data<Gtk.Label> ("label");
 
         label.label = gamepad.name;
@@ -185,7 +187,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
                 var g = gamepad_manager.gamepads.get_item (i) as Gamepad;
 
                 if (g == gamepad) {
-                    selected_index = (int) i + 3;
+                    selected_index = (int) i + N_BUILTIN;
                     break;
                 }
             }
@@ -249,3 +251,4 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         touchscreen_row.visible = manager.touch_enabled;
     }
 }
+
