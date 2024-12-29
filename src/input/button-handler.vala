@@ -177,7 +177,7 @@ public class Highscore.ButtonHandler : ControlHandler {
 
         pressed_touch.remove (element);
 
-        if (!was_active)
+        if (was_active)
             notify_control ();
     }
 
