@@ -7,6 +7,12 @@ public class Highscore.MegaDrive.RunnerDelegate : Highscore.RunnerDelegate {
         var proxy = runner.platform_proxy as Proxy;
 
         n_players = yield proxy.get_players ();
+
+        var metadata = runner.game.metadata as Metadata;
+        if (metadata.supports_6_button_pad ()) {
+            for (int i = 0; i < n_players; i++)
+                runner.set_controller_type (i, "6button-pad");
+        }
     }
 
     public override uint get_n_players () {
