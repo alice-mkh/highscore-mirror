@@ -9,12 +9,7 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
 
     private PlatformControls controls;
     private HashTable<string, Gtk.Box> sections;
-    private Gtk.Box[] pointer_controls;
 
-    [GtkChild]
-    private unowned Gtk.Box pointer_box;
-    [GtkChild]
-    private unowned Adw.Clamp controls_clamp;
     [GtkChild]
     private unowned Gtk.FlowBox controls_box;
 
@@ -27,10 +22,9 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         controller_type = controls.default_controller;
 
         sections = new HashTable<string, Gtk.Box> (str_hash, str_equal);
-        pointer_controls = {};
 
         notify["controller-type"].connect (update_ui);
-        notify["compact"].connect (update_flowboxes);
+        notify["compact"].connect (update_flowbox);
 
         update_ui ();
     }
@@ -60,11 +54,7 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         foreach (var section_widget in sections.get_values ())
             controls_box.remove (section_widget);
 
-        foreach (var control in pointer_controls)
-            pointer_box.remove (control);
-
         sections.remove_all ();
-        pointer_controls = {};
 
         if (mapping != null)
             add_controls (controller, mapping);
@@ -76,13 +66,10 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         if (global_controller != null)
             add_pointer_controls (global_controller);
 
-        controls_clamp.visible = sections.size () > 0;
-        pointer_box.visible = pointer_controls.length > 0;
-
-        update_flowboxes ();
+        update_flowbox ();
     }
 
-    private void update_flowboxes () {
+    private void update_flowbox () {
         if (compact) {
             controls_box.halign = CENTER;
             controls_box.max_children_per_line = 1;
@@ -98,8 +85,10 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     private void add_controls (PlatformController controller, PlatformKeyboardMapping mapping) {
         var all_controls = controller.list_controls ();
 
-        foreach (var control in all_controls)
-            add_control (control, mapping);
+        foreach (var control in all_controls) {
+            if (control.get_control_type () != POINTER)
+                add_control (control, mapping);
+        }
     }
 
     private void add_pointer_controls (PlatformController controller) {
@@ -109,15 +98,11 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
             if (control == null)
                 continue;
 
-            add_pointer_control (control);
+            add_control (control, null);
         }
     }
 
     private void add_control (Control control, PlatformKeyboardMapping? mapping) {
-        var type = control.get_control_type ();
-        if (type == POINTER)
-            return;
-
         if (!(control.section in sections)) {
             var box = new Gtk.Box (VERTICAL, 12);
             box.add_css_class ("section");
@@ -128,7 +113,7 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
             controls_box.append (box);
         }
 
-        switch (type) {
+        switch (control.get_control_type ()) {
             case BUTTON:
                 add_control_with_qualifier (control, null, mapping);
                 break;
@@ -139,11 +124,13 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
                 add_control_with_qualifier (control, "right", mapping);
                 add_control_with_qualifier (control, "down",  mapping);
                 break;
+            case POINTER:
+                add_pointer_control (control);
+                break;
             case ROTARY:
                 add_control_with_qualifier (control, "left",  mapping);
                 add_control_with_qualifier (control, "right", mapping);
                 break;
-            case POINTER:
             default:
                 assert_not_reached ();
         }
@@ -188,7 +175,10 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         box.append (icon);
         box.append (mapping_label);
 
-        pointer_controls += box;
-        pointer_box.append (box);
+        var section_box = sections[control.section];
+        section_box.append (box);
+
+//        pointer_controls += box;
+//        pointer_box.append (box);
     }
 }
