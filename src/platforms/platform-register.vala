@@ -173,6 +173,19 @@ private class Highscore.PlatformRegister : Object {
         add_platform (platform);
 
         platform = new Platform (
+            MEGA_DRIVE,
+            "mega-drive",
+            /* translators: known as "Mega Drive" in most of the world */
+            _("Sega Genesis"),
+            { "application/x-genesis-rom" },
+            { "gen", "smd", "sgd" }
+        );
+        platform.controls_type = typeof (MegaDrive.Controls);
+        platform.runner_delegate_type = typeof (MegaDrive.RunnerDelegate);
+        platform.screen_set_type = typeof (MegaDrive.ScreenSet);
+        add_platform (platform);
+
+        platform = new Platform (
             NEO_GEO_POCKET,
             "neo-geo-pocket",
             _("Neo Geo Pocket"),
@@ -272,19 +285,6 @@ private class Highscore.PlatformRegister : Object {
         platform.parser_type = typeof (PlayStation.Parser);
         platform.runner_delegate_type = typeof (PlayStation.RunnerDelegate);
         platform.screen_set_type = typeof (PlayStation.ScreenSet);
-        add_platform (platform);
-
-        platform = new Platform (
-            MEGA_DRIVE,
-            "mega-drive",
-            /* translators: known as "Mega Drive" in most of the world */
-            _("Sega Genesis"),
-            { "application/x-genesis-rom" },
-            { "gen", "smd", "sgd" }
-        );
-        platform.controls_type = typeof (MegaDrive.Controls);
-        platform.runner_delegate_type = typeof (MegaDrive.RunnerDelegate);
-        platform.screen_set_type = typeof (MegaDrive.ScreenSet);
         add_platform (platform);
 
         platform = new Platform (
