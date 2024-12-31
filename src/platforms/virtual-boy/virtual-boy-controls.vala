@@ -2,7 +2,7 @@
 
 public class Highscore.VirtualBoy.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("vb", "");
+        var controller = new PlatformController ("virtual-boy", "");
         controller.add_sections (
             "ldpad", "rdpad", "face-buttons", "shoulder-buttons", "menu", null
         );
@@ -71,10 +71,8 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
         gamepad_mapping.map_stick  (RIGHT,  "rdpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "virtual-boy";
-
         add_controller (controller);
-        default_controller = "vb";
+        default_controller = "virtual-boy";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

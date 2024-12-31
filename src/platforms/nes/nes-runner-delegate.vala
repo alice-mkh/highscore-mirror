@@ -22,10 +22,10 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         var accessory = yield proxy.get_accessory ();
         switch (accessory) {
             case ZAPPER:
-                runner.set_controller_type (0, "zapper");
+                runner.set_controller_type (0, "nes-zapper");
                 break;
             case PADDLE:
-                runner.set_controller_type (0, "paddle");
+                runner.set_controller_type (0, "nes-paddle");
                 break;
             default:
             case NONE:
@@ -36,8 +36,8 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
         if (has_mic) {
             for (int i = 0; i < n_players; i++) {
-                if (runner.get_controller_type (i) == "pad")
-                    runner.set_controller_type (i, "pad-mic");
+                if (runner.get_controller_type (i) == "nes")
+                    runner.set_controller_type (i, "nes-mic");
             }
         }
     }

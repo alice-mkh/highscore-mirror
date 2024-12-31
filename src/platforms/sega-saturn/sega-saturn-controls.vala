@@ -4,7 +4,7 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
     construct {
         n_players = Hs.SEGA_SATURN_MAX_PLAYERS;
 
-        var controller = new PlatformController ("pad", _("Control Pad"));
+        var controller = new PlatformController ("sega-saturn", _("Control Pad"));
         controller.add_sections (
             "dpad", "face-buttons", "face-buttons-xyz",
             "shoulder-buttons", "menu", null
@@ -74,10 +74,8 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "sega-saturn";
-
         add_controller (controller);
-        default_controller = "pad";
+        default_controller = "sega-saturn";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

@@ -4,7 +4,7 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
     construct {
         n_players = Hs.MEGA_DRIVE_MAX_PLAYERS;
 
-        var controller = new PlatformController ("pad", _("Control Pad"));
+        var controller = new PlatformController ("mega-drive", _("Control Pad"));
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -48,13 +48,11 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "mega-drive";
-
         add_controller (controller);
 
         // 6-button controller
 
-        controller = new PlatformController ("6button-pad", _("6-Button Arcade Pad"));
+        controller = new PlatformController ("mega-drive-6button", _("6-Button Arcade Pad"));
         controller.add_sections (
             "dpad", "face-buttons", "face-buttons-xyz", "menu", null
         );
@@ -113,11 +111,9 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "mega-drive-6button";
-
         add_controller (controller);
 
-        default_controller = "pad";
+        default_controller = "mega-drive";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

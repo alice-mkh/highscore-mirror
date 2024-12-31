@@ -2,7 +2,7 @@
 
 public class Highscore.GameGear.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("gg", "");
+        var controller = new PlatformController ("game-gear", "");
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -43,10 +43,8 @@ public class Highscore.GameGear.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "game-gear";
-
         add_controller (controller);
-        default_controller = "gg";
+        default_controller = "game-gear";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

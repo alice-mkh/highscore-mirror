@@ -4,7 +4,7 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
     construct {
         n_players = Hs.NINTENDO_64_MAX_PLAYERS;
 
-        var controller = new PlatformController ("pad", "");
+        var controller = new PlatformController ("nintendo-64", "");
         controller.add_sections (
             "stick", "dpad", "face-buttons", "c-buttons",
             "shoulder-buttons", "menu", null
@@ -89,12 +89,10 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         c_buttons_layer.map_button (EAST,  "c-right");
         gamepad_mapping.add_layer (R2, _("C Buttons"), c_buttons_layer);
 
-        controller.touch_overlay_name = "nintendo-64";
-
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);
-        default_controller = "pad";
+        default_controller = "nintendo-64";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

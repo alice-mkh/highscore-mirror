@@ -2,7 +2,7 @@
 
 public class Highscore.NintendoDs.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("ds", "");
+        var controller = new PlatformController ("nintendo-ds", "");
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons",
             "menu", "touchscreen", null
@@ -73,11 +73,9 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "nintendo-ds";
-
         add_controller (controller);
 
-        controller = new PlatformController ("ds-vertical", "");
+        controller = new PlatformController ("nintendo-ds-vertical", "");
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons",
             "menu", "touchscreen", null
@@ -148,10 +146,8 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "nintendo-ds-vertical";
-
         add_controller (controller);
-        default_controller = "ds-vertical";
+        default_controller = "nintendo-ds-vertical";
 
         // global
 

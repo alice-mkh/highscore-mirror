@@ -4,7 +4,7 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
     construct {
         n_players = Hs.MASTER_SYSTEM_MAX_PLAYERS;
 
-        var controller = new PlatformController ("pad", _("Control Pad"));
+        var controller = new PlatformController ("master-system", _("Control Pad"));
         controller.add_sections ("dpad", "face-buttons", null);
 
         ControlHelpers.add_dpad (
@@ -38,14 +38,11 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "master-system";
-
         add_controller (controller);
-        default_controller = "pad";
 
         // light phaser
 
-        controller = new PlatformController ("light-phaser", _("Light Phaser"));
+        controller = new PlatformController ("master-system-light-phaser", _("Light Phaser"));
         controller.add_section ("phaser");
 
         var phaser = new PointerControl ("phaser", _("Light Phaser"));
@@ -82,6 +79,8 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         gamepad_mapping = new PlatformGamepadMapping ();
         gamepad_mapping.map_button (START, "pause");
         global_controller.default_gamepad_mapping = gamepad_mapping;
+
+        default_controller = "master-system";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

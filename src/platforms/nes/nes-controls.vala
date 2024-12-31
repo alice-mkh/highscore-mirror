@@ -6,7 +6,7 @@ public class Highscore.Nes.Controls : PlatformControls {
     construct {
         n_players = Hs.NES_MAX_PLAYERS;
 
-        var controller = new PlatformController ("pad", _("Pad"));
+        var controller = new PlatformController ("nes", _("Pad"));
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -50,12 +50,9 @@ public class Highscore.Nes.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "nes";
-
         add_controller (controller);
-        default_controller = "pad";
 
-        controller = new PlatformController ("pad-mic", _("Pad"));
+        controller = new PlatformController ("nes-mic", _("Pad"));
         controller.add_sections ("dpad", "face-buttons", "menu", "mic", null);
 
         ControlHelpers.add_dpad (
@@ -107,14 +104,11 @@ public class Highscore.Nes.Controls : PlatformControls {
         gamepad_mapping.map_button (L, "toggle-mic");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "nes-mic";
-
         add_controller (controller);
-        default_controller = "pad";
 
         // Zapper
 
-        controller = new PlatformController ("zapper", _("Zapper"));
+        controller = new PlatformController ("nes-zapper", _("Zapper"));
         controller.add_sections ("dpad", "face-buttons", "menu", "zapper", null);
 
         ControlHelpers.add_dpad (
@@ -172,7 +166,7 @@ public class Highscore.Nes.Controls : PlatformControls {
 
         // Arkanoid paddle controller
 
-        controller = new PlatformController ("paddle", _("Paddle"));
+        controller = new PlatformController ("nes-paddle", _("Paddle"));
         controller.add_sections ("paddle", "buttons", "menu", null);
 
         var paddle = new RotaryControl ("paddle", _("Paddle"));
@@ -189,8 +183,6 @@ public class Highscore.Nes.Controls : PlatformControls {
             "start",  _("Start"),  Hs.NesButton.START,
             null
         );
-
-        controller.touch_overlay_name = "nes-paddle";
 
         add_controller (controller);
 
@@ -210,6 +202,8 @@ public class Highscore.Nes.Controls : PlatformControls {
         gamepad_mapping.map_button (SELECT, "select");
         gamepad_mapping.map_button (START,  "start");
         controller.default_gamepad_mapping = gamepad_mapping;
+
+        default_controller = "nes";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

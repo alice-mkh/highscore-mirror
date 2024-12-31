@@ -7,7 +7,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         // There are two paddles for each slot, so there are twice as many players
         n_players = Hs.ATARI_2600_MAX_PLAYERS * 2;
 
-        var controller = new PlatformController ("joystick", _("Joystick Controller"));
+        var controller = new PlatformController ("atari-2600", _("Joystick Controller"));
         controller.add_sections ("joystick", "buttons", null);
 
         ControlHelpers.add_dpad (
@@ -38,14 +38,12 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT, "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "atari-2600";
-
         add_controller (controller);
-        default_controller = "joystick";
+        default_controller = "atari-2600";
 
         // genesis controller (2 buttons)
 
-        controller = new PlatformController ("genesis", _("Sega Genesis Controller"));
+        controller = new PlatformController ("atari-2600-2button", _("Sega Genesis Controller"));
         controller.add_sections ("joystick", "buttons", null);
 
         ControlHelpers.add_dpad (
@@ -79,13 +77,11 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "atari-2600-2button";
-
         add_controller (controller);
 
         // 3-button joysticks (joy2bplus and boostergrip)
 
-        controller = new PlatformController ("3button", _("Three-Button Joystick"));
+        controller = new PlatformController ("atari-2600-3button", _("Three-Button Joystick"));
         controller.add_sections ("joystick", "buttons", null);
 
         ControlHelpers.add_dpad (
@@ -122,13 +118,11 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "atari-2600-3button";
-
         add_controller (controller);
 
         // paddle
 
-        controller = new PlatformController ("paddle", _("Paddle Controller"));
+        controller = new PlatformController ("atari-2600-paddle", _("Paddle Controller"));
         controller.add_sections ("knob", "buttons", null);
 
         var knob = new RotaryControl ("knob", _("Knob"));
@@ -138,8 +132,6 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         var button = new ButtonControl ("button", _("Button"));
         button.activate.connect (paddle_button_cb);
         controller.add_control ("buttons", button);
-
-        controller.touch_overlay_name = "atari-2600-paddle";
 
         add_controller (controller);
 
@@ -158,7 +150,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         // driving
 
-        controller = new PlatformController ("driving", _("Driving"));
+        controller = new PlatformController ("atari-2600-driving", _("Driving"));
         controller.add_sections ("knob", "buttons", null);
 
         var driving = new RotaryControl ("knob", _("Knob"));
@@ -183,8 +175,6 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         gamepad_mapping.map_button (RIGHT, "knob:right");
         gamepad_mapping.map_button (SOUTH, "button");
         controller.default_gamepad_mapping = gamepad_mapping;
-
-        controller.touch_overlay_name = "atari-2600-driving";
 
         // global
 

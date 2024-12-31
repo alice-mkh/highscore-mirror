@@ -4,7 +4,7 @@ public class Highscore.Atari7800.Controls : PlatformControls {
     construct {
         n_players = Hs.ATARI_7800_MAX_PLAYERS;
 
-        var controller = new PlatformController ("joystick", _("Joystick"));
+        var controller = new PlatformController ("atari-7800", _("Joystick"));
         controller.add_sections ("joystick", "buttons", null);
 
         ControlHelpers.add_dpad (
@@ -39,13 +39,10 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);
-        default_controller = "joystick";
-
-        controller.touch_overlay_name = "atari-7800";
 
         // lightgun
 
-        controller = new PlatformController ("lightgun", _("Light Gun"));
+        controller = new PlatformController ("atari-7800-lightgun", _("Light Gun"));
         controller.add_section ("lightgun");
 
         var lightgun = new PointerControl ("lightgun", _("Light Gun"));
@@ -98,6 +95,8 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         gamepad_mapping.map_button (SELECT, "select");
         gamepad_mapping.map_button (NORTH,  "reset");
         global_controller.default_gamepad_mapping = gamepad_mapping;
+
+        default_controller = "atari-7800";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

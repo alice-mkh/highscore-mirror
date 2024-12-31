@@ -4,7 +4,7 @@ public class Highscore.PlayStation.Controls : PlatformControls {
     construct {
         n_players = Hs.PLAYSTATION_MAX_PLAYERS;
 
-        var controller = new PlatformController ("pad", _("Pad"));
+        var controller = new PlatformController ("playstation", _("Pad"));
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons", "menu", null
         );
@@ -76,10 +76,8 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "playstation";
-
         add_controller (controller);
-        default_controller = "pad";
+        default_controller = "playstation";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

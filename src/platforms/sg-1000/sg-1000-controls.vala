@@ -4,7 +4,7 @@ public class Highscore.Sg1000.Controls : PlatformControls {
     construct {
         n_players = Hs.SG1000_MAX_PLAYERS;
 
-        var controller = new PlatformController ("pad", _("Pad"));
+        var controller = new PlatformController ("sg-1000", _("Pad"));
         controller.add_sections ("joystick", "buttons", null);
 
         ControlHelpers.add_dpad (
@@ -38,10 +38,8 @@ public class Highscore.Sg1000.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "sg-1000";
-
         add_controller (controller);
-        default_controller = "pad";
+        default_controller = "sg-1000";
 
         // global
 

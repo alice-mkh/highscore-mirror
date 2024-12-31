@@ -5,7 +5,7 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         n_players = Hs.PC_ENGINE_MAX_PLAYERS;
 
         // 2 button controller
-        var controller = new PlatformController ("pad", _("TurboPad"));
+        var controller = new PlatformController ("pc-engine", _("TurboPad"));
         controller.add_sections ("dpad", "face-buttons","menu", null);
 
         ControlHelpers.add_dpad (
@@ -49,14 +49,11 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "pc-engine";
-
         add_controller (controller);
-        default_controller = "pad";
 
         // 6 button controller
 
-        controller = new PlatformController ("six-button-pad", _("6 Button Pad"));
+        controller = new PlatformController ("pc-engine-6button", _("6 Button Pad"));
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -111,9 +108,9 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         gamepad_mapping.map_button (START,  "run");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "pc-engine-6button";
-
         add_controller (controller);
+
+        default_controller = "pc-engine";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

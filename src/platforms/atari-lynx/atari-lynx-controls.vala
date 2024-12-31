@@ -2,7 +2,7 @@
 
 public class Highscore.AtariLynx.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("lynx-landscape", "");
+        var controller = new PlatformController ("atari-lynx-landscape", "");
         controller.add_sections ("joypad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -49,13 +49,11 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joypad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "atari-lynx-landscape";
-
         add_controller (controller);
 
         // Portrait (left)
 
-        controller = new PlatformController ("lynx-portrait-left", "");
+        controller = new PlatformController ("atari-lynx-portrait-left", "");
         controller.add_sections ("joypad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -102,13 +100,11 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joypad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "atari-lynx-portrait-left";
-
         add_controller (controller);
 
         // Portrait (right)
 
-        controller = new PlatformController ("lynx-portrait-right", "");
+        controller = new PlatformController ("atari-lynx-portrait-right", "");
         controller.add_sections ("joypad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -155,11 +151,9 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joypad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "atari-lynx-portrait-right";
-
         add_controller (controller);
 
-        default_controller = "lynx-landscape";
+        default_controller = "atari-lynx-landscape";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

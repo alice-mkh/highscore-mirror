@@ -5,7 +5,7 @@ public class Highscore.PlatformController : Object {
     public string name { get; construct; }
     public PlatformKeyboardMapping default_keyboard_mapping { get; set; }
     public PlatformGamepadMapping default_gamepad_mapping { get; set; }
-    public string touch_overlay_name { get; set; }
+    public string? touch_overlay_name { get; set; }
 
     private ControlSection[] sections;
     private HashTable<string, ControlSection> id_to_section;
@@ -19,6 +19,8 @@ public class Highscore.PlatformController : Object {
         id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);
         control_id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);
         pointer_controls = new HashTable<int, Control> (direct_hash, direct_equal);
+
+        touch_overlay_name = id;
     }
 
     public void add_section (string id) requires(!(id in id_to_section)) {

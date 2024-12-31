@@ -2,7 +2,7 @@
 
 public class Highscore.GameBoy.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("gb", "");
+        var controller = new PlatformController ("game-boy", "");
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -46,10 +46,8 @@ public class Highscore.GameBoy.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "game-boy";
-
         add_controller (controller);
-        default_controller = "gb";
+        default_controller = "game-boy";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

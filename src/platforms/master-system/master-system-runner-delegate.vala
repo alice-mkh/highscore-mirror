@@ -14,7 +14,7 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
         var metadata = runner.game.metadata as Metadata;
 
         if (metadata.supports_light_phaser ()) {
-            runner.set_controller_type (0, "light-phaser");
+            runner.set_controller_type (0, "master-system-light-phaser");
 
             yield proxy.set_enable_light_phaser (true);
         }

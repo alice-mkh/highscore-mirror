@@ -40,7 +40,7 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
             controllers[i] = yield proxy.get_controller (i);
 
             if (controllers[i] == LIGHTGUN)
-                runner.set_controller_type (i, "lightgun");
+                runner.set_controller_type (i, "atari-7800-lightgun");
         }
 
         n_players = (controllers[1] == NONE) ? 1 : 2;

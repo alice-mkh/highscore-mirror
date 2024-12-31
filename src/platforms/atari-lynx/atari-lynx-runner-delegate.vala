@@ -7,13 +7,13 @@ public class Highscore.AtariLynx.RunnerDelegate : Highscore.RunnerDelegate {
 
         switch (metadata.rotation) {
             case NONE:
-                controller_type = "lynx-landscape";
+                controller_type = "atari-lynx-landscape";
                 break;
             case LEFT:
-                controller_type = "lynx-portrait-left";
+                controller_type = "atari-lynx-portrait-left";
                 break;
             case RIGHT:
-                controller_type = "lynx-portrait-right";
+                controller_type = "atari-lynx-portrait-right";
                 break;
             default:
                 assert_not_reached ();

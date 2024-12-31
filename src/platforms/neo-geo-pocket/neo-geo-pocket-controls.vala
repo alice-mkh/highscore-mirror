@@ -2,7 +2,7 @@
 
 public class Highscore.NeoGeoPocket.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("ngp", "");
+        var controller = new PlatformController ("neo-geo-pocket", "");
         controller.add_sections ("joystick", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -43,10 +43,8 @@ public class Highscore.NeoGeoPocket.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
-        controller.touch_overlay_name = "neo-geo-pocket";
-
         add_controller (controller);
-        default_controller = "ngp";
+        default_controller = "neo-geo-pocket";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
