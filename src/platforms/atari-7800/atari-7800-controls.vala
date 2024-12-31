@@ -5,6 +5,8 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         n_players = Hs.ATARI_7800_MAX_PLAYERS;
 
         var controller = new PlatformController ("joystick", _("Joystick"));
+        controller.add_sections ("joystick", "buttons", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "joystick", _("Joystick"),
@@ -44,14 +46,13 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         // lightgun
 
         controller = new PlatformController ("lightgun", _("Light Gun"));
+        controller.add_section ("lightgun");
 
-        var lightgun = new PointerControl (
-            "lightgun", "lightgun", _("Light Gun")
-        );
+        var lightgun = new PointerControl ("lightgun", _("Light Gun"));
         lightgun.pressed.connect (lightgun_fire_cb);
         lightgun.moved.connect (lightgun_fire_cb);
         lightgun.released.connect (lightgun_stop_cb);
-        controller.add_control (lightgun);
+        controller.add_control ("lightgun", lightgun);
 
         controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, lightgun);
 
@@ -60,26 +61,27 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("console", _("Built-in"));
+        global_controller.add_section ("system");
 
-        var button = new ButtonControl ("system", "left-difficulty", _("Left Difficulty"));
+        var button = new ButtonControl ("left-difficulty", _("Left Difficulty"));
         button.activate.connect (left_difficulty_cb);
-        global_controller.add_control (button);
+        global_controller.add_control ("system", button);
 
-        button = new ButtonControl ("system", "right-difficulty", _("Right Difficulty"));
+        button = new ButtonControl ("right-difficulty", _("Right Difficulty"));
         button.activate.connect (right_difficulty_cb);
-        global_controller.add_control (button);
+        global_controller.add_control ("system", button);
 
-        button = new ButtonControl ("system", "pause", _("Pause Button"));
+        button = new ButtonControl ("pause", _("Pause Button"));
         button.activate.connect (pause_cb);
-        global_controller.add_control (button);
+        global_controller.add_control ("system", button);
 
-        button = new ButtonControl ("system", "select", _("Select Button"));
+        button = new ButtonControl ("select", _("Select Button"));
         button.activate.connect (select_cb);
-        global_controller.add_control (button);
+        global_controller.add_control ("system", button);
 
-        button = new ButtonControl ("system", "reset", _("Reset Button"));
+        button = new ButtonControl ("reset", _("Reset Button"));
         button.activate.connect (reset_cb);
-        global_controller.add_control (button);
+        global_controller.add_control ("system", button);
 
         kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_1,         "left-difficulty");

@@ -3,6 +3,10 @@
 public class Highscore.VirtualBoy.Controls : PlatformControls {
     construct {
         var controller = new PlatformController ("vb", "");
+        controller.add_sections (
+            "ldpad", "rdpad", "face-buttons", "shoulder-buttons", "menu", null
+        );
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "ldpad", _("Left Control Pad"),

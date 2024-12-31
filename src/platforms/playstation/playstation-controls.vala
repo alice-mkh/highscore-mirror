@@ -5,6 +5,10 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         n_players = Hs.PLAYSTATION_MAX_PLAYERS;
 
         var controller = new PlatformController ("pad", _("Pad"));
+        controller.add_sections (
+            "dpad", "face-buttons", "shoulder-buttons", "menu", null
+        );
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Directional Buttons"),

@@ -5,6 +5,8 @@ public class Highscore.Sg1000.Controls : PlatformControls {
         n_players = Hs.SG1000_MAX_PLAYERS;
 
         var controller = new PlatformController ("pad", _("Pad"));
+        controller.add_sections ("joystick", "buttons", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "joystick", _("Joystick"),
@@ -44,11 +46,13 @@ public class Highscore.Sg1000.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("console", _("Built-in"));
-        var pause_button = new ButtonControl ("system", "pause", _("Pause Button"));
+        global_controller.add_section ("system");
+
+        var pause_button = new ButtonControl ("pause", _("Pause Button"));
         pause_button.activate.connect ((runner, player, pressed) => {
             set_pause_button_pressed (runner, pressed);
         });
-        global_controller.add_control (pause_button);
+        global_controller.add_control ("system", pause_button);
 
         kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_ENTER, "pause");

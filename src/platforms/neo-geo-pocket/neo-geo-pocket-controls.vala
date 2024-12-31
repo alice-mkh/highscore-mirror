@@ -3,6 +3,8 @@
 public class Highscore.NeoGeoPocket.Controls : PlatformControls {
     construct {
         var controller = new PlatformController ("ngp", "");
+        controller.add_sections ("joystick", "face-buttons", "menu", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "joystick", _("Joystick"),

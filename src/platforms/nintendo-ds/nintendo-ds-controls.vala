@@ -3,6 +3,11 @@
 public class Highscore.NintendoDs.Controls : PlatformControls {
     construct {
         var controller = new PlatformController ("ds", "");
+        controller.add_sections (
+            "dpad", "face-buttons", "shoulder-buttons",
+            "menu", "touchscreen", null
+        );
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Control Pad"),
@@ -32,13 +37,11 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
             null
         );
 
-        var touchscreen = new PointerControl (
-            "touchscreen", "touchscreen", _("Touchscreen")
-        );
+        var touchscreen = new PointerControl ("touchscreen", _("Touchscreen"));
         touchscreen.pressed.connect (touchscreen_moved_cb);
         touchscreen.moved.connect (touchscreen_moved_cb);
         touchscreen.released.connect (touchscreen_released_cb);
-        controller.add_control (touchscreen);
+        controller.add_control ("touchscreen", touchscreen);
 
         controller.set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
 
@@ -75,6 +78,11 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         add_controller (controller);
 
         controller = new PlatformController ("ds-vertical", "");
+        controller.add_sections (
+            "dpad", "face-buttons", "shoulder-buttons",
+            "menu", "touchscreen", null
+        );
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Control Pad"),
@@ -104,13 +112,11 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
             null
         );
 
-        touchscreen = new PointerControl (
-            "touchscreen", "touchscreen", _("Touchscreen")
-        );
+        touchscreen = new PointerControl ("touchscreen", _("Touchscreen"));
         touchscreen.pressed.connect (touchscreen_moved_cb);
         touchscreen.moved.connect (touchscreen_moved_cb);
         touchscreen.released.connect (touchscreen_released_cb);
-        controller.add_control (touchscreen);
+        controller.add_control ("touchscreen", touchscreen);
 
         controller.set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
 
@@ -150,14 +156,15 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("shortcuts", _("Shortcuts"));
+        global_controller.add_section ("shortcuts");
 
-        var shortcut = new ButtonControl ("shortcuts", "swap-screens", _("Swap Screens"));
+        var shortcut = new ButtonControl ("swap-screens", _("Swap Screens"));
         shortcut.activate.connect (swap_screens_cb);
-        global_controller.add_control (shortcut);
+        global_controller.add_control ("shortcuts", shortcut);
 
-        shortcut = new ButtonControl ("shortcuts", "toggle-mic", _("Toggle Mic"));
+        shortcut = new ButtonControl ("toggle-mic", _("Toggle Mic"));
         shortcut.activate.connect (toggle_mic_cb);
-        global_controller.add_control (shortcut);
+        global_controller.add_control ("shortcuts", shortcut);
 
         kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_SPACE, "swap-screens");

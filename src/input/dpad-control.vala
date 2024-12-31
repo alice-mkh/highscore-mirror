@@ -3,8 +3,8 @@
 public class Highscore.DpadControl : Control {
     public signal void activate (Runner runner, uint player, InputDirection direction, bool pressed);
 
-    public DpadControl (string section, string id, string name) {
-        Object (section: section, id: id, name: name);
+    public DpadControl (string id, string name) {
+        Object (id: id, name: name);
     }
 
     public override ControlType get_control_type () {

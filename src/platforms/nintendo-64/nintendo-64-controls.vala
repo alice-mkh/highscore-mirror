@@ -5,10 +5,14 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         n_players = Hs.NINTENDO_64_MAX_PLAYERS;
 
         var controller = new PlatformController ("pad", "");
+        controller.add_sections (
+            "stick", "dpad", "face-buttons", "c-buttons",
+            "shoulder-buttons", "menu", null
+        );
 
-        var stick = new StickControl ("stick", "stick", _("Control Stick"));
+        var stick = new StickControl ("stick", _("Control Stick"));
         stick.moved.connect (control_stick_moved_cb);
-        controller.add_control (stick);
+        controller.add_control ("stick", stick);
 
         ControlHelpers.add_dpad (
             controller, set_pressed,

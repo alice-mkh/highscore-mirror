@@ -83,11 +83,19 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     }
 
     private void add_controls (PlatformController controller, PlatformKeyboardMapping mapping) {
-        var all_controls = controller.list_controls ();
+        foreach (var section in controller.list_sections ()) {
+            var box = new Gtk.Box (VERTICAL, 12);
+            box.add_css_class ("section");
+            box.add_css_class (section.id);
 
-        foreach (var control in all_controls) {
-            if (control.get_control_type () != POINTER)
-                add_control (control, mapping);
+            sections[section.id] = box;
+
+            controls_box.append (box);
+
+            foreach (var control in section.list_controls ()) {
+                if (control.get_control_type () != POINTER)
+                    add_control (control, mapping);
+            }
         }
     }
 
@@ -103,16 +111,6 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     }
 
     private void add_control (Control control, PlatformKeyboardMapping? mapping) {
-        if (!(control.section in sections)) {
-            var box = new Gtk.Box (VERTICAL, 12);
-            box.add_css_class ("section");
-            box.add_css_class (control.section);
-
-            sections[control.section] = box;
-
-            controls_box.append (box);
-        }
-
         switch (control.get_control_type ()) {
             case BUTTON:
                 add_control_with_qualifier (control, null, mapping);
@@ -160,7 +158,9 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         box.append (shortcut_mask);
         box.append (mapping_label);
 
-        var section_box = sections[control.section];
+        var section_box = sections[control.section.id];
+        assert (section_box != null);
+
         section_box.append (box);
     }
 
@@ -175,10 +175,9 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         box.append (icon);
         box.append (mapping_label);
 
-        var section_box = sections[control.section];
-        section_box.append (box);
+        var section_box = sections[control.section.id];
+        assert (section_box != null);
 
-//        pointer_controls += box;
-//        pointer_box.append (box);
+        section_box.append (box);
     }
 }

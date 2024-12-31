@@ -5,6 +5,8 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         n_players = Hs.MASTER_SYSTEM_MAX_PLAYERS;
 
         var controller = new PlatformController ("pad", _("Control Pad"));
+        controller.add_sections ("dpad", "face-buttons", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Directional Button"),
@@ -14,7 +16,7 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
             Hs.MasterSystemButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "buttons",
+            controller, set_pressed, "face-buttons",
             "one", _("Button 1"), Hs.MasterSystemButton.ONE,
             "two", _("Button 2"), Hs.MasterSystemButton.TWO,
             null
@@ -44,14 +46,13 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         // light phaser
 
         controller = new PlatformController ("light-phaser", _("Light Phaser"));
+        controller.add_section ("phaser");
 
-        var phaser = new PointerControl (
-            "phaser", "phaser", _("Light Phaser")
-        );
+        var phaser = new PointerControl ("phaser", _("Light Phaser"));
         phaser.pressed.connect (phaser_fire_cb);
         phaser.moved.connect (phaser_fire_cb);
         phaser.released.connect (phaser_stop_cb);
-        controller.add_control (phaser);
+        controller.add_control ("phaser", phaser);
 
         controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, phaser);
 
@@ -66,11 +67,13 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("console", _("Built-in"));
-        var pause_button = new ButtonControl ("system", "pause", _("Pause Button"));
+        global_controller.add_section ("system");
+
+        var pause_button = new ButtonControl ("pause", _("Pause Button"));
         pause_button.activate.connect ((runner, player, pressed) => {
             set_pause_button_pressed (runner, pressed);
         });
-        global_controller.add_control (pause_button);
+        global_controller.add_control ("system", pause_button);
 
         kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_ENTER, "pause");

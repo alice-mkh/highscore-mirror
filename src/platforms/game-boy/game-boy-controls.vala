@@ -3,6 +3,8 @@
 public class Highscore.GameBoy.Controls : PlatformControls {
     construct {
         var controller = new PlatformController ("gb", "");
+        controller.add_sections ("dpad", "face-buttons", "menu", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Control Pad"),

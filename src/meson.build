@@ -57,6 +57,7 @@ highscore_sources = [
   'input/control.vala',
   'input/control-handler.vala',
   'input/control-helpers.vala',
+  'input/control-section.vala',
   'input/controller-manager.vala',
   'input/dpad-control.vala',
   'input/dpad-handler.vala',

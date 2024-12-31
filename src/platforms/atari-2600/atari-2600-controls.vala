@@ -8,6 +8,8 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         n_players = Hs.ATARI_2600_MAX_PLAYERS * 2;
 
         var controller = new PlatformController ("joystick", _("Joystick Controller"));
+        controller.add_sections ("joystick", "buttons", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "joystick", _("Joystick"),
@@ -44,6 +46,8 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         // genesis controller (2 buttons)
 
         controller = new PlatformController ("genesis", _("Sega Genesis Controller"));
+        controller.add_sections ("joystick", "buttons", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "joystick", _("Joystick"),
@@ -82,6 +86,8 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         // 3-button joysticks (joy2bplus and boostergrip)
 
         controller = new PlatformController ("3button", _("Three-Button Joystick"));
+        controller.add_sections ("joystick", "buttons", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "joystick", _("Joystick"),
@@ -123,14 +129,15 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         // paddle
 
         controller = new PlatformController ("paddle", _("Paddle Controller"));
+        controller.add_sections ("knob", "buttons", null);
 
-        var knob = new RotaryControl ("knob", "knob", _("Knob"));
+        var knob = new RotaryControl ("knob", _("Knob"));
         knob.rotated.connect (paddle_rotated_cb);
-        controller.add_control (knob);
+        controller.add_control ("knob", knob);
 
-        var button = new ButtonControl ("button", "button", _("Button"));
+        var button = new ButtonControl ("button", _("Button"));
         button.activate.connect (paddle_button_cb);
-        controller.add_control (button);
+        controller.add_control ("buttons", button);
 
         controller.touch_overlay_name = "atari-2600-paddle";
 
@@ -152,14 +159,15 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         // driving
 
         controller = new PlatformController ("driving", _("Driving"));
+        controller.add_sections ("knob", "buttons", null);
 
-        var driving = new RotaryControl ("knob", "knob", _("Knob"));
+        var driving = new RotaryControl ("knob", _("Knob"));
         driving.rotated.connect (driving_rotated_cb);
-        controller.add_control (driving);
+        controller.add_control ("knob", driving);
 
-        button = new ButtonControl ("button", "button", _("Button"));
+        button = new ButtonControl ("button", _("Button"));
         button.activate.connect (driving_button_cb);
-        controller.add_control (button);
+        controller.add_control ("buttons", button);
 
         add_controller (controller);
 
@@ -181,26 +189,27 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("console", _("Built-in"));
+        global_controller.add_section ("system");
 
-        button = new ButtonControl ("system", "tv-type", _("TV Type"));
+        button = new ButtonControl ("tv-type", _("TV Type"));
         button.activate.connect (tv_type_cb);
-        global_controller.add_control (button);
+        global_controller.add_control ("system", button);
 
-        button = new ButtonControl ("system", "left-difficulty", _("Left Difficulty"));
+        button = new ButtonControl ("left-difficulty", _("Left Difficulty"));
         button.activate.connect (left_difficulty_cb);
-        global_controller.add_control (button);
+        global_controller.add_control ("system", button);
 
-        button = new ButtonControl ("system", "right-difficulty", _("Right Difficulty"));
+        button = new ButtonControl ("right-difficulty", _("Right Difficulty"));
         button.activate.connect (right_difficulty_cb);
-        global_controller.add_control (button);
+        global_controller.add_control ("system", button);
 
-        button = new ButtonControl ("system", "select", _("Game Select"));
+        button = new ButtonControl ("select", _("Game Select"));
         button.activate.connect (select_cb);
-        global_controller.add_control (button);
+        global_controller.add_control ("system", button);
 
-        button = new ButtonControl ("system", "reset", _("Game Reset"));
+        button = new ButtonControl ("reset", _("Game Reset"));
         button.activate.connect (reset_cb);
-        global_controller.add_control (button);
+        global_controller.add_control ("system", button);
 
         kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_1,         "tv-type");

@@ -5,6 +5,8 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
         n_players = Hs.MEGA_DRIVE_MAX_PLAYERS;
 
         var controller = new PlatformController ("pad", _("Control Pad"));
+        controller.add_sections ("dpad", "face-buttons", "menu", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Directional Button"),
@@ -53,6 +55,10 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
         // 6-button controller
 
         controller = new PlatformController ("6button-pad", _("6-Button Arcade Pad"));
+        controller.add_sections (
+            "dpad", "face-buttons", "face-buttons-xyz", "menu", null
+        );
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Directional Button"),
@@ -69,7 +75,7 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons-ext",
+            controller, set_pressed, "face-buttons-xyz",
             "x", _("Button X"), Hs.MegaDriveButton.X,
             "y", _("Button Y"), Hs.MegaDriveButton.Y,
             "z", _("Button Z"), Hs.MegaDriveButton.Z,

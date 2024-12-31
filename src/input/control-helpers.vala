@@ -19,9 +19,9 @@ namespace Highscore.ControlHelpers {
             string name = l.arg ();
             int button = l.arg ();
 
-            var control = new ButtonControl (section, id, name);
+            var control = new ButtonControl (id, name);
             control.activate.connect ((runner, player, pressed) => callback (runner, player, button, pressed));
-            controller.add_control (control);
+            controller.add_control (section, control);
         }
     }
 
@@ -35,7 +35,7 @@ namespace Highscore.ControlHelpers {
         int left_button,
         int right_button
     ) {
-        var control = new DpadControl (id, id, name);
+        var control = new DpadControl (id, name);
         control.activate.connect ((runner, player, direction, pressed) => {
             switch (direction) {
                 case UP:
@@ -54,6 +54,6 @@ namespace Highscore.ControlHelpers {
                     assert_not_reached ();
             }
         });
-        controller.add_control (control);
+        controller.add_control (id, control);
     }
 }

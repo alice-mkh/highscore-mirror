@@ -6,6 +6,8 @@ public class Highscore.PcEngine.Controls : PlatformControls {
 
         // 2 button controller
         var controller = new PlatformController ("pad", _("TurboPad"));
+        controller.add_sections ("dpad", "face-buttons","menu", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Direction Key"),
@@ -55,6 +57,8 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         // 6 button controller
 
         controller = new PlatformController ("six-button-pad", _("6 Button Pad"));
+        controller.add_sections ("dpad", "face-buttons", "menu", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Direction Key"),
@@ -75,8 +79,8 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed, "menu",
-            "run",    _("Run Button"),    Hs.PcEngineButton.RUN,
             "select", _("Select Button"), Hs.PcEngineButton.SELECT,
+            "run",    _("Run Button"),    Hs.PcEngineButton.RUN,
             null
         );
 

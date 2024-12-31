@@ -3,6 +3,8 @@
 public class Highscore.GameGear.Controls : PlatformControls {
     construct {
         var controller = new PlatformController ("gg", "");
+        controller.add_sections ("dpad", "face-buttons", "menu", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Directional Button"),

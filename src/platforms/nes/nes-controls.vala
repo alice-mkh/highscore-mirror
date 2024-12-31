@@ -7,6 +7,8 @@ public class Highscore.Nes.Controls : PlatformControls {
         n_players = Hs.NES_MAX_PLAYERS;
 
         var controller = new PlatformController ("pad", _("Pad"));
+        controller.add_sections ("dpad", "face-buttons", "menu", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Control Pad"),
@@ -54,6 +56,8 @@ public class Highscore.Nes.Controls : PlatformControls {
         default_controller = "pad";
 
         controller = new PlatformController ("pad-mic", _("Pad"));
+        controller.add_sections ("dpad", "face-buttons", "menu", "mic", null);
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Control Pad"),
@@ -75,11 +79,11 @@ public class Highscore.Nes.Controls : PlatformControls {
             null
         );
 
-        var toggle_mic_button = new ButtonControl ("mic", "toggle-mic", _("Toggle Mic"));
+        var toggle_mic_button = new ButtonControl ("toggle-mic", _("Toggle Mic"));
         toggle_mic_button.activate.connect ((runner, player, pressed) => {
             set_toggle_mic_button_pressed (runner, pressed);
         });
-        controller.add_control (toggle_mic_button);
+        controller.add_control ("mic", toggle_mic_button);
 
         kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
@@ -111,6 +115,7 @@ public class Highscore.Nes.Controls : PlatformControls {
         // Zapper
 
         controller = new PlatformController ("zapper", _("Zapper"));
+        controller.add_sections ("dpad", "face-buttons", "menu", "zapper", null);
 
         ControlHelpers.add_dpad (
             controller, set_pressed,
@@ -133,13 +138,11 @@ public class Highscore.Nes.Controls : PlatformControls {
             null
         );
 
-        var zapper = new PointerControl (
-            "zapper", "zapper", _("Zapper")
-        );
+        var zapper = new PointerControl ("zapper", _("Zapper"));
         zapper.pressed.connect (zapper_fire_cb);
         zapper.moved.connect (zapper_fire_cb);
         zapper.released.connect (zapper_stop_cb);
-        controller.add_control (zapper);
+        controller.add_control ("zapper", zapper);
 
         controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, zapper);
 
@@ -170,14 +173,15 @@ public class Highscore.Nes.Controls : PlatformControls {
         // Arkanoid paddle controller
 
         controller = new PlatformController ("paddle", _("Paddle"));
+        controller.add_sections ("paddle", "buttons", "menu", null);
 
-        var paddle = new RotaryControl ("paddle", "paddle", _("Paddle"));
+        var paddle = new RotaryControl ("paddle", _("Paddle"));
         paddle.rotated.connect (paddle_rotated_cb);
-        controller.add_control (paddle);
+        controller.add_control ("paddle", paddle);
 
-        var button = new ButtonControl ("button", "button", _("Button"));
+        var button = new ButtonControl ("button", _("Button"));
         button.activate.connect (paddle_button_cb);
-        controller.add_control (button);
+        controller.add_control ("buttons", button);
 
         ControlHelpers.add_buttons (
             controller, set_pressed, "menu",

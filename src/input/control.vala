@@ -24,9 +24,10 @@ public abstract class Highscore.Control : Object {
         }
     }
 
-    public string section { get; construct; }
     public string id { get; construct; }
     public string name { get; construct; }
+
+    public unowned ControlSection section { get; set; }
 
     public abstract ControlType get_control_type ();
 

@@ -3,6 +3,8 @@
 public class Highscore.WonderSwan.Controls : PlatformControls {
     construct {
         var controller = new PlatformController ("wswan-landscape", "");
+        controller.add_sections ("x", "y", "ab", "menu", null);
+
         ControlHelpers.add_buttons (
             controller, set_pressed, "x",
             "x1", _("X1 Button"), Hs.WonderSwanButton.X1,
@@ -63,6 +65,8 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
         // portrait
 
         controller = new PlatformController ("wswan-portrait", "");
+        controller.add_sections ("x", "y", "ab", "menu", null);
+
         ControlHelpers.add_buttons (
             controller, set_pressed, "x",
             "x1", _("X1 Button"), Hs.WonderSwanButton.X1,
@@ -130,9 +134,11 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
         // global
 
         global_controller = new PlatformController ("shortcuts", _("Shortcuts"));
-        var shortcut = new ButtonControl ("shortcuts", "rotate", _("Rotate Screen"));
+        global_controller.add_section ("shortcuts");
+
+        var shortcut = new ButtonControl ("rotate", _("Rotate Screen"));
         shortcut.activate.connect (rotate_cb);
-        global_controller.add_control (shortcut);
+        global_controller.add_control ("shortcuts", shortcut);
 
         kbd_mapping = new PlatformKeyboardMapping ();
         kbd_mapping.map (Linux.Input.KEY_R, "rotate");

@@ -5,6 +5,11 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
         n_players = Hs.SEGA_SATURN_MAX_PLAYERS;
 
         var controller = new PlatformController ("pad", _("Control Pad"));
+        controller.add_sections (
+            "dpad", "face-buttons", "face-buttons-xyz",
+            "shoulder-buttons", "menu", null
+        );
+
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Directional Button"),
@@ -14,7 +19,7 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
             Hs.SegaSaturnButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons-abc",
+            controller, set_pressed, "face-buttons",
             "a", _("Button A"), Hs.SegaSaturnButton.A,
             "b", _("Button B"), Hs.SegaSaturnButton.B,
             "c", _("Button C"), Hs.SegaSaturnButton.C,

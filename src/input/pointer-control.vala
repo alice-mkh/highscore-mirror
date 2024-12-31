@@ -5,8 +5,8 @@ public class Highscore.PointerControl : Control {
     public signal void moved (Runner runner, uint player, double x, double y);
     public signal void released (Runner runner, uint player);
 
-    public PointerControl (string section, string id, string name) {
-        Object (section: section, id: id, name: name);
+    public PointerControl (string id, string name) {
+        Object (id: id, name: name);
     }
 
     public override ControlType get_control_type () {
