@@ -6,7 +6,7 @@ public class Highscore.PcEngine.Controls : PlatformControls {
 
         // 2 button controller
         var controller = new PlatformController ("pc-engine", _("TurboPad"));
-        controller.add_sections ("dpad", "face-buttons","menu", null);
+        controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
             controller, set_pressed,

@@ -23,7 +23,7 @@ public class Highscore.PlatformController : Object {
         touch_overlay_name = id;
     }
 
-    public void add_section (string id) requires(!(id in id_to_section)) {
+    public void add_section (string id) requires (!(id in id_to_section)) {
         var section = new ControlSection (this, id);
         sections += section;
         id_to_section[id] = section;
