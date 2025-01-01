@@ -166,15 +166,14 @@ vec2 warp(vec2 pos) {
   return pos;
 }
 
-vec3 process_field(vec2 multiplier, vec2 offset, float scanlineOffset) {
+vec3 process_field(float multiplier, float offset, float scanlineOffset) {
   vec2 pos = warp(v_texCoord - vec2(0.0, scanlineOffset * u_sourceSize.w));
   float bounds = 1.0;
 
   float scanline = u_sourceSize.w * multiplier.y;
   bounds = max(0.0, min(1.0, min (pos.y, 1.0 - pos.y) / scanline + 0.5));
 
-  pos.y = max(0.0, min(pos.y, 1.0));
-  pos = pos * multiplier + offset;
+  pos.y = max(0.0, min(pos.y * multiplier + offset, 1.0));
 
   vec2 bpos = pos;
   vec2 ps = u_sourceSize.zw;
@@ -229,12 +228,12 @@ vec4 hs_main() {
 
   vec3 res;
   if (u_originalSize.y > 360.0) {
-    vec3 res0 = process_field(vec2(1.0, 0.5), vec2(0.0, u_phase == 0 ? 0.5 : 0.0), (u_phase == 0) ? 0.0 : 1.0);
-    vec3 res1 = process_field(vec2(1.0, 0.5), vec2(0.0, u_phase == 0 ? 0.0 : 0.5), (u_phase == 0) ? 1.0 : 0.0);
+    vec3 res0 = process_field(0.5, u_phase == 0 ? 0.5 : 0.0, u_phase == 0 ? 0.0 : 1.0);
+    vec3 res1 = process_field(0.5, u_phase == 0 ? 0.0 : 0.5, u_phase == 0 ? 1.0 : 0.0);
 
     res = mix(res0, res1, BlendStrength * 0.5);
   } else {
-    res = process_field(vec2(1.0), vec2(0.0), 0.0);
+    res = process_field(1.0, 0.0, 0.0);
   }
 
   float l = dot(vec3(ScanMaskBrightnessDep),res);
