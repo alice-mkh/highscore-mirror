@@ -170,7 +170,7 @@ vec3 process_field(float multiplier, float offset, float scanlineOffset) {
   vec2 pos = warp(v_texCoord - vec2(0.0, scanlineOffset * u_sourceSize.w));
   float bounds = 1.0;
 
-  float scanline = u_sourceSize.w * multiplier.y;
+  float scanline = u_sourceSize.w * multiplier;
   bounds = max(0.0, min(1.0, min (pos.y, 1.0 - pos.y) / scanline + 0.5));
 
   pos.y = max(0.0, min(pos.y * multiplier + offset, 1.0));
