@@ -47,10 +47,12 @@ highscore_sources = [
   'input/gamepad/gamepad-mapping-utils.vala',
   'input/gamepad/gamepad-mapping-view.vala',
   'input/gamepad/gamepad-type.vala',
+  'input/gamepad/platform-gamepad-mapping.vala',
 
   'input/keyboard/keyboard-hint-bar.vala',
   'input/keyboard/keyboard-mapping-preview.vala',
   'input/keyboard/keyboard-utils.vala',
+  'input/keyboard/platform-keyboard-mapping.vala',
 
   'input/button-control.vala',
   'input/button-handler.vala',
@@ -66,8 +68,6 @@ highscore_sources = [
   'input/mapping-error.vala',
   'input/platform-controller.vala',
   'input/platform-controls.vala',
-  'input/platform-gamepad-mapping.vala',
-  'input/platform-keyboard-mapping.vala',
   'input/player-handler.vala',
   'input/pointer-control.vala',
   'input/pointer-handler.vala',
