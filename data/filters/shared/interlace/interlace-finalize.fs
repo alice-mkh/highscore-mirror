@@ -9,7 +9,6 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
 }
 
 vec4 hs_main() {
-  vec3 res;
   if (u_originalSize.y > 360.0) {
     vec4 field1 = process_field(0.5, u_phase == 0 ? 0.5 : 0.0, u_phase == 0 ? 0.0 : 1.0);
     vec4 field2 = process_field(0.5, u_phase == 0 ? 0.0 : 0.5, u_phase == 0 ? 1.0 : 0.0);
