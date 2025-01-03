@@ -17,7 +17,7 @@ Fragment=../shared/interlace/interlace.fs
 Uniform BlendStrength=0.8
 
 [Pass 2]
-Width=400%
+Width=1024px
 Height=100%
 Filter=nearest
 Format=rgba16f
@@ -31,7 +31,7 @@ Uniform MergeFieldsStrength=0.8
 Uniform Saturation=1.0
 Uniform Brightness=1.0
 Uniform Artifacting=1.0
-Uniform Fringing=0.5
+Uniform Fringing=1.0
 Uniform Gamma=1.0
 Uniform Taps=32
 

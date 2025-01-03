@@ -3,7 +3,7 @@
 
 uniform float Scale;   // 1.0, goes from 0.2 to 2.5
 uniform float Gamma;   // 1.0
-uniform int Mode;      // 1 - Atari, 2 - Sega, 3 - Nintendo, 4 - PC Engine, 5 - ???
+uniform int Mode;
 uniform float Rainbow; // 0.0, goes from -1.0 to 1.0
 uniform int Taps;      // 32, goes from 6 to 32
 uniform bool MergeFields;
@@ -15,7 +15,8 @@ uniform float MergeFieldsStrength;
 #define MODE_SEGA 2
 #define MODE_NINTENDO 3
 #define MODE_PC_ENGINE 4
-#define MODE_4PHASE 5
+#define MODE_PLAYSTATION 5
+#define MODE_4PHASE 6
 
 in mat3 mix_mat;
 in float auto_res;
@@ -56,7 +57,7 @@ vec4 hs_main() {
     chroma_mod_freq = PI / 4.0 * auto_res;
   else if (Mode == MODE_SEGA)
     chroma_mod_freq = 4.0 * PI / 15.0 * 320.0 / u_originalSize.x;
-  else if (Mode == MODE_NINTENDO)
+  else
     chroma_mod_freq = PI / 3.0;
 
   if (Mode == MODE_4PHASE) {
@@ -70,9 +71,6 @@ vec4 hs_main() {
    vec3 yiqs = yiq;
    vec3 yiqz = yiq;
 
-   float mod1 = 2.0;
-   float mod2 = 3.0;
-
   if (MergeFields) {
     float chroma_phase2;
     if (Mode == MODE_ATARI)
@@ -80,9 +78,11 @@ vec4 hs_main() {
     else if (Mode == MODE_SEGA)
       chroma_phase2 = (320.0 - u_originalSize.x) / 2.0 * chroma_mod_freq;
     else if (Mode == MODE_PC_ENGINE)
-      chroma_phase2 = PI * (mod(pix_no.y, mod1) + mod(float(u_phase + 1), 2.));
+      chroma_phase2 = PI * mod(pix_no.y, 2.0);
+    else if (Mode == MODE_PLAYSTATION)
+      chroma_phase2 = PI * (mod(pix_no.y, 2.0) + mod(float(u_phase + 1), 2.));
     else
-      chroma_phase2 = 0.6667 * PI * (mod(pix_no.y, mod2) + mod(float(u_phase + 1), 2.));
+      chroma_phase2 = 0.6667 * PI * (mod(pix_no.y, 3.0) + mod(float(u_phase + 1), 2.));
 
     float mod_phase2 = chroma_phase2 + pix_no.x * chroma_mod_freq * tap_compensate;
     float i_mod2 = cos(mod_phase2);
@@ -106,9 +106,11 @@ vec4 hs_main() {
   else if (Mode == MODE_SEGA)
     chroma_phase = (320.0 - u_originalSize.x) / 2.0 * chroma_mod_freq;
   else if (Mode == MODE_PC_ENGINE)
-    chroma_phase = PI * (mod(pix_no.y, mod1) + float(u_phase));
+    chroma_phase = PI * mod(pix_no.y, 2.0);
+  else if (Mode == MODE_PLAYSTATION)
+    chroma_phase = PI * (mod(pix_no.y, 2.0) + float(u_phase));
   else
-    chroma_phase = 0.6667 * PI * (mod(pix_no.y, mod2) + float(u_phase));
+    chroma_phase = 0.6667 * PI * (mod(pix_no.y, 3.0) + float(u_phase));
 
   float mod_phase = chroma_phase + pix_no.x * chroma_mod_freq * tap_compensate;
 

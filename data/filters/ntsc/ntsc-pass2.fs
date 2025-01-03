@@ -5,7 +5,7 @@ uniform float Scale;       // 1.0, goes from 0.2 to 2.5
 uniform int Taps;          // 32, goes from 6 to 32
 uniform float ChromaScaling; // 1.0, goes from 0.2 to 4.0
 uniform float AntiRinging; // 0.5, goes from 0.0 to 1.0
-uniform int Mode;          // 1 - Atari, 2 - Sega, 3 - Nintendo, 4 - PC Engine, 5 - ???
+uniform int Mode;
 
 in float auto_res;
 
@@ -13,7 +13,8 @@ in float auto_res;
 #define MODE_SEGA 2
 #define MODE_NINTENDO 3
 #define MODE_PC_ENGINE 4
-#define MODE_4PHASE 5
+#define MODE_PLAYSTATION 5
+#define MODE_4PHASE 6
 
 vec3 fetch_offset2(vec2 dx) {
   return texture(u_source, v_texCoord + dx).xyz +
@@ -42,7 +43,7 @@ vec4 hs_main() {
   float luma_filter[33];
   float chroma_filter[25];
 
-  if (Mode == MODE_ATARI || Mode == MODE_SEGA || Mode == MODE_PC_ENGINE) {
+  if (Mode == MODE_ATARI || Mode == MODE_SEGA) {
     taps = 32;
 
     luma_filter[0] = -0.000174844;
@@ -78,7 +79,7 @@ vec4 hs_main() {
     luma_filter[30] = 0.139044281;
     luma_filter[31] = 0.168055832;
     luma_filter[32] = 0.178571429;
-  } else if (Mode == MODE_NINTENDO) {
+  } else if (Mode == MODE_NINTENDO || Mode == MODE_PC_ENGINE || Mode == MODE_PLAYSTATION) {
     taps = 24;
 
     luma_filter[0] = -0.000012020;
@@ -171,7 +172,7 @@ vec4 hs_main() {
   vec3 sums = wsum;
   vec3 tmp  = wsum;
 
-  if (Mode == MODE_ATARI || Mode == MODE_SEGA || Mode == MODE_PC_ENGINE) {
+  if (Mode == MODE_ATARI || Mode == MODE_SEGA) {
     vec2 dx = vec2(one_x.x, 0.0); vec2 dx1 = dx;
     float iloop = max(float(Taps), 8.0);
     int loopstart = taps - int(iloop);
@@ -213,6 +214,7 @@ vec4 hs_main() {
     signal += texture(u_source, v_texCoord).xyz * tmp;
     signal = signal / wsum;
   }
+
   if (AntiRinging > 0.05) {
     vec2 dx = vec2(u_originalSize.z / min(res, 1.0), 0.0);
     float a = texture(u_source, v_texCoord - 1.5*dx).a;

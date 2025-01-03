@@ -46,7 +46,7 @@ Uniform Mode=2
 Uniform Scale=1.0
 Uniform Taps=32
 Uniform ChromaScaling=1.0
-Uniform AntiRinging=0.5
+Uniform AntiRinging=0.0
 
 [Pass 4]
 Width=100%

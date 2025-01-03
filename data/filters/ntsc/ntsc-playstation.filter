@@ -25,7 +25,7 @@ Modulo=2
 Vertex=ntsc-pass1.vs
 Fragment=ntsc-pass1.fs
 Uniform Scale=1.0
-Uniform Mode=3
+Uniform Mode=5
 Uniform MergeFields=false
 Uniform MergeFieldsStrength=1.0
 Uniform Saturation=1.0
@@ -42,11 +42,11 @@ Filter=nearest
 Format=rgba16f
 Vertex=ntsc-pass2.vs
 Fragment=ntsc-pass2.fs
-Uniform Mode=3
+Uniform Mode=5
 Uniform Scale=1.0
 Uniform Taps=32
 Uniform ChromaScaling=1.0
-Uniform AntiRinging=0.5
+Uniform AntiRinging=0.0
 
 [Pass 4]
 Width=100%
