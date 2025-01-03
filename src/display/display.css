@@ -86,3 +86,19 @@ controls-overlay actionbar > revealer > box {
 controls-overlay actionbar > revealer > box > * {
   filter: none;
 }
+
+notification-popup > .card {
+  background-color: var(--popover-bg-color);
+  color: var(--popover-fg-color);
+  margin: 12px;
+  padding: 12px;
+  min-width: 300px;
+}
+
+notification-popup > .card .icon {
+  min-width: 48px;
+  min-height: 48px;
+  -gtk-icon-size: 24px;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}

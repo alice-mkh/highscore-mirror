@@ -53,7 +53,6 @@ public class Highscore.Runner : Object {
     private bool changing_render_mode;
 
     private File save_location;
-    private File? combined_media_file;
     private bool loading_state;
 
     private Screen[] screens;
@@ -366,11 +365,6 @@ public class Highscore.Runner : Object {
         if (save_location != null) {
             yield FileUtils.delete_recursively (save_location.get_parent ());
             save_location = null;
-        }
-
-        if (combined_media_file != null) {
-            yield combined_media_file.delete_async ();
-            combined_media_file = null;
         }
     }
 

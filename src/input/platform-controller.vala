@@ -13,6 +13,8 @@ public class Highscore.PlatformController : Object {
     private HashTable<string, ControlSection> control_id_to_section;
     private HashTable<int, Control> pointer_controls;
 
+    public string? similar_to { get; set; default = null; }
+
     public PlatformController (string id, string name, string? icon_name = null) {
         Object (id: id, name: name, icon_name: icon_name);
 

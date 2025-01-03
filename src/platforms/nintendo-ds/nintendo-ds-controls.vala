@@ -76,6 +76,7 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         add_controller (controller);
 
         controller = new PlatformController ("nintendo-ds-vertical", _("Nintendo DS"));
+        controller.similar_to = "nintendo-ds";
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons",
             "menu", "touchscreen", null

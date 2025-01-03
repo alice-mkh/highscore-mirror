@@ -20,6 +20,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Revealer controls_revealer;
     [GtkChild]
+    private unowned Gtk.Revealer notification_revealer;
+    [GtkChild]
     private unowned FullscreenView fullscreen_view;
     [GtkChild]
     private unowned Gtk.Overlay main_overlay;
@@ -51,6 +53,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private GameView view;
 
     private SecondaryWindow? secondary_window;
+    private ControlsOverlay? controls_overlay;
 
     private Settings settings;
     private Binding fullscreen_binding;
@@ -65,6 +68,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     private uint unload_snapshots_idle_id;
     private uint save_timeout_cb_id;
+    private uint show_controller_notification_id;
+
+    private string? last_controller_type;
 
     public DisplayPage (Game game, bool standalone) {
         Object (game: game, standalone: standalone);
@@ -430,7 +436,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         install_action ("game.show-controls", null, widget => {
             var self = widget as DisplayPage;
 
-            self.show_controls ();
+            self.show_controls (false);
         });
 
         install_action ("game.screenshot", null, widget => {
@@ -605,6 +611,18 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             return;
         }
 
+        show_controller_notification ();
+
+        runner.controller_type_changed.connect (() => {
+            if (show_controller_notification_id > 0)
+                Source.remove (show_controller_notification_id);
+
+            show_controller_notification_id = Idle.add_once (() => {
+                show_controller_notification ();
+                show_controller_notification_id = 0;
+            });
+        });
+
         if (load_state) {
             try {
                 if (!yield runner.load_snapshot (snapshot, false))
@@ -747,8 +765,16 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     [GtkCallback]
     private void controls_revealed_cb () {
-        if (!controls_revealer.child_revealed)
+        if (!controls_revealer.child_revealed) {
             controls_revealer.child = null;
+            controls_overlay = null;
+        }
+    }
+
+    [GtkCallback]
+    private void notification_revealed_cb () {
+        if (!notification_revealer.child_revealed)
+            notification_revealer.child = null;
     }
 
     private void inhibit (Gtk.ApplicationInhibitFlags flags) {
@@ -827,21 +853,21 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         snapshot_list.grab_focus ();
     }
 
-    private void show_controls () {
+    private void show_controls (bool startup) {
         close_menu ();
 
-        var overlay = new ControlsOverlay (runner);
-        overlay.dismiss.connect (() => {
+        controls_overlay = new ControlsOverlay (runner, startup);
+        controls_overlay.dismiss.connect (() => {
             controls_revealer.reveal_child = false;
             update_active ();
             view.grab_focus ();
         });
 
-        controls_revealer.child = overlay;
+        controls_revealer.child = controls_overlay;
         controls_revealer.reveal_child = true;
 
         update_active ();
-        overlay.grab_focus ();
+        controls_overlay.grab_focus ();
     }
 
     private void update_compact () {
@@ -911,5 +937,53 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     public OverlayMenu get_overlay_menu () {
         return overlay_menu;
+    }
+
+    private void show_controller_notification () {
+        var manager = ControllerManager.get_instance ();
+
+        if (manager.touch_enabled) {
+            for (uint i = 0; i < runner.get_n_players (); i++) {
+                if (manager.get_controller_type (i) == TOUCHSCREEN)
+                    return;
+            }
+        }
+
+        var controls = PlatformControls.create (game.platform);
+        var controller_type = runner.get_controller_type (0);
+        var controller = controls.get_controller (controller_type);
+
+        if (last_controller_type != null) {
+            var last_controller = controls.get_controller(last_controller_type);
+
+            if (controller == last_controller)
+                return;
+
+            if (controller.similar_to == last_controller_type)
+                return;
+
+            if (last_controller.similar_to == controller_type)
+                return;
+        }
+
+        var title = _("%s").printf (controller.name);
+        var popup = new NotificationPopup (
+            controller.icon_name ?? game.platform.icon_name,
+            title,
+            _("Click to View Controls")
+        );
+        popup.clicked.connect (() => {
+            show_controls (true);
+        });
+        popup.dismissed.connect (() => {
+            notification_revealer.reveal_child = false;
+        });
+
+        notification_revealer.child = popup;
+        notification_revealer.reveal_child = true;
+
+        popup.start_timer ();
+
+        last_controller_type = controller_type;
     }
 }

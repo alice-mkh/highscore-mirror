@@ -266,6 +266,17 @@
                                 <signal name="notify::child-revealed" handler="controls_revealed_cb"/>
                               </object>
                             </child>
+                            <child type="overlay">
+                              <object class="GtkRevealer" id="notification_revealer">
+                                <property name="halign">end</property>
+                                <property name="valign">end</property>
+                                <property name="can-focus" bind-source="notification_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
+                                <property name="can-target" bind-source="notification_revealer" bind-property="reveal-child" bind-flags="sync-create"/>
+                                <property name="transition-type">slide-left</property>
+                                <property name="transition-duration">200</property>
+                                <signal name="notify::child-revealed" handler="notification_revealed_cb"/>
+                              </object>
+                            </child>
                           </object>
                         </property>
                       </object>

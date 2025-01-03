@@ -5,6 +5,7 @@ public class Highscore.ControlsOverlay : Adw.Bin {
     public signal void dismiss ();
 
     public unowned Runner? runner { get; construct; }
+    public bool startup { get; construct; }
 
     [GtkChild]
     private unowned Adw.Bin preview_bin;
@@ -15,8 +16,8 @@ public class Highscore.ControlsOverlay : Adw.Bin {
 
     private ControlsPreview preview;
 
-    public ControlsOverlay (Runner runner) {
-        Object (runner: runner);
+    public ControlsOverlay (Runner runner, bool startup) {
+        Object (runner: runner, startup: startup);
     }
 
     construct {
@@ -37,7 +38,8 @@ public class Highscore.ControlsOverlay : Adw.Bin {
                 right_player ();
         });
 
-        controller.cancel_label = _("Continue");
+        controller.cancel_label = startup ? _("Continue") : _("Back");
+        continue_button.label = controller.cancel_label;
     }
 
     static construct {

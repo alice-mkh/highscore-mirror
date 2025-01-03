@@ -26,6 +26,13 @@
                   </object>
                 </child>
                 <child>
+                  <object class="GtkLabel">
+                    <property name="visible" bind-source="HighscoreControlsOverlay" bind-property="startup" bind-flags="sync-create"/>
+                    <property name="label" translatable="yes">Controls can be viewed from menu at any time later</property>
+                    <property name="wrap">True</property>
+                  </object>
+                </child>
+                <child>
                   <object class="HighscoreMaskBin">
                     <property name="halign">center</property>
                     <style>
@@ -34,7 +41,6 @@
                     <property name="child">
                       <object class="GtkButton" id="continue_button">
                         <property name="action-name">overlay.dismiss</property>
-                        <property name="label">Continue</property>
                         <style>
                           <class name="pill"/>
                           <class name="suggested-action"/>

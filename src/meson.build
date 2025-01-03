@@ -17,6 +17,7 @@ highscore_sources = [
   'display/error-page.vala',
   'display/game-view.vala',
   'display/gl-display.vala',
+  'display/notification-popup.vala',
   'display/rumble-indicator.vala',
   'display/screenshot.vala',
   'display/secondary-window.vala',

@@ -29,6 +29,7 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
                 uses_pointer_id = 0;
 
                 runner.notify["touch-overlay-name"].disconnect (recreate_touch_overlay);
+                runner.notify["loading"].disconnect (recreate_touch_overlay);
             }
 
             _runner = value;
@@ -51,6 +52,7 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
                 });
 
                 runner.notify["touch-overlay-name"].connect (recreate_touch_overlay);
+                runner.notify["loading"].connect (recreate_touch_overlay);
             }
 
             recreate_touch_overlay ();
