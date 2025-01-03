@@ -32,10 +32,6 @@ vec3 rgb2yiq(vec3 col) {
   return col * yiq_mat;
 }
 
-float get_luma(vec3 c) {
-  return dot(c, vec3(0.2989, 0.5870, 0.1140));
-}
-
 vec4 hs_main() {
   float res = Scale * auto_res;
   float tap_compensate = 1.0 + step(float(Taps), 15.5);
@@ -43,7 +39,6 @@ vec4 hs_main() {
   vec3 col = texture(u_source, v_texCoord).rgb;
 
   vec3 yiq = rgb2yiq(col);
-  float c3 = yiq.x;
   yiq.x = pow(yiq.x, Gamma);
   float lum = yiq.x;
 
