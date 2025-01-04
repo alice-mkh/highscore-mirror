@@ -34,29 +34,43 @@ public enum Highscore.ScreenType {
     NEO_GEO_POCKET_COLOR,
     NINTENDO_DS;
 
-    public string get_filter () {
+    private inline string wrap_ntsc (string name, bool enable_crt) {
+        if (enable_crt)
+            return @"interlace | ntsc-$name | crt-cyclon-ntsc";
+        else
+            return @"interlace | ntsc-$name | interlace-finalize";
+    }
+
+    private inline string wrap_pal (bool enable_crt) {
+        if (enable_crt)
+            return @"interlace | pal | crt-cyclon-pal";
+        else
+            return @"interlace | pal | interlace-finalize";
+    }
+
+    public string get_filter (bool enable_crt) {
         switch (this) {
             case NTSC_ATARI:
-                return "interlace | ntsc-atari | crt-cyclon-ntsc";
+                return wrap_ntsc ("atari", enable_crt);
             case NTSC_NES:
-                return "interlace | ntsc-nes | crt-cyclon-ntsc";
+                return wrap_ntsc ("nes", enable_crt);
             case NTSC_SUPER_NES:
-                return "interlace | ntsc-super-nes | crt-cyclon-ntsc";
+                return wrap_ntsc ("super-nes", enable_crt);
             case NTSC_NINTENDO_64:
-                return "interlace | ntsc-nintendo-64 | crt-cyclon-ntsc";
+                return wrap_ntsc ("nintendo-64", enable_crt);
             case NTSC_PC_ENGINE:
-                return "interlace | ntsc-pc-engine | crt-cyclon-ntsc";
+                return wrap_ntsc ("pc-engine", enable_crt);
             case NTSC_PLAYSTATION:
-                return "interlace | ntsc-playstation | crt-cyclon-ntsc";
+                return wrap_ntsc ("playstation", enable_crt);
             case NTSC_SEGA_8BIT:
-                return "interlace | ntsc-sega-8bit | crt-cyclon-ntsc";
+                return wrap_ntsc ("sega-8bit", enable_crt);
             case NTSC_MEGA_DRIVE:
-                return "interlace | ntsc-mega-drive | crt-cyclon-ntsc";
+                return wrap_ntsc ("mega-drive", enable_crt);
             case NTSC_SEGA_SATURN:
-                return "interlace | ntsc-sega-saturn | crt-cyclon-ntsc";
+                return wrap_ntsc ("sega-saturn", enable_crt);
 
             case PAL:
-                return "interlace | pal | crt-cyclon-pal";
+                return wrap_pal (enable_crt);
 
             case GAME_BOY_DMG:
                 return "lcd-game-boy-dmg";

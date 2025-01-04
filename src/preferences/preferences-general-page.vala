@@ -10,7 +10,10 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
     public bool autosave { get; set; }
 
     public string video_filter { get; set; }
+    public bool enable_crt { get; set; }
     public bool interframe_blending { get; set; }
+
+    public bool is_accurate_filter { get; private set; }
 
     [GtkChild]
     private unowned Adw.ComboRow video_filter_row;
@@ -30,12 +33,15 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         settings.bind ("autosave", this, "autosave", DEFAULT);
 
         settings.bind ("video-filter", this, "video-filter", DEFAULT);
+        settings.bind ("enable-crt", this, "enable-crt", DEFAULT);
         settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
 
         video_filter_row.selected = video_filter_model.find_by_id (video_filter);
+        is_accurate_filter = video_filter == "accurate";
 
         notify["video-filter"].connect (() => {
             video_filter_row.selected = video_filter_model.find_by_id (video_filter);
+            is_accurate_filter = video_filter == "accurate";
         });
     }
 

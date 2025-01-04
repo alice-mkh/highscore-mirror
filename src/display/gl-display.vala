@@ -156,6 +156,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private ulong screen_layout_id;
 
     private GameSettings settings;
+    private Settings global_settings;
 
     private bool filter_changed;
     private bool platform_filter_changed;
@@ -166,6 +167,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private VideoFilter video_filter;
     private VideoFilter? last_filter;
     public string video_filter_name { get; set; }
+    public bool enable_crt { get; set; }
     public bool interframe_blending { get; set; }
 
     public bool dmabuf_changed;
@@ -180,11 +182,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     construct {
         settings = new GameSettings (game);
+        global_settings = new Settings ("app.drey.Highscore");
 
         settings.bind_property ("interframe-blending", this, "interframe-blending", SYNC_CREATE);
         settings.bind_property ("video-filter", this, "video-filter-name", SYNC_CREATE);
 
+        global_settings.bind ("enable-crt", this, "enable-crt", GET);
+
         notify["video-filter-name"].connect (update_filter);
+        notify["enable-crt"].connect (update_filter);
         notify["interframe-blending"].connect (() => {
             blending_changed = true;
             queue_render ();
@@ -235,7 +241,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             var type = screen_set.get_screen_type (region);
 
-            return type.get_filter ();
+            return type.get_filter (enable_crt);
         }
 
         return video_filter_name;

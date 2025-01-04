@@ -98,6 +98,20 @@
             </child>
             <child>
               <object class="AdwSwitchRow">
+                <property name="title" translatable="yes">_Enable CRT</property>
+                <property name="visible" bind-source="HighscorePreferencesGeneralPage" bind-property="is-accurate-filter" bind-flags="sync-create"/>
+                <property name="use-underline">True</property>
+                <property name="subtitle" translatable="yes">Simulate a CRT screen for TV consoles</property>
+                <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="enable-crt" bind-flags="bidirectional"/>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Accessibility</property>
+            <child>
+              <object class="AdwSwitchRow">
                 <property name="title" translatable="yes">_Blend Frames</property>
                 <property name="use-underline">True</property>
                 <property name="subtitle" translatable="yes">Simulate screen ghosting to reduce flicker</property>
