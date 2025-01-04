@@ -38,14 +38,14 @@ public enum Highscore.ScreenType {
         if (enable_crt)
             return @"interlace | ntsc-$name | crt-cyclon-ntsc";
         else
-            return @"interlace | ntsc-$name | interlace-finalize";
+            return @"interlace | ntsc-$name | interlace-finalize | aann";
     }
 
     private inline string wrap_pal (bool enable_crt) {
         if (enable_crt)
             return "interlace | pal | crt-cyclon-pal";
         else
-            return "interlace | pal | interlace-finalize";
+            return "interlace | pal | interlace-finalize | aann";
     }
 
     public string get_filter (bool enable_crt) {
