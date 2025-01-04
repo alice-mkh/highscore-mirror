@@ -1087,6 +1087,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 float warped_x, warped_y;
 
                 bool warped = type.warp_pointer (
+                    enable_crt,
                     last_width * screens[i].area.size.width,
                     last_height * screens[i].area.size.height,
                     (float) screens[i].get_effective_aspect_ratio ((float) aspect_ratio),

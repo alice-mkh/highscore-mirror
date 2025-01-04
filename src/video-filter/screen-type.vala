@@ -148,6 +148,7 @@ public enum Highscore.ScreenType {
     }
 
     public bool warp_pointer (
+        bool enable_crt,
         float width,
         float height,
         float aspect_ratio,
@@ -167,11 +168,17 @@ public enum Highscore.ScreenType {
             case NTSC_MEGA_DRIVE:
             case NTSC_SEGA_SATURN:
             case PAL:
-                warp_crt (
-                    width, height, aspect_ratio,
-                    x, y, out out_x, out out_y
-                );
-                return true;
+                if (enable_crt) {
+                    warp_crt (
+                        width, height, aspect_ratio,
+                        x, y, out out_x, out out_y
+                    );
+                    return true;
+                } else {
+                    out_x = -1;
+                    out_y = -1;
+                    return false;
+                }
 
             default:
                 out_x = -1;
