@@ -17,12 +17,12 @@ Vertex=ntsc-pass1.vs
 Fragment=ntsc-pass1.fs
 Uniform Scale=1.0
 Uniform Mode=5
-Uniform MergeFields=false
-Uniform MergeFieldsStrength=1.0
+Uniform MergeFields=true
+Uniform MergeFieldsStrength=0.8
 Uniform Saturation=1.0
 Uniform Brightness=1.0
-Uniform Artifacting=0.0
-Uniform Fringing=0.0
+Uniform Artifacting=1.0
+Uniform Fringing=1.0
 Uniform Gamma=1.0
 Uniform Taps=32
 
