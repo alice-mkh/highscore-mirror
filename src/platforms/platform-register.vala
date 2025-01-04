@@ -444,6 +444,19 @@ private class Highscore.PlatformRegister : Object {
         add_platform (platform);
 
         platform = new Platform (
+            MEGA_CD,
+            "mega-cd",
+            /* translators: known as "Mega-CD" in most of the world */
+            _("Sega CD"),
+            { "application/x-cue" },
+            { "bin+cue" }
+        );
+        platform.firmware_list_type = typeof (MegaCd.FirmwareList);
+        platform.parser_type = typeof (MegaCd.Parser);
+        platform.parent = get_platform ("mega-drive");
+        add_platform (platform);
+
+        platform = new Platform (
             PC_ENGINE_CD,
             "pc-engine-cd",
             /* translators: known as "CD-ROM²" in eastern Asia and France */

@@ -42,6 +42,11 @@ namespace Highscore {
                 return connection.register_object<MasterSystem.Server> (
                     @"$path$name", server
                 );
+            case MEGA_CD:
+                var server = Object.new (typeof (MegaCd.Server), runner: runner, core: core, null) as MegaCd.Server;
+                return connection.register_object<MegaCd.Server> (
+                    @"$path$name", server
+                );
             case MEGA_DRIVE:
                 var server = Object.new (typeof (MegaDrive.Server), runner: runner, core: core, null) as MegaDrive.Server;
                 return connection.register_object<MegaDrive.Server> (
@@ -120,6 +125,10 @@ namespace Highscore {
                 );
             case MASTER_SYSTEM:
                 return yield connection.get_proxy<MasterSystem.Proxy> (
+                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
+                );
+            case MEGA_CD:
+                return yield connection.get_proxy<MegaCd.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case MEGA_DRIVE:
