@@ -43,9 +43,9 @@ public enum Highscore.ScreenType {
 
     private inline string wrap_pal (bool enable_crt) {
         if (enable_crt)
-            return @"interlace | pal | crt-cyclon-pal";
+            return "interlace | pal | crt-cyclon-pal";
         else
-            return @"interlace | pal | interlace-finalize";
+            return "interlace | pal | interlace-finalize";
     }
 
     public string get_filter (bool enable_crt) {
