@@ -22,7 +22,7 @@ Uniform MergeFieldsStrength=1.0
 Uniform Saturation=1.0
 Uniform Brightness=1.0
 Uniform Artifacting=1.5
-Uniform Fringing=2.5
+Uniform Fringing=1.5
 Uniform Gamma=1.0
 Uniform Taps=15
 
