@@ -74,7 +74,7 @@ vec4 hs_main() {
     else if (Mode == MODE_SEGA_8BIT)
       chroma_phase2 = 5.0 * PI / 6.0;
     else if (Mode == MODE_MEGA_DRIVE)
-      chroma_phase2 = 0.0;
+      chroma_phase2 = 13.0 * PI / 15.0;
     else if (Mode == MODE_PC_ENGINE || Mode == MODE_PLAYSTATION)
       chroma_phase2 = PI * (mod(pix_no.y, 2.0) + mod(float(u_phase + 1), 2.));
     else
@@ -102,7 +102,7 @@ vec4 hs_main() {
   else if (Mode == MODE_SEGA_8BIT)
     chroma_phase = 5.0 * PI / 6.0;
   else if (Mode == MODE_MEGA_DRIVE)
-    chroma_phase = 0.0;
+    chroma_phase = 13.0 * PI / 15.0;
   else if (Mode == MODE_PC_ENGINE || Mode == MODE_PLAYSTATION)
     chroma_phase = PI * (mod(pix_no.y, 2.0) + float(u_phase));
   else
