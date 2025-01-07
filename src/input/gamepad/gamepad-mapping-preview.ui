@@ -282,6 +282,7 @@
                               <object class="AdwLayoutSlot">
                                 <property name="id">system-bottom-left</property>
                                 <property name="hexpand">True</property>
+                                <property name="margin-top">24</property>
                                 <layout>
                                   <property name="column">1</property>
                                   <property name="row">3</property>
@@ -292,6 +293,7 @@
                               <object class="AdwLayoutSlot">
                                 <property name="id">system-bottom-right</property>
                                 <property name="hexpand">True</property>
+                                <property name="margin-top">24</property>
                                 <layout>
                                   <property name="column">2</property>
                                   <property name="row">3</property>
