@@ -10,11 +10,12 @@ uniform int Mode;
 in float auto_res;
 
 #define MODE_ATARI 1
-#define MODE_SEGA 2
-#define MODE_NINTENDO 3
-#define MODE_PC_ENGINE 4
-#define MODE_PLAYSTATION 5
-#define MODE_4PHASE 6
+#define MODE_SEGA_8BIT 2
+#define MODE_MEGA_DRIVE 3
+#define MODE_NINTENDO 4
+#define MODE_PC_ENGINE 5
+#define MODE_PLAYSTATION 6
+#define MODE_4PHASE 7
 
 vec3 fetch_offset2(vec2 dx) {
   return texture(u_source, v_texCoord + dx).xyz +
@@ -43,7 +44,7 @@ vec4 hs_main() {
   float luma_filter[33];
   float chroma_filter[25];
 
-  if (Mode == MODE_ATARI || Mode == MODE_SEGA) {
+  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE) {
     taps = 32;
 
     luma_filter[0] = -0.000174844;
@@ -172,7 +173,7 @@ vec4 hs_main() {
   vec3 sums = wsum;
   vec3 tmp  = wsum;
 
-  if (Mode == MODE_ATARI || Mode == MODE_SEGA) {
+  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE) {
     vec2 dx = vec2(one_x.x, 0.0); vec2 dx1 = dx;
     float iloop = max(float(Taps), 8.0);
     int loopstart = taps - int(iloop);

@@ -12,11 +12,12 @@ uniform float MergeFieldsStrength;
 #define PI 3.14159265
 
 #define MODE_ATARI 1
-#define MODE_SEGA 2
-#define MODE_NINTENDO 3
-#define MODE_PC_ENGINE 4
-#define MODE_PLAYSTATION 5
-#define MODE_4PHASE 6
+#define MODE_SEGA_8BIT 2
+#define MODE_MEGA_DRIVE 3
+#define MODE_NINTENDO 4
+#define MODE_PC_ENGINE 5
+#define MODE_PLAYSTATION 6
+#define MODE_4PHASE 7
 
 in mat3 mix_mat;
 in float auto_res;
@@ -50,8 +51,8 @@ vec4 hs_main() {
 
   if (Mode == MODE_ATARI)
     chroma_mod_freq = PI / 4.0 * auto_res;
-  else if (Mode == MODE_SEGA)
-    chroma_mod_freq = 4.0 * PI / 15.0 * 320.0 / u_originalSize.x;
+  else if (Mode == MODE_MEGA_DRIVE)
+    chroma_mod_freq = 4.0 * PI / 15.0;
   else
     chroma_mod_freq = PI / 3.0;
 
@@ -70,8 +71,10 @@ vec4 hs_main() {
     float chroma_phase2;
     if (Mode == MODE_ATARI)
       chroma_phase2 = 0.0;
-    else if (Mode == MODE_SEGA)
+    else if (Mode == MODE_SEGA_8BIT)
       chroma_phase2 = (320.0 - u_originalSize.x) / 2.0 * chroma_mod_freq;
+    else if (Mode == MODE_MEGA_DRIVE)
+      chroma_phase2 = 0.0;
     else if (Mode == MODE_PC_ENGINE || Mode == MODE_PLAYSTATION)
       chroma_phase2 = PI * (mod(pix_no.y, 2.0) + mod(float(u_phase + 1), 2.));
     else
@@ -96,8 +99,10 @@ vec4 hs_main() {
   float chroma_phase;
   if (Mode == MODE_ATARI)
     chroma_phase = 0.0;
-  else if (Mode == MODE_SEGA)
+  else if (Mode == MODE_SEGA_8BIT)
     chroma_phase = (320.0 - u_originalSize.x) / 2.0 * chroma_mod_freq;
+  else if (Mode == MODE_MEGA_DRIVE)
+    chroma_phase = 0.0;
   else if (Mode == MODE_PC_ENGINE || Mode == MODE_PLAYSTATION)
     chroma_phase = PI * (mod(pix_no.y, 2.0) + float(u_phase));
   else
