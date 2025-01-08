@@ -20,8 +20,7 @@ void hs_main() {
     auto_res = 1.0;
 
   float res = min(Scale * auto_res, 1.0);
-  float originalSize = u_originalSize.x * auto_res;
-  vec2 scale = max(u_outputSize.xy * u_sourceSize.zw, vec2(4.0, 1.0));
+  vec2 scale = u_outputSize.xy * u_sourceSize.zw;
 
   pix_no = v_texCoord * u_originalSize.xy * vec2(res, res/auto_res) * scale;
 
