@@ -44,7 +44,7 @@ vec4 hs_main() {
   float luma_filter[33];
   float chroma_filter[25];
 
-  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE) {
+  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE || Mode == MODE_PLAYSTATION) {
     taps = 32;
 
     luma_filter[0] = -0.000174844;
@@ -80,7 +80,7 @@ vec4 hs_main() {
     luma_filter[30] = 0.139044281;
     luma_filter[31] = 0.168055832;
     luma_filter[32] = 0.178571429;
-  } else if (Mode == MODE_NINTENDO || Mode == MODE_PC_ENGINE || Mode == MODE_PLAYSTATION) {
+  } else if (Mode == MODE_NINTENDO || Mode == MODE_PC_ENGINE) {
     taps = 24;
 
     luma_filter[0] = -0.000012020;
@@ -173,7 +173,7 @@ vec4 hs_main() {
   vec3 sums = wsum;
   vec3 tmp  = wsum;
 
-  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE) {
+  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE || Mode == MODE_PLAYSTATION) {
     vec2 dx = vec2(one_x.x, 0.0); vec2 dx1 = dx;
     float iloop = max(float(Taps), 8.0);
     int loopstart = taps - int(iloop);
