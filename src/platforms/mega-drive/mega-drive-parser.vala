@@ -8,7 +8,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
     private const size_t MAGIC_LENGTH = 16;
     private const string MAGIC_SEGA = "SEGA ";
     private const string MAGIC_GENESIS = "GENESIS";
-    private const string MAGIC_MEGA_DRIVE = "MEGA_DRIVE";
+    private const string MAGIC_MEGA_DRIVE = "MEGA DRIVE";
 
     private const size_t SERIAL_OFFSET = 0x180;
     private const size_t SERIAL_LENGTH = 14;
