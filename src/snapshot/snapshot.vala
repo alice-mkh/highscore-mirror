@@ -12,8 +12,8 @@ public class Highscore.Snapshot : Object {
     public string? name { get; set; }
     public bool automatic { get; private set; }
     public bool compatible { get; private set; default = true; }
-
     public Hs.Region region { get; private set; }
+    public string[] controllers { get; private set; }
 
     public bool screenshot_flipped { get; private set; }
     public double screenshot_aspect_ratio { get; private set; }
@@ -39,6 +39,8 @@ public class Highscore.Snapshot : Object {
                 critical ("Failed to update snapshot name: %s", e.message);
             }
         });
+
+        controllers = {};
     }
 
     private File get_save_location () {
@@ -186,6 +188,23 @@ public class Highscore.Snapshot : Object {
             region = UNKNOWN;
         }
 
+        if (keyfile.has_group ("Controllers")) {
+            string[] controllers = {};
+
+            for (int i = 0; i < ControllerManager.N_PLAYERS; i++) {
+                var key_name = @"Player $(i + 1)";
+
+                if (!keyfile.has_key ("Controllers", key_name))
+                    break;
+
+                controllers += keyfile.get_string ("Controllers", key_name);
+            }
+
+            this.controllers = controllers;
+        } else {
+            controllers = {};
+        }
+
         screenshot_flipped = keyfile.get_boolean ("Screenshot", "Flipped");
         screenshot_aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
 
@@ -199,6 +218,7 @@ public class Highscore.Snapshot : Object {
         Core core,
         string? name,
         Hs.Region region,
+        string[] controllers,
         bool screenshot_flipped,
         double screenshot_aspect_ratio,
         SnapshotPlatformMetadata? platform_metadata
@@ -213,6 +233,7 @@ public class Highscore.Snapshot : Object {
         this.name = name;
         this.automatic = name == null;
         this.region = region;
+        this.controllers = controllers;
         this.screenshot_flipped = screenshot_flipped;
         this.screenshot_aspect_ratio = screenshot_aspect_ratio;
         this.platform_metadata = platform_metadata;
@@ -247,6 +268,9 @@ public class Highscore.Snapshot : Object {
             default:
                 break;
         }
+
+        for (int i = 0; i < controllers.length; i++)
+            keyfile.set_string ("Controllers", @"Player $(i + 1)", controllers[i]);
 
         keyfile.set_boolean ("Screenshot", "Flipped", screenshot_flipped);
         keyfile.set_double ("Screenshot", "Aspect Ratio", screenshot_aspect_ratio);

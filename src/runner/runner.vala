@@ -443,6 +443,10 @@ public class Highscore.Runner : Object {
         snapshot.save_screenshot (screenshot);
 
         // Metadata
+        string[] controllers = {};
+        for (uint i = 0; i < get_max_players (); i++)
+            controllers += get_controller_type (i);
+
         var platform_metadata = SnapshotPlatformMetadata.create (game);
         if (platform_metadata != null)
             yield delegate.save_state (platform_metadata);
@@ -452,6 +456,7 @@ public class Highscore.Runner : Object {
             core,
             name,
             region,
+            controllers,
             flipped,
             get_aspect_ratio (),
             platform_metadata
