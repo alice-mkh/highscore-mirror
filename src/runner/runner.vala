@@ -113,6 +113,16 @@ public class Highscore.Runner : Object {
             screen_cursors += CursorType.DEFAULT;
 
         update_pointer_input ();
+
+        if (will_show_snapshot) {
+            for (uint i = 0; i < initial_snapshot.controllers.length; i++) {
+                var type = initial_snapshot.controllers[i];
+
+                input_handler.set_controller_type (i, type);
+
+                controller_type_changed (i);
+            }
+        }
     }
 
     ~Runner () {
