@@ -122,6 +122,9 @@ public class Highscore.Runner : Object {
 
                 controller_type_changed (i);
             }
+
+            for (uint i = initial_snapshot.controllers.length; i < get_max_players (); i++)
+                input_handler.reset_controller (i);
         }
     }
 
@@ -334,7 +337,14 @@ public class Highscore.Runner : Object {
 
         region = yield proxy.get_region ();
 
+        input_handler.freeze_controller_notify ();
+
+        for (uint i = 0; i < get_max_players (); i++)
+            input_handler.reset_controller (i);
+
         yield delegate.after_load ();
+
+        input_handler.thaw_controller_notify ();
 
         yield proxy.start ();
 

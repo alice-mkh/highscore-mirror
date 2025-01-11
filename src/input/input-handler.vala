@@ -30,6 +30,9 @@ public class Highscore.InputHandler : Object {
 
     private bool rumble_enabled[ControllerManager.N_PLAYERS];
 
+    private int freeze_controllers;
+    private string? frozen_controllers[ControllerManager.N_PLAYERS];
+
     public InputHandler (Runner runner) {
         Object (runner: runner);
 
@@ -44,12 +47,6 @@ public class Highscore.InputHandler : Object {
         controls = PlatformControls.create (runner.game.platform);
 
         var manager = ControllerManager.get_instance ();
-
-        for (uint p = 0; p < controls.n_players; p++) {
-            controller_types[p] = controls.default_controller;
-
-            refresh_player (p);
-        }
 
         manager.controller_changed.connect (refresh_player);
     }
@@ -431,5 +428,32 @@ public class Highscore.InputHandler : Object {
 
     public uint get_max_players () {
         return controls.n_players;
+    }
+
+    public void freeze_controller_notify () {
+        if (freeze_controllers == 0) {
+            for (uint p = 0; p < get_max_players (); p++)
+                frozen_controllers[p] = controller_types[p];
+        }
+
+        freeze_controllers++;
+    }
+
+    public void reset_controller (uint p) {
+        controller_types[p] = controls.default_controller;
+
+        if (freeze_controllers == 0)
+            refresh_player (p);
+    }
+
+    public void thaw_controller_notify () {
+        freeze_controllers--;
+
+        if (freeze_controllers == 0) {
+            for (uint p = 0; p < get_max_players (); p++) {
+                if (controller_types[p] != frozen_controllers[p])
+                    refresh_player (p);
+            }
+        }
     }
 }
