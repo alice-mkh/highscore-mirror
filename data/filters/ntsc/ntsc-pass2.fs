@@ -179,7 +179,7 @@ vec4 hs_main() {
     int loopstart = taps - int(iloop);
 
     float ltap = float(Taps) + 1.0;
-    float cs_sub = iloop - iloop / ChromaScaling;
+    float cs_sub = iloop - iloop / ChromaScaling / 2.0 / auto_res;
     float ctap = 0.0;
 
     for (i = loopstart; i < 32; i++) {
