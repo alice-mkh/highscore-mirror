@@ -22,7 +22,7 @@ public class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
 
         for (int i = 0; i < Hs.PC_ENGINE_MAX_PLAYERS; i++) {
             runner.set_controller_type (
-                0, six_button_controller ? "pc-engine-6button" : "pc-engine"
+                i, six_button_controller ? "pc-engine-6button" : "pc-engine"
             );
         }
 
