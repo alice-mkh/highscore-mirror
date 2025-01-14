@@ -492,6 +492,9 @@ public class Highscore.Runner : Object {
     }
 
     public void set_controller_type (uint player, string? type) {
+        if (type == get_controller_type (player))
+            return;
+
         input_handler.set_controller_type (player, type);
 
         controller_type_changed (player);
