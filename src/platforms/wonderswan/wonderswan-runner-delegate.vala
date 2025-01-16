@@ -13,11 +13,13 @@ public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
         if (settings.get_user_value ("rotated") == null)
             settings.set_boolean ("rotated", metadata.vertical);
 
-        update_rotation ();
-
         notify["rotated"].connect (update_rotation);
 
         settings.bind ("rotated", this, "rotated", DEFAULT);
+    }
+
+    public override async void after_load () throws Error {
+        update_rotation ();
     }
 
     private void update_rotation () {
