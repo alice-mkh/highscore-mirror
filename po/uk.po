@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-01-06 11:03+0000\n"
-"PO-Revision-Date: 2025-01-07 08:34+0200\n"
+"POT-Creation-Date: 2025-01-16 20:55+0000\n"
+"PO-Revision-Date: 2025-01-16 23:10+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -18,6 +18,192 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 23.04.3\n"
+
+#: data/schemas/platforms/game-boy.gschema.xml:15
+msgid "Custom Palettes"
+msgstr "Нетипові палітри"
+
+#: data/schemas/platforms/game-boy.gschema.xml:16
+msgid "Lists custom palettes for use in Game Boy games."
+msgstr "Виводить список нетипових палітр для використання в іграх Game Boy."
+
+#: data/schemas/platforms/game-boy.gschema.xml:23
+#: data/schemas/gamepad.gschema.xml:6
+#: src/input/gamepad/gamepad-mapping-view.ui:12
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
+msgid "Name"
+msgstr "Назва"
+
+#: data/schemas/platforms/game-boy.gschema.xml:24
+msgid "Palette name."
+msgstr "Назва палітри."
+
+#: data/schemas/platforms/game-boy.gschema.xml:28
+msgid "Colors"
+msgstr "Кольори"
+
+#: data/schemas/platforms/game-boy.gschema.xml:29
+msgid ""
+"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
+"respectively."
+msgstr ""
+"Кольори палітри, або 4 для використання в усіх шарах, або 12 для BG, OBJ0 і "
+"OBJ1, відповідно."
+
+#: data/schemas/platforms/game-boy.gschema.xml:36
+#: src/platforms/game-boy/game-boy-properties.ui:12
+msgid "Model"
+msgstr "Модель"
+
+#: data/schemas/platforms/game-boy.gschema.xml:37
+msgid "Determines which Game Boy model to use for this game."
+msgstr "Визначає, яку модель Game Boy слід використати для цієї гри."
+
+#: data/schemas/platforms/game-boy.gschema.xml:41
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
+msgid "Palette"
+msgstr "Палітра"
+
+#: data/schemas/platforms/game-boy.gschema.xml:42
+msgid "Determines the game's palette."
+msgstr "Визначає палітру гри."
+
+#: data/schemas/platforms/game-boy.gschema.xml:46
+msgid "Super Game Boy border"
+msgstr "Межа Super Game Boy"
+
+#: data/schemas/platforms/game-boy.gschema.xml:47
+msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
+msgstr "Визначає, чи слід показувати межу SGB (лише у режимах SGB і SGB2)"
+
+#: data/schemas/platforms/master-system.gschema.xml:6
+#: src/platforms/master-system/master-system-properties.ui:11
+msgid "FM Audio"
+msgstr "FM-звук"
+
+#: data/schemas/platforms/master-system.gschema.xml:7
+msgid "Whether to enable FM audio"
+msgstr "Визначає, чи слід вмикати FM-звук"
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:12
+msgid "Pak 1"
+msgstr "Pak 1"
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:13
+msgid "Determines which controller accessory to use for player 1."
+msgstr ""
+"Визначає, який інструмент контролера слід використовувати для гравця 1."
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:17
+msgid "Pak 2"
+msgstr "Pak 2"
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:18
+msgid "Determines which controller accessory to use for player 2."
+msgstr ""
+"Визначає, який інструмент контролера слід використовувати для гравця 2."
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:22
+msgid "Pak 3"
+msgstr "Pak 3"
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:23
+msgid "Determines which controller accessory to use for player 3."
+msgstr ""
+"Визначає, який інструмент контролера слід використовувати для гравця 3."
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:27
+msgid "Pak 4"
+msgstr "Pak 4"
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:28
+msgid "Determines which controller accessory to use for player 4."
+msgstr ""
+"Визначає, який інструмент контролера слід використовувати для гравця 4."
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:19
+msgid "Layout Mode"
+msgstr "Режим компонування"
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:20
+msgid "Determines how to present the two Nintendo DS screens."
+msgstr "Визначає спосіб показу двох екранів DS Nintendo."
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:24
+msgid "Bottom Screen on the Left"
+msgstr "Нижній екран ліворуч"
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:25
+msgid "Show bottom screen on the left in side-by-side mode."
+msgstr "Показувати нижній екран ліворуч у режимі паралельного показу."
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:29
+msgid "Show Bottom Screen"
+msgstr "Показувати нижній екран"
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:30
+msgid ""
+"Show bottom screen instead of the top one when using single screen mode."
+msgstr ""
+"Показувати нижній екран замість верхнього, коли використовується режим "
+"одного екрана."
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:34
+msgid "Flipped"
+msgstr "Віддзеркалене"
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:35
+msgid "Whether to flip the screens when using book mode."
+msgstr ""
+"Визначає, чи слід віддзеркалювати екрани при використанні книжкового режиму."
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:39
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
+msgid "Original DS Colors"
+msgstr "Оригінальні кольори DS"
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:40
+msgid "Simulate colors from the original DS model"
+msgstr "Імітувати кольори з оригінальної моделі DS"
+
+#: data/schemas/platforms/pc-engine.gschema.xml:6
+#: src/platforms/pc-engine/pc-engine-properties.ui:11
+msgid "Use 6 Button Controller"
+msgstr "Використовувати 6-кнопковий контролер"
+
+#: data/schemas/platforms/pc-engine.gschema.xml:7
+msgid "Whether to use 6 button or 2 button controller"
+msgstr "Визначає, слід використовувати 6-кнопковий чи 2-кнопковий контролер"
+
+#: data/schemas/platforms/virtual-boy.gschema.xml:13
+msgid "Stereo Mode"
+msgstr "Режим стерео"
+
+#: data/schemas/platforms/virtual-boy.gschema.xml:14
+msgid "Determines how to present the two Virtual Boy screens."
+msgstr "Визначає спосіб показу двох екранів Virtual Boy."
+
+#: data/schemas/platforms/virtual-boy.gschema.xml:18
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
+msgid "Gray Colors"
+msgstr "Сірі кольори"
+
+#: data/schemas/platforms/virtual-boy.gschema.xml:19
+msgid ""
+"Use gray instead of red when using left only, right only or side by side "
+"modes."
+msgstr ""
+"Використовувати сірий, замість червоного, при використанні режиму лише "
+"лівого, лише правого або паралельному показі."
+
+#: data/schemas/platforms/wonderswan.gschema.xml:6
+msgid "Rotated"
+msgstr "Обертання"
+
+#: data/schemas/platforms/wonderswan.gschema.xml:7
+msgid "Whether to show the game in portrait orientation"
+msgstr "Визначає, чи слід показувати гру у книжковій орієнтації"
 
 #: data/schemas/app.drey.Highscore.gschema.xml:6
 msgid "Library Directory"
@@ -48,14 +234,14 @@ msgid "Whether to pause the game when the window is not focused."
 msgstr "Визначає, чи слід призупиняти гру, якщо вікно втратило фокусування."
 
 #: data/schemas/app.drey.Highscore.gschema.xml:21
-#: data/schemas/app.drey.Highscore.gschema.xml:80
+#: data/schemas/game.gschema.xml:6
 #: src/preferences/preferences-general-page.ui:54
 #: src/properties/properties-preferences-page.ui:46
 msgid "Load State on Startup"
 msgstr "Завантажувати стан при запуску"
 
 #: data/schemas/app.drey.Highscore.gschema.xml:22
-#: data/schemas/app.drey.Highscore.gschema.xml:81
+#: data/schemas/game.gschema.xml:7
 msgid "Whether to load the last save state when starting a game."
 msgstr ""
 "Визначає, чи слід завантажувати останній збережений стан при запуску гри."
@@ -70,33 +256,32 @@ msgid "Whether to automatically take a snapshot every few minutes."
 msgstr "Визначає, чи слід робити знімок кожні декілька хвилин."
 
 #: data/schemas/app.drey.Highscore.gschema.xml:31
-#: data/schemas/app.drey.Highscore.gschema.xml:85
+#: data/schemas/game.gschema.xml:11
 msgid "Video Filter"
 msgstr "Відеофільтр"
 
 #: data/schemas/app.drey.Highscore.gschema.xml:32
-#: data/schemas/app.drey.Highscore.gschema.xml:86
+#: data/schemas/game.gschema.xml:12
 msgid "The filter used for the games."
 msgstr "Фільтр для ігор."
 
 #: data/schemas/app.drey.Highscore.gschema.xml:36
-#: data/schemas/app.drey.Highscore.gschema.xml:90
+#: data/schemas/game.gschema.xml:16
 msgid "Enable CRT"
 msgstr "Увімкнути ЕПТ"
 
 #: data/schemas/app.drey.Highscore.gschema.xml:37
-#: data/schemas/app.drey.Highscore.gschema.xml:91
-#| msgid "Whether to enable haptic feedback for overlay controls."
+#: data/schemas/game.gschema.xml:17
 msgid "Whether to simulate a CRT TV for home consoles."
 msgstr "Визначає, чи слід імітувати ЕПТ ТБ для домашніх консолей."
 
 #: data/schemas/app.drey.Highscore.gschema.xml:41
-#: data/schemas/app.drey.Highscore.gschema.xml:95
+#: data/schemas/game.gschema.xml:21
 msgid "Interframe Blending"
 msgstr "Розмивання між кадрами"
 
 #: data/schemas/app.drey.Highscore.gschema.xml:42
-#: data/schemas/app.drey.Highscore.gschema.xml:96
+#: data/schemas/game.gschema.xml:22
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Визначає, чи слід імітувати подвоєння зображення для ігор, де воно "
@@ -156,59 +341,40 @@ msgstr ""
 "Контролери для кожного гравця, як масив рядків. Можливі значення: «auto», "
 "«none», «keyboard» або guid ігрового пульта"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:73
-msgid "Preferred Core"
-msgstr "Бажане ядро"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:74
-msgid ""
-"The core to use for this platform. If set to \"auto\", selects the first "
-"available core."
-msgstr ""
-"Ядро, яким слід скористатися для цієї платформи. Якщо встановлено значення "
-"«auto», буде вибрано перше доступне ядро."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:102
-#: data/schemas/game-boy.gschema.xml:23
-#: src/input/gamepad/gamepad-mapping-view.ui:12
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
-msgid "Name"
-msgstr "Назва"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:103
+#: data/schemas/gamepad.gschema.xml:7
 msgid "Determines the gamepad's name."
 msgstr "Визначає назву ігрового пульта."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:107
+#: data/schemas/gamepad.gschema.xml:11
 msgid "Gamepad Type"
 msgstr "Тип ігрового пульта"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:108
+#: data/schemas/gamepad.gschema.xml:12
 msgid "Determines the gamepad layout and button labels."
 msgstr "Визначає розкладку ігрового пульта та мітки кнопок."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:112
+#: data/schemas/gamepad.gschema.xml:16
 msgid "Supports Mapping"
 msgstr "Підтримує прив'язку"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:113
+#: data/schemas/gamepad.gschema.xml:17
 msgid "Whether the gamepad supports mapping."
 msgstr "Визначає, чи підтримує ігровий пульт прив'язку."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:117
+#: data/schemas/gamepad.gschema.xml:21
 msgid "Missing Controls"
 msgstr "Ел. керування, яких немає"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:118
+#: data/schemas/gamepad.gschema.xml:22
 msgid "Lists the controls missing from this gamepad."
 msgstr ""
 "Показує список елементів керування, яких немає на цьому ігровому пульті."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:122
+#: data/schemas/gamepad.gschema.xml:26
 msgid "Swap Select and Cancel"
 msgstr "Поміняти місцями «Вибрати» і «Скасувати»"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:123
+#: data/schemas/gamepad.gschema.xml:27
 msgid ""
 "Swap the select and cancel buttons. For example, with an XBox layout, use B "
 "as select and A as cancel"
@@ -216,289 +382,122 @@ msgstr ""
 "Поміняти місцями кнопки вибору і скасування. Наприклад, із розкладкою XBox "
 "використовувати B для вибору і A для скасовування"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:129
+#: data/schemas/platform.gschema.xml:6
+msgid "Preferred Core"
+msgstr "Бажане ядро"
+
+#: data/schemas/platform.gschema.xml:7
+msgid ""
+"The core to use for this platform. If set to \"auto\", selects the first "
+"available core."
+msgstr ""
+"Ядро, яким слід скористатися для цієї платформи. Якщо встановлено значення "
+"«auto», буде вибрано перше доступне ядро."
+
+#: data/schemas/state.gschema.xml:6
 msgid "Main window maximized"
 msgstr "Головне вікно розгорнуто"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:130
+#: data/schemas/state.gschema.xml:7
 msgid "Last maximized state for the main window."
 msgstr "Останній максимізований стан головного вікна."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:134
+#: data/schemas/state.gschema.xml:11
 msgid "Main window width"
 msgstr "Ширина головного вікна"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:135
+#: data/schemas/state.gschema.xml:12
 msgid "Last width for the main window."
 msgstr "Остання ширина основного вікна."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:139
+#: data/schemas/state.gschema.xml:16
 msgid "Main window height"
 msgstr "Висота головного вікна"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:140
+#: data/schemas/state.gschema.xml:17
 msgid "Last height for the main window."
 msgstr "Остання висота основного вікна."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:144
+#: data/schemas/state.gschema.xml:21
 msgid "Main window fullscreen"
 msgstr "Повноекранний режим для головного вікна"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:145
+#: data/schemas/state.gschema.xml:22
 msgid "Whether the main window is fullscreen."
 msgstr "Визначає, чи слід розгортати головне вікно на увесь екран."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:149
+#: data/schemas/state.gschema.xml:26
 msgid "Secondary window maximized"
 msgstr "Вторинне вікно розгорнуто"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:150
+#: data/schemas/state.gschema.xml:27
 msgid "Last maximized state for secondary windows."
 msgstr "Останній стан максимізації для вторинних вікон."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:154
+#: data/schemas/state.gschema.xml:31
 msgid "Secondary window width"
 msgstr "Ширина вторинного вікна"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:155
+#: data/schemas/state.gschema.xml:32
 msgid "Last width for secondary windows."
 msgstr "Остання ширина для вторинних вікон."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:159
+#: data/schemas/state.gschema.xml:36
 msgid "Secondary window height"
 msgstr "Висота вторинного вікна"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:160
+#: data/schemas/state.gschema.xml:37
 msgid "Last height for secondary windows."
 msgstr "Остання висота для вторинних вікон."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:164
+#: data/schemas/state.gschema.xml:41
 msgid "Secondary window fullscreen"
 msgstr "Повноекранний режим вторинних вікон"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:165
+#: data/schemas/state.gschema.xml:42
 msgid "Whether the secondary window is fullscreen."
 msgstr "Визначає, чи слід розгортати вторинні вікна на увесь екран."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:169
+#: data/schemas/state.gschema.xml:46
 msgid "Secondary window monitor"
 msgstr "Монітор вторинного вікна"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:170
+#: data/schemas/state.gschema.xml:47
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Монітор, на якому розгортатимуться на увесь екран вторинні вікна."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:174
+#: data/schemas/state.gschema.xml:51
 msgid "Standalone window maximized"
 msgstr "Окреме вікно розгорнуто"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:175
+#: data/schemas/state.gschema.xml:52
 msgid "Last maximized state for standalone windows."
 msgstr "Останній стан максимізації для окремих вікон."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:179
+#: data/schemas/state.gschema.xml:56
 msgid "Standalone window width"
 msgstr "Ширина окремого вікна"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:180
+#: data/schemas/state.gschema.xml:57
 msgid "Last width for standalone windows."
 msgstr "Остання ширина для окремих вікон."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:184
+#: data/schemas/state.gschema.xml:61
 msgid "Standalone window height"
 msgstr "Висота окремого вікна"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:185
+#: data/schemas/state.gschema.xml:62
 msgid "Last height for standalone windows."
 msgstr "Остання висота для окремих вікон."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:189
+#: data/schemas/state.gschema.xml:66
 msgid "Standalone window fullscreen"
 msgstr "Повноекранний режим для окремого вікна"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:190
+#: data/schemas/state.gschema.xml:67
 msgid "Whether the standalone window is fullscreen."
 msgstr ""
 "Визначає, чи слід використовувати повноекранний режим для окремого вікна."
-
-#: data/schemas/game-boy.gschema.xml:15
-msgid "Custom Palettes"
-msgstr "Нетипові палітри"
-
-#: data/schemas/game-boy.gschema.xml:16
-msgid "Lists custom palettes for use in Game Boy games."
-msgstr "Виводить список нетипових палітр для використання в іграх Game Boy."
-
-#: data/schemas/game-boy.gschema.xml:24
-msgid "Palette name."
-msgstr "Назва палітри."
-
-#: data/schemas/game-boy.gschema.xml:28
-msgid "Colors"
-msgstr "Кольори"
-
-#: data/schemas/game-boy.gschema.xml:29
-msgid ""
-"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
-"respectively."
-msgstr ""
-"Кольори палітри, або 4 для використання в усіх шарах, або 12 для BG, OBJ0 і "
-"OBJ1, відповідно."
-
-#: data/schemas/game-boy.gschema.xml:36
-#: src/platforms/game-boy/game-boy-properties.ui:12
-msgid "Model"
-msgstr "Модель"
-
-#: data/schemas/game-boy.gschema.xml:37
-msgid "Determines which Game Boy model to use for this game."
-msgstr "Визначає, яку модель Game Boy слід використати для цієї гри."
-
-#: data/schemas/game-boy.gschema.xml:41
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
-msgid "Palette"
-msgstr "Палітра"
-
-#: data/schemas/game-boy.gschema.xml:42
-msgid "Determines the game's palette."
-msgstr "Визначає палітру гри."
-
-#: data/schemas/game-boy.gschema.xml:46
-msgid "Super Game Boy border"
-msgstr "Межа Super Game Boy"
-
-#: data/schemas/game-boy.gschema.xml:47
-msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
-msgstr "Визначає, чи слід показувати межу SGB (лише у режимах SGB і SGB2)"
-
-#: data/schemas/master-system.gschema.xml:6
-#: src/platforms/master-system/master-system-properties.ui:11
-msgid "FM Audio"
-msgstr "FM-звук"
-
-#: data/schemas/master-system.gschema.xml:7
-msgid "Whether to enable FM audio"
-msgstr "Визначає, чи слід вмикати FM-звук"
-
-#: data/schemas/nintendo-64.gschema.xml:12
-msgid "Pak 1"
-msgstr "Pak 1"
-
-#: data/schemas/nintendo-64.gschema.xml:13
-msgid "Determines which controller accessory to use for player 1."
-msgstr ""
-"Визначає, який інструмент контролера слід використовувати для гравця 1."
-
-#: data/schemas/nintendo-64.gschema.xml:17
-msgid "Pak 2"
-msgstr "Pak 2"
-
-#: data/schemas/nintendo-64.gschema.xml:18
-msgid "Determines which controller accessory to use for player 2."
-msgstr ""
-"Визначає, який інструмент контролера слід використовувати для гравця 2."
-
-#: data/schemas/nintendo-64.gschema.xml:22
-msgid "Pak 3"
-msgstr "Pak 3"
-
-#: data/schemas/nintendo-64.gschema.xml:23
-msgid "Determines which controller accessory to use for player 3."
-msgstr ""
-"Визначає, який інструмент контролера слід використовувати для гравця 3."
-
-#: data/schemas/nintendo-64.gschema.xml:27
-msgid "Pak 4"
-msgstr "Pak 4"
-
-#: data/schemas/nintendo-64.gschema.xml:28
-msgid "Determines which controller accessory to use for player 4."
-msgstr ""
-"Визначає, який інструмент контролера слід використовувати для гравця 4."
-
-#: data/schemas/nintendo-ds.gschema.xml:19
-msgid "Layout Mode"
-msgstr "Режим компонування"
-
-#: data/schemas/nintendo-ds.gschema.xml:20
-msgid "Determines how to present the two Nintendo DS screens."
-msgstr "Визначає спосіб показу двох екранів DS Nintendo."
-
-#: data/schemas/nintendo-ds.gschema.xml:24
-msgid "Bottom Screen on the Left"
-msgstr "Нижній екран ліворуч"
-
-#: data/schemas/nintendo-ds.gschema.xml:25
-msgid "Show bottom screen on the left in side-by-side mode."
-msgstr "Показувати нижній екран ліворуч у режимі паралельного показу."
-
-#: data/schemas/nintendo-ds.gschema.xml:29
-msgid "Show Bottom Screen"
-msgstr "Показувати нижній екран"
-
-#: data/schemas/nintendo-ds.gschema.xml:30
-msgid ""
-"Show bottom screen instead of the top one when using single screen mode."
-msgstr ""
-"Показувати нижній екран замість верхнього, коли використовується режим "
-"одного екрана."
-
-#: data/schemas/nintendo-ds.gschema.xml:34
-msgid "Flipped"
-msgstr "Віддзеркалене"
-
-#: data/schemas/nintendo-ds.gschema.xml:35
-msgid "Whether to flip the screens when using book mode."
-msgstr ""
-"Визначає, чи слід віддзеркалювати екрани при використанні книжкового режиму."
-
-#: data/schemas/nintendo-ds.gschema.xml:39
-#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
-msgid "Original DS Colors"
-msgstr "Оригінальні кольори DS"
-
-#: data/schemas/nintendo-ds.gschema.xml:40
-msgid "Simulate colors from the original DS model"
-msgstr "Імітувати кольори з оригінальної моделі DS"
-
-#: data/schemas/pc-engine.gschema.xml:6
-#: src/platforms/pc-engine/pc-engine-properties.ui:11
-msgid "Use 6 Button Controller"
-msgstr "Використовувати 6-кнопковий контролер"
-
-#: data/schemas/pc-engine.gschema.xml:7
-msgid "Whether to use 6 button or 2 button controller"
-msgstr "Визначає, слід використовувати 6-кнопковий чи 2-кнопковий контролер"
-
-#: data/schemas/virtual-boy.gschema.xml:13
-msgid "Stereo Mode"
-msgstr "Режим стерео"
-
-#: data/schemas/virtual-boy.gschema.xml:14
-msgid "Determines how to present the two Virtual Boy screens."
-msgstr "Визначає спосіб показу двох екранів Virtual Boy."
-
-#: data/schemas/virtual-boy.gschema.xml:18
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
-msgid "Gray Colors"
-msgstr "Сірі кольори"
-
-#: data/schemas/virtual-boy.gschema.xml:19
-msgid ""
-"Use gray instead of red when using left only, right only or side by side "
-"modes."
-msgstr ""
-"Використовувати сірий, замість червоного, при використанні режиму лише "
-"лівого, лише правого або паралельному показі."
-
-#: data/schemas/wonderswan.gschema.xml:6
-msgid "Rotated"
-msgstr "Обертання"
-
-#: data/schemas/wonderswan.gschema.xml:7
-msgid "Whether to show the game in portrait orientation"
-msgstr "Визначає, чи слід показувати гру у книжковій орієнтації"
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
@@ -536,18 +535,24 @@ msgstr "Atari 2600"
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
+#. Portrait (left)
+#. Portrait (right)
 #: search-provider/platform-list.vala:11
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:5
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:56
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:107
 #: src/platforms/platform-register.vala:101
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:371
+#: src/platforms/platform-register.vala:365
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
 #: search-provider/platform-list.vala:13
+#: src/platforms/game-boy/game-boy-controls.vala:5
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
@@ -558,6 +563,7 @@ msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
 #: src/platforms/platform-register.vala:135
 msgid "Game Boy Advance"
@@ -582,6 +588,7 @@ msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:18
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
 #: src/platforms/platform-register.vala:193
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
@@ -600,6 +607,8 @@ msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:21
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:78
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
 #: src/platforms/platform-register.vala:244
 msgid "Nintendo DS"
@@ -614,23 +623,23 @@ msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:384
+#: src/platforms/platform-register.vala:378
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/gamepad-type.vala:195
-#: src/platforms/platform-register.vala:280
+#: src/platforms/platform-register.vala:274
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:289
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:310
+#: src/platforms/platform-register.vala:304
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -639,17 +648,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:326
+#: src/platforms/platform-register.vala:320
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
-#: src/platforms/platform-register.vala:338
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:5
+#: src/platforms/platform-register.vala:332
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:351
+#: src/platforms/platform-register.vala:345
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -960,7 +970,6 @@ msgstr "Кнопки переднього боку"
 
 #: src/input/gamepad/gamepad-mapping-preview.vala:536
 #: src/input/gamepad/gamepad-mapping-preview.vala:545
-#| msgid "_Enter"
 msgid "Pointer"
 msgstr "Вказівник"
 
@@ -1035,7 +1044,7 @@ msgstr "Y"
 #: src/platforms/nes/nes-controls.vala:75
 #: src/platforms/nes/nes-controls.vala:131
 #: src/platforms/nes/nes-controls.vala:183
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:49
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:51
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:36
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:109
 #: src/platforms/super-nes/super-nes-controls.vala:37
@@ -1224,7 +1233,7 @@ msgstr "Контролер Switch Pro"
 #: src/platforms/nes/nes-controls.vala:14
 #: src/platforms/nes/nes-controls.vala:60
 #: src/platforms/nes/nes-controls.vala:116
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:19
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:13
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:86
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:7
@@ -1480,7 +1489,6 @@ msgstr "Контролер джойстика"
 #: src/platforms/atari-2600/atari-2600-controls.vala:15
 #: src/platforms/atari-2600/atari-2600-controls.vala:51
 #: src/platforms/atari-2600/atari-2600-controls.vala:89
-#: src/platforms/atari-7800/atari-7800-controls.vala:7
 #: src/platforms/atari-7800/atari-7800-controls.vala:12
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:10
 #: src/platforms/sg-1000/sg-1000-controls.vala:12
@@ -1534,8 +1542,9 @@ msgstr "Ручка"
 
 #. driving
 #: src/platforms/atari-2600/atari-2600-controls.vala:153
-msgid "Driving"
-msgstr "Керування"
+#| msgid "No Controller"
+msgid "Driving Controller"
+msgstr "Рульовий контролер"
 
 #. global
 #: src/platforms/atari-2600/atari-2600-controls.vala:181
@@ -1601,6 +1610,11 @@ msgstr "Досвідчений"
 msgid "Beginner"
 msgstr "Початківець"
 
+#: src/platforms/atari-7800/atari-7800-controls.vala:7
+#| msgid "Left Joystick"
+msgid "Pro-Line Joystick"
+msgstr "Джойстик Pro-Line"
+
 #: src/platforms/atari-7800/atari-7800-controls.vala:20
 #: src/platforms/sg-1000/sg-1000-controls.vala:20
 msgid "Left Button"
@@ -1661,7 +1675,7 @@ msgstr "Ігровий пульт"
 #: src/platforms/nes/nes-controls.vala:22
 #: src/platforms/nes/nes-controls.vala:68
 #: src/platforms/nes/nes-controls.vala:124
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:28
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:94
 #: src/platforms/super-nes/super-nes-controls.vala:22
@@ -1680,7 +1694,7 @@ msgstr "Кнопка A"
 #: src/platforms/nes/nes-controls.vala:23
 #: src/platforms/nes/nes-controls.vala:69
 #: src/platforms/nes/nes-controls.vala:125
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:29
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:95
 #: src/platforms/super-nes/super-nes-controls.vala:23
@@ -1906,7 +1920,7 @@ msgid "_Enable Border"
 msgstr "_Увімкнути межу"
 
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:26
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:42
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:44
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:29
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:102
 #: src/platforms/super-nes/super-nes-controls.vala:30
@@ -1915,7 +1929,7 @@ msgid "L Button"
 msgstr "Кнопка L"
 
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:27
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:43
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:45
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:30
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:103
 #: src/platforms/super-nes/super-nes-controls.vala:31
@@ -1975,7 +1989,6 @@ msgstr "Кнопка C"
 
 #. 6-button controller
 #: src/platforms/mega-drive/mega-drive-controls.vala:55
-#| msgid "6 Button Pad"
 msgid "6-Button Arcade Pad"
 msgstr "6-кнопкова аркадна панель"
 
@@ -1999,11 +2012,9 @@ msgid "Option Button"
 msgstr "Кнопка «Параметр»"
 
 #: src/platforms/nes/nes-controls.vala:9 src/platforms/nes/nes-controls.vala:55
-#: src/platforms/playstation/playstation-controls.vala:7
-#: src/platforms/sg-1000/sg-1000-controls.vala:7
-#: src/platforms/super-nes/super-nes-controls.vala:7
-msgid "Pad"
-msgstr "Підкладка"
+#| msgid "No Controller"
+msgid "NES Controller"
+msgstr "Контролер NES"
 
 #: src/platforms/nes/nes-controls.vala:79
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:161
@@ -2012,41 +2023,54 @@ msgstr "Увімкнути або вимкнути мікрофон"
 
 #. Zapper
 #: src/platforms/nes/nes-controls.vala:111
+#| msgid "Zapper"
+msgid "NES Zapper"
+msgstr "Зепер NES"
+
 #: src/platforms/nes/nes-controls.vala:135
 msgid "Zapper"
 msgstr "Зепер"
 
 #. Arkanoid paddle controller
 #: src/platforms/nes/nes-controls.vala:169
+#| msgid "No Controller"
+msgid "Arkanoid Controller"
+msgstr "Контролер Арканоїд"
+
 #: src/platforms/nes/nes-controls.vala:172
 msgid "Paddle"
 msgstr "Лопатка"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:13
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:8
+#| msgid "No Controller"
+msgid "Nintendo 64 Controller"
+msgstr "Контролер Nintendo 64"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:15
 msgid "Control Stick"
 msgstr "Ручка керування"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:34
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:36
 msgid "Up C Button"
 msgstr "Верхня кнопка C"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:35
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:37
 msgid "Down C Button"
 msgstr "Нижня кнопка C"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:36
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:38
 msgid "Left C Button"
 msgstr "Ліва кнопка C"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:37
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:39
 msgid "Right C Button"
 msgstr "Права кнопка C"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:44
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:46
 msgid "Z Button"
 msgstr "Кнопка Z"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:90
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:92
 msgid "C Buttons"
 msgstr "Кнопки C"
 
@@ -2140,8 +2164,9 @@ msgstr "Верхній екран"
 
 #. 2 button controller
 #: src/platforms/pc-engine/pc-engine-controls.vala:8
-msgid "TurboPad"
-msgstr "TurboPad"
+#| msgid "TurboPad"
+msgid "Turbo Pad"
+msgstr "Turbo Pad"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:13
 #: src/platforms/pc-engine/pc-engine-controls.vala:61
@@ -2165,8 +2190,9 @@ msgstr "Кнопка бігу"
 
 #. 6 button controller
 #: src/platforms/pc-engine/pc-engine-controls.vala:56
-msgid "6 Button Pad"
-msgstr "6-кнопкова панель"
+#| msgid "Arcade"
+msgid "Arcade Pad 6"
+msgstr "Arcade Pad 6"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Button III"
@@ -2183,6 +2209,11 @@ msgstr "Кнопка V"
 #: src/platforms/pc-engine/pc-engine-controls.vala:74
 msgid "Button VI"
 msgstr "Кнопка VI"
+
+#: src/platforms/playstation/playstation-controls.vala:7
+#| msgid "No Controller"
+msgid "PlayStation Controller"
+msgstr "Контролер PlayStation"
 
 #: src/platforms/playstation/playstation-controls.vala:14
 msgid "Directional Buttons"
@@ -2247,6 +2278,16 @@ msgstr "Кнопка L"
 msgid "Button R"
 msgstr "Кнопка R"
 
+#: src/platforms/sg-1000/sg-1000-controls.vala:7
+#| msgid "Joystick"
+msgid "SG-1000 Joystick"
+msgstr "Джойстик SG-1000"
+
+#: src/platforms/super-nes/super-nes-controls.vala:7
+#| msgid "No Controller"
+msgid "Supes NES Controller"
+msgstr "Контролер Supes NES"
+
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:12
 msgid "Left Control Pad"
 msgstr "Ліва панель керування"
@@ -2279,6 +2320,11 @@ msgstr "Червоний-синій"
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:33
 msgid "Red & Cyan"
 msgstr "Червоний-блакитний"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:5
+#| msgid "WonderSwan"
+msgid "WonderSwan (Landscape)"
+msgstr "WonderSwan (альбомний)"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:10
 #: src/platforms/wonderswan/wonderswan-controls.vala:70
@@ -2320,6 +2366,12 @@ msgstr "Кнопка Y3"
 msgid "Y4 Button"
 msgstr "Кнопка Y4"
 
+#. portrait
+#: src/platforms/wonderswan/wonderswan-controls.vala:65
+#| msgid "WonderSwan Color"
+msgid "WonderSwan (Portrait)"
+msgstr "WonderSwan (книжковий)"
+
 #: src/platforms/wonderswan/wonderswan-controls.vala:135
 msgid "Rotate Screen"
 msgstr "Повернути Екран"
@@ -2339,14 +2391,6 @@ msgstr "Обертати до книжкової"
 #: src/platforms/platform-register.vala:220
 msgid "nes"
 msgstr "nes"
-
-#. translators: "TurboGrafx-16" is known as "PC Engine" in eastern Asia
-#. and France. This string must be *exactly* "turbografx-16" or
-#. "pc-engine" depending on which name you use elsewhere. This string
-#. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:268
-msgid "turbografx-16"
-msgstr "turbografx-16"
 
 #: src/preferences/preferences-controller-row.vala:57
 msgid "Auto"
@@ -2429,12 +2473,10 @@ msgid "Filter"
 msgstr "Фільтр"
 
 #: src/preferences/preferences-general-page.ui:101
-#| msgid "_Enable Border"
 msgid "_Enable CRT"
 msgstr "_Увімкнути ЕПТ"
 
 #: src/preferences/preferences-general-page.ui:104
-#| msgid "Simulate the GBC screen colors"
 msgid "Simulate a CRT screen for TV consoles"
 msgstr "Імітувати ЕПТ-екран для ТБ-консолей"
 
@@ -2798,6 +2840,18 @@ msgstr "Не вдалося додати гру: %s"
 msgid "Game Added"
 msgstr "Додано гру"
 
+#~ msgid "Driving"
+#~ msgstr "Керування"
+
+#~ msgid "Pad"
+#~ msgstr "Підкладка"
+
+#~ msgid "6 Button Pad"
+#~ msgstr "6-кнопкова панель"
+
+#~ msgid "turbografx-16"
+#~ msgstr "turbografx-16"
+
 #~ msgid "Mode Button"
 #~ msgstr "Кнопка режиму"
 
@@ -3115,9 +3169,6 @@ msgstr "Додано гру"
 #~ msgid "LÖVE"
 #~ msgstr "LÖVE"
 
-#~ msgid "Arcade"
-#~ msgstr "Аркади"
-
 #~ msgid "MS-DOS"
 #~ msgstr "MS-DOS"
 
@@ -3265,9 +3316,6 @@ msgstr "Додано гру"
 
 #~ msgid "WiiWare"
 #~ msgstr "WiiWare"
-
-#~ msgid "WonderSwan Color"
-#~ msgstr "WonderSwan Color"
 
 #~ msgid "Side by side, right-handed"
 #~ msgstr "Обабіч, для правші"
