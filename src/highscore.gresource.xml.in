@@ -99,8 +99,6 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-pc-engine-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-pc-engine-cd-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-playstation-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-turbografx-16-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-turbografx-16-cd-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-virtual-boy-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-symbolic.svg</file>
 

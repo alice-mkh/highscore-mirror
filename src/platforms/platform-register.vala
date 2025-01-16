@@ -261,12 +261,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-pc-engine-rom" },
             { "pce" }
         );
-        /* translators: "TurboGrafx-16" is known as "PC Engine" in eastern Asia
-           and France. This string must be *exactly* "turbografx-16" or
-           "pc-engine" depending on which name you use elsewhere. This string
-           selects an icon and only those two values are allowed. */
-        var tg16_icon_name = _("turbografx-16");
-        platform.icon_name = "platform-%s-symbolic".printf (tg16_icon_name);
         platform.controls_type = typeof (PcEngine.Controls);
         platform.parser_type = typeof (PcEngine.Parser);
         platform.properties_type = typeof (PcEngine.Properties);
@@ -385,8 +379,6 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-cue" },
             { "bin+cue" }
         );
-        /* translators: TODO */
-        platform.icon_name = "platform-%s-cd-symbolic".printf (tg16_icon_name);
         platform.firmware_list_type = typeof (PcEngineCd.FirmwareList);
         platform.parser_type = typeof (PcEngineCd.Parser);
         platform.parent = get_platform ("pc-engine");
