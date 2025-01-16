@@ -2,7 +2,7 @@
 
 public class Highscore.VirtualBoy.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("virtual-boy", "");
+        var controller = new PlatformController ("virtual-boy", _("Virtual Boy"));
         controller.add_sections (
             "ldpad", "rdpad", "face-buttons", "shoulder-buttons", "menu", null
         );

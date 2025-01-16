@@ -4,7 +4,7 @@ public class Highscore.Sg1000.Controls : PlatformControls {
     construct {
         n_players = Hs.SG1000_MAX_PLAYERS;
 
-        var controller = new PlatformController ("sg-1000", _("Pad"));
+        var controller = new PlatformController ("sg-1000", _("SG-1000 Joystick"));
         controller.add_sections ("joystick", "buttons", null);
 
         ControlHelpers.add_dpad (

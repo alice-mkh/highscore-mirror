@@ -2,7 +2,7 @@
 
 public class Highscore.NintendoDs.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("nintendo-ds", "");
+        var controller = new PlatformController ("nintendo-ds", _("Nintendo DS"));
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons",
             "menu", "touchscreen", null
@@ -75,7 +75,7 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
 
         add_controller (controller);
 
-        controller = new PlatformController ("nintendo-ds-vertical", "");
+        controller = new PlatformController ("nintendo-ds-vertical", _("Nintendo DS"));
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons",
             "menu", "touchscreen", null

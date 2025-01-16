@@ -2,7 +2,7 @@
 
 public class Highscore.AtariLynx.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("atari-lynx-landscape", "");
+        var controller = new PlatformController ("atari-lynx-landscape", _("Atari Lynx"));
         controller.add_sections ("joypad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -53,7 +53,7 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
 
         // Portrait (left)
 
-        controller = new PlatformController ("atari-lynx-portrait-left", "");
+        controller = new PlatformController ("atari-lynx-portrait-left", _("Atari Lynx"));
         controller.add_sections ("joypad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -104,7 +104,7 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
 
         // Portrait (right)
 
-        controller = new PlatformController ("atari-lynx-portrait-right", "");
+        controller = new PlatformController ("atari-lynx-portrait-right", _("Atari Lynx"));
         controller.add_sections ("joypad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (

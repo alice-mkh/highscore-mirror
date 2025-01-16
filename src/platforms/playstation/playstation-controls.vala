@@ -4,7 +4,7 @@ public class Highscore.PlayStation.Controls : PlatformControls {
     construct {
         n_players = Hs.PLAYSTATION_MAX_PLAYERS;
 
-        var controller = new PlatformController ("playstation", _("Pad"));
+        var controller = new PlatformController ("playstation", _("PlayStation Controller"));
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons", "menu", null
         );

@@ -2,7 +2,7 @@
 
 public class Highscore.NeoGeoPocket.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("neo-geo-pocket", "");
+        var controller = new PlatformController ("neo-geo-pocket", _("Neo Geo Pocket"));
         controller.add_sections ("joystick", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (

@@ -2,7 +2,7 @@
 
 public class Highscore.WonderSwan.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("wonderswan-landscape", "");
+        var controller = new PlatformController ("wonderswan-landscape", _("WonderSwan (Landscape)"));
         controller.add_sections ("x", "y", "ab", "menu", null);
 
         ControlHelpers.add_buttons (
@@ -62,7 +62,7 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
 
         // portrait
 
-        controller = new PlatformController ("wonderswan-portrait", "");
+        controller = new PlatformController ("wonderswan-portrait", _("WonderSwan (Portrait)"));
         controller.add_sections ("x", "y", "ab", "menu", null);
 
         ControlHelpers.add_buttons (

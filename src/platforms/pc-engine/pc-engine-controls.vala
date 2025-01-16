@@ -5,7 +5,7 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         n_players = Hs.PC_ENGINE_MAX_PLAYERS;
 
         // 2 button controller
-        var controller = new PlatformController ("pc-engine", _("TurboPad"));
+        var controller = new PlatformController ("pc-engine", _("Turbo Pad"));
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -53,7 +53,7 @@ public class Highscore.PcEngine.Controls : PlatformControls {
 
         // 6 button controller
 
-        controller = new PlatformController ("pc-engine-6button", _("6 Button Pad"));
+        controller = new PlatformController ("pc-engine-6button", _("Arcade Pad 6"));
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (

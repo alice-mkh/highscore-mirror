@@ -4,7 +4,9 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
     construct {
         n_players = Hs.NINTENDO_64_MAX_PLAYERS;
 
-        var controller = new PlatformController ("nintendo-64", "");
+        var controller = new PlatformController (
+            "nintendo-64", _("Nintendo 64 Controller")
+        );
         controller.add_sections (
             "stick", "dpad", "face-buttons", "c-buttons",
             "shoulder-buttons", "menu", null

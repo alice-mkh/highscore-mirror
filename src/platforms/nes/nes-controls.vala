@@ -6,7 +6,7 @@ public class Highscore.Nes.Controls : PlatformControls {
     construct {
         n_players = Hs.NES_MAX_PLAYERS;
 
-        var controller = new PlatformController ("nes", _("Pad"));
+        var controller = new PlatformController ("nes", _("NES Controller"));
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -52,7 +52,7 @@ public class Highscore.Nes.Controls : PlatformControls {
 
         add_controller (controller);
 
-        controller = new PlatformController ("nes-mic", _("Pad"));
+        controller = new PlatformController ("nes-mic", _("NES Controller"));
         controller.add_sections ("dpad", "face-buttons", "menu", "mic", null);
 
         ControlHelpers.add_dpad (
@@ -108,7 +108,7 @@ public class Highscore.Nes.Controls : PlatformControls {
 
         // Zapper
 
-        controller = new PlatformController ("nes-zapper", _("Zapper"));
+        controller = new PlatformController ("nes-zapper", _("NES Zapper"));
         controller.add_sections ("dpad", "face-buttons", "menu", "zapper", null);
 
         ControlHelpers.add_dpad (
@@ -166,7 +166,7 @@ public class Highscore.Nes.Controls : PlatformControls {
 
         // Arkanoid paddle controller
 
-        controller = new PlatformController ("nes-paddle", _("Paddle"));
+        controller = new PlatformController ("nes-paddle", _("Arkanoid Controller"));
         controller.add_sections ("paddle", "buttons", "menu", null);
 
         var paddle = new RotaryControl ("paddle", _("Paddle"));

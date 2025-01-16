@@ -150,7 +150,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         // driving
 
-        controller = new PlatformController ("atari-2600-driving", _("Driving"));
+        controller = new PlatformController ("atari-2600-driving", _("Driving Controller"));
         controller.add_sections ("knob", "buttons", null);
 
         var driving = new RotaryControl ("knob", _("Knob"));
