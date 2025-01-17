@@ -3,24 +3,203 @@
 # This file is distributed under the same license as the gnome-games package.
 #
 # Matej Urbančič <mateju@src.gnome.org>, 2016–2022.
-# Martin Srebotnjak <miles@filmsi.net>, 2024.
+# Martin Srebotnjak <miles@filmsi.net>, 2024,2025.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-01-06 11:03+0000\n"
-"PO-Revision-Date: 2025-01-06 15:05+0100\n"
+"POT-Creation-Date: 2025-01-16 20:55+0000\n"
+"PO-Revision-Date: 2025-01-17 11:25+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
-"%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
+"n%100==4 ? 3 : 0);\n"
 "X-Poedit-SourceCharset: utf-8\n"
-"X-Generator: Poedit 2.2.1\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#: data/schemas/platforms/game-boy.gschema.xml:15
+msgid "Custom Palettes"
+msgstr "Palete po meri"
+
+#: data/schemas/platforms/game-boy.gschema.xml:16
+msgid "Lists custom palettes for use in Game Boy games."
+msgstr "Navede palete po meri za uporabo v igrah Game Boy."
+
+#: data/schemas/platforms/game-boy.gschema.xml:23
+#: data/schemas/gamepad.gschema.xml:6
+#: src/input/gamepad/gamepad-mapping-view.ui:12
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
+msgid "Name"
+msgstr "Ime"
+
+#: data/schemas/platforms/game-boy.gschema.xml:24
+msgid "Palette name."
+msgstr "Ime palete."
+
+#: data/schemas/platforms/game-boy.gschema.xml:28
+msgid "Colors"
+msgstr "Barve"
+
+#: data/schemas/platforms/game-boy.gschema.xml:29
+msgid ""
+"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
+"respectively."
+msgstr ""
+"Barve palete, bodisi 4 za uporabo v vseh plasteh ali 12 za BG, OBJ0 in OBJ1."
+
+#: data/schemas/platforms/game-boy.gschema.xml:36
+#: src/platforms/game-boy/game-boy-properties.ui:12
+msgid "Model"
+msgstr "Model"
+
+#: data/schemas/platforms/game-boy.gschema.xml:37
+msgid "Determines which Game Boy model to use for this game."
+msgstr "Določa, kateri model Game Boy uporabiti za to igro."
+
+#: data/schemas/platforms/game-boy.gschema.xml:41
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
+msgid "Palette"
+msgstr "Paleta"
+
+#: data/schemas/platforms/game-boy.gschema.xml:42
+msgid "Determines the game's palette."
+msgstr "Določa paleto igre."
+
+#: data/schemas/platforms/game-boy.gschema.xml:46
+msgid "Super Game Boy border"
+msgstr "Obroba Super Game Boy"
+
+#: data/schemas/platforms/game-boy.gschema.xml:47
+msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
+msgstr "Določa, ali naj bo prikazana obroba SGB (samo v načinih SGB in SGB2)"
+
+#: data/schemas/platforms/master-system.gschema.xml:6
+#: src/platforms/master-system/master-system-properties.ui:11
+msgid "FM Audio"
+msgstr "Zvok FM"
+
+#: data/schemas/platforms/master-system.gschema.xml:7
+msgid "Whether to enable FM audio"
+msgstr "Ali želite omogočiti zvok FM"
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:12
+msgid "Pak 1"
+msgstr "Pak 1"
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:13
+msgid "Determines which controller accessory to use for player 1."
+msgstr "Določa, kateri dodatek konzole uporabiti za igralca 1."
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:17
+msgid "Pak 2"
+msgstr "Pak 2"
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:18
+msgid "Determines which controller accessory to use for player 2."
+msgstr "Določa, kateri dodatek konzole uporabiti za igralca 2."
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:22
+msgid "Pak 3"
+msgstr "Pak 3"
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:23
+msgid "Determines which controller accessory to use for player 3."
+msgstr "Določa, kateri dodatek konzole uporabiti za igralca 3."
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:27
+msgid "Pak 4"
+msgstr "Pak 4"
+
+#: data/schemas/platforms/nintendo-64.gschema.xml:28
+msgid "Determines which controller accessory to use for player 4."
+msgstr "Določa, kateri dodatek konzole uporabiti za igralca 4."
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:19
+msgid "Layout Mode"
+msgstr "Način postavitve"
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:20
+msgid "Determines how to present the two Nintendo DS screens."
+msgstr "Določa, kako predstaviti dva zaslona Nintendo DS."
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:24
+msgid "Bottom Screen on the Left"
+msgstr "Spodnji zaslon na levi"
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:25
+msgid "Show bottom screen on the left in side-by-side mode."
+msgstr "Pokaže spodnji zaslon na levi v vzporednem načinu."
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:29
+msgid "Show Bottom Screen"
+msgstr "Pokaži spodnji zaslon"
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:30
+msgid ""
+"Show bottom screen instead of the top one when using single screen mode."
+msgstr ""
+"Pokaže spodnji zaslon namesto zgornjega, ko se uporablja način enega zaslona."
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:34
+msgid "Flipped"
+msgstr "Pokončno (prezrcaljeno)"
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:35
+msgid "Whether to flip the screens when using book mode."
+msgstr "Ali želite preobrniti zaslone, ko uporabljate način knjige."
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:39
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
+msgid "Original DS Colors"
+msgstr "Originalne barve DS"
+
+#: data/schemas/platforms/nintendo-ds.gschema.xml:40
+msgid "Simulate colors from the original DS model"
+msgstr "Simuliraj barve izvirnega modela DS"
+
+#: data/schemas/platforms/pc-engine.gschema.xml:6
+#: src/platforms/pc-engine/pc-engine-properties.ui:11
+msgid "Use 6 Button Controller"
+msgstr "Uporabi krmilnik s 6 gumbi"
+
+#: data/schemas/platforms/pc-engine.gschema.xml:7
+msgid "Whether to use 6 button or 2 button controller"
+msgstr "Ali uporabljate krmilnik s 6 gumbi ali z 2 gumboma"
+
+#: data/schemas/platforms/virtual-boy.gschema.xml:13
+msgid "Stereo Mode"
+msgstr "Stereo način"
+
+#: data/schemas/platforms/virtual-boy.gschema.xml:14
+msgid "Determines how to present the two Virtual Boy screens."
+msgstr "Določa, kako predstaviti dva zaslona Virtual Boy."
+
+#: data/schemas/platforms/virtual-boy.gschema.xml:18
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
+msgid "Gray Colors"
+msgstr "Sive barve"
+
+#: data/schemas/platforms/virtual-boy.gschema.xml:19
+msgid ""
+"Use gray instead of red when using left only, right only or side by side "
+"modes."
+msgstr ""
+"Uporabi sivo namesto rdeče, če uporabljate samo levo, samo desno ali "
+"vzporedno."
+
+#: data/schemas/platforms/wonderswan.gschema.xml:6
+msgid "Rotated"
+msgstr "Zasukano"
+
+#: data/schemas/platforms/wonderswan.gschema.xml:7
+msgid "Whether to show the game in portrait orientation"
+msgstr "Ali prikazati igro v pokončni usmerjenosti"
 
 #: data/schemas/app.drey.Highscore.gschema.xml:6
 msgid "Library Directory"
@@ -50,14 +229,14 @@ msgid "Whether to pause the game when the window is not focused."
 msgstr "Ali želite začasno ustaviti igro, ko okno nima pozornosti."
 
 #: data/schemas/app.drey.Highscore.gschema.xml:21
-#: data/schemas/app.drey.Highscore.gschema.xml:80
+#: data/schemas/game.gschema.xml:6
 #: src/preferences/preferences-general-page.ui:54
 #: src/properties/properties-preferences-page.ui:46
 msgid "Load State on Startup"
 msgstr "Naloži stanje ob zagonu"
 
 #: data/schemas/app.drey.Highscore.gschema.xml:22
-#: data/schemas/app.drey.Highscore.gschema.xml:81
+#: data/schemas/game.gschema.xml:7
 msgid "Whether to load the last save state when starting a game."
 msgstr "Ali želite naložiti zadnje shranjeno stanje ob zagonu igre."
 
@@ -71,32 +250,32 @@ msgid "Whether to automatically take a snapshot every few minutes."
 msgstr "Ali naj samodejno naredi posnetek zaslona vsakih nekaj minut."
 
 #: data/schemas/app.drey.Highscore.gschema.xml:31
-#: data/schemas/app.drey.Highscore.gschema.xml:85
+#: data/schemas/game.gschema.xml:11
 msgid "Video Filter"
 msgstr "Video filter"
 
 #: data/schemas/app.drey.Highscore.gschema.xml:32
-#: data/schemas/app.drey.Highscore.gschema.xml:86
+#: data/schemas/game.gschema.xml:12
 msgid "The filter used for the games."
 msgstr "Filter, ki se uporablja za igre."
 
 #: data/schemas/app.drey.Highscore.gschema.xml:36
-#: data/schemas/app.drey.Highscore.gschema.xml:90
+#: data/schemas/game.gschema.xml:16
 msgid "Enable CRT"
 msgstr "Omogoči katodni zaslon"
 
 #: data/schemas/app.drey.Highscore.gschema.xml:37
-#: data/schemas/app.drey.Highscore.gschema.xml:91
+#: data/schemas/game.gschema.xml:17
 msgid "Whether to simulate a CRT TV for home consoles."
 msgstr "Ali želite simulirati televizor s katodno cevjo za domače konzole."
 
 #: data/schemas/app.drey.Highscore.gschema.xml:41
-#: data/schemas/app.drey.Highscore.gschema.xml:95
+#: data/schemas/game.gschema.xml:21
 msgid "Interframe Blending"
 msgstr "Zlivanje med sličicami"
 
 #: data/schemas/app.drey.Highscore.gschema.xml:42
-#: data/schemas/app.drey.Highscore.gschema.xml:96
+#: data/schemas/game.gschema.xml:22
 msgid "Whether to simulate screen ghosting for games that rely on it."
 msgstr ""
 "Ali simulirati prikazovanje zakasnitve slikovnih točk zaslona za igre, ki se "
@@ -154,58 +333,39 @@ msgstr ""
 "»auto« (samodejno), »none« (brez), »keyboard« (tipkovnica) ali guid igralne "
 "konzole"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:73
-msgid "Preferred Core"
-msgstr "Prednostno jedro"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:74
-msgid ""
-"The core to use for this platform. If set to \"auto\", selects the first "
-"available core."
-msgstr ""
-"Jedro, ki ga je želite uporabiti za to platformo. Če je nastavljeno na "
-"»samodejno«, izbere prvo razpoložljivo jedro."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:102
-#: data/schemas/game-boy.gschema.xml:23
-#: src/input/gamepad/gamepad-mapping-view.ui:12
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
-msgid "Name"
-msgstr "Ime"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:103
+#: data/schemas/gamepad.gschema.xml:7
 msgid "Determines the gamepad's name."
 msgstr "Določa ime igralne konzole."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:107
+#: data/schemas/gamepad.gschema.xml:11
 msgid "Gamepad Type"
 msgstr "Vrsta igralne konzole"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:108
+#: data/schemas/gamepad.gschema.xml:12
 msgid "Determines the gamepad layout and button labels."
 msgstr "Določa postavitev igralne konzole in oznak gumbov."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:112
+#: data/schemas/gamepad.gschema.xml:16
 msgid "Supports Mapping"
 msgstr "Podpira preslikovanje"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:113
+#: data/schemas/gamepad.gschema.xml:17
 msgid "Whether the gamepad supports mapping."
 msgstr "Ali igralna konzola podpira preslikovanje."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:117
+#: data/schemas/gamepad.gschema.xml:21
 msgid "Missing Controls"
 msgstr "Manjkajoči kontrolniki"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:118
+#: data/schemas/gamepad.gschema.xml:22
 msgid "Lists the controls missing from this gamepad."
 msgstr "Izpiše kontrolnike, ki manjkajo na tej igralni konzoli."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:122
+#: data/schemas/gamepad.gschema.xml:26
 msgid "Swap Select and Cancel"
 msgstr "Zamenjaj Izberi in Prekliči"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:123
+#: data/schemas/gamepad.gschema.xml:27
 msgid ""
 "Swap the select and cancel buttons. For example, with an XBox layout, use B "
 "as select and A as cancel"
@@ -213,281 +373,121 @@ msgstr ""
 "Zamenjajte gumba za izbor in preklic. Primer: pri postavitvi XBox uporabite "
 "B kot Izberi in A kot Prekliči"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:129
+#: data/schemas/platform.gschema.xml:6
+msgid "Preferred Core"
+msgstr "Prednostno jedro"
+
+#: data/schemas/platform.gschema.xml:7
+msgid ""
+"The core to use for this platform. If set to \"auto\", selects the first "
+"available core."
+msgstr ""
+"Jedro, ki ga je želite uporabiti za to platformo. Če je nastavljeno na "
+"»samodejno«, izbere prvo razpoložljivo jedro."
+
+#: data/schemas/state.gschema.xml:6
 msgid "Main window maximized"
 msgstr "Razpeto glavno okno"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:130
+#: data/schemas/state.gschema.xml:7
 msgid "Last maximized state for the main window."
 msgstr "Zadnje razpeto stanje glavnega okna."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:134
+#: data/schemas/state.gschema.xml:11
 msgid "Main window width"
 msgstr "Širina glavnega okna"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:135
+#: data/schemas/state.gschema.xml:12
 msgid "Last width for the main window."
 msgstr "Zadnja širina glavnega okna."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:139
+#: data/schemas/state.gschema.xml:16
 msgid "Main window height"
 msgstr "Višina glavnega okna"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:140
+#: data/schemas/state.gschema.xml:17
 msgid "Last height for the main window."
 msgstr "Zadnja višina glavnega okna."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:144
+#: data/schemas/state.gschema.xml:21
 msgid "Main window fullscreen"
 msgstr "Glavno okno v celozaslonskem načinu"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:145
+#: data/schemas/state.gschema.xml:22
 msgid "Whether the main window is fullscreen."
 msgstr "Ali je glavno okno celozaslonsko."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:149
+#: data/schemas/state.gschema.xml:26
 msgid "Secondary window maximized"
 msgstr "Razpeto sekundarno okno"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:150
+#: data/schemas/state.gschema.xml:27
 msgid "Last maximized state for secondary windows."
 msgstr "Zadnje razpeto stanje za sekundarna okna."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:154
+#: data/schemas/state.gschema.xml:31
 msgid "Secondary window width"
 msgstr "Širina sekundarnega okna"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:155
+#: data/schemas/state.gschema.xml:32
 msgid "Last width for secondary windows."
 msgstr "Zadnja širina za sekundarna okna."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:159
+#: data/schemas/state.gschema.xml:36
 msgid "Secondary window height"
 msgstr "Višina sekundarnega okna"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:160
+#: data/schemas/state.gschema.xml:37
 msgid "Last height for secondary windows."
 msgstr "Zadnja višina za sekundarna okna."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:164
+#: data/schemas/state.gschema.xml:41
 msgid "Secondary window fullscreen"
 msgstr "Sekundarno okno v celozaslonskem načinu"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:165
+#: data/schemas/state.gschema.xml:42
 msgid "Whether the secondary window is fullscreen."
 msgstr "Ali naj bo sekundarno okno v celozaslonskem načinu."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:169
+#: data/schemas/state.gschema.xml:46
 msgid "Secondary window monitor"
 msgstr "Zaslon za sekundarno okno"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:170
+#: data/schemas/state.gschema.xml:47
 msgid "The monitor secondary windows are fullscreened on."
 msgstr "Zaslon, na katerem so sekundarna okna na celotnem zaslonu."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:174
+#: data/schemas/state.gschema.xml:51
 msgid "Standalone window maximized"
 msgstr "Razpeto samostojno okno"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:175
+#: data/schemas/state.gschema.xml:52
 msgid "Last maximized state for standalone windows."
 msgstr "Zadnje razpeto stanje za samostojna okna."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:179
+#: data/schemas/state.gschema.xml:56
 msgid "Standalone window width"
 msgstr "Samostojna širina oken"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:180
+#: data/schemas/state.gschema.xml:57
 msgid "Last width for standalone windows."
 msgstr "Zadnja širina za samostojna okna."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:184
+#: data/schemas/state.gschema.xml:61
 msgid "Standalone window height"
 msgstr "Višina samostojnega okna"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:185
+#: data/schemas/state.gschema.xml:62
 msgid "Last height for standalone windows."
 msgstr "Zadnja višina za samostojna okna."
 
-#: data/schemas/app.drey.Highscore.gschema.xml:189
+#: data/schemas/state.gschema.xml:66
 msgid "Standalone window fullscreen"
 msgstr "Samostojno okno v celozaslonskem načinu"
 
-#: data/schemas/app.drey.Highscore.gschema.xml:190
+#: data/schemas/state.gschema.xml:67
 msgid "Whether the standalone window is fullscreen."
 msgstr "Ali je samostojno okno celozaslonsko."
-
-#: data/schemas/game-boy.gschema.xml:15
-msgid "Custom Palettes"
-msgstr "Palete po meri"
-
-#: data/schemas/game-boy.gschema.xml:16
-msgid "Lists custom palettes for use in Game Boy games."
-msgstr "Navede palete po meri za uporabo v igrah Game Boy."
-
-#: data/schemas/game-boy.gschema.xml:24
-msgid "Palette name."
-msgstr "Ime palete."
-
-#: data/schemas/game-boy.gschema.xml:28
-msgid "Colors"
-msgstr "Barve"
-
-#: data/schemas/game-boy.gschema.xml:29
-msgid ""
-"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
-"respectively."
-msgstr ""
-"Barve palete, bodisi 4 za uporabo v vseh plasteh ali 12 za BG, OBJ0 in OBJ1."
-
-#: data/schemas/game-boy.gschema.xml:36
-#: src/platforms/game-boy/game-boy-properties.ui:12
-msgid "Model"
-msgstr "Model"
-
-#: data/schemas/game-boy.gschema.xml:37
-msgid "Determines which Game Boy model to use for this game."
-msgstr "Določa, kateri model Game Boy uporabiti za to igro."
-
-#: data/schemas/game-boy.gschema.xml:41
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
-msgid "Palette"
-msgstr "Paleta"
-
-#: data/schemas/game-boy.gschema.xml:42
-msgid "Determines the game's palette."
-msgstr "Določa paleto igre."
-
-#: data/schemas/game-boy.gschema.xml:46
-msgid "Super Game Boy border"
-msgstr "Obroba Super Game Boy"
-
-#: data/schemas/game-boy.gschema.xml:47
-msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
-msgstr "Določa, ali naj bo prikazana obroba SGB (samo v načinih SGB in SGB2)"
-
-#: data/schemas/master-system.gschema.xml:6
-#: src/platforms/master-system/master-system-properties.ui:11
-msgid "FM Audio"
-msgstr "Zvok FM"
-
-#: data/schemas/master-system.gschema.xml:7
-msgid "Whether to enable FM audio"
-msgstr "Ali želite omogočiti zvok FM"
-
-#: data/schemas/nintendo-64.gschema.xml:12
-msgid "Pak 1"
-msgstr "Pak 1"
-
-#: data/schemas/nintendo-64.gschema.xml:13
-msgid "Determines which controller accessory to use for player 1."
-msgstr "Določa, kateri dodatek konzole uporabiti za igralca 1."
-
-#: data/schemas/nintendo-64.gschema.xml:17
-msgid "Pak 2"
-msgstr "Pak 2"
-
-#: data/schemas/nintendo-64.gschema.xml:18
-msgid "Determines which controller accessory to use for player 2."
-msgstr "Določa, kateri dodatek konzole uporabiti za igralca 2."
-
-#: data/schemas/nintendo-64.gschema.xml:22
-msgid "Pak 3"
-msgstr "Pak 3"
-
-#: data/schemas/nintendo-64.gschema.xml:23
-msgid "Determines which controller accessory to use for player 3."
-msgstr "Določa, kateri dodatek konzole uporabiti za igralca 3."
-
-#: data/schemas/nintendo-64.gschema.xml:27
-msgid "Pak 4"
-msgstr "Pak 4"
-
-#: data/schemas/nintendo-64.gschema.xml:28
-msgid "Determines which controller accessory to use for player 4."
-msgstr "Določa, kateri dodatek konzole uporabiti za igralca 4."
-
-#: data/schemas/nintendo-ds.gschema.xml:19
-msgid "Layout Mode"
-msgstr "Način postavitve"
-
-#: data/schemas/nintendo-ds.gschema.xml:20
-msgid "Determines how to present the two Nintendo DS screens."
-msgstr "Določa, kako predstaviti dva zaslona Nintendo DS."
-
-#: data/schemas/nintendo-ds.gschema.xml:24
-msgid "Bottom Screen on the Left"
-msgstr "Spodnji zaslon na levi"
-
-#: data/schemas/nintendo-ds.gschema.xml:25
-msgid "Show bottom screen on the left in side-by-side mode."
-msgstr "Pokaže spodnji zaslon na levi v vzporednem načinu."
-
-#: data/schemas/nintendo-ds.gschema.xml:29
-msgid "Show Bottom Screen"
-msgstr "Pokaži spodnji zaslon"
-
-#: data/schemas/nintendo-ds.gschema.xml:30
-msgid ""
-"Show bottom screen instead of the top one when using single screen mode."
-msgstr ""
-"Pokaže spodnji zaslon namesto zgornjega, ko se uporablja način enega zaslona."
-
-#: data/schemas/nintendo-ds.gschema.xml:34
-msgid "Flipped"
-msgstr "Pokončno (prezrcaljeno)"
-
-#: data/schemas/nintendo-ds.gschema.xml:35
-msgid "Whether to flip the screens when using book mode."
-msgstr "Ali želite preobrniti zaslone, ko uporabljate način knjige."
-
-#: data/schemas/nintendo-ds.gschema.xml:39
-#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
-msgid "Original DS Colors"
-msgstr "Originalne barve DS"
-
-#: data/schemas/nintendo-ds.gschema.xml:40
-msgid "Simulate colors from the original DS model"
-msgstr "Simuliraj barve izvirnega modela DS"
-
-#: data/schemas/pc-engine.gschema.xml:6
-#: src/platforms/pc-engine/pc-engine-properties.ui:11
-msgid "Use 6 Button Controller"
-msgstr "Uporabi krmilnik s 6 gumbi"
-
-#: data/schemas/pc-engine.gschema.xml:7
-msgid "Whether to use 6 button or 2 button controller"
-msgstr "Ali uporabljate krmilnik s 6 gumbi ali z 2 gumboma"
-
-#: data/schemas/virtual-boy.gschema.xml:13
-msgid "Stereo Mode"
-msgstr "Stereo način"
-
-#: data/schemas/virtual-boy.gschema.xml:14
-msgid "Determines how to present the two Virtual Boy screens."
-msgstr "Določa, kako predstaviti dva zaslona Virtual Boy."
-
-#: data/schemas/virtual-boy.gschema.xml:18
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
-msgid "Gray Colors"
-msgstr "Sive barve"
-
-#: data/schemas/virtual-boy.gschema.xml:19
-msgid ""
-"Use gray instead of red when using left only, right only or side by side "
-"modes."
-msgstr ""
-"Uporabi sivo namesto rdeče, če uporabljate samo levo, samo desno ali "
-"vzporedno."
-
-#: data/schemas/wonderswan.gschema.xml:6
-msgid "Rotated"
-msgstr "Zasukano"
-
-#: data/schemas/wonderswan.gschema.xml:7
-msgid "Whether to show the game in portrait orientation"
-msgstr "Ali prikazati igro v pokončni usmerjenosti"
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
@@ -523,18 +523,24 @@ msgstr "Atari 2600"
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
+#. Portrait (left)
+#. Portrait (right)
 #: search-provider/platform-list.vala:11
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:5
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:56
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:107
 #: src/platforms/platform-register.vala:101
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:371
+#: src/platforms/platform-register.vala:365
 msgid "Famicom Disk System"
 msgstr "Sistem Famicom"
 
 #: search-provider/platform-list.vala:13
+#: src/platforms/game-boy/game-boy-controls.vala:5
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
@@ -545,6 +551,7 @@ msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
 #: src/platforms/platform-register.vala:135
 msgid "Game Boy Advance"
@@ -569,6 +576,7 @@ msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:18
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
 #: src/platforms/platform-register.vala:193
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
@@ -587,6 +595,8 @@ msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:21
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:78
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
 #: src/platforms/platform-register.vala:244
 msgid "Nintendo DS"
@@ -601,23 +611,23 @@ msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:384
+#: src/platforms/platform-register.vala:378
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/gamepad-type.vala:195
-#: src/platforms/platform-register.vala:280
+#: src/platforms/platform-register.vala:274
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:289
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:310
+#: src/platforms/platform-register.vala:304
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -626,17 +636,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:326
+#: src/platforms/platform-register.vala:320
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
-#: src/platforms/platform-register.vala:338
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:5
+#: src/platforms/platform-register.vala:332
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:351
+#: src/platforms/platform-register.vala:345
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -1021,7 +1032,7 @@ msgstr "Y"
 #: src/platforms/nes/nes-controls.vala:75
 #: src/platforms/nes/nes-controls.vala:131
 #: src/platforms/nes/nes-controls.vala:183
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:49
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:51
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:36
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:109
 #: src/platforms/super-nes/super-nes-controls.vala:37
@@ -1210,7 +1221,7 @@ msgstr "Krmilnik Switch Pro"
 #: src/platforms/nes/nes-controls.vala:14
 #: src/platforms/nes/nes-controls.vala:60
 #: src/platforms/nes/nes-controls.vala:116
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:19
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:13
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:86
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:7
@@ -1465,7 +1476,6 @@ msgstr "Krmilnik igralne palice"
 #: src/platforms/atari-2600/atari-2600-controls.vala:15
 #: src/platforms/atari-2600/atari-2600-controls.vala:51
 #: src/platforms/atari-2600/atari-2600-controls.vala:89
-#: src/platforms/atari-7800/atari-7800-controls.vala:7
 #: src/platforms/atari-7800/atari-7800-controls.vala:12
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:10
 #: src/platforms/sg-1000/sg-1000-controls.vala:12
@@ -1519,8 +1529,8 @@ msgstr "Gumb"
 
 #. driving
 #: src/platforms/atari-2600/atari-2600-controls.vala:153
-msgid "Driving"
-msgstr "Vožnja"
+msgid "Driving Controller"
+msgstr "Krmilnik vožnje"
 
 #. global
 #: src/platforms/atari-2600/atari-2600-controls.vala:181
@@ -1586,6 +1596,10 @@ msgstr "Napredno"
 msgid "Beginner"
 msgstr "Začetnik"
 
+#: src/platforms/atari-7800/atari-7800-controls.vala:7
+msgid "Pro-Line Joystick"
+msgstr "Igralna palica Pro-Line"
+
 #: src/platforms/atari-7800/atari-7800-controls.vala:20
 #: src/platforms/sg-1000/sg-1000-controls.vala:20
 msgid "Left Button"
@@ -1646,7 +1660,7 @@ msgstr "Igralna konzola"
 #: src/platforms/nes/nes-controls.vala:22
 #: src/platforms/nes/nes-controls.vala:68
 #: src/platforms/nes/nes-controls.vala:124
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:28
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:94
 #: src/platforms/super-nes/super-nes-controls.vala:22
@@ -1665,7 +1679,7 @@ msgstr "Gumb A"
 #: src/platforms/nes/nes-controls.vala:23
 #: src/platforms/nes/nes-controls.vala:69
 #: src/platforms/nes/nes-controls.vala:125
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:29
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:95
 #: src/platforms/super-nes/super-nes-controls.vala:23
@@ -1891,7 +1905,7 @@ msgid "_Enable Border"
 msgstr "_Omogoči robove"
 
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:26
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:42
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:44
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:29
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:102
 #: src/platforms/super-nes/super-nes-controls.vala:30
@@ -1900,7 +1914,7 @@ msgid "L Button"
 msgstr "Gumb L"
 
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:27
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:43
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:45
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:30
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:103
 #: src/platforms/super-nes/super-nes-controls.vala:31
@@ -1983,11 +1997,8 @@ msgid "Option Button"
 msgstr "Gumb »Možnost«"
 
 #: src/platforms/nes/nes-controls.vala:9 src/platforms/nes/nes-controls.vala:55
-#: src/platforms/playstation/playstation-controls.vala:7
-#: src/platforms/sg-1000/sg-1000-controls.vala:7
-#: src/platforms/super-nes/super-nes-controls.vala:7
-msgid "Pad"
-msgstr "Ploščica z 2 gumboma (pad)"
+msgid "NES Controller"
+msgstr "Krmilnik NES"
 
 #: src/platforms/nes/nes-controls.vala:79
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:161
@@ -1996,41 +2007,51 @@ msgstr "Preklopi mikrofon"
 
 #. Zapper
 #: src/platforms/nes/nes-controls.vala:111
+msgid "NES Zapper"
+msgstr "Zapper NES"
+
 #: src/platforms/nes/nes-controls.vala:135
 msgid "Zapper"
 msgstr "Zapper"
 
 #. Arkanoid paddle controller
 #: src/platforms/nes/nes-controls.vala:169
+msgid "Arkanoid Controller"
+msgstr "Krmilnik Arkanoid"
+
 #: src/platforms/nes/nes-controls.vala:172
 msgid "Paddle"
 msgstr "Veslo"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:13
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:8
+msgid "Nintendo 64 Controller"
+msgstr "Krmilnik Nintendo 64"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:15
 msgid "Control Stick"
 msgstr "Krmilna palica"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:34
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:36
 msgid "Up C Button"
 msgstr "Gumb C navzgor"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:35
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:37
 msgid "Down C Button"
 msgstr "Gumb C navzdol"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:36
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:38
 msgid "Left C Button"
 msgstr "Gumb C levo"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:37
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:39
 msgid "Right C Button"
 msgstr "Gumb C desno"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:44
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:46
 msgid "Z Button"
 msgstr "Gumb Z"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:90
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:92
 msgid "C Buttons"
 msgstr "Gumbi C"
 
@@ -2123,8 +2144,8 @@ msgstr "Zgornji zaslon"
 
 #. 2 button controller
 #: src/platforms/pc-engine/pc-engine-controls.vala:8
-msgid "TurboPad"
-msgstr "TurboPad"
+msgid "Turbo Pad"
+msgstr "Turbo konzola"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:13
 #: src/platforms/pc-engine/pc-engine-controls.vala:61
@@ -2148,8 +2169,8 @@ msgstr "Gumb »Zaženi«"
 
 #. 6 button controller
 #: src/platforms/pc-engine/pc-engine-controls.vala:56
-msgid "6 Button Pad"
-msgstr "6-gumbni kontrolnik"
+msgid "Arcade Pad 6"
+msgstr "6-gumbna arkadna konzola"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:71
 msgid "Button III"
@@ -2166,6 +2187,10 @@ msgstr "Gumb V"
 #: src/platforms/pc-engine/pc-engine-controls.vala:74
 msgid "Button VI"
 msgstr "Gumb VI"
+
+#: src/platforms/playstation/playstation-controls.vala:7
+msgid "PlayStation Controller"
+msgstr "Krmilnik PlayStation"
 
 #: src/platforms/playstation/playstation-controls.vala:14
 msgid "Directional Buttons"
@@ -2230,6 +2255,14 @@ msgstr "Gumb L"
 msgid "Button R"
 msgstr "Gumb D"
 
+#: src/platforms/sg-1000/sg-1000-controls.vala:7
+msgid "SG-1000 Joystick"
+msgstr "Krmilna palica SG-1000"
+
+#: src/platforms/super-nes/super-nes-controls.vala:7
+msgid "Supes NES Controller"
+msgstr "Krmilnik Supes NES"
+
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:12
 msgid "Left Control Pad"
 msgstr "Leva nadzorna plošča"
@@ -2262,6 +2295,10 @@ msgstr "Rdeča in modra"
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:33
 msgid "Red & Cyan"
 msgstr "Rdeča in cianska"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:5
+msgid "WonderSwan (Landscape)"
+msgstr "WonderSwan (ležeče)"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:10
 #: src/platforms/wonderswan/wonderswan-controls.vala:70
@@ -2303,6 +2340,11 @@ msgstr "Gumb Y3"
 msgid "Y4 Button"
 msgstr "Gumb Y4"
 
+#. portrait
+#: src/platforms/wonderswan/wonderswan-controls.vala:65
+msgid "WonderSwan (Portrait)"
+msgstr "WonderSwan (pokončno)"
+
 #: src/platforms/wonderswan/wonderswan-controls.vala:135
 msgid "Rotate Screen"
 msgstr "Zasukaj zaslon"
@@ -2322,14 +2364,6 @@ msgstr "Zasukaj v pokončno"
 #: src/platforms/platform-register.vala:220
 msgid "nes"
 msgstr "nes"
-
-#. translators: "TurboGrafx-16" is known as "PC Engine" in eastern Asia
-#. and France. This string must be *exactly* "turbografx-16" or
-#. "pc-engine" depending on which name you use elsewhere. This string
-#. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:268
-msgid "turbografx-16"
-msgstr "Turbografx-16"
 
 #: src/preferences/preferences-controller-row.vala:57
 msgid "Auto"
