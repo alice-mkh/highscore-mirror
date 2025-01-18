@@ -43,7 +43,11 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         // genesis controller (2 buttons)
 
-        controller = new PlatformController ("atari-2600-2button", _("Sega Genesis Controller"));
+        controller = new PlatformController (
+            "atari-2600-2button",
+            _("Sega Genesis Controller"),
+            "platform-mega-drive-symbolic"
+        );
         controller.add_sections ("joystick", "buttons", null);
 
         ControlHelpers.add_dpad (
@@ -81,7 +85,11 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         // 3-button joysticks (joy2bplus and boostergrip)
 
-        controller = new PlatformController ("atari-2600-3button", _("Three-Button Joystick"));
+        controller = new PlatformController (
+            "atari-2600-3button",
+            _("Three-Button Joystick"),
+            "platform-atari-2600-3button-symbolic"
+        );
         controller.add_sections ("joystick", "buttons", null);
 
         ControlHelpers.add_dpad (
@@ -122,7 +130,11 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         // paddle
 
-        controller = new PlatformController ("atari-2600-paddle", _("Paddle Controller"));
+        controller = new PlatformController (
+            "atari-2600-paddle",
+            _("Paddle Controller"),
+            "platform-atari-2600-paddle-symbolic"
+        );
         controller.add_sections ("knob", "buttons", null);
 
         var knob = new RotaryControl ("knob", _("Knob"));
@@ -150,7 +162,11 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         // driving
 
-        controller = new PlatformController ("atari-2600-driving", _("Driving Controller"));
+        controller = new PlatformController (
+            "atari-2600-driving",
+            _("Driving Controller"),
+            "platform-atari-2600-paddle-symbolic"
+        );
         controller.add_sections ("knob", "buttons", null);
 
         var driving = new RotaryControl ("knob", _("Knob"));

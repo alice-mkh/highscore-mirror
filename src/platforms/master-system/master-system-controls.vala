@@ -42,7 +42,11 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
 
         // light phaser
 
-        controller = new PlatformController ("master-system-light-phaser", _("Light Phaser"));
+        controller = new PlatformController (
+            "master-system-light-phaser",
+            _("Light Phaser"),
+            "platform-master-system-light-phaser-symbolic"
+        );
         controller.add_section ("phaser");
 
         var phaser = new PointerControl ("phaser", _("Light Phaser"));

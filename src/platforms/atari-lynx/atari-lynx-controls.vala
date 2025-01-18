@@ -53,7 +53,11 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
 
         // Portrait (left)
 
-        controller = new PlatformController ("atari-lynx-portrait-left", _("Atari Lynx"));
+        controller = new PlatformController (
+            "atari-lynx-portrait-left",
+            _("Atari Lynx"),
+            "platform-atari-lynx-left-symbolic"
+        );
         controller.add_sections ("joypad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -104,7 +108,11 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
 
         // Portrait (right)
 
-        controller = new PlatformController ("atari-lynx-portrait-right", _("Atari Lynx"));
+        controller = new PlatformController (
+            "atari-lynx-portrait-right",
+            _("Atari Lynx"),
+            "platform-atari-lynx-right-symbolic"
+        );
         controller.add_sections ("joypad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (

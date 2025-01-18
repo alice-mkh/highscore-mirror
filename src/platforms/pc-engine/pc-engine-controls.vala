@@ -53,7 +53,11 @@ public class Highscore.PcEngine.Controls : PlatformControls {
 
         // 6 button controller
 
-        controller = new PlatformController ("pc-engine-6button", _("Arcade Pad 6"));
+        controller = new PlatformController (
+            "pc-engine-6button",
+            _("Arcade Pad 6"),
+            "platform-pc-engine-6button-symbolic"
+        );
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (

@@ -108,7 +108,11 @@ public class Highscore.Nes.Controls : PlatformControls {
 
         // Zapper
 
-        controller = new PlatformController ("nes-zapper", _("NES Zapper"));
+        controller = new PlatformController (
+            "nes-zapper",
+            _("NES Zapper"),
+            "platform-nes-zapper-symbolic"
+        );
         controller.add_sections ("dpad", "face-buttons", "menu", "zapper", null);
 
         ControlHelpers.add_dpad (
@@ -166,7 +170,11 @@ public class Highscore.Nes.Controls : PlatformControls {
 
         // Arkanoid paddle controller
 
-        controller = new PlatformController ("nes-paddle", _("Arkanoid Controller"));
+        controller = new PlatformController (
+            "nes-paddle",
+            _("Arkanoid Controller"),
+            "platform-nes-arkanoid-symbolic"
+        );
         controller.add_sections ("paddle", "buttons", "menu", null);
 
         var paddle = new RotaryControl ("paddle", _("Paddle"));

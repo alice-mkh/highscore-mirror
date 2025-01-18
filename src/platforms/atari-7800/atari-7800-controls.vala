@@ -42,7 +42,11 @@ public class Highscore.Atari7800.Controls : PlatformControls {
 
         // lightgun
 
-        controller = new PlatformController ("atari-7800-lightgun", _("Light Gun"));
+        controller = new PlatformController (
+            "atari-7800-lightgun",
+            _("Light Gun"),
+            "platform-atari-7800-lightgun-symbolic"
+        );
         controller.add_section ("lightgun");
 
         var lightgun = new PointerControl ("lightgun", _("Light Gun"));
