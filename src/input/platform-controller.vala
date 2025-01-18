@@ -3,6 +3,7 @@
 public class Highscore.PlatformController : Object {
     public string id { get; construct; }
     public string name { get; construct; }
+    public string? icon_name { get; construct; }
     public PlatformKeyboardMapping default_keyboard_mapping { get; set; }
     public PlatformGamepadMapping default_gamepad_mapping { get; set; }
     public string? touch_overlay_name { get; set; }
@@ -12,8 +13,8 @@ public class Highscore.PlatformController : Object {
     private HashTable<string, ControlSection> control_id_to_section;
     private HashTable<int, Control> pointer_controls;
 
-    public PlatformController (string id, string name) {
-        Object (id: id, name: name);
+    public PlatformController (string id, string name, string? icon_name = null) {
+        Object (id: id, name: name, icon_name: icon_name);
 
         sections = {};
         id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);
