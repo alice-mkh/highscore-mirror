@@ -4,7 +4,7 @@ public class Highscore.SuperNes.Controls : PlatformControls {
     construct {
         n_players = Hs.SUPER_NES_MAX_PLAYERS;
 
-        var controller = new PlatformController ("super-nes", _("Supes NES Controller"));
+        var controller = new PlatformController ("super-nes", _("Super NES Controller"));
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons", "menu", null
         );
