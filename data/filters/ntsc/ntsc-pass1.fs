@@ -50,7 +50,7 @@ vec4 hs_main() {
   float chroma_mod_freq;
 
   if (Mode == MODE_ATARI)
-    chroma_mod_freq = PI / 4.0 * auto_res;
+    chroma_mod_freq = PI / 4.0;
   else if (Mode == MODE_MEGA_DRIVE)
     chroma_mod_freq = 4.0 * PI / 15.0;
   else
