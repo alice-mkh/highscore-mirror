@@ -2,7 +2,7 @@
 
 public class Highscore.GameGear.Controls : PlatformControls {
     construct {
-        var controller = new PlatformController ("game-gear", "");
+        var controller = new PlatformController ("game-gear", _("Game Gear"));
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
