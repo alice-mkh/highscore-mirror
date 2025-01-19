@@ -954,7 +954,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         var controller = controls.get_controller (controller_type);
 
         if (last_controller_type != null) {
-            var last_controller = controls.get_controller(last_controller_type);
+            var last_controller = controls.get_controller (last_controller_type);
 
             if (controller == last_controller)
                 return;
