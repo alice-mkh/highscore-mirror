@@ -14,6 +14,7 @@ data/app.drey.Highscore.desktop.in.in
 data/app.drey.Highscore.metainfo.xml.in.in
 runner/main.vala
 search-provider/platform-list.vala
+src/display/controls-overlay.ui
 src/display/controls-overlay.vala
 src/display/controls-preview.vala
 src/display/display-page.ui
