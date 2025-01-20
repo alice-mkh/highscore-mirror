@@ -1,5 +1,9 @@
 /* Copied from Loupe */
 
+icon-label .inline-icon {
+  -gtk-icon-size: 1em;
+}
+
 drop-overlay {
   /* Disable the ugly default drop style */
   box-shadow: none;

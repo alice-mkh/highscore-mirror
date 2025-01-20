@@ -13,6 +13,10 @@ public class Highscore.IconLabel : Adw.Bin {
         notify["label"].connect (rebuild_label);
     }
 
+    static construct {
+        set_css_name ("icon-label");
+    }
+
     private void rebuild_label () {
         if (!label.contains ("@")) {
             child = new Gtk.Label (label) {

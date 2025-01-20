@@ -23,7 +23,3 @@ gamepad-mapping-preview .button-ps4-options {
   -gtk-icon-size: 32px;
   margin: -4px;
 }
-
-gamepad-mapping-preview .inline-icon {
-  -gtk-icon-size: 10pt;
-}
