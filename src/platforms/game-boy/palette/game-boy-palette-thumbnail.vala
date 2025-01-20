@@ -28,8 +28,6 @@ public class Highscore.GameBoy.PaletteThumbnail : Gtk.GLArea {
         width_request = 160;
         height_request = 144;
 
-        notify["scale-factor"].connect (queue_render);
-
         auto_render = false;
     }
 
@@ -87,9 +85,13 @@ public class Highscore.GameBoy.PaletteThumbnail : Gtk.GLArea {
         }
 
         context_recreated = true;
+
+        get_native ().get_surface ().notify["scale"].connect (queue_render);
     }
 
     public override void unrealize () {
+        get_native ().get_surface ().notify["scale"].disconnect (queue_render);
+
         make_current ();
 
         if (get_error () != null) {
@@ -138,10 +140,12 @@ public class Highscore.GameBoy.PaletteThumbnail : Gtk.GLArea {
             texture.unbind ();
         }
 
+        int scale = (int) Math.ceil (get_native ().get_surface ().scale);
+
         glViewport (
             0, 0,
-            get_width () * scale_factor,
-            get_height () * scale_factor
+            get_width () * scale,
+            get_height () * scale
         );
 
         shader.bind ();

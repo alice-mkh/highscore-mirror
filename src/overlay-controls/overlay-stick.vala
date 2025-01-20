@@ -48,12 +48,13 @@ public class Highscore.OverlayStick : OverlayControl {
     protected override void snapshot (Gtk.Snapshot snapshot) {
         int w = get_width ();
         int h = get_height ();
+        double scale = get_native ().get_surface ().scale;
         double x, y;
 
         get_stick_coords (out x, out y);
 
-        x = Math.round (w * x * scale_factor) / (double) scale_factor;
-        y = Math.round (h * y * scale_factor) / (double) scale_factor;
+        x = Math.round (w * x * scale) / scale;
+        y = Math.round (h * y * scale) / scale;
 
         snapshot.translate ({ (float) x, (float) y });
 

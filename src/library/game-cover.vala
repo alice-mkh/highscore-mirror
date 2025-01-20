@@ -71,9 +71,12 @@ private class Highscore.GameCover : Gtk.Widget {
         stack.set_parent (this);
 
         notify["width-for-height"].connect (queue_resize);
-        notify["scale-factor"].connect (reload_cover_cb);
 
         cancellable = new Cancellable ();
+    }
+
+    static construct {
+        set_css_name ("game-cover");
     }
 
     private void reload_cover_cb () {
@@ -87,7 +90,10 @@ private class Highscore.GameCover : Gtk.Widget {
         cancellable.cancel ();
         cancellable.reset ();
 
-        int size = MAX_COVER_SIZE * scale_factor;
+        assert (get_native () != null);
+
+        double scale = get_native ().get_surface ().scale;
+        int size = (int) Math.ceil (MAX_COVER_SIZE * scale);
 
         var texture = yield CoverLoader.get_instance ().request_cover (
             game, size, cancellable
@@ -133,8 +139,16 @@ private class Highscore.GameCover : Gtk.Widget {
         base.unmap ();
     }
 
-    static construct {
-        set_css_name ("game-cover");
+    protected override void realize () {
+        base.realize ();
+
+        get_native ().get_surface ().notify["scale"].connect (reload_cover_cb);
+    }
+
+    protected override void unrealize () {
+        get_native ().get_surface ().notify["scale"].disconnect (reload_cover_cb);
+
+        base.unrealize ();
     }
 
     protected override void dispose () {

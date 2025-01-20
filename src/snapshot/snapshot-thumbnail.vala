@@ -80,8 +80,6 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     construct {
         overflow = HIDDEN;
 
-        notify["scale-factor"].connect (queue_render);
-
         auto_render = false;
     }
 
@@ -142,9 +140,13 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         framebuffer = new GLFramebuffer ();
 
         context_recreated = true;
+
+        get_native ().get_surface ().notify["scale"].connect (queue_render);
     }
 
     public override void unrealize () {
+        get_native ().get_surface ().notify["scale"].disconnect (queue_render);
+
         make_current ();
 
         if (get_error () != null) {
@@ -182,8 +184,9 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         if (current_frame == null)
             return;
 
-        int widget_width = get_width () * scale_factor;
-        int widget_height = get_height () * scale_factor;
+        int scale = (int) Math.ceil (get_native ().get_surface ().scale);
+        int widget_width = get_width () * scale;
+        int widget_height = get_height () * scale;
 
         if (screen_layout_changed || context_recreated) {
             float w, h;

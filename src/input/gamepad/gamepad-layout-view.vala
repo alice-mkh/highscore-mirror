@@ -69,7 +69,6 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         gesture.released.connect (click_released_cb);
         add_controller (gesture);
 
-        notify["scale-factor"].connect (queue_draw);
         notify["show-hidden"].connect (queue_resize);
     }
 
@@ -206,8 +205,22 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         viewport.width *= global_scale;
         viewport.height *= global_scale;
 
-        viewport.x = Math.round ((width - viewport.width) / 2 * scale_factor) / scale_factor;
-        viewport.y = Math.round ((height - viewport.height) / 2 * scale_factor) / scale_factor;
+        double scale = get_native ().get_surface ().scale;
+
+        viewport.x = Math.round ((width - viewport.width) / 2 * scale) / scale;
+        viewport.y = Math.round ((height - viewport.height) / 2 * scale) / scale;
+    }
+
+    protected override void realize () {
+        base.realize ();
+
+        get_native ().get_surface ().notify["scale"].connect (queue_draw);
+    }
+
+    protected override void unrealize () {
+        get_native ().get_surface ().notify["scale"].disconnect (queue_draw);
+
+        base.unrealize ();
     }
 
     private void button_changed (Gamepad.Button button) {
@@ -359,10 +372,12 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             return null;
         }
 
-        ink_rect.x = Math.floor (((ink_rect.x - viewport.x) * global_scale + viewport.x) * scale_factor) / scale_factor;
-        ink_rect.y = Math.floor (((ink_rect.y - viewport.y) * global_scale + viewport.y) * scale_factor) / scale_factor;
-        ink_rect.width = Math.ceil (ink_rect.width * global_scale * scale_factor) / scale_factor;
-        ink_rect.height = Math.ceil (ink_rect.height * global_scale * scale_factor) / scale_factor;
+        double scale = get_native ().get_surface ().scale;
+
+        ink_rect.x = Math.floor (((ink_rect.x - viewport.x) * global_scale + viewport.x) * scale) / scale;
+        ink_rect.y = Math.floor (((ink_rect.y - viewport.y) * global_scale + viewport.y) * scale) / scale;
+        ink_rect.width = Math.ceil (ink_rect.width * global_scale * scale) / scale;
+        ink_rect.height = Math.ceil (ink_rect.height * global_scale * scale) / scale;
 
         return ink_rect;
     }
