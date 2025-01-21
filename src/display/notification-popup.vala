@@ -22,8 +22,10 @@ public class Highscore.NotificationPopup : Adw.Bin {
         set_css_name ("notification-popup");
     }
 
-    ~NotificationPopup () {
+    protected override void unmap () {
         clear_timer ();
+
+        base.unmap ();
     }
 
     public void start_timer () {
