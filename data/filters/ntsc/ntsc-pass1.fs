@@ -17,7 +17,6 @@ uniform float MergeFieldsStrength;
 #define MODE_NINTENDO 4
 #define MODE_PC_ENGINE 5
 #define MODE_N64_PSX 6
-#define MODE_4PHASE 7
 
 in mat3 mix_mat;
 in float auto_res;
@@ -55,13 +54,6 @@ vec4 hs_main() {
     chroma_mod_freq = 4.0 * PI / 15.0;
   else
     chroma_mod_freq = PI / 3.0;
-
-  if (Mode == MODE_4PHASE) {
-    float mix01 = min(5.0*abs(c1.x-c2.x),1.0);
-    c1.x = pow(c1.x, Gamma);
-    c2.x = pow(c2.x, Gamma);
-    yiq.x = mix(min(0.5*(yiq.x + max(c1.x,c2.x)), max(yiq.x , min(c1.x,c2.x))), yiq.x, mix01);
-  }
 
    vec3 yiq2 = yiq;
    vec3 yiqs = yiq;
@@ -120,9 +112,6 @@ vec4 hs_main() {
     yiqz.yz *= vec2(i_mod, q_mod); // Modulate.
     yiq.x = dot(yiqz, mix_mat[0]); // Cross-talk.
   }
-
-  if (Mode == MODE_4PHASE)
-    yiq.x = lum; yiq2.x = lum;
 
   yiq = MergeFields ? mix(yiq, yiq2, MergeFieldsStrength * 0.5) : yiq;
 
