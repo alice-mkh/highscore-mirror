@@ -16,7 +16,7 @@ in float auto_res;
 #define MODE_MEGA_DRIVE 3
 #define MODE_NINTENDO 4
 #define MODE_PC_ENGINE 5
-#define MODE_PLAYSTATION 6
+#define MODE_N64_PSX 6
 
 // For performance reasons, the luma and chroma filter tap values are precomputed
 // Set FILTER_DEBUG to 1 to compute them dynamically, then they can be tweaked.
@@ -74,7 +74,7 @@ vec4 hs_main() {
   float luma_filter[33];
   float chroma_filter[25];
 
-  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE || Mode == MODE_PLAYSTATION) {
+  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE || Mode == MODE_N64_PSX) {
     taps = 32;
 
 #if FILTER_DEBUG
@@ -196,7 +196,7 @@ vec4 hs_main() {
   vec3 sums = wsum;
   vec3 tmp  = wsum;
 
-  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE || Mode == MODE_PLAYSTATION) {
+  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE || Mode == MODE_N64_PSX) {
     vec2 dx = vec2(one_x.x, 0.0); vec2 dx1 = dx;
     float iloop = max(float(Taps), 8.0);
     int loopstart = taps - int(iloop);

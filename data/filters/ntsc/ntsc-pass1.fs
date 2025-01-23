@@ -16,7 +16,7 @@ uniform float MergeFieldsStrength;
 #define MODE_MEGA_DRIVE 3
 #define MODE_NINTENDO 4
 #define MODE_PC_ENGINE 5
-#define MODE_PLAYSTATION 6
+#define MODE_N64_PSX 6
 #define MODE_4PHASE 7
 
 in mat3 mix_mat;
@@ -73,7 +73,7 @@ vec4 hs_main() {
       chroma_phase2 = 0.0;
     else if (Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE)
       chroma_phase2 = 13.0 * PI / 15.0;
-    else if (Mode == MODE_PC_ENGINE || Mode == MODE_PLAYSTATION)
+    else if (Mode == MODE_PC_ENGINE || Mode == MODE_N64_PSX)
       chroma_phase2 = PI * (mod(pix_no.y, 2.0) + mod(float(u_phase + 1), 2.));
     else
       chroma_phase2 = 0.6667 * PI * (mod(pix_no.y, 3.0) + mod(float(u_phase + 1), 2.));
