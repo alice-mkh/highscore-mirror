@@ -91,7 +91,7 @@ vec4 hs_main() {
     chroma_phase = 0.0;
   else if (Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE)
     chroma_phase = 13.0 * PI / 15.0;
-  else if (Mode == MODE_PC_ENGINE || Mode == MODE_PLAYSTATION)
+  else if (Mode == MODE_PC_ENGINE || Mode == MODE_N64_PSX)
     chroma_phase = PI * (mod(pix_no.y, 2.0) + float(u_phase));
   else
     chroma_phase = 0.6667 * PI * (mod(pix_no.y, 3.0) + float(u_phase));
