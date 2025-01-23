@@ -306,7 +306,20 @@ public class Highscore.Application : Adw.Application {
                         _("_Add Files")
                     );
 
+                    ulong close_request_cb_id = window.close_request.connect (() => {
+                        window = null;
+                        run_files.callback ();
+                        return Gdk.EVENT_PROPAGATE;
+                    });
+
                     yield;
+
+                    if (window == null) {
+                        release ();
+                        return;
+                    } else {
+                        window.disconnect (close_request_cb_id);
+                    }
                 } catch (Error e) {
                     window.show_error (e.message);
 
