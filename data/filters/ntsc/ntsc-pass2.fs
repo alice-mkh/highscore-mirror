@@ -18,6 +18,10 @@ in float auto_res;
 #define MODE_PC_ENGINE 5
 #define MODE_PLAYSTATION 6
 
+// For performance reasons, the luma and chroma filter tap values are precomputed
+// Set FILTER_DEBUG to 1 to compute them dynamically, then they can be tweaked.
+// Once done, adjust tools/generate-ntsc-filters.py, run it, copy the output
+// into the shader and set it back to 0
 #define FILTER_DEBUG 0
 
 vec3 fetch_offset2(vec2 dx) {
@@ -76,41 +80,42 @@ vec4 hs_main() {
 #if FILTER_DEBUG
     int i;
     for (i = 0; i <= taps; i++)
-      luma_filter[i] = luma_tap(i, taps, 2.8, 0.175);
+      luma_filter[i] = luma_tap(i, taps, 3.0, 0.175);
 #else
-    luma_filter[0]  =  0.000000;
-    luma_filter[1]  =  0.001829;
-    luma_filter[2]  =  0.002785;
-    luma_filter[3]  =  0.001429;
-    luma_filter[4]  = -0.002582;
-    luma_filter[5]  = -0.008034;
-    luma_filter[6]  = -0.012505;
-    luma_filter[7]  = -0.013430;
-    luma_filter[8]  = -0.009453;
-    luma_filter[9]  = -0.001348;
-    luma_filter[10] =  0.008028;
-    luma_filter[11] =  0.014892;
-    luma_filter[12] =  0.016376;
-    luma_filter[13] =  0.012156;
-    luma_filter[14] =  0.004967;
-    luma_filter[15] = -0.000491;
-    luma_filter[16] =  0.000000;
-    luma_filter[17] =  0.007421;
-    luma_filter[18] =  0.017864;
-    luma_filter[19] =  0.023157;
-    luma_filter[20] =  0.014057;
-    luma_filter[21] = -0.014860;
-    luma_filter[22] = -0.060518;
-    luma_filter[23] = -0.109069;
-    luma_filter[24] = -0.137660;
-    luma_filter[25] = -0.120422;
-    luma_filter[26] = -0.037190;
-    luma_filter[27] =  0.117904;
-    luma_filter[28] =  0.331211;
-    luma_filter[29] =  0.570083;
-    luma_filter[30] =  0.789665;
-    luma_filter[31] =  0.944285;
-    luma_filter[32] =  1.000000;
+    luma_filter[0] = 0.003749;
+    luma_filter[1] = 0.005688;
+    luma_filter[2] = 0.005514;
+    luma_filter[3] = 0.002271;
+    luma_filter[4] = -0.003574;
+    luma_filter[5] = -0.010067;
+    luma_filter[6] = -0.014482;
+    luma_filter[7] = -0.014546;
+    luma_filter[8] = -0.009633;
+    luma_filter[9] = -0.001294;
+    luma_filter[10] = 0.007235;
+    luma_filter[11] = 0.012463;
+    luma_filter[12] = 0.012407;
+    luma_filter[13] = 0.007825;
+    luma_filter[14] = 0.002176;
+    luma_filter[15] = 0.000071;
+    luma_filter[16] = 0.004738;
+    luma_filter[17] = 0.015596;
+    luma_filter[18] = 0.027241;
+    luma_filter[19] = 0.030741;
+    luma_filter[20] = 0.017231;
+    luma_filter[21] = -0.017284;
+    luma_filter[22] = -0.067791;
+    luma_filter[23] = -0.118782;
+    luma_filter[24] = -0.146685;
+    luma_filter[25] = -0.126134;
+    luma_filter[26] = -0.038429;
+    luma_filter[27] = 0.120535;
+    luma_filter[28] = 0.335810;
+    luma_filter[29] = 0.574443;
+    luma_filter[30] = 0.792311;
+    luma_filter[31] = 0.945069;
+    luma_filter[32] = 1.000000;
+
 #endif
   } else {
     taps = 24;
@@ -118,32 +123,32 @@ vec4 hs_main() {
 #if FILTER_DEBUG
     int i;
     for (i = 0; i <= taps; i++)
-      luma_filter[i] = luma_tap(i, taps, 1.8, 0.19);
+      luma_filter[i] = luma_tap(i, taps, 3.0, 0.175 / 256.0 * 320.0);
 #else
-    luma_filter[0] = 0.008568;
-    luma_filter[1] = 0.008540;
-    luma_filter[2] = 0.004743;
-    luma_filter[3] = -0.000226;
-    luma_filter[4] = -0.002539;
-    luma_filter[5] = -0.000230;
-    luma_filter[6] = 0.004667;
-    luma_filter[7] = 0.006957;
-    luma_filter[8] = 0.002051;
-    luma_filter[9] = -0.009846;
-    luma_filter[10] = -0.022532;
-    luma_filter[11] = -0.027395;
-    luma_filter[12] = -0.020089;
-    luma_filter[13] = -0.005647;
-    luma_filter[14] = 0.002711;
-    luma_filter[15] = -0.007709;
-    luma_filter[16] = -0.036986;
-    luma_filter[17] = -0.064904;
-    luma_filter[18] = -0.054586;
-    luma_filter[19] = 0.031492;
-    luma_filter[20] = 0.209726;
-    luma_filter[21] = 0.459438;
-    luma_filter[22] = 0.722980;
-    luma_filter[23] = 0.924503;
+    luma_filter[0] = 0.005514;
+    luma_filter[1] = 0.001000;
+    luma_filter[2] = -0.006905;
+    luma_filter[3] = -0.013718;
+    luma_filter[4] = -0.014546;
+    luma_filter[5] = -0.007763;
+    luma_filter[6] = 0.003180;
+    luma_filter[7] = 0.011615;
+    luma_filter[8] = 0.012407;
+    luma_filter[9] = 0.006335;
+    luma_filter[10] = 0.000414;
+    luma_filter[11] = 0.002886;
+    luma_filter[12] = 0.015596;
+    luma_filter[13] = 0.029262;
+    luma_filter[14] = 0.026533;
+    luma_filter[15] = -0.006779;
+    luma_filter[16] = -0.067791;
+    luma_filter[17] = -0.128944;
+    luma_filter[18] = -0.143894;
+    luma_filter[19] = -0.067184;
+    luma_filter[20] = 0.120535;
+    luma_filter[21] = 0.394886;
+    luma_filter[22] = 0.688883;
+    luma_filter[23] = 0.915073;
     luma_filter[24] = 1.000000;
 #endif
   }
@@ -155,31 +160,31 @@ vec4 hs_main() {
       chroma_filter[i] = chroma_tap(i, 24, 0.22, 0.42, 0.277, 0.0835, 0.00694);
   }
 #else
-  chroma_filter[0] = 0.000044;
-  chroma_filter[1] = 0.000002;
-  chroma_filter[2] = -0.000137;
-  chroma_filter[3] = -0.000411;
-  chroma_filter[4] = -0.000870;
-  chroma_filter[5] = -0.001557;
-  chroma_filter[6] = -0.002488;
-  chroma_filter[7] = -0.003624;
-  chroma_filter[8] = -0.004847;
-  chroma_filter[9] = -0.005945;
-  chroma_filter[10] = -0.006608;
-  chroma_filter[11] = -0.006442;
-  chroma_filter[12] = -0.005006;
-  chroma_filter[13] = -0.001868;
-  chroma_filter[14] = 0.003324;
-  chroma_filter[15] = 0.010771;
-  chroma_filter[16] = 0.020453;
-  chroma_filter[17] = 0.032083;
-  chroma_filter[18] = 0.045100;
-  chroma_filter[19] = 0.058694;
-  chroma_filter[20] = 0.071876;
-  chroma_filter[21] = 0.083585;
-  chroma_filter[22] = 0.092809;
-  chroma_filter[23] = 0.098712;
-  chroma_filter[24] = 0.100744;
+  chroma_filter[0] =  0.000440;
+  chroma_filter[1] =  0.000021;
+  chroma_filter[2] = -0.001373;
+  chroma_filter[3] = -0.004115;
+  chroma_filter[4] = -0.008701;
+  chroma_filter[5] = -0.015572;
+  chroma_filter[6] = -0.024881;
+  chroma_filter[7] = -0.036239;
+  chroma_filter[8] = -0.048470;
+  chroma_filter[9] = -0.059452;
+  chroma_filter[10] = -0.066080;
+  chroma_filter[11] = -0.064418;
+  chroma_filter[12] = -0.050060;
+  chroma_filter[13] = -0.018684;
+  chroma_filter[14] =  0.033242;
+  chroma_filter[15] =  0.107715;
+  chroma_filter[16] =  0.204530;
+  chroma_filter[17] =  0.320833;
+  chroma_filter[18] =  0.451001;
+  chroma_filter[19] =  0.586937;
+  chroma_filter[20] =  0.718761;
+  chroma_filter[21] =  0.835852;
+  chroma_filter[22] =  0.928091;
+  chroma_filter[23] =  0.987122;
+  chroma_filter[24] =  1.007440;
 #endif
 
   float res = Scale * auto_res;
