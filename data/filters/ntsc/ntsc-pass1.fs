@@ -62,7 +62,7 @@ vec4 hs_main() {
   if (MergeFields) {
     float chroma_phase2;
     if (Mode == MODE_ATARI)
-      chroma_phase2 = 0.0;
+      chroma_phase2 = PI / 8.0;
     else if (Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE)
       chroma_phase2 = 13.0 * PI / 15.0;
     else if (Mode == MODE_PC_ENGINE || Mode == MODE_N64_PSX)
@@ -88,7 +88,7 @@ vec4 hs_main() {
 
   float chroma_phase;
   if (Mode == MODE_ATARI)
-    chroma_phase = 0.0;
+    chroma_phase = PI / 8.0;
   else if (Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE)
     chroma_phase = 13.0 * PI / 15.0;
   else if (Mode == MODE_PC_ENGINE || Mode == MODE_N64_PSX)
