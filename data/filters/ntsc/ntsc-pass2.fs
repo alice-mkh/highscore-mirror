@@ -194,6 +194,7 @@ vec4 hs_main() {
     signal.x = mix(signal.x, clamp(signal.x, min(min(min(a,b),min(c,d)),e), max(max(max(a,b),max(c,d)),e)), AntiRinging);
   }
 
+  signal.x = clamp(signal.x, 0.0, 1.0);
   signal.x = pow(signal.x, 1.0/Gamma);
   signal.x = clamp(signal.x, -1.0, 1.0);
 
