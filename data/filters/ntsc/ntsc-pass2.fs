@@ -163,25 +163,23 @@ vec4 hs_main() {
   vec2 one_x = 0.25*u_originalSize.zz / auto_res;
   vec3 signal = vec3(0.0);
 
-  float offset = 0.0; int i = 0; float j = 0.0;
+  int i = 0;
   vec3 wsum = vec3(0.0);
-  vec3 sums = wsum;
   vec3 tmp  = wsum;
 
-  vec3 dx = vec3(one_x.x, one_x.y, 0.0); vec3 dx1 = dx;
+  vec3 dx = vec3(one_x.x, one_x.y, 0.0);
+  vec3 dx1 = dx;
 
-  float iloop = min(float(TAPS), float(TAPS));
-  int loopstart = TAPS - int(iloop);
+  float iloop = float(TAPS);
 
-  for (i = loopstart; i < TAPS; i++) {
-    offset = float(i-loopstart); j = offset + 1.0; dx1.xy = (offset - iloop)*dx.xy;
-    sums = fetch_offset(dx1);
+  for (i = 0; i < TAPS; i++) {
+    dx1.xy = float(i - TAPS)*dx.xy;
     tmp = vec3(luma_filter[i], vec2(chroma_filter[i]));
     wsum = wsum + tmp;
-    signal += sums * tmp;
+    signal += fetch_offset(dx1) * tmp;
   }
 
-  tmp = vec3(luma_filter[TAPS], chroma_filter[TAPS], chroma_filter[TAPS]);
+  tmp = vec3(luma_filter[TAPS], vec2(chroma_filter[TAPS]));
   wsum = wsum + wsum + tmp;
   signal += texture(u_source, v_texCoord).xyz * tmp;
   signal = signal / wsum;
