@@ -184,7 +184,6 @@ vec3 process_field(float multiplier, float offset, float scanlineOffset) {
   vec2 i = floor(pos*u_originalSize.xy) + 0.5;
   float f = ogl2.y - i.y;
   pos.y = (i.y + 4.0*f*f*f)*ps.y; // smooth
-  pos.x = mix(pos.x, i.x*ps.x, 0.2);
 
   // Vignette
   float x = 0.0;
