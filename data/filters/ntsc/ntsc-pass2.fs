@@ -15,12 +15,7 @@ in float auto_res;
 
 #define TAPS 24
 
-vec3 fetch_offset2(vec2 dx) {
-  return texture(u_source, v_texCoord + dx).xyz +
-         texture(u_source, v_texCoord - dx).xyz;
-}
-
-vec3 fetch_offset3(vec3 dx) {
+vec3 fetch_offset(vec3 dx) {
   return vec3(texture(u_source, v_texCoord + dx.xz).x +
               texture(u_source, v_texCoord - dx.xz).x,
               texture(u_source, v_texCoord + dx.yz).yz +
@@ -179,7 +174,7 @@ vec4 hs_main() {
 
   for (i = loopstart; i < TAPS; i++) {
     offset = float(i-loopstart); j = offset + 1.0; dx1.xy = (offset - iloop)*dx.xy;
-    sums = fetch_offset3(dx1);
+    sums = fetch_offset(dx1);
     tmp = vec3(luma_filter[i], vec2(chroma_filter[i]));
     wsum = wsum + tmp;
     signal += sums * tmp;
