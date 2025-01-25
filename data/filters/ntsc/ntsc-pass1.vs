@@ -1,7 +1,6 @@
 // NTSC-Adaptive
 // based on Themaister's NTSC shader
 
-uniform float Scale;       // 1.0, goes from 0.2 to 2.5
 uniform float Saturation;  // 1.0
 uniform float Brightness;  // 1.0
 uniform float Artifacting; // 0.0 for S-Video, 1.0 for composite, 2.0 for RF
@@ -19,7 +18,7 @@ void hs_main() {
   else
     auto_res = 1.0;
 
-  float res = min(Scale * auto_res, 1.0);
+  float res = min(auto_res, 1.0);
   vec2 scale = u_outputSize.xy * u_sourceSize.zw;
 
   pix_no = v_texCoord * u_originalSize.xy * vec2(res, res/auto_res) * scale;

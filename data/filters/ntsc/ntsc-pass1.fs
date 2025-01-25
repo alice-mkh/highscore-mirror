@@ -1,7 +1,6 @@
 // NTSC-Adaptive
 // based on Themaister's NTSC shader
 
-uniform float Scale;   // 1.0, goes from 0.2 to 2.5
 uniform float Gamma;   // 1.0
 uniform int Mode;
 uniform bool MergeFields;
@@ -31,8 +30,6 @@ vec3 rgb2yiq(vec3 col) {
 }
 
 vec4 hs_main() {
-  float res = Scale * auto_res;
-
   vec3 col = texture(u_source, v_texCoord).rgb;
 
   vec3 yiq = rgb2yiq(col);
@@ -76,8 +73,8 @@ vec4 hs_main() {
     yiq2 *= mix_mat; // Cross-talk.
     yiq2.yz *= vec2(i_mod2, q_mod2); // Demodulate.
 
-    if (res > 1.025) {
-      mod_phase2 = chroma_phase2 + pix_no.x * chroma_mod_freq * res;
+    if (auto_res > 1.025) {
+      mod_phase2 = chroma_phase2 + pix_no.x * chroma_mod_freq * auto_res;
       i_mod2 = cos(mod_phase2);
       q_mod2 = sin(mod_phase2);
       yiqs.yz *= vec2(i_mod2, q_mod2); // Modulate.
@@ -106,8 +103,8 @@ vec4 hs_main() {
   yiq *= mix_mat; // Cross-talk.
   yiq.yz *= vec2(i_mod, q_mod); // Demodulate.
 
-  if (res > 1.025) {
-    mod_phase = chroma_phase + pix_no.x * chroma_mod_freq * res;
+  if (auto_res > 1.025) {
+    mod_phase = chroma_phase + pix_no.x * chroma_mod_freq * auto_res;
     i_mod = cos(mod_phase);
     q_mod = sin(mod_phase);
     yiqz.yz *= vec2(i_mod, q_mod); // Modulate.

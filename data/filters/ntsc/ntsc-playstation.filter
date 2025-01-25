@@ -15,7 +15,6 @@ Format=rgba16f
 Modulo=2
 Vertex=ntsc-pass1.vs
 Fragment=ntsc-pass1.fs
-Uniform Scale=1.0
 Uniform Mode=6
 Uniform MergeFields=true
 Uniform MergeFieldsStrength=0.5
