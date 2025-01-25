@@ -2,6 +2,7 @@
 // based on Themaister's NTSC shader
 
 uniform float AntiRinging; // 0.5, goes from 0.0 to 1.0
+uniform float Gamma;       // 1.0, goes from 0.25 to 2.5
 
 in float auto_res;
 
@@ -22,14 +23,14 @@ vec3 fetch_offset(vec3 dx) {
               texture(u_source, v_texCoord - dx.yz).yz);
 }
 
-const mat3 yiq_mat = mat3(
-  0.2989, 0.5870, 0.1140,
-  0.5959, -0.2744, -0.3216,
-  0.2115, -0.5229, 0.3114
+const mat3 yiq2rgb_mat = mat3(
+  1.0, 0.956, 0.6210,
+  1.0, -0.2720, -0.6474,
+  1.0, -1.1060, 1.7046
 );
 
-vec3 rgb2yiq(vec3 col) {
-  return col * yiq_mat;
+vec3 yiq2rgb(vec3 yiq) {
+  return yiq * yiq2rgb_mat;
 }
 
 #if FILTER_DEBUG
@@ -195,10 +196,10 @@ vec4 hs_main() {
     signal.x = mix(signal.x, clamp(signal.x, min(min(min(a,b),min(c,d)),e), max(max(max(a,b),max(c,d)),e)), AntiRinging);
   }
 
-  vec3 orig = rgb2yiq(texture(u_original, v_texCoord).rgb);
-
+  signal.x = pow(signal.x, 1.0/Gamma);
   signal.x = clamp(signal.x, -1.0, 1.0);
-  vec3 rgb = signal;
 
-  return vec4(rgb, orig.x);
+  vec3 rgb = yiq2rgb(signal);
+
+  return vec4(rgb, 1.0);
 }

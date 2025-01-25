@@ -5,7 +5,7 @@ InternalName=NTSC
 Authors=Themaister;
 License=GPL-3.0-only
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;
-Passes=3
+Passes=2
 
 [Pass 1]
 Width=400%
@@ -33,14 +33,4 @@ Format=rgba16f
 Vertex=ntsc-pass2.vs
 Fragment=ntsc-pass2.fs
 Uniform AntiRinging=0.0
-
-[Pass 3]
-Width=100%
-Height=100%
-Filter=linear
-Wrap=border
-Vertex=ntsc-pass3.vs
-Fragment=ntsc-pass3.fs
-Uniform Sharpness=2.0
-Uniform SharpnessShape=0.75
 Uniform Gamma=1.0
