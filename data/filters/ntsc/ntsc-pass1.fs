@@ -4,8 +4,6 @@
 uniform float Scale;   // 1.0, goes from 0.2 to 2.5
 uniform float Gamma;   // 1.0
 uniform int Mode;
-uniform float Rainbow; // 0.0, goes from -1.0 to 1.0
-uniform int Taps;      // 32, goes from 6 to 32
 uniform bool MergeFields;
 uniform float MergeFieldsStrength;
 
@@ -34,7 +32,6 @@ vec3 rgb2yiq(vec3 col) {
 
 vec4 hs_main() {
   float res = Scale * auto_res;
-  float tap_compensate = 1.0 + step(float(Taps), 15.5);
 
   vec3 col = texture(u_source, v_texCoord).rgb;
 
@@ -72,7 +69,7 @@ vec4 hs_main() {
     else
       chroma_phase2 = 0.6667 * PI * (mod(pix_no.y, 3.0) + mod(float(u_phase + 1), 2.));
 
-    float mod_phase2 = chroma_phase2 + pix_no.x * chroma_mod_freq * tap_compensate;
+    float mod_phase2 = chroma_phase2 + pix_no.x * chroma_mod_freq;
     float i_mod2 = cos(mod_phase2);
     float q_mod2 = sin(mod_phase2);
     yiq2.yz *= vec2(i_mod2, q_mod2); // Modulate.
@@ -80,7 +77,7 @@ vec4 hs_main() {
     yiq2.yz *= vec2(i_mod2, q_mod2); // Demodulate.
 
     if (res > 1.025) {
-      mod_phase2 = chroma_phase2 + pix_no.x * chroma_mod_freq * res * tap_compensate;
+      mod_phase2 = chroma_phase2 + pix_no.x * chroma_mod_freq * res;
       i_mod2 = cos(mod_phase2);
       q_mod2 = sin(mod_phase2);
       yiqs.yz *= vec2(i_mod2, q_mod2); // Modulate.
@@ -100,7 +97,7 @@ vec4 hs_main() {
   else
     chroma_phase = 0.6667 * PI * (mod(pix_no.y, 3.0) + float(u_phase));
 
-  float mod_phase = chroma_phase + pix_no.x * chroma_mod_freq * tap_compensate;
+  float mod_phase = chroma_phase + pix_no.x * chroma_mod_freq;
 
   float i_mod = cos(mod_phase);
   float q_mod = sin(mod_phase);
@@ -110,7 +107,7 @@ vec4 hs_main() {
   yiq.yz *= vec2(i_mod, q_mod); // Demodulate.
 
   if (res > 1.025) {
-    mod_phase = chroma_phase + pix_no.x * chroma_mod_freq * res * tap_compensate;
+    mod_phase = chroma_phase + pix_no.x * chroma_mod_freq * res;
     i_mod = cos(mod_phase);
     q_mod = sin(mod_phase);
     yiqz.yz *= vec2(i_mod, q_mod); // Modulate.

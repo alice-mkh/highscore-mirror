@@ -1,28 +1,19 @@
 // NTSC-Adaptive
 // based on Themaister's NTSC shader
 
-uniform float Scale;       // 1.0, goes from 0.2 to 2.5
-uniform int Taps;          // 32, goes from 6 to 32
-uniform float ChromaScaling; // 1.0, goes from 0.2 to 4.0
 uniform float AntiRinging; // 0.5, goes from 0.0 to 1.0
-uniform int Mode;
 
 in float auto_res;
 
 #define PI 3.14159265
-
-#define MODE_ATARI 1
-#define MODE_SEGA_8BIT 2
-#define MODE_MEGA_DRIVE 3
-#define MODE_NINTENDO 4
-#define MODE_PC_ENGINE 5
-#define MODE_N64_PSX 6
 
 // For performance reasons, the luma and chroma filter tap values are precomputed
 // Set FILTER_DEBUG to 1 to compute them dynamically, then they can be tweaked.
 // Once done, adjust tools/generate-ntsc-filters.py, run it, copy the output
 // into the shader and set it back to 0
 #define FILTER_DEBUG 0
+
+#define TAPS 24
 
 vec3 fetch_offset2(vec2 dx) {
   return texture(u_source, v_texCoord + dx).xyz +
@@ -70,85 +61,71 @@ float chroma_tap(int i, int taps, float a0, float a1, float a2, float a3, float 
 #endif
 
 vec4 hs_main() {
-  int taps;
-  float luma_filter[33];
-  float chroma_filter[25];
+  float luma_filter[TAPS + 1];
+  float chroma_filter[TAPS + 1];
 
-  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE || Mode == MODE_N64_PSX) {
-    taps = 32;
-
+  if (u_originalSize.x * auto_res > 288.0) {
 #if FILTER_DEBUG
     int i;
-    for (i = 0; i <= taps; i++)
-      luma_filter[i] = luma_tap(i, taps, 3.0, 0.175);
+    for (i = 0; i <= TAPS; i++)
+      luma_filter[i] = luma_tap(i, TAPS, 3.0, 0.155);
 #else
-    luma_filter[0] = 0.003749;
-    luma_filter[1] = 0.005688;
-    luma_filter[2] = 0.005514;
-    luma_filter[3] = 0.002271;
-    luma_filter[4] = -0.003574;
-    luma_filter[5] = -0.010067;
-    luma_filter[6] = -0.014482;
-    luma_filter[7] = -0.014546;
-    luma_filter[8] = -0.009633;
-    luma_filter[9] = -0.001294;
-    luma_filter[10] = 0.007235;
-    luma_filter[11] = 0.012463;
-    luma_filter[12] = 0.012407;
-    luma_filter[13] = 0.007825;
-    luma_filter[14] = 0.002176;
-    luma_filter[15] = 0.000071;
-    luma_filter[16] = 0.004738;
-    luma_filter[17] = 0.015596;
-    luma_filter[18] = 0.027241;
-    luma_filter[19] = 0.030741;
-    luma_filter[20] = 0.017231;
-    luma_filter[21] = -0.017284;
-    luma_filter[22] = -0.067791;
-    luma_filter[23] = -0.118782;
-    luma_filter[24] = -0.146685;
-    luma_filter[25] = -0.126134;
-    luma_filter[26] = -0.038429;
-    luma_filter[27] = 0.120535;
-    luma_filter[28] = 0.335810;
-    luma_filter[29] = 0.574443;
-    luma_filter[30] = 0.792311;
-    luma_filter[31] = 0.945069;
-    luma_filter[32] = 1.000000;
-
+    luma_filter[0] = 0.011586;
+    luma_filter[1] = 0.013062;
+    luma_filter[2] = 0.010450;
+    luma_filter[3] = 0.005436;
+    luma_filter[4] = 0.001022;
+    luma_filter[5] = 0.000347;
+    luma_filter[6] = 0.005221;
+    luma_filter[7] = 0.014882;
+    luma_filter[8] = 0.025551;
+    luma_filter[9] = 0.031138;
+    luma_filter[10] = 0.025098;
+    luma_filter[11] = 0.003026;
+    luma_filter[12] = -0.034782;
+    luma_filter[13] = -0.081697;
+    luma_filter[14] = -0.124791;
+    luma_filter[15] = -0.146883;
+    luma_filter[16] = -0.130341;
+    luma_filter[17] = -0.061800;
+    luma_filter[18] = 0.063408;
+    luma_filter[19] = 0.238410;
+    luma_filter[20] = 0.444513;
+    luma_filter[21] = 0.653831;
+    luma_filter[22] = 0.834413;
+    luma_filter[23] = 0.956732;
+    luma_filter[24] = 1.000000;
 #endif
   } else {
-    taps = 24;
-
 #if FILTER_DEBUG
     int i;
-    for (i = 0; i <= taps; i++)
-      luma_filter[i] = luma_tap(i, taps, 3.0, 0.175 / 256.0 * 320.0);
+    for (i = 0; i <= TAPS; i++)
+      luma_filter[i] = luma_tap(i, TAPS, 3.0, 0.155 / 256.0 * 320.0);
 #else
-    luma_filter[0] = 0.005514;
-    luma_filter[1] = 0.001000;
-    luma_filter[2] = -0.006905;
-    luma_filter[3] = -0.013718;
-    luma_filter[4] = -0.014546;
-    luma_filter[5] = -0.007763;
-    luma_filter[6] = 0.003180;
-    luma_filter[7] = 0.011615;
-    luma_filter[8] = 0.012407;
-    luma_filter[9] = 0.006335;
-    luma_filter[10] = 0.000414;
-    luma_filter[11] = 0.002886;
-    luma_filter[12] = 0.015596;
-    luma_filter[13] = 0.029262;
-    luma_filter[14] = 0.026533;
-    luma_filter[15] = -0.006779;
-    luma_filter[16] = -0.067791;
-    luma_filter[17] = -0.128944;
-    luma_filter[18] = -0.143894;
-    luma_filter[19] = -0.067184;
-    luma_filter[20] = 0.120535;
-    luma_filter[21] = 0.394886;
-    luma_filter[22] = 0.688883;
-    luma_filter[23] = 0.915073;
+    luma_filter[0] = -0.012371;
+    luma_filter[1] = -0.015146;
+    luma_filter[2] = -0.011907;
+    luma_filter[3] = -0.003540;
+    luma_filter[4] = 0.006146;
+    luma_filter[5] = 0.012362;
+    luma_filter[6] = 0.012202;
+    luma_filter[7] = 0.006764;
+    luma_filter[8] = 0.001022;
+    luma_filter[9] = 0.001024;
+    luma_filter[10] = 0.009621;
+    luma_filter[11] = 0.023097;
+    luma_filter[12] = 0.031138;
+    luma_filter[13] = 0.021169;
+    luma_filter[14] = -0.014168;
+    luma_filter[15] = -0.069726;
+    luma_filter[16] = -0.124791;
+    luma_filter[17] = -0.147002;
+    luma_filter[18] = -0.103110;
+    luma_filter[19] = 0.026959;
+    luma_filter[20] = 0.238410;
+    luma_filter[21] = 0.497767;
+    luma_filter[22] = 0.749695;
+    luma_filter[23] = 0.932953;
     luma_filter[24] = 1.000000;
 #endif
   }
@@ -156,8 +133,8 @@ vec4 hs_main() {
 #if FILTER_DEBUG
   {
     int i;
-    for (i = 0; i <= 24; i++)
-      chroma_filter[i] = chroma_tap(i, 24, 0.22, 0.42, 0.277, 0.0835, 0.00694);
+    for (i = 0; i <= TAPS; i++)
+      chroma_filter[i] = chroma_tap(i, TAPS, 0.22, 0.42, 0.277, 0.0835, 0.00694);
   }
 #else
   chroma_filter[0] =  0.000440;
@@ -187,60 +164,34 @@ vec4 hs_main() {
   chroma_filter[24] =  1.007440;
 #endif
 
-  float res = Scale * auto_res;
-  vec2 one_x = 0.25*u_originalSize.zz / res;
+  vec2 one_x = 0.25*u_originalSize.zz / auto_res;
   vec3 signal = vec3(0.0);
 
-  float offset = 0.0; float tf = 0.0; int i = 0; float j = 0.0;
+  float offset = 0.0; int i = 0; float j = 0.0;
   vec3 wsum = vec3(0.0);
   vec3 sums = wsum;
   vec3 tmp  = wsum;
 
-  if (Mode == MODE_ATARI || Mode == MODE_SEGA_8BIT || Mode == MODE_MEGA_DRIVE || Mode == MODE_N64_PSX) {
-    vec2 dx = vec2(one_x.x, 0.0); vec2 dx1 = dx;
-    float iloop = max(float(Taps), 8.0);
-    int loopstart = taps - int(iloop);
+  vec3 dx = vec3(one_x.x, one_x.y, 0.0); vec3 dx1 = dx;
 
-    float ltap = float(Taps) + 1.0;
-    float cs_sub = iloop - iloop / ChromaScaling / 2.0;
-    float ctap = 0.0;
+  float iloop = min(float(TAPS), float(TAPS));
+  int loopstart = TAPS - int(iloop);
 
-    for (i = loopstart; i < 32; i++) {
-      offset = float(i-loopstart); j = offset + 1.0; dx1 = (offset - iloop)*dx;
-      sums = fetch_offset2(dx1); ctap = max(j-cs_sub, 0.0);
-      tmp = vec3(luma_filter[i], vec2(ctap));
-      wsum = wsum + tmp;
-      signal += sums * tmp;
-    }
-
-    ctap = ltap - cs_sub;
-    tmp = vec3(luma_filter[taps], vec2(ctap));
-    wsum = wsum + wsum + tmp;
-    signal += texture(u_source, v_texCoord).xyz * tmp;
-    signal = signal / wsum;
-  } else {
-    one_x.y = one_x.y/ChromaScaling;
-    vec3 dx = vec3(one_x.x, one_x.y, 0.0); vec3 dx1 = dx;
-
-    float iloop = min(float(Taps), float(taps));
-    int loopstart = int(24.0 - iloop);
-
-    for (i = loopstart; i < 24; i++) {
-      offset = float(i-loopstart); j = offset + 1.0; dx1.xy = (offset - iloop)*dx.xy;
-      sums = fetch_offset3(dx1);
-      tmp = vec3(luma_filter[i], vec2(chroma_filter[i]));
-      wsum = wsum + tmp;
-      signal += sums * tmp;
-    }
-
-    tmp = vec3(luma_filter[taps], chroma_filter[taps], chroma_filter[taps]);
-    wsum = wsum + wsum + tmp;
-    signal += texture(u_source, v_texCoord).xyz * tmp;
-    signal = signal / wsum;
+  for (i = loopstart; i < TAPS; i++) {
+    offset = float(i-loopstart); j = offset + 1.0; dx1.xy = (offset - iloop)*dx.xy;
+    sums = fetch_offset3(dx1);
+    tmp = vec3(luma_filter[i], vec2(chroma_filter[i]));
+    wsum = wsum + tmp;
+    signal += sums * tmp;
   }
 
+  tmp = vec3(luma_filter[TAPS], chroma_filter[TAPS], chroma_filter[TAPS]);
+  wsum = wsum + wsum + tmp;
+  signal += texture(u_source, v_texCoord).xyz * tmp;
+  signal = signal / wsum;
+
   if (AntiRinging > 0.05) {
-    vec2 dx = vec2(u_originalSize.z / min(res, 1.0), 0.0);
+    vec2 dx = vec2(u_originalSize.z / min(auto_res, 1.0), 0.0);
     float a = texture(u_source, v_texCoord - 1.5*dx).a;
     float b = texture(u_source, v_texCoord - 0.5*dx).a;
     float c = texture(u_source, v_texCoord + 1.5*dx).a;

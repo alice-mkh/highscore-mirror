@@ -21,17 +21,17 @@ def chroma_tap(i: int, taps: int, a0: float, a1: float, a2: float, a3: float, a4
           a3 * cos(6.0 * pi * x) +
           a4 * cos(8.0 * pi * x))
 
-LUMA_TAPS_320 = 32
+LUMA_TAPS_320 = 24
 LUMA_TAPS_256 = 24
 CHROMA_TAPS = 24
 
 for i in range(0, LUMA_TAPS_320 + 1):
-    print('    luma_filter[{}] = {:6f};'.format(i, luma_tap(i, LUMA_TAPS_320, 3.0, 0.175)))
+    print('    luma_filter[{}] = {:6f};'.format(i, luma_tap(i, LUMA_TAPS_320, 3.0, 0.155)))
 
 print()
 
 for i in range(0, LUMA_TAPS_256 + 1):
-    print('    luma_filter[{}] = {:6f};'.format(i, luma_tap(i, LUMA_TAPS_256, 3.0, 0.175 / 256.0 * 320.0)))
+    print('    luma_filter[{}] = {:6f};'.format(i, luma_tap(i, LUMA_TAPS_256, 3.0, 0.155 / 256.0 * 320.0)))
 
 print()
 
