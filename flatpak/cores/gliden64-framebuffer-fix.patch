@@ -3,6 +3,7 @@ From: Alice Mikhaylenko <alicem@gnome.org>
 Date: Wed, 11 Sep 2024 18:01:28 +0400
 Subject: [PATCH] FrameBuffer: Don't delete default framebuffer
 
+See https://github.com/gonetz/GLideN64/issues/2803#issuecomment-2343761945
 ---
  src/FrameBuffer.cpp | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
