@@ -69,11 +69,3 @@ game-cover .empty {
 .sidebar-button {
   opacity: .7;
 }
-
-/* Temporary for legibility reasons */
-toast {
-  background: rgb(from #505053 r g b / 95%);
-  color: white;
-  box-shadow: 0 1px 3px 1px RGB(0 0 6 / 7%),
-              0 2px 6px 2px RGB(0 0 6 / 3%);
-}
