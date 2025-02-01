@@ -5,6 +5,6 @@ public class Highscore.PcEngine.ScreenSet : Highscore.ScreenSet {
         if (region == PAL)
             return PAL;
 
-        return NTSC_PC_ENGINE;
+        return NTSC;
     }
 }

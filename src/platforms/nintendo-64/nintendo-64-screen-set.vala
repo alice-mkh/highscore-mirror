@@ -5,6 +5,6 @@ public class Highscore.Nintendo64.ScreenSet : Highscore.ScreenSet {
         if (region == PAL)
             return PAL;
 
-        return NTSC_NINTENDO_64;
+        return NTSC;
     }
 }

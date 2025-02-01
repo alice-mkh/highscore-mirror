@@ -4,11 +4,9 @@ public enum Highscore.ScreenType {
     UNKNOWN,
 
     // NTSC
+    NTSC,
     NTSC_ATARI,
     NTSC_NES,
-    NTSC_NINTENDO_64,
-    NTSC_PC_ENGINE,
-    NTSC_PLAYSTATION,
     NTSC_SEGA_8BIT,
     NTSC_MEGA_DRIVE,
     NTSC_SEGA_SATURN,
@@ -33,11 +31,18 @@ public enum Highscore.ScreenType {
     NEO_GEO_POCKET_COLOR,
     NINTENDO_DS;
 
-    private inline string wrap_ntsc (string name, bool enable_crt) {
-        if (enable_crt)
-            return @"interlace | ntsc-$name | crt-cyclon-ntsc";
+    private inline string wrap_ntsc (string? name, bool enable_crt) {
+        string ntsc;
+
+        if (name != null)
+            ntsc = @"ntsc-$name";
         else
-            return @"interlace | ntsc-$name | interlace-finalize | aann";
+            ntsc = "ntsc";
+
+        if (enable_crt)
+            return @"interlace | $ntsc | crt-cyclon-ntsc";
+        else
+            return @"interlace | $ntsc | interlace-finalize | aann";
     }
 
     private inline string wrap_pal (bool enable_crt) {
@@ -49,16 +54,12 @@ public enum Highscore.ScreenType {
 
     public string get_filter (bool enable_crt) {
         switch (this) {
+            case NTSC:
+                return wrap_ntsc (null, enable_crt);
             case NTSC_ATARI:
                 return wrap_ntsc ("atari", enable_crt);
             case NTSC_NES:
                 return wrap_ntsc ("nes", enable_crt);
-            case NTSC_NINTENDO_64:
-                return wrap_ntsc ("nintendo-64", enable_crt);
-            case NTSC_PC_ENGINE:
-                return wrap_ntsc ("pc-engine", enable_crt);
-            case NTSC_PLAYSTATION:
-                return wrap_ntsc ("playstation", enable_crt);
             case NTSC_SEGA_8BIT:
                 return wrap_ntsc ("sega-8bit", enable_crt);
             case NTSC_MEGA_DRIVE:
@@ -155,11 +156,9 @@ public enum Highscore.ScreenType {
         out float out_y
     ) {
         switch (this) {
+            case NTSC:
             case NTSC_ATARI:
             case NTSC_NES:
-            case NTSC_NINTENDO_64:
-            case NTSC_PC_ENGINE:
-            case NTSC_PLAYSTATION:
             case NTSC_SEGA_8BIT:
             case NTSC_MEGA_DRIVE:
             case NTSC_SEGA_SATURN:
