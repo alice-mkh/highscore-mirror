@@ -12,8 +12,7 @@ uniform int Mode;
 #define MODE_SEGA_SATURN 4
 #define MODE_NES 5
 #define MODE_SUPER_NES 6
-#define MODE_NINTENDO_64 7
-#define MODE_OTHER 8
+#define MODE_OTHER 7
 
 in mat3 mix_mat;
 in float auto_res;
@@ -64,8 +63,6 @@ vec4 hs_main() {
     chroma_phase = 2.0 * PI / 3.0 * (mod(pix_no.y, 3.0) + float(u_phase));
   else if (Mode == MODE_SUPER_NES)
     chroma_phase = 2.0 * PI / 3.0 * mod(pix_no.y, 3.0);
-  else if (Mode == MODE_NINTENDO_64)
-    chroma_phase = PI * mod(pix_no.y, 2.0);
   else
     chroma_phase = PI * (mod(pix_no.y, 2.0) + float(u_phase));
 

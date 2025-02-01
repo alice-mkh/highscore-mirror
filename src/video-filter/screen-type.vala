@@ -8,7 +8,6 @@ public enum Highscore.ScreenType {
     NTSC_ATARI,
     NTSC_NES,
     NTSC_SUPER_NES,
-    NTSC_NINTENDO_64,
     NTSC_SEGA_8BIT,
     NTSC_MEGA_DRIVE,
     NTSC_SEGA_SATURN,
@@ -64,8 +63,6 @@ public enum Highscore.ScreenType {
                 return wrap_ntsc ("nes", enable_crt);
             case NTSC_SUPER_NES:
                 return wrap_ntsc ("super-nes", enable_crt);
-            case NTSC_NINTENDO_64:
-                return wrap_ntsc ("nintendo-64", enable_crt);
             case NTSC_SEGA_8BIT:
                 return wrap_ntsc ("sega-8bit", enable_crt);
             case NTSC_MEGA_DRIVE:
@@ -166,7 +163,6 @@ public enum Highscore.ScreenType {
             case NTSC_ATARI:
             case NTSC_NES:
             case NTSC_SUPER_NES:
-            case NTSC_NINTENDO_64:
             case NTSC_SEGA_8BIT:
             case NTSC_MEGA_DRIVE:
             case NTSC_SEGA_SATURN:
