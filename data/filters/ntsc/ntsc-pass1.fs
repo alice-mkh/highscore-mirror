@@ -3,8 +3,6 @@
 
 uniform float Gamma;   // 1.0
 uniform int Mode;
-uniform bool MergeFields;
-uniform float MergeFieldsStrength;
 
 #define PI 3.14159265
 
@@ -54,37 +52,6 @@ vec4 hs_main() {
    vec3 yiqs = yiq;
    vec3 yiqz = yiq;
 
-  if (MergeFields) {
-    float chroma_phase2;
-    if (Mode == MODE_ATARI)
-      chroma_phase2 = PI / 8.0;
-    else if (Mode == MODE_SEGA_8BIT)
-      chroma_phase2 = PI / 2.0;
-    else if (Mode == MODE_MEGA_DRIVE)
-      chroma_phase2 = 13.0 * PI / 15.0;
-    else if (Mode == MODE_NES)
-      chroma_phase2 = 0.6667 * PI * (mod(pix_no.y, 3.0) + mod(float(u_phase + 1), 2.));
-    else if (Mode == MODE_SUPER_NES)
-      chroma_phase2 = 0.6667 * PI * mod(pix_no.y, 3.0);
-    else
-      chroma_phase2 = PI * (mod(pix_no.y, 2.0) + mod(float(u_phase + 1), 2.));
-
-    float mod_phase2 = chroma_phase2 + pix_no.x * chroma_mod_freq;
-    float i_mod2 = cos(mod_phase2);
-    float q_mod2 = sin(mod_phase2);
-    yiq2.yz *= vec2(i_mod2, q_mod2); // Modulate.
-    yiq2 *= mix_mat; // Cross-talk.
-    yiq2.yz *= vec2(i_mod2, q_mod2); // Demodulate.
-
-    if (auto_res > 1.025) {
-      mod_phase2 = chroma_phase2 + pix_no.x * chroma_mod_freq * auto_res;
-      i_mod2 = cos(mod_phase2);
-      q_mod2 = sin(mod_phase2);
-      yiqs.yz *= vec2(i_mod2, q_mod2); // Modulate.
-      yiq2.x = dot(yiqs, mix_mat[0]);  // Cross-talk.
-    }
-  }
-
   float chroma_phase;
   if (Mode == MODE_ATARI)
     chroma_phase = PI / 8.0;
@@ -93,9 +60,9 @@ vec4 hs_main() {
   else if (Mode == MODE_MEGA_DRIVE)
     chroma_phase = 13.0 * PI / 15.0;
   else if (Mode == MODE_NES)
-    chroma_phase = 0.6667 * PI * (mod(pix_no.y, 3.0) + float(u_phase));
+    chroma_phase = 2.0 * PI / 3.0 * (mod(pix_no.y, 3.0) + float(u_phase));
   else if (Mode == MODE_SUPER_NES)
-    chroma_phase = 0.6667 * PI * mod(pix_no.y, 3.0);
+    chroma_phase = 2.0 * PI / 3.0 * mod(pix_no.y, 3.0);
   else
     chroma_phase = PI * (mod(pix_no.y, 2.0) + float(u_phase));
 
@@ -115,8 +82,6 @@ vec4 hs_main() {
     yiqz.yz *= vec2(i_mod, q_mod); // Modulate.
     yiq.x = dot(yiqz, mix_mat[0]); // Cross-talk.
   }
-
-  yiq = MergeFields ? mix(yiq, yiq2, MergeFieldsStrength * 0.5) : yiq;
 
   return vec4(yiq, lum);
 }
