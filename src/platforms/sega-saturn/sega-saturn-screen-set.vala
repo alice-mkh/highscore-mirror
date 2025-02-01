@@ -2,9 +2,6 @@
 
 public class Highscore.SegaSaturn.ScreenSet : Highscore.ScreenSet {
     public override ScreenType get_screen_type (Hs.Region region) {
-        if (region == PAL)
-            return PAL;
-
         return NTSC_SEGA_SATURN;
     }
 }
