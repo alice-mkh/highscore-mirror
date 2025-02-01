@@ -5,6 +5,6 @@ public class Highscore.SuperNes.ScreenSet : Highscore.ScreenSet {
         if (region == PAL)
             return PAL;
 
-        return NTSC_NES;
+        return NTSC_SUPER_NES;
     }
 }
