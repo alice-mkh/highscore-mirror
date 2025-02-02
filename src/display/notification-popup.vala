@@ -33,9 +33,9 @@ public class Highscore.NotificationPopup : Adw.Bin {
 
         timeout_id = Timeout.add_once (TIMEOUT_MS, () => {
             timeout_id = 0;
-            dismissed ();
-
             hiding = true;
+
+            dismissed ();
         });
     }
 
@@ -49,10 +49,10 @@ public class Highscore.NotificationPopup : Adw.Bin {
     [GtkCallback]
     private void clicked_cb () {
         clear_timer ();
+        hiding = true;
+
         clicked ();
         dismissed ();
-
-        hiding = true;
     }
 
     [GtkCallback]
