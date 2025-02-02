@@ -3,8 +3,6 @@
   <schema id="app.drey.Highscore.game.platforms.game-boy-advance" path="/app/drey/Highscore/game/platforms/game-boy-advance/">
     <key name="backlight" type="b">
       <default>true</default>
-      <summary>Backlight</summary>
-      <description>Simulate a newer backlit Game Boy Advance model</description>
     </key>
   </schema>
 </schemalist>

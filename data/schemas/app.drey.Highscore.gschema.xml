@@ -3,68 +3,42 @@
   <schema id="app.drey.Highscore" path="/app/drey/Highscore/">
     <key name="library-dir" type="s">
       <default>''</default>
-      <summary>Library Directory</summary>
-      <description>The directory containing the game library.</description>
     </key>
     <key name="show-empty-platforms" type="b">
       <default>true</default>
-      <summary>Show Empty Platforms</summary>
-      <description>Whether to show platforms with no found games in the sidebar.</description>
     </key>
     <key name="pause-when-inactive" type="b">
       <default>true</default>
-      <summary>Pause When Inactive</summary>
-      <description>Whether to pause the game when the window is not focused.</description>
     </key>
     <key name="load-state-on-startup" type="b">
       <default>true</default>
-      <summary>Load State on Startup</summary>
-      <description>Whether to load the last save state when starting a game.</description>
     </key>
     <key name="autosave" type="b">
       <default>true</default>
-      <summary>Autosave</summary>
-      <description>Whether to automatically take a snapshot every few minutes.</description>
     </key>
     <key name="video-filter" type="s">
       <default>'antialiased'</default>
-      <summary>Video Filter</summary>
-      <description>The filter used for the games.</description>
     </key>
     <key name="enable-crt" type="b">
       <default>true</default>
-      <summary>Enable CRT</summary>
-      <description>Whether to simulate a CRT TV for home consoles.</description>
     </key>
     <key name="interframe-blending" type="b">
       <default>false</default>
-      <summary>Interframe Blending</summary>
-      <description>Whether to simulate screen ghosting for games that rely on it.</description>
     </key>
     <key name="touch-controls" type="b">
       <default>false</default>
-      <summary>Touch Controls</summary>
-      <description>Whether to enable touchscreen overlay controls.</description>
     </key>
     <key name="detecting-touch" type="b">
       <default>true</default>
-      <summary>Detecting Touch</summary>
-      <description>When set to true, the touch controls will automatically be enabled or disabled depending on what input is used.</description>
     </key>
     <key name="touch-feedback" type="b">
       <default>true</default>
-      <summary>Touch Feedback</summary>
-      <description>Whether to enable haptic feedback for overlay controls.</description>
     </key>
     <key name="gamepads" type="as">
       <default>[]</default>
-      <summary>Gamepads</summary>
-      <description>List of gamepads.</description>
     </key>
     <key name="controllers" type="as">
       <default>[]</default>
-      <summary>Controllers</summary>
-      <description>Controllers for each player, as a string array. The possible values are: 'auto', 'none', 'keyboard' or a gamepad's guid</description>
     </key>
   </schema>
 </schemalist>

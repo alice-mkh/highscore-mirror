@@ -9,23 +9,15 @@
   <schema id="app.drey.Highscore.game.platforms.nintendo-64" path="/app/drey/Highscore/game/platforms/nintendo-64/">
     <key name="pak1" enum="app.drey.Highscore.platforms.nintendo-64.pak">
       <default>'none'</default>
-      <summary>Pak 1</summary>
-      <description>Determines which controller accessory to use for player 1.</description>
     </key>
     <key name="pak2" enum="app.drey.Highscore.platforms.nintendo-64.pak">
       <default>'none'</default>
-      <summary>Pak 2</summary>
-      <description>Determines which controller accessory to use for player 2.</description>
     </key>
     <key name="pak3" enum="app.drey.Highscore.platforms.nintendo-64.pak">
       <default>'none'</default>
-      <summary>Pak 3</summary>
-      <description>Determines which controller accessory to use for player 3.</description>
     </key>
     <key name="pak4" enum="app.drey.Highscore.platforms.nintendo-64.pak">
       <default>'none'</default>
-      <summary>Pak 4</summary>
-      <description>Determines which controller accessory to use for player 4.</description>
     </key>
   </schema>
 </schemalist>

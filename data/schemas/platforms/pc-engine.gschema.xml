@@ -3,8 +3,6 @@
   <schema id="app.drey.Highscore.game.platforms.pc-engine" path="/app/drey/Highscore/game/platforms/pc-engine/">
     <key name="six-button-controller" type="b">
       <default>false</default>
-      <summary>Use 6 Button Controller</summary>
-      <description>Whether to use 6 button or 2 button controller</description>
     </key>
   </schema>
 </schemalist>

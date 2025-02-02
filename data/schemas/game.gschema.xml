@@ -3,23 +3,15 @@
   <schema id="app.drey.Highscore.game" path="/app/drey/Highscore/game/">
     <key name="load-state-on-startup" type="b">
       <default>true</default>
-      <summary>Load State on Startup</summary>
-      <description>Whether to load the last save state when starting a game.</description>
     </key>
     <key name="video-filter" type="s">
       <default>''</default>
-      <summary>Video Filter</summary>
-      <description>The filter used for the games.</description>
     </key>
     <key name="enable-crt" type="b">
       <default>true</default>
-      <summary>Enable CRT</summary>
-      <description>Whether to simulate a CRT TV for home consoles.</description>
     </key>
     <key name="interframe-blending" type="b">
       <default>false</default>
-      <summary>Interframe Blending</summary>
-      <description>Whether to simulate screen ghosting for games that rely on it.</description>
     </key>
   </schema>
 </schemalist>

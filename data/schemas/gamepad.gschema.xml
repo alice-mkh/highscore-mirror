@@ -3,28 +3,18 @@
   <schema id="app.drey.Highscore.gamepad">
     <key name="name" type="s">
       <default>''</default>
-      <summary>Name</summary>
-      <description>Determines the gamepad's name.</description>
     </key>
     <key name="type" type="s">
       <default>'xbox-360'</default>
-      <summary>Gamepad Type</summary>
-      <description>Determines the gamepad layout and button labels.</description>
     </key>
     <key name="supports-mapping" type="b">
       <default>true</default>
-      <summary>Supports Mapping</summary>
-      <description>Whether the gamepad supports mapping.</description>
     </key>
     <key name="missing-controls" type="as">
       <default>[]</default>
-      <summary>Missing Controls</summary>
-      <description>Lists the controls missing from this gamepad.</description>
     </key>
     <key name="swap-select-cancel" type="b">
       <default>false</default>
-      <summary>Swap Select and Cancel</summary>
-      <description>Swap the select and cancel buttons. For example, with an XBox layout, use B as select and A as cancel</description>
     </key>
   </schema>
 </schemalist>

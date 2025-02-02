@@ -10,13 +10,9 @@
   <schema id="app.drey.Highscore.platforms.virtual-boy" path="/app/drey/Highscore/platforms/virtual-boy/">
     <key name="stereo-mode" enum="app.drey.Highscore.platforms.virtual-boy.stereo-mode">
       <default>'left-only'</default>
-      <summary>Stereo Mode</summary>
-      <description>Determines how to present the two Virtual Boy screens.</description>
     </key>
     <key name="gray-colors" type="b">
       <default>false</default>
-      <summary>Gray Colors</summary>
-      <description>Use gray instead of red when using left only, right only or side by side modes.</description>
     </key>
   </schema>
 </schemalist>

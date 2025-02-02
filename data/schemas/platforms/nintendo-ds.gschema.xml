@@ -16,28 +16,18 @@
   <schema id="app.drey.Highscore.game.platforms.nintendo-ds" path="/app/drey/Highscore/game/platforms/nintendo-ds/">
     <key name="layout-mode" enum="app.drey.Highscore.platforms.nintendo-ds.layout-mode">
       <default>'vertical'</default>
-      <summary>Layout Mode</summary>
-      <description>Determines how to present the two Nintendo DS screens.</description>
     </key>
     <key name="bottom-screen-left" type="b">
       <default>false</default>
-      <summary>Bottom Screen on the Left</summary>
-      <description>Show bottom screen on the left in side-by-side mode.</description>
     </key>
     <key name="show-bottom-screen" type="b">
       <default>false</default>
-      <summary>Show Bottom Screen</summary>
-      <description>Show bottom screen instead of the top one when using single screen mode.</description>
     </key>
     <key name="flipped" type="b">
       <default>false</default>
-      <summary>Flipped</summary>
-      <description>Whether to flip the screens when using book mode.</description>
     </key>
     <key name="ds-phat-colors" type="b">
       <default>false</default>
-      <summary>Original DS Colors</summary>
-      <description>Simulate colors from the original DS model</description>
     </key>
   </schema>
 </schemalist>

@@ -3,8 +3,6 @@
   <schema id="app.drey.Highscore.game.platforms.master-system" path="/app/drey/Highscore/game/platforms/master-system/">
     <key name="fm-audio" type="b">
       <default>true</default>
-      <summary>FM Audio</summary>
-      <description>Whether to enable FM audio</description>
     </key>
   </schema>
 </schemalist>
