@@ -37,7 +37,7 @@ public class Highscore.GamepadMapStickSection : Adw.Bin {
         var icon = new Gtk.Image.from_icon_name (icon_name) {
             pixel_size = 48,
         };
-        icon.add_css_class ("dim-label");
+        icon.add_css_class ("dimmed");
         box.append (icon);
 
         box.append (new Gtk.Label (label));

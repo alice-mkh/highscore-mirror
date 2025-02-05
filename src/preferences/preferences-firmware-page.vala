@@ -27,12 +27,12 @@ private class Highscore.PreferencesFirmwareRow : Adw.ActionRow {
     private void update_status () {
         if (installed) {
             status.label = _("Installed");
-            status.add_css_class ("dim-label");
+            status.add_css_class ("dimmed");
             status.remove_css_class ("error");
         } else {
             status.label = _("Missing");
             status.add_css_class ("error");
-            status.remove_css_class ("dim-label");
+            status.remove_css_class ("dimmed");
         }
     }
 }

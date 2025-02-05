@@ -300,7 +300,7 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
         );
 
         if (control_name == null)
-            prefix.add_css_class ("dim-label");
+            prefix.add_css_class ("dimmed");
 
         if (align == START)
             box.append (prefix);

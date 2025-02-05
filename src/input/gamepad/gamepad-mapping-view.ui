@@ -50,7 +50,7 @@
                 <property name="wrap">True</property>
                 <property name="wrap-mode">word-char</property>
                 <style>
-                  <class name="dim-label"/>
+                  <class name="dimmed"/>
                 </style>
               </object>
             </child>
@@ -60,7 +60,7 @@
                 <property name="wrap">True</property>
                 <property name="wrap-mode">word-char</property>
                 <style>
-                  <class name="dim-label"/>
+                  <class name="dimmed"/>
                 </style>
               </object>
             </child>
