@@ -300,6 +300,6 @@ public class Highscore.OverlayMenu : Adw.Bin {
         if (Adw.get_enable_animations (page_stack) || page_stack.transition_running)
             return;
 
-        trim_pages ();
+        Idle.add_once (trim_pages);
     }
 }
