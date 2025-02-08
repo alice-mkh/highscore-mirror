@@ -87,6 +87,9 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             );
         }
 
+        glGenFramebuffers (1, (GLuint[]) &framebuffer);
+        glGenTextures (1, (GLuint[]) &texture);
+
         return true;
     }
 
@@ -97,11 +100,6 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         window.set_size (this.width, this.height);
 
         glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
-
-        glGenFramebuffers (1, (GLuint[]) &framebuffer);
-        glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
-
-        glGenTextures (1, (GLuint[]) &texture);
         glBindTexture (GL_TEXTURE_2D, texture);
 
         glTexImage2D (
