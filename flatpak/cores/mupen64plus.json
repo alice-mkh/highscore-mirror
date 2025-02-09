@@ -5,7 +5,7 @@
         {
             "type" : "git",
             "url" : "https://github.com/alice-mkh/mupen64plus-highscore.git",
-            "branch" : "highscore"
+            "branch" : "wip/alice/parallel"
         }
     ],
     "modules": [
@@ -59,6 +59,34 @@
                 {
                     "type" : "patch",
                     "path" : "gliden64-framebuffer-fix.patch"
+                }
+            ]
+        },
+        {
+            "name" : "mupen64plus-rsp-parallel",
+            "buildsystem" : "cmake-ninja",
+            "config-opts": [
+                "-DCMAKE_BUILD_TYPE=Release"
+            ],
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://github.com/alice-mkh/parallel-rsp",
+                    "branch" : "highscore"
+                }
+            ]
+        },
+        {
+            "name" : "mupen64plus-video-parallel",
+            "buildsystem" : "cmake-ninja",
+            "config-opts": [
+                "-DCMAKE_BUILD_TYPE=Release"
+            ],
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://github.com/alice-mkh/parallel-rdp-standalone",
+                    "branch" : "highscore"
                 }
             ]
         }

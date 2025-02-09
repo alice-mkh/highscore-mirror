@@ -44,6 +44,17 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
         return renderer;
     }
 
+    public Hs.VulkanContext create_vulkan_context (uint32 version) {
+        var renderer = new VulkanRenderer (runner.video_buffer, version);
+
+//        renderer.set_dmabuf.connect (dmabuf => {
+//            runner.set_dmabuf (dmabuf);
+//        });
+
+        runner.set_renderer (renderer);
+        return renderer;
+    }
+
     public string get_cache_path () {
         return Path.build_filename (
             Environment.get_user_cache_dir (),

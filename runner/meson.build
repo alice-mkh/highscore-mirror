@@ -30,6 +30,9 @@ runner_sources = [
   'runner.vala',
   'runner-server.vala',
   'software-renderer.vala',
+  'vulkan-renderer.vala',
+  'vulkan-utils.c',
+  'vulkan-utils.vala',
 ]
 
 runner_deps = [
@@ -39,7 +42,9 @@ runner_deps = [
   gmodule,
   dependency('libpulse-simple'),
   dependency('sdl2'),
+  dependency('vulkan'),
   valac.find_library('posix'),
+  valac.find_library('sdl-ext', dirs: vapidir),
 ]
 
 runner_c_args = [
