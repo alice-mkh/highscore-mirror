@@ -93,6 +93,9 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void set_size (uint width, uint height) {
+        if ((int) width == this.width && (int) height == this.height)
+            return;
+
         this.width = (int) width;
         this.height = (int) height;
 
