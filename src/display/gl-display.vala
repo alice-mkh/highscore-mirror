@@ -676,7 +676,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 0, 0, frame.framebuffers[i].width, frame.framebuffers[i].height
             );
 
-            glClearColor (1.0f, 0.0f, 0.0f, 1.0f);
+            glClearColor (0.0f, 0.0f, 0.0f, 1.0f);
             glClear (GL_COLOR_BUFFER_BIT);
 
             element_buffer.draw ();
@@ -1252,8 +1252,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             var builder = new Gdk.GLTextureBuilder ();
             builder.context = context;
             builder.format = R8G8B8;
-            builder.width = last_width;
-            builder.height = last_height;
+            builder.width = dmabuf_texture.width;
+            builder.height = dmabuf_texture.height;
             builder.id = dmabuf_texture.get_id ();
 
             return builder.build (null, null);
