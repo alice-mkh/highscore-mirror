@@ -25,7 +25,7 @@ public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (jp_firmware);
 
-        var us_eu_firmware = new Firmware ("us/eu", "BIOS (North America/Europe)");
+        var us_eu_firmware = new Firmware ("us-eu", "BIOS (North America/Europe)");
 
         us_eu_firmware.filename = "saturn_bios_us_eu.bin";
 
@@ -49,7 +49,7 @@ public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
 
         if (id == "jp")
             yield proxy.set_bios_path (JP, file.get_path ());
-        if (id == "us/eu")
+        if (id == "us-eu")
             yield proxy.set_bios_path (US_EU, file.get_path ());
     }
 
@@ -60,7 +60,7 @@ public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
         case Hs.SegaSaturnBios.JP:
             return { get_firmware ("jp") };
         case Hs.SegaSaturnBios.US_EU:
-            return { get_firmware ("us/eu") };
+            return { get_firmware ("us-eu") };
         default:
             assert_not_reached ();
         }
