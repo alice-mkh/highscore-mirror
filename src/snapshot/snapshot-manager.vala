@@ -75,13 +75,16 @@ public class Highscore.SnapshotManager : Object {
                         var keys = snapshot.firmware_checksums.get_keys_as_array ();
                         if (keys.length == 0)
                             snapshot.set_incompatible ();
+
                         foreach (var k in keys) {
+                            var sums = snapshot.firmware_checksums[k];
                             var f = list.get_firmware (k);
-                            var sums = (Firmware.PossibleChecksum) snapshot.firmware_checksums[k];
+
                             if (f.get_md5sum () != sums.md5) {
                                 snapshot.set_incompatible ();
                                 break;
                             }
+
                             if (f.get_sha512sum () != sums.sha512) {
                                 snapshot.set_incompatible ();
                                 break;
