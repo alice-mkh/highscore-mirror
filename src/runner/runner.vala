@@ -465,6 +465,11 @@ public class Highscore.Runner : Object {
         if (platform_metadata != null)
             yield delegate.save_state (platform_metadata);
 
+        Firmware[] firmware = {};
+        var list = game.platform.firmware_list;
+        if (list != null)
+            firmware = yield list.get_used_firmware (this);
+
         snapshot.save_metadata (
             new DateTime.now (),
             core,
@@ -473,6 +478,7 @@ public class Highscore.Runner : Object {
             controllers,
             flipped,
             get_aspect_ratio (),
+            firmware,
             platform_metadata
         );
     }

@@ -11,4 +11,9 @@ public class Highscore.SegaSaturn.Server : PlatformServer {
         var saturn_core = core as Hs.SegaSaturnCore;
         saturn_core.set_bios_path (bios, path);
     }
+
+    public async Hs.SegaSaturnBios get_used_bios () throws Error {
+        var saturn_core = core as Hs.SegaSaturnCore;
+        return saturn_core.get_used_bios ();
+    }
 }

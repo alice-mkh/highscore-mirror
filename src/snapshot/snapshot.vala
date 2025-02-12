@@ -18,6 +18,7 @@ public class Highscore.Snapshot : Object {
     public bool screenshot_flipped { get; private set; }
     public double screenshot_aspect_ratio { get; private set; }
 
+    public HashTable<string, Firmware.PossibleChecksum?> firmware_checksums { get; private set; }
     public SnapshotPlatformMetadata? platform_metadata { get; private set; }
 
     private bool block_metadata_writes;
@@ -39,6 +40,8 @@ public class Highscore.Snapshot : Object {
                 critical ("Failed to update snapshot name: %s", e.message);
             }
         });
+
+        firmware_checksums = new HashTable<string, Firmware.PossibleChecksum?> (direct_hash, direct_equal);
 
         controllers = {};
     }
@@ -208,6 +211,16 @@ public class Highscore.Snapshot : Object {
         screenshot_flipped = keyfile.get_boolean ("Screenshot", "Flipped");
         screenshot_aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
 
+        var list = manager.game.platform.firmware_list;
+        if (list != null && keyfile.has_group ("Firmware")) {
+            foreach (var k in keyfile.get_keys ("Firmware")) {
+                var sums = keyfile.get_string_list ("Firmware", k);
+                if (sums.length != 2)
+                    continue;
+                firmware_checksums[k] = { sums[0], sums[1] };
+            }
+        }
+
         platform_metadata = SnapshotPlatformMetadata.create (manager.game);
         if (platform_metadata != null)
             platform_metadata.load (keyfile);
@@ -221,6 +234,7 @@ public class Highscore.Snapshot : Object {
         string[] controllers,
         bool screenshot_flipped,
         double screenshot_aspect_ratio,
+        Firmware[] firmware,
         SnapshotPlatformMetadata? platform_metadata
     ) throws Error {
         block_metadata_writes = true;
@@ -237,6 +251,9 @@ public class Highscore.Snapshot : Object {
         this.screenshot_flipped = screenshot_flipped;
         this.screenshot_aspect_ratio = screenshot_aspect_ratio;
         this.platform_metadata = platform_metadata;
+
+        foreach (var f in firmware)
+            firmware_checksums[f.id] = { f.get_md5sum (), f.get_sha512sum () };
 
         block_metadata_writes = false;
 
@@ -257,6 +274,14 @@ public class Highscore.Snapshot : Object {
             keyfile.set_string ("Metadata", "Name", name);
 
         keyfile.set_integer ("Metadata", "State Version", state_version);
+
+        foreach (var k in firmware_checksums.get_keys ()) {
+            Firmware.PossibleChecksum sum = firmware_checksums[k];
+            string[] sums = {};
+            sums += sum.md5;
+            sums += sum.sha512;
+            keyfile.set_string_list ("Firmware", k, sums);
+        }
 
         switch (region) {
             case NTSC:

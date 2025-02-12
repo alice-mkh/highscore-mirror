@@ -137,7 +137,27 @@ public class Highscore.Firmware : Object {
         }
 
         throw new FirmwareError.WRONG_SHA512 ("Wrong checksum");
-   }
+    }
+
+    public string get_md5sum () throws Error {
+        var file = get_file ();
+
+        if (!file.query_exists ())
+            throw new FirmwareError.MISSING ("Firmware is missing");
+
+        var bytes = file.load_bytes (null, null);
+        return Checksum.compute_for_bytes (MD5, bytes);
+    }
+
+    public string get_sha512sum () throws Error {
+        var file = get_file ();
+
+        if (!file.query_exists ())
+            throw new FirmwareError.MISSING ("Firmware is missing");
+
+        var bytes = file.load_bytes (null, null);
+        return Checksum.compute_for_bytes (SHA512, bytes);
+    }
 
     public bool matches (string? md5, string? sha512) {
         assert (md5 != null || sha512 != null);

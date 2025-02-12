@@ -12,7 +12,6 @@ private class Highscore.PreferencesFirmwareRow : Adw.ActionRow {
 
     construct {
         title = firmware.name;
-        subtitle = firmware.filename;
 
         status = new Gtk.Label (null) {
             ellipsize = END,
@@ -82,8 +81,6 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
 
             contents.add (group);
         }
-
-        action_set_enabled ("firmware.install", !check_complete ());
     }
 
     static construct {
@@ -92,15 +89,6 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
 
             self.open_and_install_firmware.begin ();
         });
-    }
-
-    private bool check_complete () {
-        foreach (var f in all_firmware) {
-            if (!rows[f].installed)
-                return false;
-        }
-
-        return true;
     }
 
     private async void open_and_install_firmware () {
@@ -151,16 +139,20 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
             }
         }
 
+        bool did_install = false;
+        bool did_reinstall = false;
+
         foreach (var f in all_firmware) {
             if (!f.matches (md5, sha512))
                 continue;
 
-            if (rows[f].installed) {
-                show_toast (new Adw.Toast (_("Already installed")));
-                return;
-            }
-
             var dest = f.get_file ();
+
+            try {
+                f.check ();
+                did_reinstall = true;
+                yield dest.delete_async ();
+            } catch (Error e) {}
 
             try {
                 yield file.copy_async (dest, TARGET_DEFAULT_PERMS);
@@ -173,14 +165,15 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
 
             rows[f].installed = true;
 
-            action_set_enabled ("firmware.install", !check_complete ());
-
+            did_install = true;
             firmware_installed = true;
-
-            return;
         }
 
-        show_toast (new Adw.Toast (_("Not a firmware")));
+        if (!did_install)
+            show_toast (new Adw.Toast (_("Not a firmware")));
+
+        if (did_reinstall)
+            show_toast (new Adw.Toast (_("Replaced existing firmware")));
     }
 
     private async void install_files (Gdk.FileList list) {

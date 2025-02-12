@@ -21,4 +21,8 @@ public class Highscore.AtariLynx.FirmwareList : Highscore.FirmwareList {
         if (id == "lynxboot")
             yield proxy.set_bios_path (file.get_path ());
     }
+
+    public override async Firmware[] get_used_firmware (Runner runner) throws Error {
+        return { get_firmware ("lynxboot") };
+    }
 }
