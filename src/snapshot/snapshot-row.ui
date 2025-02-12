@@ -5,9 +5,14 @@
   <template class="HighscoreSnapshotRow" parent="AdwBin">
     <binding name="tooltip-text">
       <closure type="gchararray" function="get_tooltip">
-        <lookup name="compatible" type="HighscoreSnapshot">
+        <lookup name="compatibility-flags" type="HighscoreSnapshot">
           <lookup name="snapshot">HighscoreSnapshotRow</lookup>
         </lookup>
+      </closure>
+    </binding>
+    <binding name="compatible">
+      <closure type="gboolean" function="is_compatible">
+        <lookup name="snapshot">HighscoreSnapshotRow</lookup>
       </closure>
     </binding>
     <property name="child">
@@ -17,9 +22,7 @@
         <child>
           <object class="HighscoreSnapshotThumbnail">
             <binding name="sensitive">
-              <lookup name="compatible" type="HighscoreSnapshot">
-                <lookup name="snapshot">HighscoreSnapshotRow</lookup>
-              </lookup>
+              <lookup name="compatible">HighscoreSnapshotRow</lookup>
             </binding>
             <property name="width-request">64</property>
             <property name="height-request">64</property>
@@ -30,9 +33,7 @@
         <child>
           <object class="GtkBox">
             <binding name="sensitive">
-              <lookup name="compatible" type="HighscoreSnapshot">
-                <lookup name="snapshot">HighscoreSnapshotRow</lookup>
-              </lookup>
+              <lookup name="compatible">HighscoreSnapshotRow</lookup>
             </binding>
             <property name="hexpand">True</property>
             <property name="orientation">vertical</property>

@@ -92,7 +92,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
             loading_revealer.visible = true;
             loading_revealer.reveal_child = true;
 
-            if (snapshot.is_valid () && snapshot.compatible && load_state)
+            if (snapshot.is_valid () && snapshot.is_compatible () && load_state)
                 view.show_snapshot (snapshot);
 
             page.notify["loading"].connect (() => {

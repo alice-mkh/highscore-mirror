@@ -81,18 +81,10 @@
 <interface>
   <template class="GtkListItem">
     <binding name="activatable">
-      <lookup name="compatible" type="HighscoreSnapshot">
-        <lookup name="object" type="HighscorePlaceholderModelItem">
-          <lookup name="item">GtkListItem</lookup>
-        </lookup>
-      </lookup>
+      <lookup name="compatible">row</lookup>
     </binding>
     <binding name="selectable">
-      <lookup name="compatible" type="HighscoreSnapshot">
-        <lookup name="object" type="HighscorePlaceholderModelItem">
-          <lookup name="item">GtkListItem</lookup>
-        </lookup>
-      </lookup>
+      <lookup name="compatible">row</lookup>
     </binding>
     <property name="child">
       <object class="GtkStack">
@@ -115,7 +107,7 @@
           <object class="GtkStackPage">
             <property name="name">snapshot</property>
             <property name="child">
-              <object class="HighscoreSnapshotRow">
+              <object class="HighscoreSnapshotRow" id="row">
                 <binding name="snapshot">
                   <lookup name="object" type="HighscorePlaceholderModelItem">
                     <lookup name="item">GtkListItem</lookup>

@@ -527,7 +527,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         }
 
         var snapshot = snapshot_manager.get_latest (true);
-        if (snapshot == null || !snapshot.compatible)
+        if (snapshot == null || !snapshot.is_compatible ())
             load_state = false;
 
         if (load_state)

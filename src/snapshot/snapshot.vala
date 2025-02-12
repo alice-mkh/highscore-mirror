@@ -1,6 +1,14 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Snapshot : Object {
+    [Flags]
+    public enum CompatibilityFlags {
+        CORE,
+        VERSION,
+        BIOS,
+        ALL = CORE | VERSION | BIOS,
+    }
+
     public unowned SnapshotManager manager { get; construct; }
     public File dir { get; construct; }
 
@@ -11,7 +19,7 @@ public class Highscore.Snapshot : Object {
     public int state_version { get; private set; }
     public string? name { get; set; }
     public bool automatic { get; private set; }
-    public bool compatible { get; private set; default = true; }
+    public CompatibilityFlags compatibility_flags { get; private set; }
     public Hs.Region region { get; private set; }
     public string[] controllers { get; private set; }
 
@@ -311,8 +319,12 @@ public class Highscore.Snapshot : Object {
         keyfile.save_to_file (metadata_file.get_path ());
     }
 
-    public void set_incompatible () {
-        compatible = false;
+    public void set_compatible (CompatibilityFlags flags) {
+        compatibility_flags |= flags;
+    }
+
+    public bool is_compatible () {
+        return compatibility_flags == ALL;
     }
 
     public async void delete_files () throws Error {

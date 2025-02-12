@@ -4,6 +4,8 @@
 public class Highscore.SnapshotRow : Adw.Bin {
     public new unowned Snapshot? snapshot { get; set; }
 
+    public bool compatible { get; set; }
+
     [GtkChild]
     private unowned Gtk.MenuButton menu_button;
 
@@ -101,11 +103,42 @@ public class Highscore.SnapshotRow : Adw.Bin {
     }
 
     [GtkCallback]
-    private string get_tooltip (bool compatible) {
-        if (compatible)
+    private string get_tooltip (Snapshot.CompatibilityFlags flags) {
+        if (flags == ALL)
             return "";
 
-        return _("This snapshot is incompatible");
+        if (flags == CORE)
+            return _("This snapshot was created with a different core");
+
+        if (flags == VERSION)
+            return _("This snapshot was created with an older core version");
+
+        if (flags == BIOS)
+            return _("This snapshot was created with different firmware");
+
+        string[] reasons = {};
+
+        if (!(CORE in flags))
+            reasons += _("Different core");
+        if (!(VERSION in flags))
+            reasons += _("Older core version");
+        if (!(BIOS in flags))
+            reasons += _("Different firmware");
+
+        var builder = new StringBuilder ();
+
+        builder.append (_("This snapshot is incompatible:"));
+        builder.append ("\n");
+
+        foreach (var reason in reasons)
+            builder.append_printf (" • %s", reason);
+
+        return builder.free_and_steal ();
+    }
+
+    [GtkCallback]
+    private bool is_compatible (Snapshot? snapshot) {
+        return snapshot != null && snapshot.is_compatible ();
     }
 
     // Adapted from nautilus-file.c, nautilus_file_get_date_as_string()

@@ -36,6 +36,39 @@ public class Highscore.SnapshotManager : Object {
         snapshots = new ListStore (typeof (Snapshot));
     }
 
+    private void check_compatible (Snapshot snapshot) throws Error {
+        if (core == null) {
+            snapshot.set_compatible (ALL);
+            return;
+        }
+
+        if (core.filename == snapshot.core_name)
+            snapshot.set_compatible (CORE);
+
+        if (core.state_version == snapshot.state_version)
+            snapshot.set_compatible (VERSION);
+
+        var list = game.platform.firmware_list;
+        if (list == null) {
+            snapshot.set_compatible (BIOS);
+            return;
+        }
+
+        var keys = snapshot.firmware_checksums.get_keys_as_array ();
+        if (keys.length == 0)
+            return;
+
+        foreach (var k in keys) {
+            var sums = snapshot.firmware_checksums[k];
+            var f = list.get_firmware (k);
+
+            if (f.get_md5sum () != sums.md5 || f.get_sha512sum () != sums.sha512)
+                return;
+        }
+
+        snapshot.set_compatible (BIOS);
+    }
+
     public async void scan () {
         var save_dir = get_save_dir ();
         if (!save_dir.query_exists ())
@@ -63,36 +96,7 @@ public class Highscore.SnapshotManager : Object {
                     continue;
                 }
 
-                if (core != null) {
-                    if (core.filename != snapshot.core_name)
-                        snapshot.set_incompatible ();
-
-                    if (core.state_version > snapshot.state_version)
-                        snapshot.set_incompatible ();
-
-                    var list = game.platform.firmware_list;
-                    if (list != null) {
-                        var keys = snapshot.firmware_checksums.get_keys_as_array ();
-                        if (keys.length == 0)
-                            snapshot.set_incompatible ();
-
-                        foreach (var k in keys) {
-                            var sums = snapshot.firmware_checksums[k];
-                            var f = list.get_firmware (k);
-
-                            if (f.get_md5sum () != sums.md5) {
-                                snapshot.set_incompatible ();
-                                break;
-                            }
-
-                            if (f.get_sha512sum () != sums.sha512) {
-                                snapshot.set_incompatible ();
-                                break;
-                            }
-                        }
-                    }
-                }
-
+                check_compatible (snapshot);
                 snapshots.append (snapshot);
             }
 
@@ -108,7 +112,7 @@ public class Highscore.SnapshotManager : Object {
         for (uint i = 0; i < n; i++) {
             var snapshot = snapshots.get_item (i) as Snapshot;
 
-            if (snapshot.compatible || include_incompatible)
+            if (snapshot.is_compatible () || include_incompatible)
                 return snapshot;
         }
 
