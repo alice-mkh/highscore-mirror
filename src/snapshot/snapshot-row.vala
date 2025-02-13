@@ -107,13 +107,13 @@ public class Highscore.SnapshotRow : Adw.Bin {
         if (flags == ALL)
             return "";
 
-        if (flags == CORE)
+        if (flags == (ALL & ~Snapshot.CompatibilityFlags.CORE))
             return _("This snapshot was created with a different core");
 
-        if (flags == VERSION)
+        if (flags == (ALL & ~Snapshot.CompatibilityFlags.VERSION))
             return _("This snapshot was created with an older core version");
 
-        if (flags == BIOS)
+        if (flags == (ALL & ~Snapshot.CompatibilityFlags.BIOS))
             return _("This snapshot was created with different firmware");
 
         string[] reasons = {};
