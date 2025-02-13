@@ -51,6 +51,22 @@
             ]
         },
         {
+            "name" : "mupen64plus-rsp-hle",
+            "buildsystem" : "simple",
+            "subdir" : "projects/unix",
+            "build-commands" : [
+                "make all -j $FLATPAK_BUILDER_N_JOBS APIDIR=/app/include/mupen64plus",
+                "make PREFIX=/app install APIDIR=/app/include/mupen64plus"
+            ],
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://github.com/mupen64plus/mupen64plus-rsp-hle.git",
+                    "branch" : "master"
+                }
+            ]
+        },
+        {
             "name" : "mupen64plus-video-GLideN64",
             "buildsystem" : "cmake-ninja",
             "subdir" : "src",
