@@ -71,9 +71,10 @@
             "buildsystem" : "cmake-ninja",
             "subdir" : "src",
             "config-opts": [
+                "-DCMAKE_BUILD_TYPE=Release",
                 "-DMUPENPLUSAPI=ON",
-                "-DUSE_SYSTEM_LIBS=ON",
-                "-DCMAKE_BUILD_TYPE=Release"
+                "-DNO_OSD=ON",
+                "-DNOHQ=ON"
             ],
             "sources" : [
                 {
