@@ -41,10 +41,7 @@
         },
         {
             "name" : "mupen64plus-video-parallel",
-            "buildsystem" : "cmake-ninja",
-            "config-opts": [
-                "-DCMAKE_BUILD_TYPE=Release"
-            ],
+            "buildsystem" : "meson",
             "sources" : [
                 {
                     "type" : "git",
