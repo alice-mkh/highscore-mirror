@@ -2,9 +2,6 @@
 
 # Clones all of the cores, adding the upstream repository as 'upstream' remote where appropriate
 
-mkdir -p cores
-pushd cores
-
 if [ ! -d 'blastem-highscore' ]; then
   git clone https://github.com/alice-mkh/blastem-highscore
   cd blastem-highscore
@@ -79,5 +76,3 @@ if [ ! -d 'stella' ]; then
   git remote add upstream https://github.com/stella-emu/stella
   cd ..
 fi
-
-popd

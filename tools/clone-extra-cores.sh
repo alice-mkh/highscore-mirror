@@ -2,9 +2,6 @@
 
 # Clones additional cores (WIP or unstable)
 
-mkdir -p cores
-pushd cores
-
 if [ ! -d 'kronos' ]; then
   git clone https://github.com/alice-mkh/kronos
   cd kronos
@@ -18,5 +15,3 @@ if [ ! -d 'melonDS' ]; then
   git remote add upstream https://github.com/melonDS-emu/melonDS
   cd ..
 fi
-
-popd
