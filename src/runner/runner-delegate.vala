@@ -11,16 +11,15 @@ public class Highscore.RunnerDelegate : Object {
 
     public virtual async void before_load () throws Error {}
     public virtual async void after_load () throws Error {}
+
     public virtual async void before_reset (bool hard) throws Error {}
     public virtual async void after_reset (bool hard) throws Error {}
+
     public virtual async void load_state (SnapshotPlatformMetadata? metadata) throws Error {}
     public virtual async void save_state (SnapshotPlatformMetadata metadata) throws Error {}
+
     public virtual async void pause () {}
     public virtual async void resume () {}
-
-    public virtual bool drag_begin (int screen_id, double x, double y) { return false; }
-    public virtual void drag_update (double x, double y) {}
-    public virtual void drag_end (double x, double y) {}
 
     public virtual uint get_n_players () {
         return runner.get_max_players ();
