@@ -54,6 +54,9 @@ fi
 
 if [ ! -d 'mupen64plus-highscore' ]; then
   git clone https://github.com/alice-mkh/mupen64plus-highscore
+  cd mupen64plus-highscore
+  ./clone-deps.sh
+  cd ..
 fi
 
 if [ ! -d 'nestopia' ]; then
