@@ -37,22 +37,18 @@ public class Highscore.SnapshotManager : Object {
     }
 
     private void check_compatible (Snapshot snapshot) throws Error {
-        if (core == null) {
-            snapshot.set_compatible (ALL);
+        if (core == null)
             return;
-        }
 
-        if (core.filename == snapshot.core_name)
-            snapshot.set_compatible (CORE);
+        if (core.filename != snapshot.core_name)
+            snapshot.set_incompatible (CORE);
 
-        if (core.state_version == snapshot.state_version)
-            snapshot.set_compatible (VERSION);
+        if (core.state_version != snapshot.state_version)
+            snapshot.set_incompatible (VERSION);
 
         var list = game.platform.firmware_list;
-        if (list == null) {
-            snapshot.set_compatible (BIOS);
+        if (list == null)
             return;
-        }
 
         var keys = snapshot.firmware_checksums.get_keys_as_array ();
         if (keys.length == 0)
@@ -62,11 +58,11 @@ public class Highscore.SnapshotManager : Object {
             var sums = snapshot.firmware_checksums[k];
             var f = list.get_firmware (k);
 
-            if (f.get_md5sum () != sums.md5 || f.get_sha512sum () != sums.sha512)
+            if (f.get_md5sum () != sums.md5 || f.get_sha512sum () != sums.sha512) {
+                snapshot.set_incompatible (BIOS);
                 return;
+            }
         }
-
-        snapshot.set_compatible (BIOS);
     }
 
     public async void scan () {

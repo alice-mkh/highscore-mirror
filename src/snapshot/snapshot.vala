@@ -2,11 +2,10 @@
 
 public class Highscore.Snapshot : Object {
     [Flags]
-    public enum CompatibilityFlags {
+    public enum IncompatibleFlags {
         CORE,
         VERSION,
         BIOS,
-        ALL = CORE | VERSION | BIOS,
     }
 
     public unowned SnapshotManager manager { get; construct; }
@@ -19,7 +18,7 @@ public class Highscore.Snapshot : Object {
     public int state_version { get; private set; }
     public string? name { get; set; }
     public bool automatic { get; private set; }
-    public CompatibilityFlags compatibility_flags { get; private set; }
+    public IncompatibleFlags incompatible_flags { get; private set; }
     public Hs.Region region { get; private set; }
     public string[] controllers { get; private set; }
 
@@ -319,12 +318,12 @@ public class Highscore.Snapshot : Object {
         keyfile.save_to_file (metadata_file.get_path ());
     }
 
-    public void set_compatible (CompatibilityFlags flags) {
-        compatibility_flags |= flags;
+    public void set_incompatible (IncompatibleFlags flags) {
+        incompatible_flags |= flags;
     }
 
     public bool is_compatible () {
-        return compatibility_flags == ALL;
+        return incompatible_flags == 0;
     }
 
     public async void delete_files () throws Error {

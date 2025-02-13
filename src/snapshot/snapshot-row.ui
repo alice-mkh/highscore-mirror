@@ -5,7 +5,7 @@
   <template class="HighscoreSnapshotRow" parent="AdwBin">
     <binding name="tooltip-text">
       <closure type="gchararray" function="get_tooltip">
-        <lookup name="compatibility-flags" type="HighscoreSnapshot">
+        <lookup name="incompatible-flags" type="HighscoreSnapshot">
           <lookup name="snapshot">HighscoreSnapshotRow</lookup>
         </lookup>
       </closure>

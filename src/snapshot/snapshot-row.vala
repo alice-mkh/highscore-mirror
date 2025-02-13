@@ -103,26 +103,26 @@ public class Highscore.SnapshotRow : Adw.Bin {
     }
 
     [GtkCallback]
-    private string get_tooltip (Snapshot.CompatibilityFlags flags) {
-        if (flags == ALL)
+    private string get_tooltip (Snapshot.IncompatibleFlags flags) {
+        if (flags == 0)
             return "";
 
-        if (flags == (ALL & ~Snapshot.CompatibilityFlags.CORE))
+        if (flags == CORE)
             return _("This snapshot was created with a different core");
 
-        if (flags == (ALL & ~Snapshot.CompatibilityFlags.VERSION))
+        if (flags == VERSION)
             return _("This snapshot was created with an older core version");
 
-        if (flags == (ALL & ~Snapshot.CompatibilityFlags.BIOS))
+        if (flags == BIOS)
             return _("This snapshot was created with different firmware");
 
         string[] reasons = {};
 
-        if (!(CORE in flags))
+        if (CORE in flags)
             reasons += _("Different core");
-        if (!(VERSION in flags))
+        if (VERSION in flags)
             reasons += _("Older core version");
-        if (!(BIOS in flags))
+        if (BIOS in flags)
             reasons += _("Different firmware");
 
         var builder = new StringBuilder ();
