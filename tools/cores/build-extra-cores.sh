@@ -6,6 +6,7 @@ meson setup build --prefix=/usr --optimization=2
 ninja -C build
 sudo ninja -C build install
 popd
+echo
 
 echo "Building melonDS..."
 pushd melonDS

@@ -6,12 +6,14 @@ meson setup build --prefix=/usr --optimization=2
 ninja -C build
 sudo ninja -C build install
 popd
+echo
 
 echo "Building bsnes..."
 pushd bsnes/bsnes
 make -j 4 target=highscore binary=library build=performance local=false platform=linux
 sudo make target=highscore binary=library build=performance libdir=/usr/lib64 install local=false platform=linux
 popd
+echo
 
 echo "Building DeSmuME..."
 pushd desmume/desmume/src/frontend/highscore
@@ -19,6 +21,7 @@ meson setup build --prefix=/usr --optimization=2
 ninja -C build
 sudo ninja -C build install
 popd
+echo
 
 echo "Building Gearsystem..."
 pushd Gearsystem/platforms/highscore
@@ -26,6 +29,7 @@ meson setup build --prefix=/usr --optimization=2
 ninja -C build
 sudo ninja -C build install
 popd
+echo
 
 echo "Building Mednafen..."
 pushd mednafen-highscore/highscore
@@ -33,6 +37,7 @@ meson setup build --prefix=/usr --optimization=2
 ninja -C build
 sudo ninja -C build install
 popd
+echo
 
 echo "Building mGBA..."
 pushd mgba
@@ -43,6 +48,7 @@ cmake --build . --parallel
 sudo cmake --install .
 cd ..
 popd
+echo
 
 echo "Building Mupen64Plus..."
 pushd mupen64plus-highscore
@@ -51,6 +57,7 @@ meson setup build --prefix=/usr --optimization=2
 ninja -C build
 sudo ninja -C build install
 popd
+echo
 
 echo "Building Nestopia-JG..."
 pushd nestopia/highscore
@@ -58,6 +65,7 @@ meson setup build --prefix=/usr --optimization=2
 ninja -C build
 sudo ninja -C build install
 popd
+echo
 
 echo "Building Prosystem-JG..."
 pushd prosystem/highscore
@@ -65,6 +73,7 @@ meson setup build --prefix=/usr --optimization=2
 ninja -C build
 sudo ninja -C build install
 popd
+echo
 
 echo "Building Stella..."
 pushd stella/src/os/highscore
