@@ -125,7 +125,7 @@ directory as for dependencies), then run:
 ./build-cores.sh
 ```
 
-If you want to hack on unstable cores (current melonDS and Kronos), run:
+If you want to hack on unstable cores (currently melonDS and Kronos), run:
 
 ```sh
 ./clone-extra-cores.sh
@@ -348,11 +348,9 @@ Porting guidelines:
 - Keep the port as unintrusive as possible, to make updating it easier. The best
   case scenario is having the entire port in a subdir and not modifying any of
   the original files.
-
 - Often it makes sense to ignore the upstream build system and use a meson setup
   specifically for the port.
-
-- Use existing cores as a reference
+- Use existing cores as a reference.
 
 # Switching the used core
 
@@ -403,8 +401,8 @@ the `highscore-icons.svg` file in Inkscape, then use
 [Symbolic Preview](https://flathub.org/apps/org.gnome.design.SymbolicPreview)
 to export them.
 
-Note: since most icons in there are 24x24, Symbolic Preview, will show them as
-blurry. Make sure to test them directly in the app.
+Note: since most icons in there are 24x24, they will look blurry in Symbolic
+Preview. Make sure to test them directly in the app.
 
 # Adding a platform
 
@@ -422,27 +420,20 @@ matching directory in `src/platforms`, add overrides for your platform there.
 The possible overrides:
 
 - `PlatformControls` - describes available controllers
-
 - `GameParser` - runs when adding games to the library or opening them from a file.
   Parser decides what file is or isn't a game, how to combine multi-file games,
   and parses ROM metadata when available
-
 - `GameMetadata` - holds platform-specific metadata received from the parser.
   Can be serialized and deserialized, so that it can be stored in the database
-
 - `PlatformProperties` - a widget that will be embedded into the properties
   dialog. Typically one or more `AdwPreferencesGroup`s.
-
 - `ScreenSet` - describes the screen type, as well as platform filter and
   available screens for multi-screen systems (such as Nintendo DS).
-
 - `FirmwareList` - lists available firmware for this platform, and contains the
   code for loading it (which involves platform-specific core API)
-
 - `SnapshotPlatformMetadata` - allows to save and load extra data to snapshots,
   such as switch positions on Atari consoles. Access the data from the `save_state`
   and `load_state` functions in your `RunnerDelegate` subclass
-
 - `RunnerDelegate` - glue code that binds together everything else - allows to
   run code when the game loads, resets, on savestate saving and loading, etc.
 
