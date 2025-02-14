@@ -1,19 +1,19 @@
 # Turkish translation for Highscore.
 # Copyright (C) 2018-2020 gnome-games's COPYRIGHT HOLDER
-# Copyright (C) 2024 Highscore's COPYRIGHT HOLDER
+# Copyright (C) 2024-2025 Highscore's COPYRIGHT HOLDER
 # This file is distributed under the same license as the Highscore package.
 #
 # Ertan Kurt <ertank@gmail.com>, 2016.
 # Serdar Sağlam <teknomobil@yandex.com>, 2019.
-# Sabri Ünal <yakushabb@gmail.com>, 2019-2020, 2024.
+# Sabri Ünal <yakushabb@gmail.com>, 2019-2020, 2024, 2025.
 # Emin Tufan Çetin <etcetin@gmail.com>, 2018-2025.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-01-06 11:03+0000\n"
-"PO-Revision-Date: 2025-01-11 08:00+0300\n"
+"POT-Creation-Date: 2025-02-13 19:38+0000\n"
+"PO-Revision-Date: 2025-02-14 08:00+0300\n"
 "Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Language-Team: Türkçe <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -22,469 +22,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.5\n"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:6
-msgid "Library Directory"
-msgstr "Kitaplık Dizini"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:7
-msgid "The directory containing the game library."
-msgstr "Oyun kitaplıklarını içeren dizin."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:11
-#: src/preferences/preferences-general-page.ui:37
-msgid "Show Empty Platforms"
-msgstr "Boş Platformları Göster"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:12
-msgid "Whether to show platforms with no found games in the sidebar."
-msgstr "Oyunu olmayan platformların kenar çubuğunda gösterilmesi."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:16
-#: src/preferences/preferences-general-page.ui:48
-msgid "Pause When Inactive"
-msgstr "Etkin Değilken Duraklat"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:17
-msgid "Whether to pause the game when the window is not focused."
-msgstr "Pencere odaklanmadığında oyunun duraklatılma durumu."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:21
-#: data/schemas/app.drey.Highscore.gschema.xml:80
-#: src/preferences/preferences-general-page.ui:54
-#: src/properties/properties-preferences-page.ui:46
-msgid "Load State on Startup"
-msgstr "Başlangıçta Durumu Yükle"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:22
-#: data/schemas/app.drey.Highscore.gschema.xml:81
-msgid "Whether to load the last save state when starting a game."
-msgstr "Oyuna başlarken son kayıt durumunun yüklenme durumu."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:186 src/snapshot/snapshot-row.vala:92
-msgid "Autosave"
-msgstr "Kendiliğinden Kaydet"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:27
-msgid "Whether to automatically take a snapshot every few minutes."
-msgstr "Her birkaç dakikada bir kendiliğinden anlık görüntü alınması."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:31
-#: data/schemas/app.drey.Highscore.gschema.xml:85
-msgid "Video Filter"
-msgstr "Video Süzgeci"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:32
-#: data/schemas/app.drey.Highscore.gschema.xml:86
-msgid "The filter used for the games."
-msgstr "Oyunlar için kullanılan süzgeç."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:36
-#: data/schemas/app.drey.Highscore.gschema.xml:90
-msgid "Enable CRT"
-msgstr ""
-
-#: data/schemas/app.drey.Highscore.gschema.xml:37
-#: data/schemas/app.drey.Highscore.gschema.xml:91
-msgid "Whether to simulate a CRT TV for home consoles."
-msgstr ""
-
-#: data/schemas/app.drey.Highscore.gschema.xml:41
-#: data/schemas/app.drey.Highscore.gschema.xml:95
-msgid "Interframe Blending"
-msgstr "Kareler Arası Karıştırma"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:42
-#: data/schemas/app.drey.Highscore.gschema.xml:96
-msgid "Whether to simulate screen ghosting for games that rely on it."
-msgstr "Buna güvenen oyunlar için ekran gölgelemesinin öykünülme durumu."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:46
-msgid "Touch Controls"
-msgstr "Dokunma Denetimleri"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:47
-msgid "Whether to enable touchscreen overlay controls."
-msgstr ""
-
-#: data/schemas/app.drey.Highscore.gschema.xml:51
-msgid "Detecting Touch"
-msgstr ""
-
-#: data/schemas/app.drey.Highscore.gschema.xml:52
-msgid ""
-"When set to true, the touch controls will automatically be enabled or "
-"disabled depending on what input is used."
-msgstr ""
-
-#: data/schemas/app.drey.Highscore.gschema.xml:56
-msgid "Touch Feedback"
-msgstr ""
-
-#: data/schemas/app.drey.Highscore.gschema.xml:57
-msgid "Whether to enable haptic feedback for overlay controls."
-msgstr ""
-
-#: data/schemas/app.drey.Highscore.gschema.xml:61
-#: src/preferences/preferences-input-page.ui:10
-#: src/welcome/welcome-gamepads-page.ui:12
-msgid "Gamepads"
-msgstr "Oyun Kumandaları"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:62
-msgid "List of gamepads."
-msgstr "Oyun kumandalarının listesi."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:66
-#: src/preferences/preferences-input-page.ui:59
-msgid "Controllers"
-msgstr "Denetçiler"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:67
-msgid ""
-"Controllers for each player, as a string array. The possible values are: "
-"'auto', 'none', 'keyboard' or a gamepad's guid"
-msgstr ""
-"Her oyuncu için dizge dizisi olarak denetçiler. Olası değerler: 'auto', "
-"'none', 'keyboard' ya da oyun kumandasının guidʼi"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:73
-msgid "Preferred Core"
-msgstr "Yeğlenen Çekirdek"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:74
-msgid ""
-"The core to use for this platform. If set to \"auto\", selects the first "
-"available core."
-msgstr ""
-"Bu platform için kullanılacak çekirdek. \"auto\" (kendiliğinden) "
-"ayarlanırsa, kullanılabilir ilk çekirdeği seçer."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:102
-#: data/schemas/game-boy.gschema.xml:23
-#: src/input/gamepad/gamepad-mapping-view.ui:12
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
-msgid "Name"
-msgstr "Ad"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:103
-msgid "Determines the gamepad's name."
-msgstr "Oyun kumandasının adını belirler."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:107
-msgid "Gamepad Type"
-msgstr "Oyun Kumandası Türü"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:108
-msgid "Determines the gamepad layout and button labels."
-msgstr "Oyun kumandası düzenini ve düğme etiketlerini belirler."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:112
-msgid "Supports Mapping"
-msgstr "Eşleştirmeyi Destekler"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:113
-msgid "Whether the gamepad supports mapping."
-msgstr "Oyun kumandasının eşleştirmeyi destekleme durumu."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:117
-msgid "Missing Controls"
-msgstr "Eksik Denetimler"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:118
-msgid "Lists the controls missing from this gamepad."
-msgstr "Bu oyun kumandasında eksik olan denetimleri listeler."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:122
-msgid "Swap Select and Cancel"
-msgstr "Seç ve İptal Değişimi"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:123
-msgid ""
-"Swap the select and cancel buttons. For example, with an XBox layout, use B "
-"as select and A as cancel"
-msgstr ""
-"Seç ve iptal düğmelerini yer değiştir. Örneğin, XBox düzeninde, Bʼyi seç ve "
-"Aʼyı İptal olarak kullan"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:129
-msgid "Main window maximized"
-msgstr "Ana pencerenin büyültülme durumu"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:130
-msgid "Last maximized state for the main window."
-msgstr "Ana pencerenin son büyütülme durumu."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:134
-msgid "Main window width"
-msgstr "Ana pencere genişliği"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:135
-msgid "Last width for the main window."
-msgstr "Ana pencerenin son genişliği."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:139
-msgid "Main window height"
-msgstr "Ana pencere yüksekliği"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:140
-msgid "Last height for the main window."
-msgstr "Ana pencerenin son yüksekliği."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:144
-msgid "Main window fullscreen"
-msgstr "Ana pencere tam ekran"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:145
-msgid "Whether the main window is fullscreen."
-msgstr "Ana pencerenin tam ekran olma durumu."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:149
-msgid "Secondary window maximized"
-msgstr "İkincil pencerenin büyütülme durumu"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:150
-msgid "Last maximized state for secondary windows."
-msgstr "İkincil pencerelerin son büyütülme durumu."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:154
-msgid "Secondary window width"
-msgstr "İkincil pencere genişliği"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:155
-msgid "Last width for secondary windows."
-msgstr "İkincil pencerelerin son genişliği."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:159
-msgid "Secondary window height"
-msgstr "İkincil pencere yüksekliği"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:160
-msgid "Last height for secondary windows."
-msgstr "İkincil pencerelerin son yüksekliği."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:164
-msgid "Secondary window fullscreen"
-msgstr "İkincil pencere tam ekran"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:165
-msgid "Whether the secondary window is fullscreen."
-msgstr "İkincil pencerenin tam ekran olma durumu."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:169
-msgid "Secondary window monitor"
-msgstr "İkincil pencere gözlemcisi"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:170
-msgid "The monitor secondary windows are fullscreened on."
-msgstr "İkincil pencerelerin tam ekran olma durumunu gözlemle."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:174
-msgid "Standalone window maximized"
-msgstr "Bağımsız pencerenin büyütülme durumu"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:175
-msgid "Last maximized state for standalone windows."
-msgstr "Bağımsız pencerelerin son genişletilme durumu."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:179
-msgid "Standalone window width"
-msgstr "Bağımsız pencere genişliği"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:180
-msgid "Last width for standalone windows."
-msgstr "Bağımsız pencerelerin son genişliği."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:184
-msgid "Standalone window height"
-msgstr "Bağımsız pencere yüksekliği"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:185
-msgid "Last height for standalone windows."
-msgstr "Bağımsız pencerelerin son yüksekliği."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:189
-msgid "Standalone window fullscreen"
-msgstr "Bağımsız pencere tam ekran"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:190
-msgid "Whether the standalone window is fullscreen."
-msgstr "Bağımsız pencerelerin tam ekran olma durumu."
-
-#: data/schemas/game-boy.gschema.xml:15
-msgid "Custom Palettes"
-msgstr "Özel Paletler"
-
-#: data/schemas/game-boy.gschema.xml:16
-msgid "Lists custom palettes for use in Game Boy games."
-msgstr "Game Boy oyunlarında kullanılmak için özel paletleri listeler."
-
-#: data/schemas/game-boy.gschema.xml:24
-msgid "Palette name."
-msgstr "Palet adı."
-
-#: data/schemas/game-boy.gschema.xml:28
-msgid "Colors"
-msgstr "Renkler"
-
-#: data/schemas/game-boy.gschema.xml:29
-msgid ""
-"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
-"respectively."
-msgstr ""
-"Palet renkleri, tüm katmanlarda kullanım için 4 ya da BG, OBJ0 ve OBJ1 için "
-"12."
-
-#: data/schemas/game-boy.gschema.xml:36
-#: src/platforms/game-boy/game-boy-properties.ui:12
-msgid "Model"
-msgstr "Model"
-
-#: data/schemas/game-boy.gschema.xml:37
-msgid "Determines which Game Boy model to use for this game."
-msgstr "Bu oyun için hangi Game Boy modelinin kullanılacağını belirler."
-
-#: data/schemas/game-boy.gschema.xml:41
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
-msgid "Palette"
-msgstr "Palet"
-
-#: data/schemas/game-boy.gschema.xml:42
-msgid "Determines the game's palette."
-msgstr "Oyun paletini belirler."
-
-#: data/schemas/game-boy.gschema.xml:46
-msgid "Super Game Boy border"
-msgstr "Süper Game Boy sınırı"
-
-#: data/schemas/game-boy.gschema.xml:47
-msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
-msgstr ""
-"SGB kenarlığının gösterilme durumunu belirler (yalnızca SGB ve SGB2 "
-"kiplerinde)"
-
-#: data/schemas/master-system.gschema.xml:6
-#: src/platforms/master-system/master-system-properties.ui:11
-msgid "FM Audio"
-msgstr "FM Ses"
-
-#: data/schemas/master-system.gschema.xml:7
-msgid "Whether to enable FM audio"
-msgstr "FM sesin etkinleştirilme durumu"
-
-#: data/schemas/nintendo-64.gschema.xml:12
-msgid "Pak 1"
-msgstr "Pak 1"
-
-#: data/schemas/nintendo-64.gschema.xml:13
-msgid "Determines which controller accessory to use for player 1."
-msgstr "Oyuncu 1 için kullanılacak denetçi donatısını belirler."
-
-#: data/schemas/nintendo-64.gschema.xml:17
-msgid "Pak 2"
-msgstr "Pak 2"
-
-#: data/schemas/nintendo-64.gschema.xml:18
-msgid "Determines which controller accessory to use for player 2."
-msgstr "Oyuncu 2 için kullanılacak denetçi donatısını belirler."
-
-#: data/schemas/nintendo-64.gschema.xml:22
-msgid "Pak 3"
-msgstr "Pak 3"
-
-#: data/schemas/nintendo-64.gschema.xml:23
-msgid "Determines which controller accessory to use for player 3."
-msgstr "Oyuncu 3 için kullanılacak denetçi donatısını belirler."
-
-#: data/schemas/nintendo-64.gschema.xml:27
-msgid "Pak 4"
-msgstr "Pak 4"
-
-#: data/schemas/nintendo-64.gschema.xml:28
-msgid "Determines which controller accessory to use for player 4."
-msgstr "Oyuncu 4 için kullanılacak denetçi donatısını belirler."
-
-#: data/schemas/nintendo-ds.gschema.xml:19
-msgid "Layout Mode"
-msgstr "Düzen Kipi"
-
-#: data/schemas/nintendo-ds.gschema.xml:20
-msgid "Determines how to present the two Nintendo DS screens."
-msgstr "İki Nintendo DS ekranının nasıl gösterileceğini belirler."
-
-#: data/schemas/nintendo-ds.gschema.xml:24
-msgid "Bottom Screen on the Left"
-msgstr "Alt Ekran Solda"
-
-#: data/schemas/nintendo-ds.gschema.xml:25
-msgid "Show bottom screen on the left in side-by-side mode."
-msgstr "Yan yana kipinde alttaki ekranı solda göster."
-
-#: data/schemas/nintendo-ds.gschema.xml:29
-msgid "Show Bottom Screen"
-msgstr "Alt Ekranı Göster"
-
-#: data/schemas/nintendo-ds.gschema.xml:30
-msgid ""
-"Show bottom screen instead of the top one when using single screen mode."
-msgstr "Tek ekran kipini kullanırken üst ekran yerine alt ekranı göster."
-
-#: data/schemas/nintendo-ds.gschema.xml:34
-msgid "Flipped"
-msgstr "Çevrilmiş"
-
-#: data/schemas/nintendo-ds.gschema.xml:35
-msgid "Whether to flip the screens when using book mode."
-msgstr "Kitap kipi kullanırken ekranların çevrilme durumu."
-
-#: data/schemas/nintendo-ds.gschema.xml:39
-#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
-msgid "Original DS Colors"
-msgstr "Özgün DS Renkleri"
-
-#: data/schemas/nintendo-ds.gschema.xml:40
-msgid "Simulate colors from the original DS model"
-msgstr "Özgün DS modelindeki renklere öykün"
-
-#: data/schemas/pc-engine.gschema.xml:6
-#: src/platforms/pc-engine/pc-engine-properties.ui:11
-msgid "Use 6 Button Controller"
-msgstr "6 Düğmeli Denetçi Kullan"
-
-#: data/schemas/pc-engine.gschema.xml:7
-msgid "Whether to use 6 button or 2 button controller"
-msgstr "6 düğmeli ya da 2 düğmeli denetçinin kullanılma durumu"
-
-#: data/schemas/virtual-boy.gschema.xml:13
-msgid "Stereo Mode"
-msgstr "Stereo Kipi"
-
-#: data/schemas/virtual-boy.gschema.xml:14
-msgid "Determines how to present the two Virtual Boy screens."
-msgstr "İki Virtual Boy ekranının nasıl gösterileceğini belirler."
-
-#: data/schemas/virtual-boy.gschema.xml:18
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
-msgid "Gray Colors"
-msgstr "Gri Renkler"
-
-#: data/schemas/virtual-boy.gschema.xml:19
-msgid ""
-"Use gray instead of red when using left only, right only or side by side "
-"modes."
-msgstr ""
-"Yalnızca sol, yalnızca sağ ya da yan yana kiplerini kullanırken kırmızı "
-"yerine gri kullan."
-
-#: data/schemas/wonderswan.gschema.xml:6
-msgid "Rotated"
-msgstr "Döndürüldü"
-
-#: data/schemas/wonderswan.gschema.xml:7
-msgid "Whether to show the game in portrait orientation"
-msgstr "Oyunun dikey yönelimde gösterilme durumu"
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
@@ -523,17 +60,21 @@ msgid "Atari 7800"
 msgstr "Atari 7800"
 
 #: search-provider/platform-list.vala:11
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:5
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:58
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:113
 #: src/platforms/platform-register.vala:101
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:371
+#: src/platforms/platform-register.vala:365
 msgid "Famicom Disk System"
 msgstr "Famicom Disk Sistemi"
 
 #: search-provider/platform-list.vala:13
+#: src/platforms/game-boy/game-boy-controls.vala:5
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
@@ -544,12 +85,14 @@ msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
 #: src/platforms/platform-register.vala:135
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:15
+#: src/platforms/game-gear/game-gear-controls.vala:5
 #: src/platforms/platform-register.vala:148
 msgid "Game Gear"
 msgstr "Game Gear"
@@ -568,6 +111,7 @@ msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:18
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
 #: src/platforms/platform-register.vala:193
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
@@ -586,6 +130,8 @@ msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:21
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:78
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
 #: src/platforms/platform-register.vala:244
 msgid "Nintendo DS"
@@ -600,23 +146,23 @@ msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:384
+#: src/platforms/platform-register.vala:378
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/gamepad-type.vala:195
-#: src/platforms/platform-register.vala:280
+#: src/platforms/platform-register.vala:274
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:295
+#: src/platforms/platform-register.vala:289
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:310
+#: src/platforms/platform-register.vala:304
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -625,25 +171,36 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:326
+#: src/platforms/platform-register.vala:320
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
-#: src/platforms/platform-register.vala:338
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:5
+#: src/platforms/platform-register.vala:332
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:351
+#: src/platforms/platform-register.vala:345
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/display/controls-overlay.vala:40
-#, fuzzy
-#| msgid "_Continue"
+#: src/display/controls-overlay.ui:31
+msgid "Controls can be viewed from menu at any time later"
+msgstr "Denetimler her zaman menüden görüntülenebilir"
+
+#: src/display/controls-overlay.vala:41
 msgid "Continue"
-msgstr "_Sürdür"
+msgstr "Sürdür"
+
+#: src/display/controls-overlay.vala:41 src/display/display-page.ui:92
+#: src/display/display-page.ui:158
+#: src/display/overlay-menu/overlay-menu.vala:52
+#: src/input/gamepad/gamepad-type.vala:65 src/library/library-page.vala:728
+#: src/library/library-page.vala:731
+msgid "Back"
+msgstr "Geri"
 
 #: src/display/controls-preview.vala:23 src/display/controls-preview.vala:148
 #: src/display/controls-preview.vala:156
@@ -660,13 +217,11 @@ msgstr "Klavye"
 
 #: src/display/controls-preview.vala:101 src/input/controller-manager.vala:48
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:40
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:113
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:114
 #: src/preferences/preferences-controller-row.vala:60
-#: src/preferences/preferences-input-page.ui:39
-#, fuzzy
-#| msgid "Fullscreen"
+#: src/preferences/preferences-input-page.ui:44
 msgid "Touchscreen"
-msgstr "Tam Ekran"
+msgstr "Dokunmatik Ekran"
 
 #: src/display/controls-preview.vala:113
 msgid "No Controller"
@@ -676,13 +231,6 @@ msgstr "Denetçi Yok"
 #: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:15
 msgid "Library"
 msgstr "Kitaplık"
-
-#: src/display/display-page.ui:92 src/display/display-page.ui:158
-#: src/display/overlay-menu/overlay-menu.vala:52
-#: src/input/gamepad/gamepad-type.vala:65 src/library/library-page.vala:728
-#: src/library/library-page.vala:731
-msgid "Back"
-msgstr "Geri"
 
 #: src/display/display-page.ui:103 src/display/display-page.ui:169
 msgid "_Add to Library"
@@ -698,110 +246,110 @@ msgstr "Geri Yükle"
 msgid "Fullscreen"
 msgstr "Tam Ekran"
 
-#: src/display/display-page.ui:315 src/display/display-page.ui:356
+#: src/display/display-page.ui:326 src/display/display-page.ui:367
 msgid "_Restart"
 msgstr "_Yeniden Başlat"
 
-#: src/display/display-page.ui:320 src/display/display-page.ui:361
+#: src/display/display-page.ui:331 src/display/display-page.ui:372
 msgid "_Snapshots"
 msgstr "_Anlık Görüntüler"
 
-#: src/display/display-page.ui:327 src/display/display-page.ui:368
+#: src/display/display-page.ui:338 src/display/display-page.ui:379
 #: src/display/overlay-menu/overlay-menu.ui:65
 msgid "Show Con_trols"
 msgstr "_Denetimleri Göster"
 
-#: src/display/display-page.ui:334 src/display/display-page.ui:375
+#: src/display/display-page.ui:345 src/display/display-page.ui:386
 #: src/display/secondary-window.ui:161
 msgid "_Screenshot"
 msgstr "_Ekran Görüntüsü"
 
-#: src/display/display-page.ui:341 src/display/display-page.ui:382
+#: src/display/display-page.ui:352 src/display/display-page.ui:393
 #: src/library/library-grid-item.ui:58
 msgid "_Properties"
 msgstr "_Özellikler"
 
-#: src/display/display-page.ui:348 src/display/display-page.ui:395
+#: src/display/display-page.ui:359 src/display/display-page.ui:406
 #: src/library/library-page.ui:323 src/properties/properties-main-page.ui:157
 #: src/standalone-window.ui:92
 msgid "_Preferences"
 msgstr "_Tercihler"
 
-#: src/display/display-page.ui:389 src/library/library-page.ui:311
+#: src/display/display-page.ui:400 src/library/library-page.ui:311
 #: src/standalone-window.ui:86
 msgid "_Open Game"
 msgstr "Oyunu _Aç"
 
-#: src/display/display-page.ui:399 src/library/library-page.ui:327
+#: src/display/display-page.ui:410 src/library/library-page.ui:327
 #: src/standalone-window.ui:96
 msgid "_Keyboard Shortcuts"
 msgstr "Klavye _Kısayolları"
 
-#: src/display/display-page.ui:403 src/library/library-page.ui:331
+#: src/display/display-page.ui:414 src/library/library-page.ui:331
 #: src/standalone-window.ui:100
 msgid "_About Highscore"
 msgstr "Highscore _Hakkında"
 
-#: src/display/display-page.vala:326
+#: src/display/display-page.vala:332
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Oyun kaydedilemedi: %s"
 
-#: src/display/display-page.vala:340
+#: src/display/display-page.vala:346
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Yüklemeden önce kaydedilemedi: %s"
 
-#: src/display/display-page.vala:362 src/display/display-page.vala:617
+#: src/display/display-page.vala:368 src/display/display-page.vala:635
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Anlık görüntü yüklenemedi: %s"
 
-#: src/display/display-page.vala:510 src/display/display-page.vala:590
+#: src/display/display-page.vala:516 src/display/display-page.vala:596
 #: src/standalone-window.vala:72 src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "Oyun çalıştırılamadı"
 
-#: src/display/display-page.vala:511
+#: src/display/display-page.vala:517
 msgid "No matching core found"
 msgstr "Eşleşen çekirdek yok"
 
-#: src/display/display-page.vala:542 src/display/secondary-window.vala:187
+#: src/display/display-page.vala:548 src/display/secondary-window.vala:187
 msgid "Game Crashed"
 msgstr "Oyun Çöktü"
 
-#: src/display/display-page.vala:581
+#: src/display/display-page.vala:587
 msgid "Missing Firmware"
 msgstr "Eksik Donanım Yazılımı"
 
-#: src/display/display-page.vala:582
+#: src/display/display-page.vala:588
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Oyunu çalıştırmak için %s donanım yazılımını kur"
 
-#: src/display/display-page.vala:584
+#: src/display/display-page.vala:590
 msgid "Install _Firmware"
 msgstr "_Donanım Yazılımını Kur"
 
-#: src/display/display-page.vala:591
+#: src/display/display-page.vala:597
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Oyun başlatılamadı: %s"
 
-#: src/display/display-page.vala:625
+#: src/display/display-page.vala:643
 msgid "Failed to reset the game"
 msgstr "Oyun sıfırlanamadı"
 
-#: src/display/display-page.vala:707 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:725 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Duraklatıldı"
 
-#: src/display/display-page.vala:709 src/display/secondary-window.vala:155
+#: src/display/display-page.vala:727 src/display/secondary-window.vala:155
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: src/display/display-page.vala:733 src/display/secondary-window.vala:167
+#: src/display/display-page.vala:751 src/display/secondary-window.vala:167
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -809,10 +357,19 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:774
+#: src/display/display-page.vala:800
 #, c-format
 msgid "Playing %s"
 msgstr "%s oynatılıyor"
+
+#: src/display/display-page.vala:969
+#, c-format
+msgid "%s"
+msgstr "%s"
+
+#: src/display/display-page.vala:973
+msgid "Click to View Controls"
+msgstr "Denetimleri Görüntülemek İçin Tıkla"
 
 #: src/display/overlay-menu/overlay-menu.vala:287
 #: src/input/gamepad/gamepad-type.vala:109 src/library/library-page.vala:724
@@ -821,10 +378,10 @@ msgstr "%s oynatılıyor"
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:32
 #: src/platforms/nes/nes-controls.vala:28
 #: src/platforms/nes/nes-controls.vala:74
-#: src/platforms/nes/nes-controls.vala:130
-#: src/platforms/nes/nes-controls.vala:182
+#: src/platforms/nes/nes-controls.vala:134
+#: src/platforms/nes/nes-controls.vala:190
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:35
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:108
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:109
 #: src/platforms/super-nes/super-nes-controls.vala:36
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:40
 msgid "Select"
@@ -844,7 +401,7 @@ msgid "_Save"
 msgstr "_Kaydet"
 
 #: src/display/overlay-menu/overlay-menu.ui:56
-#: src/snapshot/snapshot-list.ui:146
+#: src/snapshot/snapshot-list.ui:138
 msgid "_Load"
 msgstr "_Yükle"
 
@@ -945,16 +502,18 @@ msgid "Open Menu"
 msgstr "Menüyü Aç"
 
 #: src/input/gamepad/gamepad-mapping-preview.vala:459
-#, fuzzy
 msgid "Face Buttons"
 msgstr "Yüz Düğmeleri"
 
 #: src/input/gamepad/gamepad-mapping-preview.vala:536
 #: src/input/gamepad/gamepad-mapping-preview.vala:545
-#, fuzzy
-#| msgid "_Enter"
 msgid "Pointer"
-msgstr "_Gir"
+msgstr "İmleç"
+
+#: src/input/gamepad/gamepad-mapping-view.ui:12
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
+msgid "Name"
+msgstr "Ad"
 
 #: src/input/gamepad/gamepad-mapping-view.ui:18
 msgid "Type"
@@ -984,7 +543,6 @@ msgstr "XBox 360"
 #: src/input/gamepad/gamepad-type.vala:82
 #: src/input/gamepad/gamepad-type.vala:128
 #: src/input/gamepad/gamepad-type.vala:182
-#, fuzzy
 msgid "Directional Pad"
 msgstr "Yön Pedi"
 
@@ -1008,7 +566,7 @@ msgstr "B"
 #: src/input/gamepad/gamepad-type.vala:85
 #: src/input/gamepad/gamepad-type.vala:107
 #: src/input/gamepad/gamepad-type.vala:132
-#: src/input/gamepad/gamepad-type.vala:162 src/widgets/icon-label.vala:62
+#: src/input/gamepad/gamepad-type.vala:162 src/widgets/icon-label.vala:66
 msgid "X"
 msgstr "X"
 
@@ -1026,11 +584,11 @@ msgstr "Y"
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:33
 #: src/platforms/nes/nes-controls.vala:29
 #: src/platforms/nes/nes-controls.vala:75
-#: src/platforms/nes/nes-controls.vala:131
-#: src/platforms/nes/nes-controls.vala:183
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:49
+#: src/platforms/nes/nes-controls.vala:135
+#: src/platforms/nes/nes-controls.vala:191
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:51
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:36
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:109
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:110
 #: src/platforms/super-nes/super-nes-controls.vala:37
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:41
 msgid "Start"
@@ -1226,13 +784,12 @@ msgstr "Switch Pro Denetçi"
 #: src/platforms/mega-drive/mega-drive-controls.vala:7
 #: src/platforms/nes/nes-controls.vala:14
 #: src/platforms/nes/nes-controls.vala:60
-#: src/platforms/nes/nes-controls.vala:116
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:19
+#: src/platforms/nes/nes-controls.vala:120
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:13
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:86
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:87
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:7
 #: src/platforms/super-nes/super-nes-controls.vala:14
-#, fuzzy
 msgid "Control Pad"
 msgstr "Denetim Pedi"
 
@@ -1260,7 +817,7 @@ msgstr "Ev"
 msgid "DualShock 4"
 msgstr "DualShock 4"
 
-#: src/input/gamepad/gamepad-type.vala:183 src/widgets/icon-label.vala:59
+#: src/input/gamepad/gamepad-type.vala:183 src/widgets/icon-label.vala:63
 msgid "Circle"
 msgstr "Daire"
 
@@ -1268,11 +825,11 @@ msgstr "Daire"
 msgid "Cross"
 msgstr "Çarpı"
 
-#: src/input/gamepad/gamepad-type.vala:185 src/widgets/icon-label.vala:53
+#: src/input/gamepad/gamepad-type.vala:185 src/widgets/icon-label.vala:57
 msgid "Triangle"
 msgstr "Üçgen"
 
-#: src/input/gamepad/gamepad-type.vala:186 src/widgets/icon-label.vala:56
+#: src/input/gamepad/gamepad-type.vala:186 src/widgets/icon-label.vala:60
 msgid "Square"
 msgstr "Kare"
 
@@ -1316,10 +873,9 @@ msgid "Unsupported format"
 msgstr "Desteklenmeyen biçim"
 
 #: src/library/library.vala:612
-#, fuzzy, c-format
-#| msgid "Failed to remove custom cover: %s"
+#, c-format
 msgid "Failed to move '%s' to trash: %s"
-msgstr "Özel kapak kaldırılamadı: %s"
+msgstr "'%s' çöp kutusuna taşınamadı: %s"
 
 #: src/library/library-grid-item.ui:41
 msgid "_Open in New Window"
@@ -1331,7 +887,7 @@ msgstr "Son Kullanılanlardan _Kaldır"
 
 #: src/library/library-grid-item.ui:52
 msgid "_Move to Trash"
-msgstr ""
+msgstr "Çöpe _Taşı"
 
 #: src/library/library-page.ui:51 src/welcome/welcome-library-page.ui:43
 msgid "Scanning…"
@@ -1341,7 +897,7 @@ msgstr "Taranıyor…"
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:332
 #: src/properties/properties-main-page.vala:55
-#: src/snapshot/snapshot-row.vala:37 src/welcome/welcome-library-page.ui:64
+#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.ui:64
 msgid "_Cancel"
 msgstr "_İptal"
 
@@ -1437,33 +993,33 @@ msgstr "_Geri Al"
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] ""
+"<span font_features='tnum=1'>%d</span> oyun son kullanılanlardan kaldırıldı"
 
 #: src/library/library-page.vala:840
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
-msgstr[0] ""
+msgstr[0] "<span font_features='tnum=1'>%d</span> oyun çöpe taşındı"
 
 #: src/library/library-page.vala:869
-#, fuzzy, c-format
-#| msgid "Failed to remove custom cover: %s"
+#, c-format
 msgid "Failed to move to trash: %s"
-msgstr "Özel kapak kaldırılamadı: %s"
+msgstr "Çöp kutusuna taşınamadı: %s"
 
 #: src/library/library-page.vala:884
-#, fuzzy, c-format
-#| msgid "Delete “%s”?"
+#, c-format
 msgid "Delete ‘%s’?"
-msgstr "“%s” silinsin mi?"
+msgstr "‘%s’ silinsin mi?"
 
 #: src/library/library-page.vala:885
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
+"Bu oyun çöp kutusuna taşınamaz. Bunun yerine kalıcı olarak silinsin mi?"
 
 #: src/library/library-page.vala:889
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:333
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
-#: src/snapshot/snapshot-row.ui:106
+#: src/snapshot/snapshot-row.ui:107
 msgid "_Delete"
 msgstr "_Sil"
 
@@ -1473,9 +1029,8 @@ msgid "Joystick Controller"
 msgstr "Kumanda Denetçileri"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:15
-#: src/platforms/atari-2600/atari-2600-controls.vala:51
-#: src/platforms/atari-2600/atari-2600-controls.vala:89
-#: src/platforms/atari-7800/atari-7800-controls.vala:7
+#: src/platforms/atari-2600/atari-2600-controls.vala:55
+#: src/platforms/atari-2600/atari-2600-controls.vala:97
 #: src/platforms/atari-7800/atari-7800-controls.vala:12
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:10
 #: src/platforms/sg-1000/sg-1000-controls.vala:12
@@ -1483,88 +1038,84 @@ msgid "Joystick"
 msgstr "Kumanda"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:23
-#: src/platforms/atari-2600/atari-2600-controls.vala:132
-#: src/platforms/atari-2600/atari-2600-controls.vala:160
-#: src/platforms/nes/nes-controls.vala:176
+#: src/platforms/atari-2600/atari-2600-controls.vala:144
+#: src/platforms/atari-2600/atari-2600-controls.vala:176
+#: src/platforms/nes/nes-controls.vala:184
 msgid "Button"
 msgstr "Düğme"
 
-#. genesis controller (2 buttons)
-#: src/platforms/atari-2600/atari-2600-controls.vala:46
+#: src/platforms/atari-2600/atari-2600-controls.vala:48
 msgid "Sega Genesis Controller"
 msgstr "Sega Genesis Denetçisi"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:59
-#: src/platforms/atari-2600/atari-2600-controls.vala:97
+#: src/platforms/atari-2600/atari-2600-controls.vala:63
+#: src/platforms/atari-2600/atari-2600-controls.vala:105
 #: src/platforms/game-gear/game-gear-controls.vala:18
 #: src/platforms/master-system/master-system-controls.vala:20
 msgid "Button 1"
 msgstr "1. Düğme"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:60
-#: src/platforms/atari-2600/atari-2600-controls.vala:98
+#: src/platforms/atari-2600/atari-2600-controls.vala:64
+#: src/platforms/atari-2600/atari-2600-controls.vala:106
 #: src/platforms/game-gear/game-gear-controls.vala:19
 #: src/platforms/master-system/master-system-controls.vala:21
 msgid "Button 2"
 msgstr "2. Düğme"
 
-#. 3-button joysticks (joy2bplus and boostergrip)
-#: src/platforms/atari-2600/atari-2600-controls.vala:84
+#: src/platforms/atari-2600/atari-2600-controls.vala:90
 msgid "Three-Button Joystick"
 msgstr "Üç Düğmeli Kumanda"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:99
+#: src/platforms/atari-2600/atari-2600-controls.vala:107
 msgid "Button 3"
 msgstr "3. Düğme"
 
-#. paddle
-#: src/platforms/atari-2600/atari-2600-controls.vala:125
+#: src/platforms/atari-2600/atari-2600-controls.vala:135
 msgid "Paddle Controller"
 msgstr "Pedal Denetçisi"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:128
-#: src/platforms/atari-2600/atari-2600-controls.vala:156
+#: src/platforms/atari-2600/atari-2600-controls.vala:140
+#: src/platforms/atari-2600/atari-2600-controls.vala:172
 msgid "Knob"
 msgstr "Topuz"
 
-#. driving
-#: src/platforms/atari-2600/atari-2600-controls.vala:153
-msgid "Driving"
-msgstr "Sürüş"
+#: src/platforms/atari-2600/atari-2600-controls.vala:167
+msgid "Driving Controller"
+msgstr "Sürüş Denetçisi"
 
 #. global
-#: src/platforms/atari-2600/atari-2600-controls.vala:181
-#: src/platforms/atari-7800/atari-7800-controls.vala:60
-#: src/platforms/master-system/master-system-controls.vala:66
+#: src/platforms/atari-2600/atari-2600-controls.vala:197
+#: src/platforms/atari-7800/atari-7800-controls.vala:64
+#: src/platforms/master-system/master-system-controls.vala:70
 #: src/platforms/sg-1000/sg-1000-controls.vala:46
 msgid "Built-in"
 msgstr "Yerleşik"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:184
+#: src/platforms/atari-2600/atari-2600-controls.vala:200
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:25
 msgid "TV Type"
 msgstr "TV Türü"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:188
+#: src/platforms/atari-2600/atari-2600-controls.vala:204
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:38
-#: src/platforms/atari-7800/atari-7800-controls.vala:63
+#: src/platforms/atari-7800/atari-7800-controls.vala:67
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:25
 msgid "Left Difficulty"
 msgstr "Sol Zorluk"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:192
+#: src/platforms/atari-2600/atari-2600-controls.vala:208
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:51
-#: src/platforms/atari-7800/atari-7800-controls.vala:67
+#: src/platforms/atari-7800/atari-7800-controls.vala:71
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
 msgid "Right Difficulty"
 msgstr "Sağ Zorluk"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:196
+#: src/platforms/atari-2600/atari-2600-controls.vala:212
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:65
 msgid "Game Select"
 msgstr "Oyun Seç"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:200
+#: src/platforms/atari-2600/atari-2600-controls.vala:216
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:69
 msgid "Game Reset"
 msgstr "Oyunu Sıfırla"
@@ -1596,6 +1147,10 @@ msgstr "Gelişmiş"
 msgid "Beginner"
 msgstr "Acemi"
 
+#: src/platforms/atari-7800/atari-7800-controls.vala:7
+msgid "Pro-Line Joystick"
+msgstr "Pro-Line Kumanda"
+
 #: src/platforms/atari-7800/atari-7800-controls.vala:20
 #: src/platforms/sg-1000/sg-1000-controls.vala:20
 msgid "Left Button"
@@ -1607,33 +1162,32 @@ msgid "Right Button"
 msgstr "Sağ Düğme"
 
 # Işık Silahı da olabilir.
-#. lightgun
-#: src/platforms/atari-7800/atari-7800-controls.vala:45
-#: src/platforms/atari-7800/atari-7800-controls.vala:48
+#: src/platforms/atari-7800/atari-7800-controls.vala:47
+#: src/platforms/atari-7800/atari-7800-controls.vala:52
 msgid "Light Gun"
 msgstr "Hafif Silah"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:71
-#: src/platforms/master-system/master-system-controls.vala:69
+#: src/platforms/atari-7800/atari-7800-controls.vala:75
+#: src/platforms/master-system/master-system-controls.vala:73
 #: src/platforms/sg-1000/sg-1000-controls.vala:49
 msgid "Pause Button"
 msgstr "Duraklat Düğmesi"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:75
+#: src/platforms/atari-7800/atari-7800-controls.vala:79
 #: src/platforms/pc-engine/pc-engine-controls.vala:27
-#: src/platforms/pc-engine/pc-engine-controls.vala:79
+#: src/platforms/pc-engine/pc-engine-controls.vala:83
 #: src/platforms/playstation/playstation-controls.vala:42
 msgid "Select Button"
 msgstr "Seç Düğmesi"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:79
+#: src/platforms/atari-7800/atari-7800-controls.vala:83
 msgid "Reset Button"
 msgstr "Sıfırla Düğmesi"
 
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:26
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:77
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:128
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:81
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:136
 msgid "Pause"
 msgstr "Duraklat"
 
@@ -1643,58 +1197,58 @@ msgid "Reset"
 msgstr "Sıfırla"
 
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:10
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:61
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:112
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:65
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:120
 msgid "Joypad"
 msgstr "Joypad"
 
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:18
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:69
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:120
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:73
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:128
 #: src/platforms/game-boy/game-boy-controls.vala:18
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:18
 #: src/platforms/nes/nes-controls.vala:22
 #: src/platforms/nes/nes-controls.vala:68
-#: src/platforms/nes/nes-controls.vala:124
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:28
+#: src/platforms/nes/nes-controls.vala:128
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:94
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:95
 #: src/platforms/super-nes/super-nes-controls.vala:22
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:28
-#: src/platforms/wonderswan/wonderswan-controls.vala:26
-#: src/platforms/wonderswan/wonderswan-controls.vala:86
+#: src/platforms/wonderswan/wonderswan-controls.vala:28
+#: src/platforms/wonderswan/wonderswan-controls.vala:92
 msgid "A Button"
 msgstr "A Düğmesi"
 
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:19
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:70
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:121
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:74
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:129
 #: src/platforms/game-boy/game-boy-controls.vala:19
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:21
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:19
 #: src/platforms/nes/nes-controls.vala:23
 #: src/platforms/nes/nes-controls.vala:69
-#: src/platforms/nes/nes-controls.vala:125
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:29
+#: src/platforms/nes/nes-controls.vala:129
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:95
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:96
 #: src/platforms/super-nes/super-nes-controls.vala:23
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:29
-#: src/platforms/wonderswan/wonderswan-controls.vala:27
-#: src/platforms/wonderswan/wonderswan-controls.vala:87
+#: src/platforms/wonderswan/wonderswan-controls.vala:29
+#: src/platforms/wonderswan/wonderswan-controls.vala:93
 msgid "B Button"
 msgstr "B Düğmesi"
 
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:24
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:75
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:126
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:79
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:134
 msgid "Option 1"
 msgstr "Seçenek 1"
 
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:25
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:76
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:127
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:80
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:135
 msgid "Option 2"
 msgstr "Seçenek 2"
 
@@ -1846,6 +1400,10 @@ msgstr "Parola"
 msgid "Invalid password"
 msgstr "Geçersiz parola"
 
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
+msgid "Palette"
+msgstr "Palet"
+
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:82
 msgid "Custom"
 msgstr "Özel"
@@ -1888,6 +1446,10 @@ msgstr "_Düzenle"
 msgid "_Duplicate"
 msgstr "Çoğal_t"
 
+#: src/platforms/game-boy/game-boy-properties.ui:12
+msgid "Model"
+msgstr "Model"
+
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
 msgid "Requires restart"
@@ -1902,18 +1464,18 @@ msgid "_Enable Border"
 msgstr "Kenarlığı _Etkinleştir"
 
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:26
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:42
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:44
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:29
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:102
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:103
 #: src/platforms/super-nes/super-nes-controls.vala:30
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:34
 msgid "L Button"
 msgstr "L Düğmesi"
 
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:27
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:43
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:45
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:30
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:103
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:104
 #: src/platforms/super-nes/super-nes-controls.vala:31
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:35
 msgid "R Button"
@@ -1930,65 +1492,65 @@ msgstr "Daha yeni arkadan aydınlatmalı Game Boy Advance modeline öykün"
 #: src/platforms/game-gear/game-gear-controls.vala:10
 #: src/platforms/master-system/master-system-controls.vala:12
 #: src/platforms/mega-drive/mega-drive-controls.vala:12
-#: src/platforms/mega-drive/mega-drive-controls.vala:62
+#: src/platforms/mega-drive/mega-drive-controls.vala:66
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:15
 msgid "Directional Button"
 msgstr "Yön Düğmesi"
 
 #: src/platforms/game-gear/game-gear-controls.vala:24
 #: src/platforms/mega-drive/mega-drive-controls.vala:27
-#: src/platforms/mega-drive/mega-drive-controls.vala:84
+#: src/platforms/mega-drive/mega-drive-controls.vala:88
 #: src/platforms/playstation/playstation-controls.vala:43
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:43
-#: src/platforms/wonderswan/wonderswan-controls.vala:32
-#: src/platforms/wonderswan/wonderswan-controls.vala:92
+#: src/platforms/wonderswan/wonderswan-controls.vala:34
+#: src/platforms/wonderswan/wonderswan-controls.vala:98
 msgid "Start Button"
 msgstr "Başlat Düğmesi"
 
-#. light phaser
-#: src/platforms/master-system/master-system-controls.vala:45
-#: src/platforms/master-system/master-system-controls.vala:48
+#: src/platforms/master-system/master-system-controls.vala:47
+#: src/platforms/master-system/master-system-controls.vala:52
 msgid "Light Phaser"
-msgstr ""
+msgstr "Işık Fazörü"
+
+#: src/platforms/master-system/master-system-properties.ui:11
+msgid "FM Audio"
+msgstr "FM Ses"
 
 # A Button çevirisiyle karışmasın diye böyle anlamsız bir yol izlendi.
 #: src/platforms/mega-drive/mega-drive-controls.vala:20
-#: src/platforms/mega-drive/mega-drive-controls.vala:70
+#: src/platforms/mega-drive/mega-drive-controls.vala:74
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:23
 msgid "Button A"
 msgstr "Düğme A"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:21
-#: src/platforms/mega-drive/mega-drive-controls.vala:71
+#: src/platforms/mega-drive/mega-drive-controls.vala:75
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:24
 msgid "Button B"
 msgstr "Düğme B"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:22
-#: src/platforms/mega-drive/mega-drive-controls.vala:72
+#: src/platforms/mega-drive/mega-drive-controls.vala:76
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:25
 msgid "Button C"
 msgstr "Düğme C"
 
-#. 6-button controller
-#: src/platforms/mega-drive/mega-drive-controls.vala:55
-#, fuzzy
-#| msgid "6 Button Pad"
+#: src/platforms/mega-drive/mega-drive-controls.vala:57
 msgid "6-Button Arcade Pad"
-msgstr "6 Düğmeli Pad"
+msgstr "6 Düğmeli Arcade Pad"
 
-#: src/platforms/mega-drive/mega-drive-controls.vala:77
+#: src/platforms/mega-drive/mega-drive-controls.vala:81
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:30
 msgid "Button X"
 msgstr "Düğme X"
 
-#: src/platforms/mega-drive/mega-drive-controls.vala:78
+#: src/platforms/mega-drive/mega-drive-controls.vala:82
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:31
 msgid "Button Y"
 msgstr "Düğme Y"
 
 # Z Button çevirisiyle karışmasın diye böyle anlamsız bir yol izlendi.
-#: src/platforms/mega-drive/mega-drive-controls.vala:79
+#: src/platforms/mega-drive/mega-drive-controls.vala:83
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:32
 msgid "Button Z"
 msgstr "Düğme Z"
@@ -1998,54 +1560,59 @@ msgid "Option Button"
 msgstr "Seçenek Düğmesi"
 
 #: src/platforms/nes/nes-controls.vala:9 src/platforms/nes/nes-controls.vala:55
-#: src/platforms/playstation/playstation-controls.vala:7
-#: src/platforms/sg-1000/sg-1000-controls.vala:7
-#: src/platforms/super-nes/super-nes-controls.vala:7
-msgid "Pad"
-msgstr "Pad"
+msgid "NES Controller"
+msgstr "NES Denetçisi"
 
 #: src/platforms/nes/nes-controls.vala:79
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:161
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:162
 msgid "Toggle Mic"
 msgstr "Mikrofonu Aç/Kapat"
 
-#. Zapper
-#: src/platforms/nes/nes-controls.vala:111
-#: src/platforms/nes/nes-controls.vala:135
+#: src/platforms/nes/nes-controls.vala:113
+msgid "NES Zapper"
+msgstr "NES Zapper"
+
+#: src/platforms/nes/nes-controls.vala:139
 msgid "Zapper"
 msgstr "Zapper"
 
-#. Arkanoid paddle controller
-#: src/platforms/nes/nes-controls.vala:169
-#: src/platforms/nes/nes-controls.vala:172
+#: src/platforms/nes/nes-controls.vala:175
+msgid "Arkanoid Controller"
+msgstr "Arkanoid Denetçisi"
+
+#: src/platforms/nes/nes-controls.vala:180
 msgid "Paddle"
 msgstr "Kürek"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:13
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:8
+msgid "Nintendo 64 Controller"
+msgstr "Nintendo 64 Denetçisi"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:15
 msgid "Control Stick"
 msgstr "Denetim Çubuğu"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:34
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:36
 msgid "Up C Button"
 msgstr "Yukarı C Düğmesi"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:35
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:37
 msgid "Down C Button"
 msgstr "Aşağı C Düğmesi"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:36
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:38
 msgid "Left C Button"
 msgstr "Sol C Düğmesi"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:37
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:39
 msgid "Right C Button"
 msgstr "Sağ C Düğmesi"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:44
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:46
 msgid "Z Button"
 msgstr "Z Düğmesi"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:90
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:92
 msgid "C Buttons"
 msgstr "C Düğmeleri"
 
@@ -2062,24 +1629,24 @@ msgid "Accessories"
 msgstr "Donatılar"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:96
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:97
 #: src/platforms/super-nes/super-nes-controls.vala:24
 msgid "X Button"
 msgstr "X Düğmesi"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:24
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:97
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:98
 #: src/platforms/super-nes/super-nes-controls.vala:25
 msgid "Y Button"
 msgstr "Y Düğmesi"
 
 #. global
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:154
-#: src/platforms/wonderswan/wonderswan-controls.vala:132
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:155
+#: src/platforms/wonderswan/wonderswan-controls.vala:138
 msgid "Shortcuts"
 msgstr "Kısayollar"
 
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:157
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:158
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:45
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:43
 msgid "Swap Screens"
@@ -2122,6 +1689,10 @@ msgstr "Çevir"
 msgid "Change Screen"
 msgstr "Ekranı Değiştir"
 
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
+msgid "Original DS Colors"
+msgstr "Özgün DS Renkleri"
+
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
 msgid "Desaturate colors to emulate the original Nintendo DS screens"
 msgstr "Nintendo DS ekranlarına öykünmek için renklerin doygunluğunu azalt"
@@ -2138,49 +1709,56 @@ msgstr "Üst Ekran"
 
 #. 2 button controller
 #: src/platforms/pc-engine/pc-engine-controls.vala:8
-msgid "TurboPad"
-msgstr "TurboPad"
+msgid "Turbo Pad"
+msgstr "Turbo Pad"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:13
-#: src/platforms/pc-engine/pc-engine-controls.vala:61
+#: src/platforms/pc-engine/pc-engine-controls.vala:65
 msgid "Direction Key"
 msgstr "Yön Anahtarı"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:21
-#: src/platforms/pc-engine/pc-engine-controls.vala:69
+#: src/platforms/pc-engine/pc-engine-controls.vala:73
 msgid "Button I"
 msgstr "Düğme I"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:70
+#: src/platforms/pc-engine/pc-engine-controls.vala:74
 msgid "Button II"
 msgstr "Düğme II"
 
 #: src/platforms/pc-engine/pc-engine-controls.vala:28
-#: src/platforms/pc-engine/pc-engine-controls.vala:80
+#: src/platforms/pc-engine/pc-engine-controls.vala:84
 msgid "Run Button"
 msgstr "Çalıştır Düğmesi"
 
-#. 6 button controller
-#: src/platforms/pc-engine/pc-engine-controls.vala:56
-msgid "6 Button Pad"
-msgstr "6 Düğmeli Pad"
+#: src/platforms/pc-engine/pc-engine-controls.vala:58
+msgid "Arcade Pad 6"
+msgstr "Arcade Pad 6"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:71
+#: src/platforms/pc-engine/pc-engine-controls.vala:75
 msgid "Button III"
 msgstr "Düğme III"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:72
+#: src/platforms/pc-engine/pc-engine-controls.vala:76
 msgid "Button IV"
 msgstr "Düğme IV"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:73
+#: src/platforms/pc-engine/pc-engine-controls.vala:77
 msgid "Button V"
 msgstr "Düğme V"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:74
+#: src/platforms/pc-engine/pc-engine-controls.vala:78
 msgid "Button VI"
 msgstr "Düğme VI"
+
+#: src/platforms/pc-engine/pc-engine-properties.ui:11
+msgid "Use 6 Button Controller"
+msgstr "6 Düğmeli Denetçi Kullan"
+
+#: src/platforms/playstation/playstation-controls.vala:7
+msgid "PlayStation Controller"
+msgstr "PlayStation Denetçisi"
 
 #: src/platforms/playstation/playstation-controls.vala:14
 msgid "Directional Buttons"
@@ -2245,13 +1823,19 @@ msgstr "Düğme L"
 msgid "Button R"
 msgstr "Düğme R"
 
+#: src/platforms/sg-1000/sg-1000-controls.vala:7
+msgid "SG-1000 Joystick"
+msgstr "SG-1000 Kumanda"
+
+#: src/platforms/super-nes/super-nes-controls.vala:7
+msgid "Super NES Controller"
+msgstr "Super NES Denetçisi"
+
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:12
-#, fuzzy
 msgid "Left Control Pad"
 msgstr "Sol Denetim Pedi"
 
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:20
-#, fuzzy
 msgid "Right Control Pad"
 msgstr "Sağ Denetim Pedi"
 
@@ -2281,47 +1865,60 @@ msgstr "Kırmızı ve Mavi"
 msgid "Red & Cyan"
 msgstr "Kırmızı ve Camgöbeği"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:10
-#: src/platforms/wonderswan/wonderswan-controls.vala:70
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
+msgid "Gray Colors"
+msgstr "Gri Renkler"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:6
+msgid "WonderSwan (Landscape)"
+msgstr "WonderSwan (Yatay)"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:12
+#: src/platforms/wonderswan/wonderswan-controls.vala:76
 msgid "X1 Button"
 msgstr "X1 Düğmesi"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:11
-#: src/platforms/wonderswan/wonderswan-controls.vala:71
+#: src/platforms/wonderswan/wonderswan-controls.vala:13
+#: src/platforms/wonderswan/wonderswan-controls.vala:77
 msgid "X2 Button"
 msgstr "X2 Düğmesi"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:12
-#: src/platforms/wonderswan/wonderswan-controls.vala:72
+#: src/platforms/wonderswan/wonderswan-controls.vala:14
+#: src/platforms/wonderswan/wonderswan-controls.vala:78
 msgid "X3 Button"
 msgstr "X3 Düğmesi"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:13
-#: src/platforms/wonderswan/wonderswan-controls.vala:73
+#: src/platforms/wonderswan/wonderswan-controls.vala:15
+#: src/platforms/wonderswan/wonderswan-controls.vala:79
 msgid "X4 Button"
 msgstr "X4 Düğmesi"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:18
-#: src/platforms/wonderswan/wonderswan-controls.vala:78
+#: src/platforms/wonderswan/wonderswan-controls.vala:20
+#: src/platforms/wonderswan/wonderswan-controls.vala:84
 msgid "Y1 Button"
 msgstr "Y1 Düğmesi"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:19
-#: src/platforms/wonderswan/wonderswan-controls.vala:79
+#: src/platforms/wonderswan/wonderswan-controls.vala:21
+#: src/platforms/wonderswan/wonderswan-controls.vala:85
 msgid "Y2 Button"
 msgstr "Y2 Düğmesi"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:20
-#: src/platforms/wonderswan/wonderswan-controls.vala:80
+#: src/platforms/wonderswan/wonderswan-controls.vala:22
+#: src/platforms/wonderswan/wonderswan-controls.vala:86
 msgid "Y3 Button"
 msgstr "Y3 Düğmesi"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:21
-#: src/platforms/wonderswan/wonderswan-controls.vala:81
+#: src/platforms/wonderswan/wonderswan-controls.vala:23
+#: src/platforms/wonderswan/wonderswan-controls.vala:87
 msgid "Y4 Button"
 msgstr "Y4 Düğmesi"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:135
+#: src/platforms/wonderswan/wonderswan-controls.vala:69
+msgid "WonderSwan (Portrait)"
+msgstr "WonderSwan (Dikey)"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:141
 msgid "Rotate Screen"
 msgstr "Ekranı Döndür"
 
@@ -2340,14 +1937,6 @@ msgstr "Dikeye Döndür"
 #: src/platforms/platform-register.vala:220
 msgid "nes"
 msgstr "nes"
-
-#. translators: "TurboGrafx-16" is known as "PC Engine" in eastern Asia
-#. and France. This string must be *exactly* "turbografx-16" or
-#. "pc-engine" depending on which name you use elsewhere. This string
-#. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:268
-msgid "turbografx-16"
-msgstr "turbografx-16"
 
 #: src/preferences/preferences-controller-row.vala:57
 msgid "Auto"
@@ -2373,31 +1962,31 @@ msgstr "Donanım Yazılımı"
 
 #: src/preferences/preferences-firmware-page.ui:12
 msgid "Drop Firmware to Install"
-msgstr ""
+msgstr "Kurulacak Donanım Yazılımını Bırak"
 
 #: src/preferences/preferences-firmware-page.ui:26
 msgid "_Install Firmware"
 msgstr "Donanım Yazılımını _Kur"
 
-#: src/preferences/preferences-firmware-page.vala:29
+#: src/preferences/preferences-firmware-page.vala:28
 msgid "Installed"
 msgstr "Kurulu"
 
-#: src/preferences/preferences-firmware-page.vala:33
+#: src/preferences/preferences-firmware-page.vala:32
 msgid "Missing"
 msgstr "Eksik"
 
-#: src/preferences/preferences-firmware-page.vala:111
+#: src/preferences/preferences-firmware-page.vala:99
 msgid "Select Firmware"
 msgstr "Donanım Yazılımı Seç"
 
-#: src/preferences/preferences-firmware-page.vala:159
-msgid "Already installed"
-msgstr "Zaten kurulu"
-
-#: src/preferences/preferences-firmware-page.vala:183
+#: src/preferences/preferences-firmware-page.vala:173
 msgid "Not a firmware"
 msgstr "Donanım yazılımı değil"
+
+#: src/preferences/preferences-firmware-page.vala:176
+msgid "Replaced existing firmware"
+msgstr "Var olan donanım yazılımı değiştirildi"
 
 #: src/preferences/preferences-general-page.ui:18
 msgid "Library Folder"
@@ -2407,10 +1996,23 @@ msgstr "Kitaplık Klasörü"
 msgid "Browse…"
 msgstr "Göz at…"
 
+#: src/preferences/preferences-general-page.ui:37
+msgid "Show Empty Platforms"
+msgstr "Boş Platformları Göster"
+
 #: src/preferences/preferences-general-page.ui:45
 #: src/properties/properties-preferences-page.ui:43
 msgid "Game"
 msgstr "Oyun"
+
+#: src/preferences/preferences-general-page.ui:48
+msgid "Pause When Inactive"
+msgstr "Etkin Değilken Duraklat"
+
+#: src/preferences/preferences-general-page.ui:54
+#: src/properties/properties-preferences-page.ui:46
+msgid "Load State on Startup"
+msgstr "Başlangıçta Durumu Yükle"
 
 #: src/preferences/preferences-general-page.ui:60
 msgid "Automatic Saving"
@@ -2430,26 +2032,22 @@ msgid "Filter"
 msgstr "Süz"
 
 #: src/preferences/preferences-general-page.ui:101
-#, fuzzy
-#| msgid "_Enable Border"
 msgid "_Enable CRT"
-msgstr "Kenarlığı _Etkinleştir"
+msgstr "_CRT’yi Etkinleştir"
 
 #: src/preferences/preferences-general-page.ui:104
 msgid "Simulate a CRT screen for TV consoles"
-msgstr ""
+msgstr "TV konsolları için CRT ekran öykünmesi"
 
 #: src/preferences/preferences-general-page.ui:112
 #: src/properties/properties-preferences-page.ui:93
 msgid "Accessibility"
-msgstr ""
+msgstr "Erişilebilirlik"
 
 #: src/preferences/preferences-general-page.ui:115
 #: src/properties/properties-preferences-page.ui:96
-#, fuzzy
-#| msgid "Blend Frames"
 msgid "_Blend Frames"
-msgstr "Kareleri Harmanla"
+msgstr "Kareleri _Harmanla"
 
 #: src/preferences/preferences-general-page.ui:117
 #: src/properties/properties-preferences-page.ui:98
@@ -2466,19 +2064,26 @@ msgstr "Kitaplık Klasörü Seç"
 msgid "Failed to select library folder: %s"
 msgstr "Kitaplık klasörü seçilemedi: %s"
 
-#: src/preferences/preferences-input-page.ui:24
+#: src/preferences/preferences-input-page.ui:10
+msgid "Controllers"
+msgstr "Denetçiler"
+
+#: src/preferences/preferences-input-page.ui:15
+#: src/welcome/welcome-gamepads-page.ui:12
+msgid "Gamepads"
+msgstr "Oyun Kumandaları"
+
+#: src/preferences/preferences-input-page.ui:29
 msgid "No Gamepads"
 msgstr "Oyun Kumandası Yok"
 
-#: src/preferences/preferences-input-page.ui:42
-#, fuzzy
-#| msgid "Open Game"
+#: src/preferences/preferences-input-page.ui:47
 msgid "On-Screen Gamepad"
-msgstr "Oyun Aç"
+msgstr "Ekran Üstü Oyun Kumandası"
 
-#: src/preferences/preferences-input-page.ui:48
+#: src/preferences/preferences-input-page.ui:53
 msgid "Haptic Feedback"
-msgstr ""
+msgstr "Dokunsal Geri Bildirim"
 
 #: src/preferences/preferences-input-page.vala:18
 msgid "Connected"
@@ -2513,13 +2118,13 @@ msgstr "Başlığı Düzenle"
 msgid "Enter a new title for this game"
 msgstr "Oyun için yeni başlık gir"
 
-#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.ui:102
-#: src/snapshot/snapshot-row.vala:38
+#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.ui:103
+#: src/snapshot/snapshot-row.vala:40
 msgid "_Rename"
 msgstr "Yeniden _Adlandır"
 
 #: src/properties/properties-main-page.vala:66
-#: src/snapshot/snapshot-row.vala:47
+#: src/snapshot/snapshot-row.vala:49
 msgid "Enter Name"
 msgstr "Ad Gir"
 
@@ -2551,15 +2156,13 @@ msgid "Failed to remove custom cover: %s"
 msgstr "Özel kapak kaldırılamadı: %s"
 
 #: src/properties/properties-preferences-page.ui:59
-#, fuzzy
-#| msgid "Filter"
 msgid "_Filter"
-msgstr "Süz"
+msgstr "_Süz"
 
 #: src/properties/properties-preferences-page.vala:27
 #, c-format
 msgid "Change preferences for %s"
-msgstr ""
+msgstr "%s için tercihleri değiştir"
 
 #: src/snapshot/snapshot-list.ui:16
 msgid "Close"
@@ -2581,49 +2184,77 @@ msgstr "Başlamak için anlık görüntü kaydet"
 msgid "_New Snapshot"
 msgstr "_Yeni Anlık Görüntü"
 
-#: src/snapshot/snapshot-manager.vala:204
-#: src/snapshot/snapshot-manager.vala:236
+#: src/snapshot/snapshot-manager.vala:208 src/snapshot/snapshot-row.vala:94
+msgid "Autosave"
+msgstr "Kendiliğinden Kaydet"
+
+#: src/snapshot/snapshot-manager.vala:226
+#: src/snapshot/snapshot-manager.vala:258
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Yeni Anlık Görüntü %s"
 
-#: src/snapshot/snapshot-row.ui:85
+#: src/snapshot/snapshot-row.ui:86
 msgid "More"
 msgstr "Daha Çok"
 
-#: src/snapshot/snapshot-row.vala:31
+#: src/snapshot/snapshot-row.vala:33
 msgid "Enter a name for this snapshot"
 msgstr "Bu anlık görüntü için ad gir"
 
-#: src/snapshot/snapshot-row.vala:33
+#: src/snapshot/snapshot-row.vala:35
 #, c-format
 msgid "Enter new name for %s"
 msgstr "%s için yeni ad gir"
 
-#: src/snapshot/snapshot-row.vala:35
+#: src/snapshot/snapshot-row.vala:37
 msgid "Rename"
 msgstr "Yeniden Adlandır"
 
-#: src/snapshot/snapshot-row.vala:108
-msgid "This snapshot is incompatible"
-msgstr "Bu anlık görüntü uyumsuz"
+#: src/snapshot/snapshot-row.vala:111
+msgid "This snapshot was created with a different core"
+msgstr "Bu anlık görüntü başka çekirdekle oluşturulmuş"
+
+#: src/snapshot/snapshot-row.vala:114
+msgid "This snapshot was created with an older core version"
+msgstr "Bu anlık görüntü daha eski çekirdek sürümüyle oluşturulmuş"
+
+#: src/snapshot/snapshot-row.vala:117
+msgid "This snapshot was created with different firmware"
+msgstr "Bu anlık görüntü başka donanım yazılımıyla oluşturulmuş"
+
+#: src/snapshot/snapshot-row.vala:122
+msgid "Different core"
+msgstr "Başka çekirdek"
+
+#: src/snapshot/snapshot-row.vala:124
+msgid "Older core version"
+msgstr "Eski çekirdek sürümü"
+
+#: src/snapshot/snapshot-row.vala:126
+msgid "Different firmware"
+msgstr "Başka donanım yazılımı"
+
+#: src/snapshot/snapshot-row.vala:130
+msgid "This snapshot is incompatible:"
+msgstr "Anlık görüntü uyumsuz:"
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:126
+#: src/snapshot/snapshot-row.vala:159
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:132
+#: src/snapshot/snapshot-row.vala:165
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "Dün %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:138
+#: src/snapshot/snapshot-row.vala:171
 #, no-c-format
 msgid "%a %X"
 msgstr "%a %X"
@@ -2631,7 +2262,7 @@ msgstr "%a %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:145
+#: src/snapshot/snapshot-row.vala:178
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e %b %X"
@@ -2639,7 +2270,7 @@ msgstr "%-e %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:152
+#: src/snapshot/snapshot-row.vala:185
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
@@ -2653,10 +2284,8 @@ msgid "Down"
 msgstr "Aşağı"
 
 #: src/video-filter/video-filter-model.vala:30
-#, fuzzy
-#| msgid "%s (Default)"
 msgid "Use Default"
-msgstr "%s (Öntanımlı)"
+msgstr "Öntanımlıyı Kullan"
 
 #: src/video-filter/video-filter-model.vala:32
 msgid "Anti-Aliased"
@@ -2771,33 +2400,33 @@ msgstr "Oyun Aç"
 msgid "_Add Files"
 msgstr "Dosya _Ekle"
 
-#: src/application.vala:379
+#: src/application.vala:392
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
 # Header bilgisinden güncellemeyi unutmayın.
-#: src/application.vala:385
+#: src/application.vala:398
 msgid "translator-credits"
 msgstr ""
 "Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Sabri Ünal <yakushabb@gmail.com>"
 
-#: src/application.vala:390
+#: src/application.vala:403
 msgid "_Chat"
 msgstr "S_ohbet"
 
-#: src/application.vala:408
+#: src/application.vala:421
 #, c-format
 msgid "%s Shader"
 msgstr "%s Gölgelendirici"
 
-#: src/application.vala:423
+#: src/application.vala:436
 #, c-format
 msgid "By %s"
 msgstr "%s tarafından"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:431
+#: src/application.vala:444
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "GBC, GBA, NDS Renk Düzeltme Gölgelendiricileri"
 
@@ -2809,133 +2438,3 @@ msgstr "Oyun eklenemedi: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Oyun Eklendi"
-
-#~ msgid "Mode Button"
-#~ msgstr "Kip Düğmesi"
-
-#~ msgid "TV Mode"
-#~ msgstr "TV Kipi"
-
-#~ msgid ""
-#~ "TV mode used for the Faithful filter. Every value other than 'monochrome' "
-#~ "is treated as color for PAL."
-#~ msgstr ""
-#~ "Sadık süzgeç için kullanılan TV Kipi. 'monochrome' dışındaki her değer "
-#~ "PAL için renkli olarak değerlendirilir."
-
-#~ msgid "S-Video"
-#~ msgstr "S-Video"
-
-#~ msgid "Composite"
-#~ msgstr "Birleşik"
-
-#~ msgid "Faithful"
-#~ msgstr "Sadık"
-
-#~ msgid "Press the %s (%s)"
-#~ msgstr "%s (%s) düğmesine bas"
-
-#~ msgid "Press %s"
-#~ msgstr "%s bas"
-
-#~ msgid "D-pad"
-#~ msgstr "D-pad"
-
-#~ msgid "HOME"
-#~ msgstr "EV"
-
-#~ msgid "Fire"
-#~ msgstr "Ateş"
-
-#~ msgid "2nd Fire"
-#~ msgstr "2. Ateş"
-
-#~ msgid "3rd Fire"
-#~ msgstr "3. Ateş"
-
-#~ msgid "Wheel"
-#~ msgstr "Teker"
-
-#~ msgid "One"
-#~ msgstr "Bir"
-
-#~ msgid "Two"
-#~ msgstr "İki"
-
-#~ msgid "One / Start"
-#~ msgstr "Bir / Başlat"
-
-#~ msgid "Option"
-#~ msgstr "Seçenek"
-
-#~ msgid "C (Up)"
-#~ msgstr "C (Yukarı)"
-
-#~ msgid "C (Down)"
-#~ msgstr "C (Aşağı)"
-
-#~ msgid "C (Left)"
-#~ msgstr "C (Sol)"
-
-#~ msgid "C (Right)"
-#~ msgstr "C (Sağ)"
-
-#~ msgid "Z"
-#~ msgstr "Z"
-
-#~ msgid "I"
-#~ msgstr "I"
-
-#~ msgid "II"
-#~ msgstr "II"
-
-#~ msgid "III"
-#~ msgstr "III"
-
-#~ msgid "IV"
-#~ msgstr "IV"
-
-#~ msgid "V"
-#~ msgstr "V"
-
-#~ msgid "VI"
-#~ msgstr "VI"
-
-#~ msgid "C"
-#~ msgstr "C"
-
-#~ msgid "Mode"
-#~ msgstr "Kip"
-
-#~ msgid "Left D-pad"
-#~ msgstr "Sol D-pad"
-
-#~ msgid "Right D-pad"
-#~ msgstr "Sağ D-pad"
-
-#~ msgid "X1"
-#~ msgstr "X1"
-
-#~ msgid "X2"
-#~ msgstr "X2"
-
-#~ msgid "X3"
-#~ msgstr "X3"
-
-#~ msgid "X4"
-#~ msgstr "X4"
-
-#~ msgid "Y1"
-#~ msgstr "Y1"
-
-#~ msgid "Y2"
-#~ msgstr "Y2"
-
-#~ msgid "Y3"
-#~ msgstr "Y3"
-
-#~ msgid "Y4"
-#~ msgstr "Y4"
-
-#~ msgid "Rotate"
-#~ msgstr "Döndür"
