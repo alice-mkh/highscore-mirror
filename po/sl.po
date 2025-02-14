@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-01-19 16:50+0000\n"
-"PO-Revision-Date: 2025-01-20 09:25+0100\n"
+"POT-Creation-Date: 2025-02-13 02:41+0000\n"
+"PO-Revision-Date: 2025-02-14 08:16+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -21,473 +21,6 @@ msgstr ""
 "%100==4 ? 3 : 0);\n"
 "X-Poedit-SourceCharset: utf-8\n"
 "X-Generator: Poedit 2.2.1\n"
-
-#: data/schemas/platforms/game-boy.gschema.xml:15
-msgid "Custom Palettes"
-msgstr "Palete po meri"
-
-#: data/schemas/platforms/game-boy.gschema.xml:16
-msgid "Lists custom palettes for use in Game Boy games."
-msgstr "Navede palete po meri za uporabo v igrah Game Boy."
-
-#: data/schemas/platforms/game-boy.gschema.xml:23
-#: data/schemas/gamepad.gschema.xml:6
-#: src/input/gamepad/gamepad-mapping-view.ui:12
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
-msgid "Name"
-msgstr "Ime"
-
-#: data/schemas/platforms/game-boy.gschema.xml:24
-msgid "Palette name."
-msgstr "Ime palete."
-
-#: data/schemas/platforms/game-boy.gschema.xml:28
-msgid "Colors"
-msgstr "Barve"
-
-#: data/schemas/platforms/game-boy.gschema.xml:29
-msgid ""
-"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
-"respectively."
-msgstr ""
-"Barve palete, bodisi 4 za uporabo v vseh plasteh ali 12 za BG, OBJ0 in OBJ1."
-
-#: data/schemas/platforms/game-boy.gschema.xml:36
-#: src/platforms/game-boy/game-boy-properties.ui:12
-msgid "Model"
-msgstr "Model"
-
-#: data/schemas/platforms/game-boy.gschema.xml:37
-msgid "Determines which Game Boy model to use for this game."
-msgstr "Določa, kateri model Game Boy uporabiti za to igro."
-
-#: data/schemas/platforms/game-boy.gschema.xml:41
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
-msgid "Palette"
-msgstr "Paleta"
-
-#: data/schemas/platforms/game-boy.gschema.xml:42
-msgid "Determines the game's palette."
-msgstr "Določa paleto igre."
-
-#: data/schemas/platforms/game-boy.gschema.xml:46
-msgid "Super Game Boy border"
-msgstr "Obroba Super Game Boy"
-
-#: data/schemas/platforms/game-boy.gschema.xml:47
-msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
-msgstr "Določa, ali naj bo prikazana obroba SGB (samo v načinih SGB in SGB2)"
-
-#: data/schemas/platforms/master-system.gschema.xml:6
-#: src/platforms/master-system/master-system-properties.ui:11
-msgid "FM Audio"
-msgstr "Zvok FM"
-
-#: data/schemas/platforms/master-system.gschema.xml:7
-msgid "Whether to enable FM audio"
-msgstr "Ali želite omogočiti zvok FM"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:12
-msgid "Pak 1"
-msgstr "Pak 1"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:13
-msgid "Determines which controller accessory to use for player 1."
-msgstr "Določa, kateri dodatek konzole uporabiti za igralca 1."
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:17
-msgid "Pak 2"
-msgstr "Pak 2"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:18
-msgid "Determines which controller accessory to use for player 2."
-msgstr "Določa, kateri dodatek konzole uporabiti za igralca 2."
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:22
-msgid "Pak 3"
-msgstr "Pak 3"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:23
-msgid "Determines which controller accessory to use for player 3."
-msgstr "Določa, kateri dodatek konzole uporabiti za igralca 3."
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:27
-msgid "Pak 4"
-msgstr "Pak 4"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:28
-msgid "Determines which controller accessory to use for player 4."
-msgstr "Določa, kateri dodatek konzole uporabiti za igralca 4."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:19
-msgid "Layout Mode"
-msgstr "Način postavitve"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:20
-msgid "Determines how to present the two Nintendo DS screens."
-msgstr "Določa, kako predstaviti dva zaslona Nintendo DS."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:24
-msgid "Bottom Screen on the Left"
-msgstr "Spodnji zaslon na levi"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:25
-msgid "Show bottom screen on the left in side-by-side mode."
-msgstr "Pokaže spodnji zaslon na levi v vzporednem načinu."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:29
-msgid "Show Bottom Screen"
-msgstr "Pokaži spodnji zaslon"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:30
-msgid ""
-"Show bottom screen instead of the top one when using single screen mode."
-msgstr ""
-"Pokaže spodnji zaslon namesto zgornjega, ko se uporablja način enega zaslona."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:34
-msgid "Flipped"
-msgstr "Pokončno (prezrcaljeno)"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:35
-msgid "Whether to flip the screens when using book mode."
-msgstr "Ali želite preobrniti zaslone, ko uporabljate način knjige."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:39
-#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
-msgid "Original DS Colors"
-msgstr "Originalne barve DS"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:40
-msgid "Simulate colors from the original DS model"
-msgstr "Simuliraj barve izvirnega modela DS"
-
-#: data/schemas/platforms/pc-engine.gschema.xml:6
-#: src/platforms/pc-engine/pc-engine-properties.ui:11
-msgid "Use 6 Button Controller"
-msgstr "Uporabi krmilnik s 6 gumbi"
-
-#: data/schemas/platforms/pc-engine.gschema.xml:7
-msgid "Whether to use 6 button or 2 button controller"
-msgstr "Ali uporabljate krmilnik s 6 gumbi ali z 2 gumboma"
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:13
-msgid "Stereo Mode"
-msgstr "Stereo način"
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:14
-msgid "Determines how to present the two Virtual Boy screens."
-msgstr "Določa, kako predstaviti dva zaslona Virtual Boy."
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:18
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
-msgid "Gray Colors"
-msgstr "Sive barve"
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:19
-msgid ""
-"Use gray instead of red when using left only, right only or side by side "
-"modes."
-msgstr ""
-"Uporabi sivo namesto rdeče, če uporabljate samo levo, samo desno ali "
-"vzporedno."
-
-#: data/schemas/platforms/wonderswan.gschema.xml:6
-msgid "Rotated"
-msgstr "Zasukano"
-
-#: data/schemas/platforms/wonderswan.gschema.xml:7
-msgid "Whether to show the game in portrait orientation"
-msgstr "Ali prikazati igro v pokončni usmerjenosti"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:6
-msgid "Library Directory"
-msgstr "Mapa knjižnice"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:7
-msgid "The directory containing the game library."
-msgstr "Mapa, ki vsebuje knjižnico iger."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:11
-#: src/preferences/preferences-general-page.ui:37
-msgid "Show Empty Platforms"
-msgstr "Pokaži prazne platforme"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:12
-msgid "Whether to show platforms with no found games in the sidebar."
-msgstr ""
-"Ali naj bodo v stranski vrstici prikazane platforme brez najdenih iger."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:16
-#: src/preferences/preferences-general-page.ui:48
-msgid "Pause When Inactive"
-msgstr "Premor ob neaktivnosti"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:17
-msgid "Whether to pause the game when the window is not focused."
-msgstr "Ali želite začasno ustaviti igro, ko okno nima pozornosti."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:21
-#: data/schemas/game.gschema.xml:6
-#: src/preferences/preferences-general-page.ui:54
-#: src/properties/properties-preferences-page.ui:46
-msgid "Load State on Startup"
-msgstr "Naloži stanje ob zagonu"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:22
-#: data/schemas/game.gschema.xml:7
-msgid "Whether to load the last save state when starting a game."
-msgstr "Ali želite naložiti zadnje shranjeno stanje ob zagonu igre."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:186 src/snapshot/snapshot-row.vala:92
-msgid "Autosave"
-msgstr "Samodejno shranjevanje"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:27
-msgid "Whether to automatically take a snapshot every few minutes."
-msgstr "Ali naj samodejno naredi posnetek zaslona vsakih nekaj minut."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:31
-#: data/schemas/game.gschema.xml:11
-msgid "Video Filter"
-msgstr "Video filter"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:32
-#: data/schemas/game.gschema.xml:12
-msgid "The filter used for the games."
-msgstr "Filter, ki se uporablja za igre."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:36
-#: data/schemas/game.gschema.xml:16
-msgid "Enable CRT"
-msgstr "Omogoči katodni zaslon"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:37
-#: data/schemas/game.gschema.xml:17
-msgid "Whether to simulate a CRT TV for home consoles."
-msgstr "Ali želite simulirati televizor s katodno cevjo za domače konzole."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:41
-#: data/schemas/game.gschema.xml:21
-msgid "Interframe Blending"
-msgstr "Zlivanje med sličicami"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:42
-#: data/schemas/game.gschema.xml:22
-msgid "Whether to simulate screen ghosting for games that rely on it."
-msgstr ""
-"Ali simulirati prikazovanje zakasnitve slikovnih točk zaslona za igre, ki se "
-"zanašajo nanje."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:46
-msgid "Touch Controls"
-msgstr "_Kontrolniki na dotik"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:47
-msgid "Whether to enable touchscreen overlay controls."
-msgstr "Ali želite omogočiti prekrivne kontrolnike zaslona na dotik."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:51
-msgid "Detecting Touch"
-msgstr "Zaznavanje dotika"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:52
-msgid ""
-"When set to true, the touch controls will automatically be enabled or "
-"disabled depending on what input is used."
-msgstr ""
-"Če je nastavitev potrjena, bodo kontrolniki na dotik samodejno omogočeni ali "
-"onemogočeni, odvisno od uporabljenega vnosa."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:56
-msgid "Touch Feedback"
-msgstr "Odzivnost na dotik"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:57
-msgid "Whether to enable haptic feedback for overlay controls."
-msgstr "Ali želite omogočiti haptični odziv za prekrivne kontrolnike."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:61
-#: src/preferences/preferences-input-page.ui:10
-#: src/welcome/welcome-gamepads-page.ui:12
-msgid "Gamepads"
-msgstr "Igralne konzole"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:62
-msgid "List of gamepads."
-msgstr "Seznam igralnih konzol."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:66
-#: src/preferences/preferences-input-page.ui:59
-msgid "Controllers"
-msgstr "Nadzorniki"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:67
-msgid ""
-"Controllers for each player, as a string array. The possible values are: "
-"'auto', 'none', 'keyboard' or a gamepad's guid"
-msgstr ""
-"Krmilniki za vsakega igralca, kot niz nizov. Možne vrednosti so: "
-"»auto« (samodejno), »none« (brez), »keyboard« (tipkovnica) ali guid igralne "
-"konzole"
-
-#: data/schemas/gamepad.gschema.xml:7
-msgid "Determines the gamepad's name."
-msgstr "Določa ime igralne konzole."
-
-#: data/schemas/gamepad.gschema.xml:11
-msgid "Gamepad Type"
-msgstr "Vrsta igralne konzole"
-
-#: data/schemas/gamepad.gschema.xml:12
-msgid "Determines the gamepad layout and button labels."
-msgstr "Določa postavitev igralne konzole in oznak gumbov."
-
-#: data/schemas/gamepad.gschema.xml:16
-msgid "Supports Mapping"
-msgstr "Podpira preslikovanje"
-
-#: data/schemas/gamepad.gschema.xml:17
-msgid "Whether the gamepad supports mapping."
-msgstr "Ali igralna konzola podpira preslikovanje."
-
-#: data/schemas/gamepad.gschema.xml:21
-msgid "Missing Controls"
-msgstr "Manjkajoči kontrolniki"
-
-#: data/schemas/gamepad.gschema.xml:22
-msgid "Lists the controls missing from this gamepad."
-msgstr "Izpiše kontrolnike, ki manjkajo na tej igralni konzoli."
-
-#: data/schemas/gamepad.gschema.xml:26
-msgid "Swap Select and Cancel"
-msgstr "Zamenjaj Izberi in Prekliči"
-
-#: data/schemas/gamepad.gschema.xml:27
-msgid ""
-"Swap the select and cancel buttons. For example, with an XBox layout, use B "
-"as select and A as cancel"
-msgstr ""
-"Zamenjajte gumba za izbor in preklic. Primer: pri postavitvi XBox uporabite "
-"B kot Izberi in A kot Prekliči"
-
-#: data/schemas/platform.gschema.xml:6
-msgid "Preferred Core"
-msgstr "Prednostno jedro"
-
-#: data/schemas/platform.gschema.xml:7
-msgid ""
-"The core to use for this platform. If set to \"auto\", selects the first "
-"available core."
-msgstr ""
-"Jedro, ki ga je želite uporabiti za to platformo. Če je nastavljeno na "
-"»samodejno«, izbere prvo razpoložljivo jedro."
-
-#: data/schemas/state.gschema.xml:6
-msgid "Main window maximized"
-msgstr "Razpeto glavno okno"
-
-#: data/schemas/state.gschema.xml:7
-msgid "Last maximized state for the main window."
-msgstr "Zadnje razpeto stanje glavnega okna."
-
-#: data/schemas/state.gschema.xml:11
-msgid "Main window width"
-msgstr "Širina glavnega okna"
-
-#: data/schemas/state.gschema.xml:12
-msgid "Last width for the main window."
-msgstr "Zadnja širina glavnega okna."
-
-#: data/schemas/state.gschema.xml:16
-msgid "Main window height"
-msgstr "Višina glavnega okna"
-
-#: data/schemas/state.gschema.xml:17
-msgid "Last height for the main window."
-msgstr "Zadnja višina glavnega okna."
-
-#: data/schemas/state.gschema.xml:21
-msgid "Main window fullscreen"
-msgstr "Glavno okno v celozaslonskem načinu"
-
-#: data/schemas/state.gschema.xml:22
-msgid "Whether the main window is fullscreen."
-msgstr "Ali je glavno okno celozaslonsko."
-
-#: data/schemas/state.gschema.xml:26
-msgid "Secondary window maximized"
-msgstr "Razpeto sekundarno okno"
-
-#: data/schemas/state.gschema.xml:27
-msgid "Last maximized state for secondary windows."
-msgstr "Zadnje razpeto stanje za sekundarna okna."
-
-#: data/schemas/state.gschema.xml:31
-msgid "Secondary window width"
-msgstr "Širina sekundarnega okna"
-
-#: data/schemas/state.gschema.xml:32
-msgid "Last width for secondary windows."
-msgstr "Zadnja širina za sekundarna okna."
-
-#: data/schemas/state.gschema.xml:36
-msgid "Secondary window height"
-msgstr "Višina sekundarnega okna"
-
-#: data/schemas/state.gschema.xml:37
-msgid "Last height for secondary windows."
-msgstr "Zadnja višina za sekundarna okna."
-
-#: data/schemas/state.gschema.xml:41
-msgid "Secondary window fullscreen"
-msgstr "Sekundarno okno v celozaslonskem načinu"
-
-#: data/schemas/state.gschema.xml:42
-msgid "Whether the secondary window is fullscreen."
-msgstr "Ali naj bo sekundarno okno v celozaslonskem načinu."
-
-#: data/schemas/state.gschema.xml:46
-msgid "Secondary window monitor"
-msgstr "Zaslon za sekundarno okno"
-
-#: data/schemas/state.gschema.xml:47
-msgid "The monitor secondary windows are fullscreened on."
-msgstr "Zaslon, na katerem so sekundarna okna na celotnem zaslonu."
-
-#: data/schemas/state.gschema.xml:51
-msgid "Standalone window maximized"
-msgstr "Razpeto samostojno okno"
-
-#: data/schemas/state.gschema.xml:52
-msgid "Last maximized state for standalone windows."
-msgstr "Zadnje razpeto stanje za samostojna okna."
-
-#: data/schemas/state.gschema.xml:56
-msgid "Standalone window width"
-msgstr "Samostojna širina oken"
-
-#: data/schemas/state.gschema.xml:57
-msgid "Last width for standalone windows."
-msgstr "Zadnja širina za samostojna okna."
-
-#: data/schemas/state.gschema.xml:61
-msgid "Standalone window height"
-msgstr "Višina samostojnega okna"
-
-#: data/schemas/state.gschema.xml:62
-msgid "Last height for standalone windows."
-msgstr "Zadnja višina za samostojna okna."
-
-#: data/schemas/state.gschema.xml:66
-msgid "Standalone window fullscreen"
-msgstr "Samostojno okno v celozaslonskem načinu"
-
-#: data/schemas/state.gschema.xml:67
-msgid "Whether the standalone window is fullscreen."
-msgstr "Ali je samostojno okno celozaslonsko."
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
@@ -683,7 +216,7 @@ msgstr "Tipkovnica"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:40
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:114
 #: src/preferences/preferences-controller-row.vala:60
-#: src/preferences/preferences-input-page.ui:39
+#: src/preferences/preferences-input-page.ui:44
 msgid "Touchscreen"
 msgstr "Zaslon na dotik"
 
@@ -865,7 +398,7 @@ msgid "_Save"
 msgstr "_Shrani"
 
 #: src/display/overlay-menu/overlay-menu.ui:56
-#: src/snapshot/snapshot-list.ui:146
+#: src/snapshot/snapshot-list.ui:138
 msgid "_Load"
 msgstr "_Naloži"
 
@@ -974,6 +507,11 @@ msgstr "Gumbi, obrnjeni proti igralcu"
 msgid "Pointer"
 msgstr "Kazalec"
 
+#: src/input/gamepad/gamepad-mapping-view.ui:12
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
+msgid "Name"
+msgstr "Ime"
+
 #: src/input/gamepad/gamepad-mapping-view.ui:18
 msgid "Type"
 msgstr "Vrsta"
@@ -1025,7 +563,7 @@ msgstr "B"
 #: src/input/gamepad/gamepad-type.vala:85
 #: src/input/gamepad/gamepad-type.vala:107
 #: src/input/gamepad/gamepad-type.vala:132
-#: src/input/gamepad/gamepad-type.vala:162 src/widgets/icon-label.vala:62
+#: src/input/gamepad/gamepad-type.vala:162 src/widgets/icon-label.vala:66
 msgid "X"
 msgstr "X"
 
@@ -1266,7 +804,7 @@ msgstr "Domov"
 msgid "DualShock 4"
 msgstr "DualShock 4"
 
-#: src/input/gamepad/gamepad-type.vala:183 src/widgets/icon-label.vala:59
+#: src/input/gamepad/gamepad-type.vala:183 src/widgets/icon-label.vala:63
 msgid "Circle"
 msgstr "Krog"
 
@@ -1274,11 +812,11 @@ msgstr "Krog"
 msgid "Cross"
 msgstr "Križec"
 
-#: src/input/gamepad/gamepad-type.vala:185 src/widgets/icon-label.vala:53
+#: src/input/gamepad/gamepad-type.vala:185 src/widgets/icon-label.vala:57
 msgid "Triangle"
 msgstr "Trikotnik"
 
-#: src/input/gamepad/gamepad-type.vala:186 src/widgets/icon-label.vala:56
+#: src/input/gamepad/gamepad-type.vala:186 src/widgets/icon-label.vala:60
 msgid "Square"
 msgstr "Kvadrat"
 
@@ -1346,7 +884,7 @@ msgstr "Preiskovanje …"
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:332
 #: src/properties/properties-main-page.vala:55
-#: src/snapshot/snapshot-row.vala:37 src/welcome/welcome-library-page.ui:64
+#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.ui:64
 msgid "_Cancel"
 msgstr "_Prekliči"
 
@@ -1477,7 +1015,7 @@ msgstr ""
 #: src/library/library-page.vala:889
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:333
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
-#: src/snapshot/snapshot-row.ui:106
+#: src/snapshot/snapshot-row.ui:107
 msgid "_Delete"
 msgstr "_Izbriši"
 
@@ -1857,6 +1395,10 @@ msgstr "Geslo"
 msgid "Invalid password"
 msgstr "Neveljavno geslo"
 
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
+msgid "Palette"
+msgstr "Paleta"
+
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:82
 msgid "Custom"
 msgstr "Po meri"
@@ -1898,6 +1440,10 @@ msgstr "U_redi"
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:67
 msgid "_Duplicate"
 msgstr "Po_dvoji"
+
+#: src/platforms/game-boy/game-boy-properties.ui:12
+msgid "Model"
+msgstr "Model"
 
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
@@ -1960,6 +1506,10 @@ msgstr "Gumb za zagon"
 #: src/platforms/master-system/master-system-controls.vala:52
 msgid "Light Phaser"
 msgstr "Svetlobni faznik"
+
+#: src/platforms/master-system/master-system-properties.ui:11
+msgid "FM Audio"
+msgstr "Zvok FM"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:20
 #: src/platforms/mega-drive/mega-drive-controls.vala:74
@@ -2132,6 +1682,10 @@ msgstr "Preobrni"
 msgid "Change Screen"
 msgstr "Zamenjaj zaslon"
 
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
+msgid "Original DS Colors"
+msgstr "Originalne barve DS"
+
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
 msgid "Desaturate colors to emulate the original Nintendo DS screens"
 msgstr "Zmanjšajte nasičenost barv, da posnemate zaslone Nintendo DS"
@@ -2190,6 +1744,10 @@ msgstr "Gumb V"
 #: src/platforms/pc-engine/pc-engine-controls.vala:78
 msgid "Button VI"
 msgstr "Gumb VI"
+
+#: src/platforms/pc-engine/pc-engine-properties.ui:11
+msgid "Use 6 Button Controller"
+msgstr "Uporabi krmilnik s 6 gumbi"
 
 #: src/platforms/playstation/playstation-controls.vala:7
 msgid "PlayStation Controller"
@@ -2299,6 +1857,11 @@ msgstr "Rdeča in modra"
 msgid "Red & Cyan"
 msgstr "Rdeča in cianska"
 
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
+msgid "Gray Colors"
+msgstr "Sive barve"
+
 #: src/platforms/wonderswan/wonderswan-controls.vala:6
 msgid "WonderSwan (Landscape)"
 msgstr "WonderSwan (ležeče)"
@@ -2397,25 +1960,25 @@ msgstr "Spustite vdelano programsko opremo za namestitev"
 msgid "_Install Firmware"
 msgstr "_Namesti strojno programsko opremo"
 
-#: src/preferences/preferences-firmware-page.vala:29
+#: src/preferences/preferences-firmware-page.vala:28
 msgid "Installed"
 msgstr "Nameščeno"
 
-#: src/preferences/preferences-firmware-page.vala:33
+#: src/preferences/preferences-firmware-page.vala:32
 msgid "Missing"
 msgstr "Manjkajoče"
 
-#: src/preferences/preferences-firmware-page.vala:111
+#: src/preferences/preferences-firmware-page.vala:99
 msgid "Select Firmware"
 msgstr "Izberite strojno prog. opremo"
 
-#: src/preferences/preferences-firmware-page.vala:159
-msgid "Already installed"
-msgstr "Že nameščeno"
-
-#: src/preferences/preferences-firmware-page.vala:183
+#: src/preferences/preferences-firmware-page.vala:173
 msgid "Not a firmware"
 msgstr "Ni strojno prog. oprema"
+
+#: src/preferences/preferences-firmware-page.vala:176
+msgid "Replaced existing firmware"
+msgstr "Zamennjana vdelana programska oprema"
 
 #: src/preferences/preferences-general-page.ui:18
 msgid "Library Folder"
@@ -2425,10 +1988,23 @@ msgstr "Mapa knjižnice"
 msgid "Browse…"
 msgstr "Prebrskaj …"
 
+#: src/preferences/preferences-general-page.ui:37
+msgid "Show Empty Platforms"
+msgstr "Pokaži prazne platforme"
+
 #: src/preferences/preferences-general-page.ui:45
 #: src/properties/properties-preferences-page.ui:43
 msgid "Game"
 msgstr "Igra"
+
+#: src/preferences/preferences-general-page.ui:48
+msgid "Pause When Inactive"
+msgstr "Premor ob neaktivnosti"
+
+#: src/preferences/preferences-general-page.ui:54
+#: src/properties/properties-preferences-page.ui:46
+msgid "Load State on Startup"
+msgstr "Naloži stanje ob zagonu"
 
 #: src/preferences/preferences-general-page.ui:60
 msgid "Automatic Saving"
@@ -2482,15 +2058,24 @@ msgstr "Izberite mapo knjižnice"
 msgid "Failed to select library folder: %s"
 msgstr "Mapa knjižnice ni bila izbrana: %s"
 
-#: src/preferences/preferences-input-page.ui:24
+#: src/preferences/preferences-input-page.ui:10
+msgid "Controllers"
+msgstr "Nadzorniki"
+
+#: src/preferences/preferences-input-page.ui:15
+#: src/welcome/welcome-gamepads-page.ui:12
+msgid "Gamepads"
+msgstr "Igralne konzole"
+
+#: src/preferences/preferences-input-page.ui:29
 msgid "No Gamepads"
 msgstr "Brez igralnih konzol"
 
-#: src/preferences/preferences-input-page.ui:42
+#: src/preferences/preferences-input-page.ui:47
 msgid "On-Screen Gamepad"
 msgstr "igralna konzola na zaslonu"
 
-#: src/preferences/preferences-input-page.ui:48
+#: src/preferences/preferences-input-page.ui:53
 msgid "Haptic Feedback"
 msgstr "Haptična odzivnost"
 
@@ -2527,13 +2112,13 @@ msgstr "Uredi naslov"
 msgid "Enter a new title for this game"
 msgstr "Vnesite nov naslov za to igro"
 
-#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.ui:102
-#: src/snapshot/snapshot-row.vala:38
+#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.ui:103
+#: src/snapshot/snapshot-row.vala:40
 msgid "_Rename"
 msgstr "_Preimenuj"
 
 #: src/properties/properties-main-page.vala:66
-#: src/snapshot/snapshot-row.vala:47
+#: src/snapshot/snapshot-row.vala:49
 msgid "Enter Name"
 msgstr "Vnesi ime"
 
@@ -2593,49 +2178,77 @@ msgstr "Shrani posnetek za začetek"
 msgid "_New Snapshot"
 msgstr "_Nov posnetek stanja"
 
-#: src/snapshot/snapshot-manager.vala:204
-#: src/snapshot/snapshot-manager.vala:236
+#: src/snapshot/snapshot-manager.vala:208 src/snapshot/snapshot-row.vala:94
+msgid "Autosave"
+msgstr "Samodejno shranjevanje"
+
+#: src/snapshot/snapshot-manager.vala:226
+#: src/snapshot/snapshot-manager.vala:258
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Nov posnetek stanja %s"
 
-#: src/snapshot/snapshot-row.ui:85
+#: src/snapshot/snapshot-row.ui:86
 msgid "More"
 msgstr "Dodatno"
 
-#: src/snapshot/snapshot-row.vala:31
+#: src/snapshot/snapshot-row.vala:33
 msgid "Enter a name for this snapshot"
 msgstr "Vnesite ime za ta posnetek stanja"
 
-#: src/snapshot/snapshot-row.vala:33
+#: src/snapshot/snapshot-row.vala:35
 #, c-format
 msgid "Enter new name for %s"
 msgstr "Vnesite novo ime za %s"
 
-#: src/snapshot/snapshot-row.vala:35
+#: src/snapshot/snapshot-row.vala:37
 msgid "Rename"
 msgstr "Preimenuj"
 
-#: src/snapshot/snapshot-row.vala:108
-msgid "This snapshot is incompatible"
-msgstr "Ta posnetek zaslona ni združljiv"
+#: src/snapshot/snapshot-row.vala:111
+msgid "This snapshot was created with a different core"
+msgstr "Ta posnetek je bil ustvarjen z drugačnim jedrom"
+
+#: src/snapshot/snapshot-row.vala:114
+msgid "This snapshot was created with an older core version"
+msgstr "Ta posnetek je bil ustvarjen s starejšo različico jedra"
+
+#: src/snapshot/snapshot-row.vala:117
+msgid "This snapshot was created with different firmware"
+msgstr "Ta posnetek je bil ustvarjen z drugačno vdelano programsko opremo"
+
+#: src/snapshot/snapshot-row.vala:122
+msgid "Different core"
+msgstr "Drugačno jedro"
+
+#: src/snapshot/snapshot-row.vala:124
+msgid "Older core version"
+msgstr "Starejša različica jedra"
+
+#: src/snapshot/snapshot-row.vala:126
+msgid "Different firmware"
+msgstr "Različna strojna prog. oprema"
+
+#: src/snapshot/snapshot-row.vala:130
+msgid "This snapshot is incompatible:"
+msgstr "Ta posnetek zaslona ni združljiv:"
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:126
+#: src/snapshot/snapshot-row.vala:159
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:132
+#: src/snapshot/snapshot-row.vala:165
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "Včeraj, %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:138
+#: src/snapshot/snapshot-row.vala:171
 #, no-c-format
 msgid "%a %X"
 msgstr "%a, %X"
@@ -2643,7 +2256,7 @@ msgstr "%a, %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:145
+#: src/snapshot/snapshot-row.vala:178
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e. %b %X"
@@ -2651,7 +2264,7 @@ msgstr "%-e. %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:152
+#: src/snapshot/snapshot-row.vala:185
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e. %b %Y %X"
@@ -2781,32 +2394,32 @@ msgstr "Odpri igro"
 msgid "_Add Files"
 msgstr "_Dodaj datoteke"
 
-#: src/application.vala:379
+#: src/application.vala:392
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:385
+#: src/application.vala:398
 msgid "translator-credits"
 msgstr ""
 "Matej Urbančič <mateju@src@gnome.org>\n"
 "Martin Srebotnjak <miles@filmsi.net>"
 
-#: src/application.vala:390
+#: src/application.vala:403
 msgid "_Chat"
 msgstr "_Klepetaj"
 
-#: src/application.vala:408
+#: src/application.vala:421
 #, c-format
 msgid "%s Shader"
 msgstr "Senčilnik %s"
 
-#: src/application.vala:423
+#: src/application.vala:436
 #, c-format
 msgid "By %s"
 msgstr "Avtor/ica %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:431
+#: src/application.vala:444
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "Senčilniki za popravo barv GBC, GBA, NDS"
 
