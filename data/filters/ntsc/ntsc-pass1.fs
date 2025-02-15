@@ -48,9 +48,25 @@ vec4 hs_main() {
   else
     chroma_mod_freq = PI / 3.0;
 
-   vec3 yiq2 = yiq;
-   vec3 yiqs = yiq;
-   vec3 yiqz = yiq;
+  vec3 yiq2 = yiq;
+  vec3 yiqs = yiq;
+  vec3 yiqz = yiq;
+
+  float field, line;
+
+  if (u_originalSize.y > 360.0) {
+    // Switch field and restart line count for the bottom half when interlaced
+    if (v_texCoord.y > 0.5) {
+      field = u_phase == 1 ? 0.0 : 1.0;
+      line = pix_no.y - u_originalSize.y * 0.5;
+    } else {
+      field = float(u_phase);
+      line = pix_no.y;
+    }
+  } else {
+    field = float(u_phase);
+    line = pix_no.y;
+  }
 
   float chroma_phase;
   if (Mode == MODE_ATARI)
@@ -60,11 +76,11 @@ vec4 hs_main() {
   else if (Mode == MODE_MEGA_DRIVE)
     chroma_phase = 13.0 * PI / 15.0;
   else if (Mode == MODE_NES)
-    chroma_phase = 2.0 * PI / 3.0 * (mod(pix_no.y, 3.0) + float(u_phase));
+    chroma_phase = 2.0 * PI / 3.0 * (mod(line, 3.0) + field);
   else if (Mode == MODE_SUPER_NES)
-    chroma_phase = 2.0 * PI / 3.0 * mod(pix_no.y, 3.0);
+    chroma_phase = 2.0 * PI / 3.0 * mod(line, 3.0);
   else
-    chroma_phase = PI * (mod(pix_no.y, 2.0) + float(u_phase));
+    chroma_phase = PI * (mod(line, 2.0) + field);
 
   float mod_phase = chroma_phase + pix_no.x * chroma_mod_freq;
 
