@@ -14,5 +14,5 @@ vec4 hs_main() {
     return texture(u_source, uv);
   }
 
-  return mix(texture(u_source, v_texCoord), texture(u_history1, v_texCoord), BlendStrength * 0.5);
+  return texture(u_source, v_texCoord);
 }

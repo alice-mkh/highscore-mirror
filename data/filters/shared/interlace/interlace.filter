@@ -13,4 +13,3 @@ Height=100%
 Filter=nearest
 Wrap=repeat
 Fragment=interlace.fs
-Uniform BlendStrength=0.8
