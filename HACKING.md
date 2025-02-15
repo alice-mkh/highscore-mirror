@@ -19,7 +19,7 @@ Install dependencies:
 
 ```sh
 sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
-    intltool nasm  "pkgconfig(gee-0.8)" "pkgconfig(sqlite3)" \
+    intltool nasm ccache "pkgconfig(gee-0.8)" "pkgconfig(sqlite3)" \
     "pkgconfig(libpulse-simple)" "pkgconfig(sdl2)" "pkgconfig(librsvg-2.0)" \
     "pkgconfig(libpcap)"
 ```
