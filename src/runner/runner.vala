@@ -17,8 +17,6 @@ public class Highscore.Runner : Object {
     private uint last_current_media;
     public uint current_media { get; set; }
 
-    public bool block_redraw { get; set; }
-
     public Game game { get; construct; }
 
     public bool uses_pointer { get; private set; }
@@ -255,9 +253,7 @@ public class Highscore.Runner : Object {
             video_buffer.unlock ();
 
             texture = null;
-
-            if (!block_redraw)
-                redraw ();
+            redraw ();
 
             return;
         }
@@ -298,8 +294,7 @@ public class Highscore.Runner : Object {
             row_stride
         );
 
-        if (!block_redraw)
-            redraw ();
+        redraw ();
     }
 
     private async File create_save_location () throws Error {
@@ -410,8 +405,7 @@ public class Highscore.Runner : Object {
         try {
             loading_state = true;
 
-            if (!block_redraw)
-                loading_snapshot (snapshot);
+            loading_snapshot (snapshot);
 
             if (reload_data) {
                 var old_save_location = save_location;
