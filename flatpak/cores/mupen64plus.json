@@ -45,7 +45,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://github.com/alice-mkh/parallel-rdp-standalone",
+                    "url" : "https://github.com/alice-mkh/parallel-rdp",
                     "branch" : "highscore"
                 }
             ]
