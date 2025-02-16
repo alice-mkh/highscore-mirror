@@ -76,11 +76,11 @@ vec4 hs_main() {
   else if (Mode == MODE_MEGA_DRIVE)
     chroma_phase = 13.0 * PI / 15.0;
   else if (Mode == MODE_NES)
-    chroma_phase = 2.0 * PI / 3.0 * (mod(line, 3.0) + field);
+    chroma_phase = 2.0 * PI / 3.0 * mod(line + field, 3.0);
   else if (Mode == MODE_SUPER_NES)
     chroma_phase = 2.0 * PI / 3.0 * mod(line, 3.0);
   else
-    chroma_phase = PI * (mod(line, 2.0) + field);
+    chroma_phase = PI * mod(line + field, 2.0);
 
   float mod_phase = chroma_phase + pix_no.x * chroma_mod_freq;
 
