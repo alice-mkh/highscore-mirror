@@ -57,12 +57,12 @@ public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
         var proxy = runner.platform_proxy as Proxy;
 
         switch (yield proxy.get_used_bios ()) {
-        case Hs.SegaSaturnBios.JP:
-            return { get_firmware ("jp") };
-        case Hs.SegaSaturnBios.US_EU:
-            return { get_firmware ("us-eu") };
-        default:
-            assert_not_reached ();
+            case JP:
+                return { get_firmware ("jp") };
+            case US_EU:
+                return { get_firmware ("us-eu") };
+            default:
+                assert_not_reached ();
         }
     }
 }

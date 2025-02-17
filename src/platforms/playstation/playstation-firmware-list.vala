@@ -146,14 +146,14 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
         var proxy = runner.platform_proxy as Proxy;
 
         switch (yield proxy.get_used_bios ()) {
-        case Hs.PlayStationBios.JP:
-            return { get_firmware ("jp") };
-        case Hs.PlayStationBios.US:
-            return { get_firmware ("us") };
-        case Hs.PlayStationBios.EU:
-            return { get_firmware ("eu") };
-        default:
-            assert_not_reached ();
+            case JP:
+                return { get_firmware ("jp") };
+            case US:
+                return { get_firmware ("us") };
+            case EU:
+                return { get_firmware ("eu") };
+            default:
+                assert_not_reached ();
         }
     }
 }
