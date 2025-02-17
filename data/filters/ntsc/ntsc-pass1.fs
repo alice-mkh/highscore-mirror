@@ -43,7 +43,9 @@ vec4 hs_main() {
 
   if (Mode == MODE_ATARI)
     chroma_mod_freq = PI / 4.0;
-  else if (Mode == MODE_MEGA_DRIVE || Mode == MODE_SEGA_SATURN)
+  else if (Mode == MODE_MEGA_DRIVE && u_originalSize.x > 288.0)
+    chroma_mod_freq = 4.0 * PI / 15.0;
+  else if (Mode == MODE_SEGA_SATURN)
     chroma_mod_freq = 4.0 * PI / 15.0;
   else
     chroma_mod_freq = PI / 3.0;
@@ -73,8 +75,10 @@ vec4 hs_main() {
     chroma_phase = PI / 8.0;
   else if (Mode == MODE_SEGA_8BIT)
     chroma_phase = PI / 2.0;
-  else if (Mode == MODE_MEGA_DRIVE)
+  else if (Mode == MODE_MEGA_DRIVE && u_originalSize.x > 288.0)
     chroma_phase = 13.0 * PI / 15.0;
+  else if (Mode == MODE_MEGA_DRIVE)
+    chroma_phase = 0.0;
   else if (Mode == MODE_NES)
     chroma_phase = 2.0 * PI / 3.0 * mod(line + field, 3.0);
   else if (Mode == MODE_SUPER_NES)
