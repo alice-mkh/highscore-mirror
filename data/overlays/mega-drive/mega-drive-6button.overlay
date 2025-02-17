@@ -29,12 +29,12 @@ Planes=left;right;
 
 [Plane left]
 XAlign=0.0
-YAlign=0.8
+YAlign=0.7
 Controls=dpad;
 
 [Plane right]
 XAlign=1.0
-YAlign=0.8
+YAlign=0.7
 Controls=a;b;c;x;y;z;start;
 
 
@@ -47,12 +47,12 @@ Planes=left-notch;right-notch;
 
 [Plane left-notch]
 XAlign=0.0
-YAlign=0.8
+YAlign=0.7
 Controls=dpad;
 
 [Plane right-notch]
 XAlign=1.0
-YAlign=0.8
+YAlign=0.7
 Controls=a;b;c;x;y;z;start;
 
 
