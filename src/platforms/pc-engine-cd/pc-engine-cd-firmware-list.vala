@@ -28,8 +28,4 @@ public class Highscore.PcEngineCd.FirmwareList : Highscore.FirmwareList {
         if (id == "syscard3")
             yield proxy.set_bios_path (file.get_path ());
     }
-
-    public override async Firmware[] get_used_firmware (Runner runner) throws Error {
-        return { get_firmware ("syscard3") };
-    }
 }

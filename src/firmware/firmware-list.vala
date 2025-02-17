@@ -47,5 +47,8 @@ public abstract class Highscore.FirmwareList : Object {
     }
 
     public virtual async void load (string id, File file, Runner runner) throws Error {}
-    public abstract async Firmware[] get_used_firmware (Runner runner) throws Error;
+
+    public virtual async Firmware[] get_used_firmware (Runner runner) throws Error {
+        return firmware;
+    }
 }
