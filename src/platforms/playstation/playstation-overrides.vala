@@ -271,4 +271,38 @@ namespace Highscore.PlayStation.Overrides {
 
         return ret != null;
     }
+
+    public bool is_analog_only (string disc_id) {
+        void *ret = Posix.bsearch (
+            disc_id,
+            ANALOG_ONLY_GAMES,
+            ANALOG_ONLY_GAMES.length,
+            sizeof (string),
+            (a, b) => {
+                var needle = (string) a;
+                var hay_pointer = (string **) b;
+
+                return strcmp (needle, *hay_pointer);
+            }
+        );
+
+        return ret != null;
+    }
+
+    public bool is_digital_only (string disc_id) {
+        void *ret = Posix.bsearch (
+            disc_id,
+            DIGITAL_ONLY_GAMES,
+            DIGITAL_ONLY_GAMES.length,
+            sizeof (string),
+            (a, b) => {
+                var needle = (string) a;
+                var hay_pointer = (string **) b;
+
+                return strcmp (needle, *hay_pointer);
+            }
+        );
+
+        return ret != null;
+    }
 }
