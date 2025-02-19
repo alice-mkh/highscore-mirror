@@ -5,6 +5,8 @@
 import os, requests, sys
 from bs4 import BeautifulSoup
 
+BASE_URL = 'http://psxdatacenter.com/'
+
 disc_sets = []
 
 class DiscSet:
@@ -172,6 +174,10 @@ bonus_discs = [
   # Included in: Jikkyou Pawafuru Puroyakyu '98 - Kaimakuban - [2 Discs] [J]
   'SLPM-86098',
 
+  # Persona 2: Eternal Punishment Bonus Disc
+  # Included in: Persona 2: Eternal Punishment
+  'SLUS-01339',
+
   # Persona 2: Innocent Sin demo
   # Included in: Devil Summoner - Soul Hackers [3 Discs] [J]
   'SLPS-01923',
@@ -189,6 +195,7 @@ bonus_discs = [
   'SLUS-90064',
 
   # Ridge Racer Hi-Spec Demo
+  # Included in: Ridge Racer Type 4 - [ 2 Discs ] [E][F][G][I][S]
   'SCED-01832',
 
   # SquareSoft '98 Collector's CD Vol.1 - Xenogears (DEMO)
@@ -226,15 +233,18 @@ new_sets = [
 ]
 
 def get_with_cache(url):
-    if not os.path.isdir('cache'):
-        os.makedirs('cache')
+    cache_path = os.path.join('cache', url)
+    cache_dir = os.path.dirname(cache_path)
 
-    cache_path = os.path.join('cache', url.rsplit('/', 1)[-1])
+    if not os.path.isdir(cache_dir):
+        os.makedirs(cache_dir)
+
     if os.path.isfile(cache_path):
         with open(cache_path, 'rb') as file:
             return file.read()
 
-    page = requests.get(url)
+    sys.stderr.write('Downloading: {}\n'.format(url))
+    page = requests.get(BASE_URL + url)
     with open(cache_path, 'wb') as file:
         file.write(page.content)
 
@@ -333,9 +343,9 @@ def remove_single_disc_games(sets):
 
     return ret
 
-jp_sets = scrape_list('http://psxdatacenter.com/jlist.html')
-eu_sets = scrape_list('http://psxdatacenter.com/plist.html')
-us_sets = scrape_list('http://psxdatacenter.com/ulist.html')
+jp_sets = scrape_list('jlist.html')
+eu_sets = scrape_list('plist.html')
+us_sets = scrape_list('ulist.html')
 
 sets = jp_sets + eu_sets + us_sets
 sets = fix_data(sets)
@@ -368,7 +378,7 @@ for s in sets:
 
 print('''// This file is part of Highscore. License: GPL-3.0-or-later
 
-// This file is generated, see tools/scrap-psxdatacenter-ps1.py
+// This file is generated, see tools/generate-psx-disc-sets.py
 namespace Highscore.PlayStation.DiscSets {{
     public struct DiscIdIndexEntry {{
         string disc_id;
