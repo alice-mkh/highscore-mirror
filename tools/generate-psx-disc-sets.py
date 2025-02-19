@@ -231,11 +231,9 @@ def get_with_cache(url):
 
     cache_path = os.path.join('cache', url.rsplit('/', 1)[-1])
     if os.path.isfile(cache_path):
-        print ('Using ' + cache_path + ' from cache')
         with open(cache_path, 'rb') as file:
             return file.read()
 
-    print ('Downloading ' + url)
     page = requests.get(url)
     with open(cache_path, 'wb') as file:
         file.write(page.content)
