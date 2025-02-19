@@ -7,6 +7,9 @@ public class Highscore.SegaSaturn.Parser : GameParser {
     private string[] data_paths;
     private string checksum;
     private string product_number;
+    private string regions;
+    private string devices;
+    private string title;
 
     public Parser (Platform platform, File file) {
         base (platform, file);
@@ -80,6 +83,10 @@ public class Highscore.SegaSaturn.Parser : GameParser {
 
         extract_media_set_info (device_info);
 
+        regions = ISO9660.sanitize_string ((char[]) &system_area[0x40], 10);
+        devices = ISO9660.sanitize_string ((char[]) &system_area[0x50], 16);
+        title = ISO9660.sanitize_string ((char[]) &system_area[0x60], 112);
+
         data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
         checksum = CdUtils.get_disc_checksum (disc);
 
@@ -112,6 +119,6 @@ public class Highscore.SegaSaturn.Parser : GameParser {
     }
 
     public override GameMetadata? get_metadata () throws Error {
-        return new Metadata (product_number);
+        return new Metadata (product_number, regions, devices, title);
     }
 }
