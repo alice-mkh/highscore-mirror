@@ -54,7 +54,7 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
 
         controller = new PlatformController (
             "mega-drive-6button",
-            _("6-Button Arcade Pad"),
+            _("Control Pad (6-Button)"),
             "platform-mega-drive-6button-symbolic"
         );
         controller.add_sections (
