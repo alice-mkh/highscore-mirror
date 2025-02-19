@@ -2,7 +2,7 @@
 
 # Usage: ./generate-psx-disc-sets.py > ../src/platforms/playstation/playstation-disc-sets-data.vala
 
-import requests, sys
+import os, requests, sys
 from bs4 import BeautifulSoup
 
 disc_sets = []
@@ -225,10 +225,25 @@ new_sets = [
   DiscSet(['SLPS-02834', 'SLPS-02835'], 'Tokyo Majin Gakuen Ken Kaze Tobari - [ 2 Discs ] [J]'),
 ]
 
-def scrape_list(url):
-    page = requests.get(url)
+def get_with_cache(url):
+    if not os.path.isdir('cache'):
+        os.makedirs('cache')
 
-    page_content = page.content
+    cache_path = os.path.join('cache', url.rsplit('/', 1)[-1])
+    if os.path.isfile(cache_path):
+        print ('Using ' + cache_path + ' from cache')
+        with open(cache_path, 'rb') as file:
+            return file.read()
+
+    print ('Downloading ' + url)
+    page = requests.get(url)
+    with open(cache_path, 'wb') as file:
+        file.write(page.content)
+
+    return page.content
+
+def scrape_list(url):
+    page_content = get_with_cache(url)
     page_content = page_content.replace(b'<tr>\n<tr>', b'<tr>')
 
     soup = BeautifulSoup(page_content, 'html.parser')
