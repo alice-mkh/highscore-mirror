@@ -83,7 +83,7 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
         );
 
         controller.add_sections (
-            "dpad", "stick", "face-buttons", "face-buttons-xyz",
+            "stick", "dpad", "face-buttons", "face-buttons-xyz",
             "triggers", "menu", null
         );
 
