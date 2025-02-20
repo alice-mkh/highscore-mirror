@@ -51,7 +51,7 @@ namespace Highscore.PlayStation.Overrides {
         "SCES-00008", // Destruction Derby [E]
         "SCES-00009", // Lemmings 3D [E]
         "SCES-00010", // Wipeout [E]
-        "SCES-00011", // Novastorm - [ 2 Discs ] [E]
+        "SCES-00011", // Novastorm - [ 2 Discs ] [E] (Disc 1)
         "SCES-00012", // Discworld [E][F][G][I][S]
         "SCES-00034", // Starblade Alpha [E]
         "SCES-00035", // Kileak - The Blood [E]
@@ -121,13 +121,13 @@ namespace Highscore.PlayStation.Overrides {
         "SCES-00801", // Broken Sword 2 - La Profezia Dei Maya [I]
         "SCES-00802", // Broken Sword 2 - Las Fuerzas Del Mal [S]
         "SCES-00842", // Armored Core [E][F][G][I][S]
-        "SCES-00867", // Final Fantasy Vii - [ 3 Discs ] [E]
-        "SCES-00868", // Final Fantasy Vii - [ 3 Discs ] [F]
-        "SCES-00869", // Final Fantasy Vii - [ 3 Discs ] [G]
+        "SCES-00867", // Final Fantasy Vii - [ 3 Discs ] [E] (Disc 1)
+        "SCES-00868", // Final Fantasy Vii - [ 3 Discs ] [F] (Disc 1)
+        "SCES-00869", // Final Fantasy Vii - [ 3 Discs ] [G] (Disc 1)
         "SCES-00883", // Spice World [E]
         "SCES-00886", // Point Blank [E][F][G]
         "SCES-00899", // Bushido Blade [E]
-        "SCES-00900", // Final Fantasy Vii - [ 3 Discs ] [S]
+        "SCES-00900", // Final Fantasy Vii - [ 3 Discs ] [S] (Disc 1)
         "SCES-00942", // Klonoa - Door To Phantomile [E]
         "SCES-00981", // Pet In Tv [E]
         "SCES-00982", // Baby Universe [E]
@@ -164,17 +164,17 @@ namespace Highscore.PlayStation.Overrides {
         "SCES-02368", // Barbie - Race & Ride [I]
         "SCES-02369", // Barbie - Race & Ride [S]
         "SCES-03828", // Final Fantasy Vi - [ 2 Discs ] [E]
-        "SCES-03840", // Final Fantasy Anthology - [ 2 Discs ] [E]
-        "SCES-10011", // Novastorm - [ 2 Discs ] [E]
-        "SCES-10867", // Final Fantasy Vii - [ 3 Discs ] [E]
-        "SCES-10868", // Final Fantasy Vii - [ 3 Discs ] [F]
-        "SCES-10869", // Final Fantasy Vii - [ 3 Discs ] [G]
-        "SCES-10900", // Final Fantasy Vii - [ 3 Discs ] [S]
-        "SCES-13840", // Final Fantasy Anthology - [ 2 Discs ] [E]
-        "SCES-20867", // Final Fantasy Vii - [ 3 Discs ] [E]
-        "SCES-20868", // Final Fantasy Vii - [ 3 Discs ] [F]
-        "SCES-20869", // Final Fantasy Vii - [ 3 Discs ] [G]
-        "SCES-20900", // Final Fantasy Vii - [ 3 Discs ] [S]
+        "SCES-03840", // Final Fantasy Anthology - [ 2 Discs ] [E] (Disc 1)
+        "SCES-10011", // Novastorm - [ 2 Discs ] [E] (Disc 2)
+        "SCES-10867", // Final Fantasy Vii - [ 3 Discs ] [E] (Disc 2)
+        "SCES-10868", // Final Fantasy Vii - [ 3 Discs ] [F] (Disc 2)
+        "SCES-10869", // Final Fantasy Vii - [ 3 Discs ] [G] (Disc 2)
+        "SCES-10900", // Final Fantasy Vii - [ 3 Discs ] [S] (Disc 2)
+        "SCES-13840", // Final Fantasy Anthology - [ 2 Discs ] [E] (Disc 2)
+        "SCES-20867", // Final Fantasy Vii - [ 3 Discs ] [E] (Disc 3)
+        "SCES-20868", // Final Fantasy Vii - [ 3 Discs ] [F] (Disc 3)
+        "SCES-20869", // Final Fantasy Vii - [ 3 Discs ] [G] (Disc 3)
+        "SCES-20900", // Final Fantasy Vii - [ 3 Discs ] [S] (Disc 3)
         "SCPS-10001", // Motor Toon Grand Prix [J]
         "SCPS-10002", // Victory Zone [J]
         "SCPS-10003", // Crime Crackers [J]
@@ -192,10 +192,10 @@ namespace Highscore.PlayStation.Overrides {
         "SCPS-10015", // Sentou Kokka - Air Land Battle [J]
         "SCPS-10016", // Horned Owl [J]
         "SCPS-10017", // Horned Owl [Limited Edition With Light Gun] [J]
-        "SCPS-10018", // Motor Toon Grand Prix 2 - [ 2 Discs ] [J]
-        "SCPS-10019", // Motor Toon Grand Prix 2 - [ 2 Discs ] [J]
-        "SCPS-10021", // Jumping Flash! 2 - Aloha Volume Of Baron Large Weakening - [ 2 Discs ] [J]
-        "SCPS-10022", // Jumping Flash! 2 - Aloha Volume Of Baron Large Weakening - [ 2 Discs ] [J]
+        "SCPS-10018", // Motor Toon Grand Prix 2 - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-10019", // Motor Toon Grand Prix 2 - [ 2 Discs ] [J] (Disc 2)
+        "SCPS-10021", // Jumping Flash! 2 - Aloha Volume Of Baron Large Weakening - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-10022", // Jumping Flash! 2 - Aloha Volume Of Baron Large Weakening - [ 2 Discs ] [J] (Disc 2)
         "SCPS-10023", // Popolocrois [J]
         "SCPS-10024", // Victory Zone 2 [Limited Edition] [J]
         "SCPS-10025", // Victory Zone 2 [J]
@@ -210,26 +210,26 @@ namespace Highscore.PlayStation.Overrides {
         "SCPS-10035", // Alundra [J]
         "SCPS-10036", // Ganbare Morikawa Kime 2Nd - Pet In Tv [J]
         "SCPS-10037", // Crime Crackers 2 [J]
-        "SCPS-10040", // Arc The Lad Monster Game With Casino Game - [ 2 Discs ] [J]
-        "SCPS-10041", // Arc The Lad Monster Game With Casino Game - [ 2 Discs ] [J]
+        "SCPS-10040", // Arc The Lad Monster Game With Casino Game - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-10041", // Arc The Lad Monster Game With Casino Game - [ 2 Discs ] [J] (Disc 2)
         "SCPS-10042", // Minna No Golf [J]
         "SCPS-10043", // Ghost In The Shell [J]
         "SCPS-10046", // The Granstream Saga - Granstream Denki [J]
         "SCPS-10048", // Rurouni Kenshin - Meiji Kenkyaku Romantan - Juuyuushi Inbou Hen [J]
         "SCPS-10058", // Souten No Shiroki Kami No Za - Great Peak [J]
         "SCPS-10074", // Ore No Shikabane Wo Koete Yuke [J]
-        "SCPS-10089", // Wild Arms - Second Ignition - [ 2 Discs ] [J]
-        "SCPS-10090", // Wild Arms - Second Ignition - [ 2 Discs ] [J]
+        "SCPS-10089", // Wild Arms - Second Ignition - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-10090", // Wild Arms - Second Ignition - [ 2 Discs ] [J] (Disc 2)
         "SCPS-10138", // Bealphareth [J]
         "SCPS-18002", // Parappa The Rapper [J]
         "SCPS-18003", // Depth - Sweepstation Vol.1 [J]
-        "SCPS-18004", // Quest For Fame - Be A Virtual Rock Star - [ 2 Discs ] [J]
-        "SCPS-18005", // Quest For Fame - Be A Virtual Rock Star - [ 2 Discs ] [J]
+        "SCPS-18004", // Quest For Fame - Be A Virtual Rock Star - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-18005", // Quest For Fame - Be A Virtual Rock Star - [ 2 Discs ] [J] (Disc 2)
         "SCPS-18006", // Baby Universe [J]
-        "SCPS-18007", // Stolen Song - A Virtual Music Adventure - Tomoyasu Hotei - [ 2 Discs ] [J]
-        "SCPS-18008", // Stolen Song - A Virtual Music Adventure - Tomoyasu Hotei - [ 2 Discs ] [J]
-        "SCPS-18009", // Stolen Song - A Virtual Music Adventure - Tomoyasu Hotei [Limited Edition] - [ 2 Discs ] [J]
-        "SCPS-18010", // Stolen Song - A Virtual Music Adventure - Tomoyasu Hotei [Limited Edition] - [ 2 Discs ] [J]
+        "SCPS-18007", // Stolen Song - A Virtual Music Adventure - Tomoyasu Hotei - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-18008", // Stolen Song - A Virtual Music Adventure - Tomoyasu Hotei - [ 2 Discs ] [J] (Disc 2)
+        "SCPS-18009", // Stolen Song - A Virtual Music Adventure - Tomoyasu Hotei [Limited Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-18010", // Stolen Song - A Virtual Music Adventure - Tomoyasu Hotei [Limited Edition] - [ 2 Discs ] [J] (Disc 2)
         "SCPS-19001", // Space Adventure Cobra - The Psychogun Vol.1 [Playstation Comic] [J]
         "SCPS-19002", // Space Adventure Cobra - The Psychogun Vol.2 [Playstation Comic] [J]
         "SCPS-19003", // Carol The Dark Angel [Playstation Comic Vol.2] [J]
@@ -240,15 +240,15 @@ namespace Highscore.PlayStation.Overrides {
         "SCPS-40005", // Eps Series Vol.05 - Mizutani Junko - Believer Dreamer [J]
         "SCPS-45003", // Sangokushi Iv [Ch][E]
         "SCPS-45004", // Doraemon 2 - Sos! Otogi No Kuni [J]
-        "SCPS-45007", // Final Fantasy Vii - [ 3 Discs ] [J]
-        "SCPS-45008", // Final Fantasy Vii - [ 3 Discs ] [J]
-        "SCPS-45009", // Final Fantasy Vii - [ 3 Discs ] [J]
+        "SCPS-45007", // Final Fantasy Vii - [ 3 Discs ] [J] (Disc 1)
+        "SCPS-45008", // Final Fantasy Vii - [ 3 Discs ] [J] (Disc 2)
+        "SCPS-45009", // Final Fantasy Vii - [ 3 Discs ] [J] (Disc 3)
         "SCPS-45010", // Ray Tracers [J]
         "SCPS-45013", // Princess Maker - Yumemiru Yousei [J]
-        "SCPS-45014", // Kowloon's Gate - [ 4 Discs ] [J]
-        "SCPS-45015", // Kowloon's Gate - [ 4 Discs ] [J]
-        "SCPS-45016", // Kowloon's Gate - [ 4 Discs ] [J]
-        "SCPS-45017", // Kowloon's Gate - [ 4 Discs ] [J]
+        "SCPS-45014", // Kowloon's Gate - [ 4 Discs ] [J] (Disc 1)
+        "SCPS-45015", // Kowloon's Gate - [ 4 Discs ] [J] (Disc 2)
+        "SCPS-45016", // Kowloon's Gate - [ 4 Discs ] [J] (Disc 3)
+        "SCPS-45017", // Kowloon's Gate - [ 4 Discs ] [J] (Disc 4)
         "SCPS-45019", // Raiden Dx [E]
         "SCPS-45021", // Macross Digital Mission Vf-X [J]
         "SCPS-45027", // Wild Arms [J]
@@ -256,11 +256,11 @@ namespace Highscore.PlayStation.Overrides {
         "SCPS-45029", // Final Fantasy Iv [J]
         "SCPS-45033", // Real Bout Garou Densetsu [J]
         "SCPS-45034", // Sd Gundam G-Century [J]
-        "SCPS-45037", // Deep Sea Adventure - [ 2 Discs ] [J]
-        "SCPS-45038", // Deep Sea Adventure - [ 2 Discs ] [J]
+        "SCPS-45037", // Deep Sea Adventure - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-45038", // Deep Sea Adventure - [ 2 Discs ] [J] (Disc 2)
         "SCPS-45043", // Disruptor [J]
-        "SCPS-45045", // Kidou Senshi Gundam 0079 - The War For Earth [ 2 Discs ] [J]
-        "SCPS-45046", // Kidou Senshi Gundam 0079 - The War For Earth [ 2 Discs ] [J]
+        "SCPS-45045", // Kidou Senshi Gundam 0079 - The War For Earth [ 2 Discs ] [J] (Disc 1)
+        "SCPS-45046", // Kidou Senshi Gundam 0079 - The War For Earth [ 2 Discs ] [J] (Disc 2)
         "SCPS-45051", // Parappa The Rapper [J]
         "SCPS-45052", // Jumping Flash! 2 - Aloha Volume Of Baron Large Weakening [J]
         "SCPS-45060", // Armored Core [J]
@@ -277,8 +277,8 @@ namespace Highscore.PlayStation.Overrides {
         "SCPS-45077", // Formula 1 [J]
         "SCPS-45079", // Zero Divide 2 [J][E]
         "SCPS-45084", // Super Black Bass X [J]
-        "SCPS-45087", // Final Fantasy Tactics - [ 2 Discs ] [J]
-        "SCPS-45088", // Final Fantasy Tactics - [ 2 Discs ] [J]
+        "SCPS-45087", // Final Fantasy Tactics - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-45088", // Final Fantasy Tactics - [ 2 Discs ] [J] (Disc 2)
         "SCPS-45089", // Reciproheat 5000 [J]
         "SCPS-45090", // Front Mission Alternative [J]
         "SCPS-45092", // Ghost In The Shell [J]
@@ -292,8 +292,8 @@ namespace Highscore.PlayStation.Overrides {
         "SCPS-45115", // Soukou Kihei Votoms Gaiden - Blue Knight Bersaga Story [J]
         "SCPS-45116", // Front Mission 2 [J]
         "SCPS-45120", // Lagnacure [J]
-        "SCPS-45122", // Moonlight Syndrome [ 2 Discs ] [J]
-        "SCPS-45123", // Moonlight Syndrome [ 2 Discs ] [J]
+        "SCPS-45122", // Moonlight Syndrome [ 2 Discs ] [J] (Disc 1)
+        "SCPS-45123", // Moonlight Syndrome [ 2 Discs ] [J] (Disc 2)
         "SCPS-45125", // Einhänder [J]
         "SCPS-45128", // Sangokushi V [J]
         "SCPS-45134", // Magical Date - Doki Doki Kokuhaku Daisakusen [J]
@@ -303,21 +303,21 @@ namespace Highscore.PlayStation.Overrides {
         "SCPS-45148", // The Granstream Saga - Granstream Denki [J]
         "SCPS-45155", // Konami Antiques - Msx Collection Vol.2 [J]
         "SCPS-45157", // Snow Break [E]
-        "SCPS-45160", // Mobile Suit Z Gundam - [ 2 Discs ] [J]
-        "SCPS-45161", // Mobile Suit Z Gundam - [ 2 Discs ] [J]
-        "SCPS-45163", // Chocobo No Fushigi Dungeon - [ 2 Discs ] [J]
-        "SCPS-45164", // Chocobo No Fushigi Dungeon - [ 2 Discs ] [J]
+        "SCPS-45160", // Mobile Suit Z Gundam - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-45161", // Mobile Suit Z Gundam - [ 2 Discs ] [J] (Disc 2)
+        "SCPS-45163", // Chocobo No Fushigi Dungeon - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-45164", // Chocobo No Fushigi Dungeon - [ 2 Discs ] [J] (Disc 2)
         "SCPS-45165", // Goal Storm '97 [E]
         "SCPS-45166", // Densha De Go! [J]
         "SCPS-45167", // Densha De Go! [J]
-        "SCPS-45170", // Xenogears - [ 2 Discs ] [J]
-        "SCPS-45171", // Xenogears - [ 2 Discs ] [J]
+        "SCPS-45170", // Xenogears - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-45171", // Xenogears - [ 2 Discs ] [J] (Disc 2)
         "SCPS-45183", // Vandal Hearts - Ushinawareta Kodai Bunmei [J]
         "SCPS-45184", // Genso Suikoden [J]
         "SCPS-45189", // Hoshi De Hakken!! Tamagotchi [J]
         "SCPS-45197", // International Track & Field [E]
-        "SCPS-45199", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song - [ 2 Discs ] [J]
-        "SCPS-45200", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song - [ 2 Discs ] [J]
+        "SCPS-45199", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-45200", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song - [ 2 Discs ] [J] (Disc 2)
         "SCPS-45205", // Konami Antiques - Msx Collection Vol.3 [J]
         "SCPS-45214", // Final Fantasy V [J]
         "SCPS-45225", // Bomberman Wars [J]
@@ -326,28 +326,28 @@ namespace Highscore.PlayStation.Overrides {
         "SCPS-45242", // Mawatte Mucho! [J]
         "SCPS-45248", // The King Of Fighters '97 [J]
         "SCPS-45272", // Runabout [Playstation The Best] [J]
-        "SCPS-45303", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J]
-        "SCPS-45304", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J]
-        "SCPS-45305", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J]
+        "SCPS-45303", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J] (Disc 1)
+        "SCPS-45304", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J] (Disc 2)
+        "SCPS-45305", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J] (Disc 3)
         "SCPS-45322", // Genso Suikoden II Demo [J]
         "SCPS-45323", // Mainichi Neko Youbi [J]
         "SCPS-45334", // Time Crisis [Playstation The Best] [J]
         "SCPS-45336", // Fighting Illusion - K-1 - Revenge [J]
         "SCPS-45369", // Genso Suikoden Ii [J]
         "SCPS-45387", // Final Fantasy Vi [J]
-        "SCPS-45388", // Final Fantasy Collection - [ 3 Discs ] [J]
-        "SCPS-45389", // Final Fantasy Collection - [ 3 Discs ] [J]
-        "SCPS-45390", // Final Fantasy Collection - [ 3 Discs ] [J]
-        "SCPS-45405", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J]
-        "SCPS-45406", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J]
-        "SCPS-45407", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J]
+        "SCPS-45388", // Final Fantasy Collection - [ 3 Discs ] [J] (Disc 1)
+        "SCPS-45389", // Final Fantasy Collection - [ 3 Discs ] [J] (Disc 2)
+        "SCPS-45390", // Final Fantasy Collection - [ 3 Discs ] [J] (Disc 3)
+        "SCPS-45405", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J] (Disc 1)
+        "SCPS-45406", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J] (Disc 2)
+        "SCPS-45407", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J] (Disc 3)
         "SCPS-45415", // Vandal Hearts Ii - Tenjou No Mon [J]
-        "SCPS-45429", // Wild Arms - Second Ignition - [ 2 Discs ] [J]
-        "SCPS-45430", // Wild Arms - Second Ignition - [ 2 Discs ] [J]
-        "SCPS-45441", // Koudelka - [ 4 Discs ] [J]
-        "SCPS-45442", // Koudelka - [ 4 Discs ] [J]
-        "SCPS-45443", // Koudelka - [ 4 Discs ] [J]
-        "SCPS-45444", // Koudelka - [ 4 Discs ] [J]
+        "SCPS-45429", // Wild Arms - Second Ignition - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-45430", // Wild Arms - Second Ignition - [ 2 Discs ] [J] (Disc 2)
+        "SCPS-45441", // Koudelka - [ 4 Discs ] [J] (Disc 1)
+        "SCPS-45442", // Koudelka - [ 4 Discs ] [J] (Disc 2)
+        "SCPS-45443", // Koudelka - [ 4 Discs ] [J] (Disc 3)
+        "SCPS-45444", // Koudelka - [ 4 Discs ] [J] (Disc 4)
         "SCPS-45446", // Chrono Trigger [J]
         "SCPS-91004", // Arc The Lad [Playstation The Best] [J]
         "SCPS-91008", // Sentou Kokka - Air Land Battle [Playstation The Best] [J]
@@ -363,16 +363,16 @@ namespace Highscore.PlayStation.Overrides {
         "SCPS-91126", // Minna No Golf [Playstation The Best] [J]
         "SCPS-91156", // Sentou Kokka Kai Improved [Playstation The Best] [J]
         "SCPS-91198", // Ore No Shikabane Wo Koete Yuke [Playstation The Best] [J]
-        "SCPS-91208", // Wild Arms - Second Ignition [Playstation The Best] - [ 2 Discs ] [J]
-        "SCPS-91209", // Wild Arms - Second Ignition [Playstation The Best] - [ 2 Discs ] [J]
+        "SCPS-91208", // Wild Arms - Second Ignition [Playstation The Best] - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-91209", // Wild Arms - Second Ignition [Playstation The Best] - [ 2 Discs ] [J] (Disc 2)
         "SCPS-91302", // Arc The Lad [Psone Books] [J]
         "SCPS-91304", // Crash Bandicoot [Psone Books] [J]
         "SCPS-91305", // Popolocrois [Psone Books] [J]
         "SCPS-91306", // Wild Arms [Psone Books] [J]
         "SCPS-91307", // Parappa The Rapper [Psone Books] [J]
         "SCPS-91310", // Arc The Lad 2 [Psone Books] [J]
-        "SCPS-91321", // Wild Arms - Second Ignition [Psone Books] - [ 2 Discs ] [J]
-        "SCPS-91322", // Wild Arms - Second Ignition [Psone Books] - [ 2 Discs ] [J]
+        "SCPS-91321", // Wild Arms - Second Ignition [Psone Books] - [ 2 Discs ] [J] (Disc 1)
+        "SCPS-91322", // Wild Arms - Second Ignition [Psone Books] - [ 2 Discs ] [J] (Disc 2)
         "SCPS-91330", // Ore No Shikabane Wo Koete Yuke [Psone Books] [J]
         "SCUS-94003", // Battle Arena Toshinden [E]
         "SCUS-94102", // Kileak - The Dna Imperative [E]
@@ -381,9 +381,9 @@ namespace Highscore.PlayStation.Overrides {
         "SCUS-94110", // Sentient [E]
         "SCUS-94150", // The City Of Lost Children [E]
         "SCUS-94152", // Epidemic [E]
-        "SCUS-94163", // Final Fantasy Vii - [ 3 Discs ] [E]
-        "SCUS-94164", // Final Fantasy Vii - [ 3 Discs ] [E]
-        "SCUS-94165", // Final Fantasy Vii - [ 3 Discs ] [E]
+        "SCUS-94163", // Final Fantasy Vii - [ 3 Discs ] [E] (Disc 1)
+        "SCUS-94164", // Final Fantasy Vii - [ 3 Discs ] [E] (Disc 2)
+        "SCUS-94165", // Final Fantasy Vii - [ 3 Discs ] [E] (Disc 3)
         "SCUS-94170", // Mlb 98 [E]
         "SCUS-94171", // Nba Shootout '98 [E]
         "SCUS-94173", // Nfl Gameday 98 [E]
@@ -420,14 +420,14 @@ namespace Highscore.PlayStation.Overrides {
         "SCUS-94358", // Cool Boarders 2 [E]
         "SCUS-94402", // The Raiden Project [E]
         "SCUS-94403", // Philosoma [E]
-        "SCUS-94404", // Novastorm - [ 2 Discs ] [E]
+        "SCUS-94404", // Novastorm - [ 2 Discs ] [E] (Disc 1)
         "SCUS-94405", // Assault Rigs [E]
-        "SCUS-94407", // Novastorm - [ 2 Discs ] [E]
+        "SCUS-94407", // Novastorm - [ 2 Discs ] [E] (Disc 2)
         "SCUS-94408", // Project - Horned Owl [E]
         "SCUS-94409", // Codename Tenka [E]
         "SCUS-94417", // Rush Hour [E]
-        "SCUS-94484", // Wild Arms 2 - [ 2 Discs ] [E]
-        "SCUS-94498", // Wild Arms 2 - [ 2 Discs ] [E]
+        "SCUS-94484", // Wild Arms 2 - [ 2 Discs ] [E] (Disc 1)
+        "SCUS-94498", // Wild Arms 2 - [ 2 Discs ] [E] (Disc 2)
         "SCUS-94500", // Nba Shootout [E]
         "SCUS-94502", // Adidas Power Soccer [E]
         "SCUS-94503", // Espn Extreme Games [E]
@@ -446,8 +446,8 @@ namespace Highscore.PlayStation.Overrides {
         "SCUS-94603", // Aquanaut's Holiday [E]
         "SCUS-94605", // Discworld Ii - Mortality Bytes! [E]
         "SCUS-94608", // Wild Arms [E]
-        "SCUS-94700", // Chronicles Of The Sword - [ 2 Discs ] [E]
-        "SCUS-94701", // Chronicles Of The Sword - [ 2 Discs ] [E]
+        "SCUS-94700", // Chronicles Of The Sword - [ 2 Discs ] [E] (Disc 1)
+        "SCUS-94701", // Chronicles Of The Sword - [ 2 Discs ] [E] (Disc 2)
         "SCUS-94702", // Beyond The Beyond [E]
         "SCUS-94900", // Crash Bandicoot [E]
         "SCUS-94906", // The Adventures Of Lomax [E]
@@ -501,14 +501,14 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-00055", // Descent [E]
         "SLES-00056", // Rock'N Roll Racing 2 - Red Asphalt [E]
         "SLES-00057", // Lost Vikings 2 - Norse By Norsewest [E][F][G]
-        "SLES-00065", // D - [ 3 Discs ] [E]
+        "SLES-00065", // D - [ 3 Discs ] [E] (Disc 1)
         "SLES-00068", // Nba Jam T.E. [E]
         "SLES-00069", // Goal Storm [E]
-        "SLES-00070", // Psychic Detective - [ 3 Discs ] [E]
-        "SLES-00071", // Shockwave Assault - [ 2 Discs ] [E]
+        "SLES-00070", // Psychic Detective - [ 3 Discs ] [E] (Disc 1)
+        "SLES-00071", // Shockwave Assault - [ 2 Discs ] [E] (Disc 1)
         "SLES-00072", // Theme Park [E][F][G][S][Sw]
         "SLES-00073", // Pga Tour Golf '96 [E]
-        "SLES-00074", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E]
+        "SLES-00074", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E] (Disc 1)
         "SLES-00075", // Blood Omen - Legacy Of Kain [E]
         "SLES-00076", // Slam'N'Jam '96 - Featuring Magic & Kareem [E]
         "SLES-00077", // X-Com - Terror From The Deep [E][F][G][I][S]
@@ -527,8 +527,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-00100", // Frank Thomas Big Hurt Baseball [E]
         "SLES-00101", // Alien Trilogy [E][F][I][S]
         "SLES-00103", // Wwf Wrestlemania - The Arcade Game [E]
-        "SLES-00104", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [F]
-        "SLES-00105", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [G]
+        "SLES-00104", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [F] (Disc 1)
+        "SLES-00105", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [G] (Disc 1)
         "SLES-00106", // Sentient - Explore The Infinite [E]
         "SLES-00107", // Tomb Raider Ii - Starring Lara Croft [I]
         "SLES-00109", // The Incredible Hulk - The Pantheon Saga [E][F][G][I][S]
@@ -570,12 +570,12 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-00156", // Hebereke's Popoitto [E]
         "SLES-00158", // Road Rash [E]
         "SLES-00159", // Zero Divide [E]
-        "SLES-00160", // D - [ 3 Discs ] [G]
-        "SLES-00161", // D - [ 3 Discs ] [F]
+        "SLES-00160", // D - [ 3 Discs ] [G] (Disc 1)
+        "SLES-00161", // D - [ 3 Discs ] [F] (Disc 1)
         "SLES-00164", // Rise 2 Resurrection [E][F][G][I][S]
-        "SLES-00165", // Chronicles Of The Sword - [ 2 Discs ] [E]
-        "SLES-00166", // Chronicles Of The Sword - [ 2 Discs ] [E][F]
-        "SLES-00167", // Chronicles Of The Sword - [ 2 Discs ] [E][G]
+        "SLES-00165", // Chronicles Of The Sword - [ 2 Discs ] [E] (Disc 1)
+        "SLES-00166", // Chronicles Of The Sword - [ 2 Discs ] [E][F] (Disc 1)
+        "SLES-00167", // Chronicles Of The Sword - [ 2 Discs ] [E][G] (Disc 1)
         "SLES-00168", // Po'Ed [E][F][G][I][S]
         "SLES-00169", // Vr Baseball '97 [E]
         "SLES-00170", // The City Of Lost Children [E][I][S]
@@ -585,8 +585,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-00187", // The Chessmaster 3-D [E]
         "SLES-00189", // Adidas Power Soccer [E][F][G][I][S]
         "SLES-00190", // Actua Soccer - Club Edition [E]
-        "SLES-00191", // Chronicles Of The Sword - [ 2 Discs ] [S]
-        "SLES-00192", // Chronicles Of The Sword - [ 2 Discs ] [I]
+        "SLES-00191", // Chronicles Of The Sword - [ 2 Discs ] [S] (Disc 1)
+        "SLES-00192", // Chronicles Of The Sword - [ 2 Discs ] [I] (Disc 1)
         "SLES-00193", // Discworld [G]
         "SLES-00194", // Test Drive Off-Road [E]
         "SLES-00196", // Criticom - Critical Combat [E]
@@ -700,11 +700,11 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-00453", // Floating Runner - Quest For The 7 Crystals [E]
         "SLES-00455", // X2 [E]
         "SLES-00458", // Bubble Bobble 2 - Bubble Symphony [E][G][S]
-        "SLES-00461", // Heart Of Darkness - [ 2 Discs ] [E]
-        "SLES-00462", // Heart Of Darkness - [ 2 Discs ] [F]
-        "SLES-00463", // Heart Of Darkness - [ 2 Discs ] [G]
-        "SLES-00464", // Heart Of Darkness - [ 2 Discs ] [I]
-        "SLES-00465", // Heart Of Darkness - [ 2 Discs ] [S]
+        "SLES-00461", // Heart Of Darkness - [ 2 Discs ] [E] (Disc 1)
+        "SLES-00462", // Heart Of Darkness - [ 2 Discs ] [F] (Disc 1)
+        "SLES-00463", // Heart Of Darkness - [ 2 Discs ] [G] (Disc 1)
+        "SLES-00464", // Heart Of Darkness - [ 2 Discs ] [I] (Disc 1)
+        "SLES-00465", // Heart Of Darkness - [ 2 Discs ] [S] (Disc 1)
         "SLES-00466", // Arcade's Greatest Hits - The Atari Collection 1 [E]
         "SLES-00471", // Simcity 2000 [E][F][G][S]
         "SLES-00472", // Riot [E]
@@ -741,9 +741,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-00527", // Suikoden [E]
         "SLES-00528", // Mortal Kombat Trilogy [E]
         "SLES-00529", // Nba Jam Extreme [E]
-        "SLES-00530", // Command & Conquer - [ 2 Discs ] [E]
-        "SLES-00531", // Command & Conquer - [ 2 Discs ] [F]
-        "SLES-00532", // Command & Conquer Teil 1 - Der Tiberiumkonflikt - [ 2 Discs ] [G]
+        "SLES-00530", // Command & Conquer - [ 2 Discs ] [E] (Disc 1)
+        "SLES-00531", // Command & Conquer - [ 2 Discs ] [F] (Disc 1)
+        "SLES-00532", // Command & Conquer Teil 1 - Der Tiberiumkonflikt - [ 2 Discs ] [G] (Disc 1)
         "SLES-00533", // Nhl 97 [G]
         "SLES-00535", // Disruptor [E]
         "SLES-00537", // Re-Loaded [E][F][G]
@@ -764,7 +764,7 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-00575", // Speedster [E]
         "SLES-00578", // Area 51 [E][F][G][S]
         "SLES-00581", // Perfect Weapon [E]
-        "SLES-00584", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [G]
+        "SLES-00584", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [G] (Disc 1)
         "SLES-00585", // Star Wars - Dark Forces [E]
         "SLES-00586", // Herc's Adventures [G]
         "SLES-00587", // Crusader - No Remorse [E]
@@ -790,20 +790,20 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-00640", // Star Wars - Dark Forces [I]
         "SLES-00641", // Ballblazer Champions [I]
         "SLES-00642", // Herc's Adventures [I]
-        "SLES-00643", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [I]
-        "SLES-00644", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [S]
+        "SLES-00643", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [I] (Disc 1)
+        "SLES-00644", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [S] (Disc 1)
         "SLES-00645", // Herc's Adventures [S]
         "SLES-00646", // Star Wars - Dark Forces [S]
         "SLES-00647", // Ballblazer Champions [S]
         "SLES-00648", // The Crow - City Of Angels [G]
         "SLES-00651", // Ballblazer Champions [E]
         "SLES-00653", // Herc's Adventures [E]
-        "SLES-00654", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [E]
+        "SLES-00654", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [E] (Disc 1)
         "SLES-00655", // Herc's Adventures [F]
-        "SLES-00656", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [F]
-        "SLES-00659", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E]
-        "SLES-00660", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [F]
-        "SLES-00661", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [G]
+        "SLES-00656", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [F] (Disc 1)
+        "SLES-00659", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E] (Disc 1)
+        "SLES-00660", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [F] (Disc 1)
+        "SLES-00661", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [G] (Disc 1)
         "SLES-00662", // Battlestations [E][F][G]
         "SLES-00663", // Darklight Conflict [E][F][G][I][S][Sw]
         "SLES-00681", // Spider - The Video Game [F]
@@ -882,34 +882,34 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-00940", // Felony 11-79 [E][F][G]
         "SLES-00943", // Lucky Luke [E][F][G][S]
         "SLES-00945", // Monopoly [E][F][G][Du][S]
-        "SLES-00949", // Command & Conquer - Red Alert - [ 2 Discs ] [E]
+        "SLES-00949", // Command & Conquer - Red Alert - [ 2 Discs ] [E] (Disc 1)
         "SLES-00953", // Pax Corpus [E][F][G]
-        "SLES-00963", // Riven - The Sequel To Myst - [ 5 Discs ] [E]
+        "SLES-00963", // Riven - The Sequel To Myst - [ 5 Discs ] [E] (Disc 1)
         "SLES-00964", // Dragon Ball Gt - Final Bout [F]
         "SLES-00965", // Pandemonium! 2 [E]
         "SLES-00969", // Resident Evil - Director's Cut [E]
         "SLES-00970", // Resident Evil - Director's Cut [F]
         "SLES-00971", // Resident Evil - Director's Cut [G]
-        "SLES-00972", // Resident Evil 2 - [ 2 Discs ] [E]
-        "SLES-00973", // Resident Evil 2 - [ 2 Discs ] [F]
-        "SLES-00974", // Resident Evil 2 - [ 2 Discs ] [G]
-        "SLES-00975", // Resident Evil 2 - [ 2 Discs ] [I]
-        "SLES-00976", // Resident Evil 2 - [ 2 Discs ] [S]
+        "SLES-00972", // Resident Evil 2 - [ 2 Discs ] [E] (Disc 1)
+        "SLES-00973", // Resident Evil 2 - [ 2 Discs ] [F] (Disc 1)
+        "SLES-00974", // Resident Evil 2 - [ 2 Discs ] [G] (Disc 1)
+        "SLES-00975", // Resident Evil 2 - [ 2 Discs ] [I] (Disc 1)
+        "SLES-00976", // Resident Evil 2 - [ 2 Discs ] [S] (Disc 1)
         "SLES-00980", // M6 Turbo Racing [F]
         "SLES-00987", // Duke Nukem - Total Meltdown [F]
         "SLES-00991", // Bust-A-Move 3 Dx [E]
-        "SLES-00998", // Street Fighter Collection - [ 2 Discs ] [E]
+        "SLES-00998", // Street Fighter Collection - [ 2 Discs ] [E] (Disc 1)
         "SLES-01003", // Nba Fastbreak '98 [E]
-        "SLES-01006", // Command & Conquer - Alerte Rouge - [ 2 Discs ] [F]
-        "SLES-01007", // Command & Conquer - Alarmstufe Rot - [ 2 Discs ] [G]
+        "SLES-01006", // Command & Conquer - Alerte Rouge - [ 2 Discs ] [F] (Disc 1)
+        "SLES-01007", // Command & Conquer - Alarmstufe Rot - [ 2 Discs ] [G] (Disc 1)
         "SLES-01008", // Caesar's Palace [E]
         "SLES-01011", // Rampage World Tour [E]
         "SLES-01020", // Mortal Kombat Mythologies - Sub-Zero [E]
         "SLES-01024", // Ayrton Senna - Kart Duel 2 [E]
         "SLES-01047", // Men In Black [E]
         "SLES-01051", // Sentinel Returns [E][F][G][I][S]
-        "SLES-01099", // Riven - The Sequel To Myst - [ 5 Discs ] [F]
-        "SLES-01100", // Riven - The Sequel To Myst - [ 5 Discs ] [G]
+        "SLES-01099", // Riven - The Sequel To Myst - [ 5 Discs ] [F] (Disc 1)
+        "SLES-01100", // Riven - The Sequel To Myst - [ 5 Discs ] [G] (Disc 1)
         "SLES-01104", // Vs. [E]
         "SLES-01106", // Snow Racer 98 [E][F][G]
         "SLES-01111", // Star Wars - Master Of Teräs Käsi [E]
@@ -930,15 +930,15 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-01257", // Alundra [I]
         "SLES-01258", // Alundra [S]
         "SLES-01284", // Premier Manager 98 [I]
-        "SLES-01291", // Atlantis - The Lost Tales - [ 3 Discs ] [E]
+        "SLES-01291", // Atlantis - The Lost Tales - [ 3 Discs ] [E] (Disc 1)
         "SLES-01304", // Breath Of Fire Iii [E]
         "SLES-01316", // Bio F.R.E.A.K.S. [E]
         "SLES-01319", // Breath Of Fire Iii [F]
         "SLES-01320", // Breath Of Fire Iii [G]
         "SLES-01325", // Vr Baseball '99 [E]
-        "SLES-01343", // Command & Conquer -  Red Alert - Retaliation - [ 2 Discs ] [E]
-        "SLES-01344", // Command & Conquer -  Alerte Rouge - Mission Tesla - [ 2 Discs ] [F]
-        "SLES-01345", // Command & Conquer -  Alarmstufe Rot - Gegenschlag - [ 2 Discs ] [G]
+        "SLES-01343", // Command & Conquer -  Red Alert - Retaliation - [ 2 Discs ] [E] (Disc 1)
+        "SLES-01344", // Command & Conquer -  Alerte Rouge - Mission Tesla - [ 2 Discs ] [F] (Disc 1)
+        "SLES-01345", // Command & Conquer -  Alarmstufe Rot - Gegenschlag - [ 2 Discs ] [G] (Disc 1)
         "SLES-01349", // Mortal Kombat 4 [E]
         "SLES-01354", // No One Can Stop Mr. Domino [E]
         "SLES-01355", // R-Types [E]
@@ -959,10 +959,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-01591", // Hugo [Du][P]
         "SLES-01592", // Hugo [D][Fi]
         "SLES-01593", // Hugo [N][Sw]
-        "SLES-01602", // Atlantis - Secrets D'Un Monde Oublie - [ 3 Discs ] [F]
-        "SLES-01603", // Atlantis - Das Sagenhafte Abenteuer - [ 3 Discs ] [G]
-        "SLES-01604", // Atlantis - Segreti D'Un Mondo Perduto - [ 3 Discs ] [I]
-        "SLES-01605", // Atlantis - The Lost Tales - [ 3 Discs ] [E][S][Du][Sw]
+        "SLES-01602", // Atlantis - Secrets D'Un Monde Oublie - [ 3 Discs ] [F] (Disc 1)
+        "SLES-01603", // Atlantis - Das Sagenhafte Abenteuer - [ 3 Discs ] [G] (Disc 1)
+        "SLES-01604", // Atlantis - Segreti D'Un Mondo Perduto - [ 3 Discs ] [I] (Disc 1)
+        "SLES-01605", // Atlantis - The Lost Tales - [ 3 Discs ] [E][S][Du][Sw] (Disc 1)
         "SLES-01666", // Hugo [E]
         "SLES-01667", // Hugo [I]
         "SLES-01668", // Hugo [S]
@@ -1005,16 +1005,16 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-02797", // Rayman Junior - English [F][G][I][S]
         "SLES-02799", // Rayman Junior - Level 2 [E][F][G][I][S]
         "SLES-02800", // Rayman Junior - Level 3 [E][F][G][I][S]
-        "SLES-02897", // Koudelka - [ 4 Discs ] [E]
-        "SLES-02898", // Koudelka - [ 4 Discs ] [F]
-        "SLES-02899", // Koudelka - [ 4 Discs ] [G]
-        "SLES-02900", // Koudelka - [ 4 Discs ] [I]
-        "SLES-02901", // Koudelka - [ 4 Discs ] [S]
+        "SLES-02897", // Koudelka - [ 4 Discs ] [E] (Disc 1)
+        "SLES-02898", // Koudelka - [ 4 Discs ] [F] (Disc 1)
+        "SLES-02899", // Koudelka - [ 4 Discs ] [G] (Disc 1)
+        "SLES-02900", // Koudelka - [ 4 Discs ] [I] (Disc 1)
+        "SLES-02901", // Koudelka - [ 4 Discs ] [S] (Disc 1)
         "SLES-02914", // Digimon World [E]
         "SLES-02916", // King Of Bowling 2 [E]
         "SLES-02918", // Vegas Casino [E]
         "SLES-02921", // Star Sweep [E]
-        "SLES-02964", // Magical Drop 3 [ 2 Discs ] [E][F][G][I][S][Du]
+        "SLES-02964", // Magical Drop 3 [ 2 Discs ] [E][F][G][I][S][Du] (Disc 1)
         "SLES-03052", // Aztec - Malediction Au Coer De La Cite D'Or [F][G]
         "SLES-03053", // Aztec - The Curse In The Heart Of The City Of Gold [E][Du]
         "SLES-03109", // Aztecas - La Maldición De La Ciudad Del Oro [S][I]
@@ -1044,10 +1044,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-03735", // Dragon Ball Gt - Final Bout [E]
         "SLES-03739", // Dragon Ball Z - Ultimate Battle 22 [S]
         "SLES-03743", // Air Hockey!! [E]
-        "SLES-03752", // Quiz Show [2 Discs] [I]
+        "SLES-03752", // Quiz Show [2 Discs] [I] (Disc 1)
         "SLES-03775", // Alex Ferguson's Player Manager 2002 [E]
         "SLES-03783", // Area 51 [Midway Classics] [E][F][G][S]
-        "SLES-03813", // Monte Carlo Games Compendium [ 2 Discs ] [E]
+        "SLES-03813", // Monte Carlo Games Compendium [ 2 Discs ] [E] (Disc 1)
         "SLES-03864", // Dsf Fußball Manager 2002 [G]
         "SLES-03867", // Sven-Göran Eriksson's World Challenge [E]
         "SLES-03868", // Marcel Desailly Pro Football [F]
@@ -1068,106 +1068,106 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-04087", // Mobile Light Force [E][F][G][I][S]
         "SLES-04102", // Sonic Wings Special [E]
         "SLES-04146", // Rhythm Beat [E]
-        "SLES-04153", // Bust-A-Move 2 + Bust-A-Move 3 Dx - [2 Discs ] [E]
+        "SLES-04153", // Bust-A-Move 2 + Bust-A-Move 3 Dx - [2 Discs ] [E] (Disc 1)
         "SLES-04161", // Dance Uk Extra Trax [E]
-        "SLES-10065", // D - [ 3 Discs ] [E]
-        "SLES-10070", // Psychic Detective - [ 3 Discs ] [E]
-        "SLES-10071", // Shockwave Assault - [ 2 Discs ] [E]
-        "SLES-10074", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E]
-        "SLES-10104", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [F]
-        "SLES-10105", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [G]
-        "SLES-10160", // D - [ 3 Discs ] [G]
-        "SLES-10161", // D - [ 3 Discs ] [F]
-        "SLES-10165", // Chronicles Of The Sword - [ 2 Discs ] [E]
-        "SLES-10166", // Chronicles Of The Sword - [ 2 Discs ] [E][F]
-        "SLES-10167", // Chronicles Of The Sword - [ 2 Discs ] [E][G]
-        "SLES-10191", // Chronicles Of The Sword - [ 2 Discs ] [S]
-        "SLES-10192", // Chronicles Of The Sword - [ 2 Discs ] [I]
-        "SLES-10461", // Heart Of Darkness - [ 2 Discs ] [E]
-        "SLES-10462", // Heart Of Darkness - [ 2 Discs ] [F]
-        "SLES-10463", // Heart Of Darkness - [ 2 Discs ] [G]
-        "SLES-10464", // Heart Of Darkness - [ 2 Discs ] [I]
-        "SLES-10465", // Heart Of Darkness - [ 2 Discs ] [S]
-        "SLES-10530", // Command & Conquer - [ 2 Discs ] [E]
-        "SLES-10531", // Command & Conquer - [ 2 Discs ] [F]
-        "SLES-10532", // Command & Conquer Teil 1 - Der Tiberiumkonflikt - [ 2 Discs ] [G]
-        "SLES-10584", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [G]
-        "SLES-10643", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [I]
-        "SLES-10644", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [S]
-        "SLES-10654", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [E]
-        "SLES-10656", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [F]
-        "SLES-10659", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E]
-        "SLES-10660", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [F]
-        "SLES-10661", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [G]
-        "SLES-10949", // Command & Conquer - Red Alert - [ 2 Discs ] [E]
-        "SLES-10963", // Riven - The Sequel To Myst - [ 5 Discs ] [E]
-        "SLES-10972", // Resident Evil 2 - [ 2 Discs ] [E]
-        "SLES-10973", // Resident Evil 2 - [ 2 Discs ] [F]
-        "SLES-10974", // Resident Evil 2 - [ 2 Discs ] [G]
-        "SLES-10975", // Resident Evil 2 - [ 2 Discs ] [I]
-        "SLES-10976", // Resident Evil 2 - [ 2 Discs ] [S]
-        "SLES-10998", // Street Fighter Collection - [ 2 Discs ] [E]
-        "SLES-11006", // Command & Conquer - Alerte Rouge - [ 2 Discs ] [F]
-        "SLES-11007", // Command & Conquer - Alarmstufe Rot - [ 2 Discs ] [G]
-        "SLES-11099", // Riven - The Sequel To Myst - [ 5 Discs ] [F]
-        "SLES-11100", // Riven - The Sequel To Myst - [ 5 Discs ] [G]
-        "SLES-11291", // Atlantis - The Lost Tales - [ 3 Discs ] [E]
-        "SLES-11343", // Command & Conquer -  Red Alert - Retaliation - [ 2 Discs ] [E]
-        "SLES-11344", // Command & Conquer -  Alerte Rouge - Mission Tesla - [ 2 Discs ] [F]
-        "SLES-11345", // Command & Conquer -  Alarmstufe Rot - Gegenschlag - [ 2 Discs ] [G]
-        "SLES-11602", // Atlantis - Secrets D'Un Monde Oublie - [ 3 Discs ] [F]
-        "SLES-11603", // Atlantis - Das Sagenhafte Abenteuer - [ 3 Discs ] [G]
-        "SLES-11604", // Atlantis - Segreti D'Un Mondo Perduto - [ 3 Discs ] [I]
-        "SLES-11605", // Atlantis - The Lost Tales - [ 3 Discs ] [E][S][Du][Sw]
-        "SLES-12897", // Koudelka - [ 4 Discs ] [E]
-        "SLES-12898", // Koudelka - [ 4 Discs ] [F]
-        "SLES-12899", // Koudelka - [ 4 Discs ] [G]
-        "SLES-12900", // Koudelka - [ 4 Discs ] [I]
-        "SLES-12901", // Koudelka - [ 4 Discs ] [S]
-        "SLES-12964", // Magical Drop 3 [ 2 Discs ] [E][F][G][I][S][Du]
-        "SLES-13752", // Quiz Show [2 Discs] [I]
-        "SLES-13813", // Monte Carlo Games Compendium [ 2 Discs ] [E]
-        "SLES-14153", // Bust-A-Move 2 + Bust-A-Move 3 Dx - [2 Discs ] [E]
-        "SLES-20065", // D - [ 3 Discs ] [E]
-        "SLES-20070", // Psychic Detective - [ 3 Discs ] [E]
-        "SLES-20074", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E]
-        "SLES-20104", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [F]
-        "SLES-20105", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [G]
-        "SLES-20160", // D - [ 3 Discs ] [G]
-        "SLES-20161", // D - [ 3 Discs ] [F]
-        "SLES-20659", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E]
-        "SLES-20660", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [F]
-        "SLES-20661", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [G]
-        "SLES-20963", // Riven - The Sequel To Myst - [ 5 Discs ] [E]
-        "SLES-21099", // Riven - The Sequel To Myst - [ 5 Discs ] [F]
-        "SLES-21100", // Riven - The Sequel To Myst - [ 5 Discs ] [G]
-        "SLES-21291", // Atlantis - The Lost Tales - [ 3 Discs ] [E]
-        "SLES-21602", // Atlantis - Secrets D'Un Monde Oublie - [ 3 Discs ] [F]
-        "SLES-21603", // Atlantis - Das Sagenhafte Abenteuer - [ 3 Discs ] [G]
-        "SLES-21604", // Atlantis - Segreti D'Un Mondo Perduto - [ 3 Discs ] [I]
-        "SLES-21605", // Atlantis - The Lost Tales - [ 3 Discs ] [E][S][Du][Sw]
-        "SLES-22897", // Koudelka - [ 4 Discs ] [E]
-        "SLES-22898", // Koudelka - [ 4 Discs ] [F]
-        "SLES-22899", // Koudelka - [ 4 Discs ] [G]
-        "SLES-22900", // Koudelka - [ 4 Discs ] [I]
-        "SLES-22901", // Koudelka - [ 4 Discs ] [S]
-        "SLES-30074", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E]
-        "SLES-30104", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [F]
-        "SLES-30105", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [G]
-        "SLES-30659", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E]
-        "SLES-30660", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [F]
-        "SLES-30661", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [G]
-        "SLES-30963", // Riven - The Sequel To Myst - [ 5 Discs ] [E]
-        "SLES-31099", // Riven - The Sequel To Myst - [ 5 Discs ] [F]
-        "SLES-31100", // Riven - The Sequel To Myst - [ 5 Discs ] [G]
-        "SLES-32897", // Koudelka - [ 4 Discs ] [E]
-        "SLES-32898", // Koudelka - [ 4 Discs ] [F]
-        "SLES-32899", // Koudelka - [ 4 Discs ] [G]
-        "SLES-32900", // Koudelka - [ 4 Discs ] [I]
-        "SLES-32901", // Koudelka - [ 4 Discs ] [S]
-        "SLES-40963", // Riven - The Sequel To Myst - [ 5 Discs ] [E]
-        "SLES-41099", // Riven - The Sequel To Myst - [ 5 Discs ] [F]
-        "SLES-41100", // Riven - The Sequel To Myst - [ 5 Discs ] [G]
+        "SLES-10065", // D - [ 3 Discs ] [E] (Disc 2)
+        "SLES-10070", // Psychic Detective - [ 3 Discs ] [E] (Disc 2)
+        "SLES-10071", // Shockwave Assault - [ 2 Discs ] [E] (Disc 2)
+        "SLES-10074", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E] (Disc 2)
+        "SLES-10104", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [F] (Disc 2)
+        "SLES-10105", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [G] (Disc 2)
+        "SLES-10160", // D - [ 3 Discs ] [G] (Disc 2)
+        "SLES-10161", // D - [ 3 Discs ] [F] (Disc 2)
+        "SLES-10165", // Chronicles Of The Sword - [ 2 Discs ] [E] (Disc 2)
+        "SLES-10166", // Chronicles Of The Sword - [ 2 Discs ] [E][F] (Disc 2)
+        "SLES-10167", // Chronicles Of The Sword - [ 2 Discs ] [E][G] (Disc 2)
+        "SLES-10191", // Chronicles Of The Sword - [ 2 Discs ] [S] (Disc 2)
+        "SLES-10192", // Chronicles Of The Sword - [ 2 Discs ] [I] (Disc 2)
+        "SLES-10461", // Heart Of Darkness - [ 2 Discs ] [E] (Disc 2)
+        "SLES-10462", // Heart Of Darkness - [ 2 Discs ] [F] (Disc 2)
+        "SLES-10463", // Heart Of Darkness - [ 2 Discs ] [G] (Disc 2)
+        "SLES-10464", // Heart Of Darkness - [ 2 Discs ] [I] (Disc 2)
+        "SLES-10465", // Heart Of Darkness - [ 2 Discs ] [S] (Disc 2)
+        "SLES-10530", // Command & Conquer - [ 2 Discs ] [E] (Disc 2)
+        "SLES-10531", // Command & Conquer - [ 2 Discs ] [F] (Disc 2)
+        "SLES-10532", // Command & Conquer Teil 1 - Der Tiberiumkonflikt - [ 2 Discs ] [G] (Disc 2)
+        "SLES-10584", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [G] (Disc 2)
+        "SLES-10643", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [I] (Disc 2)
+        "SLES-10644", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [S] (Disc 2)
+        "SLES-10654", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [E] (Disc 2)
+        "SLES-10656", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [F] (Disc 2)
+        "SLES-10659", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E] (Disc 2)
+        "SLES-10660", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [F] (Disc 2)
+        "SLES-10661", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [G] (Disc 2)
+        "SLES-10949", // Command & Conquer - Red Alert - [ 2 Discs ] [E] (Disc 2)
+        "SLES-10963", // Riven - The Sequel To Myst - [ 5 Discs ] [E] (Disc 2)
+        "SLES-10972", // Resident Evil 2 - [ 2 Discs ] [E] (Disc 2)
+        "SLES-10973", // Resident Evil 2 - [ 2 Discs ] [F] (Disc 2)
+        "SLES-10974", // Resident Evil 2 - [ 2 Discs ] [G] (Disc 2)
+        "SLES-10975", // Resident Evil 2 - [ 2 Discs ] [I] (Disc 2)
+        "SLES-10976", // Resident Evil 2 - [ 2 Discs ] [S] (Disc 2)
+        "SLES-10998", // Street Fighter Collection - [ 2 Discs ] [E] (Disc 2)
+        "SLES-11006", // Command & Conquer - Alerte Rouge - [ 2 Discs ] [F] (Disc 2)
+        "SLES-11007", // Command & Conquer - Alarmstufe Rot - [ 2 Discs ] [G] (Disc 2)
+        "SLES-11099", // Riven - The Sequel To Myst - [ 5 Discs ] [F] (Disc 2)
+        "SLES-11100", // Riven - The Sequel To Myst - [ 5 Discs ] [G] (Disc 2)
+        "SLES-11291", // Atlantis - The Lost Tales - [ 3 Discs ] [E] (Disc 2)
+        "SLES-11343", // Command & Conquer -  Red Alert - Retaliation - [ 2 Discs ] [E] (Disc 2)
+        "SLES-11344", // Command & Conquer -  Alerte Rouge - Mission Tesla - [ 2 Discs ] [F] (Disc 2)
+        "SLES-11345", // Command & Conquer -  Alarmstufe Rot - Gegenschlag - [ 2 Discs ] [G] (Disc 2)
+        "SLES-11602", // Atlantis - Secrets D'Un Monde Oublie - [ 3 Discs ] [F] (Disc 2)
+        "SLES-11603", // Atlantis - Das Sagenhafte Abenteuer - [ 3 Discs ] [G] (Disc 2)
+        "SLES-11604", // Atlantis - Segreti D'Un Mondo Perduto - [ 3 Discs ] [I] (Disc 2)
+        "SLES-11605", // Atlantis - The Lost Tales - [ 3 Discs ] [E][S][Du][Sw] (Disc 2)
+        "SLES-12897", // Koudelka - [ 4 Discs ] [E] (Disc 2)
+        "SLES-12898", // Koudelka - [ 4 Discs ] [F] (Disc 2)
+        "SLES-12899", // Koudelka - [ 4 Discs ] [G] (Disc 2)
+        "SLES-12900", // Koudelka - [ 4 Discs ] [I] (Disc 2)
+        "SLES-12901", // Koudelka - [ 4 Discs ] [S] (Disc 2)
+        "SLES-12964", // Magical Drop 3 [ 2 Discs ] [E][F][G][I][S][Du] (Disc 2)
+        "SLES-13752", // Quiz Show [2 Discs] [I] (Disc 2)
+        "SLES-13813", // Monte Carlo Games Compendium [ 2 Discs ] [E] (Disc 2)
+        "SLES-14153", // Bust-A-Move 2 + Bust-A-Move 3 Dx - [2 Discs ] [E] (Disc 2)
+        "SLES-20065", // D - [ 3 Discs ] [E] (Disc 3)
+        "SLES-20070", // Psychic Detective - [ 3 Discs ] [E] (Disc 3)
+        "SLES-20074", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E] (Disc 3)
+        "SLES-20104", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [F] (Disc 3)
+        "SLES-20105", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [G] (Disc 3)
+        "SLES-20160", // D - [ 3 Discs ] [G] (Disc 3)
+        "SLES-20161", // D - [ 3 Discs ] [F] (Disc 3)
+        "SLES-20659", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E] (Disc 3)
+        "SLES-20660", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [F] (Disc 3)
+        "SLES-20661", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [G] (Disc 3)
+        "SLES-20963", // Riven - The Sequel To Myst - [ 5 Discs ] [E] (Disc 3)
+        "SLES-21099", // Riven - The Sequel To Myst - [ 5 Discs ] [F] (Disc 3)
+        "SLES-21100", // Riven - The Sequel To Myst - [ 5 Discs ] [G] (Disc 3)
+        "SLES-21291", // Atlantis - The Lost Tales - [ 3 Discs ] [E] (Disc 3)
+        "SLES-21602", // Atlantis - Secrets D'Un Monde Oublie - [ 3 Discs ] [F] (Disc 3)
+        "SLES-21603", // Atlantis - Das Sagenhafte Abenteuer - [ 3 Discs ] [G] (Disc 3)
+        "SLES-21604", // Atlantis - Segreti D'Un Mondo Perduto - [ 3 Discs ] [I] (Disc 3)
+        "SLES-21605", // Atlantis - The Lost Tales - [ 3 Discs ] [E][S][Du][Sw] (Disc 3)
+        "SLES-22897", // Koudelka - [ 4 Discs ] [E] (Disc 3)
+        "SLES-22898", // Koudelka - [ 4 Discs ] [F] (Disc 3)
+        "SLES-22899", // Koudelka - [ 4 Discs ] [G] (Disc 3)
+        "SLES-22900", // Koudelka - [ 4 Discs ] [I] (Disc 3)
+        "SLES-22901", // Koudelka - [ 4 Discs ] [S] (Disc 3)
+        "SLES-30074", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E] (Disc 4)
+        "SLES-30104", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [F] (Disc 4)
+        "SLES-30105", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [G] (Disc 4)
+        "SLES-30659", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E] (Disc 4)
+        "SLES-30660", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [F] (Disc 4)
+        "SLES-30661", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [G] (Disc 4)
+        "SLES-30963", // Riven - The Sequel To Myst - [ 5 Discs ] [E] (Disc 4)
+        "SLES-31099", // Riven - The Sequel To Myst - [ 5 Discs ] [F] (Disc 4)
+        "SLES-31100", // Riven - The Sequel To Myst - [ 5 Discs ] [G] (Disc 4)
+        "SLES-32897", // Koudelka - [ 4 Discs ] [E] (Disc 4)
+        "SLES-32898", // Koudelka - [ 4 Discs ] [F] (Disc 4)
+        "SLES-32899", // Koudelka - [ 4 Discs ] [G] (Disc 4)
+        "SLES-32900", // Koudelka - [ 4 Discs ] [I] (Disc 4)
+        "SLES-32901", // Koudelka - [ 4 Discs ] [S] (Disc 4)
+        "SLES-40963", // Riven - The Sequel To Myst - [ 5 Discs ] [E] (Disc 5)
+        "SLES-41099", // Riven - The Sequel To Myst - [ 5 Discs ] [F] (Disc 5)
+        "SLES-41100", // Riven - The Sequel To Myst - [ 5 Discs ] [G] (Disc 5)
         "SLPM-80195", // Koguma-Chan No Daibouken [J]
         "SLPM-80196", // Hacha Macha Pon! [J]
         "SLPM-86001", // Tokimeki Memorial - Private Collection [J]
@@ -1213,8 +1213,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-86045", // Kato Hifumi Kudan - Shogi Club [J]
         "SLPM-86046", // Jikkyou American Baseball [J]
         "SLPM-86047", // Other Life - Azure Dreams [J]
-        "SLPM-86048", // Policenauts [Playstation The Best] - [ 2 Discs ] [J]
-        "SLPM-86049", // Policenauts [Playstation The Best] - [ 2 Discs ] [J]
+        "SLPM-86048", // Policenauts [Playstation The Best] - [ 2 Discs ] [J] (Disc 1)
+        "SLPM-86049", // Policenauts [Playstation The Best] - [ 2 Discs ] [J] (Disc 2)
         "SLPM-86050", // Power Stakes Grade 1 [J]
         "SLPM-86051", // Magical Drop Iii - Yokubari Tokudaigou! [J]
         "SLPM-86052", // Konami Antiques - Msx Collection Vol.1 [J]
@@ -1226,8 +1226,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-86067", // Vandal Hearts - Ushinawareta Kodai Bunmei [Playstation The Best] [J]
         "SLPM-86068", // Mitsumete Knight [J]
         "SLPM-86069", // Shougi Saikyou 2 [J]
-        "SLPM-86070", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song - [ 2 Discs ] [J]
-        "SLPM-86071", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song - [ 2 Discs ] [J]
+        "SLPM-86070", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song - [ 2 Discs ] [J] (Disc 1)
+        "SLPM-86071", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song - [ 2 Discs ] [J] (Disc 2)
         "SLPM-86072", // Konami Antiques - Msx Collection Vol.3 [J]
         "SLPM-86073", // Dracula X: Nocturne In The Moonlight [Playstation The Best] [J]
         "SLPM-86074", // Susume!! Taisen - Puzurudama [Playstation The Best For Family] [J]
@@ -1246,9 +1246,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-86095", // The King Of Fighters Kyo [J]
         "SLPM-86096", // Yu-Gi-Oh! Monster Capsule Breed & Battle [J]
         "SLPM-86099", // Magical Medical [J]
-        "SLPM-86100", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J]
-        "SLPM-86101", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J]
-        "SLPM-86102", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J]
+        "SLPM-86100", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J] (Disc 1)
+        "SLPM-86101", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J] (Disc 2)
+        "SLPM-86102", // Dancing Blade - Katteni Momotenshi - [ 3 Discs ] [J] (Disc 3)
         "SLPM-86103", // Gradius Gaiden [Playstation The Best] [J]
         "SLPM-86104", // Other Life - Azure Dreams [Konami The Best] [J]
         "SLPM-86107", // Astronoka Preview [J]
@@ -1262,8 +1262,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-86122", // Dolphin's Dream [J]
         "SLPM-86125", // Great Hits [J]
         "SLPM-86129", // Sangokushi Vi [J]
-        "SLPM-86130", // Moritaka Chisato - Safari Tokyo [ 2 Discs ] [J]
-        "SLPM-86131", // Moritaka Chisato - Safari Tokyo [ 2 Discs ] [J]
+        "SLPM-86130", // Moritaka Chisato - Safari Tokyo [ 2 Discs ] [J] (Disc 1)
+        "SLPM-86131", // Moritaka Chisato - Safari Tokyo [ 2 Discs ] [J] (Disc 2)
         "SLPM-86134", // Mitsumete Knight R Daibouken Hen [J]
         "SLPM-86143", // Monster Race [J]
         "SLPM-86147", // Mystic Ark - Maboroshi Gekijyo [J]
@@ -1281,9 +1281,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-86172", // Tanoshii Mahjong [J]
         "SLPM-86175", // Genghis Khan - Aoki Ookami To Shiroki Mejika Iv [J]
         "SLPM-86178", // Teitoku No Ketsudan Ii [Koei The Best] [J]
-        "SLPM-86179", // Nanatsu No Hikan [Koei The Best] - [ 3 Discs ] [J]
-        "SLPM-86180", // Nanatsu No Hikan [Koei The Best] - [ 3 Discs ] [J]
-        "SLPM-86181", // Nanatsu No Hikan [Koei The Best] - [ 3 Discs ] [J]
+        "SLPM-86179", // Nanatsu No Hikan [Koei The Best] - [ 3 Discs ] [J] (Disc 1)
+        "SLPM-86180", // Nanatsu No Hikan [Koei The Best] - [ 3 Discs ] [J] (Disc 2)
+        "SLPM-86181", // Nanatsu No Hikan [Koei The Best] - [ 3 Discs ] [J] (Disc 3)
         "SLPM-86182", // Sangokushi Eiketsuden [Koei The Best] [J]
         "SLPM-86188", // Suikoden - Tenmei No Chikai [Koei The Best] [J]
         "SLPM-86189", // Angelique Special [Koei The Best] [J]
@@ -1296,25 +1296,25 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-86206", // Air Management [Koei The Best] [J]
         "SLPM-86207", // Sangokushi V [Playstation The Best] [J]
         "SLPM-86208", // Winning Post 3 [Playstation The Best] [J]
-        "SLPM-86210", // Dancing Blade - Katteni Momotenshi Ii - Tears Of Eden - [ 3 Discs ] [J]
-        "SLPM-86211", // Dancing Blade - Katteni Momotenshi Ii - Tears Of Eden - [ 3 Discs ] [J]
-        "SLPM-86212", // Dancing Blade - Katteni Momotenshi Ii - Tears Of Eden - [ 3 Discs ] [J]
+        "SLPM-86210", // Dancing Blade - Katteni Momotenshi Ii - Tears Of Eden - [ 3 Discs ] [J] (Disc 1)
+        "SLPM-86211", // Dancing Blade - Katteni Momotenshi Ii - Tears Of Eden - [ 3 Discs ] [J] (Disc 2)
+        "SLPM-86212", // Dancing Blade - Katteni Momotenshi Ii - Tears Of Eden - [ 3 Discs ] [J] (Disc 3)
         "SLPM-86217", // N-Gauge Unten Kibun Game Gatan Goton [J]
         "SLPM-86220", // Mitsumete Knight [Konami The Best] [J]
         "SLPM-86221", // Yu-Gi-Oh! Monster Capsule Breed & Battle [Playstation The Best] [J]
-        "SLPM-86224", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta - [ 2 Discs ] [J]
-        "SLPM-86225", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta - [ 2 Discs ] [J]
-        "SLPM-86226", // Glay Complete Works - [ 2 Discs ] [J]
-        "SLPM-86227", // Glay Complete Works - [ 2 Discs ] [J]
+        "SLPM-86224", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta - [ 2 Discs ] [J] (Disc 1)
+        "SLPM-86225", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta - [ 2 Discs ] [J] (Disc 2)
+        "SLPM-86226", // Glay Complete Works - [ 2 Discs ] [J] (Disc 1)
+        "SLPM-86227", // Glay Complete Works - [ 2 Discs ] [J] (Disc 2)
         "SLPM-86234", // Söldnerschild Special [Koei The Best] [J]
         "SLPM-86235", // Ishin No Arashi [Koei The Best] [J]
         "SLPM-86237", // The Curling [Superlite 1500 Series] [J]
         "SLPM-86238", // Lode Runner - The Legend Returns [Superlite 1500 Series] [J]
         "SLPM-86240", // Tenant Wars Alpha [Superlite 1500 Series] [J]
-        "SLPM-86241", // Cinema Eikaiwa - Ai No Hate Ni - [ 4 Discs ] [J]
-        "SLPM-86242", // Cinema Eikaiwa - Ai No Hate Ni - [ 4 Discs ] [J]
-        "SLPM-86243", // Cinema Eikaiwa - Ai No Hate Ni - [ 4 Discs ] [J]
-        "SLPM-86244", // Cinema Eikaiwa - Ai No Hate Ni - [ 4 Discs ] [J]
+        "SLPM-86241", // Cinema Eikaiwa - Ai No Hate Ni - [ 4 Discs ] [J] (Disc 1)
+        "SLPM-86242", // Cinema Eikaiwa - Ai No Hate Ni - [ 4 Discs ] [J] (Disc 2)
+        "SLPM-86243", // Cinema Eikaiwa - Ai No Hate Ni - [ 4 Discs ] [J] (Disc 3)
+        "SLPM-86244", // Cinema Eikaiwa - Ai No Hate Ni - [ 4 Discs ] [J] (Disc 4)
         "SLPM-86245", // The King Of Fighters '97 [Playstation The Best] [J]
         "SLPM-86246", // Burger Burger 2 [J]
         "SLPM-86251", // Vandal Hearts Ii - Tenjou No Mon [J]
@@ -1344,22 +1344,22 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-86337", // Oda Nobunaga Den [Koei The Best] [J]
         "SLPM-86338", // Mahjong Taikai Ii Special [Playstation The Best] [J]
         "SLPM-86360", // Tokimeki Memorial Drama Series Vol.1 - Nijiiro No Seishun [Konami The Best] [J]
-        "SLPM-86361", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song [Konami Best] - [ 2 Discs ] [J]
-        "SLPM-86362", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song [Konami Best] - [ 2 Discs ] [J]
+        "SLPM-86361", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song [Konami Best] - [ 2 Discs ] [J] (Disc 1)
+        "SLPM-86362", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song [Konami Best] - [ 2 Discs ] [J] (Disc 2)
         "SLPM-86365", // Super Casino Special [Superlite 1500 Series] [J]
         "SLPM-86366", // F-1 Grand Prix '96 - Team Unei Simulation [Superlite 1500 Series] [J]
         "SLPM-86368", // Ten Made Jack - Odoroki Manenoki Daitoubou [J]
-        "SLPM-86373", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta [Konami Best] - [ 2 Discs ] [J]
-        "SLPM-86374", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta [Konami Best] - [ 2 Discs ] [J]
+        "SLPM-86373", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta [Konami Best] - [ 2 Discs ] [J] (Disc 1)
+        "SLPM-86374", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta [Konami Best] - [ 2 Discs ] [J] (Disc 2)
         "SLPM-86376", // Nobunaga No Yabou - Shouseiroku [Playstation The Best] [J]
         "SLPM-86389", // Genso Suikoden Ii [Konami The Best] [J]
         "SLPM-86392", // Paro Wars [Konami The Best] [J]
         "SLPM-86393", // Tv Kamishibai Vol.1 [J]
         "SLPM-86401", // Uno [Superlite 1500 Series] [J]
         "SLPM-86402", // Impact Racing [Superlite 1500 Series] [J]
-        "SLPM-86408", // Southern All Stars - Space Mosa - Space Museum Of Southern Art [J]
-        "SLPM-86409", // Southern All Stars - Space Mosa - Space Museum Of Southern Art [J]
-        "SLPM-86410", // Southern All Stars - Space Mosa - Space Museum Of Southern Art [J]
+        "SLPM-86408", // Southern All Stars - Space Mosa - Space Museum Of Southern Art [J] (Disc 1)
+        "SLPM-86409", // Southern All Stars - Space Mosa - Space Museum Of Southern Art [J] (Disc 2)
+        "SLPM-86410", // Southern All Stars - Space Mosa - Space Museum Of Southern Art [J] (Disc 3)
         "SLPM-86425", // Superlite 1500 Series - Suudoku 2 [J]
         "SLPM-86430", // Fushigi No Kuni No Angelique [Koei The Best] [J]
         "SLPM-86438", // Kaikan Phrase - Datenshi Kourin [J]
@@ -1378,11 +1378,11 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-86492", // Angelique Special 2 [Koei The Best] [J]
         "SLPM-86493", // Angelique Duet [Koei The Best] [J]
         "SLPM-86504", // Vandal Hearts Ii - Tenjou No Mon [Konami The Best] [J]
-        "SLPM-86506", // Angelique History - [ 5 Discs ] [J]
-        "SLPM-86507", // Angelique History - [ 5 Discs ] [J]
-        "SLPM-86508", // Angelique History - [ 5 Discs ] [J]
-        "SLPM-86509", // Angelique History - [ 5 Discs ] [J]
-        "SLPM-86510", // Angelique History - [ 5 Discs ] [J]
+        "SLPM-86506", // Angelique History - [ 5 Discs ] [J] (Disc 1)
+        "SLPM-86507", // Angelique History - [ 5 Discs ] [J] (Disc 2)
+        "SLPM-86508", // Angelique History - [ 5 Discs ] [J] (Disc 3)
+        "SLPM-86509", // Angelique History - [ 5 Discs ] [J] (Disc 4)
+        "SLPM-86510", // Angelique History - [ 5 Discs ] [J] (Disc 5)
         "SLPM-86515", // Kombi Mahjong Awase Uchi [J]
         "SLPM-86519", // Battle Master [Major Wave Series] [J]
         "SLPM-86520", // Masumon Kids - The Another World Of The Master Of Monsters [Major Wave Series] [J]
@@ -1400,27 +1400,27 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-86540", // Baroque Syndrome [J]
         "SLPM-86541", // Love Game's - Wai Wai Tennis [Major Wave Series] [J]
         "SLPM-86542", // Master Of Monsters - Akatsuki No Kenja Tatsu [Major Wave Series] [J]
-        "SLPM-86551", // Cinema Eikaiwa - Arashigaoka [Reprint] - [ 3 Discs ] [J]
-        "SLPM-86552", // Cinema Eikaiwa - Arashigaoka [Reprint] - [ 3 Discs ] [J]
-        "SLPM-86553", // Cinema Eikaiwa - Arashigaoka [Reprint] - [ 3 Discs ] [J]
-        "SLPM-86554", // Cinema Eikaiwa - Interceptor [Reprint] - [ 3 Discs ] [J]
-        "SLPM-86555", // Cinema Eikaiwa - Interceptor [Reprint] - [ 3 Discs ] [J]
-        "SLPM-86556", // Cinema Eikaiwa - Interceptor [Reprint] - [ 3 Discs ] [J]
-        "SLPM-86557", // Cinema Eikaiwa - Zombie [Reprint] - [ 4 Discs ] [J]
-        "SLPM-86558", // Cinema Eikaiwa - Zombie [Reprint] - [ 4 Discs ] [J]
-        "SLPM-86559", // Cinema Eikaiwa - Zombie [Reprint] - [ 4 Discs ] [J]
-        "SLPM-86560", // Cinema Eikaiwa - Zombie [Reprint] - [ 4 Discs ] [J]
-        "SLPM-86561", // Cinema Eikaiwa - Ai No Hate Ni [Reprint - [ 4 Discs ] [J]
-        "SLPM-86562", // Cinema Eikaiwa - Ai No Hate Ni [Reprint - [ 4 Discs ] [J]
-        "SLPM-86563", // Cinema Eikaiwa - Ai No Hate Ni [Reprint - [ 4 Discs ] [J]
-        "SLPM-86564", // Cinema Eikaiwa - Ai No Hate Ni [Reprint - [ 4 Discs ] [J]
-        "SLPM-86565", // Cinema Eikaiwa - Tengokuni Ikenai Papa [Reprint] - [ 3 Discs ] [J]
-        "SLPM-86566", // Cinema Eikaiwa - Tengokuni Ikenai Papa [Reprint] - [ 3 Discs ] [J]
-        "SLPM-86567", // Cinema Eikaiwa - Tengokuni Ikenai Papa [Reprint] - [ 3 Discs ] [J]
-        "SLPM-86568", // Cinema Eikaiwa - This Boys Life [Reprint] - [ 4 Discs ] [J]
-        "SLPM-86569", // Cinema Eikaiwa - This Boys Life [Reprint] - [ 4 Discs ] [J]
-        "SLPM-86570", // Cinema Eikaiwa - This Boys Life [Reprint] - [ 4 Discs ] [J]
-        "SLPM-86571", // Cinema Eikaiwa - This Boys Life [Reprint] - [ 4 Discs ] [J]
+        "SLPM-86551", // Cinema Eikaiwa - Arashigaoka [Reprint] - [ 3 Discs ] [J] (Disc 1)
+        "SLPM-86552", // Cinema Eikaiwa - Arashigaoka [Reprint] - [ 3 Discs ] [J] (Disc 2)
+        "SLPM-86553", // Cinema Eikaiwa - Arashigaoka [Reprint] - [ 3 Discs ] [J] (Disc 3)
+        "SLPM-86554", // Cinema Eikaiwa - Interceptor [Reprint] - [ 3 Discs ] [J] (Disc 1)
+        "SLPM-86555", // Cinema Eikaiwa - Interceptor [Reprint] - [ 3 Discs ] [J] (Disc 2)
+        "SLPM-86556", // Cinema Eikaiwa - Interceptor [Reprint] - [ 3 Discs ] [J] (Disc 3)
+        "SLPM-86557", // Cinema Eikaiwa - Zombie [Reprint] - [ 4 Discs ] [J] (Disc 1)
+        "SLPM-86558", // Cinema Eikaiwa - Zombie [Reprint] - [ 4 Discs ] [J] (Disc 2)
+        "SLPM-86559", // Cinema Eikaiwa - Zombie [Reprint] - [ 4 Discs ] [J] (Disc 3)
+        "SLPM-86560", // Cinema Eikaiwa - Zombie [Reprint] - [ 4 Discs ] [J] (Disc 4)
+        "SLPM-86561", // Cinema Eikaiwa - Ai No Hate Ni [Reprint - [ 4 Discs ] [J] (Disc 1)
+        "SLPM-86562", // Cinema Eikaiwa - Ai No Hate Ni [Reprint - [ 4 Discs ] [J] (Disc 2)
+        "SLPM-86563", // Cinema Eikaiwa - Ai No Hate Ni [Reprint - [ 4 Discs ] [J] (Disc 3)
+        "SLPM-86564", // Cinema Eikaiwa - Ai No Hate Ni [Reprint - [ 4 Discs ] [J] (Disc 4)
+        "SLPM-86565", // Cinema Eikaiwa - Tengokuni Ikenai Papa [Reprint] - [ 3 Discs ] [J] (Disc 1)
+        "SLPM-86566", // Cinema Eikaiwa - Tengokuni Ikenai Papa [Reprint] - [ 3 Discs ] [J] (Disc 2)
+        "SLPM-86567", // Cinema Eikaiwa - Tengokuni Ikenai Papa [Reprint] - [ 3 Discs ] [J] (Disc 3)
+        "SLPM-86568", // Cinema Eikaiwa - This Boys Life [Reprint] - [ 4 Discs ] [J] (Disc 1)
+        "SLPM-86569", // Cinema Eikaiwa - This Boys Life [Reprint] - [ 4 Discs ] [J] (Disc 2)
+        "SLPM-86570", // Cinema Eikaiwa - This Boys Life [Reprint] - [ 4 Discs ] [J] (Disc 3)
+        "SLPM-86571", // Cinema Eikaiwa - This Boys Life [Reprint] - [ 4 Discs ] [J] (Disc 4)
         "SLPM-86579", // Ring Of Sias [Superlite 1500 Series] [J]
         "SLPM-86593", // Genghis Khan - Aoki Ookami To Shiroki Mejika Iv [Koei The Best] [J]
         "SLPM-86595", // Angelique Tenkuu No Requiem [Koei The Best] [J]
@@ -1468,15 +1468,15 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-86743", // Suikoden - Tenmei No Chikai [Koei Teiban Series] [J]
         "SLPM-86744", // Sangokushi Eiketsuden [Koei Teiban Series] [J]
         "SLPM-86745", // Daikoukai Jidai Ii [Koei Teiban Series] [J]
-        "SLPM-86755", // Magical Drop Iii + Wonderful! [Reprint] [ 2 Discs ] [J]
-        "SLPM-86756", // Magical Drop Iii + Wonderful! [Reprint] [ 2 Discs ] [J]
+        "SLPM-86755", // Magical Drop Iii + Wonderful! [Reprint] [ 2 Discs ] [J] (Disc 1)
+        "SLPM-86756", // Magical Drop Iii + Wonderful! [Reprint] [ 2 Discs ] [J] (Disc 2)
         "SLPM-86760", // Simple 1500 Series Vol.058 - The Sumo [J]
         "SLPM-86766", // N-Gauge Unten Kibun Game Gatan Goton [Major Wave Series] [J]
         "SLPM-86774", // Ganbare Goemon - Ooedo Daikaiten [J]
-        "SLPM-86780", // Taiho Shichauzo - You'Re Under Arrest [Limited Edition] - [ 2 Discs ] [J]
-        "SLPM-86781", // Taiho Shichauzo - You'Re Under Arrest [Limited Edition] - [ 2 Discs ] [J]
-        "SLPM-86782", // Taiho Shichauzo - You'Re Under Arrest  - [ 2 Discs ] [J]
-        "SLPM-86783", // Taiho Shichauzo - You'Re Under Arrest  - [ 2 Discs ] [J]
+        "SLPM-86780", // Taiho Shichauzo - You'Re Under Arrest [Limited Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SLPM-86781", // Taiho Shichauzo - You'Re Under Arrest [Limited Edition] - [ 2 Discs ] [J] (Disc 2)
+        "SLPM-86782", // Taiho Shichauzo - You'Re Under Arrest  - [ 2 Discs ] [J] (Disc 1)
+        "SLPM-86783", // Taiho Shichauzo - You'Re Under Arrest  - [ 2 Discs ] [J] (Disc 2)
         "SLPM-86786", // Teitoku No Ketsudan Ii [Koei Teiban Series] [J]
         "SLPM-86787", // Angelique Special [Koei Teiban Series] [J]
         "SLPM-86788", // Air Management [Koei Teiban Series] [J]
@@ -1492,9 +1492,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-86836", // Shanghai Shouryu Sairin [J]
         "SLPM-86839", // Superlite 1500 Series - Slither Link [J]
         "SLPM-86847", // Koiyohou [J]
-        "SLPM-86850", // Maria 2 [Cyclone Reprint] - [ 3 Discs ] [J]
-        "SLPM-86851", // Maria 2 [Cyclone Reprint] - [ 3 Discs ] [J]
-        "SLPM-86852", // Maria 2 [Cyclone Reprint] - [ 3 Discs ] [J]
+        "SLPM-86850", // Maria 2 [Cyclone Reprint] - [ 3 Discs ] [J] (Disc 1)
+        "SLPM-86851", // Maria 2 [Cyclone Reprint] - [ 3 Discs ] [J] (Disc 2)
+        "SLPM-86852", // Maria 2 [Cyclone Reprint] - [ 3 Discs ] [J] (Disc 3)
         "SLPM-86853", // Burger Burger [Reprint] [J]
         "SLPM-86854", // Shisenfu Gekikara Mahjong [Cyclone Best] [J]
         "SLPM-86855", // Donpachi [Cyclone Best] [J]
@@ -1582,8 +1582,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-87180", // Teitoku No Ketsudan Iii [Koei Teiban Series] [J]
         "SLPM-87181", // Nobunaga No Yabou - Tenshoki [Koei The Best] [J]
         "SLPM-87182", // Fushigi No Kuni No Angelique [Koei Teiban Series] [J]
-        "SLPM-87184", // Devil Summoner - Soul Hackers [Psone Books] [ 2 Discs ] [J]
-        "SLPM-87185", // Devil Summoner - Soul Hackers [Psone Books] [ 2 Discs ] [J]
+        "SLPM-87184", // Devil Summoner - Soul Hackers [Psone Books] [ 2 Discs ] [J] (Disc 1)
+        "SLPM-87185", // Devil Summoner - Soul Hackers [Psone Books] [ 2 Discs ] [J] (Disc 2)
         "SLPM-87188", // Wizard's Harmony 2 [Superlite 1500 Series] [J]
         "SLPM-87189", // Wizard's Harmony [Superlite 1500 Series] [J]
         "SLPM-87190", // Wizard's Harmony R [Superlite 1500 Series] [J]
@@ -1599,9 +1599,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-87233", // Nobunaga No Yabou - Shouseiroku [Koei Teiban Series] [J]
         "SLPM-87237", // Farland Saga - Toki No Michishirube (Superlite 1500 Series) [J]
         "SLPM-87245", // Farland Story - Yottsu No Fuuin (Superlite 1500 Series) [J]
-        "SLPM-87246", // Eve - The Lost One [Gamebridge The Best] - [ 3 Discs ] [J]
-        "SLPM-87247", // Eve - The Lost One [Gamebridge The Best] - [ 3 Discs ] [J]
-        "SLPM-87248", // Eve - The Lost One [Gamebridge The Best] - [ 3 Discs ] [J]
+        "SLPM-87246", // Eve - The Lost One [Gamebridge The Best] - [ 3 Discs ] [J] (Disc 1)
+        "SLPM-87247", // Eve - The Lost One [Gamebridge The Best] - [ 3 Discs ] [J] (Disc 2)
+        "SLPM-87248", // Eve - The Lost One [Gamebridge The Best] - [ 3 Discs ] [J] (Disc 3)
         "SLPM-87253", // The Famires - The Family Restaurant [Superlite 1500 Series] [J]
         "SLPM-87254", // The Famires - Shijou Saikyou No Menu (Major Wave Series) [J]
         "SLPM-87257", // Momotarou Densetsu 7 [Psone Books] [J]
@@ -1612,16 +1612,16 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-87279", // Vandal Hearts Ii - Tenjou No Mon [Psone Books] [J]
         "SLPM-87281", // Carnage Heart Ez - Easy Zapping [Superlite 1500 Series] [J]
         "SLPM-87284", // Azito [Major Wave Series] [J]
-        "SLPM-87290", // Policenauts [Psone Books] - [ 2 Discs ] [J]
-        "SLPM-87291", // Policenauts [Psone Books] - [ 2 Discs ] [J]
+        "SLPM-87290", // Policenauts [Psone Books] - [ 2 Discs ] [J] (Disc 1)
+        "SLPM-87291", // Policenauts [Psone Books] - [ 2 Discs ] [J] (Disc 2)
         "SLPM-87296", // Tennis No Oji-Sama - Sweat & Tears [Konami The Best] [J]
         "SLPM-87297", // Wizardry Empire 2 - Legacy Of The Princess [Good Price] [J]
         "SLPM-87300", // Tokimeki Memorial - Forever With You (Psone Books) [J]
         "SLPM-87301", // Tokimeki Memorial Drama Series Vol.1 - Nijiiro No Seishun [Psone Books] [J]
-        "SLPM-87302", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song [Psone Books] - [ 2 Discs ] [J]
-        "SLPM-87303", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song [Psone Books] - [ 2 Discs ] [J]
-        "SLPM-87304", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta [Psone Books] - [ 2 Discs ] [J]
-        "SLPM-87305", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta [Psone Books] - [ 2 Discs ] [J]
+        "SLPM-87302", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song [Psone Books] - [ 2 Discs ] [J] (Disc 1)
+        "SLPM-87303", // Tokimeki Memorial Drama Series Vol. 2 - Irodori No Love Song [Psone Books] - [ 2 Discs ] [J] (Disc 2)
+        "SLPM-87304", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta [Psone Books] - [ 2 Discs ] [J] (Disc 1)
+        "SLPM-87305", // Tokimeki Memorial Drama Series Vol. 3 - Tabidachi No Uta [Psone Books] - [ 2 Discs ] [J] (Disc 2)
         "SLPM-87306", // Tokimeki Memorial - Taisen Puzzle-Dama [Psone Books] [J]
         "SLPM-87315", // Rockman X4 [Psone Books] [J]
         "SLPM-87316", // Oshigotoshiki Jinsei Game [The Best Takaramono] [J]
@@ -1634,10 +1634,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLPM-87350", // Kouryuuki [Koei Teiban Series] [J]
         "SLPM-87374", // Chrono Trigger [Ultimate Hits] [J]
         "SLPM-87375", // Saga Frontier [Ultimate Hits] [J]
-        "SLPM-87380", // Final Fantasy Vii International [Ultimate Hits] - [ 4 Discs ] [J]
-        "SLPM-87381", // Final Fantasy Vii International [Ultimate Hits] - [ 4 Discs ] [J]
-        "SLPM-87382", // Final Fantasy Vii International [Ultimate Hits] - [ 4 Discs ] [J]
-        "SLPM-87383", // Final Fantasy Vii International [Ultimate Hits] - [ 4 Discs ] [J]
+        "SLPM-87380", // Final Fantasy Vii International [Ultimate Hits] - [ 4 Discs ] [J] (Disc 1)
+        "SLPM-87381", // Final Fantasy Vii International [Ultimate Hits] - [ 4 Discs ] [J] (Disc 2)
+        "SLPM-87382", // Final Fantasy Vii International [Ultimate Hits] - [ 4 Discs ] [J] (Disc 3)
+        "SLPM-87383", // Final Fantasy Vii International [Ultimate Hits] - [ 4 Discs ] [J] (Disc 4)
         "SLPM-87392", // Final Fantasy Tactics [Ultimate Hits] [J]
         "SLPM-87397", // Front Mission 2 [Ultimate Hits] [J]
         "SLPM-87398", // Front Mission Alternative [Ultimate Hits] [J]
@@ -1692,9 +1692,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00052", // Kanazawa Shougi '95 [J]
         "SLPS-00053", // Thoroughbred Bride Ii Plus [J]
         "SLPS-00054", // Yaoi Junichi Gokuhi Project Ufo Wotsuie!! [J]
-        "SLPS-00055", // Cyberwar - [ 3 Discs ] [J][E]
-        "SLPS-00056", // Cyberwar - [ 3 Discs ] [J][E]
-        "SLPS-00057", // Cyberwar - [ 3 Discs ] [J][E]
+        "SLPS-00055", // Cyberwar - [ 3 Discs ] [J][E] (Disc 1)
+        "SLPS-00056", // Cyberwar - [ 3 Discs ] [J][E] (Disc 2)
+        "SLPS-00057", // Cyberwar - [ 3 Discs ] [J][E] (Disc 3)
         "SLPS-00058", // Ide Yohsuke No Mahjong Kazoku [J]
         "SLPS-00059", // Kiwame - Taikyoku Shogi [J]
         "SLPS-00060", // Aquanaut No Kyuujitsu [J]
@@ -1708,15 +1708,15 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00068", // J.League Winning Eleven [J]
         "SLPS-00069", // King's Field Ii [J]
         "SLPS-00070", // Street Fighter - The Movie [J]
-        "SLPS-00071", // 3X3 Eyes - Kyuusei Koushu - [ 2 Discs ] [J]
-        "SLPS-00072", // 3X3 Eyes - Kyuusei Koushu - [ 2 Discs ] [J]
+        "SLPS-00071", // 3X3 Eyes - Kyuusei Koushu - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00072", // 3X3 Eyes - Kyuusei Koushu - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00074", // Namco Mahjong Sparrow Garden [J]
         "SLPS-00075", // World Stadium Ex [J]
         "SLPS-00077", // Douga De Puzzle Da! Puppukupuu [J]
         "SLPS-00078", // Gakkou No Kawai Uwasa - Hanako Sangakita!! [J]
         "SLPS-00079", // J.League Soccer Prime Goal Ex [J]
-        "SLPS-00080", // Street Fighter Ii Movie - [ 2 Discs ] [J]
-        "SLPS-00081", // Street Fighter Ii Movie - [ 2 Discs ] [J]
+        "SLPS-00080", // Street Fighter Ii Movie - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00081", // Street Fighter Ii Movie - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00082", // Pitagraph [J]
         "SLPS-00083", // Zero Divide [J][E]
         "SLPS-00084", // Shin Nihon Pro Wrestling - Toukon Retsuden [J]
@@ -1729,8 +1729,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00091", // Exector [J]
         "SLPS-00092", // King Of Bowling [J]
         "SLPS-00093", // Ochan No Oekaki Logic - Logical Paint [J]
-        "SLPS-00094", // Thunder Storm Lx-3 & Roadblaster - [ 2 Discs ] [E][J]
-        "SLPS-00095", // Thunder Storm Lx-3 & Roadblaster - [ 2 Discs ] [E][J]
+        "SLPS-00094", // Thunder Storm Lx-3 & Roadblaster - [ 2 Discs ] [E][J] (Disc 1)
+        "SLPS-00095", // Thunder Storm Lx-3 & Roadblaster - [ 2 Discs ] [E][J] (Disc 2)
         "SLPS-00096", // Game No Tatsujin - The Shanghai [J]
         "SLPS-00097", // Genso Suikoden [J]
         "SLPS-00098", // Ray Tracers [J]
@@ -1752,11 +1752,11 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00114", // Sangokushi Iv [J]
         "SLPS-00115", // Kuma No Puutarou [J]
         "SLPS-00116", // Tadaima Wakusei Kaitakuchuu! [J]
-        "SLPS-00117", // Emit Value Pack - [ 3 Discs ] [J]
-        "SLPS-00118", // Emit Value Pack - [ 3 Discs ] [J]
-        "SLPS-00119", // Emit Value Pack - [ 3 Discs ] [J]
-        "SLPS-00120", // Creature Shock - [ 2 Discs ] [J][E]
-        "SLPS-00121", // Creature Shock - [ 2 Discs ] [J][E]
+        "SLPS-00117", // Emit Value Pack - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-00118", // Emit Value Pack - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-00119", // Emit Value Pack - [ 3 Discs ] [J] (Disc 3)
+        "SLPS-00120", // Creature Shock - [ 2 Discs ] [J][E] (Disc 1)
+        "SLPS-00121", // Creature Shock - [ 2 Discs ] [J][E] (Disc 2)
         "SLPS-00122", // Off-World Interceptor Extreme [J]
         "SLPS-00123", // Tiz - Tokyo Insect Zoo [J]
         "SLPS-00124", // Sento Monogatari - Sono I [J]
@@ -1767,9 +1767,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00130", // Doki Oki [J]
         "SLPS-00131", // Two Tenkaku [J]
         "SLPS-00132", // Gion Hana [J]
-        "SLPS-00133", // D No Shokutaku [Complete Graphics] - [ 3 Discs ] [J]
-        "SLPS-00134", // D No Shokutaku [Complete Graphics] - [ 3 Discs ] [J]
-        "SLPS-00135", // D No Shokutaku [Complete Graphics] - [ 3 Discs ] [J]
+        "SLPS-00133", // D No Shokutaku [Complete Graphics] - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-00134", // D No Shokutaku [Complete Graphics] - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-00135", // D No Shokutaku [Complete Graphics] - [ 3 Discs ] [J] (Disc 3)
         "SLPS-00136", // Othello World Ii - Yume To Michi E No Chousen [J]
         "SLPS-00137", // Suiko Enbu - Outlaws Of The Lost Dynasty [J]
         "SLPS-00138", // Galaxy Fight - Universal Warriors [E]
@@ -1778,8 +1778,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00141", // Alone In The Dark 2 [J]
         "SLPS-00142", // Senryaku Shougi [J]
         "SLPS-00143", // Reverthion [J]
-        "SLPS-00144", // J.B. Harold - Blue Chicago Blues - [ 2 Discs ] [J]
-        "SLPS-00145", // J.B. Harold - Blue Chicago Blues - [ 2 Discs ] [J]
+        "SLPS-00144", // J.B. Harold - Blue Chicago Blues - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00145", // J.B. Harold - Blue Chicago Blues - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00146", // Keiba Saisho No Housoku '96 Vol.1 [J]
         "SLPS-00147", // Floating Runner - Tsuno Suishou No Monogatari [J]
         "SLPS-00148", // The Firemen 2 - Pete & Danny [J]
@@ -1816,15 +1816,15 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00182", // Lode Runner - The Legend Returns [J]
         "SLPS-00183", // Cho Aniki - Kyuukyouku Muteki Ginga Saikyou Otoko [J]
         "SLPS-00184", // Nichibutsu Arcade Classics [J]
-        "SLPS-00185", // Lifescape - Seimei 40 Okunen Harukana Tabi [ 2 Discs ] [J]
-        "SLPS-00186", // Lifescape - Seimei 40 Okunen Harukana Tabi [ 2 Discs ] [J]
+        "SLPS-00185", // Lifescape - Seimei 40 Okunen Harukana Tabi [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00186", // Lifescape - Seimei 40 Okunen Harukana Tabi [ 2 Discs ] [J] (Disc 2)
         "SLPS-00187", // Akagi Topaiten [J]
         "SLPS-00188", // Nba Power Dunkers [J]
         "SLPS-00189", // Winning Post Ex [J]
         "SLPS-00190", // Welcome House [J]
         "SLPS-00191", // Double Dragon [J]
-        "SLPS-00192", // Return To Zork - [ 2 Discs ] [J]
-        "SLPS-00193", // Return To Zork - [ 2 Discs ] [J]
+        "SLPS-00192", // Return To Zork - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00193", // Return To Zork - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00194", // Wizard's Harmony [J]
         "SLPS-00195", // Pd Ultraman Invader [J]
         "SLPS-00196", // Super Robot Wars Iv - Scramble [J]
@@ -1845,8 +1845,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00212", // Descent [J]
         "SLPS-00213", // Game No Tatsujin 2 [J]
         "SLPS-00214", // Kyuin [J]
-        "SLPS-00215", // Policenauts - [ 2 Discs ] [J]
-        "SLPS-00216", // Policenauts - [ 2 Discs ] [J]
+        "SLPS-00215", // Policenauts - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00216", // Policenauts - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00217", // Ganbare Goemon - Uchuu Kaizoku Akoginzu [J]
         "SLPS-00218", // Cyberia [J]
         "SLPS-00219", // Gt All Japan Touring Car Championship [J]
@@ -1855,9 +1855,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00222", // Biohazard [J]
         "SLPS-00223", // Wwf Wrestlemania - The Arcade Game [J]
         "SLPS-00224", // Hard Rock Cab [J]
-        "SLPS-00225", // Death Mask - [ 3 Discs ] [J]
-        "SLPS-00226", // Death Mask - [ 3 Discs ] [J]
-        "SLPS-00227", // Death Mask - [ 3 Discs ] [J]
+        "SLPS-00225", // Death Mask - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-00226", // Death Mask - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-00227", // Death Mask - [ 3 Discs ] [J] (Disc 3)
         "SLPS-00228", // Policenauts Private Collection [J]
         "SLPS-00229", // Criticom - The Critical Combat [J]
         "SLPS-00230", // Cg Mukashi Banashi - Jiisan 2-Do Bikkuri!! [J]
@@ -1914,13 +1914,13 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00282", // Melty Lancer - Ginga Shoujo Keisatsu 2086 [J]
         "SLPS-00283", // Rockman X3 [J]
         "SLPS-00284", // Puzzle Bubble 2 [J]
-        "SLPS-00285", // Tokyo Shadow - [ 3 Discs ] [J]
-        "SLPS-00286", // Tokyo Shadow - [ 3 Discs ] [J]
-        "SLPS-00287", // Tokyo Shadow - [ 3 Discs ] [J]
+        "SLPS-00285", // Tokyo Shadow - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-00286", // Tokyo Shadow - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-00287", // Tokyo Shadow - [ 3 Discs ] [J] (Disc 3)
         "SLPS-00288", // Pachi Pachi Saga [J]
-        "SLPS-00290", // Idol Janshi Suchie-Pai Ii Limited - [ 3 Discs ] [J]
-        "SLPS-00291", // Idol Janshi Suchie-Pai Ii Limited - [ 3 Discs ] [J]
-        "SLPS-00292", // Idol Janshi Suchie-Pai Ii Limited - [ 3 Discs ] [J]
+        "SLPS-00290", // Idol Janshi Suchie-Pai Ii Limited - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-00291", // Idol Janshi Suchie-Pai Ii Limited - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-00292", // Idol Janshi Suchie-Pai Ii Limited - [ 3 Discs ] [J] (Disc 3)
         "SLPS-00293", // Winning Post 2 [J]
         "SLPS-00294", // Nupa - Numeric Paint Puzzle [J]
         "SLPS-00295", // Mach Go Go Go [J]
@@ -1932,8 +1932,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00301", // J.League Virtual Stadium '96 [J]
         "SLPS-00302", // Unstack [J]
         "SLPS-00303", // Gradius Deluxe Pack [J]
-        "SLPS-00304", // Nöel - Not Digital [Special Edition] - [ 2 Discs ] [J]
-        "SLPS-00305", // Nöel - Not Digital [Special Edition] - [ 2 Discs ] [J]
+        "SLPS-00304", // Nöel - Not Digital [Special Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00305", // Nöel - Not Digital [Special Edition] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00306", // Angel Graffiti - Anathe No Profile [Limited Edition] [J]
         "SLPS-00307", // Sonic Wings Special [J]
         "SLPS-00308", // Doom [J]
@@ -1941,10 +1941,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00310", // Captain Tsubasa J - Get In The Tomorrow [J]
         "SLPS-00312", // Space Adventure Cobra - The Shooting [J]
         "SLPS-00313", // Mezase Seykuuou [J]
-        "SLPS-00314", // Novastorm - [ 2 Discs ] [J]
-        "SLPS-00315", // Novastorm - [ 2 Discs ] [J]
-        "SLPS-00316", // Nöel - Not Digital - [ 2 Discs ] [J]
-        "SLPS-00317", // Nöel - Not Digital - [ 2 Discs ] [J]
+        "SLPS-00314", // Novastorm - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00315", // Novastorm - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-00316", // Nöel - Not Digital - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00317", // Nöel - Not Digital - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00318", // Sotsugyou R - Graduation Real [J]
         "SLPS-00319", // Nobunaga No Yabou - Tenshoki [J]
         "SLPS-00320", // Angelique Special [J]
@@ -1952,8 +1952,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00322", // Lone Soldier [J]
         "SLPS-00323", // Neo Planet [J]
         "SLPS-00324", // Potestas [J]
-        "SLPS-00325", // The Hive Wars - [ 2 Discs ] [J]
-        "SLPS-00326", // The Hive Wars - [ 2 Discs ] [J]
+        "SLPS-00325", // The Hive Wars - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00326", // The Hive Wars - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00327", // Road & Tracks Presents - Over Drivin' Dx [J]
         "SLPS-00328", // Ide Yohsuke Meijin No Shin Jissen Mahjong [J]
         "SLPS-00329", // Extreme Power [E]
@@ -1969,8 +1969,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00340", // Fighting Illusion - K-1 Grand Prix [J]
         "SLPS-00341", // Irem Arcade Classics [J]
         "SLPS-00342", // Expert [J]
-        "SLPS-00343", // Idol Promotion - Yumie Suzuki - [ 2 Discs ]] [J]
-        "SLPS-00344", // Idol Promotion - Yumie Suzuki - [ 2 Discs ]] [J]
+        "SLPS-00343", // Idol Promotion - Yumie Suzuki - [ 2 Discs ]] [J] (Disc 1)
+        "SLPS-00344", // Idol Promotion - Yumie Suzuki - [ 2 Discs ]] [J] (Disc 2)
         "SLPS-00345", // Ochan No Oekaki Logic 2 - Color Mo Arimasuwa [J]
         "SLPS-00346", // Pal - Shinken Densetsu [J]
         "SLPS-00347", // Pandora Project - The Logic Master [J]
@@ -1994,8 +1994,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00367", // Hanafuda Graffiti - Koi Koi Monogatari [J]
         "SLPS-00368", // Wedding Peach - Doki Doki Oiro-Naoshi Fashion Daisakusen [J]
         "SLPS-00369", // Hokuto No Ken [J]
-        "SLPS-00370", // Dungeon Creator [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-00371", // Dungeon Creator [Limited Edition] - [ 2 Discs ] [J]
+        "SLPS-00370", // Dungeon Creator [Limited Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00371", // Dungeon Creator [Limited Edition] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00372", // Victory Spike [J]
         "SLPS-00373", // Masters Shin Harukanaru Augusta [J]
         "SLPS-00374", // Silhouette Stories [J]
@@ -2006,8 +2006,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00380", // Ayrton Senna - Kart Duel [J]
         "SLPS-00381", // Shin Fortune Quest - Shokutaku No Kishi-Tachi [Limited Edition] [J]
         "SLPS-00382", // Shin Fortune Quest - Shokutaku No Kishi-Tachi [J]
-        "SLPS-00383", // Time Gal & Ninja Hayate - [ 2 Discs ] [J]
-        "SLPS-00384", // Time Gal & Ninja Hayate - [ 2 Discs ] [J]
+        "SLPS-00383", // Time Gal & Ninja Hayate - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00384", // Time Gal & Ninja Hayate - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00385", // Sd Gundam Over Galaxian [J]
         "SLPS-00386", // Macross Digital Mission Vf-X [J]
         "SLPS-00387", // Clockwerx [J]
@@ -2020,8 +2020,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00394", // Spot Goes To Hollywood [J]
         "SLPS-00395", // Hyper 3D Pinball [J]
         "SLPS-00396", // Cyber Speed - The Future's Ultimate Grand Prix [J]
-        "SLPS-00397", // Jikuu Tantei Dd - Maboroshi No Lorelei - [ 2 Discs ] [J]
-        "SLPS-00398", // Jikuu Tantei Dd - Maboroshi No Lorelei - [ 2 Discs ] [J]
+        "SLPS-00397", // Jikuu Tantei Dd - Maboroshi No Lorelei - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00398", // Jikuu Tantei Dd - Maboroshi No Lorelei - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00399", // Quantum Gate I - Akumu No Joshou [J]
         "SLPS-00400", // Tobal Nº.1 - [ 2 Discs ] [J]
         "SLPS-00401", // Final Fantasy VII Sample CD [J]
@@ -2033,9 +2033,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00407", // Strikers 1945 [J]
         "SLPS-00408", // Lake Masters [J]
         "SLPS-00409", // Pukunpa - Joshikousei No Houkago [J]
-        "SLPS-00410", // Nanatsu No Hikan - [ 3 Discs ] [J]
-        "SLPS-00411", // Nanatsu No Hikan - [ 3 Discs ] [J]
-        "SLPS-00412", // Nanatsu No Hikan - [ 3 Discs ] [J]
+        "SLPS-00410", // Nanatsu No Hikan - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-00411", // Nanatsu No Hikan - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-00412", // Nanatsu No Hikan - [ 3 Discs ] [J] (Disc 3)
         "SLPS-00414", // Shingata Kururin Pa! [J]
         "SLPS-00415", // Street Fighter Zero 2 [J]
         "SLPS-00416", // Lup Salad - Lupupu Cube [J]
@@ -2072,8 +2072,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00448", // Teitoku No Ketsudan Ii [J]
         "SLPS-00449", // Virtual Pro Wrestling [J]
         "SLPS-00450", // Smash Court [J]
-        "SLPS-00451", // Tenchi Muyou! Toukou Muyou - No Need For School - [ 2 Discs ] [J]
-        "SLPS-00452", // Tenchi Muyou! Toukou Muyou - No Need For School - [ 2 Discs ] [J]
+        "SLPS-00451", // Tenchi Muyou! Toukou Muyou - No Need For School - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00452", // Tenchi Muyou! Toukou Muyou - No Need For School - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00453", // Frank Thomas Big Hurt Baseball [J]
         "SLPS-00454", // Kid Klown In Crazy Chase 2 - Love Love Hani Soudatsuden [J]
         "SLPS-00455", // Ironman & X-O Manowar In Heavy Metal [J]
@@ -2095,10 +2095,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00474", // Sangokushi Returns [J]
         "SLPS-00475", // Kyuukuoku No Soukoban - 3D Puzzle & Cinema [J]
         "SLPS-00476", // Spectral Tower [J]
-        "SLPS-00477", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [J]
-        "SLPS-00478", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [J]
-        "SLPS-00479", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [J]
-        "SLPS-00480", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [J]
+        "SLPS-00477", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-00478", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-00479", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-00480", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [J] (Disc 4)
         "SLPS-00481", // Densetsu No Ogre Battle - The March Of The Black Queen [J]
         "SLPS-00482", // Pinball Fantasies Deluxe [J]
         "SLPS-00483", // Rune No Joka - Hikari To Yami No Sei-Oujo [J]
@@ -2128,8 +2128,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00509", // Winning Post 2 - Program '96 [J]
         "SLPS-00512", // Assault Rigs [J]
         "SLPS-00513", // Doki Doki Pretty League [Limited Edition] [J]
-        "SLPS-00514", // Brain Dead 13 - [ 2 Discs ] [J]
-        "SLPS-00515", // Brain Dead 13 - [ 2 Discs ] [J]
+        "SLPS-00514", // Brain Dead 13 - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00515", // Brain Dead 13 - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00516", // Shockwave - Operation Jumpgate [J]
         "SLPS-00517", // Angelique Special [Premium Box] [J]
         "SLPS-00518", // Burning Road [J]
@@ -2148,9 +2148,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00532", // Tasokage No Ode - Ode To The Sunset Era [J]
         "SLPS-00533", // Aubirdforce [Limited Edition] [J]
         "SLPS-00534", // Zoop [J]
-        "SLPS-00535", // Lupin The 3Rd - Chateau De Cagliostro - [ 3 Discs ] [J]
-        "SLPS-00536", // Lupin The 3Rd - Chateau De Cagliostro - [ 3 Discs ] [J]
-        "SLPS-00537", // Lupin The 3Rd - Chateau De Cagliostro - [ 3 Discs ] [J]
+        "SLPS-00535", // Lupin The 3Rd - Chateau De Cagliostro - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-00536", // Lupin The 3Rd - Chateau De Cagliostro - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-00537", // Lupin The 3Rd - Chateau De Cagliostro - [ 3 Discs ] [J] (Disc 3)
         "SLPS-00538", // Fist [J]
         "SLPS-00539", // Star Gladiator - Episode 1 - Final Crusade [J]
         "SLPS-00540", // Namco Museum Vol.4 [J]
@@ -2173,10 +2173,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00558", // Vermin Kids [J]
         "SLPS-00559", // Airgrave [J]
         "SLPS-00560", // Lulu [J]
-        "SLPS-00561", // Nightruth - Explanation Of The Paranormal - [ 2 Discs ] [J]
-        "SLPS-00562", // Nightruth - Explanation Of The Paranormal - [ 2 Discs ] [J]
-        "SLPS-00563", // Karyujyou [ 2 Discs ] [J]
-        "SLPS-00564", // Karyujyou [ 2 Discs ] [J]
+        "SLPS-00561", // Nightruth - Explanation Of The Paranormal - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00562", // Nightruth - Explanation Of The Paranormal - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-00563", // Karyujyou [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00564", // Karyujyou [ 2 Discs ] [J] (Disc 2)
         "SLPS-00565", // Tecmo Super Bowl [J]
         "SLPS-00566", // Blue Forest Story - Kaze No Fuuin [J]
         "SLPS-00567", // Virtual Gallop-Kishudou [Limited Edition] [J]
@@ -2190,9 +2190,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00575", // Zeiramzone [J]
         "SLPS-00576", // Shin Sd Sengokuden - Kidou Musha Taisen [Limited Edition] [J]
         "SLPS-00577", // Kouryuu Sangoku Engi [J]
-        "SLPS-00578", // Harukaze Sentai V-Force [ 3 Discs ] [J]
-        "SLPS-00579", // Harukaze Sentai V-Force [ 3 Discs ] [J]
-        "SLPS-00580", // Harukaze Sentai V-Force [ 3 Discs ] [J]
+        "SLPS-00578", // Harukaze Sentai V-Force [ 3 Discs ] [J] (Disc 1)
+        "SLPS-00579", // Harukaze Sentai V-Force [ 3 Discs ] [J] (Disc 2)
+        "SLPS-00580", // Harukaze Sentai V-Force [ 3 Discs ] [J] (Disc 3)
         "SLPS-00581", // Beltlogger 9 [Limited Edition] [J]
         "SLPS-00582", // Beltlogger 9 [J]
         "SLPS-00583", // Mighty Hits [J]
@@ -2202,8 +2202,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00587", // Magic Carpet [J]
         "SLPS-00588", // Gussun Paradise [J]
         "SLPS-00589", // Houma Hunter Lime With Paint Maker [J]
-        "SLPS-00590", // Voice Paradice Excella - [ 2 Discs ] [J]
-        "SLPS-00591", // Voice Paradice Excella - [ 2 Discs ] [J]
+        "SLPS-00590", // Voice Paradice Excella - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00591", // Voice Paradice Excella - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00592", // Touge Max - Saisoku Drift Master [J]
         "SLPS-00593", // Taklamakan - Tonkoudenki [J]
         "SLPS-00594", // Sampras Extreme Tennis [J]
@@ -2245,15 +2245,15 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00635", // Time Crisis [With Guncon] [J]
         "SLPS-00636", // Alice In Cyberland [J]
         "SLPS-00637", // Shin Nihon Pro Wrestling - Toukon Retsuden 2 [J]
-        "SLPS-00638", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [J]
-        "SLPS-00639", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [J]
+        "SLPS-00638", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00639", // Star Wars - Rebel Assault Ii - The Hidden Empire - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00640", // Real Bout Garou Densetsu [J]
         "SLPS-00641", // Lode Runner Extra [J]
         "SLPS-00642", // Logic Mahjong Souryu [J]
         "SLPS-00643", // Umihara Kawase Shun [J]
         "SLPS-00644", // Gegege No Kitarou - Nonoi No Nikuto Katachi Tachi [J]
-        "SLPS-00645", // Magical Girl Pretty Sammy Part 1 - In The Earth - [ 2 Discs ] [J]
-        "SLPS-00646", // Magical Girl Pretty Sammy Part 1 - In The Earth - [ 2 Discs ] [J]
+        "SLPS-00645", // Magical Girl Pretty Sammy Part 1 - In The Earth - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00646", // Magical Girl Pretty Sammy Part 1 - In The Earth - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00647", // Samurai Spirits - Kenkaku Shinan Pack [J]
         "SLPS-00651", // Kuru Kuru Panic [J]
         "SLPS-00652", // Ultraman Zearth [J]
@@ -2262,8 +2262,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00656", // Daikoukai Jidai Ii [J]
         "SLPS-00658", // Nippon Golf Kyoukai Kanshuu - Double Eagle [J]
         "SLPS-00659", // Grid Runner [J]
-        "SLPS-00660", // Deep Sea Adventure - [ 2 Discs ] [J]
-        "SLPS-00661", // Deep Sea Adventure - [ 2 Discs ] [J]
+        "SLPS-00660", // Deep Sea Adventure - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00661", // Deep Sea Adventure - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00662", // Mitouhou E No Chousen Alps-Hen [J]
         "SLPS-00663", // Black Dawn [J]
         "SLPS-00664", // Dragon Knight 4 [J]
@@ -2271,10 +2271,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00666", // Time Crisis [J]
         "SLPS-00667", // Heaven's Gate - Yusha [J]
         "SLPS-00668", // Haunted Junction - Seitokai Batch O Oe! [J]
-        "SLPS-00669", // Kowloon's Gate [Limited Edition] - [ 4 Discs ] [J]
-        "SLPS-00670", // Kowloon's Gate [Limited Edition] - [ 4 Discs ] [J]
-        "SLPS-00671", // Kowloon's Gate [Limited Edition] - [ 4 Discs ] [J]
-        "SLPS-00672", // Kowloon's Gate [Limited Edition] - [ 4 Discs ] [J]
+        "SLPS-00669", // Kowloon's Gate [Limited Edition] - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-00670", // Kowloon's Gate [Limited Edition] - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-00671", // Kowloon's Gate [Limited Edition] - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-00672", // Kowloon's Gate [Limited Edition] - [ 4 Discs ] [J] (Disc 4)
         "SLPS-00673", // Doukyuusei Mahjong [J]
         "SLPS-00674", // Mouja [J]
         "SLPS-00675", // Gaball Screen [Limited Edition] [J]
@@ -2282,8 +2282,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00677", // F-1 Grand Prix '96 - Team Unei Simulation [J]
         "SLPS-00678", // Raystorm [J]
         "SLPS-00679", // Pururun! With Shape Up Girls [J]
-        "SLPS-00680", // Meta-Ph-List - Gamma X 2097 - [ 2 Discs ] [J]
-        "SLPS-00681", // Meta-Ph-List - Gamma X 2097 - [ 2 Discs ] [J]
+        "SLPS-00680", // Meta-Ph-List - Gamma X 2097 - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00681", // Meta-Ph-List - Gamma X 2097 - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00682", // Triple Play '97 [J]
         "SLPS-00683", // Azito [J]
         "SLPS-00684", // Koukai Sarena Katta Shuki - The Note [J]
@@ -2301,22 +2301,22 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00697", // Space Jam [J]
         "SLPS-00698", // Batman Forever - The Arcade Game [J]
         "SLPS-00699", // Nba Jam Extreme [J]
-        "SLPS-00700", // Final Fantasy Vii - [ 3 Discs ] [J]
-        "SLPS-00701", // Final Fantasy Vii - [ 3 Discs ] [J]
-        "SLPS-00702", // Final Fantasy Vii - [ 3 Discs ] [J]
+        "SLPS-00700", // Final Fantasy Vii - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-00701", // Final Fantasy Vii - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-00702", // Final Fantasy Vii - [ 3 Discs ] [J] (Disc 3)
         "SLPS-00703", // Sangokushi V [J]
         "SLPS-00704", // Hashiriya - Ookami Tachi No Densetsu [J]
         "SLPS-00705", // Namco Museum Vol.5 [J]
-        "SLPS-00706", // Kowloon's Gate - [ 4 Discs ] [J]
-        "SLPS-00707", // Kowloon's Gate - [ 4 Discs ] [J]
-        "SLPS-00708", // Kowloon's Gate - [ 4 Discs ] [J]
-        "SLPS-00709", // Kowloon's Gate - [ 4 Discs ] [J]
+        "SLPS-00706", // Kowloon's Gate - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-00707", // Kowloon's Gate - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-00708", // Kowloon's Gate - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-00709", // Kowloon's Gate - [ 4 Discs ] [J] (Disc 4)
         "SLPS-00711", // Queens Road [J]
         "SLPS-00712", // Tenga Seiha [J]
         "SLPS-00713", // Cross Romance - Koi To Mahjong To Hanafuda To [J]
         "SLPS-00714", // Olympia Yamasa - Virtua Pachi-Slot Ii - Jissen! Bishoujo Kouryaku Hou [J]
-        "SLPS-00715", // Zen Nihon Gt Senahuken - Max Rev. - [ 2 Discs ] [J]
-        "SLPS-00716", // Zen Nihon Gt Senahuken - Max Rev. - [ 2 Discs ] [J]
+        "SLPS-00715", // Zen Nihon Gt Senahuken - Max Rev. - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00716", // Zen Nihon Gt Senahuken - Max Rev. - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00717", // Tilk - Aoi Umi Kara Kita Shoujo [J]
         "SLPS-00718", // Bakuretsu Hunter - Sorezore No Omoi - Nowaan Chatte [J]
         "SLPS-00719", // The Great Battle Vi [J]
@@ -2358,8 +2358,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00757", // Bounty Sword - First [J]
         "SLPS-00758", // Pga Tour Golf '97 [J]
         "SLPS-00759", // Andretti Racing [J]
-        "SLPS-00760", // Magical Girl Pretty Sammy Part 2 - In The Julyhelm - [ 2 Discs ] [J]
-        "SLPS-00761", // Magical Girl Pretty Sammy Part 2 - In The Julyhelm - [ 2 Discs ] [J]
+        "SLPS-00760", // Magical Girl Pretty Sammy Part 2 - In The Julyhelm - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00761", // Magical Girl Pretty Sammy Part 2 - In The Julyhelm - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00762", // Formation Soccer '97 - The Road To France [J]
         "SLPS-00763", // Marvel Super Heroes [J]
         "SLPS-00764", // Rockman - Battle & Chase [J]
@@ -2368,12 +2368,12 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00767", // Tactics Ogre - Let Us Cling Together [J]
         "SLPS-00768", // Naniwa No Akindo - Futte Nanbo No Saikoro Jinsei [J]
         "SLPS-00769", // The Crow - City Of Angels [J]
-        "SLPS-00770", // Final Fantasy Tactics - [ 2 Discs ] [J]
-        "SLPS-00771", // Final Fantasy Tactics - [ 2 Discs ] [J]
+        "SLPS-00770", // Final Fantasy Tactics - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00771", // Final Fantasy Tactics - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00773", // Dark Hunter - (Jou) Ijigen Gakuen [J][E]
         "SLPS-00774", // Game Nihonshi - Kakumeiji Oda Nobunaga [J]
-        "SLPS-00775", // Voice Idol Collection - Pool Bar Story - [ 2 Discs ] [J]
-        "SLPS-00776", // Voice Idol Collection - Pool Bar Story - [ 2 Discs ] [J]
+        "SLPS-00775", // Voice Idol Collection - Pool Bar Story - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00776", // Voice Idol Collection - Pool Bar Story - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00777", // Kyousouba Ikusei Simulation - Derby Stallion [J]
         "SLPS-00778", // Elfin Paradise [J]
         "SLPS-00779", // Boys Be... [J]
@@ -2395,8 +2395,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00797", // Farland Story - Yottsu No Fuuin [J]
         "SLPS-00798", // Blam! Machinehead [J]
         "SLPS-00799", // Kakugo No Susume [J]
-        "SLPS-00800", // Street Fighter Collection - [ 2 Discs ] [J]
-        "SLPS-00801", // Street Fighter Collection - [ 2 Discs ] [J]
+        "SLPS-00800", // Street Fighter Collection - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00801", // Street Fighter Collection - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00802", // Jigoku Sensei Nube [J]
         "SLPS-00803", // Firo & Klawd [J]
         "SLPS-00804", // Disruptor [J]
@@ -2409,17 +2409,17 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00812", // Fade To Black [J]
         "SLPS-00813", // Daibouken Deluxe - Harukanaru Umi [J]
         "SLPS-00814", // Shinsetsu Samurai Spirits - Bushidou Retsuden [J]
-        "SLPS-00815", // Kidou Senshi Gundam 0079 - The War For Earth [ 2 Discs ] [J]
-        "SLPS-00816", // Kidou Senshi Gundam 0079 - The War For Earth [ 2 Discs ] [J]
+        "SLPS-00815", // Kidou Senshi Gundam 0079 - The War For Earth [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00816", // Kidou Senshi Gundam 0079 - The War For Earth [ 2 Discs ] [J] (Disc 2)
         "SLPS-00817", // Community Pom [J]
         "SLPS-00819", // Treasure Gear [J]
         "SLPS-00820", // Eos - Edge Of Skyhigh [J]
         "SLPS-00821", // Hi-Hou-Oh [J]
         "SLPS-00822", // Fighter's Impact [J]
-        "SLPS-00823", // Neorude - [ 2 Discs ] [J]
-        "SLPS-00824", // Neorude - [ 2 Discs ] [J]
-        "SLPS-00826", // Uchuu No Rendezvous Rama - [ 2 Discs ] [J]
-        "SLPS-00827", // Uchuu No Rendezvous Rama - [ 2 Discs ] [J]
+        "SLPS-00823", // Neorude - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00824", // Neorude - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-00826", // Uchuu No Rendezvous Rama - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00827", // Uchuu No Rendezvous Rama - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00828", // Shutokou Battle R [J]
         "SLPS-00829", // Riot Stars [J]
         "SLPS-00832", // Iwatobi Penguin - Rocky X Hopper [J]
@@ -2434,11 +2434,11 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00841", // Pebble Beach No Hatou Plus [Reprint] [J]
         "SLPS-00842", // Masters Shin Harukanaru Augusta [Reprint] [J]
         "SLPS-00843", // Allied General [J]
-        "SLPS-00844", // Eberouge - [ 2 Discs ] [J]
-        "SLPS-00845", // Eberouge - [ 2 Discs ] [J]
-        "SLPS-00846", // The Unsolved [ 3 Discs ] [J]
-        "SLPS-00847", // The Unsolved [ 3 Discs ] [J]
-        "SLPS-00848", // The Unsolved [ 3 Discs ] [J]
+        "SLPS-00844", // Eberouge - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00845", // Eberouge - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-00846", // The Unsolved [ 3 Discs ] [J] (Disc 1)
+        "SLPS-00847", // The Unsolved [ 3 Discs ] [J] (Disc 2)
+        "SLPS-00848", // The Unsolved [ 3 Discs ] [J] (Disc 3)
         "SLPS-00849", // Asuka 120% - Burning Fest Excellent [J]
         "SLPS-00850", // Stakes Winner 2 - Saikyou Uma Densetsu [J]
         "SLPS-00851", // The Shinri Game 2 [J]
@@ -2455,10 +2455,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00864", // Deka Yonku - Tough The Truck [J]
         "SLPS-00865", // Body Hazard [J]
         "SLPS-00866", // The Bombing Islands - Kid Klown No Krazy Puzzle [J]
-        "SLPS-00867", // Metal Angel 3 - [ 2 Discs ] [J]
-        "SLPS-00868", // Metal Angel 3 - [ 2 Discs ] [J]
-        "SLPS-00869", // Chou-Kousoku Grandoll [Premium Edition] - [ 2 Discs ] [J]
-        "SLPS-00870", // Chou-Kousoku Grandoll [Premium Edition] - [ 2 Discs ] [J]
+        "SLPS-00867", // Metal Angel 3 - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00868", // Metal Angel 3 - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-00869", // Chou-Kousoku Grandoll [Premium Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00870", // Chou-Kousoku Grandoll [Premium Edition] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00872", // The Witch Of Salzburg [J]
         "SLPS-00873", // Vangale - The War Of Neo Century [J]
         "SLPS-00874", // Taikai Nobunagaden - Ge Ten Ii [J]
@@ -2496,8 +2496,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00910", // Monster Farm [J]
         "SLPS-00911", // Tripuzz [J]
         "SLPS-00912", // Kaze No Notam - Notam Of Wind [J]
-        "SLPS-00913", // Nessa No Hoshi - [ 2 Discs ] [J]
-        "SLPS-00914", // Nessa No Hoshi - [ 2 Discs ] [J]
+        "SLPS-00913", // Nessa No Hoshi - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00914", // Nessa No Hoshi - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00915", // Kaibutsu Para-Dice - Monster Paradise [J]
         "SLPS-00916", // Master Of Monsters - Akatsuki No Kenja Tatsu [J]
         "SLPS-00917", // Clock Tower - The First Fear [J]
@@ -2524,13 +2524,13 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00943", // Pachi Slot Kanzen Kouryaku 2 - Universal Koushiki Gaido Vol.2 [J]
         "SLPS-00944", // G.O.D. Pure - Growth Or Devolution [J]
         "SLPS-00945", // Hajime No Ippo - The Fighting [J]
-        "SLPS-00946", // Ayakashi Ninden Kunoitchiban - [ 2 Discs ] [J]
-        "SLPS-00947", // Ayakashi Ninden Kunoitchiban - [ 2 Discs ] [J]
+        "SLPS-00946", // Ayakashi Ninden Kunoitchiban - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00947", // Ayakashi Ninden Kunoitchiban - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00948", // Arkanoid Returns [J]
         "SLPS-00949", // Dragon Ball Gt - Final Bout [J]
         "SLPS-00950", // Metal Slug - Super Vehicle 001 [J]
-        "SLPS-00951", // Minakatakudou Toujyou - [ 2 Discs ] [J]
-        "SLPS-00952", // Minakatakudou Toujyou - [ 2 Discs ] [J]
+        "SLPS-00951", // Minakatakudou Toujyou - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00952", // Minakatakudou Toujyou - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00953", // Front Mission Alternative [J]
         "SLPS-00955", // Yukyu Gensokyoku [Limited Edition] [J]
         "SLPS-00956", // Yukyu Gensokyoku [J]
@@ -2545,11 +2545,11 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00970", // Kosodate Quiz My Angel [J]
         "SLPS-00971", // The City Of Lost Children [J]
         "SLPS-00972", // Hexen [J]
-        "SLPS-00973", // Elf Wo Karu Monotachi Kanzenhan - [ 3 Discs ] [J]
-        "SLPS-00974", // Elf Wo Karu Monotachi Kanzenhan - [ 3 Discs ] [J]
-        "SLPS-00975", // Elf Wo Karu Monotachi Kanzenhan - [ 3 Discs ] [J]
-        "SLPS-00976", // Command & Conquer Complete - [ 2 Discs ] [J]
-        "SLPS-00977", // Command & Conquer Complete - [ 2 Discs ] [J]
+        "SLPS-00973", // Elf Wo Karu Monotachi Kanzenhan - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-00974", // Elf Wo Karu Monotachi Kanzenhan - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-00975", // Elf Wo Karu Monotachi Kanzenhan - [ 3 Discs ] [J] (Disc 3)
+        "SLPS-00976", // Command & Conquer Complete - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00977", // Command & Conquer Complete - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00978", // Fighting Illusion - K-1 - Revenge [J]
         "SLPS-00979", // Sangokushi Iv [With Power Up Kit] [J]
         "SLPS-00980", // Nobunaga No Yabou - Tenshoki [With Power Up Kit] [J]
@@ -2568,16 +2568,16 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-00993", // All-Star Mahjong - Kareinaru Shobushi Kara No Chosen [J]
         "SLPS-00994", // U.S. Navy Fighters [J]
         "SLPS-00995", // Afraid Gear [J]
-        "SLPS-00996", // My Dream - On Air - [ 2 Discs ] [J]
-        "SLPS-00997", // My Dream - On Air - [ 2 Discs ] [J]
+        "SLPS-00996", // My Dream - On Air - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-00997", // My Dream - On Air - [ 2 Discs ] [J] (Disc 2)
         "SLPS-00998", // Biohazard - Director's Cut - [ 2 Discs ] [J]
         "SLPS-00999", // Biohazard 2 Demo [J]
         "SLPS-01000", // Front Mission 2 [J]
-        "SLPS-01001", // Moonlight Syndrome [ 2 Discs ] [J]
-        "SLPS-01002", // Moonlight Syndrome [ 2 Discs ] [J]
-        "SLPS-01003", // Alice In Borderlines - [ 3 Discs ] [J]
-        "SLPS-01004", // Alice In Borderlines - [ 3 Discs ] [J]
-        "SLPS-01005", // Alice In Borderlines - [ 3 Discs ] [J]
+        "SLPS-01001", // Moonlight Syndrome [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01002", // Moonlight Syndrome [ 2 Discs ] [J] (Disc 2)
+        "SLPS-01003", // Alice In Borderlines - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01004", // Alice In Borderlines - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01005", // Alice In Borderlines - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01006", // Pro Wrestling Sengokuden - Hyper Tag Match [J]
         "SLPS-01007", // J's Racin' [J]
         "SLPS-01008", // Einhänder [J]
@@ -2588,8 +2588,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01014", // The Vision Of Escaflowne [Limited Edition] [J]
         "SLPS-01015", // The Vision Of Escaflowne [J]
         "SLPS-01017", // Tigershark [J]
-        "SLPS-01018", // Psychic Force Puzzle Taisen - [ 2 Discs ] [J]
-        "SLPS-01019", // Psychic Force Puzzle Taisen - [ 2 Discs ] [J]
+        "SLPS-01018", // Psychic Force Puzzle Taisen - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01019", // Psychic Force Puzzle Taisen - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01020", // Winning Post 2 - Final '97 [J]
         "SLPS-01021", // Daikoukai Jidai Gaiden [J]
         "SLPS-01023", // Pachi Slot Kanzen Kouryaku - Cranky Pro [J]
@@ -2608,30 +2608,30 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01037", // World Neverland - Olerun Oukoku Monogatari [J]
         "SLPS-01038", // Doki Doki Shutter Chance [J]
         "SLPS-01040", // Star Sweep [J]
-        "SLPS-01041", // Soukuu No Tsubasa - Gotha World - [ 2 Discs ] [J]
-        "SLPS-01042", // Soukuu No Tsubasa - Gotha World - [ 2 Discs ] [J]
+        "SLPS-01041", // Soukuu No Tsubasa - Gotha World - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01042", // Soukuu No Tsubasa - Gotha World - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01043", // Parlor! Pro 2 [J]
-        "SLPS-01045", // Yakata Nightmare Project - [ 3 Discs ] [J]
-        "SLPS-01046", // Yakata Nightmare Project - [ 3 Discs ] [J]
-        "SLPS-01047", // Yakata Nightmare Project - [ 3 Discs ] [J]
+        "SLPS-01045", // Yakata Nightmare Project - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01046", // Yakata Nightmare Project - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01047", // Yakata Nightmare Project - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01050", // Namco Museum Encore [J]
-        "SLPS-01051", // Super Adventure Rockman - [ 3 Discs ] [J]
-        "SLPS-01052", // Super Adventure Rockman - [ 3 Discs ] [J]
-        "SLPS-01053", // Super Adventure Rockman - [ 3 Discs ] [J]
+        "SLPS-01051", // Super Adventure Rockman - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01052", // Super Adventure Rockman - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01053", // Super Adventure Rockman - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01054", // 10101 - Will The Starship [J]
         "SLPS-01056", // Spectral Force [J]
-        "SLPS-01057", // Final Fantasy Vii International - [ 4 Discs ] [J]
-        "SLPS-01058", // Final Fantasy Vii International - [ 4 Discs ] [J]
-        "SLPS-01059", // Final Fantasy Vii International - [ 4 Discs ] [J]
-        "SLPS-01060", // Final Fantasy Vii International - [ 4 Discs ] [J]
+        "SLPS-01057", // Final Fantasy Vii International - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-01058", // Final Fantasy Vii International - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-01059", // Final Fantasy Vii International - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-01060", // Final Fantasy Vii International - [ 4 Discs ] [J] (Disc 4)
         "SLPS-01061", // Herakles No Daibouken [J]
         "SLPS-01062", // Onside Complete Soccer [J]
         "SLPS-01064", // Battle Master [J]
         "SLPS-01065", // Puzzle Bobble 3 Dx [J]
         "SLPS-01066", // Speedpower Gunbike [J]
         "SLPS-01067", // Dragon Beat - Legend Of Pinball [E]
-        "SLPS-01068", // Ankh - Tutankhamen No Nazo - [ 2 Discs ] [J]
-        "SLPS-01069", // Ankh - Tutankhamen No Nazo - [ 2 Discs ] [J]
+        "SLPS-01068", // Ankh - Tutankhamen No Nazo - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01069", // Ankh - Tutankhamen No Nazo - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01071", // Calcolo! [J]
         "SLPS-01072", // Ayrton Senna - Kart Duel 2 [J]
         "SLPS-01073", // Agent Armstrong - Himitsu Shirei Daisakusen [J]
@@ -2640,12 +2640,12 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01077", // Gallop Racer 2 - One & Only Road To Victory [J]
         "SLPS-01078", // Mini-Yonchu Bakusou Kyoudai - Let's & Go!! - Wgp Hyper Heat [J]
         "SLPS-01080", // Puyo Puyo Sun - Ketteiban [J]
-        "SLPS-01082", // Gadget - Past As Future - [ 4 Discs ] [J]
-        "SLPS-01083", // Gadget - Past As Future - [ 4 Discs ] [J]
-        "SLPS-01084", // Gadget - Past As Future - [ 4 Discs ] [J]
-        "SLPS-01085", // Gadget - Past As Future - [ 4 Discs ] [J]
-        "SLPS-01087", // R Mj - The Mystery Hospital - [ 2 Discs ] [J]
-        "SLPS-01088", // R Mj - The Mystery Hospital - [ 2 Discs ] [J]
+        "SLPS-01082", // Gadget - Past As Future - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-01083", // Gadget - Past As Future - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-01084", // Gadget - Past As Future - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-01085", // Gadget - Past As Future - [ 4 Discs ] [J] (Disc 4)
+        "SLPS-01087", // R Mj - The Mystery Hospital - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01088", // R Mj - The Mystery Hospital - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01089", // Pachinko Hall - Shinso Dai Kaiten [J]
         "SLPS-01090", // Soulmaster [J]
         "SLPS-01091", // Magical Date - Doki Doki Kokuhaku Daisakusen [J]
@@ -2663,8 +2663,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01105", // Buckle Up! [J]
         "SLPS-01106", // Guntu - Western Front June, 1944 [J]
         "SLPS-01107", // Brigandine - Gensou Tairiki Senki [J]
-        "SLPS-01108", // Ancient Roman - Power Of The Dark Side - [ 2 Discs ] [J]
-        "SLPS-01109", // Ancient Roman - Power Of The Dark Side - [ 2 Discs ] [J]
+        "SLPS-01108", // Ancient Roman - Power Of The Dark Side - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01109", // Ancient Roman - Power Of The Dark Side - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01110", // Happy Hotel [J]
         "SLPS-01111", // Micro Machines V3 [J]
         "SLPS-01113", // Toshinden Card Quest [J]
@@ -2686,14 +2686,14 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01133", // Battle Athletess - Daiundoukai Alternative [J]
         "SLPS-01134", // Jang Jang Koi Shimashow - Lovely Pop 2 In 1 [J]
         "SLPS-01135", // Damdam Stompland [J]
-        "SLPS-01136", // Maria - [ 3 Discs ] [J]
-        "SLPS-01137", // Maria - [ 3 Discs ] [J]
-        "SLPS-01138", // Maria - [ 3 Discs ] [J]
-        "SLPS-01142", // Mobile Suit Z Gundam - [ 2 Discs ] [J]
-        "SLPS-01143", // Mobile Suit Z Gundam - [ 2 Discs ] [J]
+        "SLPS-01136", // Maria - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01137", // Maria - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01138", // Maria - [ 3 Discs ] [J] (Disc 3)
+        "SLPS-01142", // Mobile Suit Z Gundam - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01143", // Mobile Suit Z Gundam - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01146", // The Conveni! 2 - Zenkoku Chain Tenkaida! [J]
-        "SLPS-01147", // Melty Lancer - Re-Inforce [ 2 Discs ] [J]
-        "SLPS-01148", // Melty Lancer - Re-Inforce [ 2 Discs ] [J]
+        "SLPS-01147", // Melty Lancer - Re-Inforce [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01148", // Melty Lancer - Re-Inforce [ 2 Discs ] [J] (Disc 2)
         "SLPS-01149", // V-Rally - Championship Edition [J]
         "SLPS-01150", // Densha De Go! Yamanote Line [J]
         "SLPS-01151", // True Love Story - Remember My Heart [J]
@@ -2703,8 +2703,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01156", // Momotarou Densetsu 7 [J]
         "SLPS-01158", // Ishin No Arashi [J]
         "SLPS-01159", // Ai Shogi 2 [J]
-        "SLPS-01160", // Xenogears - [ 2 Discs ] [J]
-        "SLPS-01161", // Xenogears - [ 2 Discs ] [J]
+        "SLPS-01160", // Xenogears - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01161", // Xenogears - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01162", // Panel Quiz Attack 25 [J]
         "SLPS-01164", // Metal Fist [J]
         "SLPS-01166", // Waku Waku Bowling [J]
@@ -2718,20 +2718,20 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01175", // Side By Side Special [J]
         "SLPS-01176", // Sankyo Fever Vol.2 - Mihata Simulation [J]
         "SLPS-01179", // Spectral Tower Ii [J]
-        "SLPS-01180", // Riven - The Sequel To Myst - [ 5 Discs ] [J]
-        "SLPS-01181", // Riven - The Sequel To Myst - [ 5 Discs ] [J]
-        "SLPS-01182", // Riven - The Sequel To Myst - [ 5 Discs ] [J]
-        "SLPS-01183", // Riven - The Sequel To Myst - [ 5 Discs ] [J]
-        "SLPS-01184", // Riven - The Sequel To Myst - [ 5 Discs ] [J]
+        "SLPS-01180", // Riven - The Sequel To Myst - [ 5 Discs ] [J] (Disc 1)
+        "SLPS-01181", // Riven - The Sequel To Myst - [ 5 Discs ] [J] (Disc 2)
+        "SLPS-01182", // Riven - The Sequel To Myst - [ 5 Discs ] [J] (Disc 3)
+        "SLPS-01183", // Riven - The Sequel To Myst - [ 5 Discs ] [J] (Disc 4)
+        "SLPS-01184", // Riven - The Sequel To Myst - [ 5 Discs ] [J] (Disc 5)
         "SLPS-01185", // Hissatsu Pachinko Station 2 [J]
         "SLPS-01186", // Chushingura [J]
-        "SLPS-01187", // Alnam No Tsubasa - Wing Of Alnam - [ 3 Discs ] [J]
-        "SLPS-01188", // Alnam No Tsubasa - Wing Of Alnam - [ 3 Discs ] [J]
-        "SLPS-01189", // Alnam No Tsubasa - Wing Of Alnam - [ 3 Discs ] [J]
-        "SLPS-01196", // The Star Bowling - Dx - [ 4 Discs ] [J]
-        "SLPS-01197", // The Star Bowling - Dx - [ 4 Discs ] [J]
-        "SLPS-01198", // The Star Bowling - Dx - [ 4 Discs ] [J]
-        "SLPS-01199", // The Star Bowling - Dx - [ 4 Discs ] [J]
+        "SLPS-01187", // Alnam No Tsubasa - Wing Of Alnam - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01188", // Alnam No Tsubasa - Wing Of Alnam - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01189", // Alnam No Tsubasa - Wing Of Alnam - [ 3 Discs ] [J] (Disc 3)
+        "SLPS-01196", // The Star Bowling - Dx - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-01197", // The Star Bowling - Dx - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-01198", // The Star Bowling - Dx - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-01199", // The Star Bowling - Dx - [ 4 Discs ] [J] (Disc 4)
         "SLPS-01200", // Tomb Raider Ii [J]
         "SLPS-01201", // The Legend Of Heroes Iii - Shiroji Majo - Mouhitotsu No Eiyuutachi No Monogatari [J]
         "SLPS-01202", // Shura No Mon [J]
@@ -2740,25 +2740,25 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01208", // Kumitate Battle Kuttu Ketto [J]
         "SLPS-01210", // Nobunaga No Yabou - Zengokuban [J]
         "SLPS-01211", // Time Bokan Series - Bokandesuyo [J]
-        "SLPS-01213", // Wangan Trial - Cinematic Racing - [ 2 Discs ] [J]
-        "SLPS-01214", // Wangan Trial - Cinematic Racing - [ 2 Discs ] [J]
+        "SLPS-01213", // Wangan Trial - Cinematic Racing - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01214", // Wangan Trial - Cinematic Racing - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01215", // Dengeki Construction - Ochige - Yarouze! [J]
         "SLPS-01216", // Teitoku No Ketsudan Iii [With Power Up Kit] [J]
-        "SLPS-01217", // Backgainer - Yomigaeru Yuusha-Tachi: Kakusei-Hen "Gainer Tensei" [J]
-        "SLPS-01218", // Backgainer - Yomigaeru Yuusha-Tachi: Kakusei-Hen "Gainer Tensei" [J]
+        "SLPS-01217", // Backgainer - Yomigaeru Yuusha-Tachi: Kakusei-Hen "Gainer Tensei" [J] (Disc 1)
+        "SLPS-01218", // Backgainer - Yomigaeru Yuusha-Tachi: Kakusei-Hen "Gainer Tensei" [J] (Disc 2)
         "SLPS-01219", // Beavis And Butt-Head In Virtual Stupidity [J]
         "SLPS-01220", // Namco Anthology Vol. 01 [J]
         "SLPS-01221", // Namco Anthology Vol. 02 [J]
-        "SLPS-01222", // Biohazard 2 - [ 2 Discs ] [J]
-        "SLPS-01223", // Biohazard 2 - [ 2 Discs ] [J]
+        "SLPS-01222", // Biohazard 2 - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01223", // Biohazard 2 - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01224", // Miracle Jumpers [J]
         "SLPS-01225", // Universal Nuts [J]
         "SLPS-01226", // Prism Court [J]
         "SLPS-01229", // Debut 21 [J]
-        "SLPS-01232", // Bust A Move [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-01233", // Bust A Move [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-01234", // Chocobo No Fushigi Dungeon - [ 2 Discs ] [J]
-        "SLPS-01235", // Chocobo No Fushigi Dungeon - [ 2 Discs ] [J]
+        "SLPS-01232", // Bust A Move [Limited Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01233", // Bust A Move [Limited Edition] - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-01234", // Chocobo No Fushigi Dungeon - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01235", // Chocobo No Fushigi Dungeon - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01236", // R-Types [J]
         "SLPS-01237", // Bust A Move [J]
         "SLPS-01238", // Zutto Issho - With Me Everytime... [J]
@@ -2780,10 +2780,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01267", // Image Fight & X-Multiply [J]
         "SLPS-01271", // Seirishoukan - Princess Of Darkness [J]
         "SLPS-01272", // Rittai Ninja Katsugeki Tenchu [J]
-        "SLPS-01274", // Misa No Mahou Monogatari - Heartful Memories  [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-01275", // Misa No Mahou Monogatari - Heartful Memories  [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-01276", // Misa No Mahou Monogatari - Heartful Memories - [ 2 Discs ] [J]
-        "SLPS-01277", // Misa No Mahou Monogatari - Heartful Memories - [ 2 Discs ] [J]
+        "SLPS-01274", // Misa No Mahou Monogatari - Heartful Memories  [Limited Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01275", // Misa No Mahou Monogatari - Heartful Memories  [Limited Edition] - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-01276", // Misa No Mahou Monogatari - Heartful Memories - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01277", // Misa No Mahou Monogatari - Heartful Memories - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01278", // Tensen-Nyannyan - Gekyiuban [J]
         "SLPS-01279", // Wizardry - Llylgamyn Saga [J][E]
         "SLPS-01280", // Abalaburn [J]
@@ -2792,9 +2792,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01284", // X-Men Vs Street Fighter Ex Edition [J]
         "SLPS-01285", // Mouri Motonari - Chikai No Sanshi [J]
         "SLPS-01287", // Denpa Shounenteki Game [J]
-        "SLPS-01291", // Soukaigi - [ 3 Discs ] [J]
-        "SLPS-01292", // Soukaigi - [ 3 Discs ] [J]
-        "SLPS-01293", // Soukaigi - [ 3 Discs ] [J]
+        "SLPS-01291", // Soukaigi - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01292", // Soukaigi - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01293", // Soukaigi - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01301", // The Conveni! 3-Tsu No Sekai O Dokusen Seyo [J]
         "SLPS-01302", // Hiza No Ue No Partner - Kitty On Your Lap [J]
         "SLPS-01303", // Tennis Arena [J]
@@ -2817,16 +2817,16 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01337", // Angelique Duet [J]
         "SLPS-01338", // Kouryuuki [J]
         "SLPS-01339", // Jikki Pachi-Slot Tettel Kouryaku - Yamasa Collection [J]
-        "SLPS-01340", // Kindaichi Shounen No Jikenbo 2 - Jigoku Yuuen Satsujin Jiken - [ 2 Discs ] [J]
-        "SLPS-01341", // Kindaichi Shounen No Jikenbo 2 - Jigoku Yuuen Satsujin Jiken - [ 2 Discs ] [J]
+        "SLPS-01340", // Kindaichi Shounen No Jikenbo 2 - Jigoku Yuuen Satsujin Jiken - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01341", // Kindaichi Shounen No Jikenbo 2 - Jigoku Yuuen Satsujin Jiken - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01343", // Rebus [J]
         "SLPS-01344", // Kakinoki Shogi Ii [J]
         "SLPS-01345", // Pikinya! Excellent [J]
         "SLPS-01346", // Gekisou!! Grand Racing - Total Drivin' [J]
         "SLPS-01347", // Bomberman Wars [J]
         "SLPS-01349", // Uno [J]
-        "SLPS-01351", // Enigma - [ 2 Discs ] [J]
-        "SLPS-01352", // Enigma - [ 2 Discs ] [J]
+        "SLPS-01351", // Enigma - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01352", // Enigma - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01356", // Tantei Jinguuji Saburo - Yumeno Owarini [J]
         "SLPS-01358", // Ginga Eiyuu Densetsu [J]
         "SLPS-01359", // Mawatte Mucho! [J]
@@ -2839,8 +2839,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01373", // Ganso Family Mahjong [J]
         "SLPS-01375", // Paranoia Scape [J]
         "SLPS-01376", // Heroine Dream 2 [J]
-        "SLPS-01377", // Neon Genesis Evangelion - Girlfriend Of Steel (Shin Seiki Evangelion - Koutetsu No Girlfriend) - [ 2 Discs ] [J]
-        "SLPS-01378", // Neon Genesis Evangelion - Girlfriend Of Steel (Shin Seiki Evangelion - Koutetsu No Girlfriend) - [ 2 Discs ] [J]
+        "SLPS-01377", // Neon Genesis Evangelion - Girlfriend Of Steel (Shin Seiki Evangelion - Koutetsu No Girlfriend) - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01378", // Neon Genesis Evangelion - Girlfriend Of Steel (Shin Seiki Evangelion - Koutetsu No Girlfriend) - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01379", // World Pro Tennis '98 [J]
         "SLPS-01383", // Fifa Road To World Cup '98 [J]
         "SLPS-01384", // Kaettekita Pachiokun - Dream Collection [J]
@@ -2865,19 +2865,19 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01437", // Jissen Pachi-Slot Hisshousou! - Sammy Revolution [J]
         "SLPS-01438", // Arkana Senki Ludo [J]
         "SLPS-01440", // Trump Shiyouyo! [J]
-        "SLPS-01442", // Twilight Syndrome - Special - [ 2 Discs ] [J]
-        "SLPS-01443", // Twilight Syndrome - Special - [ 2 Discs ] [J]
-        "SLPS-01444", // Sotsugyou M - Male Generation - [ 2 Discs ] [J]
-        "SLPS-01445", // Sotsugyou M - Male Generation - [ 2 Discs ] [J]
-        "SLPS-01446", // Backgainer - Yomigaeru Yuusha-Tachi: Hishou-Hen "Uragiri No Senjou" [J]
-        "SLPS-01447", // Backgainer - Yomigaeru Yuusha-Tachi: Hishou-Hen "Uragiri No Senjou" [J]
-        "SLPS-01448", // Backgainer - Yomigaeru Yuusha-Tachi: Hishou-Hen "Uragiri No Senjou" [J]
+        "SLPS-01442", // Twilight Syndrome - Special - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01443", // Twilight Syndrome - Special - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-01444", // Sotsugyou M - Male Generation - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01445", // Sotsugyou M - Male Generation - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-01446", // Backgainer - Yomigaeru Yuusha-Tachi: Hishou-Hen "Uragiri No Senjou" [J] (Disc 1)
+        "SLPS-01447", // Backgainer - Yomigaeru Yuusha-Tachi: Hishou-Hen "Uragiri No Senjou" [J] (Disc 2)
+        "SLPS-01448", // Backgainer - Yomigaeru Yuusha-Tachi: Hishou-Hen "Uragiri No Senjou" [J] (Disc 3)
         "SLPS-01451", // Ginga O Jousama Densetsu Yuna - Final Edition [J]
         "SLPS-01453", // Parlor! Pro 3 [J]
         "SLPS-01454", // Doki Doki On Air [J]
-        "SLPS-01456", // Elf Wo Karu Monotachi Ii - [ 3 Discs ] [J]
-        "SLPS-01457", // Elf Wo Karu Monotachi Ii - [ 3 Discs ] [J]
-        "SLPS-01458", // Elf Wo Karu Monotachi Ii - [ 3 Discs ] [J]
+        "SLPS-01456", // Elf Wo Karu Monotachi Ii - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01457", // Elf Wo Karu Monotachi Ii - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01458", // Elf Wo Karu Monotachi Ii - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01459", // B.L.U.E. - Legend Of Water [J]
         "SLPS-01460", // Yuuwaku Office Renaika [J]
         "SLPS-01464", // Star Wars - Master Of Teräs Käsi [J]
@@ -2893,9 +2893,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01485", // Shin Seiki Evangelion - Eva To Yukai Na Nakamatachi [J]
         "SLPS-01491", // Square's Preview 3 [J]
         "SLPS-01493", // Merriment Carrying Caravan [J]
-        "SLPS-01497", // 3X3 Eyes - Tenrinou Genmu - [ 3 Discs ] [J]
-        "SLPS-01498", // 3X3 Eyes - Tenrinou Genmu - [ 3 Discs ] [J]
-        "SLPS-01499", // 3X3 Eyes - Tenrinou Genmu - [ 3 Discs ] [J]
+        "SLPS-01497", // 3X3 Eyes - Tenrinou Genmu - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01498", // 3X3 Eyes - Tenrinou Genmu - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01499", // 3X3 Eyes - Tenrinou Genmu - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01516", // The Drug Store - Matsumoto Kiyoshi De Okaimono! [J]
         "SLPS-01517", // Power League [J]
         "SLPS-01519", // Soukoban Basic 2 [J]
@@ -2903,15 +2903,15 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01524", // Okappari-Oh [J]
         "SLPS-01526", // Azito 2 [J]
         "SLPS-01532", // Hana To Ryuu [J]
-        "SLPS-01533", // Jikuu Tantei Dd2 - Hangyaku No Apsara - [ 2 Discs ] [J]
-        "SLPS-01534", // Jikuu Tantei Dd2 - Hangyaku No Apsara - [ 2 Discs ] [J]
+        "SLPS-01533", // Jikuu Tantei Dd2 - Hangyaku No Apsara - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01534", // Jikuu Tantei Dd2 - Hangyaku No Apsara - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01538", // Jikki Pachi-Slot Tettel Kouryaku - Speed-Cr Kinkakuji 3 [J]
         "SLPS-01539", // Parlor Station [J]
         "SLPS-01540", // The Legend Of Heroes Iv - Akai Shizuku [J]
         "SLPS-01541", // King Of Bowling 2 [J]
-        "SLPS-01543", // Neko Zamurai - [ 3 Discs ] [J]
-        "SLPS-01544", // Neko Zamurai - [ 3 Discs ] [J]
-        "SLPS-01545", // Neko Zamurai - [ 3 Discs ] [J]
+        "SLPS-01543", // Neko Zamurai - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01544", // Neko Zamurai - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01545", // Neko Zamurai - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01549", // Efficus - Kono Omoi O Kimi Ni... [J]
         "SLPS-01550", // Pachi Slot Kanzen Kouryaku 3 - Universal Koushiki Gaido Vol.3 [J]
         "SLPS-01551", // Hissatsu Pachi-Slot Station - Jikki Simulation [J]
@@ -2920,8 +2920,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01557", // Duke Nukem - Total Meltdown [J]
         "SLPS-01558", // Jaja-Uma Quartet - Mega Dream Destruction [J]
         "SLPS-01559", // Dokapon! Ikari No Tetsuken [J]
-        "SLPS-01562", // Mystic Mind - [ 2 Discs ] [J]
-        "SLPS-01563", // Mystic Mind - [ 2 Discs ] [J]
+        "SLPS-01562", // Mystic Mind - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01563", // Mystic Mind - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01564", // Mahjong Station - Mashin [Sunsoft Collection Best] [J]
         "SLPS-01567", // Captain Commando [J]
         "SLPS-01568", // Ochan No Oekaki Logic - Logical Paint [Sunsoft Collection Best] [J]
@@ -2930,8 +2930,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01579", // Aoki Ohkami To Shirokimejika - Genchohishi [J]
         "SLPS-01583", // The Game Maker [J]
         "SLPS-01587", // Pinnocchia No Miru Yume [The Best Takaramono] [J]
-        "SLPS-01588", // Renai Kouza Real Age [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-01589", // Renai Kouza Real Age [Limited Edition] - [ 2 Discs ] [J]
+        "SLPS-01588", // Renai Kouza Real Age [Limited Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01589", // Renai Kouza Real Age [Limited Edition] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01590", // Renai Kouza Real Age [J]
         "SLPS-01594", // Honkaku Shogi - Shogi O [J]
         "SLPS-01595", // Oda Nobunaga Den [J]
@@ -2941,8 +2941,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01606", // Aubirdforce After [J]
         "SLPS-01607", // Gamesoft Wo Tsukurou - Let's Be A Super Game Creator [J]
         "SLPS-01608", // Lake Masters [Nice Price 2800] [J]
-        "SLPS-01609", // Million Classic - [ 2 Discs ] [J]
-        "SLPS-01610", // Million Classic - [ 2 Discs ] [J]
+        "SLPS-01609", // Million Classic - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01610", // Million Classic - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01616", // Neko Na Kankei [J]
         "SLPS-01617", // Logic Mahjong Souryu [Reprint] [J]
         "SLPS-01618", // Silent Möbius - Case Titanic [J]
@@ -2960,8 +2960,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01650", // Dungeon Shoutenkai - Densetsu No Ken Hajimemashita [J]
         "SLPS-01651", // Spawn - The Ultimate [J]
         "SLPS-01656", // Honkaku Hanafuda [J]
-        "SLPS-01657", // Zen Super Robot Wars Denshi Daihyakka - Electronic Encyclopedia - [ 2 Discs ] [J]
-        "SLPS-01658", // Zen Super Robot Wars Denshi Daihyakka - Electronic Encyclopedia - [ 2 Discs ] [J]
+        "SLPS-01657", // Zen Super Robot Wars Denshi Daihyakka - Electronic Encyclopedia - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01658", // Zen Super Robot Wars Denshi Daihyakka - Electronic Encyclopedia - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01659", // Ayrton Senna - Kart Duel Special [E]
         "SLPS-01665", // Famires E Youkosou! (Welcome To Family Restaurant) [J]
         "SLPS-01667", // Nippon Golf Kyoukai Kanshuu - Double Eagle [Sunsoft Collection Best] [J]
@@ -2985,8 +2985,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01718", // Tettei Kaiseki - Hissyou Pachislot Doujyho - Yamasa & Pioneer [J]
         "SLPS-01720", // Tetris Plus [Rerelease] [J]
         "SLPS-01721", // Exodus Guilty [J]
-        "SLPS-01722", // Sougaku Toshi Osaka - [ 2 Discs ] [J]
-        "SLPS-01723", // Sougaku Toshi Osaka - [ 2 Discs ] [J]
+        "SLPS-01722", // Sougaku Toshi Osaka - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01723", // Sougaku Toshi Osaka - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01726", // Doraemon - Nobitaito Fukkatsu No Hoshi [Reprint] [J]
         "SLPS-01727", // Super Robot Wars F [J]
         "SLPS-01728", // Lord Monarch - Shin Gaia Oukokuki [J]
@@ -2996,9 +2996,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01739", // Sl De Ikou! [J]
         "SLPS-01740", // Sakuma Shiki Jinsei Game [J]
         "SLPS-01742", // Yukyu Gensokyoku - Ensemble 1 [J]
-        "SLPS-01743", // True Love Story 2 - [ 3 Discs ] [J]
-        "SLPS-01744", // True Love Story 2 - [ 3 Discs ] [J]
-        "SLPS-01745", // True Love Story 2 - [ 3 Discs ] [J]
+        "SLPS-01743", // True Love Story 2 - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01744", // True Love Story 2 - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01745", // True Love Story 2 - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01746", // Tsumu [J]
         "SLPS-01747", // Hanafuda Real 3D [J]
         "SLPS-01748", // Seiji Wo Asobou! Potestas [J]
@@ -3020,35 +3020,35 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01787", // London Seirei Tantei-Dan [J]
         "SLPS-01789", // Tower Dream 2 [J]
         "SLPS-01790", // Eretzvaju [J]
-        "SLPS-01791", // Ecsaform - [ 2 Discs ] [J]
-        "SLPS-01792", // Ecsaform - [ 2 Discs ] [J]
+        "SLPS-01791", // Ecsaform - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01792", // Ecsaform - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01795", // Blademaker - Arms Shop [J]
         "SLPS-01797", // Digimon World [J]
         "SLPS-01802", // America Oudan Ultra Quiz [Rerelease] [J]
-        "SLPS-01805", // Eve - The Lost One - [ 4 Discs ] [J]
-        "SLPS-01806", // Eve - The Lost One - [ 4 Discs ] [J]
-        "SLPS-01807", // Eve - The Lost One - [ 4 Discs ] [J]
-        "SLPS-01808", // Eve - The Lost One - [ 4 Discs ] [J]
-        "SLPS-01810", // Dekiru! Game Center - [ 2 Discs ] [J]
-        "SLPS-01811", // Dekiru! Game Center - [ 2 Discs ] [J]
-        "SLPS-01813", // Cinema Eikaiwa - Tengokuni Ikenai Papa - [ 3 Discs ] [J]
-        "SLPS-01814", // Cinema Eikaiwa - Tengokuni Ikenai Papa - [ 3 Discs ] [J]
-        "SLPS-01815", // Cinema Eikaiwa - Tengokuni Ikenai Papa - [ 3 Discs ] [J]
+        "SLPS-01805", // Eve - The Lost One - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-01806", // Eve - The Lost One - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-01807", // Eve - The Lost One - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-01808", // Eve - The Lost One - [ 4 Discs ] [J] (Disc 4)
+        "SLPS-01810", // Dekiru! Game Center - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01811", // Dekiru! Game Center - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-01813", // Cinema Eikaiwa - Tengokuni Ikenai Papa - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01814", // Cinema Eikaiwa - Tengokuni Ikenai Papa - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01815", // Cinema Eikaiwa - Tengokuni Ikenai Papa - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01822", // Langrisser I & Ii [Masay Best] [J]
         "SLPS-01826", // Nihon Pro Mahjong Renmei Kounin - Tehodoki Mahjong Nyuumon-Hen [J]
         "SLPS-01828", // Parlor! Pro 5 [J]
-        "SLPS-01834", // Chibi-Chara Game Ginga Eiyuu Densetsu [Reinhart Version] [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-01835", // Chibi-Chara Game Ginga Eiyuu Densetsu [Reinhart Version] [Limited Edition] - [ 2 Discs ] [J]
+        "SLPS-01834", // Chibi-Chara Game Ginga Eiyuu Densetsu [Reinhart Version] [Limited Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01835", // Chibi-Chara Game Ginga Eiyuu Densetsu [Reinhart Version] [Limited Edition] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01836", // The Dream Circus [J]
-        "SLPS-01840", // Refrain Love 2 - [ 2 Discs ] [J]
-        "SLPS-01841", // Refrain Love 2 - [ 2 Discs ] [J]
+        "SLPS-01840", // Refrain Love 2 - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01841", // Refrain Love 2 - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01848", // Pachi-Slot Teiou - Big Wave - Pika Gorou - Bb Junkie 7 [J]
         "SLPS-01852", // Gakuen Sentai Solblast [J]
         "SLPS-01854", // Kuubo Senki [J]
         "SLPS-01859", // Parlor! Pro 6 [J]
-        "SLPS-01872", // Cinema Eikaiwa - Interceptor - [ 3 Discs ] [J]
-        "SLPS-01873", // Cinema Eikaiwa - Interceptor - [ 3 Discs ] [J]
-        "SLPS-01874", // Cinema Eikaiwa - Interceptor - [ 3 Discs ] [J]
+        "SLPS-01872", // Cinema Eikaiwa - Interceptor - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01873", // Cinema Eikaiwa - Interceptor - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01874", // Cinema Eikaiwa - Interceptor - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01875", // Yukyu Gensokyoku - Ensemble 2 [J]
         "SLPS-01876", // Omise De Tensyu [J]
         "SLPS-01877", // Wizard's Harmony [Reprint] [J]
@@ -3056,48 +3056,48 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01889", // Devicereign [J]
         "SLPS-01898", // Spectral Force [Idea Factory Collection] [J]
         "SLPS-01903", // Farland Saga - Toki No Michishirube [J]
-        "SLPS-01908", // Heart Of Darkness - [ 2 Discs ] [J]
-        "SLPS-01909", // Heart Of Darkness - [ 2 Discs ] [J]
+        "SLPS-01908", // Heart Of Darkness - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01909", // Heart Of Darkness - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01916", // The Airs [J]
-        "SLPS-01917", // Magical Drop Iii + Wonderful! [ 2 Discs ] [J]
-        "SLPS-01918", // Magical Drop Iii + Wonderful! [ 2 Discs ] [J]
-        "SLPS-01921", // Devil Summoner - Soul Hackers [ 3 Discs ] [J]
-        "SLPS-01922", // Devil Summoner - Soul Hackers [ 3 Discs ] [J]
+        "SLPS-01917", // Magical Drop Iii + Wonderful! [ 2 Discs ] [J] (Disc 1)
+        "SLPS-01918", // Magical Drop Iii + Wonderful! [ 2 Discs ] [J] (Disc 2)
+        "SLPS-01921", // Devil Summoner - Soul Hackers [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01922", // Devil Summoner - Soul Hackers [ 3 Discs ] [J] (Disc 2)
         "SLPS-01924", // Super Robot Wars F Final [J]
         "SLPS-01928", // Yuukyuu No Eden - The Eternal Eden [J]
         "SLPS-01929", // Keiba Eito '99 Haru Natsu [J]
         "SLPS-01939", // Nurse Story [J]
         "SLPS-01942", // Doki Doki On Air 2 [J]
-        "SLPS-01945", // Final Fantasy Collection - Anniversary Package - [ 3 Discs ] [J]
-        "SLPS-01946", // Final Fantasy Collection - Anniversary Package - [ 3 Discs ] [J]
-        "SLPS-01947", // Final Fantasy Collection - Anniversary Package - [ 3 Discs ] [J]
-        "SLPS-01948", // Final Fantasy Collection - [ 3 Discs ] [J]
-        "SLPS-01949", // Final Fantasy Collection - [ 3 Discs ] [J]
-        "SLPS-01950", // Final Fantasy Collection - [ 3 Discs ] [J]
+        "SLPS-01945", // Final Fantasy Collection - Anniversary Package - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01946", // Final Fantasy Collection - Anniversary Package - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01947", // Final Fantasy Collection - Anniversary Package - [ 3 Discs ] [J] (Disc 3)
+        "SLPS-01948", // Final Fantasy Collection - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01949", // Final Fantasy Collection - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01950", // Final Fantasy Collection - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01952", // Puzzle Mania 2 [J]
-        "SLPS-01954", // Cinema Eikaiwa - Arashigaoka - [ 3 Discs ] [J]
-        "SLPS-01955", // Cinema Eikaiwa - Arashigaoka - [ 3 Discs ] [J]
-        "SLPS-01956", // Cinema Eikaiwa - Arashigaoka - [ 3 Discs ] [J]
+        "SLPS-01954", // Cinema Eikaiwa - Arashigaoka - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-01955", // Cinema Eikaiwa - Arashigaoka - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-01956", // Cinema Eikaiwa - Arashigaoka - [ 3 Discs ] [J] (Disc 3)
         "SLPS-01974", // Restaurant Dream [J]
         "SLPS-01976", // Shougi Saikyou - Pro Ni Manabu [J]
         "SLPS-01978", // Saikyou No Shogi [J]
         "SLPS-01986", // 0 Kara No Shogi - Shogi Youchien Ayumi-Gumi [Limited Edition] [J]
         "SLPS-01987", // Pro Mahjong Tsuwamono 2 [J]
         "SLPS-02004", // Golf Ni Ihou! Tournament Leader [J]
-        "SLPS-02005", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J]
-        "SLPS-02006", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J]
-        "SLPS-02007", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J]
+        "SLPS-02005", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J] (Disc 1)
+        "SLPS-02006", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J] (Disc 2)
+        "SLPS-02007", // Macross - The Super Dimension Fortress - Do You Remember Love? [ 3 Discs ] [J] (Disc 3)
         "SLPS-02008", // Virus - The Battle Field [J]
         "SLPS-02013", // Osaka Naniwa Matenrow [J]
-        "SLPS-02016", // Cinema Eikaiwa - This Boys Life - [ 4 Discs ] [J]
-        "SLPS-02017", // Cinema Eikaiwa - This Boys Life - [ 4 Discs ] [J]
-        "SLPS-02018", // Cinema Eikaiwa - This Boys Life - [ 4 Discs ] [J]
-        "SLPS-02019", // Cinema Eikaiwa - This Boys Life - [ 4 Discs ] [J]
+        "SLPS-02016", // Cinema Eikaiwa - This Boys Life - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-02017", // Cinema Eikaiwa - This Boys Life - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-02018", // Cinema Eikaiwa - This Boys Life - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-02019", // Cinema Eikaiwa - This Boys Life - [ 4 Discs ] [J] (Disc 4)
         "SLPS-02023", // Aquanaut No Kyuujitsu - Memories Of Summer '96 [Artdink Best Choice] [J]
-        "SLPS-02025", // Chibi-Chara Game Ginga Eiyuu Densetsu [Yang Version] [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-02026", // Chibi-Chara Game Ginga Eiyuu Densetsu [Yang Version] [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-02027", // Chibi-Chara Game Ginga Eiyuu Densetsu - [ 2 Discs ] [J]
-        "SLPS-02028", // Chibi-Chara Game Ginga Eiyuu Densetsu - [ 2 Discs ] [J]
+        "SLPS-02025", // Chibi-Chara Game Ginga Eiyuu Densetsu [Yang Version] [Limited Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02026", // Chibi-Chara Game Ginga Eiyuu Densetsu [Yang Version] [Limited Edition] - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-02027", // Chibi-Chara Game Ginga Eiyuu Densetsu - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02028", // Chibi-Chara Game Ginga Eiyuu Densetsu - [ 2 Discs ] [J] (Disc 2)
         "SLPS-02036", // Logic Mahjong Souryu - Sannin Uchi - 3 Players Game [J]
         "SLPS-02044", // 0 Kara No Shogi - Shogi Youchien Ayumi-Gumi [J]
         "SLPS-02048", // The Shinri Game [Reprint] [J]
@@ -3108,18 +3108,18 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-02054", // Robo Pit [Pop Collection] [J]
         "SLPS-02055", // Spectral Tower Ii [Idea Factory Collection] [J]
         "SLPS-02058", // Marionette Company [J]
-        "SLPS-02060", // Cinema Eikaiwa - Zombie - [ 4 Discs ] [J]
-        "SLPS-02061", // Cinema Eikaiwa - Zombie - [ 4 Discs ] [J]
-        "SLPS-02062", // Cinema Eikaiwa - Zombie - [ 4 Discs ] [J]
-        "SLPS-02063", // Cinema Eikaiwa - Zombie - [ 4 Discs ] [J]
-        "SLPS-02070", // Super Robot Wars Complete Box - [ 2 Discs ] [J]
-        "SLPS-02071", // Super Robot Wars Complete Box - [ 2 Discs ] [J]
+        "SLPS-02060", // Cinema Eikaiwa - Zombie - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-02061", // Cinema Eikaiwa - Zombie - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-02062", // Cinema Eikaiwa - Zombie - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-02063", // Cinema Eikaiwa - Zombie - [ 4 Discs ] [J] (Disc 4)
+        "SLPS-02070", // Super Robot Wars Complete Box - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02071", // Super Robot Wars Complete Box - [ 2 Discs ] [J] (Disc 2)
         "SLPS-02072", // The Mystic Dragoons [Limited Edition] [J]
         "SLPS-02078", // Kato Hifumi Kudan - Shogi Club [Honkakuha De 1300 Yen] [J]
         "SLPS-02079", // Cadillac (1300Yen Release) [E]
         "SLPS-02080", // Mahjong Kurabu [Honkakuha De 1300 Yen] [J]
-        "SLPS-02088", // Mahjong Kurabu & Cadillac [Honkakuha De 2000] [ 2 Discs ] [J]
-        "SLPS-02089", // Mahjong Kurabu & Cadillac [Honkakuha De 2000] [ 2 Discs ] [J]
+        "SLPS-02088", // Mahjong Kurabu & Cadillac [Honkakuha De 2000] [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02089", // Mahjong Kurabu & Cadillac [Honkakuha De 2000] [ 2 Discs ] [J] (Disc 2)
         "SLPS-02090", // The Firemen 2 - Pete & Danny (Rerelease) [J]
         "SLPS-02102", // Simulation Pro Yakyuu '99 [J]
         "SLPS-02103", // The Mystic Dragoons [J]
@@ -3132,8 +3132,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-02127", // Pachi Slot Kanzen Kouryaku 4 - Universal Koushiki Gaido Vol.4 [J]
         "SLPS-02140", // Roommate - Inoue Ryoko [J]
         "SLPS-02145", // Ochan No Oekaki Logic 2 - Color Mo Arimasuwa [Sunsoft Collection Best] [J]
-        "SLPS-02148", // J.B. Harold - Blue Chicago Blues [Riverhill Best Vol.2] - [ 2 Discs ] [J]
-        "SLPS-02149", // J.B. Harold - Blue Chicago Blues [Riverhill Best Vol.2] - [ 2 Discs ] [J]
+        "SLPS-02148", // J.B. Harold - Blue Chicago Blues [Riverhill Best Vol.2] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02149", // J.B. Harold - Blue Chicago Blues [Riverhill Best Vol.2] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-02150", // Minton Keibu No Sousa File Doukeshi Satsujin Jiken [Riverhill Soft Best] [J]
         "SLPS-02151", // Refrain Love - Anata Ni Aitai [Riverhill Best Vol.4] [J]
         "SLPS-02152", // Sotsugyou Ii - Neo Generation [Riverhill Soft Best] [J]
@@ -3143,11 +3143,11 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-02166", // City Bravo! [Pop Collection 1280 Vol.03] [J]
         "SLPS-02173", // Eikan Wa Kimini 4 [J]
         "SLPS-02181", // Tactical Armor Custom Gasaraki [J]
-        "SLPS-02182", // Tokyo Wakusei Planetokio - [ 3 Discs ] [J]
-        "SLPS-02183", // Tokyo Wakusei Planetokio - [ 3 Discs ] [J]
-        "SLPS-02184", // Tokyo Wakusei Planetokio - [ 3 Discs ] [J]
-        "SLPS-02206", // Deep Sea Adventure [The Best Takaramono] - [ 2 Discs ] [J]
-        "SLPS-02207", // Deep Sea Adventure [The Best Takaramono] - [ 2 Discs ] [J]
+        "SLPS-02182", // Tokyo Wakusei Planetokio - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-02183", // Tokyo Wakusei Planetokio - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-02184", // Tokyo Wakusei Planetokio - [ 3 Discs ] [J] (Disc 3)
+        "SLPS-02206", // Deep Sea Adventure [The Best Takaramono] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02207", // Deep Sea Adventure [The Best Takaramono] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-02208", // Beast Wars - Transformers [The Best Takaramono] [J]
         "SLPS-02209", // Yuuwaku Office Renaika [The Best Takaramono] [J]
         "SLPS-02210", // ...Iru! [The Best Takaramono] [J]
@@ -3157,9 +3157,9 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-02215", // Kiseki No Maya Uranai [J]
         "SLPS-02225", // Trump Shiyouyo! [Bottom Up Best] [J]
         "SLPS-02235", // Virtua Pachi-Slot V [J]
-        "SLPS-02240", // Maria 2 - [ 3 Discs ] [J]
-        "SLPS-02241", // Maria 2 - [ 3 Discs ] [J]
-        "SLPS-02242", // Maria 2 - [ 3 Discs ] [J]
+        "SLPS-02240", // Maria 2 - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-02241", // Maria 2 - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-02242", // Maria 2 - [ 3 Discs ] [J] (Disc 3)
         "SLPS-02245", // Monster Collection - Kamen No Madoushi [J]
         "SLPS-02252", // Mouja [1300Yen Reprint] [J]
         "SLPS-02253", // Tsumu Light [J]
@@ -3167,23 +3167,23 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-02264", // Heroine Dream [Mouichido Kimi Ni Eitai...Loved Series Vol.2] [J]
         "SLPS-02265", // M [Emu] - Kimi Wo Tsutaete [Mouichido Kimi Ni Eitai...Loved Series] [J]
         "SLPS-02270", // Dream Generation - Koi Ka? Shigoto Ka!? [Mouichido Kimi Ni Eitai...Loved Series] [J]
-        "SLPS-02280", // Wangan Trial - Cinematic Racing [Reprint] - [ 2 Discs ] [J]
-        "SLPS-02281", // Wangan Trial - Cinematic Racing [Reprint] - [ 2 Discs ] [J]
+        "SLPS-02280", // Wangan Trial - Cinematic Racing [Reprint] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02281", // Wangan Trial - Cinematic Racing [Reprint] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-02285", // Ai Shogi 2 Deluxe [J]
         "SLPS-02294", // The Bistro - Ryouri & Wine No Shokunin-Tachi [J]
         "SLPS-02295", // Virtua Pachi-Slot Ex [J]
         "SLPS-02299", // Kyousouba Ikusei Simulation - Derby Stallion '99 [J]
         "SLPS-02317", // Hiza No Ue No Partner - Kitty On Your Lap [Mouichido Kimi Ni Eitai...Loved Series Vol.3] [J]
         "SLPS-02321", // Nibiiro No Koubou - 32-Nin No Senshachou [Rerelease] [J]
-        "SLPS-02325", // Yukyu Gensoukyoku - Perpetual Collection - [ 5 Discs ] [J]
-        "SLPS-02326", // Yukyu Gensoukyoku - Perpetual Collection - [ 5 Discs ] [J]
-        "SLPS-02327", // Yukyu Gensoukyoku - Perpetual Collection - [ 5 Discs ] [J]
-        "SLPS-02328", // Yukyu Gensoukyoku - Perpetual Collection - [ 5 Discs ] [J]
-        "SLPS-02329", // Yukyu Gensoukyoku - Perpetual Collection - [ 5 Discs ] [J]
+        "SLPS-02325", // Yukyu Gensoukyoku - Perpetual Collection - [ 5 Discs ] [J] (Disc 1)
+        "SLPS-02326", // Yukyu Gensoukyoku - Perpetual Collection - [ 5 Discs ] [J] (Disc 2)
+        "SLPS-02327", // Yukyu Gensoukyoku - Perpetual Collection - [ 5 Discs ] [J] (Disc 3)
+        "SLPS-02328", // Yukyu Gensoukyoku - Perpetual Collection - [ 5 Discs ] [J] (Disc 4)
+        "SLPS-02329", // Yukyu Gensoukyoku - Perpetual Collection - [ 5 Discs ] [J] (Disc 5)
         "SLPS-02339", // Keiba Saisho No Housoku '99 Aki Fuyu [J]
-        "SLPS-02340", // Harukaze Sentai V-Force [Ving Best] [ 3 Discs ] [J]
-        "SLPS-02341", // Harukaze Sentai V-Force [Ving Best] [ 3 Discs ] [J]
-        "SLPS-02342", // Harukaze Sentai V-Force [Ving Best] [ 3 Discs ] [J]
+        "SLPS-02340", // Harukaze Sentai V-Force [Ving Best] [ 3 Discs ] [J] (Disc 1)
+        "SLPS-02341", // Harukaze Sentai V-Force [Ving Best] [ 3 Discs ] [J] (Disc 2)
+        "SLPS-02342", // Harukaze Sentai V-Force [Ving Best] [ 3 Discs ] [J] (Disc 3)
         "SLPS-02346", // Waku Waku Volley [Rerelease] [J]
         "SLPS-02356", // Nippon Pro Mahjong Renmei Kounin - Doujou Yaburi [Reprint] [J]
         "SLPS-02359", // Pro Mahjong Tsuwamono Series - Joryuu Janshi Ni Chousen [J]
@@ -3196,13 +3196,13 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-02382", // Robo-Pit 2 [Pop Collection] [J]
         "SLPS-02384", // Ugetsu Kitan [Best Price 2500] [J]
         "SLPS-02388", // Rox [Pop Collection 1280Y Vol.6] [J]
-        "SLPS-02393", // Yamagata Digital Museum - [ 4 Discs ] [J]
-        "SLPS-02394", // Yamagata Digital Museum - [ 4 Discs ] [J]
-        "SLPS-02395", // Yamagata Digital Museum - [ 4 Discs ] [J]
-        "SLPS-02396", // Yamagata Digital Museum - [ 4 Discs ] [J]
+        "SLPS-02393", // Yamagata Digital Museum - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-02394", // Yamagata Digital Museum - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-02395", // Yamagata Digital Museum - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-02396", // Yamagata Digital Museum - [ 4 Discs ] [J] (Disc 4)
         "SLPS-02397", // Saikyou Todai Shogi 2 [J]
-        "SLPS-02401", // Shuukan Gallop - Blood Master [ 2 Discs ] [J]
-        "SLPS-02402", // Shuukan Gallop - Blood Master [ 2 Discs ] [J]
+        "SLPS-02401", // Shuukan Gallop - Blood Master [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02402", // Shuukan Gallop - Blood Master [ 2 Discs ] [J] (Disc 2)
         "SLPS-02406", // Super Robot Wars Ii [J]
         "SLPS-02411", // Ai Mahjong 2000 [J]
         "SLPS-02425", // Glocal Hexcite [J]
@@ -3211,10 +3211,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-02441", // Simple 1500 Series Vol.005 - The Igo [Rerelease] [J]
         "SLPS-02443", // Simple 1500 Series Vol.007 - The Card [Rerelease] [J]
         "SLPS-02452", // Simple 1500 Series Vol.016 - The Pachi-Slot [J]
-        "SLPS-02460", // Koudelka - [ 4 Discs ] [J]
-        "SLPS-02461", // Koudelka - [ 4 Discs ] [J]
-        "SLPS-02462", // Koudelka - [ 4 Discs ] [J]
-        "SLPS-02463", // Koudelka - [ 4 Discs ] [J]
+        "SLPS-02460", // Koudelka - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-02461", // Koudelka - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-02462", // Koudelka - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-02463", // Koudelka - [ 4 Discs ] [J] (Disc 4)
         "SLPS-02464", // Kuri Skunk [Reprint] [J]
         "SLPS-02471", // Simple 1500 Series Vol.021 - The Yakyuu - Pro Yakyuu Jitsumei-Ban [J]
         "SLPS-02473", // Simple 1500 Series Vol.023 - The Gateball [J]
@@ -3239,8 +3239,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-02559", // Neues [J]
         "SLPS-02565", // Koshien Five Baseball [Rerelease] [J]
         "SLPS-02567", // Tour Party - Sotsugyou Ryokou Ni Ikou [The Best Takaramono] [J]
-        "SLPS-02576", // Ma-Jyan De Pon! Hanahuda De Koi! Our Graduation [ 2 Discs ] [J]
-        "SLPS-02577", // Ma-Jyan De Pon! Hanahuda De Koi! Our Graduation [ 2 Discs ] [J]
+        "SLPS-02576", // Ma-Jyan De Pon! Hanahuda De Koi! Our Graduation [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02577", // Ma-Jyan De Pon! Hanahuda De Koi! Our Graduation [ 2 Discs ] [J] (Disc 2)
         "SLPS-02583", // Monkey Magic [J]
         "SLPS-02585", // One Two Smash - Tanoshii Tennis [1300Yen Release] [J]
         "SLPS-02586", // Action Puzzle - Prism Land [Honkakuha De Series] [J]
@@ -3262,8 +3262,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-02659", // Pro Mahjong Tsuwamono 3 [J]
         "SLPS-02672", // Taisen Renai Simulation - Trifers Mahou Gakuen [J]
         "SLPS-02673", // Doki Doki Pretty League - Lovely Star [J]
-        "SLPS-02681", // Kizuna Toiu Na No Pendant With Toybox Stories - [ 2 Discs ] [J]
-        "SLPS-02682", // Kizuna Toiu Na No Pendant With Toybox Stories - [ 2 Discs ] [J]
+        "SLPS-02681", // Kizuna Toiu Na No Pendant With Toybox Stories - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02682", // Kizuna Toiu Na No Pendant With Toybox Stories - [ 2 Discs ] [J] (Disc 2)
         "SLPS-02684", // Ongaku Tsukuru - Kanade-Ru 2 [Reprint] [J]
         "SLPS-02688", // King Of Bowling 2 [Playstation The Best] [J]
         "SLPS-02690", // Parlor! Pro Jr. Vol.6 [J]
@@ -3286,10 +3286,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-02764", // Oh No! [J]
         "SLPS-02766", // Saga Frontier [Square Millennium Collection] [J]
         "SLPS-02768", // Final Fantasy Tactics [Squaresoft Millennium Collection] [J]
-        "SLPS-02773", // Xenogears [Van Houten Edition] [Squaresoft Millennium Collection] - [ 2 Discs ] [J]
-        "SLPS-02774", // Xenogears [Van Houten Edition] [Squaresoft Millennium Collection] - [ 2 Discs ] [J]
-        "SLPS-02775", // Xenogears [Wong Fei Fong Edition] [Squaresoft Millennium Collection] - [ 2 Discs ] [J]
-        "SLPS-02776", // Xenogears [Wong Fei Fong Edition] [Squaresoft Millennium Collection] - [ 2 Discs ] [J]
+        "SLPS-02773", // Xenogears [Van Houten Edition] [Squaresoft Millennium Collection] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02774", // Xenogears [Van Houten Edition] [Squaresoft Millennium Collection] - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-02775", // Xenogears [Wong Fei Fong Edition] [Squaresoft Millennium Collection] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-02776", // Xenogears [Wong Fei Fong Edition] [Squaresoft Millennium Collection] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-02787", // Ganso Family Mahjong [Nichibutsu Select] [J]
         "SLPS-02790", // Kaitei Daisensou - In The Hunt [Xing Maruyasu Series] [J]
         "SLPS-02794", // Colorful Logic [J]
@@ -3327,10 +3327,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-02955", // Kohni Shogun [J]
         "SLPS-02958", // Simple 1500 Series Vol.037 - The Illustration Puzzle & Slide Puzzle [J]
         "SLPS-02970", // Pikinya! Excellent [Ascii Casual Collection] [J]
-        "SLPS-02975", // Kowloon's Gate [Artdink Best Choice] - [ 4 Discs ] [J]
-        "SLPS-02976", // Kowloon's Gate [Artdink Best Choice] - [ 4 Discs ] [J]
-        "SLPS-02977", // Kowloon's Gate [Artdink Best Choice] - [ 4 Discs ] [J]
-        "SLPS-02978", // Kowloon's Gate [Artdink Best Choice] - [ 4 Discs ] [J]
+        "SLPS-02975", // Kowloon's Gate [Artdink Best Choice] - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-02976", // Kowloon's Gate [Artdink Best Choice] - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-02977", // Kowloon's Gate [Artdink Best Choice] - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-02978", // Kowloon's Gate [Artdink Best Choice] - [ 4 Discs ] [J] (Disc 4)
         "SLPS-02979", // Mahjong Ganryuujima [Ascii Casual Collection] [J]
         "SLPS-02981", // Neues [Escot Original Best-Ban] [J]
         "SLPS-02986", // Kakinoki Shogi Ii [Ascii Casual Collection] [J]
@@ -3365,10 +3365,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-03135", // Memorial Star Series - Sunsoft Classics Vol.1 - Ikki & Super Arabian [J]
         "SLPS-03136", // Checkmate [Reprint] [J]
         "SLPS-03137", // Tantei Jinguuji Saburo - Early Collection [Popular Edition] [J]
-        "SLPS-03154", // Sister Princess [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-03155", // Sister Princess [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-03156", // Sister Princess - [ 2 Discs ] [J]
-        "SLPS-03157", // Sister Princess - [ 2 Discs ] [J]
+        "SLPS-03154", // Sister Princess [Limited Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-03155", // Sister Princess [Limited Edition] - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-03156", // Sister Princess - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-03157", // Sister Princess - [ 2 Discs ] [J] (Disc 2)
         "SLPS-03169", // Kids Station - Hitori De Dekirumon [Kids Station Controller Set] [J]
         "SLPS-03172", // Kids Station - Yancharu Moncha [Kids Station Controller Set] [J]
         "SLPS-03173", // Kids Station - Yancharu Moncha [J]
@@ -3385,8 +3385,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-03224", // Blend X Brand [Best Price 2500] [J]
         "SLPS-03228", // Backgammon [Rerelease] [J]
         "SLPS-03230", // Saikyou Todai Shogi 2 [Mycom Best] [J]
-        "SLPS-03232", // Mobile Suit Z Gundam [Bandai The Best] - [ 2 Discs ] [J]
-        "SLPS-03233", // Mobile Suit Z Gundam [Bandai The Best] - [ 2 Discs ] [J]
+        "SLPS-03232", // Mobile Suit Z Gundam [Bandai The Best] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-03233", // Mobile Suit Z Gundam [Bandai The Best] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-03239", // Colorful Logic 3 [J]
         "SLPS-03250", // Dokodemo Hamster 4 [J]
         "SLPS-03261", // Oyaji No Jikan - Nechan Hanafuda De Shouba Ya! [Reprint] [J]
@@ -3427,26 +3427,26 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-03489", // Family Shogi 2 [J]
         "SLPS-03509", // Idol Janshi Suchie-Pai Limited [Jaleco The Best] [J]
         "SLPS-03510", // Ad Lib Ouji - Prince & Unpleasant Friends [J]
-        "SLPS-03516", // Idol Janshi Suchie-Pai Ii Limited [Jaleco The Best] - [ 3 Discs ] [J]
-        "SLPS-03517", // Idol Janshi Suchie-Pai Ii Limited [Jaleco The Best] - [ 3 Discs ] [J]
-        "SLPS-03518", // Idol Janshi Suchie-Pai Ii Limited [Jaleco The Best] - [ 3 Discs ] [J]
-        "SLPS-03521", // Sister Princess 2 [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-03522", // Sister Princess 2 [Limited Edition] - [ 2 Discs ] [J]
-        "SLPS-03523", // Sister Princess 2 - [ 2 Discs ] [J]
-        "SLPS-03524", // Sister Princess 2 - [ 2 Discs ] [J]
+        "SLPS-03516", // Idol Janshi Suchie-Pai Ii Limited [Jaleco The Best] - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-03517", // Idol Janshi Suchie-Pai Ii Limited [Jaleco The Best] - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-03518", // Idol Janshi Suchie-Pai Ii Limited [Jaleco The Best] - [ 3 Discs ] [J] (Disc 3)
+        "SLPS-03521", // Sister Princess 2 [Limited Edition] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-03522", // Sister Princess 2 [Limited Edition] - [ 2 Discs ] [J] (Disc 2)
+        "SLPS-03523", // Sister Princess 2 - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-03524", // Sister Princess 2 - [ 2 Discs ] [J] (Disc 2)
         "SLPS-03528", // Tokotoko Trouble - Chikyuu Itadaki! [J]
         "SLPS-03532", // Kaitou Apricot [J]
         "SLPS-03540", // Asonde Aiueo [J]
         "SLPS-03541", // Asonde Kazu Suuji [J]
         "SLPS-03547", // Simple Characters 2000 Series Vol.17 - Sentou Mecha Xabungle - The Racing Game [J]
         "SLPS-03554", // Minna Atsumore! Igo Kyoushitsu [J]
-        "SLPS-03556", // Sister Princess 2 - Premium Fan Disc - [ 2 Discs ] [J]
-        "SLPS-03557", // Sister Princess 2 - Premium Fan Disc - [ 2 Discs ] [J]
+        "SLPS-03556", // Sister Princess 2 - Premium Fan Disc - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-03557", // Sister Princess 2 - Premium Fan Disc - [ 2 Discs ] [J] (Disc 2)
         "SLPS-03562", // Jaleco Collection Vol.1 [J]
         "SLPS-03563", // Sekai Saikyou Ginsei Igo 3 [J]
         "SLPS-03566", // Favorite Dear - Enkan No Monogatari [Best Version] [J]
-        "SLPS-03567", // Kizuna Toiu Na No Pendant With Toybox Stories [Best Version] - [ 2 Discs ] [J]
-        "SLPS-03568", // Kizuna Toiu Na No Pendant With Toybox Stories [Best Version] - [ 2 Discs ] [J]
+        "SLPS-03567", // Kizuna Toiu Na No Pendant With Toybox Stories [Best Version] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-03568", // Kizuna Toiu Na No Pendant With Toybox Stories [Best Version] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-91001", // Ridge Racer [Playstation The Best] [J]
         "SLPS-91002", // Raiden Project [Playstation The Best] [J]
         "SLPS-91003", // King's Field Ii [Playstation The Best] [J]
@@ -3480,8 +3480,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-91040", // Fish Eyes [Playstation The Best] [J]
         "SLPS-91041", // Touge Max - Saisoku Drift Master [Playstation The Best] [J]
         "SLPS-91042", // Taikou Risshiden Ii [Playstation The Best] [J]
-        "SLPS-91043", // Nöel - Not Digital [Playstation The Best] - [ 2 Discs ] [J]
-        "SLPS-91044", // Nöel - Not Digital [Playstation The Best] - [ 2 Discs ] [J]
+        "SLPS-91043", // Nöel - Not Digital [Playstation The Best] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-91044", // Nöel - Not Digital [Playstation The Best] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-91046", // Dx Okuman Chouja Game - The Money Battle (Playstation The Best) [J]
         "SLPS-91047", // Nyan To Wonderful [Playstation The Best] [J]
         "SLPS-91048", // Mobile Suit Gundam V.2.0 [Playstation The Best] [J]
@@ -3494,21 +3494,21 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-91055", // Tekken 2 [Playstation The Best] [J]
         "SLPS-91058", // Macross Digital Mission Vf-X [Playstation The Best] [J]
         "SLPS-91059", // Runabout [Playstation The Best] [J]
-        "SLPS-91060", // Lupin The 3Rd - Chateau De Cagliostro [Playstation The Best] - [ 3 Discs ] [J]
-        "SLPS-91061", // Lupin The 3Rd - Chateau De Cagliostro [Playstation The Best] - [ 3 Discs ] [J]
-        "SLPS-91062", // Lupin The 3Rd - Chateau De Cagliostro [Playstation The Best] - [ 3 Discs ] [J]
+        "SLPS-91060", // Lupin The 3Rd - Chateau De Cagliostro [Playstation The Best] - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-91061", // Lupin The 3Rd - Chateau De Cagliostro [Playstation The Best] - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-91062", // Lupin The 3Rd - Chateau De Cagliostro [Playstation The Best] - [ 3 Discs ] [J] (Disc 3)
         "SLPS-91063", // Hajime No Ippo - The Fighting [Playstation The Best] [J]
         "SLPS-91064", // Armored Core [Playstation The Best] [J]
         "SLPS-91065", // Sd Gundam G-Century [Playstation The Best] [J]
         "SLPS-91066", // Guucho De Park - Theme Park Monogatari [Playstation The Best] [J]
         "SLPS-91067", // Pal - Shinken Densetsu [Playstation The Best] [J]
         "SLPS-91069", // Shutokou Battle R [Playstation The Best] [J]
-        "SLPS-91072", // D No Shokutaku [Complete Graphics] [Playstation The Best] - [ 3 Discs ] [J]
-        "SLPS-91073", // D No Shokutaku [Complete Graphics] [Playstation The Best] - [ 3 Discs ] [J]
-        "SLPS-91074", // D No Shokutaku [Complete Graphics] [Playstation The Best] - [ 3 Discs ] [J]
+        "SLPS-91072", // D No Shokutaku [Complete Graphics] [Playstation The Best] - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-91073", // D No Shokutaku [Complete Graphics] [Playstation The Best] - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-91074", // D No Shokutaku [Complete Graphics] [Playstation The Best] - [ 3 Discs ] [J] (Disc 3)
         "SLPS-91075", // Puzzle Bobble 3 Dx [Playstation The Best] [J]
-        "SLPS-91076", // Moonlight Syndrome [Playstation The Best] - [ 2 Discs ] [J]
-        "SLPS-91077", // Moonlight Syndrome [Playstation The Best] - [ 2 Discs ] [J]
+        "SLPS-91076", // Moonlight Syndrome [Playstation The Best] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-91077", // Moonlight Syndrome [Playstation The Best] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-91078", // Gallop Racer 2 - One & Only Road To Victory [Playstation The Best] [J]
         "SLPS-91079", // Dragon Ball Gt - Final Bout [Playstation The Best] [J]
         "SLPS-91082", // Winning Post 2 - Program '96 [Playstation The Best] [J]
@@ -3521,16 +3521,16 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-91089", // King's Field Iii - The Story Of Verdite [Playstation The Best] [J]
         "SLPS-91090", // Fighting Illusion - K-1 - Revenge [Playstation The Best] [J]
         "SLPS-91091", // Mini-Yonchu Bakusou Kyoudai - Let's & Go!! - Wgp Hyper Heat [Playstation The Best] [J]
-        "SLPS-91093", // Rockman - Battle & Chase [Playstation The Best] - [ 2 Discs ] [J]
-        "SLPS-91094", // Rockman - Battle & Chase [Playstation The Best] - [ 2 Discs ] [J]
+        "SLPS-91093", // Rockman - Battle & Chase [Playstation The Best] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-91094", // Rockman - Battle & Chase [Playstation The Best] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-91095", // Dx Jinsei Game Ii - The Game Of Life [Playstation The Best] [J]
-        "SLPS-91096", // R Mj - The Mystery Hospital [Playstation The Best] - [ 2 Discs ] [J]
-        "SLPS-91097", // R Mj - The Mystery Hospital [Playstation The Best] - [ 2 Discs ] [J]
+        "SLPS-91096", // R Mj - The Mystery Hospital [Playstation The Best] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-91097", // R Mj - The Mystery Hospital [Playstation The Best] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-91098", // Simcity 2000 [Playstation The Best] [J]
         "SLPS-91099", // V-Rally - Championship Edition [Playstation The Best] [J]
-        "SLPS-91100", // Maria [Playstation The Best] - [ 3 Discs ] [J]
-        "SLPS-91101", // Maria [Playstation The Best] - [ 3 Discs ] [J]
-        "SLPS-91102", // Maria [Playstation The Best] - [ 3 Discs ] [J]
+        "SLPS-91100", // Maria [Playstation The Best] - [ 3 Discs ] [J] (Disc 1)
+        "SLPS-91101", // Maria [Playstation The Best] - [ 3 Discs ] [J] (Disc 2)
+        "SLPS-91102", // Maria [Playstation The Best] - [ 3 Discs ] [J] (Disc 3)
         "SLPS-91103", // Burger Burger [Playstation The Best] [J]
         "SLPS-91104", // The Conveni! - Ano Machi O Dokusen Seyo [Playstation The Best] [J]
         "SLPS-91105", // Street Fighter Zero 2 [Playstation The Best] [J]
@@ -3573,8 +3573,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-91192", // Rockman X3 [Playstation The Best] [J]
         "SLPS-91193", // Momotarou Densetsu 7 [Playstation The Best] [J]
         "SLPS-91194", // Puyo Puyo 2 - Tsuu Ketteiban [Playstation The Best] [J]
-        "SLPS-91200", // Devil Summoner - Soul Hackers [Playstation The Best] [ 2 Discs ] [J]
-        "SLPS-91201", // Devil Summoner - Soul Hackers [Playstation The Best] [ 2 Discs ] [J]
+        "SLPS-91200", // Devil Summoner - Soul Hackers [Playstation The Best] [ 2 Discs ] [J] (Disc 1)
+        "SLPS-91201", // Devil Summoner - Soul Hackers [Playstation The Best] [ 2 Discs ] [J] (Disc 2)
         "SLPS-91216", // Super Robot Wars F [Playstation The Best] [J]
         "SLPS-91217", // Super Robot Wars F Final [Playstation The Best] [J]
         "SLPS-91224", // Puyo Puyo Sun - Ketteiban [Playstation The Best] [J]
@@ -3592,13 +3592,13 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-91433", // Tomb Raiders [Psone Books] [J]
         "SLPS-91434", // Tomb Raider Ii [Psone Books] [J]
         "SLPS-91435", // Final Fantasy Tactics [Psone Books] [J]
-        "SLPS-91436", // Xenogears [Psone Books] - [ 2 Discs ] [J]
-        "SLPS-91437", // Xenogears [Psone Books] - [ 2 Discs ] [J]
+        "SLPS-91436", // Xenogears [Psone Books] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-91437", // Xenogears [Psone Books] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-91439", // Chocobo No Fushigi Dungeon [Psone Books] [J]
-        "SLPS-91440", // Final Fantasy Vii International [Psone Books] - [ 4 Discs ] [J]
-        "SLPS-91441", // Final Fantasy Vii International [Psone Books] - [ 4 Discs ] [J]
-        "SLPS-91442", // Final Fantasy Vii International [Psone Books] - [ 4 Discs ] [J]
-        "SLPS-91443", // Final Fantasy Vii International [Psone Books] - [ 4 Discs ] [J]
+        "SLPS-91440", // Final Fantasy Vii International [Psone Books] - [ 4 Discs ] [J] (Disc 1)
+        "SLPS-91441", // Final Fantasy Vii International [Psone Books] - [ 4 Discs ] [J] (Disc 2)
+        "SLPS-91442", // Final Fantasy Vii International [Psone Books] - [ 4 Discs ] [J] (Disc 3)
+        "SLPS-91443", // Final Fantasy Vii International [Psone Books] - [ 4 Discs ] [J] (Disc 4)
         "SLPS-91446", // Chrono Trigger [Psone Books] [J]
         "SLPS-91449", // The Bombing Islands - Kid Klown No Krazy Puzzle [Psone Books] [J]
         "SLPS-91454", // Soul Edge [Psone Books] [J]
@@ -3610,8 +3610,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-91476", // Guucho De Park - Theme Park Monogatari [Psone Books] [J]
         "SLPS-91482", // Saga Frontier [Psone Books] [J]
         "SLPS-91484", // America Oudan Ultra Quiz [Psone Books] [J]
-        "SLPS-91500", // Sister Princess [Psone Books] - [ 2 Discs ] [J]
-        "SLPS-91501", // Sister Princess [Psone Books] - [ 2 Discs ] [J]
+        "SLPS-91500", // Sister Princess [Psone Books] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-91501", // Sister Princess [Psone Books] - [ 2 Discs ] [J] (Disc 2)
         "SLPS-91508", // Gakkou O Tsukurou!! - Let's Make A School!! [Psone Books] [J]
         "SLPS-91511", // The King Of Fighters '97 [Snk Best Collection] [Psone Books] [J]
         "SLPS-91513", // Samurai Spirits - Amakusa Kourin Special [Psone Books] [Snk Best Collection] [J]
@@ -3619,8 +3619,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-91516", // Metal Slug - Super Vehicle 001 [Snk Best Collection] [Psone Books] [J]
         "SLPS-91520", // My Home Dream [Psone Books] [J]
         "SLPS-91524", // Neko Na Kankei [Psone Books] [J]
-        "SLPS-91527", // Sister Princess 2 [Psone Books] - [ 2 Discs ] [J]
-        "SLPS-91528", // Sister Princess 2 [Psone Books] - [ 2 Discs ] [J]
+        "SLPS-91527", // Sister Princess 2 [Psone Books] - [ 2 Discs ] [J] (Disc 1)
+        "SLPS-91528", // Sister Princess 2 [Psone Books] - [ 2 Discs ] [J] (Disc 2)
         "SLUS-00001", // Air Combat [E]
         "SLUS-00002", // Nba Jam T.E. [E]
         "SLUS-00003", // A-Train [E]
@@ -3637,14 +3637,14 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00016", // Pga Tour Golf '96 [E]
         "SLUS-00017", // Theme Park [E]
         "SLUS-00018", // Madden Nfl 97 [E]
-        "SLUS-00019", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E]
+        "SLUS-00019", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E] (Disc 1)
         "SLUS-00020", // Off-World Interceptor Extreme [E]
         "SLUS-00021", // Total Eclipse Turbo [E]
         "SLUS-00022", // Slam'N'Jam '96 Featuring Magic & Kareem [E]
         "SLUS-00023", // Agile Warrior F-111X [E]
         "SLUS-00024", // Geom Cube [E]
         "SLUS-00027", // Blood Omen - Legacy Of Kain [E]
-        "SLUS-00028", // Shockwave Assault - [ 2 Discs ] [E]
+        "SLUS-00028", // Shockwave Assault - [ 2 Discs ] [E] (Disc 1)
         "SLUS-00029", // Magic Carpet [E][F][G][S][SW]
         "SLUS-00030", // Nhl 97 [E]
         "SLUS-00031", // Shellshock [E]
@@ -3680,7 +3680,7 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00077", // Doom [E]
         "SLUS-00078", // Zoop [E]
         "SLUS-00080", // Slamscape [E]
-        "SLUS-00083", // Brain Dead 13 - [ 2 Discs ] [E]
+        "SLUS-00083", // Brain Dead 13 - [ 2 Discs ] [E] (Disc 1)
         "SLUS-00086", // Bases Loaded '96 - Double Header [E]
         "SLUS-00089", // Tnn Motorsports Hardcore 4X4 [E]
         "SLUS-00093", // Steel Harbinger [E]
@@ -3688,7 +3688,7 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00097", // Po'Ed [E]
         "SLUS-00099", // Street Racer [E]
         "SLUS-00100", // Blazing Dragons [E]
-        "SLUS-00101", // Fox Hunt - [ 3 Discs ] [E]
+        "SLUS-00101", // Fox Hunt - [ 3 Discs ] [E] (Disc 1)
         "SLUS-00102", // Powerslave [E]
         "SLUS-00105", // Power Serve 3D Tennis [E]
         "SLUS-00106", // Grand Theft Auto [E]
@@ -3698,15 +3698,15 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00116", // Cyber Speed [E]
         "SLUS-00117", // Warhammer - Shadow Of The Horned Rat [E]
         "SLUS-00119", // Die Hard Trilogy [E]
-        "SLUS-00120", // The Hive - [ 2 Discs ] [E]
+        "SLUS-00120", // The Hive - [ 2 Discs ] [E] (Disc 1)
         "SLUS-00126", // Primal Rage [E]
         "SLUS-00127", // Grand Slam [E]
-        "SLUS-00128", // D - [ 3 Discs ] [E]
+        "SLUS-00128", // D - [ 3 Discs ] [E] (Disc 1)
         "SLUS-00132", // Panzer General [E]
-        "SLUS-00134", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E]
-        "SLUS-00135", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E]
-        "SLUS-00136", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E]
-        "SLUS-00137", // Shockwave Assault - [ 2 Discs ] [E]
+        "SLUS-00134", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E] (Disc 2)
+        "SLUS-00135", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E] (Disc 3)
+        "SLUS-00136", // Wing Commander Iii - Heart Of The Tiger - [ 4 Discs ] [E] (Disc 4)
+        "SLUS-00137", // Shockwave Assault - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00139", // Strike Point [E]
         "SLUS-00141", // X-Com - Ufo Defense [E]
         "SLUS-00142", // Ncaa Basketball - Final Four '97 [E]
@@ -3722,18 +3722,18 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00158", // King's Field [E]
         "SLUS-00162", // Casper [E]
         "SLUS-00164", // Area 51 [E]
-        "SLUS-00165", // Psychic Detective - [ 3 Discs ] [E]
-        "SLUS-00166", // Psychic Detective - [ 3 Discs ] [E]
-        "SLUS-00167", // Psychic Detective - [ 3 Discs ] [E]
+        "SLUS-00165", // Psychic Detective - [ 3 Discs ] [E] (Disc 1)
+        "SLUS-00166", // Psychic Detective - [ 3 Discs ] [E] (Disc 2)
+        "SLUS-00167", // Psychic Detective - [ 3 Discs ] [E] (Disc 3)
         "SLUS-00170", // Resident Evil [E]
-        "SLUS-00171", // Brain Dead 13 - [ 2 Discs ] [E]
+        "SLUS-00171", // Brain Dead 13 - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00172", // In The Hunt [E]
-        "SLUS-00173", // D - [ 3 Discs ] [E]
-        "SLUS-00174", // D - [ 3 Discs ] [E]
-        "SLUS-00175", // Fox Hunt - [ 3 Discs ] [E]
-        "SLUS-00176", // Fox Hunt - [ 3 Discs ] [E]
+        "SLUS-00173", // D - [ 3 Discs ] [E] (Disc 2)
+        "SLUS-00174", // D - [ 3 Discs ] [E] (Disc 3)
+        "SLUS-00175", // Fox Hunt - [ 3 Discs ] [E] (Disc 2)
+        "SLUS-00176", // Fox Hunt - [ 3 Discs ] [E] (Disc 3)
         "SLUS-00177", // Jupiter Strike [E]
-        "SLUS-00182", // The Hive - [ 2 Discs ] [E]
+        "SLUS-00182", // The Hive - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00183", // Zero Divide [E]
         "SLUS-00184", // Return Fire [E]
         "SLUS-00186", // Rise 2 Resurrection [E][F][G][I][S]
@@ -3792,10 +3792,10 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00267", // Nba Live 97 [E]
         "SLUS-00268", // Crusader - No Remorse [E]
         "SLUS-00269", // Fifa Soccer '97 [E][F][G][I][S][Sw]
-        "SLUS-00270", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E]
-        "SLUS-00271", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E]
-        "SLUS-00272", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E]
-        "SLUS-00273", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E]
+        "SLUS-00270", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E] (Disc 1)
+        "SLUS-00271", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E] (Disc 2)
+        "SLUS-00272", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E] (Disc 3)
+        "SLUS-00273", // Wing Commander Iv - The Price Of Freedom - [ 4 Discs ] [E] (Disc 4)
         "SLUS-00275", // Theme Hospital [E]
         "SLUS-00281", // Vr Baseball '97 [E]
         "SLUS-00282", // Red Asphalt - Rock'N' Roll Racing Ii [E]
@@ -3815,7 +3815,7 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00313", // Gunship [E]
         "SLUS-00316", // Robo Pit [E]
         "SLUS-00317", // The Divide - Enemies Within [E]
-        "SLUS-00319", // Golden Nugget - [ 2 Discs ] [E]
+        "SLUS-00319", // Golden Nugget - [ 2 Discs ] [E] (Disc 1)
         "SLUS-00321", // Black Dawn [E]
         "SLUS-00323", // Grid Runner [E]
         "SLUS-00324", // Burning Road [E]
@@ -3843,11 +3843,11 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00374", // Nascar Racing [E]
         "SLUS-00377", // Ten Pin Alley [E]
         "SLUS-00378", // Iron & Blood - Warriors Of Ravenloft [E]
-        "SLUS-00379", // Command & Conquer - [ 2 Discs ] [E]
-        "SLUS-00381", // Star Wars - Rebel Assault Ii - [ 2 Discs ] [E]
+        "SLUS-00379", // Command & Conquer - [ 2 Discs ] [E] (Disc 1)
+        "SLUS-00381", // Star Wars - Rebel Assault Ii - [ 2 Discs ] [E] (Disc 1)
         "SLUS-00382", // Re-Loaded - The Hardcore Sequel [E]
         "SLUS-00383", // Machine Head [E]
-        "SLUS-00386", // Star Wars - Rebel Assault Ii - [ 2 Discs ] [E]
+        "SLUS-00386", // Star Wars - Rebel Assault Ii - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00387", // Batman Forever - The Arcade Game [E]
         "SLUS-00388", // Nba Jam Extreme [E]
         "SLUS-00389", // Battlesport [E]
@@ -3863,15 +3863,15 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00403", // Rage Racer [E]
         "SLUS-00405", // Time Crisis [E]
         "SLUS-00408", // Power Move Pro Wrestling [E]
-        "SLUS-00410", // Command & Conquer - [ 2 Discs ] [E]
+        "SLUS-00410", // Command & Conquer - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00414", // K-1 - The Arena Fighters [E]
         "SLUS-00416", // Namco Museum Vol.4 [E]
         "SLUS-00417", // Namco Museum Vol.5 [E]
         "SLUS-00418", // Super Puzzle Fighter Ii Turbo [E]
-        "SLUS-00421", // Resident Evil 2 - [ 2 Discs ] [E]
+        "SLUS-00421", // Resident Evil 2 - [ 2 Discs ] [E] (Disc 1)
         "SLUS-00422", // Breath Of Fire Iii [E]
-        "SLUS-00423", // Street Fighter Collection - [ 2 Discs ] [E]
-        "SLUS-00431", // Command & Conquer - Red Alert - [ 2 Discs ] [E]
+        "SLUS-00423", // Street Fighter Collection - [ 2 Discs ] [E] (Disc 1)
+        "SLUS-00431", // Command & Conquer - Red Alert - [ 2 Discs ] [E] (Disc 1)
         "SLUS-00433", // Fighting Force [E]
         "SLUS-00435", // Ninja - Shadow Of Darkness [E]
         "SLUS-00437", // Tomb Raider Ii [E]
@@ -3896,7 +3896,7 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00481", // Point Blank [E]
         "SLUS-00482", // Raystorm [E]
         "SLUS-00484", // Broken Sword - The Shadow Of The Templars [E]
-        "SLUS-00485", // Command & Conquer - Red Alert - [ 2 Discs ] [E]
+        "SLUS-00485", // Command & Conquer - Red Alert - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00486", // Poy Poy [E]
         "SLUS-00488", // Bravo Air Race [E]
         "SLUS-00492", // Nba Fastbreak '98 [E]
@@ -3920,7 +3920,7 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00528", // Nhl Powerplay 98 [E][F][G]
         "SLUS-00533", // Felony 11-79 [E]
         "SLUS-00534", // Ray Tracers [E]
-        "SLUS-00535", // Riven - The Sequel To Myst - [ 5 Discs ] [E]
+        "SLUS-00535", // Riven - The Sequel To Myst - [ 5 Discs ] [E] (Disc 1)
         "SLUS-00540", // Ridge Racer [Greatest Hits] [E]
         "SLUS-00541", // Excalibur 2555 A.D. [E]
         "SLUS-00548", // Street Fighter Ex Plus Alpha [E]
@@ -3929,27 +3929,27 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00551", // Resident Evil - Director's Cut - [ 2 Discs ] [E]
         "SLUS-00552", // Ghost In The Shell [E]
         "SLUS-00553", // Alundra [E]
-        "SLUS-00555", // Golden Nugget - [ 2 Discs ] [E]
+        "SLUS-00555", // Golden Nugget - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00557", // Lode Runner [E]
         "SLUS-00558", // Shipwreckers! [E]
         "SLUS-00559", // Micro Machines V3 [E]
         "SLUS-00560", // Tactics Ogre - Let Us Cling Together [E]
         "SLUS-00561", // Megaman X4 [E]
         "SLUS-00562", // Star Wars - Master Of Teräs Käsi [E]
-        "SLUS-00563", // Riven - The Sequel To Myst - [ 5 Discs ] [E]
-        "SLUS-00564", // Riven - The Sequel To Myst - [ 5 Discs ] [E]
-        "SLUS-00565", // Riven - The Sequel To Myst - [ 5 Discs ] [E]
+        "SLUS-00563", // Riven - The Sequel To Myst - [ 5 Discs ] [E] (Disc 2)
+        "SLUS-00564", // Riven - The Sequel To Myst - [ 5 Discs ] [E] (Disc 3)
+        "SLUS-00565", // Riven - The Sequel To Myst - [ 5 Discs ] [E] (Disc 4)
         "SLUS-00566", // Ian Livingstone's Deathtrap Dungeon [E]
         "SLUS-00568", // Monster Rancher [E]
         "SLUS-00571", // Brunswick Circuit Pro Bowling [E]
         "SLUS-00578", // Pandemonium! 2 [E]
         "SLUS-00579", // Punky Skunk [E]
-        "SLUS-00580", // Riven - The Sequel To Myst - [ 5 Discs ] [E]
+        "SLUS-00580", // Riven - The Sequel To Myst - [ 5 Discs ] [E] (Disc 5)
         "SLUS-00582", // Nightmare Creatures [E]
-        "SLUS-00584", // Street Fighter Collection - [ 2 Discs ] [E]
+        "SLUS-00584", // Street Fighter Collection - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00585", // Klonoa - Door To Phantomile [E]
         "SLUS-00590", // Need For Speed - V-Rally [E]
-        "SLUS-00592", // Resident Evil 2 - [ 2 Discs ] [E]
+        "SLUS-00592", // Resident Evil 2 - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00595", // Master Of Monsters - Disciples Of Gaia [E]
         "SLUS-00596", // Tennis Arena [E]
         "SLUS-00597", // The Granstream Saga [E]
@@ -3969,19 +3969,19 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00639", // Pro Pinball - Timeshock! [E]
         "SLUS-00640", // Rpg Maker [E]
         "SLUS-00641", // Fighter Maker [E]
-        "SLUS-00664", // Xenogears - [ 2 Discs ] [E]
-        "SLUS-00665", // Command & Conquer - Red Alert - Retaliation - [ 2 Discs ] [E]
-        "SLUS-00667", // Command & Conquer - Red Alert - Retaliation - [ 2 Discs ] [E]
-        "SLUS-00669", // Xenogears - [ 2 Discs ] [E]
+        "SLUS-00664", // Xenogears - [ 2 Discs ] [E] (Disc 1)
+        "SLUS-00665", // Command & Conquer - Red Alert - Retaliation - [ 2 Discs ] [E] (Disc 1)
+        "SLUS-00667", // Command & Conquer - Red Alert - Retaliation - [ 2 Discs ] [E] (Disc 2)
+        "SLUS-00669", // Xenogears - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00678", // Bottom Of The Ninth '99 [E]
         "SLUS-00687", // Brigandine - The Legend Of Forsena [E]
-        "SLUS-00696", // Heart Of Darkness - [ 2 Discs ] [E]
+        "SLUS-00696", // Heart Of Darkness - [ 2 Discs ] [E] (Disc 1)
         "SLUS-00706", // Tenchu - Stealth Assassins [E]
         "SLUS-00719", // Lucky Luke [E]
         "SLUS-00723", // Spice World [E]
         "SLUS-00725", // Bust-A-Move '99 [E]
         "SLUS-00737", // Knockout Kings [E]
-        "SLUS-00741", // Heart Of Darkness - [ 2 Discs ] [E]
+        "SLUS-00741", // Heart Of Darkness - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00751", // Eggs Of Steel - Charlie's Eggcellent Adventure [E]
         "SLUS-00753", // R-Types [E]
         "SLUS-00764", // Nectaris - Military Madness [E]
@@ -3992,18 +3992,18 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00804", // No One Can Stop Mr. Domino [E]
         "SLUS-00855", // Evil Zone [E]
         "SLUS-00877", // R-Type Delta [E]
-        "SLUS-00879", // Final Fantasy Anthology - [ 2 Discs ] [E]
-        "SLUS-00900", // Final Fantasy Anthology - [ 2 Discs ] [E]
+        "SLUS-00879", // Final Fantasy Anthology - [ 2 Discs ] [E] (Disc 1)
+        "SLUS-00900", // Final Fantasy Anthology - [ 2 Discs ] [E] (Disc 2)
         "SLUS-00918", // Romance Of The Three Kingdoms Vi - Awakening Of The Dragon [E]
         "SLUS-00930", // Monkey Magic [E]
         "SLUS-00940", // Vandal Hearts Ii [E]
         "SLUS-00958", // Suikoden Ii [E]
         "SLUS-00981", // Barbie Race & Ride [E]
         "SLUS-01032", // Digimon World [E]
-        "SLUS-01051", // Koudelka - [ 4 Discs ] [E]
-        "SLUS-01100", // Koudelka - [ 4 Discs ] [E]
-        "SLUS-01101", // Koudelka - [ 4 Discs ] [E]
-        "SLUS-01102", // Koudelka - [ 4 Discs ] [E]
+        "SLUS-01051", // Koudelka - [ 4 Discs ] [E] (Disc 1)
+        "SLUS-01100", // Koudelka - [ 4 Discs ] [E] (Disc 2)
+        "SLUS-01101", // Koudelka - [ 4 Discs ] [E] (Disc 3)
+        "SLUS-01102", // Koudelka - [ 4 Discs ] [E] (Disc 4)
         "SLUS-01105", // Street Fighter Ex 2 Plus [E]
         "SLUS-01126", // Mortal Kombat 3 [E]
         "SLUS-01193", // Digimon World 2 [E]
@@ -4012,8 +4012,8 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-01307", // Puzzle - Star Sweep [E]
         "SLUS-01323", // Armored Core [Reprint] [E]
         "SLUS-01333", // Board Game - Top Shop [E]
-        "SLUS-01360", // Final Fantasy Chronicles - [ 2 Discs ] [E]
-        "SLUS-01363", // Final Fantasy Chronicles - [ 2 Discs ] [E]
+        "SLUS-01360", // Final Fantasy Chronicles - [ 2 Discs ] [E] (Disc 1)
+        "SLUS-01363", // Final Fantasy Chronicles - [ 2 Discs ] [E] (Disc 2)
         "SLUS-01366", // Kiss Pinball [E]
         "SLUS-01400", // Chess [E]
         "SLUS-01409", // Pipe Dreams 3D [E]

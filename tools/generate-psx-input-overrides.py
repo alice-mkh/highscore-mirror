@@ -375,11 +375,16 @@ analog_discs = []
 standard_discs = []
 
 for set in sets:
-    for disc in set.discs:
+    for i, disc in enumerate(set.discs):
+        if len(set.discs) == 1:
+            title = set.title
+        else:
+            title = '{} (Disc {})'.format(set.title, i + 1)
+
         if set.analog_controller and not set.standard_controller:
-            analog_discs.append((disc, set.title))
+            analog_discs.append((disc, title))
         elif set.standard_controller and not set.analog_controller:
-            standard_discs.append((disc, set.title))
+            standard_discs.append((disc, title))
 
 analog_discs = sorted(analog_discs, key=lambda x: x[0])
 standard_discs = sorted(standard_discs, key=lambda x: x[0])
