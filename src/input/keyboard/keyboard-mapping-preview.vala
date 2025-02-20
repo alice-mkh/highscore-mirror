@@ -113,6 +113,7 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     private void add_control (Control control, PlatformKeyboardMapping? mapping) {
         switch (control.get_control_type ()) {
             case BUTTON:
+            case TRIGGER:
                 add_control_with_qualifier (control, null, mapping);
                 break;
             case DPAD:

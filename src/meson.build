@@ -78,6 +78,8 @@ highscore_sources = [
   'input/stick-control.vala',
   'input/stick-handler.vala',
   'input/touch-detector.vala',
+  'input/trigger-control.vala',
+  'input/trigger-handler.vala',
 
   'library/cover-loader.vala',
   'library/database.vala',

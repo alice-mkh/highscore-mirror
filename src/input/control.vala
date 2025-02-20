@@ -5,6 +5,7 @@ public abstract class Highscore.Control : Object {
         BUTTON,
         DPAD,
         STICK,
+        TRIGGER,
         POINTER,
         ROTARY;
 
@@ -15,6 +16,8 @@ public abstract class Highscore.Control : Object {
                 return DPAD;
             if (str == "stick")
                 return STICK;
+            if (str == "trigger")
+                return TRIGGER;
             if (str == "pointer")
                 return POINTER;
             if (str == "rotary")

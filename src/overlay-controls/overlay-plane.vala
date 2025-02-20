@@ -59,6 +59,7 @@ public class Highscore.OverlayPlane : Gtk.Widget {
 
             switch (data.type) {
                 case BUTTON:
+                case TRIGGER:
                     control = create_button (data);
                     break;
                 case DPAD:
@@ -68,7 +69,7 @@ public class Highscore.OverlayPlane : Gtk.Widget {
                     control = create_stick (data);
                     break;
                 case ROTARY:
-                    assert_not_reached ();
+                case POINTER:
                 default:
                     assert_not_reached ();
             }

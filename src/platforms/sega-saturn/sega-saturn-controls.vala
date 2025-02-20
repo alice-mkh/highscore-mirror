@@ -114,12 +114,12 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
             null
         );
 
-        var l_trigger = new ButtonControl ("l", _("Left Trigger"));
-        l_trigger.activate.connect (l_trigger_cb);
+        var l_trigger = new TriggerControl ("l", _("Left Trigger"));
+        l_trigger.moved.connect (l_trigger_moved_cb);
         controller.add_control ("triggers", l_trigger);
 
-        var r_trigger = new ButtonControl ("r", _("Right Trigger"));
-        r_trigger.activate.connect (r_trigger_cb);
+        var r_trigger = new TriggerControl ("r", _("Right Trigger"));
+        r_trigger.moved.connect (r_trigger_moved_cb);
         controller.add_control ("triggers", r_trigger);
 
         ControlHelpers.add_buttons (
@@ -173,22 +173,22 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
         });
     }
 
-    private static void l_trigger_cb (Runner runner, uint player, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->saturn.pad_left_trigger[player] = pressed ? 1.0 : 0.0;
-        });
-    }
-
-    private static void r_trigger_cb (Runner runner, uint player, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->saturn.pad_right_trigger[player] = pressed ? 1.0 : 0.0;
-        });
-    }
-
     private static void stick_moved_cb (Runner runner, uint player, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             state->saturn.pad_stick_x[player] = x;
             state->saturn.pad_stick_y[player] = y;
+        });
+    }
+
+    private static void l_trigger_moved_cb (Runner runner, uint player, double pressure) {
+        runner.input_buffer.modify_input_state (state => {
+            state->saturn.pad_left_trigger[player] = pressure;
+        });
+    }
+
+    private static void r_trigger_moved_cb (Runner runner, uint player, double pressure) {
+        runner.input_buffer.modify_input_state (state => {
+            state->saturn.pad_right_trigger[player] = pressure;
         });
     }
 }

@@ -39,6 +39,8 @@ public abstract class Highscore.ControlHandler {
                 return new DpadHandler (runner, player, control);
             case STICK:
                 return new StickHandler (runner, player, control);
+            case TRIGGER:
+                return new TriggerHandler (runner, player, control);
             case POINTER:
                 return new PointerHandler (runner, player, control);
             case ROTARY:
