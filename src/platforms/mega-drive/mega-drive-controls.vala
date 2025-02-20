@@ -85,6 +85,7 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed, "menu",
+            "mode",  _("Mode Button"),  Hs.MegaDriveButton.MODE,
             "start", _("Start Button"), Hs.MegaDriveButton.START,
             null
         );
@@ -100,6 +101,7 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
         kbd_mapping.map (Linux.Input.KEY_Q,         "x");
         kbd_mapping.map (Linux.Input.KEY_W,         "y");
         kbd_mapping.map (Linux.Input.KEY_E,         "z");
+        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "mode");
         kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
         controller.default_keyboard_mapping = kbd_mapping;
 
@@ -111,6 +113,7 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
         gamepad_mapping.map_button (NORTH,  "z");
         gamepad_mapping.map_button (L,      "x");
         gamepad_mapping.map_button (R,      "y");
+        gamepad_mapping.map_button (SELECT, "mode");
         gamepad_mapping.map_button (START,  "start");
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;

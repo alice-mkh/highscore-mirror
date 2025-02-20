@@ -30,7 +30,7 @@ Planes=left;right;
 [Plane left]
 XAlign=0.0
 YAlign=0.7
-Controls=dpad;
+Controls=dpad;mode;
 
 [Plane right]
 XAlign=1.0
@@ -48,7 +48,7 @@ Planes=left-notch;right-notch;
 [Plane left-notch]
 XAlign=0.0
 YAlign=0.7
-Controls=dpad;
+Controls=dpad;mode;
 
 [Plane right-notch]
 XAlign=1.0
@@ -66,7 +66,7 @@ Suffix=-portrait
 
 [Plane portrait:bottom]
 YAlign=1.0
-Controls=dpad;a;b;c;x;y;z;start;
+Controls=dpad;a;b;c;x;y;z;mode;start;
 
 
 
@@ -80,7 +80,7 @@ Suffix=-portrait
 
 [Plane bottom-tall]
 YAlign=1.0
-Controls=dpad;a;b;c;x;y;z;start;
+Controls=dpad;a;b;c;x;y;z;mode;start;
 
 
 
@@ -95,7 +95,7 @@ Suffix=-wide
 [Plane portrait-large:bottom]
 YAlign=1.0
 MinScale=0.5
-Controls=dpad;a;b;c;x;y;z;start;
+Controls=dpad;a;b;c;x;y;z;mode;start;
 
 
 
@@ -110,7 +110,7 @@ Suffix=-wide
 [Plane bottom-short]
 YAlign=1.0
 MinScale=0.5
-Controls=dpad;a;b;c;x;y;z;start;
+Controls=dpad;a;b;c;x;y;z;mode;start;
 
 
 
@@ -124,7 +124,7 @@ Planes=left;right;
 XAlign=0.0
 YAlign=1.0
 MaxScale=1.6
-Controls=dpad;
+Controls=dpad;mode;
 
 [Plane landscape-large:right]
 XAlign=1.0
