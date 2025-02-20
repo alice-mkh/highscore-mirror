@@ -592,7 +592,8 @@ public class Highscore.PlayerHandler {
         for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
             var handler = data.direction_handlers[i];
 
-            handler.stick_moved (stick, x, y);
+            if (handler != null)
+                handler.stick_moved (stick, x, y);
         }
     }
 

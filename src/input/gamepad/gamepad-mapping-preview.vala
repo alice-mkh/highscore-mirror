@@ -342,6 +342,9 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
     private string? get_control_name (PlatformController controller, string id_with_qualifier) {
         var parts = id_with_qualifier.split (":");
 
+        if (parts[0] == null)
+            return null;
+
         var control = controller.get_control (parts[0]);
         if (control == null)
             return null;
