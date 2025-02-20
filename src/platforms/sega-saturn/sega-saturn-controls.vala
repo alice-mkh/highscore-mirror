@@ -75,12 +75,120 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
         controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);
+
+        controller = new PlatformController (
+            "sega-saturn-3d-pad",
+            _("3D Control Pad"),
+            "platform-sega-saturn-3d-pad-symbolic"
+        );
+
+        controller.add_sections (
+            "dpad", "stick", "face-buttons", "face-buttons-xyz",
+            "triggers", "menu", null
+        );
+
+        var stick = new StickControl ("stick", _("3D Directional Pad"));
+        stick.moved.connect (stick_moved_cb);
+        controller.add_control ("stick", stick);
+
+        ControlHelpers.add_dpad (
+            controller, set_pressed,
+            "dpad", _("Directional Pad"),
+            Hs.SegaSaturnButton.UP,
+            Hs.SegaSaturnButton.DOWN,
+            Hs.SegaSaturnButton.LEFT,
+            Hs.SegaSaturnButton.RIGHT
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "face-buttons",
+            "a", _("Button A"), Hs.SegaSaturnButton.A,
+            "b", _("Button B"), Hs.SegaSaturnButton.B,
+            "c", _("Button C"), Hs.SegaSaturnButton.C,
+            null
+        );
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "face-buttons-xyz",
+            "x", _("Button X"), Hs.SegaSaturnButton.X,
+            "y", _("Button Y"), Hs.SegaSaturnButton.Y,
+            "z", _("Button Z"), Hs.SegaSaturnButton.Z,
+            null
+        );
+
+        var l_trigger = new ButtonControl ("l", _("Left Trigger"));
+        l_trigger.activate.connect (l_trigger_cb);
+        controller.add_control ("triggers", l_trigger);
+
+        var r_trigger = new ButtonControl ("r", _("Right Trigger"));
+        r_trigger.activate.connect (r_trigger_cb);
+        controller.add_control ("triggers", r_trigger);
+
+        ControlHelpers.add_buttons (
+            controller, set_pressed, "menu",
+            "start", _("Start Button"), Hs.SegaSaturnButton.START,
+            null
+        );
+
+        kbd_mapping = new PlatformKeyboardMapping ();
+        kbd_mapping.map (Linux.Input.KEY_UP,    "stick:up");
+        kbd_mapping.map (Linux.Input.KEY_DOWN,  "stick:down");
+        kbd_mapping.map (Linux.Input.KEY_LEFT,  "stick:left");
+        kbd_mapping.map (Linux.Input.KEY_RIGHT, "stick:right");
+        kbd_mapping.map (Linux.Input.KEY_I,     "dpad:up");
+        kbd_mapping.map (Linux.Input.KEY_K,     "dpad:down");
+        kbd_mapping.map (Linux.Input.KEY_J,     "dpad:left");
+        kbd_mapping.map (Linux.Input.KEY_L,     "dpad:right");
+        kbd_mapping.map (Linux.Input.KEY_A,     "a");
+        kbd_mapping.map (Linux.Input.KEY_S,     "b");
+        kbd_mapping.map (Linux.Input.KEY_D,     "c");
+        kbd_mapping.map (Linux.Input.KEY_Q,     "x");
+        kbd_mapping.map (Linux.Input.KEY_W,     "y");
+        kbd_mapping.map (Linux.Input.KEY_E,     "z");
+        kbd_mapping.map (Linux.Input.KEY_Z,     "l");
+        kbd_mapping.map (Linux.Input.KEY_X,     "r");
+        kbd_mapping.map (Linux.Input.KEY_ENTER, "start");
+        controller.default_keyboard_mapping = kbd_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad   ("dpad");
+        gamepad_mapping.map_button (WEST,   "a");
+        gamepad_mapping.map_button (SOUTH,  "b");
+        gamepad_mapping.map_button (EAST,   "c");
+        gamepad_mapping.map_button (NORTH,  "z");
+        gamepad_mapping.map_button (L,      "x");
+        gamepad_mapping.map_button (R,      "y");
+        gamepad_mapping.map_button (L2,     "l");
+        gamepad_mapping.map_button (R2,     "r");
+        gamepad_mapping.map_button (START,  "start");
+        gamepad_mapping.map_stick  (LEFT,   "stick");
+        controller.default_gamepad_mapping = gamepad_mapping;
+
+        add_controller (controller);
+
         default_controller = "sega-saturn";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->saturn.pad_buttons[player], button, pressed);
+        });
+    }
+
+    private static void l_trigger_cb (Runner runner, uint player, bool pressed) {
+        runner.input_buffer.modify_input_state (state => {
+            state->saturn.pad_left_trigger[player] = pressed ? 1.0 : 0.0;
+        });
+    }
+
+    private static void r_trigger_cb (Runner runner, uint player, bool pressed) {
+        runner.input_buffer.modify_input_state (state => {
+            state->saturn.pad_right_trigger[player] = pressed ? 1.0 : 0.0;
+        });
+    }
+
+    private static void stick_moved_cb (Runner runner, uint player, double x, double y) {
+        runner.input_buffer.modify_input_state (state => {
+            state->saturn.pad_stick_x[player] = x;
+            state->saturn.pad_stick_y[player] = y;
         });
     }
 }

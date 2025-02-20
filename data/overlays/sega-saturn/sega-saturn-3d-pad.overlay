@@ -1,0 +1,147 @@
+[Metadata]
+Name=Sega Saturn (3D Control Pad)
+Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
+
+[Control a]
+Hitbox=round
+
+[Control b]
+Hitbox=round
+
+[Control c]
+Hitbox=round
+
+[Control x]
+Hitbox=round
+
+[Control y]
+Hitbox=round
+
+[Control z]
+Hitbox=round
+
+[Control start]
+Hitbox=round
+
+
+
+# Phones (Landscape, e.g. 720x360)
+[Layout landscape]
+Path=sega-saturn-3d-pad.svg
+Planes=left;right;
+
+[Plane left]
+XAlign=0.0
+YAlign=0.5
+MinScale=0.8
+Controls=l;stick;dpad;
+Decorations=stick-base;
+
+[Plane right]
+XAlign=1.0
+YAlign=0.5
+MinScale=0.8
+Controls=r;a;b;c;x;y;z;start;
+
+
+
+# Phones with notch (Landscape, e.g. 760x360)
+[Layout landscape-notch]
+Condition=min-width: 730px
+Path=sega-saturn-3d-pad.svg
+Planes=left-notch;right-notch;
+
+[Plane left-notch]
+XAlign=0.0
+YAlign=0.5
+MinScale=0.8
+Controls=l;stick;dpad;
+Decorations=stick-base;
+
+[Plane right-notch]
+XAlign=1.0
+YAlign=0.5
+MinScale=0.8
+Controls=r;a;b;c;x;y;z;start;
+
+
+# Phones (portrait, e.g. 360x720)
+[Layout portrait]
+Condition=min-height: 400px and max-aspect-ratio: 3/4
+Path=sega-saturn-3d-pad.svg
+Planes=bottom;
+BottomInsetPlane=bottom
+Suffix=-portrait
+
+[Plane portrait:bottom]
+YAlign=1.0
+Controls=l;r;stick;dpad;a;b;c;x;y;z;start;
+Decorations=stick-base;
+
+
+
+# Phones with notch (portrait, e.g. 360x760)
+[Layout portrait-tall]
+Condition=min-height: 400px and max-aspect-ratio: 360/650
+Path=sega-saturn-3d-pad.svg
+Planes=bottom-tall;
+BottomInsetPlane=bottom-tall
+Suffix=-portrait
+
+[Plane bottom-tall]
+YAlign=1.0
+Controls=l;r;stick;dpad;a;b;c;x;y;z;start;
+Decorations=stick-base;
+
+
+
+# 16:10 tablets (portrait)
+[Layout portrait-large]
+Condition=min-height: 400px and min-width: 500px and min-aspect-ratio: 9/16
+Path=sega-saturn-3d-pad.svg
+Planes=bottom;
+BottomInsetPlane=bottom
+Suffix=-wide
+
+[Plane portrait-large:bottom]
+YAlign=1.0
+MinScale=0.5
+Controls=l;r;stick;dpad;a;b;c;x;y;z;start;
+Decorations=stick-base;
+
+
+
+# 4:3 tablets (portrait)
+[Layout portrait-large-short]
+Condition=min-height: 400px and min-width: 500px and min-aspect-ratio: 3/4
+Path=sega-saturn-3d-pad.svg
+Planes=bottom-short;
+BottomInsetPlane=bottom-short
+Suffix=-wide
+
+[Plane bottom-short]
+YAlign=1.0
+MinScale=0.5
+Controls=l;r;stick;dpad;a;b;c;x;y;z;start;
+Decorations=stick-base;
+
+
+
+# Tablets (Landscape)
+[Layout landscape-large]
+Condition=min-height: 400px and min-width: 600px and min-aspect-ratio: 4/3
+Path=sega-saturn-3d-pad.svg
+Planes=left;right;
+
+[Plane landscape-large:left]
+XAlign=0.0
+YAlign=1.0
+MaxScale=1.6
+Controls=l;stick;dpad;
+Decorations=stick-base;
+
+[Plane landscape-large:right]
+XAlign=1.0
+YAlign=1.0
+MaxScale=1.6
+Controls=r;a;b;c;x;y;z;start;

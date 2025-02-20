@@ -7,6 +7,11 @@ public class Highscore.SegaSaturn.Server : PlatformServer {
         return saturn_core.get_players ();
     }
 
+    public async void set_controller (uint player, Hs.SegaSaturnController controller) throws Error {
+        var saturn_core = core as Hs.SegaSaturnCore;
+        saturn_core.set_controller (player, controller);
+    }
+
     public async void set_bios_path (Hs.SegaSaturnBios bios, string path) throws Error {
         var saturn_core = core as Hs.SegaSaturnCore;
         saturn_core.set_bios_path (bios, path);

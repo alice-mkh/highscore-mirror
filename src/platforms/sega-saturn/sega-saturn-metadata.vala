@@ -34,4 +34,8 @@ public class Highscore.SegaSaturn.Metadata : Object, GameMetadata {
         devices = variant.get_child_value (2).get_bytestring ();
         title = variant.get_child_value (3).get_bytestring ();
     }
+
+    public bool supports_3d_control_pad () {
+        return devices.contains ("A");
+    }
 }
