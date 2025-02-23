@@ -68,11 +68,15 @@ namespace Highscore.DebugInfo {
         var adw = "%u.%u.%u".printf (
             Adw.MAJOR_VERSION, Adw.MINOR_VERSION, Adw.MICRO_VERSION
         );
+        var manette = "%u.%u.%u".printf (
+            Manette.MAJOR_VERSION, Manette.MINOR_VERSION, Manette.MICRO_VERSION
+        );
 
         builder.append ("Compiled against:\n");
         builder.append (@"- GLib: $glib\n");
         builder.append (@"- GTK: $gtk\n");
         builder.append (@"- libadwaita: $adw\n");
+        builder.append (@"- libmanette: $manette\n");
     }
 
     private void append_runtime_deps (StringBuilder builder) {
@@ -89,11 +93,17 @@ namespace Highscore.DebugInfo {
             Adw.get_minor_version (),
             Adw.get_micro_version ()
         );
+        var manette = "%u.%u.%u".printf (
+            Manette.get_major_version (),
+            Manette.get_minor_version (),
+            Manette.get_micro_version ()
+        );
 
         builder.append ("Running against:\n");
         builder.append (@"- GLib: $glib\n");
         builder.append (@"- GTK: $gtk\n");
         builder.append (@"- libadwaita: $adw\n");
+        builder.append (@"- libmanette: $manette\n");
     }
 
     private void append_gtk (StringBuilder builder) {
