@@ -169,8 +169,8 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         global_controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_button (L2, "swap-screens");
-        gamepad_mapping.map_button (R2, "toggle-mic");
+        gamepad_mapping.map_trigger (LEFT,  "swap-screens");
+        gamepad_mapping.map_trigger (RIGHT, "toggle-mic");
         global_controller.default_gamepad_mapping = gamepad_mapping;
     }
 

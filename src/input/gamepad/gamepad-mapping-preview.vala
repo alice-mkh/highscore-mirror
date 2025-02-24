@@ -109,9 +109,9 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
     private string[] get_possible_controls () {
         switch (section_type) {
             case TOP_LEFT:
-                return { Gamepad.Button.L2.get_id (), Gamepad.Button.L.get_id () };
+                return { Gamepad.Trigger.LEFT.get_id (), Gamepad.Button.L.get_id () };
             case TOP_RIGHT:
-                return { Gamepad.Button.R2.get_id (), Gamepad.Button.R.get_id () };
+                return { Gamepad.Trigger.RIGHT.get_id (), Gamepad.Button.R.get_id () };
             case SYSTEM_TOP_LEFT:
                 return get_system_controls (TOP_LEFT);
             case SYSTEM_TOP_RIGHT:
@@ -197,11 +197,11 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
 
         switch (section_type) {
             case TOP_LEFT:
-                try_add_button (L2);
+                try_add_trigger (LEFT);
                 try_add_button (L);
                 break;
             case TOP_RIGHT:
-                try_add_button (R2);
+                try_add_trigger (RIGHT);
                 try_add_button (R);
                 break;
             case SYSTEM_TOP_LEFT:
@@ -468,6 +468,47 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
         try_add_button (SOUTH);
     }
 
+    private void try_add_trigger (Gamepad.Trigger trigger) {
+        if (!gamepad.has_trigger (trigger))
+            return;
+
+        string? mapped_name = null;
+
+        foreach (var layer in layers) {
+            if (!layer.active)
+                continue;
+
+            string? id = layer.mapping.get_mapping_for_trigger (trigger);
+            if (id != null) {
+                mapped_name = get_control_name (controller, id);
+                break;
+            }
+        }
+
+        if (mapped_name == null && mapping != null) {
+            string? id = mapping.get_mapping_for_trigger (trigger);
+            if (id != null)
+                mapped_name = get_control_name (controller, id);
+
+            if (mapped_name == null)
+                mapped_name = mapping.get_layer_name_for_trigger (trigger);
+        }
+
+        if (mapped_name == null && global_mapping != null) {
+            string? id = global_mapping.get_mapping_for_trigger (trigger);
+            if (id != null)
+                mapped_name = get_control_name (global_controller, id);
+
+            if (mapped_name == null)
+                mapped_name = global_mapping.get_layer_name_for_trigger (trigger);
+        }
+
+        var icon_name = gamepad_type.get_trigger_icon_name (trigger);
+        var name = gamepad_type.get_trigger_name (trigger);
+
+        add_control (icon_name, name, mapped_name);
+    }
+
     private void try_add_stick (Gamepad.Stick stick) {
         heading.label = gamepad_type.get_stick_name (stick);
         heading.visible = true;
@@ -611,12 +652,14 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
 
     private class LayerData {
         public PlatformGamepadMapping mapping;
-        public Gamepad.Button button;
+        public Gamepad.Button? button;
+        public Gamepad.Trigger? trigger;
         public bool active;
 
-        public LayerData (PlatformGamepadMapping mapping, Gamepad.Button button) {
+        public LayerData (PlatformGamepadMapping mapping, Gamepad.Button? button, Gamepad.Trigger? trigger) {
             this.mapping = mapping;
             this.button = button;
+            this.trigger = trigger;
         }
     }
 
@@ -666,6 +709,7 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
 
         gamepad.button_pressed.connect (button_pressed_cb);
         gamepad.button_released.connect (button_released_cb);
+        gamepad.trigger_moved.connect (trigger_moved_cb);
 
         update_layers ();
         update_ui ();
@@ -674,6 +718,7 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
     ~GamepadMappingPreview () {
         gamepad.button_pressed.disconnect (button_pressed_cb);
         gamepad.button_released.disconnect (button_released_cb);
+        gamepad.trigger_moved.disconnect (trigger_moved_cb);
     }
 
     static construct {
@@ -705,9 +750,15 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
 
         if (mapping != null) {
             foreach (var l in mapping.list_layers ()) {
-                var layer_data = new LayerData (l.mapping, l.button);
+                var layer_data = new LayerData (l.mapping, l.button, l.trigger);
 
-                layer_data.active = gamepad.get_button_pressed (l.button);
+                if (l.button != null)
+                    layer_data.active |= gamepad.get_button_pressed (l.button);
+
+                if (l.trigger != null) {
+                    double pressure = gamepad.get_trigger_pressure (l.trigger);
+                    layer_data.active |= pressure > PlayerHandler.TRIGGER_THRESHOLD;
+                }
 
                 if (layer_data.active)
                     active_layers += layers.length;
@@ -719,9 +770,15 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
 
         if (global_mapping != null) {
             foreach (var l in global_mapping.list_layers ()) {
-                var layer_data = new LayerData (l.mapping, l.button);
+                var layer_data = new LayerData (l.mapping, l.button, l.trigger);
 
-                layer_data.active = gamepad.get_button_pressed (l.button);
+                if (l.button != null)
+                    layer_data.active |= gamepad.get_button_pressed (l.button);
+
+                if (l.trigger != null) {
+                    double pressure = gamepad.get_trigger_pressure (l.trigger);
+                    layer_data.active |= pressure > PlayerHandler.TRIGGER_THRESHOLD;
+                }
 
                 if (layer_data.active)
                     active_layers += layers.length;
@@ -853,6 +910,43 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
             dimmed_controls += button.get_id ();
         }
 
+        foreach (var trigger in Gamepad.Trigger.all ()) {
+            if (mapping != null) {
+                if (mapping.get_mapping_for_trigger (trigger) != null)
+                    continue;
+
+                if (mapping.get_layer_for_trigger (trigger) != null)
+                    continue;
+            }
+
+            if (global_mapping != null) {
+                if (global_mapping.get_mapping_for_trigger (trigger) != null)
+                    continue;
+
+                if (global_mapping.get_layer_for_trigger (trigger) != null)
+                    continue;
+            }
+
+            bool found_trigger = false;
+
+            for (int i = layers.length - 1; i >= 0; i--) {
+                var layer = layers[i];
+
+                if (!layer.active)
+                    continue;
+
+                if (layer.mapping.get_mapping_for_trigger (trigger) != null) {
+                    found_trigger = true;
+                    break;
+                }
+            }
+
+            if (found_trigger)
+                continue;
+
+            dimmed_controls += trigger.get_id ();
+        }
+
         foreach (var stick in Gamepad.Stick.all ()) {
             if (mapping != null && mapping.get_mapping_for_stick (stick) != null)
                 continue;
@@ -896,6 +990,19 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         return null;
     }
 
+    private LayerData? find_layer_for_trigger (Gamepad.Trigger trigger, out int index) {
+        for (int i = 0; i < layers.length; i++) {
+            var layer = layers[i];
+            if (layer.trigger == trigger) {
+                index = i;
+                return layer;
+            }
+        }
+
+        index = -1;
+        return null;
+    }
+
     private void button_pressed_cb (Gamepad.Button button) {
         int index;
         var layer = find_layer_for_button (button, out index);
@@ -922,5 +1029,25 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
 
         foreach (var section in sections)
             section.set_layer_active (index, false);
+    }
+
+    private void trigger_moved_cb (Gamepad.Trigger trigger) {
+        int index;
+        var layer = find_layer_for_trigger (trigger, out index);
+        if (layer == null)
+            return;
+
+        var pressure = gamepad.get_trigger_pressure (trigger);
+        bool active = pressure > PlayerHandler.TRIGGER_THRESHOLD;
+
+        if (active == layer.active)
+            return;
+
+        layer.active = active;
+
+        update_dimming ();
+
+        foreach (var section in sections)
+            section.set_layer_active (index, layer.active);
     }
 }

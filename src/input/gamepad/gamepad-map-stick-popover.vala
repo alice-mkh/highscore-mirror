@@ -79,19 +79,49 @@ public class Highscore.GamepadMapStickPopover : GamepadMapPopover {
         child = box;
     }
 
-    protected override void gamepad_event_cb (Manette.Event event) {
+    protected override void button_pressed_cb (uint index) {
+        var child = stack.visible_child;
+
+        if (child is GamepadMapButtonSection) {
+            var section = child as GamepadMapButtonSection;
+
+            section.button_pressed_cb (index);
+        }
+    }
+
+    protected override void button_released_cb (uint index) {
+        var child = stack.visible_child;
+
+        if (child is GamepadMapButtonSection) {
+            var section = child as GamepadMapButtonSection;
+
+            section.button_released_cb (index);
+        }
+    }
+
+    protected override void absolute_axis_changed_cb (uint index, double value) {
         var child = stack.visible_child;
 
         if (child is GamepadMapStickSection) {
             var section = child as GamepadMapStickSection;
 
-            section.gamepad_event_cb (event);
+            section.absolute_axis_changed_cb (index, value);
         }
 
         if (child is GamepadMapButtonSection) {
             var section = child as GamepadMapButtonSection;
 
-            section.gamepad_event_cb (event);
+            section.absolute_axis_changed_cb (index, value);
+        }
+    }
+
+    protected override void hat_axis_changed_cb (uint index, int8 value) {
+        var child = stack.visible_child;
+
+        if (child is GamepadMapButtonSection) {
+            var section = child as GamepadMapButtonSection;
+
+            section.hat_axis_changed_cb (index, value);
         }
     }
 }

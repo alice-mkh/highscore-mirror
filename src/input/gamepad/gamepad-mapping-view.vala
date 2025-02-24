@@ -128,6 +128,13 @@ public class Highscore.GamepadMappingView : Adw.Bin {
             show_popover (new GamepadMapDpadPopover (editor, gamepad_type), x, y);
         });
 
+        layout_view.trigger_clicked.connect ((trigger, x, y) => {
+            if (editor == null)
+                return;
+
+            show_popover (new GamepadMapTriggerPopover (editor, gamepad_type, trigger), x, y);
+        });
+
         layout_view.stick_clicked.connect ((stick, x, y) => {
             if (editor == null)
                 return;

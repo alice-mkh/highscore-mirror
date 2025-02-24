@@ -6,23 +6,31 @@ public class Highscore.PlatformGamepadMapping : Object {
         string control;
     }
 
+    public struct Trigger {
+        Gamepad.Trigger trigger;
+        string control;
+    }
+
     public struct Stick {
         Gamepad.Stick stick;
         string control;
     }
 
     public struct Layer {
-        Gamepad.Button button;
+        Gamepad.Button? button;
+        Gamepad.Trigger? trigger;
         string name;
         PlatformGamepadMapping mapping;
     }
 
     private Button[] buttons;
+    private Trigger[] triggers;
     private Stick[] sticks;
     private Layer[] layers;
 
     construct {
         buttons = {};
+        triggers = {};
         sticks = {};
         layers = {};
     }
@@ -38,6 +46,12 @@ public class Highscore.PlatformGamepadMapping : Object {
         map_button (DOWN,  @"$dpad:down");
         map_button (LEFT,  @"$dpad:left");
         map_button (RIGHT, @"$dpad:right");
+    }
+
+    public void map_trigger (Gamepad.Trigger trigger, string control) {
+        Trigger mapping = { trigger, control };
+
+        triggers += mapping;
     }
 
     public void map_stick (Gamepad.Stick stick, string control) {
@@ -65,14 +79,24 @@ public class Highscore.PlatformGamepadMapping : Object {
         sticks += mapping;
     }
 
-    public void add_layer (Gamepad.Button button, string name, PlatformGamepadMapping mapping) {
-        Layer layer = { button, name, mapping };
+    public void add_layer_for_button (Gamepad.Button button, string name, PlatformGamepadMapping mapping) {
+        Layer layer = { button, null, name, mapping };
+
+        layers += layer;
+    }
+
+    public void add_layer_for_trigger (Gamepad.Trigger trigger, string name, PlatformGamepadMapping mapping) {
+        Layer layer = { null, trigger, name, mapping };
 
         layers += layer;
     }
 
     public Button[] list_button_mappings () {
         return buttons;
+    }
+
+    public Trigger[] list_trigger_mappings () {
+        return triggers;
     }
 
     public Stick[] list_stick_mappings () {
@@ -146,6 +170,33 @@ public class Highscore.PlatformGamepadMapping : Object {
         return null;
     }
 
+    public string? get_mapping_for_trigger (Gamepad.Trigger trigger) {
+        foreach (var mapping in triggers) {
+            if (mapping.trigger == trigger)
+                return mapping.control;
+        }
+
+        return null;
+    }
+
+    public PlatformGamepadMapping? get_layer_for_trigger (Gamepad.Trigger trigger) {
+        foreach (var layer in layers) {
+            if (layer.trigger == trigger)
+                return layer.mapping;
+        }
+
+        return null;
+    }
+
+    public string? get_layer_name_for_trigger (Gamepad.Trigger trigger) {
+        foreach (var layer in layers) {
+            if (layer.trigger == trigger)
+                return layer.name;
+        }
+
+        return null;
+    }
+
     public string? get_mapping_for_stick (Gamepad.Stick stick) {
         foreach (var mapping in sticks) {
             if (mapping.stick == stick)
@@ -162,7 +213,6 @@ public class Highscore.PlatformGamepadMapping : Object {
         foreach (var mapping in buttons) {
             if (mapping.button == UP || mapping.button == DOWN ||
                 mapping.button == LEFT || mapping.button == RIGHT) {
-
                 if (get_mapping_for_dpad () != null)
                     return false;
 
@@ -171,6 +221,11 @@ public class Highscore.PlatformGamepadMapping : Object {
             }
 
             if (mapping.button.get_id () == control)
+                return true;
+        }
+
+        foreach (var mapping in triggers) {
+            if (mapping.trigger.get_id () == control)
                 return true;
         }
 

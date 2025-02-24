@@ -21,6 +21,7 @@ public class Highscore.TriggerHandler : ControlHandler {
 
     private Gee.HashSet<int>? pressed_keys;
     private Gee.HashSet<Gamepad.Button>? pressed_buttons;
+    private double triggers[Gamepad.N_TRIGGERS];
     private StickData? sticks[Gamepad.N_STICKS];
     private GenericSet<string>? pressed_touch;
 
@@ -49,6 +50,13 @@ public class Highscore.TriggerHandler : ControlHandler {
                 Gamepad.Button.hash, Gamepad.Button.equal
             );
         }
+
+        return true;
+    }
+
+    public override bool add_trigger (Gamepad.Trigger trigger, string? qualifier) {
+        if (qualifier != null)
+            return false;
 
         return true;
     }
@@ -111,6 +119,12 @@ public class Highscore.TriggerHandler : ControlHandler {
             return;
 
         pressed_buttons.remove (button);
+
+        notify_control ();
+    }
+
+    public override void trigger_moved (Gamepad.Trigger trigger, double pressure) {
+        triggers[trigger] = pressure;
 
         notify_control ();
     }
@@ -184,6 +198,9 @@ public class Highscore.TriggerHandler : ControlHandler {
         }
 
         double pressure = 0.0;
+
+        for (int i = 0; i < Gamepad.N_TRIGGERS; i++)
+            pressure += triggers[i];
 
         for (int i = 0; i < Gamepad.N_STICKS; i++) {
             if (sticks[i] == null)

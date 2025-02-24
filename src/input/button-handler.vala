@@ -1,6 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.ButtonHandler : ControlHandler {
+    private const double TRIGGER_THRESHOLD = 0.8;
     private const double STICK_DEADZONE = 0.5;
     private const double DIAGONAL_AREA = Math.PI / 6;
 
@@ -20,6 +21,7 @@ public class Highscore.ButtonHandler : ControlHandler {
 
     private Gee.HashSet<int>? pressed_keys;
     private Gee.HashSet<Gamepad.Button>? pressed_buttons;
+    private bool active_triggers[Gamepad.N_TRIGGERS];
     private StickData? sticks[Gamepad.N_STICKS];
     private GenericSet<string>? pressed_touch;
 
@@ -48,6 +50,13 @@ public class Highscore.ButtonHandler : ControlHandler {
                 Gamepad.Button.hash, Gamepad.Button.equal
             );
         }
+
+        return true;
+    }
+
+    public override bool add_trigger (Gamepad.Trigger trigger, string? qualifier) {
+        if (qualifier != null)
+            return false;
 
         return true;
     }
@@ -122,6 +131,18 @@ public class Highscore.ButtonHandler : ControlHandler {
             notify_control ();
     }
 
+    public override void trigger_moved (Gamepad.Trigger trigger, double pressure) {
+        bool was_active = active_triggers[trigger];
+        bool active = pressure > TRIGGER_THRESHOLD;
+
+        if (was_active == active)
+            return;
+
+        active_triggers[trigger] = active;
+
+        notify_control ();
+    }
+
     public override void stick_moved (Gamepad.Stick stick, double x, double y) {
         if (sticks[stick] == null)
             return;
@@ -190,6 +211,11 @@ public class Highscore.ButtonHandler : ControlHandler {
     }
 
     private bool is_active () {
+        for (int i = 0; i < Gamepad.N_TRIGGERS; i++) {
+            if (active_triggers[i])
+                return true;
+        }
+
         for (int i = 0; i < Gamepad.N_STICKS; i++) {
             if (sticks[i] == null)
                 continue;

@@ -32,10 +32,7 @@ public class Highscore.GamepadManager : Object {
         foreach (var guid in prev_gamepads)
             gamepads.append (new Gamepad (guid));
 
-        var iterator = monitor.iterate ();
-        Manette.Device device = null;
-
-        while (iterator.next (out device))
+        foreach (var device in monitor.list_devices ())
             add_gamepad (device);
 
         monitor.device_connected.connect (add_gamepad);

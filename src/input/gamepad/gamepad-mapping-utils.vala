@@ -57,6 +57,13 @@ namespace Highscore.GamepadMappingUtils {
             missing += button.get_id ();
         }
 
+        foreach (var trigger in Gamepad.Trigger.all ()) {
+            if (trigger.get_sdl_name () in id_set)
+                continue;
+
+            missing += trigger.get_id ();
+        }
+
         foreach (var stick in Gamepad.Stick.all ()) {
             if (stick.get_x_sdl_name () in id_set ||
                 stick.get_y_sdl_name () in id_set ||

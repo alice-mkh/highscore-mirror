@@ -24,7 +24,19 @@ public class Highscore.GamepadMapButtonPopover : GamepadMapPopover {
         child = section;
     }
 
-    protected override void gamepad_event_cb (Manette.Event event) {
-        section.gamepad_event_cb (event);
+    protected override void button_pressed_cb (uint index) {
+        section.button_pressed_cb (index);
+    }
+
+    protected override void button_released_cb (uint index) {
+        section.button_released_cb (index);
+    }
+
+    protected override void absolute_axis_changed_cb (uint index, double value) {
+        section.absolute_axis_changed_cb (index, value);
+    }
+
+    protected override void hat_axis_changed_cb (uint index, int8 value) {
+        section.hat_axis_changed_cb (index, value);
     }
 }

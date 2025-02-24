@@ -53,59 +53,32 @@ public class Highscore.GamepadMapButtonSection : Adw.Bin {
         this.unset_btn = unset_btn;
     }
 
-    public void gamepad_event_cb (Manette.Event event) {
-        switch (event.get_event_type ()) {
-            case EVENT_BUTTON_RELEASE:
-                editor.map_to_button (
-                    button.get_sdl_name (), event.get_hardware_index ()
-                );
-                unset_btn.visible = true;
-                save_and_close ();
-                break;
+    public void button_pressed_cb (uint index) {
+    }
 
-            case EVENT_ABSOLUTE:
-                uint16 axis, index = event.get_hardware_index ();
-                double value;
-                event.get_absolute (out axis, out value);
+    public void button_released_cb (uint index) {
+        editor.map_to_button (button.get_sdl_name (), index);
+        unset_btn.visible = true;
+        save_and_close ();
+    }
 
-                // Assume shoulder buttons are mapped to the whole axis, other buttons to only a half
-                if (button == L || button == L2 || button == R || button == R2) {
-                    if (value > -DEADZONE)
-                        return;
+    public void absolute_axis_changed_cb (uint index, double value) {
+        if (-DEADZONE < value < DEADZONE)
+            return;
 
-                    editor.map_to_axis (button.get_sdl_name (), index, 0);
-                    unset_btn.visible = true;
-                    save_and_close ();
-                    return;
-                } else {
-                    if (-DEADZONE < value < DEADZONE)
-                        return;
+        editor.map_to_axis (
+            button.get_sdl_name (), index, value > 0 ? 1 : -1
+        );
+        unset_btn.visible = true;
+        save_and_close ();
+    }
 
-                    editor.map_to_axis (
-                        button.get_sdl_name (), index, value > 0 ? 1 : -1
-                    );
-                    unset_btn.visible = true;
-                    save_and_close ();
-                    return;
-                }
+    public void hat_axis_changed_cb (uint index, int8 value) {
+        if (value == 0)
+            return;
 
-            case EVENT_HAT:
-                uint16 axis;
-                int8 value;
-                event.get_hat (out axis, out value);
-
-                if (value == 0)
-                    return;
-
-                editor.map_to_hat (
-                    button.get_sdl_name (), event.get_hardware_index (), value
-                );
-                unset_btn.visible = true;
-                save_and_close ();
-                break;
-
-            default:
-                return;
-        }
+        editor.map_to_hat (button.get_sdl_name (), index, value);
+        unset_btn.visible = true;
+        save_and_close ();
     }
 }

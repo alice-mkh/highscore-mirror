@@ -19,6 +19,10 @@ public class Highscore.PointerHandler : ControlHandler {
         return false;
     }
 
+    public override bool add_trigger (Gamepad.Trigger trigger, string? qualifier) {
+        return false;
+    }
+
     public override bool add_stick (Gamepad.Stick stick, InputDirection? direction, string? qualifier) {
         return false;
     }
@@ -39,6 +43,7 @@ public class Highscore.PointerHandler : ControlHandler {
     public override void key_released (int keycode) {}
     public override void button_pressed (Gamepad.Button button) {}
     public override void button_released (Gamepad.Button button) {}
+    public override void trigger_moved (Gamepad.Trigger trigger, double pressure) {}
     public override void stick_moved (Gamepad.Stick stick, double x, double y) {}
 
     public override void drag_begin (double x, double y) {

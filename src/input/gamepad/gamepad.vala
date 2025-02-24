@@ -3,6 +3,7 @@
 public class Highscore.Gamepad : Object {
     public signal void button_pressed (Button button);
     public signal void button_released (Button button);
+    public signal void trigger_moved (Trigger trigger, double pressure);
     public signal void stick_moved (Stick stick, double x, double y);
 
     public signal void missing_changed ();
@@ -10,20 +11,20 @@ public class Highscore.Gamepad : Object {
     private struct ButtonData {
         string id;
         string sdl_name;
-        int code;
+        Manette.Button button;
     }
 
     public enum Button {
         UP, DOWN, LEFT, RIGHT, NORTH, SOUTH, WEST, EAST,
-        SELECT, START, L, R, L2, R2, L3, R3, L4, R4, L5, R5,
+        SELECT, START, L, R, L3, R3, L4, R4, L5, R5,
         HOME, MISC1, MISC2, MISC3, MISC4, MISC5, MISC6, TOUCHPAD;
 
         public string get_id () {
             return BUTTON_DATA[this].id;
         }
 
-        public int get_code () {
-            return BUTTON_DATA[this].code;
+        public Manette.Button get_button () {
+            return BUTTON_DATA[this].button;
         }
 
         public string get_sdl_name () {
@@ -33,7 +34,7 @@ public class Highscore.Gamepad : Object {
         public static Button[] all () {
             return {
                 UP, DOWN, LEFT, RIGHT, NORTH, SOUTH, WEST, EAST,
-                SELECT, START, L, R, L2, R2, L3, R3, L4, R4, L5, R5,
+                SELECT, START, L, R, L3, R3, L4, R4, L5, R5,
                 HOME, MISC1, MISC2, MISC3, MISC4, MISC5, MISC6, TOUCHPAD,
             };
         }
@@ -48,44 +49,75 @@ public class Highscore.Gamepad : Object {
     }
 
     private const ButtonData[] BUTTON_DATA = {
-        { "up",       "dpup",          Linux.Input.BTN_DPAD_UP },
-        { "down",     "dpdown",        Linux.Input.BTN_DPAD_DOWN },
-        { "left",     "dpleft",        Linux.Input.BTN_DPAD_LEFT },
-        { "right",    "dpright",       Linux.Input.BTN_DPAD_RIGHT },
-        { "north",    "y",             Linux.Input.BTN_NORTH },
-        { "south",    "a",             Linux.Input.BTN_SOUTH },
-        { "west",     "x",             Linux.Input.BTN_WEST },
-        { "east",     "b",             Linux.Input.BTN_EAST },
-        { "select",   "back",          Linux.Input.BTN_SELECT },
-        { "start",    "start",         Linux.Input.BTN_START },
-        { "l",        "leftshoulder",  Linux.Input.BTN_TL },
-        { "r",        "rightshoulder", Linux.Input.BTN_TR },
-        { "l2",       "lefttrigger",   Linux.Input.BTN_TL2 },
-        { "r2",       "righttrigger",  Linux.Input.BTN_TR2 },
-        { "l3",       "leftstick",     Linux.Input.BTN_THUMBL },
-        { "r3",       "rightstick",    Linux.Input.BTN_THUMBR },
-        { "l4",       "paddle2",       Linux.Input.BTN_TRIGGER_HAPPY1 },
-        { "r4",       "paddle1",       Linux.Input.BTN_TRIGGER_HAPPY2 },
-        { "l5",       "paddle4",       Linux.Input.BTN_TRIGGER_HAPPY3 },
-        { "r5",       "paddle3",       Linux.Input.BTN_TRIGGER_HAPPY4 },
-        { "home",     "guide",         Linux.Input.BTN_MODE },
-        { "misc1",    "misc1",         Linux.Input.BTN_TRIGGER_HAPPY5 },
-        { "misc2",    "misc2",         Linux.Input.BTN_TRIGGER_HAPPY6 },
-        { "misc3",    "misc3",         Linux.Input.BTN_TRIGGER_HAPPY7 },
-        { "misc4",    "misc4",         Linux.Input.BTN_TRIGGER_HAPPY8 },
-        { "misc5",    "misc5",         Linux.Input.BTN_TRIGGER_HAPPY9 },
-        { "misc6",    "misc6",         Linux.Input.BTN_TRIGGER_HAPPY10 },
-        { "touchpad", "touchpad",      Linux.Input.BTN_TRIGGER_HAPPY11 },
+        { "up",       "dpup",          DPAD_UP },
+        { "down",     "dpdown",        DPAD_DOWN },
+        { "left",     "dpleft",        DPAD_LEFT },
+        { "right",    "dpright",       DPAD_RIGHT },
+        { "north",    "y",             NORTH },
+        { "south",    "a",             SOUTH },
+        { "west",     "x",             WEST },
+        { "east",     "b",             EAST },
+        { "select",   "back",          SELECT },
+        { "start",    "start",         START },
+        { "l",        "leftshoulder",  LEFT_SHOULDER },
+        { "r",        "rightshoulder", RIGHT_SHOULDER },
+        { "l3",       "leftstick",     LEFT_STICK },
+        { "r3",       "rightstick",    RIGHT_STICK },
+        { "l4",       "paddle2",       LEFT_PADDLE1 },
+        { "r4",       "paddle1",       RIGHT_PADDLE1 },
+        { "l5",       "paddle4",       LEFT_PADDLE2 },
+        { "r5",       "paddle3",       RIGHT_PADDLE2 },
+        { "home",     "guide",         MODE },
+        { "misc1",    "misc1",         MISC1 },
+        { "misc2",    "misc2",         MISC2 },
+        { "misc3",    "misc3",         MISC3 },
+        { "misc4",    "misc4",         MISC4 },
+        { "misc5",    "misc5",         MISC5 },
+        { "misc6",    "misc6",         MISC6 },
+        { "touchpad", "touchpad",      TOUCHPAD },
     };
 
-    public const int N_BUTTONS = 28;
+    public const int N_BUTTONS = 26;
+
+    private struct TriggerData {
+        string id;
+        string sdl_name;
+        Manette.Axis axis;
+    }
+
+    public enum Trigger {
+        LEFT, RIGHT;
+
+        public string get_id () {
+            return TRIGGER_DATA[this].id;
+        }
+
+        public Manette.Axis get_axis () {
+            return TRIGGER_DATA[this].axis;
+        }
+
+        public string get_sdl_name () {
+            return TRIGGER_DATA[this].sdl_name;
+        }
+
+        public static Trigger[] all () {
+            return { LEFT, RIGHT };
+        }
+    }
+
+    private const TriggerData[] TRIGGER_DATA = {
+        { "l2", "lefttrigger",  LEFT_TRIGGER },
+        { "r2", "righttrigger", RIGHT_TRIGGER },
+    };
+
+    public const int N_TRIGGERS = 2;
 
     private struct StickData {
         string id;
         string x_sdl_name;
         string y_sdl_name;
-        int x_code;
-        int y_code;
+        Manette.Axis x_axis;
+        Manette.Axis y_axis;
         Button button;
     }
 
@@ -96,12 +128,12 @@ public class Highscore.Gamepad : Object {
             return STICK_DATA[this].id;
         }
 
-        public int get_x_code () {
-            return STICK_DATA[this].x_code;
+        public Manette.Axis get_x_axis () {
+            return STICK_DATA[this].x_axis;
         }
 
-        public int get_y_code () {
-            return STICK_DATA[this].y_code;
+        public Manette.Axis get_y_axis () {
+            return STICK_DATA[this].y_axis;
         }
 
         public string get_x_sdl_name () {
@@ -122,8 +154,8 @@ public class Highscore.Gamepad : Object {
     }
 
     private const StickData[] STICK_DATA = {
-        { "left",  "leftx",  "lefty",  Linux.Input.ABS_X,  Linux.Input.ABS_Y,  L3 },
-        { "right", "rightx", "righty", Linux.Input.ABS_RX, Linux.Input.ABS_RY, R3 },
+        { "left",  "leftx",  "lefty",  LEFT_X,  LEFT_Y,  L3 },
+        { "right", "rightx", "righty", RIGHT_X, RIGHT_Y, R3 },
     };
 
     public const int N_STICKS = 2;
@@ -171,9 +203,11 @@ public class Highscore.Gamepad : Object {
     }
 
     private bool[] buttons;
-    private double[] axes;
+    private double[] triggers;
+    private double[] stick_x;
+    private double[] stick_y;
 
-    private HashTable<int, Button> button_mapping;
+    private HashTable<Manette.Button, Button> button_mapping;
 
     private GenericSet<string> missing_controls;
     private Settings settings;
@@ -183,14 +217,16 @@ public class Highscore.Gamepad : Object {
     }
 
     construct {
-        button_mapping = new HashTable<int, Button> (direct_hash, direct_equal);
+        button_mapping = new HashTable<Manette.Button, Button> (direct_hash, direct_equal);
         missing_controls = new GenericSet<string> (str_hash, str_equal);
 
         foreach (var button in Button.all ())
-            button_mapping[button.get_code ()] = button;
+            button_mapping[button.get_button ()] = button;
 
         buttons = new bool[N_BUTTONS];
-        axes = new double[N_STICKS * 2];
+        triggers = new double[N_TRIGGERS];
+        stick_x = new double[N_STICKS];
+        stick_y = new double[N_STICKS];
 
         settings = new Settings.with_path (
             "app.drey.Highscore.gamepad",
@@ -251,11 +287,15 @@ public class Highscore.Gamepad : Object {
     }
 
     public double get_stick_x (Stick stick) {
-        return axes[stick * 2];
+        return stick_x[stick];
     }
 
     public double get_stick_y (Stick stick) {
-        return axes[stick * 2 + 1];
+        return stick_y[stick];
+    }
+
+    public double get_trigger_pressure (Trigger trigger) {
+        return triggers[trigger];
     }
 
     public void rumble (double strong_magnitude, double weak_magnitude, uint16 milliseconds) {
@@ -269,12 +309,7 @@ public class Highscore.Gamepad : Object {
         device.rumble (strong_mag, weak_mag, milliseconds);
     }
 
-    private void button_pressed_cb (Manette.Event event) {
-        uint16 button_code;
-
-        if (!event.get_button (out button_code))
-            return;
-
+    private void button_pressed_cb (Manette.Button button_code) {
         if (!(button_code in button_mapping))
             return;
 
@@ -288,12 +323,7 @@ public class Highscore.Gamepad : Object {
         button_pressed (button);
     }
 
-    private void button_released_cb (Manette.Event event) {
-        uint16 button_code;
-
-        if (!event.get_button (out button_code))
-            return;
-
+    private void button_released_cb (Manette.Button button_code) {
         if (!(button_code in button_mapping))
             return;
 
@@ -307,33 +337,28 @@ public class Highscore.Gamepad : Object {
         button_released (button);
     }
 
-    private void absolute_axis_cb (Manette.Event event) {
-        int axis;
-        double value;
-
-        if (!event.get_absolute (out axis, out value))
-            return;
-
-        Stick? stick = null;
-        bool y = false;
-
-        foreach (var a in Stick.all ()) {
-            var x_code = a.get_x_code ();
-            var y_code = a.get_y_code ();
-
-            if (axis == x_code || axis == y_code) {
-                stick = a;
-                y = axis == y_code;
-                break;
+    private void absolute_axis_cb (Manette.Axis axis, double value) {
+        foreach (var trigger in Trigger.all ()) {
+            if (axis == trigger.get_axis ()) {
+                triggers[trigger] = value;
+                trigger_moved (trigger, triggers[trigger]);
+                return;
             }
         }
 
-        if (stick == null)
-            return;
+        foreach (var stick in Stick.all ()) {
+            if (axis == stick.get_x_axis ()) {
+                stick_x[stick] = value;
+                stick_moved (stick, stick_x[stick], stick_y[stick]);
+                return;
+            }
 
-        axes[stick * 2 + (y ? 1 : 0)] = value;
-
-        stick_moved (stick, axes[stick * 2], axes[stick * 2 + 1]);
+            if (axis == stick.get_y_axis ()) {
+                stick_y[stick] = value;
+                stick_moved (stick, stick_x[stick], stick_y[stick]);
+                return;
+            }
+        }
     }
 
     public void reset_type () requires (connected) {
@@ -358,9 +383,9 @@ public class Highscore.Gamepad : Object {
         if (supports_mapping != has_missing)
             reset_missing ();
 
-        device.button_press_event.connect (button_pressed_cb);
-        device.button_release_event.connect (button_released_cb);
-        device.absolute_axis_event.connect (absolute_axis_cb);
+        device.button_pressed.connect (button_pressed_cb);
+        device.button_released.connect (button_released_cb);
+        device.absolute_axis_changed.connect (absolute_axis_cb);
 
         default_name = device.get_name ().strip ();
 
@@ -387,9 +412,9 @@ public class Highscore.Gamepad : Object {
     }
 
     public void disconnect_device () {
-        device.button_press_event.disconnect (button_pressed_cb);
-        device.button_release_event.disconnect (button_released_cb);
-        device.absolute_axis_event.disconnect (absolute_axis_cb);
+        device.button_pressed.disconnect (button_pressed_cb);
+        device.button_released.disconnect (button_released_cb);
+        device.absolute_axis_changed.disconnect (absolute_axis_cb);
 
         for (int i = 0; i < buttons.length; i++) {
             if (buttons[i]) {
@@ -398,11 +423,16 @@ public class Highscore.Gamepad : Object {
             }
         }
 
-        for (int i = 0; i < axes.length; i++)
-            axes[i] = 0;
+        foreach (var trigger in Trigger.all ()) {
+            triggers[trigger] = 0;
+            trigger_moved (trigger, 0);
+        }
 
-        foreach (var stick in Stick.all ())
+        foreach (var stick in Stick.all ()) {
+            stick_x[stick] = 0;
+            stick_y[stick] = 0;
             stick_moved (stick, 0, 0);
+        }
 
         device = null;
 
@@ -445,6 +475,13 @@ public class Highscore.Gamepad : Object {
             return false;
 
         return gamepad_type.has_button (button);
+    }
+
+    public bool has_trigger (Trigger trigger) {
+        if (!has_control (trigger.get_id ()))
+            return false;
+
+        return gamepad_type.has_trigger (trigger);
     }
 
     public bool has_stick (Stick stick) {

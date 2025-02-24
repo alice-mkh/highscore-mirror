@@ -28,6 +28,9 @@ public class Highscore.GamepadMappingEditor : Object {
         foreach (var button in Gamepad.Button.all ())
             ids += button.get_sdl_name ();
 
+        foreach (var trigger in Gamepad.Trigger.all ())
+            ids += trigger.get_sdl_name ();
+
         foreach (var stick in Gamepad.Stick.all ()) {
             ids += stick.get_x_sdl_name ();
             ids += stick.get_y_sdl_name ();
@@ -108,11 +111,11 @@ public class Highscore.GamepadMappingEditor : Object {
         binding_to_id[value] = id;
     }
 
-    public void map_to_button (string id, uint16 index) {
+    public void map_to_button (string id, uint index) {
         map (id, @"b$index");
     }
 
-    public void map_to_hat (string id, uint16 index, int8 value) {
+    public void map_to_hat (string id, uint index, int8 value) {
         var dpad_index = index / 2;
         var dpad_axis = index % 2;
         var dpad_position = 1 << ((value + dpad_axis + 4) % 4);
@@ -120,7 +123,7 @@ public class Highscore.GamepadMappingEditor : Object {
         map (id, @"h$dpad_index.$dpad_position");
     }
 
-    public void map_to_axis (string id, uint16 index, int range) {
+    public void map_to_axis (string id, uint index, int range) {
         var whole_value = @"a$index";
         var neg_value = @"-$whole_value";
         var pos_value = @"+$whole_value";

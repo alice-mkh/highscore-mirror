@@ -1,8 +1,14 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.DpadHandler : ControlHandler {
+    private const double TRIGGER_THRESHOLD = 0.8;
     private const double STICK_DEADZONE = 0.5;
     private const double DIAGONAL_AREA = Math.PI / 5;
+
+    private struct TriggerData {
+        InputDirection direction;
+        bool active;
+    }
 
     private struct StickData {
         bool active_directions[InputDirection.N_DIRECTIONS];
@@ -19,6 +25,7 @@ public class Highscore.DpadHandler : ControlHandler {
     private Gee.HashSet<Gamepad.Button>? left_buttons;
     private Gee.HashSet<Gamepad.Button>? right_buttons;
     private HashTable<Gamepad.Button, InputDirection> button_directions;
+    private TriggerData? triggers[Gamepad.N_TRIGGERS];
     private StickData? sticks[Gamepad.N_STICKS];
 
     private GenericSet<string>? touch_up;
@@ -122,6 +129,19 @@ public class Highscore.DpadHandler : ControlHandler {
         }
 
         button_directions[button] = direction;
+        return true;
+    }
+
+    public override bool add_trigger (Gamepad.Trigger trigger, string? qualifier) {
+        var direction = InputDirection.from_string (qualifier);
+        if (direction == null)
+            return false;
+
+        if (triggers[trigger] == null)
+            triggers[trigger] = {};
+
+        triggers[trigger].direction = direction;
+
         return true;
     }
 
@@ -230,9 +250,22 @@ public class Highscore.DpadHandler : ControlHandler {
             notify_control ();
     }
 
-    public override void drag_begin (double x, double y) {}
-    public override void drag_update (double x, double y) {}
-    public override void drag_end () {}
+    public override void trigger_moved (Gamepad.Trigger trigger, double pressure) {
+        if (triggers[trigger] == null)
+            return;
+
+        bool was_active = triggers[trigger].active;
+        bool active = pressure > TRIGGER_THRESHOLD;
+        if (was_active == active)
+            return;
+
+        triggers[trigger].active = active;
+
+        var direction = triggers[trigger].direction;
+
+        if (!is_active (direction))
+            notify_control ();
+    }
 
     public override void stick_moved (Gamepad.Stick stick, double x, double y) {
         double length = Math.sqrt (x * x + y * y);
@@ -247,6 +280,10 @@ public class Highscore.DpadHandler : ControlHandler {
 
         notify_control ();
     }
+
+    public override void drag_begin (double x, double y) {}
+    public override void drag_update (double x, double y) {}
+    public override void drag_end () {}
 
     public override void touch_button_pressed (string element, string? qualifier) {
         InputDirection direction;
@@ -324,6 +361,14 @@ public class Highscore.DpadHandler : ControlHandler {
     }
 
     private bool is_active (InputDirection direction) {
+        for (int i = 0; i < Gamepad.N_TRIGGERS; i++) {
+            if (triggers[i] == null || triggers[i].direction != direction)
+                continue;
+
+            if (triggers[i].active)
+                return true;
+        }
+
         for (int i = 0; i < Gamepad.N_STICKS; i++) {
             if (sticks[i] == null)
                 continue;

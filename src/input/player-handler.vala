@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.PlayerHandler {
+    public const double TRIGGER_THRESHOLD = 0.8;
+
     private unowned InputHandler input_handler;
     private unowned Runner runner;
     private PlatformControls controls;
@@ -43,17 +45,21 @@ public class Highscore.PlayerHandler {
 
     private class LayerData {
         public Gamepad.Button? button;
+        public Gamepad.Trigger? trigger;
         public int index;
         public bool active;
 
         public HashTable<Gamepad.Button, ControlHandler> button_handlers;
+        public HashTable<Gamepad.Trigger, ControlHandler> trigger_handlers;
         public HashTable<Gamepad.Stick, StickData> stick_data;
 
-        public LayerData (int index, Gamepad.Button? button) {
+        public LayerData (int index, Gamepad.Button? button, Gamepad.Trigger? trigger) {
             this.index = index;
             this.button = button;
+            this.trigger = trigger;
 
             button_handlers = new HashTable<Gamepad.Button, ControlHandler> (direct_hash, direct_equal);
+            trigger_handlers = new HashTable<Gamepad.Trigger, ControlHandler> (direct_hash, direct_equal);
             stick_data = new HashTable<Gamepad.Stick, StickData> (direct_hash, direct_equal);
         }
     }
@@ -97,7 +103,7 @@ public class Highscore.PlayerHandler {
 
         layers = {};
 
-        layers += new LayerData (0, null);
+        layers += new LayerData (0, null, null);
 
         layers[0].active = true;
 
@@ -244,6 +250,9 @@ public class Highscore.PlayerHandler {
         foreach (var button in mapping.list_button_mappings ())
             load_button_mapping (controller, layer, button.button, button.control);
 
+        foreach (var trigger in mapping.list_trigger_mappings ())
+            load_trigger_mapping (controller, layer, trigger.trigger, trigger.control);
+
         foreach (var stick in mapping.list_stick_mappings ()) {
             if (stick.stick in layer.stick_data) {
                 var stick_id = stick.stick.get_id ();
@@ -278,7 +287,7 @@ public class Highscore.PlayerHandler {
                 );
             }
 
-            var layer_data = new LayerData (layers.length, l.button);
+            var layer_data = new LayerData (layers.length, l.button, l.trigger);
             load_gamepad_mapping (controller, l.mapping, layer_data);
             layers += layer_data;
         }
@@ -325,6 +334,50 @@ public class Highscore.PlayerHandler {
             );
         } else {
             layer.button_handlers[button] = handler;
+        }
+    }
+
+    private void load_trigger_mapping (
+        PlatformController controller,
+        LayerData layer,
+        Gamepad.Trigger trigger,
+        string dest
+    ) throws MappingError {
+        var parts = dest.split (":", 2);
+
+        var control = controller.get_control (parts[0]);
+        var qualifier = parts.length > 1 ? parts[1] : null;
+
+        if (control == null) {
+            throw new MappingError.INVALID_CONTROL (
+                "No such control: '%s'", parts[0]
+            );
+        }
+
+        var handler = ensure_handler (control);
+        if (!handler.add_trigger (trigger, qualifier)) {
+            if (qualifier == null) {
+                throw new MappingError.INVALID_QUALIFIER (
+                    "'%s' needs a qualifier", handler.get_id ()
+                );
+            } else {
+                throw new MappingError.INVALID_QUALIFIER (
+                    "Qualifier '%s' is not valid for '%s'",
+                    qualifier, handler.get_id ()
+                );
+            }
+        }
+
+        if (trigger in layer.trigger_handlers) {
+            var trigger_id = trigger.get_id ();
+            var control1 = layer.trigger_handlers[trigger].get_id ();
+            var control2 = handler.get_id ();
+            throw new MappingError.DUPLICATE_MAPPING (
+                "Trigger '%s' cannot be mapped to both '%s' and '%s'",
+                trigger_id, control1, control2
+            );
+        } else {
+            layer.trigger_handlers[trigger] = handler;
         }
     }
 
@@ -507,6 +560,15 @@ public class Highscore.PlayerHandler {
         return null;
     }
 
+    private LayerData? find_layer_for_trigger (Gamepad.Trigger trigger) {
+        for (int i = 1; i < layers.length; i++) {
+            if (layers[i].trigger == trigger)
+                return layers[i];
+        }
+
+        return null;
+    }
+
     private LayerData? find_topmost_layer_for_button (Gamepad.Button button) {
         for (int i = layers.length - 1; i >= 0; i--) {
             var layer = layers[i];
@@ -515,6 +577,22 @@ public class Highscore.PlayerHandler {
                 continue;
 
             if (!(button in layer.button_handlers))
+                continue;
+
+            return layer;
+        }
+
+        return null;
+    }
+
+    private LayerData? find_topmost_layer_for_trigger (Gamepad.Trigger trigger) {
+        for (int i = layers.length - 1; i >= 0; i--) {
+            var layer = layers[i];
+
+            if (!layer.active)
+                continue;
+
+            if (!(trigger in layer.trigger_handlers))
                 continue;
 
             return layer;
@@ -575,6 +653,24 @@ public class Highscore.PlayerHandler {
         handler.button_released (button);
     }
 
+    public void trigger_moved (Gamepad.Trigger trigger, double pressure) {
+        var layer_for_trigger = find_layer_for_trigger (trigger);
+        if (layer_for_trigger != null) {
+            set_layer_active (layer_for_trigger, pressure > TRIGGER_THRESHOLD);
+            return;
+        }
+
+        var layer = find_topmost_layer_for_trigger (trigger);
+        if (layer == null)
+            return;
+
+        var handler = layer.trigger_handlers[trigger];
+        if (handler == null)
+            return;
+
+        handler.trigger_moved (trigger, pressure);
+    }
+
     public void stick_moved (Gamepad.Stick stick, double x, double y) {
         var layer = find_topmost_layer_for_stick (stick);
         if (layer == null)
@@ -622,6 +718,30 @@ public class Highscore.PlayerHandler {
                 } else {
                     layer.button_handlers[button].button_released (button);
                     prev_layer.button_handlers[button].button_pressed (button);
+                }
+            }
+        }
+
+        foreach (var trigger in layer.trigger_handlers.get_keys ()) {
+            double pressure = gamepad.get_trigger_pressure (trigger);
+
+            var prev_layer = find_topmost_layer_for_trigger (trigger);
+            if (prev_layer == null) {
+                if (active)
+                    layer.trigger_handlers[trigger].trigger_moved (trigger, pressure);
+                else
+                    layer.trigger_handlers[trigger].trigger_moved (trigger, 0);
+
+                continue;
+            }
+
+            if (prev_layer.index < layer.index) {
+                if (active) {
+                    prev_layer.trigger_handlers[trigger].trigger_moved (trigger, 0);
+                    layer.trigger_handlers[trigger].trigger_moved (trigger, pressure);
+                } else {
+                    layer.trigger_handlers[trigger].trigger_moved (trigger, 0);
+                    prev_layer.trigger_handlers[trigger].trigger_moved (trigger, pressure);
                 }
             }
         }
@@ -771,9 +891,21 @@ public class Highscore.PlayerHandler {
             for (int i = 1; i < layers.length; i++) {
                 var layer = layers[i];
 
-                set_layer_active (
-                    layer, active && gamepad.get_button_pressed (layer.button)
-                );
+                bool button_active, trigger_active;
+
+                if (layer.button != null)
+                    button_active = gamepad.get_button_pressed (layer.button);
+                else
+                    button_active = false;
+
+                if (layer.trigger != null) {
+                    double pressure = gamepad.get_trigger_pressure (layer.trigger);
+                    trigger_active = pressure > TRIGGER_THRESHOLD;
+                } else {
+                    trigger_active = false;
+                }
+
+                set_layer_active (layer, active && (button_active || trigger_active));
             }
 
             foreach (var layer in layers) {
@@ -788,6 +920,20 @@ public class Highscore.PlayerHandler {
                             handler.button_pressed (button);
                         else
                             handler.button_released (button);
+                    }
+                }
+
+                foreach (var trigger in layer.trigger_handlers.get_keys ()) {
+                    var handler = layer.trigger_handlers[trigger];
+
+                    if (handler == null)
+                        continue;
+
+                    if (active) {
+                        double pressure = gamepad.get_trigger_pressure (trigger);
+                        handler.trigger_moved (trigger, pressure);
+                    } else {
+                        handler.trigger_moved (trigger, 0);
                     }
                 }
 

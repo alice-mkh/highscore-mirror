@@ -5,12 +5,21 @@ public abstract class Highscore.GamepadMapPopover : Gtk.Popover {
     public GamepadType gamepad_type { get; construct; }
 
     construct {
-        editor.gamepad.device.event.connect (gamepad_event_cb);
+        editor.gamepad.device.unmapped_button_pressed.connect (button_pressed_cb);
+        editor.gamepad.device.unmapped_button_released.connect (button_released_cb);
+        editor.gamepad.device.unmapped_absolute_axis_changed.connect (absolute_axis_changed_cb);
+        editor.gamepad.device.unmapped_hat_axis_changed.connect (hat_axis_changed_cb);
     }
 
     public void disconnect_gamepad () {
-        editor.gamepad.device.event.disconnect (gamepad_event_cb);
+        editor.gamepad.device.unmapped_button_pressed.disconnect (button_pressed_cb);
+        editor.gamepad.device.unmapped_button_released.disconnect (button_released_cb);
+        editor.gamepad.device.unmapped_absolute_axis_changed.disconnect (absolute_axis_changed_cb);
+        editor.gamepad.device.unmapped_hat_axis_changed.disconnect (hat_axis_changed_cb);
     }
 
-    protected abstract void gamepad_event_cb (Manette.Event event);
+    protected abstract void button_pressed_cb (uint index);
+    protected abstract void button_released_cb (uint index);
+    protected abstract void absolute_axis_changed_cb (uint index, double value);
+    protected abstract void hat_axis_changed_cb (uint index, int8 value);
 }

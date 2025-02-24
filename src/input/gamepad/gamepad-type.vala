@@ -27,6 +27,8 @@ public class Highscore.GamepadType : Object {
     private string? dpad_icon;
     private string[] button_names;
     private string[] button_icons;
+    private string[] trigger_names;
+    private string[] trigger_icons;
     private string[] stick_names;
 
     public bool left_stick_above_dpad { get; set; }
@@ -42,11 +44,17 @@ public class Highscore.GamepadType : Object {
     construct {
         button_names = {};
         button_icons = {};
+        trigger_names = {};
+        trigger_icons = {};
         stick_names = {};
 
         foreach (var button in Gamepad.Button.all ()) {
             button_names += null;
             button_icons += null;
+        }
+        foreach (var trigger in Gamepad.Trigger.all ()) {
+            trigger_names += null;
+            trigger_icons += null;
         }
         foreach (var stick in Gamepad.Stick.all ())
             stick_names += null;
@@ -66,11 +74,11 @@ public class Highscore.GamepadType : Object {
         type.add_button (START,  _("Start"),       "xbox-start");
         type.add_button (L,      _("LB"),          "lb");
         type.add_button (R,      _("RB"),          "rb");
-        type.add_button (L2,     _("LT"),          "lt");
-        type.add_button (R2,     _("RT"),          "rt");
         type.add_button (L3,     _("L"));
         type.add_button (R3,     _("R"));
         type.add_button (HOME,   _("XBox Guide"),  "home");
+        type.add_trigger (LEFT,  _("LT"),          "lt");
+        type.add_trigger (RIGHT, _("RT"),          "rt");
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
         type.select_button = SOUTH;
@@ -88,11 +96,11 @@ public class Highscore.GamepadType : Object {
         type.add_button (START,  _("Menu"),        "xbox-menu");
         type.add_button (L,      _("LB"),          "lb");
         type.add_button (R,      _("RB"),          "rb");
-        type.add_button (L2,     _("LT"),          "lt");
-        type.add_button (R2,     _("RT"),          "rt");
         type.add_button (L3,     _("LS"));
         type.add_button (R3,     _("RS"));
         type.add_button (HOME,   _("XBox"),        "home");
+        type.add_trigger (LEFT,  _("LT"),          "lt");
+        type.add_trigger (RIGHT, _("RT"),          "rt");
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
         type.select_button = SOUTH;
@@ -110,13 +118,13 @@ public class Highscore.GamepadType : Object {
         type.add_button (START,  _("Start"),       "8bitdo-start");
         type.add_button (L,      _("L"),           "l");
         type.add_button (R,      _("R"),           "r");
-        type.add_button (L2,     _("L2"),          "l2");
-        type.add_button (R2,     _("R2"),          "r2");
         type.add_button (L3,     _("L3"));
         type.add_button (R3,     _("R3"));
         type.add_button (L4,     _("P2"),          "p2");
         type.add_button (R4,     _("P1"),          "p1");
         type.add_button (HOME,   _("8BitDo"),      "home");
+        type.add_trigger (LEFT,  _("L2"),          "l2");
+        type.add_trigger (RIGHT, _("R2"),          "r2");
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
         type.select_button = EAST;
@@ -134,8 +142,6 @@ public class Highscore.GamepadType : Object {
         type.add_button (START,  _("Menu"),           "steam-menu");
         type.add_button (L,      _("L1"),             "l1");
         type.add_button (R,      _("R1"),             "r1");
-        type.add_button (L2,     _("L2"),             "l2");
-        type.add_button (R2,     _("R2"),             "r2");
         type.add_button (L3,     _("Left Joystick"));
         type.add_button (R3,     _("Right Joystick"));
         type.add_button (L4,     _("L4"),             "l4");
@@ -146,6 +152,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (HOME,   _("Steam"),          "steam-steam");
         // Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
         type.add_button (MISC1,  _("QAM"),            "steam-qam");
+        type.add_trigger (LEFT,  _("L2"),          "l2");
+        type.add_trigger (RIGHT, _("R2"),          "r2");
         type.add_stick (LEFT,    _("Left Joystick"));
         type.add_stick (RIGHT,   _("Right Joystick"));
         type.select_button = SOUTH;
@@ -165,11 +173,11 @@ public class Highscore.GamepadType : Object {
         type.add_button (START,  _("+"),           "plus");
         type.add_button (L,      _("L"),           "l");
         type.add_button (R,      _("R"),           "r");
-        type.add_button (L2,     _("ZL"),          "zl");
-        type.add_button (R2,     _("ZR"),          "zr");
         type.add_button (L3,     _("Left Stick"));
         type.add_button (R3,     _("Right Stick"));
         type.add_button (HOME,   _("Home"),        "home");
+        type.add_trigger (LEFT,  _("ZL"),          "zl");
+        type.add_trigger (RIGHT, _("ZR"),          "zr");
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
         type.left_stick_above_dpad = true;
@@ -188,11 +196,11 @@ public class Highscore.GamepadType : Object {
         type.add_button (START,  _("Options"),     "ps4-options");
         type.add_button (L,      _("L1"),          "l1");
         type.add_button (R,      _("R1"),          "r1");
-        type.add_button (L2,     _("L2"),          "l2");
-        type.add_button (R2,     _("R2"),          "r2");
         type.add_button (L3,     _("L3"));
         type.add_button (R3,     _("R3"));
         type.add_button (HOME,   _("PlayStation"), "home");
+        type.add_trigger (LEFT,  _("L2"),          "l2");
+        type.add_trigger (RIGHT, _("R2"),          "r2");
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
         type.select_position = TOP_LEFT;
@@ -264,6 +272,15 @@ public class Highscore.GamepadType : Object {
             button_icons[button] = @"gamepad-button-$icon_name-symbolic";
     }
 
+    protected void add_trigger (Gamepad.Trigger trigger, string name, string? icon_name = null) {
+        trigger_names[trigger] = name;
+
+        if (icon_name != null) {
+            // TODO: Rename to gamepad-trigger-*
+            trigger_icons[trigger] = @"gamepad-button-$icon_name-symbolic";
+        }
+    }
+
     protected void add_stick (Gamepad.Stick stick, string name) {
         stick_names[stick] = name;
 
@@ -272,6 +289,10 @@ public class Highscore.GamepadType : Object {
 
     public bool has_button (Gamepad.Button button) {
         return button_names[button] != null;
+    }
+
+    public bool has_trigger (Gamepad.Trigger trigger) {
+        return trigger_names[trigger] != null;
     }
 
     public bool has_stick (Gamepad.Stick stick) {
@@ -288,6 +309,14 @@ public class Highscore.GamepadType : Object {
 
     public string? get_button_icon_name (Gamepad.Button button) {
         return button_icons[button];
+    }
+
+    public string? get_trigger_name (Gamepad.Trigger trigger) {
+        return trigger_names[trigger];
+    }
+
+    public string? get_trigger_icon_name (Gamepad.Trigger trigger) {
+        return trigger_icons[trigger];
     }
 
     public string? get_dpad_icon () {

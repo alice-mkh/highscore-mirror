@@ -4,9 +4,15 @@ public class Highscore.RotaryHandler : ControlHandler {
     private Gee.HashSet<int>? pressed_keys;
     private HashTable<int, RotaryDirection> key_directions;
 
+    private struct TriggerData {
+        RotaryDirection direction;
+        double pressure;
+    }
+
     private Gee.HashSet<Gamepad.Button>? pressed_buttons;
     private HashTable<Gamepad.Button, RotaryDirection> button_directions;
     private double stick_x[Gamepad.N_STICKS];
+    private TriggerData? triggers[Gamepad.N_TRIGGERS];
     private GenericSet<string>? touch_left;
     private GenericSet<string>? touch_right;
     private HashTable<string, RotaryDirection> touch_directions;
@@ -58,6 +64,19 @@ public class Highscore.RotaryHandler : ControlHandler {
         }
 
         button_directions[button] = direction;
+        return true;
+    }
+
+    public override bool add_trigger (Gamepad.Trigger trigger, string? qualifier) {
+        var direction = RotaryDirection.from_string (qualifier);
+        if (direction == null)
+            return false;
+
+        if (triggers[trigger] == null)
+            triggers[trigger] = {};
+
+        triggers[trigger].direction = direction;
+
         return true;
     }
 
@@ -127,6 +146,15 @@ public class Highscore.RotaryHandler : ControlHandler {
 
     public override void button_released (Gamepad.Button button) {
         pressed_buttons.remove (button);
+
+        notify_control ();
+    }
+
+    public override void trigger_moved (Gamepad.Trigger trigger, double pressure) {
+        if (triggers[trigger] == null)
+            return;
+
+        triggers[trigger].pressure = pressure;
 
         notify_control ();
     }
@@ -235,6 +263,19 @@ public class Highscore.RotaryHandler : ControlHandler {
                 delta += touch.length * direction.get_direction ();
                 length += touch.length;
             }
+        }
+
+        for (int i = 0; i < Gamepad.N_TRIGGERS; i++) {
+            if (triggers[i] == null)
+                continue;
+
+            var direction = triggers[i].direction;
+            double pressure = triggers[i].pressure;
+
+            delta += direction.get_direction () * pressure;
+
+            if (pressure != 0)
+                length++;
         }
 
         for (int i = 0; i < Gamepad.N_STICKS; i++) {

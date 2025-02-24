@@ -32,6 +32,7 @@ src/input/gamepad/gamepad-map-button-section.vala
 src/input/gamepad/gamepad-map-dpad-popover.vala
 src/input/gamepad/gamepad-map-stick-popover.vala
 src/input/gamepad/gamepad-map-stick-section.vala
+src/input/gamepad/gamepad-map-trigger-popover.vala
 src/input/gamepad/gamepad-mapping-preview.vala
 src/input/gamepad/gamepad-mapping-view.ui
 src/input/gamepad/gamepad-type.vala

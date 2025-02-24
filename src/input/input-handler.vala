@@ -155,12 +155,14 @@ public class Highscore.InputHandler : Object {
     private void connect_gamepad (Gamepad gamepad) {
         gamepad.button_pressed.connect (gamepad_button_pressed_cb);
         gamepad.button_released.connect (gamepad_button_released_cb);
+        gamepad.trigger_moved.connect (gamepad_trigger_moved_cb);
         gamepad.stick_moved.connect (gamepad_stick_moved_cb);
     }
 
     private void disconnect_gamepad (Gamepad gamepad) {
         gamepad.button_pressed.disconnect (gamepad_button_pressed_cb);
         gamepad.button_released.disconnect (gamepad_button_released_cb);
+        gamepad.trigger_moved.disconnect (gamepad_trigger_moved_cb);
         gamepad.stick_moved.disconnect (gamepad_stick_moved_cb);
     }
 
@@ -190,6 +192,16 @@ public class Highscore.InputHandler : Object {
 
         if (handler != null)
             handler.button_released (button);
+    }
+
+    private void gamepad_trigger_moved_cb (Gamepad gamepad, Gamepad.Trigger trigger, double pressure) {
+        if (!running || paused)
+            return;
+
+        var handler = gamepad_handlers[gamepad];
+
+        if (handler != null)
+            handler.trigger_moved (trigger, pressure);
     }
 
     private void gamepad_stick_moved_cb (Gamepad gamepad, Gamepad.Stick stick, double x, double y) {

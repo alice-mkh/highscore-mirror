@@ -226,11 +226,11 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         global_controller.default_keyboard_mapping = kbd_mapping;
 
         gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_button (L2,     "tv-type");
-        gamepad_mapping.map_button (L,      "left-difficulty");
-        gamepad_mapping.map_button (R,      "right-difficulty");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "reset");
+        gamepad_mapping.map_trigger (LEFT,   "tv-type");
+        gamepad_mapping.map_button  (L,      "left-difficulty");
+        gamepad_mapping.map_button  (R,      "right-difficulty");
+        gamepad_mapping.map_button  (SELECT, "select");
+        gamepad_mapping.map_button  (START,  "reset");
         global_controller.default_gamepad_mapping = gamepad_mapping;
     }
 

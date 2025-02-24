@@ -41,6 +41,7 @@ highscore_sources = [
   'input/gamepad/gamepad-map-button-section.vala',
   'input/gamepad/gamepad-map-dpad-popover.vala',
   'input/gamepad/gamepad-map-popover.vala',
+  'input/gamepad/gamepad-map-trigger-popover.vala',
   'input/gamepad/gamepad-map-stick-popover.vala',
   'input/gamepad/gamepad-map-stick-section.vala',
   'input/gamepad/gamepad-mapping-editor.vala',

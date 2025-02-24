@@ -74,14 +74,14 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         controller.default_keyboard_mapping = kbd_mapping;
 
         var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("dpad");
-        gamepad_mapping.map_stick  (LEFT,  "stick");
-        gamepad_mapping.map_button (SOUTH, "a");
-        gamepad_mapping.map_button (WEST,  "b");
-        gamepad_mapping.map_button (L,     "l");
-        gamepad_mapping.map_button (R,     "r");
-        gamepad_mapping.map_button (L2,    "z");
-        gamepad_mapping.map_button (START, "start");
+        gamepad_mapping.map_dpad    ("dpad");
+        gamepad_mapping.map_stick   (LEFT,  "stick");
+        gamepad_mapping.map_button  (SOUTH, "a");
+        gamepad_mapping.map_button  (WEST,  "b");
+        gamepad_mapping.map_button  (L,     "l");
+        gamepad_mapping.map_button  (R,     "r");
+        gamepad_mapping.map_trigger (LEFT,  "z");
+        gamepad_mapping.map_button  (START, "start");
         gamepad_mapping.map_stick_to_buttons (RIGHT, "c-up", "c-down", "c-left", "c-right");
 
         var c_buttons_layer = new PlatformGamepadMapping ();
@@ -89,7 +89,7 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         c_buttons_layer.map_button (SOUTH, "c-down");
         c_buttons_layer.map_button (WEST,  "c-left");
         c_buttons_layer.map_button (EAST,  "c-right");
-        gamepad_mapping.add_layer (R2, _("C Buttons"), c_buttons_layer);
+        gamepad_mapping.add_layer_for_trigger (RIGHT, _("C Buttons"), c_buttons_layer);
 
         controller.default_gamepad_mapping = gamepad_mapping;
 

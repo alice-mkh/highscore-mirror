@@ -58,23 +58,12 @@ public class Highscore.GamepadMapStickSection : Adw.Bin {
         this.unset_btn = unset_btn;
     }
 
-    public void gamepad_event_cb (Manette.Event event) {
-        switch (event.get_event_type ()) {
-            case EVENT_ABSOLUTE:
-                uint16 axis, index = event.get_hardware_index ();
-                double value;
-                event.get_absolute (out axis, out value);
+    public void absolute_axis_changed_cb (uint index, double value) {
+        if (-DEADZONE < value < DEADZONE)
+            return;
 
-                if (-DEADZONE < value < DEADZONE)
-                    return;
-
-                editor.map_to_axis (sdl_name, index, 0);
-                unset_btn.visible = true;
-                save_and_close ();
-                break;
-
-            default:
-                return;
-        }
+        editor.map_to_axis (sdl_name, index, 0);
+        unset_btn.visible = true;
+        save_and_close ();
     }
 }
