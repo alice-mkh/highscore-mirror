@@ -7,6 +7,9 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         var proxy = runner.platform_proxy as Proxy;
 
         n_players = yield proxy.get_players ();
+
+        for (uint player = 0; player < n_players; player++)
+            runner.set_rumble_enabled (player, true);
     }
 
     public override uint get_n_players () {
