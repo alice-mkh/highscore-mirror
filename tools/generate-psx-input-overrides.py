@@ -152,6 +152,11 @@ bonus_discs = [
   ('SLPS-02244', 'Zipangujima - Unmei wa Saikoro ga Kimeru!? (Demo) [J]', 'games/J/Z/SLPS-02260.html'),
 ]
 
+standard_only_games = [
+  # Mega Man Legends doesn't support analog controller
+  'SLUS-00603', 'SLES-01485', 'SLPS-01141', 'SLPS-91135',
+]
+
 class GameData:
     def __init__(self, discs, title, info_url):
         self.discs = discs
@@ -328,10 +333,16 @@ def scrape_info(game):
     controllers = controllers.replace('  ', ' ')
     controllers = controllers.replace('Anaog', 'Analog')
     controllers = controllers.replace('Standar ', 'Standard ')
+
     controllers = controllers.lower()
 
     game.standard_controller = 'standard' in controllers
     game.analog_controller = 'analog' in controllers
+
+    if game.discs[0] in standard_only_games:
+        game.standard_controller = True
+        game.analog_controller = False
+        sys.stderr.write('Corrected controllers in: {} to standard only\n'.format(game.title))
 
 #    tds = rows[3].find_all('td')
 #    if tds[0].contents[0].strip() != 'Compatible Light Guns':
@@ -347,7 +358,6 @@ def scrape_info(game):
 #    if tds[0].contents[0].strip() != 'Special Controllers Included Or':
 #        sys.stderr.write('Missing special controllers on {}\n'.format(game.title))
 #    special_controllers = tds[1].contents[0].strip()
-
 
 jp_sets = scrape_list('jlist.html')
 eu_sets = scrape_list('plist.html')

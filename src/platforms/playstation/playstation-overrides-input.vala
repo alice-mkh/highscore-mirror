@@ -950,6 +950,7 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-01448", // Knockout Kings '99 [E]
         "SLES-01450", // Knockout Kings '99 [F]
         "SLES-01451", // Box Champions [G]
+        "SLES-01485", // Megaman Legends [E]
         "SLES-01486", // Caesar's Palace Ii [E]
         "SLES-01535", // Diver's Dream [E][F][G]
         "SLES-01549", // Discworld Noir [E][I][S]
@@ -2689,6 +2690,7 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-01136", // Maria - [ 3 Discs ] [J] (Disc 1)
         "SLPS-01137", // Maria - [ 3 Discs ] [J] (Disc 2)
         "SLPS-01138", // Maria - [ 3 Discs ] [J] (Disc 3)
+        "SLPS-01141", // Rockman Dash - Hagane No Boukenshi [J]
         "SLPS-01142", // Mobile Suit Z Gundam - [ 2 Discs ] [J] (Disc 1)
         "SLPS-01143", // Mobile Suit Z Gundam - [ 2 Discs ] [J] (Disc 2)
         "SLPS-01146", // The Conveni! 2 - Zenkoku Chain Tenkaida! [J]
@@ -3549,6 +3551,7 @@ namespace Highscore.PlayStation.Overrides {
         "SLPS-91123", // Myst [Playstation The Best] [Rerelease] [J]
         "SLPS-91131", // Shin Theme Park [Playstation The Best] [J]
         "SLPS-91134", // Pro Mahjong Kiwame Plus [Playstation The Best] [J]
+        "SLPS-91135", // Rockman Dash - Hagane No Boukenshi [Playstation The Best] [J]
         "SLPS-91137", // Honkaku Mahjong - Tetsuman Special [Playstation The Best] [J]
         "SLPS-91144", // Raiden Project [Playstation The Best] [Reprint] [J]
         "SLPS-91145", // Ultraman Ultimate Fighting Evolution [Playstation The Best] [J]
@@ -3953,6 +3956,7 @@ namespace Highscore.PlayStation.Overrides {
         "SLUS-00595", // Master Of Monsters - Disciples Of Gaia [E]
         "SLUS-00596", // Tennis Arena [E]
         "SLUS-00597", // The Granstream Saga [E]
+        "SLUS-00603", // Megaman Legends [E]
         "SLUS-00604", // Sentinel Returns [E]
         "SLUS-00605", // Mortal Kombat 4 [E]
         "SLUS-00613", // Speed Racer [E]
