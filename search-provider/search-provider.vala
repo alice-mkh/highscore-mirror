@@ -20,6 +20,8 @@ public class Highscore.SearchProvider : Gtk.Application {
     private string[]? sizes;
     private Sqlite.Database db;
     private Sqlite.Statement statement;
+    // HACK—see get_subsearch_result_set ()
+    private bool is_first_subsearch;
 
     internal SearchProvider () {
         Object (
@@ -30,6 +32,8 @@ public class Highscore.SearchProvider : Gtk.Application {
     }
 
     construct {
+        is_first_subsearch = false;
+
         var db_path = Path.build_filename (
             Environment.get_user_data_dir (),
             "highscore",
@@ -98,10 +102,23 @@ public class Highscore.SearchProvider : Gtk.Application {
             return strcmp (a, b);
         });
 
+        is_first_subsearch = true;
+
         return results;
     }
 
     public string[] get_subsearch_result_set (string[] previous_results, string[] terms) throws Error {
+        /*
+         * HACK: This bypasses a bug where GNOME Shell will discard the results
+         * returned by the first invocation of get_initial_result_set () on
+         * startup.
+         */
+        if (is_first_subsearch) {
+            is_first_subsearch = false;
+            if (previous_results.length == 0)
+                return get_initial_result_set (terms);
+        }
+
         var terms_str = string.joinv (" ", terms).casefold ();
 
         string[] results = {};
