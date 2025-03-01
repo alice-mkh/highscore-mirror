@@ -910,6 +910,7 @@ namespace Highscore.PlayStation.Overrides {
         { "SLES-01024", DIGITAL }, // Ayrton Senna - Kart Duel 2 [E]
         { "SLES-01047", DIGITAL }, // Men In Black [E]
         { "SLES-01051", DIGITAL }, // Sentinel Returns [E][F][G][I][S]
+        { "SLES-01064", DIGITAL }, // Megaman 8 [E]
         { "SLES-01099", DIGITAL }, // Riven - The Sequel To Myst - [ 5 Discs ] [F] (Disc 1)
         { "SLES-01100", DIGITAL }, // Riven - The Sequel To Myst - [ 5 Discs ] [G] (Disc 1)
         { "SLES-01104", DIGITAL }, // Vs. [E]
@@ -2242,6 +2243,7 @@ namespace Highscore.PlayStation.Overrides {
         { "SLPS-00626", DIGITAL }, // Guucho De Park - Theme Park Monogatari [J]
         { "SLPS-00628", DIGITAL }, // Doraemon 2 - Sos! Otogi No Kuni [J]
         { "SLPS-00629", DIGITAL }, // Lifescape 2 - Body Bionics [J]
+        { "SLPS-00630", DIGITAL }, // Rockman 8 [J]
         { "SLPS-00631", DIGITAL }, // Fighting Network Rings [J]
         { "SLPS-00632", DIGITAL }, // Pebble Beach No Hatou Plus [J]
         { "SLPS-00633", DIGITAL }, // Welcome House 2 - Keaton & His Uncle [J]
@@ -3486,6 +3488,7 @@ namespace Highscore.PlayStation.Overrides {
         { "SLPS-91042", DIGITAL }, // Taikou Risshiden Ii [Playstation The Best] [J]
         { "SLPS-91043", DIGITAL }, // Nöel - Not Digital [Playstation The Best] - [ 2 Discs ] [J] (Disc 1)
         { "SLPS-91044", DIGITAL }, // Nöel - Not Digital [Playstation The Best] - [ 2 Discs ] [J] (Disc 2)
+        { "SLPS-91045", DIGITAL }, // Rockman 8 [Playstation The Best] [J]
         { "SLPS-91046", DIGITAL }, // Dx Okuman Chouja Game - The Money Battle (Playstation The Best) [J]
         { "SLPS-91047", DIGITAL }, // Nyan To Wonderful [Playstation The Best] [J]
         { "SLPS-91048", DIGITAL }, // Mobile Suit Gundam V.2.0 [Playstation The Best] [J]
@@ -3887,6 +3890,7 @@ namespace Highscore.PlayStation.Overrides {
         { "SLUS-00445", DIGITAL }, // Nba In The Zone '98 [E]
         { "SLUS-00447", DIGITAL }, // Vandal Hearts [E]
         { "SLUS-00449", DIGITAL }, // Arcade's Greatest Hits - The Atari Collection 2 [E]
+        { "SLUS-00453", DIGITAL }, // Megaman 8 [E]
         { "SLUS-00455", DIGITAL }, // Wcw Vs. The World [E]
         { "SLUS-00456", DIGITAL }, // Battlestations [E][F][G]
         { "SLUS-00457", DIGITAL }, // Darklight Conflict [E][F][G][I][S][Sw]

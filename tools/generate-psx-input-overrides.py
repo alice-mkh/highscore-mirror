@@ -153,7 +153,10 @@ bonus_discs = [
 ]
 
 standard_only_games = [
-  # Mega Man Legends doesn't support analog controller
+  # Mega Man 8
+  'SLUS-00453', 'SLES-01064', 'SLPS-00630', 'SLPS-91045',
+
+  # Mega Man Legends
   'SLUS-00603', 'SLES-01485', 'SLPS-01141', 'SLPS-91135',
 ]
 
