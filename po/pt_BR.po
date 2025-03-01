@@ -5,487 +5,22 @@
 # Enrico Nicoletto <liverig@gmail.com>, 2016, 2020.
 # Juliano de Souza Camargo <julianosc@pm.me>, 2024.
 # Rafael Fontenelle <rafaelff@gnome.org>, 2021-2025.
+# Álvaro Burns <>, 2025.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-01-19 16:50+0000\n"
-"PO-Revision-Date: 2025-01-20 23:25-0300\n"
-"Last-Translator: Rafael Fontenelle <rafaelff@gnome.org>\n"
-"Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>\n"
+"POT-Creation-Date: 2025-02-26 00:03+0000\n"
+"PO-Revision-Date: 2025-02-22 08:24-0300\n"
+"Last-Translator: Álvaro Burns <>\n"
+"Language-Team: Brazilian Portuguese\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n > 1)\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Gtranslator 47.1\n"
-
-#: data/schemas/platforms/game-boy.gschema.xml:15
-msgid "Custom Palettes"
-msgstr "Paletas personalizadas"
-
-#: data/schemas/platforms/game-boy.gschema.xml:16
-msgid "Lists custom palettes for use in Game Boy games."
-msgstr "Lista paletas personalizadas para uso em jogos de Game Boy."
-
-#: data/schemas/platforms/game-boy.gschema.xml:23
-#: data/schemas/gamepad.gschema.xml:6
-#: src/input/gamepad/gamepad-mapping-view.ui:12
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
-msgid "Name"
-msgstr "Nome"
-
-#: data/schemas/platforms/game-boy.gschema.xml:24
-msgid "Palette name."
-msgstr "Nome da paleta."
-
-#: data/schemas/platforms/game-boy.gschema.xml:28
-msgid "Colors"
-msgstr "Cores"
-
-#: data/schemas/platforms/game-boy.gschema.xml:29
-msgid ""
-"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
-"respectively."
-msgstr ""
-"Cores da paleta, podendo ser 4 para usar todas as camadas ou 12 para BG, "
-"OBJ0 e OBJ1 respectivamente."
-
-#: data/schemas/platforms/game-boy.gschema.xml:36
-#: src/platforms/game-boy/game-boy-properties.ui:12
-msgid "Model"
-msgstr "Modelo"
-
-#: data/schemas/platforms/game-boy.gschema.xml:37
-msgid "Determines which Game Boy model to use for this game."
-msgstr "Determina qual modelo de Game Boy usar para este jogo."
-
-#: data/schemas/platforms/game-boy.gschema.xml:41
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
-msgid "Palette"
-msgstr "Paleta"
-
-#: data/schemas/platforms/game-boy.gschema.xml:42
-msgid "Determines the game's palette."
-msgstr "Determina a paleta do jogo."
-
-#: data/schemas/platforms/game-boy.gschema.xml:46
-msgid "Super Game Boy border"
-msgstr "Borda do Super Game Boy"
-
-#: data/schemas/platforms/game-boy.gschema.xml:47
-msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
-msgstr "Determina se deve mostrar a borda SGB (apenas nos modos SGB e SGB2)"
-
-#: data/schemas/platforms/master-system.gschema.xml:6
-#: src/platforms/master-system/master-system-properties.ui:11
-msgid "FM Audio"
-msgstr "Áudio FM"
-
-#: data/schemas/platforms/master-system.gschema.xml:7
-msgid "Whether to enable FM audio"
-msgstr "Se deve habilitar o áudio FM"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:12
-msgid "Pak 1"
-msgstr "Pak 1"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:13
-msgid "Determines which controller accessory to use for player 1."
-msgstr "Determina qual acessório de controle usar para o jogador 1."
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:17
-msgid "Pak 2"
-msgstr "Pak 2"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:18
-msgid "Determines which controller accessory to use for player 2."
-msgstr "Determina qual acessório de controle usar para o jogador 2."
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:22
-msgid "Pak 3"
-msgstr "Pak 3"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:23
-msgid "Determines which controller accessory to use for player 3."
-msgstr "Determina qual acessório de controle usar para o jogador 3."
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:27
-msgid "Pak 4"
-msgstr "Pak 4"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:28
-msgid "Determines which controller accessory to use for player 4."
-msgstr "Determina qual acessório de controle usar para o jogador 4."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:19
-msgid "Layout Mode"
-msgstr "Modo de layout"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:20
-msgid "Determines how to present the two Nintendo DS screens."
-msgstr "Determina como apresentar as duas telas do Nintendo DS."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:24
-msgid "Bottom Screen on the Left"
-msgstr "Tela inferior à esquerda"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:25
-msgid "Show bottom screen on the left in side-by-side mode."
-msgstr "Mostra a tela inferior à esquerda no modo lado a lado."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:29
-msgid "Show Bottom Screen"
-msgstr "Mostrar tela inferior"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:30
-msgid ""
-"Show bottom screen instead of the top one when using single screen mode."
-msgstr "Mostra a tela inferior em vez da superior ao usar o modo única."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:34
-msgid "Flipped"
-msgstr "Virado"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:35
-msgid "Whether to flip the screens when using book mode."
-msgstr "Se deseja virar as telas ao usar o modo livro."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:39
-#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
-msgid "Original DS Colors"
-msgstr "Cores originais do DS"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:40
-msgid "Simulate colors from the original DS model"
-msgstr "Simula cores dum modelo DS original"
-
-#: data/schemas/platforms/pc-engine.gschema.xml:6
-#: src/platforms/pc-engine/pc-engine-properties.ui:11
-msgid "Use 6 Button Controller"
-msgstr "Usar controle de 6 botões"
-
-#: data/schemas/platforms/pc-engine.gschema.xml:7
-msgid "Whether to use 6 button or 2 button controller"
-msgstr "Se deve usar controle de 6 botões ou 2 botões"
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:13
-msgid "Stereo Mode"
-msgstr "Modo estéreo"
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:14
-msgid "Determines how to present the two Virtual Boy screens."
-msgstr "Determina como apresentar as duas telas do Virtual Boy."
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:18
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
-msgid "Gray Colors"
-msgstr "Cores cinza"
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:19
-msgid ""
-"Use gray instead of red when using left only, right only or side by side "
-"modes."
-msgstr ""
-"Use cinza em vez de vermelho ao usar os modos somente esquerda, somente "
-"direita ou lado a lado."
-
-#: data/schemas/platforms/wonderswan.gschema.xml:6
-msgid "Rotated"
-msgstr "Girado"
-
-#: data/schemas/platforms/wonderswan.gschema.xml:7
-msgid "Whether to show the game in portrait orientation"
-msgstr "Se o jogo deve ser exibido na orientação retrato"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:6
-msgid "Library Directory"
-msgstr "Diretório da biblioteca"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:7
-msgid "The directory containing the game library."
-msgstr "O diretório que contém a biblioteca de jogos."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:11
-#: src/preferences/preferences-general-page.ui:37
-msgid "Show Empty Platforms"
-msgstr "Mostrar plataformas vazias"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:12
-msgid "Whether to show platforms with no found games in the sidebar."
-msgstr "Se deve mostrar plataformas sem jogos encontrados na barra lateral."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:16
-#: src/preferences/preferences-general-page.ui:48
-msgid "Pause When Inactive"
-msgstr "Pausar quando inativo"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:17
-msgid "Whether to pause the game when the window is not focused."
-msgstr "Se deve pausar o jogo quando a janela não estiver em foco."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:21
-#: data/schemas/game.gschema.xml:6
-#: src/preferences/preferences-general-page.ui:54
-#: src/properties/properties-preferences-page.ui:46
-msgid "Load State on Startup"
-msgstr "Carregar estado na inicialização"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:22
-#: data/schemas/game.gschema.xml:7
-msgid "Whether to load the last save state when starting a game."
-msgstr "Se deve carregar o último estado salvo ao iniciar um jogo."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:186 src/snapshot/snapshot-row.vala:92
-msgid "Autosave"
-msgstr "Salvamento automático"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:27
-msgid "Whether to automatically take a snapshot every few minutes."
-msgstr "Se deve capturar o estado automaticamente a cada poucos minutos."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:31
-#: data/schemas/game.gschema.xml:11
-msgid "Video Filter"
-msgstr "Filtro de vídeo"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:32
-#: data/schemas/game.gschema.xml:12
-msgid "The filter used for the games."
-msgstr "O filtro usado para os jogos."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:36
-#: data/schemas/game.gschema.xml:16
-msgid "Enable CRT"
-msgstr "Habilitar CRT"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:37
-#: data/schemas/game.gschema.xml:17
-msgid "Whether to simulate a CRT TV for home consoles."
-msgstr "Se deve simular uma TV CRT para consoles domésticos."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:41
-#: data/schemas/game.gschema.xml:21
-msgid "Interframe Blending"
-msgstr "Mesclagem entre quadros"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:42
-#: data/schemas/game.gschema.xml:22
-msgid "Whether to simulate screen ghosting for games that rely on it."
-msgstr ""
-"Se deve simular o efeito fantasma da tela para jogos que dependem dele."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:46
-msgid "Touch Controls"
-msgstr "_Controles de toque"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:47
-msgid "Whether to enable touchscreen overlay controls."
-msgstr ""
-"Se deve habilitar controles de sobreposição em tela sensível ao toque "
-"(touchscreen)."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:51
-msgid "Detecting Touch"
-msgstr "Detectar toque"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:52
-msgid ""
-"When set to true, the touch controls will automatically be enabled or "
-"disabled depending on what input is used."
-msgstr ""
-"Quando definido como verdadeiro, os controles de toque serão habilitados ou "
-"desabilitados automaticamente, dependendo da entrada usada."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:56
-msgid "Touch Feedback"
-msgstr "Feedback do toque"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:57
-msgid "Whether to enable haptic feedback for overlay controls."
-msgstr "Se deve habilitar o feedback tátil para controles de sobreposição."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:61
-#: src/preferences/preferences-input-page.ui:10
-#: src/welcome/welcome-gamepads-page.ui:12
-msgid "Gamepads"
-msgstr "Gamepads"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:62
-msgid "List of gamepads."
-msgstr "Lista de gamepads."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:66
-#: src/preferences/preferences-input-page.ui:59
-msgid "Controllers"
-msgstr "Controladores"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:67
-msgid ""
-"Controllers for each player, as a string array. The possible values are: "
-"'auto', 'none', 'keyboard' or a gamepad's guid"
-msgstr ""
-"Controladores para cada jogador, como um array de strings. Os valores "
-"possíveis são: ‘auto’, ‘none’, ‘keyboard’ ou um guid do gamepad"
-
-#: data/schemas/gamepad.gschema.xml:7
-msgid "Determines the gamepad's name."
-msgstr "Determina o nome do gamepad."
-
-#: data/schemas/gamepad.gschema.xml:11
-msgid "Gamepad Type"
-msgstr "Tipo do gamepad"
-
-#: data/schemas/gamepad.gschema.xml:12
-msgid "Determines the gamepad layout and button labels."
-msgstr "Determina o layout do gamepad e os rótulos dos botões."
-
-#: data/schemas/gamepad.gschema.xml:16
-msgid "Supports Mapping"
-msgstr "Suporta mapeamento"
-
-#: data/schemas/gamepad.gschema.xml:17
-msgid "Whether the gamepad supports mapping."
-msgstr "Se o gamepad suporta mapeamento."
-
-#: data/schemas/gamepad.gschema.xml:21
-msgid "Missing Controls"
-msgstr "Controles ausentes"
-
-#: data/schemas/gamepad.gschema.xml:22
-msgid "Lists the controls missing from this gamepad."
-msgstr "Lista os controles ausentes neste gamepad."
-
-#: data/schemas/gamepad.gschema.xml:26
-msgid "Swap Select and Cancel"
-msgstr "Trocar Selecionar e Cancelar"
-
-#: data/schemas/gamepad.gschema.xml:27
-msgid ""
-"Swap the select and cancel buttons. For example, with an XBox layout, use B "
-"as select and A as cancel"
-msgstr ""
-"Troca os botões selecionar e cancelar. Por exemplo, com um leiaute Xbox, usa "
-"B como selecionar e A como cancelar"
-
-#: data/schemas/platform.gschema.xml:6
-msgid "Preferred Core"
-msgstr "Núcleo preferido"
-
-#: data/schemas/platform.gschema.xml:7
-msgid ""
-"The core to use for this platform. If set to \"auto\", selects the first "
-"available core."
-msgstr ""
-"O núcleo a ser usado nesta plataforma. Se definido para \"auto\", seleciona "
-"o primeiro núcleo disponível."
-
-#: data/schemas/state.gschema.xml:6
-msgid "Main window maximized"
-msgstr "Janela principal maximizada"
-
-#: data/schemas/state.gschema.xml:7
-msgid "Last maximized state for the main window."
-msgstr "Último estado maximizado para a janela principal."
-
-#: data/schemas/state.gschema.xml:11
-msgid "Main window width"
-msgstr "Largura da janela principal"
-
-#: data/schemas/state.gschema.xml:12
-msgid "Last width for the main window."
-msgstr "Última largura para a janela principal."
-
-#: data/schemas/state.gschema.xml:16
-msgid "Main window height"
-msgstr "Altura da janela principal"
-
-#: data/schemas/state.gschema.xml:17
-msgid "Last height for the main window."
-msgstr "Última altura para a janela principal."
-
-#: data/schemas/state.gschema.xml:21
-msgid "Main window fullscreen"
-msgstr "Tela principal em tela cheia"
-
-#: data/schemas/state.gschema.xml:22
-msgid "Whether the main window is fullscreen."
-msgstr "Se a janela principal está em tela cheia."
-
-#: data/schemas/state.gschema.xml:26
-msgid "Secondary window maximized"
-msgstr "Janela secundária maximizada"
-
-#: data/schemas/state.gschema.xml:27
-msgid "Last maximized state for secondary windows."
-msgstr "Último estado maximizado para janelas secundárias."
-
-#: data/schemas/state.gschema.xml:31
-msgid "Secondary window width"
-msgstr "Largura da janela secundária"
-
-#: data/schemas/state.gschema.xml:32
-msgid "Last width for secondary windows."
-msgstr "Última largura para janelas secundárias."
-
-#: data/schemas/state.gschema.xml:36
-msgid "Secondary window height"
-msgstr "Altura da janela secundária"
-
-#: data/schemas/state.gschema.xml:37
-msgid "Last height for secondary windows."
-msgstr "Última altura para janelas secundárias."
-
-#: data/schemas/state.gschema.xml:41
-msgid "Secondary window fullscreen"
-msgstr "Tela secundária em tela cheia"
-
-#: data/schemas/state.gschema.xml:42
-msgid "Whether the secondary window is fullscreen."
-msgstr "Se a janela secundária está em tela cheia."
-
-#: data/schemas/state.gschema.xml:46
-msgid "Secondary window monitor"
-msgstr "Monitor da janela secundária"
-
-#: data/schemas/state.gschema.xml:47
-msgid "The monitor secondary windows are fullscreened on."
-msgstr "As janelas secundárias do monitor estão em tela cheia."
-
-#: data/schemas/state.gschema.xml:51
-msgid "Standalone window maximized"
-msgstr "Janela autônoma maximizada"
-
-#: data/schemas/state.gschema.xml:52
-msgid "Last maximized state for standalone windows."
-msgstr "Último estado maximizado para janelas autônomas."
-
-#: data/schemas/state.gschema.xml:56
-msgid "Standalone window width"
-msgstr "Largura da janela autônoma"
-
-#: data/schemas/state.gschema.xml:57
-msgid "Last width for standalone windows."
-msgstr "Última largura para janelas autônomas."
-
-#: data/schemas/state.gschema.xml:61
-msgid "Standalone window height"
-msgstr "Altura da janela autônoma"
-
-#: data/schemas/state.gschema.xml:62
-msgid "Last height for standalone windows."
-msgstr "Última altura para janelas autônomas."
-
-#: data/schemas/state.gschema.xml:66
-msgid "Standalone window fullscreen"
-msgstr "Janela autônoma em tela cheia"
-
-#: data/schemas/state.gschema.xml:67
-msgid "Whether the standalone window is fullscreen."
-msgstr "Se a janela autônoma é em tela cheia."
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
@@ -682,7 +217,7 @@ msgstr "Teclado"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:40
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:114
 #: src/preferences/preferences-controller-row.vala:60
-#: src/preferences/preferences-input-page.ui:39
+#: src/preferences/preferences-input-page.ui:44
 msgid "Touchscreen"
 msgstr "Touchscreen"
 
@@ -825,12 +360,12 @@ msgstr "%s (%s)"
 msgid "Playing %s"
 msgstr "Jogando %s"
 
-#: src/display/display-page.vala:969
+#: src/display/display-page.vala:973
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:973
+#: src/display/display-page.vala:977
 msgid "Click to View Controls"
 msgstr "Clique para ver os controles"
 
@@ -864,7 +399,7 @@ msgid "_Save"
 msgstr "_Salvar"
 
 #: src/display/overlay-menu/overlay-menu.ui:56
-#: src/snapshot/snapshot-list.ui:146
+#: src/snapshot/snapshot-list.ui:138
 msgid "_Load"
 msgstr "_Carregar"
 
@@ -960,18 +495,23 @@ msgstr "Pressionar"
 msgid "Press the stick"
 msgstr "Pressione a alavanca"
 
-#: src/input/gamepad/gamepad-mapping-preview.vala:362
+#: src/input/gamepad/gamepad-mapping-preview.vala:365
 msgid "Open Menu"
 msgstr "Abre o menu"
 
-#: src/input/gamepad/gamepad-mapping-preview.vala:459
+#: src/input/gamepad/gamepad-mapping-preview.vala:462
 msgid "Face Buttons"
 msgstr "Botões face"
 
-#: src/input/gamepad/gamepad-mapping-preview.vala:536
-#: src/input/gamepad/gamepad-mapping-preview.vala:545
+#: src/input/gamepad/gamepad-mapping-preview.vala:539
+#: src/input/gamepad/gamepad-mapping-preview.vala:548
 msgid "Pointer"
 msgstr "Ponteiro"
+
+#: src/input/gamepad/gamepad-mapping-view.ui:12
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
+msgid "Name"
+msgstr "Nome"
 
 #: src/input/gamepad/gamepad-mapping-view.ui:18
 msgid "Type"
@@ -1001,6 +541,7 @@ msgstr "XBox 360"
 #: src/input/gamepad/gamepad-type.vala:82
 #: src/input/gamepad/gamepad-type.vala:128
 #: src/input/gamepad/gamepad-type.vala:182
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:96
 msgid "Directional Pad"
 msgstr "Controlador direcional"
 
@@ -1024,7 +565,7 @@ msgstr "B"
 #: src/input/gamepad/gamepad-type.vala:85
 #: src/input/gamepad/gamepad-type.vala:107
 #: src/input/gamepad/gamepad-type.vala:132
-#: src/input/gamepad/gamepad-type.vala:162 src/widgets/icon-label.vala:62
+#: src/input/gamepad/gamepad-type.vala:162 src/widgets/icon-label.vala:66
 msgid "X"
 msgstr "X"
 
@@ -1265,7 +806,7 @@ msgstr "Início"
 msgid "DualShock 4"
 msgstr "DualShock 4"
 
-#: src/input/gamepad/gamepad-type.vala:183 src/widgets/icon-label.vala:59
+#: src/input/gamepad/gamepad-type.vala:183 src/widgets/icon-label.vala:63
 msgid "Circle"
 msgstr "Círculo"
 
@@ -1273,11 +814,11 @@ msgstr "Círculo"
 msgid "Cross"
 msgstr "Xis"
 
-#: src/input/gamepad/gamepad-type.vala:185 src/widgets/icon-label.vala:53
+#: src/input/gamepad/gamepad-type.vala:185 src/widgets/icon-label.vala:57
 msgid "Triangle"
 msgstr "Triângulo"
 
-#: src/input/gamepad/gamepad-type.vala:186 src/widgets/icon-label.vala:56
+#: src/input/gamepad/gamepad-type.vala:186 src/widgets/icon-label.vala:60
 msgid "Square"
 msgstr "Quadrado"
 
@@ -1345,7 +886,7 @@ msgstr "Buscando…"
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:332
 #: src/properties/properties-main-page.vala:55
-#: src/snapshot/snapshot-row.vala:37 src/welcome/welcome-library-page.ui:64
+#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.ui:64
 msgid "_Cancel"
 msgstr "_Cancelar"
 
@@ -1470,7 +1011,7 @@ msgstr ""
 #: src/library/library-page.vala:889
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:333
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
-#: src/snapshot/snapshot-row.ui:106
+#: src/snapshot/snapshot-row.ui:107
 msgid "_Delete"
 msgstr "E_xcluir"
 
@@ -1850,6 +1391,10 @@ msgstr "Senha"
 msgid "Invalid password"
 msgstr "Senha inválida"
 
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
+msgid "Palette"
+msgstr "Paleta"
+
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:82
 msgid "Custom"
 msgstr "Personalizada"
@@ -1891,6 +1436,10 @@ msgstr "_Editar"
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:67
 msgid "_Duplicate"
 msgstr "_Duplicar"
+
+#: src/platforms/game-boy/game-boy-properties.ui:12
+msgid "Model"
+msgstr "Modelo"
 
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
@@ -1941,9 +1490,10 @@ msgstr "Botão direcional"
 
 #: src/platforms/game-gear/game-gear-controls.vala:24
 #: src/platforms/mega-drive/mega-drive-controls.vala:27
-#: src/platforms/mega-drive/mega-drive-controls.vala:88
+#: src/platforms/mega-drive/mega-drive-controls.vala:89
 #: src/platforms/playstation/playstation-controls.vala:43
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:43
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:127
 #: src/platforms/wonderswan/wonderswan-controls.vala:34
 #: src/platforms/wonderswan/wonderswan-controls.vala:98
 msgid "Start Button"
@@ -1954,42 +1504,56 @@ msgstr "Botão iniciar"
 msgid "Light Phaser"
 msgstr "Light Phaser"
 
+#: src/platforms/master-system/master-system-properties.ui:11
+msgid "FM Audio"
+msgstr "Áudio FM"
+
 #: src/platforms/mega-drive/mega-drive-controls.vala:20
 #: src/platforms/mega-drive/mega-drive-controls.vala:74
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:23
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:104
 msgid "Button A"
 msgstr "Botão A"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:21
 #: src/platforms/mega-drive/mega-drive-controls.vala:75
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:24
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:105
 msgid "Button B"
 msgstr "Botão B"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:22
 #: src/platforms/mega-drive/mega-drive-controls.vala:76
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:25
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:106
 msgid "Button C"
 msgstr "Botão C"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:57
-msgid "6-Button Arcade Pad"
-msgstr "Controlador de arcade de 6 botões"
+msgid "Control Pad (6-Button)"
+msgstr "Controle Pad (6 Botões)"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:81
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:30
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:111
 msgid "Button X"
 msgstr "Botão X"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:82
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:31
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:112
 msgid "Button Y"
 msgstr "Botão Y"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:83
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:32
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:113
 msgid "Button Z"
 msgstr "Botão Z"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:88
+msgid "Mode Button"
+msgstr "Botão modo"
 
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:24
 msgid "Option Button"
@@ -2127,6 +1691,10 @@ msgstr "Virar"
 msgid "Change Screen"
 msgstr "Alterar tela"
 
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
+msgid "Original DS Colors"
+msgstr "Cores originais do DS"
+
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
 msgid "Desaturate colors to emulate the original Nintendo DS screens"
 msgstr "Reduz a saturação das cores para emular telas do Nintendo DS"
@@ -2186,6 +1754,10 @@ msgstr "Botão V"
 msgid "Button VI"
 msgstr "Botão VI"
 
+#: src/platforms/pc-engine/pc-engine-properties.ui:11
+msgid "Use 6 Button Controller"
+msgstr "Usar controle de 6 botões"
+
 #: src/platforms/playstation/playstation-controls.vala:7
 msgid "PlayStation Controller"
 msgstr "Controlador do PlayStation"
@@ -2230,18 +1802,18 @@ msgstr "Botão R1"
 msgid "R2 Button"
 msgstr "Botão R2"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:24
-#: src/platforms/playstation/playstation-runner-delegate.vala:45
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:24
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:45
+#: src/platforms/playstation/playstation-runner-delegate.vala:27
+#: src/platforms/playstation/playstation-runner-delegate.vala:48
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:56
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:77
 #, c-format
 msgid "Disc %u"
 msgstr "Disco %u"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:26
-#: src/platforms/playstation/playstation-runner-delegate.vala:47
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:26
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:47
+#: src/platforms/playstation/playstation-runner-delegate.vala:29
+#: src/platforms/playstation/playstation-runner-delegate.vala:50
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:58
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:79
 msgid "Switch Disc"
 msgstr "Trocar disco"
 
@@ -2252,6 +1824,22 @@ msgstr "Botão L"
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:38
 msgid "Button R"
 msgstr "Botão R"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:81
+msgid "3D Control Pad"
+msgstr "Controle Pad 3D"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:90
+msgid "3D Directional Pad"
+msgstr "Controlador direcional 3D"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:117
+msgid "Left Trigger"
+msgstr "Gatilho Esquerdo"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:121
+msgid "Right Trigger"
+msgstr "Gatilho Direito"
 
 #: src/platforms/sg-1000/sg-1000-controls.vala:7
 msgid "SG-1000 Joystick"
@@ -2293,6 +1881,11 @@ msgstr "Vermelho & azul"
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:33
 msgid "Red & Cyan"
 msgstr "Vermelho & ciano"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
+msgid "Gray Colors"
+msgstr "Cores cinza"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:6
 msgid "WonderSwan (Landscape)"
@@ -2392,25 +1985,25 @@ msgstr "Solte um firmware para instalar"
 msgid "_Install Firmware"
 msgstr "_Instalar firmware"
 
-#: src/preferences/preferences-firmware-page.vala:29
+#: src/preferences/preferences-firmware-page.vala:28
 msgid "Installed"
 msgstr "Instalado"
 
-#: src/preferences/preferences-firmware-page.vala:33
+#: src/preferences/preferences-firmware-page.vala:32
 msgid "Missing"
 msgstr "Ausente"
 
-#: src/preferences/preferences-firmware-page.vala:111
+#: src/preferences/preferences-firmware-page.vala:99
 msgid "Select Firmware"
 msgstr "Selecionar firmware"
 
-#: src/preferences/preferences-firmware-page.vala:159
-msgid "Already installed"
-msgstr "Já instalado"
-
-#: src/preferences/preferences-firmware-page.vala:183
+#: src/preferences/preferences-firmware-page.vala:173
 msgid "Not a firmware"
 msgstr "Não é um firmware"
+
+#: src/preferences/preferences-firmware-page.vala:176
+msgid "Replaced existing firmware"
+msgstr "Firmware existente substituído"
 
 #: src/preferences/preferences-general-page.ui:18
 msgid "Library Folder"
@@ -2420,10 +2013,23 @@ msgstr "Pasta da biblioteca"
 msgid "Browse…"
 msgstr "Procurar…"
 
+#: src/preferences/preferences-general-page.ui:37
+msgid "Show Empty Platforms"
+msgstr "Mostrar plataformas vazias"
+
 #: src/preferences/preferences-general-page.ui:45
 #: src/properties/properties-preferences-page.ui:43
 msgid "Game"
 msgstr "Jogo"
+
+#: src/preferences/preferences-general-page.ui:48
+msgid "Pause When Inactive"
+msgstr "Pausar quando inativo"
+
+#: src/preferences/preferences-general-page.ui:54
+#: src/properties/properties-preferences-page.ui:46
+msgid "Load State on Startup"
+msgstr "Carregar estado na inicialização"
 
 #: src/preferences/preferences-general-page.ui:60
 msgid "Automatic Saving"
@@ -2475,15 +2081,24 @@ msgstr "Selecionar a pasta da biblioteca"
 msgid "Failed to select library folder: %s"
 msgstr "Falha ao selecionar a pasta da biblioteca: %s"
 
-#: src/preferences/preferences-input-page.ui:24
+#: src/preferences/preferences-input-page.ui:10
+msgid "Controllers"
+msgstr "Controladores"
+
+#: src/preferences/preferences-input-page.ui:15
+#: src/welcome/welcome-gamepads-page.ui:12
+msgid "Gamepads"
+msgstr "Gamepads"
+
+#: src/preferences/preferences-input-page.ui:29
 msgid "No Gamepads"
 msgstr "Nenhum gamepad"
 
-#: src/preferences/preferences-input-page.ui:42
+#: src/preferences/preferences-input-page.ui:47
 msgid "On-Screen Gamepad"
 msgstr "Gamepad virtual"
 
-#: src/preferences/preferences-input-page.ui:48
+#: src/preferences/preferences-input-page.ui:53
 msgid "Haptic Feedback"
 msgstr "Feedback tátil"
 
@@ -2520,13 +2135,13 @@ msgstr "Editar título"
 msgid "Enter a new title for this game"
 msgstr "Insira um novo título para este jogo"
 
-#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.ui:102
-#: src/snapshot/snapshot-row.vala:38
+#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.ui:103
+#: src/snapshot/snapshot-row.vala:40
 msgid "_Rename"
 msgstr "_Renomear"
 
 #: src/properties/properties-main-page.vala:66
-#: src/snapshot/snapshot-row.vala:47
+#: src/snapshot/snapshot-row.vala:49
 msgid "Enter Name"
 msgstr "Insira o nome"
 
@@ -2586,49 +2201,77 @@ msgstr "Salve uma captura para iniciar"
 msgid "_New Snapshot"
 msgstr "_Nova captura de estado"
 
-#: src/snapshot/snapshot-manager.vala:204
-#: src/snapshot/snapshot-manager.vala:236
+#: src/snapshot/snapshot-manager.vala:208 src/snapshot/snapshot-row.vala:94
+msgid "Autosave"
+msgstr "Salvamento automático"
+
+#: src/snapshot/snapshot-manager.vala:226
+#: src/snapshot/snapshot-manager.vala:258
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Nova captura de estado %s"
 
-#: src/snapshot/snapshot-row.ui:85
+#: src/snapshot/snapshot-row.ui:86
 msgid "More"
 msgstr "Mais"
 
-#: src/snapshot/snapshot-row.vala:31
+#: src/snapshot/snapshot-row.vala:33
 msgid "Enter a name for this snapshot"
 msgstr "Insira um nome para esta captura de estado"
 
-#: src/snapshot/snapshot-row.vala:33
+#: src/snapshot/snapshot-row.vala:35
 #, c-format
 msgid "Enter new name for %s"
 msgstr "Insira um novo nome para %s"
 
-#: src/snapshot/snapshot-row.vala:35
+#: src/snapshot/snapshot-row.vala:37
 msgid "Rename"
 msgstr "Renomear"
 
-#: src/snapshot/snapshot-row.vala:108
-msgid "This snapshot is incompatible"
-msgstr "Esta captura é incompatível"
+#: src/snapshot/snapshot-row.vala:111
+msgid "This snapshot was created with a different core"
+msgstr "Esta captura de estado foi criada com um núcleo diferente"
+
+#: src/snapshot/snapshot-row.vala:114
+msgid "This snapshot was created with an older core version"
+msgstr "Esta captura de estado foi criada com um núcleo mais antigo"
+
+#: src/snapshot/snapshot-row.vala:117
+msgid "This snapshot was created with different firmware"
+msgstr "Esta captura de estado foi criada com um firmware diferente"
+
+#: src/snapshot/snapshot-row.vala:122
+msgid "Different core"
+msgstr "Núcleo diferente"
+
+#: src/snapshot/snapshot-row.vala:124
+msgid "Older core version"
+msgstr "Núcleo mais antigo"
+
+#: src/snapshot/snapshot-row.vala:126
+msgid "Different firmware"
+msgstr "Firmware diferente"
+
+#: src/snapshot/snapshot-row.vala:130
+msgid "This snapshot is incompatible:"
+msgstr "Esta captura de estado é incompatível"
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:126
+#: src/snapshot/snapshot-row.vala:159
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:132
+#: src/snapshot/snapshot-row.vala:165
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "Ontem %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:138
+#: src/snapshot/snapshot-row.vala:171
 #, no-c-format
 msgid "%a %X"
 msgstr "%a %X"
@@ -2636,7 +2279,7 @@ msgstr "%a %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:145
+#: src/snapshot/snapshot-row.vala:178
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e %b %X"
@@ -2644,7 +2287,7 @@ msgstr "%-e %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:152
+#: src/snapshot/snapshot-row.vala:185
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
@@ -2774,33 +2417,33 @@ msgstr "Abrir jogo"
 msgid "_Add Files"
 msgstr "_Adicionar arquivos"
 
-#: src/application.vala:379
+#: src/application.vala:392
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:385
+#: src/application.vala:398
 msgid "translator-credits"
 msgstr ""
 "Enrico Nicoletto <liverig@gmail.com>\n"
 "Rafael Fontenelle <rafaelff@gnome.org>\n"
 "Juliano de Souza Camargo <julianosc@pm.me>"
 
-#: src/application.vala:390
+#: src/application.vala:403
 msgid "_Chat"
 msgstr "_Bate-papo"
 
-#: src/application.vala:408
+#: src/application.vala:421
 #, c-format
 msgid "%s Shader"
 msgstr "%s Shader"
 
-#: src/application.vala:423
+#: src/application.vala:436
 #, c-format
 msgid "By %s"
 msgstr "Por %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:431
+#: src/application.vala:444
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "GBC, GBA, NDS Shaders corretores de cores"
 
@@ -2813,11 +2456,312 @@ msgstr "Falha ao adicionar jogo: %s"
 msgid "Game Added"
 msgstr "Jogo adicionado"
 
+#~ msgid "Custom Palettes"
+#~ msgstr "Paletas personalizadas"
+
+#~ msgid "Lists custom palettes for use in Game Boy games."
+#~ msgstr "Lista paletas personalizadas para uso em jogos de Game Boy."
+
+#~ msgid "Palette name."
+#~ msgstr "Nome da paleta."
+
+#~ msgid "Colors"
+#~ msgstr "Cores"
+
+#~ msgid ""
+#~ "Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and "
+#~ "OBJ1 respectively."
+#~ msgstr ""
+#~ "Cores da paleta, podendo ser 4 para usar todas as camadas ou 12 para BG, "
+#~ "OBJ0 e OBJ1 respectivamente."
+
+#~ msgid "Determines which Game Boy model to use for this game."
+#~ msgstr "Determina qual modelo de Game Boy usar para este jogo."
+
+#~ msgid "Determines the game's palette."
+#~ msgstr "Determina a paleta do jogo."
+
+#~ msgid "Super Game Boy border"
+#~ msgstr "Borda do Super Game Boy"
+
+#~ msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
+#~ msgstr "Determina se deve mostrar a borda SGB (apenas nos modos SGB e SGB2)"
+
+#~ msgid "Whether to enable FM audio"
+#~ msgstr "Se deve habilitar o áudio FM"
+
+#~ msgid "Pak 1"
+#~ msgstr "Pak 1"
+
+#~ msgid "Determines which controller accessory to use for player 1."
+#~ msgstr "Determina qual acessório de controle usar para o jogador 1."
+
+#~ msgid "Pak 2"
+#~ msgstr "Pak 2"
+
+#~ msgid "Determines which controller accessory to use for player 2."
+#~ msgstr "Determina qual acessório de controle usar para o jogador 2."
+
+#~ msgid "Pak 3"
+#~ msgstr "Pak 3"
+
+#~ msgid "Determines which controller accessory to use for player 3."
+#~ msgstr "Determina qual acessório de controle usar para o jogador 3."
+
+#~ msgid "Pak 4"
+#~ msgstr "Pak 4"
+
+#~ msgid "Determines which controller accessory to use for player 4."
+#~ msgstr "Determina qual acessório de controle usar para o jogador 4."
+
+#~ msgid "Layout Mode"
+#~ msgstr "Modo de layout"
+
+#~ msgid "Determines how to present the two Nintendo DS screens."
+#~ msgstr "Determina como apresentar as duas telas do Nintendo DS."
+
+#~ msgid "Bottom Screen on the Left"
+#~ msgstr "Tela inferior à esquerda"
+
+#~ msgid "Show bottom screen on the left in side-by-side mode."
+#~ msgstr "Mostra a tela inferior à esquerda no modo lado a lado."
+
+#~ msgid "Show Bottom Screen"
+#~ msgstr "Mostrar tela inferior"
+
+#~ msgid ""
+#~ "Show bottom screen instead of the top one when using single screen mode."
+#~ msgstr "Mostra a tela inferior em vez da superior ao usar o modo única."
+
+#~ msgid "Flipped"
+#~ msgstr "Virado"
+
+#~ msgid "Whether to flip the screens when using book mode."
+#~ msgstr "Se deseja virar as telas ao usar o modo livro."
+
+#~ msgid "Simulate colors from the original DS model"
+#~ msgstr "Simula cores dum modelo DS original"
+
+#~ msgid "Whether to use 6 button or 2 button controller"
+#~ msgstr "Se deve usar controle de 6 botões ou 2 botões"
+
+#~ msgid "Stereo Mode"
+#~ msgstr "Modo estéreo"
+
+#~ msgid "Determines how to present the two Virtual Boy screens."
+#~ msgstr "Determina como apresentar as duas telas do Virtual Boy."
+
+#~ msgid ""
+#~ "Use gray instead of red when using left only, right only or side by side "
+#~ "modes."
+#~ msgstr ""
+#~ "Use cinza em vez de vermelho ao usar os modos somente esquerda, somente "
+#~ "direita ou lado a lado."
+
+#~ msgid "Rotated"
+#~ msgstr "Girado"
+
+#~ msgid "Whether to show the game in portrait orientation"
+#~ msgstr "Se o jogo deve ser exibido na orientação retrato"
+
+#~ msgid "Library Directory"
+#~ msgstr "Diretório da biblioteca"
+
+#~ msgid "The directory containing the game library."
+#~ msgstr "O diretório que contém a biblioteca de jogos."
+
+#~ msgid "Whether to show platforms with no found games in the sidebar."
+#~ msgstr "Se deve mostrar plataformas sem jogos encontrados na barra lateral."
+
+#~ msgid "Whether to pause the game when the window is not focused."
+#~ msgstr "Se deve pausar o jogo quando a janela não estiver em foco."
+
+#~ msgid "Whether to load the last save state when starting a game."
+#~ msgstr "Se deve carregar o último estado salvo ao iniciar um jogo."
+
+#~ msgid "Whether to automatically take a snapshot every few minutes."
+#~ msgstr "Se deve capturar o estado automaticamente a cada poucos minutos."
+
+#~ msgid "Video Filter"
+#~ msgstr "Filtro de vídeo"
+
+#~ msgid "The filter used for the games."
+#~ msgstr "O filtro usado para os jogos."
+
+#~ msgid "Enable CRT"
+#~ msgstr "Habilitar CRT"
+
+#~ msgid "Whether to simulate a CRT TV for home consoles."
+#~ msgstr "Se deve simular uma TV CRT para consoles domésticos."
+
+#~ msgid "Interframe Blending"
+#~ msgstr "Mesclagem entre quadros"
+
+#~ msgid "Whether to simulate screen ghosting for games that rely on it."
+#~ msgstr ""
+#~ "Se deve simular o efeito fantasma da tela para jogos que dependem dele."
+
+#~ msgid "Touch Controls"
+#~ msgstr "_Controles de toque"
+
+#~ msgid "Whether to enable touchscreen overlay controls."
+#~ msgstr ""
+#~ "Se deve habilitar controles de sobreposição em tela sensível ao toque "
+#~ "(touchscreen)."
+
+#~ msgid "Detecting Touch"
+#~ msgstr "Detectar toque"
+
+#~ msgid ""
+#~ "When set to true, the touch controls will automatically be enabled or "
+#~ "disabled depending on what input is used."
+#~ msgstr ""
+#~ "Quando definido como verdadeiro, os controles de toque serão habilitados "
+#~ "ou desabilitados automaticamente, dependendo da entrada usada."
+
+#~ msgid "Touch Feedback"
+#~ msgstr "Feedback do toque"
+
+#~ msgid "Whether to enable haptic feedback for overlay controls."
+#~ msgstr "Se deve habilitar o feedback tátil para controles de sobreposição."
+
+#~ msgid "List of gamepads."
+#~ msgstr "Lista de gamepads."
+
+#~ msgid ""
+#~ "Controllers for each player, as a string array. The possible values are: "
+#~ "'auto', 'none', 'keyboard' or a gamepad's guid"
+#~ msgstr ""
+#~ "Controladores para cada jogador, como um array de strings. Os valores "
+#~ "possíveis são: ‘auto’, ‘none’, ‘keyboard’ ou um guid do gamepad"
+
+#~ msgid "Determines the gamepad's name."
+#~ msgstr "Determina o nome do gamepad."
+
+#~ msgid "Gamepad Type"
+#~ msgstr "Tipo do gamepad"
+
+#~ msgid "Determines the gamepad layout and button labels."
+#~ msgstr "Determina o layout do gamepad e os rótulos dos botões."
+
+#~ msgid "Supports Mapping"
+#~ msgstr "Suporta mapeamento"
+
+#~ msgid "Whether the gamepad supports mapping."
+#~ msgstr "Se o gamepad suporta mapeamento."
+
+#~ msgid "Missing Controls"
+#~ msgstr "Controles ausentes"
+
+#~ msgid "Lists the controls missing from this gamepad."
+#~ msgstr "Lista os controles ausentes neste gamepad."
+
+#~ msgid "Swap Select and Cancel"
+#~ msgstr "Trocar Selecionar e Cancelar"
+
+#~ msgid ""
+#~ "Swap the select and cancel buttons. For example, with an XBox layout, use "
+#~ "B as select and A as cancel"
+#~ msgstr ""
+#~ "Troca os botões selecionar e cancelar. Por exemplo, com um leiaute Xbox, "
+#~ "usa B como selecionar e A como cancelar"
+
+#~ msgid "Preferred Core"
+#~ msgstr "Núcleo preferido"
+
+#~ msgid ""
+#~ "The core to use for this platform. If set to \"auto\", selects the first "
+#~ "available core."
+#~ msgstr ""
+#~ "O núcleo a ser usado nesta plataforma. Se definido para \"auto\", "
+#~ "seleciona o primeiro núcleo disponível."
+
+#~ msgid "Main window maximized"
+#~ msgstr "Janela principal maximizada"
+
+#~ msgid "Last maximized state for the main window."
+#~ msgstr "Último estado maximizado para a janela principal."
+
+#~ msgid "Main window width"
+#~ msgstr "Largura da janela principal"
+
+#~ msgid "Last width for the main window."
+#~ msgstr "Última largura para a janela principal."
+
+#~ msgid "Main window height"
+#~ msgstr "Altura da janela principal"
+
+#~ msgid "Last height for the main window."
+#~ msgstr "Última altura para a janela principal."
+
+#~ msgid "Main window fullscreen"
+#~ msgstr "Tela principal em tela cheia"
+
+#~ msgid "Whether the main window is fullscreen."
+#~ msgstr "Se a janela principal está em tela cheia."
+
+#~ msgid "Secondary window maximized"
+#~ msgstr "Janela secundária maximizada"
+
+#~ msgid "Last maximized state for secondary windows."
+#~ msgstr "Último estado maximizado para janelas secundárias."
+
+#~ msgid "Secondary window width"
+#~ msgstr "Largura da janela secundária"
+
+#~ msgid "Last width for secondary windows."
+#~ msgstr "Última largura para janelas secundárias."
+
+#~ msgid "Secondary window height"
+#~ msgstr "Altura da janela secundária"
+
+#~ msgid "Last height for secondary windows."
+#~ msgstr "Última altura para janelas secundárias."
+
+#~ msgid "Secondary window fullscreen"
+#~ msgstr "Tela secundária em tela cheia"
+
+#~ msgid "Whether the secondary window is fullscreen."
+#~ msgstr "Se a janela secundária está em tela cheia."
+
+#~ msgid "Secondary window monitor"
+#~ msgstr "Monitor da janela secundária"
+
+#~ msgid "The monitor secondary windows are fullscreened on."
+#~ msgstr "As janelas secundárias do monitor estão em tela cheia."
+
+#~ msgid "Standalone window maximized"
+#~ msgstr "Janela autônoma maximizada"
+
+#~ msgid "Last maximized state for standalone windows."
+#~ msgstr "Último estado maximizado para janelas autônomas."
+
+#~ msgid "Standalone window width"
+#~ msgstr "Largura da janela autônoma"
+
+#~ msgid "Last width for standalone windows."
+#~ msgstr "Última largura para janelas autônomas."
+
+#~ msgid "Standalone window height"
+#~ msgstr "Altura da janela autônoma"
+
+#~ msgid "Last height for standalone windows."
+#~ msgstr "Última altura para janelas autônomas."
+
+#~ msgid "Standalone window fullscreen"
+#~ msgstr "Janela autônoma em tela cheia"
+
+#~ msgid "Whether the standalone window is fullscreen."
+#~ msgstr "Se a janela autônoma é em tela cheia."
+
+#~ msgid "6-Button Arcade Pad"
+#~ msgstr "Controlador de arcade de 6 botões"
+
+#~ msgid "Already installed"
+#~ msgstr "Já instalado"
+
 #~ msgid "Driving"
 #~ msgstr "Direção"
-
-#~ msgid "Mode Button"
-#~ msgstr "Botão modo"
 
 #~ msgid "Pad"
 #~ msgstr "Pad"
