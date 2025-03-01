@@ -152,14 +152,6 @@ bonus_discs = [
   ('SLPS-02244', 'Zipangujima - Unmei wa Saikoro ga Kimeru!? (Demo) [J]', 'games/J/Z/SLPS-02260.html'),
 ]
 
-standard_only_games = [
-  # Mega Man 8
-  'SLUS-00453', 'SLES-01064', 'SLPS-00630', 'SLPS-91045',
-
-  # Mega Man Legends
-  'SLUS-00603', 'SLES-01485', 'SLPS-01141', 'SLPS-91135',
-]
-
 class GameData:
     def __init__(self, discs, title, info_url):
         self.discs = discs
@@ -312,10 +304,12 @@ def scrape_info(game):
     table = soup.find('table', id='table19')
     if table == None:
         sys.stderr.write('Missing the table on {}\n'.format(game.title))
+        return
 
     rows = table.find_all('tr')
     if len(rows) != 9:
         sys.stderr.write('Incorrect amount of rows on {}\n'.format(game.title))
+        return
 
 #    tds = rows[0].find_all('td')
 #    if tds[0].contents[0].strip() != "Number Of Players":
@@ -341,16 +335,6 @@ def scrape_info(game):
     controllers = controllers.replace('dual shock', 'dualshock')
     controllers = controllers.replace('dual-shock', 'dualshock')
 
-    game.standard_controller = 'standard' in controllers
-    game.analog_controller = 'analog' in controllers
-    game.dualshock = 'dualshock' in controllers
-
-    if game.discs[0] in standard_only_games:
-        game.standard_controller = True
-        game.analog_controller = False
-        game.dualshock = False
-        sys.stderr.write('Corrected controllers in: {} to standard only\n'.format(game.title))
-
 #    tds = rows[3].find_all('td')
 #    if tds[0].contents[0].strip() != 'Compatible Light Guns':
 #        sys.stderr.write('Missing compatible light guns on {}\n'.format(game.title))
@@ -365,6 +349,25 @@ def scrape_info(game):
 #    if tds[0].contents[0].strip() != 'Special Controllers Included Or':
 #        sys.stderr.write('Missing special controllers on {}\n'.format(game.title))
 #    special_controllers = tds[1].contents[0].strip()
+
+    tables = soup.find_all('table', id='table16')
+    if len(tables) != 3:
+        sys.stderr.write('Missing controls on {}\n'.format(game.title))
+        return
+
+    table = tables[1]
+
+    controls = ' '.join(table.stripped_strings).lower()
+    has_analog = 'analog' in controls
+
+    game.standard_controller = 'standard' in controllers
+    game.analog_controller = 'analog' in controllers
+    game.dualshock = 'dualshock' in controllers
+
+    # Some games are marked as compatible with analog, but don't
+    # actually useanalog sticks for anything. Mark them as digital-only
+    if game.standard_controller and game.analog_controller:
+        game.analog_controller = has_analog
 
 jp_sets = scrape_list('jlist.html')
 eu_sets = scrape_list('plist.html')
