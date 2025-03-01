@@ -164,6 +164,7 @@ class GameData:
         self.info_url = info_url
         self.standard_controller = False
         self.analog_controller = False
+        self.dualshock = False;
 
 def get_with_cache(url):
     cache_path = os.path.join('cache', url)
@@ -331,17 +332,20 @@ def scrape_info(game):
     controllers = controllers.replace('\n', ' / ')
     controllers = controllers.replace('\t', '')
     controllers = controllers.replace('  ', ' ')
-    controllers = controllers.replace('Anaog', 'Analog')
-    controllers = controllers.replace('Standar ', 'Standard ')
-
     controllers = controllers.lower()
+    controllers = controllers.replace('anaog', 'analog')
+    controllers = controllers.replace('standar ', 'standard ')
+    controllers = controllers.replace('dual shock', 'dualshock')
+    controllers = controllers.replace('dual-shock', 'dualshock')
 
     game.standard_controller = 'standard' in controllers
     game.analog_controller = 'analog' in controllers
+    game.dualshock = 'dualshock' in controllers
 
     if game.discs[0] in standard_only_games:
         game.standard_controller = True
         game.analog_controller = False
+        game.dualshock = False
         sys.stderr.write('Corrected controllers in: {} to standard only\n'.format(game.title))
 
 #    tds = rows[3].find_all('td')
@@ -381,8 +385,7 @@ for s in sets:
                 if d == dd:
                     sys.stderr.write('Duplicate disc: {}, present in both {} and {}\n'.format(d, s.title, ss.title))
 
-analog_discs = []
-standard_discs = []
+discs = []
 
 for set in sets:
     for i, disc in enumerate(set.discs):
@@ -391,29 +394,37 @@ for set in sets:
         else:
             title = '{} (Disc {})'.format(set.title, i + 1)
 
-        if set.analog_controller and not set.standard_controller:
-            analog_discs.append((disc, title))
-        elif set.standard_controller and not set.analog_controller:
-            standard_discs.append((disc, title))
+        discs.append((disc, title, set.standard_controller, set.analog_controller, set.dualshock))
 
-analog_discs = sorted(analog_discs, key=lambda x: x[0])
-standard_discs = sorted(standard_discs, key=lambda x: x[0])
+discs = sorted(discs, key=lambda x: x[0])
 
 print('''// This file is part of Highscore. License: GPL-3.0-or-later
 
 // This file is generated, see tools/generate-psx-controller-list.py
 namespace Highscore.PlayStation.Overrides {
-    private const string[] ANALOG_ONLY_GAMES = {''')
+    public struct GameInputEntry {
+        string disc_id;
+        ControllerFlags controllers;
+    }
 
-for disc, title in analog_discs:
-    print('        "{}", // {}'.format(disc, title))
+    private const GameInputEntry[] GAME_INPUT_DATA = {''')
 
-print('    };')
-print()
-print('    private const string[] DIGITAL_ONLY_GAMES = {')
+for disc, title, standard, analog, dualshock in discs:
+    flags = []
 
-for disc, title in standard_discs:
-    print('        "{}", // {}'.format(disc, title))
+    if standard and analog:
+        continue
+
+    if standard:
+        flags.append('DIGITAL')
+    if analog:
+        flags.append('ANALOG')
+    if dualshock:
+        flags.append('DUALSHOCK')
+
+    flags_str = ' | '.join(flags)
+
+    print('        {{ "{}", {} }}, // {}'.format(disc, flags_str, title))
 
 print('    };')
 print('}')

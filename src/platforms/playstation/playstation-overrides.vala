@@ -6,6 +6,14 @@ namespace Highscore.PlayStation.Overrides {
         string disc_id;
     }
 
+    [Flags]
+    public enum ControllerFlags {
+        DIGITAL,
+        ANALOG,
+        DUALSHOCK,
+        DEFAULT = DIGITAL | ANALOG | DUALSHOCK,
+    }
+
     // Provide missing disc IDs for games using PSX.EXE
     private const DiscIdOverride[] DISC_ID_OVERRIDES = {
         { "366db16c997cc26e83a465d55eee7bd1", "SLPS-00001" }, // Ridge Racer (Japan)
@@ -272,37 +280,32 @@ namespace Highscore.PlayStation.Overrides {
         return ret != null;
     }
 
-    public bool is_analog_only (string disc_id) {
+     private inline GameInputEntry? get_game_entry (string disc_id) {
         void *ret = Posix.bsearch (
             disc_id,
-            ANALOG_ONLY_GAMES,
-            ANALOG_ONLY_GAMES.length,
-            sizeof (string),
+            GAME_INPUT_DATA,
+            GAME_INPUT_DATA.length,
+            sizeof (GameInputEntry),
             (a, b) => {
                 var needle = (string) a;
-                var hay_pointer = (string **) b;
+                var entry = (GameInputEntry *) b;
 
-                return strcmp (needle, *hay_pointer);
+                return strcmp (needle, entry.disc_id);
             }
         );
 
-        return ret != null;
+        if (ret == null)
+            return null;
+
+        return * ((GameInputEntry *) ret);
     }
 
-    public bool is_digital_only (string disc_id) {
-        void *ret = Posix.bsearch (
-            disc_id,
-            DIGITAL_ONLY_GAMES,
-            DIGITAL_ONLY_GAMES.length,
-            sizeof (string),
-            (a, b) => {
-                var needle = (string) a;
-                var hay_pointer = (string **) b;
+    public ControllerFlags get_controllers (string disc_id) {
+        var entry = get_game_entry (disc_id);
 
-                return strcmp (needle, *hay_pointer);
-            }
-        );
+        if (entry == null)
+            return DEFAULT;
 
-        return ret != null;
+        return entry.controllers;
     }
 }
