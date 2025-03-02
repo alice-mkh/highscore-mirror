@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-02-20 19:34+0000\n"
-"PO-Revision-Date: 2025-02-21 20:57+0200\n"
+"POT-Creation-Date: 2025-03-02 13:31+0000\n"
+"PO-Revision-Date: 2025-03-02 16:13+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -65,7 +65,7 @@ msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:365
+#: src/platforms/platform-register.vala:366
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -142,23 +142,24 @@ msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:378
+#: src/platforms/platform-register.vala:379
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/gamepad-type.vala:195
+#: src/platforms/playstation/playstation-properties.ui:9
 #: src/platforms/platform-register.vala:274
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:289
+#: src/platforms/platform-register.vala:290
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:305
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -167,18 +168,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:320
+#: src/platforms/platform-register.vala:321
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:332
+#: src/platforms/platform-register.vala:333
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:345
+#: src/platforms/platform-register.vala:346
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -633,6 +634,7 @@ msgstr "XBox Guide"
 #: src/input/gamepad/gamepad-type.vala:170
 #: src/input/gamepad/gamepad-type.vala:173
 #: src/input/gamepad/gamepad-type.vala:196
+#: src/platforms/playstation/playstation-controls.vala:126
 msgid "Left Stick"
 msgstr "Лівий стік"
 
@@ -642,6 +644,7 @@ msgstr "Лівий стік"
 #: src/input/gamepad/gamepad-type.vala:171
 #: src/input/gamepad/gamepad-type.vala:174
 #: src/input/gamepad/gamepad-type.vala:197
+#: src/platforms/playstation/playstation-controls.vala:129
 msgid "Right Stick"
 msgstr "Правий стік"
 
@@ -981,8 +984,7 @@ msgstr "_Скасувати"
 #: src/library/library-page.vala:833
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
-msgid_plural ""
-"<span font_features='tnum=1'>%d</span> games removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з нещодавніх"
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
@@ -1173,6 +1175,7 @@ msgstr "Кнопка «Пауза»"
 #: src/platforms/pc-engine/pc-engine-controls.vala:27
 #: src/platforms/pc-engine/pc-engine-controls.vala:83
 #: src/platforms/playstation/playstation-controls.vala:42
+#: src/platforms/playstation/playstation-controls.vala:121
 msgid "Select Button"
 msgstr "Кнопка вибору"
 
@@ -1497,6 +1500,7 @@ msgstr "Кнопка напрямку"
 #: src/platforms/mega-drive/mega-drive-controls.vala:27
 #: src/platforms/mega-drive/mega-drive-controls.vala:89
 #: src/platforms/playstation/playstation-controls.vala:43
+#: src/platforms/playstation/playstation-controls.vala:122
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:43
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:127
 #: src/platforms/wonderswan/wonderswan-controls.vala:34
@@ -1535,7 +1539,6 @@ msgid "Button C"
 msgstr "Кнопка C"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:57
-#| msgid "Control Pad"
 msgid "Control Pad (6-Button)"
 msgstr "Контрольний пульт (6 кнопок)"
 
@@ -1768,55 +1771,84 @@ msgid "PlayStation Controller"
 msgstr "Контролер PlayStation"
 
 #: src/platforms/playstation/playstation-controls.vala:14
+#: src/platforms/playstation/playstation-controls.vala:93
 msgid "Directional Buttons"
 msgstr "Кнопки напрямку"
 
 #. Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:23
+#: src/platforms/playstation/playstation-controls.vala:102
 msgid "@PS_TRIANGLE@ Button"
 msgstr "Кнопка @PS_TRIANGLE@"
 
 #. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:25
+#: src/platforms/playstation/playstation-controls.vala:104
 msgid "@PS_SQUARE@ Button"
 msgstr "Кнопка @PS_SQUARE@"
 
 #. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:27
+#: src/platforms/playstation/playstation-controls.vala:106
 msgid "@PS_CIRCLE@ Button"
 msgstr "Кнопка @PS_CIRCLE@"
 
 #. Translators: @PS_X@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:29
+#: src/platforms/playstation/playstation-controls.vala:108
 msgid "@PS_X@ Button"
 msgstr "Кнопка @PS_X@"
 
 #: src/platforms/playstation/playstation-controls.vala:34
+#: src/platforms/playstation/playstation-controls.vala:113
 msgid "L1 Button"
 msgstr "Кнопка L1"
 
 #: src/platforms/playstation/playstation-controls.vala:35
+#: src/platforms/playstation/playstation-controls.vala:114
 msgid "L2 Button"
 msgstr "Кнопка L2"
 
 #: src/platforms/playstation/playstation-controls.vala:36
+#: src/platforms/playstation/playstation-controls.vala:115
 msgid "R1 Button"
 msgstr "Кнопка R1"
 
 #: src/platforms/playstation/playstation-controls.vala:37
+#: src/platforms/playstation/playstation-controls.vala:116
 msgid "R2 Button"
 msgstr "Кнопка R2"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:24
-#: src/platforms/playstation/playstation-runner-delegate.vala:45
+#: src/platforms/playstation/playstation-controls.vala:83
+#| msgid "DualShock 4"
+msgid "DualShock"
+msgstr "DualShock"
+
+#: src/platforms/playstation/playstation-controls.vala:135
+#| msgid "L Button"
+msgid "L3 Button"
+msgstr "Кнопка L3"
+
+#: src/platforms/playstation/playstation-controls.vala:136
+#| msgid "R Button"
+msgid "R3 Button"
+msgstr "Кнопка R3"
+
+#: src/platforms/playstation/playstation-properties.ui:12
+#| msgid "Layout Mode"
+msgid "Analog Mode"
+msgstr "Аналоговий режим"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:67
+#: src/platforms/playstation/playstation-runner-delegate.vala:88
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:56
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:77
 #, c-format
 msgid "Disc %u"
 msgstr "Диск %u"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:26
-#: src/platforms/playstation/playstation-runner-delegate.vala:47
+#: src/platforms/playstation/playstation-runner-delegate.vala:69
+#: src/platforms/playstation/playstation-runner-delegate.vala:90
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:58
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:79
 msgid "Switch Disc"
@@ -1831,12 +1863,10 @@ msgid "Button R"
 msgstr "Кнопка R"
 
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:81
-#| msgid "Control Pad"
 msgid "3D Control Pad"
 msgstr "Просторовий контрольний пульт"
 
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:90
-#| msgid "Directional Pad"
 msgid "3D Directional Pad"
 msgstr "Просторова панель напрямів"
 
@@ -2524,9 +2554,6 @@ msgstr "Додано гру"
 #~ msgid "Determines which controller accessory to use for player 4."
 #~ msgstr ""
 #~ "Визначає, який інструмент контролера слід використовувати для гравця 4."
-
-#~ msgid "Layout Mode"
-#~ msgstr "Режим компонування"
 
 #~ msgid "Determines how to present the two Nintendo DS screens."
 #~ msgstr "Визначає спосіб показу двох екранів DS Nintendo."
