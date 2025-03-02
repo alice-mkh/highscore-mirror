@@ -97,7 +97,9 @@
             "name" : "libmanette",
             "buildsystem" : "meson",
             "config-opts" : [
-                "-Dgudev=disabled"
+                "-Dgudev=disabled",
+                "-Dbuild-tests=false",
+                "-Ddemos=false"
             ],
             "sources" : [
                 {
