@@ -31,7 +31,7 @@
         {
             "type" : "git",
             "url" : "https://github.com/alice-mkh/mgba.git",
-            "branch" : "highscore"
+            "commit" : "4ae0135f5fa4c594ad10bd430ae01a111ec256f1"
         }
     ]
 }
