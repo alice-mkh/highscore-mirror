@@ -23,13 +23,15 @@ Planes=left;right;
 
 [Plane left]
 XAlign=0.0
-YAlign=0.38
+YAlign=0.8
+MinScale=0.8
 Controls=l1;l2;l3;dpad;select;left-stick;
 Decorations=left-stick-base;
 
 [Plane right]
 XAlign=1.0
-YAlign=0.38
+YAlign=0.8
+MinScale=0.8
 Controls=r1;r2;r3;triangle;square;circle;x;start;right-stick;
 Decorations=right-stick-base;
 
@@ -43,13 +45,15 @@ Planes=left-notch;right-notch;
 
 [Plane left-notch]
 XAlign=0.0
-YAlign=0.38
+YAlign=0.8
+MinScale=0.8
 Controls=l1;l2;l3;dpad;select;left-stick;
 Decorations=left-stick-base;
 
 [Plane right-notch]
 XAlign=1.0
-YAlign=0.38
+YAlign=0.8
+MinScale=0.8
 Controls=r1;r2;r3;triangle;square;circle;x;start;right-stick;
 Decorations=right-stick-base;
 
