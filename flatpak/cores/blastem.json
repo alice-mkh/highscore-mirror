@@ -1,18 +1,6 @@
 {
     "name" : "blastem",
     "buildsystem" : "meson",
-    "arch" : {
-        "arm": {
-            "config-opts": [
-                "-Dnew_core=true"
-            ]
-        },
-        "aarch64": {
-            "config-opts": [
-                "-Dnew_core=true"
-            ]
-        }
-    },
     "subdir" : "highscore",
     "sources" : [
         {
