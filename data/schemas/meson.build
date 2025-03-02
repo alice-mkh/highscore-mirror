@@ -12,6 +12,7 @@ platform_schemas = [
   'nintendo-64',
   'nintendo-ds',
   'pc-engine',
+  'playstation',
   'virtual-boy',
   'wonderswan',
 ]

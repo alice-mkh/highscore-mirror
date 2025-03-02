@@ -234,6 +234,7 @@ highscore_sources = [
   'platforms/playstation/playstation-overrides.vala',
   'platforms/playstation/playstation-overrides-input.vala',
   'platforms/playstation/playstation-parser.vala',
+  'platforms/playstation/playstation-properties.vala',
   'platforms/playstation/playstation-proxy.vala',
   'platforms/playstation/playstation-runner-delegate.vala',
   'platforms/playstation/playstation-screen-set.vala',

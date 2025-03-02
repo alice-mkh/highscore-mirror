@@ -279,6 +279,7 @@ private class Highscore.PlatformRegister : Object {
         platform.firmware_list_type = typeof (PlayStation.FirmwareList);
         platform.metadata_type = typeof (PlayStation.Metadata);
         platform.parser_type = typeof (PlayStation.Parser);
+        platform.properties_type = typeof (PlayStation.Properties);
         platform.runner_delegate_type = typeof (PlayStation.RunnerDelegate);
         platform.screen_set_type = typeof (PlayStation.ScreenSet);
         add_platform (platform);

@@ -78,6 +78,8 @@ src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala
 src/platforms/pc-engine/pc-engine-controls.vala
 src/platforms/pc-engine/pc-engine-properties.ui
 src/platforms/playstation/playstation-controls.vala
+src/platforms/playstation/playstation-properties.ui
+src/platforms/playstation/playstation-properties.vala
 src/platforms/playstation/playstation-runner-delegate.vala
 src/platforms/sega-saturn/sega-saturn-controls.vala
 src/platforms/sega-saturn/sega-saturn-runner-delegate.vala
