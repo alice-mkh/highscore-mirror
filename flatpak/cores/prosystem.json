@@ -2,6 +2,9 @@
     "name" : "prosystem",
     "buildsystem" : "meson",
     "subdir" : "highscore",
+    "config-opts": [
+        "--optimization=2"
+    ],
     "sources" : [
         {
             "type" : "git",

@@ -2,6 +2,9 @@
     "name" : "gearsystem",
     "buildsystem" : "meson",
     "subdir" : "platforms/highscore",
+    "config-opts": [
+        "--optimization=2"
+    ],
     "sources" : [
         {
             "type" : "git",

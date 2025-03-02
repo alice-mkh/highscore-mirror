@@ -42,6 +42,9 @@
         {
             "name" : "mupen64plus-video-parallel",
             "buildsystem" : "meson",
+            "config-opts": [
+                "--optimization=2"
+            ],
             "sources" : [
                 {
                     "type" : "git",

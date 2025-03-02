@@ -2,6 +2,9 @@
     "name" : "stella",
     "buildsystem" : "meson",
     "subdir" : "src/os/highscore",
+    "config-opts": [
+        "--optimization=2"
+    ],
     "sources" : [
         {
             "type" : "git",
