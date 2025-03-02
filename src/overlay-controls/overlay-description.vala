@@ -417,7 +417,7 @@ public class Highscore.OverlayDescription : Object {
         if (id == "dpad" || id == "joystick" || id == "joypad")
             return DPAD;
 
-        if (id == "stick")
+        if (id == "stick" || id.has_suffix ("-stick"))
             return STICK;
 
         if (id == "knob" || id == "paddle")
