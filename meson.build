@@ -61,13 +61,13 @@ i18n = import('i18n')
 gnome = import('gnome')
 
 gee = dependency('gee-0.8')
-gio = dependency('gio-2.0')
-gio_unix = dependency('gio-unix-2.0', version: '>= 2.50')
+gio = dependency('gio-2.0', version: '>= 2.74')
+gio_unix = dependency('gio-unix-2.0', version: '>= 2.74')
 gmodule = dependency('gmodule-2.0')
-gtk = dependency('gtk4')
-libadwaita = dependency('libadwaita-1', version: '>= 1.4.beta')
+gtk = dependency('gtk4', version: '>= 4.16.0')
+libadwaita = dependency('libadwaita-1', version: '>= 1.7.beta')
 libhighscore = dependency('highscore-1')
-libmanette = dependency('manette-0.2', version: '>= 0.2.0')
+libmanette = dependency('manette-0.2', version: '>= 0.2.10')
 sqlite = dependency('sqlite3')
 
 # FIXME: Remove this once meson is fixed

@@ -392,7 +392,7 @@ highscore_deps = [
   dependency('gl'),
   dependency('librsvg-2.0'),
   dependency('libmirage'),
-  dependency('libfeedback-0.0'),
+  dependency('libfeedback-0.0', version: '>= 0.6.0'),
   valac.find_library('linux'),
   valac.find_library('linux-ext', dirs: vapidir),
 ]
