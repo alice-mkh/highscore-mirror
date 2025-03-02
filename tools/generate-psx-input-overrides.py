@@ -365,7 +365,7 @@ def scrape_info(game):
     game.dualshock = 'dualshock' in controllers
 
     # Some games are marked as compatible with analog, but don't
-    # actually useanalog sticks for anything. Mark them as digital-only
+    # actually use analog sticks for anything. Mark them as digital-only
     if game.standard_controller and game.analog_controller:
         game.analog_controller = has_analog
 
