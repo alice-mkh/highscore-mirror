@@ -1,9 +1,5 @@
 {
     "name" : "blastem",
-    "skip-arches": [
-        "aarch64",
-        "arm"
-    ],
     "buildsystem" : "meson",
     "arch" : {
         "arm": {
