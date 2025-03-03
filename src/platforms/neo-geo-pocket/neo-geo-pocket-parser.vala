@@ -22,14 +22,26 @@ public class Highscore.NeoGeoPocket.Parser : GameParser {
         uint8 subcatalog = stream.read_byte ();
         uint8 mode = stream.read_byte ();
 
-        if (mode != MODE_GRAYSCALE && mode != MODE_COLOR)
+        if (mode != MODE_GRAYSCALE && mode != MODE_COLOR) {
+            parser_debug ("Unknown mode: %u", mode);
             return false;
+        }
 
         var override_color = Overrides.get_color_override (
             catalog2 << 8 | catalog1, subcatalog
         );
 
         color = override_color ?? (mode == MODE_COLOR);
+
+        if (override_color != null) {
+            parser_debug (
+                "Found mode override for (%x, %x): %s",
+                catalog2 << 8 | catalog1, subcatalog,
+                override_color ? "color" : "monochrome"
+            );
+        } else {
+            parser_debug ("Found mode: %s", color ? "color" : "monochrome");
+        }
 
         return true;
     }

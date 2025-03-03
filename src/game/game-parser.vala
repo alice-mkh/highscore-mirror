@@ -22,6 +22,31 @@ public class Highscore.GameParser : Object {
     protected void set_incomplete (string current_media, string[] media_set) {
         this.current_media = current_media;
         this.media_set = media_set;
+
+        if (PARSERS in Debug.get_flags ()) {
+            parser_debug (
+                "Media %s is a part of a set: [%s]",
+                current_media, string.joinv (", ", media_set)
+            );
+        }
+    }
+
+    protected void parser_debug (string format, ...) {
+        if (!(PARSERS in Debug.get_flags ()))
+            return;
+
+        var l = va_list ();
+
+        string? title = null;
+
+        try {
+            title = get_title ();
+        } catch (Error e) {
+            // Whatever, this is a debug print
+            title = file.get_basename ();
+        }
+
+        message ("%s: %s: %s", platform.name, title, format.vprintf (l));
     }
 
     public bool get_incomplete () {
@@ -43,7 +68,7 @@ public class Highscore.GameParser : Object {
         return Fingerprint.get_uid (file, platform.id);
     }
 
-    public virtual string get_title () throws Error {
+    public string get_title () throws Error {
         return Filename.get_title (file);
     }
 
@@ -66,6 +91,15 @@ public class Highscore.GameParser : Object {
         var uid = get_game_uid (media);
         var title = get_title ();
         var metadata = get_metadata ();
+
+        if (media.length > 1) {
+            if (PARSERS in Debug.get_flags ()) {
+                parser_debug (
+                    "Created a game from media set [%s]",
+                    string.joinv (", ", media_set)
+                );
+            }
+        }
 
         return new Game (media, platform, uid, title, title, metadata, null);
     }

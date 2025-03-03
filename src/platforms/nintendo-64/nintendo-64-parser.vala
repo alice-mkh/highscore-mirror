@@ -23,8 +23,10 @@ public class Highscore.Nintendo64.Parser : GameParser {
         stream.seek (HOMEBREW_ID_OFFSET, SET);
         stream.read (homebrew_id);
 
-        if (homebrew_id[0] != 'E' || homebrew_id[1] != 'D')
+        if (homebrew_id[0] != 'E' || homebrew_id[1] != 'D') {
+            parser_debug ("Missing homebrew header");
             return false;
+        }
 
         // Homebrew header is present, read controller data
 
@@ -65,6 +67,17 @@ public class Highscore.Nintendo64.Parser : GameParser {
                 players = (uint8) i;
         }
 
+        if (PARSERS in Debug.get_flags ()) {
+            string pak_str[4];
+            for (int i = 0; i < 4; i++)
+                pak_str[i] = paks[i].to_string ();
+
+            parser_debug (
+                "Found metadata in the header: %u players, paks: ",
+                players, string.joinv (", ", pak_str)
+            );
+        }
+
         return true;
     }
 
@@ -101,6 +114,17 @@ public class Highscore.Nintendo64.Parser : GameParser {
         players = data.players;
         for (int i = 0; i < 4; i++)
             paks[i] = data.paks;
+
+        if (PARSERS in Debug.get_flags ()) {
+            string pak_str[4];
+            for (int i = 0; i < 4; i++)
+                pak_str[i] = paks[i].to_string ();
+
+            parser_debug (
+                "Found metadata in the database: %u players, paks: ",
+                players, string.joinv (", ", pak_str)
+            );
+        }
 
         return true;
     }

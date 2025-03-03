@@ -24,8 +24,10 @@ public class Highscore.WonderSwan.Parser : GameParser {
         );
         int64 size = info.get_size ();
 
-        if (size < HEADER_LENGTH)
+        if (size < HEADER_LENGTH) {
+            parser_debug ("File is too short, discarding");
             return false;
+        }
 
         var content_type = info.get_content_type ();
         var mime_type = ContentType.get_mime_type (content_type);
@@ -33,8 +35,10 @@ public class Highscore.WonderSwan.Parser : GameParser {
         stream.seek (size - HEADER_LENGTH, SET);
 
         uint8 magic = stream.read_byte ();
-        if (magic != MAGIC_NUMBER)
+        if (magic != MAGIC_NUMBER) {
+            parser_debug ("Magic file mismatch, discarding");
             return false;
+        }
 
         stream.seek (FLAGS_OFFSET - 1, CUR);
 
@@ -42,6 +46,12 @@ public class Highscore.WonderSwan.Parser : GameParser {
 
         vertical = (flags & 1) > 0;
         color = mime_type == "application/x-wonderswan-color-rom";
+
+        parser_debug (
+            "Found metadata: %s, %s",
+            vertical ? "portrait" : "landscape",
+            color ? "color" : "monochrome"
+        );
 
         return true;
     }

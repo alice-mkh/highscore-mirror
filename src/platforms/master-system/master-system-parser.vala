@@ -36,6 +36,8 @@ public class Highscore.MasterSystem.Parser : GameParser {
 
         this.id = id;
 
+        parser_debug ("Found ID: %lu", id);
+
         return true;
     }
 
@@ -55,6 +57,8 @@ public class Highscore.MasterSystem.Parser : GameParser {
             return true;
 
         id = 0;
+
+        parser_debug ("Missing header");
 
         return true;
     }

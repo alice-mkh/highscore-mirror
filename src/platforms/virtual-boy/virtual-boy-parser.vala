@@ -17,21 +17,29 @@ public class Highscore.VirtualBoy.Parser : GameParser {
 
         ssize_t read = 0;
 
-        if (size < MAGIC_OFFSET)
+        if (size < MAGIC_OFFSET) {
+            parser_debug ("File is too small, discarding");
             return false;
+        }
 
         stream.seek (size - MAGIC_OFFSET, SeekType.SET);
 
         var buffer = new uint8[MAGIC_VALUE.length];
         read = stream.read (buffer);
 
-        if (read < MAGIC_VALUE.length)
+        if (read < MAGIC_VALUE.length) {
+            parser_debug ("Failed to read magic number");
             return false;
+        }
 
-        for (var i = 0; i < MAGIC_VALUE.length; i++)
-            if (buffer[i] != MAGIC_VALUE[i])
+        for (var i = 0; i < MAGIC_VALUE.length; i++) {
+            if (buffer[i] != MAGIC_VALUE[i]) {
+                parser_debug ("Wrong magic number");
                 return false;
+            }
+        }
 
+        parser_debug ("Success");
         return true;
     }
 }

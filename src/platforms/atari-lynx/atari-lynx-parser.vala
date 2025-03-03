@@ -32,8 +32,10 @@ public class Highscore.AtariLynx.Parser : GameParser {
         stream.read (magic_buffer);
 
         for (int i = 0; i < MAGIC_NUMBER.length; i++) {
-            if (magic_buffer[i] != ((uint8[]) MAGIC_NUMBER)[i])
+            if (magic_buffer[i] != ((uint8[]) MAGIC_NUMBER)[i]) {
+                parser_debug ("Wrong magic number, discarding");
                 return false;
+            }
         }
 
         stream.seek (ROTATION_OFFSET, SET);
@@ -41,25 +43,34 @@ public class Highscore.AtariLynx.Parser : GameParser {
 
         var md5 = get_md5 (stream);
 
+        switch (rotation_byte) {
+            case 0:
+                rotation = NONE;
+                break;
+            case 1:
+                rotation = LEFT;
+                break;
+            case 2:
+                rotation = RIGHT;
+                break;
+            default:
+                rotation = NONE;
+                break;
+        }
+
         var @override = Overrides.find_rotation_override (md5);
         if (@override != null) {
+            parser_debug (
+                "Found orientation: %s, corrected to %s",
+                rotation.to_string (),
+                @override.to_string ()
+            );
+
             rotation = @override;
         } else {
-            switch (rotation_byte) {
-                case 0:
-                    rotation = NONE;
-                    break;
-                case 1:
-                    rotation = LEFT;
-                    break;
-                case 2:
-                    rotation = RIGHT;
-                    break;
-                default:
-                    rotation = NONE;
-                    break;
-            }
+            parser_debug ( "Found orientation: %s", rotation.to_string () );
         }
+
 
         return true;
     }

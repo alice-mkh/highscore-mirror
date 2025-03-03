@@ -25,6 +25,8 @@ public class Highscore.NintendoDs.Parser : GameParser {
         );
         game_code = game_code_builder.free_and_steal ();
 
+        parser_debug ("Found game code: %s", game_code);
+
         return true;
     }
 

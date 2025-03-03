@@ -83,6 +83,14 @@ public class Highscore.GameBoy.Parser : GameParser {
         is_nintendo = old_licensee == OLD_LICENSEE_NINTENDO ||
                       new_licensee_is_nintendo;
 
+        parser_debug (
+            "Found metadata: title '%s'%s%s%s%s", title,
+            supports_sgb ? ", SGB" : "",
+            supports_gbc ? ", GBC" : "",
+            requires_gbc ? ", GBC-only" : "",
+            is_nintendo ? ", first-party" : ""
+        );
+
         return true;
     }
 

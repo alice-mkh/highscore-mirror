@@ -15,22 +15,31 @@ public class Highscore.PcEngineCd.Parser : GameParser {
         var context = Object.new (typeof (Mirage.Context)) as Mirage.Context;
         var disc = context.load_image ({ file.get_path () });
 
-        if (disc.get_medium_type () != CD)
+        if (disc.get_medium_type () != CD) {
+            parser_debug ("Not a CD, discarding");
             return false;
+        }
 
-        if (disc.get_number_of_tracks () < 2)
+        if (disc.get_number_of_tracks () < 2) {
+            parser_debug ("Game must have at least 2 tracks, discarding");
             return false;
+        }
 
         var track = disc.get_track_by_index (1);
-        if (track.get_sector_type () != MODE1)
+        if (track.get_sector_type () != MODE1) {
+            parser_debug ("Track 1 is not Mode 1, discarding");
             return false;
+        }
 
-        if (!CdUtils.find_magic_string (track, CD_MAGIC_VALUE))
+        if (!CdUtils.find_magic_string (track, CD_MAGIC_VALUE)) {
+            parser_debug ("Failed to find magic string, discarding");
             return false;
+        }
 
         data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
         checksum = CdUtils.get_disc_checksum (disc);
 
+        parser_debug ("Success");
         return true;
     }
 

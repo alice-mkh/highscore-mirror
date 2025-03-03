@@ -239,5 +239,11 @@ public class Highscore.GameScanner : Object {
 
             return true;
         });
+
+        if (PARSERS in Debug.get_flags ()) {
+            media_set_parsers.foreach ((media_id, parser) => {
+               message ("Unused media after scanning: %s", media_id);
+           });
+        }
     }
 }

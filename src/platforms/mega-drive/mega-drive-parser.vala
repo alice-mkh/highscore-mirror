@@ -54,8 +54,10 @@ public class Highscore.MegaDrive.Parser : GameParser {
         var info = file.query_info (FileAttribute.STANDARD_SIZE, NONE);
         int64 size = info.get_size ();
 
-        if (size < OFFSET + SIZE)
+        if (size < OFFSET + SIZE) {
+            parser_debug ("File is too small, discarding");
             return false;
+        }
 
         stream.seek (OFFSET, SET);
 
@@ -63,6 +65,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
         stream.read (magic_buffer);
 
         if (!check_magic (magic_buffer)) {
+            parser_debug ("Missing header");
             serial = "";
             devices = "";
             return true;
@@ -94,6 +97,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
         }
 
         devices = device_builder.free_and_steal ();
+        parser_debug ("Found metadata: serial '%s', devices '%s'", serial, devices);
 
         return true;
     }

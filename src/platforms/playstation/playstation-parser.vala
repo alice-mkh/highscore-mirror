@@ -94,12 +94,14 @@ public class Highscore.PlayStation.Parser : GameParser {
         var sbi_file = FileUtils.replace_extension (file, "sbi");
         if (sbi_file.query_exists ()) {
             data_paths += sbi_file.get_path ();
+            parser_debug ("Found SBI file");
             return;
         }
 
         string basename;
         FileUtils.split_filename (file.get_basename (), out basename, null);
 
+        parser_debug ("Missing SBI file");
         throw new ParserError.INCOMPLETE_GAME (
             "“%s” is copy-protected and needs an SBI file to run", basename
         );
@@ -109,11 +111,15 @@ public class Highscore.PlayStation.Parser : GameParser {
         var context = Object.new (typeof (Mirage.Context)) as Mirage.Context;
         var disc = context.load_image ({ file.get_path () });
 
-        if (disc.get_medium_type () != CD)
+        if (disc.get_medium_type () != CD) {
+            parser_debug ("Not a CD, discarding");
             return false;
+        }
 
-        if (disc.get_number_of_tracks () == 0)
+        if (disc.get_number_of_tracks () == 0) {
+            parser_debug ("Game must have at least 1 track, discarding");
             return false;
+        }
 
         var track = disc.get_track_by_index (0);
 
@@ -126,6 +132,7 @@ public class Highscore.PlayStation.Parser : GameParser {
             if (size != 2352)
                 return false;
         })) {
+            parser_debug ("Wrong track size, discarding");
             return false;
         }
 
@@ -134,14 +141,19 @@ public class Highscore.PlayStation.Parser : GameParser {
         try {
             parser.parse ();
         } catch (ISO9660.ParserError.NOT_ISO9660 e) {
+            parser_debug ("Track 1 is not ISO9660, discarding");
             return false;
         }
 
-        if (parser.system_id != "PLAYSTATION")
+        if (parser.system_id != "PLAYSTATION") {
+            parser_debug ("Wrong system ID, discarding");
             return false;
+        }
 
         disc_id = get_disc_id_from_volume_id (parser.volume_id);
         if (disc_id != null) {
+            parser_debug ("Found disc ID in volume ID: %s", disc_id);
+
             data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
             ensure_checksum (disc);
             find_disc_set ();
@@ -155,6 +167,8 @@ public class Highscore.PlayStation.Parser : GameParser {
             var system_cnf = parser.read_file ("/SYSTEM.CNF;1");
 
             disc_id = get_disc_id_from_system_cnf (system_cnf);
+
+            parser_debug ("Found disc ID in SYSTEM.CNF: %s", disc_id);
         } catch (Error e) {
         }
 
@@ -168,14 +182,21 @@ public class Highscore.PlayStation.Parser : GameParser {
         }
 
         try {
-            if (!parser.file_exists ("/PSX.EXE;1"))
+            if (!parser.file_exists ("/PSX.EXE;1")) {
+                parser_debug ("PSX.EXE doesn't exist, discarding");
                 return false;
+            }
         } catch (Error e) {
+            parser_debug ("Failed to check PSX.EXE (%s), discarding", e.message);
             return false;
         }
 
         ensure_checksum (disc);
         disc_id = Overrides.get_disc_id (checksum);
+
+        if (disc_id != null)
+            parser_debug ("Found a disc ID override: %s", disc_id);
+
         data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
         find_disc_set ();
 

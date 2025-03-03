@@ -391,6 +391,7 @@ following flags are available:
 - `welcome` - always show the welcome dialog
 - `no-dmabuf` - disable dmabuf rendering
 - `filters` - show internal video filters in preferences
+- `parsers` - print information about game parsing
 
 The available flags can also be seen by passing `HIGHSCORE_DEBUG=help`.
 
