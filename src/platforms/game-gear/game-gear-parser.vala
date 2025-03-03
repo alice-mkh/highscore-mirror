@@ -36,7 +36,7 @@ public class Highscore.GameGear.Parser : GameParser {
 
         this.id = id;
 
-        parser_debug ("Found ID: %lu", id);
+        parser_debug ("Found ID: 0x%lX", id);
 
         return true;
     }

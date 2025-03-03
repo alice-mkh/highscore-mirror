@@ -9,7 +9,22 @@ namespace Highscore.Nintendo64 {
         MEMORY_PAK,
         RUMBLE_PAK,
         TRANSFER_PAK,
-        BIO_SENSOR,
+        BIO_SENSOR;
+
+        public string to_string () {
+            string[] strs = {};
+
+            if (MEMORY_PAK in this)
+                strs += "memory-pak";
+            if (RUMBLE_PAK in this)
+                strs += "rumble-pak";
+            if (TRANSFER_PAK in this)
+                strs += "transfer-pak";
+            if (BIO_SENSOR in this)
+                strs += "bio-sensor";
+
+            return "[%s]".printf (string.joinv (" | ", strs));
+        }
     }
 
     public struct GameData {

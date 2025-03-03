@@ -73,7 +73,7 @@ public class Highscore.Nintendo64.Parser : GameParser {
                 pak_str[i] = paks[i].to_string ();
 
             parser_debug (
-                "Found metadata in the header: %u players, paks: ",
+                "Found metadata in the header: %u players, paks: %s",
                 players, string.joinv (", ", pak_str)
             );
         }
@@ -121,7 +121,7 @@ public class Highscore.Nintendo64.Parser : GameParser {
                 pak_str[i] = paks[i].to_string ();
 
             parser_debug (
-                "Found metadata in the database: %u players, paks: ",
+                "Found metadata in the database: %u players, paks: %s",
                 players, string.joinv (", ", pak_str)
             );
         }

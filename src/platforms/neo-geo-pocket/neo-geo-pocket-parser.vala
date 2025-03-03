@@ -35,7 +35,7 @@ public class Highscore.NeoGeoPocket.Parser : GameParser {
 
         if (override_color != null) {
             parser_debug (
-                "Found mode override for (%x, %x): %s",
+                "Found mode override for (0x%X, 0x%X): %s",
                 catalog2 << 8 | catalog1, subcatalog,
                 override_color ? "color" : "monochrome"
             );
