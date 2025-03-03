@@ -37,8 +37,8 @@ runner_deps = [
   gio,
   gio_unix,
   gmodule,
-  dependency('libpulse-simple'),
-  dependency('sdl2'),
+  pulse,
+  sdl,
   valac.find_library('posix'),
 ]
 

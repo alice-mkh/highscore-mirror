@@ -12,9 +12,9 @@ shared_sources = files([
 shared_deps = [
   config_dep,
   libhighscore,
-  dependency('egl'),
-  dependency('epoxy'),
-  dependency('gl'),
+  egl,
+  epoxy,
+  gl,
   valac.find_library('posix-ext', dirs: vapidir),
   cc.find_library('m', required : false),
 ]
