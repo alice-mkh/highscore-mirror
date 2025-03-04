@@ -20,6 +20,7 @@ private class Highscore.PreferencesFirmwareRow : Adw.ActionRow {
 
         update_status ();
 
+        firmware.changed.connect (check);
         notify["installed"].connect (update_status);
     }
 
@@ -34,6 +35,14 @@ private class Highscore.PreferencesFirmwareRow : Adw.ActionRow {
             status.remove_css_class ("dimmed");
         }
     }
+
+    private void check () {
+        try {
+            firmware.check ();
+            installed = true;
+        } catch (Error e) {
+        }
+    }
 }
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-firmware-page.ui")]
@@ -44,10 +53,8 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
     public bool firmware_installed { get; private set; }
 
     private HashTable<Firmware, PreferencesFirmwareRow> rows;
-    private Firmware[] all_firmware;
 
     construct {
-        all_firmware = {};
         rows = new HashTable<Firmware, PreferencesFirmwareRow> (direct_hash, direct_equal);
 
         var platforms = PlatformRegister.get_register ().get_all_platforms ();
@@ -75,8 +82,6 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
                     row.installed = true;
                 } catch (Error e) {
                 }
-
-                all_firmware += f;
             }
 
             contents.add (group);
@@ -114,66 +119,17 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
     }
 
     private async void install_file (File file) {
-        Bytes bytes;
+        var manager = FirmwareManager.get_instance ();
 
         try {
-            bytes = yield file.load_bytes_async (null, null);
+            bool reinstalled = yield manager.install_firmware (file);
+            if (reinstalled)
+                show_toast (new Adw.Toast (_("Replaced existing firmware")));
         } catch (Error e) {
-            show_toast (new Adw.Toast (e.message));
-            return;
+            show_toast (new Adw.Toast.format (
+                _("Error installing: %s"), e.message
+            ));
         }
-
-        var md5 = Checksum.compute_for_bytes (MD5, bytes);
-        var sha512 = Checksum.compute_for_bytes (SHA512, bytes);
-
-        var data_dir = Environment.get_user_data_dir ();
-        var bios_path = Path.build_filename (data_dir, "highscore", "bios");
-        var bios_dir = File.new_for_path (bios_path);
-
-        if (!bios_dir.query_exists ()) {
-            try {
-                bios_dir.make_directory_with_parents ();
-            } catch (Error e) {
-                show_toast (new Adw.Toast (e.message));
-                return;
-            }
-        }
-
-        bool did_install = false;
-        bool did_reinstall = false;
-
-        foreach (var f in all_firmware) {
-            if (!f.matches (md5, sha512))
-                continue;
-
-            var dest = f.get_file ();
-
-            try {
-                f.check ();
-                did_reinstall = true;
-                yield dest.delete_async ();
-            } catch (Error e) {}
-
-            try {
-                yield file.copy_async (dest, TARGET_DEFAULT_PERMS);
-            } catch (Error e) {
-                show_toast (new Adw.Toast (e.message));
-                return;
-            }
-
-            f.changed ();
-
-            rows[f].installed = true;
-
-            did_install = true;
-            firmware_installed = true;
-        }
-
-        if (!did_install)
-            show_toast (new Adw.Toast (_("Not a firmware")));
-
-        if (did_reinstall)
-            show_toast (new Adw.Toast (_("Replaced existing firmware")));
     }
 
     private async void install_files (Gdk.FileList list) {

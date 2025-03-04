@@ -23,6 +23,7 @@ highscore_sources = [
 
   'firmware/firmware.vala',
   'firmware/firmware-list.vala',
+  'firmware/firmware-manager.vala',
 
   'game/game.vala',
   'game/game-metadata.vala',
@@ -285,6 +286,7 @@ highscore_sources = [
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 
+  'preferences/preferences-backup-restore-page.vala',
   'preferences/preferences-controller-row.vala',
   'preferences/preferences-dialog.vala',
   'preferences/preferences-firmware-page.vala',
@@ -326,6 +328,10 @@ highscore_sources = [
   'snapshot/snapshot-platform-metadata.vala',
   'snapshot/snapshot-row.vala',
   'snapshot/snapshot-thumbnail.vala',
+
+  'utils/archive/archive-error.vala',
+  'utils/archive/archive-extractor.vala',
+  'utils/archive/archive-writer.vala',
 
   'utils/gl/gl-element-buffer.vala',
   'utils/gl/gl-enums.vala',
@@ -379,6 +385,7 @@ highscore_sources = [
   'widgets/icon-label.vala',
   'widgets/mask-bin.vala',
   'widgets/media-switcher.vala',
+  'widgets/progress-dialog.vala',
   'widgets/reset-switch-row.vala',
   'widgets/switch-icon.vala',
 
@@ -404,6 +411,7 @@ highscore_deps = [
   librsvg,
   libmirage,
   libfeedback,
+  libarchive,
   sqlite,
   gl,
   valac.find_library('linux'),

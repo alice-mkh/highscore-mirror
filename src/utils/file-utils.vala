@@ -71,14 +71,14 @@ namespace Highscore.FileUtils {
     }
 
     public async void copy_recursively (File src, File dest) throws Error {
-        var src_type = src.query_file_type (FileQueryInfoFlags.NONE);
+        var src_type = src.query_file_type (NONE);
 
-        if (src_type == FileType.DIRECTORY) {
+        if (src_type == DIRECTORY) {
             if (!dest.query_exists ())
                 dest.make_directory_with_parents ();
 
             var enumerator = yield src.enumerate_children_async (
-                FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+                FileAttribute.STANDARD_NAME, NONE
             );
 
             for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
@@ -89,16 +89,16 @@ namespace Highscore.FileUtils {
                 yield copy_recursively (src_child, dest_child);
             }
         } else {
-            yield src.copy_async (dest, FileCopyFlags.NONE);
+            yield src.copy_async (dest, NONE);
         }
     }
 
     public async void delete_recursively (File file) throws Error {
-        var src_type = file.query_file_type (FileQueryInfoFlags.NONE);
+        var src_type = file.query_file_type (NONE);
 
-        if (src_type == FileType.DIRECTORY) {
+        if (src_type == DIRECTORY) {
             var enumerator = yield file.enumerate_children_async (
-                FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+                FileAttribute.STANDARD_NAME, NONE
             );
 
             for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
@@ -110,5 +110,24 @@ namespace Highscore.FileUtils {
         }
 
         yield file.delete_async ();
+    }
+
+    public void delete_recursively_sync (File file) throws Error {
+        var src_type = file.query_file_type (NONE);
+
+        if (src_type == FileType.DIRECTORY) {
+            var enumerator = file.enumerate_children (
+                FileAttribute.STANDARD_NAME, NONE
+            );
+
+            for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
+                var child_name = info.get_name ();
+                var child = file.get_child (child_name);
+
+                delete_recursively_sync (child);
+            }
+        }
+
+        file.delete ();
     }
 }

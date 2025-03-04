@@ -22,7 +22,7 @@ sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
     intltool nasm ccache "pkgconfig(gee-0.8)" "pkgconfig(sqlite3)" \
     "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" "pkgconfig(libpcap)" \
     "pkgconfig(epoxy)" "pkgconfig(libfeedback-0.0)" "pkgconfig(sdl2)" \
-    desktop-file-utils
+    "pkgconfig(libarchive") desktop-file-utils
 ```
 
 Switch to a directory you'll use for the dependencies.

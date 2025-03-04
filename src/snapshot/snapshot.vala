@@ -240,6 +240,9 @@ public class Highscore.Snapshot : Object {
 
         this.overscan = overscan;
 
+        if (manager.game == null)
+            return;
+
         var list = manager.game.platform.firmware_list;
         if (list != null && keyfile.has_group ("Firmware")) {
             foreach (var k in keyfile.get_keys ("Firmware")) {
@@ -364,6 +367,6 @@ public class Highscore.Snapshot : Object {
 
     public static int compare (Snapshot s1, Snapshot s2) {
         /* Inverting because we present snapshots newest to oldest */
-        return -strcmp (s1.dir.peek_path (), s2.dir.peek_path ());
+        return -s1.creation_date.compare (s2.creation_date);
     }
 }

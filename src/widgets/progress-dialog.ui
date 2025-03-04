@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="HighscoreProgressDialog" parent="AdwAlertDialog">
+    <property name="extra-child">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">12</property>
+        <child>
+          <object class="GtkProgressBar">
+            <property name="fraction" bind-source="HighscoreProgressDialog" bind-property="progress"/>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="status_label">
+            <style>
+              <class name="caption"/>
+              <class name="dimmed"/>
+              <class name="numeric"/>
+            </style>
+          </object>
+        </child>
+      </object>
+    </property>
+    <responses>
+      <response id="cancel" translatable="yes">_Cancel</response>
+    </responses>
+  </template>
+</interface>

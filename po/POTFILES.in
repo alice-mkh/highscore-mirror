@@ -26,6 +26,7 @@ src/display/overlay-menu/overlay-menu-page-menu.vala
 src/display/screenshot.vala
 src/display/secondary-window.ui
 src/display/secondary-window.vala
+src/firmware/firmware-manager.vala
 src/gtk/help-overlay.ui
 src/input/controller-manager.vala
 src/input/gamepad/types/gamepad-type-8bitdo.vala
@@ -101,6 +102,8 @@ src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui
 src/platforms/wonderswan/wonderswan-controls.vala
 src/platforms/wonderswan/wonderswan-orientation-button.vala
 src/platforms/platform-register.vala
+src/preferences/preferences-backup-restore-page.ui
+src/preferences/preferences-backup-restore-page.vala
 src/preferences/preferences-controller-row.vala
 src/preferences/preferences-dialog.ui
 src/preferences/preferences-firmware-page.ui
@@ -130,6 +133,8 @@ src/welcome/welcome-library-page.vala
 src/welcome/welcome-platforms-page.ui
 src/welcome/welcome-start-page.ui
 src/widgets/icon-label.vala
+src/widgets/progress-dialog.ui
+src/widgets/progress-dialog.vala
 src/widgets/reset-switch-row.vala
 src/application.vala
 src/main-window.ui

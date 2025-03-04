@@ -91,6 +91,16 @@
                             </property>
                           </object>
                         </child>
+                        <child>
+                          <object class="AdwViewStackPage">
+                            <property name="name">backup-restore</property>
+                            <property name="title" translatable="yes">Backup &amp; Restore</property>
+                            <property name="icon-name">preferences-backup-restore-symbolic</property>
+                            <property name="child">
+                              <object class="HighscorePreferencesBackupRestorePage" id="snapshot_page"/>
+                            </property>
+                          </object>
+                        </child>
                       </object>
                     </property>
                   </object>
