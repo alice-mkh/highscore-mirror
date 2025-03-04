@@ -113,6 +113,10 @@ wrong_sets = [
   # SCPS-45190 is duplicated with Dead or Alive
   # Source: https://pastebin.com/KsuaKa8M
   (['SCPS-45190', 'SCPS-45191'], ['SCPS-45191', 'SCPS-45192']),
+
+  # The Raven Project [2 Discs] [E][F][G]
+  # The list contains a typo
+  (['SLES-00039', 'SLES-00039'], ['SLES-00039', 'SLES-10039']),
 ]
 
 # These are bonus discs, unrelated to the game they came with
@@ -253,6 +257,7 @@ def get_with_cache(url):
 def scrape_list(url):
     page_content = get_with_cache(url)
     page_content = page_content.replace(b'<tr>\n<tr>', b'<tr>')
+    page_content = page_content.replace(b'</br>', b'<br>')
 
     soup = BeautifulSoup(page_content, 'html.parser')
 
