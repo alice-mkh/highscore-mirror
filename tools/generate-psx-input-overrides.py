@@ -16,10 +16,24 @@ dup_sets = [
 
 # These sets have wrong info
 wrong_sets = [
+  # Disney Action Games Collectors' Edition [3 Discs] [E]
+  # This ID is not actually used for the games; and we handle each game
+  # individually anyway
+  (['SLUS-07013CE'], ['SLUS-01536', 'SLUS-01537', 'SLUS-01538']),
+
   # Overblood 2 [2 Discs] [J]
   # SCPS-45190 is duplicated with Dead or Alive
   # Source: https://pastebin.com/KsuaKa8M
   (['SCPS-45190', 'SCPS-45191'], ['SCPS-45191', 'SCPS-45192']),
+
+  # Waku Puyo Dungeon Expert
+  # The game is single disc, disc 2 doesn't seem to exist
+  # Source: http://wiki.redump.org/index.php?title=Sony_PlayStation_-_Asia_Undumped_Discs
+  (['SLPS-01966', 'SLPS-01967'], ['SLPS-01966']),
+
+  # The Raven Project [2 Discs] [E][F][G]
+  # The list contains a typo
+  (['SLES-00039', 'SLES-00039'], ['SLES-00039', 'SLES-10039']),
 ]
 
 # These sets have wrong info URLs
@@ -81,6 +95,15 @@ bonus_discs = [
   # Included in: Biohazard - Director's Cut - [2 Discs] [J]
   ('SLPS-00999', 'Biohazard 2 Demo [J]', 'games/J/B/SLPS-01222.html'),
 
+  # Disc 1: Disney Presents - Tigger's Honey Hunt [E]
+  # Disc 2: Disney/Pixar - A Bug's Life [E]
+  # Disc 3: Disney's Tarzan [E]
+  # Disney Action Games Collectors' Edition [E] is a set of independent games,
+  # we should treat them as such
+  ('SLUS-01536', 'Disney Presents - Tigger\'s Honey Hunt [E]', 'games/U/D/SLUS-01210.html'),
+  ('SLUS-01537', 'Disney/Pixar - A Bug\'s Life [E]', 'games/U/D/SCUS-94288.html'),
+  ('SLUS-01538', 'Disney\'s Tarzan [E]', 'games/U/D/SCUS-94456.html'),
+
   # Included in: Tobal No.1 - [2 Discs] [J]
   ('SLPS-00401', 'Final Fantasy VII Sample CD [J]', 'games/J/F/SLPS-00700.html'),
 
@@ -92,6 +115,7 @@ bonus_discs = [
   ('SCED-50642', 'Final Fantasy X Demo [E]', None),
 
   # Included in: Metal Gear Solid - [3 Discs] [J]
+  ('SCPS-45319', 'Genso Suikoden II Demo [J]', 'games/J/G/SCPS-45369.html'),
   ('SCPS-45322', 'Genso Suikoden II Demo [J]', 'games/J/G/SCPS-45369.html'),
   ('SLPM-86116', 'Genso Suikoden II Demo [J]', 'games/J/G/SLPM-86168.html'),
 
@@ -101,11 +125,17 @@ bonus_discs = [
   # Included in: Gran Turismo 2 - The Real Driving Simulator - [3 Discs] [E]
   ('SCUS-94588', 'Gran Turismo 2 Bonus PlayStation Disc [E]', None),
 
+  # Included in: Vanguard Bandits [E]
+  ('SLUS-90083', 'Lunar 2 - Eternal Blue Complete Demo [E]', 'games/U/L/SLUS-01071.html'),
+
   # Included in: Lunar - Silver Star Story Complete - [3 Discs] [E]
   ('SLUS-00921', 'The Making of Lunar - Silver Star Story [E]', 'games/U/L/SLUS-00628.html'),
 
   # Included in: Lunar 2 - Eternal Blue Complete - [4 Discs] [E]
   ('SLUS-01257', 'The Making of: Lunar 2 - Eternal Blue Complete [E]', 'games/U/L/SLUS-01071.html'),
+
+  # Included in: The Misadventures of Tron Bonne [E]
+  ('SLUS-90078', 'Megaman Legends 2 Demo [E]', 'games/U/M/SLUS-01140.html'),
 
   # Included in: Jikkyou Pawafuru Puroyakyu '98 - Kaimakuban - [2 Discs] [J]
   ('SLPM-86098', 'Metal Gear Solid Pilot Disc [E]', 'games/J/M/SLPM-86485.html'),
@@ -134,6 +164,11 @@ bonus_discs = [
 
   # Included in: Brave Fencer Musashi - [2 Discs] [E]
   ('SLUS-90029', 'SquareSoft \'98 Collector\'s CD Vol.2 - Final Fantasy VIII (DEMO) [E]', 'games/U/F/SLUS-00892.html'),
+
+  # Preview movies: Legend of Mana, Chrono Cross, SaGa Frontier 2, Chocobo's Dungeon 2
+  # Interactive: Threads of Fate, Front Mission 3, Chocobo Racing
+  # Included in: Vagrant Story [E]
+  ('SLUS-90075', 'SquareSoft 2000 Collector\'s CD Vol. 3', 'games/U/T/SLUS-01019.html'),
 
   # Final Fantasy VII demo
   # Included in: Brave Fence Musashiden - [2 Discs] [J]
@@ -182,6 +217,7 @@ def get_with_cache(url):
 def scrape_list(url):
     page_content = get_with_cache(url)
     page_content = page_content.replace(b'<tr>\n<tr>', b'<tr>')
+    page_content = page_content.replace(b'</br>', b'<br>')
 
     soup = BeautifulSoup(page_content, 'html.parser')
 

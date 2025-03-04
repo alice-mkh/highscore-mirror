@@ -76,7 +76,7 @@ dup_sets = [
   ['SLPS-02088', 'SLPS-02089'],
 
   # Metal Gear Solid [Premium Package Sai Hakkou Kinen] - [3 Discs] [J]
-  ['SLPM-86111', 'SLPM-86112'],
+  ['SLPM-86111', 'SLPM-86112', 'SLPM-86113'],
 
   # Shogi Club & Cadillac - [2 Discs] [J]
   ['SLPS-02086', 'SLPS-02087'],
@@ -109,10 +109,20 @@ dup_sets = [
 
 # These sets have wrong info
 wrong_sets = [
+  # Disney Action Games Collectors' Edition [3 Discs] [E]
+  # This ID is not actually used for the games; and we handle each game
+  # individually anyway
+  (['SLUS-07013CE'], ['SLUS-01536', 'SLUS-01537', 'SLUS-01538']),
+
   # Overblood 2 [2 Discs] [J]
   # SCPS-45190 is duplicated with Dead or Alive
   # Source: https://pastebin.com/KsuaKa8M
   (['SCPS-45190', 'SCPS-45191'], ['SCPS-45191', 'SCPS-45192']),
+
+  # Waku Puyo Dungeon Expert
+  # The game is single disc, disc 2 doesn't seem to exist
+  # Source: http://wiki.redump.org/index.php?title=Sony_PlayStation_-_Asia_Undumped_Discs
+  (['SLPS-01966', 'SLPS-01967'], ['SLPS-01966']),
 
   # The Raven Project [2 Discs] [E][F][G]
   # The list contains a typo
@@ -142,6 +152,13 @@ bonus_discs = [
   # Included in: Biohazard - Director's Cut - [2 Discs] [J]
   'SLPS-00999',
 
+  # Disc 1: Disney Presents - Tigger's Honey Hunt [E]
+  # Disc 2: Disney/Pixar - A Bug's Life [E]
+  # Disc 3: Disney's Tarzan [E]
+  # Disney Action Games Collectors' Edition [E] is a set of independent games,
+  # we should treat them as such
+  'SLUS-01536', 'SLUS-01537', 'SLUS-01538',
+
   # Final Fantasy VII Sample CD
   # Included in: Tobal No.1 - [2 Discs] [J]
   'SLPS-00401',
@@ -156,7 +173,7 @@ bonus_discs = [
 
   # Genso Suikoden II Demo
   # Included in: Metal Gear Solid - [3 Discs] [J]
-  'SCPS-45322', 'SLPM-86116',
+  'SCPS-45319', 'SCPS-45322', 'SLPM-86116',
 
   # Genso Suikoden II Demo
   # Included in: Metal Gear Solid [Premium Package] - [3 Discs] [J]
@@ -166,6 +183,10 @@ bonus_discs = [
   # Included in: Gran Turismo 2 - The Real Driving Simulator - [3 Discs] [E]
   'SCUS-94588',
 
+  # Lunar 2 - Eternal Blue Complete Demo [E]
+  # Included in: Vanguard Bandits [E]
+  'SLUS-90083',
+
   # The Making of Lunar - Silver Star Story
   # Included in: Lunar - Silver Star Story Complete - [3 Discs] [E]
   'SLUS-00921',
@@ -173,6 +194,10 @@ bonus_discs = [
   # The Making of: Lunar 2 - Eternal Blue Complete
   # Included in: Lunar 2 - Eternal Blue Complete - [4 Discs] [E]
   'SLUS-01257',
+
+  # Megaman Legends 2 Demo [E]
+  # Included in: The Misadventures of Tron Bonne [E]
+  'SLUS-90078',
 
   # Metal Gear Solid Pilot Disc
   # Included in: Jikkyou Pawafuru Puroyakyu '98 - Kaimakuban - [2 Discs] [J]
@@ -210,6 +235,12 @@ bonus_discs = [
   # SquareSoft '98 Collector's CD Vol.2 - Final Fantasy VIII (DEMO)
   # Included in: Brave Fencer Musashi - [2 Discs] [E]
   'SLUS-90029',
+
+  # SquareSoft 2000 Collector's CD Vol. 3
+  # Preview movies: Legend of Mana, Chrono Cross, SaGa Frontier 2, Chocobo's Dungeon 2
+  # Interactive: Threads of Fate, Front Mission 3, Chocobo Racing
+  # Included in: Vagrant Story [E]
+  'SLUS-90075',
 
   # Square's Preview 3 (Final Fantasy VII demo)
   # Included in: Brave Fence Musashiden - [2 Discs] [J]
@@ -311,12 +342,6 @@ def find_set(sets, discs):
     return None
 
 def fix_data(sets):
-    for disc in bonus_discs:
-        for s in sets:
-            if disc in s.discs:
-                s.discs.remove(disc)
-                sys.stderr.write('Removed bonus disc: {} from: {}\n'.format(disc, s.title))
-
     for discs in dup_sets:
         s = find_set(sets, discs)
         if s == None:
@@ -332,6 +357,12 @@ def fix_data(sets):
 
         s.discs = correct
         sys.stderr.write('Fixed disc set: {}\n'.format(s.title))
+
+    for disc in bonus_discs:
+        for s in sets:
+            if disc in s.discs:
+                s.discs.remove(disc)
+                sys.stderr.write('Removed bonus disc: {} from: {}\n'.format(disc, s.title))
 
     for s in new_sets:
         sets.append(s)

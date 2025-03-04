@@ -707,7 +707,7 @@ namespace Highscore.PlayStation.Overrides {
         { "SLES-00033", DIGITAL | DUALSHOCK }, // Hard Boiled [E]
         { "SLES-00036", DIGITAL }, // Parodius [E]
         { "SLES-00037", DIGITAL }, // Alone In The Dark - Jack Is Back [E][F][G][I][S]
-        { "SLES-00039SLES-00039", DIGITAL }, // The Raven Project - [ 2 Discs ] [E][F][G]
+        { "SLES-00039", DIGITAL }, // The Raven Project - [ 2 Discs ] [E][F][G] (Disc 1)
         { "SLES-00041", DIGITAL }, // Panzer General [E]
         { "SLES-00043", DIGITAL }, // Super Pang Collection [E]
         { "SLES-00044", DIGITAL }, // Actua Golf 2 [E]
@@ -961,8 +961,8 @@ namespace Highscore.PlayStation.Overrides {
         { "SLES-00511", DIGITAL }, // International Superstar Soccer Deluxe [E]
         { "SLES-00512", DIGITAL }, // Nhl 98 [G]
         { "SLES-00517", DIGITAL }, // Nba Live 97 [E][F][G]
-        { "SLES-00518SLES-10518", DIGITAL }, // The Raven Project - [ 2 Discs ] [E][F][G]
-        { "SLES-00519SLES-10519", DIGITAL }, // The Raven Project - [ 2 Discs ] [E][F][G]
+        { "SLES-00518", DIGITAL }, // The Raven Project - [ 2 Discs ] [E][F][G] (Disc 1)
+        { "SLES-00519", DIGITAL }, // The Raven Project - [ 2 Discs ] [E][F][G] (Disc 1)
         { "SLES-00522", DIGITAL }, // Blood Omen - Legacy Of Kain [F]
         { "SLES-00523", DIGITAL }, // Blood Omen - Legacy Of Kain [G]
         { "SLES-00524", DIGITAL }, // Castlevania - Symphony Of The Night [E]
@@ -1661,6 +1661,7 @@ namespace Highscore.PlayStation.Overrides {
         { "SLES-04170", DIGITAL | DUALSHOCK }, // Yetisports World Tour [E][F][G][I][S]
         { "SLES-04176", DIGITAL | DUALSHOCK }, // Shoot [E]
         { "SLES-04177", DIGITAL | DUALSHOCK }, // Schnappi Das Kleine Krokodil [G]
+        { "SLES-10039", DIGITAL }, // The Raven Project - [ 2 Discs ] [E][F][G] (Disc 2)
         { "SLES-10065", DIGITAL }, // D - [ 3 Discs ] [E] (Disc 2)
         { "SLES-10070", DIGITAL }, // Psychic Detective - [ 3 Discs ] [E] (Disc 2)
         { "SLES-10071", DIGITAL }, // Shockwave Assault - [ 2 Discs ] [E] (Disc 2)
@@ -1679,6 +1680,8 @@ namespace Highscore.PlayStation.Overrides {
         { "SLES-10463", DIGITAL }, // Heart Of Darkness - [ 2 Discs ] [G] (Disc 2)
         { "SLES-10464", DIGITAL }, // Heart Of Darkness - [ 2 Discs ] [I] (Disc 2)
         { "SLES-10465", DIGITAL }, // Heart Of Darkness - [ 2 Discs ] [S] (Disc 2)
+        { "SLES-10518", DIGITAL }, // The Raven Project - [ 2 Discs ] [E][F][G] (Disc 2)
+        { "SLES-10519", DIGITAL }, // The Raven Project - [ 2 Discs ] [E][F][G] (Disc 2)
         { "SLES-10530", DIGITAL }, // Command & Conquer - [ 2 Discs ] [E] (Disc 2)
         { "SLES-10531", DIGITAL }, // Command & Conquer - [ 2 Discs ] [F] (Disc 2)
         { "SLES-10532", DIGITAL }, // Command & Conquer Teil 1 - Der Tiberiumkonflikt - [ 2 Discs ] [G] (Disc 2)
@@ -4460,8 +4463,7 @@ namespace Highscore.PlayStation.Overrides {
         { "SLPS-01959", DIGITAL | DUALSHOCK }, // Shin Seiki Gpx Cyber Formula - Aratanaru Chousensha - [ 2 Discs ] [J] (Disc 2)
         { "SLPS-01962", DIGITAL }, // All Star Tennis '99 [J]
         { "SLPS-01963", DIGITAL | DUALSHOCK }, // Hissatsu Pachinko Station - Classic - Fukkatsu! Natsukashi No Meiki-Tachi [J]
-        { "SLPS-01966", DIGITAL | DUALSHOCK }, // Waku Puyo Dungeon Expert - [ 2 Discs ] [J] (Disc 1)
-        { "SLPS-01967", DIGITAL | DUALSHOCK }, // Waku Puyo Dungeon Expert - [ 2 Discs ] [J] (Disc 2)
+        { "SLPS-01966", DIGITAL | DUALSHOCK }, // Waku Puyo Dungeon Expert - [ 2 Discs ] [J]
         { "SLPS-01968", DIGITAL | DUALSHOCK }, // Pachi-Slot Aruze Oukoku [J]
         { "SLPS-01971", DIGITAL }, // Parlor! Pro 7 [J]
         { "SLPS-01972", DIGITAL }, // Kagayaku Kisetsu He [Limited Edition] [ 2 Discs ] [J] (Disc 1)

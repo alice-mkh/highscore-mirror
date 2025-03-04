@@ -16,7 +16,7 @@ public class Highscore.PlayStation.Parser : GameParser {
             return;
 
         try {
-            disc_id_regex = new Regex ("([A-Z]{3,5})[-_]?(([0-9X]{2,6})(CE)?)");
+            disc_id_regex = new Regex ("([A-Z]{3,5})[-_]?([0-9X]{2,6})");
         } catch (Error e) {
             error (e.message);
         }
