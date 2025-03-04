@@ -16,10 +16,17 @@ public class Highscore.PlayStation.Parser : GameParser {
             return;
 
         try {
-            disc_id_regex = new Regex ("([A-Z]{3,4})[-_]?([0-9]{5,6})");
+            disc_id_regex = new Regex ("([A-Z]{3,5})[-_]?(([0-9X]{2,6})(CE)?)");
         } catch (Error e) {
             error (e.message);
         }
+    }
+
+    private string fixup_disc_id (string letters, string numbers) {
+        if (letters == "SLUSP")
+            letters = "SLUS";
+
+        return @"$letters-$numbers";
     }
 
     private string? get_disc_id_from_volume_id (owned string volume_id) {
@@ -35,7 +42,7 @@ public class Highscore.PlayStation.Parser : GameParser {
             string letters = info.fetch (1);
             string numbers = info.fetch (2);
 
-            return @"$letters-$numbers";
+            return fixup_disc_id (letters, numbers);
         }
 
         return null;
@@ -62,7 +69,7 @@ public class Highscore.PlayStation.Parser : GameParser {
             string letters = info.fetch (1);
             string numbers = info.fetch (2);
 
-            return @"$letters-$numbers";
+            return fixup_disc_id (letters, numbers);
         }
 
         return null;
