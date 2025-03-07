@@ -193,6 +193,13 @@ Notes: BlastEm's upstream repository uses hg instead of git, so the fork has a
 mirror for its main branch. When syncing, make sure to push the `master` branch
 as well.
 
+BlastEm can optionally use new experiment CPU core. It's always using the new
+core on non-x86 architectures such as aarch64, but on x86_64 it can be enabled
+using the `-Dnew_core=true` build option.
+
+The old and new core have incompatible savestates and use different state
+versions because of that.
+
 ### bsnes
 
 Incremental build + install (run from `bsnes` subdir):
