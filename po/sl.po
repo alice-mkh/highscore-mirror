@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-03-02 13:31+0000\n"
-"PO-Revision-Date: 2025-03-02 21:08+0100\n"
+"POT-Creation-Date: 2025-03-07 18:46+0000\n"
+"PO-Revision-Date: 2025-03-07 21:18+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -2069,8 +2069,8 @@ msgid "Automatic Saving"
 msgstr "Samodejno shranjevanje"
 
 #: src/preferences/preferences-general-page.ui:61
-msgid "Take a snapshot every 5 minutes while the game is running."
-msgstr "Naredi posnetek vsakih 5 minut, medtem ko igra teče."
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Naredi posnetek vsakih 5 minut, medtem ko igra poteka"
 
 #: src/preferences/preferences-general-page.ui:69
 #: src/properties/properties-preferences-page.ui:56
