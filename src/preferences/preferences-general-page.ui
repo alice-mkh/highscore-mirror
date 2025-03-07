@@ -58,7 +58,7 @@
             <child>
               <object class="AdwSwitchRow">
                 <property name="title" translatable="yes">Automatic Saving</property>
-                <property name="subtitle" translatable="yes">Take a snapshot every 5 minutes while the game is running.</property>
+                <property name="subtitle" translatable="yes">Take a snapshot every 5 minutes while the game is running</property>
                 <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="autosave" bind-flags="bidirectional"/>
               </object>
             </child>
