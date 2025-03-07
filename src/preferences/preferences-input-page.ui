@@ -43,18 +43,17 @@
           <object class="AdwPreferencesGroup">
             <property name="title" translatable="yes">Touchscreen</property>
             <child>
-              <object class="AdwExpanderRow">
+              <object class="AdwSwitchRow">
                 <property name="title" translatable="yes">On-Screen Gamepad</property>
-                <property name="show-enable-switch">True</property>
-                <property name="expanded">True</property>
-                <property name="enable-expansion" bind-source="HighscorePreferencesInputPage" bind-property="touch-controls" bind-flags="bidirectional"/>
-                <child>
-                  <object class="AdwSwitchRow">
-                    <property name="title" translatable="yes">Haptic Feedback</property>
-                    <property name="active" bind-source="HighscorePreferencesInputPage" bind-property="touch-feedback" bind-flags="bidirectional"/>
-                    <property name="sensitive" bind-source="HighscorePreferencesInputPage" bind-property="touch-feedback-available" bind-flags="sync-create"/>
-                  </object>
-                </child>
+                <property name="active" bind-source="HighscorePreferencesInputPage" bind-property="touch-controls" bind-flags="bidirectional"/>
+              </object>
+            </child>
+            <child>
+              <object class="AdwSwitchRow">
+                <property name="title" translatable="yes">Haptic Feedback</property>
+                <property name="active" bind-source="HighscorePreferencesInputPage" bind-property="touch-feedback" bind-flags="bidirectional"/>
+                <property name="sensitive" bind-source="HighscorePreferencesInputPage" bind-property="touch-controls" bind-flags="sync-create"/>
+                <property name="visible" bind-source="HighscorePreferencesInputPage" bind-property="touch-feedback-available" bind-flags="sync-create"/>
               </object>
             </child>
           </object>
