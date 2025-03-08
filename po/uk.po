@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-03-02 13:31+0000\n"
-"PO-Revision-Date: 2025-03-02 16:13+0200\n"
+"POT-Creation-Date: 2025-03-07 18:46+0000\n"
+"PO-Revision-Date: 2025-03-08 22:35+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -984,7 +984,8 @@ msgstr "_Скасувати"
 #: src/library/library-page.vala:833
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
-msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
+msgid_plural ""
+"<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з нещодавніх"
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
@@ -1820,22 +1821,18 @@ msgid "R2 Button"
 msgstr "Кнопка R2"
 
 #: src/platforms/playstation/playstation-controls.vala:83
-#| msgid "DualShock 4"
 msgid "DualShock"
 msgstr "DualShock"
 
 #: src/platforms/playstation/playstation-controls.vala:135
-#| msgid "L Button"
 msgid "L3 Button"
 msgstr "Кнопка L3"
 
 #: src/platforms/playstation/playstation-controls.vala:136
-#| msgid "R Button"
 msgid "R3 Button"
 msgstr "Кнопка R3"
 
 #: src/platforms/playstation/playstation-properties.ui:12
-#| msgid "Layout Mode"
 msgid "Analog Mode"
 msgstr "Аналоговий режим"
 
@@ -2073,8 +2070,9 @@ msgid "Automatic Saving"
 msgstr "Автоматичне збереження"
 
 #: src/preferences/preferences-general-page.ui:61
-msgid "Take a snapshot every 5 minutes while the game is running."
-msgstr "Робити знімки кожні 5 хвилин, доки відбувається гра."
+#| msgid "Take a snapshot every 5 minutes while the game is running."
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Робити знімки кожні 5 хвилин, доки відбувається гра"
 
 #: src/preferences/preferences-general-page.ui:69
 #: src/properties/properties-preferences-page.ui:56
