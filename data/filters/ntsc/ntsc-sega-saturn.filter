@@ -5,29 +5,44 @@ InternalName=NTSC
 Authors=Themaister;
 License=GPL-3.0-only
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;
-Passes=2
+Passes=4
 
 [Pass 1]
+Name=YIQ
+Width=100%
+Height=100%
+Filter=nearest
+Format=rgba16f
+Vertex=ntsc-pass1.vs
+Fragment=ntsc-pass1.fs
+Uniform Gamma=1.0
+
+[Pass 2]
+Name=Colorburst
 Width=400%
 Height=100%
 Filter=nearest
 Format=rgba16f
 Modulo=2
-Vertex=ntsc-pass1.vs
-Fragment=ntsc-pass1.fs
+Vertex=ntsc-colorburst.vs
+Fragment=ntsc-colorburst.fs
 Uniform Mode=4
-Uniform Saturation=1.0
-Uniform Brightness=1.0
+
+[Pass 3]
+Width=100%
+Height=100%
+Format=rgba16f
+Filter=nearest
+Fragment=ntsc-modulate.fs
 Uniform Artifacting=0.5
 Uniform Fringing=0.0
-Uniform Gamma=1.0
 
-[Pass 2]
+[Pass 4]
 Width=50%
 Height=100%
 Filter=nearest
 Format=rgba16f
 Vertex=ntsc-pass2.vs
 Fragment=ntsc-pass2.fs
-Uniform AntiRinging=0.0
 Uniform Gamma=1.0
+Uniform Comb=false
