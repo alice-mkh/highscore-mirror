@@ -170,8 +170,6 @@ vec4 hs_main() {
   vec3 dx = vec3(one_x.x, one_x.y, 0.0);
   vec3 dx1 = dx;
 
-  float iloop = float(TAPS);
-
   for (i = 0; i < TAPS; i++) {
     dx1.xy = float(i - TAPS)*dx.xy;
     tmp = vec3(luma_filter[i], vec2(chroma_filter[i]));

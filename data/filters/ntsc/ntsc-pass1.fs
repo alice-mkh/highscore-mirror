@@ -35,10 +35,6 @@ vec4 hs_main() {
   yiq.x = pow(yiq.x, Gamma);
   float lum = yiq.x;
 
-  vec2 dx = vec2(u_originalSize.z/auto_res, 0.0);
-  vec3 c1 = texture(u_source, v_texCoord - dx).rgb;
-  vec3 c2 = texture(u_source, v_texCoord + dx).rgb;
-
   float field, line;
 
   if (u_originalSize.y > 360.0) {
@@ -92,19 +88,9 @@ vec4 hs_main() {
   float i_mod = cos(mod_phase);
   float q_mod = sin(mod_phase);
 
-  vec3 yiqz = yiq;
-
   yiq.yz *= vec2(i_mod, q_mod); // Modulate.
   yiq *= mix_mat; // Cross-talk.
   yiq.yz *= vec2(i_mod, q_mod); // Demodulate.
-
-  if (auto_res > 1.025) {
-    mod_phase = chroma_phase + pix_no.x * chroma_mod_freq * auto_res;
-    i_mod = cos(mod_phase);
-    q_mod = sin(mod_phase);
-    yiqz.yz *= vec2(i_mod, q_mod); // Modulate.
-    yiq.x = dot(yiqz, mix_mat[0]); // Cross-talk.
-  }
 
   return vec4(yiq, lum);
 }
