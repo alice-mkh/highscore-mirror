@@ -24,12 +24,12 @@ def chroma_tap(i: int, taps: int) -> float:
     return 0.42659 - 0.49656 * cos(2.0 * pi * x) + 0.076849 * cos(4.0 * pi * x)
 
 for i in range(0, TAPS + 1):
-    print('    luma_filter[{}] = {:6f};'.format(i, luma_tap(i, TAPS, 2.5, 0.155)))
+    print('    luma_filter[{}] = {:6f};'.format(i, luma_tap(i, TAPS, 2.75, 0.155)))
 
 print()
 
 for i in range(0, TAPS + 1):
-    print('    luma_filter[{}] = {:6f};'.format(i, luma_tap(i, TAPS, 2.5, 0.155 / 256.0 * 320.0)))
+    print('    luma_filter[{}] = {:6f};'.format(i, luma_tap(i, TAPS, 2.75, 0.155 / 256.0 * 320.0)))
 
 print()
 

@@ -55,7 +55,7 @@ vec4 hs_main() {
 
   if (Mode == MODE_ATARI) {
     chroma_mod_freq = PI / 4.0;
-    chroma_phase = PI / 8.0;
+    chroma_phase = 0.0;
   } else if (Mode == MODE_SEGA_8BIT) {
     chroma_mod_freq = PI / 3.0;
     chroma_phase = PI / 2.0;
