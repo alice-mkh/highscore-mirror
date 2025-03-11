@@ -6,6 +6,9 @@
     <property name="child">
       <object class="AdwToolbarView">
         <property name="reveal-bottom-bars" bind-source="install_button" bind-property="sensitive" bind-flags="sync-create"/>
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
         <property name="content">
           <object class="HighscoreDropOverlay">
             <property name="icon-name">preferences-firmware-symbolic</property>

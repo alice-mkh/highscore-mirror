@@ -4,60 +4,67 @@
   <requires lib="Adw" version="1.0"/>
   <template class="HighscorePreferencesInputPage" parent="HighscorePreferencesPage">
     <property name="child">
-      <object class="AdwPreferencesPage">
-        <child>
-          <object class="AdwPreferencesGroup" id="controllers_group">
-            <property name="title" translatable="yes">Controllers</property>
-          </object>
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
         </child>
-        <child>
-          <object class="AdwPreferencesGroup">
-            <property name="title" translatable="yes">Gamepads</property>
+        <property name="content">
+          <object class="AdwPreferencesPage">
             <child>
-              <object class="GtkListBox" id="gamepads_list">
-                <property name="selection-mode">none</property>
-                <style>
-                  <class name="boxed-list"/>
-                </style>
+              <object class="AdwPreferencesGroup" id="controllers_group">
+                <property name="title" translatable="yes">Controllers</property>
               </object>
             </child>
             <child>
-              <object class="AdwPreferencesRow" id="no_gamepads_row">
-                <property name="height-request">54</property>
-                <property name="child">
-                  <object class="GtkLabel">
-                    <property name="label" translatable="true">No Gamepads</property>
-                    <property name="justify">center</property>
-                    <property name="wrap">True</property>
-                    <property name="wrap-mode">word-char</property>
+              <object class="AdwPreferencesGroup">
+                <property name="title" translatable="yes">Gamepads</property>
+                <child>
+                  <object class="GtkListBox" id="gamepads_list">
+                    <property name="selection-mode">none</property>
                     <style>
-                      <class name="dimmed"/>
+                      <class name="boxed-list"/>
                     </style>
                   </object>
-                </property>
+                </child>
+                <child>
+                  <object class="AdwPreferencesRow" id="no_gamepads_row">
+                    <property name="height-request">54</property>
+                    <property name="child">
+                      <object class="GtkLabel">
+                        <property name="label" translatable="true">No Gamepads</property>
+                        <property name="justify">center</property>
+                        <property name="wrap">True</property>
+                        <property name="wrap-mode">word-char</property>
+                        <style>
+                          <class name="dimmed"/>
+                        </style>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <property name="title" translatable="yes">Touchscreen</property>
+                <child>
+                  <object class="AdwSwitchRow">
+                    <property name="title" translatable="yes">On-Screen Gamepad</property>
+                    <property name="active" bind-source="HighscorePreferencesInputPage" bind-property="touch-controls" bind-flags="bidirectional"/>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwSwitchRow">
+                    <property name="title" translatable="yes">Haptic Feedback</property>
+                    <property name="active" bind-source="HighscorePreferencesInputPage" bind-property="touch-feedback" bind-flags="bidirectional"/>
+                    <property name="sensitive" bind-source="HighscorePreferencesInputPage" bind-property="touch-controls" bind-flags="sync-create"/>
+                    <property name="visible" bind-source="HighscorePreferencesInputPage" bind-property="touch-feedback-available" bind-flags="sync-create"/>
+                  </object>
+                </child>
               </object>
             </child>
           </object>
-        </child>
-        <child>
-          <object class="AdwPreferencesGroup">
-            <property name="title" translatable="yes">Touchscreen</property>
-            <child>
-              <object class="AdwSwitchRow">
-                <property name="title" translatable="yes">On-Screen Gamepad</property>
-                <property name="active" bind-source="HighscorePreferencesInputPage" bind-property="touch-controls" bind-flags="bidirectional"/>
-              </object>
-            </child>
-            <child>
-              <object class="AdwSwitchRow">
-                <property name="title" translatable="yes">Haptic Feedback</property>
-                <property name="active" bind-source="HighscorePreferencesInputPage" bind-property="touch-feedback" bind-flags="bidirectional"/>
-                <property name="sensitive" bind-source="HighscorePreferencesInputPage" bind-property="touch-controls" bind-flags="sync-create"/>
-                <property name="visible" bind-source="HighscorePreferencesInputPage" bind-property="touch-feedback-available" bind-flags="sync-create"/>
-              </object>
-            </child>
-          </object>
-        </child>
+        </property>
       </object>
     </property>
   </template>
