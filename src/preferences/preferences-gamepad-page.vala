@@ -39,11 +39,7 @@ private class Highscore.PreferencesGamepadPage : Adw.NavigationPage {
 
             GamepadManager.get_instance ().forget_gamepad (self.gamepad);
 
-            var dialog = self.get_ancestor (typeof (PreferencesDialog)) as PreferencesDialog;
-
-            assert (dialog != null);
-
-            dialog.pop_subpage ();
+            self.activate_action ("navigation.pop", null, null);
         });
     }
 }

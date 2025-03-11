@@ -41,51 +41,43 @@
                 </property>
                 <property name="content">
                   <object class="AdwNavigationPage">
-                    <property name="title" translatable="yes">Preferences</property>
+                    <binding name="title">
+                      <lookup name="title" type="AdwViewStackPage">
+                        <lookup name="selected-page" type="AdwViewStackPages">
+                          <lookup name="pages" type="AdwViewStack">stack</lookup>
+                        </lookup>
+                      </lookup>
+                    </binding>
                     <property name="child">
-                      <object class="AdwNavigationView" id="nav_view">
+                      <object class="AdwViewStack" id="stack">
+                        <signal name="notify::visible-child" handler="stack_page_changed_cb"/>
                         <child>
-                          <object class="AdwNavigationPage">
-                            <binding name="title">
-                              <lookup name="title" type="AdwViewStackPage">
-                                <lookup name="selected-page" type="AdwViewStackPages">
-                                  <lookup name="pages" type="AdwViewStack">stack</lookup>
-                                </lookup>
-                              </lookup>
-                            </binding>
+                          <object class="AdwViewStackPage">
+                            <property name="name">general</property>
+                            <property name="title" translatable="yes">General</property>
+                            <property name="icon-name">preferences-general-symbolic</property>
                             <property name="child">
-                              <object class="AdwViewStack" id="stack">
-                                <child>
-                                  <object class="AdwViewStackPage">
-                                    <property name="name">general</property>
-                                    <property name="title" translatable="yes">General</property>
-                                    <property name="icon-name">preferences-general-symbolic</property>
-                                    <property name="child">
-                                      <object class="HighscorePreferencesGeneralPage"/>
-                                    </property>
-                                  </object>
-                                </child>
-                                <child>
-                                  <object class="AdwViewStackPage">
-                                    <property name="name">input</property>
-                                    <property name="title" translatable="yes">Input</property>
-                                    <property name="icon-name">preferences-input-symbolic</property>
-                                    <property name="child">
-                                      <object class="HighscorePreferencesInputPage"/>
-                                    </property>
-                                  </object>
-                                </child>
-                                <child>
-                                  <object class="AdwViewStackPage">
-                                    <property name="name">firmware</property>
-                                    <property name="title" translatable="yes">Firmware</property>
-                                    <property name="icon-name">preferences-firmware-symbolic</property>
-                                    <property name="child">
-                                      <object class="HighscorePreferencesFirmwarePage" id="firmware_page"/>
-                                    </property>
-                                  </object>
-                                </child>
-                              </object>
+                              <object class="HighscorePreferencesGeneralPage"/>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwViewStackPage">
+                            <property name="name">input</property>
+                            <property name="title" translatable="yes">Input</property>
+                            <property name="icon-name">preferences-input-symbolic</property>
+                            <property name="child">
+                              <object class="HighscorePreferencesInputPage"/>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwViewStackPage">
+                            <property name="name">firmware</property>
+                            <property name="title" translatable="yes">Firmware</property>
+                            <property name="icon-name">preferences-firmware-symbolic</property>
+                            <property name="child">
+                              <object class="HighscorePreferencesFirmwarePage" id="firmware_page"/>
                             </property>
                           </object>
                         </child>

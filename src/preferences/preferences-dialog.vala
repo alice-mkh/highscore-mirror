@@ -7,11 +7,11 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
     [GtkChild]
     private unowned Adw.NavigationSplitView split_view;
     [GtkChild]
-    private unowned Adw.NavigationView nav_view;
-    [GtkChild]
     private unowned Adw.ViewStack stack;
     [GtkChild]
     private unowned PreferencesFirmwarePage firmware_page;
+
+    private PreferencesPage? last_page;
 
     public bool firmware_installed {
         get { return firmware_page.firmware_installed; }
@@ -21,14 +21,6 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
         stack.visible_child_name = name;
     }
 
-    public void push_subpage (Adw.NavigationPage page) {
-        nav_view.push (page);
-    }
-
-    public void pop_subpage () {
-        nav_view.pop ();
-    }
-
     public void add_toast (Adw.Toast toast) {
         toast_overlay.add_toast (toast);
     }
@@ -36,5 +28,13 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
     [GtkCallback]
     private void sidebar_activated_cb () {
         split_view.show_content = true;
+    }
+
+    [GtkCallback]
+    private void stack_page_changed_cb () {
+        if (last_page != null)
+            last_page.reset ();
+
+        last_page = stack.visible_child as PreferencesPage;
     }
 }

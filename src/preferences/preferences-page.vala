@@ -9,11 +9,6 @@ public abstract class Highscore.PreferencesPage : Adw.Bin {
         dialog.add_toast (toast);
     }
 
-    protected void push_subpage (Adw.NavigationPage page) {
-        var dialog = get_ancestor (typeof (PreferencesDialog)) as PreferencesDialog;
-
-        assert (dialog != null);
-
-        dialog.push_subpage (page);
+    public virtual void reset () {
     }
 }

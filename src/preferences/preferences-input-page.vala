@@ -39,6 +39,8 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
     private unowned Adw.PreferencesRow no_gamepads_row;
     [GtkChild]
     private unowned Adw.PreferencesGroup controllers_group;
+    [GtkChild]
+    private unowned Adw.NavigationView nav_view;
 
     public bool touch_controls { get; set; }
     public bool touch_feedback { get; set; }
@@ -65,7 +67,7 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
             var row = new PreferencesGamepadRow (gamepad);
 
             row.activated.connect (() => {
-                push_subpage (new PreferencesGamepadPage (gamepad));
+                nav_view.push (new PreferencesGamepadPage (gamepad));
             });
 
             return row;
@@ -81,5 +83,9 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
 
         for (uint i = 0; i < ControllerManager.N_PLAYERS; i++)
             controllers_group.add (new PreferencesControllerRow (i));
+    }
+
+    public override void reset () {
+        nav_view.pop_to_tag ("root");
     }
 }
