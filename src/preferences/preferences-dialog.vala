@@ -5,6 +5,8 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
     [GtkChild]
     private unowned Adw.ToastOverlay toast_overlay;
     [GtkChild]
+    private unowned Adw.NavigationSplitView split_view;
+    [GtkChild]
     private unowned Adw.NavigationView nav_view;
     [GtkChild]
     private unowned Adw.ViewStack stack;
@@ -29,5 +31,10 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
 
     public void add_toast (Adw.Toast toast) {
         toast_overlay.add_toast (toast);
+    }
+
+    [GtkCallback]
+    private void sidebar_activated_cb () {
+        split_view.show_content = true;
     }
 }
