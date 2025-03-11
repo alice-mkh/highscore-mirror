@@ -36,7 +36,7 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
     [GtkChild]
     private unowned Gtk.ListBox gamepads_list;
     [GtkChild]
-    private unowned Adw.PreferencesRow no_gamepads_row;
+    private unowned Gtk.ListBox no_gamepads_list;
     [GtkChild]
     private unowned Adw.PreferencesGroup controllers_group;
     [GtkChild]
@@ -75,11 +75,11 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
 
         gamepads.items_changed.connect (() => {
             gamepads_list.visible = gamepads.n_items > 0;
-            no_gamepads_row.visible = gamepads.n_items == 0;
+            no_gamepads_list.visible = gamepads.n_items == 0;
         });
 
         gamepads_list.visible = gamepads.n_items > 0;
-        no_gamepads_row.visible = gamepads.n_items == 0;
+        no_gamepads_list.visible = gamepads.n_items == 0;
 
         for (uint i = 0; i < ControllerManager.N_PLAYERS; i++)
             controllers_group.add (new PreferencesControllerRow (i));
