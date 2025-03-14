@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-01-20 08:26+0000\n"
-"PO-Revision-Date: 2025-01-20 22:10+1000\n"
+"POT-Creation-Date: 2025-03-12 16:12+0000\n"
+"PO-Revision-Date: 2025-03-13 23:23+1000\n"
 "Last-Translator: Ser82-png <asvmail.as@gmail.com>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -18,491 +18,6 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.0.1\n"
-
-#: data/schemas/platforms/game-boy.gschema.xml:15
-msgid "Custom Palettes"
-msgstr "Пользовательские палитры"
-
-#: data/schemas/platforms/game-boy.gschema.xml:16
-msgid "Lists custom palettes for use in Game Boy games."
-msgstr ""
-"Содержит список пользовательских палитр для использования в играх Game Boy."
-
-#: data/schemas/platforms/game-boy.gschema.xml:23
-#: data/schemas/gamepad.gschema.xml:6
-#: src/input/gamepad/gamepad-mapping-view.ui:12
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
-msgid "Name"
-msgstr "Название"
-
-#: data/schemas/platforms/game-boy.gschema.xml:24
-msgid "Palette name."
-msgstr "Название палитры."
-
-#: data/schemas/platforms/game-boy.gschema.xml:28
-msgid "Colors"
-msgstr "Цвета"
-
-#: data/schemas/platforms/game-boy.gschema.xml:29
-msgid ""
-"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
-"respectively."
-msgstr ""
-"Цвета палитры, либо 4 для использования во всех слоях, либо 12 для BG, OBJ0 "
-"и OBJ1 соответственно."
-
-#: data/schemas/platforms/game-boy.gschema.xml:36
-#: src/platforms/game-boy/game-boy-properties.ui:12
-msgid "Model"
-msgstr "Модель"
-
-#: data/schemas/platforms/game-boy.gschema.xml:37
-msgid "Determines which Game Boy model to use for this game."
-msgstr "Определяет, какую модель Game Boy использовать для этой игры."
-
-#: data/schemas/platforms/game-boy.gschema.xml:41
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
-msgid "Palette"
-msgstr "Палитра"
-
-#: data/schemas/platforms/game-boy.gschema.xml:42
-msgid "Determines the game's palette."
-msgstr "Определяет палитру игры."
-
-#: data/schemas/platforms/game-boy.gschema.xml:46
-msgid "Super Game Boy border"
-msgstr "Рамка Super Game Boy"
-
-#: data/schemas/platforms/game-boy.gschema.xml:47
-msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
-msgstr "Определяет, показывать ли рамку SGB (только в режимах SGB и SGB2)"
-
-#: data/schemas/platforms/master-system.gschema.xml:6
-#: src/platforms/master-system/master-system-properties.ui:11
-msgid "FM Audio"
-msgstr "FM Audio"
-
-#: data/schemas/platforms/master-system.gschema.xml:7
-msgid "Whether to enable FM audio"
-msgstr "Определяет, следует ли включать FM audio"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:12
-msgid "Pak 1"
-msgstr "Pak 1"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:13
-msgid "Determines which controller accessory to use for player 1."
-msgstr "Определяет, какой аксессуар контроллера следует использовать игроку 1."
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:17
-msgid "Pak 2"
-msgstr "Pak 2"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:18
-msgid "Determines which controller accessory to use for player 2."
-msgstr "Определяет, какой аксессуар контроллера следует использовать игроку 2."
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:22
-msgid "Pak 3"
-msgstr "Pak 3"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:23
-msgid "Determines which controller accessory to use for player 3."
-msgstr "Определяет, какой аксессуар контроллера следует использовать игроку 3."
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:27
-msgid "Pak 4"
-msgstr "Pak 4"
-
-#: data/schemas/platforms/nintendo-64.gschema.xml:28
-msgid "Determines which controller accessory to use for player 4."
-msgstr "Определяет, какой аксессуар контроллера следует использовать игроку 4."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:19
-msgid "Layout Mode"
-msgstr "Режим компоновки"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:20
-msgid "Determines how to present the two Nintendo DS screens."
-msgstr "Задает способ показа двух экранов DS Nintendo."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:24
-msgid "Bottom Screen on the Left"
-msgstr "Нижний экран слева"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:25
-msgid "Show bottom screen on the left in side-by-side mode."
-msgstr "Показывать нижний экран слева в режиме «По обе стороны»."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:29
-msgid "Show Bottom Screen"
-msgstr "Показывать нижний экран"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:30
-msgid ""
-"Show bottom screen instead of the top one when using single screen mode."
-msgstr ""
-"Показывать нижний экран вместо верхнего при использовании одноэкранного "
-"режима."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:34
-msgid "Flipped"
-msgstr "Переворачивать"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:35
-msgid "Whether to flip the screens when using book mode."
-msgstr ""
-"Определяет, следует ли переворачивать экраны при использовании книжного "
-"режима."
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:39
-#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
-msgid "Original DS Colors"
-msgstr "Оригинальные цвета DS"
-
-#: data/schemas/platforms/nintendo-ds.gschema.xml:40
-msgid "Simulate colors from the original DS model"
-msgstr "Имитация цветов оригинальной модели DS"
-
-#: data/schemas/platforms/pc-engine.gschema.xml:6
-#: src/platforms/pc-engine/pc-engine-properties.ui:11
-msgid "Use 6 Button Controller"
-msgstr "Использовать 6-кнопочный контроллер"
-
-#: data/schemas/platforms/pc-engine.gschema.xml:7
-msgid "Whether to use 6 button or 2 button controller"
-msgstr ""
-"Определяет, следует использовать 6-кнопочный или 2-кнопочный контроллер"
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:13
-msgid "Stereo Mode"
-msgstr "Стерео режим"
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:14
-msgid "Determines how to present the two Virtual Boy screens."
-msgstr "Определяет способ показа двух экранов Virtual Boy."
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:18
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
-msgid "Gray Colors"
-msgstr "Серые цвета"
-
-#: data/schemas/platforms/virtual-boy.gschema.xml:19
-msgid ""
-"Use gray instead of red when using left only, right only or side by side "
-"modes."
-msgstr ""
-"Использовать серые цвета вместо красного для режимов «только левый», «только "
-"правый» или «по обе стороны»."
-
-#: data/schemas/platforms/wonderswan.gschema.xml:6
-msgid "Rotated"
-msgstr "Поворачиваемый"
-
-#: data/schemas/platforms/wonderswan.gschema.xml:7
-msgid "Whether to show the game in portrait orientation"
-msgstr "Определяет, следует ли показывать игру в портретной ориентации"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:6
-msgid "Library Directory"
-msgstr "Каталог библиотеки"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:7
-msgid "The directory containing the game library."
-msgstr "Каталог, содержащий подборку игр."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:11
-#: src/preferences/preferences-general-page.ui:37
-msgid "Show Empty Platforms"
-msgstr "Показывать пустые платформы"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:12
-msgid "Whether to show platforms with no found games in the sidebar."
-msgstr ""
-"Определяет, показывать ли на боковой панели платформы, на которых не найдено "
-"игр."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:16
-#: src/preferences/preferences-general-page.ui:48
-msgid "Pause When Inactive"
-msgstr "Ставить на паузу при бездействии"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:17
-msgid "Whether to pause the game when the window is not focused."
-msgstr ""
-"Определяет, следует ли приостанавливать игру, если окно приложения теряет "
-"фокус."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:21
-#: data/schemas/game.gschema.xml:6
-#: src/preferences/preferences-general-page.ui:54
-#: src/properties/properties-preferences-page.ui:46
-msgid "Load State on Startup"
-msgstr "Загружать состояние при запуске"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:22
-#: data/schemas/game.gschema.xml:7
-msgid "Whether to load the last save state when starting a game."
-msgstr ""
-"Определяет, следует ли загружать последнее сохранённое состояние игры при её "
-"запуске."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:26
-#: src/snapshot/snapshot-manager.vala:186 src/snapshot/snapshot-row.vala:92
-msgid "Autosave"
-msgstr "Автосохранение"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:27
-msgid "Whether to automatically take a snapshot every few minutes."
-msgstr ""
-"Определяет, следует ли автоматически делать снимок состояния каждые "
-"несколько минут."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:31
-#: data/schemas/game.gschema.xml:11
-msgid "Video Filter"
-msgstr "Видеофильтр"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:32
-#: data/schemas/game.gschema.xml:12
-msgid "The filter used for the games."
-msgstr "Фильтр, используемый для игр."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:36
-#: data/schemas/game.gschema.xml:16
-msgid "Enable CRT"
-msgstr "Включить ЭЛТ"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:37
-#: data/schemas/game.gschema.xml:17
-msgid "Whether to simulate a CRT TV for home consoles."
-msgstr "Стоит ли имитировать ЭЛТ-телевизор для домашних консолей."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:41
-#: data/schemas/game.gschema.xml:21
-msgid "Interframe Blending"
-msgstr "Межкадровое смешивание"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:42
-#: data/schemas/game.gschema.xml:22
-msgid "Whether to simulate screen ghosting for games that rely on it."
-msgstr ""
-"Определяет, следует ли имитировать удвоение изображения для игр, в которых "
-"оно использовалось."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:46
-msgid "Touch Controls"
-msgstr "Сенсорные элементы управления"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:47
-msgid "Whether to enable touchscreen overlay controls."
-msgstr ""
-"Следует ли включать накладные средства управления на сенсорных экранах."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:51
-msgid "Detecting Touch"
-msgstr "Обнаружение сенсорного управления"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:52
-msgid ""
-"When set to true, the touch controls will automatically be enabled or "
-"disabled depending on what input is used."
-msgstr ""
-"Если установлено значение «true», сенсорные элементы управления будут "
-"автоматически включены или отключены в зависимости от используемого способа "
-"ввода."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:56
-msgid "Touch Feedback"
-msgstr "Тактильная обратная связь"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:57
-msgid "Whether to enable haptic feedback for overlay controls."
-msgstr ""
-"Следует ли включать тактильный обратный отзыв для накладных средств "
-"управления."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:61
-#: src/preferences/preferences-input-page.ui:10
-#: src/welcome/welcome-gamepads-page.ui:12
-msgid "Gamepads"
-msgstr "Геймпады"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:62
-msgid "List of gamepads."
-msgstr "Список геймпадов."
-
-#: data/schemas/app.drey.Highscore.gschema.xml:66
-#: src/preferences/preferences-input-page.ui:59
-msgid "Controllers"
-msgstr "Контроллеры"
-
-#: data/schemas/app.drey.Highscore.gschema.xml:67
-msgid ""
-"Controllers for each player, as a string array. The possible values are: "
-"'auto', 'none', 'keyboard' or a gamepad's guid"
-msgstr ""
-"Варианты значений для контроллеров каждого игрока представлены в виде "
-"массива строк. Возможные значения: «auto», «none», «keyboard» или guid "
-"геймпада"
-
-#: data/schemas/gamepad.gschema.xml:7
-msgid "Determines the gamepad's name."
-msgstr "Определяет название геймпада."
-
-#: data/schemas/gamepad.gschema.xml:11
-msgid "Gamepad Type"
-msgstr "Тип геймпада"
-
-#: data/schemas/gamepad.gschema.xml:12
-msgid "Determines the gamepad layout and button labels."
-msgstr "Определяет раскладку геймпада и метки кнопок."
-
-#: data/schemas/gamepad.gschema.xml:16
-msgid "Supports Mapping"
-msgstr "Поддержка привязки кнопок"
-
-#: data/schemas/gamepad.gschema.xml:17
-msgid "Whether the gamepad supports mapping."
-msgstr ""
-"Определяет, поддерживает ли геймпад возможность настройки привязки кнопок."
-
-#: data/schemas/gamepad.gschema.xml:21
-msgid "Missing Controls"
-msgstr "Отсутствующие элементы управления"
-
-#: data/schemas/gamepad.gschema.xml:22
-msgid "Lists the controls missing from this gamepad."
-msgstr "Содержит список элементов управления, отсутствующих в этом геймпаде."
-
-#: data/schemas/gamepad.gschema.xml:26
-msgid "Swap Select and Cancel"
-msgstr "Поменять местами кнопки выбора и отмены"
-
-#: data/schemas/gamepad.gschema.xml:27
-msgid ""
-"Swap the select and cancel buttons. For example, with an XBox layout, use B "
-"as select and A as cancel"
-msgstr ""
-"Поменяйте местами кнопки выбора и отмены. Например, в макете XBox для выбора "
-"используйте кнопку «B», а для отмены - «A»"
-
-#: data/schemas/platform.gschema.xml:6
-msgid "Preferred Core"
-msgstr "Предпочтительное ядро"
-
-#: data/schemas/platform.gschema.xml:7
-msgid ""
-"The core to use for this platform. If set to \"auto\", selects the first "
-"available core."
-msgstr ""
-"Ядро, используемое для данной платформы. Если установлено значение «auto», "
-"выбирается первое доступное ядро."
-
-#: data/schemas/state.gschema.xml:6
-msgid "Main window maximized"
-msgstr "Главное окно развёрнуто"
-
-#: data/schemas/state.gschema.xml:7
-msgid "Last maximized state for the main window."
-msgstr "Последнее состояние максимизации главного окна."
-
-#: data/schemas/state.gschema.xml:11
-msgid "Main window width"
-msgstr "Ширина главного окна"
-
-#: data/schemas/state.gschema.xml:12
-msgid "Last width for the main window."
-msgstr "Последняя ширина главного окна."
-
-#: data/schemas/state.gschema.xml:16
-msgid "Main window height"
-msgstr "Высота главного окна"
-
-#: data/schemas/state.gschema.xml:17
-msgid "Last height for the main window."
-msgstr "Последняя высота главного окна."
-
-#: data/schemas/state.gschema.xml:21
-msgid "Main window fullscreen"
-msgstr "Главное окно во весь экран"
-
-#: data/schemas/state.gschema.xml:22
-msgid "Whether the main window is fullscreen."
-msgstr "Определяет, следует ли развернуть главное окно во весь экран."
-
-#: data/schemas/state.gschema.xml:26
-msgid "Secondary window maximized"
-msgstr "Вторичное окно развёрнуто"
-
-#: data/schemas/state.gschema.xml:27
-msgid "Last maximized state for secondary windows."
-msgstr "Последнее состояние максимизации для вторичных окон."
-
-#: data/schemas/state.gschema.xml:31
-msgid "Secondary window width"
-msgstr "Ширина вторичного окна"
-
-#: data/schemas/state.gschema.xml:32
-msgid "Last width for secondary windows."
-msgstr "Последняя ширина для вторичных окон."
-
-#: data/schemas/state.gschema.xml:36
-msgid "Secondary window height"
-msgstr "Высота вторичного окна"
-
-#: data/schemas/state.gschema.xml:37
-msgid "Last height for secondary windows."
-msgstr "Последняя высота для вторичных окон."
-
-#: data/schemas/state.gschema.xml:41
-msgid "Secondary window fullscreen"
-msgstr "Вторичное окно во весь экран"
-
-#: data/schemas/state.gschema.xml:42
-msgid "Whether the secondary window is fullscreen."
-msgstr "Определяет, следует ли развернуть вторичное окно во весь экран."
-
-#: data/schemas/state.gschema.xml:46
-msgid "Secondary window monitor"
-msgstr "Монитор вторичного окна"
-
-#: data/schemas/state.gschema.xml:47
-msgid "The monitor secondary windows are fullscreened on."
-msgstr "Монитор для разворачивания во весь экран вторичных окон."
-
-#: data/schemas/state.gschema.xml:51
-msgid "Standalone window maximized"
-msgstr "Автономное окно развёрнуто"
-
-#: data/schemas/state.gschema.xml:52
-msgid "Last maximized state for standalone windows."
-msgstr "Последнее состояние максимизации для автономных окон."
-
-#: data/schemas/state.gschema.xml:56
-msgid "Standalone window width"
-msgstr "Ширина автономного окна"
-
-#: data/schemas/state.gschema.xml:57
-msgid "Last width for standalone windows."
-msgstr "Последняя ширина для автономных окон."
-
-#: data/schemas/state.gschema.xml:61
-msgid "Standalone window height"
-msgstr "Высота автономного окна"
-
-#: data/schemas/state.gschema.xml:62
-msgid "Last height for standalone windows."
-msgstr "Последняя высота для автономных окон."
-
-#: data/schemas/state.gschema.xml:66
-msgid "Standalone window fullscreen"
-msgstr "Автономное окно во весь экран"
-
-#: data/schemas/state.gschema.xml:67
-msgid "Whether the standalone window is fullscreen."
-msgstr "Определяет, следует ли развернуть автономное окно во весь экран."
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
@@ -550,7 +65,7 @@ msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:365
+#: src/platforms/platform-register.vala:366
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -627,23 +142,24 @@ msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:378
+#: src/platforms/platform-register.vala:379
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/gamepad-type.vala:195
+#: src/platforms/playstation/playstation-properties.ui:9
 #: src/platforms/platform-register.vala:274
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:289
+#: src/platforms/platform-register.vala:290
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:305
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -652,18 +168,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:320
+#: src/platforms/platform-register.vala:321
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:332
+#: src/platforms/platform-register.vala:333
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:345
+#: src/platforms/platform-register.vala:346
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -701,7 +217,7 @@ msgstr "Клавиатура"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:40
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:114
 #: src/preferences/preferences-controller-row.vala:60
-#: src/preferences/preferences-input-page.ui:39
+#: src/preferences/preferences-input-page.ui:64
 msgid "Touchscreen"
 msgstr "Сенсорный экран"
 
@@ -710,7 +226,7 @@ msgid "No Controller"
 msgstr "Нет контроллеров"
 
 #: src/display/display-page.ui:89 src/display/display-page.ui:155
-#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:15
+#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:20
 msgid "Library"
 msgstr "Библиотека"
 
@@ -844,12 +360,12 @@ msgstr "%s (%s)"
 msgid "Playing %s"
 msgstr "Играем в %s"
 
-#: src/display/display-page.vala:969
+#: src/display/display-page.vala:973
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:973
+#: src/display/display-page.vala:977
 msgid "Click to View Controls"
 msgstr "Нажмите для просмотра средств управления"
 
@@ -883,7 +399,7 @@ msgid "_Save"
 msgstr "_Сохранить"
 
 #: src/display/overlay-menu/overlay-menu.ui:56
-#: src/snapshot/snapshot-list.ui:146
+#: src/snapshot/snapshot-list.ui:138
 msgid "_Load"
 msgstr "_Загрузить"
 
@@ -979,18 +495,23 @@ msgstr "Нажатие"
 msgid "Press the stick"
 msgstr "Нажмите на стик"
 
-#: src/input/gamepad/gamepad-mapping-preview.vala:362
+#: src/input/gamepad/gamepad-mapping-preview.vala:365
 msgid "Open Menu"
 msgstr "Открыть меню"
 
-#: src/input/gamepad/gamepad-mapping-preview.vala:459
+#: src/input/gamepad/gamepad-mapping-preview.vala:462
 msgid "Face Buttons"
 msgstr "Кнопки на лицевой стороне"
 
-#: src/input/gamepad/gamepad-mapping-preview.vala:536
-#: src/input/gamepad/gamepad-mapping-preview.vala:545
+#: src/input/gamepad/gamepad-mapping-preview.vala:539
+#: src/input/gamepad/gamepad-mapping-preview.vala:548
 msgid "Pointer"
 msgstr "Указатель"
+
+#: src/input/gamepad/gamepad-mapping-view.ui:12
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
+msgid "Name"
+msgstr "Название"
 
 #: src/input/gamepad/gamepad-mapping-view.ui:18
 msgid "Type"
@@ -1020,6 +541,7 @@ msgstr "XBox 360"
 #: src/input/gamepad/gamepad-type.vala:82
 #: src/input/gamepad/gamepad-type.vala:128
 #: src/input/gamepad/gamepad-type.vala:182
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:96
 msgid "Directional Pad"
 msgstr "Кнопки направления"
 
@@ -1043,7 +565,7 @@ msgstr "B"
 #: src/input/gamepad/gamepad-type.vala:85
 #: src/input/gamepad/gamepad-type.vala:107
 #: src/input/gamepad/gamepad-type.vala:132
-#: src/input/gamepad/gamepad-type.vala:162 src/widgets/icon-label.vala:62
+#: src/input/gamepad/gamepad-type.vala:162 src/widgets/icon-label.vala:66
 msgid "X"
 msgstr "X"
 
@@ -1113,6 +635,7 @@ msgstr "XBox Guide"
 #: src/input/gamepad/gamepad-type.vala:170
 #: src/input/gamepad/gamepad-type.vala:173
 #: src/input/gamepad/gamepad-type.vala:196
+#: src/platforms/playstation/playstation-controls.vala:126
 msgid "Left Stick"
 msgstr "Левый стик"
 
@@ -1122,6 +645,7 @@ msgstr "Левый стик"
 #: src/input/gamepad/gamepad-type.vala:171
 #: src/input/gamepad/gamepad-type.vala:174
 #: src/input/gamepad/gamepad-type.vala:197
+#: src/platforms/playstation/playstation-controls.vala:129
 msgid "Right Stick"
 msgstr "Правый стик"
 
@@ -1284,7 +808,7 @@ msgstr "Home"
 msgid "DualShock 4"
 msgstr "DualShock 4"
 
-#: src/input/gamepad/gamepad-type.vala:183 src/widgets/icon-label.vala:59
+#: src/input/gamepad/gamepad-type.vala:183 src/widgets/icon-label.vala:63
 msgid "Circle"
 msgstr "Круг"
 
@@ -1292,11 +816,11 @@ msgstr "Круг"
 msgid "Cross"
 msgstr "Крест"
 
-#: src/input/gamepad/gamepad-type.vala:185 src/widgets/icon-label.vala:53
+#: src/input/gamepad/gamepad-type.vala:185 src/widgets/icon-label.vala:57
 msgid "Triangle"
 msgstr "Треугольник"
 
-#: src/input/gamepad/gamepad-type.vala:186 src/widgets/icon-label.vala:56
+#: src/input/gamepad/gamepad-type.vala:186 src/widgets/icon-label.vala:60
 msgid "Square"
 msgstr "Квадрат"
 
@@ -1364,7 +888,7 @@ msgstr "Сканирование…"
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:332
 #: src/properties/properties-main-page.vala:55
-#: src/snapshot/snapshot-row.vala:37 src/welcome/welcome-library-page.ui:64
+#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.ui:64
 msgid "_Cancel"
 msgstr "_Отменить"
 
@@ -1492,7 +1016,7 @@ msgstr ""
 #: src/library/library-page.vala:889
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:333
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
-#: src/snapshot/snapshot-row.ui:106
+#: src/snapshot/snapshot-row.ui:107
 msgid "_Delete"
 msgstr "_Удалить"
 
@@ -1649,6 +1173,7 @@ msgstr "Кнопка «Pause»"
 #: src/platforms/pc-engine/pc-engine-controls.vala:27
 #: src/platforms/pc-engine/pc-engine-controls.vala:83
 #: src/platforms/playstation/playstation-controls.vala:42
+#: src/platforms/playstation/playstation-controls.vala:121
 msgid "Select Button"
 msgstr "Кнопка «Select»"
 
@@ -1872,6 +1397,10 @@ msgstr "Пароль"
 msgid "Invalid password"
 msgstr "Неверный пароль"
 
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
+msgid "Palette"
+msgstr "Палитра"
+
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:82
 msgid "Custom"
 msgstr "Пользовательский"
@@ -1913,6 +1442,10 @@ msgstr "_Изменить"
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:67
 msgid "_Duplicate"
 msgstr "_Дублировать"
+
+#: src/platforms/game-boy/game-boy-properties.ui:12
+msgid "Model"
+msgstr "Модель"
 
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
@@ -1963,9 +1496,11 @@ msgstr "Кнопка направления"
 
 #: src/platforms/game-gear/game-gear-controls.vala:24
 #: src/platforms/mega-drive/mega-drive-controls.vala:27
-#: src/platforms/mega-drive/mega-drive-controls.vala:88
+#: src/platforms/mega-drive/mega-drive-controls.vala:89
 #: src/platforms/playstation/playstation-controls.vala:43
+#: src/platforms/playstation/playstation-controls.vala:122
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:43
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:127
 #: src/platforms/wonderswan/wonderswan-controls.vala:34
 #: src/platforms/wonderswan/wonderswan-controls.vala:98
 msgid "Start Button"
@@ -1976,42 +1511,56 @@ msgstr "Кнопка «Start»"
 msgid "Light Phaser"
 msgstr "Световой пистолет"
 
+#: src/platforms/master-system/master-system-properties.ui:11
+msgid "FM Audio"
+msgstr "FM Audio"
+
 #: src/platforms/mega-drive/mega-drive-controls.vala:20
 #: src/platforms/mega-drive/mega-drive-controls.vala:74
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:23
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:104
 msgid "Button A"
 msgstr "Кнопка «A»"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:21
 #: src/platforms/mega-drive/mega-drive-controls.vala:75
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:24
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:105
 msgid "Button B"
 msgstr "Кнопка «B»"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:22
 #: src/platforms/mega-drive/mega-drive-controls.vala:76
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:25
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:106
 msgid "Button C"
 msgstr "Кнопка «C»"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:57
-msgid "6-Button Arcade Pad"
-msgstr "6-кнопочный аркадный контроллер"
+msgid "Control Pad (6-Button)"
+msgstr "Контроллер (6-кнопочный)"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:81
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:30
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:111
 msgid "Button X"
 msgstr "Кнопка «X»"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:82
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:31
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:112
 msgid "Button Y"
 msgstr "Кнопка «Y»"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:83
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:32
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:113
 msgid "Button Z"
 msgstr "Кнопка «Z»"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:88
+msgid "Mode Button"
+msgstr "Кнопка «Mode»"
 
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:24
 msgid "Option Button"
@@ -2147,6 +1696,10 @@ msgstr "Перевернуть"
 msgid "Change Screen"
 msgstr "Изменить экран"
 
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
+msgid "Original DS Colors"
+msgstr "Оригинальные цвета DS"
+
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
 msgid "Desaturate colors to emulate the original Nintendo DS screens"
 msgstr "Снизить насыщенность цветов для имитирования экранов Nintendo DS"
@@ -2206,62 +1759,91 @@ msgstr "Кнопка V"
 msgid "Button VI"
 msgstr "Кнопка VI"
 
+#: src/platforms/pc-engine/pc-engine-properties.ui:11
+msgid "Use 6 Button Controller"
+msgstr "Использовать 6-кнопочный контроллер"
+
 #: src/platforms/playstation/playstation-controls.vala:7
 msgid "PlayStation Controller"
 msgstr "Контроллер PlayStation"
 
 #: src/platforms/playstation/playstation-controls.vala:14
+#: src/platforms/playstation/playstation-controls.vala:93
 msgid "Directional Buttons"
 msgstr "Кнопки направления"
 
 #. Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:23
+#: src/platforms/playstation/playstation-controls.vala:102
 msgid "@PS_TRIANGLE@ Button"
 msgstr "Кнопка @PS_TRIANGLE@"
 
 #. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:25
+#: src/platforms/playstation/playstation-controls.vala:104
 msgid "@PS_SQUARE@ Button"
 msgstr "Кнопка @PS_SQUARE@"
 
 #. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:27
+#: src/platforms/playstation/playstation-controls.vala:106
 msgid "@PS_CIRCLE@ Button"
 msgstr "Кнопка @PS_CIRCLE@"
 
 #. Translators: @PS_X@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:29
+#: src/platforms/playstation/playstation-controls.vala:108
 msgid "@PS_X@ Button"
 msgstr "Кнопка @PS_X@"
 
 #: src/platforms/playstation/playstation-controls.vala:34
+#: src/platforms/playstation/playstation-controls.vala:113
 msgid "L1 Button"
 msgstr "Кнопка «L1»"
 
 #: src/platforms/playstation/playstation-controls.vala:35
+#: src/platforms/playstation/playstation-controls.vala:114
 msgid "L2 Button"
 msgstr "Кнопка «L2»"
 
 #: src/platforms/playstation/playstation-controls.vala:36
+#: src/platforms/playstation/playstation-controls.vala:115
 msgid "R1 Button"
 msgstr "Кнопка «R1»"
 
 #: src/platforms/playstation/playstation-controls.vala:37
+#: src/platforms/playstation/playstation-controls.vala:116
 msgid "R2 Button"
 msgstr "Кнопка «R2»"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:24
-#: src/platforms/playstation/playstation-runner-delegate.vala:45
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:24
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:45
+#: src/platforms/playstation/playstation-controls.vala:83
+msgid "DualShock"
+msgstr "DualShock"
+
+#: src/platforms/playstation/playstation-controls.vala:135
+msgid "L3 Button"
+msgstr "Кнопка «L3»"
+
+#: src/platforms/playstation/playstation-controls.vala:136
+msgid "R3 Button"
+msgstr "Кнопка «R3»"
+
+#: src/platforms/playstation/playstation-properties.ui:12
+msgid "Analog Mode"
+msgstr "Аналоговый режим"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:67
+#: src/platforms/playstation/playstation-runner-delegate.vala:88
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:56
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:77
 #, c-format
 msgid "Disc %u"
 msgstr "Диск %u"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:26
-#: src/platforms/playstation/playstation-runner-delegate.vala:47
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:26
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:47
+#: src/platforms/playstation/playstation-runner-delegate.vala:69
+#: src/platforms/playstation/playstation-runner-delegate.vala:90
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:58
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:79
 msgid "Switch Disc"
 msgstr "Переключить диск"
 
@@ -2272,6 +1854,22 @@ msgstr "Кнопка «L»"
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:38
 msgid "Button R"
 msgstr "Кнопка «R»"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:81
+msgid "3D Control Pad"
+msgstr "3D Control Pad"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:90
+msgid "3D Directional Pad"
+msgstr "Аналоговый стик"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:117
+msgid "Left Trigger"
+msgstr "Левый триггер"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:121
+msgid "Right Trigger"
+msgstr "Правый триггер"
 
 #: src/platforms/sg-1000/sg-1000-controls.vala:7
 msgid "SG-1000 Joystick"
@@ -2313,6 +1911,11 @@ msgstr "Красный & Синий"
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:33
 msgid "Red & Cyan"
 msgstr "Красный & Голубой"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
+msgid "Gray Colors"
+msgstr "Серые цвета"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:6
 msgid "WonderSwan (Landscape)"
@@ -2387,100 +1990,114 @@ msgid "Auto"
 msgstr "Автоматически"
 
 #: src/preferences/preferences-dialog.ui:6
-#: src/preferences/preferences-dialog.ui:15
+#: src/preferences/preferences-dialog.ui:26
 #: src/properties/properties-preferences-page.ui:11
 msgid "Preferences"
 msgstr "Параметры"
 
-#: src/preferences/preferences-dialog.ui:50
+#: src/preferences/preferences-dialog.ui:57
 msgid "General"
 msgstr "Общее"
 
-#: src/preferences/preferences-dialog.ui:60
+#: src/preferences/preferences-dialog.ui:67
+#: src/preferences/preferences-input-page.ui:10
 msgid "Input"
 msgstr "Ввод"
 
-#: src/preferences/preferences-dialog.ui:70
+#: src/preferences/preferences-dialog.ui:77
 msgid "Firmware"
 msgstr "Прошивка"
 
-#: src/preferences/preferences-firmware-page.ui:12
+#: src/preferences/preferences-firmware-page.ui:15
 msgid "Drop Firmware to Install"
 msgstr "Сбросить прошивку для установки"
 
-#: src/preferences/preferences-firmware-page.ui:26
+#: src/preferences/preferences-firmware-page.ui:29
 msgid "_Install Firmware"
 msgstr "_Установить прошивку"
 
-#: src/preferences/preferences-firmware-page.vala:29
+#: src/preferences/preferences-firmware-page.vala:28
 msgid "Installed"
 msgstr "Установлено"
 
-#: src/preferences/preferences-firmware-page.vala:33
+#: src/preferences/preferences-firmware-page.vala:32
 msgid "Missing"
 msgstr "Отсутствует"
 
-#: src/preferences/preferences-firmware-page.vala:111
+#: src/preferences/preferences-firmware-page.vala:99
 msgid "Select Firmware"
 msgstr "Выбрать прошивку"
 
-#: src/preferences/preferences-firmware-page.vala:159
-msgid "Already installed"
-msgstr "Уже установлено"
-
-#: src/preferences/preferences-firmware-page.vala:183
+#: src/preferences/preferences-firmware-page.vala:173
 msgid "Not a firmware"
 msgstr "Не прошивка"
 
-#: src/preferences/preferences-general-page.ui:18
+#: src/preferences/preferences-firmware-page.vala:176
+msgid "Replaced existing firmware"
+msgstr "Заменена существующая прошивка"
+
+#: src/preferences/preferences-general-page.ui:23
 msgid "Library Folder"
 msgstr "Папка библиотеки"
 
-#: src/preferences/preferences-general-page.ui:20
+#: src/preferences/preferences-general-page.ui:25
 msgid "Browse…"
 msgstr "Обзор…"
 
-#: src/preferences/preferences-general-page.ui:45
+#: src/preferences/preferences-general-page.ui:42
+msgid "Show Empty Platforms"
+msgstr "Показывать пустые платформы"
+
+#: src/preferences/preferences-general-page.ui:50
 #: src/properties/properties-preferences-page.ui:43
 msgid "Game"
 msgstr "Игра"
 
-#: src/preferences/preferences-general-page.ui:60
+#: src/preferences/preferences-general-page.ui:53
+msgid "Pause When Inactive"
+msgstr "Ставить на паузу при бездействии"
+
+#: src/preferences/preferences-general-page.ui:59
+#: src/properties/properties-preferences-page.ui:46
+msgid "Load State on Startup"
+msgstr "Загружать состояние при запуске"
+
+#: src/preferences/preferences-general-page.ui:65
 msgid "Automatic Saving"
 msgstr "Автоматическое сохранение"
 
-#: src/preferences/preferences-general-page.ui:61
-msgid "Take a snapshot every 5 minutes while the game is running."
-msgstr "Во время игры делать снимки состояния каждые 5 минут."
+#: src/preferences/preferences-general-page.ui:66
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Во время игры делать снимки состояния каждые 5 минут"
 
-#: src/preferences/preferences-general-page.ui:69
+#: src/preferences/preferences-general-page.ui:74
 #: src/properties/properties-preferences-page.ui:56
 msgid "Video"
 msgstr "Видео"
 
-#: src/preferences/preferences-general-page.ui:72
+#: src/preferences/preferences-general-page.ui:77
 msgid "Filter"
 msgstr "Фильтр"
 
-#: src/preferences/preferences-general-page.ui:101
+#: src/preferences/preferences-general-page.ui:106
 msgid "_Enable CRT"
 msgstr "_Включить ЭЛТ"
 
-#: src/preferences/preferences-general-page.ui:104
+#: src/preferences/preferences-general-page.ui:109
 msgid "Simulate a CRT screen for TV consoles"
 msgstr "Имитировать ЭЛТ-экран для ТВ-консолей"
 
-#: src/preferences/preferences-general-page.ui:112
+#: src/preferences/preferences-general-page.ui:117
 #: src/properties/properties-preferences-page.ui:93
 msgid "Accessibility"
 msgstr "Специальные возможности"
 
-#: src/preferences/preferences-general-page.ui:115
+#: src/preferences/preferences-general-page.ui:120
 #: src/properties/properties-preferences-page.ui:96
 msgid "_Blend Frames"
 msgstr "_Смешать кадры"
 
-#: src/preferences/preferences-general-page.ui:117
+#: src/preferences/preferences-general-page.ui:122
 #: src/properties/properties-preferences-page.ui:98
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Имитировать удвоение изображения для уменьшения мигания"
@@ -2495,15 +2112,24 @@ msgstr "Выбрать папку библиотеки"
 msgid "Failed to select library folder: %s"
 msgstr "Не удалось выбрать папку библиотеки: %s"
 
-#: src/preferences/preferences-input-page.ui:24
+#: src/preferences/preferences-input-page.ui:21
+msgid "Controllers"
+msgstr "Контроллеры"
+
+#: src/preferences/preferences-input-page.ui:26
+#: src/welcome/welcome-gamepads-page.ui:12
+msgid "Gamepads"
+msgstr "Геймпады"
+
+#: src/preferences/preferences-input-page.ui:47
 msgid "No Gamepads"
 msgstr "Нет геймпадов"
 
-#: src/preferences/preferences-input-page.ui:42
+#: src/preferences/preferences-input-page.ui:67
 msgid "On-Screen Gamepad"
 msgstr "Экранный гэймпад"
 
-#: src/preferences/preferences-input-page.ui:48
+#: src/preferences/preferences-input-page.ui:73
 msgid "Haptic Feedback"
 msgstr "Тактильный обратный отзыв"
 
@@ -2540,13 +2166,13 @@ msgstr "Изменить название"
 msgid "Enter a new title for this game"
 msgstr "Введите новое название игры"
 
-#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.ui:102
-#: src/snapshot/snapshot-row.vala:38
+#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.ui:103
+#: src/snapshot/snapshot-row.vala:40
 msgid "_Rename"
 msgstr "Переи_меновать"
 
 #: src/properties/properties-main-page.vala:66
-#: src/snapshot/snapshot-row.vala:47
+#: src/snapshot/snapshot-row.vala:49
 msgid "Enter Name"
 msgstr "Введите название"
 
@@ -2606,49 +2232,78 @@ msgstr "Сохранить снимок состояния для последу
 msgid "_New Snapshot"
 msgstr "_Новый снимок состояния"
 
-#: src/snapshot/snapshot-manager.vala:204
-#: src/snapshot/snapshot-manager.vala:236
+#: src/snapshot/snapshot-manager.vala:208 src/snapshot/snapshot-row.vala:94
+msgid "Autosave"
+msgstr "Автосохранение"
+
+#: src/snapshot/snapshot-manager.vala:226
+#: src/snapshot/snapshot-manager.vala:258
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Новый снимок состояния %s"
 
-#: src/snapshot/snapshot-row.ui:85
+#: src/snapshot/snapshot-row.ui:86
 msgid "More"
 msgstr "Ещё"
 
-#: src/snapshot/snapshot-row.vala:31
+#: src/snapshot/snapshot-row.vala:33
 msgid "Enter a name for this snapshot"
 msgstr "Введите название для этого снимка состояния"
 
-#: src/snapshot/snapshot-row.vala:33
+#: src/snapshot/snapshot-row.vala:35
 #, c-format
 msgid "Enter new name for %s"
 msgstr "Введите новое название для %s"
 
-#: src/snapshot/snapshot-row.vala:35
+#: src/snapshot/snapshot-row.vala:37
 msgid "Rename"
 msgstr "Переименовать"
 
-#: src/snapshot/snapshot-row.vala:108
-msgid "This snapshot is incompatible"
-msgstr "Несовместимый снимок состояния"
+#: src/snapshot/snapshot-row.vala:111
+msgid "This snapshot was created with a different core"
+msgstr "Этот снимок состояния был создан с использованием другого ядра"
+
+#: src/snapshot/snapshot-row.vala:114
+msgid "This snapshot was created with an older core version"
+msgstr ""
+"Этот снимок состояния был создан с использованием более старой версии ядра"
+
+#: src/snapshot/snapshot-row.vala:117
+msgid "This snapshot was created with different firmware"
+msgstr "Этот снимок состояния был создан с использованием другой прошивки"
+
+#: src/snapshot/snapshot-row.vala:122
+msgid "Different core"
+msgstr "Другое ядро"
+
+#: src/snapshot/snapshot-row.vala:124
+msgid "Older core version"
+msgstr "Более старая версия ядра"
+
+#: src/snapshot/snapshot-row.vala:126
+msgid "Different firmware"
+msgstr "Другая прошивка"
+
+#: src/snapshot/snapshot-row.vala:130
+msgid "This snapshot is incompatible:"
+msgstr "Несовместимый снимок состояния:"
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:126
+#: src/snapshot/snapshot-row.vala:159
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:132
+#: src/snapshot/snapshot-row.vala:165
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "Вчера %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:138
+#: src/snapshot/snapshot-row.vala:171
 #, no-c-format
 msgid "%a %X"
 msgstr "%a %X"
@@ -2656,7 +2311,7 @@ msgstr "%a %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:145
+#: src/snapshot/snapshot-row.vala:178
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e %b %X"
@@ -2664,7 +2319,7 @@ msgstr "%-e %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:152
+#: src/snapshot/snapshot-row.vala:185
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
@@ -2794,30 +2449,30 @@ msgstr "Открыть игру"
 msgid "_Add Files"
 msgstr "_Добавить файлы"
 
-#: src/application.vala:379
+#: src/application.vala:392
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:385
+#: src/application.vala:398
 msgid "translator-credits"
 msgstr "Ser82-png <asvmail.as@gmail.com>, 2024-2025"
 
-#: src/application.vala:390
+#: src/application.vala:403
 msgid "_Chat"
 msgstr "_Чат"
 
-#: src/application.vala:408
+#: src/application.vala:421
 #, c-format
 msgid "%s Shader"
 msgstr "Шейдер %s"
 
-#: src/application.vala:423
+#: src/application.vala:436
 #, c-format
 msgid "By %s"
 msgstr "Автор %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:431
+#: src/application.vala:444
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "Шейдеры цветокоррекции GBC, GBA, NDS"
 
@@ -2830,6 +2485,332 @@ msgstr "Не удалось добавить игру: %s"
 msgid "Game Added"
 msgstr "Игра добавлена"
 
+#~ msgid "Custom Palettes"
+#~ msgstr "Пользовательские палитры"
+
+#~ msgid "Lists custom palettes for use in Game Boy games."
+#~ msgstr ""
+#~ "Содержит список пользовательских палитр для использования в играх Game "
+#~ "Boy."
+
+#~ msgid "Palette name."
+#~ msgstr "Название палитры."
+
+#~ msgid "Colors"
+#~ msgstr "Цвета"
+
+#~ msgid ""
+#~ "Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and "
+#~ "OBJ1 respectively."
+#~ msgstr ""
+#~ "Цвета палитры, либо 4 для использования во всех слоях, либо 12 для BG, "
+#~ "OBJ0 и OBJ1 соответственно."
+
+#~ msgid "Determines which Game Boy model to use for this game."
+#~ msgstr "Определяет, какую модель Game Boy использовать для этой игры."
+
+#~ msgid "Determines the game's palette."
+#~ msgstr "Определяет палитру игры."
+
+#~ msgid "Super Game Boy border"
+#~ msgstr "Рамка Super Game Boy"
+
+#~ msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
+#~ msgstr "Определяет, показывать ли рамку SGB (только в режимах SGB и SGB2)"
+
+#~ msgid "Whether to enable FM audio"
+#~ msgstr "Определяет, следует ли включать FM audio"
+
+#~ msgid "Pak 1"
+#~ msgstr "Pak 1"
+
+#~ msgid "Determines which controller accessory to use for player 1."
+#~ msgstr ""
+#~ "Определяет, какой аксессуар контроллера следует использовать игроку 1."
+
+#~ msgid "Pak 2"
+#~ msgstr "Pak 2"
+
+#~ msgid "Determines which controller accessory to use for player 2."
+#~ msgstr ""
+#~ "Определяет, какой аксессуар контроллера следует использовать игроку 2."
+
+#~ msgid "Pak 3"
+#~ msgstr "Pak 3"
+
+#~ msgid "Determines which controller accessory to use for player 3."
+#~ msgstr ""
+#~ "Определяет, какой аксессуар контроллера следует использовать игроку 3."
+
+#~ msgid "Pak 4"
+#~ msgstr "Pak 4"
+
+#~ msgid "Determines which controller accessory to use for player 4."
+#~ msgstr ""
+#~ "Определяет, какой аксессуар контроллера следует использовать игроку 4."
+
+#~ msgid "Determines how to present the two Nintendo DS screens."
+#~ msgstr "Задает способ показа двух экранов DS Nintendo."
+
+#~ msgid "Bottom Screen on the Left"
+#~ msgstr "Нижний экран слева"
+
+#~ msgid "Show bottom screen on the left in side-by-side mode."
+#~ msgstr "Показывать нижний экран слева в режиме «По обе стороны»."
+
+#~ msgid "Show Bottom Screen"
+#~ msgstr "Показывать нижний экран"
+
+#~ msgid ""
+#~ "Show bottom screen instead of the top one when using single screen mode."
+#~ msgstr ""
+#~ "Показывать нижний экран вместо верхнего при использовании одноэкранного "
+#~ "режима."
+
+#~ msgid "Flipped"
+#~ msgstr "Переворачивать"
+
+#~ msgid "Whether to flip the screens when using book mode."
+#~ msgstr ""
+#~ "Определяет, следует ли переворачивать экраны при использовании книжного "
+#~ "режима."
+
+#~ msgid "Simulate colors from the original DS model"
+#~ msgstr "Имитация цветов оригинальной модели DS"
+
+#~ msgid "Whether to use 6 button or 2 button controller"
+#~ msgstr ""
+#~ "Определяет, следует использовать 6-кнопочный или 2-кнопочный контроллер"
+
+#~ msgid "Stereo Mode"
+#~ msgstr "Стерео режим"
+
+#~ msgid "Determines how to present the two Virtual Boy screens."
+#~ msgstr "Определяет способ показа двух экранов Virtual Boy."
+
+#~ msgid ""
+#~ "Use gray instead of red when using left only, right only or side by side "
+#~ "modes."
+#~ msgstr ""
+#~ "Использовать серые цвета вместо красного для режимов «только левый», "
+#~ "«только правый» или «по обе стороны»."
+
+#~ msgid "Rotated"
+#~ msgstr "Поворачиваемый"
+
+#~ msgid "Whether to show the game in portrait orientation"
+#~ msgstr "Определяет, следует ли показывать игру в портретной ориентации"
+
+#~ msgid "Library Directory"
+#~ msgstr "Каталог библиотеки"
+
+#~ msgid "The directory containing the game library."
+#~ msgstr "Каталог, содержащий подборку игр."
+
+#~ msgid "Whether to show platforms with no found games in the sidebar."
+#~ msgstr ""
+#~ "Определяет, показывать ли на боковой панели платформы, на которых не "
+#~ "найдено игр."
+
+#~ msgid "Whether to pause the game when the window is not focused."
+#~ msgstr ""
+#~ "Определяет, следует ли приостанавливать игру, если окно приложения теряет "
+#~ "фокус."
+
+#~ msgid "Whether to load the last save state when starting a game."
+#~ msgstr ""
+#~ "Определяет, следует ли загружать последнее сохранённое состояние игры при "
+#~ "её запуске."
+
+#~ msgid "Whether to automatically take a snapshot every few minutes."
+#~ msgstr ""
+#~ "Определяет, следует ли автоматически делать снимок состояния каждые "
+#~ "несколько минут."
+
+#~ msgid "Video Filter"
+#~ msgstr "Видеофильтр"
+
+#~ msgid "The filter used for the games."
+#~ msgstr "Фильтр, используемый для игр."
+
+#~ msgid "Enable CRT"
+#~ msgstr "Включить ЭЛТ"
+
+#~ msgid "Whether to simulate a CRT TV for home consoles."
+#~ msgstr "Стоит ли имитировать ЭЛТ-телевизор для домашних консолей."
+
+#~ msgid "Interframe Blending"
+#~ msgstr "Межкадровое смешивание"
+
+#~ msgid "Whether to simulate screen ghosting for games that rely on it."
+#~ msgstr ""
+#~ "Определяет, следует ли имитировать удвоение изображения для игр, в "
+#~ "которых оно использовалось."
+
+#~ msgid "Touch Controls"
+#~ msgstr "Сенсорные элементы управления"
+
+#~ msgid "Whether to enable touchscreen overlay controls."
+#~ msgstr ""
+#~ "Следует ли включать накладные средства управления на сенсорных экранах."
+
+#~ msgid "Detecting Touch"
+#~ msgstr "Обнаружение сенсорного управления"
+
+#~ msgid ""
+#~ "When set to true, the touch controls will automatically be enabled or "
+#~ "disabled depending on what input is used."
+#~ msgstr ""
+#~ "Если установлено значение «true», сенсорные элементы управления будут "
+#~ "автоматически включены или отключены в зависимости от используемого "
+#~ "способа ввода."
+
+#~ msgid "Touch Feedback"
+#~ msgstr "Тактильная обратная связь"
+
+#~ msgid "Whether to enable haptic feedback for overlay controls."
+#~ msgstr ""
+#~ "Следует ли включать тактильный обратный отзыв для накладных средств "
+#~ "управления."
+
+#~ msgid "List of gamepads."
+#~ msgstr "Список геймпадов."
+
+#~ msgid ""
+#~ "Controllers for each player, as a string array. The possible values are: "
+#~ "'auto', 'none', 'keyboard' or a gamepad's guid"
+#~ msgstr ""
+#~ "Варианты значений для контроллеров каждого игрока представлены в виде "
+#~ "массива строк. Возможные значения: «auto», «none», «keyboard» или guid "
+#~ "геймпада"
+
+#~ msgid "Determines the gamepad's name."
+#~ msgstr "Определяет название геймпада."
+
+#~ msgid "Gamepad Type"
+#~ msgstr "Тип геймпада"
+
+#~ msgid "Determines the gamepad layout and button labels."
+#~ msgstr "Определяет раскладку геймпада и метки кнопок."
+
+#~ msgid "Supports Mapping"
+#~ msgstr "Поддержка привязки кнопок"
+
+#~ msgid "Whether the gamepad supports mapping."
+#~ msgstr ""
+#~ "Определяет, поддерживает ли геймпад возможность настройки привязки кнопок."
+
+#~ msgid "Missing Controls"
+#~ msgstr "Отсутствующие элементы управления"
+
+#~ msgid "Lists the controls missing from this gamepad."
+#~ msgstr ""
+#~ "Содержит список элементов управления, отсутствующих в этом геймпаде."
+
+#~ msgid "Swap Select and Cancel"
+#~ msgstr "Поменять местами кнопки выбора и отмены"
+
+#~ msgid ""
+#~ "Swap the select and cancel buttons. For example, with an XBox layout, use "
+#~ "B as select and A as cancel"
+#~ msgstr ""
+#~ "Поменяйте местами кнопки выбора и отмены. Например, в макете XBox для "
+#~ "выбора используйте кнопку «B», а для отмены - «A»"
+
+#~ msgid "Preferred Core"
+#~ msgstr "Предпочтительное ядро"
+
+#~ msgid ""
+#~ "The core to use for this platform. If set to \"auto\", selects the first "
+#~ "available core."
+#~ msgstr ""
+#~ "Ядро, используемое для данной платформы. Если установлено значение "
+#~ "«auto», выбирается первое доступное ядро."
+
+#~ msgid "Main window maximized"
+#~ msgstr "Главное окно развёрнуто"
+
+#~ msgid "Last maximized state for the main window."
+#~ msgstr "Последнее состояние максимизации главного окна."
+
+#~ msgid "Main window width"
+#~ msgstr "Ширина главного окна"
+
+#~ msgid "Last width for the main window."
+#~ msgstr "Последняя ширина главного окна."
+
+#~ msgid "Main window height"
+#~ msgstr "Высота главного окна"
+
+#~ msgid "Last height for the main window."
+#~ msgstr "Последняя высота главного окна."
+
+#~ msgid "Main window fullscreen"
+#~ msgstr "Главное окно во весь экран"
+
+#~ msgid "Whether the main window is fullscreen."
+#~ msgstr "Определяет, следует ли развернуть главное окно во весь экран."
+
+#~ msgid "Secondary window maximized"
+#~ msgstr "Вторичное окно развёрнуто"
+
+#~ msgid "Last maximized state for secondary windows."
+#~ msgstr "Последнее состояние максимизации для вторичных окон."
+
+#~ msgid "Secondary window width"
+#~ msgstr "Ширина вторичного окна"
+
+#~ msgid "Last width for secondary windows."
+#~ msgstr "Последняя ширина для вторичных окон."
+
+#~ msgid "Secondary window height"
+#~ msgstr "Высота вторичного окна"
+
+#~ msgid "Last height for secondary windows."
+#~ msgstr "Последняя высота для вторичных окон."
+
+#~ msgid "Secondary window fullscreen"
+#~ msgstr "Вторичное окно во весь экран"
+
+#~ msgid "Whether the secondary window is fullscreen."
+#~ msgstr "Определяет, следует ли развернуть вторичное окно во весь экран."
+
+#~ msgid "Secondary window monitor"
+#~ msgstr "Монитор вторичного окна"
+
+#~ msgid "The monitor secondary windows are fullscreened on."
+#~ msgstr "Монитор для разворачивания во весь экран вторичных окон."
+
+#~ msgid "Standalone window maximized"
+#~ msgstr "Автономное окно развёрнуто"
+
+#~ msgid "Last maximized state for standalone windows."
+#~ msgstr "Последнее состояние максимизации для автономных окон."
+
+#~ msgid "Standalone window width"
+#~ msgstr "Ширина автономного окна"
+
+#~ msgid "Last width for standalone windows."
+#~ msgstr "Последняя ширина для автономных окон."
+
+#~ msgid "Standalone window height"
+#~ msgstr "Высота автономного окна"
+
+#~ msgid "Last height for standalone windows."
+#~ msgstr "Последняя высота для автономных окон."
+
+#~ msgid "Standalone window fullscreen"
+#~ msgstr "Автономное окно во весь экран"
+
+#~ msgid "Whether the standalone window is fullscreen."
+#~ msgstr "Определяет, следует ли развернуть автономное окно во весь экран."
+
+#~ msgid "6-Button Arcade Pad"
+#~ msgstr "6-кнопочный аркадный контроллер"
+
+#~ msgid "Already installed"
+#~ msgstr "Уже установлено"
+
 #~ msgid "Driving"
 #~ msgstr "Драйвинг-контроллер"
 
@@ -2841,9 +2822,6 @@ msgstr "Игра добавлена"
 
 #~ msgid "turbografx-16"
 #~ msgstr "turbografx-16"
-
-#~ msgid "Mode Button"
-#~ msgstr "Кнопка «Mode»"
 
 #~ msgid "TV Mode"
 #~ msgstr "ТВ режим"
