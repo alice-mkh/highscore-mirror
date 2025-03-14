@@ -10,7 +10,7 @@ Passes=2
 [Pass 1]
 Width=400%
 Height=100%
-Filter=nearest
+Filter=linear
 Format=rgba16f
 Modulo=2
 Vertex=ntsc-pass1.vs
@@ -18,14 +18,14 @@ Fragment=ntsc-pass1.fs
 Uniform Mode=2
 Uniform Saturation=1.0
 Uniform Brightness=1.0
-Uniform Artifacting=1.0
-Uniform Fringing=1.0
+Uniform Artifacting=1.5
+Uniform Fringing=1.5
 Uniform Gamma=1.0
 
 [Pass 2]
 Width=50%
 Height=100%
-Filter=nearest
+Filter=linear
 Format=rgba16f
 Vertex=ntsc-pass2.vs
 Fragment=ntsc-pass2.fs
