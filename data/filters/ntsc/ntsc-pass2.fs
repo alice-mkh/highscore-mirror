@@ -193,10 +193,12 @@ vec4 hs_main() {
   }
 
   signal.x = clamp(signal.x, 0.0, 1.0);
-  signal.x = pow(signal.x, 1.0/Gamma);
-  signal.x = clamp(signal.x, -1.0, 1.0);
 
   vec3 rgb = yiq2rgb(signal);
+
+  rgb = clamp(rgb, 0.0, 1.0);
+  rgb = pow(rgb, vec3(1.0/Gamma));
+  rgb = clamp(rgb, 0.0, 1.0);
 
   return vec4(rgb, 1.0);
 }

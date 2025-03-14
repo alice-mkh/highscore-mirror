@@ -29,10 +29,11 @@ vec3 rgb2yiq(vec3 col) {
 }
 
 vec4 hs_main() {
-  vec3 col = texture(u_source, v_texCoord).rgb;
+  vec3 rgb = texture(u_source, v_texCoord).rgb;
 
-  vec3 yiq = rgb2yiq(col);
-  yiq.x = pow(yiq.x, Gamma);
+  rgb = pow(rgb, vec3(Gamma));
+  vec3 yiq = rgb2yiq(rgb);
+
   float lum = yiq.x;
 
   float field, line;
