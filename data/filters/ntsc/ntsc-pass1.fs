@@ -3,6 +3,7 @@
 
 uniform float Gamma;   // 1.0
 uniform int Mode;
+uniform bool CombFilter;
 
 #define PI 3.14159265
 
@@ -14,12 +15,10 @@ uniform int Mode;
 #define MODE_SUPER_NES 6
 #define MODE_OTHER 7
 
-#define ARTIFACTING 1.0
-#define FRINGING 0.0
+#define ARTIFACTING 0.5
+#define FRINGING 0.5
 
-in mat3 mix_mat;
 in float auto_res;
-in vec2 pix_no;
 
 const mat3 yiq_mat = mat3(
   0.2989, 0.5870, 0.1140,
@@ -31,13 +30,11 @@ vec3 rgb2yiq(vec3 col) {
   return col * yiq_mat;
 }
 
-vec4 hs_main() {
-  vec3 rgb = texture(u_source, v_texCoord).rgb;
+float get_mod_phase(vec2 uv) {
+  float res = min(auto_res, 1.0);
+  vec2 scale = u_outputSize.xy * u_sourceSize.zw;
 
-  rgb = pow(rgb, vec3(Gamma));
-  vec3 yiq = rgb2yiq(rgb);
-
-  float lum = yiq.x;
+  vec2 pix_no = uv * u_originalSize.xy * vec2(res, 1.0) * scale;
 
   float field, line;
 
@@ -87,8 +84,18 @@ vec4 hs_main() {
     chroma_phase = PI * mod(line + field, 2.0);
   }
 
-  float mod_phase = chroma_phase + pix_no.x * chroma_mod_freq;
+  return chroma_phase + pix_no.x * chroma_mod_freq;
+}
 
+vec4 hs_main() {
+  vec3 rgb = texture(u_source, v_texCoord).rgb;
+
+  rgb = pow(rgb, vec3(Gamma));
+  vec3 yiq = rgb2yiq(rgb);
+
+  float lum = yiq.x;
+
+  float mod_phase = get_mod_phase(v_texCoord);
   float i_mod = cos(mod_phase);
   float q_mod = sin(mod_phase);
 
@@ -98,15 +105,41 @@ vec4 hs_main() {
     yiq.yz *= vec2(i_mod, q_mod);
     yiq *= mat3(
       1.0, FRINGING, FRINGING,
-      ARTIFACTING, 2.0, 0.0,
-      ARTIFACTING, 0.0, 2.0
+      ARTIFACTING, 1.0, 0.0,
+      ARTIFACTING, 0.0, 1.0
     );
     yiq.yz *= vec2(i_mod, q_mod);
   } else {
     // Directly encode and decode composite signal otherwise
     float signal = dot(yiq, vec3(1.0, i_mod, q_mod));
-    yiq = signal * vec3(1.0, i_mod * 2.0, q_mod * 2.0);
+    float luma, chroma;
+
+    if (CombFilter) {
+      vec2 uv2 = v_texCoord - u_sourceSize.zw * vec2(0.0, 1.0);
+      vec2 uv3 = v_texCoord + u_sourceSize.zw * vec2(0.0, 1.0);
+
+      vec3 rgb2 = texture(u_source, uv2).rgb;
+      rgb2 = pow(rgb2, vec3(Gamma));
+      vec3 yiq2 = rgb2yiq(rgb2);
+      float mod_phase2 = get_mod_phase(uv2);
+      float signal2 = dot(yiq2, vec3(1.0, cos(mod_phase2), sin(mod_phase2)));
+
+      vec3 rgb3 = texture(u_source, uv3).rgb;
+      rgb3 = pow(rgb3, vec3(Gamma));
+      vec3 yiq3 = rgb2yiq(rgb3);
+      float mod_phase3 = get_mod_phase(uv3);
+      float signal3 = dot(yiq3, vec3(1.0, cos(mod_phase3), sin(mod_phase3)));
+
+      luma   = signal * 0.5 + signal2 * 0.25 + signal3 * 0.25;
+      chroma = signal * 0.5 - signal2 * 0.25 - signal3 * 0.25;
+    } else {
+      luma = chroma = signal;
+    }
+
+    yiq = vec3(luma, chroma * vec2(i_mod, q_mod));
   }
+
+  yiq.yz *= 2.0;
 
   return vec4(yiq, lum);
 }

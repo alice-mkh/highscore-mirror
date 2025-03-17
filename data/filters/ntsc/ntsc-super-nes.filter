@@ -16,6 +16,7 @@ Modulo=2
 Vertex=ntsc-pass1.vs
 Fragment=ntsc-pass1.fs
 Uniform Mode=6
+Uniform CombFilter=false
 Uniform Gamma=1.0
 
 [Pass 2]
