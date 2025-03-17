@@ -3,7 +3,6 @@
 
 uniform float Gamma;   // 1.0
 uniform int Mode;
-uniform bool CombFilter;
 
 #define PI 3.14159265
 
@@ -16,7 +15,7 @@ uniform bool CombFilter;
 #define MODE_OTHER 7
 
 #define ARTIFACTING 0.5
-#define FRINGING 0.5
+#define FRINGING 0.0
 
 in float auto_res;
 
@@ -112,31 +111,8 @@ vec4 hs_main() {
   } else {
     // Directly encode and decode composite signal otherwise
     float signal = dot(yiq, vec3(1.0, i_mod, q_mod));
-    float luma, chroma;
 
-    if (CombFilter) {
-      vec2 uv2 = v_texCoord - u_sourceSize.zw * vec2(0.0, 1.0);
-      vec2 uv3 = v_texCoord + u_sourceSize.zw * vec2(0.0, 1.0);
-
-      vec3 rgb2 = texture(u_source, uv2).rgb;
-      rgb2 = pow(rgb2, vec3(Gamma));
-      vec3 yiq2 = rgb2yiq(rgb2);
-      float mod_phase2 = get_mod_phase(uv2);
-      float signal2 = dot(yiq2, vec3(1.0, cos(mod_phase2), sin(mod_phase2)));
-
-      vec3 rgb3 = texture(u_source, uv3).rgb;
-      rgb3 = pow(rgb3, vec3(Gamma));
-      vec3 yiq3 = rgb2yiq(rgb3);
-      float mod_phase3 = get_mod_phase(uv3);
-      float signal3 = dot(yiq3, vec3(1.0, cos(mod_phase3), sin(mod_phase3)));
-
-      luma   = signal * 0.5 + signal2 * 0.25 + signal3 * 0.25;
-      chroma = signal * 0.5 - signal2 * 0.25 - signal3 * 0.25;
-    } else {
-      luma = chroma = signal;
-    }
-
-    yiq = vec3(luma, chroma * vec2(i_mod, q_mod));
+    yiq = vec3(signal * vec3(1.0, i_mod, q_mod));
   }
 
   yiq.yz *= 2.0;

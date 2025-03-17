@@ -4,6 +4,7 @@
 uniform float AntiRinging; // 0.5, goes from 0.0 to 1.0
 uniform float Gamma;       // 1.0, goes from 0.25 to 2.5
 uniform float WidthMultiplier;
+uniform bool Blurry;
 
 in float auto_res;
 
@@ -13,7 +14,7 @@ in float auto_res;
 // Set FILTER_DEBUG to 1 to compute them dynamically, then they can be tweaked.
 // Once done, adjust tools/generate-ntsc-filters.py, run it, copy the output
 // into the shader and set it back to 0
-#define FILTER_DEBUG 0
+#define FILTER_DEBUG 1
 
 #define TAPS 24
 #define CHROMA_TAPS 12
@@ -43,9 +44,6 @@ float luma_tap(int i, int taps, float a, float b) {
   if (i == taps)
     return 1.0;
 
-  if (abs(x) >= a)
-    return 0.0;
-
   return a * sin(PI*x) * sin(PI*x/a) / (PI*PI*x*x);
 }
 
@@ -64,7 +62,7 @@ vec4 hs_main() {
   float luma_filter[TAPS + 1];
   float chroma_filter[TAPS + 1];
 
-  if (u_originalSize.x * auto_res > 288.0) {
+  if (Blurry) {
 #if FILTER_DEBUG
     int i;
     for (i = 0; i <= TAPS; i++)
@@ -188,12 +186,17 @@ vec4 hs_main() {
 
   if (AntiRinging > 0.05) {
     vec2 dx = vec2(u_originalSize.z / min(auto_res, 1.0), 0.0);
-    float a = texture(u_source, v_texCoord - 1.5*dx).a;
-    float b = texture(u_source, v_texCoord - 0.5*dx).a;
-    float c = texture(u_source, v_texCoord + 1.5*dx).a;
-    float d = texture(u_source, v_texCoord + 0.5*dx).a;
-    float e = texture(u_source, v_texCoord         ).a;
-    signal.x = mix(signal.x, clamp(signal.x, min(min(min(a,b),min(c,d)),e), max(max(max(a,b),max(c,d)),e)), AntiRinging);
+
+    float a = texture(u_source, v_texCoord - 1.5*dx).w;
+    float b = texture(u_source, v_texCoord - 0.5*dx).w;
+    float c = texture(u_source, v_texCoord + 1.5*dx).w;
+    float d = texture(u_source, v_texCoord + 0.5*dx).w;
+    float e = texture(u_source, v_texCoord         ).w;
+
+    float min = min(min(min(a, b), min(c, d)), e);
+    float max = max(max(max(a, b), max(c, d)), e);
+
+    signal.x = mix(signal.x, clamp(signal.x, min, max), AntiRinging);
   }
 
   signal.x = clamp(signal.x, 0.0, 1.0);
