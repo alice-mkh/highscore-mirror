@@ -13,7 +13,7 @@ in float auto_res;
 // Set FILTER_DEBUG to 1 to compute them dynamically, then they can be tweaked.
 // Once done, adjust tools/generate-ntsc-filters.py, run it, copy the output
 // into the shader and set it back to 0
-#define FILTER_DEBUG 1
+#define FILTER_DEBUG 0
 
 #define TAPS 24
 #define CHROMA_TAPS 12
