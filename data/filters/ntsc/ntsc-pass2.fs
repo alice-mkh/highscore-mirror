@@ -3,6 +3,7 @@
 
 uniform float AntiRinging; // 0.5, goes from 0.0 to 1.0
 uniform float Gamma;       // 1.0, goes from 0.25 to 2.5
+uniform float WidthMultiplier;
 
 in float auto_res;
 
@@ -42,6 +43,9 @@ float luma_tap(int i, int taps, float a, float b) {
   if (i == taps)
     return 1.0;
 
+  if (abs(x) >= a)
+    return 0.0;
+
   return a * sin(PI*x) * sin(PI*x/a) / (PI*PI*x*x);
 }
 
@@ -64,64 +68,64 @@ vec4 hs_main() {
 #if FILTER_DEBUG
     int i;
     for (i = 0; i <= TAPS; i++)
-      luma_filter[i] = luma_tap(i, TAPS, 2.75, 0.155);
+      luma_filter[i] = luma_tap(i, TAPS, 3.0, 0.155);
 #else
-    luma_filter[0] = 0.013883;
-    luma_filter[1] = 0.017223;
-    luma_filter[2] = 0.015752;
-    luma_filter[3] = 0.010301;
-    luma_filter[4] = 0.003488;
-    luma_filter[5] = -0.001220;
-    luma_filter[6] = -0.001002;
-    luma_filter[7] = 0.004791;
-    luma_filter[8] = 0.013726;
-    luma_filter[9] = 0.020510;
-    luma_filter[10] = 0.018529;
-    luma_filter[11] = 0.002406;
-    luma_filter[12] = -0.029162;
-    luma_filter[13] = -0.071266;
-    luma_filter[14] = -0.112267;
-    luma_filter[15] = -0.135426;
-    luma_filter[16] = -0.122577;
-    luma_filter[17] = -0.059059;
-    luma_filter[18] = 0.061389;
-    luma_filter[19] = 0.233235;
-    luma_filter[20] = 0.438427;
-    luma_filter[21] = 0.648852;
-    luma_filter[22] = 0.831611;
-    luma_filter[23] = 0.955933;
+    luma_filter[0] = 0.011586;
+    luma_filter[1] = 0.013062;
+    luma_filter[2] = 0.010450;
+    luma_filter[3] = 0.005436;
+    luma_filter[4] = 0.001022;
+    luma_filter[5] = 0.000347;
+    luma_filter[6] = 0.005221;
+    luma_filter[7] = 0.014882;
+    luma_filter[8] = 0.025551;
+    luma_filter[9] = 0.031138;
+    luma_filter[10] = 0.025098;
+    luma_filter[11] = 0.003026;
+    luma_filter[12] = -0.034782;
+    luma_filter[13] = -0.081697;
+    luma_filter[14] = -0.124791;
+    luma_filter[15] = -0.146883;
+    luma_filter[16] = -0.130341;
+    luma_filter[17] = -0.061800;
+    luma_filter[18] = 0.063408;
+    luma_filter[19] = 0.238410;
+    luma_filter[20] = 0.444513;
+    luma_filter[21] = 0.653831;
+    luma_filter[22] = 0.834413;
+    luma_filter[23] = 0.956732;
     luma_filter[24] = 1.000000;
 #endif
   } else {
 #if FILTER_DEBUG
     int i;
     for (i = 0; i <= TAPS; i++)
-      luma_filter[i] = luma_tap(i, TAPS, 2.75, 0.155 / 256.0 * 320.0);
+      luma_filter[i] = luma_tap(i, TAPS, 2.5, 0.25);
 #else
-    luma_filter[0] = -0.009478;
-    luma_filter[1] = -0.012916;
-    luma_filter[2] = -0.011123;
-    luma_filter[3] = -0.003600;
-    luma_filter[4] = 0.006814;
-    luma_filter[5] = 0.015139;
-    luma_filter[6] = 0.017084;
-    luma_filter[7] = 0.011918;
-    luma_filter[8] = 0.003488;
-    luma_filter[9] = -0.001700;
-    luma_filter[10] = 0.001274;
-    luma_filter[11] = 0.011448;
-    luma_filter[12] = 0.020510;
-    luma_filter[13] = 0.015965;
-    luma_filter[14] = -0.011592;
-    luma_filter[15] = -0.060281;
-    luma_filter[16] = -0.112267;
-    luma_filter[17] = -0.136262;
-    luma_filter[18] = -0.097790;
-    luma_filter[19] = 0.026023;
-    luma_filter[20] = 0.233235;
-    luma_filter[21] = 0.491796;
-    luma_filter[22] = 0.745747;
-    luma_filter[23] = 0.931733;
+    luma_filter[0] = -0.000000;
+    luma_filter[1] = -0.004383;
+    luma_filter[2] = -0.004922;
+    luma_filter[3] = -0.002008;
+    luma_filter[4] = -0.000000;
+    luma_filter[5] = -0.002453;
+    luma_filter[6] = -0.007352;
+    luma_filter[7] = -0.008022;
+    luma_filter[8] = 0.000000;
+    luma_filter[9] = 0.012737;
+    luma_filter[10] = 0.019666;
+    luma_filter[11] = 0.013719;
+    luma_filter[12] = -0.000000;
+    luma_filter[13] = -0.007319;
+    luma_filter[14] = 0.000000;
+    luma_filter[15] = 0.010933;
+    luma_filter[16] = -0.000000;
+    luma_filter[17] = -0.047316;
+    luma_filter[18] = -0.107069;
+    luma_filter[19] = -0.114632;
+    luma_filter[20] = 0.000000;
+    luma_filter[21] = 0.257609;
+    luma_filter[22] = 0.595551;
+    luma_filter[23] = 0.885580;
     luma_filter[24] = 1.000000;
 #endif
   }

@@ -14,6 +14,9 @@ uniform int Mode;
 #define MODE_SUPER_NES 6
 #define MODE_OTHER 7
 
+#define ARTIFACTING 1.0
+#define FRINGING 0.0
+
 in mat3 mix_mat;
 in float auto_res;
 in vec2 pix_no;
@@ -89,9 +92,21 @@ vec4 hs_main() {
   float i_mod = cos(mod_phase);
   float q_mod = sin(mod_phase);
 
-  yiq.yz *= vec2(i_mod, q_mod); // Modulate.
-  yiq *= mix_mat; // Cross-talk.
-  yiq.yz *= vec2(i_mod, q_mod); // Demodulate.
+  if (Mode == MODE_ATARI || Mode == MODE_MEGA_DRIVE || Mode == MODE_SEGA_SATURN) {
+    // Simulate cross-talk for these platforms as we need fine-grained control
+    // over artifacting and fringing
+    yiq.yz *= vec2(i_mod, q_mod);
+    yiq *= mat3(
+      1.0, FRINGING, FRINGING,
+      ARTIFACTING, 2.0, 0.0,
+      ARTIFACTING, 0.0, 2.0
+    );
+    yiq.yz *= vec2(i_mod, q_mod);
+  } else {
+    // Directly encode and decode composite signal otherwise
+    float signal = dot(yiq, vec3(1.0, i_mod, q_mod));
+    yiq = signal * vec3(1.0, i_mod * 2.0, q_mod * 2.0);
+  }
 
   return vec4(yiq, lum);
 }

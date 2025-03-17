@@ -16,10 +16,6 @@ Modulo=2
 Vertex=ntsc-pass1.vs
 Fragment=ntsc-pass1.fs
 Uniform Mode=2
-Uniform Saturation=1.0
-Uniform Brightness=1.0
-Uniform Artifacting=1.5
-Uniform Fringing=1.5
 Uniform Gamma=1.0
 
 [Pass 2]
@@ -29,5 +25,5 @@ Filter=linear
 Format=rgba16f
 Vertex=ntsc-pass2.vs
 Fragment=ntsc-pass2.fs
-Uniform AntiRinging=0.0
+Uniform AntiRinging=1.0
 Uniform Gamma=1.0
