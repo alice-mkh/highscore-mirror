@@ -30,10 +30,7 @@ vec3 rgb2yiq(vec3 col) {
 }
 
 float get_mod_phase(vec2 uv) {
-  float res = min(auto_res, 1.0);
-  vec2 scale = u_outputSize.xy * u_sourceSize.zw;
-
-  vec2 pix_no = uv * u_originalSize.xy * vec2(res, 1.0) * scale;
+  vec2 pix_no = uv * u_originalSize.xy * vec2(auto_res, 1.0);
 
   float field, line;
 
@@ -54,32 +51,32 @@ float get_mod_phase(vec2 uv) {
   float chroma_mod_freq, chroma_phase;
 
   if (Mode == MODE_ATARI) {
-    chroma_mod_freq = PI / 4.0;
+    chroma_mod_freq = PI;
     chroma_phase = 0.0;
   } else if (Mode == MODE_SEGA_8BIT) {
-    chroma_mod_freq = PI / 3.0;
+    chroma_mod_freq = 4.0 * PI / 3.0;
     chroma_phase = PI / 2.0;
   } else if (Mode == MODE_MEGA_DRIVE) {
     if (u_originalSize.x > 288.0) {
       // 320px mode
-      chroma_mod_freq = 4.0 * PI / 15.0;
+      chroma_mod_freq = 16.0 * PI / 15.0;
       chroma_phase = 13.0 * PI / 15.0;
     } else {
       // 256px mode
-      chroma_mod_freq = PI / 3.0;
+      chroma_mod_freq = 4.0 * PI / 3.0;
       chroma_phase = 0.0;
     }
   } else if (Mode == MODE_SEGA_SATURN) {
-    chroma_mod_freq = 4.0 * PI / 15.0;
+    chroma_mod_freq = 16.0 * PI / 15.0;
     chroma_phase = PI * mod(line + field, 2.0);
   } else if (Mode == MODE_NES) {
-    chroma_mod_freq = PI / 3.0;
+    chroma_mod_freq = 4.0 * PI / 3.0;
     chroma_phase = 2.0 * PI / 3.0 * mod(line + field, 3.0);
   } else if (Mode == MODE_SUPER_NES) {
-    chroma_mod_freq = PI / 3.0;
+    chroma_mod_freq = 4.0 * PI / 3.0;
     chroma_phase = 2.0 * PI / 3.0 * mod(line, 3.0);
   } else { // PC Engine, Nintendo 64, PlayStation
-    chroma_mod_freq = PI / 3.0;
+    chroma_mod_freq = 4.0 * PI / 3.0;
     chroma_phase = PI * mod(line + field, 2.0);
   }
 
