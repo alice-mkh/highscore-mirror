@@ -3,11 +3,11 @@ fullscreen-view {
   --window-fg-color: #f2f2f2;
 
   --headerbar-fg-color: inherit;
-  --headerbar-bg-color: rgb(24 24 24 / 90%);
-  --headerbar-backdrop-color: rgb(17 17 17 / 90%);
+  --headerbar-bg-color: rgb(16 16 18 / 90%);
+  --headerbar-backdrop-color: rgb(8 8 9 / 90%);
   --headerbar-darker-shade-color: rgb(0 0 0 / 90%);
 
-  --popover-bg-color: rgb(24 24 24 / 90%);
+  --popover-bg-color: rgb(24 24 28 / 90%);
   --popover-fg-color: white;
 
   --accent-bg-color: rgb(255 255 255 / 75%);
