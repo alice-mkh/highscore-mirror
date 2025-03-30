@@ -15,7 +15,7 @@ uniform int Mode;
 #define MODE_OTHER 7
 
 #define ARTIFACTING 0.5
-#define FRINGING 0.0
+#define FRINGING 0.5
 
 in float auto_res;
 
