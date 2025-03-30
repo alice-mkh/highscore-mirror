@@ -17,6 +17,7 @@ public class Highscore.Runner : Object {
 
     public bool flipped { get; private set; }
 
+    private FrameSource? frame_source;
     private uint main_loop;
 
     private Renderer? renderer;
@@ -77,10 +78,9 @@ public class Highscore.Runner : Object {
         sample_rate = (uint32) core.get_sample_rate ();
         player.setup (channels, sample_rate);
 
-        var source = new FrameSource (core.get_frame_rate ());
-        source.set_callback (run_frame);
-
-        main_loop = source.attach ();
+        frame_source = new FrameSource (core.get_frame_rate ());
+        frame_source.set_callback (run_frame);
+        main_loop = frame_source.attach ();
 
         running = true;
     }
@@ -94,6 +94,7 @@ public class Highscore.Runner : Object {
         if (main_loop > 0) {
             Source.remove (main_loop);
             main_loop = 0;
+            frame_source = null;
         }
 
         player.stop ();
@@ -132,6 +133,8 @@ public class Highscore.Runner : Object {
             redraw ();
         }
 
+        frame_source.set_frame_rate (core.get_frame_rate ());
+
         uint8 channels = (uint8) core.get_channels ();
         uint32 sample_rate = (uint32) core.get_sample_rate ();
 
@@ -150,6 +153,7 @@ public class Highscore.Runner : Object {
 
         Source.remove (main_loop);
         main_loop = 0;
+        frame_source = null;
 
         core.pause ();
 
@@ -160,10 +164,9 @@ public class Highscore.Runner : Object {
         if (!running || main_loop > 0)
             return;
 
-        var source = new FrameSource (core.get_frame_rate ());
-        source.set_callback (run_frame);
-
-        main_loop = source.attach ();
+        frame_source = new FrameSource (core.get_frame_rate ());
+        frame_source.set_callback (run_frame);
+        main_loop = frame_source.attach ();
 
         player.paused = false;
 

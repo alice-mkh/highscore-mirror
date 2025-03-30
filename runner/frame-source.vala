@@ -6,12 +6,16 @@ public class Highscore.FrameSource : Source {
     private int64 next_time;
     private double rounding_error;
 
-    public FrameSource (double framerate) {
-        delay = 1000000.0 / framerate;
+    public FrameSource (double frame_rate) {
+        set_frame_rate (frame_rate);
 
         set_priority (Priority.DEFAULT_IDLE);
         set_ready_time (0);
         set_name ("HighscoreFrameSource");
+    }
+
+    public void set_frame_rate (double frame_rate) {
+        delay = 1000000.0 / frame_rate;
     }
 
     protected override bool prepare (out int timeout) {
