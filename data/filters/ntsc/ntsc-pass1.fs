@@ -3,6 +3,7 @@
 
 uniform float Gamma;   // 1.0
 uniform int Mode;
+uniform bool SimulateCrosstalk;
 
 #define PI 3.14159265
 
@@ -16,6 +17,7 @@ uniform int Mode;
 
 #define ARTIFACTING 0.5
 #define FRINGING 0.5
+#define CHROMA_FACTOR 0.5
 
 in float auto_res;
 
@@ -95,7 +97,7 @@ vec4 hs_main() {
   float i_mod = cos(mod_phase);
   float q_mod = sin(mod_phase);
 
-  if (Mode == MODE_ATARI || Mode == MODE_MEGA_DRIVE || Mode == MODE_SEGA_SATURN) {
+  if (SimulateCrosstalk) {
     // Simulate cross-talk for these platforms as we need fine-grained control
     // over artifacting and fringing
     yiq.yz *= vec2(i_mod, q_mod);
@@ -106,10 +108,17 @@ vec4 hs_main() {
     );
     yiq.yz *= vec2(i_mod, q_mod);
   } else {
-    // Directly encode and decode composite signal otherwise
-    float signal = dot(yiq, vec3(1.0, i_mod, q_mod));
+    float chroma_factor;
 
-    yiq = vec3(signal * vec3(1.0, i_mod, q_mod));
+    if (Mode == MODE_SEGA_8BIT)
+      chroma_factor = 1.0;
+    else
+      chroma_factor = CHROMA_FACTOR;
+
+    // Directly encode and decode composite signal otherwise
+    float signal = dot(yiq, vec3(1.0, i_mod / chroma_factor, q_mod / chroma_factor));
+
+    yiq = vec3(signal * vec3(1.0, i_mod * chroma_factor, q_mod * chroma_factor));
   }
 
   yiq.yz *= 2.0;

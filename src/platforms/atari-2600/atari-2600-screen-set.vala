@@ -2,6 +2,6 @@
 
 public class Highscore.Atari2600.ScreenSet : Highscore.ScreenSet {
     public override ScreenType get_screen_type (Hs.Region region) {
-        return NTSC_ATARI;
+        return NTSC_ATARI_2600;
     }
 }
