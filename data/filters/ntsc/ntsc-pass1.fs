@@ -15,7 +15,6 @@ uniform bool SimulateCrosstalk;
 #define MODE_SUPER_NES 6
 #define MODE_OTHER 7
 
-#define ARTIFACTING 0.5
 #define FRINGING 0.5
 #define CHROMA_FACTOR 0.5
 
@@ -97,31 +96,21 @@ vec4 hs_main() {
   float i_mod = cos(mod_phase);
   float q_mod = sin(mod_phase);
 
-  if (SimulateCrosstalk) {
-    // Simulate cross-talk for these platforms as we need fine-grained control
-    // over artifacting and fringing
-    yiq.yz *= vec2(i_mod, q_mod);
-    yiq *= mat3(
-      1.0, FRINGING, FRINGING,
-      ARTIFACTING, 1.0, 0.0,
-      ARTIFACTING, 0.0, 1.0
-    );
-    yiq.yz *= vec2(i_mod, q_mod);
-  } else {
-    float chroma_factor;
+  float chroma_factor;
 
-    if (Mode == MODE_SEGA_8BIT)
-      chroma_factor = 1.0;
-    else
-      chroma_factor = CHROMA_FACTOR;
+  if (Mode == MODE_SEGA_8BIT)
+    chroma_factor = 1.0;
+  else
+    chroma_factor = CHROMA_FACTOR;
 
-    // Directly encode and decode composite signal otherwise
-    float signal = dot(yiq, vec3(1.0, i_mod / chroma_factor, q_mod / chroma_factor));
+  float signal = yiq.x + dot(yiq.yz, vec2(i_mod, q_mod) / chroma_factor);
 
-    yiq = vec3(signal * vec3(1.0, i_mod * chroma_factor, q_mod * chroma_factor));
-  }
+  if (SimulateCrosstalk)
+    yiq.x = mix(yiq.x, signal, FRINGING);
+  else
+    yiq.x = signal;
 
-  yiq.yz *= 2.0;
+  yiq.yz = signal * vec2(i_mod, q_mod) * chroma_factor * 2.0;
 
   return vec4(yiq, lum);
 }
