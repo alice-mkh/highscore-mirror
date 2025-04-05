@@ -4,201 +4,26 @@
 # Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.
 # Damned <damnedlies@163.com>, 2020.
 # Dingzhong Chen <wsxy162@gmail.com>, 2020.
-# lumingzh <lumingzh@qq.com>, 2022-2024.
+# lumingzh <lumingzh@qq.com>, 2022-2025.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2024-10-25 21:51+0000\n"
-"PO-Revision-Date: 2024-10-27 07:55+0800\n"
+"POT-Creation-Date: 2025-04-01 03:09+0000\n"
+"PO-Revision-Date: 2025-04-05 09:04+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Gtranslator 47.0\n"
+"X-Generator: Gtranslator 48.0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-
-#: data/platforms/game-boy.gschema.xml:15
-msgid "Custom Palettes"
-msgstr "自定义色板"
-
-#: data/platforms/game-boy.gschema.xml:16
-msgid "Lists custom palettes for use in Game Boy games."
-msgstr "列出在 Game Boy 游戏中使用的自定义色板。"
-
-#: data/platforms/game-boy.gschema.xml:23
-#: data/app.drey.Highscore.gschema.xml:73
-#: src/gamepad/gamepad-mapping-view.ui:12
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
-msgid "Name"
-msgstr "名称"
-
-#: data/platforms/game-boy.gschema.xml:24
-msgid "Palette name."
-msgstr "色板名称。"
-
-#: data/platforms/game-boy.gschema.xml:28
-msgid "Colors"
-msgstr "颜色"
-
-#: data/platforms/game-boy.gschema.xml:29
-msgid ""
-"Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and OBJ1 "
-"respectively."
-msgstr "色板颜色，4 种用于所有图层或者 12 种分别用于 BG、OBJ0 和 OBJ1。"
-
-#: data/platforms/game-boy.gschema.xml:36
-#: src/platforms/game-boy/game-boy-properties.ui:12
-msgid "Model"
-msgstr "型号"
-
-#: data/platforms/game-boy.gschema.xml:37
-msgid "Determines which Game Boy model to use for this game."
-msgstr "决定为该游戏使用哪个 Game Boy 型号。"
-
-#: data/platforms/game-boy.gschema.xml:41
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
-msgid "Palette"
-msgstr "色板"
-
-#: data/platforms/game-boy.gschema.xml:42
-msgid "Determines the game's palette."
-msgstr "决定该游戏的调色板。"
-
-#: data/platforms/game-boy.gschema.xml:46
-msgid "Super Game Boy border"
-msgstr "Super Game Boy 边框"
-
-#: data/platforms/game-boy.gschema.xml:47
-msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
-msgstr "决定是否显示 SGB 边框（仅在 SGB 和 SGB2 模式中）"
-
-#: data/platforms/master-system.gschema.xml:6
-#: src/platforms/master-system/master-system-properties.ui:11
-msgid "FM Audio"
-msgstr "FM 音频"
-
-#: data/platforms/master-system.gschema.xml:7
-msgid "Whether to enable FM audio"
-msgstr "是否启用 FM 音频"
-
-#: data/platforms/nintendo-64.gschema.xml:12
-msgid "Pak 1"
-msgstr "包 1"
-
-#: data/platforms/nintendo-64.gschema.xml:13
-msgid "Determines which controller accessory to use for player 1."
-msgstr "决定为玩家 1 使用哪个控制器配件。"
-
-#: data/platforms/nintendo-64.gschema.xml:17
-msgid "Pak 2"
-msgstr "包 2"
-
-#: data/platforms/nintendo-64.gschema.xml:18
-msgid "Determines which controller accessory to use for player 2."
-msgstr "决定为玩家 2 使用哪个控制器配件。"
-
-#: data/platforms/nintendo-64.gschema.xml:22
-msgid "Pak 3"
-msgstr "包 3"
-
-#: data/platforms/nintendo-64.gschema.xml:23
-msgid "Determines which controller accessory to use for player 3."
-msgstr "决定为玩家 3 使用哪个控制器配件。"
-
-#: data/platforms/nintendo-64.gschema.xml:27
-msgid "Pak 4"
-msgstr "包 4"
-
-#: data/platforms/nintendo-64.gschema.xml:28
-msgid "Determines which controller accessory to use for player 4."
-msgstr "决定为玩家 4 使用哪个控制器配件。"
-
-#: data/platforms/nintendo-ds.gschema.xml:19
-msgid "Layout Mode"
-msgstr "布局模式"
-
-#: data/platforms/nintendo-ds.gschema.xml:20
-msgid "Determines how to present the two Nintendo DS screens."
-msgstr "决定如何呈现两块 NDS 屏幕。"
-
-#: data/platforms/nintendo-ds.gschema.xml:24
-msgid "Bottom Screen on the Left"
-msgstr "底部屏幕在左侧"
-
-#: data/platforms/nintendo-ds.gschema.xml:25
-msgid "Show bottom screen on the left in side-by-side mode."
-msgstr "在并排模式中将底部屏幕显示在左侧。"
-
-#: data/platforms/nintendo-ds.gschema.xml:29
-msgid "Show Bottom Screen"
-msgstr "显示底部屏幕"
-
-#: data/platforms/nintendo-ds.gschema.xml:30
-msgid ""
-"Show bottom screen instead of the top one when using single screen mode."
-msgstr "使用单屏幕模式时显示底部屏幕而不是顶部屏幕。"
-
-#: data/platforms/nintendo-ds.gschema.xml:34
-msgid "Flipped"
-msgstr "已翻转"
-
-#: data/platforms/nintendo-ds.gschema.xml:35
-msgid "Whether to flip the screens when using book mode."
-msgstr "使用书籍模式时是否翻转屏幕。"
-
-#: data/platforms/nintendo-ds.gschema.xml:39
-#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
-msgid "Original DS Colors"
-msgstr "原始 DS 颜色"
-
-#: data/platforms/nintendo-ds.gschema.xml:40
-msgid "Simulate colors from the original DS model"
-msgstr "模拟来自原始 DS 型号的颜色"
-
-#: data/platforms/pc-engine.gschema.xml:6
-#: src/platforms/pc-engine/pc-engine-properties.ui:11
-msgid "Use 6 Button Controller"
-msgstr "使用 6 按钮控制器"
-
-#: data/platforms/pc-engine.gschema.xml:7
-msgid "Whether to use 6 button or 2 button controller"
-msgstr "使用 6 按钮或 2 按钮控制器"
-
-#: data/platforms/virtual-boy.gschema.xml:13
-msgid "Stereo Mode"
-msgstr "立体模式"
-
-#: data/platforms/virtual-boy.gschema.xml:14
-msgid "Determines how to present the two Virtual Boy screens."
-msgstr "决定如何呈现两块 Virtual Boy 屏幕。"
-
-#: data/platforms/virtual-boy.gschema.xml:18
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
-msgid "Gray Colors"
-msgstr "灰度颜色"
-
-#: data/platforms/virtual-boy.gschema.xml:19
-msgid ""
-"Use gray instead of red when using left only, right only or side by side "
-"modes."
-msgstr "使用仅左侧、仅右侧或并排模式时用灰色代替红色。"
-
-#: data/platforms/wonderswan.gschema.xml:6
-msgid "Rotated"
-msgstr "已旋转"
-
-#: data/platforms/wonderswan.gschema.xml:7
-msgid "Whether to show the game in portrait orientation"
-msgstr "是否以竖直方向显示游戏"
 
 #: data/app.drey.Highscore.desktop.in.in:3
 #: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
-#: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:61
+#: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:68
 #: src/standalone-window.ui:6
 msgid "Highscore"
 msgstr "高分榜"
@@ -217,252 +42,6 @@ msgstr "玩复古游戏"
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;videogame;video game;player;retro;游戏;视频游戏;播放器;复古;"
 
-#: data/app.drey.Highscore.gschema.xml:12
-msgid "Library Directory"
-msgstr "游戏库目录"
-
-#: data/app.drey.Highscore.gschema.xml:13
-msgid "The directory containing the game library."
-msgstr "包含游戏库的目录。"
-
-#: data/app.drey.Highscore.gschema.xml:17
-#: src/preferences/preferences-general-page.ui:34
-msgid "Show Empty Platforms"
-msgstr "显示空平台"
-
-#: data/app.drey.Highscore.gschema.xml:18
-msgid "Whether to show platforms with no found games in the sidebar."
-msgstr "是否在侧边栏中显示未找到游戏的平台。"
-
-#: data/app.drey.Highscore.gschema.xml:22
-#: src/preferences/preferences-general-page.ui:45
-msgid "Pause When Inactive"
-msgstr "不活动时暂停"
-
-#: data/app.drey.Highscore.gschema.xml:23
-msgid "Whether to pause the game when the window is not focused."
-msgstr "当窗口失去焦点时是否暂停游戏。"
-
-#: data/app.drey.Highscore.gschema.xml:27
-#: src/preferences/preferences-general-page.ui:51
-msgid "Load State on Startup"
-msgstr "启动时加载状态"
-
-#: data/app.drey.Highscore.gschema.xml:28
-msgid "Whether to load the last save state when starting a game."
-msgstr "启动游戏时是否加载上次保存的状态。"
-
-#: data/app.drey.Highscore.gschema.xml:32
-#: src/snapshot/snapshot-manager.vala:181 src/snapshot/snapshot-row.vala:92
-msgid "Autosave"
-msgstr "自动保存"
-
-#: data/app.drey.Highscore.gschema.xml:33
-msgid "Whether to automatically take a snapshot every few minutes."
-msgstr "是否每隔几分钟自动建立快照。"
-
-#: data/app.drey.Highscore.gschema.xml:37
-msgid "Video Filter"
-msgstr "视频滤镜"
-
-#: data/app.drey.Highscore.gschema.xml:38
-msgid "The filter used for the games."
-msgstr "用于游戏的滤镜。"
-
-#: data/app.drey.Highscore.gschema.xml:42
-#: src/preferences/preferences-general-page.ui:98
-msgid "TV Mode"
-msgstr "电视模式"
-
-#: data/app.drey.Highscore.gschema.xml:43
-msgid ""
-"TV mode used for the Faithful filter. Every value other than 'monochrome' is "
-"treated as color for PAL."
-msgstr "电视模式用于忠实滤镜。每个非“单色”数值都将视为 PAL 的颜色。"
-
-#: data/app.drey.Highscore.gschema.xml:47
-#: src/preferences/preferences-input-page.ui:10
-#: src/welcome/welcome-gamepads-page.ui:12
-msgid "Gamepads"
-msgstr "游戏手柄"
-
-#: data/app.drey.Highscore.gschema.xml:48
-msgid "List of gamepads."
-msgstr "游戏手柄列表。"
-
-#: data/app.drey.Highscore.gschema.xml:52
-#: src/preferences/preferences-input-page.ui:39
-msgid "Controllers"
-msgstr "控制器"
-
-#: data/app.drey.Highscore.gschema.xml:53
-msgid ""
-"Controllers for each player, as a string array. The possible values are: "
-"'auto', 'none', 'keyboard' or a gamepad's guid"
-msgstr ""
-"用于每个玩家的控制器，为一个字符串数组。可用的值"
-"为：“auto”、“none”、“keyboard”或游戏手柄的 guid"
-
-#: data/app.drey.Highscore.gschema.xml:59
-msgid "Preferred Core"
-msgstr "首选核心"
-
-#: data/app.drey.Highscore.gschema.xml:60
-msgid ""
-"The core to use for this platform. If set to \"auto\", selects the first "
-"available core."
-msgstr "用于该平台的核心。如果设为“auto”，将选择首个可用核心。"
-
-#: data/app.drey.Highscore.gschema.xml:66
-msgid "Interframe Blending"
-msgstr "帧间混合"
-
-#: data/app.drey.Highscore.gschema.xml:67
-msgid "Whether to simulate screen ghosting for games that rely on it."
-msgstr "是否模拟屏幕拖影以用于依赖它的游戏。"
-
-#: data/app.drey.Highscore.gschema.xml:74
-msgid "Determines the gamepad's name."
-msgstr "决定游戏手柄的名称"
-
-#: data/app.drey.Highscore.gschema.xml:78
-msgid "Gamepad Type"
-msgstr "游戏手柄类型"
-
-#: data/app.drey.Highscore.gschema.xml:79
-msgid "Determines the gamepad layout and button labels."
-msgstr "决定游戏手柄布局和按钮标签。"
-
-#: data/app.drey.Highscore.gschema.xml:83
-msgid "Supports Mapping"
-msgstr "支持映射"
-
-#: data/app.drey.Highscore.gschema.xml:84
-msgid "Whether the gamepad supports mapping."
-msgstr "游戏手柄是否支持映射。"
-
-#: data/app.drey.Highscore.gschema.xml:88
-msgid "Missing Controls"
-msgstr "缺少控制"
-
-#: data/app.drey.Highscore.gschema.xml:89
-msgid "Lists the controls missing from this gamepad."
-msgstr "列出该游戏手柄缺少的控制。"
-
-#: data/app.drey.Highscore.gschema.xml:93
-msgid "Swap Select and Cancel"
-msgstr "交换选择和取消"
-
-#: data/app.drey.Highscore.gschema.xml:94
-msgid ""
-"Swap the select and cancel buttons. For example, with an XBox layout, use B "
-"as select and A as cancel"
-msgstr "交换选择和取消按钮。比如使用 XBox 布局，使用 B 作为选择而 A 为取消"
-
-#: data/app.drey.Highscore.gschema.xml:100
-msgid "Main window maximized"
-msgstr "主窗口最大化"
-
-#: data/app.drey.Highscore.gschema.xml:101
-msgid "Last maximized state for the main window."
-msgstr "主窗口上次的最大化状态。"
-
-#: data/app.drey.Highscore.gschema.xml:105
-msgid "Main window width"
-msgstr "主窗口宽度"
-
-#: data/app.drey.Highscore.gschema.xml:106
-msgid "Last width for the main window."
-msgstr "主窗口上次的宽度。"
-
-#: data/app.drey.Highscore.gschema.xml:110
-msgid "Main window height"
-msgstr "主窗口高度"
-
-#: data/app.drey.Highscore.gschema.xml:111
-msgid "Last height for the main window."
-msgstr "主窗口上次的高度。"
-
-#: data/app.drey.Highscore.gschema.xml:115
-msgid "Main window fullscreen"
-msgstr "主窗口全屏"
-
-#: data/app.drey.Highscore.gschema.xml:116
-msgid "Whether the main window is fullscreen."
-msgstr "主窗口是否是全屏状态。"
-
-#: data/app.drey.Highscore.gschema.xml:120
-msgid "Secondary window maximized"
-msgstr "次级窗口最大化"
-
-#: data/app.drey.Highscore.gschema.xml:121
-msgid "Last maximized state for secondary windows."
-msgstr "次级窗口上次的最大化状态。"
-
-#: data/app.drey.Highscore.gschema.xml:125
-msgid "Secondary window width"
-msgstr "次级窗口宽度"
-
-#: data/app.drey.Highscore.gschema.xml:126
-msgid "Last width for secondary windows."
-msgstr "次级窗口上次的宽度。"
-
-#: data/app.drey.Highscore.gschema.xml:130
-msgid "Secondary window height"
-msgstr "次级窗口高度"
-
-#: data/app.drey.Highscore.gschema.xml:131
-msgid "Last height for secondary windows."
-msgstr "次级窗口上次的高度。"
-
-#: data/app.drey.Highscore.gschema.xml:135
-msgid "Secondary window fullscreen"
-msgstr "次级窗口全屏"
-
-#: data/app.drey.Highscore.gschema.xml:136
-msgid "Whether the secondary window is fullscreen."
-msgstr "次级窗口是否是全屏状态。"
-
-#: data/app.drey.Highscore.gschema.xml:140
-msgid "Secondary window monitor"
-msgstr "次级窗口监视器"
-
-#: data/app.drey.Highscore.gschema.xml:141
-msgid "The monitor secondary windows are fullscreened on."
-msgstr "次级窗口全屏显示所在的监视器。"
-
-#: data/app.drey.Highscore.gschema.xml:145
-msgid "Standalone window maximized"
-msgstr "独立窗口最大化"
-
-#: data/app.drey.Highscore.gschema.xml:146
-msgid "Last maximized state for standalone windows."
-msgstr "独立窗口上次的最大化状态。"
-
-#: data/app.drey.Highscore.gschema.xml:150
-msgid "Standalone window width"
-msgstr "独立窗口宽度"
-
-#: data/app.drey.Highscore.gschema.xml:151
-msgid "Last width for standalone windows."
-msgstr "独立窗口上次的宽度。"
-
-#: data/app.drey.Highscore.gschema.xml:155
-msgid "Standalone window height"
-msgstr "独立窗口高度"
-
-#: data/app.drey.Highscore.gschema.xml:156
-msgid "Last height for standalone windows."
-msgstr "独立窗口上次的高度。"
-
-#: data/app.drey.Highscore.gschema.xml:160
-msgid "Standalone window fullscreen"
-msgstr "独立窗口全屏"
-
-#: data/app.drey.Highscore.gschema.xml:161
-msgid "Whether the standalone window is fullscreen."
-msgstr "独立窗口是否是全屏状态。"
-
 #: data/app.drey.Highscore.metainfo.xml.in.in:17
 msgid "No description"
 msgstr "没有描述"
@@ -476,13 +55,22 @@ msgstr "雅达利 2600"
 msgid "Atari 7800"
 msgstr "雅达利 7800"
 
-#. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:11
-#: src/platforms/platform-register.vala:363
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:5
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:58
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:113
+#: src/platforms/platform-register.vala:101
+msgid "Atari Lynx"
+msgstr "雅达利 Lynx"
+
+#. translators: only released in eastern Asia
+#: search-provider/platform-list.vala:12
+#: src/platforms/platform-register.vala:366
 msgid "Famicom Disk System"
 msgstr "红白机磁盘系统"
 
-#: search-provider/platform-list.vala:12
+#: search-provider/platform-list.vala:13
+#: src/platforms/game-boy/game-boy-controls.vala:5
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
@@ -491,70 +79,87 @@ msgstr "红白机磁盘系统"
 msgid "Game Boy"
 msgstr "Game Boy"
 
-#: search-provider/platform-list.vala:13
+#: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
 #: src/platforms/platform-register.vala:135
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
-#: search-provider/platform-list.vala:14
+#: search-provider/platform-list.vala:15
+#: src/platforms/game-gear/game-gear-controls.vala:5
 #: src/platforms/platform-register.vala:148
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
-#: search-provider/platform-list.vala:15
+#: search-provider/platform-list.vala:16
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:160
+#: src/platforms/platform-register.vala:162
 msgid "Master System"
 msgstr "世嘉 Mark III"
 
-#: search-provider/platform-list.vala:16
-#: src/platforms/platform-register.vala:174
+#. translators: known as "Mega Drive" in most of the world
+#: search-provider/platform-list.vala:17
+#: src/platforms/platform-register.vala:179
+msgid "Sega Genesis"
+msgstr "世嘉 Genesis"
+
+#: search-provider/platform-list.vala:18
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
+#: src/platforms/platform-register.vala:193
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
 #. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
-#: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:193
+#: search-provider/platform-list.vala:19
+#: src/platforms/platform-register.vala:212
 msgid "Nintendo (NES)"
 msgstr "任天堂（NES）"
 
-#: search-provider/platform-list.vala:18
-#: src/platforms/platform-register.vala:210
+#: search-provider/platform-list.vala:20
+#: src/platforms/platform-register.vala:229
 msgid "Nintendo 64"
 msgstr "任天堂 64"
 
-#: search-provider/platform-list.vala:19
+#: search-provider/platform-list.vala:21
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:78
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
-#: src/platforms/platform-register.vala:225
+#: src/platforms/platform-register.vala:244
 msgid "Nintendo DS"
 msgstr "任天堂 DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: search-provider/platform-list.vala:20
+#: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:241
+#: src/platforms/platform-register.vala:260
 msgid "TurboGrafx-16"
 msgstr "PC Engine"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: search-provider/platform-list.vala:21
-#: src/platforms/platform-register.vala:376
+#: search-provider/platform-list.vala:23
+#: src/platforms/platform-register.vala:379
 msgid "TurboGrafx-CD"
 msgstr "CD-ROM²"
 
-#. translators: known as "Mega Drive" in most of the world
-#: search-provider/platform-list.vala:22
-#: src/platforms/platform-register.vala:277
-msgid "Sega Genesis"
-msgstr "世嘉 Genesis"
+#: search-provider/platform-list.vala:24
+#: src/input/gamepad/gamepad-type.vala:201
+#: src/platforms/playstation/playstation-properties.ui:9
+#: src/platforms/platform-register.vala:274
+msgid "PlayStation"
+msgstr "PlayStation"
 
-#: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:303
+#: search-provider/platform-list.vala:25
+#: src/platforms/platform-register.vala:290
+msgid "Sega Saturn"
+msgstr "世嘉土星"
+
+#: search-provider/platform-list.vala:26
+#: src/platforms/platform-register.vala:305
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -562,145 +167,186 @@ msgstr "SG-1000"
 #. "Super Nintendo (SNES)" is used instead of
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
-#: search-provider/platform-list.vala:24
-#: src/platforms/platform-register.vala:319
+#: search-provider/platform-list.vala:27
+#: src/platforms/platform-register.vala:321
 msgid "Super Nintendo (SNES)"
 msgstr "超级任天堂（SNES）"
 
-#: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:330
+#: search-provider/platform-list.vala:28
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:5
+#: src/platforms/platform-register.vala:333
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:343
+#: search-provider/platform-list.vala:29
+#: src/platforms/platform-register.vala:346
 msgid "WonderSwan"
 msgstr "神奇天鹅"
 
-#: src/display/display-page.ui:91 src/display/display-page.ui:157
-#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:15
-msgid "Library"
-msgstr "游戏库"
+#: src/display/controls-overlay.ui:31
+msgid "Controls can be viewed from menu at any time later"
+msgstr "随后可随时从菜单查看控制按键"
 
-#: src/display/display-page.ui:94 src/display/display-page.ui:160
-#: src/display/overlay-menu/overlay-menu.vala:40
-#: src/gamepad/gamepad-type.vala:49 src/library/library-page.vala:708
-#: src/library/library-page.vala:711
+#: src/display/controls-overlay.vala:41
+msgid "Continue"
+msgstr "继续"
+
+#: src/display/controls-overlay.vala:41 src/display/display-page.ui:92
+#: src/display/display-page.ui:158
+#: src/display/overlay-menu/overlay-menu.vala:52
+#: src/input/gamepad/gamepad-type.vala:73 src/library/library-page.vala:728
+#: src/library/library-page.vala:731
 msgid "Back"
 msgstr "返回"
 
-#: src/display/display-page.ui:105 src/display/display-page.ui:171
+#: src/display/controls-preview.vala:23 src/display/controls-preview.vala:148
+#: src/display/controls-preview.vala:156
+#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
+#: src/preferences/preferences-controller-row.vala:24
+#, c-format
+msgid "Player %u"
+msgstr "玩家 %u"
+
+#: src/display/controls-preview.vala:92 src/input/controller-manager.vala:46
+#: src/preferences/preferences-controller-row.vala:59
+msgid "Keyboard"
+msgstr "键盘"
+
+#: src/display/controls-preview.vala:101 src/input/controller-manager.vala:48
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:40
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:114
+#: src/preferences/preferences-controller-row.vala:60
+#: src/preferences/preferences-input-page.ui:64
+msgid "Touchscreen"
+msgstr "触摸屏"
+
+#: src/display/controls-preview.vala:113
+msgid "No Controller"
+msgstr "无控制器"
+
+#: src/display/display-page.ui:89 src/display/display-page.ui:155
+#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:20
+msgid "Library"
+msgstr "游戏库"
+
+#: src/display/display-page.ui:103 src/display/display-page.ui:169
 msgid "_Add to Library"
 msgstr "添加到游戏库(_A)"
 
-#: src/display/display-page.ui:116 src/display/display-page.ui:188
+#: src/display/display-page.ui:114 src/display/display-page.ui:186
 #: src/display/secondary-window.ui:34 src/display/secondary-window.ui:73
 msgid "Restore"
 msgstr "还原"
 
-#: src/display/display-page.ui:136 src/display/display-page.ui:210
+#: src/display/display-page.ui:134 src/display/display-page.ui:208
 #: src/display/secondary-window.ui:47 src/display/secondary-window.ui:88
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/display/display-page.ui:317 src/display/display-page.ui:351
-msgid "_Reset"
-msgstr "重置(_R)"
+#: src/display/display-page.ui:326 src/display/display-page.ui:367
+msgid "_Restart"
+msgstr "重启(_R)"
 
-#: src/display/display-page.ui:322 src/display/display-page.ui:356
+#: src/display/display-page.ui:331 src/display/display-page.ui:372
 msgid "_Snapshots"
 msgstr "快照(_S)"
 
-#: src/display/display-page.ui:329 src/display/display-page.ui:363
-#: src/display/secondary-window.ui:170
+#: src/display/display-page.ui:338 src/display/display-page.ui:379
+#: src/display/overlay-menu/overlay-menu.ui:65
+msgid "Show Con_trols"
+msgstr "显示控制(_T)"
+
+#: src/display/display-page.ui:345 src/display/display-page.ui:386
+#: src/display/secondary-window.ui:161
 msgid "_Screenshot"
 msgstr "截图(_S)"
 
-#: src/display/display-page.ui:336 src/display/display-page.ui:370
-#: src/library/library-grid-item.ui:54
+#: src/display/display-page.ui:352 src/display/display-page.ui:393
+#: src/library/library-grid-item.ui:58
 msgid "_Properties"
 msgstr "属性(_P)"
 
-#: src/display/display-page.ui:343 src/display/display-page.ui:383
-#: src/library/library-page.ui:320 src/standalone-window.ui:92
+#: src/display/display-page.ui:359 src/display/display-page.ui:406
+#: src/library/library-page.ui:323 src/properties/properties-main-page.ui:157
+#: src/standalone-window.ui:92
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.ui:377 src/library/library-page.ui:308
+#: src/display/display-page.ui:400 src/library/library-page.ui:311
 #: src/standalone-window.ui:86
 msgid "_Open Game"
 msgstr "打开游戏(_O)"
 
-#: src/display/display-page.ui:387 src/library/library-page.ui:324
+#: src/display/display-page.ui:410 src/library/library-page.ui:327
 #: src/standalone-window.ui:96
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.ui:391 src/library/library-page.ui:328
+#: src/display/display-page.ui:414 src/library/library-page.ui:331
 #: src/standalone-window.ui:100
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:311
+#: src/display/display-page.vala:332
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "保存游戏失败：%s"
 
-#: src/display/display-page.vala:325
+#: src/display/display-page.vala:346
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:347 src/display/display-page.vala:595
+#: src/display/display-page.vala:368 src/display/display-page.vala:635
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:488 src/display/display-page.vala:568
-#: src/standalone-window.vala:68 src/standalone-window.vala:75
+#: src/display/display-page.vala:516 src/display/display-page.vala:596
+#: src/standalone-window.vala:72 src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:489
+#: src/display/display-page.vala:517
 msgid "No matching core found"
 msgstr "未找到匹配核心"
 
-#: src/display/display-page.vala:520 src/display/secondary-window.vala:172
+#: src/display/display-page.vala:548 src/display/secondary-window.vala:187
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:559
+#: src/display/display-page.vala:587
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:560
+#: src/display/display-page.vala:588
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "安装 %s 固件以运行游戏"
 
-#: src/display/display-page.vala:562
+#: src/display/display-page.vala:590
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:569
+#: src/display/display-page.vala:597
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:603
+#: src/display/display-page.vala:643
 msgid "Failed to reset the game"
 msgstr "重置游戏失败"
 
-#: src/display/display-page.vala:685 src/display/secondary-window.vala:138
+#: src/display/display-page.vala:725 src/display/secondary-window.vala:153
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:687 src/display/secondary-window.vala:140
+#: src/display/display-page.vala:727 src/display/secondary-window.vala:155
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:711 src/display/secondary-window.vala:152
+#: src/display/display-page.vala:751 src/display/secondary-window.vala:167
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -708,47 +354,55 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:746
+#: src/display/display-page.vala:800
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/overlay-menu/overlay-menu.vala:39
-#: src/gamepad/gamepad-type.vala:91 src/library/library-page.vala:704
-#: src/platforms/atari-2600/atari-2600-controls.vala:121
-#: src/platforms/atari-7800/atari-7800-controls.vala:66
+#: src/display/display-page.vala:973
+#, c-format
+msgid "%s"
+msgstr "%s"
+
+#: src/display/display-page.vala:977
+msgid "Click to View Controls"
+msgstr "点击以查看控制"
+
+#: src/display/overlay-menu/overlay-menu.vala:287
+#: src/input/gamepad/gamepad-type.vala:117 src/library/library-page.vala:724
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
-#: src/platforms/game-boy/game-boy-controls.vala:18
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
-#: src/platforms/nes/nes-controls.vala:20
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:22
-#: src/platforms/pc-engine/pc-engine-controls.vala:72
-#: src/platforms/playstation/playstation-controls.vala:26
-#: src/platforms/super-nes/super-nes-controls.vala:24
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
+#: src/platforms/game-boy/game-boy-controls.vala:24
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:32
+#: src/platforms/nes/nes-controls.vala:28
+#: src/platforms/nes/nes-controls.vala:74
+#: src/platforms/nes/nes-controls.vala:134
+#: src/platforms/nes/nes-controls.vala:190
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:35
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:109
+#: src/platforms/super-nes/super-nes-controls.vala:36
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:40
 msgid "Select"
 msgstr "选择"
 
-#: src/display/overlay-menu/overlay-menu.ui:31
+#: src/display/overlay-menu/overlay-menu.ui:42
 msgid "_Resume"
 msgstr "恢复(_R)"
 
-#: src/display/overlay-menu/overlay-menu.ui:35
-msgid "R_eset"
-msgstr "重置(_E)"
+#: src/display/overlay-menu/overlay-menu.ui:46
+msgid "R_estart"
+msgstr "重启(_E)"
 
-#: src/display/overlay-menu/overlay-menu.ui:41
+#: src/display/overlay-menu/overlay-menu.ui:52
 #: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
 msgid "_Save"
 msgstr "保存(_S)"
 
-#: src/display/overlay-menu/overlay-menu.ui:45
-#: src/snapshot/snapshot-list.ui:146
+#: src/display/overlay-menu/overlay-menu.ui:56
+#: src/snapshot/snapshot-list.ui:138
 msgid "_Load"
 msgstr "载入(_L)"
 
-#: src/display/overlay-menu/overlay-menu.ui:54
+#: src/display/overlay-menu/overlay-menu.ui:71
 #: src/welcome/welcome-finish-page.ui:13
 msgid "_Close"
 msgstr "关闭(_C)"
@@ -756,408 +410,6 @@ msgstr "关闭(_C)"
 #: src/display/screenshot.vala:10
 msgid "Save Screenshot"
 msgstr "保存截图"
-
-#: src/gamepad/gamepad-map-button-popover.vala:15
-#, c-format
-msgid "Press the %s button"
-msgstr "按 %s 按钮"
-
-#: src/gamepad/gamepad-map-button-section.vala:42
-#: src/gamepad/gamepad-map-stick-section.vala:47
-msgid "_Unset"
-msgstr "取消设置(_U)"
-
-#: src/gamepad/gamepad-map-dpad-popover.vala:20
-#, c-format
-msgid "Press the %s (%s)"
-msgstr "按 %s（%s）"
-
-#: src/gamepad/gamepad-map-dpad-popover.vala:22
-#, c-format
-msgid "Press %s"
-msgstr "按 %s"
-
-#: src/gamepad/gamepad-map-stick-popover.vala:57
-msgid "Horizontal"
-msgstr "横向"
-
-#: src/gamepad/gamepad-map-stick-popover.vala:57
-msgid "Move the stick horizontally"
-msgstr "横向移动摇杆"
-
-#: src/gamepad/gamepad-map-stick-popover.vala:62
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
-msgid "Vertical"
-msgstr "竖向"
-
-#: src/gamepad/gamepad-map-stick-popover.vala:67
-msgid "Press"
-msgstr "按下"
-
-#: src/gamepad/gamepad-map-stick-popover.vala:67
-msgid "Press the stick"
-msgstr "按下摇杆"
-
-#: src/gamepad/gamepad-mapping-view.ui:18
-msgid "Type"
-msgstr "类型"
-
-#: src/gamepad/gamepad-mapping-view.ui:26
-msgid "Invert Navigation"
-msgstr "反转导航"
-
-#: src/gamepad/gamepad-mapping-view.ui:27
-msgid "Swap select and cancel buttons"
-msgstr "交换选择和取消按钮"
-
-#: src/gamepad/gamepad-mapping-view.ui:48
-msgid "Click on the controls to remap them"
-msgstr "点击控制来重新映射它们"
-
-#: src/gamepad/gamepad-mapping-view.ui:58
-msgid "Connect the gamepad to remap controls"
-msgstr "连接游戏手柄来重新映射控制"
-
-#: src/gamepad/gamepad-type.vala:43
-msgid "XBox 360"
-msgstr "XBox 360"
-
-#: src/gamepad/gamepad-type.vala:44 src/gamepad/gamepad-type.vala:65
-#: src/gamepad/gamepad-type.vala:86 src/gamepad/gamepad-type.vala:109
-#: src/gamepad/gamepad-type.vala:137 src/gamepad/gamepad-type.vala:158
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:8
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:56
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:104
-#: src/platforms/game-boy/game-boy-controls.vala:8
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:8
-#: src/platforms/game-gear/game-gear-controls.vala:8
-#: src/platforms/master-system/master-system-controls.vala:10
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:8
-#: src/platforms/nes/nes-controls.vala:10
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:15
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:8
-#: src/platforms/pc-engine/pc-engine-controls.vala:11
-#: src/platforms/pc-engine/pc-engine-controls.vala:57
-#: src/platforms/playstation/playstation-controls.vala:10
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:10
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:10
-#: src/platforms/sg-1000/sg-1000-controls.vala:10
-#: src/platforms/super-nes/super-nes-controls.vala:10
-msgid "D-pad"
-msgstr "十字键"
-
-#: src/gamepad/gamepad-type.vala:45 src/gamepad/gamepad-type.vala:66
-#: src/gamepad/gamepad-type.vala:87 src/gamepad/gamepad-type.vala:111
-#: src/gamepad/gamepad-type.vala:138
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:16
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:64
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:112
-#: src/platforms/game-boy/game-boy-controls.vala:16
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:16
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:16
-#: src/platforms/nes/nes-controls.vala:18
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:24
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:16
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:18
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:18
-#: src/platforms/super-nes/super-nes-controls.vala:18
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:24
-#: src/platforms/wonderswan/wonderswan-controls.vala:16
-#: src/platforms/wonderswan/wonderswan-controls.vala:62
-msgid "A"
-msgstr "A"
-
-#: src/gamepad/gamepad-type.vala:46 src/gamepad/gamepad-type.vala:67
-#: src/gamepad/gamepad-type.vala:88 src/gamepad/gamepad-type.vala:110
-#: src/gamepad/gamepad-type.vala:139
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:17
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:65
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:113
-#: src/platforms/game-boy/game-boy-controls.vala:17
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:17
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:17
-#: src/platforms/nes/nes-controls.vala:19
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:25
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:17
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:19
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:19
-#: src/platforms/super-nes/super-nes-controls.vala:19
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:25
-#: src/platforms/wonderswan/wonderswan-controls.vala:17
-#: src/platforms/wonderswan/wonderswan-controls.vala:63
-msgid "B"
-msgstr "B"
-
-#: src/gamepad/gamepad-type.vala:47 src/gamepad/gamepad-type.vala:68
-#: src/gamepad/gamepad-type.vala:89 src/gamepad/gamepad-type.vala:113
-#: src/gamepad/gamepad-type.vala:140
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:18
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:21
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:21
-#: src/platforms/super-nes/super-nes-controls.vala:20
-msgid "X"
-msgstr "X"
-
-#: src/gamepad/gamepad-type.vala:48 src/gamepad/gamepad-type.vala:69
-#: src/gamepad/gamepad-type.vala:90 src/gamepad/gamepad-type.vala:112
-#: src/gamepad/gamepad-type.vala:141
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:19
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:22
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:22
-#: src/platforms/super-nes/super-nes-controls.vala:21
-msgid "Y"
-msgstr "Y"
-
-#: src/gamepad/gamepad-type.vala:50 src/gamepad/gamepad-type.vala:92
-#: src/platforms/game-boy/game-boy-controls.vala:19
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:21
-#: src/platforms/game-gear/game-gear-controls.vala:18
-#: src/platforms/nes/nes-controls.vala:21
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:33
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
-#: src/platforms/playstation/playstation-controls.vala:27
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:24
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:26
-#: src/platforms/super-nes/super-nes-controls.vala:25
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:29
-#: src/platforms/wonderswan/wonderswan-controls.vala:18
-#: src/platforms/wonderswan/wonderswan-controls.vala:64
-msgid "Start"
-msgstr "开始"
-
-#: src/gamepad/gamepad-type.vala:51 src/gamepad/gamepad-type.vala:72
-msgid "LB"
-msgstr "LB"
-
-#: src/gamepad/gamepad-type.vala:52 src/gamepad/gamepad-type.vala:73
-msgid "RB"
-msgstr "RB"
-
-#: src/gamepad/gamepad-type.vala:53 src/gamepad/gamepad-type.vala:74
-msgid "LT"
-msgstr "LT"
-
-#: src/gamepad/gamepad-type.vala:54 src/gamepad/gamepad-type.vala:75
-msgid "RT"
-msgstr "RT"
-
-#: src/gamepad/gamepad-type.vala:55 src/gamepad/gamepad-type.vala:58
-#: src/gamepad/gamepad-type.vala:79 src/gamepad/gamepad-type.vala:93
-#: src/gamepad/gamepad-type.vala:102 src/gamepad/gamepad-type.vala:144
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:18
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:20
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:24
-#: src/platforms/super-nes/super-nes-controls.vala:22
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:26
-msgid "L"
-msgstr "L"
-
-#: src/gamepad/gamepad-type.vala:56 src/gamepad/gamepad-type.vala:59
-#: src/gamepad/gamepad-type.vala:80 src/gamepad/gamepad-type.vala:94
-#: src/gamepad/gamepad-type.vala:103 src/gamepad/gamepad-type.vala:145
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:19
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:25
-#: src/platforms/super-nes/super-nes-controls.vala:23
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:27
-msgid "R"
-msgstr "R"
-
-#: src/gamepad/gamepad-type.vala:57 src/gamepad/gamepad-type.vala:78
-msgid "XBox"
-msgstr "XBox"
-
-#: src/gamepad/gamepad-type.vala:64
-msgid "XBox One"
-msgstr "XBox One"
-
-#: src/gamepad/gamepad-type.vala:70 src/gamepad/gamepad-type.vala:114
-msgid "View"
-msgstr "视图"
-
-#: src/gamepad/gamepad-type.vala:71 src/gamepad/gamepad-type.vala:115
-msgid "Menu"
-msgstr "菜单"
-
-#: src/gamepad/gamepad-type.vala:76
-msgid "LS"
-msgstr "LS"
-
-#: src/gamepad/gamepad-type.vala:77
-msgid "RS"
-msgstr "RS"
-
-#: src/gamepad/gamepad-type.vala:85 src/gamepad/gamepad-type.vala:101
-msgid "8BitDo"
-msgstr "八位堂"
-
-#: src/gamepad/gamepad-type.vala:95 src/gamepad/gamepad-type.vala:118
-#: src/gamepad/gamepad-type.vala:167
-#: src/platforms/playstation/playstation-controls.vala:23
-msgid "L2"
-msgstr "L2"
-
-#: src/gamepad/gamepad-type.vala:96 src/gamepad/gamepad-type.vala:119
-#: src/gamepad/gamepad-type.vala:168
-#: src/platforms/playstation/playstation-controls.vala:25
-msgid "R2"
-msgstr "R2"
-
-#: src/gamepad/gamepad-type.vala:97 src/gamepad/gamepad-type.vala:169
-msgid "L3"
-msgstr "L3"
-
-#: src/gamepad/gamepad-type.vala:98 src/gamepad/gamepad-type.vala:170
-msgid "R3"
-msgstr "R3"
-
-#: src/gamepad/gamepad-type.vala:99
-msgid "P2"
-msgstr "P2"
-
-#: src/gamepad/gamepad-type.vala:100
-msgid "P1"
-msgstr "P1"
-
-#: src/gamepad/gamepad-type.vala:108
-msgid "Steam Deck"
-msgstr "Steam Deck"
-
-#: src/gamepad/gamepad-type.vala:116 src/gamepad/gamepad-type.vala:165
-#: src/platforms/playstation/playstation-controls.vala:22
-msgid "L1"
-msgstr "L1"
-
-#: src/gamepad/gamepad-type.vala:117 src/gamepad/gamepad-type.vala:166
-#: src/platforms/playstation/playstation-controls.vala:24
-msgid "R1"
-msgstr "R1"
-
-#: src/gamepad/gamepad-type.vala:120 src/gamepad/gamepad-type.vala:130
-#: src/gamepad/gamepad-type.vala:148 src/gamepad/gamepad-type.vala:151
-#: src/gamepad/gamepad-type.vala:172
-msgid "Left Stick"
-msgstr "左摇杆"
-
-#: src/gamepad/gamepad-type.vala:121 src/gamepad/gamepad-type.vala:131
-#: src/gamepad/gamepad-type.vala:149 src/gamepad/gamepad-type.vala:152
-#: src/gamepad/gamepad-type.vala:173
-msgid "Right Stick"
-msgstr "右摇杆"
-
-#: src/gamepad/gamepad-type.vala:122
-msgid "L4"
-msgstr "L4"
-
-#: src/gamepad/gamepad-type.vala:123
-msgid "R4"
-msgstr "R4"
-
-#: src/gamepad/gamepad-type.vala:124
-msgid "L5"
-msgstr "L5"
-
-#: src/gamepad/gamepad-type.vala:125
-msgid "R5"
-msgstr "R5"
-
-#. Translators: Steam button on Steam Deck
-#: src/gamepad/gamepad-type.vala:127
-msgid "Steam"
-msgstr "Steam"
-
-#. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
-#: src/gamepad/gamepad-type.vala:129
-msgid "QAM"
-msgstr "快捷菜单"
-
-#: src/gamepad/gamepad-type.vala:136
-msgid "Switch Pro Controller"
-msgstr "切换专业控制器"
-
-#: src/gamepad/gamepad-type.vala:142
-msgid "-"
-msgstr "-"
-
-#: src/gamepad/gamepad-type.vala:143
-msgid "+"
-msgstr "+"
-
-#: src/gamepad/gamepad-type.vala:146
-msgid "ZL"
-msgstr "ZL"
-
-#: src/gamepad/gamepad-type.vala:147
-msgid "ZR"
-msgstr "ZR"
-
-#: src/gamepad/gamepad-type.vala:150
-msgid "HOME"
-msgstr "主页"
-
-#: src/gamepad/gamepad-type.vala:157
-msgid "DualShock 4"
-msgstr "DualShock 4"
-
-#: src/gamepad/gamepad-type.vala:159
-#: src/platforms/playstation/playstation-controls.vala:20
-msgid "Circle"
-msgstr "圆圈"
-
-#: src/gamepad/gamepad-type.vala:160
-#: src/platforms/playstation/playstation-controls.vala:21
-msgid "Cross"
-msgstr "交叉"
-
-#: src/gamepad/gamepad-type.vala:161
-#: src/platforms/playstation/playstation-controls.vala:18
-msgid "Triangle"
-msgstr "三角"
-
-#: src/gamepad/gamepad-type.vala:162
-#: src/platforms/playstation/playstation-controls.vala:19
-msgid "Square"
-msgstr "方块"
-
-#: src/gamepad/gamepad-type.vala:163
-msgid "Share"
-msgstr "分享"
-
-#: src/gamepad/gamepad-type.vala:164
-msgid "Options"
-msgstr "选项"
-
-#: src/gamepad/gamepad-type.vala:171 src/platforms/platform-register.vala:261
-msgid "PlayStation"
-msgstr "PlayStation"
-
-#. Translators: Up until PS5 PlayStation controllers used the ⭕ button
-#. as select and the ❌ button as cancel in Japan, and the other way
-#. around in the rest of the world. This string can be "circle" if the
-#. ⭕ button should be used as select (Japan) or "cross" if ❌ is
-#. select. Other values are unsupported.
-#: src/gamepad/gamepad-type.vala:180
-msgid "cross"
-msgstr "交叉"
-
-#: src/gamepad/gamepad-type.vala:223
-msgid "Up"
-msgstr "上"
-
-#: src/gamepad/gamepad-type.vala:224
-msgid "Down"
-msgstr "下"
-
-#: src/gamepad/gamepad-type.vala:225
-msgid "Left"
-msgstr "左"
-
-#: src/gamepad/gamepad-type.vala:226
-msgid "Right"
-msgstr "右"
 
 #: src/gtk/help-overlay.ui:11
 msgctxt "shortcut window"
@@ -1194,6 +446,414 @@ msgctxt "shortcut window"
 msgid "Quit App"
 msgstr "退出应用"
 
+#: src/input/controller-manager.vala:44
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/preferences-controller-row.vala:58
+msgid "None"
+msgstr "无"
+
+#: src/input/controller-manager.vala:58
+#, c-format
+msgid "Auto (%s)"
+msgstr "自动（%s）"
+
+#: src/input/gamepad/gamepad-map-button-popover.vala:15
+#, c-format
+msgid "Press the %s button"
+msgstr "按 %s 按钮"
+
+#: src/input/gamepad/gamepad-map-button-section.vala:42
+#: src/input/gamepad/gamepad-map-stick-section.vala:47
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:33
+msgid "_Unset"
+msgstr "取消设置(_U)"
+
+#: src/input/gamepad/gamepad-map-dpad-popover.vala:15
+#, c-format
+msgid "Move %s"
+msgstr "移动 %s"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:58
+msgid "Horizontal"
+msgstr "横向"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:58
+msgid "Move the stick horizontally"
+msgstr "横向移动摇杆"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:63
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
+msgid "Vertical"
+msgstr "竖向"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:68
+msgid "Press"
+msgstr "按下"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:68
+msgid "Press the stick"
+msgstr "按下摇杆"
+
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:28
+#, c-format
+msgid "Press the %s trigger"
+msgstr "按 %s 扳机"
+
+#: src/input/gamepad/gamepad-mapping-preview.vala:365
+msgid "Open Menu"
+msgstr "打开菜单"
+
+#: src/input/gamepad/gamepad-mapping-preview.vala:462
+msgid "Face Buttons"
+msgstr "正面按钮"
+
+#: src/input/gamepad/gamepad-mapping-preview.vala:580
+#: src/input/gamepad/gamepad-mapping-preview.vala:589
+msgid "Pointer"
+msgstr "指针"
+
+#: src/input/gamepad/gamepad-mapping-view.ui:12
+#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
+msgid "Name"
+msgstr "名称"
+
+#: src/input/gamepad/gamepad-mapping-view.ui:18
+msgid "Type"
+msgstr "类型"
+
+#: src/input/gamepad/gamepad-mapping-view.ui:26
+msgid "Invert Navigation"
+msgstr "反转导航"
+
+#: src/input/gamepad/gamepad-mapping-view.ui:27
+msgid "Swap select and cancel buttons"
+msgstr "交换选择和取消按钮"
+
+#: src/input/gamepad/gamepad-mapping-view.ui:49
+msgid "Click on the controls to remap them"
+msgstr "点击控制来重新映射它们"
+
+#: src/input/gamepad/gamepad-mapping-view.ui:59
+msgid "Connect the gamepad to remap controls"
+msgstr "连接游戏手柄来重新映射控制"
+
+#: src/input/gamepad/gamepad-type.vala:67
+msgid "XBox 360"
+msgstr "XBox 360"
+
+#: src/input/gamepad/gamepad-type.vala:68
+#: src/input/gamepad/gamepad-type.vala:90
+#: src/input/gamepad/gamepad-type.vala:136
+#: src/input/gamepad/gamepad-type.vala:190
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:96
+msgid "Directional Pad"
+msgstr "十字键"
+
+#: src/input/gamepad/gamepad-type.vala:69
+#: src/input/gamepad/gamepad-type.vala:91
+#: src/input/gamepad/gamepad-type.vala:113
+#: src/input/gamepad/gamepad-type.vala:138
+#: src/input/gamepad/gamepad-type.vala:168
+msgid "A"
+msgstr "A"
+
+#: src/input/gamepad/gamepad-type.vala:70
+#: src/input/gamepad/gamepad-type.vala:92
+#: src/input/gamepad/gamepad-type.vala:114
+#: src/input/gamepad/gamepad-type.vala:137
+#: src/input/gamepad/gamepad-type.vala:169
+msgid "B"
+msgstr "B"
+
+#: src/input/gamepad/gamepad-type.vala:71
+#: src/input/gamepad/gamepad-type.vala:93
+#: src/input/gamepad/gamepad-type.vala:115
+#: src/input/gamepad/gamepad-type.vala:140
+#: src/input/gamepad/gamepad-type.vala:170 src/widgets/icon-label.vala:66
+msgid "X"
+msgstr "X"
+
+#: src/input/gamepad/gamepad-type.vala:72
+#: src/input/gamepad/gamepad-type.vala:94
+#: src/input/gamepad/gamepad-type.vala:116
+#: src/input/gamepad/gamepad-type.vala:139
+#: src/input/gamepad/gamepad-type.vala:171
+msgid "Y"
+msgstr "Y"
+
+#: src/input/gamepad/gamepad-type.vala:74
+#: src/input/gamepad/gamepad-type.vala:118
+#: src/platforms/game-boy/game-boy-controls.vala:25
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:33
+#: src/platforms/nes/nes-controls.vala:29
+#: src/platforms/nes/nes-controls.vala:75
+#: src/platforms/nes/nes-controls.vala:135
+#: src/platforms/nes/nes-controls.vala:191
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:51
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:36
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:110
+#: src/platforms/super-nes/super-nes-controls.vala:37
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:41
+msgid "Start"
+msgstr "开始"
+
+#: src/input/gamepad/gamepad-type.vala:75
+#: src/input/gamepad/gamepad-type.vala:97
+msgid "LB"
+msgstr "LB"
+
+#: src/input/gamepad/gamepad-type.vala:76
+#: src/input/gamepad/gamepad-type.vala:98
+msgid "RB"
+msgstr "RB"
+
+#: src/input/gamepad/gamepad-type.vala:77
+#: src/input/gamepad/gamepad-type.vala:119
+#: src/input/gamepad/gamepad-type.vala:174
+msgid "L"
+msgstr "L"
+
+#: src/input/gamepad/gamepad-type.vala:78
+#: src/input/gamepad/gamepad-type.vala:120
+#: src/input/gamepad/gamepad-type.vala:175
+msgid "R"
+msgstr "R"
+
+#: src/input/gamepad/gamepad-type.vala:79
+msgid "XBox Guide"
+msgstr "XBox 导航"
+
+#: src/input/gamepad/gamepad-type.vala:80
+#: src/input/gamepad/gamepad-type.vala:102
+msgid "LT"
+msgstr "LT"
+
+#: src/input/gamepad/gamepad-type.vala:81
+#: src/input/gamepad/gamepad-type.vala:103
+msgid "RT"
+msgstr "RT"
+
+#: src/input/gamepad/gamepad-type.vala:82
+#: src/input/gamepad/gamepad-type.vala:104
+#: src/input/gamepad/gamepad-type.vala:128
+#: src/input/gamepad/gamepad-type.vala:176
+#: src/input/gamepad/gamepad-type.vala:181
+#: src/input/gamepad/gamepad-type.vala:204
+#: src/platforms/playstation/playstation-controls.vala:126
+msgid "Left Stick"
+msgstr "左摇杆"
+
+#: src/input/gamepad/gamepad-type.vala:83
+#: src/input/gamepad/gamepad-type.vala:105
+#: src/input/gamepad/gamepad-type.vala:129
+#: src/input/gamepad/gamepad-type.vala:177
+#: src/input/gamepad/gamepad-type.vala:182
+#: src/input/gamepad/gamepad-type.vala:205
+#: src/platforms/playstation/playstation-controls.vala:129
+msgid "Right Stick"
+msgstr "右摇杆"
+
+#: src/input/gamepad/gamepad-type.vala:89
+msgid "XBox One"
+msgstr "XBox One"
+
+#: src/input/gamepad/gamepad-type.vala:95
+#: src/input/gamepad/gamepad-type.vala:141
+msgid "View"
+msgstr "视图"
+
+#: src/input/gamepad/gamepad-type.vala:96
+#: src/input/gamepad/gamepad-type.vala:142
+msgid "Menu"
+msgstr "菜单"
+
+#: src/input/gamepad/gamepad-type.vala:99
+msgid "LS"
+msgstr "LS"
+
+#: src/input/gamepad/gamepad-type.vala:100
+msgid "RS"
+msgstr "RS"
+
+#: src/input/gamepad/gamepad-type.vala:101
+msgid "XBox"
+msgstr "XBox"
+
+#: src/input/gamepad/gamepad-type.vala:111
+#: src/input/gamepad/gamepad-type.vala:125
+msgid "8BitDo"
+msgstr "八位堂"
+
+#: src/input/gamepad/gamepad-type.vala:112
+msgid "D-Pad"
+msgstr "十字键"
+
+#: src/input/gamepad/gamepad-type.vala:121
+#: src/input/gamepad/gamepad-type.vala:199
+msgid "L3"
+msgstr "L3"
+
+#: src/input/gamepad/gamepad-type.vala:122
+#: src/input/gamepad/gamepad-type.vala:200
+msgid "R3"
+msgstr "R3"
+
+#: src/input/gamepad/gamepad-type.vala:123
+msgid "P2"
+msgstr "P2"
+
+#: src/input/gamepad/gamepad-type.vala:124
+msgid "P1"
+msgstr "P1"
+
+#: src/input/gamepad/gamepad-type.vala:126
+#: src/input/gamepad/gamepad-type.vala:155
+#: src/input/gamepad/gamepad-type.vala:202
+msgid "L2"
+msgstr "L2"
+
+#: src/input/gamepad/gamepad-type.vala:127
+#: src/input/gamepad/gamepad-type.vala:156
+#: src/input/gamepad/gamepad-type.vala:203
+msgid "R2"
+msgstr "R2"
+
+#: src/input/gamepad/gamepad-type.vala:135
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+#: src/input/gamepad/gamepad-type.vala:143
+#: src/input/gamepad/gamepad-type.vala:197
+msgid "L1"
+msgstr "L1"
+
+#: src/input/gamepad/gamepad-type.vala:144
+#: src/input/gamepad/gamepad-type.vala:198
+msgid "R1"
+msgstr "R1"
+
+#: src/input/gamepad/gamepad-type.vala:145
+#: src/input/gamepad/gamepad-type.vala:157
+msgid "Left Joystick"
+msgstr "左摇杆"
+
+#: src/input/gamepad/gamepad-type.vala:146
+#: src/input/gamepad/gamepad-type.vala:158
+msgid "Right Joystick"
+msgstr "右摇杆"
+
+#: src/input/gamepad/gamepad-type.vala:147
+msgid "L4"
+msgstr "L4"
+
+#: src/input/gamepad/gamepad-type.vala:148
+msgid "R4"
+msgstr "R4"
+
+#: src/input/gamepad/gamepad-type.vala:149
+msgid "L5"
+msgstr "L5"
+
+#: src/input/gamepad/gamepad-type.vala:150
+msgid "R5"
+msgstr "R5"
+
+#. Translators: Steam button on Steam Deck
+#: src/input/gamepad/gamepad-type.vala:152
+msgid "Steam"
+msgstr "Steam"
+
+#. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
+#: src/input/gamepad/gamepad-type.vala:154
+msgid "QAM"
+msgstr "快捷菜单"
+
+#: src/input/gamepad/gamepad-type.vala:166
+msgid "Switch Pro Controller"
+msgstr "切换专业控制器"
+
+#: src/input/gamepad/gamepad-type.vala:167
+#: src/platforms/game-boy/game-boy-controls.vala:10
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:12
+#: src/platforms/master-system/master-system-controls.vala:7
+#: src/platforms/mega-drive/mega-drive-controls.vala:7
+#: src/platforms/nes/nes-controls.vala:14
+#: src/platforms/nes/nes-controls.vala:60
+#: src/platforms/nes/nes-controls.vala:120
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:21
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:13
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:87
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:7
+#: src/platforms/super-nes/super-nes-controls.vala:14
+msgid "Control Pad"
+msgstr "控制手柄"
+
+#: src/input/gamepad/gamepad-type.vala:172
+msgid "-"
+msgstr "-"
+
+#: src/input/gamepad/gamepad-type.vala:173
+msgid "+"
+msgstr "+"
+
+#: src/input/gamepad/gamepad-type.vala:178
+msgid "Home"
+msgstr "主页"
+
+#: src/input/gamepad/gamepad-type.vala:179
+msgid "ZL"
+msgstr "ZL"
+
+#: src/input/gamepad/gamepad-type.vala:180
+msgid "ZR"
+msgstr "ZR"
+
+#: src/input/gamepad/gamepad-type.vala:189
+msgid "DualShock 4"
+msgstr "DualShock 4"
+
+#: src/input/gamepad/gamepad-type.vala:191 src/widgets/icon-label.vala:63
+msgid "Circle"
+msgstr "圆圈"
+
+#: src/input/gamepad/gamepad-type.vala:192
+msgid "Cross"
+msgstr "交叉"
+
+#: src/input/gamepad/gamepad-type.vala:193 src/widgets/icon-label.vala:57
+msgid "Triangle"
+msgstr "三角"
+
+#: src/input/gamepad/gamepad-type.vala:194 src/widgets/icon-label.vala:60
+msgid "Square"
+msgstr "方块"
+
+#: src/input/gamepad/gamepad-type.vala:195
+msgid "Share"
+msgstr "分享"
+
+#: src/input/gamepad/gamepad-type.vala:196
+msgid "Options"
+msgstr "选项"
+
+#. Translators: Up until PS5 PlayStation controllers used the ⭕ button
+#. as select and the ❌ button as cancel in Japan, and the other way
+#. around in the rest of the world. This string can be "circle" if the
+#. ⭕ button should be used as select (Japan) or "cross" if ❌ is
+#. select. Other values are unsupported.
+#: src/input/gamepad/gamepad-type.vala:214
+msgid "cross"
+msgstr "交叉"
+
+#: src/input/rotary-direction.vala:31 src/utils/input-direction.vala:45
+msgid "Left"
+msgstr "左"
+
+#: src/input/rotary-direction.vala:33 src/utils/input-direction.vala:47
+msgid "Right"
+msgstr "右"
+
 #: src/library/game-loader.vala:136
 #, c-format
 msgid "disc %d"
@@ -1208,6 +868,11 @@ msgstr "缺失媒体：%s"
 msgid "Unsupported format"
 msgstr "不支持的格式"
 
+#: src/library/library.vala:612
+#, c-format
+msgid "Failed to move '%s' to trash: %s"
+msgstr "将“%s”移至回收站失败：%s"
+
 #: src/library/library-grid-item.ui:41
 msgid "_Open in New Window"
 msgstr "在新窗口中打开(_O)"
@@ -1216,14 +881,19 @@ msgstr "在新窗口中打开(_O)"
 msgid "_Remove from Recent"
 msgstr "从最近列表移除(_R)"
 
+#: src/library/library-grid-item.ui:52
+msgid "_Move to Trash"
+msgstr "移至回收站(_M)"
+
 #: src/library/library-page.ui:51 src/welcome/welcome-library-page.ui:43
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: src/library/library-page.ui:72 src/library/properties-dialog.vala:69
+#: src/library/library-page.ui:72 src/library/library-page.vala:888
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:338
-#: src/snapshot/snapshot-row.vala:37 src/welcome/welcome-library-page.ui:64
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:332
+#: src/properties/properties-main-page.vala:55
+#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.ui:64
 msgid "_Cancel"
 msgstr "取消(_C)"
 
@@ -1243,8 +913,8 @@ msgstr "搜索游戏"
 msgid "Open Library Folder"
 msgstr "打开游戏库文件夹"
 
-#: src/library/library-page.ui:247 src/library/library-page.vala:560
-#: src/library/library-page.vala:580
+#: src/library/library-page.ui:247 src/library/library-page.vala:580
+#: src/library/library-page.vala:600
 msgid "No Games Found"
 msgstr "未找到游戏"
 
@@ -1252,16 +922,16 @@ msgstr "未找到游戏"
 msgid "Try a different search"
 msgstr "尝试不同的搜索"
 
-#: src/library/library-page.ui:314
+#: src/library/library-page.ui:317
 msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
-#: src/library/library-page.vala:26 src/library/library-page.vala:558
-#: src/application.vala:181
+#: src/library/library-page.vala:26 src/library/library-page.vala:578
+#: src/application.vala:183
 msgid "All Games"
 msgstr "所有游戏"
 
-#: src/library/library-page.vala:30 src/library/library-page.vala:568
+#: src/library/library-page.vala:30 src/library/library-page.vala:588
 msgid "Recently Played"
 msgstr "最近玩过"
 
@@ -1269,186 +939,180 @@ msgstr "最近玩过"
 msgid "Firmware Missing"
 msgstr "缺少固件"
 
-#: src/library/library-page.vala:437 src/welcome/welcome-library-page.vala:91
+#: src/library/library-page.vala:457 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "找到 %u 个游戏"
 
-#: src/library/library-page.vala:486 src/welcome/welcome-library-page.vala:83
+#: src/library/library-page.vala:506 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "正在取消…"
 
-#: src/library/library-page.vala:540
+#: src/library/library-page.vala:560
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "游戏文件扩展名：%s"
 
-#: src/library/library-page.vala:561 src/library/library-page.vala:581
+#: src/library/library-page.vala:581 src/library/library-page.vala:601
 msgid "Add some games to your library"
 msgstr "将一些游戏添加到您的游戏库"
 
-#: src/library/library-page.vala:570
+#: src/library/library-page.vala:590
 msgid "No Recent Games"
 msgstr "无最近游戏"
 
-#: src/library/library-page.vala:571
+#: src/library/library-page.vala:591
 msgid "Games will appear here if you play them"
 msgstr "您游玩过的游戏会出现在这里"
 
-#: src/library/library-page.vala:710
-#: src/platforms/pc-engine/pc-engine-controls.vala:21
-#: src/platforms/pc-engine/pc-engine-controls.vala:71
+#: src/library/library-page.vala:730
 msgid "Run"
 msgstr "运行"
 
-#: src/library/properties-dialog.ui:6 src/library/properties-dialog.ui:16
-msgid "Properties"
-msgstr "属性"
-
-#: src/library/properties-dialog.ui:63
-msgid "Remove Custom Cover"
-msgstr "移除自定义封面"
-
-#: src/library/properties-dialog.ui:83
-msgid "Set Custom Cover…"
-msgstr "设置自定义封面…"
-
-#: src/library/properties-dialog.ui:120
-msgid "Edit Title…"
-msgstr "编辑标题…"
-
-#: src/library/properties-dialog.ui:154
-msgid "_Controls"
-msgstr "控制(_C)"
-
-#: src/library/properties-dialog.ui:168
-msgid "Blend Frames"
-msgstr "混合帧"
-
-#: src/library/properties-dialog.ui:169
-msgid "Simulate screen ghosting to reduce flicker"
-msgstr "模拟屏幕重影以减少闪烁"
-
-#: src/library/properties-dialog.vala:65
-msgid "Edit Title"
-msgstr "编辑标题"
-
-#: src/library/properties-dialog.vala:66
-msgid "Enter a new title for this game"
-msgstr "为该游戏输入新标题"
-
-#: src/library/properties-dialog.vala:70 src/snapshot/snapshot-row.ui:102
-#: src/snapshot/snapshot-row.vala:38
-msgid "_Rename"
-msgstr "重命名(_R)"
-
-#: src/library/properties-dialog.vala:80 src/snapshot/snapshot-row.vala:47
-msgid "Enter Name"
-msgstr "输入名称"
-
-#: src/library/properties-dialog.vala:86
-msgid "Reset title"
-msgstr "重置标题"
-
-#: src/library/properties-dialog.vala:125
+#: src/library/library-page.vala:811
 #, c-format
-msgid "Failed to rename game: %s"
-msgstr "重命名游戏失败：%s"
+msgid "‘%s’ removed from recent"
+msgstr "已从最近列表移除“%s”"
 
-#: src/library/properties-dialog.vala:136
-msgid "Select Cover"
-msgstr "选择封面"
-
-#: src/library/properties-dialog.vala:141
-msgid "Image Files"
-msgstr "图像文件"
-
-#: src/library/properties-dialog.vala:165
+#: src/library/library-page.vala:814
 #, c-format
-msgid "Failed to set custom cover: %s"
-msgstr "设置自定义封面失败：%s"
+msgid "‘%s’ moved to trash"
+msgstr "已将“%s”移至回收站"
 
-#: src/library/properties-dialog.vala:177
+#: src/library/library-page.vala:822
+msgid "_Undo"
+msgstr "撤消(_U)"
+
+#: src/library/library-page.vala:833
 #, c-format
-msgid "Failed to remove custom cover: %s"
-msgstr "移除自定义封面失败：%s"
+msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
+msgstr[0] "已从最近列表移除 <span font_features='tnum=1'>%d</span> 个游戏"
+
+#: src/library/library-page.vala:840
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
+msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
+msgstr[0] "已将 <span font_features='tnum=1'>%d</span> 个游戏移至回收站"
+
+#: src/library/library-page.vala:869
+#, c-format
+msgid "Failed to move to trash: %s"
+msgstr "移至回收站失败：%s"
+
+#: src/library/library-page.vala:884
+#, c-format
+msgid "Delete ‘%s’?"
+msgstr "删除“%s”吗？"
+
+#: src/library/library-page.vala:885
+msgid "This game cannot be moved to trash. Permanently delete it instead?"
+msgstr "此游戏无法移至回收站。是否将其永久删除？"
+
+#: src/library/library-page.vala:889
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:333
+#: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
+#: src/snapshot/snapshot-row.ui:107
+msgid "_Delete"
+msgstr "删除(_D)"
 
 #. There are two paddles for each slot, so there are twice as many players
 #: src/platforms/atari-2600/atari-2600-controls.vala:10
-#: src/platforms/atari-2600/atari-2600-controls.vala:13
-#: src/platforms/atari-7800/atari-7800-controls.vala:7
-#: src/platforms/atari-7800/atari-7800-controls.vala:10
+msgid "Joystick Controller"
+msgstr "摇杆控制器"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:15
+#: src/platforms/atari-2600/atari-2600-controls.vala:55
+#: src/platforms/atari-2600/atari-2600-controls.vala:97
+#: src/platforms/atari-7800/atari-7800-controls.vala:12
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:10
+#: src/platforms/sg-1000/sg-1000-controls.vala:12
 msgid "Joystick"
-msgstr "操纵杆"
-
-#: src/platforms/atari-2600/atari-2600-controls.vala:21
-#: src/platforms/atari-2600/atari-2600-controls.vala:59
-#: src/platforms/atari-2600/atari-2600-controls.vala:86
-msgid "Fire"
-msgstr "开火键"
-
-#: src/platforms/atari-2600/atari-2600-controls.vala:22
-msgid "2nd Fire"
-msgstr "第 2 开火键"
+msgstr "摇杆"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:23
-msgid "3rd Fire"
-msgstr "第 3 开火键"
+#: src/platforms/atari-2600/atari-2600-controls.vala:144
+#: src/platforms/atari-2600/atari-2600-controls.vala:176
+#: src/platforms/nes/nes-controls.vala:184
+msgid "Button"
+msgstr "按钮"
 
-#. paddle
-#. Arkanoid paddle controller
-#: src/platforms/atari-2600/atari-2600-controls.vala:53
-#: src/platforms/nes/nes-controls.vala:58
-#: src/platforms/nes/nes-controls.vala:60
-msgid "Paddle"
-msgstr "拨杆"
+#: src/platforms/atari-2600/atari-2600-controls.vala:48
+msgid "Sega Genesis Controller"
+msgstr "世嘉 Genesis 控制器"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:55
+#: src/platforms/atari-2600/atari-2600-controls.vala:63
+#: src/platforms/atari-2600/atari-2600-controls.vala:105
+#: src/platforms/game-gear/game-gear-controls.vala:18
+#: src/platforms/master-system/master-system-controls.vala:20
+msgid "Button 1"
+msgstr "按钮 1"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:64
+#: src/platforms/atari-2600/atari-2600-controls.vala:106
+#: src/platforms/game-gear/game-gear-controls.vala:19
+#: src/platforms/master-system/master-system-controls.vala:21
+msgid "Button 2"
+msgstr "按钮 2"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:90
+msgid "Three-Button Joystick"
+msgstr "3 按钮摇杆"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:107
+msgid "Button 3"
+msgstr "按钮 3"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:135
+msgid "Paddle Controller"
+msgstr "拨杆控制器"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:140
+#: src/platforms/atari-2600/atari-2600-controls.vala:172
 msgid "Knob"
 msgstr "旋钮"
 
-#. driving
-#: src/platforms/atari-2600/atari-2600-controls.vala:80
-msgid "Driving"
+#: src/platforms/atari-2600/atari-2600-controls.vala:167
+msgid "Driving Controller"
 msgstr "驾驶控制器"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:82
-msgid "Wheel"
-msgstr "方向盘"
-
 #. global
-#: src/platforms/atari-2600/atari-2600-controls.vala:107
-#: src/platforms/atari-7800/atari-7800-controls.vala:52
-#: src/platforms/master-system/master-system-controls.vala:47
-#: src/platforms/sg-1000/sg-1000-controls.vala:47
+#: src/platforms/atari-2600/atari-2600-controls.vala:197
+#: src/platforms/atari-7800/atari-7800-controls.vala:64
+#: src/platforms/master-system/master-system-controls.vala:70
+#: src/platforms/sg-1000/sg-1000-controls.vala:46
 msgid "Built-in"
 msgstr "内置"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:109
+#: src/platforms/atari-2600/atari-2600-controls.vala:200
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:25
 msgid "TV Type"
 msgstr "TV 类型"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:113
+#: src/platforms/atari-2600/atari-2600-controls.vala:204
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:38
-#: src/platforms/atari-7800/atari-7800-controls.vala:54
+#: src/platforms/atari-7800/atari-7800-controls.vala:67
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:25
 msgid "Left Difficulty"
 msgstr "左侧难度"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:117
+#: src/platforms/atari-2600/atari-2600-controls.vala:208
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:51
-#: src/platforms/atari-7800/atari-7800-controls.vala:58
+#: src/platforms/atari-7800/atari-7800-controls.vala:71
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
 msgid "Right Difficulty"
 msgstr "右侧难度"
 
-#: src/platforms/atari-2600/atari-2600-controls.vala:125
-#: src/platforms/atari-7800/atari-7800-controls.vala:70
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
-msgid "Reset"
-msgstr "重置"
+#: src/platforms/atari-2600/atari-2600-controls.vala:212
+#: src/platforms/atari-2600/atari-2600-switch-menu.ui:65
+msgid "Game Select"
+msgstr "游戏选择"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:216
+#: src/platforms/atari-2600/atari-2600-switch-menu.ui:69
+msgid "Game Reset"
+msgstr "游戏重置"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:15
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:15
@@ -1460,7 +1124,6 @@ msgid "Color"
 msgstr "彩色"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.ui:32
-#: src/video-filter/tv-mode.vala:40
 msgid "Black & White"
 msgstr "黑白"
 
@@ -1478,53 +1141,108 @@ msgstr "高手"
 msgid "Beginner"
 msgstr "新手"
 
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:65
-msgid "Game Select"
-msgstr "游戏选择"
+#: src/platforms/atari-7800/atari-7800-controls.vala:7
+msgid "Pro-Line Joystick"
+msgstr "Pro-Line 摇杆"
 
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:69
-msgid "Game Reset"
-msgstr "游戏重置"
+#: src/platforms/atari-7800/atari-7800-controls.vala:20
+#: src/platforms/sg-1000/sg-1000-controls.vala:20
+msgid "Left Button"
+msgstr "左按钮"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:18
-#: src/platforms/game-gear/game-gear-controls.vala:16
-#: src/platforms/sg-1000/sg-1000-controls.vala:18
-msgid "One"
-msgstr "玩家一"
+#: src/platforms/atari-7800/atari-7800-controls.vala:21
+#: src/platforms/sg-1000/sg-1000-controls.vala:21
+msgid "Right Button"
+msgstr "右按钮"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:19
-#: src/platforms/game-gear/game-gear-controls.vala:17
-#: src/platforms/master-system/master-system-controls.vala:19
-#: src/platforms/sg-1000/sg-1000-controls.vala:19
-msgid "Two"
-msgstr "玩家二"
-
-#. lightgun
 #: src/platforms/atari-7800/atari-7800-controls.vala:47
+#: src/platforms/atari-7800/atari-7800-controls.vala:52
 msgid "Light Gun"
 msgstr "光线枪"
 
-#: src/platforms/atari-7800/atari-7800-controls.vala:62
+#: src/platforms/atari-7800/atari-7800-controls.vala:75
+#: src/platforms/master-system/master-system-controls.vala:73
+#: src/platforms/sg-1000/sg-1000-controls.vala:49
+msgid "Pause Button"
+msgstr "暂停按钮"
+
+#: src/platforms/atari-7800/atari-7800-controls.vala:79
+#: src/platforms/pc-engine/pc-engine-controls.vala:27
+#: src/platforms/pc-engine/pc-engine-controls.vala:83
+#: src/platforms/playstation/playstation-controls.vala:42
+#: src/platforms/playstation/playstation-controls.vala:121
+msgid "Select Button"
+msgstr "选择按钮"
+
+#: src/platforms/atari-7800/atari-7800-controls.vala:83
+msgid "Reset Button"
+msgstr "重置按钮"
+
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:20
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:68
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:116
-#: src/platforms/master-system/master-system-controls.vala:48
-#: src/platforms/master-system/master-system-runner-delegate.vala:41
-#: src/platforms/sg-1000/sg-1000-controls.vala:48
-#: src/platforms/sg-1000/sg-1000-runner-delegate.vala:7
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:26
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:81
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:136
 msgid "Pause"
 msgstr "暂停"
 
+#: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
+#: src/widgets/reset-switch-row.vala:12
+msgid "Reset"
+msgstr "重置"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:10
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:65
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:120
+msgid "Joypad"
+msgstr "游戏手柄"
+
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:18
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:66
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:114
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:73
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:128
+#: src/platforms/game-boy/game-boy-controls.vala:18
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:18
+#: src/platforms/nes/nes-controls.vala:22
+#: src/platforms/nes/nes-controls.vala:68
+#: src/platforms/nes/nes-controls.vala:128
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:95
+#: src/platforms/super-nes/super-nes-controls.vala:22
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
+#: src/platforms/wonderswan/wonderswan-controls.vala:28
+#: src/platforms/wonderswan/wonderswan-controls.vala:92
+msgid "A Button"
+msgstr "A 按钮"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:19
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:74
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:129
+#: src/platforms/game-boy/game-boy-controls.vala:19
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:21
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:19
+#: src/platforms/nes/nes-controls.vala:23
+#: src/platforms/nes/nes-controls.vala:69
+#: src/platforms/nes/nes-controls.vala:129
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:96
+#: src/platforms/super-nes/super-nes-controls.vala:23
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:29
+#: src/platforms/wonderswan/wonderswan-controls.vala:29
+#: src/platforms/wonderswan/wonderswan-controls.vala:93
+msgid "B Button"
+msgstr "B 按钮"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:24
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:79
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:134
 msgid "Option 1"
 msgstr "选项 1"
 
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:19
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:67
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:115
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:25
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:80
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:135
 msgid "Option 2"
 msgstr "选项 2"
 
@@ -1676,45 +1394,43 @@ msgstr "密码"
 msgid "Invalid password"
 msgstr "无效密码"
 
+#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
+msgid "Palette"
+msgstr "色板"
+
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:82
 msgid "Custom"
 msgstr "自定义"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:97
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:108
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:95
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:106
 #, c-format
 msgid "%s (Default)"
 msgstr "%s（默认）"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:118
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:116
 msgid "Special (Game Boy Color)"
 msgstr "特殊（Game Boy Color）"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:131
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:129
 #, c-format
 msgid "Special (Super Game Boy, %d-%c)"
 msgstr "特殊（Super Game Boy，%d-%c）"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:292
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:295
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:290
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:293
 #, c-format
 msgid "%s (Copy)"
 msgstr "%s（副本）"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:334
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:328
 #, c-format
 msgid "Delete “%s”?"
 msgstr "删除“%s”吗？"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:335
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:329
 msgid "Deleted palettes cannot be restored"
 msgstr "已删除的色板无法恢复"
-
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:339
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
-#: src/snapshot/snapshot-row.ui:106
-msgid "_Delete"
-msgstr "删除(_D)"
 
 #: src/platforms/game-boy/palette/game-boy-palette-row.ui:62
 msgid "_Edit"
@@ -1724,10 +1440,14 @@ msgstr "编辑(_E)"
 msgid "_Duplicate"
 msgstr "再制(_D)"
 
+#: src/platforms/game-boy/game-boy-properties.ui:12
+msgid "Model"
+msgstr "型号"
+
 #: src/platforms/game-boy/game-boy-properties.ui:16
 #: src/platforms/master-system/master-system-properties.ui:18
-msgid "Requires reset"
-msgstr "需要重置"
+msgid "Requires restart"
+msgstr "需要重启"
 
 #: src/platforms/game-boy/game-boy-properties.ui:33
 msgid "_Palette"
@@ -1737,6 +1457,24 @@ msgstr "色板(_P)"
 msgid "_Enable Border"
 msgstr "启用边框(_E)"
 
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:26
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:44
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:29
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:103
+#: src/platforms/super-nes/super-nes-controls.vala:30
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:34
+msgid "L Button"
+msgstr "L 按钮"
+
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:27
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:45
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:30
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:104
+#: src/platforms/super-nes/super-nes-controls.vala:31
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:35
+msgid "R Button"
+msgstr "R 按钮"
+
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
 msgid "Backlight"
 msgstr "背光"
@@ -1745,76 +1483,142 @@ msgstr "背光"
 msgid "Simulate a newer backlit Game Boy Advance model"
 msgstr "模拟新的背光 Game Boy Advance 型号"
 
-#. 2 button controller
-#: src/platforms/master-system/master-system-controls.vala:7
-#: src/platforms/nes/nes-controls.vala:7
-#: src/platforms/pc-engine/pc-engine-controls.vala:8
-#: src/platforms/playstation/playstation-controls.vala:7
-#: src/platforms/sg-1000/sg-1000-controls.vala:7
-#: src/platforms/super-nes/super-nes-controls.vala:7
-msgid "Pad"
-msgstr "手柄"
+#: src/platforms/game-gear/game-gear-controls.vala:10
+#: src/platforms/master-system/master-system-controls.vala:12
+#: src/platforms/mega-drive/mega-drive-controls.vala:12
+#: src/platforms/mega-drive/mega-drive-controls.vala:66
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:15
+msgid "Directional Button"
+msgstr "十字键"
 
-#: src/platforms/master-system/master-system-controls.vala:18
-msgid "One / Start"
-msgstr "玩家一/开始"
+#: src/platforms/game-gear/game-gear-controls.vala:24
+#: src/platforms/mega-drive/mega-drive-controls.vala:27
+#: src/platforms/mega-drive/mega-drive-controls.vala:89
+#: src/platforms/playstation/playstation-controls.vala:43
+#: src/platforms/playstation/playstation-controls.vala:122
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:43
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:127
+#: src/platforms/wonderswan/wonderswan-controls.vala:34
+#: src/platforms/wonderswan/wonderswan-controls.vala:98
+msgid "Start Button"
+msgstr "启动按钮"
 
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:18
-msgid "Option"
-msgstr "选项"
-
-#. Zapper
-#: src/platforms/nes/nes-controls.vala:53
-msgid "Zapper"
+#: src/platforms/master-system/master-system-controls.vala:47
+#: src/platforms/master-system/master-system-controls.vala:52
+msgid "Light Phaser"
 msgstr "光线枪"
 
-#: src/platforms/nes/nes-controls.vala:64
-msgid "Button"
-msgstr "按钮"
+#: src/platforms/master-system/master-system-properties.ui:11
+msgid "FM Audio"
+msgstr "FM 音频"
 
-#. global
-#: src/platforms/nes/nes-controls.vala:85
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:63
-#: src/platforms/wonderswan/wonderswan-controls.vala:104
-msgid "Shortcuts"
-msgstr "快捷键"
+#: src/platforms/mega-drive/mega-drive-controls.vala:20
+#: src/platforms/mega-drive/mega-drive-controls.vala:74
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:23
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:104
+msgid "Button A"
+msgstr "按钮 A"
 
-#: src/platforms/nes/nes-controls.vala:86
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:69
+#: src/platforms/mega-drive/mega-drive-controls.vala:21
+#: src/platforms/mega-drive/mega-drive-controls.vala:75
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:24
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:105
+msgid "Button B"
+msgstr "按钮 B"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:22
+#: src/platforms/mega-drive/mega-drive-controls.vala:76
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:25
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:106
+msgid "Button C"
+msgstr "按钮 C"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:57
+msgid "Control Pad (6-Button)"
+msgstr "控制手柄（6 按钮）"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:81
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:30
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:111
+msgid "Button X"
+msgstr "按钮 X"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:82
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:31
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:112
+msgid "Button Y"
+msgstr "按钮 Y"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:83
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:32
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:113
+msgid "Button Z"
+msgstr "按钮 Z"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:88
+msgid "Mode Button"
+msgstr "模式按钮"
+
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:24
+msgid "Option Button"
+msgstr "选项按钮"
+
+#: src/platforms/nes/nes-controls.vala:9 src/platforms/nes/nes-controls.vala:55
+msgid "NES Controller"
+msgstr "NES 控制器"
+
+#: src/platforms/nes/nes-controls.vala:79
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:162
 msgid "Toggle Mic"
 msgstr "开关麦克风"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:9
+#: src/platforms/nes/nes-controls.vala:113
+msgid "NES Zapper"
+msgstr "NES 光线枪"
+
+#: src/platforms/nes/nes-controls.vala:139
+msgid "Zapper"
+msgstr "光线枪"
+
+#: src/platforms/nes/nes-controls.vala:175
+msgid "Arkanoid Controller"
+msgstr "Arkanoid 控制器"
+
+#: src/platforms/nes/nes-controls.vala:180
+msgid "Paddle"
+msgstr "拨杆"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:8
+msgid "Nintendo 64 Controller"
+msgstr "任天堂 64 控制器"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:15
 msgid "Control Stick"
 msgstr "摇杆"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:26
-msgid "C (Up)"
-msgstr "C（上）"
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:36
+msgid "Up C Button"
+msgstr "上 C 按钮"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:27
-msgid "C (Down)"
-msgstr "C（下）"
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:37
+msgid "Down C Button"
+msgstr "下 C 按钮"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:28
-msgid "C (Left)"
-msgstr "C（左）"
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:38
+msgid "Left C Button"
+msgstr "左 C 按钮"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:29
-msgid "C (Right)"
-msgstr "C（右）"
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:39
+msgid "Right C Button"
+msgstr "右 C 按钮"
 
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:32
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:23
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:23
-msgid "Z"
-msgstr "Z"
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:46
+msgid "Z Button"
+msgstr "Z 按钮"
 
-#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/preferences-controller-row.vala:55
-#: src/controller-manager.vala:41
-msgid "None"
-msgstr "无"
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:92
+msgid "C Buttons"
+msgstr "C 按钮"
 
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:34
 msgid "Controller Pak"
@@ -1828,13 +1632,25 @@ msgstr "震动包"
 msgid "Accessories"
 msgstr "附件"
 
-#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
-#: src/preferences/preferences-controller-row.vala:21
-#, c-format
-msgid "Player %u"
-msgstr "玩家 %u"
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:97
+#: src/platforms/super-nes/super-nes-controls.vala:24
+msgid "X Button"
+msgstr "X 按钮"
 
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:65
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:24
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:98
+#: src/platforms/super-nes/super-nes-controls.vala:25
+msgid "Y Button"
+msgstr "Y 按钮"
+
+#. global
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:155
+#: src/platforms/wonderswan/wonderswan-controls.vala:138
+msgid "Shortcuts"
+msgstr "快捷键"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:158
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:45
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:43
 msgid "Swap Screens"
@@ -1877,6 +1693,10 @@ msgstr "翻转"
 msgid "Change Screen"
 msgstr "更改屏幕"
 
+#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
+msgid "Original DS Colors"
+msgstr "原始 DS 颜色"
+
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
 msgid "Desaturate colors to emulate the original Nintendo DS screens"
 msgstr "降低颜色饱和度以仿真原始任天堂 DS 屏幕"
@@ -1891,68 +1711,178 @@ msgstr "底部屏幕"
 msgid "Top Screen"
 msgstr "顶部屏幕"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:19
+#. 2 button controller
+#: src/platforms/pc-engine/pc-engine-controls.vala:8
+msgid "Turbo Pad"
+msgstr "连发手柄"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:13
 #: src/platforms/pc-engine/pc-engine-controls.vala:65
-msgid "I"
-msgstr "I"
+msgid "Direction Key"
+msgstr "十字键"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:20
-#: src/platforms/pc-engine/pc-engine-controls.vala:66
-msgid "II"
-msgstr "II"
+#: src/platforms/pc-engine/pc-engine-controls.vala:21
+#: src/platforms/pc-engine/pc-engine-controls.vala:73
+msgid "Button I"
+msgstr "按钮 I"
 
-#. 6 button controller
-#: src/platforms/pc-engine/pc-engine-controls.vala:54
-msgid "6 Button Pad"
-msgstr "6 按钮手柄"
+#: src/platforms/pc-engine/pc-engine-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:74
+msgid "Button II"
+msgstr "按钮 II"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:67
-msgid "III"
-msgstr "III"
+#: src/platforms/pc-engine/pc-engine-controls.vala:28
+#: src/platforms/pc-engine/pc-engine-controls.vala:84
+msgid "Run Button"
+msgstr "运行按钮"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:68
-msgid "IV"
-msgstr "IV"
+#: src/platforms/pc-engine/pc-engine-controls.vala:58
+msgid "Arcade Pad 6"
+msgstr "Arcade 手柄 6"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:69
-msgid "V"
-msgstr "V"
+#: src/platforms/pc-engine/pc-engine-controls.vala:75
+msgid "Button III"
+msgstr "按钮 III"
 
-#: src/platforms/pc-engine/pc-engine-controls.vala:70
-msgid "VI"
-msgstr "VI"
+#: src/platforms/pc-engine/pc-engine-controls.vala:76
+msgid "Button IV"
+msgstr "按钮 IV"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:12
-#: src/platforms/playstation/playstation-runner-delegate.vala:33
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:12
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:33
+#: src/platforms/pc-engine/pc-engine-controls.vala:77
+msgid "Button V"
+msgstr "按钮 V"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:78
+msgid "Button VI"
+msgstr "按钮 VI"
+
+#: src/platforms/pc-engine/pc-engine-properties.ui:11
+msgid "Use 6 Button Controller"
+msgstr "使用 6 按钮控制器"
+
+#: src/platforms/playstation/playstation-controls.vala:7
+msgid "PlayStation Controller"
+msgstr "PlayStation 控制器"
+
+#: src/platforms/playstation/playstation-controls.vala:14
+#: src/platforms/playstation/playstation-controls.vala:93
+msgid "Directional Buttons"
+msgstr "十字键"
+
+#. Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:23
+#: src/platforms/playstation/playstation-controls.vala:102
+msgid "@PS_TRIANGLE@ Button"
+msgstr "@PS_TRIANGLE@ 按钮"
+
+#. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:25
+#: src/platforms/playstation/playstation-controls.vala:104
+msgid "@PS_SQUARE@ Button"
+msgstr "@PS_SQUARE@ 按钮"
+
+#. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:27
+#: src/platforms/playstation/playstation-controls.vala:106
+msgid "@PS_CIRCLE@ Button"
+msgstr "@PS_CIRCLE@ 按钮"
+
+#. Translators: @PS_X@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:29
+#: src/platforms/playstation/playstation-controls.vala:108
+msgid "@PS_X@ Button"
+msgstr "@PS_X@ 按钮"
+
+#: src/platforms/playstation/playstation-controls.vala:34
+#: src/platforms/playstation/playstation-controls.vala:113
+msgid "L1 Button"
+msgstr "L1 按钮"
+
+#: src/platforms/playstation/playstation-controls.vala:35
+#: src/platforms/playstation/playstation-controls.vala:114
+msgid "L2 Button"
+msgstr "L2 按钮"
+
+#: src/platforms/playstation/playstation-controls.vala:36
+#: src/platforms/playstation/playstation-controls.vala:115
+msgid "R1 Button"
+msgstr "R1 按钮"
+
+#: src/platforms/playstation/playstation-controls.vala:37
+#: src/platforms/playstation/playstation-controls.vala:116
+msgid "R2 Button"
+msgstr "R2 按钮"
+
+#: src/platforms/playstation/playstation-controls.vala:83
+msgid "DualShock"
+msgstr "DualShock"
+
+#: src/platforms/playstation/playstation-controls.vala:135
+msgid "L3 Button"
+msgstr "L3 按钮"
+
+#: src/platforms/playstation/playstation-controls.vala:136
+msgid "R3 Button"
+msgstr "R3 按钮"
+
+#: src/platforms/playstation/playstation-properties.ui:12
+msgid "Analog Mode"
+msgstr "模拟模式"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:67
+#: src/platforms/playstation/playstation-runner-delegate.vala:88
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:56
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:77
 #, c-format
 msgid "Disc %u"
 msgstr "光盘 %u"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:14
-#: src/platforms/playstation/playstation-runner-delegate.vala:35
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:14
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:35
+#: src/platforms/playstation/playstation-runner-delegate.vala:69
+#: src/platforms/playstation/playstation-runner-delegate.vala:90
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:58
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:79
 msgid "Switch Disc"
 msgstr "切换光盘"
 
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:20
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:20
-msgid "C"
-msgstr "C"
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:37
+msgid "Button L"
+msgstr "按钮 L"
 
-#: src/platforms/sega-genesis/sega-genesis-controls.vala:25
-msgid "Mode"
-msgstr "模式"
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:38
+msgid "Button R"
+msgstr "按钮 R"
 
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:8
-msgid "Left D-pad"
-msgstr "左十字键"
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:81
+msgid "3D Control Pad"
+msgstr "3D 控制手柄"
 
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:16
-msgid "Right D-pad"
-msgstr "右十字键"
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:90
+msgid "3D Directional Pad"
+msgstr "3D 十字键"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:117
+msgid "Left Trigger"
+msgstr "左扳机"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:121
+msgid "Right Trigger"
+msgstr "右扳机"
+
+#: src/platforms/sg-1000/sg-1000-controls.vala:7
+msgid "SG-1000 Joystick"
+msgstr "SG-1000 摇杆"
+
+#: src/platforms/super-nes/super-nes-controls.vala:7
+msgid "Super NES Controller"
+msgstr "超级任天堂控制器"
+
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:12
+msgid "Left Control Pad"
+msgstr "左控制手柄"
+
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:20
+msgid "Right Control Pad"
+msgstr "右控制手柄"
 
 #: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:8
 #: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:10
@@ -1979,49 +1909,62 @@ msgstr "红色和蓝色"
 msgid "Red & Cyan"
 msgstr "红色和青色"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:8
-#: src/platforms/wonderswan/wonderswan-controls.vala:54
-msgid "X1"
-msgstr "X1"
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
+msgid "Gray Colors"
+msgstr "灰度颜色"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:9
-#: src/platforms/wonderswan/wonderswan-controls.vala:55
-msgid "X2"
-msgstr "X2"
-
-#: src/platforms/wonderswan/wonderswan-controls.vala:10
-#: src/platforms/wonderswan/wonderswan-controls.vala:56
-msgid "X3"
-msgstr "X3"
-
-#: src/platforms/wonderswan/wonderswan-controls.vala:11
-#: src/platforms/wonderswan/wonderswan-controls.vala:57
-msgid "X4"
-msgstr "X4"
+#: src/platforms/wonderswan/wonderswan-controls.vala:6
+msgid "WonderSwan (Landscape)"
+msgstr "神奇天鹅（横向）"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:12
-#: src/platforms/wonderswan/wonderswan-controls.vala:58
-msgid "Y1"
-msgstr "Y1"
+#: src/platforms/wonderswan/wonderswan-controls.vala:76
+msgid "X1 Button"
+msgstr "X1 按钮"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:13
-#: src/platforms/wonderswan/wonderswan-controls.vala:59
-msgid "Y2"
-msgstr "Y2"
+#: src/platforms/wonderswan/wonderswan-controls.vala:77
+msgid "X2 Button"
+msgstr "X2 按钮"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:14
-#: src/platforms/wonderswan/wonderswan-controls.vala:60
-msgid "Y3"
-msgstr "Y3"
+#: src/platforms/wonderswan/wonderswan-controls.vala:78
+msgid "X3 Button"
+msgstr "X3 按钮"
 
 #: src/platforms/wonderswan/wonderswan-controls.vala:15
-#: src/platforms/wonderswan/wonderswan-controls.vala:61
-msgid "Y4"
-msgstr "Y4"
+#: src/platforms/wonderswan/wonderswan-controls.vala:79
+msgid "X4 Button"
+msgstr "X4 按钮"
 
-#: src/platforms/wonderswan/wonderswan-controls.vala:105
-msgid "Rotate"
-msgstr "旋转"
+#: src/platforms/wonderswan/wonderswan-controls.vala:20
+#: src/platforms/wonderswan/wonderswan-controls.vala:84
+msgid "Y1 Button"
+msgstr "Y1 按钮"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:21
+#: src/platforms/wonderswan/wonderswan-controls.vala:85
+msgid "Y2 Button"
+msgstr "Y2 按钮"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:22
+#: src/platforms/wonderswan/wonderswan-controls.vala:86
+msgid "Y3 Button"
+msgstr "Y3 按钮"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:23
+#: src/platforms/wonderswan/wonderswan-controls.vala:87
+msgid "Y4 Button"
+msgstr "Y4 按钮"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:69
+msgid "WonderSwan (Portrait)"
+msgstr "神奇天鹅（纵向）"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:141
+msgid "Rotate Screen"
+msgstr "旋转屏幕"
 
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
 msgid "Rotate to Landscape"
@@ -2031,125 +1974,240 @@ msgstr "旋转为横向"
 msgid "Rotate to Portrait"
 msgstr "旋转为竖向"
 
-#: src/platforms/platform-register.vala:101
-msgid "Atari Lynx"
-msgstr "雅达利 Lynx"
-
 #. translators: "NES" is known as "Famicom" in eastern Asia. This string
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:201
+#: src/platforms/platform-register.vala:220
 msgid "nes"
 msgstr "famicom"
 
-#. translators: "TurboGrafx-16" is known as "PC Engine" in eastern Asia
-#. and France. This string must be *exactly* "turbografx-16" or
-#. "pc-engine" depending on which name you use elsewhere. This string
-#. selects an icon and only those two values are allowed.
-#: src/platforms/platform-register.vala:249
-msgid "turbografx-16"
-msgstr "pc-engine"
-
-#: src/platforms/platform-register.vala:288
-msgid "Sega Saturn"
-msgstr "世嘉土星"
-
-#: src/preferences/preferences-controller-row.vala:54
+#: src/preferences/preferences-controller-row.vala:57
 msgid "Auto"
 msgstr "自动"
 
-#: src/preferences/preferences-controller-row.vala:56
-#: src/controller-manager.vala:43
-msgid "Keyboard"
-msgstr "键盘"
-
 #: src/preferences/preferences-dialog.ui:6
-#: src/preferences/preferences-dialog.ui:15
+#: src/preferences/preferences-dialog.ui:26
+#: src/properties/properties-preferences-page.ui:11
 msgid "Preferences"
 msgstr "首选项"
 
-#: src/preferences/preferences-dialog.ui:50
+#: src/preferences/preferences-dialog.ui:57
 msgid "General"
 msgstr "常规"
 
-#: src/preferences/preferences-dialog.ui:60
+#: src/preferences/preferences-dialog.ui:67
+#: src/preferences/preferences-input-page.ui:10
 msgid "Input"
 msgstr "输入"
 
-#: src/preferences/preferences-dialog.ui:70
+#: src/preferences/preferences-dialog.ui:77
 msgid "Firmware"
 msgstr "固件"
 
-#: src/preferences/preferences-firmware-page.ui:19
+#: src/preferences/preferences-firmware-page.ui:15
+msgid "Drop Firmware to Install"
+msgstr "拖放固件以安装"
+
+#: src/preferences/preferences-firmware-page.ui:29
 msgid "_Install Firmware"
 msgstr "安装固件(_I)"
 
-#: src/preferences/preferences-firmware-page.vala:29
+#: src/preferences/preferences-firmware-page.vala:28
 msgid "Installed"
 msgstr "已安装"
 
-#: src/preferences/preferences-firmware-page.vala:33
+#: src/preferences/preferences-firmware-page.vala:32
 msgid "Missing"
 msgstr "缺失"
 
-#: src/preferences/preferences-firmware-page.vala:111
+#: src/preferences/preferences-firmware-page.vala:99
 msgid "Select Firmware"
 msgstr "选择固件"
 
-#: src/preferences/preferences-firmware-page.vala:155
-msgid "Already installed"
-msgstr "已经安装"
-
-#: src/preferences/preferences-firmware-page.vala:179
+#: src/preferences/preferences-firmware-page.vala:173
 msgid "Not a firmware"
 msgstr "不是固件"
 
-#: src/preferences/preferences-general-page.ui:18
+#: src/preferences/preferences-firmware-page.vala:176
+msgid "Replaced existing firmware"
+msgstr "替换现有固件"
+
+#: src/preferences/preferences-general-page.ui:23
 msgid "Library Folder"
 msgstr "游戏库文件夹"
 
-#: src/preferences/preferences-general-page.ui:20
+#: src/preferences/preferences-general-page.ui:25
 msgid "Browse…"
 msgstr "浏览…"
 
 #: src/preferences/preferences-general-page.ui:42
+msgid "Show Empty Platforms"
+msgstr "显示空平台"
+
+#: src/preferences/preferences-general-page.ui:50
+#: src/properties/properties-preferences-page.ui:43
 msgid "Game"
 msgstr "游戏"
 
-#: src/preferences/preferences-general-page.ui:57
+#: src/preferences/preferences-general-page.ui:53
+msgid "Pause When Inactive"
+msgstr "不活动时暂停"
+
+#: src/preferences/preferences-general-page.ui:59
+#: src/properties/properties-preferences-page.ui:46
+msgid "Load State on Startup"
+msgstr "启动时加载状态"
+
+#: src/preferences/preferences-general-page.ui:65
 msgid "Automatic Saving"
 msgstr "自动保存"
 
-#: src/preferences/preferences-general-page.ui:58
-msgid "Take a snapshot every 5 minutes while the game is running."
-msgstr "在游戏运行时每 5 分钟建立一次快照。"
-
 #: src/preferences/preferences-general-page.ui:66
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "在游戏运行时每 5 分钟建立一次快照"
+
+#: src/preferences/preferences-general-page.ui:74
+#: src/properties/properties-preferences-page.ui:56
 msgid "Video"
 msgstr "视频"
 
-#: src/preferences/preferences-general-page.ui:69
+#: src/preferences/preferences-general-page.ui:77
 msgid "Filter"
 msgstr "滤镜"
 
-#: src/preferences/preferences-general-page.vala:63
+#: src/preferences/preferences-general-page.ui:106
+msgid "_Enable CRT"
+msgstr "启用 CRT(_E)"
+
+#: src/preferences/preferences-general-page.ui:109
+msgid "Simulate a CRT screen for TV consoles"
+msgstr "为电视主机模拟 CRT 屏幕"
+
+#: src/preferences/preferences-general-page.ui:117
+#: src/properties/properties-preferences-page.ui:93
+msgid "Accessibility"
+msgstr "无障碍"
+
+#: src/preferences/preferences-general-page.ui:120
+#: src/properties/properties-preferences-page.ui:96
+msgid "_Blend Frames"
+msgstr "混合帧(_B)"
+
+#: src/preferences/preferences-general-page.ui:122
+#: src/properties/properties-preferences-page.ui:98
+msgid "Simulate screen ghosting to reduce flicker"
+msgstr "模拟屏幕重影以减少闪烁"
+
+#: src/preferences/preferences-general-page.vala:58
 #: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "选择游戏库文件夹"
 
-#: src/preferences/preferences-general-page.vala:75
+#: src/preferences/preferences-general-page.vala:70
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "选择游戏库文件夹失败：%s"
 
-#: src/preferences/preferences-input-page.ui:24
+#: src/preferences/preferences-input-page.ui:21
+msgid "Controllers"
+msgstr "控制器"
+
+#: src/preferences/preferences-input-page.ui:26
+#: src/welcome/welcome-gamepads-page.ui:12
+msgid "Gamepads"
+msgstr "游戏手柄"
+
+#: src/preferences/preferences-input-page.ui:47
 msgid "No Gamepads"
 msgstr "无游戏手柄"
+
+#: src/preferences/preferences-input-page.ui:67
+msgid "On-Screen Gamepad"
+msgstr "屏显游戏手柄"
+
+#: src/preferences/preferences-input-page.ui:73
+msgid "Haptic Feedback"
+msgstr "触觉反馈"
 
 #: src/preferences/preferences-input-page.vala:18
 msgid "Connected"
 msgstr "已连接"
+
+#: src/properties/properties-dialog.ui:6
+#: src/properties/properties-main-page.ui:6
+msgid "Properties"
+msgstr "属性"
+
+#: src/properties/properties-main-page.ui:53
+msgid "Remove Custom Cover"
+msgstr "移除自定义封面"
+
+#: src/properties/properties-main-page.ui:73
+msgid "Set Custom Cover…"
+msgstr "设置自定义封面…"
+
+#: src/properties/properties-main-page.ui:110
+msgid "Edit Title…"
+msgstr "编辑标题…"
+
+#: src/properties/properties-main-page.ui:144
+msgid "_Controls"
+msgstr "控制(_C)"
+
+#: src/properties/properties-main-page.vala:51
+msgid "Edit Title"
+msgstr "编辑标题"
+
+#: src/properties/properties-main-page.vala:52
+msgid "Enter a new title for this game"
+msgstr "为该游戏输入新标题"
+
+#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.ui:103
+#: src/snapshot/snapshot-row.vala:40
+msgid "_Rename"
+msgstr "重命名(_R)"
+
+#: src/properties/properties-main-page.vala:66
+#: src/snapshot/snapshot-row.vala:49
+msgid "Enter Name"
+msgstr "输入名称"
+
+#: src/properties/properties-main-page.vala:72
+msgid "Reset title"
+msgstr "重置标题"
+
+#: src/properties/properties-main-page.vala:111
+#, c-format
+msgid "Failed to rename game: %s"
+msgstr "重命名游戏失败：%s"
+
+#: src/properties/properties-main-page.vala:122
+msgid "Select Cover"
+msgstr "选择封面"
+
+#: src/properties/properties-main-page.vala:127
+msgid "Image Files"
+msgstr "图像文件"
+
+#: src/properties/properties-main-page.vala:151
+#, c-format
+msgid "Failed to set custom cover: %s"
+msgstr "设置自定义封面失败：%s"
+
+#: src/properties/properties-main-page.vala:163
+#, c-format
+msgid "Failed to remove custom cover: %s"
+msgstr "移除自定义封面失败：%s"
+
+#: src/properties/properties-preferences-page.ui:59
+msgid "_Filter"
+msgstr "滤镜(_F)"
+
+#: src/properties/properties-preferences-page.vala:27
+#, c-format
+msgid "Change preferences for %s"
+msgstr "更改 %s 的首选项"
 
 #: src/snapshot/snapshot-list.ui:16
 msgid "Close"
@@ -2171,49 +2229,77 @@ msgstr "保存快照以开始"
 msgid "_New Snapshot"
 msgstr "新建快照(_N)"
 
-#: src/snapshot/snapshot-manager.vala:199
-#: src/snapshot/snapshot-manager.vala:231
+#: src/snapshot/snapshot-manager.vala:208 src/snapshot/snapshot-row.vala:94
+msgid "Autosave"
+msgstr "自动保存"
+
+#: src/snapshot/snapshot-manager.vala:226
+#: src/snapshot/snapshot-manager.vala:258
 #, c-format
 msgid "New Snapshot %s"
 msgstr "新建快照 %s"
 
-#: src/snapshot/snapshot-row.ui:85
+#: src/snapshot/snapshot-row.ui:86
 msgid "More"
 msgstr "更多"
 
-#: src/snapshot/snapshot-row.vala:31
+#: src/snapshot/snapshot-row.vala:33
 msgid "Enter a name for this snapshot"
 msgstr "为该快照输入名称"
 
-#: src/snapshot/snapshot-row.vala:33
+#: src/snapshot/snapshot-row.vala:35
 #, c-format
 msgid "Enter new name for %s"
 msgstr "为 %s 输入新名称"
 
-#: src/snapshot/snapshot-row.vala:35
+#: src/snapshot/snapshot-row.vala:37
 msgid "Rename"
 msgstr "重命名"
 
-#: src/snapshot/snapshot-row.vala:108
-msgid "This snapshot is incompatible"
-msgstr "不兼容此快照"
+#: src/snapshot/snapshot-row.vala:111
+msgid "This snapshot was created with a different core"
+msgstr "此快照是用不同核心创建的"
+
+#: src/snapshot/snapshot-row.vala:114
+msgid "This snapshot was created with an older core version"
+msgstr "此快照是用旧版本核心创建的"
+
+#: src/snapshot/snapshot-row.vala:117
+msgid "This snapshot was created with different firmware"
+msgstr "此快照是用不同固件创建的"
+
+#: src/snapshot/snapshot-row.vala:122
+msgid "Different core"
+msgstr "不同核心"
+
+#: src/snapshot/snapshot-row.vala:124
+msgid "Older core version"
+msgstr "旧版本核心"
+
+#: src/snapshot/snapshot-row.vala:126
+msgid "Different firmware"
+msgstr "不同固件"
+
+#: src/snapshot/snapshot-row.vala:130
+msgid "This snapshot is incompatible:"
+msgstr "不兼容此快照："
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:126
+#: src/snapshot/snapshot-row.vala:159
 #, no-c-format
 msgid "%X"
 msgstr "%-H:%M:%S"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:132
+#: src/snapshot/snapshot-row.vala:165
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "昨天 %-H:%M:%S"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:138
+#: src/snapshot/snapshot-row.vala:171
 #, no-c-format
 msgid "%a %X"
 msgstr "%A %-H:%M:%S"
@@ -2221,7 +2307,7 @@ msgstr "%A %-H:%M:%S"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:145
+#: src/snapshot/snapshot-row.vala:178
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-m月%-e日 %-H:%M:%S"
@@ -2229,38 +2315,42 @@ msgstr "%-m月%-e日 %-H:%M:%S"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:152
+#: src/snapshot/snapshot-row.vala:185
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%Y年%-m月%-e日 %-H:%M:%S"
 
-#: src/video-filter/tv-mode.vala:36
-msgid "S-Video"
-msgstr "S-端子"
+#: src/utils/input-direction.vala:41
+msgid "Up"
+msgstr "上"
 
-#: src/video-filter/tv-mode.vala:38
-msgid "Composite"
-msgstr "合成"
+#: src/utils/input-direction.vala:43
+msgid "Down"
+msgstr "下"
 
-#: src/video-filter/video-filter-model.vala:22
+#: src/video-filter/video-filter-model.vala:30
+msgid "Use Default"
+msgstr "使用默认值"
+
+#: src/video-filter/video-filter-model.vala:32
 msgid "Anti-Aliased"
 msgstr "抗锯齿"
 
-#: src/video-filter/video-filter-model.vala:23
+#: src/video-filter/video-filter-model.vala:33
 msgid "Sharp"
 msgstr "锐利"
 
-#: src/video-filter/video-filter-model.vala:24
+#: src/video-filter/video-filter-model.vala:34
 msgid "Blurry"
 msgstr "模糊"
 
-#: src/video-filter/video-filter-model.vala:25
+#: src/video-filter/video-filter-model.vala:35
 msgid "Smooth"
 msgstr "平滑"
 
-#: src/video-filter/video-filter-model.vala:26
-msgid "Faithful"
-msgstr "忠实"
+#: src/video-filter/video-filter-model.vala:36
+msgid "Accurate"
+msgstr "精确"
 
 #: src/welcome/welcome-dialog.ui:22
 msgid "Previous"
@@ -2340,63 +2430,459 @@ msgstr "显示高分榜的当前版本"
 msgid "[FILE…]"
 msgstr "[文件…]"
 
-#: src/application.vala:168 src/application.vala:258
+#: src/application.vala:170 src/application.vala:260
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "打开文件失败：%s"
 
-#: src/application.vala:200
+#: src/application.vala:202
 msgid "Open Game"
 msgstr "打开游戏"
 
-#: src/application.vala:304
+#: src/application.vala:306
 msgid "_Add Files"
 msgstr "添加文件(_A)"
 
-#: src/application.vala:377
+#: src/application.vala:392
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:383
+#: src/application.vala:398
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
 "Damned <damnedlies@163.com>, 2020.\n"
 "Dingzhong Chen <wsxy162@gmail.com>, 2020.\n"
-"lumingzh <lumingzh@qq.com>, 2022-2024."
+"lumingzh <lumingzh@qq.com>, 2022-2025."
 
-#: src/application.vala:388
+#: src/application.vala:403
 msgid "_Chat"
 msgstr "聊天(_C)"
 
-#: src/application.vala:406
+#: src/application.vala:421
 #, c-format
 msgid "%s Shader"
 msgstr "%s 着色器"
 
-#: src/application.vala:421
+#: src/application.vala:436
 #, c-format
 msgid "By %s"
 msgstr "作者 %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:429
+#: src/application.vala:444
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "GBC、GBA、NDS 颜色校正着色器"
 
-#: src/controller-manager.vala:53
-#, c-format
-msgid "Auto (%s)"
-msgstr "自动（%s）"
-
-#: src/standalone-window.vala:142
+#: src/standalone-window.vala:147
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "添加游戏失败：%s"
 
-#: src/standalone-window.vala:149
+#: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Custom Palettes"
+#~ msgstr "自定义色板"
+
+#~ msgid "Lists custom palettes for use in Game Boy games."
+#~ msgstr "列出在 Game Boy 游戏中使用的自定义色板。"
+
+#~ msgid "Palette name."
+#~ msgstr "色板名称。"
+
+#~ msgid "Colors"
+#~ msgstr "颜色"
+
+#~ msgid ""
+#~ "Palette colors, either 4 for use in all layers or 12 for BG, OBJ0 and "
+#~ "OBJ1 respectively."
+#~ msgstr "色板颜色，4 种用于所有图层或者 12 种分别用于 BG、OBJ0 和 OBJ1。"
+
+#~ msgid "Determines which Game Boy model to use for this game."
+#~ msgstr "决定为该游戏使用哪个 Game Boy 型号。"
+
+#~ msgid "Determines the game's palette."
+#~ msgstr "决定该游戏的调色板。"
+
+#~ msgid "Super Game Boy border"
+#~ msgstr "Super Game Boy 边框"
+
+#~ msgid "Determines whether to show SGB border (only in SGB and SGB2 modes)"
+#~ msgstr "决定是否显示 SGB 边框（仅在 SGB 和 SGB2 模式中）"
+
+#~ msgid "Whether to enable FM audio"
+#~ msgstr "是否启用 FM 音频"
+
+#~ msgid "Pak 1"
+#~ msgstr "包 1"
+
+#~ msgid "Determines which controller accessory to use for player 1."
+#~ msgstr "决定为玩家 1 使用哪个控制器配件。"
+
+#~ msgid "Pak 2"
+#~ msgstr "包 2"
+
+#~ msgid "Determines which controller accessory to use for player 2."
+#~ msgstr "决定为玩家 2 使用哪个控制器配件。"
+
+#~ msgid "Pak 3"
+#~ msgstr "包 3"
+
+#~ msgid "Determines which controller accessory to use for player 3."
+#~ msgstr "决定为玩家 3 使用哪个控制器配件。"
+
+#~ msgid "Pak 4"
+#~ msgstr "包 4"
+
+#~ msgid "Determines which controller accessory to use for player 4."
+#~ msgstr "决定为玩家 4 使用哪个控制器配件。"
+
+#~ msgid "Determines how to present the two Nintendo DS screens."
+#~ msgstr "决定如何呈现两块 NDS 屏幕。"
+
+#~ msgid "Bottom Screen on the Left"
+#~ msgstr "底部屏幕在左侧"
+
+#~ msgid "Show bottom screen on the left in side-by-side mode."
+#~ msgstr "在并排模式中将底部屏幕显示在左侧。"
+
+#~ msgid "Show Bottom Screen"
+#~ msgstr "显示底部屏幕"
+
+#~ msgid ""
+#~ "Show bottom screen instead of the top one when using single screen mode."
+#~ msgstr "使用单屏幕模式时显示底部屏幕而不是顶部屏幕。"
+
+#~ msgid "Flipped"
+#~ msgstr "已翻转"
+
+#~ msgid "Whether to flip the screens when using book mode."
+#~ msgstr "使用书籍模式时是否翻转屏幕。"
+
+#~ msgid "Simulate colors from the original DS model"
+#~ msgstr "模拟来自原始 DS 型号的颜色"
+
+#~ msgid "Whether to use 6 button or 2 button controller"
+#~ msgstr "使用 6 按钮或 2 按钮控制器"
+
+#~ msgid "Stereo Mode"
+#~ msgstr "立体模式"
+
+#~ msgid "Determines how to present the two Virtual Boy screens."
+#~ msgstr "决定如何呈现两块 Virtual Boy 屏幕。"
+
+#~ msgid ""
+#~ "Use gray instead of red when using left only, right only or side by side "
+#~ "modes."
+#~ msgstr "使用仅左侧、仅右侧或并排模式时用灰色代替红色。"
+
+#~ msgid "Rotated"
+#~ msgstr "已旋转"
+
+#~ msgid "Whether to show the game in portrait orientation"
+#~ msgstr "是否以竖直方向显示游戏"
+
+#~ msgid "Library Directory"
+#~ msgstr "游戏库目录"
+
+#~ msgid "The directory containing the game library."
+#~ msgstr "包含游戏库的目录。"
+
+#~ msgid "Whether to show platforms with no found games in the sidebar."
+#~ msgstr "是否在侧边栏中显示未找到游戏的平台。"
+
+#~ msgid "Whether to pause the game when the window is not focused."
+#~ msgstr "当窗口失去焦点时是否暂停游戏。"
+
+#~ msgid "Whether to load the last save state when starting a game."
+#~ msgstr "启动游戏时是否加载上次保存的状态。"
+
+#~ msgid "Whether to automatically take a snapshot every few minutes."
+#~ msgstr "是否每隔几分钟自动建立快照。"
+
+#~ msgid "Video Filter"
+#~ msgstr "视频滤镜"
+
+#~ msgid "The filter used for the games."
+#~ msgstr "用于游戏的滤镜。"
+
+#~ msgid "TV Mode"
+#~ msgstr "电视模式"
+
+#~ msgid ""
+#~ "TV mode used for the Faithful filter. Every value other than 'monochrome' "
+#~ "is treated as color for PAL."
+#~ msgstr "电视模式用于忠实滤镜。每个非“单色”数值都将视为 PAL 的颜色。"
+
+#~ msgid "List of gamepads."
+#~ msgstr "游戏手柄列表。"
+
+#~ msgid ""
+#~ "Controllers for each player, as a string array. The possible values are: "
+#~ "'auto', 'none', 'keyboard' or a gamepad's guid"
+#~ msgstr ""
+#~ "用于每个玩家的控制器，为一个字符串数组。可用的值"
+#~ "为：“auto”、“none”、“keyboard”或游戏手柄的 guid"
+
+#~ msgid "Preferred Core"
+#~ msgstr "首选核心"
+
+#~ msgid ""
+#~ "The core to use for this platform. If set to \"auto\", selects the first "
+#~ "available core."
+#~ msgstr "用于该平台的核心。如果设为“auto”，将选择首个可用核心。"
+
+#~ msgid "Interframe Blending"
+#~ msgstr "帧间混合"
+
+#~ msgid "Whether to simulate screen ghosting for games that rely on it."
+#~ msgstr "是否模拟屏幕拖影以用于依赖它的游戏。"
+
+#~ msgid "Determines the gamepad's name."
+#~ msgstr "决定游戏手柄的名称"
+
+#~ msgid "Gamepad Type"
+#~ msgstr "游戏手柄类型"
+
+#~ msgid "Determines the gamepad layout and button labels."
+#~ msgstr "决定游戏手柄布局和按钮标签。"
+
+#~ msgid "Supports Mapping"
+#~ msgstr "支持映射"
+
+#~ msgid "Whether the gamepad supports mapping."
+#~ msgstr "游戏手柄是否支持映射。"
+
+#~ msgid "Lists the controls missing from this gamepad."
+#~ msgstr "列出该游戏手柄缺少的控制。"
+
+#~ msgid "Swap Select and Cancel"
+#~ msgstr "交换选择和取消"
+
+#~ msgid ""
+#~ "Swap the select and cancel buttons. For example, with an XBox layout, use "
+#~ "B as select and A as cancel"
+#~ msgstr "交换选择和取消按钮。比如使用 XBox 布局，使用 B 作为选择而 A 为取消"
+
+#~ msgid "Main window maximized"
+#~ msgstr "主窗口最大化"
+
+#~ msgid "Last maximized state for the main window."
+#~ msgstr "主窗口上次的最大化状态。"
+
+#~ msgid "Main window width"
+#~ msgstr "主窗口宽度"
+
+#~ msgid "Last width for the main window."
+#~ msgstr "主窗口上次的宽度。"
+
+#~ msgid "Main window height"
+#~ msgstr "主窗口高度"
+
+#~ msgid "Last height for the main window."
+#~ msgstr "主窗口上次的高度。"
+
+#~ msgid "Main window fullscreen"
+#~ msgstr "主窗口全屏"
+
+#~ msgid "Whether the main window is fullscreen."
+#~ msgstr "主窗口是否是全屏状态。"
+
+#~ msgid "Secondary window maximized"
+#~ msgstr "次级窗口最大化"
+
+#~ msgid "Last maximized state for secondary windows."
+#~ msgstr "次级窗口上次的最大化状态。"
+
+#~ msgid "Secondary window width"
+#~ msgstr "次级窗口宽度"
+
+#~ msgid "Last width for secondary windows."
+#~ msgstr "次级窗口上次的宽度。"
+
+#~ msgid "Secondary window height"
+#~ msgstr "次级窗口高度"
+
+#~ msgid "Last height for secondary windows."
+#~ msgstr "次级窗口上次的高度。"
+
+#~ msgid "Secondary window fullscreen"
+#~ msgstr "次级窗口全屏"
+
+#~ msgid "Whether the secondary window is fullscreen."
+#~ msgstr "次级窗口是否是全屏状态。"
+
+#~ msgid "Secondary window monitor"
+#~ msgstr "次级窗口监视器"
+
+#~ msgid "The monitor secondary windows are fullscreened on."
+#~ msgstr "次级窗口全屏显示所在的监视器。"
+
+#~ msgid "Standalone window maximized"
+#~ msgstr "独立窗口最大化"
+
+#~ msgid "Last maximized state for standalone windows."
+#~ msgstr "独立窗口上次的最大化状态。"
+
+#~ msgid "Standalone window width"
+#~ msgstr "独立窗口宽度"
+
+#~ msgid "Last width for standalone windows."
+#~ msgstr "独立窗口上次的宽度。"
+
+#~ msgid "Standalone window height"
+#~ msgstr "独立窗口高度"
+
+#~ msgid "Last height for standalone windows."
+#~ msgstr "独立窗口上次的高度。"
+
+#~ msgid "Standalone window fullscreen"
+#~ msgstr "独立窗口全屏"
+
+#~ msgid "Whether the standalone window is fullscreen."
+#~ msgstr "独立窗口是否是全屏状态。"
+
+#~ msgid "_Reset"
+#~ msgstr "重置(_R)"
+
+#~ msgid "R_eset"
+#~ msgstr "重置(_E)"
+
+#, c-format
+#~ msgid "Press the %s (%s)"
+#~ msgstr "按 %s（%s）"
+
+#, c-format
+#~ msgid "Press %s"
+#~ msgstr "按 %s"
+
+#~ msgid "D-pad"
+#~ msgstr "十字键"
+
+#~ msgid "HOME"
+#~ msgstr "主页"
+
+#~ msgid "Fire"
+#~ msgstr "开火键"
+
+#~ msgid "2nd Fire"
+#~ msgstr "第 2 开火键"
+
+#~ msgid "3rd Fire"
+#~ msgstr "第 3 开火键"
+
+#~ msgid "Driving"
+#~ msgstr "驾驶控制器"
+
+#~ msgid "Wheel"
+#~ msgstr "方向盘"
+
+#~ msgid "One"
+#~ msgstr "玩家一"
+
+#~ msgid "Two"
+#~ msgstr "玩家二"
+
+#~ msgid "Pad"
+#~ msgstr "手柄"
+
+#~ msgid "One / Start"
+#~ msgstr "玩家一/开始"
+
+#~ msgid "Option"
+#~ msgstr "选项"
+
+#~ msgid "C (Up)"
+#~ msgstr "C（上）"
+
+#~ msgid "C (Down)"
+#~ msgstr "C（下）"
+
+#~ msgid "C (Left)"
+#~ msgstr "C（左）"
+
+#~ msgid "C (Right)"
+#~ msgstr "C（右）"
+
+#~ msgid "Z"
+#~ msgstr "Z"
+
+#~ msgid "I"
+#~ msgstr "I"
+
+#~ msgid "II"
+#~ msgstr "II"
+
+#~ msgid "6 Button Pad"
+#~ msgstr "6 按钮手柄"
+
+#~ msgid "III"
+#~ msgstr "III"
+
+#~ msgid "IV"
+#~ msgstr "IV"
+
+#~ msgid "V"
+#~ msgstr "V"
+
+#~ msgid "VI"
+#~ msgstr "VI"
+
+#~ msgid "C"
+#~ msgstr "C"
+
+#~ msgid "Mode"
+#~ msgstr "模式"
+
+#~ msgid "Left D-pad"
+#~ msgstr "左十字键"
+
+#~ msgid "Right D-pad"
+#~ msgstr "右十字键"
+
+#~ msgid "X1"
+#~ msgstr "X1"
+
+#~ msgid "X2"
+#~ msgstr "X2"
+
+#~ msgid "X3"
+#~ msgstr "X3"
+
+#~ msgid "X4"
+#~ msgstr "X4"
+
+#~ msgid "Y1"
+#~ msgstr "Y1"
+
+#~ msgid "Y2"
+#~ msgstr "Y2"
+
+#~ msgid "Y3"
+#~ msgstr "Y3"
+
+#~ msgid "Y4"
+#~ msgstr "Y4"
+
+#~ msgid "Rotate"
+#~ msgstr "旋转"
+
+#~ msgid "turbografx-16"
+#~ msgstr "pc-engine"
+
+#~ msgid "Already installed"
+#~ msgstr "已经安装"
+
+#~ msgid "S-Video"
+#~ msgstr "S-端子"
+
+#~ msgid "Composite"
+#~ msgstr "合成"
+
+#~ msgid "Faithful"
+#~ msgstr "忠实"
 
 #~ msgid "Nearest"
 #~ msgstr "最邻近"
@@ -2406,9 +2892,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Correct GBC Colors"
 #~ msgstr "校正 GBC 颜色"
-
-#~ msgid "Simulate the GBC screen colors"
-#~ msgstr "模拟 GBC 屏幕颜色"
 
 #~ msgid "Correct Colors"
 #~ msgstr "校正颜色"
@@ -2577,9 +3060,6 @@ msgstr "游戏已添加"
 #~ msgid "Nintendo GameCube"
 #~ msgstr "任天堂 GameCube"
 
-#~ msgid "Arcade"
-#~ msgstr "Arcade"
-
 #~ msgid "MS-DOS"
 #~ msgstr "MS-DOS"
 
@@ -2612,9 +3092,6 @@ msgstr "游戏已添加"
 
 #~ msgid "WiiWare"
 #~ msgstr "WiiWare"
-
-#~ msgid "WonderSwan Color"
-#~ msgstr "WonderSwan Color"
 
 #~ msgid "Resolution"
 #~ msgstr "分辨率"
@@ -2779,16 +3256,10 @@ msgstr "游戏已添加"
 #~ msgid "R_emove"
 #~ msgstr "移除(_E)"
 
-#~ msgid "_Undo"
-#~ msgstr "撤消(_U)"
-
 #, c-format
 #~ msgid "Selected %d item"
 #~ msgid_plural "Selected %d items"
 #~ msgstr[0] "已选定 %d 个项目"
-
-#~ msgid "_Restart"
-#~ msgstr "重启(_R)"
 
 #~ msgid "Oops! The game crashed unexpectedly"
 #~ msgstr "哎呀！游戏意外崩溃了"
@@ -2831,20 +3302,12 @@ msgstr "游戏已添加"
 #~ msgstr "导航"
 
 #~ msgctxt "shortcut window"
-#~ msgid "Directional pad"
-#~ msgstr "十字键"
-
-#~ msgctxt "shortcut window"
 #~ msgid "Front shoulder buttons"
 #~ msgstr "前方肩部按钮"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Start game"
 #~ msgstr "启动游戏"
-
-#~ msgctxt "shortcut window"
-#~ msgid "Start button"
-#~ msgstr "启动按钮"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Bottom action button"
@@ -2871,20 +3334,12 @@ msgstr "游戏已添加"
 #~ msgstr "返回到游戏集"
 
 #~ msgctxt "shortcut window"
-#~ msgid "Home button"
-#~ msgstr "主页按钮"
-
-#~ msgctxt "shortcut window"
 #~ msgid "Accept"
 #~ msgstr "接受"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Cancel"
 #~ msgstr "取消"
-
-#~ msgctxt "shortcut window"
-#~ msgid "Right action button"
-#~ msgstr "右侧动作按钮"
 
 #~ msgid "Nintendo DS and 3DS"
 #~ msgstr "任天堂 DS 和 3DS"
