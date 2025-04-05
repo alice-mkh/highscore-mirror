@@ -2,15 +2,15 @@
 Name=NTSC (Sega Saturn)
 Internal=true
 InternalName=NTSC
-Authors=Themaister;
+Authors=Themaister;Shay Green;Alice Mikhaylenko;
 License=GPL-3.0-only
-Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;
+Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Passes=2
 
 [Pass 1]
-Width=400%
+Width=1280px
 Height=100%
-Filter=linear
+Filter=nearest
 Format=rgba16f
 Modulo=2
 Vertex=ntsc-pass1.vs
@@ -23,9 +23,6 @@ Uniform Gamma=1.0
 Width=50%
 Height=100%
 Filter=linear
-Format=rgba16f
-Vertex=ntsc-pass2.vs
 Fragment=ntsc-pass2.fs
-Uniform AntiRinging=0.0
 Uniform Gamma=1.0
 Uniform Blurry=true

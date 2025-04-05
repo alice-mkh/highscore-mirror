@@ -1,6 +1,8 @@
 // NTSC-Adaptive
 // based on Themaister's NTSC shader
 
+// Heavily modified to improve accuracy
+
 uniform float Gamma;   // 1.0
 uniform int Mode;
 uniform bool SimulateCrosstalk;
@@ -15,8 +17,8 @@ uniform bool SimulateCrosstalk;
 #define MODE_SUPER_NES 6
 #define MODE_OTHER 7
 
-#define FRINGING 0.5
-#define CHROMA_FACTOR 0.5
+#define ARTIFACTING 0.5
+#define FRINGING 0.25
 
 in float auto_res;
 
@@ -90,18 +92,16 @@ vec4 hs_main() {
   rgb = pow(rgb, vec3(Gamma));
   vec3 yiq = rgb2yiq(rgb);
 
-  float lum = yiq.x;
-
   float mod_phase = get_mod_phase(v_texCoord);
   float i_mod = cos(mod_phase);
   float q_mod = sin(mod_phase);
 
   float chroma_factor;
 
-  if (Mode == MODE_SEGA_8BIT)
-    chroma_factor = 1.0;
+  if (SimulateCrosstalk)
+    chroma_factor = ARTIFACTING;
   else
-    chroma_factor = CHROMA_FACTOR;
+    chroma_factor = 1.0;
 
   float signal = yiq.x + dot(yiq.yz, vec2(i_mod, q_mod) / chroma_factor);
 
@@ -112,5 +112,5 @@ vec4 hs_main() {
 
   yiq.yz = signal * vec2(i_mod, q_mod) * chroma_factor * 2.0;
 
-  return vec4(yiq, lum);
+  return vec4(yiq, 0.0);
 }

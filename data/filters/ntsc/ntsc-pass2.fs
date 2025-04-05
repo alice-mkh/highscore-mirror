@@ -1,12 +1,13 @@
 // NTSC-Adaptive
 // based on Themaister's NTSC shader
 
-uniform float AntiRinging; // 0.5, goes from 0.0 to 1.0
-uniform float Gamma;       // 1.0, goes from 0.25 to 2.5
-uniform float WidthMultiplier;
-uniform bool Blurry;
+// Heavily modified to improve accuracy
 
-in float auto_res;
+// Filtering functions are based on Blargg's NTSC filter, originally licensed as
+// LGPL-2.1-or-later
+
+uniform float Gamma;       // 1.0, goes from 0.25 to 2.5
+uniform bool Blurry;
 
 #define PI 3.14159265
 
@@ -16,15 +17,7 @@ in float auto_res;
 // into the shader and set it back to 0
 #define FILTER_DEBUG 0
 
-#define TAPS 24
-#define CHROMA_TAPS 12
-
-vec3 fetch_offset(vec3 dx) {
-  return vec3(texture(u_source, v_texCoord + dx.xz).x +
-              texture(u_source, v_texCoord - dx.xz).x,
-              texture(u_source, v_texCoord + dx.yz).yz +
-              texture(u_source, v_texCoord - dx.yz).yz);
-}
+#define KERNEL_SIZE 16
 
 const mat3 yiq2rgb_mat = mat3(
   1.0, 0.956, 0.6210,
@@ -37,169 +30,153 @@ vec3 yiq2rgb(vec3 yiq) {
 }
 
 #if FILTER_DEBUG
-// Lanczos kernel
-float luma_tap(int i, int taps, float a, float b) {
-  float x = float(taps - i) * b;
+float blackman(int i, int kernel_size) {
+  float x = 2.0 * PI * float(i) / float(kernel_size * 2);
 
-  if (i == taps)
-    return 1.0;
-
-  return a * sin(PI*x) * sin(PI*x/a) / (PI*PI*x*x);
+  return 0.42659 - 0.49656 * cos(x) + 0.076849 * cos(2.0 * x);
 }
 
-// Blackman window
-float chroma_tap(int i, int taps) {
-  float x = float(i + taps - TAPS) / float(taps * 2);
+// Sinc window
+float luma_tap(int i, int kernel_size, float resolution, float sharpness, float cutoff) {
+  float to_angle = resolution + 1.0;
+  float rolloff = 1.0 + sharpness * 0.032;
+  float maxh = float(kernel_size * 2);
+  float pow_a_n = pow(rolloff, maxh);
+  to_angle = PI / maxh * cutoff * (to_angle * to_angle + 1.0);
 
-  if (i + taps - TAPS < 0)
-    return 0.0;
+  float x = float(i - kernel_size);
+  float angle = x * to_angle;
 
-  return 0.42659 - 0.49656 * cos(2.0 * PI * x) + 0.076849 * cos(4.0 * PI * x);
+  float kernel = 0.0;
+
+  // instability occurs at center point with rolloff very close to 1.0
+  if (x > 1.056 || pow_a_n > 1.056 || pow_a_n < 0.981) {
+    float rolloff_cos_a = rolloff * cos(angle);
+    float num = 1.0 - rolloff_cos_a -
+                pow_a_n * cos(maxh * angle) +
+                pow_a_n * rolloff * cos((maxh - 1.0) * angle);
+    float den = 1.0 - rolloff_cos_a - rolloff_cos_a + rolloff * rolloff;
+    float dsf = num / den;
+    kernel = dsf - 0.5;
+  }
+
+  return kernel * blackman(i, kernel_size);
+}
+
+// Gaussian kernel
+float chroma_tap(int i, int kernel_size, float bleed) {
+  float cutoff_factor = -0.03125;
+  float cutoff = bleed;
+  if (cutoff < 0.0) {
+    // keep extreme value accessible only near upper end of scale (1.0)
+    cutoff *= cutoff;
+    cutoff *= cutoff;
+    cutoff *= cutoff;
+    cutoff *= -30.0 / 0.65;
+  }
+  cutoff = cutoff_factor - 0.65 * cutoff_factor * cutoff;
+
+  float x = float(i - kernel_size);
+
+  return exp(cutoff * x * x);
 }
 #endif
 
 vec4 hs_main() {
-  float luma_filter[TAPS + 1];
-  float chroma_filter[TAPS + 1];
+  float luma_filter[KERNEL_SIZE + 1];
+  float chroma_filter[KERNEL_SIZE + 1];
 
   if (Blurry) {
 #if FILTER_DEBUG
-    int i;
-    for (i = 0; i <= TAPS; i++)
-      luma_filter[i] = luma_tap(i, TAPS, 3.0, 0.155);
+    for (int i = 0; i <= KERNEL_SIZE; i++)
+      luma_filter[i] = luma_tap(i, KERNEL_SIZE, -0.1, 0.1, 0.2);
 #else
-    luma_filter[0] = 0.011586;
-    luma_filter[1] = 0.013062;
-    luma_filter[2] = 0.010450;
-    luma_filter[3] = 0.005436;
-    luma_filter[4] = 0.001022;
-    luma_filter[5] = 0.000347;
-    luma_filter[6] = 0.005221;
-    luma_filter[7] = 0.014882;
-    luma_filter[8] = 0.025551;
-    luma_filter[9] = 0.031138;
-    luma_filter[10] = 0.025098;
-    luma_filter[11] = 0.003026;
-    luma_filter[12] = -0.034782;
-    luma_filter[13] = -0.081697;
-    luma_filter[14] = -0.124791;
-    luma_filter[15] = -0.146883;
-    luma_filter[16] = -0.130341;
-    luma_filter[17] = -0.061800;
-    luma_filter[18] = 0.063408;
-    luma_filter[19] = 0.238410;
-    luma_filter[20] = 0.444513;
-    luma_filter[21] = 0.653831;
-    luma_filter[22] = 0.834413;
-    luma_filter[23] = 0.956732;
-    luma_filter[24] = 1.000000;
+    luma_filter[0] = -0.010959;
+    luma_filter[1] = -0.019798;
+    luma_filter[2] = 0.001144;
+    luma_filter[3] = 0.094310;
+    luma_filter[4] = 0.149982;
+    luma_filter[5] = -0.085980;
+    luma_filter[6] = -0.562350;
+    luma_filter[7] = -0.559258;
+    luma_filter[8] = 0.589229;
+    luma_filter[9] = 1.992870;
+    luma_filter[10] = 1.227475;
+    luma_filter[11] = -2.665215;
+    luma_filter[12] = -6.041144;
+    luma_filter[13] = -2.445955;
+    luma_filter[14] = 10.455917;
+    luma_filter[15] = 26.071628;
+    luma_filter[16] = 33.139157;
 #endif
   } else {
 #if FILTER_DEBUG
-    int i;
-    for (i = 0; i <= TAPS; i++)
-      luma_filter[i] = luma_tap(i, TAPS, 2.5, 0.25);
+    for (int i = 0; i <= KERNEL_SIZE; i++)
+      luma_filter[i] = luma_tap(i, KERNEL_SIZE, 0.0, 0.1, 0.2);
 #else
-    luma_filter[0] = -0.000000;
-    luma_filter[1] = -0.004383;
-    luma_filter[2] = -0.004922;
-    luma_filter[3] = -0.002008;
-    luma_filter[4] = -0.000000;
-    luma_filter[5] = -0.002453;
-    luma_filter[6] = -0.007352;
-    luma_filter[7] = -0.008022;
-    luma_filter[8] = 0.000000;
-    luma_filter[9] = 0.012737;
-    luma_filter[10] = 0.019666;
-    luma_filter[11] = 0.013719;
-    luma_filter[12] = -0.000000;
-    luma_filter[13] = -0.007319;
-    luma_filter[14] = 0.000000;
-    luma_filter[15] = 0.010933;
-    luma_filter[16] = -0.000000;
-    luma_filter[17] = -0.047316;
-    luma_filter[18] = -0.107069;
-    luma_filter[19] = -0.114632;
-    luma_filter[20] = 0.000000;
-    luma_filter[21] = 0.257609;
-    luma_filter[22] = 0.595551;
-    luma_filter[23] = 0.885580;
-    luma_filter[24] = 1.000000;
+    luma_filter[0] = 0.009936;
+    luma_filter[1] = -0.005843;
+    luma_filter[2] = -0.045353;
+    luma_filter[3] = -0.035498;
+    luma_filter[4] = 0.134042;
+    luma_filter[5] = 0.269051;
+    luma_filter[6] = -0.100508;
+    luma_filter[7] = -0.811701;
+    luma_filter[8] = -0.583690;
+    luma_filter[9] = 1.230962;
+    luma_filter[10] = 2.384172;
+    luma_filter[11] = -0.366731;
+    luma_filter[12] = -5.402168;
+    luma_filter[13] = -4.782712;
+    luma_filter[14] = 7.271972;
+    luma_filter[15] = 24.733984;
+    luma_filter[16] = 33.139157;
 #endif
   }
 
 #if FILTER_DEBUG
-  {
-    int i;
-    for (i = 0; i <= TAPS; i++)
-      chroma_filter[i] = chroma_tap(i, CHROMA_TAPS);
-  }
+  for (int i = 0; i <= KERNEL_SIZE; i++)
+    chroma_filter[i] = chroma_tap(i, KERNEL_SIZE, 0.0);
 #else
-  chroma_filter[0] =  0.000000;
-  chroma_filter[1] =  0.000000;
-  chroma_filter[2] =  0.000000;
-  chroma_filter[3] =  0.000000;
-  chroma_filter[4] =  0.000000;
-  chroma_filter[5] =  0.000000;
-  chroma_filter[6] =  0.000000;
-  chroma_filter[7] =  0.000000;
-  chroma_filter[8] =  0.000000;
-  chroma_filter[9] =  0.000000;
-  chroma_filter[10] =  0.000000;
-  chroma_filter[11] =  0.000000;
-  chroma_filter[12] =  0.006879;
-  chroma_filter[13] =  0.013503;
-  chroma_filter[14] =  0.034981;
-  chroma_filter[15] =  0.075469;
-  chroma_filter[16] =  0.139885;
-  chroma_filter[17] =  0.231518;
-  chroma_filter[18] =  0.349741;
-  chroma_filter[19] =  0.488556;
-  chroma_filter[20] =  0.636445;
-  chroma_filter[21] =  0.777711;
-  chroma_filter[22] =  0.895048;
-  chroma_filter[23] =  0.972783;
-  chroma_filter[24] =  0.999999;
+  chroma_filter[0] =  0.000335;
+  chroma_filter[1] =  0.000884;
+  chroma_filter[2] =  0.002187;
+  chroma_filter[3] =  0.005086;
+  chroma_filter[4] =  0.011109;
+  chroma_filter[5] =  0.022794;
+  chroma_filter[6] =  0.043937;
+  chroma_filter[7] =  0.079560;
+  chroma_filter[8] =  0.135335;
+  chroma_filter[9] =  0.216265;
+  chroma_filter[10] =  0.324652;
+  chroma_filter[11] =  0.457833;
+  chroma_filter[12] =  0.606531;
+  chroma_filter[13] =  0.754840;
+  chroma_filter[14] =  0.882497;
+  chroma_filter[15] =  0.969233;
+  chroma_filter[16] =  1.000000;
 #endif
 
-  vec2 one_x = 0.25*u_originalSize.zz / auto_res;
+  vec2 dx = vec2(u_sourceSize.z * 2.0, 0.0);
   vec3 signal = vec3(0.0);
+  vec3 sum = vec3(0.0);
 
-  int i = 0;
-  vec3 wsum = vec3(0.0);
-  vec3 tmp  = wsum;
+  for (int i = 0; i < KERNEL_SIZE; i++) {
+    vec3 filter = vec3(luma_filter[i], vec2(chroma_filter[i]));
+    vec2 offset = float(i - KERNEL_SIZE) * dx;
 
-  vec3 dx = vec3(one_x.x, one_x.y, 0.0);
-  vec3 dx1 = dx;
+    vec3 tex = texture(u_source, v_texCoord + offset).xyz +
+               texture(u_source, v_texCoord - offset).xyz;
 
-  for (i = 0; i < TAPS; i++) {
-    dx1.xy = float(i - TAPS)*dx.xy;
-    tmp = vec3(luma_filter[i], vec2(chroma_filter[i]));
-    wsum = wsum + tmp;
-    signal += fetch_offset(dx1) * tmp;
+    signal += tex * filter;
+    sum += filter * 2.0;
   }
 
-  tmp = vec3(luma_filter[TAPS], vec2(chroma_filter[TAPS]));
-  wsum = wsum + wsum + tmp;
-  signal += texture(u_source, v_texCoord).xyz * tmp;
-  signal = signal / wsum;
+  vec3 filter = vec3(luma_filter[KERNEL_SIZE], vec2(chroma_filter[KERNEL_SIZE]));
+  signal += texture(u_source, v_texCoord).xyz * filter;
+  sum += filter;
 
-  if (AntiRinging > 0.05) {
-    vec2 dx = vec2(u_originalSize.z / min(auto_res, 1.0), 0.0);
-
-    float a = texture(u_source, v_texCoord - 1.5*dx).w;
-    float b = texture(u_source, v_texCoord - 0.5*dx).w;
-    float c = texture(u_source, v_texCoord + 1.5*dx).w;
-    float d = texture(u_source, v_texCoord + 0.5*dx).w;
-    float e = texture(u_source, v_texCoord         ).w;
-
-    float min = min(min(min(a, b), min(c, d)), e);
-    float max = max(max(max(a, b), max(c, d)), e);
-
-    signal.x = mix(signal.x, clamp(signal.x, min, max), AntiRinging);
-  }
-
-  signal.x = clamp(signal.x, 0.0, 1.0);
+  signal /= sum;
 
   vec3 rgb = yiq2rgb(signal);
 

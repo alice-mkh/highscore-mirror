@@ -1,6 +1,8 @@
 // NTSC-Adaptive
 // based on Themaister's NTSC shader
 
+// Heavily modified to improve accuracy
+//
 out float auto_res;
 
 void hs_main() {
