@@ -12,6 +12,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-map-vertical-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/nintendo-ds-layouts-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/remove-custom-cover-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/screenshot-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/snapshot-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/touchscreen-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/wonderswan-portrait-symbolic.svg</file>

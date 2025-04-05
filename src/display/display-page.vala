@@ -442,7 +442,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         install_action ("game.screenshot", null, widget => {
             var self = widget as DisplayPage;
 
-            Screenshot.take_screenshot.begin (self.view);
+            try {
+                var file = Screenshot.take_screenshot (self.view);
+                self.show_screenshot_notification (file);
+            } catch (Error e) {
+                self.add_toast (new Adw.Toast.format (
+                    _("Failed to save screenshot: %s"),
+                    e.message
+                ));
+            }
         });
 
         install_action ("game.properties", null, widget => {
@@ -989,5 +997,37 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         popup.start_timer ();
 
         last_controller_type = controller_type;
+    }
+
+    private async void open_screenshot_dir (File screenshot) {
+        var launcher = new Gtk.FileLauncher (screenshot);
+        var root = get_root () as Gtk.Window;
+        try {
+            yield launcher.open_containing_folder (root, null);
+        } catch (Error e) {
+            add_toast (new Adw.Toast.format (
+                _("Failed to open Files: %s"), e.message)
+            );
+        }
+    }
+
+    private void show_screenshot_notification (File screenshot) {
+        var popup = new NotificationPopup (
+            "screenshot-symbolic",
+            _("Screenshot saved"),
+            _("Click to show in Files")
+        );
+        popup.clicked.connect (() => {
+            open_screenshot_dir.begin (screenshot);
+        });
+        popup.dismissed.connect (() => {
+            notification_revealer.reveal_child = false;
+        });
+
+        notification_revealer.child = popup;
+        notification_revealer.reveal_child = true;
+
+        popup.start_timer ();
+
     }
 }

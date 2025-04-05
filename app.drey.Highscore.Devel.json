@@ -17,6 +17,7 @@
         "--socket=pulseaudio",
         "--device=all",
         "--filesystem=home",
+        "--filesystem=xdg-pictures/Highscore:create",
         "--talk-name=org.sigxcpu.Feedback"
     ],
     "build-options" : {

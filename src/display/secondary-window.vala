@@ -132,7 +132,11 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
         install_action ("game.screenshot", null, widget => {
             var self = widget as SecondaryWindow;
 
-            Screenshot.take_screenshot.begin (self.view);
+            try {
+                Screenshot.take_screenshot (self.view);
+            } catch (Error e) {
+                critical ("Failed to save screenshot: %s", e.message);
+            }
         });
 
         install_action ("game.toggle-fullscreen", null, widget => {

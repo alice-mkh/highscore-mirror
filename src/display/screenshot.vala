@@ -1,25 +1,38 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+public errordomain Highscore.ScreenshotError {
+    NOT_A_DIRECTORY,
+}
+
 namespace Highscore.Screenshot {
-    private async void take_screenshot (GameView view) {
+   private File choose_file_automatically (Game game) throws Error {
+        var game_title = game.title;
+        var platform_name = game.platform.name;
+        var current_time = new DateTime.now_local ();
+        var time_string = current_time.format ("%Y-%m-%d-%H-%M-%S");
+        var file_basename = @"$game_title - $platform_name - $time_string.png";
+
+        var pictures_dir_path = GLib.Environment.get_user_special_dir (UserDirectory.PICTURES);
+        var highscore_dir_name = "Highscore";
+        var screenshot_dir_name = _("Screenshots");
+        var screenshot_dir_path = @"$pictures_dir_path/$highscore_dir_name/$screenshot_dir_name";
+        var screenshot_dir = File.new_for_path (screenshot_dir_path);
+        if (!screenshot_dir.query_exists ())
+            screenshot_dir.make_directory_with_parents ();
+
+        var file_type = screenshot_dir.query_file_type (FileQueryInfoFlags.NOFOLLOW_SYMLINKS);
+        if (file_type != FileType.DIRECTORY)
+            throw new Highscore.ScreenshotError.NOT_A_DIRECTORY (
+                _("Destination is not a folder.")
+            );
+
+        return FileUtils.get_file_with_unique_name (screenshot_dir, file_basename);
+    }
+
+    private File take_screenshot (GameView view) throws Error {
         var texture = view.take_screenshot ();
 
-        var dialog = new Gtk.FileDialog ();
-        File? file = null;
-
-        dialog.title = _("Save Screenshot");
-        dialog.initial_name = "screenshot.png";
-
-        try {
-            file = yield dialog.save (view.get_root () as Gtk.Window, null);
-        } catch (Gtk.DialogError e) {
-            return;
-        } catch (Error e) {
-            critical ("Couldn't save screenshot: %s", e.message);
-        }
-
-        if (file == null)
-            return;
+        var file = choose_file_automatically (view.game);
 
         // Screenshot
         var downloader = new Gdk.TextureDownloader (texture);
@@ -38,10 +51,8 @@ namespace Highscore.Screenshot {
             (int) rowstride
         );
 
-        try {
-            pixbuf.save (file.get_path (), "png", null);
-        } catch (Error e) {
-            critical ("Failed to save screenshot: %s", e.message);
-        }
+        pixbuf.save (file.get_path (), "png", null);
+
+        return file;
     }
 }
