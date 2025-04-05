@@ -1028,6 +1028,5 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         notification_revealer.reveal_child = true;
 
         popup.start_timer ();
-
     }
 }
