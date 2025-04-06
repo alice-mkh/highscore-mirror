@@ -1,0 +1,5 @@
+Originally based on Themaister's NTSC shader, licensed as GNU General Public
+License, version 3.
+
+Filtering functions are adapted from Blargg's NTSC filter, originally licensed
+as GNU Lesser General Public License, version 2.1 or later.

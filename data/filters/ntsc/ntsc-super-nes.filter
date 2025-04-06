@@ -3,7 +3,7 @@ Name=NTSC (Super NES)
 Internal=true
 InternalName=NTSC
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
-License=GPL-3.0-only
+LicensePath=ntsc.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Passes=2
 
