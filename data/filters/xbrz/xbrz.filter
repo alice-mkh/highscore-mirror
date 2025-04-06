@@ -2,7 +2,7 @@
 Name=xBRZ-Freescale
 Internal=true
 Authors=Hyllian;Zenju;
-LicencePath=xbrz.license
+LicensePath=xbrz.license
 Copyright=Copyright (C) 2010 Team XBMC;Copyright (C) 2011 Stefanos A.;
 Sources=https://github.com/libretro/slang-shaders/tree/master/edge-smoothing/xbrz/shaders/xbrz-freescale-multipass;
 Passes=2

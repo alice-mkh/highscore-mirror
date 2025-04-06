@@ -99,8 +99,8 @@ public class Highscore.VideoFilterDescription : Object {
             else
                 license_type_str = null;
 
-            if (keyfile.has_key ("Metadata", "LicencePath")) {
-                var license_path = keyfile.get_string ("Metadata", "LicencePath");
+            if (keyfile.has_key ("Metadata", "LicensePath")) {
+                var license_path = keyfile.get_string ("Metadata", "LicensePath");
 
                 try {
                     license_text = read_file_with_dir (dir, license_path).strip ();

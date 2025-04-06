@@ -3,7 +3,7 @@ Name=PAL
 Internal=true
 InternalName=PAL
 Authors=r57shell;
-LicencePath=pal.license
+LicensePath=pal.license
 Sources=https://github.com/libretro/glsl-shaders/blob/master/pal/shaders/pal-r57shell.glsl;
 
 [Pass 1]
