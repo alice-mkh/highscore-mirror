@@ -1,7 +1,7 @@
 uniform float BlendStrength;
 
 float snap_to_scanline(float y, float height, float offset) {
-  return (floor(y * 2.0 * height + 0.5) + offset) / height;
+  return (floor(y * 2.0 * height + 0.5) + offset + 0.5) / height;
 }
 
 vec4 hs_main() {
