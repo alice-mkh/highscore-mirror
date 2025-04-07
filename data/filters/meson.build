@@ -4,7 +4,6 @@ filters = [
   'lcd-monochrome',
   'nearest',
   'ntsc',
-  'pal',
   'shared',
   'xbrz',
 ]
