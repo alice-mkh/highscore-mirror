@@ -1,21 +1,21 @@
 [Metadata]
-Name=NTSC (Super NES)
+Name=PAL (Super NES)
 Internal=true
-InternalName=NTSC
+InternalName=Composite Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
-LicensePath=ntsc.license
+LicensePath=composite.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Passes=2
 
 [Pass 1]
-Width=1280px
+Width=1600px
 Height=100%
 Filter=nearest
 Format=rgba16f
 Modulo=2
-Vertex=ntsc-pass1.vs
-Fragment=ntsc-pass1.fs
-Uniform PAL=false
+Vertex=composite-pass1.vs
+Fragment=composite-pass1.fs
+Uniform PAL=true
 Uniform Mode=6
 Uniform SimulateCrosstalk=false
 Uniform Gamma=1.0
@@ -24,7 +24,7 @@ Uniform Gamma=1.0
 Width=50%
 Height=100%
 Filter=linear
-Fragment=ntsc-pass2.fs
-Uniform PAL=false
+Fragment=composite-pass2.fs
+Uniform PAL=true
 Uniform Gamma=1.0
 Uniform Blurry=false

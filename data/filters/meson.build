@@ -3,7 +3,7 @@ filters = [
   'bicubic',
   'lcd-monochrome',
   'nearest',
-  'ntsc',
+  'composite',
   'shared',
   'xbrz',
 ]

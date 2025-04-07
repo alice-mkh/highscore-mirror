@@ -1,22 +1,22 @@
 [Metadata]
-Name=NTSC (Atari 7800)
+Name=NTSC (Sega Saturn)
 Internal=true
-InternalName=NTSC
+InternalName=Composite Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
-LicensePath=ntsc.license
+LicensePath=composite.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Passes=2
 
 [Pass 1]
 Width=1280px
 Height=100%
-Filter=linear
+Filter=nearest
 Format=rgba16f
 Modulo=2
-Vertex=ntsc-pass1.vs
-Fragment=ntsc-pass1.fs
+Vertex=composite-pass1.vs
+Fragment=composite-pass1.fs
 Uniform PAL=false
-Uniform Mode=1
+Uniform Mode=4
 Uniform SimulateCrosstalk=true
 Uniform Gamma=1.0
 
@@ -24,7 +24,7 @@ Uniform Gamma=1.0
 Width=50%
 Height=100%
 Filter=linear
-Fragment=ntsc-pass2.fs
+Fragment=composite-pass2.fs
 Uniform PAL=false
 Uniform Gamma=1.0
 Uniform Blurry=true
