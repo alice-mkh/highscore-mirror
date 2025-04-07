@@ -152,7 +152,10 @@ float alternate_phase(vec2 uv, float phase) {
 
   line = floor(line + 0.25);
 
-  return phase - PI / 4.0 + PI / 2.0 * mod(line, 2.0);
+  if (Mode == MODE_SEGA_SATURN || Mode == MODE_OTHER)
+    return phase - PI / 4.0 + PI / 2.0 * mod(line + field, 2.0);
+  else
+    return phase - PI / 4.0 + PI / 2.0 * mod(line, 2.0);
 }
 
 vec4 hs_main() {
