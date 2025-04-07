@@ -1,7 +1,7 @@
 // NTSC-Adaptive
 // based on Themaister's NTSC shader
 
-// Heavily modified to improve accuracy
+// Heavily modified to improve accuracy and add PAL support
 
 // Filtering functions are based on Blargg's NTSC filter, originally licensed as
 // LGPL-2.1-or-later
@@ -183,7 +183,7 @@ vec4 hs_main() {
     sum += filter * 2.0;
 
     if (PAL) {
-      // Delay-line technique -
+      // Delay-line technique - remove Hanover bars
       vec2 dy = vec2(0.0, u_sourceSize.w);
       tex = texture(u_source, v_texCoord + offset - dy).xyz +
             texture(u_source, v_texCoord - offset - dy).xyz;
@@ -198,6 +198,7 @@ vec4 hs_main() {
   sum += filter;
 
   if (PAL) {
+    // Delay-line technique - remove Hanover bars
     vec2 dy = vec2(0.0, u_sourceSize.w);
     signal += vec3(0.0, texture(u_source, v_texCoord - dy).yz * filter.yz);
     sum += vec3(0.0, filter.yz);

@@ -1,7 +1,7 @@
 // NTSC-Adaptive
 // based on Themaister's NTSC shader
 
-// Heavily modified to improve accuracy
+// Heavily modified to improve accuracy and add PAL support
 
 uniform float Gamma;   // 1.0
 uniform int Mode;
