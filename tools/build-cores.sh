@@ -1,5 +1,11 @@
 #!/bin/bash
 
+if [ ! -d cores ]; then
+  mkdir cores
+fi
+
+pushd cores
+
 echo "Building blastem..."
 pushd blastem-highscore/highscore
 meson setup build --prefix=/usr --optimization=2
@@ -80,4 +86,6 @@ pushd stella/src/os/highscore
 meson setup build --prefix=/usr --optimization=2
 ninja -C build
 sudo ninja -C build install
+popd
+
 popd

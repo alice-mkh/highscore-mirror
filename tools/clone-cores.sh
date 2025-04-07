@@ -2,6 +2,12 @@
 
 # Clones all of the cores, adding the upstream repository as 'upstream' remote where appropriate
 
+if [ ! -d cores ]; then
+  mkdir cores
+fi
+
+pushd cores
+
 if [ ! -d 'blastem-highscore' ]; then
   git clone https://github.com/alice-mkh/blastem-highscore
   cd blastem-highscore
@@ -85,3 +91,5 @@ if [ ! -d 'stella' ]; then
   git fetch upstream
   cd ..
 fi
+
+popd

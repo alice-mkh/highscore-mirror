@@ -1,5 +1,11 @@
 #!/bin/bash
 
+if [ ! -d cores ]; then
+  mkdir cores
+fi
+
+pushd cores
+
 echo "Building kronos..."
 pushd kronos/yabause/src/highscore
 meson setup build --prefix=/usr --optimization=2
@@ -16,4 +22,6 @@ cmake .. -DBUILD_QT_SDL=OFF -DBUILD_HIGHSCORE=ON -DCMAKE_INSTALL_PREFIX=/usr -DC
 cmake --build . --parallel
 sudo cmake --install .
 cd ..
+popd
+
 popd

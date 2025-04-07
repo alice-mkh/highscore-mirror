@@ -1,5 +1,11 @@
 #!/bin/bash
 
+if [ ! -d cores ]; then
+  mkdir cores
+fi
+
+pushd cores
+
 echo 'Syncing Kronos...'
 cd kronos
 git checkout extui-align
@@ -16,3 +22,5 @@ git pull upstream master
 git checkout highscore
 git merge master
 cd ..
+
+popd

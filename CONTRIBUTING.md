@@ -109,7 +109,7 @@ sudo ninja -C build install
 
 ### Cores
 
-Highscore has scripts for cloning and building cores in the `tools/cores`
+Highscore has scripts for cloning and building cores in the `tools`
 directory:
 
 - `clone-cores.sh` to clone main cores
@@ -174,7 +174,7 @@ a single core you usually don't need other cores).
 
 # Hacking on cores
 
-Refer to `./tools/cores/build-cores.sh` and `./tools/cores/build-extra-cores.sh`
+Refer to `./tools/build-cores.sh` and `./tools/build-extra-cores.sh`
 for the initial build steps.
 
 Below are incremental build steps, as well as notes for individual cores.
@@ -332,7 +332,7 @@ shipping DeSmuME instead: https://gitlab.gnome.org/World/highscore/-/issues/323
 
 # Syncing cores with upstream
 
-In the `tools/cores` directory there are `sync-cores.sh` and `sync-extra-cores.sh`
+In the `tools` directory there are `sync-cores.sh` and `sync-extra-cores.sh`
 scripts. They switch to the upstream main branch for each core, pull from it, and
 merge it into the highscore branch. To finish syncing:
 

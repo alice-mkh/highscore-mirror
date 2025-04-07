@@ -2,6 +2,12 @@
 
 # Clones additional cores (WIP or unstable)
 
+if [ ! -d cores ]; then
+  mkdir cores
+fi
+
+pushd cores
+
 if [ ! -d 'kronos' ]; then
   git clone https://github.com/alice-mkh/kronos
   cd kronos
@@ -17,3 +23,5 @@ if [ ! -d 'melonDS' ]; then
   git fetch upstream
   cd ..
 fi
+
+popd

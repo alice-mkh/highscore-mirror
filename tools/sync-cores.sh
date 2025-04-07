@@ -1,5 +1,11 @@
 #!/bin/bash
 
+if [ ! -d cores ]; then
+  mkdir cores
+fi
+
+pushd cores
+
 echo 'Syncing blastem...'
 cd blastem-highscore
 git checkout master
@@ -84,3 +90,5 @@ git pull upstream master
 git checkout highscore
 git merge master
 cd ..
+
+popd
