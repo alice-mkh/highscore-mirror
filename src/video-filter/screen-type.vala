@@ -1,109 +1,57 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public enum Highscore.ScreenType {
-    UNKNOWN,
+public abstract class Highscore.ScreenType : Object {
+    public abstract string get_filter (bool enable_crt);
 
-    // NTSC
-    NTSC,
-    NTSC_ATARI_2600,
-    NTSC_ATARI_7800,
-    NTSC_NES,
-    NTSC_SUPER_NES,
-    NTSC_SEGA_8BIT,
-    NTSC_MEGA_DRIVE,
-    NTSC_SEGA_SATURN,
+    public virtual bool warp_pointer (
+        bool enable_crt,
+        float width,
+        float height,
+        float aspect_ratio,
+        float x,
+        float y,
+        out float out_x,
+        out float out_y
+    ) {
+        out_x = -1;
+        out_y = -1;
+        return false;
+    }
+}
 
-    // PAL
-    PAL,
-    PAL_ATARI_2600,
-    PAL_ATARI_7800,
-    PAL_NES,
-    PAL_SUPER_NES,
-    PAL_SEGA_8BIT,
-    PAL_MEGA_DRIVE,
-    PAL_SEGA_SATURN,
+public class Highscore.PlaceholderScreenType : ScreenType {
+    public override string get_filter (bool enable_crt) {
+        return "aann";
+    }
+}
 
-    // LCD (monochrome)
-    GAME_BOY_DMG,
-    GAME_BOY_POCKET,
-    GAME_BOY_LIGHT,
-    NEO_GEO_POCKET,
-    WONDERSWAN,
+public class Highscore.LCDScreenType : ScreenType {
+    public enum Variant {
+        // Monochrome
+        GAME_BOY_DMG,
+        GAME_BOY_POCKET,
+        GAME_BOY_LIGHT,
+        NEO_GEO_POCKET,
+        WONDERSWAN,
 
-    // LCD (color)
-    LCD_RGB,
-    LCD_BGR,
-
-    GAME_BOY_COLOR,
-    GAME_BOY_ADVANCE,
-    GAME_BOY_ADVANCE_BACKLIT,
-    NEO_GEO_POCKET_COLOR,
-    NINTENDO_DS;
-
-    private inline string wrap_ntsc (string? name, bool enable_crt) {
-        string ntsc;
-
-        if (name != null)
-            ntsc = @"ntsc-$name";
-        else
-            ntsc = "ntsc";
-
-        if (enable_crt)
-            return @"interlace | $ntsc | crt-cyclon-ntsc";
-        else
-            return @"interlace | $ntsc | interlace-finalize | aann";
+        // Color
+        RGB,
+        BGR,
+        GAME_BOY_COLOR,
+        GAME_BOY_ADVANCE,
+        GAME_BOY_ADVANCE_BACKLIT,
+        NEO_GEO_POCKET_COLOR,
+        NINTENDO_DS;
     }
 
-    private inline string wrap_pal (string? name, bool enable_crt) {
-        string pal;
+    public Variant variant { get; construct; }
 
-        if (name != null)
-            pal = @"pal-$name";
-        else
-            pal = "pal";
-
-        if (enable_crt)
-            return @"interlace | $pal | crt-cyclon-pal";
-        else
-            return @"interlace | $pal | interlace-finalize | aann";
+    public LCDScreenType (Variant variant) {
+        Object (variant: variant);
     }
 
-    public string get_filter (bool enable_crt) {
-        switch (this) {
-            case NTSC:
-                return wrap_ntsc (null, enable_crt);
-            case NTSC_ATARI_2600:
-                return wrap_ntsc ("atari-2600", enable_crt);
-            case NTSC_ATARI_7800:
-                return wrap_ntsc ("atari-7800", enable_crt);
-            case NTSC_NES:
-                return wrap_ntsc ("nes", enable_crt);
-            case NTSC_SUPER_NES:
-                return wrap_ntsc ("super-nes", enable_crt);
-            case NTSC_SEGA_8BIT:
-                return wrap_ntsc ("sega-8bit", enable_crt);
-            case NTSC_MEGA_DRIVE:
-                return wrap_ntsc ("mega-drive", enable_crt);
-            case NTSC_SEGA_SATURN:
-                return wrap_ntsc ("sega-saturn", enable_crt);
-
-            case PAL:
-                return wrap_pal (null, enable_crt);
-            case PAL_ATARI_2600:
-                return wrap_pal ("atari-2600", enable_crt);
-            case PAL_ATARI_7800:
-                return wrap_pal ("atari-7800", enable_crt);
-            case PAL_NES:
-                return wrap_pal ("nes", enable_crt);
-            case PAL_SUPER_NES:
-                return wrap_pal ("super-nes", enable_crt);
-            case PAL_SEGA_8BIT:
-                return wrap_pal ("sega-8bit", enable_crt);
-            case PAL_MEGA_DRIVE:
-                return wrap_pal ("mega-drive", enable_crt);
-            case PAL_SEGA_SATURN:
-                return wrap_pal ("sega-saturn", enable_crt);
-
+    public override string get_filter (bool enable_crt) {
+        switch (variant) {
             case GAME_BOY_DMG:
                 return "lcd-game-boy-dmg";
             case GAME_BOY_POCKET:
@@ -114,12 +62,10 @@ public enum Highscore.ScreenType {
                 return "lcd-neo-geo-pocket";
             case WONDERSWAN:
                 return "lcd-wonderswan";
-
-            case LCD_RGB:
+            case RGB:
                 return "lcd-rgb";
-            case LCD_BGR:
+            case BGR:
                 return "lcd-bgr";
-
             case GAME_BOY_COLOR:
                 return "lcd-game-boy-color";
             case GAME_BOY_ADVANCE:
@@ -130,16 +76,88 @@ public enum Highscore.ScreenType {
                 return "lcd-neo-geo-pocket-color";
             case NINTENDO_DS:
                 return "lcd-nintendo-ds";
-            case UNKNOWN:
-                return "aann";
             default:
                 assert_not_reached ();
         }
     }
+}
 
-    // Adapted from CRT-Cyclon shader
-    // See warp() in data/filters/shared/crt-cyclon/crt-cyclon.fs
-    private void warp_crt (
+public class Highscore.CRTScreenType : ScreenType {
+    public enum Variant {
+        ATARI_2600,
+        ATARI_7800,
+        NES,
+        SUPER_NES,
+        SEGA_8BIT,
+        MEGA_DRIVE,
+        SEGA_SATURN,
+        OTHER,
+    }
+
+    public Hs.Region region { get; construct; }
+    public Variant variant { get; construct; }
+
+    public CRTScreenType (Hs.Region region, Variant variant) {
+        Object (region: region, variant: variant);
+    }
+
+    public override string get_filter (bool enable_crt) {
+        string composite, region_name;
+        string? variant_name;
+
+        switch (region) {
+            case NTSC:
+                region_name = "ntsc";
+                break;
+            case PAL:
+                region_name = "pal";
+                break;
+            default:
+                assert_not_reached ();
+        }
+
+        switch (variant) {
+            case ATARI_2600:
+                variant_name = "atari-2600";
+                break;
+            case ATARI_7800:
+                variant_name = "atari-7800";
+                break;
+            case NES:
+                variant_name = "nes";
+                break;
+            case SUPER_NES:
+                variant_name = "super-nes";
+                break;
+            case SEGA_8BIT:
+                variant_name = "sega-8bit";
+                break;
+            case MEGA_DRIVE:
+                variant_name = "mega-drive";
+                break;
+            case SEGA_SATURN:
+                variant_name = "sega-saturn";
+                break;
+            case OTHER:
+                variant_name = null;
+                break;
+            default:
+                assert_not_reached ();
+        }
+
+        if (variant_name != null)
+            composite = @"$region_name-$variant_name";
+        else
+            composite = region_name;
+
+        if (enable_crt)
+            return @"interlace | $composite | crt-cyclon-ntsc";
+        else
+            return @"interlace | $composite | interlace-finalize | aann";
+    }
+
+    public override bool warp_pointer (
+        bool enable_crt,
         float width,
         float height,
         float aspect_ratio,
@@ -148,6 +166,14 @@ public enum Highscore.ScreenType {
         out float out_x,
         out float out_y
     ) {
+        if (!enable_crt) {
+            out_x = -1;
+            out_y = -1;
+            return false;
+        }
+
+        // Adapted from CRT-Cyclon shader
+        // See warp() in data/filters/shared/crt-cyclon/crt-cyclon.fs
         const float TV_ASPECT_RATIO = 4.0f / 3.0f;
         const float WARP_X = 0;
         const float WARP_Y = 0.02f;
@@ -177,51 +203,7 @@ public enum Highscore.ScreenType {
 
         out_x = coords.get_x ();
         out_y = coords.get_y ();
-    }
 
-    public bool warp_pointer (
-        bool enable_crt,
-        float width,
-        float height,
-        float aspect_ratio,
-        float x,
-        float y,
-        out float out_x,
-        out float out_y
-    ) {
-        switch (this) {
-            case NTSC:
-            case NTSC_ATARI_2600:
-            case NTSC_ATARI_7800:
-            case NTSC_NES:
-            case NTSC_SUPER_NES:
-            case NTSC_SEGA_8BIT:
-            case NTSC_MEGA_DRIVE:
-            case NTSC_SEGA_SATURN:
-            case PAL:
-            case PAL_ATARI_2600:
-            case PAL_ATARI_7800:
-            case PAL_NES:
-            case PAL_SUPER_NES:
-            case PAL_SEGA_8BIT:
-            case PAL_MEGA_DRIVE:
-            case PAL_SEGA_SATURN:
-                if (enable_crt) {
-                    warp_crt (
-                        width, height, aspect_ratio,
-                        x, y, out out_x, out out_y
-                    );
-                    return true;
-                } else {
-                    out_x = -1;
-                    out_y = -1;
-                    return false;
-                }
-
-            default:
-                out_x = -1;
-                out_y = -1;
-                return false;
-        }
+        return true;
     }
 }

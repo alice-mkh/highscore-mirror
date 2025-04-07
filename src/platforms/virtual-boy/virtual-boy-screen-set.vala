@@ -52,8 +52,7 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     public override ScreenType get_screen_type (Hs.Region region) {
-        // TODO find a filter for VB
-        return UNKNOWN;
+        return new PlaceholderScreenType ();
     }
 
     private Graphene.Matrix get_color_matrix (int screen_id) {

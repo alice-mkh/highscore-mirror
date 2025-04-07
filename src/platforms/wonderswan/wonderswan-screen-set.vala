@@ -43,8 +43,8 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
         var metadata = game.metadata as Metadata;
 
         if (metadata.color)
-            return LCD_RGB;
+            return new LCDScreenType (RGB);
 
-        return WONDERSWAN;
+        return new LCDScreenType (WONDERSWAN);
     }
 }

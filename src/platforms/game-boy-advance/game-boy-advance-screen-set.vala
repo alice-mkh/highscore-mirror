@@ -26,8 +26,8 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
 
     public override ScreenType get_screen_type (Hs.Region region) {
         if (backlight)
-            return GAME_BOY_ADVANCE_BACKLIT;
+            return new LCDScreenType (GAME_BOY_ADVANCE_BACKLIT);
 
-        return GAME_BOY_ADVANCE;
+        return new LCDScreenType (GAME_BOY_ADVANCE);
     }
 }

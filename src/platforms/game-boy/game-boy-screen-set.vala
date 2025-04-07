@@ -172,23 +172,23 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         bool is_gba = model == GAME_BOY_ADVANCE;
 
         if (is_sgb && sgb_border)
-            return NTSC_SUPER_NES;
+            return new CRTScreenType (NTSC, SUPER_NES);
 
         if (is_gba)
-            return GAME_BOY_ADVANCE;
+            return new LCDScreenType (GAME_BOY_ADVANCE);
 
         if (is_gbc || is_sgb)
-            return GAME_BOY_COLOR;
+            return new LCDScreenType (GAME_BOY_COLOR);
 
         if (palette == "grayscale" || palette == "dmg")
-            return GAME_BOY_DMG;
+            return new LCDScreenType (GAME_BOY_DMG);
 
         if (palette == "pocket")
-            return GAME_BOY_POCKET;
+            return new LCDScreenType (GAME_BOY_POCKET);
 
         if (palette == "light")
-            return GAME_BOY_LIGHT;
+            return new LCDScreenType (GAME_BOY_LIGHT);
 
-        return GAME_BOY_COLOR;
+        return new LCDScreenType (GAME_BOY_COLOR);
     }
 }

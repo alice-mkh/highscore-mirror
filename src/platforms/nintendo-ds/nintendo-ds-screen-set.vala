@@ -91,6 +91,6 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     }
 
     public override ScreenType get_screen_type (Hs.Region region) {
-        return NINTENDO_DS;
+        return new LCDScreenType (NINTENDO_DS);
     }
 }

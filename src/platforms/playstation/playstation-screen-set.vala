@@ -2,9 +2,6 @@
 
 public class Highscore.PlayStation.ScreenSet : Highscore.ScreenSet {
     public override ScreenType get_screen_type (Hs.Region region) {
-        if (region == PAL)
-            return PAL;
-
-        return NTSC;
+        return new CRTScreenType (region, OTHER);
     }
 }

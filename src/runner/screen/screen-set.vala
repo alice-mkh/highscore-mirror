@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ScreenSet : Object {
+public abstract class Highscore.ScreenSet : Object {
     public enum Mode {
         DISPLAY,
         THUMBNAIL,
@@ -39,9 +39,7 @@ public class Highscore.ScreenSet : Object {
     public virtual void setup_filter (GLShader shader, int screen_id) {
     }
 
-    public virtual ScreenType get_screen_type (Hs.Region region) {
-        return UNKNOWN;
-    }
+    public abstract ScreenType get_screen_type (Hs.Region region);
 
     public static ScreenSet? create (
         Mode mode,

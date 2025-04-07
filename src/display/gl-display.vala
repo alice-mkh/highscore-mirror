@@ -32,8 +32,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (runner != null) {
                 runner.weak_ref (runner_weak_notify_cb);
 
-                set_screen_set (runner.screen_set);
-
                 runner.notify["dmabuf"].connect (update_dmabuf);
 
                 redraw_id = runner.redraw.connect (() => {
@@ -66,6 +64,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     frame_changed = true;
                 }
 
+                set_screen_set (runner.screen_set);
+
                 update_dmabuf ();
             }
 
@@ -77,6 +77,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private ScreenSet screen_set;
     private Screen[]? screens;
+    private ScreenType screen_type;
 
     private bool screens_changed;
 
@@ -238,9 +239,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (screen_set == null)
                 return "nearest";
 
-            var type = screen_set.get_screen_type (region);
-
-            return type.get_filter (enable_crt);
+            return screen_type.get_filter (enable_crt);
         }
 
         return video_filter_name;
@@ -1090,10 +1089,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             var point = transform.transform_point ({ (float) in_x, (float) in_y });
 
             if (video_filter_name == "accurate") {
-                var type = screen_set.get_screen_type (region);
                 float warped_x, warped_y;
 
-                bool warped = type.warp_pointer (
+                bool warped = screen_type.warp_pointer (
                     enable_crt,
                     last_width * screens[i].area.size.width,
                     last_height * screens[i].area.size.height,
@@ -1207,6 +1205,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         });
 
         screen_set.screen_type_changed.connect (update_filter);
+
+        screen_type = screen_set.get_screen_type (region);
 
         platform_filter_recreated = true;
         platform_filter_changed = true;
