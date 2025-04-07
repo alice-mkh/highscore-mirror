@@ -97,52 +97,102 @@ vec4 hs_main() {
   float luma_filter[KERNEL_SIZE + 1];
   float chroma_filter[KERNEL_SIZE + 1];
 
-  if (Blurry) {
+  if (PAL) {
+    if (Blurry) {
 #if FILTER_DEBUG
-    for (int i = 0; i <= KERNEL_SIZE; i++)
-      luma_filter[i] = luma_tap(i, KERNEL_SIZE, -0.1, 0.1, 0.2);
+      for (int i = 0; i <= KERNEL_SIZE; i++)
+        luma_filter[i] = luma_tap(i, KERNEL_SIZE, 0.5, 0.1, 0.125);
 #else
-    luma_filter[0] = -0.010959;
-    luma_filter[1] = -0.019798;
-    luma_filter[2] = 0.001144;
-    luma_filter[3] = 0.094310;
-    luma_filter[4] = 0.149982;
-    luma_filter[5] = -0.085980;
-    luma_filter[6] = -0.562350;
-    luma_filter[7] = -0.559258;
-    luma_filter[8] = 0.589229;
-    luma_filter[9] = 1.992870;
-    luma_filter[10] = 1.227475;
-    luma_filter[11] = -2.665215;
-    luma_filter[12] = -6.041144;
-    luma_filter[13] = -2.445955;
-    luma_filter[14] = 10.455917;
-    luma_filter[15] = 26.071628;
-    luma_filter[16] = 33.139157;
+      luma_filter[0] = 0.011476;
+      luma_filter[1] = -0.000086;
+      luma_filter[2] = -0.042520;
+      luma_filter[3] = -0.055351;
+      luma_filter[4] = 0.102000;
+      luma_filter[5] = 0.291463;
+      luma_filter[6] = -0.001249;
+      luma_filter[7] = -0.767085;
+      luma_filter[8] = -0.733910;
+      luma_filter[9] = 1.024700;
+      luma_filter[10] = 2.454473;
+      luma_filter[11] = -0.000289;
+      luma_filter[12] = -5.197211;
+      luma_filter[13] = -5.081115;
+      luma_filter[14] = 6.761238;
+      luma_filter[15] = 24.505161;
+      luma_filter[16] = 33.139157;
 #endif
+    } else {
+#if FILTER_DEBUG
+      for (int i = 0; i <= KERNEL_SIZE; i++)
+        luma_filter[i] = luma_tap(i, KERNEL_SIZE, 1.0, 0.1, 0.115);
+#else
+      luma_filter[0] = -0.001589;
+      luma_filter[1] = 0.014171;
+      luma_filter[2] = -0.007510;
+      luma_filter[3] = -0.060366;
+      luma_filter[4] = 0.075292;
+      luma_filter[5] = 0.142987;
+      luma_filter[6] = -0.317837;
+      luma_filter[7] = -0.172528;
+      luma_filter[8] = 0.854244;
+      luma_filter[9] = -0.150631;
+      luma_filter[10] = -1.768421;
+      luma_filter[11] = 1.293332;
+      luma_filter[12] = 2.802393;
+      luma_filter[13] = -4.649158;
+      luma_filter[14] = -4.181991;
+      luma_filter[15] = 17.609281;
+      luma_filter[16] = 33.139157;
+#endif
+    }
   } else {
+    if (Blurry) {
 #if FILTER_DEBUG
-    for (int i = 0; i <= KERNEL_SIZE; i++)
-      luma_filter[i] = luma_tap(i, KERNEL_SIZE, 0.0, 0.1, 0.2);
+      for (int i = 0; i <= KERNEL_SIZE; i++)
+        luma_filter[i] = luma_tap(i, KERNEL_SIZE, -0.1, 0.1, 0.2);
 #else
-    luma_filter[0] = 0.009936;
-    luma_filter[1] = -0.005843;
-    luma_filter[2] = -0.045353;
-    luma_filter[3] = -0.035498;
-    luma_filter[4] = 0.134042;
-    luma_filter[5] = 0.269051;
-    luma_filter[6] = -0.100508;
-    luma_filter[7] = -0.811701;
-    luma_filter[8] = -0.583690;
-    luma_filter[9] = 1.230962;
-    luma_filter[10] = 2.384172;
-    luma_filter[11] = -0.366731;
-    luma_filter[12] = -5.402168;
-    luma_filter[13] = -4.782712;
-    luma_filter[14] = 7.271972;
-    luma_filter[15] = 24.733984;
-    luma_filter[16] = 33.139157;
+      luma_filter[0] = -0.010959;
+      luma_filter[1] = -0.019798;
+      luma_filter[2] = 0.001144;
+      luma_filter[3] = 0.094310;
+      luma_filter[4] = 0.149982;
+      luma_filter[5] = -0.085980;
+      luma_filter[6] = -0.562350;
+      luma_filter[7] = -0.559258;
+      luma_filter[8] = 0.589229;
+      luma_filter[9] = 1.992870;
+      luma_filter[10] = 1.227475;
+      luma_filter[11] = -2.665215;
+      luma_filter[12] = -6.041144;
+      luma_filter[13] = -2.445955;
+      luma_filter[14] = 10.455917;
+      luma_filter[15] = 26.071628;
+      luma_filter[16] = 33.139157;
 #endif
+    } else {
+#if FILTER_DEBUG
+      for (int i = 0; i <= KERNEL_SIZE; i++)
+        luma_filter[i] = luma_tap(i, KERNEL_SIZE, 0.0, 0.1, 0.2);
+#else
+      luma_filter[0] = 0.009936;
+      luma_filter[1] = -0.005843;
+      luma_filter[2] = -0.045353;
+      luma_filter[3] = -0.035498;
+      luma_filter[4] = 0.134042;
+      luma_filter[5] = 0.269051;
+      luma_filter[6] = -0.100508;
+      luma_filter[7] = -0.811701;
+      luma_filter[8] = -0.583690;
+      luma_filter[9] = 1.230962;
+      luma_filter[10] = 2.384172;
+      luma_filter[11] = -0.366731;
+      luma_filter[12] = -5.402168;
+      luma_filter[13] = -4.782712;
+      luma_filter[14] = 7.271972;
+      luma_filter[15] = 24.733984;
+      luma_filter[16] = 33.139157;
+#endif
+    }
   }
 
 #if FILTER_DEBUG
@@ -168,7 +218,7 @@ vec4 hs_main() {
   chroma_filter[16] =  1.000000;
 #endif
 
-  vec2 dx = vec2(u_sourceSize.z * (PAL ? 2.25 : 2.0), 0.0);
+  vec2 dx = vec2(u_sourceSize.z * (PAL ? 3.0 : 2.0), 0.0);
   vec3 signal = vec3(0.0);
   vec3 sum = vec3(0.0);
 

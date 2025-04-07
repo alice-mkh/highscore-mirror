@@ -8,14 +8,14 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/
 Passes=2
 
 [Pass 1]
-Width=1600px
+Width=1920px
 Height=100%
 Filter=nearest
 Format=rgba16f
 Modulo=2
 Vertex=composite-pass1.vs
 Fragment=composite-pass1.fs
-Uniform PAL=false
+Uniform PAL=true
 Uniform Mode=4
 Uniform SimulateCrosstalk=true
 Uniform Gamma=1.0
@@ -25,6 +25,6 @@ Width=50%
 Height=100%
 Filter=linear
 Fragment=composite-pass2.fs
-Uniform PAL=false
+Uniform PAL=true
 Uniform Gamma=1.0
-Uniform Blurry=true
+Uniform Blurry=false

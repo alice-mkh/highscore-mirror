@@ -8,7 +8,7 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/
 Passes=2
 
 [Pass 1]
-Width=1600px
+Width=1920px
 Height=100%
 Filter=linear
 Format=rgba16f

@@ -52,12 +52,22 @@ def chroma_tap(i: int, kernel_size: int, bleed: float) -> float:
     return exp(cutoff * x * x)
 
 for i in range(0, KERNEL_SIZE + 1):
-    print('    luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, -0.1, 0.1, 0.2)))
+    print('      luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.5, 0.1, 0.125)))
 
 print()
 
 for i in range(0, KERNEL_SIZE + 1):
-    print('    luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.0, 0.1, 0.2)))
+    print('      luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, 1.0, 0.1, 0.115)))
+
+print()
+
+for i in range(0, KERNEL_SIZE + 1):
+    print('      luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, -0.1, 0.1, 0.2)))
+
+print()
+
+for i in range(0, KERNEL_SIZE + 1):
+    print('      luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.0, 0.1, 0.2)))
 
 print()
 
