@@ -112,6 +112,9 @@ public class Highscore.CRTScreenType : ScreenType {
             case PAL:
                 region_name = "pal";
                 break;
+            case UNKNOWN:
+                region_name = "ntsc";
+                break;
             default:
                 assert_not_reached ();
         }
