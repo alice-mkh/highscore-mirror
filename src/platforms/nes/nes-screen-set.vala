@@ -3,7 +3,7 @@
 public class Highscore.Nes.ScreenSet : Highscore.ScreenSet {
     public override ScreenType get_screen_type (Hs.Region region) {
         if (region == PAL)
-            return PAL;
+            return PAL_NES;
 
         return NTSC_NES;
     }

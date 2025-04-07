@@ -8,6 +8,7 @@
 
 uniform float Gamma;       // 1.0, goes from 0.25 to 2.5
 uniform bool Blurry;
+uniform bool PAL;
 
 #define PI 3.14159265
 
@@ -15,7 +16,7 @@ uniform bool Blurry;
 // Set FILTER_DEBUG to 1 to compute them dynamically, then they can be tweaked.
 // Once done, adjust tools/generate-ntsc-filters.py, run it, copy the output
 // into the shader and set it back to 0
-#define FILTER_DEBUG 0
+#define FILTER_DEBUG 1
 
 #define KERNEL_SIZE 16
 
@@ -27,6 +28,16 @@ const mat3 yiq2rgb_mat = mat3(
 
 vec3 yiq2rgb(vec3 yiq) {
   return yiq * yiq2rgb_mat;
+}
+
+const mat3 yuv2rgb_mat = mat3(
+  1.0,  0.0,      1.13983,
+  1.0, -0.39465, -0.58060,
+  1.0,  2.03211,  0.0
+);
+
+vec3 yuv2rgb(vec3 yuv) {
+  return yuv * yuv2rgb_mat;
 }
 
 #if FILTER_DEBUG
@@ -157,7 +168,7 @@ vec4 hs_main() {
   chroma_filter[16] =  1.000000;
 #endif
 
-  vec2 dx = vec2(u_sourceSize.z * 2.0, 0.0);
+  vec2 dx = vec2(u_sourceSize.z * (PAL ? 2.25 : 2.0), 0.0);
   vec3 signal = vec3(0.0);
   vec3 sum = vec3(0.0);
 
@@ -170,15 +181,31 @@ vec4 hs_main() {
 
     signal += tex * filter;
     sum += filter * 2.0;
+
+    if (PAL) {
+      // Delay-line technique -
+      vec2 dy = vec2(0.0, u_sourceSize.w);
+      tex = texture(u_source, v_texCoord + offset - dy).xyz +
+            texture(u_source, v_texCoord - offset - dy).xyz;
+
+      signal += vec3(0.0, tex.yz * filter.yz);
+      sum += vec3(0.0, filter.yz * 2.0);
+    }
   }
 
   vec3 filter = vec3(luma_filter[KERNEL_SIZE], vec2(chroma_filter[KERNEL_SIZE]));
   signal += texture(u_source, v_texCoord).xyz * filter;
   sum += filter;
 
+  if (PAL) {
+    vec2 dy = vec2(0.0, u_sourceSize.w);
+    signal += vec3(0.0, texture(u_source, v_texCoord - dy).yz * filter.yz);
+    sum += vec3(0.0, filter.yz);
+  }
+
   signal /= sum;
 
-  vec3 rgb = yiq2rgb(signal);
+  vec3 rgb = PAL ? yuv2rgb(signal) : yiq2rgb(signal);
 
   rgb = clamp(rgb, 0.0, 1.0);
   rgb = pow(rgb, vec3(1.0/Gamma));

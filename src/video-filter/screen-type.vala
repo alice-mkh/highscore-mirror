@@ -15,6 +15,13 @@ public enum Highscore.ScreenType {
 
     // PAL
     PAL,
+    PAL_ATARI_2600,
+    PAL_ATARI_7800,
+    PAL_NES,
+    PAL_SUPER_NES,
+    PAL_SEGA_8BIT,
+    PAL_MEGA_DRIVE,
+    PAL_SEGA_SATURN,
 
     // LCD (monochrome)
     GAME_BOY_DMG,
@@ -47,11 +54,18 @@ public enum Highscore.ScreenType {
             return @"interlace | $ntsc | interlace-finalize | aann";
     }
 
-    private inline string wrap_pal (bool enable_crt) {
-        if (enable_crt)
-            return "interlace | pal | crt-cyclon-pal";
+    private inline string wrap_pal (string? name, bool enable_crt) {
+        string pal;
+
+        if (name != null)
+            pal = @"pal-$name";
         else
-            return "interlace | pal | interlace-finalize | aann";
+            pal = "pal";
+
+        if (enable_crt)
+            return @"interlace | $pal | crt-cyclon-pal";
+        else
+            return @"interlace | $pal | interlace-finalize | aann";
     }
 
     public string get_filter (bool enable_crt) {
@@ -74,7 +88,21 @@ public enum Highscore.ScreenType {
                 return wrap_ntsc ("sega-saturn", enable_crt);
 
             case PAL:
-                return wrap_pal (enable_crt);
+                return wrap_pal (null, enable_crt);
+            case PAL_ATARI_2600:
+                return wrap_pal ("atari-2600", enable_crt);
+            case PAL_ATARI_7800:
+                return wrap_pal ("atari-7800", enable_crt);
+            case PAL_NES:
+                return wrap_pal ("nes", enable_crt);
+            case PAL_SUPER_NES:
+                return wrap_pal ("super-nes", enable_crt);
+            case PAL_SEGA_8BIT:
+                return wrap_pal ("sega-8bit", enable_crt);
+            case PAL_MEGA_DRIVE:
+                return wrap_pal ("mega-drive", enable_crt);
+            case PAL_SEGA_SATURN:
+                return wrap_pal ("sega-saturn", enable_crt);
 
             case GAME_BOY_DMG:
                 return "lcd-game-boy-dmg";
@@ -171,6 +199,13 @@ public enum Highscore.ScreenType {
             case NTSC_MEGA_DRIVE:
             case NTSC_SEGA_SATURN:
             case PAL:
+            case PAL_ATARI_2600:
+            case PAL_ATARI_7800:
+            case PAL_NES:
+            case PAL_SUPER_NES:
+            case PAL_SEGA_8BIT:
+            case PAL_MEGA_DRIVE:
+            case PAL_SEGA_SATURN:
                 if (enable_crt) {
                     warp_crt (
                         width, height, aspect_ratio,

@@ -1,0 +1,30 @@
+[Metadata]
+Name=PAL (Sega 8-bit)
+Internal=true
+InternalName=NTSC
+Authors=Themaister;Shay Green;Alice Mikhaylenko;
+LicensePath=ntsc.license
+Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
+Passes=2
+
+[Pass 1]
+Width=1600px
+Height=100%
+Filter=nearest
+Format=rgba16f
+Modulo=2
+Vertex=ntsc-pass1.vs
+Fragment=ntsc-pass1.fs
+Uniform PAL=true
+Uniform Mode=2
+Uniform SimulateCrosstalk=false
+Uniform Gamma=1.0
+
+[Pass 2]
+Width=50%
+Height=100%
+Filter=linear
+Fragment=ntsc-pass2.fs
+Uniform PAL=true
+Uniform Gamma=1.0
+Uniform Blurry=false

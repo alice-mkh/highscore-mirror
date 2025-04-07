@@ -6,6 +6,7 @@
 uniform float Gamma;   // 1.0
 uniform int Mode;
 uniform bool SimulateCrosstalk;
+uniform bool PAL;
 
 #define PI 3.14159265
 
@@ -23,13 +24,23 @@ uniform bool SimulateCrosstalk;
 in float auto_res;
 
 const mat3 yiq_mat = mat3(
-  0.2989, 0.5870, 0.1140,
+  0.2989,  0.5870,  0.1140,
   0.5959, -0.2744, -0.3216,
-  0.2115, -0.5229, 0.3114
+  0.2115, -0.5229,  0.3114
 );
 
-vec3 rgb2yiq(vec3 col) {
-  return col * yiq_mat;
+vec3 rgb2yiq(vec3 rgb) {
+  return rgb * yiq_mat;
+}
+
+const mat3 yuv_mat = mat3(
+   0.299,    0.587,    0.114,
+  -0.14713, -0.28886,  0.436,
+   0.615,   -0.51499, -0.10001
+);
+
+vec3 rgb2yuv(vec3 rgb) {
+  return rgb * yuv_mat;
 }
 
 float get_mod_phase(vec2 uv) {
@@ -39,7 +50,7 @@ float get_mod_phase(vec2 uv) {
 
   if (u_originalSize.y > 360.0) {
     // Switch field and restart line count for the bottom half when interlaced
-    if (v_texCoord.y > 0.5) {
+    if (uv.y > 0.5) {
       field = u_phase == 1 ? 0.0 : 1.0;
       line = pix_no.y - u_originalSize.y * 0.5;
     } else {
@@ -51,50 +62,113 @@ float get_mod_phase(vec2 uv) {
     line = pix_no.y;
   }
 
+  line = floor(line + 0.25);
+
   float chroma_mod_freq, chroma_phase;
 
   if (Mode == MODE_ATARI) {
     chroma_mod_freq = PI;
     chroma_phase = 0.0;
   } else if (Mode == MODE_SEGA_8BIT) {
-    chroma_mod_freq = 4.0 * PI / 3.0;
-    chroma_phase = PI / 2.0;
+    if (PAL) {
+      chroma_mod_freq = 5.0 * PI / 3.0;
+      chroma_phase = 0.0;
+    } else {
+      chroma_mod_freq = 4.0 * PI / 3.0;
+      chroma_phase = PI / 2.0;
+    }
   } else if (Mode == MODE_MEGA_DRIVE) {
     if (u_originalSize.x > 288.0) {
       // 320px mode
-      chroma_mod_freq = 16.0 * PI / 15.0;
-      chroma_phase = 13.0 * PI / 15.0;
+      if (PAL) {
+        chroma_mod_freq = 16.0 * PI / 12.0;
+        chroma_phase = 13.0 * PI / 12.0;
+      } else {
+        chroma_mod_freq = 16.0 * PI / 15.0;
+        chroma_phase = 13.0 * PI / 15.0;
+      }
     } else {
       // 256px mode
-      chroma_mod_freq = 4.0 * PI / 3.0;
-      chroma_phase = 0.0;
+      if (PAL) {
+        chroma_mod_freq = 5.0 * PI / 3.0;
+        chroma_phase = 0.0;
+      } else {
+        chroma_mod_freq = 4.0 * PI / 3.0;
+        chroma_phase = 0.0;
+      }
     }
   } else if (Mode == MODE_SEGA_SATURN) {
-    chroma_mod_freq = 16.0 * PI / 15.0;
+    if (PAL)
+      chroma_mod_freq = 16.0 * PI / 12.0;
+    else
+      chroma_mod_freq = 16.0 * PI / 15.0;
     chroma_phase = PI * mod(line + field, 2.0);
   } else if (Mode == MODE_NES) {
-    chroma_mod_freq = 4.0 * PI / 3.0;
-    chroma_phase = 2.0 * PI / 3.0 * mod(line + field, 3.0);
+    if (PAL) {
+      chroma_mod_freq = 5.0 * PI / 3.0;
+      chroma_phase = PI / 3.0 * mod(line, 6.0);
+    } else {
+      chroma_mod_freq = 4.0 * PI / 3.0;
+      chroma_phase = 2.0 * PI / 3.0 * mod(line + field, 3.0);
+    }
   } else if (Mode == MODE_SUPER_NES) {
-    chroma_mod_freq = 4.0 * PI / 3.0;
-    chroma_phase = 2.0 * PI / 3.0 * mod(line, 3.0);
+    if (PAL) {
+      chroma_mod_freq = 5.0 * PI / 3.0;
+      chroma_phase = PI / 3.0 * mod(line, 6.0);
+    } else {
+      chroma_mod_freq = 4.0 * PI / 3.0;
+      chroma_phase = 2.0 * PI / 3.0 * mod(line, 3.0);
+    }
   } else { // PC Engine, Nintendo 64, PlayStation
-    chroma_mod_freq = 4.0 * PI / 3.0;
-    chroma_phase = PI * mod(line + field, 2.0);
+    if (PAL) {
+      chroma_mod_freq = 5.0 * PI / 3.0;
+      chroma_phase = PI / 2.0 * mod(line + field, 4.0);
+    } else {
+      chroma_mod_freq = 4.0 * PI / 3.0;
+      chroma_phase = PI * mod(line + field, 2.0);
+    }
   }
 
   return chroma_phase + pix_no.x * chroma_mod_freq;
 }
 
+float alternate_phase(vec2 uv, float phase) {
+  float y = uv.y * u_originalSize.y;
+  float field, line;
+
+  if (u_originalSize.y > 360.0) {
+    // Switch field and restart line count for the bottom half when interlaced
+    if (uv.y > 0.5) {
+      field = u_phase == 1 ? 0.0 : 1.0;
+      line = y - u_originalSize.y * 0.5;
+    } else {
+      field = float(u_phase);
+      line = y;
+    }
+  } else {
+    field = float(u_phase);
+    line = y;
+  }
+
+  line = floor(line + 0.25);
+
+  return phase - PI / 4.0 + PI / 2.0 * mod(line, 2.0);
+}
+
 vec4 hs_main() {
   vec3 rgb = texture(u_source, v_texCoord).rgb;
-
   rgb = pow(rgb, vec3(Gamma));
-  vec3 yiq = rgb2yiq(rgb);
 
-  float mod_phase = get_mod_phase(v_texCoord);
-  float i_mod = cos(mod_phase);
-  float q_mod = sin(mod_phase);
+  vec3 col = PAL ? rgb2yuv(rgb) : rgb2yiq(rgb);
+
+  float phase1, phase2;
+  phase1 = phase2 = get_mod_phase(v_texCoord);
+
+  if (PAL)
+    phase2 = alternate_phase(v_texCoord, phase2);
+
+  float i_mod = cos(phase1);
+  float q_mod = sin(phase2);
 
   float chroma_factor;
 
@@ -103,14 +177,14 @@ vec4 hs_main() {
   else
     chroma_factor = 1.0;
 
-  float signal = yiq.x + dot(yiq.yz, vec2(i_mod, q_mod) / chroma_factor);
+  float signal = col.x + dot(col.yz, vec2(i_mod, q_mod) / chroma_factor);
 
   if (SimulateCrosstalk)
-    yiq.x = mix(yiq.x, signal, FRINGING);
+    col.x = mix(col.x, signal, FRINGING);
   else
-    yiq.x = signal;
+    col.x = signal;
 
-  yiq.yz = signal * vec2(i_mod, q_mod) * chroma_factor * 2.0;
+  col.yz = signal * vec2(i_mod, q_mod) * chroma_factor * 2.0;
 
-  return vec4(yiq, 0.0);
+  return vec4(col, 0.0);
 }
