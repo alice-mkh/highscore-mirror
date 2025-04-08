@@ -21,6 +21,8 @@ uniform bool PAL;
 #define ARTIFACTING 0.5
 #define FRINGING 0.25
 
+#define PAL_PHASE_ERROR (PI / 8.0)
+
 in float auto_res;
 
 const mat3 yiq_mat = mat3(
@@ -153,9 +155,9 @@ float alternate_phase(vec2 uv, float phase) {
   line = floor(line + 0.25);
 
   if (Mode == MODE_SEGA_SATURN || Mode == MODE_OTHER)
-    return phase - PI / 4.0 + PI / 2.0 * mod(line + field, 2.0);
+    return phase + PAL_PHASE_ERROR + PI * mod(line + field, 2.0);
   else
-    return phase - PI / 4.0 + PI / 2.0 * mod(line, 2.0);
+    return phase + PAL_PHASE_ERROR + PI * mod(line, 2.0);
 }
 
 vec3 get_color(vec2 uv) {
