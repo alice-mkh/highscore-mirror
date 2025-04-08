@@ -158,17 +158,17 @@ float alternate_phase(vec2 uv, float phase) {
     return phase - PI / 4.0 + PI / 2.0 * mod(line, 2.0);
 }
 
-vec4 hs_main() {
-  vec3 rgb = texture(u_source, v_texCoord).rgb;
+vec3 get_color(vec2 uv) {
+  vec3 rgb = texture(u_source, uv).rgb;
   rgb = pow(rgb, vec3(Gamma));
 
   vec3 col = PAL ? rgb2yuv(rgb) : rgb2yiq(rgb);
 
   float phase1, phase2;
-  phase1 = phase2 = get_mod_phase(v_texCoord);
+  phase1 = phase2 = get_mod_phase(uv);
 
   if (PAL)
-    phase2 = alternate_phase(v_texCoord, phase2);
+    phase2 = alternate_phase(uv, phase2);
 
   float i_mod = cos(phase1);
   float q_mod = sin(phase2);
@@ -188,6 +188,20 @@ vec4 hs_main() {
     col.x = signal;
 
   col.yz = signal * vec2(i_mod, q_mod) * chroma_factor * 2.0;
+
+  return col;
+}
+
+vec4 hs_main() {
+  vec3 col = get_color(v_texCoord);
+
+  if (PAL) {
+    // Delay-line technique - remove Hanover bars by averaging chroma from
+    // the current line and the one above, at the cost of reduced vertical
+    // color resolution
+    vec3 col2 = get_color(v_texCoord - vec2(0.0, u_sourceSize.w));
+    col.yz = mix(col.yz, col2.yz, 0.5);
+  }
 
   return vec4(col, 0.0);
 }

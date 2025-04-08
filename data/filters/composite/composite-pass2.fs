@@ -232,7 +232,7 @@ vec4 hs_main() {
     signal += tex * filter;
     sum += filter * 2.0;
 
-    if (PAL) {
+    if (PAL && false) {
       // Delay-line technique - remove Hanover bars
       vec2 dy = vec2(0.0, u_sourceSize.w);
       tex = texture(u_source, v_texCoord + offset - dy).xyz +
@@ -247,7 +247,7 @@ vec4 hs_main() {
   signal += texture(u_source, v_texCoord).xyz * filter;
   sum += filter;
 
-  if (PAL) {
+  if (PAL && false) {
     // Delay-line technique - remove Hanover bars
     vec2 dy = vec2(0.0, u_sourceSize.w);
     signal += vec3(0.0, texture(u_source, v_texCoord - dy).yz * filter.yz);
