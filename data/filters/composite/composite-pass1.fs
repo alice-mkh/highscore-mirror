@@ -35,14 +35,14 @@ vec3 rgb2yiq(vec3 rgb) {
   return rgb * yiq_mat;
 }
 
-const mat3 yuv_mat = mat3(
-   0.299,    0.587,    0.114,
-  -0.14713, -0.28886,  0.436,
-   0.615,   -0.51499, -0.10001
-);
+vec3 rotate_hue(vec3 yuv, float angle) {
+  mat3 rotate_mat = mat3(
+    1.0,  0.0,        0.0,
+    0.0, -sin(angle), cos(angle),
+    0.0,  cos(angle), sin(angle)
+  );
 
-vec3 rgb2yuv(vec3 rgb) {
-  return rgb * yuv_mat;
+  return yuv * rotate_mat;
 }
 
 float get_mod_phase(vec2 uv) {
@@ -164,7 +164,10 @@ vec3 get_color(vec2 uv) {
   vec3 rgb = texture(u_source, uv).rgb;
   rgb = pow(rgb, vec3(Gamma));
 
-  vec3 col = PAL ? rgb2yuv(rgb) : rgb2yiq(rgb);
+  vec3 col = rgb2yiq(rgb);
+
+  if (PAL)
+    col = rotate_hue(col, 33.0 * PI / 180.0);
 
   float phase1, phase2;
   phase1 = phase2 = get_mod_phase(uv);

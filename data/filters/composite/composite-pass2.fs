@@ -30,14 +30,14 @@ vec3 yiq2rgb(vec3 yiq) {
   return yiq * yiq2rgb_mat;
 }
 
-const mat3 yuv2rgb_mat = mat3(
-  1.0,  0.0,      1.13983,
-  1.0, -0.39465, -0.58060,
-  1.0,  2.03211,  0.0
-);
+vec3 rotate_hue(vec3 yuv, float angle) {
+  mat3 rotate_mat = mat3(
+    1.0,  0.0,        0.0,
+    0.0, -sin(angle), cos(angle),
+    0.0,  cos(angle), sin(angle)
+  );
 
-vec3 yuv2rgb(vec3 yuv) {
-  return yuv * yuv2rgb_mat;
+  return yuv * rotate_mat;
 }
 
 #if FILTER_DEBUG
@@ -239,7 +239,10 @@ vec4 hs_main() {
 
   signal /= sum;
 
-  vec3 rgb = PAL ? yuv2rgb(signal) : yiq2rgb(signal);
+  if (PAL)
+    signal = rotate_hue(signal, 33.0 * PI / 180.0);
+
+  vec3 rgb = yiq2rgb(signal);
 
   rgb = clamp(rgb, 0.0, 1.0);
   rgb = pow(rgb, vec3(1.0/Gamma));
