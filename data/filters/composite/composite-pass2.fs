@@ -231,28 +231,11 @@ vec4 hs_main() {
 
     signal += tex * filter;
     sum += filter * 2.0;
-
-    if (PAL && false) {
-      // Delay-line technique - remove Hanover bars
-      vec2 dy = vec2(0.0, u_sourceSize.w);
-      tex = texture(u_source, v_texCoord + offset - dy).xyz +
-            texture(u_source, v_texCoord - offset - dy).xyz;
-
-      signal += vec3(0.0, tex.yz * filter.yz);
-      sum += vec3(0.0, filter.yz * 2.0);
-    }
   }
 
   vec3 filter = vec3(luma_filter[KERNEL_SIZE], vec2(chroma_filter[KERNEL_SIZE]));
   signal += texture(u_source, v_texCoord).xyz * filter;
   sum += filter;
-
-  if (PAL && false) {
-    // Delay-line technique - remove Hanover bars
-    vec2 dy = vec2(0.0, u_sourceSize.w);
-    signal += vec3(0.0, texture(u_source, v_texCoord - dy).yz * filter.yz);
-    sum += vec3(0.0, filter.yz);
-  }
 
   signal /= sum;
 
