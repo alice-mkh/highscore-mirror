@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-02 18:21+0000\n"
-"PO-Revision-Date: 2025-04-02 21:03-0300\n"
+"POT-Creation-Date: 2025-04-05 20:59+0000\n"
+"PO-Revision-Date: 2025-04-08 20:49-0300\n"
 "Last-Translator: Álvaro Burns <>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
@@ -299,56 +299,61 @@ msgstr "Falha ao salvar o jogo: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Falha ao salvar antes do carregamento: %s"
 
-#: src/display/display-page.vala:368 src/display/display-page.vala:635
+#: src/display/display-page.vala:368 src/display/display-page.vala:643
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Falha ao carregar estado: %s"
 
-#: src/display/display-page.vala:516 src/display/display-page.vala:596
+#: src/display/display-page.vala:450
+#, c-format
+msgid "Failed to save screenshot: %s"
+msgstr "Falha ao salvar captura de tela: %s"
+
+#: src/display/display-page.vala:524 src/display/display-page.vala:604
 #: src/standalone-window.vala:72 src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "Não foi possível jogar o jogo"
 
-#: src/display/display-page.vala:517
+#: src/display/display-page.vala:525
 msgid "No matching core found"
 msgstr "Nenhum núcleo correspondente encontrado"
 
-#: src/display/display-page.vala:548 src/display/secondary-window.vala:187
+#: src/display/display-page.vala:556 src/display/secondary-window.vala:191
 msgid "Game Crashed"
 msgstr "Jogo travou"
 
-#: src/display/display-page.vala:587
+#: src/display/display-page.vala:595
 msgid "Missing Firmware"
 msgstr "Faltando firmware"
 
-#: src/display/display-page.vala:588
+#: src/display/display-page.vala:596
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Instale o firmware %s para rodar o jogo"
 
-#: src/display/display-page.vala:590
+#: src/display/display-page.vala:598
 msgid "Install _Firmware"
 msgstr "Instalar _firmware"
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:605
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Falha ao iniciar o jogo: %s"
 
-#: src/display/display-page.vala:643
+#: src/display/display-page.vala:651
 msgid "Failed to reset the game"
 msgstr "Falha ao reiniciar o jogo"
 
-#: src/display/display-page.vala:725 src/display/secondary-window.vala:153
+#: src/display/display-page.vala:733 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Pausado"
 
-#: src/display/display-page.vala:727 src/display/secondary-window.vala:155
+#: src/display/display-page.vala:735 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "Pausado"
 
-#: src/display/display-page.vala:751 src/display/secondary-window.vala:167
+#: src/display/display-page.vala:759 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -356,19 +361,32 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:800
+#: src/display/display-page.vala:808
 #, c-format
 msgid "Playing %s"
 msgstr "Jogando %s"
 
-#: src/display/display-page.vala:973
+#: src/display/display-page.vala:981
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:977
+#: src/display/display-page.vala:985
 msgid "Click to View Controls"
 msgstr "Clique para ver os controles"
+
+#: src/display/display-page.vala:1009
+#, c-format
+msgid "Failed to open Files: %s"
+msgstr "Falha ao abrir Arquivos: %s"
+
+#: src/display/display-page.vala:1017
+msgid "Screenshot saved"
+msgstr "Captura de tela salva"
+
+#: src/display/display-page.vala:1018
+msgid "Click to show in Files"
+msgstr "Clique para ver em Arquivos"
 
 #: src/display/overlay-menu/overlay-menu.vala:287
 #: src/input/gamepad/gamepad-type.vala:117 src/library/library-page.vala:724
@@ -409,9 +427,9 @@ msgstr "_Carregar"
 msgid "_Close"
 msgstr "_Fechar"
 
-#: src/display/screenshot.vala:10
-msgid "Save Screenshot"
-msgstr "Salvar captura de tela"
+#: src/display/screenshot.vala:18
+msgid "Screenshots"
+msgstr "Captura de tela"
 
 #: src/gtk/help-overlay.ui:11
 msgctxt "shortcut window"
@@ -2492,6 +2510,9 @@ msgstr "Falha ao adicionar jogo: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Jogo adicionado"
+
+#~ msgid "Save Screenshot"
+#~ msgstr "Salvar captura de tela"
 
 #~ msgid "Custom Palettes"
 #~ msgstr "Paletas personalizadas"
