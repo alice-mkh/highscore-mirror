@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
+public class Highscore.GameView : Adw.Bin {
     private const int CURSOR_HIDE_TIMEOUT = 1000;
 
     public Game game { get; construct; }

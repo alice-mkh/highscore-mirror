@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/secondary-window.ui")]
-public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
+public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvider {
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
@@ -133,7 +133,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
             var self = widget as SecondaryWindow;
 
             try {
-                Screenshot.take_screenshot (self.view, FILTERED);
+                Screenshot.take_screenshot (self.page.game, self, FILTERED);
             } catch (Error e) {
                 critical ("Failed to save screenshot: %s", e.message);
             }
@@ -254,5 +254,9 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
     public void close_menu () {
         menu_revealer.reveal_child = false;
         view.grab_focus ();
+    }
+
+    public Gdk.Texture? take_screenshot (ScreenshotType type) {
+        return view.take_screenshot (type);
     }
 }

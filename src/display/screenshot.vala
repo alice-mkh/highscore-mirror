@@ -37,9 +37,9 @@ namespace Highscore.Screenshot {
         return FileUtils.get_file_with_unique_name (screenshot_dir, file_basename);
     }
 
-    private File take_screenshot (GameView view, ScreenshotType type) throws Error {
-        var texture = view.take_screenshot (type);
-        var file = select_destination (view.game);
+    private File take_screenshot (Game game, ScreenshotProvider provider, ScreenshotType type) throws Error {
+        var texture = provider.take_screenshot (type);
+        var file = select_destination (game);
 
         var downloader = new Gdk.TextureDownloader (texture);
         downloader.set_format (R8G8B8A8);

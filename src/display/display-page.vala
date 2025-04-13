@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/display-page.ui")]
-public class Highscore.DisplayPage : Adw.NavigationPage {
+public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private const int AUTOSAVE_DELAY_MS = 5 * 60 * 1000;
 
     public signal void error ();
@@ -267,7 +267,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     public async void save () {
         try {
-            yield snapshot_manager.save_snapshot (runner, view, MARK_AS_AUTOLOAD);
+            yield snapshot_manager.save_snapshot (runner, this, MARK_AS_AUTOLOAD);
             reset_autosave ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
@@ -287,7 +287,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             stop_autosave ();
             yield runner.pause ();
             var snapshot = yield snapshot_manager.save_snapshot (
-                runner, view, AUTOMATIC
+                runner, this, AUTOMATIC
             );
             yield snapshot_manager.trim_autosaves ();
             view.show_snapshot (snapshot);
@@ -307,7 +307,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         try {
             stop_autosave ();
             yield snapshot_manager.save_snapshot (
-                runner, view, AUTOMATIC | MARK_AS_AUTOLOAD
+                runner, this, AUTOMATIC | MARK_AS_AUTOLOAD
             );
             yield snapshot_manager.trim_autosaves ();
             yield runner.reset (true);
@@ -322,7 +322,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
 
     private async void auto_save () {
         try {
-            yield snapshot_manager.save_snapshot (runner, view, AUTOMATIC);
+            yield snapshot_manager.save_snapshot (runner, this, AUTOMATIC);
             yield snapshot_manager.trim_autosaves ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
@@ -337,7 +337,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     private async void load (Snapshot snapshot, SnapshotList? snapshot_list) {
         if (snapshot_list == null || !snapshot_list.has_just_saved ()) {
             try {
-                yield snapshot_manager.save_snapshot (runner, view, AUTOMATIC);
+                yield snapshot_manager.save_snapshot (runner, this, AUTOMATIC);
             } catch (Error e) {
                 DBusError.strip_remote_error (e);
                 critical ("Failed to save before loading: %s", e.message);
@@ -443,7 +443,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             var self = widget as DisplayPage;
 
             try {
-                var file = Screenshot.take_screenshot (self.view, FILTERED);
+                var file = Screenshot.take_screenshot (self.game, self, FILTERED);
                 self.show_screenshot_notification (file);
             } catch (Error e) {
                 self.add_toast (new Adw.Toast.format (
@@ -816,7 +816,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     private void show_snapshots () {
-        var snapshot_list = new SnapshotList (snapshot_manager, view, runner);
+        var snapshot_list = new SnapshotList (snapshot_manager, this, runner);
 
         bind_property ("compact", snapshot_list, "compact", SYNC_CREATE);
 
@@ -1032,5 +1032,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         notification_revealer.reveal_child = true;
 
         popup.start_timer ();
+    }
+
+    public Gdk.Texture? take_screenshot (ScreenshotType type) {
+        return view.take_screenshot (type);
     }
 }
