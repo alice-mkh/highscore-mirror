@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-05 20:59+0000\n"
-"PO-Revision-Date: 2025-04-06 09:54+0300\n"
+"POT-Creation-Date: 2025-04-13 02:15+0000\n"
+"PO-Revision-Date: 2025-04-13 08:32+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -304,7 +304,6 @@ msgstr "Не вдалося завантажити знімок: %s"
 
 #: src/display/display-page.vala:450
 #, c-format
-#| msgid "Failed to load snapshot: %s"
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
 
@@ -374,21 +373,20 @@ msgstr "%s"
 msgid "Click to View Controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1009
+#: src/display/display-page.vala:1013
 #, c-format
-#| msgid "Failed to open file: %s"
-msgid "Failed to open Files: %s"
-msgstr "Не вдалося відкрити файли: %s"
+#| msgid "Failed to save screenshot: %s"
+msgid "Failed to open screenshot: %s"
+msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1017
-#| msgid "_Screenshot"
+#: src/display/display-page.vala:1021
 msgid "Screenshot saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1018
+#: src/display/display-page.vala:1022
 #| msgid "Click to View Controls"
-msgid "Click to show in Files"
-msgstr "Натисніть, щоб переглянути у «Файлах»"
+msgid "Click to open"
+msgstr "Натисніть, щоб відкрити"
 
 #: src/display/overlay-menu/overlay-menu.vala:287
 #: src/input/gamepad/gamepad-type.vala:117 src/library/library-page.vala:724
@@ -429,8 +427,7 @@ msgstr "_Завантажити"
 msgid "_Close"
 msgstr "_Закрити"
 
-#: src/display/screenshot.vala:18
-#| msgid "_Screenshot"
+#: src/display/screenshot.vala:24
 msgid "Screenshots"
 msgstr "Знімки вікон"
 
@@ -2515,6 +2512,15 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Додано гру"
+
+#, c-format
+#~| msgid "Failed to open file: %s"
+#~ msgid "Failed to open Files: %s"
+#~ msgstr "Не вдалося відкрити файли: %s"
+
+#~| msgid "Click to View Controls"
+#~ msgid "Click to show in Files"
+#~ msgstr "Натисніть, щоб переглянути у «Файлах»"
 
 #~ msgid "Save Screenshot"
 #~ msgstr "Зберегти знімок екрана"
