@@ -1000,13 +1000,17 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
     }
 
     private async void open_screenshot_dir (File screenshot) {
-        var launcher = new Gtk.FileLauncher (screenshot);
+        var launcher = new Gtk.FileLauncher (screenshot) {
+            always_ask = false,
+        };
+
         var root = get_root () as Gtk.Window;
+
         try {
-            yield launcher.open_containing_folder (root, null);
+            yield launcher.launch (root, null);
         } catch (Error e) {
             add_toast (new Adw.Toast.format (
-                _("Failed to open Files: %s"), e.message)
+                _("Failed to open screenshot: %s"), e.message)
             );
         }
     }
@@ -1015,7 +1019,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
         var popup = new NotificationPopup (
             "screenshot-symbolic",
             _("Screenshot saved"),
-            _("Click to show in Files")
+            _("Click to open")
         );
         popup.clicked.connect (() => {
             open_screenshot_dir.begin (screenshot);
