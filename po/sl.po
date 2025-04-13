@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-05 20:59+0000\n"
-"PO-Revision-Date: 2025-04-06 08:46+0200\n"
+"POT-Creation-Date: 2025-04-13 02:15+0000\n"
+"PO-Revision-Date: 2025-04-13 17:31+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -374,18 +374,18 @@ msgstr "%s"
 msgid "Click to View Controls"
 msgstr "Kliknite za ogled kontrolnikov"
 
-#: src/display/display-page.vala:1009
+#: src/display/display-page.vala:1013
 #, c-format
-msgid "Failed to open Files: %s"
-msgstr "Odpiranje Datotek ni uspelo: %s"
+msgid "Failed to open screenshot: %s"
+msgstr "Posnetka zaslona ni bilo mogoče odpreti: %s"
 
-#: src/display/display-page.vala:1017
+#: src/display/display-page.vala:1021
 msgid "Screenshot saved"
 msgstr "Posnetek zaslona je shranjen"
 
-#: src/display/display-page.vala:1018
-msgid "Click to show in Files"
-msgstr "Kliknite za prikaz v Datotekah"
+#: src/display/display-page.vala:1022
+msgid "Click to open"
+msgstr "Kliknite za odpiranje"
 
 #: src/display/overlay-menu/overlay-menu.vala:287
 #: src/input/gamepad/gamepad-type.vala:117 src/library/library-page.vala:724
@@ -426,7 +426,7 @@ msgstr "_Naloži"
 msgid "_Close"
 msgstr "_Zapri"
 
-#: src/display/screenshot.vala:18
+#: src/display/screenshot.vala:24
 msgid "Screenshots"
 msgstr "Posnetki zaslona"
 
