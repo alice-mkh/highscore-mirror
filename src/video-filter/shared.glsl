@@ -50,18 +50,14 @@ in vec2 v_texCoord;
 
 #ifdef CORE
 out vec4 outputColor;
+#else
+#define outputColor gl_FragColor
 #endif
 
 vec4 hs_main();
 
 void main() {
-  vec4 result = hs_main();
-
-#ifdef CORE
-  outputColor = result;
-#else
-  gl_FragColor = result;
-#endif
+  outputColor = hs_main();
 }
 
 #endif

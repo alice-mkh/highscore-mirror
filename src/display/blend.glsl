@@ -33,6 +33,8 @@ in vec2 v_texCoord;
 
 #ifdef CORE
 out vec4 outputColor;
+#else
+#define outputColor gl_FragColor
 #endif
 
 uniform sampler2D u_frame1;
@@ -42,13 +44,7 @@ void main() {
   vec4 color1 = texture(u_frame1, v_texCoord);
   vec4 color2 = texture(u_frame2, v_texCoord);
 
-  vec4 result = mix(color1, color2, 0.5);
-
-#ifdef CORE
-  outputColor = result;
-#else
-  gl_FragColor = result;
-#endif
+  outputColor = mix(color1, color2, 0.5);
 }
 
 #endif

@@ -35,17 +35,15 @@ in vec2 v_texCoord;
 
 #ifdef CORE
 out vec4 outputColor;
+#else
+#define outputColor gl_FragColor
 #endif
 
 uniform sampler2D u_source;
 uniform float u_opacity;
 
 void main() {
-#ifdef CORE
   outputColor = texture(u_source, v_texCoord) * u_opacity;
-#else
-  gl_FragColor = texture(u_source, v_texCoord) * u_opacity;
-#endif
 }
 
 #endif

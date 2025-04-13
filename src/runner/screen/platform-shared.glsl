@@ -47,6 +47,8 @@ in vec2 v_texCoord;
 
 #ifdef CORE
 out vec4 outputColor;
+#else
+#define outputColor gl_FragColor
 #endif
 
 uniform sampler2D u_source;
@@ -54,12 +56,7 @@ uniform sampler2D u_source;
 vec4 hs_main();
 
 void main() {
-#ifdef CORE
-  outputColor = hs_main();
-#else
-  gl_FragColor = hs_main();
-  gl_FragColor = vec4(gl_FragColor.rgb, 1);
-#endif
+  outputColor = vec4(hs_main().rgb, 1);
 }
 
 #endif
