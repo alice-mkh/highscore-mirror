@@ -27,4 +27,4 @@ Filter=linear
 Fragment=composite-pass2.fs
 Uniform PAL=true
 Uniform Gamma=1.0
-Uniform Blurry=false
+Uniform Blurry=true

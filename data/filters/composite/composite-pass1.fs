@@ -19,7 +19,6 @@ uniform bool PAL;
 #define MODE_OTHER 7
 
 #define ARTIFACTING 0.5
-#define FRINGING 0.25
 
 #define PAL_PHASE_ERROR (PI / 8.0)
 
@@ -187,9 +186,7 @@ vec3 get_color(vec2 uv) {
 
   float signal = col.x + dot(col.yz, vec2(i_mod, q_mod) / chroma_factor);
 
-  if (SimulateCrosstalk)
-    col.x = mix(col.x, signal, FRINGING);
-  else
+  if (!SimulateCrosstalk)
     col.x = signal;
 
   col.yz = signal * vec2(i_mod, q_mod) * chroma_factor * 2.0;
