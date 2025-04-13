@@ -11,8 +11,6 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
     [GtkChild]
     private unowned ErrorPage error_page;
     [GtkChild]
-    private unowned Gtk.MenuButton menu_button;
-    [GtkChild]
     private unowned Gtk.Revealer loading_revealer;
     [GtkChild]
     private unowned Gtk.Revealer menu_revealer;
@@ -123,22 +121,10 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
 
         update_fullscreen ();
 
-        fullscreen_view.track_menu_button (menu_button);
-
         menu_proxy.menu = page.get_overlay_menu ();
     }
 
     static construct {
-        install_action ("game.screenshot", null, widget => {
-            var self = widget as SecondaryWindow;
-
-            try {
-                Screenshot.take_screenshot (self.page.game, self, FILTERED);
-            } catch (Error e) {
-                critical ("Failed to save screenshot: %s", e.message);
-            }
-        });
-
         install_action ("game.toggle-fullscreen", null, widget => {
             var self = widget as SecondaryWindow;
 
@@ -258,5 +244,9 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
 
     public Gdk.Texture? take_screenshot (ScreenshotType type) {
         return view.take_screenshot (type);
+    }
+
+    public string? get_screenshot_name () {
+        return runner.secondary_view_name;
     }
 }

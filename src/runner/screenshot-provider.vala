@@ -2,4 +2,6 @@
 
 public interface Highscore.ScreenshotProvider : Object {
     public abstract Gdk.Texture? take_screenshot (ScreenshotType type);
+
+    public abstract string? get_screenshot_name ();
 }

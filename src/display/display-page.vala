@@ -443,7 +443,17 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             var self = widget as DisplayPage;
 
             try {
-                var file = Screenshot.take_screenshot (self.game, self, FILTERED);
+                ScreenshotProvider[] providers = {};
+
+                providers += self;
+
+                if (self.secondary_window != null)
+                    providers += self.secondary_window;
+
+                var file = Screenshot.take_screenshot (
+                    self.game, providers, FILTERED
+                );
+
                 self.show_screenshot_notification (file);
             } catch (Error e) {
                 self.add_toast (new Adw.Toast.format (
@@ -999,7 +1009,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         last_controller_type = controller_type;
     }
 
-    private async void open_screenshot_dir (File screenshot) {
+    private async void open_screenshot (File screenshot) {
         var launcher = new Gtk.FileLauncher (screenshot) {
             always_ask = false,
         };
@@ -1022,7 +1032,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             _("Click to open")
         );
         popup.clicked.connect (() => {
-            open_screenshot_dir.begin (screenshot);
+            open_screenshot.begin (screenshot);
         });
         popup.dismissed.connect (() => {
             notification_revealer.reveal_child = false;
@@ -1036,5 +1046,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     public Gdk.Texture? take_screenshot (ScreenshotType type) {
         return view.take_screenshot (type);
+    }
+
+    public string? get_screenshot_name () {
+        if (secondary_window == null)
+            return null;
+
+        return runner.view_name;
     }
 }
