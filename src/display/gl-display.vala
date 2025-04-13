@@ -203,7 +203,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         screen_layout_animation = new Adw.SpringAnimation (
             this, 0, 1,
-            new Adw.SpringParams (1, 50, 800),
+            new Adw.SpringParams (1, 1, 800),
             new Adw.CallbackAnimationTarget (value => {
                 queue_render ();
 
