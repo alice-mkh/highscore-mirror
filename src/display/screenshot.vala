@@ -4,8 +4,14 @@ public errordomain Highscore.ScreenshotError {
     NOT_A_DIRECTORY,
 }
 
+public enum Highscore.ScreenshotType {
+    RAW,
+    UNSCALED,
+    FILTERED,
+}
+
 namespace Highscore.Screenshot {
-   private File select_destination (Game game) throws Error {
+    private File select_destination (Game game) throws Error {
         var game_title = game.title;
         var platform_name = game.platform.name;
         var current_time = new DateTime.now_local ();
@@ -31,8 +37,8 @@ namespace Highscore.Screenshot {
         return FileUtils.get_file_with_unique_name (screenshot_dir, file_basename);
     }
 
-    private File take_screenshot (GameView view) throws Error {
-        var texture = view.take_screenshot ();
+    private File take_screenshot (GameView view, ScreenshotType type) throws Error {
+        var texture = view.take_screenshot (type);
         var file = select_destination (view.game);
 
         var downloader = new Gdk.TextureDownloader (texture);

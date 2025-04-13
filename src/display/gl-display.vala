@@ -203,7 +203,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         screen_layout_animation = new Adw.SpringAnimation (
             this, 0, 1,
-            new Adw.SpringParams (1, 1, 800),
+            new Adw.SpringParams (1, 50, 800),
             new Adw.CallbackAnimationTarget (value => {
                 queue_render ();
 
@@ -1244,7 +1244,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         return builder.build (null, null);
     }
 
-    public Gdk.Texture? take_raw_screenshot () {
+    private Gdk.Texture? take_raw_screenshot () {
         if (runner != null && runner.texture != null)
             return runner.texture;
 
@@ -1262,7 +1262,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         return next_texture;
     }
 
-    public Gdk.Texture? take_screenshot () {
+    private Gdk.Texture? take_unscaled_screenshot () {
         if (current_frame == null)
             return null;
 
@@ -1340,7 +1340,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         try {
             renderer.realize_for_display (get_display ());
         } catch (Error e) {
-            error ("Failed to realize cover thumbnail renderer: %s", e.message);
+            error ("Failed to realize screenshot renderer: %s", e.message);
         }
 
         var ret = renderer.render_texture (
@@ -1350,5 +1350,107 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         renderer.unrealize ();
 
         return ret;
+    }
+
+    private Gdk.Texture? take_filtered_screenshot () {
+        if (current_frame == null)
+            return null;
+
+        int scale = (int) Math.ceil (get_native ().get_surface ().scale);
+        int widget_width = get_width () * scale;
+        int widget_height = get_height () * scale;
+
+        var layout_result = ScreenLayout.interpolate (
+            prev_screen_layout,
+            screen_layout,
+            screen_layout_animation.value,
+            {
+                widget_width,
+                widget_height,
+                top_inset * scale,
+                bottom_inset * scale,
+                left_inset * scale,
+                right_inset * scale,
+            },
+            (float) aspect_ratio,
+            screens,
+            null
+        );
+
+        Graphene.Rect? bounds = null;
+
+        float top = top_inset * scale;
+        float bottom = bottom_inset * scale;
+        float left = left_inset * scale;
+        float right = right_inset * scale;
+
+        var snapshot = new Gtk.Snapshot ();
+
+        foreach (var result in layout_result) {
+            if (!result.visible)
+                continue;
+
+            Graphene.Rect screen_bounds = {};
+            screen_bounds.init (0, 0, 1, 1);
+
+            var transform = new Gsk.Transform ();
+
+            transform = transform.translate ({
+                left + (widget_width - left - right) / 2.0f,
+                top + (widget_height - top - bottom) / 2.0f
+            });
+            transform = transform.rotate (result.angle);
+            transform = transform.translate ({
+                -left - (widget_width - left - right) / 2.0f,
+                -top - (widget_height - top - bottom) / 2.0f
+            });
+
+            transform = transform.transform (result.transform);
+            transform = transform.scale (result.width, result.height);
+
+            snapshot.save ();
+            snapshot.transform (transform);
+            snapshot.append_color ({ 0, 0, 0, 1 }, screen_bounds);
+            snapshot.restore ();
+
+            screen_bounds = transform.transform_bounds (screen_bounds);
+
+            if (!screen_bounds.intersection ({{ 0, 0 }, { widget_width, widget_height }}, out screen_bounds))
+                continue;
+
+            if (bounds == null)
+                bounds = screen_bounds;
+            else
+                bounds = bounds.union (screen_bounds);
+        }
+
+        if (bounds == null)
+            return null;
+
+        bounds = bounds.round_extents ();
+
+        var renderer = get_native ().get_renderer ();
+
+        this.snapshot (snapshot);
+        var node = snapshot.free_to_node ();
+
+        var ret = renderer.render_texture (
+            node, bounds
+        );
+
+        return ret;
+    }
+
+    public Gdk.Texture? take_screenshot (ScreenshotType type) {
+        switch (type) {
+            case RAW:
+                return take_raw_screenshot ();
+            case UNSCALED:
+                return take_unscaled_screenshot ();
+            case FILTERED:
+                return take_filtered_screenshot ();
+            default:
+                assert_not_reached ();
+        }
     }
 }

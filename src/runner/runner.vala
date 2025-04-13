@@ -447,7 +447,7 @@ public class Highscore.Runner : Object {
         yield proxy.save_state (savestate_path);
 
         // Screenshot
-        var screenshot = provider.take_raw_screenshot ();
+        var screenshot = provider.take_screenshot (RAW);
         snapshot.save_screenshot (screenshot);
 
         // Metadata

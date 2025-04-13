@@ -443,7 +443,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage {
             var self = widget as DisplayPage;
 
             try {
-                var file = Screenshot.take_screenshot (self.view);
+                var file = Screenshot.take_screenshot (self.view, FILTERED);
                 self.show_screenshot_notification (file);
             } catch (Error e) {
                 self.add_toast (new Adw.Toast.format (

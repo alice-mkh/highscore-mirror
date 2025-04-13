@@ -471,12 +471,8 @@ public class Highscore.GameView : Adw.Bin, ScreenshotProvider {
         display.clear_snapshot (now);
     }
 
-    public Gdk.Texture? take_raw_screenshot () {
-        return display.take_raw_screenshot ();
-    }
-
-    public Gdk.Texture? take_screenshot () {
-        return display.take_screenshot ();
+    public Gdk.Texture? take_screenshot (ScreenshotType type) {
+        return display.take_screenshot (type);
     }
 
     protected override bool focus (Gtk.DirectionType direction) {

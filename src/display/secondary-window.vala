@@ -133,7 +133,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow {
             var self = widget as SecondaryWindow;
 
             try {
-                Screenshot.take_screenshot (self.view);
+                Screenshot.take_screenshot (self.view, FILTERED);
             } catch (Error e) {
                 critical ("Failed to save screenshot: %s", e.message);
             }
