@@ -43,7 +43,7 @@ uniform sampler2D u_source;
 uniform float u_opacity;
 
 void main() {
-  outputColor = texture(u_source, v_texCoord) * u_opacity;
+  outputColor = vec4(texture(u_source, v_texCoord).rgb, 1.0) * u_opacity;
 }
 
 #endif

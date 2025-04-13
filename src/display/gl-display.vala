@@ -1465,11 +1465,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             transform = transform.transform (result.transform);
             transform = transform.scale (result.width, result.height);
 
-            snapshot.save ();
-            snapshot.transform (transform);
-            snapshot.append_color ({ 0, 0, 0, 1 }, screen_bounds);
-            snapshot.restore ();
-
             screen_bounds = transform.transform_bounds (screen_bounds);
 
             if (!screen_bounds.intersection ({{ 0, 0 }, { widget_width, widget_height }}, out screen_bounds))
