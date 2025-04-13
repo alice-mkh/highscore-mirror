@@ -141,10 +141,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private bool will_clear_history;
 
     private GLFramebuffer? history_framebuffer;
-    private GLShader? history_shader;
     private FrameData? next_history_frame;
 
+    private GLShader? blit_shader;
     private GLShader? blend_shader;
+    private GLShader? composite_shader;
 
     private bool frame_changed;
 
@@ -394,21 +395,21 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (history_framebuffer == null)
             history_framebuffer = new GLFramebuffer ();
 
-        if (history_shader == null) {
+        if (blit_shader == null) {
             var src = ResourceUtils.load_to_string (
                 "/app/drey/Highscore/display/blit.glsl"
             );
 
             try {
-                history_shader = new GLShader (context, src);
+                blit_shader = new GLShader (context, src);
             } catch (GLShaderError e) {
                 error ("Error in the blit shader: %s", e.message);
             }
         }
 
-        history_shader.bind ();
-        history_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
-        history_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
+        blit_shader.bind ();
+        blit_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
+        blit_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
 
         history_framebuffer.bind ();
         history_framebuffer.attach_texture (next_history_frame.texture);
@@ -416,7 +417,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         current_frame.texture.bind ();
         GLUtils.set_active_texture (0);
-        history_shader.set_uniform_int ("u_source", 0);
+        blit_shader.set_uniform_int ("u_source", 0);
 
         history_framebuffer.bind (GL_DRAW_FRAMEBUFFER);
         glViewport (
@@ -433,7 +434,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         current_frame.texture.unbind ();
 
-        history_shader.unbind ();
+        blit_shader.unbind ();
 
         attach_buffers ();
     }
@@ -507,9 +508,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         current_frame = null;
         frame_history = {};
         history_framebuffer = null;
-        history_shader = null;
 
+        blit_shader = null;
         blend_shader = null;
+        composite_shader = null;
 
         base.unrealize ();
     }
@@ -842,7 +844,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             sizes += size;
         }
 
-        video_filter.resize (widget_width, widget_height, sizes);
+        video_filter.resize (sizes);
 
         int[] indices = new int[screens.length];
         for (int i = 0; i < screens.length; i++)
@@ -857,17 +859,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         });
 
         render_first_pass_and_blend (
-            layout_result,
-            framebuffers_recreated
+            layout_result, framebuffers_recreated
+        );
+
+        var transforms = calculate_transforms (
+            widget_width, widget_height, layout_result, indices
         );
 
         render_filter_passes (
-            widget_width,
-            widget_height,
-            layout_result,
-            opacities,
-            indices
+            widget_width, widget_height, layout_result, indices, transforms
         );
+
+        render_final_pass (opacities, indices, transforms);
     }
 
     private void render_first_pass_and_blend (
@@ -918,14 +921,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
        }
     }
 
-    private void render_filter_passes (
+    private Gsk.Transform?[] calculate_transforms (
         int widget_width,
         int widget_height,
         ScreenLayout.Result[] layout_result,
-        double[] opacities,
         int[] indices
     ) {
-        bool[] screen_visible = {};
+        Gsk.Transform?[] transforms = {};
 
         int scale = (int) Math.ceil (get_native ().get_surface ().scale);
 
@@ -933,7 +935,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             var result = layout_result[indices[i]];
 
             if (!result.visible) {
-                screen_visible += false;
+                transforms += null;
                 continue;
             }
 
@@ -964,14 +966,26 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             var transformed_rect = transform.transform_bounds (rect);
 
             if (!transformed_rect.intersection ({{ -1, -1 }, { 2, 2 }}, null)) {
-                screen_visible += false;
+                transforms += null;
                 continue;
             }
 
-            screen_visible += true;
+            transforms += transform;
+        }
 
-            video_filter.set_mvp (indices[i], transform.to_matrix ());
-            video_filter.set_opacity (indices[i], opacities[indices[i]]);
+        return transforms;
+    }
+
+    private void render_filter_passes (
+        int widget_width,
+        int widget_height,
+        ScreenLayout.Result[] layout_result,
+        int[] indices,
+        Gsk.Transform?[] transforms
+    ) {
+        for (int i = 0; i < screens.length; i++) {
+            if (transforms[i] == null)
+                continue;
 
             GLFramebuffer fb;
 
@@ -1001,26 +1015,68 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             video_filter.set_screen_framebuffers (indices[i], fb, history);
         }
 
-        int n_passes = video_filter.n_passes;
-        for (int pass = 0; pass < n_passes; pass++) {
-            if (pass == n_passes - 1)
-                attach_buffers ();
-
+        for (int pass = 0; pass < video_filter.n_passes; pass++) {
             video_filter.bind (pass);
 
             for (int i = 0; i < screens.length; i++) {
-                if (!screen_visible[i])
+                if (transforms[i] == null)
                     continue;
 
                 video_filter.start_render (pass, indices[i]);
-
                 element_buffer.draw ();
-
                 video_filter.end_render (pass, indices[i]);
             }
 
             video_filter.unbind (pass);
         }
+
+        attach_buffers ();
+        glViewport (0, 0, widget_width, widget_height);
+    }
+
+    private void render_final_pass (
+        double[] opacities,
+        int[] indices,
+        Gsk.Transform?[] transforms
+    ) {
+        if (composite_shader == null) {
+            var src = ResourceUtils.load_to_string (
+                "/app/drey/Highscore/display/composite.glsl"
+            );
+
+            try {
+                composite_shader = new GLShader (context, src);
+            } catch (GLShaderError e) {
+                error ("Error in the composite shader: %s", e.message);
+            }
+        }
+
+        composite_shader.bind ();
+        composite_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
+        composite_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
+
+        GLUtils.set_active_texture (0);
+
+        for (int i = 0; i < screens.length; i++) {
+            if (transforms[i] == null)
+                continue;
+
+            double opacity = opacities[indices[i]];
+            var mvp = transforms[i].to_matrix ();
+            var fb = video_filter.get_output (indices[i]);
+
+            fb.bind_texture ();
+
+            composite_shader.set_uniform_int ("u_source", 0);
+            composite_shader.set_uniform_matrix ("u_mvp", mvp);
+            composite_shader.set_uniform_float ("u_opacity", (float) opacity);
+
+            element_buffer.draw ();
+
+            fb.unbind_texture ();
+        }
+
+        composite_shader.unbind ();
     }
 
     private void transform_coords_do (
@@ -1386,7 +1442,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         var snapshot = new Gtk.Snapshot ();
 
-        foreach (var result in layout_result) {
+        for (int i = 0; i < screens.length; i++) {
+            var result = layout_result[i];
             if (!result.visible)
                 continue;
 
@@ -1429,11 +1486,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         bounds = bounds.round_extents ();
 
-        var renderer = get_native ().get_renderer ();
-
         this.snapshot (snapshot);
         var node = snapshot.free_to_node ();
 
+        var renderer = get_native ().get_renderer ();
         var ret = renderer.render_texture (
             node, bounds
         );

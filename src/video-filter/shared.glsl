@@ -52,12 +52,10 @@ in vec2 v_texCoord;
 out vec4 outputColor;
 #endif
 
-uniform float u_opacity;
-
 vec4 hs_main();
 
 void main() {
-  vec4 result = hs_main() * u_opacity;
+  vec4 result = hs_main();
 
 #ifdef CORE
   outputColor = result;

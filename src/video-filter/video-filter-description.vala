@@ -56,7 +56,6 @@ public class Highscore.VideoFilterDescription : Object {
         string? vertex;
         string? fragment;
         HashTable<string, VideoFilterUniform> uniforms;
-        bool implicit;
         File dir;
     }
 
@@ -173,8 +172,6 @@ public class Highscore.VideoFilterDescription : Object {
         } catch (FileError e) {
             throw new VideoFilterError.INVALID_FILTER ("Invalid filter: %s", e.message);
         }
-
-        add_final_pass ();
     }
 
     public VideoFilterDescription.concatenate (VideoFilterDescription[] children) throws VideoFilterError {
@@ -240,9 +237,6 @@ public class Highscore.VideoFilterDescription : Object {
             history_frames = int.max (history_frames, child.history_frames);
 
             foreach (var pass in child.passes) {
-                if (pass.implicit)
-                    continue;
-
                 if (pass.name != null) {
                     if (pass.name in pass_names) {
                         throw new VideoFilterError.DUPLICATE_PASS_NAME (
@@ -265,25 +259,6 @@ public class Highscore.VideoFilterDescription : Object {
 
         if (license_texts != null)
             license_text = string.joinv ("\n\n", license_texts);
-
-        add_final_pass ();
-    }
-
-    private void add_final_pass () {
-        var last_pass = passes[passes.length - 1];
-
-        if (last_pass.width_type == FILL && last_pass.height_type == FILL)
-            return;
-
-        Pass final_pass = {
-            null, DEFAULT_DIMENSION, 0, DEFAULT_DIMENSION, 0,
-            DEFAULT_FILTER, DEFAULT_WRAP, DEFAULT_FORMAT, DEFAULT_MODULO
-        };
-
-        final_pass.implicit = true;
-        final_pass.dir = last_pass.dir;
-
-        passes += final_pass;
     }
 
     private Pass try_parse_pass (File dir, KeyFile keyfile, int i) throws KeyFileError, VideoFilterError {

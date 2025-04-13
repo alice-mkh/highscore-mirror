@@ -42,9 +42,6 @@ public class Highscore.VideoFilter : Object {
     }
 
     private class ScreenData {
-        public Graphene.Matrix mvp;
-        public double opacity;
-
         public GLFramebuffer framebuffer;
         public GLFramebuffer[] history;
 
@@ -55,7 +52,7 @@ public class Highscore.VideoFilter : Object {
     }
 
     private class PassScreenData {
-        public GLFramebuffer? framebuffer;
+        public GLFramebuffer framebuffer;
 
         public int output_width;
         public int output_height;
@@ -73,9 +70,6 @@ public class Highscore.VideoFilter : Object {
 
         public bool is_final;
     }
-
-    private int view_width;
-    private int view_height;
 
     private ScreenData[] screens;
     private PassData[] passes;
@@ -217,8 +211,7 @@ public class Highscore.VideoFilter : Object {
                 foreach (var pass in passes) {
                     var data = new PassScreenData ();
 
-                    if (!pass.is_final)
-                        data.framebuffer = new GLFramebuffer ();
+                    data.framebuffer = new GLFramebuffer ();
 
                     pass.screens += data;
                 }
@@ -239,11 +232,8 @@ public class Highscore.VideoFilter : Object {
         float aspect_ratio;
     }
 
-    public void resize (int view_width, int view_height, ScreenSize[] screen_sizes) requires (realized) {
+    public void resize (ScreenSize[] screen_sizes) requires (realized) {
         set_n_screens (screen_sizes.length);
-
-        this.view_width = view_width;
-        this.view_height = view_height;
 
         for (int i = 0; i < screens.length; i++) {
             float width = screen_sizes[i].width;
@@ -289,19 +279,28 @@ public class Highscore.VideoFilter : Object {
                 screen.output_width = (int) Math.ceil (width);
                 screen.output_height = (int) Math.ceil (height);
 
-                if (data.is_final)
-                    continue;
-
-                var next_desc = description.get_passes ()[j + 1];
-
                 if (screen.output_width != prev_output_width ||
                     screen.output_height != prev_output_height) {
                     screen.framebuffer.bind ();
+
+                    GLFilterMode filter_mode;
+                    GLWrapMode wrap_mode;
+
+                    if (!data.is_final) {
+                        var next_desc = description.get_passes ()[j + 1];
+
+                        filter_mode = next_desc.filter_mode;
+                        wrap_mode = next_desc.wrap_mode;
+                    } else {
+                        filter_mode = NEAREST;
+                        wrap_mode = BORDER;
+                    }
+
                     screen.framebuffer.create_texture (
                         screen.output_width, screen.output_height,
-                        next_desc.filter_mode, next_desc.filter_mode,
-                        next_desc.wrap_mode, desc.format
+                        filter_mode, filter_mode, wrap_mode, desc.format
                     );
+
                     screen.framebuffer.unbind ();
                 }
             }
@@ -406,24 +405,15 @@ public class Highscore.VideoFilter : Object {
             bind_fb_texture (shader, ++next_texture, @"u_history$(j + 1)", fb);
         }
 
-        if (pass_data.is_final) {
-            glViewport (0, 0, view_width, view_height);
+        pass_screen_data.framebuffer.bind (GL_DRAW_FRAMEBUFFER);
 
-            shader.set_uniform_matrix ("u_mvp", screen_data.mvp);
-            shader.set_uniform_float ("u_opacity", (float) screen_data.opacity);
-        } else {
-            pass_screen_data.framebuffer.bind (GL_DRAW_FRAMEBUFFER);
+        glViewport (0, 0, pass_screen_data.output_width, pass_screen_data.output_height);
 
-            glViewport (0, 0, pass_screen_data.output_width, pass_screen_data.output_height);
-
-            Graphene.Matrix mvp = {};
-            mvp.init_identity ();
-            mvp.scale (2, 2, 1);
-            mvp.translate ({ -1, -1, 0 });
-            shader.set_uniform_matrix ("u_mvp", mvp);
-
-            shader.set_uniform_float ("u_opacity", 1.0f);
-        }
+        Graphene.Matrix mvp = {};
+        mvp.init_identity ();
+        mvp.scale (2, 2, 1);
+        mvp.translate ({ -1, -1, 0 });
+        shader.set_uniform_matrix ("u_mvp", mvp);
 
         Graphene.Vec4 size = {};
 
@@ -504,8 +494,7 @@ public class Highscore.VideoFilter : Object {
 
         GLUtils.set_active_texture (0);
 
-        if (!pass_data.is_final)
-            pass_screen_data.framebuffer.unbind (GL_DRAW_FRAMEBUFFER);
+        pass_screen_data.framebuffer.unbind (GL_DRAW_FRAMEBUFFER);
     }
 
     public void end_frame (uint frames_elapsed) requires (realized) {
@@ -517,14 +506,6 @@ public class Highscore.VideoFilter : Object {
         }
     }
 
-    public void set_mvp (int screen, Graphene.Matrix? mvp) requires (realized) {
-        screens[screen].mvp = mvp;
-    }
-
-    public void set_opacity (int screen, double opacity) requires (realized) {
-        screens[screen].opacity = opacity;
-    }
-
     public void set_screen_framebuffers (
         int screen,
         GLFramebuffer framebuffer,
@@ -532,5 +513,9 @@ public class Highscore.VideoFilter : Object {
     ) requires (realized) {
         screens[screen].framebuffer = framebuffer;
         screens[screen].history = history;
+    }
+
+    public GLFramebuffer get_output (int screen) {
+        return passes[passes.length - 1].screens[screen].framebuffer;
     }
 }
