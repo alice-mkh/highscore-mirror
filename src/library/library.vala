@@ -134,6 +134,8 @@ public class Highscore.Library : Object {
 
                 try {
                     var old_game = find_game_by_uid (game.uid);
+                    if (old_game != null)
+                        game.populate_data_from_previous (old_game);
 
                     if (game.cover == null ||
                         old_game == null ||

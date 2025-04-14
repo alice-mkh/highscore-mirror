@@ -36,6 +36,11 @@ public class Highscore.Game : Object {
         this.media = media;
     }
 
+    public void populate_data_from_previous (Game game) {
+        assert (uid == game.uid);
+        last_played = game.last_played;
+    }
+
     construct {
         notify["cover"].connect (() => cover_changed ());
     }
