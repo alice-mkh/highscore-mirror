@@ -11,9 +11,7 @@ Passes=2
 Width=100%
 Height=200%
 Filter=nearest
-Modulo=2
 Fragment=interlace-finalize.fs
-Uniform BlendStrength=0.8
 
 [Pass 2]
 Height=100%
