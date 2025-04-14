@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-05 20:59+0000\n"
-"PO-Revision-Date: 2025-04-06 11:22+0800\n"
+"POT-Creation-Date: 2025-04-13 16:55+0000\n"
+"PO-Revision-Date: 2025-04-14 18:47+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -234,12 +234,12 @@ msgid "_Add to Library"
 msgstr "添加到游戏库(_A)"
 
 #: src/display/display-page.ui:114 src/display/display-page.ui:186
-#: src/display/secondary-window.ui:34 src/display/secondary-window.ui:73
+#: src/display/secondary-window.ui:34 src/display/secondary-window.ui:68
 msgid "Restore"
 msgstr "还原"
 
 #: src/display/display-page.ui:134 src/display/display-page.ui:208
-#: src/display/secondary-window.ui:47 src/display/secondary-window.ui:88
+#: src/display/secondary-window.ui:42 src/display/secondary-window.ui:76
 msgid "Fullscreen"
 msgstr "全屏"
 
@@ -257,7 +257,6 @@ msgid "Show Con_trols"
 msgstr "显示控制(_T)"
 
 #: src/display/display-page.ui:345 src/display/display-page.ui:386
-#: src/display/secondary-window.ui:161
 msgid "_Screenshot"
 msgstr "截图(_S)"
 
@@ -297,61 +296,61 @@ msgstr "保存游戏失败：%s"
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:368 src/display/display-page.vala:643
+#: src/display/display-page.vala:368 src/display/display-page.vala:653
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:450
+#: src/display/display-page.vala:460
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "保存截图失败：%s"
 
-#: src/display/display-page.vala:524 src/display/display-page.vala:604
+#: src/display/display-page.vala:534 src/display/display-page.vala:614
 #: src/standalone-window.vala:72 src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:525
+#: src/display/display-page.vala:535
 msgid "No matching core found"
 msgstr "未找到匹配核心"
 
-#: src/display/display-page.vala:556 src/display/secondary-window.vala:191
+#: src/display/display-page.vala:566 src/display/secondary-window.vala:177
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:595
+#: src/display/display-page.vala:605
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:596
+#: src/display/display-page.vala:606
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "安装 %s 固件以运行游戏"
 
-#: src/display/display-page.vala:598
+#: src/display/display-page.vala:608
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:605
+#: src/display/display-page.vala:615
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:651
+#: src/display/display-page.vala:661
 msgid "Failed to reset the game"
 msgstr "重置游戏失败"
 
-#: src/display/display-page.vala:733 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:743 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:735 src/display/secondary-window.vala:159
+#: src/display/display-page.vala:745 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:759 src/display/secondary-window.vala:171
+#: src/display/display-page.vala:769 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -359,32 +358,32 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:808
+#: src/display/display-page.vala:818
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/display-page.vala:981
+#: src/display/display-page.vala:991
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:985
+#: src/display/display-page.vala:995
 msgid "Click to View Controls"
 msgstr "点击以查看控制"
 
-#: src/display/display-page.vala:1009
+#: src/display/display-page.vala:1023
 #, c-format
-msgid "Failed to open Files: %s"
-msgstr "打开文件管理器失败：%s"
+msgid "Failed to open screenshot: %s"
+msgstr "打开截图失败：%s"
 
-#: src/display/display-page.vala:1017
+#: src/display/display-page.vala:1031
 msgid "Screenshot saved"
 msgstr "截图已保存"
 
-#: src/display/display-page.vala:1018
-msgid "Click to show in Files"
-msgstr "点击以在文件管理器中显示"
+#: src/display/display-page.vala:1032
+msgid "Click to open"
+msgstr "点击以打开"
 
 #: src/display/overlay-menu/overlay-menu.vala:287
 #: src/input/gamepad/gamepad-type.vala:117 src/library/library-page.vala:724
@@ -425,7 +424,7 @@ msgstr "载入(_L)"
 msgid "_Close"
 msgstr "关闭(_C)"
 
-#: src/display/screenshot.vala:18
+#: src/display/screenshot.vala:57
 msgid "Screenshots"
 msgstr "截图"
 
@@ -2500,6 +2499,13 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#, c-format
+#~ msgid "Failed to open Files: %s"
+#~ msgstr "打开文件管理器失败：%s"
+
+#~ msgid "Click to show in Files"
+#~ msgstr "点击以在文件管理器中显示"
 
 #~ msgid "Save Screenshot"
 #~ msgstr "保存截图"
