@@ -16,6 +16,7 @@ public class Highscore.GamepadType : Object {
     private static GamepadType steam_deck;
     private static GamepadType switch_pro;
     private static GamepadType dualshock4;
+    private static GamepadType stadia;
 
     public string id { get; construct; }
     public string name { get; construct; }
@@ -224,6 +225,28 @@ public class Highscore.GamepadType : Object {
         }
 
         dualshock4 = type;
+
+        type = new GamepadType ("stadia", _("Stadia Controller"));
+        type.set_dpad (_("Direction Pad"));
+        type.add_button (EAST,   _("B"),       "b");
+        type.add_button (SOUTH,  _("A"),       "a");
+        type.add_button (NORTH,  _("Y"),       "y");
+        type.add_button (WEST,   _("X"),       "x");
+        type.add_button (SELECT, _("Options"), "stadia-options");
+        type.add_button (START,  _("Menu"),    "stadia-menu");
+        type.add_button (L,      _("L1"),      "l1");
+        type.add_button (R,      _("R1"),      "r1");
+        type.add_button (L3,     _("L3"));
+        type.add_button (R3,     _("R3"));
+        type.add_button (HOME,   _("Stadia"),  "home");
+        type.add_trigger (LEFT,  _("L2"),      "l2");
+        type.add_trigger (RIGHT, _("R2"),      "r2");
+        type.add_stick (LEFT,    _("Left Stick"));
+        type.add_stick (RIGHT,   _("Right Stick"));
+        type.select_position = TOP_LEFT;
+        type.start_position = TOP_RIGHT;
+
+        stadia = type;
     }
 
     public static ListStore list_types () {
@@ -235,6 +258,7 @@ public class Highscore.GamepadType : Object {
         store.append (steam_deck);
         store.append (switch_pro);
         store.append (dualshock4);
+        store.append (stadia);
 
         return store;
     }
@@ -366,6 +390,9 @@ public class Highscore.GamepadType : Object {
             lower.contains ("dualsense")) {
             return dualshock4;
         }
+
+        if (lower.contains ("stadia"))
+            return stadia;
 
         return null;
    }
