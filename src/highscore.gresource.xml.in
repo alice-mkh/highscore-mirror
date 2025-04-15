@@ -58,6 +58,8 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-8bitdo-start-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-ps4-share-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-ps4-options-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-stadia-assistant-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-stadia-capture-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-stadia-menu-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-stadia-options-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-steam-view-symbolic.svg</file>
