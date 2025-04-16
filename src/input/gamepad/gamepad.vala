@@ -302,11 +302,9 @@ public class Highscore.Gamepad : Object {
         if (!connected)
             return;
 
-        uint16 strong_mag = (uint16) (strong_magnitude * uint16.MAX);
-        uint16 weak_mag = (uint16) (weak_magnitude * uint16.MAX);
         milliseconds = uint16.min (milliseconds, int16.MAX);
 
-        device.rumble (strong_mag, weak_mag, milliseconds);
+        device.rumble (strong_magnitude, weak_magnitude, milliseconds);
     }
 
     private void button_pressed_cb (Manette.Button button_code) {
