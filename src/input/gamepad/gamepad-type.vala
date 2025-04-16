@@ -21,8 +21,22 @@ public class Highscore.GamepadType : Object {
     public string id { get; construct; }
     public string name { get; construct; }
 
-    public Gamepad.Button select_button { get; set; }
-    public Gamepad.Button cancel_button { get; set; }
+    public Gamepad.Button select_button {
+        get {
+            if (east_is_select)
+                return EAST;
+            else
+                return SOUTH;
+        }
+    }
+    public Gamepad.Button cancel_button {
+        get {
+            if (east_is_select)
+                return SOUTH;
+            else
+                return EAST;
+        }
+    }
 
     private string? dpad_name;
     private string? dpad_icon;
@@ -32,6 +46,7 @@ public class Highscore.GamepadType : Object {
     private string[] trigger_icons;
     private string[] stick_names;
 
+    public bool east_is_select { get; set; }
     public bool left_stick_above_dpad { get; set; }
     public bool right_stick_above_buttons { get; set; }
     public SystemPosition select_position { get; set; default = BOTTOM_LEFT; }
@@ -82,8 +97,6 @@ public class Highscore.GamepadType : Object {
         type.add_trigger (RIGHT, _("RT"),          "rt");
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
-        type.select_button = SOUTH;
-        type.cancel_button = EAST;
         type.left_stick_above_dpad = true;
         xbox_360 = type;
 
@@ -104,8 +117,6 @@ public class Highscore.GamepadType : Object {
         type.add_trigger (RIGHT, _("RT"),          "rt");
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
-        type.select_button = SOUTH;
-        type.cancel_button = EAST;
         type.left_stick_above_dpad = true;
         xbox_one = type;
 
@@ -128,8 +139,7 @@ public class Highscore.GamepadType : Object {
         type.add_trigger (RIGHT, _("R2"),          "r2");
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
-        type.select_button = EAST;
-        type.cancel_button = SOUTH;
+        type.east_is_select = true;
         type.home_position = BOTTOM_RIGHT;
         eight_bitdo = type;
 
@@ -157,8 +167,6 @@ public class Highscore.GamepadType : Object {
         type.add_trigger (RIGHT, _("R2"),          "r2");
         type.add_stick (LEFT,    _("Left Joystick"));
         type.add_stick (RIGHT,   _("Right Joystick"));
-        type.select_button = SOUTH;
-        type.cancel_button = EAST;
         type.select_position = TOP_LEFT;
         type.start_position = TOP_RIGHT;
         type.home_position = BOTTOM_LEFT;
@@ -181,9 +189,8 @@ public class Highscore.GamepadType : Object {
         type.add_trigger (RIGHT, _("ZR"),          "zr");
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
+        type.east_is_select = true;
         type.left_stick_above_dpad = true;
-        type.select_button = EAST;
-        type.cancel_button = SOUTH;
         type.home_position = BOTTOM_RIGHT;
         switch_pro = type;
 
@@ -215,11 +222,9 @@ public class Highscore.GamepadType : Object {
         string playstation_select = _("cross");
 
         if (playstation_select == "cross") {
-            type.select_button = SOUTH;
-            type.cancel_button = EAST;
+            type.east_is_select = false;
         } else if (playstation_select == "circle") {
-            type.select_button = EAST;
-            type.cancel_button = SOUTH;
+            type.east_is_select = true;
         } else {
             error ("Unsupported PlayStation select button value");
         }
@@ -245,8 +250,6 @@ public class Highscore.GamepadType : Object {
         type.add_button (MISC2,  _("Capture"),   "stadia-capture");
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
-        type.select_button = SOUTH;
-        type.cancel_button = EAST;
         type.select_position = TOP_LEFT;
         type.start_position = TOP_RIGHT;
 
