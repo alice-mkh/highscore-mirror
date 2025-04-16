@@ -245,6 +245,8 @@ public class Highscore.GamepadType : Object {
         type.add_button (MISC2,  _("Capture"),   "stadia-capture");
         type.add_stick (LEFT,    _("Left Stick"));
         type.add_stick (RIGHT,   _("Right Stick"));
+        type.select_button = SOUTH;
+        type.cancel_button = EAST;
         type.select_position = TOP_LEFT;
         type.start_position = TOP_RIGHT;
 
