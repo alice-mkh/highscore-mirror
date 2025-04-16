@@ -17,6 +17,7 @@ Uniform ResponseTime=@response_time@
 
 [Pass 2]
 Filter=nearest
+Vertex=lcd-grid-v2.vs
 Fragment=lcd-grid-v2.fs
 Uniform RedSubpixel=vec3(@rr@, 0.0, 0.0)
 Uniform GreenSubpixel=vec3(0.0, @gg@, 0.0)

@@ -1,12 +1,11 @@
-uniform vec3 RedSubpixel;   // vec3(1.0, 0.0, 0.0)
-uniform vec3 GreenSubpixel; // vec3(0.0, 1.0, 0.0)
-uniform vec3 BlueSubpixel;  // vec3(0.0, 0.0, 1.0)
 uniform float Gain;         // 1.0
 uniform float Gamma;        // 3.0
 uniform float OutGamma;     // 2.2
 uniform float BlackLevel;   // 0.05
 uniform float Ambient;      // 0.0
 uniform bool BGR;           // false
+
+in mat3 colorMatrix;
 
 #define fetch_offset(coord) (pow(vec3(Gain) * get_texel(coord).rgb + vec3(BlackLevel), vec3(Gamma)) + vec3(Ambient))
 
@@ -56,12 +55,8 @@ vec4 hs_main()
     coeffs_y[5] = -4.0/11.0;
     coeffs_y[6] = 1.0/13.0;
 
-    vec2 texelSize = 1.0 / u_sourceSize.xy;
-    vec2 range = u_sourceSize.xy / (u_outputSize.xy * u_sourceSize.xy);
-
-    vec3 cred   = pow(RedSubpixel, vec3(OutGamma));
-    vec3 cgreen = pow(GreenSubpixel, vec3(OutGamma));
-    vec3 cblue  = pow(BlueSubpixel, vec3(OutGamma));
+    vec2 texelSize = u_sourceSize.zw;
+    vec2 range = u_outputSize.zw;
 
     vec2 tli = vec2(floor(v_texCoord/texelSize-vec2(0.4999)));
 
@@ -94,7 +89,7 @@ vec4 hs_main()
 
     vec3 averageColor = topLeftColor + bottomRightColor + bottomLeftColor + topRightColor;
 
-    averageColor = mat3(cred, cgreen, cblue) * averageColor;
+    averageColor *= colorMatrix;
 
-    return vec4(pow(averageColor, vec3(1.0/OutGamma)),0.0);
+    return vec4(pow(averageColor, vec3(1.0/OutGamma)),1.0);
 }

@@ -1,5 +1,6 @@
 lcd_color_files = [
   'lcd-grid-v2.fs',
+  'lcd-grid-v2.vs',
 ]
 
 lcd_color_variants = {
