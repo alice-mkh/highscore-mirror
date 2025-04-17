@@ -1,11 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadTypeSteamDeck : GamepadType {
-    public GamepadTypeSteamDeck () {
-        Object (id: "steam-deck", name: _("Steam Deck"));
-    }
-
     construct {
+        id = "steam-deck";
+        name = _("Steam Deck");
+
         set_dpad (_("Directional Pad"));
 
         add_button (SOUTH, _("A"), "a");

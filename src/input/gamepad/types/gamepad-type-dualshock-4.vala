@@ -1,11 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadTypeDualShock4 : GamepadType {
-    public GamepadTypeDualShock4 () {
-        Object (id: "dualshock4", name: _("DualShock 4"));
-    }
-
     construct {
+        id = "dualshock4";
+        name = _("DualShock 4");
+
         set_dpad (_("Directional Pad"));
 
         add_button (EAST,  _("Circle"),   "circle");

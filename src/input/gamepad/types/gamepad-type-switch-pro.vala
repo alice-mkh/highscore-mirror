@@ -1,11 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadTypeSwitchPro : GamepadType {
-    public GamepadTypeSwitchPro () {
-        Object (id: "switch-pro", name: _("Switch Pro Controller"));
-    }
-
     construct {
+        id = "switch-pro";
+        name = _("Switch Pro Controller");
+
         set_dpad (_("Control Pad"));
 
         add_button (EAST,  _("A"), "a");

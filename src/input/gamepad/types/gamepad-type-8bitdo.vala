@@ -1,11 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadType8BitDo : GamepadType {
-    public GamepadType8BitDo () {
-        Object (id: "8bitdo", name: _("8BitDo"));
-    }
-
     construct {
+        id = "8bitdo";
+        name = _("8BitDo");
+
         set_dpad (_("D-Pad"));
 
         add_button (EAST,  _("A"), "a");

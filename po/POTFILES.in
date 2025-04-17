@@ -32,8 +32,7 @@ src/input/gamepad/types/gamepad-type-dualshock-4.vala
 src/input/gamepad/types/gamepad-type-stadia.vala
 src/input/gamepad/types/gamepad-type-steam-deck.vala
 src/input/gamepad/types/gamepad-type-switch-pro.vala
-src/input/gamepad/types/gamepad-type-xbox-360.vala
-src/input/gamepad/types/gamepad-type-xbox-one.vala
+src/input/gamepad/types/gamepad-type-xbox.vala
 src/input/gamepad/gamepad-map-button-popover.vala
 src/input/gamepad/gamepad-map-button-section.vala
 src/input/gamepad/gamepad-map-dpad-popover.vala
@@ -132,3 +131,4 @@ src/main-window.ui
 src/main-window.vala
 src/standalone-window.ui
 src/standalone-window.vala
+

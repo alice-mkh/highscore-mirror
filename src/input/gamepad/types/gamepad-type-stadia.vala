@@ -1,11 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadTypeStadia : GamepadType {
-    public GamepadTypeStadia () {
-        Object (id: "stadia", name: _("Stadia Controller"));
-    }
-
     construct {
+        id = "stadia";
+        name = _("Stadia Controller");
+
         set_dpad (_("Direction Pad"));
 
         add_button (SOUTH, _("A"), "a");

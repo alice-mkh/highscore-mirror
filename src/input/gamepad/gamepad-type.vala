@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadType : Object {
+public abstract class Highscore.GamepadType : Object {
     public enum SystemPosition {
         TOP_LEFT,
         TOP_CENTER,
@@ -18,8 +18,8 @@ public class Highscore.GamepadType : Object {
     private static GamepadType dualshock4;
     private static GamepadType stadia;
 
-    public string id { get; construct; }
-    public string name { get; construct; }
+    public string id { get; set; }
+    public string name { get; set; }
 
     public Gamepad.Button select_button {
         get {
@@ -53,10 +53,6 @@ public class Highscore.GamepadType : Object {
     public SystemPosition start_position { get; set; default = BOTTOM_RIGHT; }
     public SystemPosition home_position { get; set; default = BOTTOM_CENTER; }
 
-    public GamepadType (string id, string name) {
-        Object (id: id, name: name);
-    }
-
     construct {
         button_names = {};
         button_icons = {};
@@ -80,8 +76,8 @@ public class Highscore.GamepadType : Object {
         if (xbox_360 != null)
             return;
 
-        xbox_360 = new GamepadTypeXBox360 ();
-        xbox_one = new GamepadTypeXBoxOne ();
+        xbox_360 = new GamepadTypeXBox (XBOX_360);
+        xbox_one = new GamepadTypeXBox (XBOX_ONE);
         eight_bitdo = new GamepadType8BitDo ();
         steam_deck = new GamepadTypeSteamDeck ();
         switch_pro = new GamepadTypeSwitchPro ();

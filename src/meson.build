@@ -36,8 +36,7 @@ highscore_sources = [
   'input/gamepad/types/gamepad-type-steam-deck.vala',
   'input/gamepad/types/gamepad-type-stadia.vala',
   'input/gamepad/types/gamepad-type-switch-pro.vala',
-  'input/gamepad/types/gamepad-type-xbox-360.vala',
-  'input/gamepad/types/gamepad-type-xbox-one.vala',
+  'input/gamepad/types/gamepad-type-xbox.vala',
 
   'input/gamepad/gamepad.vala',
   'input/gamepad/gamepad-controller.vala',
