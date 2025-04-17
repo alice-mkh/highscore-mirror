@@ -1,0 +1,39 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+public class Highscore.GamepadType8BitDo : GamepadType {
+    public GamepadType8BitDo () {
+        Object (id: "8bitdo", name: _("8BitDo"));
+    }
+
+    construct {
+        set_dpad (_("D-Pad"));
+
+        add_button (EAST,  _("A"), "a");
+        add_button (SOUTH, _("B"), "b");
+        add_button (NORTH, _("X"), "x");
+        add_button (WEST,  _("Y"), "y");
+
+        add_button (SELECT, _("Select"), "8bitdo-select");
+        add_button (START,  _("Start"),  "8bitdo-start");
+
+        add_button (L, _("L"), "l");
+        add_button (R, _("R"), "r");
+
+        add_trigger (LEFT,  _("L2"), "l2");
+        add_trigger (RIGHT, _("R2"), "r2");
+
+        add_button (L3, _("L3"));
+        add_button (R3, _("R3"));
+
+        add_button (L4, _("P2"), "p2");
+        add_button (R4, _("P1"), "p1");
+
+        add_button (HOME, _("8BitDo"), "home");
+
+        add_stick (LEFT,  _("Left Stick"));
+        add_stick (RIGHT, _("Right Stick"));
+
+        east_is_select = true;
+        home_position = BOTTOM_RIGHT;
+    }
+}

@@ -31,6 +31,14 @@ highscore_sources = [
   'game/game-settings.vala',
   'game/media.vala',
 
+  'input/gamepad/types/gamepad-type-8bitdo.vala',
+  'input/gamepad/types/gamepad-type-dualshock-4.vala',
+  'input/gamepad/types/gamepad-type-steam-deck.vala',
+  'input/gamepad/types/gamepad-type-stadia.vala',
+  'input/gamepad/types/gamepad-type-switch-pro.vala',
+  'input/gamepad/types/gamepad-type-xbox-360.vala',
+  'input/gamepad/types/gamepad-type-xbox-one.vala',
+
   'input/gamepad/gamepad.vala',
   'input/gamepad/gamepad-controller.vala',
   'input/gamepad/gamepad-hint-bar.vala',

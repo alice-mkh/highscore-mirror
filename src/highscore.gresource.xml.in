@@ -140,13 +140,13 @@
     <file>display/display.css</file>
     <file>display/display-hc.css</file>
 
-    <file preprocess="xml-stripblanks">input/gamepad/layouts/8bitdo.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/layouts/dualshock4.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/layouts/stadia.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/layouts/steam-deck.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/layouts/switch-pro.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/layouts/xbox-360.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/layouts/xbox-one.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/dualshock4.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/stadia.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/steam-deck.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/switch-pro.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/xbox-360.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/xbox-one.svg</file>
 
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-hint-bar.ui</file>
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-mapping-preview.ui</file>
