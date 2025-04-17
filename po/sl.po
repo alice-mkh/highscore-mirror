@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-13 02:15+0000\n"
-"PO-Revision-Date: 2025-04-13 17:31+0200\n"
+"POT-Creation-Date: 2025-04-16 13:16+0000\n"
+"PO-Revision-Date: 2025-04-17 08:30+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -148,7 +148,7 @@ msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
-#: src/input/gamepad/gamepad-type.vala:201
+#: src/input/gamepad/gamepad-type.vala:209
 #: src/platforms/playstation/playstation-properties.ui:9
 #: src/platforms/platform-register.vala:274
 msgid "PlayStation"
@@ -195,7 +195,7 @@ msgstr "Nadaljuj"
 #: src/display/controls-overlay.vala:41 src/display/display-page.ui:92
 #: src/display/display-page.ui:158
 #: src/display/overlay-menu/overlay-menu.vala:52
-#: src/input/gamepad/gamepad-type.vala:73 src/library/library-page.vala:728
+#: src/input/gamepad/gamepad-type.vala:89 src/library/library-page.vala:728
 #: src/library/library-page.vala:731
 msgid "Back"
 msgstr "Nazaj"
@@ -235,12 +235,12 @@ msgid "_Add to Library"
 msgstr "_Dodaj v knjižnico"
 
 #: src/display/display-page.ui:114 src/display/display-page.ui:186
-#: src/display/secondary-window.ui:34 src/display/secondary-window.ui:73
+#: src/display/secondary-window.ui:34 src/display/secondary-window.ui:68
 msgid "Restore"
 msgstr "Obnovi"
 
 #: src/display/display-page.ui:134 src/display/display-page.ui:208
-#: src/display/secondary-window.ui:47 src/display/secondary-window.ui:88
+#: src/display/secondary-window.ui:42 src/display/secondary-window.ui:76
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
@@ -258,7 +258,6 @@ msgid "Show Con_trols"
 msgstr "Pokaži kon_trolnike"
 
 #: src/display/display-page.ui:345 src/display/display-page.ui:386
-#: src/display/secondary-window.ui:161
 msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
@@ -298,61 +297,61 @@ msgstr "Igre ni bilo mogoče shraniti: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:368 src/display/display-page.vala:643
+#: src/display/display-page.vala:368 src/display/display-page.vala:653
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka ni uspelo: %s"
 
-#: src/display/display-page.vala:450
+#: src/display/display-page.vala:460
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:524 src/display/display-page.vala:604
+#: src/display/display-page.vala:534 src/display/display-page.vala:614
 #: src/standalone-window.vala:72 src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:525
+#: src/display/display-page.vala:535
 msgid "No matching core found"
 msgstr "Ujemajoče se jedro ni najdeno"
 
-#: src/display/display-page.vala:556 src/display/secondary-window.vala:191
+#: src/display/display-page.vala:566 src/display/secondary-window.vala:177
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:595
+#: src/display/display-page.vala:605
 msgid "Missing Firmware"
 msgstr "Manjka vdelana programska oprema"
 
-#: src/display/display-page.vala:596
+#: src/display/display-page.vala:606
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "Namestite %s vdelano programsko opremo za zagon igre"
 
-#: src/display/display-page.vala:598
+#: src/display/display-page.vala:608
 msgid "Install _Firmware"
 msgstr "Namesti s_trojno programsko opremo"
 
-#: src/display/display-page.vala:605
+#: src/display/display-page.vala:615
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:651
+#: src/display/display-page.vala:661
 msgid "Failed to reset the game"
 msgstr "Ponastavitev igre ni uspela"
 
-#: src/display/display-page.vala:733 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:743 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:735 src/display/secondary-window.vala:159
+#: src/display/display-page.vala:745 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:759 src/display/secondary-window.vala:171
+#: src/display/display-page.vala:769 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -360,35 +359,35 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:808
+#: src/display/display-page.vala:818
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/display-page.vala:981
+#: src/display/display-page.vala:991
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:985
+#: src/display/display-page.vala:995
 msgid "Click to View Controls"
 msgstr "Kliknite za ogled kontrolnikov"
 
-#: src/display/display-page.vala:1013
+#: src/display/display-page.vala:1023
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče odpreti: %s"
 
-#: src/display/display-page.vala:1021
+#: src/display/display-page.vala:1031
 msgid "Screenshot saved"
 msgstr "Posnetek zaslona je shranjen"
 
-#: src/display/display-page.vala:1022
+#: src/display/display-page.vala:1032
 msgid "Click to open"
 msgstr "Kliknite za odpiranje"
 
 #: src/display/overlay-menu/overlay-menu.vala:287
-#: src/input/gamepad/gamepad-type.vala:117 src/library/library-page.vala:724
+#: src/input/gamepad/gamepad-type.vala:129 src/library/library-page.vala:724
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
 #: src/platforms/game-boy/game-boy-controls.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:32
@@ -426,7 +425,7 @@ msgstr "_Naloži"
 msgid "_Close"
 msgstr "_Zapri"
 
-#: src/display/screenshot.vala:24
+#: src/display/screenshot.vala:57
 msgid "Screenshots"
 msgstr "Posnetki zaslona"
 
@@ -557,52 +556,56 @@ msgstr "Kliknite kontrolnike, da jih preslikate"
 msgid "Connect the gamepad to remap controls"
 msgstr "Priključite igralno konzolo za preslikavo kontrolnikov"
 
-#: src/input/gamepad/gamepad-type.vala:67
+#: src/input/gamepad/gamepad-type.vala:83
 msgid "XBox 360"
 msgstr "XBox 360"
 
-#: src/input/gamepad/gamepad-type.vala:68
-#: src/input/gamepad/gamepad-type.vala:90
-#: src/input/gamepad/gamepad-type.vala:136
-#: src/input/gamepad/gamepad-type.vala:190
+#: src/input/gamepad/gamepad-type.vala:84
+#: src/input/gamepad/gamepad-type.vala:104
+#: src/input/gamepad/gamepad-type.vala:147
+#: src/input/gamepad/gamepad-type.vala:198
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:96
 msgid "Directional Pad"
 msgstr "Smerna konzola"
 
-#: src/input/gamepad/gamepad-type.vala:69
-#: src/input/gamepad/gamepad-type.vala:91
-#: src/input/gamepad/gamepad-type.vala:113
-#: src/input/gamepad/gamepad-type.vala:138
-#: src/input/gamepad/gamepad-type.vala:168
+#: src/input/gamepad/gamepad-type.vala:85
+#: src/input/gamepad/gamepad-type.vala:105
+#: src/input/gamepad/gamepad-type.vala:125
+#: src/input/gamepad/gamepad-type.vala:149
+#: src/input/gamepad/gamepad-type.vala:177
+#: src/input/gamepad/gamepad-type.vala:237
 msgid "A"
 msgstr "A"
 
-#: src/input/gamepad/gamepad-type.vala:70
-#: src/input/gamepad/gamepad-type.vala:92
-#: src/input/gamepad/gamepad-type.vala:114
-#: src/input/gamepad/gamepad-type.vala:137
-#: src/input/gamepad/gamepad-type.vala:169
+#: src/input/gamepad/gamepad-type.vala:86
+#: src/input/gamepad/gamepad-type.vala:106
+#: src/input/gamepad/gamepad-type.vala:126
+#: src/input/gamepad/gamepad-type.vala:148
+#: src/input/gamepad/gamepad-type.vala:178
+#: src/input/gamepad/gamepad-type.vala:236
 msgid "B"
 msgstr "B"
 
-#: src/input/gamepad/gamepad-type.vala:71
-#: src/input/gamepad/gamepad-type.vala:93
-#: src/input/gamepad/gamepad-type.vala:115
-#: src/input/gamepad/gamepad-type.vala:140
-#: src/input/gamepad/gamepad-type.vala:170 src/widgets/icon-label.vala:66
+#: src/input/gamepad/gamepad-type.vala:87
+#: src/input/gamepad/gamepad-type.vala:107
+#: src/input/gamepad/gamepad-type.vala:127
+#: src/input/gamepad/gamepad-type.vala:151
+#: src/input/gamepad/gamepad-type.vala:179
+#: src/input/gamepad/gamepad-type.vala:239 src/widgets/icon-label.vala:66
 msgid "X"
 msgstr "X"
 
-#: src/input/gamepad/gamepad-type.vala:72
-#: src/input/gamepad/gamepad-type.vala:94
-#: src/input/gamepad/gamepad-type.vala:116
-#: src/input/gamepad/gamepad-type.vala:139
-#: src/input/gamepad/gamepad-type.vala:171
+#: src/input/gamepad/gamepad-type.vala:88
+#: src/input/gamepad/gamepad-type.vala:108
+#: src/input/gamepad/gamepad-type.vala:128
+#: src/input/gamepad/gamepad-type.vala:150
+#: src/input/gamepad/gamepad-type.vala:180
+#: src/input/gamepad/gamepad-type.vala:238
 msgid "Y"
 msgstr "Y"
 
-#: src/input/gamepad/gamepad-type.vala:74
-#: src/input/gamepad/gamepad-type.vala:118
+#: src/input/gamepad/gamepad-type.vala:90
+#: src/input/gamepad/gamepad-type.vala:130
 #: src/platforms/game-boy/game-boy-controls.vala:25
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:33
 #: src/platforms/nes/nes-controls.vala:29
@@ -617,182 +620,191 @@ msgstr "Y"
 msgid "Start"
 msgstr "Začni"
 
-#: src/input/gamepad/gamepad-type.vala:75
-#: src/input/gamepad/gamepad-type.vala:97
+#: src/input/gamepad/gamepad-type.vala:91
+#: src/input/gamepad/gamepad-type.vala:111
 msgid "LB"
 msgstr "LB"
 
-#: src/input/gamepad/gamepad-type.vala:76
-#: src/input/gamepad/gamepad-type.vala:98
+#: src/input/gamepad/gamepad-type.vala:92
+#: src/input/gamepad/gamepad-type.vala:112
 msgid "RB"
 msgstr "RB"
 
-#: src/input/gamepad/gamepad-type.vala:77
-#: src/input/gamepad/gamepad-type.vala:119
-#: src/input/gamepad/gamepad-type.vala:174
+#: src/input/gamepad/gamepad-type.vala:93
+#: src/input/gamepad/gamepad-type.vala:131
+#: src/input/gamepad/gamepad-type.vala:183
 msgid "L"
 msgstr "L"
 
-#: src/input/gamepad/gamepad-type.vala:78
-#: src/input/gamepad/gamepad-type.vala:120
-#: src/input/gamepad/gamepad-type.vala:175
+#: src/input/gamepad/gamepad-type.vala:94
+#: src/input/gamepad/gamepad-type.vala:132
+#: src/input/gamepad/gamepad-type.vala:184
 msgid "R"
 msgstr "R"
 
-#: src/input/gamepad/gamepad-type.vala:79
+#: src/input/gamepad/gamepad-type.vala:95
 msgid "XBox Guide"
 msgstr "Vodnik za XBox"
 
-#: src/input/gamepad/gamepad-type.vala:80
-#: src/input/gamepad/gamepad-type.vala:102
+#: src/input/gamepad/gamepad-type.vala:96
+#: src/input/gamepad/gamepad-type.vala:116
 msgid "LT"
 msgstr "LT"
 
-#: src/input/gamepad/gamepad-type.vala:81
-#: src/input/gamepad/gamepad-type.vala:103
+#: src/input/gamepad/gamepad-type.vala:97
+#: src/input/gamepad/gamepad-type.vala:117
 msgid "RT"
 msgstr "RT"
 
-#: src/input/gamepad/gamepad-type.vala:82
-#: src/input/gamepad/gamepad-type.vala:104
-#: src/input/gamepad/gamepad-type.vala:128
-#: src/input/gamepad/gamepad-type.vala:176
-#: src/input/gamepad/gamepad-type.vala:181
-#: src/input/gamepad/gamepad-type.vala:204
+#: src/input/gamepad/gamepad-type.vala:98
+#: src/input/gamepad/gamepad-type.vala:118
+#: src/input/gamepad/gamepad-type.vala:140
+#: src/input/gamepad/gamepad-type.vala:185
+#: src/input/gamepad/gamepad-type.vala:190
+#: src/input/gamepad/gamepad-type.vala:212
+#: src/input/gamepad/gamepad-type.vala:251
 #: src/platforms/playstation/playstation-controls.vala:126
 msgid "Left Stick"
 msgstr "Leva palica"
 
-#: src/input/gamepad/gamepad-type.vala:83
-#: src/input/gamepad/gamepad-type.vala:105
-#: src/input/gamepad/gamepad-type.vala:129
-#: src/input/gamepad/gamepad-type.vala:177
-#: src/input/gamepad/gamepad-type.vala:182
-#: src/input/gamepad/gamepad-type.vala:205
+#: src/input/gamepad/gamepad-type.vala:99
+#: src/input/gamepad/gamepad-type.vala:119
+#: src/input/gamepad/gamepad-type.vala:141
+#: src/input/gamepad/gamepad-type.vala:186
+#: src/input/gamepad/gamepad-type.vala:191
+#: src/input/gamepad/gamepad-type.vala:213
+#: src/input/gamepad/gamepad-type.vala:252
 #: src/platforms/playstation/playstation-controls.vala:129
 msgid "Right Stick"
 msgstr "Desna palica"
 
-#: src/input/gamepad/gamepad-type.vala:89
+#: src/input/gamepad/gamepad-type.vala:103
 msgid "XBox One"
 msgstr "XBox One"
 
-#: src/input/gamepad/gamepad-type.vala:95
-#: src/input/gamepad/gamepad-type.vala:141
+#: src/input/gamepad/gamepad-type.vala:109
+#: src/input/gamepad/gamepad-type.vala:152
 msgid "View"
 msgstr "Pogled"
 
-#: src/input/gamepad/gamepad-type.vala:96
-#: src/input/gamepad/gamepad-type.vala:142
+#: src/input/gamepad/gamepad-type.vala:110
+#: src/input/gamepad/gamepad-type.vala:153
+#: src/input/gamepad/gamepad-type.vala:241
 msgid "Menu"
 msgstr "Meni"
 
-#: src/input/gamepad/gamepad-type.vala:99
+#: src/input/gamepad/gamepad-type.vala:113
 msgid "LS"
 msgstr "LS"
 
-#: src/input/gamepad/gamepad-type.vala:100
+#: src/input/gamepad/gamepad-type.vala:114
 msgid "RS"
 msgstr "RS"
 
-#: src/input/gamepad/gamepad-type.vala:101
+#: src/input/gamepad/gamepad-type.vala:115
 msgid "XBox"
 msgstr "XBox"
 
-#: src/input/gamepad/gamepad-type.vala:111
-#: src/input/gamepad/gamepad-type.vala:125
+#: src/input/gamepad/gamepad-type.vala:123
+#: src/input/gamepad/gamepad-type.vala:137
 msgid "8BitDo"
 msgstr "8BitDo"
 
-#: src/input/gamepad/gamepad-type.vala:112
+#: src/input/gamepad/gamepad-type.vala:124
 msgid "D-Pad"
 msgstr "Tipkovnik D-Pad"
 
-#: src/input/gamepad/gamepad-type.vala:121
-#: src/input/gamepad/gamepad-type.vala:199
+#: src/input/gamepad/gamepad-type.vala:133
+#: src/input/gamepad/gamepad-type.vala:207
+#: src/input/gamepad/gamepad-type.vala:244
 msgid "L3"
 msgstr "L3"
 
-#: src/input/gamepad/gamepad-type.vala:122
-#: src/input/gamepad/gamepad-type.vala:200
+#: src/input/gamepad/gamepad-type.vala:134
+#: src/input/gamepad/gamepad-type.vala:208
+#: src/input/gamepad/gamepad-type.vala:245
 msgid "R3"
 msgstr "R3"
 
-#: src/input/gamepad/gamepad-type.vala:123
+#: src/input/gamepad/gamepad-type.vala:135
 msgid "P2"
 msgstr "P2"
 
-#: src/input/gamepad/gamepad-type.vala:124
+#: src/input/gamepad/gamepad-type.vala:136
 msgid "P1"
 msgstr "P1"
 
-#: src/input/gamepad/gamepad-type.vala:126
-#: src/input/gamepad/gamepad-type.vala:155
-#: src/input/gamepad/gamepad-type.vala:202
+#: src/input/gamepad/gamepad-type.vala:138
+#: src/input/gamepad/gamepad-type.vala:166
+#: src/input/gamepad/gamepad-type.vala:210
+#: src/input/gamepad/gamepad-type.vala:247
 msgid "L2"
 msgstr "L2"
 
-#: src/input/gamepad/gamepad-type.vala:127
-#: src/input/gamepad/gamepad-type.vala:156
-#: src/input/gamepad/gamepad-type.vala:203
+#: src/input/gamepad/gamepad-type.vala:139
+#: src/input/gamepad/gamepad-type.vala:167
+#: src/input/gamepad/gamepad-type.vala:211
+#: src/input/gamepad/gamepad-type.vala:248
 msgid "R2"
 msgstr "R2"
 
-#: src/input/gamepad/gamepad-type.vala:135
+#: src/input/gamepad/gamepad-type.vala:146
 msgid "Steam Deck"
 msgstr "Steam Deck"
 
-#: src/input/gamepad/gamepad-type.vala:143
-#: src/input/gamepad/gamepad-type.vala:197
+#: src/input/gamepad/gamepad-type.vala:154
+#: src/input/gamepad/gamepad-type.vala:205
+#: src/input/gamepad/gamepad-type.vala:242
 msgid "L1"
 msgstr "L1"
 
-#: src/input/gamepad/gamepad-type.vala:144
-#: src/input/gamepad/gamepad-type.vala:198
+#: src/input/gamepad/gamepad-type.vala:155
+#: src/input/gamepad/gamepad-type.vala:206
+#: src/input/gamepad/gamepad-type.vala:243
 msgid "R1"
 msgstr "R1"
 
-#: src/input/gamepad/gamepad-type.vala:145
-#: src/input/gamepad/gamepad-type.vala:157
+#: src/input/gamepad/gamepad-type.vala:156
+#: src/input/gamepad/gamepad-type.vala:168
 msgid "Left Joystick"
 msgstr "Leva igralna palica"
 
-#: src/input/gamepad/gamepad-type.vala:146
-#: src/input/gamepad/gamepad-type.vala:158
+#: src/input/gamepad/gamepad-type.vala:157
+#: src/input/gamepad/gamepad-type.vala:169
 msgid "Right Joystick"
 msgstr "Desna igralna palica"
 
-#: src/input/gamepad/gamepad-type.vala:147
+#: src/input/gamepad/gamepad-type.vala:158
 msgid "L4"
 msgstr "L4"
 
-#: src/input/gamepad/gamepad-type.vala:148
+#: src/input/gamepad/gamepad-type.vala:159
 msgid "R4"
 msgstr "R4"
 
-#: src/input/gamepad/gamepad-type.vala:149
+#: src/input/gamepad/gamepad-type.vala:160
 msgid "L5"
 msgstr "L5"
 
-#: src/input/gamepad/gamepad-type.vala:150
+#: src/input/gamepad/gamepad-type.vala:161
 msgid "R5"
 msgstr "R5"
 
 #. Translators: Steam button on Steam Deck
-#: src/input/gamepad/gamepad-type.vala:152
+#: src/input/gamepad/gamepad-type.vala:163
 msgid "Steam"
 msgstr "Steam"
 
 #. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
-#: src/input/gamepad/gamepad-type.vala:154
+#: src/input/gamepad/gamepad-type.vala:165
 msgid "QAM"
 msgstr "QAM"
 
-#: src/input/gamepad/gamepad-type.vala:166
+#: src/input/gamepad/gamepad-type.vala:175
 msgid "Switch Pro Controller"
 msgstr "Krmilnik Switch Pro"
 
-#: src/input/gamepad/gamepad-type.vala:167
+#: src/input/gamepad/gamepad-type.vala:176
 #: src/platforms/game-boy/game-boy-controls.vala:10
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:12
 #: src/platforms/master-system/master-system-controls.vala:7
@@ -808,51 +820,52 @@ msgstr "Krmilnik Switch Pro"
 msgid "Control Pad"
 msgstr "Krmilna plošča"
 
-#: src/input/gamepad/gamepad-type.vala:172
+#: src/input/gamepad/gamepad-type.vala:181
 msgid "-"
 msgstr "-"
 
-#: src/input/gamepad/gamepad-type.vala:173
+#: src/input/gamepad/gamepad-type.vala:182
 msgid "+"
 msgstr "+"
 
-#: src/input/gamepad/gamepad-type.vala:178
+#: src/input/gamepad/gamepad-type.vala:187
 msgid "Home"
 msgstr "Domov"
 
-#: src/input/gamepad/gamepad-type.vala:179
+#: src/input/gamepad/gamepad-type.vala:188
 msgid "ZL"
 msgstr "ZL"
 
-#: src/input/gamepad/gamepad-type.vala:180
+#: src/input/gamepad/gamepad-type.vala:189
 msgid "ZR"
 msgstr "ZR"
 
-#: src/input/gamepad/gamepad-type.vala:189
+#: src/input/gamepad/gamepad-type.vala:197
 msgid "DualShock 4"
 msgstr "DualShock 4"
 
-#: src/input/gamepad/gamepad-type.vala:191 src/widgets/icon-label.vala:63
+#: src/input/gamepad/gamepad-type.vala:199 src/widgets/icon-label.vala:63
 msgid "Circle"
 msgstr "Krog"
 
-#: src/input/gamepad/gamepad-type.vala:192
+#: src/input/gamepad/gamepad-type.vala:200
 msgid "Cross"
 msgstr "Križec"
 
-#: src/input/gamepad/gamepad-type.vala:193 src/widgets/icon-label.vala:57
+#: src/input/gamepad/gamepad-type.vala:201 src/widgets/icon-label.vala:57
 msgid "Triangle"
 msgstr "Trikotnik"
 
-#: src/input/gamepad/gamepad-type.vala:194 src/widgets/icon-label.vala:60
+#: src/input/gamepad/gamepad-type.vala:202 src/widgets/icon-label.vala:60
 msgid "Square"
 msgstr "Kvadrat"
 
-#: src/input/gamepad/gamepad-type.vala:195
+#: src/input/gamepad/gamepad-type.vala:203
 msgid "Share"
 msgstr "Deli"
 
-#: src/input/gamepad/gamepad-type.vala:196
+#: src/input/gamepad/gamepad-type.vala:204
+#: src/input/gamepad/gamepad-type.vala:240
 msgid "Options"
 msgstr "Možnosti"
 
@@ -861,9 +874,29 @@ msgstr "Možnosti"
 #. around in the rest of the world. This string can be "circle" if the
 #. ⭕ button should be used as select (Japan) or "cross" if ❌ is
 #. select. Other values are unsupported.
-#: src/input/gamepad/gamepad-type.vala:214
+#: src/input/gamepad/gamepad-type.vala:222
 msgid "cross"
 msgstr "Križec"
+
+#: src/input/gamepad/gamepad-type.vala:234
+msgid "Stadia Controller"
+msgstr "Krmilnik Stadia"
+
+#: src/input/gamepad/gamepad-type.vala:235
+msgid "Direction Pad"
+msgstr "Smerna ploščica"
+
+#: src/input/gamepad/gamepad-type.vala:246
+msgid "Stadia"
+msgstr "Stadia"
+
+#: src/input/gamepad/gamepad-type.vala:249
+msgid "Assistant"
+msgstr "Pomočnik"
+
+#: src/input/gamepad/gamepad-type.vala:250
+msgid "Capture"
+msgstr "Zajemi"
 
 #: src/input/rotary-direction.vala:31 src/utils/input-direction.vala:45
 msgid "Left"
@@ -887,7 +920,7 @@ msgstr "Manjkajo naslednji mediji: %s"
 msgid "Unsupported format"
 msgstr "Nepodprta oblika zapisa"
 
-#: src/library/library.vala:612
+#: src/library/library.vala:614
 #, c-format
 msgid "Failed to move '%s' to trash: %s"
 msgstr "»%s« ni bilo mogoče premakniti v koš: %s"
