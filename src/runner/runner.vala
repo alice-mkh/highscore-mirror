@@ -265,7 +265,7 @@ public class Highscore.Runner : Object {
 
         int pixel_size = format.get_pixel_size ();
         size_t offset = area.y * row_stride + area.x * pixel_size;
-        size_t size = row_stride * (area.height - 1) + area.width * pixel_size;
+        size_t size = row_stride * area.height;
 
         var bytes = create_bytes (pixels + offset, size);
         video_buffer.unlock ();
