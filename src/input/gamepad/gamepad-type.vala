@@ -12,7 +12,8 @@ public abstract class Highscore.GamepadType : Object {
 
     private static GamepadType xbox_360;
     private static GamepadType xbox_one;
-    private static GamepadType eight_bitdo;
+    private static GamepadType eight_bitdo_sn30_pro;
+    private static GamepadType eight_bitdo_pro_2;
     private static GamepadType steam_deck;
     private static GamepadType switch_pro;
     private static GamepadType dualshock4;
@@ -78,7 +79,8 @@ public abstract class Highscore.GamepadType : Object {
 
         xbox_360 = new GamepadTypeXBox (XBOX_360);
         xbox_one = new GamepadTypeXBox (XBOX_ONE);
-        eight_bitdo = new GamepadType8BitDo ();
+        eight_bitdo_sn30_pro = new GamepadType8BitDo (SN30_PRO);
+        eight_bitdo_pro_2 = new GamepadType8BitDo (PRO_2);
         steam_deck = new GamepadTypeSteamDeck ();
         switch_pro = new GamepadTypeSwitchPro ();
         dualshock4 = new GamepadTypeDualShock4 ();
@@ -90,7 +92,8 @@ public abstract class Highscore.GamepadType : Object {
 
         store.append (xbox_360);
         store.append (xbox_one);
-        store.append (eight_bitdo);
+        store.append (eight_bitdo_sn30_pro);
+        store.append (eight_bitdo_pro_2);
         store.append (steam_deck);
         store.append (switch_pro);
         store.append (dualshock4);
@@ -212,8 +215,12 @@ public abstract class Highscore.GamepadType : Object {
             return xbox_360;
         }
 
-        if (lower.contains ("8bitdo"))
-            return eight_bitdo;
+        if (lower.contains ("8bitdo")) {
+            if (lower.contains ("pro 2"))
+                return eight_bitdo_pro_2;
+
+            return eight_bitdo_sn30_pro;
+        }
 
         if (lower.contains ("nintendo"))
             return switch_pro;

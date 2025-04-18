@@ -1,9 +1,25 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadType8BitDo : GamepadType {
+    public enum Model {
+        SN30_PRO,
+        PRO_2,
+    }
+
+    public Model model { get; construct; }
+
+    public GamepadType8BitDo (Model model) {
+        Object (model: model);
+    }
+
     construct {
-        id = "8bitdo";
-        name = _("8BitDo");
+        if (model == SN30_PRO) {
+            id = "8bitdo-sn30-pro";
+            name = _("8BitDo SN30 Pro");
+        } else {
+            id = "8bitdo-pro-2";
+            name = _("8BitDo Pro 2");
+        }
 
         set_dpad (_("D-Pad"));
 
@@ -24,8 +40,10 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         add_button (L3, _("L3"));
         add_button (R3, _("R3"));
 
-        add_button (L4, _("P2"), "p2");
-        add_button (R4, _("P1"), "p1");
+        if (model == PRO_2) {
+            add_button (L4, _("P2"), "p2");
+            add_button (R4, _("P1"), "p1");
+        }
 
         add_button (HOME, _("8BitDo"), "home");
 

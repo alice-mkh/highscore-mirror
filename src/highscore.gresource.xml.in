@@ -140,7 +140,8 @@
     <file>display/display.css</file>
     <file>display/display-hc.css</file>
 
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-pro-2.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-sn30-pro.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/dualshock4.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/stadia.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/steam-deck.svg</file>
