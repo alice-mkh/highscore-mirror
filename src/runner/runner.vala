@@ -115,9 +115,7 @@ public class Highscore.Runner : Object {
             for (uint i = 0; i < initial_snapshot.controllers.length; i++) {
                 var type = initial_snapshot.controllers[i];
 
-                input_handler.set_controller_type (i, type);
-
-                controller_type_changed (i);
+                set_controller_type (i, type);
             }
 
             for (uint i = initial_snapshot.controllers.length; i < get_max_players (); i++)
