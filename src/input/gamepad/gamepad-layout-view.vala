@@ -51,27 +51,35 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
     public GamepadType gamepad_type { get; set; }
 
     private Adw.TimedAnimation[] button_animations;
+    private Adw.TimedAnimation[] trigger_animations;
 
     construct {
         notify["gamepad-type"].connect (reload_image);
 
         button_animations = {};
+        trigger_animations = {};
 
-        foreach (var button in Gamepad.Button.all ()) {
-            var target = new Adw.CallbackAnimationTarget (queue_draw);
+        foreach (var button in Gamepad.Button.all ())
+            button_animations += create_animation ();
 
-            button_animations += new Adw.TimedAnimation (
-                this, 0, 1, 100, target
-            ) {
-                easing = EASE_OUT,
-            };
-        }
+        foreach (var trigger in Gamepad.Trigger.all ())
+            trigger_animations += create_animation ();
 
         var gesture = new Gtk.GestureClick ();
         gesture.released.connect (click_released_cb);
         add_controller (gesture);
 
         notify["show-hidden"].connect (queue_resize);
+    }
+
+    private Adw.TimedAnimation create_animation () {
+        var target = new Adw.CallbackAnimationTarget (queue_draw);
+
+        return new Adw.TimedAnimation (
+            this, 0, 0, 100, target
+        ) {
+            easing = EASE_OUT,
+        };
     }
 
     static construct {
@@ -246,6 +254,27 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         anim.play ();
     }
 
+    private void trigger_moved (Gamepad.Trigger trigger, double value) {
+        if (!gamepad_type.has_digital_triggers) {
+            queue_draw ();
+            return;
+        }
+
+        var anim = trigger_animations[trigger];
+
+        bool was_pressed = (anim.value_to > 0.5);
+        bool pressed = (value > 0.5);
+
+        if (was_pressed == pressed)
+            return;
+
+        anim.pause ();
+
+        anim.value_from = anim.value;
+        anim.value_to = pressed ? 1 : 0;
+        anim.play ();
+    }
+
     private void reload_image () {
         if (gamepad_type == null)
             return;
@@ -335,19 +364,33 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             has_trigger &= !(trigger.get_id () in dimmed_controls);
 
             string id = trigger.get_id ();
-            float pressure;
 
-            if (show_input)
-                pressure = (float) gamepad.get_trigger_pressure (trigger);
-            else
-                pressure = 0;
-
-            var ink_rect = get_element_bounds (id);
             var transform = new Gsk.Transform ();
-            transform = transform.translate ({ 0, (float) ink_rect.height });
-            transform = transform.perspective (75);
-            transform = transform.rotate_3d (pressure * TRIGGER_TILT_ANGLE, Graphene.Vec3.x_axis ());
-            transform = transform.translate ({ 0, (float) ink_rect.height * -1 });
+
+            if (gamepad_type.has_digital_triggers) {
+                // Treat it like a button
+                float scale = (float) Adw.lerp (
+                    1,
+                    PRESSED_BUTTON_SCALE,
+                    trigger_animations[trigger].value
+                );
+
+                transform = transform.scale (scale, scale);
+
+            } else {
+                float pressure;
+
+                if (show_input)
+                    pressure = (float) gamepad.get_trigger_pressure (trigger);
+                else
+                    pressure = 0;
+
+                var ink_rect = get_element_bounds (id);
+                transform = transform.translate ({ 0, (float) ink_rect.height });
+                transform = transform.perspective (75);
+                transform = transform.rotate_3d (pressure * TRIGGER_TILT_ANGLE, Graphene.Vec3.x_axis ());
+                transform = transform.translate ({ 0, (float) ink_rect.height * -1 });
+            }
 
             rgba = has_trigger ? fg_color : hidden_color;
 
@@ -546,7 +589,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
     private void register_input () {
         gamepad.button_pressed.connect (button_changed);
         gamepad.button_released.connect (button_changed);
-        gamepad.trigger_moved.connect (queue_draw);
+        gamepad.trigger_moved.connect (trigger_moved);
         gamepad.stick_moved.connect (queue_draw);
         gamepad.missing_changed.connect (queue_draw);
     }
@@ -554,12 +597,20 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
     private void unregister_input () {
         gamepad.button_pressed.disconnect (button_changed);
         gamepad.button_released.disconnect (button_changed);
-        gamepad.trigger_moved.disconnect (queue_draw);
+        gamepad.trigger_moved.disconnect (trigger_moved);
         gamepad.stick_moved.disconnect (queue_draw);
         gamepad.missing_changed.disconnect (queue_draw);
 
         foreach (var button in Gamepad.Button.all ()) {
             var anim = button_animations[button];
+
+            anim.pause ();
+            anim.value_to = 0;
+            anim.reset ();
+        }
+
+        foreach (var trigger in Gamepad.Trigger.all ()) {
+            var anim = trigger_animations[trigger];
 
             anim.pause ();
             anim.value_to = 0;

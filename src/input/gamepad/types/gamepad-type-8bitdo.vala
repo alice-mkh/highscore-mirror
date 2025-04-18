@@ -52,5 +52,8 @@ public class Highscore.GamepadType8BitDo : GamepadType {
 
         east_is_select = true;
         home_position = BOTTOM_RIGHT;
+
+        if (model == SN30_PRO)
+            has_digital_triggers = true;
     }
 }

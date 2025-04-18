@@ -47,6 +47,7 @@ public abstract class Highscore.GamepadType : Object {
     private string[] trigger_icons;
     private string[] stick_names;
 
+    public bool has_digital_triggers { get; set; }
     public bool east_is_select { get; set; }
     public bool left_stick_above_dpad { get; set; }
     public bool right_stick_above_buttons { get; set; }

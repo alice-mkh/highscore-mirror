@@ -25,7 +25,13 @@ public class Highscore.GamepadMapTriggerPopover : GamepadMapPopover {
         icon.add_css_class ("dimmed");
         box.append (icon);
 
-        var text = _("Press the %s trigger").printf (gamepad_type.get_trigger_name (trigger));
+        string text;
+
+        if (gamepad_type.has_digital_triggers)
+            text = _("Press the %s button").printf (gamepad_type.get_trigger_name (trigger));
+        else
+            text = _("Press the %s trigger").printf (gamepad_type.get_trigger_name (trigger));
+
         box.append (new Gtk.Label (text));
 
         child = box;
