@@ -36,6 +36,7 @@ highscore_sources = [
   'input/gamepad/types/gamepad-type-steam-deck.vala',
   'input/gamepad/types/gamepad-type-stadia.vala',
   'input/gamepad/types/gamepad-type-switch-pro.vala',
+  'input/gamepad/types/gamepad-type-unknown.vala',
   'input/gamepad/types/gamepad-type-xbox.vala',
 
   'input/gamepad/gamepad.vala',
@@ -440,3 +441,4 @@ executable('highscore', highscore_sources,
   vala_args: highscore_vala_args,
   install: true,
 )
+

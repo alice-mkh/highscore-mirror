@@ -33,6 +33,10 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-square-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-circle-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-cross-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-top-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-bottom-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-left-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-right-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-l-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-l1-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-l2-symbolic.svg</file>
@@ -51,9 +55,14 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-r5-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-p1-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-p2-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-left-shoulder-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-right-shoulder-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-trigger-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-home-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-minus-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-plus-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-select-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-start-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-8bitdo-select-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-8bitdo-start-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-ps4-share-symbolic.svg</file>
@@ -146,6 +155,7 @@
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/stadia.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/steam-deck.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/switch-pro.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/unknown.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/xbox-360.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/xbox-one.svg</file>
 

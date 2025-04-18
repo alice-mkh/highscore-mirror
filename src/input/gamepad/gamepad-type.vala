@@ -18,6 +18,7 @@ public abstract class Highscore.GamepadType : Object {
     private static GamepadType switch_pro;
     private static GamepadType dualshock4;
     private static GamepadType stadia;
+    private static GamepadType unknown;
 
     public string id { get; set; }
     public string name { get; set; }
@@ -75,7 +76,7 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public static void init_types () {
-        if (xbox_360 != null)
+        if (unknown != null)
             return;
 
         xbox_360 = new GamepadTypeXBox (XBOX_360);
@@ -86,6 +87,7 @@ public abstract class Highscore.GamepadType : Object {
         switch_pro = new GamepadTypeSwitchPro ();
         dualshock4 = new GamepadTypeDualShock4 ();
         stadia = new GamepadTypeStadia ();
+        unknown = new GamepadTypeUnknown ();
     }
 
     public static ListStore list_types () {
@@ -99,6 +101,7 @@ public abstract class Highscore.GamepadType : Object {
         store.append (switch_pro);
         store.append (dualshock4);
         store.append (stadia);
+        store.append (unknown);
 
         return store;
     }
@@ -242,7 +245,7 @@ public abstract class Highscore.GamepadType : Object {
    }
 
     public static unowned GamepadType get_default () {
-        return xbox_360;
+        return unknown;
     }
 
     public static unowned GamepadType? get_for_device_type (Manette.DeviceType device_type) {

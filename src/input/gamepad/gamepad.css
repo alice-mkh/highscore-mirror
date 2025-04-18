@@ -14,6 +14,8 @@ gamepad-mapping-preview {
   -gtk-icon-size: 24px;
 }
 
+gamepad-mapping-preview .button-select,
+gamepad-mapping-preview .button-start,
 gamepad-mapping-preview .button-8bitdo-select,
 gamepad-mapping-preview .button-8bitdo-start,
 gamepad-mapping-preview .button-steam-steam,
