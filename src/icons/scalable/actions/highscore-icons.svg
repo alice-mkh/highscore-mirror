@@ -23,9 +23,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="4.9751708"
-     inkscape:cx="358.58065"
-     inkscape:cy="662.69081"
+     inkscape:zoom="2.0636769"
+     inkscape:cx="145.85616"
+     inkscape:cy="724.91966"
      inkscape:document-units="px"
      showgrid="true"
      units="px"
@@ -2171,9 +2171,9 @@
          transform="matrix(0.66666667,0,0,0.66667849,-114,169.17977)" /></g><g
        id="g140"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,-60.062519,-140.76567)"
+       transform="matrix(1.5,0,0,1.4999734,-116.06252,-112.76562)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
-         id="title139">gamepad-button-l2</title><rect
+         id="title139">gamepad-trigger-l2</title><rect
          y="504.51932"
          x="105.33334"
          height="16"
@@ -2190,7 +2190,7 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:1.25;font-family:Sans;-inkscape-font-specification:'Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'opsz' 32, 'wght' 800;text-align:center;letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect148);display:inline" /></g><g
        id="g143"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,31.000001,-167.76569)"
+       transform="matrix(1.5,0,0,1.4999734,-25.000001,-167.76569)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title143">gamepad-button-l</title><rect
          y="522.51965"
@@ -2220,9 +2220,9 @@
          transform="matrix(0.66666667,0,0,0.66667849,-114,169.17977)" /></g><g
        id="g151"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,-32.000021,-140.76522)"
+       transform="matrix(1.5,0,0,1.4999734,-88.000021,-112.76517)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
-         id="title150">gamepad-button-r2</title><rect
+         id="title150">gamepad-trigger-r2</title><rect
          y="504.51932"
          x="105.33334"
          height="16"
@@ -2238,7 +2238,7 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:1.25;font-family:Sans;-inkscape-font-specification:'Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'opsz' 32, 'wght' 800;text-align:center;letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect153);display:inline" /></g><g
        id="g152"
        inkscape:label="tags separated by space"
-       transform="matrix(-1.5,0,0,1.4999734,329,-167.76569)"
+       transform="matrix(-1.5,0,0,1.4999734,273,-167.76569)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title151">gamepad-button-r</title><rect
          y="522.51965"
@@ -2253,9 +2253,9 @@
          transform="matrix(0.66666667,0,0,0.66667849,-114,169.17977)" /></g><g
        id="g157"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,51.937481,-140.76569)"
+       transform="matrix(1.5,0,0,1.4999734,-59.999332,-112.76564)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
-         id="title156">gamepad-button-zl</title><path
+         id="title156">gamepad-trigger-zl</title><path
          id="path157"
          style="font-variation-settings:'opsz' 32, 'wght' 800;stroke-width:4;stroke-linecap:round;stroke-linejoin:round"
          d="m 302.06252,550.00018 c -1.02522,0 -2.2429,-0.0489 -3.03516,-0.28125 -2.27945,-0.66841 -4.07768,-2.46664 -4.74609,-4.74609 -0.30976,-1.05634 -0.28125,-2.86809 -0.28125,-3.97266 v -5 c 0,-1.10457 0.89543,-2 2,-2 h 20 c 1.10457,0 2,0.89543 2,2 v 12 c 0,1.10457 -0.89543,2 -2,2 z m -2.93359,-3.63476 h 6.96093 v -1.60547 l -3.51562,-4.27148 c -0.25,-0.29297 -0.50586,-0.58789 -0.76758,-0.88477 -0.052,-0.0582 -0.10592,-0.11744 -0.1582,-0.17578 h 0.27539 1.16015 3.04688 v -1.79297 h -7.10742 v 1.60547 l 3.57422,4.28906 c 0.24609,0.29297 0.5,0.58399 0.76171,0.87305 0.0509,0.0563 0.10487,0.11351 0.15625,0.16992 h -0.27343 -1.16016 -2.95312 z m 7.86914,0 h 2.10937 v -6.9375 h 3.86719 v -1.79297 h -5.97656 z"
@@ -2272,9 +2272,9 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:1.25;font-family:Sans;-inkscape-font-specification:'Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'opsz' 32, 'wght' 800;text-align:center;letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect159);display:inline" /></g><g
        id="g158"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,80.000671,-140.76566)"
+       transform="matrix(1.5,0,0,1.4999734,-31.999331,-112.76561)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
-         id="title157">gamepad-button-zr</title><rect
+         id="title157">gamepad-trigger-zr</title><rect
          y="504.51932"
          x="105.33334"
          height="16"
@@ -2290,7 +2290,7 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:1.25;font-family:Sans;-inkscape-font-specification:'Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'opsz' 32, 'wght' 800;text-align:center;letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect160);display:inline" /></g><g
        id="g167"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,143,-167.76569)"
+       transform="matrix(1.5,0,0,1.4999734,30.999999,-167.76569)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title166">gamepad-button-lb</title><rect
          y="522.51965"
@@ -2305,7 +2305,7 @@
          transform="matrix(0.66666667,0,0,0.66667849,-114,169.17977)" /></g><g
        id="g168"
        inkscape:label="tags separated by space"
-       transform="matrix(-1.5,0,0,1.4999734,441,-167.76569)"
+       transform="matrix(-1.5,0,0,1.4999734,329,-167.76569)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title167">gamepad-button-rb</title><rect
          y="522.51965"
@@ -2320,9 +2320,9 @@
          transform="matrix(0.66666667,0,0,0.66667849,-114,169.17977)" /></g><g
        id="g169"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,163.99998,-140.76566)"
+       transform="matrix(1.5,0,0,1.4999734,-3.9993319,-112.76561)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
-         id="title168">gamepad-button-lt</title><path
+         id="title168">gamepad-trigger-lt</title><path
          id="path169"
          style="font-variation-settings:'opsz' 32, 'wght' 800;stroke-width:4;stroke-linecap:round;stroke-linejoin:round"
          d="m 302.06252,550.00021 c -1.02522,0 -2.2429,-0.0489 -3.03516,-0.28125 -2.27945,-0.66841 -4.07768,-2.46664 -4.74609,-4.74609 -0.30976,-1.05634 -0.28125,-2.86809 -0.28125,-3.97266 v -5 c 0,-1.10457 0.89543,-2 2,-2 h 20 c 1.10457,0 2,0.89543 2,2 v 12 c 0,1.10457 -0.89543,2 -2,2 z m -2.38672,-3.63476 h 2.10938 v -6.9375 h 3.86718 v -1.79297 h -5.97656 z m 5.40039,0 h 7.24805 v -1.79297 h -2.56641 v -6.9375 h -2.10937 v 6.9375 h -2.57227 z"
@@ -2339,9 +2339,9 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:1.25;font-family:Sans;-inkscape-font-specification:'Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'opsz' 32, 'wght' 800;text-align:center;letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect173);display:inline" /></g><g
        id="g170"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,191.99998,-140.76566)"
+       transform="matrix(1.5,0,0,1.4999734,23.999985,-112.76561)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
-         id="title169">gamepad-button-rt</title><rect
+         id="title169">gamepad-trigger-rt</title><rect
          y="504.51932"
          x="105.33334"
          height="16"
@@ -2357,7 +2357,7 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:1.25;font-family:Sans;-inkscape-font-specification:'Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'opsz' 32, 'wght' 800;text-align:center;letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect174);display:inline" /></g><g
        id="g181"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,-80.999999,-139.76569)"
+       transform="matrix(1.5,0,0,1.4999734,-80.999999,-111.76558)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title180">gamepad-button-l4</title><rect
          y="522.51965"
@@ -2372,7 +2372,7 @@
          transform="matrix(0.66666667,0,0,0.66667849,54,113.17892)" /></g><g
        id="g187"
        inkscape:label="tags separated by space"
-       transform="matrix(-1.5,0,0,1.4999734,217,-139.76545)"
+       transform="matrix(-1.5,0,0,1.4999734,217,-111.76534)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title186">gamepad-button-r4</title><rect
          y="522.51965"
@@ -2387,7 +2387,7 @@
          transform="matrix(0.66666667,0,0,0.66667849,54,113.17892)" /></g><g
        id="g190"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,-24.999999,-139.76545)"
+       transform="matrix(1.5,0,0,1.4999734,-24.999999,-111.76534)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title190">gamepad-button-l5</title><rect
          y="522.51965"
@@ -2402,7 +2402,7 @@
          transform="matrix(0.66666667,0,0,0.66667849,54,113.17892)" /></g><g
        id="g193"
        inkscape:label="tags separated by space"
-       transform="matrix(-1.5,0,0,1.4999734,273,-139.76569)"
+       transform="matrix(-1.5,0,0,1.4999734,273,-111.76558)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title193">gamepad-button-r5</title><rect
          y="522.51965"
@@ -2417,7 +2417,7 @@
          transform="matrix(0.66666667,0,0,0.66667849,54,113.17892)" /></g><g
        id="g195"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,31.000001,-139.76545)"
+       transform="matrix(1.5,0,0,1.4999734,31.000001,-111.76534)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title194">gamepad-button-p2</title><rect
          y="522.51965"
@@ -2432,7 +2432,7 @@
          transform="matrix(0.66666667,0,0,0.66667849,54,113.17892)" /></g><g
        id="g197"
        inkscape:label="tags separated by space"
-       transform="matrix(-1.5,0,0,1.4999734,329,-139.76545)"
+       transform="matrix(-1.5,0,0,1.4999734,329,-111.76534)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title196">gamepad-button-p1</title><rect
          y="522.51965"
@@ -2447,7 +2447,7 @@
          transform="matrix(0.66666667,0,0,0.66667849,54,113.17892)" /></g><g
        id="g211"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,-52.999999,-111.7636)"
+       transform="matrix(1.5,0,0,1.4999694,-52.999999,-83.763491)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title210">gamepad-button-minus</title><rect
          y="522.51965"
@@ -2462,7 +2462,7 @@
          sodipodi:nodetypes="ssssssssssssss" /></g><g
        id="g213"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,-24.999999,-111.7636)"
+       transform="matrix(1.5,0,0,1.4999694,-24.999999,-83.763491)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title213">gamepad-button-plus</title><path
          id="path215"
@@ -2477,7 +2477,7 @@
          style="font-variation-settings:'opsz' 32, 'wght' 800;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:none;stroke-width:0.666674;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;paint-order:normal" /></g><g
        id="g216"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,-81.999999,-111.7636)"
+       transform="matrix(1.5,0,0,1.4999694,-81.999999,-83.763491)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title215">gamepad-button-home</title><rect
          y="522.51965"
@@ -2492,7 +2492,7 @@
          sodipodi:nodetypes="sssssscccssccsssscccsssssssssss" /></g><g
        id="g217"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,3.0000008,-111.7636)"
+       transform="matrix(1.5,0,0,1.4999694,3.0000008,-83.763491)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title216">gamepad-button-xbox-back</title><rect
          y="522.51965"
@@ -2506,7 +2506,7 @@
          d="m 86.666666,525.85306 c -2.585333,0 -4.666667,2.08138 -4.666667,4.66676 0,2.58539 2.081334,4.66676 4.666667,4.66676 h 6.666667 c 2.585333,0 4.666667,-2.08137 4.666667,-4.66676 0,-2.58538 -2.081334,-4.66676 -4.666667,-4.66676 z m 5.606773,2.25525 a 0.41202266,0.41203107 0 0 1 0.393227,0.41147 v 4.00008 a 0.41202266,0.41203107 0 0 1 -0.596353,0.3685 l -4.140626,-2.07035 a 0.33333334,0.33334014 0 0 1 0,-0.59637 l 4.140626,-2.07035 a 0.41202266,0.41203107 0 0 1 0.203126,-0.043 z" /></g><g
        id="g219"
        inkscape:label="tags separated by space"
-       transform="matrix(-1.5,0,0,1.4999694,301,-111.7636)"
+       transform="matrix(-1.5,0,0,1.4999694,301,-83.763491)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title218">gamepad-button-xbox-start</title><rect
          y="522.51965"
@@ -2520,7 +2520,7 @@
          d="m 86.666666,525.85306 c -2.585333,0 -4.666667,2.08138 -4.666667,4.66676 0,2.58539 2.081334,4.66676 4.666667,4.66676 h 6.666667 c 2.585333,0 4.666667,-2.08137 4.666667,-4.66676 0,-2.58538 -2.081334,-4.66676 -4.666667,-4.66676 z m 5.606773,2.25525 a 0.41202266,0.41203107 0 0 1 0.393227,0.41147 v 4.00008 a 0.41202266,0.41203107 0 0 1 -0.596353,0.3685 l -4.140626,-2.07035 a 0.33333334,0.33334014 0 0 1 0,-0.59637 l 4.140626,-2.07035 a 0.41202266,0.41203107 0 0 1 0.203126,-0.043 z" /></g><g
        id="g221"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,59.000001,-111.7636)"
+       transform="matrix(1.5,0,0,1.4999694,59.000001,-83.763491)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title221">gamepad-button-xbox-view</title><rect
          y="522.51965"
@@ -2534,7 +2534,7 @@
          d="m 90,524.51971 c -3.313711,0 -6.000004,2.68635 -6,6.00013 10e-7,3.31378 2.686292,6.00012 6,6.00012 3.313708,0 5.999999,-2.68634 6,-6.00012 4e-6,-3.31378 -2.686289,-6.00013 -6,-6.00013 z m -3.5,2.66672 h 3.666667 a 0.5,0.5 0 0 1 0.5,0.50001 v 1.50004 h -1.333334 v -0.66668 h -2 v 1.33336 h 1.333334 v 1.33336 H 86.5 A 0.5,0.5 0 0 1 86,530.68651 v -3.00007 a 0.5,0.5 0 0 1 0.5,-0.50001 z m 3.333333,2.66673 H 93.5 a 0.5,0.5 0 0 1 0.5,0.50001 v 3.00006 a 0.5,0.5 0 0 1 -0.5,0.50001 h -3.666667 a 0.5,0.5 0 0 1 -0.5,-0.50001 v -3.00006 a 0.5,0.5 0 0 1 0.5,-0.50001 z m 0.833334,1.33336 v 1.33336 h 2 v -1.33336 z" /></g><g
        id="g222"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,87.000001,-111.7636)"
+       transform="matrix(1.5,0,0,1.4999694,87.000001,-83.763491)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title222">gamepad-button-xbox-menu</title><path
          id="path222"
@@ -2549,7 +2549,7 @@
          style="font-variation-settings:'opsz' 32, 'wght' 800;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:none;stroke-width:0.666674;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;paint-order:normal" /></g><g
        id="g228"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,115,-111.7636)"
+       transform="matrix(1.5,0,0,1.4999694,115,-83.763491)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title228">gamepad-button-steam-view</title><rect
          y="522.51965"
@@ -2563,7 +2563,7 @@
          d="m 86,526.51975 c -2.21605,0 -4,1.78404 -4,4.00009 0,2.21605 1.78395,4.00008 4,4.00008 h 8 c 2.21605,0 4,-1.78403 4,-4.00008 0,-2.21605 -1.78395,-4.00009 -4,-4.00009 z m 0.5,1.33336 h 4.333333 c 0.276146,0 0.5,0.22387 0.5,0.50002 v 0.83335 h -4 v 1.33336 h 1.333334 v 1.33336 H 86.5 c -0.276146,0 -0.500006,-0.22386 -0.5,-0.50001 v -3.00006 c -6e-6,-0.27615 0.223854,-0.50002 0.5,-0.50002 z m 3.333333,2.00005 h 4.333334 c 0.276146,0 0.5,0.22386 0.5,0.50001 v 2.33338 c 0,0.27615 -0.223854,0.50001 -0.5,0.50001 h -4.333334 c -0.276146,0 -0.5,-0.22386 -0.5,-0.50001 v -2.33338 c 0,-0.27615 0.223854,-0.50001 0.5,-0.50001 z" /></g><g
        id="g229"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,143,-111.7636)"
+       transform="matrix(1.5,0,0,1.4999694,143,-83.763491)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title229">gamepad-button-steam-menu</title><path
          id="rect231"
@@ -2577,7 +2577,7 @@
          style="font-variation-settings:'opsz' 32, 'wght' 800;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:none;stroke-width:0.666674;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;paint-order:normal" /></g><g
        id="g246"
        inkscape:label="tags separated by space"
-       transform="matrix(3,0,0,1.4999694,-176.93554,-53.29287)"
+       transform="matrix(3,0,0,1.4999694,-176.93554,-25.292761)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.47141"><title
          id="title245">gamepad-button-ps4-options</title><rect
          y="521.53925"
@@ -2595,7 +2595,7 @@
          transform="scale(0.70709956,1.414228)" /></g><g
        id="g250"
        inkscape:label="tags separated by space"
-       transform="matrix(3,0,0,1.4999694,-212.93554,-53.29294)"
+       transform="matrix(3,0,0,1.4999694,-212.93554,-25.292831)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.47141"><title
          id="title250">gamepad-button-ps4-share</title><rect
          y="521.53925"
@@ -2613,7 +2613,7 @@
          transform="scale(0.70709956,1.414228)" /></g><g
        id="g246-0"
        inkscape:label="tags separated by space"
-       transform="matrix(3,0,0,1.4999694,-104.93554,-53.29287)"
+       transform="matrix(3,0,0,1.4999694,-104.93554,-25.292761)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.47141"><title
          id="title245-5">gamepad-button-8bitdo-start</title><rect
          y="521.53925"
@@ -2636,7 +2636,7 @@
          transform="scale(0.70709956,1.414228)" /></g><g
        id="g250-6"
        inkscape:label="tags separated by space"
-       transform="matrix(3,0,0,1.4999694,-140.93554,-53.29294)"
+       transform="matrix(3,0,0,1.4999694,-140.93554,-25.292831)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.47141"><title
          id="title250-9">gamepad-button-8bitdo-select</title><rect
          y="521.53925"
@@ -2659,7 +2659,7 @@
          transform="scale(0.70709956,1.414228)" /></g><g
        id="g260"
        inkscape:label="tags separated by space"
-       transform="matrix(3,0,0,1.4999694,-68.935538,-53.29294)"
+       transform="matrix(3,0,0,1.4999694,-68.935538,-25.292831)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.47141"><title
          id="title259">gamepad-button-steam-steam</title><rect
          y="521.53925"
@@ -2673,7 +2673,7 @@
          d="m 86.64518,528.20607 c -1.108,0 -2,1.78404 -2,4.00008 0,2.21605 0.892,4.00008 2,4.00008 h 6.666666 c 1.108,0 2,-1.78403 2,-4.00008 0,-2.21604 -0.892,-4.00008 -2,-4.00008 z m -0.02669,2.24744 c 0.135959,0 0.25293,0.0445 0.350911,0.13412 0.09798,0.0881 0.173937,0.21593 0.227865,0.38152 0.05469,0.16558 0.08409,0.36394 0.08789,0.59636 h -0.379558 c -0.0053,-0.14128 -0.03374,-0.25152 -0.08464,-0.33204 -0.05013,-0.0805 -0.115343,-0.12109 -0.196615,-0.12109 -0.05089,0 -0.09646,0.0152 -0.136718,0.0456 -0.0395,0.0304 -0.07096,0.0729 -0.09375,0.12761 -0.02203,0.0532 -0.0332,0.1148 -0.0332,0.1862 0,0.0623 0.0097,0.11719 0.02865,0.16276 0.01899,0.0441 0.04894,0.0825 0.08919,0.11589 0.04026,0.0334 0.09234,0.0627 0.156901,0.0886 l 0.149089,0.0599 c 0.09418,0.038 0.175238,0.0855 0.242838,0.14323 0.06836,0.0562 0.124024,0.12414 0.167318,0.20313 0.04405,0.079 0.0765,0.16993 0.097,0.27475 0.02127,0.1033 0.0319,0.22092 0.0319,0.35157 0,0.22787 -0.02789,0.4234 -0.08333,0.58595 -0.05545,0.16103 -0.134874,0.28451 -0.238933,0.3711 -0.104058,0.0866 -0.229166,0.13021 -0.375,0.13021 -0.15039,0 -0.278537,-0.0456 -0.384114,-0.13672 -0.105578,-0.0927 -0.186089,-0.22635 -0.241537,-0.40105 -0.05545,-0.17622 -0.08268,-0.3889 -0.08268,-0.63803 h 0.390625 c 0.0015,0.10785 0.01573,0.19987 0.04232,0.27734 0.02658,0.0775 0.06293,0.13738 0.110026,0.17839 0.04785,0.041 0.104058,0.0612 0.16862,0.0612 0.05849,0 0.109158,-0.0152 0.151692,-0.0456 0.0433,-0.0304 0.07672,-0.0729 0.100261,-0.12761 0.0243,-0.0562 0.03646,-0.12218 0.03646,-0.19662 0,-0.0638 -0.01009,-0.11827 -0.0306,-0.16536 -0.01975,-0.0486 -0.05111,-0.0914 -0.0944,-0.12631 -0.04254,-0.0365 -0.09831,-0.0688 -0.166667,-0.0977 l -0.174479,-0.0703 c -0.165582,-0.0684 -0.290039,-0.18273 -0.374349,-0.34376 -0.08431,-0.16255 -0.126953,-0.36828 -0.126953,-0.6159 0,-0.21116 0.02789,-0.3954 0.08333,-0.55339 0.05621,-0.15799 0.134765,-0.28169 0.235026,-0.3698 0.10026,-0.0896 0.216688,-0.13412 0.349609,-0.13412 z m 0.786458,0.0547 h 1.409505 v 0.69793 h -0.499348 v 2.69797 h -0.410157 v -2.69797 h -0.5 z m 1.566407,0 h 1.264973 v 0.69793 h -0.854817 v 0.65366 h 0.789713 v 0.6771 h -0.789713 v 0.66928 h 0.854817 v 0.69793 h -1.264973 z m 1.924479,0 h 0.540364 l 0.586589,3.3959 H 91.56445 l -0.100911,-0.65496 h -0.601562 l -0.104167,0.65496 h -0.445313 z m 1.242187,0 h 0.60612 l 0.21875,1.33336 c 0.01215,0.0805 0.02626,0.17861 0.04297,0.29558 0.01671,0.11697 0.03396,0.24067 0.05143,0.3698 0.01178,0.086 0.02246,0.1662 0.0332,0.2474 0.01073,-0.0811 0.02079,-0.16149 0.03255,-0.2474 0.01747,-0.12913 0.03418,-0.25283 0.05013,-0.3698 0.01671,-0.11697 0.03092,-0.21507 0.04232,-0.29558 l 0.216797,-1.33336 h 0.606771 v 3.3959 h -0.401693 v -1.47008 c 0,-0.076 4.34e-4,-0.17123 0.002,-0.28516 0.0015,-0.11394 0.003,-0.23634 0.0046,-0.3685 0.0023,-0.13216 0.0043,-0.26585 0.0059,-0.40105 5.4e-5,-0.003 -5.3e-5,-0.006 0,-0.009 -9.36e-4,0.007 -0.0017,0.0128 -0.0026,0.0195 -0.01899,0.13672 -0.03711,0.27149 -0.05534,0.40365 -0.01747,0.13065 -0.03418,0.25109 -0.05013,0.36199 -0.01595,0.10938 -0.03016,0.20269 -0.04232,0.27865 l -0.24414,1.47008 h -0.331381 l -0.248046,-1.47008 c -0.01139,-0.076 -0.02561,-0.16927 -0.04232,-0.27865 -0.01671,-0.1109 -0.0345,-0.23134 -0.05273,-0.36199 -0.01705,-0.12359 -0.03436,-0.25003 -0.05273,-0.37761 0.0014,0.12266 0.0025,0.24444 0.0039,0.36459 0.0023,0.13216 0.0043,0.25456 0.0059,0.3685 0.0015,0.11393 0.002,0.2092 0.002,0.28516 v 1.47008 h -0.401693 z m -0.971354,0.72527 c -0.0197,0.14143 -0.03949,0.29297 -0.05859,0.42319 -0.03646,0.25369 -0.07454,0.50478 -0.113281,0.75392 l -0.0319,0.19922 h 0.402344 l -0.0306,-0.19922 c -0.03722,-0.24914 -0.07422,-0.50023 -0.110677,-0.75392 -0.01872,-0.13027 -0.03817,-0.28169 -0.05729,-0.42319 z" /></g><g
        id="g263"
        inkscape:label="tags separated by space"
-       transform="matrix(3,0,0,1.4999694,-32.935538,-53.29294)"
+       transform="matrix(3,0,0,1.4999694,-32.935538,-25.292831)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.47141"><title
          id="title262">gamepad-button-steam-qam</title><rect
          y="521.53925"
@@ -2728,7 +2728,7 @@
          ry="1.3333372" /></g><g
        id="g100"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,-53,-83.76352)"
+       transform="matrix(1.5,0,0,1.4999694,-53,-55.763411)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title20">gamepad-button-stadia-menu</title><path
          id="path25"
@@ -2742,7 +2742,7 @@
          style="font-variation-settings:'opsz' 32, 'wght' 800;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:none;stroke-width:0.666674;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;paint-order:normal" /></g><g
        id="g103"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,-82,-83.76352)"
+       transform="matrix(1.5,0,0,1.4999694,-82,-55.763411)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title100">gamepad-button-stadia-options</title><path
          id="path101"
@@ -2756,12 +2756,12 @@
          style="font-variation-settings:'opsz' 32, 'wght' 800;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:none;stroke-width:0.666674;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;paint-order:normal" /></g><g
        id="g104"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,3,-83.76352)"
+       transform="matrix(1.5,0,0,1.4999694,3,-55.763411)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title104">gamepad-button-stadia-capture</title><path
          id="path104"
          style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:2.66669;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-         d="M 90 524.51971 C 86.686289 524.51971 83.999996 527.20606 84 530.51984 C 84.000001 533.83362 86.686292 536.51996 90 536.51996 C 93.313708 536.51996 95.999999 533.83362 96 530.51984 C 96.000004 527.20606 93.313711 524.51971 90 524.51971 z M 87 527.18643 L 88.333333 527.18643 L 89 527.18643 A 0.33333334 0.33334014 0 0 1 89.333333 527.51977 L 89.333333 528.18646 A 0.33333334 0.33334014 0 0 1 89 528.5198 L 88.333333 528.5198 A 0.33333334 0.33334014 0 0 0 88 528.85314 L 88 529.51982 A 0.33333334 0.33334014 0 0 1 87.666667 529.85316 L 87 529.85316 A 0.33333334 0.33334014 0 0 1 86.666667 529.51982 L 86.666667 528.18646 L 86.666667 527.51977 A 0.33333334 0.33334014 0 0 1 87 527.18643 z M 91 527.18643 L 92.333333 527.18643 L 93 527.18643 A 0.33333334 0.33334014 0 0 1 93.333333 527.51977 L 93.333333 528.85314 L 93.333333 529.51982 A 0.33333334 0.33334014 0 0 1 93 529.85316 L 92.333333 529.85316 A 0.33333334 0.33334014 0 0 1 92 529.51982 L 92 528.85314 A 0.33333334 0.33334014 0 0 0 91.666667 528.5198 L 91 528.5198 A 0.33333334 0.33334014 0 0 1 90.666667 528.18646 L 90.666667 527.51977 A 0.33333334 0.33334014 0 0 1 91 527.18643 z M 87 531.18652 L 87.666667 531.18652 A 0.33333334 0.33334014 0 0 1 88 531.51986 L 88 532.18654 A 0.33333334 0.33334014 0 0 0 88.333333 532.51988 L 89 532.51988 A 0.33333334 0.33334014 0 0 1 89.333333 532.85322 L 89.333333 533.5199 A 0.33333334 0.33334014 0 0 1 89 533.85324 L 88.333333 533.85324 L 87 533.85324 A 0.33333334 0.33334014 0 0 1 86.666667 533.5199 L 86.666667 532.85322 L 86.666667 531.51986 A 0.33333334 0.33334014 0 0 1 87 531.18652 z M 92.333333 531.18652 L 93 531.18652 A 0.33333334 0.33334014 0 0 1 93.333333 531.51986 L 93.333333 532.18654 L 93.333333 533.5199 A 0.33333334 0.33334014 0 0 1 93 533.85324 L 92.333333 533.85324 L 91 533.85324 A 0.33333334 0.33334014 0 0 1 90.666667 533.5199 L 90.666667 532.85322 A 0.33333334 0.33334014 0 0 1 91 532.51988 L 91.666667 532.51988 A 0.33333334 0.33334014 0 0 0 92 532.18654 L 92 531.51986 A 0.33333334 0.33334014 0 0 1 92.333333 531.18652 z " /><rect
+         d="m 90,524.51971 c -3.313711,0 -6.000004,2.68635 -6,6.00013 10e-7,3.31378 2.686292,6.00012 6,6.00012 3.313708,0 5.999999,-2.68634 6,-6.00012 4e-6,-3.31378 -2.686289,-6.00013 -6,-6.00013 z m -3,2.66672 H 88.333333 89 a 0.33333334,0.33334014 0 0 1 0.333333,0.33334 v 0.66669 A 0.33333334,0.33334014 0 0 1 89,528.5198 H 88.333333 A 0.33333334,0.33334014 0 0 0 88,528.85314 v 0.66668 a 0.33333334,0.33334014 0 0 1 -0.333333,0.33334 H 87 a 0.33333334,0.33334014 0 0 1 -0.333333,-0.33334 v -1.33336 -0.66669 A 0.33333334,0.33334014 0 0 1 87,527.18643 Z m 4,0 H 92.333333 93 a 0.33333334,0.33334014 0 0 1 0.333333,0.33334 v 1.33337 0.66668 A 0.33333334,0.33334014 0 0 1 93,529.85316 H 92.333333 A 0.33333334,0.33334014 0 0 1 92,529.51982 v -0.66668 A 0.33333334,0.33334014 0 0 0 91.666667,528.5198 H 91 a 0.33333334,0.33334014 0 0 1 -0.333333,-0.33334 v -0.66669 A 0.33333334,0.33334014 0 0 1 91,527.18643 Z m -4,4.00009 h 0.666667 A 0.33333334,0.33334014 0 0 1 88,531.51986 v 0.66668 a 0.33333334,0.33334014 0 0 0 0.333333,0.33334 H 89 a 0.33333334,0.33334014 0 0 1 0.333333,0.33334 v 0.66668 A 0.33333334,0.33334014 0 0 1 89,533.85324 H 88.333333 87 a 0.33333334,0.33334014 0 0 1 -0.333333,-0.33334 v -0.66668 -1.33336 A 0.33333334,0.33334014 0 0 1 87,531.18652 Z m 5.333333,0 H 93 a 0.33333334,0.33334014 0 0 1 0.333333,0.33334 v 0.66668 1.33336 A 0.33333334,0.33334014 0 0 1 93,533.85324 H 92.333333 91 a 0.33333334,0.33334014 0 0 1 -0.333333,-0.33334 v -0.66668 A 0.33333334,0.33334014 0 0 1 91,532.51988 h 0.666667 A 0.33333334,0.33334014 0 0 0 92,532.18654 v -0.66668 a 0.33333334,0.33334014 0 0 1 0.333333,-0.33334 z" /><rect
          y="522.51965"
          x="82"
          height="16"
@@ -2770,12 +2770,12 @@
          style="font-variation-settings:'opsz' 32, 'wght' 800;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:none;stroke-width:0.666674;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;paint-order:normal" /></g><g
        id="g115"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,-24.999999,-83.76352)"
+       transform="matrix(1.5,0,0,1.4999694,-24.999999,-55.763411)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title114">gamepad-button-stadia-assistant</title><path
          id="path114"
          style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:2.66669;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-         d="M 89.999999 524.51971 C 86.686288 524.51971 83.999995 527.20606 83.999999 530.51984 C 84 533.83362 86.686291 536.51996 89.999999 536.51996 C 93.313707 536.51996 95.999998 533.83362 95.999999 530.51984 C 96.000003 527.20606 93.31371 524.51971 89.999999 524.51971 z M 89.999999 526.51975 C 90.738665 526.51975 91.333333 527.11443 91.333333 527.85311 L 91.333333 529.85316 C 91.333333 530.59185 90.738665 531.18652 89.999999 531.18652 C 89.261332 531.18652 88.666666 530.59185 88.666666 529.85316 L 88.666666 527.85311 C 88.666666 527.11443 89.261332 526.51975 89.999999 526.51975 z M 86.999999 529.18648 L 87.666666 529.18648 A 0.33333334 0.33334014 0 0 1 87.999999 529.51982 C 87.999999 529.70392 87.997313 530.00375 88.027343 530.18519 C 88.166683 531.02628 88.826895 531.68652 89.667968 531.82585 C 89.849382 531.85595 90.150591 531.85595 90.332031 531.82585 C 91.173098 531.6865 91.833329 531.02628 91.972656 530.18519 C 92.002686 530.00378 91.999999 529.70393 91.999999 529.51982 A 0.33333334 0.33334014 0 0 1 92.333333 529.18648 L 92.999999 529.18648 A 0.33333334 0.33334014 0 0 1 93.333333 529.51982 C 93.333333 529.70392 93.335708 530.00333 93.317708 530.1865 C 93.173574 531.65321 92.085752 532.83291 90.666666 533.11885 L 90.666666 534.18658 C 90.666666 534.37125 90.518 534.51992 90.333333 534.51992 L 89.666666 534.51992 C 89.481999 534.51992 89.333333 534.37125 89.333333 534.18658 L 89.333333 533.11885 C 87.914253 532.83288 86.826391 531.65321 86.682291 530.1865 C 86.663991 530.00336 86.666666 529.70393 86.666666 529.51982 A 0.33333334 0.33334014 0 0 1 86.999999 529.18648 z " /><rect
+         d="m 89.999999,524.51971 c -3.313711,0 -6.000004,2.68635 -6,6.00013 10e-7,3.31378 2.686292,6.00012 6,6.00012 3.313708,0 5.999999,-2.68634 6,-6.00012 4e-6,-3.31378 -2.686289,-6.00013 -6,-6.00013 z m 0,2.00004 c 0.738666,0 1.333334,0.59468 1.333334,1.33336 v 2.00005 c 0,0.73869 -0.594668,1.33336 -1.333334,1.33336 -0.738667,0 -1.333333,-0.59467 -1.333333,-1.33336 v -2.00005 c 0,-0.73868 0.594666,-1.33336 1.333333,-1.33336 z m -3,2.66673 h 0.666667 a 0.33333334,0.33334014 0 0 1 0.333333,0.33334 c 0,0.1841 -0.0027,0.48393 0.02734,0.66537 0.13934,0.84109 0.799552,1.50133 1.640625,1.64066 0.181414,0.0301 0.482623,0.0301 0.664063,0 0.841067,-0.13935 1.501298,-0.79957 1.640625,-1.64066 0.03003,-0.18141 0.02734,-0.48126 0.02734,-0.66537 a 0.33333334,0.33334014 0 0 1 0.333334,-0.33334 h 0.666666 a 0.33333334,0.33334014 0 0 1 0.333334,0.33334 c 0,0.1841 0.0024,0.48351 -0.01563,0.66668 -0.144134,1.46671 -1.231956,2.64641 -2.651042,2.93235 v 1.06773 c 0,0.18467 -0.148666,0.33334 -0.333333,0.33334 h -0.666667 c -0.184667,0 -0.333333,-0.14867 -0.333333,-0.33334 v -1.06773 c -1.41908,-0.28597 -2.506942,-1.46564 -2.651042,-2.93235 -0.0183,-0.18314 -0.01563,-0.48257 -0.01563,-0.66668 a 0.33333334,0.33334014 0 0 1 0.333333,-0.33334 z" /><rect
          y="522.51965"
          x="82"
          height="16"
@@ -2932,7 +2932,7 @@
          transform="rotate(-90)" /></g><g
        id="g136"
        inkscape:label="tags separated by space"
-       transform="matrix(3,0,0,1.4999694,3.0644684,-53.29294)"
+       transform="matrix(3,0,0,1.4999694,3.0644684,-25.292831)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.47141"><title
          id="title136">gamepad-button-select</title><rect
          y="521.53925"
@@ -2959,7 +2959,7 @@
          ry="2.0000408" /></g><g
        id="g142"
        inkscape:label="tags separated by space"
-       transform="matrix(-3,0,0,1.4999694,579.93554,-53.29294)"
+       transform="matrix(-3,0,0,1.4999694,579.93554,-25.292831)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.47141"><title
          id="title138">gamepad-button-start</title><rect
          y="521.53925"
@@ -2986,11 +2986,11 @@
          ry="2.0000408" /></g><g
        id="g145"
        inkscape:label="tags separated by space"
-       transform="matrix(-1.5,0,0,1.4999734,561.06795,-140.76566)"
+       transform="matrix(-1.5,0,0,1.4999734,392.06796,-140.76565)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title142">gamepad-button-left-shoulder</title><rect
          y="504.51932"
-         x="105.33334"
+         x="105.37864"
          height="16"
          width="16"
          id="rect144"
@@ -3001,11 +3001,11 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:1.25;font-family:Sans;-inkscape-font-specification:'Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'opsz' 32, 'wght' 800;text-align:center;letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect163);display:inline" /><path
          id="path168-6-3"
          style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:2.66669;stroke-linecap:round;stroke-linejoin:round"
-         d="m 106.71151,507.18608 c -0.73637,0 -1.33333,0.59697 -1.33333,1.33336 v 8.00014 c 0,0.7364 0.59696,1.33336 1.33333,1.33336 h 8.66667 c 0.73638,0 1.94421,0.0177 2.64844,-0.1888 1.51963,-0.44562 2.71845,-1.64316 3.16406,-3.16282 0.2065,-0.70424 0.1875,-1.91209 0.1875,-2.64849 v -3.33339 c 0,-0.73639 -0.59695,-1.33336 -1.33333,-1.33336 z"
+         d="m 106.71174,507.18608 c -0.73637,0 -1.33333,0.59697 -1.33333,1.33336 v 8.00014 c 0,0.7364 0.59696,1.33336 1.33333,1.33336 h 8.66667 c 0.73638,0 1.94421,0.0177 2.64844,-0.1888 1.51963,-0.44562 2.71845,-1.64316 3.16406,-3.16282 0.2065,-0.70424 0.1875,-1.91209 0.1875,-2.64849 v -3.33339 c 0,-0.73639 -0.59695,-1.33336 -1.33333,-1.33336 z"
          sodipodi:nodetypes="sssssssssss" /></g><g
        id="g172"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999734,248.99998,-140.76566)"
+       transform="matrix(1.5,0,0,1.4999734,79.999958,-140.76565)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title170">gamepad-button-right-shoulder</title><rect
          y="504.51932"
@@ -3020,13 +3020,13 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:1.25;font-family:Sans;-inkscape-font-specification:'Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'opsz' 32, 'wght' 800;text-align:center;letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect172);display:inline" /><path
          id="path168-6"
          style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:2.66669;stroke-linecap:round;stroke-linejoin:round"
-         d="m 106.70834,507.18738 c -0.73637,0 -1.33333,0.59697 -1.33333,1.33336 v 8.00014 c 0,0.7364 0.59696,1.33336 1.33333,1.33336 h 8.66667 c 0.73638,0 1.94421,0.0177 2.64844,-0.1888 1.51963,-0.44562 2.71845,-1.64316 3.16406,-3.16282 0.2065,-0.70424 0.1875,-1.91209 0.1875,-2.64849 v -3.33339 c 0,-0.73639 -0.59695,-1.33336 -1.33333,-1.33336 z"
+         d="m 106.66646,507.18738 c -0.73637,0 -1.33333,0.59697 -1.33333,1.33336 v 8.00014 c 0,0.7364 0.59696,1.33336 1.33333,1.33336 h 8.66667 c 0.73638,0 1.94421,0.0177 2.64844,-0.1888 1.51963,-0.44562 2.71845,-1.64316 3.16406,-3.16282 0.2065,-0.70424 0.1875,-1.91209 0.1875,-2.64849 v -3.33339 c 0,-0.73639 -0.59695,-1.33336 -1.33333,-1.33336 z"
          sodipodi:nodetypes="sssssssssss" /></g><g
        id="g184"
        inkscape:label="tags separated by space"
-       transform="matrix(-1.5,0,0,1.4999734,617.00274,-140.76566)"
+       transform="matrix(-1.5,0,0,1.4999734,392.00002,-112.76556)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
-         id="title173">gamepad-button-trigger</title><rect
+         id="title173">gamepad-trigger</title><rect
          y="504.51932"
          x="105.33334"
          height="16"
@@ -3322,7 +3322,7 @@
          style="display:inline" /></g><g
        id="g35"
        inkscape:label="tags separated by space"
-       transform="translate(72,499.99997)"
+       transform="translate(72,528.00008)"
        style="display:inline"><title
          id="title10">pointer-input</title><rect
          y="522.51965"

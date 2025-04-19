@@ -89,10 +89,10 @@ public abstract class Highscore.GamepadType : Object {
     protected void add_trigger (Gamepad.Trigger trigger, string name, string? icon_name = null) {
         trigger_names[trigger] = name;
 
-        if (icon_name != null) {
-            // TODO: Rename to gamepad-trigger-*
-            trigger_icons[trigger] = @"gamepad-button-$icon_name-symbolic";
-        }
+        if (icon_name != null)
+            trigger_icons[trigger] = @"gamepad-trigger-$icon_name-symbolic";
+        else
+            trigger_icons[trigger] = "gamepad-trigger-symbolic";
     }
 
     protected void add_stick (Gamepad.Stick stick, string name) {

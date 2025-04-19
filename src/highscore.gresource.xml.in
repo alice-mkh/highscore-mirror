@@ -39,16 +39,10 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-right-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-l-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-l1-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-l2-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-lb-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-lt-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-zl-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-r-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-r1-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-r2-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-rb-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-rt-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-zr-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-l4-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-r4-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-l5-symbolic.svg</file>
@@ -57,7 +51,6 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-p2-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-left-shoulder-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-right-shoulder-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-trigger-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-home-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-minus-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-plus-symbolic.svg</file>
@@ -90,6 +83,13 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-stick-left-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-stick-right-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-stick-press-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-l2-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-r2-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-lt-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-rt-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-zl-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-zr-symbolic.svg</file>
 
     <file preprocess="xml-stripblanks">icons/scalable/actions/all-games-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/recent-games-symbolic.svg</file>

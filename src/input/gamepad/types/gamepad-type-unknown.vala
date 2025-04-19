@@ -18,8 +18,8 @@ public class Highscore.GamepadTypeUnknown : GamepadType {
         add_button (L, _("Left Shoulder"),  "left-shoulder");
         add_button (R, _("Right Shoulder"), "right-shoulder");
 
-        add_trigger (LEFT,  _("Left"),  "trigger");
-        add_trigger (RIGHT, _("Right"), "trigger");
+        add_trigger (LEFT,  _("Left"));
+        add_trigger (RIGHT, _("Right"));
 
         add_button (L3, _("Left Stick"));
         add_button (R3, _("Right Stick"));
