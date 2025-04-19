@@ -8,11 +8,11 @@ public class Highscore.ControlsOverlay : Adw.Bin {
     public bool startup { get; construct; }
 
     [GtkChild]
-    private unowned Adw.Bin preview_bin;
+    private unowned Adw.Clamp preview_bin;
     [GtkChild]
     private unowned GamepadHintBar gamepad_hint_bar;
     [GtkChild]
-    private unowned Gtk.Button continue_button;
+    private unowned KeyboardHintBar keyboard_hint_bar;
 
     private ControlsPreview preview;
 
@@ -39,7 +39,13 @@ public class Highscore.ControlsOverlay : Adw.Bin {
         });
 
         controller.cancel_label = startup ? _("Continue") : _("Back");
-        continue_button.label = controller.cancel_label;
+
+        controller.bind_property (
+            "select-label", keyboard_hint_bar, "select-label", SYNC_CREATE
+        );
+        controller.bind_property (
+            "cancel-label", keyboard_hint_bar, "cancel-label", SYNC_CREATE
+        );
     }
 
     static construct {
@@ -63,7 +69,12 @@ public class Highscore.ControlsOverlay : Adw.Bin {
     }
 
     protected override bool grab_focus () {
-        return continue_button.grab_focus ();
+        return preview_bin.grab_focus ();
+    }
+
+    [GtkCallback]
+    private void cancel_cb () {
+        dismiss ();
     }
 
     private void left_player () {

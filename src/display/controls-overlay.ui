@@ -7,55 +7,40 @@
       <object class="GtkBox">
         <property name="orientation">vertical</property>
         <child>
-          <object class="AdwClamp">
+          <object class="AdwClamp" id="preview_bin">
             <property name="orientation">vertical</property>
-            <property name="maximum-size">1000</property>
+            <property name="maximum-size">900</property>
+            <property name="tightening-threshold">800</property>
             <property name="margin-top">12</property>
             <property name="margin-bottom">12</property>
             <property name="margin-start">12</property>
             <property name="margin-end">12</property>
             <property name="vexpand">True</property>
-            <property name="child">
-              <object class="GtkBox">
-                <property name="orientation">vertical</property>
-                <property name="spacing">24</property>
-                <child>
-                  <object class="AdwBin" id="preview_bin">
-                    <property name="can-focus">False</property>
-                    <property name="vexpand">True</property>
-                  </object>
-                </child>
-                <child>
-                  <object class="GtkLabel">
-                    <property name="visible" bind-source="HighscoreControlsOverlay" bind-property="startup" bind-flags="sync-create"/>
-                    <property name="label" translatable="yes">Controls can be viewed from menu at any time later</property>
-                    <property name="wrap">True</property>
-                  </object>
-                </child>
-                <child>
-                  <object class="HighscoreMaskBin">
-                    <property name="halign">center</property>
-                    <style>
-                      <class name="suggested-action-mask"/>
-                    </style>
-                    <property name="child">
-                      <object class="GtkButton" id="continue_button">
-                        <property name="action-name">overlay.dismiss</property>
-                        <style>
-                          <class name="pill"/>
-                          <class name="suggested-action"/>
-                        </style>
-                      </object>
-                    </property>
-                  </object>
-                </child>
-              </object>
-            </property>
+            <property name="focusable">True</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel">
+            <property name="visible" bind-source="HighscoreControlsOverlay" bind-property="startup" bind-flags="sync-create"/>
+            <property name="label" translatable="yes">Controls can be viewed from menu at any time later</property>
+            <property name="margin-top">12</property>
+            <property name="margin-start">12</property>
+            <property name="margin-end">12</property>
+            <property name="wrap">True</property>
+            <property name="justify">center</property>
           </object>
         </child>
         <child>
           <object class="HighscoreGamepadHintBar" id="gamepad_hint_bar">
             <property name="can-focus">False</property>
+            <property name="animate">False</property>
+          </object>
+        </child>
+        <child>
+          <object class="HighscoreKeyboardHintBar" id="keyboard_hint_bar">
+            <property name="visible" bind-source="gamepad_hint_bar" bind-property="visible" bind-flags="sync-create|invert-boolean"/>
+            <property name="can-focus">False</property>
+            <signal name="cancel" handler="cancel_cb"/>
           </object>
         </child>
       </object>
@@ -85,3 +70,4 @@
     </child>
   </template>
 </interface>
+
