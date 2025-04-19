@@ -79,8 +79,8 @@ public abstract class Highscore.GamepadType : Object {
         if (unknown != null)
             return;
 
-        xbox_360 = new GamepadTypeXBox (XBOX_360);
-        xbox_one = new GamepadTypeXBox (XBOX_ONE);
+        xbox_360 = new GamepadTypeXbox (XBOX_360);
+        xbox_one = new GamepadTypeXbox (XBOX_ONE);
         eight_bitdo_sn30_pro = new GamepadType8BitDo (SN30_PRO);
         eight_bitdo_pro_2 = new GamepadType8BitDo (PRO_2);
         steam_deck = new GamepadTypeSteamDeck ();

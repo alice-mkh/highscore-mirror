@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadTypeXBox : GamepadType {
+public class Highscore.GamepadTypeXbox : GamepadType {
     public enum Model {
         XBOX_360,
         XBOX_ONE,
@@ -8,17 +8,17 @@ public class Highscore.GamepadTypeXBox : GamepadType {
 
     public Model model { get; construct; }
 
-    public GamepadTypeXBox (Model model) {
+    public GamepadTypeXbox (Model model) {
         Object (model: model);
     }
 
     construct {
         if (model == XBOX_360) {
             id = "xbox-360";
-            name = _("XBox 360");
+            name = _("Xbox 360");
         } else {
             id = "xbox-one";
-            name = _("XBox One");
+            name = _("Xbox One");
         }
 
         set_dpad (_("Directional Pad"));
@@ -51,7 +51,7 @@ public class Highscore.GamepadTypeXBox : GamepadType {
         }
 
         add_button (
-            HOME, (model == XBOX_360) ? _("XBox Guide") : _("XBox"), "home"
+            HOME, (model == XBOX_360) ? _("Xbox Guide") : _("Xbox"), "home"
         );
 
         add_stick (LEFT,  _("Left Stick"));
@@ -60,3 +60,4 @@ public class Highscore.GamepadTypeXBox : GamepadType {
         left_stick_above_dpad = true;
     }
 }
+
