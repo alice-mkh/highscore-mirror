@@ -60,4 +60,3 @@ public class Highscore.GamepadTypeXbox : GamepadType {
         left_stick_above_dpad = true;
     }
 }
-
