@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-18 00:49+0000\n"
-"PO-Revision-Date: 2025-04-18 16:27+0300\n"
+"POT-Creation-Date: 2025-04-19 18:01+0000\n"
+"PO-Revision-Date: 2025-04-19 21:57+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -387,6 +387,7 @@ msgstr "Натисніть, щоб відкрити"
 
 #: src/display/overlay-menu/overlay-menu.vala:287
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:31
+#: src/input/gamepad/types/gamepad-type-unknown.vala:15
 #: src/library/library-page.vala:724
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
 #: src/platforms/game-boy/game-boy-controls.vala:24
@@ -480,11 +481,11 @@ msgid "8BitDo SN30 Pro"
 msgstr "8BitDo SN30 Pro"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:21
-#| msgid "8BitDo"
 msgid "8BitDo Pro 2"
 msgstr "8BitDo Pro 2"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:24
+#: src/input/gamepad/types/gamepad-type-unknown.vala:8
 msgid "D-Pad"
 msgstr "D-панель"
 
@@ -522,6 +523,7 @@ msgid "Y"
 msgstr "Y"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:32
+#: src/input/gamepad/types/gamepad-type-unknown.vala:16
 #: src/input/gamepad/types/gamepad-type-xbox.vala:33
 #: src/platforms/game-boy/game-boy-controls.vala:25
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:33
@@ -592,6 +594,8 @@ msgstr "8BitDo"
 #: src/input/gamepad/types/gamepad-type-stadia.vala:32
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:24
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:29
+#: src/input/gamepad/types/gamepad-type-unknown.vala:24
+#: src/input/gamepad/types/gamepad-type-unknown.vala:29
 #: src/input/gamepad/types/gamepad-type-xbox.vala:57
 #: src/platforms/playstation/playstation-controls.vala:126
 msgid "Left Stick"
@@ -602,6 +606,8 @@ msgstr "Лівий стік"
 #: src/input/gamepad/types/gamepad-type-stadia.vala:33
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:25
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:30
+#: src/input/gamepad/types/gamepad-type-unknown.vala:25
+#: src/input/gamepad/types/gamepad-type-unknown.vala:30
 #: src/input/gamepad/types/gamepad-type-xbox.vala:58
 #: src/platforms/playstation/playstation-controls.vala:129
 msgid "Right Stick"
@@ -775,16 +781,54 @@ msgid "ZR"
 msgstr "ZR"
 
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:27
+#: src/input/gamepad/types/gamepad-type-unknown.vala:27
 msgid "Home"
 msgstr "Home"
 
+#: src/input/gamepad/types/gamepad-type-unknown.vala:6
+msgid "Unknown"
+msgstr "Невідомий"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:10
+#| msgid "Two"
+msgid "Top"
+msgstr "Верх"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:11
+#| msgid "Bottom Screen"
+msgid "Bottom"
+msgstr "Низ"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:12
+#: src/input/gamepad/types/gamepad-type-unknown.vala:21
+#: src/input/rotary-direction.vala:31 src/utils/input-direction.vala:45
+msgid "Left"
+msgstr "Ліворуч"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:13
+#: src/input/gamepad/types/gamepad-type-unknown.vala:22
+#: src/input/rotary-direction.vala:33 src/utils/input-direction.vala:47
+msgid "Right"
+msgstr "Праворуч"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:18
+msgid "Left Shoulder"
+msgstr "Ліве плече"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:19
+#| msgid "Light Phaser"
+msgid "Right Shoulder"
+msgstr "Праве плече"
+
 #: src/input/gamepad/types/gamepad-type-xbox.vala:18
-msgid "XBox 360"
-msgstr "XBox 360"
+#| msgid "XBox 360"
+msgid "Xbox 360"
+msgstr "Xbox 360"
 
 #: src/input/gamepad/types/gamepad-type-xbox.vala:21
-msgid "XBox One"
-msgstr "XBox One"
+#| msgid "XBox One"
+msgid "Xbox One"
+msgstr "Xbox One"
 
 #: src/input/gamepad/types/gamepad-type-xbox.vala:39
 msgid "LB"
@@ -811,12 +855,13 @@ msgid "RS"
 msgstr "RS"
 
 #: src/input/gamepad/types/gamepad-type-xbox.vala:54
-msgid "XBox Guide"
-msgstr "XBox Guide"
+#| msgid "XBox Guide"
+msgid "Xbox Guide"
+msgstr "Xbox Guide"
 
 #: src/input/gamepad/types/gamepad-type-xbox.vala:54
-msgid "XBox"
-msgstr "XBox"
+msgid "Xbox"
+msgstr "Xbox"
 
 #: src/input/gamepad/gamepad-map-button-popover.vala:15
 #: src/input/gamepad/gamepad-map-trigger-popover.vala:31
@@ -899,14 +944,6 @@ msgstr "Клацніть на елементі керування, щоб пер
 #: src/input/gamepad/gamepad-mapping-view.ui:59
 msgid "Connect the gamepad to remap controls"
 msgstr "З'єднайте ігровий пульт з комп'ютером, щоб перепризначити кнопки"
-
-#: src/input/rotary-direction.vala:31 src/utils/input-direction.vala:45
-msgid "Left"
-msgstr "Ліворуч"
-
-#: src/input/rotary-direction.vala:33 src/utils/input-direction.vala:47
-msgid "Right"
-msgstr "Праворуч"
 
 #: src/library/game-loader.vala:136
 #, c-format
@@ -1768,13 +1805,13 @@ msgid "Desaturate colors to emulate the original Nintendo DS screens"
 msgstr ""
 "Знизити насиченість кольорів, щоб імітувати оригінальні екрани DS Nintendo"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:52
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:53
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:56
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
 msgid "Bottom Screen"
 msgstr "Нижній екран"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:52
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:53
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:56
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
 msgid "Top Screen"
 msgstr "Верхній екран"
 
@@ -2548,6 +2585,9 @@ msgstr "Не вдалося додати гру: %s"
 msgid "Game Added"
 msgstr "Додано гру"
 
+#~ msgid "XBox"
+#~ msgstr "XBox"
+
 #, c-format
 #~| msgid "Failed to open file: %s"
 #~ msgid "Failed to open Files: %s"
@@ -2958,9 +2998,6 @@ msgstr "Додано гру"
 #~ msgid "One"
 #~ msgstr "Один"
 
-#~ msgid "Two"
-#~ msgstr "Два"
-
 #~ msgid "One / Start"
 #~ msgstr "Один / Start"
 
@@ -3228,9 +3265,6 @@ msgstr "Додано гру"
 
 #~ msgid "This game isn’t integrated with GNOME Games."
 #~ msgstr "Цю груп не інтегровано до «Ігор» GNOME."
-
-#~ msgid "Unknown"
-#~ msgstr "Невідомий"
 
 #~ msgid "Press suitable button on your gamepad"
 #~ msgstr "Натисніть відповідну кнопку на ігровому пульті"
