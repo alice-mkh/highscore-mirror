@@ -40,7 +40,7 @@ public class Highscore.GamepadMappingView : Adw.Bin {
     }
 
     construct {
-        type_row.model = GamepadType.list_types ();
+        type_row.model = GamepadTypeRegister.get_instance ().list_types ();
         type_row.bind_property ("selected-item", this, "gamepad-type", SYNC_CREATE);
 
         gamepad_bindings = new BindingGroup ();

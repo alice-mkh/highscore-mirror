@@ -24,7 +24,6 @@ int main (string[] args) {
     }
 
     Highscore.Debug.parse (false);
-    Highscore.GamepadType.init_types ();
 
     var app = new Highscore.Application ();
 
