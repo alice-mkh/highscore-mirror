@@ -53,22 +53,6 @@ controls-preview-page.slide-left:dir(rtl) {
   transform: translateX(150px);
 }
 
-controls-overlay {
-  background: rgb(0 0 0 / 75%);
-  color: white;
-}
-
-controls-overlay actionbar > revealer > box {
-  padding: 12px;
-  background: none;
-  box-shadow: none;
-  color: inherit;
-}
-
-controls-overlay actionbar > revealer > box > * {
-  filter: none;
-}
-
 notification-popup > .card {
   background-color: var(--popover-bg-color);
   color: var(--popover-fg-color);

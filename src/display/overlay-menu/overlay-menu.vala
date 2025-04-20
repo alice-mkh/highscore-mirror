@@ -15,7 +15,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
     public MenuModel menu_model { get; set; }
 
     private OverlayMenuPage current_page;
-    private OverlayMenuPageMenu root_page;
+    private OverlayMenuPage? root_page;
 
     private OverlayMenuAddin platform_addin;
 
@@ -32,10 +32,10 @@ public class Highscore.OverlayMenu : Adw.Bin {
         gamepad_hint_bar.controller = controller;
 
         controller.bind_property (
-            "select-label", keyboard_hint_bar, "select-label", DEFAULT
+            "select-label", keyboard_hint_bar, "select-label", SYNC_CREATE
         );
         controller.bind_property (
-            "cancel-label", keyboard_hint_bar, "cancel-label", DEFAULT
+            "cancel-label", keyboard_hint_bar, "cancel-label", SYNC_CREATE
         );
 
         settings.bind (
@@ -48,19 +48,6 @@ public class Highscore.OverlayMenu : Adw.Bin {
         controller.cancel.connect (cancel);
         controller.left_page.connect (left_page);
         controller.right_page.connect (right_page);
-
-        controller.cancel_label = _("Back");
-
-        root_page = new OverlayMenuPageMenu (controller, null, menu_model);
-
-        root_page.open_submenu.connect (open_submenu);
-        root_page.close.connect (() => resume ());
-
-        page_stack.add (root_page);
-
-        current_page = root_page;
-
-        connect_page (root_page);
     }
 
     static construct {
@@ -157,7 +144,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
         OverlayMenuPage page;
 
         if (special == "controls")
-            page = new OverlayMenuPageControls (controller, runner);
+            page = new OverlayMenuPageControls (controller, runner, false);
         else
             page = new OverlayMenuPageMenu (controller, title, model);
 
@@ -192,18 +179,53 @@ public class Highscore.OverlayMenu : Adw.Bin {
         connect_page (page);
     }
 
-    public void reset () {
-        disconnect_page (current_page);
+    public void setup_menu () {
+        setup (new OverlayMenuPageMenu (controller, null, menu_model));
+    }
 
-        root_page.remove_css_class ("slide-left");
-        root_page.remove_css_class ("slide-right");
+    public void setup_controls (bool startup) {
+        setup (new OverlayMenuPageControls (controller, runner, startup));
+    }
 
-        current_page = root_page;
-        page_stack.visible_child = current_page;
+    public void clear () {
+        setup (null);
+    }
 
-        root_page.reset ();
+    private void setup (OverlayMenuPage? root) {
+        if (current_page != null)
+            disconnect_page (current_page);
 
-        connect_page (root_page);
+        if (root_page != null) {
+            root_page.remove_css_class ("slide-left");
+            root_page.remove_css_class ("slide-right");
+
+            if (get_mapped ())
+                root_page.set_platform_addin (null);
+        }
+
+        var pages = page_stack.pages;
+        uint n = pages.get_n_items ();
+        for (uint i = 0; i < n; i++) {
+            var page = pages.get_item (0) as Adw.ViewStackPage;
+
+            page_stack.remove (page.get_child ());
+        }
+
+        root_page = root;
+
+        if (root_page != null) {
+            root_page.open_submenu.connect (open_submenu);
+            root_page.close.connect (() => resume ());
+
+            page_stack.add (root_page);
+
+            if (get_mapped ())
+                root_page.set_platform_addin (platform_addin);
+
+            current_page = root_page;
+
+            connect_page (root_page);
+        }
     }
 
     public unowned VariantType? get_action_state_type (string action_name) {
@@ -284,7 +306,8 @@ public class Highscore.OverlayMenu : Adw.Bin {
     private void update_select_label (Object object, ParamSpec? pspec) {
         var page = object as OverlayMenuPage;
 
-        controller.select_label = (page.enable_select) ? _("Select") : "";
+        controller.select_label = page.select_label;
+        controller.cancel_label = page.cancel_label;
     }
 
     [GtkCallback]

@@ -14,13 +14,12 @@ data/app.drey.Highscore.desktop.in.in
 data/app.drey.Highscore.metainfo.xml.in.in
 runner/main.vala
 search-provider/platform-list.vala
-src/display/controls-overlay.ui
-src/display/controls-overlay.vala
 src/display/controls-preview.vala
 src/display/display-page.ui
 src/display/display-page.vala
 src/display/overlay-menu/overlay-menu.vala
 src/display/overlay-menu/overlay-menu.ui
+src/display/overlay-menu/overlay-menu-page-controls.vala
 src/display/overlay-menu/overlay-menu-page-controls.ui
 src/display/screenshot.vala
 src/display/secondary-window.ui

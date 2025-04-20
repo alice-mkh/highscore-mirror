@@ -3,21 +3,25 @@
 [GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/overlay-menu-page-controls.ui")]
 private class Highscore.OverlayMenuPageControls : OverlayMenuPage {
     public unowned Runner? runner { get; construct; }
+    public bool startup { get; construct; }
 
     [GtkChild]
     private unowned Adw.Clamp preview_bin;
 
     private ControlsPreview preview;
 
-    public OverlayMenuPageControls (GamepadController controller, Runner runner) {
-        Object (controller: controller, runner: runner);
+    public OverlayMenuPageControls (GamepadController controller, Runner runner, bool startup) {
+        Object (controller: controller, runner: runner, startup: startup);
     }
 
     construct {
         preview = new ControlsPreview (controller, runner);
         preview_bin.child = preview;
 
-        enable_select = false;
+        select_label = "";
+
+        if (startup)
+            cancel_label = _("Continue");
     }
 
     public override void cancel () {

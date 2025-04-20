@@ -140,7 +140,6 @@
     <file>display/overlay-menu/overlay-menu.css</file>
     <file>display/overlay-menu/overlay-menu-hc.css</file>
 
-    <file preprocess="xml-stripblanks">display/controls-overlay.ui</file>
     <file preprocess="xml-stripblanks">display/controls-preview.ui</file>
     <file preprocess="xml-stripblanks">display/display-page.ui</file>
     <file preprocess="xml-stripblanks">display/notification-popup.ui</file>

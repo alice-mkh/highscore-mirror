@@ -10,7 +10,6 @@ highscore_sources = [
   'display/overlay-menu/overlay-menu-proxy.vala',
   'display/overlay-menu/overlay-menu-row.vala',
 
-  'display/controls-overlay.vala',
   'display/controls-preview.vala',
   'display/display-page.vala',
   'display/fullscreen-view.vala',

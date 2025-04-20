@@ -18,8 +18,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     [GtkChild]
     private unowned OverlayMenu overlay_menu;
     [GtkChild]
-    private unowned Gtk.Revealer controls_revealer;
-    [GtkChild]
     private unowned Gtk.Revealer notification_revealer;
     [GtkChild]
     private unowned FullscreenView fullscreen_view;
@@ -53,7 +51,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private GameView view;
 
     private SecondaryWindow? secondary_window;
-    private ControlsOverlay? controls_overlay;
 
     private Settings settings;
     private Binding fullscreen_binding;
@@ -85,9 +82,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         view.bind_property ("top-inset",    menu_revealer, "margin-top",    SYNC_CREATE);
         view.bind_property ("bottom-inset", menu_revealer, "margin-bottom", SYNC_CREATE);
-
-        view.bind_property ("top-inset",    controls_revealer, "margin-top",    SYNC_CREATE);
-        view.bind_property ("bottom-inset", controls_revealer, "margin-bottom", SYNC_CREATE);
 
         settings = new Settings ("app.drey.Highscore");
 
@@ -568,7 +562,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         });
 
         runner.home_pressed.connect (() => {
-            overlay_menu.reset ();
+            overlay_menu.setup_menu ();
             menu_revealer.reveal_child = true;
 
             update_active ();
@@ -714,7 +708,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private bool get_is_active () {
         assert (get_root () is Adw.ApplicationWindow);
 
-        if (snapshots_open || menu_revealer.reveal_child || controls_revealer.reveal_child)
+        if (snapshots_open || menu_revealer.reveal_child)
             return false;
 
         if (!settings.get_boolean ("pause-when-inactive"))
@@ -778,15 +772,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     [GtkCallback]
     private void menu_revealed_cb () {
         if (!menu_revealer.child_revealed)
-            overlay_menu.reset ();
-    }
-
-    [GtkCallback]
-    private void controls_revealed_cb () {
-        if (!controls_revealer.child_revealed) {
-            controls_revealer.child = null;
-            controls_overlay = null;
-        }
+            overlay_menu.clear ();
     }
 
     [GtkCallback]
@@ -872,20 +858,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private void show_controls (bool startup) {
-        close_menu ();
-
-        controls_overlay = new ControlsOverlay (runner, startup);
-        controls_overlay.dismiss.connect (() => {
-            controls_revealer.reveal_child = false;
-            update_active ();
-            view.grab_focus ();
-        });
-
-        controls_revealer.child = controls_overlay;
-        controls_revealer.reveal_child = true;
+        overlay_menu.setup_controls (startup);
+        menu_revealer.reveal_child = true;
 
         update_active ();
-        controls_overlay.grab_focus ();
+        overlay_menu.grab_focus ();
     }
 
     private void update_compact () {

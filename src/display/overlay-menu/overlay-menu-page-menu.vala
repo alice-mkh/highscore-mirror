@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/overlay-menu-page-menu.ui")]
-private class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
+public class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
     public string? title { get; construct; }
     public MenuModel model { get; construct; }
 
@@ -27,6 +27,8 @@ private class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
             else
                 row.set_header (null);
         });
+
+        select_label = _("Select");
     }
 
     protected override bool grab_focus () {
@@ -293,7 +295,7 @@ private class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
         }
     }
 
-    public void reset () {
+    private void reset () {
         var first_row = listbox.get_row_at_index (0);
         if (first_row != null) {
             listbox.select_row (first_row);
@@ -301,7 +303,7 @@ private class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
         }
     }
 
-    public void set_platform_addin (OverlayMenuAddin? addin) {
+    public override void set_platform_addin (OverlayMenuAddin? addin) {
         platform_addin = addin;
 
         rebuild_menu ();
