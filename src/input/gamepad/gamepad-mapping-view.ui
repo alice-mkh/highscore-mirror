@@ -19,6 +19,24 @@
                 <property name="expression">
                   <lookup name="name" type="HighscoreGamepadType"/>
                 </property>
+                <property name="header-factory">
+                  <object class="GtkBuilderListItemFactory">
+                    <property name="bytes"><![CDATA[
+                      <?xml version="1.0" encoding="UTF-8"?>
+                      <interface>
+                        <template class="GtkListHeader">
+                          <property name="child">
+                            <object class="GtkSeparator">
+                              <binding name="visible">
+                                <lookup name="start">GtkListHeader</lookup>
+                              </binding>
+                            </object>
+                          </property>
+                        </template>
+                      </interface>
+                    ]]></property>
+                  </object>
+                </property>
               </object>
             </child>
             <child>

@@ -3,29 +3,30 @@
 public class Highscore.GamepadTypeRegister : Object {
     private static GamepadTypeRegister? instance;
 
-    private GamepadType xbox_360;
-    private GamepadType xbox_one;
-    private GamepadType eight_bitdo_sn30_pro;
-    private GamepadType eight_bitdo_pro_2;
-    private GamepadType steam_deck;
-    private GamepadType switch_pro;
-    private GamepadType dualshock4;
-    private GamepadType stadia;
     private GamepadType unknown;
 
-    protected GamepadTypeRegister () {
+    private HashTable<string, GamepadType> id_to_type;
+
+    private GamepadTypeRegister () {}
+
+    private inline void add_type (GamepadType type) {
+        id_to_type[type.id] = type;
     }
 
     construct {
-        xbox_360 = new GamepadTypeXbox (XBOX_360);
-        xbox_one = new GamepadTypeXbox (XBOX_ONE);
-        eight_bitdo_sn30_pro = new GamepadType8BitDo (SN30_PRO);
-        eight_bitdo_pro_2 = new GamepadType8BitDo (PRO_2);
-        steam_deck = new GamepadTypeSteamDeck ();
-        switch_pro = new GamepadTypeSwitchPro ();
-        dualshock4 = new GamepadTypeDualShock4 ();
-        stadia = new GamepadTypeStadia ();
+        id_to_type = new HashTable<string, GamepadType> (str_hash, str_equal);
+
         unknown = new GamepadTypeUnknown ();
+
+        add_type (unknown);
+        add_type (new GamepadTypeXbox (XBOX_360));
+        add_type (new GamepadTypeXbox (XBOX_ONE));
+        add_type (new GamepadType8BitDo (SN30_PRO));
+        add_type (new GamepadType8BitDo (PRO_2));
+        add_type (new GamepadTypeSteamDeck ());
+        add_type (new GamepadTypeSwitchPro ());
+        add_type (new GamepadTypeDualShock4 ());
+        add_type (new GamepadTypeStadia ());
     }
 
     public static GamepadTypeRegister get_instance () {
@@ -35,32 +36,31 @@ public class Highscore.GamepadTypeRegister : Object {
         return instance;
     }
 
-    public ListStore list_types () {
-        var store = new ListStore (typeof (GamepadType));
+    public ListModel list_types () {
+        var models_store = new ListStore (typeof (GamepadType));
+        var unknown_store = new ListStore (typeof (GamepadType));
 
-        store.append (xbox_360);
-        store.append (xbox_one);
-        store.append (eight_bitdo_sn30_pro);
-        store.append (eight_bitdo_pro_2);
-        store.append (steam_deck);
-        store.append (switch_pro);
-        store.append (dualshock4);
-        store.append (stadia);
-        store.append (unknown);
-
-        return store;
-    }
-
-    public GamepadType? from_id (string id) {
-        var store = list_types ();
-        for (uint i = 0; i < store.get_n_items (); i++) {
-            var t = store.get_item (i) as GamepadType;
-
-            if (t.id == id)
-                return t;
+        foreach (var type in id_to_type.get_values ()) {
+            if (type == unknown)
+                unknown_store.append (unknown);
+            else
+                models_store.append (type);
         }
 
-        return null;
+        models_store.sort ((o1, o2) => GamepadType.compare (
+            o1 as GamepadType, o2 as GamepadType
+        ));
+
+        var models = new ListStore (typeof (ListStore));
+        models.append (models_store);
+        models.append (unknown_store);
+
+        // We need a flatten model so we get sections
+        return new Gtk.FlattenListModel (models);
+    }
+
+    public unowned GamepadType? from_id (string id) {
+        return id_to_type[id];
     }
 
     public unowned GamepadType? detect (string name) {
@@ -68,35 +68,35 @@ public class Highscore.GamepadTypeRegister : Object {
 
         if (lower.contains ("xbox")) {
             if (lower.contains ("360"))
-                return xbox_360;
+                return from_id ("xbox-360");
 
             if (lower.contains ("one"))
-                return xbox_one;
+                return from_id ("xbox-one");
 
-            return xbox_360;
+            return from_id ("xbox-360");
         }
 
         if (lower.contains ("8bitdo")) {
             if (lower.contains ("pro 2"))
-                return eight_bitdo_pro_2;
+                return from_id ("8bitdo-pro-2");
 
-            return eight_bitdo_sn30_pro;
+            return from_id ("8bitdo-sn30-pro");
         }
 
         if (lower.contains ("nintendo"))
-            return switch_pro;
+            return from_id ("switch-pro");
 
         if (lower.contains ("steam deck"))
-            return steam_deck;
+            return from_id ("steam-deck");
 
         if (lower.contains ("dualshock") ||
             lower.contains ("sony") ||
             lower.contains ("dualsense")) {
-            return dualshock4;
+            return from_id ("dualshock-4");
         }
 
         if (lower.contains ("stadia"))
-            return stadia;
+            return from_id ("stadia");
 
         return null;
    }
@@ -108,7 +108,7 @@ public class Highscore.GamepadTypeRegister : Object {
     public unowned GamepadType? get_for_device_type (Manette.DeviceType device_type) {
         switch (device_type) {
             case STEAM_DECK:
-                return steam_deck;
+                return from_id ("steam-deck");
             case GENERIC:
             default:
                 return null;

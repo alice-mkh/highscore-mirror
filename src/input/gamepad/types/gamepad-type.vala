@@ -152,4 +152,8 @@ public abstract class Highscore.GamepadType : Object {
     public string get_stick_icon_for_direction (Gamepad.Stick stick, InputDirection dir) {
         return @"gamepad-stick-$dir-symbolic";
     }
+
+    public static int compare (GamepadType a, GamepadType b) {
+        return a.name.collate (b.name);
+    }
 }
