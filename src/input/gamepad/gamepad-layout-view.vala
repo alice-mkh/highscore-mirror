@@ -116,16 +116,16 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
     }
 
     private Rsvg.Rectangle? get_element_logical_bounds (string element, Rsvg.Rectangle viewport) {
-        Rsvg.Rectangle? ink_rect = null;
+        Rsvg.Rectangle? rect = null;
         var id = @"#$element";
 
         try {
-            handle.get_geometry_for_layer (id, viewport, null, out ink_rect);
+            handle.get_geometry_for_layer (id, viewport, out rect, null);
         } catch (Error e) {
             return null;
         }
 
-        return ink_rect;
+        return rect;
     }
 
     private Rsvg.Rectangle get_real_bounds (Rsvg.Rectangle viewport) {

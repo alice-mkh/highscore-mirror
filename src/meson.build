@@ -33,9 +33,9 @@ highscore_sources = [
 
   'input/gamepad/types/gamepad-type.vala',
   'input/gamepad/types/gamepad-type-8bitdo.vala',
-  'input/gamepad/types/gamepad-type-dualshock-4.vala',
-  'input/gamepad/types/gamepad-type-steam-deck.vala',
+  'input/gamepad/types/gamepad-type-sony.vala',
   'input/gamepad/types/gamepad-type-stadia.vala',
+  'input/gamepad/types/gamepad-type-steam-deck.vala',
   'input/gamepad/types/gamepad-type-switch-pro.vala',
   'input/gamepad/types/gamepad-type-unknown.vala',
   'input/gamepad/types/gamepad-type-xbox.vala',

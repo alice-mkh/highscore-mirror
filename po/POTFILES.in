@@ -28,7 +28,7 @@ src/display/secondary-window.vala
 src/gtk/help-overlay.ui
 src/input/controller-manager.vala
 src/input/gamepad/types/gamepad-type-8bitdo.vala
-src/input/gamepad/types/gamepad-type-dualshock-4.vala
+src/input/gamepad/types/gamepad-type-sony.vala
 src/input/gamepad/types/gamepad-type-stadia.vala
 src/input/gamepad/types/gamepad-type-steam-deck.vala
 src/input/gamepad/types/gamepad-type-switch-pro.vala

@@ -21,7 +21,9 @@ gamepad-mapping-preview .button-8bitdo-start,
 gamepad-mapping-preview .button-steam-steam,
 gamepad-mapping-preview .button-steam-qam,
 gamepad-mapping-preview .button-ps4-share,
-gamepad-mapping-preview .button-ps4-options {
+gamepad-mapping-preview .button-ps4-options,
+gamepad-mapping-preview .button-ps5-share,
+gamepad-mapping-preview .button-ps5-options {
   -gtk-icon-size: 32px;
   margin: -4px;
 }

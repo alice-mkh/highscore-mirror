@@ -21,11 +21,12 @@ public class Highscore.GamepadTypeRegister : Object {
         add_type (unknown);
         add_type (new GamepadTypeXbox (XBOX_360));
         add_type (new GamepadTypeXbox (XBOX_ONE));
+        add_type (new GamepadTypeSony (DUALSHOCK_4));
+        add_type (new GamepadTypeSony (DUALSENSE));
         add_type (new GamepadType8BitDo (SN30_PRO));
         add_type (new GamepadType8BitDo (PRO_2));
         add_type (new GamepadTypeSteamDeck ());
         add_type (new GamepadTypeSwitchPro ());
-        add_type (new GamepadTypeDualShock4 ());
         add_type (new GamepadTypeStadia ());
     }
 
@@ -89,10 +90,12 @@ public class Highscore.GamepadTypeRegister : Object {
         if (lower.contains ("steam deck"))
             return from_id ("steam-deck");
 
+        if (lower.contains ("dualsense"))
+            return from_id ("dualsense");
+
         if (lower.contains ("dualshock") ||
-            lower.contains ("sony") ||
-            lower.contains ("dualsense")) {
-            return from_id ("dualshock-4");
+            lower.contains ("sony")) {
+            return from_id ("dualshock4");
         }
 
         if (lower.contains ("stadia"))
