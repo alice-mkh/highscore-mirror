@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-15 17:37+0000\n"
-"PO-Revision-Date: 2025-04-15 21:07-0300\n"
+"POT-Creation-Date: 2025-04-18 00:49+0000\n"
+"PO-Revision-Date: 2025-04-18 07:45-0300\n"
 "Last-Translator: Álvaro Burns <>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
@@ -148,7 +148,7 @@ msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
-#: src/input/gamepad/gamepad-type.vala:202
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:27
 #: src/platforms/playstation/playstation-properties.ui:9
 #: src/platforms/platform-register.vala:274
 msgid "PlayStation"
@@ -196,8 +196,8 @@ msgstr "Continuar"
 #: src/display/controls-overlay.vala:41 src/display/display-page.ui:92
 #: src/display/display-page.ui:158
 #: src/display/overlay-menu/overlay-menu.vala:52
-#: src/input/gamepad/gamepad-type.vala:74 src/library/library-page.vala:728
-#: src/library/library-page.vala:731
+#: src/input/gamepad/types/gamepad-type-xbox.vala:32
+#: src/library/library-page.vala:728 src/library/library-page.vala:731
 msgid "Back"
 msgstr "Voltar"
 
@@ -388,7 +388,8 @@ msgid "Click to open"
 msgstr "Clique para abrir"
 
 #: src/display/overlay-menu/overlay-menu.vala:287
-#: src/input/gamepad/gamepad-type.vala:118 src/library/library-page.vala:724
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:31
+#: src/library/library-page.vala:724
 #: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
 #: src/platforms/game-boy/game-boy-controls.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:32
@@ -476,14 +477,357 @@ msgstr "Nenhum"
 msgid "Auto (%s)"
 msgstr "Auto (%s)"
 
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:18
+msgid "8BitDo SN30 Pro"
+msgstr "8BitDo SN30 Pro"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:21
+msgid "8BitDo Pro 2"
+msgstr "8BitDo Pro 2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:24
+msgid "D-Pad"
+msgstr "D-Pad"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:26
+#: src/input/gamepad/types/gamepad-type-stadia.vala:10
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:10
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:10
+#: src/input/gamepad/types/gamepad-type-xbox.vala:26
+msgid "A"
+msgstr "A"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:27
+#: src/input/gamepad/types/gamepad-type-stadia.vala:11
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:11
+#: src/input/gamepad/types/gamepad-type-xbox.vala:27
+msgid "B"
+msgstr "B"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:28
+#: src/input/gamepad/types/gamepad-type-stadia.vala:12
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:12
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:12
+#: src/input/gamepad/types/gamepad-type-xbox.vala:28
+#: src/widgets/icon-label.vala:66
+msgid "X"
+msgstr "X"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:29
+#: src/input/gamepad/types/gamepad-type-stadia.vala:13
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:13
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:13
+#: src/input/gamepad/types/gamepad-type-xbox.vala:29
+msgid "Y"
+msgstr "Y"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:32
+#: src/input/gamepad/types/gamepad-type-xbox.vala:33
+#: src/platforms/game-boy/game-boy-controls.vala:25
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:33
+#: src/platforms/nes/nes-controls.vala:29
+#: src/platforms/nes/nes-controls.vala:75
+#: src/platforms/nes/nes-controls.vala:135
+#: src/platforms/nes/nes-controls.vala:191
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:51
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:36
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:110
+#: src/platforms/super-nes/super-nes-controls.vala:37
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:41
+msgid "Start"
+msgstr "Iniciar"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:34
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:18
+#: src/input/gamepad/types/gamepad-type-xbox.vala:46
+msgid "L"
+msgstr "L"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:35
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:19
+#: src/input/gamepad/types/gamepad-type-xbox.vala:47
+msgid "R"
+msgstr "R"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:37
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:21
+#: src/input/gamepad/types/gamepad-type-stadia.vala:21
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:21
+msgid "L2"
+msgstr "L2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:38
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:22
+#: src/input/gamepad/types/gamepad-type-stadia.vala:22
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:22
+msgid "R2"
+msgstr "R2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:40
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:24
+#: src/input/gamepad/types/gamepad-type-stadia.vala:24
+msgid "L3"
+msgstr "L3"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:41
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:25
+#: src/input/gamepad/types/gamepad-type-stadia.vala:25
+msgid "R3"
+msgstr "R3"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:44
+msgid "P2"
+msgstr "P2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:45
+msgid "P1"
+msgstr "P1"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:48
+msgid "8BitDo"
+msgstr "8BitDo"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:50
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:29
+#: src/input/gamepad/types/gamepad-type-stadia.vala:32
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:24
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:29
+#: src/input/gamepad/types/gamepad-type-xbox.vala:57
+#: src/platforms/playstation/playstation-controls.vala:126
+msgid "Left Stick"
+msgstr "Alavanca da esquerda"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:51
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:30
+#: src/input/gamepad/types/gamepad-type-stadia.vala:33
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:25
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:30
+#: src/input/gamepad/types/gamepad-type-xbox.vala:58
+#: src/platforms/playstation/playstation-controls.vala:129
+msgid "Right Stick"
+msgstr "Alavanca da direita"
+
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:6
+msgid "DualShock 4"
+msgstr "DualShock 4"
+
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:8
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:8
+#: src/input/gamepad/types/gamepad-type-xbox.vala:24
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:96
+msgid "Directional Pad"
+msgstr "Controlador direcional"
+
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:10
+#: src/widgets/icon-label.vala:63
+msgid "Circle"
+msgstr "Círculo"
+
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:11
+msgid "Cross"
+msgstr "Xis"
+
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:12
+#: src/widgets/icon-label.vala:57
+msgid "Triangle"
+msgstr "Triângulo"
+
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:13
+#: src/widgets/icon-label.vala:60
+msgid "Square"
+msgstr "Quadrado"
+
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:15
+msgid "Share"
+msgstr "Compartilhar"
+
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:16
+#: src/input/gamepad/types/gamepad-type-stadia.vala:15
+msgid "Options"
+msgstr "Opções"
+
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:18
+#: src/input/gamepad/types/gamepad-type-stadia.vala:18
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:18
+msgid "L1"
+msgstr "L1"
+
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:19
+#: src/input/gamepad/types/gamepad-type-stadia.vala:19
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:19
+msgid "R1"
+msgstr "R1"
+
+#. Translators: Up until PS5 PlayStation controllers used the ⭕ button
+#. as select and the ❌ button as cancel in Japan, and the other way
+#. around in the rest of the world. This string can be "circle" if the
+#. ⭕ button should be used as select (Japan) or "cross" if ❌ is
+#. select. Other values are unsupported.
+#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:40
+msgid "cross"
+msgstr "cross"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:6
+msgid "Stadia Controller"
+msgstr "Controlador do Stadia"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:8
+msgid "Direction Pad"
+msgstr "Pad direcional"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:16
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:16
+#: src/input/gamepad/types/gamepad-type-xbox.vala:36
+msgid "Menu"
+msgstr "Menu"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:27
+msgid "Stadia"
+msgstr "Stadia"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:29
+msgid "Assistant"
+msgstr "Assistente"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:30
+msgid "Capture"
+msgstr "Capture"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:6
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:15
+#: src/input/gamepad/types/gamepad-type-xbox.vala:35
+msgid "View"
+msgstr "Ver"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:24
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:38
+msgid "Left Joystick"
+msgstr "Alavanca da esquerda"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:25
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:39
+msgid "Right Joystick"
+msgstr "Alavanca da direita"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:27
+msgid "L4"
+msgstr "L4"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:28
+msgid "R4"
+msgstr "R4"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:29
+msgid "L5"
+msgstr "L5"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:30
+msgid "R5"
+msgstr "R5"
+
+#. Translators: Steam button on Steam Deck
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:33
+msgid "Steam"
+msgstr "Steam"
+
+#. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:36
+msgid "QAM"
+msgstr "QAM"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:6
+msgid "Switch Pro Controller"
+msgstr "Switch Pro Controller"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:8
+#: src/platforms/game-boy/game-boy-controls.vala:10
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:12
+#: src/platforms/master-system/master-system-controls.vala:7
+#: src/platforms/mega-drive/mega-drive-controls.vala:7
+#: src/platforms/nes/nes-controls.vala:14
+#: src/platforms/nes/nes-controls.vala:60
+#: src/platforms/nes/nes-controls.vala:120
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:21
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:13
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:87
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:7
+#: src/platforms/super-nes/super-nes-controls.vala:14
+msgid "Control Pad"
+msgstr "Controle Pad"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:15
+msgid "-"
+msgstr "-"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:16
+msgid "+"
+msgstr "+"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:21
+msgid "ZL"
+msgstr "ZL"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:22
+msgid "ZR"
+msgstr "ZR"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:27
+msgid "Home"
+msgstr "Início"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:18
+msgid "XBox 360"
+msgstr "XBox 360"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:21
+msgid "XBox One"
+msgstr "XBox One"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:39
+msgid "LB"
+msgstr "LB"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:40
+msgid "RB"
+msgstr "RB"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:42
+msgid "LT"
+msgstr "LT"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:43
+msgid "RT"
+msgstr "RT"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:49
+msgid "LS"
+msgstr "LS"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:50
+msgid "RS"
+msgstr "RS"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:54
+msgid "XBox Guide"
+msgstr "XBox Guia"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:54
+msgid "XBox"
+msgstr "XBox"
+
 #: src/input/gamepad/gamepad-map-button-popover.vala:15
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:31
 #, c-format
 msgid "Press the %s button"
 msgstr "Pressione o botão %s"
 
 #: src/input/gamepad/gamepad-map-button-section.vala:42
 #: src/input/gamepad/gamepad-map-stick-section.vala:47
-#: src/input/gamepad/gamepad-map-trigger-popover.vala:33
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:39
 msgid "_Unset"
 msgstr "_Remover definição"
 
@@ -514,7 +858,7 @@ msgstr "Pressionar"
 msgid "Press the stick"
 msgstr "Pressione a alavanca"
 
-#: src/input/gamepad/gamepad-map-trigger-popover.vala:28
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:33
 #, c-format
 msgid "Press the %s trigger"
 msgstr "Pressione a alavanca %s"
@@ -556,348 +900,6 @@ msgstr "Clique nos controles para remapeá-los"
 #: src/input/gamepad/gamepad-mapping-view.ui:59
 msgid "Connect the gamepad to remap controls"
 msgstr "Conecte o gamepad para remapear os controles"
-
-#: src/input/gamepad/gamepad-type.vala:68
-msgid "XBox 360"
-msgstr "XBox 360"
-
-#: src/input/gamepad/gamepad-type.vala:69
-#: src/input/gamepad/gamepad-type.vala:91
-#: src/input/gamepad/gamepad-type.vala:137
-#: src/input/gamepad/gamepad-type.vala:191
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:96
-msgid "Directional Pad"
-msgstr "Controlador direcional"
-
-#: src/input/gamepad/gamepad-type.vala:70
-#: src/input/gamepad/gamepad-type.vala:92
-#: src/input/gamepad/gamepad-type.vala:114
-#: src/input/gamepad/gamepad-type.vala:139
-#: src/input/gamepad/gamepad-type.vala:169
-#: src/input/gamepad/gamepad-type.vala:232
-msgid "A"
-msgstr "A"
-
-#: src/input/gamepad/gamepad-type.vala:71
-#: src/input/gamepad/gamepad-type.vala:93
-#: src/input/gamepad/gamepad-type.vala:115
-#: src/input/gamepad/gamepad-type.vala:138
-#: src/input/gamepad/gamepad-type.vala:170
-#: src/input/gamepad/gamepad-type.vala:231
-msgid "B"
-msgstr "B"
-
-#: src/input/gamepad/gamepad-type.vala:72
-#: src/input/gamepad/gamepad-type.vala:94
-#: src/input/gamepad/gamepad-type.vala:116
-#: src/input/gamepad/gamepad-type.vala:141
-#: src/input/gamepad/gamepad-type.vala:171
-#: src/input/gamepad/gamepad-type.vala:234 src/widgets/icon-label.vala:66
-msgid "X"
-msgstr "X"
-
-#: src/input/gamepad/gamepad-type.vala:73
-#: src/input/gamepad/gamepad-type.vala:95
-#: src/input/gamepad/gamepad-type.vala:117
-#: src/input/gamepad/gamepad-type.vala:140
-#: src/input/gamepad/gamepad-type.vala:172
-#: src/input/gamepad/gamepad-type.vala:233
-msgid "Y"
-msgstr "Y"
-
-#: src/input/gamepad/gamepad-type.vala:75
-#: src/input/gamepad/gamepad-type.vala:119
-#: src/platforms/game-boy/game-boy-controls.vala:25
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:33
-#: src/platforms/nes/nes-controls.vala:29
-#: src/platforms/nes/nes-controls.vala:75
-#: src/platforms/nes/nes-controls.vala:135
-#: src/platforms/nes/nes-controls.vala:191
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:51
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:36
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:110
-#: src/platforms/super-nes/super-nes-controls.vala:37
-#: src/platforms/virtual-boy/virtual-boy-controls.vala:41
-msgid "Start"
-msgstr "Iniciar"
-
-#: src/input/gamepad/gamepad-type.vala:76
-#: src/input/gamepad/gamepad-type.vala:98
-msgid "LB"
-msgstr "LB"
-
-#: src/input/gamepad/gamepad-type.vala:77
-#: src/input/gamepad/gamepad-type.vala:99
-msgid "RB"
-msgstr "RB"
-
-#: src/input/gamepad/gamepad-type.vala:78
-#: src/input/gamepad/gamepad-type.vala:120
-#: src/input/gamepad/gamepad-type.vala:175
-msgid "L"
-msgstr "L"
-
-#: src/input/gamepad/gamepad-type.vala:79
-#: src/input/gamepad/gamepad-type.vala:121
-#: src/input/gamepad/gamepad-type.vala:176
-msgid "R"
-msgstr "R"
-
-#: src/input/gamepad/gamepad-type.vala:80
-msgid "XBox Guide"
-msgstr "XBox Guia"
-
-#: src/input/gamepad/gamepad-type.vala:81
-#: src/input/gamepad/gamepad-type.vala:103
-msgid "LT"
-msgstr "LT"
-
-#: src/input/gamepad/gamepad-type.vala:82
-#: src/input/gamepad/gamepad-type.vala:104
-msgid "RT"
-msgstr "RT"
-
-#: src/input/gamepad/gamepad-type.vala:83
-#: src/input/gamepad/gamepad-type.vala:105
-#: src/input/gamepad/gamepad-type.vala:129
-#: src/input/gamepad/gamepad-type.vala:177
-#: src/input/gamepad/gamepad-type.vala:182
-#: src/input/gamepad/gamepad-type.vala:205
-#: src/input/gamepad/gamepad-type.vala:246
-#: src/platforms/playstation/playstation-controls.vala:126
-msgid "Left Stick"
-msgstr "Alavanca da esquerda"
-
-#: src/input/gamepad/gamepad-type.vala:84
-#: src/input/gamepad/gamepad-type.vala:106
-#: src/input/gamepad/gamepad-type.vala:130
-#: src/input/gamepad/gamepad-type.vala:178
-#: src/input/gamepad/gamepad-type.vala:183
-#: src/input/gamepad/gamepad-type.vala:206
-#: src/input/gamepad/gamepad-type.vala:247
-#: src/platforms/playstation/playstation-controls.vala:129
-msgid "Right Stick"
-msgstr "Alavanca da direita"
-
-#: src/input/gamepad/gamepad-type.vala:90
-msgid "XBox One"
-msgstr "XBox One"
-
-#: src/input/gamepad/gamepad-type.vala:96
-#: src/input/gamepad/gamepad-type.vala:142
-msgid "View"
-msgstr "Ver"
-
-#: src/input/gamepad/gamepad-type.vala:97
-#: src/input/gamepad/gamepad-type.vala:143
-#: src/input/gamepad/gamepad-type.vala:236
-msgid "Menu"
-msgstr "Menu"
-
-#: src/input/gamepad/gamepad-type.vala:100
-msgid "LS"
-msgstr "LS"
-
-#: src/input/gamepad/gamepad-type.vala:101
-msgid "RS"
-msgstr "RS"
-
-#: src/input/gamepad/gamepad-type.vala:102
-msgid "XBox"
-msgstr "XBox"
-
-#: src/input/gamepad/gamepad-type.vala:112
-#: src/input/gamepad/gamepad-type.vala:126
-msgid "8BitDo"
-msgstr "8BitDo"
-
-#: src/input/gamepad/gamepad-type.vala:113
-msgid "D-Pad"
-msgstr "D-Pad"
-
-#: src/input/gamepad/gamepad-type.vala:122
-#: src/input/gamepad/gamepad-type.vala:200
-#: src/input/gamepad/gamepad-type.vala:239
-msgid "L3"
-msgstr "L3"
-
-#: src/input/gamepad/gamepad-type.vala:123
-#: src/input/gamepad/gamepad-type.vala:201
-#: src/input/gamepad/gamepad-type.vala:240
-msgid "R3"
-msgstr "R3"
-
-#: src/input/gamepad/gamepad-type.vala:124
-msgid "P2"
-msgstr "P2"
-
-#: src/input/gamepad/gamepad-type.vala:125
-msgid "P1"
-msgstr "P1"
-
-#: src/input/gamepad/gamepad-type.vala:127
-#: src/input/gamepad/gamepad-type.vala:156
-#: src/input/gamepad/gamepad-type.vala:203
-#: src/input/gamepad/gamepad-type.vala:242
-msgid "L2"
-msgstr "L2"
-
-#: src/input/gamepad/gamepad-type.vala:128
-#: src/input/gamepad/gamepad-type.vala:157
-#: src/input/gamepad/gamepad-type.vala:204
-#: src/input/gamepad/gamepad-type.vala:243
-msgid "R2"
-msgstr "R2"
-
-#: src/input/gamepad/gamepad-type.vala:136
-msgid "Steam Deck"
-msgstr "Steam Deck"
-
-#: src/input/gamepad/gamepad-type.vala:144
-#: src/input/gamepad/gamepad-type.vala:198
-#: src/input/gamepad/gamepad-type.vala:237
-msgid "L1"
-msgstr "L1"
-
-#: src/input/gamepad/gamepad-type.vala:145
-#: src/input/gamepad/gamepad-type.vala:199
-#: src/input/gamepad/gamepad-type.vala:238
-msgid "R1"
-msgstr "R1"
-
-#: src/input/gamepad/gamepad-type.vala:146
-#: src/input/gamepad/gamepad-type.vala:158
-msgid "Left Joystick"
-msgstr "Alavanca da esquerda"
-
-#: src/input/gamepad/gamepad-type.vala:147
-#: src/input/gamepad/gamepad-type.vala:159
-msgid "Right Joystick"
-msgstr "Alavanca da direita"
-
-#: src/input/gamepad/gamepad-type.vala:148
-msgid "L4"
-msgstr "L4"
-
-#: src/input/gamepad/gamepad-type.vala:149
-msgid "R4"
-msgstr "R4"
-
-#: src/input/gamepad/gamepad-type.vala:150
-msgid "L5"
-msgstr "L5"
-
-#: src/input/gamepad/gamepad-type.vala:151
-msgid "R5"
-msgstr "R5"
-
-#. Translators: Steam button on Steam Deck
-#: src/input/gamepad/gamepad-type.vala:153
-msgid "Steam"
-msgstr "Steam"
-
-#. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
-#: src/input/gamepad/gamepad-type.vala:155
-msgid "QAM"
-msgstr "QAM"
-
-#: src/input/gamepad/gamepad-type.vala:167
-msgid "Switch Pro Controller"
-msgstr "Switch Pro Controller"
-
-#: src/input/gamepad/gamepad-type.vala:168
-#: src/platforms/game-boy/game-boy-controls.vala:10
-#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:12
-#: src/platforms/master-system/master-system-controls.vala:7
-#: src/platforms/mega-drive/mega-drive-controls.vala:7
-#: src/platforms/nes/nes-controls.vala:14
-#: src/platforms/nes/nes-controls.vala:60
-#: src/platforms/nes/nes-controls.vala:120
-#: src/platforms/nintendo-64/nintendo-64-controls.vala:21
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:13
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:87
-#: src/platforms/sega-saturn/sega-saturn-controls.vala:7
-#: src/platforms/super-nes/super-nes-controls.vala:14
-msgid "Control Pad"
-msgstr "Controle Pad"
-
-#: src/input/gamepad/gamepad-type.vala:173
-msgid "-"
-msgstr "-"
-
-#: src/input/gamepad/gamepad-type.vala:174
-msgid "+"
-msgstr "+"
-
-#: src/input/gamepad/gamepad-type.vala:179
-msgid "Home"
-msgstr "Início"
-
-#: src/input/gamepad/gamepad-type.vala:180
-msgid "ZL"
-msgstr "ZL"
-
-#: src/input/gamepad/gamepad-type.vala:181
-msgid "ZR"
-msgstr "ZR"
-
-#: src/input/gamepad/gamepad-type.vala:190
-msgid "DualShock 4"
-msgstr "DualShock 4"
-
-#: src/input/gamepad/gamepad-type.vala:192 src/widgets/icon-label.vala:63
-msgid "Circle"
-msgstr "Círculo"
-
-#: src/input/gamepad/gamepad-type.vala:193
-msgid "Cross"
-msgstr "Xis"
-
-#: src/input/gamepad/gamepad-type.vala:194 src/widgets/icon-label.vala:57
-msgid "Triangle"
-msgstr "Triângulo"
-
-#: src/input/gamepad/gamepad-type.vala:195 src/widgets/icon-label.vala:60
-msgid "Square"
-msgstr "Quadrado"
-
-#: src/input/gamepad/gamepad-type.vala:196
-msgid "Share"
-msgstr "Compartilhar"
-
-#: src/input/gamepad/gamepad-type.vala:197
-#: src/input/gamepad/gamepad-type.vala:235
-msgid "Options"
-msgstr "Opções"
-
-#. Translators: Up until PS5 PlayStation controllers used the ⭕ button
-#. as select and the ❌ button as cancel in Japan, and the other way
-#. around in the rest of the world. This string can be "circle" if the
-#. ⭕ button should be used as select (Japan) or "cross" if ❌ is
-#. select. Other values are unsupported.
-#: src/input/gamepad/gamepad-type.vala:215
-msgid "cross"
-msgstr "cross"
-
-#: src/input/gamepad/gamepad-type.vala:229
-msgid "Stadia Controller"
-msgstr "Controlador do Stadia"
-
-#: src/input/gamepad/gamepad-type.vala:230
-msgid "Direction Pad"
-msgstr "Pad direcional"
-
-#: src/input/gamepad/gamepad-type.vala:241
-msgid "Stadia"
-msgstr "Stadia"
-
-#: src/input/gamepad/gamepad-type.vala:244
-msgid "Assistant"
-msgstr "Assistente"
-
-#: src/input/gamepad/gamepad-type.vala:245
-msgid "Capture"
-msgstr "Capture"
 
 #: src/input/rotary-direction.vala:31 src/utils/input-direction.vala:45
 msgid "Left"
