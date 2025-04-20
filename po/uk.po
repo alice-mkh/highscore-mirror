@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-19 18:01+0000\n"
-"PO-Revision-Date: 2025-04-19 21:57+0300\n"
+"POT-Creation-Date: 2025-04-20 01:32+0000\n"
+"PO-Revision-Date: 2025-04-20 08:37+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -147,7 +147,7 @@ msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:27
+#: src/input/gamepad/types/gamepad-type-sony.vala:48
 #: src/platforms/playstation/playstation-properties.ui:9
 #: src/platforms/platform-register.vala:274
 msgid "PlayStation"
@@ -183,7 +183,7 @@ msgstr "Virtual Boy"
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/display/controls-overlay.ui:31
+#: src/display/controls-overlay.ui:25
 msgid "Controls can be viewed from menu at any time later"
 msgstr "Засоби керування можна буде будь-коли переглянути за допомогою меню"
 
@@ -552,27 +552,27 @@ msgid "R"
 msgstr "R"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:37
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:21
+#: src/input/gamepad/types/gamepad-type-sony.vala:42
 #: src/input/gamepad/types/gamepad-type-stadia.vala:21
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:21
 msgid "L2"
 msgstr "L2"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:38
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:22
+#: src/input/gamepad/types/gamepad-type-sony.vala:43
 #: src/input/gamepad/types/gamepad-type-stadia.vala:22
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:22
 msgid "R2"
 msgstr "R2"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:40
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:24
+#: src/input/gamepad/types/gamepad-type-sony.vala:45
 #: src/input/gamepad/types/gamepad-type-stadia.vala:24
 msgid "L3"
 msgstr "L3"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:41
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:25
+#: src/input/gamepad/types/gamepad-type-sony.vala:46
 #: src/input/gamepad/types/gamepad-type-stadia.vala:25
 msgid "R3"
 msgstr "R3"
@@ -590,7 +590,7 @@ msgid "8BitDo"
 msgstr "8BitDo"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:50
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:29
+#: src/input/gamepad/types/gamepad-type-sony.vala:50
 #: src/input/gamepad/types/gamepad-type-stadia.vala:32
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:24
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:29
@@ -602,7 +602,7 @@ msgid "Left Stick"
 msgstr "Лівий стік"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:51
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:30
+#: src/input/gamepad/types/gamepad-type-sony.vala:51
 #: src/input/gamepad/types/gamepad-type-stadia.vala:33
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:25
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:30
@@ -613,52 +613,58 @@ msgstr "Лівий стік"
 msgid "Right Stick"
 msgstr "Правий стік"
 
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:6
+#: src/input/gamepad/types/gamepad-type-sony.vala:18
 msgid "DualShock 4"
 msgstr "DualShock 4"
 
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:8
+#: src/input/gamepad/types/gamepad-type-sony.vala:21
+msgid "DualSense"
+msgstr "DualSense"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:24
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:8
 #: src/input/gamepad/types/gamepad-type-xbox.vala:24
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:96
 msgid "Directional Pad"
 msgstr "Кнопки напрямку"
 
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:10
+#: src/input/gamepad/types/gamepad-type-sony.vala:26
 #: src/widgets/icon-label.vala:63
 msgid "Circle"
 msgstr "Коло"
 
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:11
+#: src/input/gamepad/types/gamepad-type-sony.vala:27
 msgid "Cross"
 msgstr "Хрестик"
 
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:12
+#: src/input/gamepad/types/gamepad-type-sony.vala:28
 #: src/widgets/icon-label.vala:57
 msgid "Triangle"
 msgstr "Трикутник"
 
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:13
+#: src/input/gamepad/types/gamepad-type-sony.vala:29
 #: src/widgets/icon-label.vala:60
 msgid "Square"
 msgstr "Квадрат"
 
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:15
+#: src/input/gamepad/types/gamepad-type-sony.vala:32
+#: src/input/gamepad/types/gamepad-type-sony.vala:35
 msgid "Share"
 msgstr "Оприлюднення"
 
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:16
+#: src/input/gamepad/types/gamepad-type-sony.vala:33
+#: src/input/gamepad/types/gamepad-type-sony.vala:36
 #: src/input/gamepad/types/gamepad-type-stadia.vala:15
 msgid "Options"
 msgstr "Параметри"
 
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:18
+#: src/input/gamepad/types/gamepad-type-sony.vala:39
 #: src/input/gamepad/types/gamepad-type-stadia.vala:18
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:18
 msgid "L1"
 msgstr "L1"
 
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:19
+#: src/input/gamepad/types/gamepad-type-sony.vala:40
 #: src/input/gamepad/types/gamepad-type-stadia.vala:19
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:19
 msgid "R1"
@@ -669,7 +675,7 @@ msgstr "R1"
 #. around in the rest of the world. This string can be "circle" if the
 #. ⭕ button should be used as select (Japan) or "cross" if ❌ is
 #. select. Other values are unsupported.
-#: src/input/gamepad/types/gamepad-type-dualshock-4.vala:40
+#: src/input/gamepad/types/gamepad-type-sony.vala:62
 msgid "cross"
 msgstr "cross"
 
@@ -790,12 +796,10 @@ msgid "Unknown"
 msgstr "Невідомий"
 
 #: src/input/gamepad/types/gamepad-type-unknown.vala:10
-#| msgid "Two"
 msgid "Top"
 msgstr "Верх"
 
 #: src/input/gamepad/types/gamepad-type-unknown.vala:11
-#| msgid "Bottom Screen"
 msgid "Bottom"
 msgstr "Низ"
 
@@ -816,17 +820,14 @@ msgid "Left Shoulder"
 msgstr "Ліве плече"
 
 #: src/input/gamepad/types/gamepad-type-unknown.vala:19
-#| msgid "Light Phaser"
 msgid "Right Shoulder"
 msgstr "Праве плече"
 
 #: src/input/gamepad/types/gamepad-type-xbox.vala:18
-#| msgid "XBox 360"
 msgid "Xbox 360"
 msgstr "Xbox 360"
 
 #: src/input/gamepad/types/gamepad-type-xbox.vala:21
-#| msgid "XBox One"
 msgid "Xbox One"
 msgstr "Xbox One"
 
@@ -855,7 +856,6 @@ msgid "RS"
 msgstr "RS"
 
 #: src/input/gamepad/types/gamepad-type-xbox.vala:54
-#| msgid "XBox Guide"
 msgid "Xbox Guide"
 msgstr "Xbox Guide"
 
@@ -929,19 +929,19 @@ msgstr "Назва"
 msgid "Type"
 msgstr "Тип"
 
-#: src/input/gamepad/gamepad-mapping-view.ui:26
+#: src/input/gamepad/gamepad-mapping-view.ui:44
 msgid "Invert Navigation"
 msgstr "Обернена навігація"
 
-#: src/input/gamepad/gamepad-mapping-view.ui:27
+#: src/input/gamepad/gamepad-mapping-view.ui:45
 msgid "Swap select and cancel buttons"
 msgstr "Поміняти місцями кнопки «Вибрати» і «Скасувати»"
 
-#: src/input/gamepad/gamepad-mapping-view.ui:49
+#: src/input/gamepad/gamepad-mapping-view.ui:67
 msgid "Click on the controls to remap them"
 msgstr "Клацніть на елементі керування, щоб перепризначити його"
 
-#: src/input/gamepad/gamepad-mapping-view.ui:59
+#: src/input/gamepad/gamepad-mapping-view.ui:77
 msgid "Connect the gamepad to remap controls"
 msgstr "З'єднайте ігровий пульт з комп'ютером, щоб перепризначити кнопки"
 
