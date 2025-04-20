@@ -563,13 +563,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         runner.home_pressed.connect (() => {
             overlay_menu.setup_menu ();
-            menu_revealer.reveal_child = true;
-
-            update_active ();
-            overlay_menu.grab_focus ();
-
-            if (secondary_window != null)
-                secondary_window.open_menu ();
+            show_overlay_menu ();
         });
 
         this.runner = runner;
@@ -859,10 +853,17 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     private void show_controls (bool startup) {
         overlay_menu.setup_controls (startup);
+        show_overlay_menu ();
+    }
+
+    private void show_overlay_menu () {
         menu_revealer.reveal_child = true;
 
         update_active ();
         overlay_menu.grab_focus ();
+
+        if (secondary_window != null)
+            secondary_window.open_menu ();
     }
 
     private void update_compact () {
