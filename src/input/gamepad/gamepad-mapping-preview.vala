@@ -89,6 +89,10 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
             ret += Gamepad.Button.START.get_id ();
         if (gamepad_type.home_position == pos || gamepad_type.home_position == secondary_pos)
             ret += Gamepad.Button.HOME.get_id ();
+        if (gamepad_type.misc1_position == pos || gamepad_type.misc1_position == secondary_pos)
+            ret += Gamepad.Button.MISC1.get_id ();
+        if (gamepad_type.misc2_position == pos || gamepad_type.misc2_position == secondary_pos)
+            ret += Gamepad.Button.MISC2.get_id ();
 
         return ret;
     }
@@ -408,6 +412,10 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
             try_add_button (START);
         if (gamepad_type.home_position == pos)
             try_add_button (HOME);
+        if (gamepad_type.misc1_position == pos)
+            try_add_button (MISC1);
+        if (gamepad_type.misc2_position == pos)
+            try_add_button (MISC2);
     }
 
     private void try_add_dpad () {

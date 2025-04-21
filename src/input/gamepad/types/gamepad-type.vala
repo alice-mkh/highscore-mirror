@@ -37,6 +37,8 @@ public abstract class Highscore.GamepadType : Object {
     public SystemPosition select_position { get; set; default = BOTTOM_LEFT; }
     public SystemPosition start_position { get; set; default = BOTTOM_RIGHT; }
     public SystemPosition home_position { get; set; default = BOTTOM_CENTER; }
+    public SystemPosition misc1_position { get; set; default = BOTTOM_LEFT; }
+    public SystemPosition misc2_position { get; set; default = BOTTOM_RIGHT; }
 
     private string? dpad_name;
     private string? dpad_icon;

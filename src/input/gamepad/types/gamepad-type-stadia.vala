@@ -33,6 +33,8 @@ public class Highscore.GamepadTypeStadia : GamepadType {
         add_stick (RIGHT, _("Right Stick"));
 
         select_position = TOP_LEFT;
+        misc1_position = TOP_LEFT;
         start_position = TOP_RIGHT;
+        misc2_position = TOP_RIGHT;
     }
 }

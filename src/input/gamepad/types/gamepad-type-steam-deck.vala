@@ -41,5 +41,6 @@ public class Highscore.GamepadTypeSteamDeck : GamepadType {
         select_position = TOP_LEFT;
         start_position = TOP_RIGHT;
         home_position = BOTTOM_LEFT;
+        misc1_position = BOTTOM_RIGHT;
     }
 }

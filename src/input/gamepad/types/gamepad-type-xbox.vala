@@ -64,8 +64,10 @@ public class Highscore.GamepadTypeXbox : GamepadType {
             HOME, (model == XBOX_360) ? _("Xbox Guide") : _("Xbox"), "home"
         );
 
-        if (model == XBOX_SERIES_SX)
+        if (model == XBOX_SERIES_SX) {
             add_button (MISC1, _("Share"), "xbox-share");
+            misc2_position = BOTTOM_CENTER;
+        }
 
         add_stick (LEFT,  _("Left Stick"));
         add_stick (RIGHT, _("Right Stick"));
