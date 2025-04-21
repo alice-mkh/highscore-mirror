@@ -94,6 +94,9 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
     }
 
     private string[] get_stick_controls (Gamepad.Stick stick) {
+        if (!gamepad_type.has_stick (stick))
+            return {};
+
         var id = stick.get_id ();
 
         return {
@@ -192,8 +195,8 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
         else
             mapping = null;
 
-        if (autohide)
-            visible = false;
+        heading.label = "";
+        heading.visible = false;
 
         switch (section_type) {
             case TOP_LEFT:
@@ -279,8 +282,7 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
 
         heading.xalign = (align == END) ? 1.0f : 0.0f;
 
-        if (!autohide)
-            visible = true;
+        visible = (!autohide && heading.visible) || control_widgets.length > 0;
     }
 
     private void add_control (string? icon_name, string label, string? control_name) {
@@ -316,8 +318,6 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
 
         append (box);
         control_widgets += box;
-
-        visible = true;
     }
 
     private void add_padding () {
@@ -335,8 +335,6 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
 
         append (box);
         control_widgets += box;
-
-        visible = true;
     }
 
     private string? get_control_name (PlatformController controller, string id_with_qualifier) {
@@ -510,6 +508,9 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
     }
 
     private void try_add_stick (Gamepad.Stick stick) {
+        if (!gamepad_type.has_stick (stick))
+            return;
+
         heading.label = gamepad_type.get_stick_name (stick);
         heading.visible = true;
 
