@@ -15,20 +15,20 @@ public class Highscore.GamepadType8BitDo : GamepadType {
 
     construct {
         switch (model) {
-        case MICRO:
-            id = "8bitdo-micro";
-            name = _("8BitDo Micro");
-            break;
-        case SN30_PRO:
-            id = "8bitdo-sn30-pro";
-            name = _("8BitDo SN30 Pro");
-            break;
-        case PRO_2:
-            id = "8bitdo-pro-2";
-            name = _("8BitDo Pro 2");
-            break;
-        default:
-            assert_not_reached ();
+            case MICRO:
+                id = "8bitdo-micro";
+                name = _("8BitDo Micro");
+                break;
+            case SN30_PRO:
+                id = "8bitdo-sn30-pro";
+                name = _("8BitDo SN30 Pro");
+                break;
+            case PRO_2:
+                id = "8bitdo-pro-2";
+                name = _("8BitDo Pro 2");
+                break;
+            default:
+                assert_not_reached ();
         }
 
         set_dpad (_("D-Pad"));

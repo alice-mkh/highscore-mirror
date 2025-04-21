@@ -21,6 +21,7 @@ public class Highscore.GamepadTypeRegister : Object {
         add_type (unknown);
         add_type (new GamepadTypeXbox (XBOX_360));
         add_type (new GamepadTypeXbox (XBOX_ONE));
+        add_type (new GamepadTypeXbox (XBOX_SERIES_SX));
         add_type (new GamepadTypeSony (DUALSHOCK_4));
         add_type (new GamepadTypeSony (DUALSENSE));
         add_type (new GamepadType8BitDo (MICRO));
@@ -74,6 +75,11 @@ public class Highscore.GamepadTypeRegister : Object {
 
             if (lower.contains ("one"))
                 return from_id ("xbox-one");
+
+            if (lower.contains ("series") ||
+                lower.contains ("xbox wireless controller")) {
+                return from_id ("xbox-series-sx");
+            }
 
             return from_id ("xbox-360");
         }

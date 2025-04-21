@@ -4,6 +4,7 @@ public class Highscore.GamepadTypeXbox : GamepadType {
     public enum Model {
         XBOX_360,
         XBOX_ONE,
+        XBOX_SERIES_SX,
     }
 
     public Model model { get; construct; }
@@ -13,12 +14,21 @@ public class Highscore.GamepadTypeXbox : GamepadType {
     }
 
     construct {
-        if (model == XBOX_360) {
-            id = "xbox-360";
-            name = _("Xbox 360");
-        } else {
-            id = "xbox-one";
-            name = _("Xbox One");
+        switch (model) {
+            case XBOX_360:
+                id = "xbox-360";
+                name = _("Xbox 360");
+                break;
+            case XBOX_ONE:
+                id = "xbox-one";
+                name = _("Xbox One");
+                break;
+            case XBOX_SERIES_SX:
+                id = "xbox-series-sx";
+                name = _("Xbox Series S|X");
+                break;
+            default:
+                assert_not_reached ();
         }
 
         set_dpad (_("Directional Pad"));
@@ -53,6 +63,9 @@ public class Highscore.GamepadTypeXbox : GamepadType {
         add_button (
             HOME, (model == XBOX_360) ? _("Xbox Guide") : _("Xbox"), "home"
         );
+
+        if (model == XBOX_SERIES_SX)
+            add_button (MISC1, _("Share"), "xbox-share");
 
         add_stick (LEFT,  _("Left Stick"));
         add_stick (RIGHT, _("Right Stick"));

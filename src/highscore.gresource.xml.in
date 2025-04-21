@@ -71,8 +71,9 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-steam-steam-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-steam-qam-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-xbox-back-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-xbox-start-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-xbox-menu-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-xbox-share-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-xbox-start-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-xbox-view-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-dpad-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-dpad-up-symbolic.svg</file>
@@ -161,6 +162,7 @@
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/unknown.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/xbox-360.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/xbox-one.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/xbox-series-sx.svg</file>
 
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-hint-bar.ui</file>
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-mapping-preview.ui</file>
