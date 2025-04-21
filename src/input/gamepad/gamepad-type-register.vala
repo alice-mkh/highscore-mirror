@@ -68,7 +68,7 @@ public class Highscore.GamepadTypeRegister : Object {
     public unowned GamepadType? detect (string name) {
         var lower = name.strip ().ascii_down ();
 
-        if (lower.contains ("xbox")) {
+        if (lower.contains ("xbox") || lower.contains ("x-box")) {
             if (lower.contains ("360"))
                 return from_id ("xbox-360");
 
