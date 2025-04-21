@@ -2,6 +2,7 @@
 
 public class Highscore.GamepadType8BitDo : GamepadType {
     public enum Model {
+        MICRO,
         SN30_PRO,
         PRO_2,
     }
@@ -13,12 +14,21 @@ public class Highscore.GamepadType8BitDo : GamepadType {
     }
 
     construct {
-        if (model == SN30_PRO) {
+        switch (model) {
+        case MICRO:
+            id = "8bitdo-micro";
+            name = _("8BitDo Micro");
+            break;
+        case SN30_PRO:
             id = "8bitdo-sn30-pro";
             name = _("8BitDo SN30 Pro");
-        } else {
+            break;
+        case PRO_2:
             id = "8bitdo-pro-2";
             name = _("8BitDo Pro 2");
+            break;
+        default:
+            assert_not_reached ();
         }
 
         set_dpad (_("D-Pad"));
@@ -28,8 +38,13 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         add_button (NORTH, _("X"), "x");
         add_button (WEST,  _("Y"), "y");
 
-        add_button (SELECT, _("Select"), "8bitdo-select");
-        add_button (START,  _("Start"),  "8bitdo-start");
+        if (model == MICRO) {
+            add_button (SELECT, _("Select"), "minus");
+            add_button (START,  _("Start"),  "plus");
+        } else {
+            add_button (SELECT, _("Select"), "8bitdo-select");
+            add_button (START,  _("Start"),  "8bitdo-start");
+        }
 
         add_button (L, _("L"), "l");
         add_button (R, _("R"), "r");
@@ -37,8 +52,10 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         add_trigger (LEFT,  _("L2"), "l2");
         add_trigger (RIGHT, _("R2"), "r2");
 
-        add_button (L3, _("L3"));
-        add_button (R3, _("R3"));
+        if (model != MICRO) {
+            add_button (L3, _("L3"));
+            add_button (R3, _("R3"));
+        }
 
         if (model == PRO_2) {
             add_button (L4, _("P2"), "p2");
@@ -47,13 +64,20 @@ public class Highscore.GamepadType8BitDo : GamepadType {
 
         add_button (HOME, _("8BitDo"), "home");
 
-        add_stick (LEFT,  _("Left Stick"));
-        add_stick (RIGHT, _("Right Stick"));
+        if (model != MICRO) {
+            add_stick (LEFT,  _("Left Stick"));
+            add_stick (RIGHT, _("Right Stick"));
+        }
 
         east_is_select = true;
         home_position = BOTTOM_RIGHT;
 
-        if (model == SN30_PRO)
+        if (model == MICRO) {
+            select_position = TOP_LEFT;
+            start_position = TOP_RIGHT;
+        }
+
+        if (model != PRO_2)
             has_digital_triggers = true;
     }
 }
