@@ -124,7 +124,7 @@ public class Highscore.Snapshot : Object {
 
     public void save_screenshot (Gdk.Texture texture) throws Error {
         var downloader = new Gdk.TextureDownloader (texture);
-        downloader.set_format (R8G8B8);
+        downloader.set_format (R8G8B8X8);
 
         size_t rowstride;
         var bytes = downloader.download_bytes (out rowstride);
@@ -132,7 +132,7 @@ public class Highscore.Snapshot : Object {
         var pixbuf = new Gdk.Pixbuf.from_data (
             bytes.get_data (),
             RGB,
-            false,
+            true,
             8,
             texture.get_width (),
             texture.get_height (),
