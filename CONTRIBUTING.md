@@ -270,7 +270,7 @@ plugins:
 The `clone-deps.sh` and `build-deps.sh` can be used to build the dependencies.
 The `clone-cores.sh` and `build-cores.sh` scripts do it automatically.
 
-paraLLEl-RSP and paraLLEl-RDP require manual syncing at the moment.
+The `sync-deps.sh` script can be used to sync dependencies.
 
 Set the `HIGHSCORE_M64P_FORCE_FALLBACK` environment variable to `1` when running
 Highscore to force the core to use fallback plugins even when paraLLEl ones can

@@ -65,6 +65,12 @@ git merge master
 cd ..
 echo
 
+echo 'Syncing Mupen64Plus...'
+cd mupen64plus-highscore
+./sync-deps.sh
+cd ..
+echo
+
 echo 'Syncing Nestopia...'
 cd nestopia
 git checkout master
