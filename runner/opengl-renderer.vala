@@ -8,7 +8,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     private SharedVideoBuffer buffer;
     private Dmabuf? dmabuf;
 
-    private Hs.GLProfile profile;
+    private Hs.GLAPI api;
     private int major_version;
     private int minor_version;
     private Hs.GLFlags flags;
@@ -25,13 +25,13 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
     public OpenGLRenderer (
         SharedVideoBuffer buffer,
-        Hs.GLProfile profile,
+        Hs.GLAPI api,
         int major_version,
         int minor_version,
         Hs.GLFlags flags
     ) {
         this.buffer = buffer;
-        this.profile = profile;
+        this.api = api;
         this.major_version = major_version;
         this.minor_version = minor_version;
         this.flags = flags;
@@ -43,12 +43,10 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         context.set_required_version (major_version, minor_version);
 
-        if (profile == ES)
-            context.allowed_apis = GLES;
+        if (api == GLES)
+            context.allowed_apis = Gdk.GLAPI.GLES;
         else
             context.allowed_apis = Gdk.GLAPI.GL;
-
-        context.set_forward_compatible (profile == LEGACY);
 
         context.realize ();
         context.make_current ();

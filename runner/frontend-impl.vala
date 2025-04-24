@@ -27,13 +27,13 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
     }
 
     public Hs.GLContext create_gl_context (
-        Hs.GLProfile profile,
+        Hs.GLAPI api,
         int major_version,
         int minor_version,
         Hs.GLFlags flags
     ) {
         var renderer = new OpenGLRenderer (
-            runner.video_buffer, profile, major_version, minor_version, flags
+            runner.video_buffer, api, major_version, minor_version, flags
         );
 
         renderer.set_dmabuf.connect (dmabuf => {
