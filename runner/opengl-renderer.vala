@@ -13,8 +13,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     private int minor_version;
     private Hs.GLFlags flags;
 
-    private SDL.Video.Window? window;
-    private SDL.Video.GL.Context? context;
+    private Gdk.GLContext context;
     private GLuint framebuffer;
     private GLuint texture;
     private GLuint renderbuffer;
@@ -39,51 +38,31 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public bool realize () throws Error {
-        SDL.Video.GL.ProfileType profile_type;
+        var display = Gdk.Display.get_default ();
+        context = display.create_gl_context ();
 
-        switch (profile) {
-            case CORE:
-                profile_type = CORE;
-                break;
-            case LEGACY:
-                profile_type = COMPATIBILITY;
-                break;
-            case ES:
-                profile_type = ES;
-                break;
-            default:
-                assert_not_reached ();
-        }
+        context.set_required_version (major_version, minor_version);
 
-        SDL.Video.GL.set_attribute (CONTEXT_PROFILE_MASK, profile_type);
-        SDL.Video.GL.set_attribute (CONTEXT_MAJOR_VERSION, major_version);
-        SDL.Video.GL.set_attribute (CONTEXT_MINOR_VERSION, minor_version);
+        if (profile == ES)
+            context.allowed_apis = GLES;
+        else
+            context.allowed_apis = Gdk.GLAPI.GL;
 
-        SDL.init_subsystem (SDL.InitFlag.VIDEO);
+        context.set_forward_compatible (profile == LEGACY);
 
-        width = 1;
-        height = 1;
+        context.realize ();
+        context.make_current ();
 
-        window = new SDL.Video.Window (
-            "Highscore OpenGL renderer",
-            0, 0, width, height,
-            SDL.Video.WindowFlags.OPENGL |
-            SDL.Video.WindowFlags.HIDDEN |
-            SDL.Video.WindowFlags.BORDERLESS
-        );
+        int major, minor;
+        context.get_version (out major, out minor);
 
-        context = SDL.Video.GL.Context.create (window);
-        SDL.Video.GL.make_current (window, context);
-
-        int version = Epoxy.gl_version ();
-
-        if (major_version * 10 + minor_version > version) {
+        if (major_version * 10 + minor_version > major * 10 + minor) {
             unrealize ();
 
             throw new Hs.GLContextError.INCOMPATIBLE_VERSION (
                 "Mismatching GL version: requested %d.%d, available %d.%d",
                 major_version, minor_version,
-                version / 10, version % 10
+                major, minor
             );
         }
 
@@ -98,8 +77,6 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         this.width = (int) width;
         this.height = (int) height;
-
-        window.set_size (this.width, this.height);
 
         glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
 
@@ -199,10 +176,9 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             framebuffer = 0;
         }
 
-        window.destroy ();
-        window = null;
         context = null;
-        SDL.quit_subsystem (SDL.InitFlag.VIDEO);
+        width = 0;
+        height = 0;
     }
 
     public uint get_default_framebuffer () {
@@ -210,7 +186,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void* get_proc_address (string name) {
-        return SDL.Video.GL.get_proc_address (name);
+        return EGL.eglGetProcAddress (name);
     }
 
     public void* acquire_framebuffer () {
@@ -234,9 +210,6 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void swap_buffers () {
-        if (window == null)
-            return;
-
         glFlush ();
 
         if (dmabuf != null || DIRECT_FB_ACCESS in flags) {
@@ -252,8 +225,6 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         }
 
         AtomicInt.set (ref invalidated, 1);
-
-        SDL.Video.GL.swap_window (window);
     }
 
     // Frontend functions

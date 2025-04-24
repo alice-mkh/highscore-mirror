@@ -36,9 +36,9 @@ runner_deps = [
   shared_deps,
   gio,
   gio_unix,
+  gtk,
   gmodule,
   pulse,
-  sdl,
   valac.find_library('posix'),
 ]
 
