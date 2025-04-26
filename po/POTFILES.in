@@ -43,6 +43,7 @@ src/input/gamepad/gamepad-map-stick-section.vala
 src/input/gamepad/gamepad-map-trigger-popover.vala
 src/input/gamepad/gamepad-mapping-preview.vala
 src/input/gamepad/gamepad-mapping-view.ui
+src/input/keyboard/keyboard-utils.vala
 src/input/rotary-direction.vala
 src/library/game-loader.vala
 src/library/library.vala
