@@ -223,19 +223,19 @@ vec4 hs_main() {
   vec3 sum = vec3(0.0);
 
   for (int i = 0; i < KERNEL_SIZE; i++) {
-    vec3 filter = vec3(luma_filter[i], vec2(chroma_filter[i]));
+    vec3 filters = vec3(luma_filter[i], vec2(chroma_filter[i]));
     vec2 offset = float(i - KERNEL_SIZE) * dx;
 
     vec3 tex = texture(u_source, v_texCoord + offset).xyz +
                texture(u_source, v_texCoord - offset).xyz;
 
-    signal += tex * filter;
-    sum += filter * 2.0;
+    signal += tex * filters;
+    sum += filters * 2.0;
   }
 
-  vec3 filter = vec3(luma_filter[KERNEL_SIZE], vec2(chroma_filter[KERNEL_SIZE]));
-  signal += texture(u_source, v_texCoord).xyz * filter;
-  sum += filter;
+  vec3 filters = vec3(luma_filter[KERNEL_SIZE], vec2(chroma_filter[KERNEL_SIZE]));
+  signal += texture(u_source, v_texCoord).xyz * filters;
+  sum += filters;
 
   signal /= sum;
 
