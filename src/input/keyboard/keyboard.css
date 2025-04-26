@@ -2,21 +2,21 @@ keyboard-mapping-preview {
   font-weight: bold;
 }
 
-keyboard-mapping-preview .keycap {
-  font-weight: 800;
-  color: white;
-  background: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
 keyboard-mapping-preview .pointer-icon {
   min-height: 32px;
   -gtk-icon-size: 24px;
 }
 
-.shortcut-mask-bin {
+keycap > mask-bin {
   border-radius: 6px;
+}
+
+keycap label {
+  font-weight: 800;
+  font-size: smaller;
+  padding: 2px 6px;
+  min-width: 20px;
+  min-height: 25px;
 }
 
 .keyboard-hint {
@@ -30,23 +30,18 @@ keyboard-mapping-preview .pointer-icon {
   border-spacing: 6px;
 }
 
-.keyboard-hint shortcut > label {
-  min-height: 0;
-  padding: 0 6px;
-}
-
-.keyboard-hint shortcut {
-  min-height: 24px;
-}
-
-.keyboard-hint mask-bin {
-  border-radius: 6px;
-}
-
 .keyboard-hint > box > label:dir(ltr) {
   margin-right: 3px;
 }
 
 .keyboard-hint > box > label:dir(rtl) {
   margin-right: 3px;
+}
+
+.keyboard-hint keycap {
+  min-height: 24px;
+}
+
+.keyboard-hint keycap label {
+  min-height: unset;
 }

@@ -136,8 +136,7 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     }
 
     private void add_control_with_qualifier (Control control, string? qualifier, PlatformKeyboardMapping mapping) {
-        var keycode = mapping.get_key_for_control (control.id, qualifier);
-        var key_name = KeyboardUtils.get_key_name (keycode);
+        int keycode = mapping.get_key_for_control (control.id, qualifier);
         string control_name;
 
         if (qualifier == null)
@@ -147,16 +146,12 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
 
         var box = new Gtk.Box (HORIZONTAL, 12);
 
-        var shortcut_label = new Gtk.ShortcutLabel (key_name);
-        var shortcut_mask = new MaskBin () {
-            child = shortcut_label,
-        };
-        shortcut_mask.add_css_class ("shortcut-mask-bin");
+        var keycap = new KeycapDisplay.from_keycode (keycode);
 
         var mapping_label = new IconLabel (control_name);
         mapping_label.add_css_class ("numeric");
 
-        box.append (shortcut_mask);
+        box.append (keycap);
         box.append (mapping_label);
 
         var section_box = sections[control.section.id];
