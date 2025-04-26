@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-21 17:27+0000\n"
-"PO-Revision-Date: 2025-04-22 15:54+0300\n"
+"POT-Creation-Date: 2025-04-26 15:07+0000\n"
+"PO-Revision-Date: 2025-04-26 22:07+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -20,7 +20,7 @@ msgstr ""
 "X-Generator: Lokalize 23.04.3\n"
 
 #: data/app.drey.Highscore.desktop.in.in:3
-#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
+#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:13
 #: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:68
 #: src/standalone-window.ui:6
 msgid "Highscore"
@@ -954,6 +954,59 @@ msgstr "Клацніть на елементі керування, щоб пер
 #: src/input/gamepad/gamepad-mapping-view.ui:77
 msgid "Connect the gamepad to remap controls"
 msgstr "З'єднайте ігровий пульт з комп'ютером, щоб перепризначити кнопки"
+
+#: src/input/keyboard/keyboard-utils.vala:35
+msgctxt "keyboard label"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/input/keyboard/keyboard-utils.vala:39
+msgctxt "keyboard label"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/input/keyboard/keyboard-utils.vala:43
+msgctxt "keyboard label"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/input/keyboard/keyboard-utils.vala:47
+msgctxt "keyboard label"
+msgid "Meta"
+msgstr "Meta"
+
+#: src/input/keyboard/keyboard-utils.vala:51
+msgctxt "keyboard label"
+msgid "Super"
+msgstr "Super"
+
+#: src/input/keyboard/keyboard-utils.vala:55
+msgctxt "keyboard label"
+msgid "Hyper"
+msgstr "Hyper"
+
+#: src/input/keyboard/keyboard-utils.vala:68
+#| msgid "L"
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "L"
+
+#: src/input/keyboard/keyboard-utils.vala:76
+#| msgid "R"
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "R"
+
+#: src/input/keyboard/keyboard-utils.vala:115
+msgctxt "keyboard label"
+msgid "Page Up"
+msgstr "Page Up"
+
+#: src/input/keyboard/keyboard-utils.vala:117
+#| msgid "Down"
+msgctxt "keyboard label"
+msgid "Page Down"
+msgstr "Page Down"
 
 #: src/library/game-loader.vala:136
 #, c-format
