@@ -1,5 +1,4 @@
-// Epoxy is used from gl.vapi, and without this file Meson
-// will complain about missing vapi, so provide one
+// This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Epoxy {
     [CCode (cheader_filename = "epoxy/egl.h")]
