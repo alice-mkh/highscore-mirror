@@ -4,17 +4,17 @@
 # (Credits extracted from the predecessor GNOME Games) 
 # Enrico Nicoletto <liverig@gmail.com>, 2016, 2020.
 # Juliano de Souza Camargo <julianosc@pm.me>, 2024.
-# Rafael Fontenelle <rafaelff@gnome.org>, 2021-2025.
 # Álvaro Burns <>, 2025.
+# Rafael Fontenelle <rafaelff@gnome.org>, 2021-2025.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-21 17:27+0000\n"
-"PO-Revision-Date: 2025-04-24 07:17-0300\n"
-"Last-Translator: Álvaro Burns <>\n"
-"Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
+"POT-Creation-Date: 2025-04-26 15:07+0000\n"
+"PO-Revision-Date: 2025-04-26 22:38-0300\n"
+"Last-Translator: Rafael Fontenelle <rafaelff@gnome.org>\n"
+"Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,7 +23,7 @@ msgstr ""
 "X-Generator: Gtranslator 48.0\n"
 
 #: data/app.drey.Highscore.desktop.in.in:3
-#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
+#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:13
 #: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:68
 #: src/standalone-window.ui:6
 msgid "Highscore"
@@ -956,6 +956,56 @@ msgstr "Clique nos controles para remapeá-los"
 #: src/input/gamepad/gamepad-mapping-view.ui:77
 msgid "Connect the gamepad to remap controls"
 msgstr "Conecte o gamepad para remapear os controles"
+
+#: src/input/keyboard/keyboard-utils.vala:35
+msgctxt "keyboard label"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/input/keyboard/keyboard-utils.vala:39
+msgctxt "keyboard label"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/input/keyboard/keyboard-utils.vala:43
+msgctxt "keyboard label"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/input/keyboard/keyboard-utils.vala:47
+msgctxt "keyboard label"
+msgid "Meta"
+msgstr "Meta"
+
+#: src/input/keyboard/keyboard-utils.vala:51
+msgctxt "keyboard label"
+msgid "Super"
+msgstr "Super"
+
+#: src/input/keyboard/keyboard-utils.vala:55
+msgctxt "keyboard label"
+msgid "Hyper"
+msgstr "Hyper"
+
+#: src/input/keyboard/keyboard-utils.vala:68
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "L"
+
+#: src/input/keyboard/keyboard-utils.vala:76
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "R"
+
+#: src/input/keyboard/keyboard-utils.vala:115
+msgctxt "keyboard label"
+msgid "Page Up"
+msgstr "Page Up"
+
+#: src/input/keyboard/keyboard-utils.vala:117
+msgctxt "keyboard label"
+msgid "Page Down"
+msgstr "Page Down"
 
 #: src/library/game-loader.vala:136
 #, c-format
