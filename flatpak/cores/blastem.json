@@ -3,7 +3,8 @@
     "buildsystem" : "meson",
     "subdir" : "highscore",
     "config-opts": [
-        "--optimization=2"
+        "--optimization=2",
+        "-Dnew_core=true"
     ],
     "sources" : [
         {
