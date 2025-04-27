@@ -405,7 +405,6 @@ highscore_deps = [
   sqlite,
   gl,
   valac.find_library('linux'),
-  valac.find_library('linux-ext', dirs: vapidir),
 ]
 
 resource_conf = configuration_data()
