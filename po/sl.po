@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-21 17:27+0000\n"
-"PO-Revision-Date: 2025-04-21 21:42+0200\n"
+"POT-Creation-Date: 2025-04-27 01:53+0000\n"
+"PO-Revision-Date: 2025-04-27 09:50+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -23,7 +23,7 @@ msgstr ""
 "X-Generator: Poedit 2.2.1\n"
 
 #: data/app.drey.Highscore.desktop.in.in:3
-#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
+#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:13
 #: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:68
 #: src/standalone-window.ui:6
 msgid "Highscore"
@@ -404,7 +404,7 @@ msgstr "_Zapri"
 msgid "Continue"
 msgstr "Nadaljuj"
 
-#: src/display/overlay-menu/overlay-menu-page-controls.ui:21
+#: src/display/overlay-menu/overlay-menu-page-controls.ui:24
 msgid "Controls can be viewed from menu at any time later"
 msgstr "Kontrolnike si lahko kadarkoli pozneje ogledate v meniju"
 
@@ -955,6 +955,56 @@ msgstr "Kliknite kontrolnike, da jih preslikate"
 #: src/input/gamepad/gamepad-mapping-view.ui:77
 msgid "Connect the gamepad to remap controls"
 msgstr "Priključite igralno konzolo za preslikavo kontrolnikov"
+
+#: src/input/keyboard/keyboard-utils.vala:35
+msgctxt "keyboard label"
+msgid "Shift"
+msgstr "Dvigalka"
+
+#: src/input/keyboard/keyboard-utils.vala:39
+msgctxt "keyboard label"
+msgid "Ctrl"
+msgstr "Krmilka"
+
+#: src/input/keyboard/keyboard-utils.vala:43
+msgctxt "keyboard label"
+msgid "Alt"
+msgstr "Izmenjalka"
+
+#: src/input/keyboard/keyboard-utils.vala:47
+msgctxt "keyboard label"
+msgid "Meta"
+msgstr "Meta"
+
+#: src/input/keyboard/keyboard-utils.vala:51
+msgctxt "keyboard label"
+msgid "Super"
+msgstr "Super"
+
+#: src/input/keyboard/keyboard-utils.vala:55
+msgctxt "keyboard label"
+msgid "Hyper"
+msgstr "Hiper"
+
+#: src/input/keyboard/keyboard-utils.vala:68
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "L"
+
+#: src/input/keyboard/keyboard-utils.vala:76
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "D"
+
+#: src/input/keyboard/keyboard-utils.vala:115
+msgctxt "keyboard label"
+msgid "Page Up"
+msgstr "Stran navzgor"
+
+#: src/input/keyboard/keyboard-utils.vala:117
+msgctxt "keyboard label"
+msgid "Page Down"
+msgstr "Stran navzdol"
 
 #: src/library/game-loader.vala:136
 #, c-format
