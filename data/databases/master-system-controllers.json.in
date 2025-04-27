@@ -1,5 +1,5 @@
 {
-    /* id -> "pad", phaser" */
+    /* id -> "phaser", "paddle" */
     "000099760160014F": "phaser", /* [BIOS] Hang-On & Safari Hunt (USA, Europe) (v2.4) */
     "FFFF125434700040": "phaser", /* Assault City (Europe) */
     "FFFF9F7434700040": "phaser", /* Assault City (Europe) (Light Phaser) */
@@ -15,5 +15,13 @@
     "2020FBD30651004F": "phaser", /* Rescue Mission (USA, Europe) */
     "20208A3A7250004F": "phaser", /* Shooting Gallery (USA, Europe) */
     "FFFF9D9910900040": "phaser", /* Space Gun (Europe) */
-    "FFFF90E8FFFFFF4F": "phaser"  /* Wanted (USA, Europe) */
+    "FFFF90E8FFFFFF4F": "phaser",  /* Wanted (USA, Europe) */
+
+    "FFFFCC037950004F": "paddle", /* Alex Kidd BMX Trial */
+    "4D57EB740451004C": "paddle", /* Galactic Protector */
+    "594D6A8E5913004F": "paddle", /* Megumi Rescue */
+    "FFFFF58403700040": "paddle", /* Out Run */
+    "1989435807800040": "paddle", /* Out Run 3-D */
+    "5713B63610700040": "paddle", /* Super Racing */
+    "FFFFB6EB0000004C": "paddle" /* Woody Pop - Shinjinrui no Block Kuzushi */
 }

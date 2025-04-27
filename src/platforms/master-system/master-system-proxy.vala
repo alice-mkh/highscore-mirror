@@ -4,5 +4,5 @@
 public interface Highscore.MasterSystem.Proxy : Object {
     public abstract async uint get_players () throws Error;
     public abstract async void set_enable_fm_audio (bool enable_fm_audio) throws Error;
-    public abstract async void set_enable_light_phaser (bool enable_light_phaser) throws Error;
+    public abstract async void set_accessory (Hs.MasterSystemAccessory accessory) throws Error;
 }

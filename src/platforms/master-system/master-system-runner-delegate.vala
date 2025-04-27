@@ -18,12 +18,22 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
         n_players = yield proxy.get_players ();
 
         var metadata = runner.game.metadata as Metadata;
+        var accessory = metadata.get_accessory ();
 
-        if (metadata.supports_light_phaser ()) {
-            runner.set_controller_type (0, "master-system-light-phaser");
-
-            yield proxy.set_enable_light_phaser (true);
+        switch (accessory) {
+            case NONE:
+                break;
+            case LIGHT_PHASER:
+                runner.set_controller_type (0, "master-system-light-phaser");
+                break;
+            case PADDLE:
+                runner.set_controller_type (0, "master-system-paddle");
+                break;
+            default:
+                assert_not_reached ();
         }
+
+        yield proxy.set_accessory (accessory);
     }
 
     public override async void before_reset (bool hard) throws Error {

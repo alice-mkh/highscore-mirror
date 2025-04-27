@@ -7,7 +7,7 @@
    viewBox="0 0 95.250003 201.08333"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
    sodipodi:docname="master-system.svg"
    xml:space="preserve"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
@@ -26,9 +26,9 @@
      inkscape:deskcolor="#999999"
      inkscape:document-units="px"
      showgrid="false"
-     inkscape:zoom="0.95290475"
-     inkscape:cx="-265.50398"
-     inkscape:cy="618.11005"
+     inkscape:zoom="1.137024"
+     inkscape:cx="204.48117"
+     inkscape:cy="319.69422"
      inkscape:current-layer="layer1"
      showguides="true"
      inkscape:clip-to-page="false"
@@ -884,9 +884,9 @@
        style="fill:#ffffff;fill-opacity:0.1;stroke:none;stroke-width:0.819779;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5"
        id="bottom-tall-portrait"
        width="95.25"
-       height="89.958359"
+       height="95.250015"
        x="-105.83334"
-       y="111.125"
+       y="105.83334"
        rx="0"
        ry="0" /><rect
        style="fill:#ffffff;fill-opacity:0.1;stroke:none;stroke-width:0.819775;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5"
@@ -894,11 +894,11 @@
        width="95.25"
        height="76.729164"
        x="-105.83334"
-       y="111.125"
+       y="105.83334"
        rx="0"
        ry="0" /><g
        id="dpad-portrait"
-       transform="matrix(0.62827822,0,0,0.630727,-102.19811,113.94704)"><rect
+       transform="matrix(0.62827822,0,0,0.630727,-102.19811,108.65537)"><rect
          style="fill:#000000;fill-opacity:0;stroke:none;stroke-width:0.917184;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect20-3"
          width="54.746181"
@@ -1029,7 +1029,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:24px;line-height:1.25;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect40);display:inline;stroke-width:1.51805"><tspan
            x="596.36133"
            y="242.87175"
-           id="tspan10">PAUSE</tspan></text></g><g
+           id="tspan1">PAUSE</tspan></text></g><g
        id="pause-wide"
        transform="matrix(0.65633335,0,0,0.66115386,-41.93573,127.18328)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.770685;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1052,7 +1052,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:24px;line-height:1.25;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect40-0);display:inline;stroke-width:1.51805"><tspan
            x="596.36133"
            y="242.87175"
-           id="tspan11">PAUSE</tspan></text></g><g
+           id="tspan2">PAUSE</tspan></text></g><g
        id="two"
        transform="matrix(0.73770102,0,0,0.73767603,214.71534,22.06095)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.721945;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1074,7 +1074,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect14);display:inline;stroke-width:1.38461"><tspan
            x="558"
            y="123.32324"
-           id="tspan12">2</tspan></text></g><g
+           id="tspan3">2</tspan></text></g><g
        id="one"
        transform="matrix(0.65633394,0,0,0.66115759,194.17275,41.287896)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1096,7 +1096,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:38.6174px;line-height:1.25;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect51);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="125.74603"
-           id="tspan13">1</tspan></text></g><g
+           id="tspan4">1</tspan></text></g><g
        id="two-wide"
        transform="matrix(0.73770102,0,0,0.73767603,8.3403687,145.0922)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.721945;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1118,7 +1118,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect14-5);display:inline;stroke-width:1.38461"><tspan
            x="558"
            y="123.32324"
-           id="tspan14">2</tspan></text></g><g
+           id="tspan5">2</tspan></text></g><g
        id="one-wide"
        transform="matrix(0.65633394,0,0,0.66115759,-12.202241,164.31904)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
@@ -1140,9 +1140,9 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:38.6174px;line-height:1.25;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect51-3);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="125.74603"
-           id="tspan15">1</tspan></text></g><g
+           id="tspan6">1</tspan></text></g><g
        id="two-portrait"
-       transform="matrix(0.73770102,0,0,0.73767603,-134.53465,113.3422)"><rect
+       transform="matrix(0.73770102,0,0,0.73767603,-134.53465,108.05053)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.721945;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect15"
          width="30.486036"
@@ -1162,9 +1162,9 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:36px;line-height:1.25;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect18);display:inline;stroke-width:1.38461"><tspan
            x="558"
            y="123.32324"
-           id="tspan16">2</tspan></text></g><g
+           id="tspan7">2</tspan></text></g><g
        id="one-portrait"
-       transform="matrix(0.65633394,0,0,0.66115759,-155.07726,132.56927)"><rect
+       transform="matrix(0.65633394,0,0,0.66115759,-155.07726,127.2776)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.808466;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect16"
          width="34.265461"
@@ -1184,9 +1184,9 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:38.6174px;line-height:1.25;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect19);display:inline;stroke-width:1.45415"><tspan
            x="558"
            y="125.74603"
-           id="tspan17">1</tspan></text></g><g
+           id="tspan8">1</tspan></text></g><g
        id="pause-portrait"
-       transform="matrix(0.65633335,0,0,0.66115386,-166.34659,120.56868)"><rect
+       transform="matrix(0.65633335,0,0,0.66115386,-166.34659,115.27701)"><rect
          style="opacity:1;fill:#000000;fill-opacity:0;stroke-width:0.770685;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
          id="rect32-5"
          width="40.31237"
@@ -1207,7 +1207,7 @@
          style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:24px;line-height:1.25;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans Ultra-Bold';letter-spacing:0px;word-spacing:0px;white-space:pre;shape-inside:url(#rect40-02);display:inline;stroke-width:1.51805"><tspan
            x="596.36133"
            y="242.87175"
-           id="tspan18">PAUSE</tspan></text></g><g
+           id="tspan9">PAUSE</tspan></text></g><g
        id="dpad-wide"
        transform="matrix(0.62827822,0,0,0.630727,3.635234,145.69704)"><rect
          style="fill:#000000;fill-opacity:0;stroke:none;stroke-width:0.917184;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0.5;stroke-opacity:0.5"
