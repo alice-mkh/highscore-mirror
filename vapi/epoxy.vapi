@@ -3,12 +3,6 @@
 
 namespace Epoxy {
     [CCode (cheader_filename = "epoxy/egl.h")]
-    public bool has_egl_extension (EGL.EGLDisplay dpy, string extension);
-
-    [CCode (cheader_filename = "epoxy/egl.h")]
-    public int egl_version (EGL.EGLDisplay dpy);
-
-    [CCode (cheader_filename = "epoxy/egl.h")]
     public bool has_egl ();
 
     [CCode (cheader_filename = "epoxy/gl.h")]

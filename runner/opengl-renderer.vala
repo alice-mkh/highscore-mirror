@@ -184,7 +184,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void* get_proc_address (string name) {
-        return EGL.eglGetProcAddress (name);
+        return EGL.get_proc_address (name);
     }
 
     public void* acquire_framebuffer () {

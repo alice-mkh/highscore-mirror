@@ -1,7 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 using GL;
-using EGL;
 
 public errordomain Highscore.DmabufError {
     UNAVAILABLE,
@@ -95,20 +94,20 @@ public class Highscore.Dmabuf : Object, FileDescriptorBased {
         GLuint texture,
         out GLint width,
         out GLint height,
-        out EGLint fourcc,
-        out EGLuint64KHR modifier,
-        out EGLint offset,
-        out EGLint stride,
+        out int fourcc,
+        out uint64 modifier,
+        out int offset,
+        out int stride,
         out int fd
     );
 #else
     private static extern GLuint import_dmabuf (
         GLint width,
         GLint height,
-        EGLint fourcc,
-        EGLuint64KHR modifier,
-        EGLint offset,
-        EGLint stride,
+        uint fourcc,
+        uint64 modifier,
+        int offset,
+        int stride,
         uint fd
     );
 #endif
