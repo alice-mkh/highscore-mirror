@@ -853,6 +853,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (next_history_frame != null)
                 recreate_frame_framebuffers (next_history_frame, screens);
 
+            if (blending_changed && interframe_blending) {
+                foreach (var frame in frame_history) {
+                    if (frame == null)
+                        continue;
+
+                    recreate_frame_framebuffers (frame, screens);
+                }
+            }
+
             attach_buffers ();
 
             framebuffers_recreated = true;
