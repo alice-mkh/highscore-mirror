@@ -1,9 +1,10 @@
 filters = [
   'aann',
   'bicubic',
+  'composite',
+  'crt-cyclon',
   'lcd-monochrome',
   'nearest',
-  'composite',
   'shared',
   'xbrz',
 ]
