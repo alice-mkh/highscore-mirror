@@ -111,6 +111,27 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             set_n_screens (n, blending);
         }
 
+        public bool size_equal (FrameData other_frame) {
+            if (texture.width != other_frame.texture.width)
+                return false;
+
+            if (texture.height != other_frame.texture.height)
+                return false;
+
+            if (framebuffers.length != other_frame.framebuffers.length)
+                return false;
+
+            for (int i = 0; i < framebuffers.length; i++) {
+                var f1 = framebuffers[i];
+                var f2 = other_frame.framebuffers[i];
+
+                if (f1.width != f2.width || f1.height != f2.height)
+                    return false;
+            }
+
+            return true;
+        }
+
         public void set_n_screens (int n, bool blending) {
             if (n > framebuffers.length) {
                 for (int i = framebuffers.length; i < n; i++)
@@ -585,6 +606,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     frame_history[i] = frame_history[i - 1];
 
                 frame_history[0] = current_frame;
+
+                if (last_frame != null &&
+                    current_frame != null &&
+                    !last_frame.size_equal (current_frame)) {
+                    recreate_frame_framebuffers (last_frame, screens);
+                    attach_buffers ();
+                }
+
                 current_frame = last_frame;
             }
 
@@ -624,6 +653,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             }
 
             if (enable_frame_history && frame_history.length > 0) {
+                if (last_frame != null &&
+                    next_history_frame != null &&
+                    !last_frame.size_equal (next_history_frame)) {
+                    recreate_frame_framebuffers (last_frame, screens);
+                    attach_buffers ();
+                }
+
                 frame_history[0] = next_history_frame;
                 next_history_frame = last_frame;
 
@@ -816,13 +852,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             if (next_history_frame != null)
                 recreate_frame_framebuffers (next_history_frame, screens);
-
-            foreach (var frame in frame_history) {
-                if (frame == null)
-                    continue;
-
-                recreate_frame_framebuffers (frame, screens);
-            }
 
             attach_buffers ();
 
