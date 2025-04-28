@@ -17,7 +17,7 @@ Vertex=composite-pass1.vs
 Fragment=composite-pass1.fs
 Uniform PAL=true
 Uniform Mode=4
-Uniform SimulateCrosstalk=true
+Uniform SimulateCrosstalk=false
 Uniform Gamma=1.0
 
 [Pass 2]
