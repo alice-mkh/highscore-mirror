@@ -75,7 +75,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://gitlab.freedesktop.org/agx/feedbackd.git",
+                    "url" : "https://github.com/agx/feedbackd",
                     "branch" : "main"
                 }
             ]
