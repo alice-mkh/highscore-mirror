@@ -171,13 +171,13 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         bool is_gbc = model == GAME_BOY_COLOR;
         bool is_gba = model == GAME_BOY_ADVANCE;
 
-        if (is_sgb && sgb_border)
-            return new CRTScreenType (NTSC, SUPER_NES);
+        if (is_sgb)
+            return new CRTScreenType (NTSC, SUPER_GAME_BOY);
 
         if (is_gba)
             return new LCDScreenType (GAME_BOY_ADVANCE);
 
-        if (is_gbc || is_sgb)
+        if (is_gbc)
             return new LCDScreenType (GAME_BOY_COLOR);
 
         if (palette == "grayscale" || palette == "dmg")

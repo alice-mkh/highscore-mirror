@@ -13,7 +13,6 @@ Height=100%
 Filter=nearest
 Format=rgba16f
 Modulo=2
-Vertex=composite-pass1.vs
 Fragment=composite-pass1.fs
 Uniform PAL=true
 Uniform Mode=3

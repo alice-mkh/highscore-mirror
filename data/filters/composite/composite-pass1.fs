@@ -22,8 +22,6 @@ uniform bool PAL;
 
 #define PAL_PHASE_ERROR (PI / 8.0)
 
-in float auto_res;
-
 const mat3 yiq_mat = mat3(
   0.2989,  0.5870,  0.1140,
   0.5959, -0.2744, -0.3216,
@@ -44,7 +42,7 @@ vec3 rotate_hue(vec3 yuv, float angle) {
   return yuv * rotate_mat;
 }
 
-float get_mod_phase(vec2 uv) {
+float get_mod_phase(vec2 uv, float auto_res) {
   vec2 pix_no = uv * u_originalSize.xy * vec2(auto_res, 1.0);
 
   float field, line;
@@ -159,7 +157,7 @@ float alternate_phase(vec2 uv, float phase) {
     return phase + PAL_PHASE_ERROR + PI * mod(line, 2.0);
 }
 
-vec3 get_color(vec2 uv) {
+vec3 get_color(vec2 uv, float auto_res) {
   vec3 rgb = texture(u_source, uv).rgb;
   rgb = pow(rgb, vec3(Gamma));
 
@@ -169,7 +167,7 @@ vec3 get_color(vec2 uv) {
     col = rotate_hue(col, 33.0 * PI / 180.0);
 
   float phase1, phase2;
-  phase1 = phase2 = get_mod_phase(uv);
+  phase1 = phase2 = get_mod_phase(uv, auto_res);
 
   if (PAL)
     phase2 = alternate_phase(uv, phase2);
@@ -195,13 +193,22 @@ vec3 get_color(vec2 uv) {
 }
 
 vec4 hs_main() {
-  vec3 col = get_color(v_texCoord);
+  float auto_res;
+
+  if (u_originalSize.x < 200.0 && Mode != MODE_SUPER_NES)
+    auto_res = 2.0;
+  else if (u_originalSize.x > 450.0)
+    auto_res = 0.5;
+  else
+    auto_res = 1.0;
+
+  vec3 col = get_color(v_texCoord, auto_res);
 
   if (PAL) {
     // Delay-line technique - remove Hanover bars by averaging chroma from
     // the current line and the one above, at the cost of reduced vertical
     // color resolution
-    vec3 col2 = get_color(v_texCoord - vec2(0.0, u_sourceSize.w));
+    vec3 col2 = get_color(v_texCoord - vec2(0.0, u_sourceSize.w), auto_res);
     col.yz = mix(col.yz, col2.yz, 0.5);
   }
 
