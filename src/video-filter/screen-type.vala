@@ -88,7 +88,6 @@ public class Highscore.CRTScreenType : ScreenType {
         ATARI_7800,
         NES,
         SUPER_NES,
-        SUPER_GAME_BOY,
         SEGA_8BIT,
         MEGA_DRIVE,
         SEGA_SATURN,

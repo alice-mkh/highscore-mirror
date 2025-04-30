@@ -172,7 +172,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         bool is_gba = model == GAME_BOY_ADVANCE;
 
         if (is_sgb)
-            return new CRTScreenType (NTSC, SUPER_GAME_BOY);
+            return new CRTScreenType (NTSC, SUPER_NES);
 
         if (is_gba)
             return new LCDScreenType (GAME_BOY_ADVANCE);
