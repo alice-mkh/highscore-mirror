@@ -132,9 +132,6 @@ public class Highscore.CRTScreenType : ScreenType {
             case SUPER_NES:
                 variant_name = "super-nes";
                 break;
-            case SUPER_GAME_BOY:
-                variant_name = "super-game-boy";
-                break;
             case SEGA_8BIT:
                 variant_name = "sega-8bit";
                 break;
