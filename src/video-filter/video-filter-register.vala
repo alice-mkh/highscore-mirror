@@ -114,7 +114,7 @@ public class Highscore.VideoFilterRegister : Object {
 
     public VideoFilterDescription[] get_unique_internal_filters () {
         var all_filters = get_internal_filters ();
-        VideoFilterDescription[] ret = {};
+        var result = new Gee.ArrayList<VideoFilterDescription> ();
 
         var names = new GenericSet<string> (str_hash, str_equal);
 
@@ -128,10 +128,12 @@ public class Highscore.VideoFilterRegister : Object {
                 names.add (name);
             }
 
-            ret += filter;
+            result.add (filter);
         }
 
-        return ret;
+        result.sort (VideoFilterDescription.compare_internal);
+
+        return result.to_array ();
     }
 
     public VideoFilterDescription[] get_user_filters () {

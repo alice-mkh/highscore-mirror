@@ -696,4 +696,11 @@ public class Highscore.VideoFilterDescription : Object {
     public static int compare (VideoFilterDescription a, VideoFilterDescription b) {
         return a.display_name.collate (b.display_name);
     }
+
+    public static int compare_internal (VideoFilterDescription a, VideoFilterDescription b) {
+        var a_name = a.internal_name ?? a.display_name;
+        var b_name = b.internal_name ?? b.display_name;
+
+        return a_name.collate (b_name);
+    }
 }
