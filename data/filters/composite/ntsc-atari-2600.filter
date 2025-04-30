@@ -8,14 +8,14 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/
 Passes=3
 
 [Pass 1]
-Width=1280px
+Width=200%
 Height=100%
 Filter=nearest
 
 [Pass 2]
-Width=100%
+Width=400%
 Height=100%
-Filter=linear
+Filter=nearest
 Format=rgba16f
 Modulo=2
 Fragment=composite-pass1.fs
