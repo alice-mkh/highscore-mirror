@@ -43,15 +43,15 @@ vec3 rotate_hue(vec3 yuv, float angle) {
 }
 
 float get_mod_phase(vec2 uv, float auto_res) {
-  vec2 pix_no = uv * u_originalSize.xy * vec2(auto_res, 1.0);
+  vec2 pix_no = uv * u_sourceSize.xy * vec2(auto_res, 1.0);
 
   float field, line;
 
-  if (u_originalSize.y > 360.0) {
+  if (u_sourceSize.y > 360.0) {
     // Switch field and restart line count for the bottom half when interlaced
     if (uv.y > 0.5) {
       field = u_phase == 1 ? 0.0 : 1.0;
-      line = pix_no.y - u_originalSize.y * 0.5;
+      line = pix_no.y - u_sourceSize.y * 0.5;
     } else {
       field = float(u_phase);
       line = pix_no.y;
@@ -77,7 +77,7 @@ float get_mod_phase(vec2 uv, float auto_res) {
       chroma_phase = PI / 2.0;
     }
   } else if (Mode == MODE_MEGA_DRIVE) {
-    if (u_originalSize.x > 288.0) {
+    if (u_sourceSize.x > 288.0) {
       // 320px mode
       if (PAL) {
         chroma_mod_freq = 16.0 * PI / 12.0;
@@ -132,14 +132,14 @@ float get_mod_phase(vec2 uv, float auto_res) {
 }
 
 float alternate_phase(vec2 uv, float phase) {
-  float y = uv.y * u_originalSize.y;
+  float y = uv.y * u_sourceSize.y;
   float field, line;
 
-  if (u_originalSize.y > 360.0) {
+  if (u_sourceSize.y > 360.0) {
     // Switch field and restart line count for the bottom half when interlaced
     if (uv.y > 0.5) {
       field = u_phase == 1 ? 0.0 : 1.0;
-      line = y - u_originalSize.y * 0.5;
+      line = y - u_sourceSize.y * 0.5;
     } else {
       field = float(u_phase);
       line = y;
@@ -195,9 +195,7 @@ vec3 get_color(vec2 uv, float auto_res) {
 vec4 hs_main() {
   float auto_res;
 
-  if (u_originalSize.x < 200.0 && Mode != MODE_SUPER_NES)
-    auto_res = 2.0;
-  else if (u_originalSize.x > 450.0)
+  if (u_sourceSize.x > 450.0)
     auto_res = 0.5;
   else
     auto_res = 1.0;
