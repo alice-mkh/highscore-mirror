@@ -73,3 +73,9 @@ print()
 
 for i in range(0, KERNEL_SIZE + 1):
     print('  chroma_filter[{}] = {:9f};'.format(i, chroma_tap(i, KERNEL_SIZE, 0.0)))
+
+print()
+
+for i in range(0, KERNEL_SIZE + 1):
+    print('  rgb_filter[{}] = {:9f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.5, 0.1, 0.2)))
+
