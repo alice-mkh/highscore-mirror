@@ -1,29 +1,27 @@
 [Metadata]
-Name=PAL (Sega Saturn)
+Name=RGB
 Internal=true
-InternalName=Composite Video
+InternalName=Analog Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
-LicensePath=composite.license
+LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
-Passes=2
+Passes=3
 
 [Pass 1]
-Width=1920px
+Width=400%
 Height=100%
 Filter=nearest
-Format=rgba16f
-Modulo=2
-Fragment=composite-pass1.fs
-Uniform PAL=true
-Uniform Mode=4
-Uniform SimulateCrosstalk=false
-Uniform Gamma=0.75
 
 [Pass 2]
+Width=1280px
+Height=100%
+Filter=linear
+Fragment=rgb-pass1.fs
+Uniform Gamma=0.75
+
+[Pass 3]
 Width=50%
 Height=100%
 Filter=linear
-Fragment=composite-pass2.fs
-Uniform PAL=true
+Fragment=rgb-pass2.fs
 Uniform Gamma=0.75
-Uniform Blurry=true

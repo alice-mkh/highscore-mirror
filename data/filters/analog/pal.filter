@@ -1,27 +1,29 @@
 [Metadata]
-Name=RGB
+Name=PAL
 Internal=true
-InternalName=Composite Video
+InternalName=Analog Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
-LicensePath=composite.license
+LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
-Passes=3
+Passes=2
 
 [Pass 1]
-Width=400%
+Width=1920px
 Height=100%
 Filter=nearest
-
-[Pass 2]
-Width=1280px
-Height=100%
-Filter=linear
-Fragment=rgb-pass1.fs
+Format=rgba16f
+Modulo=2
+Fragment=composite-pass1.fs
+Uniform PAL=true
+Uniform Mode=6
+Uniform SimulateCrosstalk=false
 Uniform Gamma=0.75
 
-[Pass 3]
+[Pass 2]
 Width=50%
 Height=100%
 Filter=linear
-Fragment=rgb-pass2.fs
+Fragment=composite-pass2.fs
+Uniform PAL=true
 Uniform Gamma=0.75
+Uniform Blurry=false

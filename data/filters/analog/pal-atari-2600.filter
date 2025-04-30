@@ -1,29 +1,34 @@
 [Metadata]
-Name=NTSC (Sega Saturn)
+Name=PAL (Atari 2600)
 Internal=true
-InternalName=Composite Video
+InternalName=Analog Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
-LicensePath=composite.license
+LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
-Passes=2
+Passes=3
 
 [Pass 1]
-Width=1280px
+Width=200%
 Height=100%
-Filter=linear
+Filter=nearest
+
+[Pass 2]
+Width=600%
+Height=100%
+Filter=nearest
 Format=rgba16f
 Modulo=2
 Fragment=composite-pass1.fs
-Uniform PAL=false
-Uniform Mode=4
-Uniform SimulateCrosstalk=true
+Uniform PAL=true
+Uniform Mode=1
+Uniform SimulateCrosstalk=false
 Uniform Gamma=0.75
 
-[Pass 2]
+[Pass 3]
 Width=50%
 Height=100%
 Filter=linear
 Fragment=composite-pass2.fs
-Uniform PAL=false
+Uniform PAL=true
 Uniform Gamma=0.75
 Uniform Blurry=true

@@ -1,7 +1,7 @@
 filters = [
   'aann',
+  'analog',
   'bicubic',
-  'composite',
   'crt-cyclon',
   'lcd-monochrome',
   'nearest',

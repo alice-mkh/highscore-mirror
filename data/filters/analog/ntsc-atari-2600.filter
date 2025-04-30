@@ -1,25 +1,30 @@
 [Metadata]
-Name=NTSC (Atari 7800)
+Name=NTSC (Atari 2600)
 Internal=true
-InternalName=Composite Video
+InternalName=Analog Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
-LicensePath=composite.license
+LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
-Passes=2
+Passes=3
 
 [Pass 1]
-Width=1280px
+Width=200%
 Height=100%
-Filter=linear
+Filter=nearest
+
+[Pass 2]
+Width=400%
+Height=100%
+Filter=nearest
 Format=rgba16f
 Modulo=2
 Fragment=composite-pass1.fs
 Uniform PAL=false
 Uniform Mode=1
-Uniform SimulateCrosstalk=true
+Uniform SimulateCrosstalk=false
 Uniform Gamma=0.75
 
-[Pass 2]
+[Pass 3]
 Width=50%
 Height=100%
 Filter=linear

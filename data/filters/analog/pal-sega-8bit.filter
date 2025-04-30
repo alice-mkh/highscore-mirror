@@ -1,21 +1,21 @@
 [Metadata]
-Name=PAL (Mega Drive)
+Name=PAL (Sega 8-bit)
 Internal=true
-InternalName=Composite Video
+InternalName=Analog Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
-LicensePath=composite.license
+LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Passes=2
 
 [Pass 1]
-Width=600%
+Width=1920px
 Height=100%
 Filter=nearest
 Format=rgba16f
 Modulo=2
 Fragment=composite-pass1.fs
 Uniform PAL=true
-Uniform Mode=3
+Uniform Mode=2
 Uniform SimulateCrosstalk=false
 Uniform Gamma=0.75
 
@@ -26,4 +26,4 @@ Filter=linear
 Fragment=composite-pass2.fs
 Uniform PAL=true
 Uniform Gamma=0.75
-Uniform Blurry=true
+Uniform Blurry=false

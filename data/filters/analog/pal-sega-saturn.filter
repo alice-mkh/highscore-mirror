@@ -1,22 +1,22 @@
 [Metadata]
-Name=NTSC (Mega Drive)
+Name=PAL (Sega Saturn)
 Internal=true
-InternalName=Composite Video
+InternalName=Analog Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
-LicensePath=composite.license
+LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Passes=2
 
 [Pass 1]
-Width=400%
+Width=1920px
 Height=100%
-Filter=linear
+Filter=nearest
 Format=rgba16f
 Modulo=2
 Fragment=composite-pass1.fs
-Uniform PAL=false
-Uniform Mode=3
-Uniform SimulateCrosstalk=true
+Uniform PAL=true
+Uniform Mode=4
+Uniform SimulateCrosstalk=false
 Uniform Gamma=0.75
 
 [Pass 2]
@@ -24,6 +24,6 @@ Width=50%
 Height=100%
 Filter=linear
 Fragment=composite-pass2.fs
-Uniform PAL=false
+Uniform PAL=true
 Uniform Gamma=0.75
 Uniform Blurry=true

@@ -1,21 +1,22 @@
 [Metadata]
-Name=PAL (Sega 8-bit)
+Name=NTSC (NES)
 Internal=true
-InternalName=Composite Video
+InternalName=Analog Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
-LicensePath=composite.license
+LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Passes=2
 
 [Pass 1]
-Width=1920px
+Width=500%
 Height=100%
+MaxWidth=1280px
 Filter=nearest
 Format=rgba16f
 Modulo=2
 Fragment=composite-pass1.fs
-Uniform PAL=true
-Uniform Mode=2
+Uniform PAL=false
+Uniform Mode=5
 Uniform SimulateCrosstalk=false
 Uniform Gamma=0.75
 
@@ -24,6 +25,6 @@ Width=50%
 Height=100%
 Filter=linear
 Fragment=composite-pass2.fs
-Uniform PAL=true
+Uniform PAL=false
 Uniform Gamma=0.75
 Uniform Blurry=false
