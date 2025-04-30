@@ -15,8 +15,7 @@ uniform bool PAL;
 #define MODE_MEGA_DRIVE 3
 #define MODE_SEGA_SATURN 4
 #define MODE_NES 5
-#define MODE_SUPER_NES 6
-#define MODE_OTHER 7
+#define MODE_OTHER 6
 
 #define ARTIFACTING 0.5
 
@@ -109,14 +108,6 @@ float get_mod_phase(vec2 uv, float auto_res) {
     } else {
       chroma_mod_freq = 4.0 * PI / 3.0;
       chroma_phase = 2.0 * PI / 3.0 * mod(line + field, 3.0);
-    }
-  } else if (Mode == MODE_SUPER_NES) {
-    if (PAL) {
-      chroma_mod_freq = 5.0 * PI / 3.0;
-      chroma_phase = PI / 3.0 * mod(line, 6.0);
-    } else {
-      chroma_mod_freq = 4.0 * PI / 3.0;
-      chroma_phase = 2.0 * PI / 3.0 * mod(line, 3.0);
     }
   } else { // PC Engine, Nintendo 64, PlayStation
     if (PAL) {

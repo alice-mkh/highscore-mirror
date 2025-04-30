@@ -87,7 +87,6 @@ public class Highscore.CRTScreenType : ScreenType {
         ATARI_2600,
         ATARI_7800,
         NES,
-        SUPER_NES,
         SEGA_8BIT,
         MEGA_DRIVE,
         SEGA_SATURN,
@@ -128,9 +127,6 @@ public class Highscore.CRTScreenType : ScreenType {
                 break;
             case NES:
                 variant_name = "nes";
-                break;
-            case SUPER_NES:
-                variant_name = "super-nes";
                 break;
             case SEGA_8BIT:
                 variant_name = "sega-8bit";
