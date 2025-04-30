@@ -174,7 +174,7 @@ public class Highscore.CRTScreenType : ScreenType {
         // Adapted from CRT-Cyclon shader
         // See warp() in data/filters/shared/crt-cyclon/crt-cyclon.fs
         const float TV_ASPECT_RATIO = 4.0f / 3.0f;
-        const float WARP_X = 0;
+        const float WARP_X = 0.01f;
         const float WARP_Y = 0.02f;
 
         Graphene.Vec2 coords = {}, vec = {}, letterboxing = {};
