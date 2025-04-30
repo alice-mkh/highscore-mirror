@@ -261,6 +261,11 @@ public class Highscore.VideoFilter : Object {
                         break;
                 }
 
+                if (desc.min_width >= 0)
+                    width = float.max (width, desc.min_width);
+                if (desc.max_width >= 0)
+                    width = float.min (width, desc.max_width);
+
                 switch (desc.height_type) {
                     case FILL:
                         height = screen_sizes[i].viewport_height;
@@ -272,6 +277,11 @@ public class Highscore.VideoFilter : Object {
                         height = desc.height;
                         break;
                 }
+
+                if (desc.min_height >= 0)
+                    height = float.max (height, desc.min_height);
+                if (desc.max_height >= 0)
+                    height = float.min (height, desc.max_height);
 
                 int prev_output_width = screen.output_width;
                 int prev_output_height = screen.output_height;

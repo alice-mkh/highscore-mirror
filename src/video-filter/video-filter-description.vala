@@ -19,6 +19,7 @@ public errordomain Highscore.VideoFilterError {
 
 public class Highscore.VideoFilterDescription : Object {
     private static Regex? dimension_regex = null;
+    private static Regex? dimension_px_regex = null;
     private static Regex? vec2_regex = null;
     private static Regex? vec3_regex = null;
     private static Regex? vec4_regex = null;
@@ -47,8 +48,12 @@ public class Highscore.VideoFilterDescription : Object {
         string? name;
         VideoFilterDimensionType width_type;
         float width;
+        int min_width;
+        int max_width;
         VideoFilterDimensionType height_type;
         float height;
+        int min_height;
+        int max_height;
         GLFilterMode filter_mode;
         GLWrapMode wrap_mode;
         GLInternalTextureFormat format;
@@ -154,6 +159,30 @@ public class Highscore.VideoFilterDescription : Object {
 
             for (int i = 0; i < n_passes; i++) {
                 var pass = try_parse_pass (dir, keyfile, i);
+
+                if ((pass.min_width >= 0 || pass.max_width >= 0) && pass.width_type != PERCENTAGE) {
+                    throw new VideoFilterError.INVALID_DIMENSION (
+                        "MinWidth and MaxWidth can only be used with percentage widths"
+                    );
+                }
+
+                if ((pass.min_height >= 0 || pass.max_height >= 0) && pass.height_type != PERCENTAGE) {
+                    throw new VideoFilterError.INVALID_DIMENSION (
+                        "MinHeight and MaxHeight can only be used with percentage heights"
+                    );
+                }
+
+                if (pass.min_width >= 0 && pass.max_width >= 0 && pass.min_width > pass.max_width) {
+                    throw new VideoFilterError.INVALID_DIMENSION (
+                        "MinWidth cannot be smaller than MaxWidth"
+                    );
+                }
+
+                if (pass.min_height >= 0 && pass.max_height >= 0 && pass.min_height > pass.max_height) {
+                    throw new VideoFilterError.INVALID_DIMENSION (
+                        "MinHeight cannot be smaller than MaxHeight"
+                    );
+                }
 
                 if (pass.name != null) {
                     if (pass.name in pass_names) {
@@ -280,12 +309,40 @@ public class Highscore.VideoFilterDescription : Object {
             ret.width_type = FILL;
         }
 
+        if (keyfile.has_key (group_name, "MinWidth")) {
+            string min_width_str = keyfile.get_string (group_name, "MinWidth");
+            ret.min_width = parse_dimension_px (min_width_str);
+        } else {
+            ret.min_width = -1;
+        }
+
+        if (keyfile.has_key (group_name, "MaxWidth")) {
+            string max_width_str = keyfile.get_string (group_name, "MaxWidth");
+            ret.max_width = parse_dimension_px (max_width_str);
+        } else {
+            ret.max_width = -1;
+        }
+
         if (keyfile.has_key (group_name, "Height")) {
             string height_str = keyfile.get_string (group_name, "Height");
             ret.height = parse_dimension (height_str, out ret.height_type);
         } else {
             ret.height = -1;
             ret.height_type = FILL;
+        }
+
+        if (keyfile.has_key (group_name, "MinHeight")) {
+            string min_height_str = keyfile.get_string (group_name, "MinHeight");
+            ret.min_height = parse_dimension_px (min_height_str);
+        } else {
+            ret.min_height = -1;
+        }
+
+        if (keyfile.has_key (group_name, "MaxHeight")) {
+            string max_height_str = keyfile.get_string (group_name, "MaxHeight");
+            ret.max_height = parse_dimension_px (max_height_str);
+        } else {
+            ret.max_height = -1;
         }
 
         if (keyfile.has_key (group_name, "Filter")) {
@@ -466,6 +523,31 @@ public class Highscore.VideoFilterDescription : Object {
 
         if (dimension_type == PERCENTAGE)
             return value / 100.0f;
+
+        return value;
+    }
+
+    private int parse_dimension_px (string dimension_str) throws VideoFilterError {
+        int value = 0;
+
+        if (dimension_px_regex == null) {
+            try {
+                dimension_px_regex = new Regex ("^([0-9]+)px$");
+            } catch (Error e) {
+                error ("Invalid regex: %s", e.message);
+            }
+        }
+
+        MatchInfo info;
+        if (dimension_px_regex.match (dimension_str, 0, out info)) {
+            string value_str = info.fetch (1);
+
+            value = int.parse (value_str);
+        } else {
+            throw new VideoFilterError.INVALID_DIMENSION (
+                "Invalid dimension: %s", dimension_str
+            );
+        }
 
         return value;
     }
