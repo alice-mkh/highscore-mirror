@@ -22,7 +22,7 @@ Fragment=composite-pass1.fs
 Uniform PAL=false
 Uniform Mode=1
 Uniform SimulateCrosstalk=false
-Uniform Gamma=1.0
+Uniform Gamma=0.75
 
 [Pass 3]
 Width=50%
@@ -30,5 +30,5 @@ Height=100%
 Filter=linear
 Fragment=composite-pass2.fs
 Uniform PAL=false
-Uniform Gamma=1.0
+Uniform Gamma=0.75
 Uniform Blurry=true
