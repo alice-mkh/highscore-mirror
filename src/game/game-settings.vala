@@ -22,28 +22,47 @@ public class Highscore.GameSettings : Object {
 
     public bool load_state_on_startup_modified { get; private set; }
 
-    public string video_filter {
+    public string console_video_filter {
         owned get {
-            var local = local_video_filter;
+            var local = local_console_video_filter;
             if (local != "")
                 return local;
 
-            return settings.get_string ("video-filter");
+            return settings.get_string ("console-video-filter");
         }
     }
 
-    public string local_video_filter {
+    public string local_console_video_filter {
         owned get {
-            return game_settings.get_string ("video-filter");
+            return game_settings.get_string ("console-video-filter");
         }
         set {
-            game_settings.set_string ("video-filter", value);
+            game_settings.set_string ("console-video-filter", value);
         }
     }
 
-    public bool is_accurate_filter {
+    public string handheld_video_filter {
+        owned get {
+            var local = local_handheld_video_filter;
+            if (local != "")
+                return local;
+
+            return settings.get_string ("handheld-video-filter");
+        }
+    }
+
+    public string local_handheld_video_filter {
+        owned get {
+            return game_settings.get_string ("handheld-video-filter");
+        }
+        set {
+            game_settings.set_string ("handheld-video-filter", value);
+        }
+    }
+
+    public bool is_lcd_filter {
         get {
-            return video_filter == "accurate";
+            return handheld_video_filter == "lcd";
         }
     }
 
@@ -90,15 +109,18 @@ public class Highscore.GameSettings : Object {
         );
 
         settings.changed["load-state-on-startup"].connect (update_load_state_on_startup);
-        settings.changed["video-filter"].connect (update_video_filter);
+        settings.changed["console-video-filter"].connect (update_console_video_filter);
+        settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
         settings.changed["interframe-blending"].connect (update_interframe_blending);
 
         game_settings.changed["load-state-on-startup"].connect (update_load_state_on_startup);
-        game_settings.changed["video-filter"].connect (update_video_filter);
+        game_settings.changed["console-video-filter"].connect (update_console_video_filter);
+        game_settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
         game_settings.changed["interframe-blending"].connect (update_interframe_blending);
 
         update_load_state_on_startup ();
-        update_video_filter ();
+        update_console_video_filter ();
+        update_handheld_video_filter ();
         update_interframe_blending ();
     }
 
@@ -137,9 +159,13 @@ public class Highscore.GameSettings : Object {
         notify_property ("load-state-on-startup");
     }
 
-    private void update_video_filter () {
-        notify_property ("video-filter");
-        notify_property ("is-accurate-filter");
+    private void update_console_video_filter () {
+        notify_property ("console-video-filter");
+    }
+
+    private void update_handheld_video_filter () {
+        notify_property ("handheld-video-filter");
+        notify_property ("is-lcd-filter");
     }
 
     private void update_interframe_blending () {

@@ -1,7 +1,23 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public abstract class Highscore.ScreenType : Object {
-    public abstract string get_filter (bool enable_crt);
+    public abstract VideoFilterCategory get_category ();
+
+    public virtual string? get_lcd_filter () {
+        return null;
+    }
+
+    public virtual string? get_crt_filter () {
+        return null;
+    }
+
+    public virtual string? get_composite_filter () {
+        return null;
+    }
+
+    public virtual string? get_composite_crt_filter () {
+        return null;
+    }
 
     public virtual bool warp_pointer (
         bool enable_crt,
@@ -20,7 +36,11 @@ public abstract class Highscore.ScreenType : Object {
 }
 
 public class Highscore.PlaceholderScreenType : ScreenType {
-    public override string get_filter (bool enable_crt) {
+    public override VideoFilterCategory get_category () {
+        return HANDHELD;
+    }
+
+    public override string get_lcd_filter () {
         return "aann";
     }
 }
@@ -50,7 +70,11 @@ public class Highscore.LCDScreenType : ScreenType {
         Object (variant: variant);
     }
 
-    public override string get_filter (bool enable_crt) {
+    public override VideoFilterCategory get_category () {
+        return HANDHELD;
+    }
+
+    public override string get_lcd_filter () {
         switch (variant) {
             case GAME_BOY_DMG:
                 return "lcd-game-boy-dmg";
@@ -100,59 +124,71 @@ public class Highscore.CRTScreenType : ScreenType {
         Object (region: region, variant: variant);
     }
 
-    public override string get_filter (bool enable_crt) {
-        string composite, region_name;
-        string? variant_name;
-
+    private string get_region_name () {
         switch (region) {
             case NTSC:
-                region_name = "ntsc";
-                break;
+                return "ntsc";
             case PAL:
-                region_name = "pal";
-                break;
+                return "pal";
             case UNKNOWN:
-                region_name = "ntsc";
-                break;
+                return "ntsc";
             default:
                 assert_not_reached ();
         }
+    }
 
+    private string? get_variant_name () {
         switch (variant) {
             case ATARI_2600:
-                variant_name = "atari-2600";
-                break;
+                return "atari-2600";
             case ATARI_7800:
-                variant_name = "atari-7800";
-                break;
+                return "atari-7800";
             case NES:
-                variant_name = "nes";
-                break;
+                return "nes";
             case SEGA_8BIT:
-                variant_name = "sega-8bit";
-                break;
+                return "sega-8bit";
             case MEGA_DRIVE:
-                variant_name = "mega-drive";
-                break;
+                return "mega-drive";
             case SEGA_SATURN:
-                variant_name = "sega-saturn";
-                break;
+                return "sega-saturn";
             case OTHER:
-                variant_name = null;
-                break;
+                return null;
             default:
                 assert_not_reached ();
         }
+    }
 
-        if (variant_name != null)
-            composite = @"$region_name-$variant_name";
-        else
-            composite = region_name;
+    private string get_composite_name () {
+        var region_name = get_region_name ();
+        var variant_name = get_variant_name ();
 
-        if (enable_crt)
-            return @"interlace | $composite | crt-cyclon-ntsc";
-        else
-            return @"interlace | $composite | interlace-finalize | aann";
+        if (variant_name == null)
+            return region_name;
+
+        return @"$region_name-$variant_name";
+    }
+
+    public override VideoFilterCategory get_category () {
+        return CONSOLE;
+    }
+
+    public override string get_crt_filter () {
+        var region_name = get_region_name ();
+
+        return @"interlace | rgb | crt-cyclon-$region_name";
+    }
+
+    public override string get_composite_filter () {
+        var composite = get_composite_name ();
+
+        return @"interlace | $composite | interlace-finalize | aann";
+    }
+
+    public override string get_composite_crt_filter () {
+        var composite = get_composite_name ();
+        var region_name = get_region_name ();
+
+        return @"interlace | $composite | crt-cyclon-$region_name";
     }
 
     public override bool warp_pointer (

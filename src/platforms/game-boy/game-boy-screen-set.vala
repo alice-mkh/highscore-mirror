@@ -21,7 +21,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     public Hs.GameBoyModel model { get; set; }
     public bool sgb_border { get; set; }
 
-    public bool is_accurate { get; set; }
+    public bool is_lcd_filter { get; set; }
 
     private GameSettings game_settings;
     private Settings platform_settings;
@@ -59,13 +59,13 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         });
 
         game_settings = new GameSettings (game);
-        game_settings.bind_property ("is-accurate-filter", this, "is-accurate", SYNC_CREATE);
+        game_settings.bind_property ("is-lcd-filter", this, "is-lcd-filter", SYNC_CREATE);
 
         platform_settings = game_settings.get_platform ();
         platform_settings.bind ("palette", this, "palette", DEFAULT);
         platform_settings.bind ("sgb-border", this, "sgb-border", GET);
 
-        notify["is-accurate"].connect (palette_changed);
+        notify["is-lcd-filter"].connect (palette_changed);
 
         if (snapshot != null) {
             var metadata = snapshot.platform_metadata as SnapshotMetadata;
@@ -93,7 +93,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     private void palette_changed () {
         var effective_palette = palette;
 
-        if (is_accurate) {
+        if (is_lcd_filter) {
             if (mode == DISPLAY && (palette == "dmg" || palette == "pocket" || palette == "light"))
                 effective_palette = "grayscale";
 

@@ -76,6 +76,7 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-atari-2600-rom" },
             { "a26" }
         );
+        platform.filter_categories = CONSOLE;
         platform.controls_type = typeof (Atari2600.Controls);
         platform.runner_delegate_type = typeof (Atari2600.RunnerDelegate);
         platform.screen_set_type = typeof (Atari2600.ScreenSet);
@@ -93,6 +94,7 @@ private class Highscore.PlatformRegister : Object {
         platform.runner_delegate_type = typeof (Atari7800.RunnerDelegate);
         platform.screen_set_type = typeof (Atari7800.ScreenSet);
         platform.snapshot_metadata_type = typeof (Atari7800.SnapshotMetadata);
+        platform.filter_categories = CONSOLE;
         add_platform (platform);
 
         platform = new Platform (
@@ -108,6 +110,7 @@ private class Highscore.PlatformRegister : Object {
         platform.parser_type = typeof (AtariLynx.Parser);
         platform.runner_delegate_type = typeof (AtariLynx.RunnerDelegate);
         platform.screen_set_type = typeof (AtariLynx.ScreenSet);
+        platform.filter_categories = HANDHELD;
         add_platform (platform);
 
         platform = new Platform (
@@ -127,6 +130,7 @@ private class Highscore.PlatformRegister : Object {
         platform.properties_type = typeof (GameBoy.Properties);
         platform.screen_set_type = typeof (GameBoy.ScreenSet);
         platform.snapshot_metadata_type = typeof (GameBoy.SnapshotMetadata);
+        platform.filter_categories = HANDHELD | CONSOLE;
         add_platform (platform);
 
         platform = new Platform (
@@ -140,6 +144,7 @@ private class Highscore.PlatformRegister : Object {
         platform.properties_type = typeof (GameBoyAdvance.Properties);
         platform.runner_delegate_type = typeof (GameBoyAdvance.RunnerDelegate);
         platform.screen_set_type = typeof (GameBoyAdvance.ScreenSet);
+        platform.filter_categories = HANDHELD;
         add_platform (platform);
 
         platform = new Platform (
@@ -153,6 +158,7 @@ private class Highscore.PlatformRegister : Object {
         platform.metadata_type = typeof (GameGear.Metadata);
         platform.parser_type = typeof (GameGear.Parser);
         platform.screen_set_type = typeof (GameGear.ScreenSet);
+        platform.filter_categories = HANDHELD;
         add_platform (platform);
 
         platform = new Platform (
@@ -170,6 +176,7 @@ private class Highscore.PlatformRegister : Object {
         platform.properties_type = typeof (MasterSystem.Properties);
         platform.snapshot_metadata_type = typeof (MasterSystem.SnapshotMetadata);
         platform.screen_set_type = typeof (MasterSystem.ScreenSet);
+        platform.filter_categories = CONSOLE;
         add_platform (platform);
 
         platform = new Platform (
@@ -185,6 +192,7 @@ private class Highscore.PlatformRegister : Object {
         platform.parser_type = typeof (MegaDrive.Parser);
         platform.runner_delegate_type = typeof (MegaDrive.RunnerDelegate);
         platform.screen_set_type = typeof (MegaDrive.ScreenSet);
+        platform.filter_categories = CONSOLE;
         add_platform (platform);
 
         platform = new Platform (
@@ -201,6 +209,7 @@ private class Highscore.PlatformRegister : Object {
         platform.metadata_type = typeof (NeoGeoPocket.Metadata);
         platform.parser_type = typeof (NeoGeoPocket.Parser);
         platform.screen_set_type = typeof (NeoGeoPocket.ScreenSet);
+        platform.filter_categories = HANDHELD;
         add_platform (platform);
 
         platform = new Platform (
@@ -221,6 +230,7 @@ private class Highscore.PlatformRegister : Object {
         platform.controls_type = typeof (Nes.Controls);
         platform.runner_delegate_type = typeof (Nes.RunnerDelegate);
         platform.screen_set_type = typeof (Nes.ScreenSet);
+        platform.filter_categories = CONSOLE;
         add_platform (platform);
 
         platform = new Platform (
@@ -236,6 +246,7 @@ private class Highscore.PlatformRegister : Object {
         platform.parser_type = typeof (Nintendo64.Parser);
         platform.properties_type = typeof (Nintendo64.Properties);
         platform.screen_set_type = typeof (Nintendo64.ScreenSet);
+        platform.filter_categories = CONSOLE;
         add_platform (platform);
 
         platform = new Platform (
@@ -251,6 +262,7 @@ private class Highscore.PlatformRegister : Object {
         platform.properties_type = typeof (NintendoDs.Properties);
         platform.runner_delegate_type = typeof (NintendoDs.RunnerDelegate);
         platform.screen_set_type = typeof (NintendoDs.ScreenSet);
+        platform.filter_categories = HANDHELD;
         add_platform (platform);
 
         platform = new Platform (
@@ -266,6 +278,7 @@ private class Highscore.PlatformRegister : Object {
         platform.properties_type = typeof (PcEngine.Properties);
         platform.runner_delegate_type = typeof (PcEngine.RunnerDelegate);
         platform.screen_set_type = typeof (PcEngine.ScreenSet);
+        platform.filter_categories = CONSOLE;
         add_platform (platform);
 
         platform = new Platform (
@@ -282,6 +295,7 @@ private class Highscore.PlatformRegister : Object {
         platform.properties_type = typeof (PlayStation.Properties);
         platform.runner_delegate_type = typeof (PlayStation.RunnerDelegate);
         platform.screen_set_type = typeof (PlayStation.ScreenSet);
+        platform.filter_categories = CONSOLE;
         add_platform (platform);
 
         platform = new Platform (
@@ -297,6 +311,7 @@ private class Highscore.PlatformRegister : Object {
         platform.parser_type = typeof (SegaSaturn.Parser);
         platform.runner_delegate_type = typeof (SegaSaturn.RunnerDelegate);
         platform.screen_set_type = typeof (SegaSaturn.ScreenSet);
+        platform.filter_categories = CONSOLE;
         add_platform (platform);
 
         platform = new Platform (
@@ -309,6 +324,7 @@ private class Highscore.PlatformRegister : Object {
         platform.controls_type = typeof (Sg1000.Controls);
         platform.runner_delegate_type = typeof (Sg1000.RunnerDelegate);
         platform.screen_set_type = typeof (Sg1000.ScreenSet);
+        platform.filter_categories = CONSOLE;
         add_platform (platform);
 
         platform = new Platform (
@@ -325,6 +341,7 @@ private class Highscore.PlatformRegister : Object {
         platform.controls_type = typeof (SuperNes.Controls);
         platform.runner_delegate_type = typeof (SuperNes.RunnerDelegate);
         platform.screen_set_type = typeof (SuperNes.ScreenSet);
+        platform.filter_categories = CONSOLE;
         add_platform (platform);
 
         platform = new Platform (
@@ -338,6 +355,7 @@ private class Highscore.PlatformRegister : Object {
         platform.parser_type = typeof (VirtualBoy.Parser);
         platform.runner_delegate_type = typeof (VirtualBoy.RunnerDelegate);
         platform.screen_set_type = typeof (VirtualBoy.ScreenSet);
+        platform.filter_categories = HANDHELD;
         add_platform (platform);
 
         platform = new Platform (
@@ -355,6 +373,7 @@ private class Highscore.PlatformRegister : Object {
         platform.parser_type = typeof (WonderSwan.Parser);
         platform.runner_delegate_type = typeof (WonderSwan.RunnerDelegate);
         platform.screen_set_type = typeof (WonderSwan.ScreenSet);
+        platform.filter_categories = HANDHELD;
         add_platform (platform);
 
         // Set up add-on platforms

@@ -5,14 +5,19 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     [GtkChild]
     private unowned Gtk.Label description;
     [GtkChild]
-    private unowned Adw.ComboRow video_filter_row;
+    private unowned Adw.ComboRow console_video_filter_row;
     [GtkChild]
-    private unowned VideoFilterModel video_filter_model;
+    private unowned Adw.ComboRow handheld_video_filter_row;
+    [GtkChild]
+    private unowned VideoFilterModel console_video_filter_model;
+    [GtkChild]
+    private unowned VideoFilterModel handheld_video_filter_model;
 
     public bool load_state_on_startup { get; set; }
     public bool load_state_on_startup_modified { get; set; }
 
-    public string video_filter { get; set; }
+    public string console_video_filter { get; set; }
+    public string handheld_video_filter { get; set; }
 
     public bool interframe_blending { get; set; }
     public bool interframe_blending_modified { get; set; }
@@ -39,8 +44,13 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         );
 
         game_settings.bind_property (
-            "local-video-filter", this,
-            "video-filter", SYNC_CREATE | BIDIRECTIONAL
+            "local-console-video-filter", this,
+            "console-video-filter", SYNC_CREATE | BIDIRECTIONAL
+        );
+
+        game_settings.bind_property (
+            "local-handheld-video-filter", this,
+            "handheld-video-filter", SYNC_CREATE | BIDIRECTIONAL
         );
 
         game_settings.bind_property (
@@ -53,11 +63,28 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             "interframe-blending-modified", SYNC_CREATE
         );
 
-        video_filter_row.selected = video_filter_model.find_by_id (video_filter);
+        console_video_filter_row.selected = console_video_filter_model.find_by_id (console_video_filter);
+        handheld_video_filter_row.selected = handheld_video_filter_model.find_by_id (handheld_video_filter);
 
-        notify["video-filter"].connect (() => {
-            video_filter_row.selected = video_filter_model.find_by_id (video_filter);
+        notify["console-video-filter"].connect (() => {
+            console_video_filter_row.selected = console_video_filter_model.find_by_id (console_video_filter);
         });
+
+        notify["handheld-video-filter"].connect (() => {
+            handheld_video_filter_row.selected = handheld_video_filter_model.find_by_id (handheld_video_filter);
+        });
+
+        var categories = game.platform.filter_categories;
+        if (categories == 0 && game.platform.parent != null)
+            categories = game.platform.parent.filter_categories;
+
+        if (categories == CONSOLE) {
+            console_video_filter_row.title = _("_Filter");
+            handheld_video_filter_row.visible = false;
+        } else if (categories == HANDHELD) {
+            handheld_video_filter_row.title = _("_Filter");
+            console_video_filter_row.visible = false;
+        }
     }
 
     [GtkCallback]

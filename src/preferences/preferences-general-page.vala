@@ -9,16 +9,18 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
     public bool load_state_on_startup { get; set; }
     public bool autosave { get; set; }
 
-    public string video_filter { get; set; }
-    public bool enable_crt { get; set; }
+    public string console_video_filter { get; set; }
+    public string handheld_video_filter { get; set; }
     public bool interframe_blending { get; set; }
 
-    public bool is_accurate_filter { get; private set; }
-
     [GtkChild]
-    private unowned Adw.ComboRow video_filter_row;
+    private unowned Adw.ComboRow console_video_filter_row;
     [GtkChild]
-    private unowned VideoFilterModel video_filter_model;
+    private unowned Adw.ComboRow handheld_video_filter_row;
+    [GtkChild]
+    private unowned VideoFilterModel console_video_filter_model;
+    [GtkChild]
+    private unowned VideoFilterModel handheld_video_filter_model;
 
     private Settings settings;
 
@@ -32,16 +34,19 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         settings.bind ("load-state-on-startup", this, "load-state-on-startup", DEFAULT);
         settings.bind ("autosave", this, "autosave", DEFAULT);
 
-        settings.bind ("video-filter", this, "video-filter", DEFAULT);
-        settings.bind ("enable-crt", this, "enable-crt", DEFAULT);
+        settings.bind ("console-video-filter", this, "console-video-filter", DEFAULT);
+        settings.bind ("handheld-video-filter", this, "handheld-video-filter", DEFAULT);
         settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
 
-        video_filter_row.selected = video_filter_model.find_by_id (video_filter);
-        is_accurate_filter = video_filter == "accurate";
+        console_video_filter_row.selected = console_video_filter_model.find_by_id (console_video_filter);
+        handheld_video_filter_row.selected = handheld_video_filter_model.find_by_id (handheld_video_filter);
 
-        notify["video-filter"].connect (() => {
-            video_filter_row.selected = video_filter_model.find_by_id (video_filter);
-            is_accurate_filter = video_filter == "accurate";
+        notify["console-video-filter"].connect (() => {
+            console_video_filter_row.selected = console_video_filter_model.find_by_id (console_video_filter);
+        });
+
+        notify["handheld-video-filter"].connect (() => {
+            handheld_video_filter_row.selected = handheld_video_filter_model.find_by_id (handheld_video_filter);
         });
     }
 

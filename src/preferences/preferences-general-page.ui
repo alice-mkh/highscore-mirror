@@ -3,9 +3,14 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="HighscorePreferencesGeneralPage" parent="HighscorePreferencesPage">
-    <binding name="video-filter">
+    <binding name="console-video-filter">
       <lookup name="id" type="HighscoreVideoFilterModelItem">
-        <lookup name="selected-item">video_filter_row</lookup>
+        <lookup name="selected-item">console_video_filter_row</lookup>
+      </lookup>
+    </binding>
+    <binding name="handheld-video-filter">
+      <lookup name="id" type="HighscoreVideoFilterModelItem">
+        <lookup name="selected-item">handheld_video_filter_row</lookup>
       </lookup>
     </binding>
     <property name="child">
@@ -73,13 +78,15 @@
               <object class="AdwPreferencesGroup">
                 <property name="title" translatable="yes">Video</property>
                 <child>
-                  <object class="AdwComboRow" id="video_filter_row">
-                    <property name="title" translatable="yes">Filter</property>
+                  <object class="AdwComboRow" id="console_video_filter_row">
+                    <property name="title" translatable="yes">Console Filter</property>
                     <property name="expression">
                       <lookup name="name" type="HighscoreVideoFilterModelItem"/>
                     </property>
                     <property name="model">
-                      <object class="HighscoreVideoFilterModel" id="video_filter_model"/>
+                      <object class="HighscoreVideoFilterModel" id="console_video_filter_model">
+                        <property name="category">console</property>
+                      </object>
                     </property>
                     <property name="header-factory">
                       <object class="GtkBuilderListItemFactory">
@@ -102,12 +109,34 @@
                   </object>
                 </child>
                 <child>
-                  <object class="AdwSwitchRow">
-                    <property name="title" translatable="yes">_Enable CRT</property>
-                    <property name="visible" bind-source="HighscorePreferencesGeneralPage" bind-property="is-accurate-filter" bind-flags="sync-create"/>
-                    <property name="use-underline">True</property>
-                    <property name="subtitle" translatable="yes">Simulate a CRT screen for TV consoles</property>
-                    <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="enable-crt" bind-flags="bidirectional"/>
+                  <object class="AdwComboRow" id="handheld_video_filter_row">
+                    <property name="title" translatable="yes">Handheld Filter</property>
+                    <property name="expression">
+                      <lookup name="name" type="HighscoreVideoFilterModelItem"/>
+                    </property>
+                    <property name="model">
+                      <object class="HighscoreVideoFilterModel" id="handheld_video_filter_model">
+                        <property name="category">handheld</property>
+                      </object>
+                    </property>
+                    <property name="header-factory">
+                      <object class="GtkBuilderListItemFactory">
+                        <property name="bytes"><![CDATA[
+                          <?xml version="1.0" encoding="UTF-8"?>
+                          <interface>
+                            <template class="GtkListHeader">
+                              <property name="child">
+                                <object class="GtkSeparator">
+                                  <binding name="visible">
+                                    <lookup name="start">GtkListHeader</lookup>
+                                  </binding>
+                                </object>
+                              </property>
+                            </template>
+                          </interface>
+                        ]]></property>
+                      </object>
+                    </property>
                   </object>
                 </child>
               </object>

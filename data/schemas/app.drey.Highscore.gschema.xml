@@ -16,11 +16,11 @@
     <key name="autosave" type="b">
       <default>true</default>
     </key>
-    <key name="video-filter" type="s">
+    <key name="console-video-filter" type="s">
       <default>'antialiased'</default>
     </key>
-    <key name="enable-crt" type="b">
-      <default>true</default>
+    <key name="handheld-video-filter" type="s">
+      <default>'antialiased'</default>
     </key>
     <key name="interframe-blending" type="b">
       <default>false</default>

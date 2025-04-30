@@ -2,7 +2,7 @@
 
 public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
     public bool rotated { get; set; }
-    public bool is_accurate { get; set; }
+    public bool is_lcd_filter { get; set; }
 
     private GameSettings game_settings;
     private Settings platform_settings;
@@ -18,12 +18,12 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
         });
 
         game_settings = new GameSettings (game);
-        game_settings.bind_property ("is-accurate-filter", this, "is-accurate", SYNC_CREATE);
+        game_settings.bind_property ("is-lcd-filter", this, "is-lcd-filter", SYNC_CREATE);
 
         platform_settings = game_settings.get_platform ();
         platform_settings.bind ("rotated", this, "rotated", GET);
 
-        notify["is-accurate"].connect (() => filter_changed ());
+        notify["is-lcd-filter"].connect (() => filter_changed ());
     }
 
     public override string get_filter_path () {
@@ -35,7 +35,7 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
 
         shader.set_uniform_bool (
             "u_monochromeColors",
-            !metadata.color && mode != DISPLAY && is_accurate
+            !metadata.color && mode != DISPLAY && is_lcd_filter
         );
     }
 

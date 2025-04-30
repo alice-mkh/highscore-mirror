@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
-    private const uint N_BUILTIN = 5;
+    private uint n_builtin;
 
     public class Item : Object {
         public string id { get; set; }
@@ -15,10 +15,11 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
     private ListStore data;
     private int n_internal_filters;
 
+    public VideoFilterCategory category { get; construct; }
     public bool show_default { get; construct; default = false; }
 
-    public VideoFilterModel (bool show_default) {
-        Object (show_default: show_default);
+    public VideoFilterModel (VideoFilterCategory category, bool show_default) {
+        Object (category: category, show_default: show_default);
     }
 
     construct {
@@ -33,12 +34,17 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
         data.append (new Item ("sharp",       _("Sharp")));
         data.append (new Item ("blurry",      _("Blurry")));
         data.append (new Item ("smooth",      _("Smooth")));
-        data.append (new Item ("accurate",    _("Accurate")));
 
-        if (show_default)
-            assert (data.get_n_items () == N_BUILTIN + 1);
-        else
-            assert (data.get_n_items () == N_BUILTIN);
+        if (category == HANDHELD)
+            data.append (new Item ("lcd", _("LCD")));
+
+        if (category == CONSOLE) {
+            data.append (new Item ("composite",     _("Composite")));
+            data.append (new Item ("composite-crt", _("CRT (Composite)")));
+            data.append (new Item ("crt",           _("CRT (RGB)")));
+        }
+
+        n_builtin = data.get_n_items () - (show_default ? 1 : 0);
 
         if (FILTERS in Debug.get_flags ()) {
             var internal_filters = register.get_internal_filters ();
@@ -76,19 +82,19 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
 
         int builtin_start = show_default ? 1 : 0;
 
-        if (position < N_BUILTIN + builtin_start) {
+        if (position < n_builtin + builtin_start) {
             start = builtin_start;
-            end = builtin_start + N_BUILTIN;
+            end = builtin_start + n_builtin;
             return;
         }
 
-        if (position < n_internal_filters + N_BUILTIN + builtin_start) {
-            start = builtin_start + N_BUILTIN;
-            end = builtin_start + n_internal_filters + N_BUILTIN;
+        if (position < n_internal_filters + n_builtin + builtin_start) {
+            start = builtin_start + n_builtin;
+            end = builtin_start + n_internal_filters + n_builtin;
             return;
         }
 
-        start = builtin_start + n_internal_filters + N_BUILTIN;
+        start = builtin_start + n_internal_filters + n_builtin;
         end = get_n_items ();
     }
 

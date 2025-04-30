@@ -8,6 +8,12 @@ public enum Highscore.VideoFilterDimensionType {
     ABSOLUTE
 }
 
+[Flags]
+public enum Highscore.VideoFilterCategory {
+    CONSOLE,
+    HANDHELD,
+}
+
 public class Highscore.VideoFilter : Object {
     public const string DEFAULT_VERTEX_SHADER = """
         void hs_main() {}

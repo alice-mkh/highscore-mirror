@@ -189,8 +189,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private VideoFilter video_filter;
     private VideoFilter? last_filter;
-    public string video_filter_name { get; set; }
-    public bool enable_crt { get; set; }
+    public string console_video_filter_name { get; set; }
+    public string handheld_video_filter_name { get; set; }
     public bool interframe_blending { get; set; }
 
     public bool dmabuf_changed;
@@ -208,12 +208,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         global_settings = new Settings ("app.drey.Highscore");
 
         settings.bind_property ("interframe-blending", this, "interframe-blending", SYNC_CREATE);
-        settings.bind_property ("video-filter", this, "video-filter-name", SYNC_CREATE);
+        settings.bind_property ("console-video-filter", this, "console-video-filter-name", SYNC_CREATE);
+        settings.bind_property ("handheld-video-filter", this, "handheld-video-filter-name", SYNC_CREATE);
 
-        global_settings.bind ("enable-crt", this, "enable-crt", GET);
-
-        notify["video-filter-name"].connect (update_filter);
-        notify["enable-crt"].connect (update_filter);
+        notify["console-video-filter-name"].connect (update_filter);
+        notify["handheld-video-filter-name"].connect (update_filter);
         notify["interframe-blending"].connect (() => {
             blending_changed = true;
             queue_render ();
@@ -244,27 +243,55 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         queue_render ();
     }
 
-    private string get_effective_filter () {
-        if (video_filter_name == "antialiased")
+    private bool get_is_crt () {
+        if (screen_type == null || screen_set == null)
+            return false;
+
+        if (screen_type.get_category () != CONSOLE)
+            return false;
+
+        return console_video_filter_name == "crt" ||
+               console_video_filter_name == "composite-crt";
+    }
+
+    private string? get_effective_filter () {
+        if (screen_type == null || screen_set == null)
+            return null;
+
+        var category = screen_type.get_category ();
+
+        if (category == CONSOLE)
+            name = console_video_filter_name;
+        else if (category == HANDHELD)
+            name = handheld_video_filter_name;
+        else
+            assert_not_reached ();
+
+        if (name == "antialiased")
             return "aann";
 
-        if (video_filter_name == "sharp")
+        if (name == "sharp")
             return "nearest";
 
-        if (video_filter_name == "blurry")
+        if (name == "blurry")
             return "bicubic";
 
-        if (video_filter_name == "smooth")
+        if (name == "smooth")
             return "xbrz";
 
-        if (video_filter_name == "accurate") {
-            if (screen_set == null)
-                return "nearest";
+        if (name == "lcd")
+            return screen_type.get_lcd_filter ();
 
-            return screen_type.get_filter (enable_crt);
-        }
+        if (name == "crt")
+            return screen_type.get_crt_filter ();
 
-        return video_filter_name;
+        if (name == "composite")
+            return screen_type.get_composite_filter ();
+
+        if (name == "composite-crt")
+            return screen_type.get_composite_crt_filter ();
+
+        return name;
     }
 
     private VideoFilter create_filter (string name) {
@@ -560,7 +587,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             try {
                 video_filter.realize (context);
             } catch (Error e) {
-                if (video_filter_name == "nearest") {
+                if (get_effective_filter () == "nearest") {
                     // Nearest is our fallback shader. If it's broken, nothing we can do
                     error ("%s", e.message);
                 } else {
@@ -1182,22 +1209,19 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             var point = transform.transform_point ({ (float) in_x, (float) in_y });
 
-            if (video_filter_name == "accurate") {
-                float warped_x, warped_y;
+            float warped_x, warped_y;
+            bool warped = screen_type.warp_pointer (
+                get_is_crt (),
+                last_width * screens[i].area.size.width,
+                last_height * screens[i].area.size.height,
+                (float) screens[i].get_effective_aspect_ratio ((float) aspect_ratio),
+                (float) point.x, (float) point.y,
+                out warped_x, out warped_y
+            );
 
-                bool warped = screen_type.warp_pointer (
-                    enable_crt,
-                    last_width * screens[i].area.size.width,
-                    last_height * screens[i].area.size.height,
-                    (float) screens[i].get_effective_aspect_ratio ((float) aspect_ratio),
-                    (float) point.x, (float) point.y,
-                    out warped_x, out warped_y
-                );
-
-                if (warped) {
-                    point.x = warped_x;
-                    point.y = warped_y;
-                }
+            if (warped) {
+                point.x = warped_x;
+                point.y = warped_y;
             }
 
             if (screen_id == null && (point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1))
@@ -1543,3 +1567,4 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
     }
 }
+

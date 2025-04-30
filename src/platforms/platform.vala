@@ -7,6 +7,8 @@ public class Highscore.Platform : Object {
 
     public string icon_name { get; set; }
 
+    public VideoFilterCategory filter_categories { get; set; default = 0; }
+
     public Type parser_type { get; set; default = Type.NONE; }
     public Type runner_delegate_type { get; set; default = Type.NONE; }
     public Type controls_type { get; set; default = Type.NONE; }
