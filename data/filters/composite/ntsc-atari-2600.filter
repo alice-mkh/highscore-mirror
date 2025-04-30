@@ -5,12 +5,17 @@ InternalName=Composite Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
 LicensePath=composite.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
-Passes=2
+Passes=3
 
 [Pass 1]
 Width=1280px
 Height=100%
 Filter=nearest
+
+[Pass 2]
+Width=100%
+Height=100%
+Filter=linear
 Format=rgba16f
 Modulo=2
 Fragment=composite-pass1.fs
@@ -19,7 +24,7 @@ Uniform Mode=1
 Uniform SimulateCrosstalk=false
 Uniform Gamma=1.0
 
-[Pass 2]
+[Pass 3]
 Width=50%
 Height=100%
 Filter=linear
