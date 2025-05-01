@@ -40,7 +40,7 @@ public class Highscore.PlaceholderScreenType : ScreenType {
         return HANDHELD;
     }
 
-    public override string get_lcd_filter () {
+    public override string? get_lcd_filter () {
         return "aann";
     }
 }
@@ -74,7 +74,7 @@ public class Highscore.LCDScreenType : ScreenType {
         return HANDHELD;
     }
 
-    public override string get_lcd_filter () {
+    public override string? get_lcd_filter () {
         switch (variant) {
             case GAME_BOY_DMG:
                 return "lcd-game-boy-dmg";
@@ -172,19 +172,19 @@ public class Highscore.CRTScreenType : ScreenType {
         return CONSOLE;
     }
 
-    public override string get_crt_filter () {
+    public override string? get_crt_filter () {
         var region_name = get_region_name ();
 
         return @"interlace | rgb | crt-cyclon-$region_name";
     }
 
-    public override string get_composite_filter () {
+    public override string? get_composite_filter () {
         var composite = get_composite_name ();
 
         return @"interlace | $composite | interlace-finalize | aann";
     }
 
-    public override string get_composite_crt_filter () {
+    public override string? get_composite_crt_filter () {
         var composite = get_composite_name ();
         var region_name = get_region_name ();
 
