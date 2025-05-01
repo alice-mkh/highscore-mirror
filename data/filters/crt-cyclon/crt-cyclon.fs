@@ -251,7 +251,7 @@ vec4 hs_main() {
   }
 
   // Masks
-  vec2 xy = v_texCoord*u_outputSize.xy/MaskSize;
+  vec2 xy = v_texCoord*u_outputSize.xy/u_scaleFactor/MaskSize;
   float CGWG = mix(MaskBrightnessDark, MaskBrightnessBright, l);
   res *= Mask(xy, CGWG);
 
