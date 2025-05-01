@@ -133,6 +133,10 @@ uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass
 
 uniform float u_aspectRatio; // Aspect ratio of the game screen
+
+// Scale factor of the viewport - e.g. 1.0 on LoDPI systems and 2.0 on HiDPI
+uniform float u_scaleFactor;
+
 uniform int u_phase; // A number that gets incremented every frame
 ```
 

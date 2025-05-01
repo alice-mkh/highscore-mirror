@@ -80,6 +80,7 @@ public class Highscore.VideoFilter : Object {
     private ScreenData[] screens;
     private PassData[] passes;
     private int n_screens;
+    private float scale;
 
     private bool realized;
 
@@ -238,7 +239,7 @@ public class Highscore.VideoFilter : Object {
         float aspect_ratio;
     }
 
-    public void resize (ScreenSize[] screen_sizes) requires (realized) {
+    public void resize (ScreenSize[] screen_sizes, float scale) requires (realized) {
         set_n_screens (screen_sizes.length);
 
         for (int i = 0; i < screens.length; i++) {
@@ -249,6 +250,8 @@ public class Highscore.VideoFilter : Object {
             screens[i].viewport_height = screen_sizes[i].viewport_height;
 
             screens[i].aspect_ratio = (float) screen_sizes[i].aspect_ratio;
+
+            this.scale = scale;
 
             for (int j = 0; j < passes.length; j++) {
                 var desc = description.get_passes ()[j];
@@ -448,6 +451,7 @@ public class Highscore.VideoFilter : Object {
             1.0f / screen_data.viewport_height
         );
         shader.set_uniform_vec4 ("u_viewportSize", size);
+        shader.set_uniform_float ("u_scaleFactor", scale);
 
         shader.set_uniform_float ("u_aspectRatio", screen_data.aspect_ratio);
 

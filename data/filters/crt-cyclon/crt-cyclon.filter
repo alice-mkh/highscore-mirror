@@ -44,4 +44,4 @@ Uniform ConvergenceStrength=0.0
 Uniform Convergence=vec3(0.0, 0.0, 0.0)
 Uniform PotatoBoost=false
 Uniform TVAspectRatio=1.333333333
-Uniform BlendStrength=0.8
+Uniform BlendStrength=0.9

@@ -909,7 +909,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             sizes += size;
         }
 
-        video_filter.resize (sizes);
+        video_filter.resize (sizes, (float) scale);
 
         int[] indices = new int[screens.length];
         for (int i = 0; i < screens.length; i++)
