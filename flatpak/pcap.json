@@ -1,6 +1,9 @@
 {
     "name": "pcap",
     "buildsystem": "autotools",
+    "cleanup": [
+        "/bin"
+    ],
     "config-opts": [
         "--disable-shared",
         "--disable-dbus"
