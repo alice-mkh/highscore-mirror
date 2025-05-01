@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-26 15:07+0000\n"
-"PO-Revision-Date: 2025-04-26 22:07+0300\n"
+"POT-Creation-Date: 2025-04-30 20:33+0000\n"
+"PO-Revision-Date: 2025-05-01 22:03+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -51,7 +51,7 @@ msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:88
+#: src/platforms/platform-register.vala:89
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
@@ -59,13 +59,13 @@ msgstr "Atari 7800"
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:5
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:58
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:113
-#: src/platforms/platform-register.vala:101
+#: src/platforms/platform-register.vala:103
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:385
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -75,7 +75,7 @@ msgstr "Famicom Disk System"
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
 #: src/platforms/game-boy/game-boy-properties.ui:30
-#: src/platforms/platform-register.vala:116
+#: src/platforms/platform-register.vala:119
 msgid "Game Boy"
 msgstr "Game Boy"
 
@@ -83,32 +83,32 @@ msgstr "Game Boy"
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
 #: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
-#: src/platforms/platform-register.vala:135
+#: src/platforms/platform-register.vala:139
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-gear/game-gear-controls.vala:5
-#: src/platforms/platform-register.vala:148
+#: src/platforms/platform-register.vala:153
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:16
 #: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:162
+#: src/platforms/platform-register.vala:168
 msgid "Master System"
 msgstr "Master System"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:179
+#: src/platforms/platform-register.vala:186
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:18
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
-#: src/platforms/platform-register.vala:193
+#: src/platforms/platform-register.vala:201
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -116,12 +116,12 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:212
+#: src/platforms/platform-register.vala:221
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:20
-#: src/platforms/platform-register.vala:229
+#: src/platforms/platform-register.vala:239
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
@@ -129,37 +129,37 @@ msgstr "Nintendo 64"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:78
 #: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
-#: src/platforms/platform-register.vala:244
+#: src/platforms/platform-register.vala:255
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:260
+#: src/platforms/platform-register.vala:272
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:379
+#: src/platforms/platform-register.vala:398
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
 #: src/platforms/playstation/playstation-properties.ui:9
-#: src/platforms/platform-register.vala:274
+#: src/platforms/platform-register.vala:287
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:290
+#: src/platforms/platform-register.vala:304
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:305
+#: src/platforms/platform-register.vala:320
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -168,18 +168,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:321
+#: src/platforms/platform-register.vala:337
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:333
+#: src/platforms/platform-register.vala:350
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:346
+#: src/platforms/platform-register.vala:364
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -209,7 +209,7 @@ msgid "No Controller"
 msgstr "Немає контролера"
 
 #: src/display/display-page.ui:89 src/display/display-page.ui:155
-#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:20
+#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:25
 msgid "Library"
 msgstr "Бібліотека"
 
@@ -403,7 +403,7 @@ msgstr "_Закрити"
 msgid "Continue"
 msgstr "Продовжити"
 
-#: src/display/overlay-menu/overlay-menu-page-controls.ui:21
+#: src/display/overlay-menu/overlay-menu-page-controls.ui:24
 msgid "Controls can be viewed from menu at any time later"
 msgstr "Засоби керування можна буде будь-коли переглянути за допомогою меню"
 
@@ -986,13 +986,11 @@ msgid "Hyper"
 msgstr "Hyper"
 
 #: src/input/keyboard/keyboard-utils.vala:68
-#| msgid "L"
 msgctxt "keyboard side marker"
 msgid "L"
 msgstr "L"
 
 #: src/input/keyboard/keyboard-utils.vala:76
-#| msgid "R"
 msgctxt "keyboard side marker"
 msgid "R"
 msgstr "R"
@@ -1003,7 +1001,6 @@ msgid "Page Up"
 msgstr "Page Up"
 
 #: src/input/keyboard/keyboard-utils.vala:117
-#| msgid "Down"
 msgctxt "keyboard label"
 msgid "Page Down"
 msgstr "Page Down"
@@ -2145,7 +2142,7 @@ msgstr "Обертати до книжкової"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:220
+#: src/platforms/platform-register.vala:229
 msgid "nes"
 msgstr "nes"
 
@@ -2155,7 +2152,7 @@ msgstr "Авто"
 
 #: src/preferences/preferences-dialog.ui:6
 #: src/preferences/preferences-dialog.ui:26
-#: src/properties/properties-preferences-page.ui:11
+#: src/properties/properties-preferences-page.ui:16
 msgid "Preferences"
 msgstr "Налаштування"
 
@@ -2200,78 +2197,76 @@ msgstr "Не є мікропрограмою"
 msgid "Replaced existing firmware"
 msgstr "Замінено наявну мікропрограму"
 
-#: src/preferences/preferences-general-page.ui:23
+#: src/preferences/preferences-general-page.ui:28
 msgid "Library Folder"
 msgstr "Тека бібліотеки"
 
-#: src/preferences/preferences-general-page.ui:25
+#: src/preferences/preferences-general-page.ui:30
 msgid "Browse…"
 msgstr "Вибрати…"
 
-#: src/preferences/preferences-general-page.ui:42
+#: src/preferences/preferences-general-page.ui:47
 msgid "Show Empty Platforms"
 msgstr "Показувати порожні платформи"
 
-#: src/preferences/preferences-general-page.ui:50
-#: src/properties/properties-preferences-page.ui:43
+#: src/preferences/preferences-general-page.ui:55
+#: src/properties/properties-preferences-page.ui:48
 msgid "Game"
 msgstr "Гра"
 
-#: src/preferences/preferences-general-page.ui:53
+#: src/preferences/preferences-general-page.ui:58
 msgid "Pause When Inactive"
 msgstr "Призупиняти при бездіяльності"
 
-#: src/preferences/preferences-general-page.ui:59
-#: src/properties/properties-preferences-page.ui:46
+#: src/preferences/preferences-general-page.ui:64
+#: src/properties/properties-preferences-page.ui:51
 msgid "Load State on Startup"
 msgstr "Завантажувати стан при запуску"
 
-#: src/preferences/preferences-general-page.ui:65
+#: src/preferences/preferences-general-page.ui:70
 msgid "Automatic Saving"
 msgstr "Автоматичне збереження"
 
-#: src/preferences/preferences-general-page.ui:66
+#: src/preferences/preferences-general-page.ui:71
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "Робити знімки кожні 5 хвилин, доки відбувається гра"
 
-#: src/preferences/preferences-general-page.ui:74
-#: src/properties/properties-preferences-page.ui:56
+#: src/preferences/preferences-general-page.ui:79
+#: src/properties/properties-preferences-page.ui:61
 msgid "Video"
 msgstr "Відео"
 
-#: src/preferences/preferences-general-page.ui:77
-msgid "Filter"
-msgstr "Фільтр"
+#: src/preferences/preferences-general-page.ui:82
+#| msgid "Video Filter"
+msgid "Console Filter"
+msgstr "Фільтр консолі"
 
-#: src/preferences/preferences-general-page.ui:106
-msgid "_Enable CRT"
-msgstr "_Увімкнути ЕПТ"
+#: src/preferences/preferences-general-page.ui:113
+#| msgid "Video Filter"
+msgid "Handheld Filter"
+msgstr "Фільтр кишенькового пристрою"
 
-#: src/preferences/preferences-general-page.ui:109
-msgid "Simulate a CRT screen for TV consoles"
-msgstr "Імітувати ЕПТ-екран для ТБ-консолей"
-
-#: src/preferences/preferences-general-page.ui:117
-#: src/properties/properties-preferences-page.ui:93
+#: src/preferences/preferences-general-page.ui:146
+#: src/properties/properties-preferences-page.ui:132
 msgid "Accessibility"
 msgstr "Доступність"
 
-#: src/preferences/preferences-general-page.ui:120
-#: src/properties/properties-preferences-page.ui:96
+#: src/preferences/preferences-general-page.ui:149
+#: src/properties/properties-preferences-page.ui:135
 msgid "_Blend Frames"
 msgstr "З_мішати кадри"
 
-#: src/preferences/preferences-general-page.ui:122
-#: src/properties/properties-preferences-page.ui:98
+#: src/preferences/preferences-general-page.ui:151
+#: src/properties/properties-preferences-page.ui:137
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Імітувати подвоєння зображення для зменшення блимання"
 
-#: src/preferences/preferences-general-page.vala:58
+#: src/preferences/preferences-general-page.vala:63
 #: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "Виберіть теку бібліотеки"
 
-#: src/preferences/preferences-general-page.vala:70
+#: src/preferences/preferences-general-page.vala:75
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Не вдалося вибрати теку бібліотеки: %s"
@@ -2367,14 +2362,25 @@ msgstr "Не вдалося встановити нетипову обклади
 msgid "Failed to remove custom cover: %s"
 msgstr "Не вдалося вилучити нетипову обкладинку: %s"
 
-#: src/properties/properties-preferences-page.ui:59
-msgid "_Filter"
-msgstr "_Фільтрувати"
+#: src/properties/properties-preferences-page.ui:64
+#| msgid "_Filter"
+msgid "_Console Filter"
+msgstr "Фільтр _консолі"
 
-#: src/properties/properties-preferences-page.vala:27
+#: src/properties/properties-preferences-page.ui:97
+#| msgid "Video Filter"
+msgid "_Handheld Filter"
+msgstr "Фільтр ки_шенькового пристрою"
+
+#: src/properties/properties-preferences-page.vala:32
 #, c-format
 msgid "Change preferences for %s"
 msgstr "Змінити налаштування для %s"
+
+#: src/properties/properties-preferences-page.vala:82
+#: src/properties/properties-preferences-page.vala:85
+msgid "_Filter"
+msgstr "_Фільтрувати"
 
 #: src/snapshot/snapshot-list.ui:16
 msgid "Close"
@@ -2495,29 +2501,42 @@ msgstr "Вгору"
 msgid "Down"
 msgstr "Вниз"
 
-#: src/video-filter/video-filter-model.vala:30
+#: src/video-filter/video-filter-model.vala:31
 msgid "Use Default"
 msgstr "Використати типові"
 
-#: src/video-filter/video-filter-model.vala:32
+#: src/video-filter/video-filter-model.vala:33
 msgid "Anti-Aliased"
 msgstr "Згладжування"
 
-#: src/video-filter/video-filter-model.vala:33
+#: src/video-filter/video-filter-model.vala:34
 msgid "Sharp"
 msgstr "Різкість"
 
-#: src/video-filter/video-filter-model.vala:34
+#: src/video-filter/video-filter-model.vala:35
 msgid "Blurry"
 msgstr "Розмитість"
 
-#: src/video-filter/video-filter-model.vala:35
+#: src/video-filter/video-filter-model.vala:36
 msgid "Smooth"
 msgstr "Згладжування"
 
-#: src/video-filter/video-filter-model.vala:36
-msgid "Accurate"
-msgstr "Точність"
+#: src/video-filter/video-filter-model.vala:39
+msgid "LCD"
+msgstr "LCD"
+
+#: src/video-filter/video-filter-model.vala:42
+msgid "Composite"
+msgstr "Композитний"
+
+#: src/video-filter/video-filter-model.vala:43
+#| msgid "Composite"
+msgid "CRT (Composite)"
+msgstr "CRT (композитний)"
+
+#: src/video-filter/video-filter-model.vala:44
+msgid "CRT (RGB)"
+msgstr "CRT (RGB)"
 
 #: src/welcome/welcome-dialog.ui:22
 msgid "Previous"
@@ -2647,6 +2666,18 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Filter"
+#~ msgstr "Фільтр"
+
+#~ msgid "_Enable CRT"
+#~ msgstr "_Увімкнути ЕПТ"
+
+#~ msgid "Simulate a CRT screen for TV consoles"
+#~ msgstr "Імітувати ЕПТ-екран для ТБ-консолей"
+
+#~ msgid "Accurate"
+#~ msgstr "Точність"
 
 #~ msgid "XBox"
 #~ msgstr "XBox"
@@ -2799,9 +2830,6 @@ msgstr "Додано гру"
 
 #~ msgid "Whether to automatically take a snapshot every few minutes."
 #~ msgstr "Визначає, чи слід робити знімок кожні декілька хвилин."
-
-#~ msgid "Video Filter"
-#~ msgstr "Відеофільтр"
 
 #~ msgid "The filter used for the games."
 #~ msgstr "Фільтр для ігор."
@@ -3009,9 +3037,6 @@ msgstr "Додано гру"
 
 #~ msgid "S-Video"
 #~ msgstr "S-відео"
-
-#~ msgid "Composite"
-#~ msgstr "Суміщення"
 
 #~ msgid "Faithful"
 #~ msgstr "Faithful"
