@@ -63,6 +63,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     colorburst_phase = runner.colorburst_phase;
                     next_texture = runner.texture;
 
+                    set_screen_set (runner.screen_set);
+
                     frame_changed = true;
                 }
 
@@ -327,6 +329,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         update_history ();
 
+        queue_render ();
+    }
+
+    private void update_screen_type () {
+        screen_type = screen_set.get_screen_type (region);
+        update_filter ();
         queue_render ();
     }
 
@@ -1328,15 +1336,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             queue_render ();
         });
 
-        screen_set.screen_type_changed.connect (update_filter);
-
-        screen_type = screen_set.get_screen_type (region);
+        screen_set.screen_type_changed.connect (update_screen_type);
 
         platform_filter_recreated = true;
         platform_filter_changed = true;
 
-        update_filter ();
-        queue_render ();
+        update_screen_type ();
     }
 
     private void create_platform_filter () {
