@@ -219,7 +219,7 @@ public class Highscore.Snapshot : Object {
         screenshot_flipped = keyfile.get_boolean ("Screenshot", "Flipped");
         screenshot_aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
 
-        if (keyfile.has_key ("Metadata", "Colorburst Phase"))
+        if (keyfile.has_key ("Screenshot", "Colorburst Phase"))
             screenshot_colorburst_phase = keyfile.get_integer ("Screenshot", "Colorburst Phase");
         else
             screenshot_colorburst_phase = 0;
