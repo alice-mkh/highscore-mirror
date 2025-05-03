@@ -49,14 +49,14 @@ float get_mod_phase(vec2 uv, float auto_res) {
   if (u_sourceSize.y > 360.0) {
     // Switch field and restart line count for the bottom half when interlaced
     if (uv.y > 0.5) {
-      field = u_phase == 1 ? 0.0 : 1.0;
+      field = float(u_colorburstPhase + 1);
       line = pix_no.y - u_sourceSize.y * 0.5;
     } else {
-      field = float(u_phase);
+      field = float(u_colorburstPhase);
       line = pix_no.y;
     }
   } else {
-    field = float(u_phase);
+    field = float(u_colorburstPhase);
     line = pix_no.y;
   }
 
@@ -129,14 +129,14 @@ float alternate_phase(vec2 uv, float phase) {
   if (u_sourceSize.y > 360.0) {
     // Switch field and restart line count for the bottom half when interlaced
     if (uv.y > 0.5) {
-      field = u_phase == 1 ? 0.0 : 1.0;
+      field = float(u_colorburstPhase + 1);
       line = y - u_sourceSize.y * 0.5;
     } else {
-      field = float(u_phase);
+      field = float(u_colorburstPhase);
       line = y;
     }
   } else {
-    field = float(u_phase);
+    field = float(u_colorburstPhase);
     line = y;
   }
 

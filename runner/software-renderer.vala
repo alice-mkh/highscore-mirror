@@ -9,6 +9,8 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
     private Hs.Rectangle area;
     private uint row_stride;
 
+    private int colorburst_phase;
+
     public SoftwareRenderer (SharedVideoBuffer buffer, uint width, uint height, Hs.PixelFormat format) {
         this.buffer = buffer;
         this.width = width;
@@ -31,6 +33,10 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         this.row_stride = row_stride;
     }
 
+    public void set_colorburst_phase (int phase) {
+        colorburst_phase = phase;
+    }
+
     public void* get_framebuffer () {
         return buffer.get_pixels ();
     }
@@ -42,7 +48,7 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
     }
 
     public bool end_frame () {
-        buffer.set_frame_data (format, area, row_stride, false);
+        buffer.set_frame_data (format, area, row_stride, false, colorburst_phase);
         buffer.unlock ();
         return true;
     }

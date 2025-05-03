@@ -19,6 +19,8 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
 
         double aspect_ratio;
         bool flipped;
+
+        int colorburst_phase;
     }
 
     private Metadata* metadata;
@@ -123,6 +125,10 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         return metadata.frame_number;
     }
 
+    public int get_colorburst_phase () {
+        return metadata.colorburst_phase;
+    }
+
     public bool is_empty () {
         return metadata.size <= sizeof (Metadata);
     }
@@ -141,7 +147,8 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         Hs.PixelFormat format,
         Hs.Rectangle area,
         uint row_stride,
-        bool flipped
+        bool flipped,
+        int colorburst_phase
     ) {
         metadata.frame_number++;
 
@@ -152,6 +159,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         metadata.area = area;
         metadata.row_stride = row_stride;
         metadata.flipped = flipped;
+        metadata.colorburst_phase = colorburst_phase;
     }
 
     public void set_aspect_ratio (double aspect_ratio) {

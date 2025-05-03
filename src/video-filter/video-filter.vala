@@ -82,6 +82,8 @@ public class Highscore.VideoFilter : Object {
     private int n_screens;
     private float scale;
 
+    private int colorburst_phase;
+
     private bool realized;
 
     public VideoFilter (VideoFilterDescription description) {
@@ -454,6 +456,7 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_float ("u_scaleFactor", scale);
 
         shader.set_uniform_float ("u_aspectRatio", screen_data.aspect_ratio);
+        shader.set_uniform_int ("u_colorburstPhase", colorburst_phase);
 
         shader.set_uniform_int ("u_phase", pass_data.phase);
 
@@ -533,6 +536,10 @@ public class Highscore.VideoFilter : Object {
     ) requires (realized) {
         screens[screen].framebuffer = framebuffer;
         screens[screen].history = history;
+    }
+
+    public void set_colorburst_phase (int phase) {
+        colorburst_phase = phase;
     }
 
     public GLFramebuffer get_output (int screen) {

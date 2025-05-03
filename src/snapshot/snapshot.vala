@@ -24,6 +24,7 @@ public class Highscore.Snapshot : Object {
 
     public bool screenshot_flipped { get; private set; }
     public double screenshot_aspect_ratio { get; private set; }
+    public int screenshot_colorburst_phase { get; private set; }
 
     public HashTable<string, Firmware.PossibleChecksum?> firmware_checksums { get; private set; }
     public SnapshotPlatformMetadata? platform_metadata { get; private set; }
@@ -218,6 +219,11 @@ public class Highscore.Snapshot : Object {
         screenshot_flipped = keyfile.get_boolean ("Screenshot", "Flipped");
         screenshot_aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
 
+        if (keyfile.has_key ("Metadata", "Colorburst Phase"))
+            screenshot_colorburst_phase = keyfile.get_integer ("Screenshot", "Colorburst Phase");
+        else
+            screenshot_colorburst_phase = 0;
+
         var list = manager.game.platform.firmware_list;
         if (list != null && keyfile.has_group ("Firmware")) {
             foreach (var k in keyfile.get_keys ("Firmware")) {
@@ -241,6 +247,7 @@ public class Highscore.Snapshot : Object {
         string[] controllers,
         bool screenshot_flipped,
         double screenshot_aspect_ratio,
+        int screenshot_colorburst_phase,
         Firmware[] firmware,
         SnapshotPlatformMetadata? platform_metadata
     ) throws Error {
@@ -257,6 +264,7 @@ public class Highscore.Snapshot : Object {
         this.controllers = controllers;
         this.screenshot_flipped = screenshot_flipped;
         this.screenshot_aspect_ratio = screenshot_aspect_ratio;
+        this.screenshot_colorburst_phase = screenshot_colorburst_phase;
         this.platform_metadata = platform_metadata;
 
         foreach (var f in firmware)
@@ -306,6 +314,7 @@ public class Highscore.Snapshot : Object {
 
         keyfile.set_boolean ("Screenshot", "Flipped", screenshot_flipped);
         keyfile.set_double ("Screenshot", "Aspect Ratio", screenshot_aspect_ratio);
+        keyfile.set_integer ("Screenshot", "Colorburst Phase", screenshot_colorburst_phase);
 
         if (platform_metadata != null)
             platform_metadata.save (keyfile);

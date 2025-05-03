@@ -27,6 +27,7 @@ public class Highscore.Runner : Object {
 
     public Hs.Region region { get; private set; }
     public bool flipped { get; private set; }
+    public int colorburst_phase { get; private set; }
     public Gdk.Texture? texture { get; private set; }
 
     private unowned Core core;
@@ -246,6 +247,7 @@ public class Highscore.Runner : Object {
         frame_number = new_frame_number;
         aspect_ratio = video_buffer.get_aspect_ratio ();
         flipped = video_buffer.get_flipped ();
+        colorburst_phase = video_buffer.get_colorburst_phase ();
 
         if (dmabuf != null) {
             video_buffer.unlock ();
@@ -470,6 +472,7 @@ public class Highscore.Runner : Object {
             controllers,
             flipped,
             get_aspect_ratio (),
+            colorburst_phase,
             firmware,
             platform_metadata
         );

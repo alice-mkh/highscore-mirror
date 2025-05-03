@@ -39,6 +39,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     region = runner.region;
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
+                    colorburst_phase = runner.colorburst_phase;
                     next_texture = runner.texture;
 
                     if (will_clear_snapshot) {
@@ -59,6 +60,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     region = runner.region;
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
+                    colorburst_phase = runner.colorburst_phase;
                     next_texture = runner.texture;
 
                     frame_changed = true;
@@ -84,6 +86,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private Hs.Region region;
     private double aspect_ratio;
     private bool flipped;
+    private int colorburst_phase;
 
     private int last_width;
     private int last_height;
@@ -910,6 +913,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
 
         video_filter.resize (sizes, (float) scale);
+        video_filter.set_colorburst_phase (colorburst_phase);
 
         int[] indices = new int[screens.length];
         for (int i = 0; i < screens.length; i++)
@@ -1256,6 +1260,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             region = snapshot.region;
             aspect_ratio = snapshot.screenshot_aspect_ratio;
             flipped = snapshot.screenshot_flipped;
+            colorburst_phase = snapshot.screenshot_colorburst_phase;
 
             next_texture = snapshot.get_screenshot ();
             enable_frame_history = false;
@@ -1277,6 +1282,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             region = runner.region;
             aspect_ratio = runner.get_aspect_ratio ();
             flipped = runner.flipped;
+            colorburst_phase = runner.colorburst_phase;
             frame_number = runner.get_frame_number ();
 
             next_texture = runner.texture;

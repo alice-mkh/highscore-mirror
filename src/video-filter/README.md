@@ -134,6 +134,12 @@ uniform vec4 u_viewportSize; // Final viewport size after the last pass
 
 uniform float u_aspectRatio; // Aspect ratio of the game screen
 
+// Colorburst phase for the current frame; will vary between 0-1 for platforms
+// like PlayStation, and between 0-2 for platforms like NES.
+// Will be set to 0 for systems that never alternate phase, or don't use
+// colorbursts
+uniform int u_colorburstPhase;
+
 // Scale factor of the viewport - e.g. 1.0 on LoDPI systems and 2.0 on HiDPI
 uniform float u_scaleFactor;
 

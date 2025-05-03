@@ -23,6 +23,8 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
     private int invalidated;
 
+    private int colorburst_phase;
+
     public OpenGLRenderer (
         SharedVideoBuffer buffer,
         Hs.GLAPI api,
@@ -225,21 +227,26 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         AtomicInt.set (ref invalidated, 1);
     }
 
+    public void set_colorburst_phase (int phase) {
+        AtomicInt.set (ref colorburst_phase, phase);
+    }
+
     // Frontend functions
 
     public void start_frame () {
     }
 
     public bool end_frame () {
-        bool invalidated = AtomicInt.compare_and_exchange (ref this.invalidated, 1, 0);
+        if (width == 0 || height == 0)
+            return false;
 
-        if (invalidated) {
-            Hs.Rectangle area = { 0, 0, width, height };
-            buffer.lock ();
-            buffer.set_frame_data (R8G8B8X8, area, width * 4, FLIPPED in flags);
-            buffer.unlock ();
-        }
+        Hs.Rectangle area = { 0, 0, width, height };
+        int phase = AtomicInt.get (ref colorburst_phase);
 
-        return invalidated;
+        buffer.lock ();
+        buffer.set_frame_data (R8G8B8X8, area, width * 4, FLIPPED in flags, phase);
+        buffer.unlock ();
+
+        return true;
     }
 }
