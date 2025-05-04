@@ -20,7 +20,8 @@ Install dependencies:
 ```sh
 sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
     intltool nasm ccache "pkgconfig(gee-0.8)" "pkgconfig(sqlite3)" \
-    "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" "pkgconfig(libpcap)"
+    "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" "pkgconfig(libpcap)" \
+    "pkgconfig(libfeedback-0.0)"
 ```
 
 Switch to a directory you'll use for the dependencies.
@@ -37,19 +38,6 @@ cd build
 cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
 cmake --build . --parallel
 sudo cmake --install .
-```
-
-### libfeedback
-
-Build or install libfeedback. Fedora doesn't have it, so we need to build it:
-
-```sh
-sudo dnf install "pkgconfig(json-glib-1.0)" "pkgconfig(gsound)"
-git clone https://github.com/agx/feedbackd
-cd feedbackd
-meson setup build --prefix=/usr -Dtests=false
-ninja -C build
-sudo ninja -C build install
 ```
 
 ### libmanette
