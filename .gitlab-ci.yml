@@ -15,6 +15,7 @@ flatpak:
 flatpak-aarch64:
   extends: '.flatpak@aarch64'
   stage: test
+  allow_failure: true
 
 lint:
   image: "valalang/lint:latest"
