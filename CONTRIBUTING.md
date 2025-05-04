@@ -264,6 +264,10 @@ Set the `HIGHSCORE_M64P_FORCE_FALLBACK` environment variable to `1` when running
 Highscore to force the core to use fallback plugins even when paraLLEl ones can
 be used.
 
+Note: Building GLideN64 needs a lot of RAM. If it fails to build due to running
+out of RAM (e.g. on a phone), edit `build-deps.sh` and remove `--parallel` from
+the `cmake --build . --parallel` line in the GLideN64 section.
+
 ### Nestopia JG
 
 Incremental build + install (run from `highscore` subdir):
