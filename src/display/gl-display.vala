@@ -321,10 +321,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         var new_name = get_effective_filter ();
 
-        if (current_name == new_name)
+        if (current_name == new_name && video_filter != null)
             return;
 
-        video_filter = create_filter (new_name);
+        video_filter = create_filter (new_name ?? "nearest");
         filter_changed = true;
 
         update_history ();
