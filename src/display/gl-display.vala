@@ -39,6 +39,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     region = runner.region;
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
+                    overscan = runner.overscan;
                     colorburst_phase = runner.colorburst_phase;
                     next_texture = runner.texture;
 
@@ -60,6 +61,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     region = runner.region;
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
+                    overscan = runner.overscan;
                     colorburst_phase = runner.colorburst_phase;
                     next_texture = runner.texture;
 
@@ -88,6 +90,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private Hs.Region region;
     private double aspect_ratio;
     private bool flipped;
+    private Hs.Border overscan;
     private int colorburst_phase;
 
     private int last_width;
@@ -854,6 +857,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int widget_width = get_width () * scale;
         int widget_height = get_height () * scale;
 
+        var normalized_overscan = NormalizedOverscan (
+            overscan, current_frame.texture.width, current_frame.texture.height
+        );
+
         double[] opacities;
         var layout_result = ScreenLayout.interpolate (
             prev_screen_layout,
@@ -868,6 +875,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 right_inset * scale,
             },
             (float) aspect_ratio,
+            normalized_overscan,
             screens,
             out opacities
         );
@@ -910,17 +918,26 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         for (int i = 0; i < screens.length; i++) {
             var result = layout_result[i];
 
+            int w = current_frame.framebuffers[i].width;
+            int h = current_frame.framebuffers[i].height;
+
             VideoFilter.ScreenSize size = {
-                current_frame.framebuffers[i].width,
-                current_frame.framebuffers[i].height,
-                (int) Math.ceil (result.width),
-                (int) Math.ceil (result.height),
-                (float) screens[i].get_effective_aspect_ratio ((float) aspect_ratio),
+                w, h,
+                (int) Math.floor (result.width * w / (double) (
+                    w - overscan.left - overscan.right
+                )),
+                (int) Math.floor (result.height * h / (double) (
+                    h - overscan.top - overscan.bottom
+                )),
+                (float) screens[i].get_effective_aspect_ratio (
+                    (float) aspect_ratio, NormalizedOverscan.empty ()
+                ),
             };
             sizes += size;
         }
 
         video_filter.resize (sizes, (float) scale);
+        video_filter.set_overscan (overscan);
         video_filter.set_colorburst_phase (colorburst_phase);
 
         int[] indices = new int[screens.length];
@@ -947,7 +964,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             widget_width, widget_height, layout_result, indices, transforms
         );
 
-        render_final_pass (opacities, indices, transforms);
+        render_final_pass (layout_result, opacities, indices, transforms);
     }
 
     private void render_first_pass_and_blend (
@@ -1112,6 +1129,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void render_final_pass (
+        ScreenLayout.Result[] layout_result,
         double[] opacities,
         int[] indices,
         Gsk.Transform?[] transforms
@@ -1134,19 +1152,41 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         GLUtils.set_active_texture (0);
 
+        Graphene.Vec4 overscan_vec = {};
+        overscan_vec.init (
+            overscan.left, overscan.top,
+            overscan.right, overscan.bottom
+        );
+
         for (int i = 0; i < screens.length; i++) {
             if (transforms[i] == null)
                 continue;
 
+            var result = layout_result[indices[i]];
             double opacity = opacities[indices[i]];
             var mvp = transforms[i].to_matrix ();
             var fb = video_filter.get_output (indices[i]);
 
             fb.bind_texture ();
 
+            Graphene.Vec2 original_size = {}, source_size = {}, output_size = {};
+            original_size.init (
+                current_frame.framebuffers[indices[i]].width,
+                current_frame.framebuffers[indices[i]].height
+            );
+            source_size.init (
+                video_filter.get_viewport_width (indices[i]),
+                video_filter.get_viewport_height (indices[i])
+            );
+            output_size.init (result.width, result.height);
+
             composite_shader.set_uniform_int ("u_source", 0);
             composite_shader.set_uniform_matrix ("u_mvp", mvp);
             composite_shader.set_uniform_float ("u_opacity", (float) opacity);
+            composite_shader.set_uniform_vec2 ("u_originalSize", original_size);
+            composite_shader.set_uniform_vec2 ("u_sourceSize", source_size);
+            composite_shader.set_uniform_vec2 ("u_outputSize", output_size);
+            composite_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
 
             element_buffer.draw ();
 
@@ -1180,6 +1220,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         float left = left_inset * scale;
         float right = right_inset * scale;
 
+        var normalized_overscan = NormalizedOverscan (
+            overscan, current_frame.texture.width, current_frame.texture.height
+        );
+
         var layout_info = ScreenLayout.interpolate (
             prev_screen_layout,
             screen_layout,
@@ -1193,6 +1237,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 right,
             },
             (float) aspect_ratio,
+            normalized_overscan,
             screens,
             null
         );
@@ -1221,13 +1266,23 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             var point = transform.transform_point ({ (float) in_x, (float) in_y });
 
+            point.x = normalized_overscan.left + point.x * (
+                1.0f - normalized_overscan.left - normalized_overscan.right
+            );
+            point.y = normalized_overscan.top + point.y * (
+                1.0f - normalized_overscan.top - normalized_overscan.bottom
+            );
+
             float warped_x, warped_y;
             bool warped = screen_type.warp_pointer (
                 get_is_crt (),
                 last_width * screens[i].area.size.width,
                 last_height * screens[i].area.size.height,
-                (float) screens[i].get_effective_aspect_ratio ((float) aspect_ratio),
-                (float) point.x, (float) point.y,
+                (float) screens[i].get_effective_aspect_ratio (
+                    (float) aspect_ratio, normalized_overscan
+                ),
+                normalized_overscan,
+                point.x, point.y,
                 out warped_x, out warped_y
             );
 
@@ -1266,9 +1321,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public void show_snapshot (Snapshot snapshot) {
         try {
             region = snapshot.region;
-            aspect_ratio = snapshot.screenshot_aspect_ratio;
-            flipped = snapshot.screenshot_flipped;
-            colorburst_phase = snapshot.screenshot_colorburst_phase;
+            aspect_ratio = snapshot.aspect_ratio;
+            flipped = snapshot.flipped;
+            overscan = snapshot.overscan;
+            colorburst_phase = snapshot.colorburst_phase;
 
             next_texture = snapshot.get_screenshot ();
             enable_frame_history = false;
@@ -1290,6 +1346,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             region = runner.region;
             aspect_ratio = runner.get_aspect_ratio ();
             flipped = runner.flipped;
+            overscan = runner.overscan;
             colorburst_phase = runner.colorburst_phase;
             frame_number = runner.get_frame_number ();
 
@@ -1415,6 +1472,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         screenshot_width = Math.roundf (screenshot_width);
         screenshot_height = Math.roundf (screenshot_height);
 
+        var normalized_overscan = NormalizedOverscan (
+            overscan, current_frame.texture.width, current_frame.texture.height
+        );
+
         var layout_result = screen_layout.layout (
             {
                 screenshot_width,
@@ -1422,6 +1483,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 0, 0, 0, 0,
             },
             current_frame.texture.width / (float) current_frame.texture.height,
+            normalized_overscan,
             screens
         );
 
@@ -1489,6 +1551,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int widget_width = get_width () * scale;
         int widget_height = get_height () * scale;
 
+        var normalized_overscan = NormalizedOverscan (
+            overscan, current_frame.texture.width, current_frame.texture.height
+        );
+
         var layout_result = ScreenLayout.interpolate (
             prev_screen_layout,
             screen_layout,
@@ -1502,6 +1568,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 right_inset * scale,
             },
             (float) aspect_ratio,
+            normalized_overscan,
             screens,
             null
         );

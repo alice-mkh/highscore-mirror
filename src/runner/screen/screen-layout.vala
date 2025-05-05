@@ -26,7 +26,12 @@ public abstract class Highscore.ScreenLayout : Object {
         out float height
     );
 
-    public abstract Result[] layout (ViewDimensions dimensions, float aspect_ratio, Screen[] screens);
+    public abstract Result[] layout (
+        ViewDimensions dimensions,
+        float aspect_ratio,
+        NormalizedOverscan overscan,
+        Screen[] screens
+    );
 
     private static Gsk.Transform interpolate_transform (Gsk.Transform a, Gsk.Transform b, double value) {
         var transform = new Gsk.Transform ();
@@ -68,6 +73,7 @@ public abstract class Highscore.ScreenLayout : Object {
         double value,
         ViewDimensions dimensions,
         float aspect_ratio,
+        NormalizedOverscan overscan,
         Screen[] screens,
         out double[] opacities
     ) {
@@ -76,7 +82,7 @@ public abstract class Highscore.ScreenLayout : Object {
         double[] ret_opacities = {};
 
         if (a_layout == null) {
-            var ret = b_layout.layout (dimensions, aspect_ratio, screens);
+            var ret = b_layout.layout (dimensions, aspect_ratio, overscan, screens);
 
             foreach (var res in ret)
                 ret_opacities += res.visible ? 1 : 0;
@@ -86,7 +92,7 @@ public abstract class Highscore.ScreenLayout : Object {
         }
 
         if (b_layout == null) {
-            var ret = a_layout.layout (dimensions, aspect_ratio, screens);
+            var ret = a_layout.layout (dimensions, aspect_ratio, overscan, screens);
 
             foreach (var res in ret)
                 ret_opacities += res.visible ? 1 : 0;
@@ -95,8 +101,8 @@ public abstract class Highscore.ScreenLayout : Object {
             return ret;
         }
 
-        var a = a_layout.layout (dimensions, aspect_ratio, screens);
-        var b = b_layout.layout (dimensions, aspect_ratio, screens);
+        var a = a_layout.layout (dimensions, aspect_ratio, overscan, screens);
+        var b = b_layout.layout (dimensions, aspect_ratio, overscan, screens);
 
         assert (a.length == b.length);
 

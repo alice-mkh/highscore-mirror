@@ -30,8 +30,9 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
                 screens = screen_set.get_screens ();
 
-                aspect_ratio = snapshot.screenshot_aspect_ratio;
-                flipped = snapshot.screenshot_flipped;
+                aspect_ratio = snapshot.aspect_ratio;
+                flipped = snapshot.flipped;
+                overscan = snapshot.overscan;
 
                 try {
                     current_frame = snapshot.get_screenshot ();
@@ -66,6 +67,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
     private double aspect_ratio;
     private bool flipped;
+    private Hs.Border overscan;
 
     private bool context_recreated;
 
@@ -188,38 +190,20 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         int widget_width = get_width () * scale;
         int widget_height = get_height () * scale;
 
-        if (screen_layout_changed || context_recreated) {
-            float w, h;
-            screen_layout.measure (
-                current_frame.width, current_frame.height, screens, out w, out h
+        if (context_recreated ||
+            current_frame.width != framebuffer.width ||
+            current_frame.height != framebuffer.height) {
+            framebuffer.bind ();
+            framebuffer.create_texture (
+                current_frame.width, current_frame.height, LINEAR, LINEAR, BORDER, RGBA8
             );
+            framebuffer.unbind ();
 
-            int layout_width = (int) Math.ceil (w);
-            int layout_height = (int) Math.ceil (h);
-
-            if (layout_width != framebuffer.width ||
-                layout_height != framebuffer.height ||
-                context_recreated) {
-                framebuffer.bind ();
-                framebuffer.create_texture (
-                    layout_width, layout_height, LINEAR, LINEAR, BORDER, RGBA8
-                );
-                framebuffer.unbind ();
-
-                attach_buffers ();
-            }
+            attach_buffers ();
         }
 
         if (platform_filter_recreated || context_recreated)
             create_platform_filter ();
-
-        var layout_result = screen_layout.layout (
-            { framebuffer.width, framebuffer.height, 0, 0, 0, 0, },
-            (float) current_frame.width / current_frame.height,
-            screens
-        );
-
-        assert (screens.length == layout_result.length);
 
         if (frame_changed || context_recreated) {
             texture.bind ();
@@ -250,36 +234,20 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
             for (int i = 0; i < screens.length; i++) {
                 var screen = screens[i];
-                var result = layout_result[i];
 
-                if (!result.visible)
-                    continue;
+                Graphene.Point position = { screen.area.origin.x, screen.area.origin.y };
+                Graphene.Vec2 size = {};
+                size.init (screen.area.size.width, screen.area.size.height);
 
                 var transform = new Gsk.Transform ();
-                transform = transform.translate ({ -1, 1 });
-                transform = transform.scale (2, -2);
-                transform = transform.scale (1.0f / framebuffer.width, 1.0f / framebuffer.height);
-
-                transform = transform.translate ({ framebuffer.width / 2.0f, framebuffer.height / 2.0f });
-                transform = transform.rotate (result.angle);
-                transform = transform.translate ({ -framebuffer.width / 2.0f, -framebuffer.height / 2.0f });
-
-                transform = transform.transform (result.transform);
-                transform = transform.scale (result.width, result.height);
-
-                Graphene.Rect rect = {{ 0, 0 }, { 1, 1 }};
-                var transformed_rect = transform.transform_bounds (rect);
-
-                if (!transformed_rect.intersection ({{ -1, -1 }, { 2, 2 }}, null))
-                    continue;
+                transform = transform.translate ({ -1, -1 });
+                transform = transform.scale (2, 2);
+                transform = transform.translate (position);
+                transform = transform.scale (size.get_x (), size.get_y ());
 
                 var mvp = transform.to_matrix ();
 
-                Graphene.Vec2 position = {}, size = {};
-                position.init (screen.area.origin.x, screen.area.origin.y);
-                size.init (screen.area.size.width, screen.area.size.height);
-
-                platform_shader.set_uniform_vec2 ("u_screenPosition", position);
+                platform_shader.set_uniform_vec2 ("u_screenPosition", position.to_vec2 ());
                 platform_shader.set_uniform_vec2 ("u_screenSize", size);
                 platform_shader.set_uniform_bool ("u_flipped", flipped);
                 platform_shader.set_uniform_matrix ("u_mvp", mvp);
@@ -298,6 +266,19 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         glViewport (0, 0, widget_width, widget_height);
 
+        var normalized_overscan = NormalizedOverscan (
+            overscan, current_frame.width, current_frame.height
+        );
+
+        var layout_result = screen_layout.layout (
+            { widget_width, widget_height, 0, 0, 0, 0, },
+            (float) aspect_ratio,
+            normalized_overscan,
+            screens
+        );
+
+        assert (screens.length == layout_result.length);
+
         shader.bind ();
         shader.set_attribute_pointer ("position", 2, GL_FLOAT);
         shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
@@ -305,34 +286,53 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         framebuffer.bind_texture ();
         shader.set_uniform_int ("u_source", 0);
 
-        var transform = new Gsk.Transform ();
-        transform = transform.translate ({ -1, -1 });
-        transform = transform.scale (2, 2);
+        for (int i = 0; i < screens.length; i++) {
+            var screen = screens[i];
+            var result = layout_result[i];
 
-        float widget_aspect_ratio = (float) widget_width / widget_height;
-        float layout_aspect_ratio = (float) framebuffer.width / framebuffer.height;
+            if (!result.visible)
+                continue;
 
-        layout_aspect_ratio *= (float) aspect_ratio;
-        layout_aspect_ratio /= (float) texture.width / texture.height;
+            var transform = new Gsk.Transform ();
+            transform = transform.translate ({ -1, 1 });
+            transform = transform.scale (2, -2);
+            transform = transform.scale (1.0f / widget_width, 1.0f / widget_height);
 
-        float w = 1, h = 1;
+            transform = transform.translate ({ widget_width / 2.0f, widget_height / 2.0f });
+            transform = transform.rotate (result.angle);
+            transform = transform.translate ({ -widget_width / 2.0f, -widget_height / 2.0f });
 
-        if (widget_aspect_ratio < layout_aspect_ratio)
-            h = (float) widget_aspect_ratio / layout_aspect_ratio;
-        else
-            w = (float) layout_aspect_ratio / widget_aspect_ratio;
+            transform = transform.transform (result.transform);
+            transform = transform.scale (result.width, result.height);
 
-        transform = transform.translate ({ (1 - w) / 2f, (1 - h) / 2f });
-        transform = transform.scale (w, h);
+            Graphene.Rect rect = {{ 0, 0 }, { 1, 1 }};
+            var transformed_rect = transform.transform_bounds (rect);
 
-        var mvp = transform.to_matrix ();
+            if (!transformed_rect.intersection ({{ -1, -1 }, { 2, 2 }}, null))
+                continue;
 
-        Graphene.Vec2 source_size = {};
-        source_size.init (framebuffer.width, framebuffer.height);
-        shader.set_uniform_vec2 ("u_sourceSize", source_size);
-        shader.set_uniform_matrix ("u_mvp", mvp);
+            var mvp = transform.to_matrix ();
 
-        element_buffer.draw ();
+            Graphene.Vec2 position = {}, size = {};
+            position.init (screen.area.origin.x, screen.area.origin.y);
+            size.init (screen.area.size.width, screen.area.size.height);
+
+            shader.set_uniform_vec2 ("u_screenPosition", position);
+            shader.set_uniform_vec2 ("u_screenSize", size);
+
+            Graphene.Vec4 overscan_vec = {};
+            overscan_vec.init (
+                normalized_overscan.left,
+                normalized_overscan.top,
+                normalized_overscan.right,
+                normalized_overscan.bottom
+            );
+            shader.set_uniform_vec4 ("u_overscan", overscan_vec);
+
+            shader.set_uniform_matrix ("u_mvp", mvp);
+
+            element_buffer.draw ();
+        }
 
         framebuffer.unbind_texture ();
         shader.unbind ();

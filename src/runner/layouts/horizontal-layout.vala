@@ -26,7 +26,12 @@ public class Highscore.HorizontalLayout : ScreenLayout {
         height = source_height * max_screen_height;
     }
 
-    public override Result[] layout (ViewDimensions dimensions, float aspect_ratio, Screen[] screens) {
+    public override Result[] layout (
+        ViewDimensions dimensions,
+        float aspect_ratio,
+        NormalizedOverscan overscan,
+        Screen[] screens
+    ) {
         float width = dimensions.width - dimensions.left_inset - dimensions.right_inset;
         float height = dimensions.height - dimensions.top_inset - dimensions.bottom_inset;
 
@@ -35,7 +40,9 @@ public class Highscore.HorizontalLayout : ScreenLayout {
 
         float total_aspect_ratio = 0;
         foreach (var screen in screens) {
-            float screen_aspect_ratio = screen.get_effective_aspect_ratio (aspect_ratio);
+            float screen_aspect_ratio = screen.get_effective_aspect_ratio (
+                aspect_ratio, overscan
+            );
 
             total_aspect_ratio += screen_aspect_ratio;
         }
@@ -54,7 +61,9 @@ public class Highscore.HorizontalLayout : ScreenLayout {
             pos = width - pos;
 
         foreach (var screen in screens) {
-            float screen_aspect_ratio = screen.get_effective_aspect_ratio (aspect_ratio);
+            float screen_aspect_ratio = screen.get_effective_aspect_ratio (
+                aspect_ratio, overscan
+            );
             float screen_width = Math.ceilf (max_height * screen_aspect_ratio);
             float screen_height = Math.ceilf (max_height);
 

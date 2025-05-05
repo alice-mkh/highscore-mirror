@@ -73,17 +73,17 @@ float get_mod_phase(vec2 uv, float auto_res) {
       chroma_phase = 0.0;
     } else {
       chroma_mod_freq = 4.0 * PI / 3.0;
-      chroma_phase = PI / 2.0;
+      chroma_phase = -PI / 6.0;
     }
   } else if (Mode == MODE_MEGA_DRIVE) {
     if (u_sourceSize.x > 288.0) {
       // 320px mode
       if (PAL) {
         chroma_mod_freq = 16.0 * PI / 12.0;
-        chroma_phase = 13.0 * PI / 12.0;
+        chroma_phase = PI;
       } else {
         chroma_mod_freq = 16.0 * PI / 15.0;
-        chroma_phase = 13.0 * PI / 15.0;
+        chroma_phase = -PI / 6.0;
       }
     } else {
       // 256px mode

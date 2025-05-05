@@ -23,10 +23,18 @@ out vec2 v_texCoord;
 
 uniform mat4 u_mvp;
 
-void main() {
-  v_texCoord = texCoord;
+uniform vec2 u_screenPosition;
+uniform vec2 u_screenSize;
 
-  gl_Position = u_mvp * vec4(position, 0, 1);
+uniform vec4 u_overscan;
+
+void main() {
+  vec2 origin = u_screenPosition + u_overscan.xy;
+  vec2 size = u_screenSize - u_overscan.xy - u_overscan.zw;
+
+  v_texCoord = origin + texCoord * size;
+
+  gl_Position = u_mvp * vec4(position, 0.0, 1.0);
 }
 
 #else // FRAGMENT

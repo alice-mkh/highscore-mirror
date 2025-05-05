@@ -23,6 +23,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
     private int invalidated;
 
+    private Hs.Border overscan;
     private int colorburst_phase;
 
     public OpenGLRenderer (
@@ -37,6 +38,8 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         this.major_version = major_version;
         this.minor_version = minor_version;
         this.flags = flags;
+
+        overscan.init (0, 0);
     }
 
     public bool realize () throws Error {
@@ -227,8 +230,16 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         AtomicInt.set (ref invalidated, 1);
     }
 
+    public void set_overscan (Hs.Border overscan) {
+        buffer.lock ();
+        this.overscan = overscan;
+        buffer.unlock ();
+    }
+
     public void set_colorburst_phase (int phase) {
-        AtomicInt.set (ref colorburst_phase, phase);
+        buffer.lock ();
+        colorburst_phase = phase;
+        buffer.unlock ();
     }
 
     // Frontend functions
@@ -241,10 +252,11 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             return false;
 
         Hs.Rectangle area = { 0, 0, width, height };
-        int phase = AtomicInt.get (ref colorburst_phase);
 
         buffer.lock ();
-        buffer.set_frame_data (R8G8B8X8, area, width * 4, FLIPPED in flags, phase);
+        buffer.set_frame_data (
+            R8G8B8X8, area, width * 4, FLIPPED in flags, overscan, colorburst_phase
+        );
         buffer.unlock ();
 
         return true;

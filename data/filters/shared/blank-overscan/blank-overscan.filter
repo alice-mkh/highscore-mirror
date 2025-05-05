@@ -1,0 +1,14 @@
+[Metadata]
+Name=Blank Overscan
+Internal=true
+InternalName=Blank Overscan
+Authors=Alice Mikhaylenko;
+Copyright=Copyright (C) 2025 Alice Mikhaylenko;
+License=GPL-3.0-or-later
+
+[Pass 1]
+Width=100%
+Height=100%
+Filter=nearest
+Wrap=repeat
+Fragment=blank-overscan.fs

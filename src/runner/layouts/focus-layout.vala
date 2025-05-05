@@ -39,8 +39,16 @@ public class Highscore.FocusLayout : ScreenLayout {
         height = source_height * screens[focused_screen_index].area.size.height;
     }
 
-    private Result layout_screen (Screen screen, float width, float height, float aspect_ratio) {
-        float screen_aspect_ratio = screen.get_effective_aspect_ratio (aspect_ratio);
+    private Result layout_screen (
+        Screen screen,
+        float width,
+        float height,
+        float aspect_ratio,
+        NormalizedOverscan overscan
+    ) {
+        float screen_aspect_ratio = screen.get_effective_aspect_ratio (
+            aspect_ratio, overscan
+        );
         float view_aspect_ratio = width / height;
 
         float screen_width, screen_height;
@@ -71,7 +79,12 @@ public class Highscore.FocusLayout : ScreenLayout {
         return result;
     }
 
-    public override Result[] layout (ViewDimensions dimensions, float aspect_ratio, Screen[] screens) {
+    public override Result[] layout (
+        ViewDimensions dimensions,
+        float aspect_ratio,
+        NormalizedOverscan overscan,
+        Screen[] screens
+    ) {
         float top_inset = dimensions.top_inset;
         float bottom_inset = dimensions.bottom_inset;
         float left_inset = dimensions.left_inset;
@@ -86,7 +99,7 @@ public class Highscore.FocusLayout : ScreenLayout {
         Result[] ret = {};
 
         var focused_result = layout_screen (
-            screens[focused_screen_index], width, height, aspect_ratio
+            screens[focused_screen_index], width, height, aspect_ratio, overscan
         );
         float empty_area = (height - focused_result.height) / 2;
         focused_result.transform = focused_result.transform.translate ({
@@ -102,7 +115,7 @@ public class Highscore.FocusLayout : ScreenLayout {
         float pos = empty_area;
         for (int i = focused_screen_index - 1; i >= 0; i--) {
             var res = layout_screen (
-                screens[i], width, height, aspect_ratio
+                screens[i], width, height, aspect_ratio, overscan
             );
 
             pos -= res.height + gap_size;
@@ -117,7 +130,7 @@ public class Highscore.FocusLayout : ScreenLayout {
         pos = height - empty_area + gap_size;
         for (int i = focused_screen_index + 1; i < screens.length; i++) {
             var res = layout_screen (
-                screens[i], width, height, aspect_ratio
+                screens[i], width, height, aspect_ratio, overscan
             );
 
             res.transform = res.transform.translate ({

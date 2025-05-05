@@ -24,6 +24,7 @@ public abstract class Highscore.ScreenType : Object {
         float width,
         float height,
         float aspect_ratio,
+        NormalizedOverscan overscan,
         float x,
         float y,
         out float out_x,
@@ -175,7 +176,7 @@ public class Highscore.CRTScreenType : ScreenType {
     public override string? get_crt_filter () {
         var region_name = get_region_name ();
 
-        return @"interlace | rgb | crt-cyclon-$region_name";
+        return @"blank-overscan | interlace | rgb | crt-cyclon-$region_name";
     }
 
     public override string? get_composite_filter () {
@@ -188,7 +189,7 @@ public class Highscore.CRTScreenType : ScreenType {
         var composite = get_composite_name ();
         var region_name = get_region_name ();
 
-        return @"interlace | $composite | crt-cyclon-$region_name";
+        return @"blank-overscan | interlace | $composite | crt-cyclon-$region_name";
     }
 
     public override bool warp_pointer (
@@ -196,6 +197,7 @@ public class Highscore.CRTScreenType : ScreenType {
         float width,
         float height,
         float aspect_ratio,
+        NormalizedOverscan overscan,
         float x,
         float y,
         out float out_x,

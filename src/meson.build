@@ -305,6 +305,7 @@ highscore_sources = [
   'runner/layouts/single-layout.vala',
   'runner/layouts/vertical-layout.vala',
 
+  'runner/screen/normalized-overscan.vala',
   'runner/screen/rotation.vala',
   'runner/screen/screen.vala',
   'runner/screen/screen-layout.vala',

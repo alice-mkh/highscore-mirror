@@ -83,6 +83,7 @@ public class Highscore.VideoFilter : Object {
     private float scale;
 
     private int colorburst_phase;
+    private Hs.Border overscan;
 
     private bool realized;
 
@@ -458,6 +459,13 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_float ("u_aspectRatio", screen_data.aspect_ratio);
         shader.set_uniform_int ("u_colorburstPhase", colorburst_phase);
 
+        Graphene.Vec4 overscan_vec = {};
+        overscan_vec.init (
+            overscan.left, overscan.top,
+            overscan.right, overscan.bottom
+        );
+        shader.set_uniform_vec4 ("u_overscan", overscan_vec);
+
         shader.set_uniform_int ("u_phase", pass_data.phase);
 
         if (desc.uniforms != null) {
@@ -542,7 +550,19 @@ public class Highscore.VideoFilter : Object {
         colorburst_phase = phase;
     }
 
+    public void set_overscan (Hs.Border overscan) {
+        this.overscan = overscan;
+    }
+
     public GLFramebuffer get_output (int screen) {
         return passes[passes.length - 1].screens[screen].framebuffer;
+    }
+
+    public int get_viewport_width (int screen) {
+        return screens[screen].viewport_width;
+    }
+
+    public int get_viewport_height (int screen) {
+        return screens[screen].viewport_height;
     }
 }

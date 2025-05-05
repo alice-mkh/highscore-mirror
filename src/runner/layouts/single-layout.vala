@@ -44,7 +44,12 @@ public class Highscore.SingleLayout : ScreenLayout {
         }
     }
 
-    public override Result[] layout (ViewDimensions dimensions, float aspect_ratio, Screen[] screens) {
+    public override Result[] layout (
+        ViewDimensions dimensions,
+        float aspect_ratio,
+        NormalizedOverscan overscan,
+        Screen[] screens
+    ) {
         float width = dimensions.width - dimensions.left_inset - dimensions.right_inset;
         float height = dimensions.height - dimensions.top_inset - dimensions.bottom_inset;
 
@@ -62,7 +67,9 @@ public class Highscore.SingleLayout : ScreenLayout {
                 continue;
             }
 
-            float screen_aspect_ratio = screen.get_effective_aspect_ratio (aspect_ratio);
+            float screen_aspect_ratio = screen.get_effective_aspect_ratio (
+                aspect_ratio, overscan
+            );
 
             if (rotation.is_perpendicular ())
                 screen_aspect_ratio = 1 / screen_aspect_ratio;

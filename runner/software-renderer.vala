@@ -9,6 +9,7 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
     private Hs.Rectangle area;
     private uint row_stride;
 
+    private Hs.Border overscan;
     private int colorburst_phase;
 
     public SoftwareRenderer (SharedVideoBuffer buffer, uint width, uint height, Hs.PixelFormat format) {
@@ -17,8 +18,10 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         this.height = height;
         this.format = format;
 
-        this.area.init (0, 0, (int) width, (int) height);
-        this.row_stride = width * format.get_pixel_size ();
+        area.init (0, 0, (int) width, (int) height);
+        row_stride = width * format.get_pixel_size ();
+
+        overscan.init (0, 0);
 
         buffer.lock ();
         buffer.resize (height * width * format.get_pixel_size ());
@@ -31,6 +34,10 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
 
     public void set_row_stride (uint row_stride) {
         this.row_stride = row_stride;
+    }
+
+    public void set_overscan (Hs.Border overscan) {
+        this.overscan = overscan;
     }
 
     public void set_colorburst_phase (int phase) {
@@ -48,7 +55,9 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
     }
 
     public bool end_frame () {
-        buffer.set_frame_data (format, area, row_stride, false, colorburst_phase);
+        buffer.set_frame_data (
+            format, area, row_stride, false, overscan, colorburst_phase
+        );
         buffer.unlock ();
         return true;
     }

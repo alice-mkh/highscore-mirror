@@ -22,9 +22,10 @@ public class Highscore.Snapshot : Object {
     public Hs.Region region { get; private set; }
     public string[] controllers { get; private set; }
 
-    public bool screenshot_flipped { get; private set; }
-    public double screenshot_aspect_ratio { get; private set; }
-    public int screenshot_colorburst_phase { get; private set; }
+    public bool flipped { get; private set; }
+    public double aspect_ratio { get; private set; }
+    public Hs.Border overscan { get; private set; }
+    public int colorburst_phase { get; private set; }
 
     public HashTable<string, Firmware.PossibleChecksum?> firmware_checksums { get; private set; }
     public SnapshotPlatformMetadata? platform_metadata { get; private set; }
@@ -216,13 +217,28 @@ public class Highscore.Snapshot : Object {
             controllers = {};
         }
 
-        screenshot_flipped = keyfile.get_boolean ("Screenshot", "Flipped");
-        screenshot_aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
+        flipped = keyfile.get_boolean ("Screenshot", "Flipped");
+        aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
 
         if (keyfile.has_key ("Screenshot", "Colorburst Phase"))
-            screenshot_colorburst_phase = keyfile.get_integer ("Screenshot", "Colorburst Phase");
+            colorburst_phase = keyfile.get_integer ("Screenshot", "Colorburst Phase");
         else
-            screenshot_colorburst_phase = 0;
+            colorburst_phase = 0;
+
+        Hs.Border overscan = {};
+
+        if (keyfile.has_group ("Overscan")) {
+            int top    = keyfile.get_integer ("Overscan", "Top");
+            int bottom = keyfile.get_integer ("Overscan", "Bottom");
+            int left   = keyfile.get_integer ("Overscan", "Left");
+            int right  = keyfile.get_integer ("Overscan", "Right");
+
+            overscan.init_full (top, bottom, left, right);
+        } else {
+            overscan.init (0, 0);
+        }
+
+        this.overscan = overscan;
 
         var list = manager.game.platform.firmware_list;
         if (list != null && keyfile.has_group ("Firmware")) {
@@ -245,9 +261,10 @@ public class Highscore.Snapshot : Object {
         string? name,
         Hs.Region region,
         string[] controllers,
-        bool screenshot_flipped,
-        double screenshot_aspect_ratio,
-        int screenshot_colorburst_phase,
+        bool flipped,
+        double aspect_ratio,
+        Hs.Border overscan,
+        int colorburst_phase,
         Firmware[] firmware,
         SnapshotPlatformMetadata? platform_metadata
     ) throws Error {
@@ -262,9 +279,10 @@ public class Highscore.Snapshot : Object {
         this.automatic = name == null;
         this.region = region;
         this.controllers = controllers;
-        this.screenshot_flipped = screenshot_flipped;
-        this.screenshot_aspect_ratio = screenshot_aspect_ratio;
-        this.screenshot_colorburst_phase = screenshot_colorburst_phase;
+        this.flipped = flipped;
+        this.aspect_ratio = aspect_ratio;
+        this.overscan = overscan;
+        this.colorburst_phase = colorburst_phase;
         this.platform_metadata = platform_metadata;
 
         foreach (var f in firmware)
@@ -312,9 +330,14 @@ public class Highscore.Snapshot : Object {
         for (int i = 0; i < controllers.length; i++)
             keyfile.set_string ("Controllers", @"Player $(i + 1)", controllers[i]);
 
-        keyfile.set_boolean ("Screenshot", "Flipped", screenshot_flipped);
-        keyfile.set_double ("Screenshot", "Aspect Ratio", screenshot_aspect_ratio);
-        keyfile.set_integer ("Screenshot", "Colorburst Phase", screenshot_colorburst_phase);
+        keyfile.set_boolean ("Screenshot", "Flipped", flipped);
+        keyfile.set_double ("Screenshot", "Aspect Ratio", aspect_ratio);
+        keyfile.set_integer ("Screenshot", "Colorburst Phase", colorburst_phase);
+
+        keyfile.set_integer ("Overscan", "Top",    overscan.top);
+        keyfile.set_integer ("Overscan", "Bottom", overscan.bottom);
+        keyfile.set_integer ("Overscan", "Left",   overscan.left);
+        keyfile.set_integer ("Overscan", "Right",  overscan.right);
 
         if (platform_metadata != null)
             platform_metadata.save (keyfile);
