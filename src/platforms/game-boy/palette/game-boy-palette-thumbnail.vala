@@ -157,6 +157,10 @@ public class Highscore.GameBoy.PaletteThumbnail : Gtk.GLArea {
         texture.set_params (NEAREST, NEAREST, EDGE);
         shader.set_uniform_int ("u_source", 0);
 
+        Graphene.Vec2 source_size = {};
+        source_size.init (texture.width, texture.height);
+        shader.set_uniform_vec2 ("u_sourceSize", source_size);
+
         Graphene.Matrix mvp = {};
         mvp.init_identity ();
         mvp.scale (2, -2, 1);
