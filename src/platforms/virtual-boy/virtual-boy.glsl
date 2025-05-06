@@ -6,8 +6,8 @@ void hs_main() {}
 
 uniform mat4 u_colorMatrix;
 
-vec4 hs_main() {
-  return u_colorMatrix * texture(u_source, v_texCoord);
+vec4 hs_main(vec2 uv) {
+  return u_colorMatrix * texture(u_source, uv);
 }
 
 #endif

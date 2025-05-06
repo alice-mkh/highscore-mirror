@@ -57,8 +57,8 @@ vec4 gba_correct_color(vec4 rgba) {
   return pow(screen, vec4(1.0 / DISPLAY_GAMMA));
 }
 
-vec4 hs_main() {
-  return gba_correct_color(texture(u_source, v_texCoord));
+vec4 hs_main(vec2 uv) {
+  return gba_correct_color(texture(u_source, uv));
 }
 
 #endif

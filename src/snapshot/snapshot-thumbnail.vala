@@ -232,6 +232,18 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             texture.set_params (NEAREST, NEAREST, EDGE);
             platform_shader.set_uniform_int ("u_source", 0);
 
+            Graphene.Vec2 source_size = {};
+            source_size.init (texture.width, texture.height);
+            platform_shader.set_uniform_vec2 ("u_sourceSize", source_size);
+
+            Graphene.Vec4 overscan_vec = {};
+            overscan_vec.init (
+                overscan.left, overscan.top,
+                overscan.right, overscan.bottom
+            );
+            platform_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
+            platform_shader.set_uniform_int ("u_overscanMode", 2); // CLAMP
+
             for (int i = 0; i < screens.length; i++) {
                 var screen = screens[i];
 

@@ -14,6 +14,13 @@ public enum Highscore.VideoFilterCategory {
     HANDHELD,
 }
 
+[Flags]
+public enum Highscore.VideoFilterOverscanMode {
+    KEEP,
+    BLANK,
+    CLAMP,
+}
+
 public class Highscore.VideoFilter : Object {
     public const string DEFAULT_VERTEX_SHADER = """
         void hs_main() {}
@@ -41,6 +48,10 @@ public class Highscore.VideoFilter : Object {
 
     public GLWrapMode wrap_mode {
         get { return description.get_passes ()[0].wrap_mode; }
+    }
+
+    public VideoFilterOverscanMode overscan_mode {
+        get { return description.overscan_mode; }
     }
 
     public int history_frames {

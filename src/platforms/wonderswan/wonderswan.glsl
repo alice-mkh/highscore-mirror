@@ -27,8 +27,8 @@ vec4 apply_monochrome_colors(vec3 color) {
   return vec4(color, 1.0);
 }
 
-vec4 hs_main() {
-  vec4 color = texture(u_source, v_texCoord);
+vec4 hs_main(vec2 uv) {
+  vec4 color = texture(u_source, uv);
 
   if (u_monochromeColors)
     return apply_monochrome_colors(color.rgb);

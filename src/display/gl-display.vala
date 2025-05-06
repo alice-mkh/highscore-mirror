@@ -329,6 +329,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         video_filter = create_filter (new_name ?? "nearest");
         filter_changed = true;
+        platform_filter_changed = true;
 
         update_history ();
 
@@ -716,9 +717,39 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         Screen[] screens,
         ScreenLayout.Result[] layout_result
     ) {
+        Graphene.Vec4 overscan_vec = {};
+        overscan_vec.init (
+            overscan.left, overscan.top,
+            overscan.right, overscan.bottom
+        );
+
         platform_shader.bind ();
         platform_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
         platform_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
+
+        Graphene.Matrix mvp = {};
+        mvp.init_identity ();
+        mvp.scale (2, 2, 1);
+        mvp.translate ({ -1, -1, 0 });
+
+        platform_shader.set_uniform_bool ("u_flipped", flipped);
+        platform_shader.set_uniform_matrix ("u_mvp", mvp);
+
+        switch (video_filter.overscan_mode) {
+            case KEEP:
+                platform_shader.set_uniform_int ("u_overscanMode", 0);
+                break;
+            case BLANK:
+                platform_shader.set_uniform_int ("u_overscanMode", 1);
+                break;
+            case CLAMP:
+                platform_shader.set_uniform_int ("u_overscanMode", 2);
+                break;
+            default:
+                assert_not_reached ();
+        }
+
+        platform_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
 
         for (int i = 0; i < screens.length; i++) {
             var screen = screens[i];
@@ -733,10 +764,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             frame.texture.set_params (NEAREST, NEAREST, EDGE);
             platform_shader.set_uniform_int ("u_source", 0);
 
-            Graphene.Matrix mvp = {};
-            mvp.init_identity ();
-            mvp.scale (2, 2, 1);
-            mvp.translate ({ -1, -1, 0 });
+            Graphene.Vec2 source_size = {};
+            source_size.init (frame.texture.width, frame.texture.height);
+            platform_shader.set_uniform_vec2 ("u_sourceSize", source_size);
 
             Graphene.Vec2 position = {}, size = {};
             position.init (screen.area.origin.x, screen.area.origin.y);
@@ -744,8 +774,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             platform_shader.set_uniform_vec2 ("u_screenPosition", position);
             platform_shader.set_uniform_vec2 ("u_screenSize", size);
-            platform_shader.set_uniform_bool ("u_flipped", flipped);
-            platform_shader.set_uniform_matrix ("u_mvp", mvp);
 
             screen_set.setup_filter (platform_shader, screen.id);
 

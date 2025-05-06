@@ -83,8 +83,8 @@ vec4 gb_apply_palette(vec4 rgba) {
   return vec4(1, 0, 1, 1);
 }
 
-vec4 hs_main() {
-  vec4 rgba = texture(u_source, v_texCoord);
+vec4 hs_main(vec2 uv) {
+  vec4 rgba = texture(u_source, uv);
 
   if (u_recolor)
     rgba = gb_apply_palette(rgba);

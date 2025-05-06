@@ -51,8 +51,8 @@ vec4 correct_color(vec4 rgba) {
   return pow(screen, vec4(1.0 / DISPLAY_GAMMA));
 }
 
-vec4 hs_main() {
-  vec4 color = texture(u_source, v_texCoord);
+vec4 hs_main(vec2 uv) {
+  vec4 color = texture(u_source, uv);
 
   if (u_correctColors)
     return correct_color(color);

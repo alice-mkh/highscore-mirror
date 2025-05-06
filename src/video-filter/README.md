@@ -41,6 +41,11 @@ Sources=https://example.org;
 # If not present, assume 1 pass
 # Passes=1
 
+# How to handle overscan area before the first pass: "keep" to leave it
+# untouched, "blank" to replace it with black pixels, "clamp" to clamp the
+# texture coordinates within the visible area
+# Overscan=clamp
+
 
 # Data for the first pass
 [Pass 1]

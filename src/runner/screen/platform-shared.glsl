@@ -52,11 +52,36 @@ out vec4 outputColor;
 #endif
 
 uniform sampler2D u_source;
+uniform vec2 u_sourceSize;
 
-vec4 hs_main();
+uniform vec2 u_screenPosition;
+uniform vec2 u_screenSize;
+
+uniform int u_overscanMode;
+uniform vec4 u_overscan;
+
+vec4 hs_main(vec2 uv);
 
 void main() {
-  outputColor = vec4(hs_main().rgb, 1);
+  vec2 uv = floor(v_texCoord * u_sourceSize) + 0.5;
+
+  if (u_overscanMode != 0 && // keep
+      uv.x < u_screenPosition.x * u_sourceSize.x + u_overscan.x ||
+      uv.x > (u_screenPosition.x + u_screenSize.x) * u_sourceSize.x - u_overscan.z ||
+      uv.y < u_screenPosition.y * u_sourceSize.y + u_overscan.y ||
+      uv.y > (u_screenPosition.y + u_screenSize.y) * u_sourceSize.y - u_overscan.w) {
+    if (u_overscanMode == 1) { // blank
+      outputColor = vec4(vec3(0.0), 1.0);
+      return;
+    } else if (u_overscanMode == 2) { // clamp
+      uv = clamp(uv,
+        u_screenPosition * u_sourceSize + u_overscan.xy + vec2(0.5),
+        (u_screenPosition + u_screenSize) * u_sourceSize - u_overscan.zw - vec2(0.5)
+      );
+    }
+  }
+
+  outputColor = vec4(hs_main(uv / u_sourceSize).rgb, 1);
 }
 
 #endif

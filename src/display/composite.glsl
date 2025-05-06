@@ -28,16 +28,12 @@ in vec2 position;
 in vec2 texCoord;
 
 out vec2 v_texCoord;
-out vec2 v_origin;
-out vec2 v_size;
 
 void main() {
   vec2 origin = floor(u_overscan.xy * u_sourceSize / u_originalSize);
   vec2 size = ceil((u_originalSize - u_overscan.xy - u_overscan.zw) * u_sourceSize / u_originalSize);
 
   v_texCoord = (origin + texCoord * size) / u_sourceSize;
-  v_origin = origin;
-  v_size = size;
 
   gl_Position = u_mvp * vec4(position, 0.0, 1.0);
 }
@@ -45,8 +41,6 @@ void main() {
 #else // FRAGMENT
 
 in vec2 v_texCoord;
-in vec2 v_origin;
-in vec2 v_size;
 
 #ifdef CORE
 out vec4 outputColor;
@@ -55,17 +49,7 @@ out vec4 outputColor;
 #endif
 
 void main() {
-  vec2 uv = floor(v_texCoord * u_sourceSize);
-
-  if (uv.x < v_origin.x + 0.5 || uv.x > v_origin.x + v_size.x - 0.5 ||
-      uv.y < v_origin.y + 0.5 || uv.y > v_origin.y + v_size.y - 0.5) {
-    outputColor = vec4(0.0);
-    return;
-  }
-
-  uv = (uv + vec2(0.5)) / u_sourceSize;
-
-  outputColor = vec4(texture(u_source, uv).rgb, 1.0) * u_opacity;
+  outputColor = vec4(texture(u_source, v_texCoord).rgb, 1.0) * u_opacity;
 }
 
 #endif

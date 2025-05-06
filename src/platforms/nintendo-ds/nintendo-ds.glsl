@@ -62,8 +62,8 @@ vec4 ds_correct_color(vec4 rgba) {
   return pow(screen, vec4(1.0 / display_gamma));
 }
 
-vec4 hs_main() {
-  return ds_correct_color(texture(u_source, v_texCoord));
+vec4 hs_main(vec2 uv) {
+  return ds_correct_color(texture(u_source, uv));
 }
 
 #endif

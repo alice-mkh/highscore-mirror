@@ -9,6 +9,7 @@ public errordomain Highscore.VideoFilterError {
     INVALID_DIMENSION,
     INVALID_VECTOR,
     INVALID_FILTER_MODE,
+    INVALID_OVERSCAN_MODE,
     INVALID_WRAP_MODE,
     INVALID_FORMAT,
     INVALID_MODULO,
@@ -29,6 +30,7 @@ public class Highscore.VideoFilterDescription : Object {
     private const GLFilterMode DEFAULT_FILTER = NEAREST;
     private const GLWrapMode DEFAULT_WRAP = BORDER;
     private const GLInternalTextureFormat DEFAULT_FORMAT = RGBA8;
+    private const VideoFilterOverscanMode DEFAULT_OVERSCAN = CLAMP;
     private const int DEFAULT_MODULO = 300;
 
     public string name { get; private set; }
@@ -41,6 +43,7 @@ public class Highscore.VideoFilterDescription : Object {
     public string? license_text { get; private set; }
     public string[]? sources { get; private set; }
     public int history_frames { get; private set; }
+    public VideoFilterOverscanMode overscan_mode { get; private set; }
 
     private Pass[] passes;
 
@@ -154,6 +157,24 @@ public class Highscore.VideoFilterDescription : Object {
                 history_frames = 0;
             }
 
+            if (keyfile.has_key ("Metadata", "Overscan")) {
+                var overscan_str = keyfile.get_string ("Metadata", "Overscan");
+
+                if (overscan_str == "keep") {
+                    overscan_mode = KEEP;
+                } else if (overscan_str == "blank") {
+                    overscan_mode = BLANK;
+                } else if (overscan_str == "clamp") {
+                    overscan_mode = CLAMP;
+                } else {
+                    throw new VideoFilterError.INVALID_OVERSCAN_MODE (
+                        "Invalid overscan mode: %s", overscan_str
+                    );
+                }
+            } else {
+                overscan_mode = DEFAULT_OVERSCAN;
+            }
+
             passes = {};
             var pass_names = new GenericSet<string> (str_hash, str_equal);
 
@@ -209,7 +230,7 @@ public class Highscore.VideoFilterDescription : Object {
         foreach (var child in children)
             names += child.name;
 
-        name = string.joinv (":", names);
+        name = string.joinv (" | ", names);
 
         string[] display_names = {};
         string[]? authors = null;
@@ -285,6 +306,7 @@ public class Highscore.VideoFilterDescription : Object {
         this.authors = authors;
         this.copyright = copyright;
         this.sources = sources;
+        this.overscan_mode = children[0].overscan_mode;
 
         if (license_texts != null)
             license_text = string.joinv ("\n\n", license_texts);
