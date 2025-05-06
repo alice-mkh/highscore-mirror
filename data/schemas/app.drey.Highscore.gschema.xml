@@ -22,6 +22,9 @@
     <key name="handheld-video-filter" type="s">
       <default>'antialiased'</default>
     </key>
+    <key name="crop-overscan" type="b">
+      <default>true</default>
+    </key>
     <key name="interframe-blending" type="b">
       <default>false</default>
     </key>

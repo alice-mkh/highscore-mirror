@@ -57,11 +57,11 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwPreferencesGroup">
-                        <property name="title" translatable="yes">Video</property>
+                      <object class="AdwPreferencesGroup" id="console_video_group">
+                        <property name="title" translatable="yes">Console Video</property>
                         <child>
                           <object class="AdwComboRow" id="console_video_filter_row">
-                            <property name="title" translatable="yes">_Console Filter</property>
+                            <property name="title" translatable="yes">Filter</property>
                             <property name="use-underline">True</property>
                             <property name="expression">
                               <lookup name="name" type="HighscoreVideoFilterModelItem"/>
@@ -93,8 +93,21 @@
                           </object>
                         </child>
                         <child>
+                          <object class="HighscoreResetSwitchRow">
+                            <property name="title" translatable="yes">Crop Overscan</property>
+                            <property name="active" bind-source="HighscorePropertiesPreferencesPage" bind-property="crop-overscan" bind-flags="bidirectional"/>
+                            <property name="modified" bind-source="HighscorePropertiesPreferencesPage" bind-property="crop-overscan-modified" bind-flags="bidirectional"/>
+                            <signal name="reset" handler="reset_crop_overscan"/>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup" id="handheld_video_group">
+                        <property name="title" translatable="yes">Handheld Video</property>
+                        <child>
                           <object class="AdwComboRow" id="handheld_video_filter_row">
-                            <property name="title" translatable="yes">_Handheld Filter</property>
+                            <property name="title" translatable="yes">Filter</property>
                             <property name="use-underline">True</property>
                             <property name="expression">
                               <lookup name="name" type="HighscoreVideoFilterModelItem"/>

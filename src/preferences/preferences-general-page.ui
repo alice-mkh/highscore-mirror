@@ -76,10 +76,10 @@
             </child>
             <child>
               <object class="AdwPreferencesGroup">
-                <property name="title" translatable="yes">Video</property>
+                <property name="title" translatable="yes">Console</property>
                 <child>
                   <object class="AdwComboRow" id="console_video_filter_row">
-                    <property name="title" translatable="yes">Console Filter</property>
+                    <property name="title" translatable="yes">Filter</property>
                     <property name="expression">
                       <lookup name="name" type="HighscoreVideoFilterModelItem"/>
                     </property>
@@ -109,8 +109,19 @@
                   </object>
                 </child>
                 <child>
+                  <object class="AdwSwitchRow">
+                    <property name="title" translatable="yes">Crop Overscan</property>
+                    <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="crop-overscan" bind-flags="bidirectional"/>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <property name="title" translatable="yes">Handheld</property>
+                <child>
                   <object class="AdwComboRow" id="handheld_video_filter_row">
-                    <property name="title" translatable="yes">Handheld Filter</property>
+                    <property name="title" translatable="yes">Filter</property>
                     <property name="expression">
                       <lookup name="name" type="HighscoreVideoFilterModelItem"/>
                     </property>

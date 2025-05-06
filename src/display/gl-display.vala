@@ -199,6 +199,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private VideoFilter? last_filter;
     public string console_video_filter_name { get; set; }
     public string handheld_video_filter_name { get; set; }
+    public bool crop_overscan { get; set; }
     public bool interframe_blending { get; set; }
 
     public bool dmabuf_changed;
@@ -215,9 +216,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings = new GameSettings (game);
         global_settings = new Settings ("app.drey.Highscore");
 
-        settings.bind_property ("interframe-blending", this, "interframe-blending", SYNC_CREATE);
         settings.bind_property ("console-video-filter", this, "console-video-filter-name", SYNC_CREATE);
         settings.bind_property ("handheld-video-filter", this, "handheld-video-filter-name", SYNC_CREATE);
+        settings.bind_property ("crop-overscan", this, "crop-overscan", SYNC_CREATE);
+        settings.bind_property ("interframe-blending", this, "interframe-blending", SYNC_CREATE);
 
         notify["console-video-filter-name"].connect (update_filter);
         notify["handheld-video-filter-name"].connect (update_filter);
@@ -225,6 +227,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             blending_changed = true;
             queue_render ();
         });
+        notify["crop-overscan"].connect (queue_render);
         notify["top-inset"].connect (queue_render);
         notify["bottom-inset"].connect (queue_render);
         notify["left-inset"].connect (queue_render);
@@ -711,12 +714,20 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
     }
 
+    private Hs.Border get_effective_overscan () {
+        if (crop_overscan)
+            return overscan;
+
+        return { 0, 0, 0, 0 };
+    }
+
     private void draw_first_pass (
         FrameData frame,
         ScreenSet screen_set,
         Screen[] screens,
         ScreenLayout.Result[] layout_result
     ) {
+        var overscan = get_effective_overscan ();
         Graphene.Vec4 overscan_vec = {};
         overscan_vec.init (
             overscan.left, overscan.top,
@@ -885,6 +896,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int widget_width = get_width () * scale;
         int widget_height = get_height () * scale;
 
+        var overscan = get_effective_overscan ();
         var normalized_overscan = NormalizedOverscan (
             overscan, current_frame.texture.width, current_frame.texture.height
         );
@@ -1180,6 +1192,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         GLUtils.set_active_texture (0);
 
+        var overscan = get_effective_overscan ();
         Graphene.Vec4 overscan_vec = {};
         overscan_vec.init (
             overscan.left, overscan.top,
@@ -1248,6 +1261,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         float left = left_inset * scale;
         float right = right_inset * scale;
 
+        var overscan = get_effective_overscan ();
         var normalized_overscan = NormalizedOverscan (
             overscan, current_frame.texture.width, current_frame.texture.height
         );
@@ -1500,6 +1514,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         screenshot_width = Math.roundf (screenshot_width);
         screenshot_height = Math.roundf (screenshot_height);
 
+        var overscan = get_effective_overscan ();
         var normalized_overscan = NormalizedOverscan (
             overscan, current_frame.texture.width, current_frame.texture.height
         );
@@ -1579,6 +1594,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int widget_width = get_width () * scale;
         int widget_height = get_height () * scale;
 
+        var overscan = get_effective_overscan ();
         var normalized_overscan = NormalizedOverscan (
             overscan, current_frame.texture.width, current_frame.texture.height
         );

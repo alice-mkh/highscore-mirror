@@ -46,6 +46,14 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                     queue_render ();
                 });
 
+                settings = new GameSettings (snapshot.manager.game);
+                settings.bind_property ("crop-overscan", this, "crop-overscan", SYNC_CREATE);
+
+                notify["crop-overscan"].connect (() => {
+                    platform_filter_changed = true;
+                    queue_render ();
+                });
+
                 platform_filter_changed = true;
                 platform_filter_recreated = true;
             }
@@ -53,6 +61,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             queue_render ();
         }
     }
+
+    private GameSettings settings;
+
+    public bool crop_overscan { get; set; }
 
     private bool platform_filter_changed;
     private bool platform_filter_recreated;
@@ -182,6 +194,13 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         return Gdk.EVENT_STOP;
     }
 
+    private Hs.Border get_effective_overscan () {
+        if (crop_overscan)
+            return overscan;
+
+        return { 0, 0, 0, 0 };
+    }
+
     private void draw_frame () {
         if (current_frame == null)
             return;
@@ -210,6 +229,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             texture.upload (current_frame);
             texture.unbind ();
         }
+
+        var overscan = get_effective_overscan ();
 
         if (frame_changed ||
             screen_layout_changed ||

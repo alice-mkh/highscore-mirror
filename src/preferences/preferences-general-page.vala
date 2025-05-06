@@ -11,6 +11,7 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
 
     public string console_video_filter { get; set; }
     public string handheld_video_filter { get; set; }
+    public bool crop_overscan { get; set; }
     public bool interframe_blending { get; set; }
 
     [GtkChild]
@@ -36,6 +37,7 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
 
         settings.bind ("console-video-filter", this, "console-video-filter", DEFAULT);
         settings.bind ("handheld-video-filter", this, "handheld-video-filter", DEFAULT);
+        settings.bind ("crop-overscan", this, "crop-overscan", DEFAULT);
         settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
 
         console_video_filter_row.selected = console_video_filter_model.find_by_id (console_video_filter);
