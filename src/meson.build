@@ -293,6 +293,7 @@ highscore_sources = [
   'preferences/preferences-input-page.vala',
   'preferences/preferences-page.vala',
   'preferences/preferences-sidebar.vala',
+  'preferences/preferences-video-page.vala',
 
   'properties/platform-properties.vala',
   'properties/properties-dialog.vala',

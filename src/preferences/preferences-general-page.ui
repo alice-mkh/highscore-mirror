@@ -3,16 +3,6 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="HighscorePreferencesGeneralPage" parent="HighscorePreferencesPage">
-    <binding name="console-video-filter">
-      <lookup name="id" type="HighscoreVideoFilterModelItem">
-        <lookup name="selected-item">console_video_filter_row</lookup>
-      </lookup>
-    </binding>
-    <binding name="handheld-video-filter">
-      <lookup name="id" type="HighscoreVideoFilterModelItem">
-        <lookup name="selected-item">handheld_video_filter_row</lookup>
-      </lookup>
-    </binding>
     <property name="child">
       <object class="AdwToolbarView">
         <child type="top">
@@ -70,97 +60,6 @@
                     <property name="title" translatable="yes">Automatic Saving</property>
                     <property name="subtitle" translatable="yes">Take a snapshot every 5 minutes while the game is running</property>
                     <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="autosave" bind-flags="bidirectional"/>
-                  </object>
-                </child>
-              </object>
-            </child>
-            <child>
-              <object class="AdwPreferencesGroup">
-                <property name="title" translatable="yes">Console</property>
-                <child>
-                  <object class="AdwComboRow" id="console_video_filter_row">
-                    <property name="title" translatable="yes">Filter</property>
-                    <property name="expression">
-                      <lookup name="name" type="HighscoreVideoFilterModelItem"/>
-                    </property>
-                    <property name="model">
-                      <object class="HighscoreVideoFilterModel" id="console_video_filter_model">
-                        <property name="category">console</property>
-                      </object>
-                    </property>
-                    <property name="header-factory">
-                      <object class="GtkBuilderListItemFactory">
-                        <property name="bytes"><![CDATA[
-                          <?xml version="1.0" encoding="UTF-8"?>
-                          <interface>
-                            <template class="GtkListHeader">
-                              <property name="child">
-                                <object class="GtkSeparator">
-                                  <binding name="visible">
-                                    <lookup name="start">GtkListHeader</lookup>
-                                  </binding>
-                                </object>
-                              </property>
-                            </template>
-                          </interface>
-                        ]]></property>
-                      </object>
-                    </property>
-                  </object>
-                </child>
-                <child>
-                  <object class="AdwSwitchRow">
-                    <property name="title" translatable="yes">Crop Overscan</property>
-                    <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="crop-overscan" bind-flags="bidirectional"/>
-                  </object>
-                </child>
-              </object>
-            </child>
-            <child>
-              <object class="AdwPreferencesGroup">
-                <property name="title" translatable="yes">Handheld</property>
-                <child>
-                  <object class="AdwComboRow" id="handheld_video_filter_row">
-                    <property name="title" translatable="yes">Filter</property>
-                    <property name="expression">
-                      <lookup name="name" type="HighscoreVideoFilterModelItem"/>
-                    </property>
-                    <property name="model">
-                      <object class="HighscoreVideoFilterModel" id="handheld_video_filter_model">
-                        <property name="category">handheld</property>
-                      </object>
-                    </property>
-                    <property name="header-factory">
-                      <object class="GtkBuilderListItemFactory">
-                        <property name="bytes"><![CDATA[
-                          <?xml version="1.0" encoding="UTF-8"?>
-                          <interface>
-                            <template class="GtkListHeader">
-                              <property name="child">
-                                <object class="GtkSeparator">
-                                  <binding name="visible">
-                                    <lookup name="start">GtkListHeader</lookup>
-                                  </binding>
-                                </object>
-                              </property>
-                            </template>
-                          </interface>
-                        ]]></property>
-                      </object>
-                    </property>
-                  </object>
-                </child>
-              </object>
-            </child>
-            <child>
-              <object class="AdwPreferencesGroup">
-                <property name="title" translatable="yes">Accessibility</property>
-                <child>
-                  <object class="AdwSwitchRow">
-                    <property name="title" translatable="yes">_Blend Frames</property>
-                    <property name="use-underline">True</property>
-                    <property name="subtitle" translatable="yes">Simulate screen ghosting to reduce flicker</property>
-                    <property name="active" bind-source="HighscorePreferencesGeneralPage" bind-property="interframe-blending" bind-flags="bidirectional"/>
                   </object>
                 </child>
               </object>

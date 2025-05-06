@@ -63,6 +63,16 @@
                         </child>
                         <child>
                           <object class="AdwViewStackPage">
+                            <property name="name">video</property>
+                            <property name="title" translatable="yes">Video</property>
+                            <property name="icon-name">preferences-video-symbolic</property>
+                            <property name="child">
+                              <object class="HighscorePreferencesVideoPage"/>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwViewStackPage">
                             <property name="name">input</property>
                             <property name="title" translatable="yes">Input</property>
                             <property name="icon-name">preferences-input-symbolic</property>

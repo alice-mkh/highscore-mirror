@@ -1,0 +1,43 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-video-page.ui")]
+public class Highscore.PreferencesVideoPage : PreferencesPage {
+    public string console_video_filter { get; set; }
+    public string handheld_video_filter { get; set; }
+    public bool crop_overscan { get; set; }
+    public bool interframe_blending { get; set; }
+
+    [GtkChild]
+    private unowned Adw.ComboRow console_video_filter_row;
+    [GtkChild]
+    private unowned Adw.ComboRow handheld_video_filter_row;
+    [GtkChild]
+    private unowned VideoFilterModel console_video_filter_model;
+    [GtkChild]
+    private unowned VideoFilterModel handheld_video_filter_model;
+
+    private Settings settings;
+
+    construct {
+        settings = new Settings ("app.drey.Highscore");
+
+        settings.bind ("console-video-filter", this, "console-video-filter", DEFAULT);
+        settings.bind ("handheld-video-filter", this, "handheld-video-filter", DEFAULT);
+        settings.bind ("crop-overscan", this, "crop-overscan", DEFAULT);
+        settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
+
+        notify["console-video-filter"].connect (update_filters);
+        notify["handheld-video-filter"].connect (update_filters);
+
+        update_filters ();
+    }
+
+    private void update_filters () {
+        console_video_filter_row.selected = console_video_filter_model.find_by_id (
+            console_video_filter
+        );
+        handheld_video_filter_row.selected = handheld_video_filter_model.find_by_id (
+            handheld_video_filter
+        );
+    }
+}
