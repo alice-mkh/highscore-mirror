@@ -63,6 +63,7 @@ public class Highscore.PreferencesSidebar : Adw.Bin {
 
         var row = new Adw.ActionRow () {
             activatable = true,
+            use_markup = false,
             title = page.title,
         };
 
