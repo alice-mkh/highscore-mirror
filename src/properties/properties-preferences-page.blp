@@ -1,0 +1,116 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscorePropertiesPreferencesPage: $HighscorePropertiesPage {
+  console-video-filter: bind console_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.id;
+  handheld-video-filter: bind handheld_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.id;
+  title: _("Preferences");
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+      propagate-natural-height: true;
+
+      child: Adw.Clamp {
+        child: Box main_box {
+          orientation: vertical;
+          margin-start: 12;
+          margin-end: 12;
+          margin-top: 24;
+          margin-bottom: 24;
+          spacing: 24;
+
+          Label description {
+            wrap: true;
+            wrap-mode: word_char;
+            xalign: 0;
+
+            styles [
+              "dimmed",
+            ]
+          }
+
+          Adw.PreferencesGroup {
+            title: _("Game");
+
+            $HighscoreResetSwitchRow {
+              title: _("Load State on Startup");
+              active: bind template.load-state-on-startup bidirectional;
+              modified: bind template.load-state-on-startup-modified bidirectional;
+              reset => $reset_load_state_on_startup();
+            }
+          }
+
+          Adw.PreferencesGroup console_video_group {
+            title: _("Console Video");
+
+            Adw.ComboRow console_video_filter_row {
+              title: _("Filter");
+              use-underline: true;
+              expression: expr item as <$HighscoreVideoFilterModelItem>.name;
+
+              model: $HighscoreVideoFilterModel console_video_filter_model {
+                category: console;
+                show-default: true;
+              };
+
+              header-factory: BuilderListItemFactory {
+                template ListHeader {
+                  child: Separator {
+                    visible: bind template.start;
+                  };
+                }
+              };
+            }
+
+            $HighscoreResetSwitchRow {
+              title: _("Crop Overscan");
+              active: bind template.crop-overscan bidirectional;
+              modified: bind template.crop-overscan-modified bidirectional;
+              reset => $reset_crop_overscan();
+            }
+          }
+
+          Adw.PreferencesGroup handheld_video_group {
+            title: _("Handheld Video");
+
+            Adw.ComboRow handheld_video_filter_row {
+              title: _("Filter");
+              use-underline: true;
+              expression: expr item as <$HighscoreVideoFilterModelItem>.name;
+
+              model: $HighscoreVideoFilterModel handheld_video_filter_model {
+                category: handheld;
+                show-default: true;
+              };
+
+              header-factory: BuilderListItemFactory {
+                template ListHeader {
+                  child: Separator {
+                    visible: bind template.start;
+                  };
+                }
+              };
+            }
+          }
+
+          Adw.PreferencesGroup {
+            title: _("Accessibility");
+
+            $HighscoreResetSwitchRow {
+              title: _("_Blend Frames");
+              use-underline: true;
+              subtitle: _("Simulate screen ghosting to reduce flicker");
+              active: bind template.interframe-blending bidirectional;
+              modified: bind template.interframe-blending-modified bidirectional;
+              reset => $reset_interframe_blending();
+            }
+          }
+        };
+      };
+    };
+  };
+}

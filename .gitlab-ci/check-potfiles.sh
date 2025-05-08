@@ -10,6 +10,9 @@ files=$(grep -lR --include='*.c' --include='*.vala' '\(gettext\|[^I_)]_\)(' $src
 # find ui files that contain translatable string
 files="$files "$(grep -lRi --include='*.ui' 'translatable="[ty1]' $uidirs)
 
+# find blueprint files that contain translatable string
+files="$files "$(grep -lR --include='*.blp' '_(' $blpdirs)
+
 # find .desktop files
 files="$files "$(find $desktopdirs -name '*.desktop*')
 

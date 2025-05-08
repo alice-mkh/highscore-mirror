@@ -398,6 +398,87 @@ highscore_sources = [
   'main.vala',
 ]
 
+highscore_blueprints = [
+  'display/overlay-menu/overlay-menu-page-controls.blp',
+  'display/overlay-menu/overlay-menu-page-menu.blp',
+  'display/overlay-menu/overlay-menu-page.blp',
+  'display/overlay-menu/overlay-menu.blp',
+
+  'display/controls-preview.blp',
+  'display/display-page.blp',
+  'display/notification-popup.blp',
+  'display/secondary-window.blp',
+
+  # Keeping this file as a UI file for now, so we don't get unfixable deprecation warnings
+  # 'gtk/help-overlay.blp',
+
+  'input/gamepad/gamepad-hint-bar.blp',
+  'input/gamepad/gamepad-mapping-preview.blp',
+  'input/gamepad/gamepad-mapping-view.blp',
+
+  'input/keyboard/keyboard-hint-bar.blp',
+  'input/keyboard/keyboard-mapping-preview.blp',
+
+  'library/library-grid-item.blp',
+  'library/library-page.blp',
+
+  'platforms/atari-2600/atari-2600-switch-menu.blp',
+
+  'platforms/atari-7800/atari-7800-switch-menu.blp',
+
+  'platforms/game-boy-advance/game-boy-advance-properties.blp',
+
+  'platforms/game-boy/palette/game-boy-palette-editor.blp',
+  'platforms/game-boy/palette/game-boy-palette-list.blp',
+  'platforms/game-boy/palette/game-boy-palette-row.blp',
+
+  'platforms/game-boy/game-boy-properties.blp',
+
+  'platforms/master-system/master-system-properties.blp',
+
+  'platforms/nintendo-64/nintendo-64-properties.blp',
+
+  'platforms/nintendo-ds/nintendo-ds-layout-switcher.blp',
+  'platforms/nintendo-ds/nintendo-ds-overlay-menu.blp',
+  'platforms/nintendo-ds/nintendo-ds-properties.blp',
+
+  'platforms/pc-engine/pc-engine-properties.blp',
+
+  'platforms/playstation/playstation-properties.blp',
+
+  'platforms/virtual-boy/virtual-boy-overlay-menu.blp',
+  'platforms/virtual-boy/virtual-boy-stereo-switcher.blp',
+
+  'preferences/preferences-backup-restore-page.blp',
+  'preferences/preferences-dialog.blp',
+  'preferences/preferences-firmware-page.blp',
+  'preferences/preferences-gamepad-page.blp',
+  'preferences/preferences-general-page.blp',
+  'preferences/preferences-input-page.blp',
+  'preferences/preferences-video-page.blp',
+
+  'properties/properties-dialog.blp',
+  'properties/properties-main-page.blp',
+  'properties/properties-preferences-page.blp',
+
+  'snapshot/snapshot-list.blp',
+  'snapshot/snapshot-placeholder-row.blp',
+  'snapshot/snapshot-row.blp',
+
+  'welcome/welcome-dialog.blp',
+  'welcome/welcome-finish-page.blp',
+  'welcome/welcome-gamepads-page.blp',
+  'welcome/welcome-library-page.blp',
+  'welcome/welcome-platforms-page.blp',
+  'welcome/welcome-start-page.blp',
+
+  'widgets/media-switcher.blp',
+  'widgets/progress-dialog.blp',
+
+  'main-window.blp',
+  'standalone-window.blp',
+]
+
 highscore_deps = [
   shared_deps,
   gee,
@@ -420,15 +501,21 @@ highscore_deps = [
 resource_conf = configuration_data()
 resource_conf.set('appid', application_id)
 
+blueprints = custom_target('blueprints',
+  input: highscore_blueprints,
+  output: '.',
+  command: [find_program('blueprint-compiler'), 'batch-compile', '@OUTPUT@', '@CURRENT_SOURCE_DIR@', '@INPUT@'],
+)
+
 highscore_sources += gnome.compile_resources('highscore-resources',
   configure_file(
     input: 'highscore.gresource.xml.in',
     output: 'highscore.gresource.xml',
     configuration: resource_conf
   ),
-  source_dir: meson.current_source_dir(),
+  source_dir: [meson.current_source_dir(), meson.current_build_dir()],
   c_name: 'highscore',
-  dependencies: metainfo_file
+  dependencies: [metainfo_file, blueprints]
 )
 
 highscore_c_args = [

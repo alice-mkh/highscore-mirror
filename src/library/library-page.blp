@@ -1,0 +1,294 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreLibraryPage: Adw.NavigationPage {
+  title: _("Library");
+
+  styles [
+    "library",
+  ]
+
+  child: Stack loading_stack {
+    transition-type: crossfade;
+
+    StackPage {
+      name: "loading";
+
+      child: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {
+          show-title: false;
+        }
+
+        content: $HighscoreFadeInSpinner {
+          styles [
+            "dimmed",
+          ]
+        };
+      };
+    }
+
+    StackPage {
+      name: "scanning";
+
+      child: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {
+          show-title: false;
+        }
+
+        content: Adw.StatusPage scanning_page {
+          paintable: Adw.SpinnerPaintable {
+            widget: scanning_page;
+          };
+
+          title: _("Scanning…");
+
+          child: Adw.Clamp {
+            maximum-size: 300;
+
+            child: Box {
+              orientation: vertical;
+
+              ProgressBar progress {}
+
+              Label progress_label {
+                wrap: true;
+                wrap-mode: word_char;
+
+                styles [
+                  "numeric",
+                ]
+              }
+
+              Button {
+                label: _("_Cancel");
+                can-shrink: true;
+                use-underline: true;
+                halign: center;
+                margin-top: 12;
+                action-name: "library.cancel-rescan";
+
+                styles [
+                  "pill",
+                ]
+              }
+            };
+          };
+        };
+      };
+    }
+
+    StackPage {
+      name: "content";
+
+      child: Adw.BreakpointBin {
+        width-request: 360;
+        height-request: 200;
+
+        Adw.Breakpoint {
+          condition ("max-width: 850px")
+
+          setters {
+            template.compact: true;
+          }
+        }
+
+        Adw.Breakpoint {
+          condition ("max-width: 550px")
+
+          setters {
+            split_view.collapsed: true;
+            sidebar_button.visible: true;
+            sidebar_menu_button.visible: false;
+            content_menu_button.visible: true;
+            template.compact: true;
+          }
+        }
+
+        child: Adw.OverlaySplitView split_view {
+          sidebar: Adw.ToolbarView {
+            [top]
+            Adw.HeaderBar {
+              title-widget: Adw.WindowTitle {
+                title: _("Highscore");
+              };
+
+              [end]
+              MenuButton sidebar_menu_button {
+                primary: true;
+                icon-name: "open-menu-symbolic";
+                menu-model: primary_menu;
+              }
+            }
+
+            content: ScrolledWindow {
+              hscrollbar-policy: never;
+
+              child: ListBox sidebar {
+                row-activated => $sidebar_row_activated_cb();
+
+                styles [
+                  "navigation-sidebar",
+                ]
+              };
+            };
+          };
+
+          content: Adw.ToolbarView {
+            [top]
+            Adw.HeaderBar {
+              [start]
+              ToggleButton sidebar_button {
+                visible: false;
+                icon-name: "sidebar-show-symbolic";
+                tooltip-text: _("Show Sidebar");
+                active: bind split_view.show-sidebar bidirectional;
+              }
+
+              title-widget: Adw.WindowTitle content_title {};
+
+              [end]
+              MenuButton content_menu_button {
+                visible: false;
+                primary: true;
+                icon-name: "open-menu-symbolic";
+                menu-model: primary_menu;
+              }
+
+              [end]
+              ToggleButton {
+                icon-name: "edit-find-symbolic";
+                tooltip-text: _("Search");
+                active: bind template.search-mode bidirectional;
+              }
+            }
+
+            [top]
+            SearchBar search_bar {
+              search-mode-enabled: bind template.search-mode bidirectional;
+
+              child: Adw.Clamp {
+                maximum-size: 400;
+
+                child: SearchEntry search_entry {
+                  placeholder-text: _("Search games");
+                  hexpand: true;
+                  search-changed => $search_changed_cb();
+                };
+              };
+            }
+
+            [bottom]
+            $HighscoreGamepadHintBar gamepad_hint_bar {}
+
+            content: Stack content_stack {
+              StackPage {
+                name: "empty";
+
+                child: Adw.StatusPage empty_page {
+                  styles [
+                    "platform-icon-page",
+                  ]
+
+                  child: Box empty_page_child {
+                    orientation: vertical;
+                    spacing: 12;
+
+                    Button {
+                      halign: center;
+                      label: _("Open Library Folder");
+                      can-shrink: true;
+                      action-name: "library.open-folder";
+
+                      styles [
+                        "pill",
+                        "suggested-action",
+                      ]
+                    }
+
+                    Label rom_hint {
+                      wrap: true;
+                      use-markup: true;
+                    }
+                  };
+                };
+              }
+
+              StackPage {
+                name: "empty-search";
+
+                child: Adw.StatusPage {
+                  icon-name: "edit-find-symbolic";
+                  title: _("No Games Found");
+                  description: _("Try a different search");
+                };
+              }
+
+              StackPage {
+                name: "content";
+
+                child: ScrolledWindow {
+                  hscrollbar-policy: never;
+
+                  child: GridView grid_view {
+                    vscroll-policy: natural;
+                    min-columns: 2;
+                    max-columns: 999;
+                    activate => $grid_activate_cb();
+
+                    styles [
+                      "library-grid",
+                    ]
+
+                    factory: BuilderListItemFactory {
+                      template ListItem {
+                        child: $HighscoreLibraryGridItem {
+                          game: bind template.item;
+                          position: bind template.position;
+                        };
+                      }
+                    };
+                  };
+                };
+              }
+            };
+          };
+        };
+      };
+    }
+  };
+}
+
+menu primary_menu {
+  section {
+    item {
+      label: _("_Open Game");
+      action: "app.open";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Rescan Library");
+      action: "library.rescan";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Preferences");
+      action: "app.preferences";
+    }
+
+    item {
+      label: _("_Keyboard Shortcuts");
+      action: "win.show-help-overlay";
+    }
+
+    item {
+      label: _("_About Highscore");
+      action: "app.about";
+    }
+  }
+}

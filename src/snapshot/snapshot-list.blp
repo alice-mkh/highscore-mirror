@@ -1,0 +1,120 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreSnapshotList: Adw.Bin {
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-start-title-buttons: bind template.compact;
+      show-end-title-buttons: bind template.compact;
+
+      [start]
+      Button {
+        visible: bind template.compact inverted;
+        icon-name: "go-next-symbolic";
+        tooltip-text: _("Close");
+        clicked => $close_cb();
+      }
+
+      title-widget: Adw.WindowTitle {
+        title: _("Snapshots");
+      };
+    }
+
+    content: Stack empty_stack {
+      StackPage {
+        name: "empty";
+
+        child: Adw.StatusPage {
+          icon-name: "snapshot-symbolic";
+          title: _("No Snapshots");
+          description: _("Save a snapshot to start");
+
+          child: Button {
+            action-name: "snapshot.save";
+            label: _("_New Snapshot");
+            use-underline: true;
+            can-shrink: true;
+            halign: center;
+
+            styles [
+              "pill",
+              "suggested-action",
+            ]
+          };
+        };
+      }
+
+      StackPage {
+        name: "snapshots";
+
+        child: Adw.ToolbarView {
+          content: ScrolledWindow {
+            hscrollbar-policy: never;
+            propagate-natural-height: true;
+
+            child: ListView {
+              styles [
+                "snapshots",
+                "navigation-sidebar",
+              ]
+
+              activate => $activate_cb();
+
+              model: SingleSelection selection {
+                autoselect: false;
+                notify::selected => $notify_selected_cb();
+                items-changed => $items_changed_cb();
+              };
+
+              factory: BuilderListItemFactory {
+                template ListItem {
+                  activatable: bind row.compatible;
+                  selectable: bind row.compatible;
+
+                  child: Stack {
+                    visible-child-name: bind $get_row_page_cb(template.item as <$HighscorePlaceholderModelItem>.object) as <string>;
+
+                    StackPage {
+                      name: "placeholder";
+
+                      child: $HighscoreSnapshotPlaceholderRow {};
+                    }
+
+                    StackPage {
+                      name: "snapshot";
+
+                      child: $HighscoreSnapshotRow row {
+                        snapshot: bind template.item as <$HighscorePlaceholderModelItem>.object;
+                      };
+                    }
+                  };
+                }
+              };
+            };
+          };
+
+          [bottom]
+          Adw.Bin {
+            styles [
+              "toolbar",
+            ]
+
+            child: Button {
+              label: _("_Load");
+              use-underline: true;
+              can-shrink: true;
+              halign: center;
+              action-name: "snapshot.load";
+
+              styles [
+                "pill",
+                "suggested-action",
+              ]
+            };
+          }
+        };
+      }
+    };
+  };
+}

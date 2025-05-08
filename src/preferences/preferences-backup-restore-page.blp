@@ -1,0 +1,47 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscorePreferencesBackupRestorePage: $HighscorePreferencesPage {
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        title: _("Snapshots");
+        description: _("Snapshot backups allow saved games to be resumed in Highscore on another device");
+        separate-rows: true;
+
+        Adw.ButtonRow {
+          title: _("Create Snapshot Backup");
+          start-icon-name: "document-save-symbolic";
+          activated => $backup_snapshots_clicked_cb();
+        }
+
+        Adw.ButtonRow {
+          title: _("Restore Snapshot Backup");
+          start-icon-name: "list-add-symbolic";
+          activated => $restore_snapshots_clicked_cb();
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Firmware");
+        description: _("Make the firmware you've installed here available to Highscore on another device");
+        separate-rows: true;
+
+        Adw.ButtonRow firmware_export_button {
+          title: _("Create Firmware Backup");
+          start-icon-name: "document-save-symbolic";
+          activated => $backup_firmware_clicked_cb();
+        }
+
+        Adw.ButtonRow {
+          title: _("Restore Firmware Backup");
+          start-icon-name: "list-add-symbolic";
+          activated => $restore_firmware_clicked_cb();
+        }
+      }
+    }
+  };
+}

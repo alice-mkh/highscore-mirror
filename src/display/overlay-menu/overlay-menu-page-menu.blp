@@ -1,0 +1,17 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreOverlayMenuPageMenu: $HighscoreOverlayMenuPage {
+  child: ScrolledWindow {
+    hscrollbar-policy: never;
+
+    child: Adw.Clamp {
+      valign: center;
+
+      child: ListBox listbox {
+        selection-mode: single;
+        row-activated => $row_activated_cb();
+      };
+    };
+  };
+}

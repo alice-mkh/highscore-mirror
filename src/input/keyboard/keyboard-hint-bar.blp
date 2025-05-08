@@ -1,0 +1,48 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreKeyboardHintBar: Adw.Bin {
+  child: ActionBar action_bar {
+    [end]
+    Button cancel_btn {
+      clicked => $cancel_click_cb();
+
+      styles [
+        "keyboard-hint",
+        "flat",
+      ]
+
+      child: Box {
+        $HighscoreKeycapDisplay {
+          valign: center;
+          key: "Escape";
+        }
+
+        Label {
+          label: bind template.cancel-label;
+        }
+      };
+    }
+
+    [end]
+    Button select_btn {
+      clicked => $select_click_cb();
+
+      styles [
+        "keyboard-hint",
+        "flat",
+      ]
+
+      child: Box {
+        $HighscoreKeycapDisplay {
+          valign: center;
+          key: "Return";
+        }
+
+        Label {
+          label: bind template.select-label;
+        }
+      };
+    }
+  };
+}

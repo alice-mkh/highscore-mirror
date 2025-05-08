@@ -1,0 +1,58 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreWelcomeGamepadsPage: $HighscoreWelcomePage {
+  child: Adw.StatusPage status_page {
+    styles [
+      "welcome-padded-page",
+    ]
+
+    icon-name: "preferences-input-symbolic";
+    title: _("Gamepads");
+    description: _("Connect your gamepads");
+
+    child: Adw.Clamp {
+      maximum-size: 400;
+      tightening-threshold: 300;
+
+      child: Box {
+        orientation: vertical;
+        spacing: 12;
+
+        ListBox gamepads_list {
+          visible: bind template.has-gamepads;
+          selection-mode: none;
+
+          styles [
+            "boxed-list",
+          ]
+        }
+
+        Button {
+          visible: bind template.has-gamepads inverted;
+          halign: center;
+          label: _("_Skip");
+          use-underline: true;
+          action-name: "welcome.continue";
+
+          styles [
+            "pill",
+          ]
+        }
+
+        Button {
+          visible: bind template.has-gamepads;
+          halign: center;
+          label: _("_Continue");
+          use-underline: true;
+          action-name: "welcome.continue";
+
+          styles [
+            "suggested-action",
+            "pill",
+          ]
+        }
+      };
+    };
+  };
+}

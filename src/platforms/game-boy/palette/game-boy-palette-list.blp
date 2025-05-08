@@ -1,0 +1,92 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreGameBoyPaletteList: $HighscorePropertiesPage {
+  title: _("Palette");
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    [top]
+    Adw.Bin {
+      styles [
+        "toolbar",
+      ]
+
+      child: $HighscoreGameBoyPaletteThumbnail thumbnail {
+        halign: center;
+
+        styles [
+          "card",
+        ]
+      };
+    }
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        ListBox special_list {
+          selection-mode: none;
+
+          styles [
+            "boxed-list",
+          ]
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Game Boy");
+
+        ListBox simple_list {
+          selection-mode: none;
+
+          styles [
+            "boxed-list",
+          ]
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Game Boy Color");
+
+        ListBox gbc_list {
+          selection-mode: none;
+
+          styles [
+            "boxed-list",
+          ]
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Super Game Boy");
+
+        ListBox sgb_list {
+          selection-mode: none;
+
+          styles [
+            "boxed-list",
+          ]
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Custom");
+
+        ListBox custom_list {
+          selection-mode: none;
+
+          styles [
+            "boxed-list",
+          ]
+
+          Adw.ButtonRow {
+            start-icon-name: "list-add-symbolic";
+            title: _("Add Palette");
+            action-name: "palette.add";
+          }
+        }
+      }
+    };
+  };
+}

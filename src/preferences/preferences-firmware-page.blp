@@ -1,0 +1,43 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscorePreferencesFirmwarePage: $HighscorePreferencesPage {
+  child: Adw.ToolbarView {
+    reveal-bottom-bars: bind install_button.sensitive;
+
+    [top]
+    Adw.HeaderBar {}
+
+    content: $HighscoreDropOverlay {
+      icon-name: "preferences-firmware-symbolic";
+      title: _("Drop Firmware to Install");
+      drop => $firmware_drop_cb();
+
+      child: Adw.PreferencesPage contents {};
+    };
+
+    [bottom]
+    Adw.Bin {
+      styles [
+        "toolbar",
+      ]
+
+      child: Button install_button {
+        label: _("_Install Firmware");
+        use-underline: true;
+        can-shrink: true;
+        action-name: "firmware.install";
+        halign: center;
+        margin-top: 6;
+        margin-bottom: 6;
+        margin-start: 6;
+        margin-end: 6;
+
+        styles [
+          "pill",
+          "suggested-action",
+        ]
+      };
+    }
+  };
+}

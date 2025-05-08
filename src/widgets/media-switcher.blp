@@ -1,0 +1,26 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreMediaSwitcher: Adw.Bin {
+  child: MenuButton button {
+    always-show-arrow: true;
+    tooltip-text: bind template.tooltip;
+
+    popover: Popover {
+      styles [
+        "menu",
+      ]
+
+      child: ScrolledWindow {
+        propagate-natural-width: true;
+        propagate-natural-height: true;
+        hscrollbar-policy: never;
+
+        child: ListBox listbox {
+          selection-mode: none;
+          row-activated => $row_activated_cb();
+        };
+      };
+    };
+  };
+}

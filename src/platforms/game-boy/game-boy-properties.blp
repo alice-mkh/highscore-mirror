@@ -1,0 +1,53 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreGameBoyProperties: $HighscorePlatformProperties {
+  child: Box {
+    orientation: vertical;
+    spacing: 24;
+
+    Adw.PreferencesGroup model_group {
+      title: _("Model");
+
+      Label {
+        margin-top: 12;
+        label: _("Requires restart");
+        xalign: 0;
+        wrap-mode: word_char;
+        wrap: true;
+
+        styles [
+          "dimmed",
+        ]
+      }
+    }
+
+    Adw.PreferencesGroup gb_group {
+      visible: false;
+      title: _("Game Boy");
+
+      Adw.ActionRow {
+        title: _("_Palette");
+        use-underline: true;
+        activatable: true;
+        action-name: "gb.palette";
+
+        Image {
+          icon-name: "go-next-symbolic";
+          accessible-role: presentation;
+        }
+      }
+    }
+
+    Adw.PreferencesGroup sgb_group {
+      visible: false;
+      title: _("Super Game Boy");
+
+      Adw.SwitchRow {
+        title: _("_Enable Border");
+        use-underline: true;
+        active: bind template.sgb-border bidirectional;
+      }
+    }
+  };
+}

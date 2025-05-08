@@ -1,0 +1,79 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreSnapshotRow: Adw.Bin {
+  tooltip-text: bind $get_tooltip(template.snapshot as <$HighscoreSnapshot>.incompatible-flags) as <string>;
+  compatible: bind $is_compatible(template.snapshot) as <bool>;
+
+  child: Box {
+    orientation: horizontal;
+    hexpand: false;
+
+    $HighscoreSnapshotThumbnail {
+      sensitive: bind template.compatible;
+      width-request: 64;
+      height-request: 64;
+      valign: start;
+      snapshot: bind template.snapshot;
+    }
+
+    Box {
+      sensitive: bind template.compatible;
+      hexpand: true;
+      orientation: vertical;
+      valign: center;
+      spacing: 6;
+      margin-start: 12;
+      margin-end: 6;
+
+      Label {
+        label: bind $get_display_name(template.snapshot as <$HighscoreSnapshot>.name, template.snapshot as <$HighscoreSnapshot>.automatic) as <string>;
+        xalign: 0;
+        wrap: true;
+        lines: 2;
+        ellipsize: end;
+
+        styles [
+          "heading",
+        ]
+      }
+
+      Label {
+        label: bind $get_date_label(template.snapshot as <$HighscoreSnapshot>.creation-date) as <string>;
+        xalign: 0;
+        ellipsize: end;
+
+        styles [
+          "caption",
+        ]
+      }
+    }
+
+    MenuButton menu_button {
+      icon-name: "view-more-symbolic";
+      tooltip-text: _("More");
+      menu-model: snapshot_menu;
+      valign: center;
+      notify::active => $menu_notify_active_cb();
+
+      styles [
+        "flat",
+        "circular",
+      ]
+    }
+  };
+}
+
+menu snapshot_menu {
+  section {
+    item {
+      label: _("_Rename");
+      action: "snapshot.rename";
+    }
+
+    item {
+      label: _("_Delete");
+      action: "snapshot.delete";
+    }
+  }
+}

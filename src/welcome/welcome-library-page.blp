@@ -1,0 +1,110 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreWelcomeLibraryPage: $HighscoreWelcomePage {
+  child: Stack stack {
+    transition-type: crossfade;
+
+    StackPage {
+      name: "select-dir";
+
+      child: Adw.StatusPage {
+        icon-name: "folder-symbolic";
+        title: _("Set Library Folder");
+        description: _("Select a library folder to continue");
+
+        child: Button {
+          halign: center;
+          label: _("_Select");
+          use-underline: true;
+          action-name: "welcome.select-library-dir";
+
+          styles [
+            "pill",
+            "suggested-action",
+          ]
+        };
+      };
+    }
+
+    StackPage {
+      name: "progress";
+
+      child: Adw.StatusPage scanning_page {
+        paintable: Adw.SpinnerPaintable {
+          widget: scanning_page;
+        };
+
+        title: _("Scanning…");
+
+        child: Adw.Clamp {
+          maximum-size: 300;
+
+          child: Box {
+            orientation: vertical;
+
+            ProgressBar progress {}
+
+            Label progress_label {
+              wrap: true;
+              wrap-mode: word_char;
+
+              styles [
+                "numeric",
+              ]
+            }
+
+            Button {
+              label: _("_Cancel");
+              can-shrink: true;
+              use-underline: true;
+              halign: center;
+              margin-top: 12;
+              action-name: "welcome.cancel-scan";
+
+              styles [
+                "pill",
+              ]
+            }
+          };
+        };
+      };
+    }
+
+    StackPage {
+      name: "done";
+
+      child: Adw.StatusPage done_page {
+        icon-name: "folder-symbolic";
+        title: _("Library Scanned");
+
+        child: Box {
+          orientation: vertical;
+          spacing: 12;
+          halign: center;
+
+          Button {
+            label: _("_Continue");
+            use-underline: true;
+            action-name: "welcome.continue";
+
+            styles [
+              "suggested-action",
+              "pill",
+            ]
+          }
+
+          Button {
+            label: _("_Change Folder");
+            use-underline: true;
+            action-name: "welcome.select-library-dir";
+
+            styles [
+              "pill",
+            ]
+          }
+        };
+      };
+    }
+  };
+}

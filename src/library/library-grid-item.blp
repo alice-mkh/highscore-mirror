@@ -1,0 +1,56 @@
+using Gtk 4.0;
+
+template $HighscoreLibraryGridItem: $HighscoreContextMenuBin {
+  menu-model: context_menu;
+  setup-menu => $setup_menu_cb();
+
+  child: Box {
+    orientation: vertical;
+    spacing: 6;
+
+    $HighscoreGameCover {
+      game: bind template.game;
+    }
+
+    Inscription {
+      xalign: 0.5;
+      yalign: 0;
+      text-overflow: ellipsize_end;
+      min-lines: 2;
+      text: bind template.game as <$HighscoreGame>.title;
+    }
+  };
+
+  GestureClick {
+    released => $click_released_cb();
+  }
+}
+
+menu context_menu {
+  section {
+    item {
+      label: _("_Open in New Window");
+      action: "game.open-in-new-window";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Remove from Recent");
+      action: "game.remove-from-recent";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Move to Trash");
+      action: "game.move-to-trash";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Properties");
+      action: "game.properties";
+    }
+  }
+}

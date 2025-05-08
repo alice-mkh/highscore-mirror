@@ -1,0 +1,74 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscorePreferencesInputPage: $HighscorePreferencesPage {
+  child: Adw.NavigationView nav_view {
+    Adw.NavigationPage {
+      title: _("Input");
+      tag: "root";
+
+      child: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {}
+
+        content: Adw.PreferencesPage {
+          Adw.PreferencesGroup controllers_group {
+            title: _("Controllers");
+          }
+
+          Adw.PreferencesGroup {
+            title: _("Gamepads");
+
+            ListBox gamepads_list {
+              selection-mode: none;
+
+              styles [
+                "boxed-list",
+              ]
+            }
+
+            ListBox no_gamepads_list {
+              selection-mode: none;
+
+              styles [
+                "boxed-list",
+              ]
+
+              ListBoxRow {
+                height-request: 54;
+                activatable: false;
+
+                child: Label {
+                  label: _("No Gamepads");
+                  justify: center;
+                  wrap: true;
+                  wrap-mode: word_char;
+
+                  styles [
+                    "dimmed",
+                  ]
+                };
+              }
+            }
+          }
+
+          Adw.PreferencesGroup {
+            title: _("Touchscreen");
+
+            Adw.SwitchRow {
+              title: _("On-Screen Gamepad");
+              active: bind template.touch-controls bidirectional;
+            }
+
+            Adw.SwitchRow {
+              title: _("Haptic Feedback");
+              active: bind template.touch-feedback bidirectional;
+              sensitive: bind template.touch-controls;
+              visible: bind template.touch-feedback-available;
+            }
+          }
+        };
+      };
+    }
+  };
+}

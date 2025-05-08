@@ -1,0 +1,16 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreMainWindow: Adw.ApplicationWindow {
+  title: _("Highscore");
+
+  content: Adw.ToastOverlay toast_overlay {
+    child: Adw.NavigationView nav_view {
+      $HighscoreLibraryPage library_page {
+        tag: "library";
+        game-activated => $game_activated_cb();
+        add-toast => $add_toast();
+      }
+    };
+  };
+}

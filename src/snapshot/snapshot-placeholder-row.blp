@@ -1,0 +1,37 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreSnapshotPlaceholderRow: Adw.Bin {
+  child: Box {
+    orientation: horizontal;
+    hexpand: false;
+
+    Image {
+      width-request: 64;
+      height-request: 64;
+      valign: start;
+      icon-name: "list-add-symbolic";
+
+      styles [
+        "new-snapshot-icon",
+      ]
+    }
+
+    Label {
+      margin-start: 12;
+      margin-end: 6;
+      label: "New Snapshot";
+      xalign: 0;
+      ellipsize: end;
+      hexpand: true;
+
+      styles [
+        "heading",
+      ]
+    }
+  };
+
+  GestureClick {
+    released => $click_released_cb();
+  }
+}

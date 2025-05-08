@@ -1,0 +1,10 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreNintendo64Properties: $HighscorePlatformProperties {
+  visible: false;
+
+  child: Adw.PreferencesGroup paks_group {
+    title: _("Accessories");
+  };
+}

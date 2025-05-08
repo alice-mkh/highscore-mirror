@@ -1,0 +1,81 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreAtari2600SwitchMenu: Adw.Bin {
+  child: MenuButton button {
+    child: $HighscoreSwitchIcon icon {
+      valign: center;
+      n-switches: 3;
+    };
+
+    always-show-arrow: true;
+    tooltip-text: _("Switches");
+    menu-model: menu;
+
+    styles [
+      "image-button",
+    ]
+  };
+}
+
+menu menu {
+  section {
+    label: _("TV Type");
+
+    item {
+      label: _("Color");
+      action: "atari2600.tv-type";
+      target: "color";
+    }
+
+    item {
+      label: _("Black & White");
+      action: "atari2600.tv-type";
+      target: "black-white";
+    }
+  }
+
+  section {
+    label: _("Left Difficulty");
+
+    item {
+      label: _("Advanced");
+      action: "atari2600.left-difficulty";
+      target: "advanced";
+    }
+
+    item {
+      label: _("Beginner");
+      action: "atari2600.left-difficulty";
+      target: "beginner";
+    }
+  }
+
+  section {
+    label: _("Right Difficulty");
+
+    item {
+      label: _("Advanced");
+      action: "atari2600.right-difficulty";
+      target: "advanced";
+    }
+
+    item {
+      label: _("Beginner");
+      action: "atari2600.right-difficulty";
+      target: "beginner";
+    }
+  }
+
+  section {
+    item {
+      label: _("Game Select");
+      action: "atari2600.select";
+    }
+
+    item {
+      label: _("Game Reset");
+      action: "atari2600.reset";
+    }
+  }
+}

@@ -1,0 +1,52 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreVirtualBoyStereoSwitcher: Adw.Bin {
+  child: MenuButton button {
+    icon-name: "anaglyph-symbolic";
+    always-show-arrow: true;
+    tooltip-text: _("Stereoscopic Mode");
+    menu-model: menu;
+  };
+}
+
+menu menu {
+  section {
+    item {
+      label: _("Left Only");
+      action: "vb.stereo-mode";
+      target: "left-only";
+    }
+
+    item {
+      label: _("Right Only");
+      action: "vb.stereo-mode";
+      target: "right-only";
+    }
+
+    item {
+      label: _("Red & Blue");
+      action: "vb.stereo-mode";
+      target: "red-blue";
+    }
+
+    item {
+      label: _("Red & Cyan");
+      action: "vb.stereo-mode";
+      target: "red-cyan";
+    }
+
+    item {
+      label: _("Side by Side");
+      action: "vb.stereo-mode";
+      target: "side-by-side";
+    }
+  }
+
+  section {
+    item {
+      label: _("Gray Colors");
+      action: "vb.gray-colors";
+    }
+  }
+}

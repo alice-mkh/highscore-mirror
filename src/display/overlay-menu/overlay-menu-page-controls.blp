@@ -1,0 +1,27 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreOverlayMenuPageControls: $HighscoreOverlayMenuPage {
+  focusable: true;
+
+  child: Box {
+    orientation: vertical;
+    spacing: 12;
+    margin-top: 12;
+    margin-start: 12;
+    margin-end: 12;
+
+    Adw.Clamp preview_bin {
+      orientation: vertical;
+      maximum-size: 900;
+      tightening-threshold: 800;
+    }
+
+    Label {
+      visible: bind template.startup;
+      label: _("Controls can be viewed from menu at any time later");
+      wrap: true;
+      justify: center;
+    }
+  };
+}

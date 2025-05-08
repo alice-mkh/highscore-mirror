@@ -1,0 +1,564 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreGamepadMappingPreview: Adw.Bin {
+  child: Adw.BreakpointBin {
+    width-request: 100;
+    height-request: 100;
+
+    Adw.Breakpoint {
+      condition ("max-width: 1400px and min-height: 700px")
+
+      setters {
+        multi_layout.layout-name: "medium";
+        face_top_left_section.autohide: false;
+        face_top_right_section.autohide: false;
+        face_bottom_left_section.autohide: false;
+        face_bottom_right_section.autohide: false;
+        top_left_section.align: start;
+        system_top_left_section.align: start;
+        system_top_right_section.align: end;
+        top_right_section.align: end;
+        face_top_left_section.align: start;
+        face_bottom_left_section.align: start;
+        system_bottom_left_section.align: start;
+        back_left_section.align: start;
+      }
+    }
+
+    Adw.Breakpoint {
+      condition ("max-height: 500px or (max-height: 700px and max-width: 900px)")
+
+      setters {
+        multi_layout.layout-name: "wide";
+        wide_hbox.spacing: 24;
+        wide_left_vbox.spacing: 24;
+        wide_right_vbox.spacing: 24;
+      }
+    }
+
+    Adw.Breakpoint {
+      condition ("max-width: 600px")
+
+      setters {
+        multi_layout.layout-name: "narrow";
+      }
+    }
+
+    Adw.Breakpoint {
+      condition ("max-width: 650px and max-height: 500px")
+
+      setters {
+        multi_layout.layout-name: "wide";
+        wide_preview_clamp.visible: false;
+        wide_left_vbox.hexpand: true;
+        wide_right_vbox.hexpand: true;
+        wide_hbox.spacing: 36;
+        wide_left_vbox.spacing: 24;
+        wide_right_vbox.spacing: 24;
+      }
+    }
+
+    child: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Adw.MultiLayoutView multi_layout {
+        Adw.Layout {
+          name: "wide";
+
+          content: Adw.Clamp {
+            maximum-size: 1200;
+
+            child: Box wide_hbox {
+              spacing: 72;
+              orientation: horizontal;
+
+              Box wide_left_vbox {
+                spacing: 48;
+                orientation: vertical;
+                valign: center;
+
+                Adw.LayoutSlot {
+                  id: "top-left";
+                }
+
+                Adw.LayoutSlot {
+                  id: "system-top-left";
+                }
+
+                Adw.LayoutSlot {
+                  id: "face-top-left";
+                }
+
+                Adw.LayoutSlot {
+                  id: "face-bottom-left";
+                }
+
+                Adw.LayoutSlot {
+                  id: "system-bottom-left";
+                }
+
+                Adw.LayoutSlot {
+                  id: "back-left";
+                }
+              }
+
+              Adw.Clamp wide_preview_clamp {
+                orientation: vertical;
+                maximum-size: 500;
+                tightening-threshold: 200;
+                hexpand: true;
+
+                child: Adw.LayoutSlot {
+                  id: "preview";
+                };
+              }
+
+              Box wide_right_vbox {
+                spacing: 48;
+                orientation: vertical;
+                valign: center;
+
+                Adw.LayoutSlot {
+                  id: "top-right";
+                }
+
+                Adw.LayoutSlot {
+                  id: "system-top-right";
+                }
+
+                Adw.LayoutSlot {
+                  id: "face-top-right";
+                }
+
+                Adw.LayoutSlot {
+                  id: "face-bottom-right";
+                }
+
+                Adw.LayoutSlot {
+                  id: "system-bottom-right";
+                }
+
+                Adw.LayoutSlot {
+                  id: "back-right";
+                }
+
+                Adw.LayoutSlot {
+                  id: "pointer";
+                }
+              }
+            };
+          };
+        }
+
+        Adw.Layout {
+          name: "medium";
+
+          content: Adw.Clamp {
+            maximum-size: 800;
+            tightening-threshold: 200;
+
+            child: Grid {
+              row-spacing: 24;
+              column-spacing: 36;
+              column-homogeneous: true;
+
+              Adw.LayoutSlot {
+                id: "top-left";
+                valign: end;
+                hexpand: true;
+
+                layout {
+                  column: 0;
+                  row: 0;
+                }
+              }
+
+              Adw.LayoutSlot {
+                id: "top-right";
+                valign: end;
+                hexpand: true;
+
+                layout {
+                  column: 3;
+                  row: 0;
+                }
+              }
+
+              Adw.LayoutSlot {
+                id: "system-top-left";
+                valign: end;
+                hexpand: true;
+
+                layout {
+                  column: 1;
+                  row: 0;
+                }
+              }
+
+              Adw.LayoutSlot {
+                id: "system-top-right";
+                valign: end;
+                hexpand: true;
+
+                layout {
+                  column: 2;
+                  row: 0;
+                }
+              }
+
+              Adw.Clamp {
+                vexpand: true;
+
+                child: Adw.LayoutSlot {
+                  id: "preview";
+                };
+
+                layout {
+                  column: 0;
+                  row: 1;
+                  column-span: 4;
+                }
+              }
+
+              Box {
+                orientation: horizontal;
+
+                layout {
+                  column: 0;
+                  row: 2;
+                  column-span: 4;
+                }
+
+                Box {
+                  orientation: vertical;
+                  halign: start;
+                  spacing: 36;
+
+                  Adw.LayoutSlot medium_face_top_left {
+                    id: "face-top-left";
+                    hexpand: true;
+                  }
+
+                  Adw.LayoutSlot {
+                    id: "back-left";
+                    hexpand: true;
+                  }
+                }
+
+                Box {
+                  orientation: vertical;
+                  halign: center;
+                  spacing: 36;
+
+                  Adw.LayoutSlot medium_face_bottom_left {
+                    id: "face-bottom-left";
+                    hexpand: true;
+                  }
+
+                  Adw.LayoutSlot {
+                    id: "system-bottom-left";
+                    hexpand: true;
+                  }
+                }
+
+                Box {
+                  orientation: vertical;
+                  halign: center;
+                  spacing: 36;
+
+                  Adw.LayoutSlot medium_face_bottom_right {
+                    id: "face-bottom-right";
+                    hexpand: true;
+                  }
+
+                  Adw.LayoutSlot {
+                    id: "system-bottom-right";
+                    hexpand: true;
+                  }
+
+                  Adw.LayoutSlot {
+                    id: "pointer";
+                    hexpand: true;
+                  }
+                }
+
+                Box {
+                  orientation: vertical;
+                  halign: end;
+                  spacing: 36;
+
+                  Adw.LayoutSlot medium_face_top_right {
+                    id: "face-top-right";
+                    hexpand: true;
+                  }
+
+                  Adw.LayoutSlot {
+                    id: "back-right";
+                    hexpand: true;
+                  }
+                }
+              }
+            };
+          };
+        }
+
+        Adw.Layout {
+          name: "narrow";
+
+          content: Grid {
+            row-spacing: 24;
+            column-spacing: 36;
+            valign: center;
+
+            Adw.LayoutSlot {
+              id: "top-left";
+              valign: end;
+              hexpand: true;
+
+              layout {
+                column: 0;
+                row: 0;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "top-right";
+              valign: end;
+              hexpand: true;
+
+              layout {
+                column: 1;
+                row: 0;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "system-top-left";
+              valign: end;
+              hexpand: true;
+
+              layout {
+                column: 0;
+                row: 1;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "system-top-right";
+              valign: end;
+              hexpand: true;
+
+              layout {
+                column: 1;
+                row: 1;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "preview";
+              height-request: 240;
+
+              layout {
+                column: 0;
+                row: 2;
+                column-span: 2;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "face-top-left";
+              valign: start;
+              hexpand: true;
+
+              layout {
+                column: 0;
+                row: 3;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "face-top-right";
+              valign: start;
+              hexpand: true;
+
+              layout {
+                column: 1;
+                row: 3;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "face-bottom-left";
+              valign: start;
+              hexpand: true;
+
+              layout {
+                column: 0;
+                row: 4;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "face-bottom-right";
+              valign: start;
+              hexpand: true;
+
+              layout {
+                column: 1;
+                row: 4;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "system-bottom-left";
+              valign: start;
+              hexpand: true;
+
+              layout {
+                column: 0;
+                row: 5;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "system-bottom-right";
+              valign: start;
+              hexpand: true;
+
+              layout {
+                column: 1;
+                row: 5;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "back-left";
+              valign: start;
+              hexpand: true;
+
+              layout {
+                column: 0;
+                row: 6;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "back-right";
+              valign: start;
+              hexpand: true;
+
+              layout {
+                column: 1;
+                row: 6;
+              }
+            }
+
+            Adw.LayoutSlot {
+              id: "pointer";
+
+              layout {
+                column: 1;
+                row: 7;
+              }
+            }
+          };
+        }
+
+        [preview]
+        $HighscoreGamepadLayoutView gamepad_view {
+          show-hidden: false;
+        }
+
+        [top-left]
+        $HighscoreGamepadMappingPreviewSection top_left_section {
+          section-type: top-left;
+          align: end;
+        }
+
+        [top-right]
+        $HighscoreGamepadMappingPreviewSection top_right_section {
+          section-type: top-right;
+        }
+
+        [face-top-left]
+        $HighscoreGamepadMappingPreviewSection face_top_left_section {
+          section-type: face-top-left;
+          align: end;
+        }
+
+        [face-top-right]
+        $HighscoreGamepadMappingPreviewSection face_top_right_section {
+          section-type: face-top-right;
+        }
+
+        [face-bottom-left]
+        $HighscoreGamepadMappingPreviewSection face_bottom_left_section {
+          section-type: face-bottom-left;
+          align: end;
+        }
+
+        [face-bottom-right]
+        $HighscoreGamepadMappingPreviewSection face_bottom_right_section {
+          section-type: face-bottom-right;
+        }
+
+        [system-top-left]
+        $HighscoreGamepadMappingPreviewSection system_top_left_section {
+          section-type: system-top-left;
+          align: end;
+        }
+
+        [system-top-right]
+        $HighscoreGamepadMappingPreviewSection system_top_right_section {
+          section-type: system-top-right;
+        }
+
+        [system-bottom-left]
+        $HighscoreGamepadMappingPreviewSection system_bottom_left_section {
+          section-type: system-bottom-left;
+          align: end;
+        }
+
+        [system-bottom-right]
+        $HighscoreGamepadMappingPreviewSection system_bottom_right_section {
+          section-type: system-bottom-right;
+        }
+
+        [back-left]
+        $HighscoreGamepadMappingPreviewSection back_left_section {
+          section-type: back-left;
+          align: end;
+        }
+
+        [back-right]
+        $HighscoreGamepadMappingPreviewSection back_right_section {
+          section-type: back-right;
+        }
+
+        [pointer]
+        $HighscoreGamepadMappingPreviewSection pointer_section {
+          section-type: pointer;
+        }
+      };
+    };
+  };
+}
+
+SizeGroup {
+  mode: vertical;
+
+  widgets [
+    medium_face_top_left,
+    medium_face_top_right,
+  ]
+}
+
+SizeGroup {
+  mode: vertical;
+
+  widgets [
+    medium_face_bottom_left,
+    medium_face_bottom_right,
+  ]
+}

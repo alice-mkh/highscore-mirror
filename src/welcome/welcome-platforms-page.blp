@@ -1,0 +1,29 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreWelcomePlatformsPage: $HighscoreWelcomePage {
+  child: Adw.StatusPage status_page {
+    styles [
+      "welcome-padded-page",
+    ]
+
+    icon-name: "view-grid-symbolic";
+    title: _("Platforms");
+    description: _("Highscore lets you play games from the following platforms with the matching game file extensions");
+
+    child: Adw.PreferencesGroup platforms_list {
+      Button {
+        margin-top: 24;
+        halign: center;
+        label: _("_Continue");
+        use-underline: true;
+        action-name: "welcome.continue";
+
+        styles [
+          "suggested-action",
+          "pill",
+        ]
+      }
+    };
+  };
+}

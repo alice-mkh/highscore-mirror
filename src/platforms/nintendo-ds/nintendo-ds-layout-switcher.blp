@@ -1,0 +1,65 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreNintendoDsLayoutSwitcher: Adw.Bin {
+  child: MenuButton menu_button {
+    icon-name: "nintendo-ds-layouts-symbolic";
+    always-show-arrow: true;
+    tooltip-text: _("Screen Layout");
+    menu-model: menu;
+  };
+}
+
+menu menu {
+  section {
+    item {
+      label: _("Vertical");
+      action: "ds.layout-mode";
+      target: "vertical";
+    }
+
+    item {
+      label: _("Book");
+      action: "ds.layout-mode";
+      target: "book";
+    }
+
+    item {
+      label: _("Side by Side");
+      action: "ds.layout-mode";
+      target: "side-by-side";
+    }
+
+    item {
+      label: _("Single Screen");
+      action: "ds.layout-mode";
+      target: "single-screen";
+    }
+
+    item {
+      label: _("Separate Windows");
+      action: "ds.layout-mode";
+      target: "separate-windows";
+    }
+  }
+
+  section {
+    item {
+      label: _("Swap Screens");
+      action: "ds.swap-screens";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("Flip");
+      action: "ds.flip";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("Change Screen");
+      action: "ds.change-screen";
+      hidden-when: "action-disabled";
+    }
+  }
+}

@@ -1,0 +1,64 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreGamepadMappingView: Adw.Bin {
+  child: Adw.PreferencesPage {
+    Adw.PreferencesGroup {
+      Adw.EntryRow name_row {
+        title: _("Name");
+      }
+
+      Adw.ComboRow type_row {
+        visible: bind template.supports-mapping;
+        title: _("Type");
+        expression: expr item as <$HighscoreGamepadType>.name;
+
+        header-factory: BuilderListItemFactory {
+          template ListHeader {
+            child: Separator {
+              visible: bind template.start;
+            };
+          }
+        };
+      }
+
+      Adw.SwitchRow swap_select_cancel_row {
+        title: _("Invert Navigation");
+        subtitle: _("Swap select and cancel buttons");
+      }
+    }
+
+    Adw.PreferencesGroup {
+      $HighscoreGamepadLayoutView layout_view {
+        show-input: true;
+        show-hidden: true;
+        vexpand: true;
+        height-request: 350;
+      }
+    }
+
+    Adw.PreferencesGroup {
+      visible: bind template.supports-mapping;
+
+      Label hint_label {
+        label: _("Click on the controls to remap them");
+        wrap: true;
+        wrap-mode: word_char;
+
+        styles [
+          "dimmed",
+        ]
+      }
+
+      Label connect_label {
+        label: _("Connect the gamepad to remap controls");
+        wrap: true;
+        wrap-mode: word_char;
+
+        styles [
+          "dimmed",
+        ]
+      }
+    }
+  };
+}

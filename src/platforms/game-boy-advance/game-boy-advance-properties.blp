@@ -1,0 +1,14 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreGameBoyAdvanceProperties: $HighscorePlatformProperties {
+  child: Adw.PreferencesGroup {
+    title: _("Game Boy Advance");
+
+    Adw.SwitchRow {
+      title: _("Backlight");
+      subtitle: _("Simulate a newer backlit Game Boy Advance model");
+      active: bind template.backlight bidirectional;
+    }
+  };
+}

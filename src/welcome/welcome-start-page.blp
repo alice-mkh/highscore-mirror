@@ -1,0 +1,20 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreWelcomeStartPage: $HighscoreWelcomePage {
+  child: Adw.StatusPage status_page {
+    title: _("Welcome to Highscore");
+
+    child: Button {
+      label: _("_Continue");
+      action-name: "welcome.continue";
+      halign: center;
+      use-underline: true;
+
+      styles [
+        "pill",
+        "suggested-action",
+      ]
+    };
+  };
+}

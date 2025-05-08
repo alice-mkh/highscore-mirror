@@ -1,0 +1,78 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreOverlayMenu: Adw.Bin {
+  menu-model: menu;
+
+  styles [
+    "overlay-menu",
+  ]
+
+  child: Box {
+    orientation: vertical;
+
+    Adw.ViewStack page_stack {
+      vexpand: true;
+      enable-transitions: true;
+      transition-duration: 150;
+      notify::transition-running => $notify_transition_running_cb();
+      notify::visible-child => $notify_visible_child_cb();
+    }
+
+    $HighscoreGamepadHintBar gamepad_hint_bar {
+      can-focus: false;
+      animate: false;
+    }
+
+    $HighscoreKeyboardHintBar keyboard_hint_bar {
+      visible: bind gamepad_hint_bar.visible inverted;
+      can-focus: false;
+      select => $select();
+      cancel => $cancel();
+    }
+  };
+}
+
+menu menu {
+  section {
+    item {
+      label: _("_Resume");
+      action: "menu.resume";
+    }
+
+    item {
+      label: _("R_estart");
+      action: "game.restart";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Save");
+      action: "game.save";
+    }
+
+    item {
+      label: _("_Load");
+      action: "game.load";
+    }
+  }
+
+  section {
+    special: "platform";
+  }
+
+  section {
+    submenu {
+      label: _("Show Con_trols");
+      special: "controls";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Close");
+      action: "game.exit";
+    }
+  }
+}

@@ -1,0 +1,93 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreStandaloneWindow: Adw.ApplicationWindow {
+  title: _("Highscore");
+
+  content: Adw.ToastOverlay toast_overlay {
+    child: Stack stack {
+      transition-type: crossfade;
+
+      StackPage {
+        name: "game";
+
+        child: Overlay main_overlay {
+          child: Stack loading_stack {
+            transition-type: crossfade;
+
+            StackPage {
+              name: "loading";
+
+              child: $HighscoreFullscreenView loading_fullscreen_view {
+                fullscreen: bind template.fullscreened;
+
+                [top]
+                Adw.HeaderBar {
+                  show-title: false;
+                }
+              };
+            }
+          };
+
+          [overlay]
+          Revealer loading_revealer {
+            can-target: false;
+            transition-type: crossfade;
+            transition-duration: 200;
+            reveal-child: true;
+            margin-top: bind loading_fullscreen_view.top-bar-height;
+            notify::child-revealed => $spinner_revealed_cb();
+
+            child: $HighscoreFadeInSpinner {};
+          }
+        };
+      }
+
+      StackPage {
+        name: "error";
+
+        child: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {
+            show-title: false;
+
+            [end]
+            MenuButton {
+              primary: true;
+              icon-name: "open-menu-symbolic";
+              menu-model: primary_menu;
+            }
+          }
+
+          content: $HighscoreErrorPage error_page {};
+        };
+      }
+    };
+  };
+}
+
+menu primary_menu {
+  section {
+    item {
+      label: _("_Open Game");
+      action: "app.open";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Preferences");
+      action: "app.preferences";
+    }
+
+    item {
+      label: _("_Keyboard Shortcuts");
+      action: "win.show-help-overlay";
+    }
+
+    item {
+      label: _("_About Highscore");
+      action: "app.about";
+    }
+  }
+}

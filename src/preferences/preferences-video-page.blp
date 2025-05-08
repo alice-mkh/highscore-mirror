@@ -1,0 +1,72 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscorePreferencesVideoPage: $HighscorePreferencesPage {
+  console-video-filter: bind console_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.id;
+  handheld-video-filter: bind handheld_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.id;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        title: _("Console");
+
+        Adw.ComboRow console_video_filter_row {
+          title: _("Filter");
+          expression: expr item as <$HighscoreVideoFilterModelItem>.name;
+
+          model: $HighscoreVideoFilterModel console_video_filter_model {
+            category: console;
+          };
+
+          header-factory: BuilderListItemFactory {
+            template ListHeader {
+              child: Separator {
+                visible: bind template.start;
+              };
+            }
+          };
+        }
+
+        Adw.SwitchRow {
+          title: _("Crop Overscan");
+          active: bind template.crop-overscan bidirectional;
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Handheld");
+
+        Adw.ComboRow handheld_video_filter_row {
+          title: _("Filter");
+          expression: expr item as <$HighscoreVideoFilterModelItem>.name;
+
+          model: $HighscoreVideoFilterModel handheld_video_filter_model {
+            category: handheld;
+          };
+
+          header-factory: BuilderListItemFactory {
+            template ListHeader {
+              child: Separator {
+                visible: bind template.start;
+              };
+            }
+          };
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Accessibility");
+
+        Adw.SwitchRow {
+          title: _("_Blend Frames");
+          use-underline: true;
+          subtitle: _("Simulate screen ghosting to reduce flicker");
+          active: bind template.interframe-blending bidirectional;
+        }
+      }
+    };
+  };
+}

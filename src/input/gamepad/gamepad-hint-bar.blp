@@ -1,0 +1,28 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreGamepadHintBar: Adw.Bin {
+  child: ActionBar action_bar {
+    [end]
+    Button cancel_btn {
+      clicked => $cancel_click_cb();
+
+      styles [
+        "gamepad-hint",
+      ]
+
+      child: Adw.ButtonContent cancel_content {};
+    }
+
+    [end]
+    Button select_btn {
+      clicked => $select_click_cb();
+
+      styles [
+        "gamepad-hint",
+      ]
+
+      child: Adw.ButtonContent select_content {};
+    }
+  };
+}

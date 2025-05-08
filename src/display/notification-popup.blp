@@ -1,0 +1,59 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreNotificationPopup: Adw.Bin {
+  can-focus: false;
+
+  child: Button {
+    clicked => $clicked_cb();
+
+    styles [
+      "card",
+    ]
+
+    child: Box {
+      orientation: horizontal;
+      spacing: 12;
+
+      Image {
+        icon-name: bind template.icon-name;
+        valign: start;
+
+        styles [
+          "icon",
+        ]
+      }
+
+      Box {
+        orientation: vertical;
+        spacing: 6;
+
+        Label title {
+          label: bind template.title;
+          xalign: 0;
+          ellipsize: end;
+
+          styles [
+            "heading",
+          ]
+        }
+
+        Label description {
+          label: bind template.description;
+          xalign: 0;
+          wrap: true;
+
+          styles [
+            "description",
+          ]
+        }
+      }
+    };
+
+    EventControllerMotion {
+      enter => $enter_cb();
+      motion => $motion_cb();
+      leave => $leave_cb();
+    }
+  };
+}

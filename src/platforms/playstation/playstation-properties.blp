@@ -1,0 +1,15 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscorePlayStationProperties: $HighscorePlatformProperties {
+  visible: false;
+
+  child: Adw.PreferencesGroup controller_group {
+    title: _("PlayStation");
+
+    Adw.SwitchRow {
+      title: _("Analog Mode");
+      active: bind template.dualshock-analog bidirectional;
+    }
+  };
+}

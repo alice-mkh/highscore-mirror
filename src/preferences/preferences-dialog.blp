@@ -1,0 +1,85 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscorePreferencesDialog: Adw.Dialog {
+  title: _("Preferences");
+  content-width: 960;
+  content-height: 770;
+  width-request: 360;
+  height-request: 150;
+
+  Adw.Breakpoint {
+    condition ("max-width: 450sp")
+
+    setters {
+      split_view.collapsed: true;
+      sidebar.is-sidebar: false;
+    }
+  }
+
+  child: Adw.ToastOverlay toast_overlay {
+    child: Adw.NavigationSplitView split_view {
+      sidebar: Adw.NavigationPage {
+        title: _("Preferences");
+
+        child: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {}
+
+          content: $HighscorePreferencesSidebar sidebar {
+            stack: stack;
+            activated => $sidebar_activated_cb();
+          };
+        };
+      };
+
+      content: Adw.NavigationPage {
+        title: bind stack.pages as <Adw.ViewStackPages>.selected-page as <Adw.ViewStackPage>.title;
+
+        child: Adw.ViewStack stack {
+          notify::visible-child => $stack_page_changed_cb();
+
+          Adw.ViewStackPage {
+            name: "general";
+            title: _("General");
+            icon-name: "preferences-general-symbolic";
+
+            child: $HighscorePreferencesGeneralPage {};
+          }
+
+          Adw.ViewStackPage {
+            name: "video";
+            title: _("Video");
+            icon-name: "preferences-video-symbolic";
+
+            child: $HighscorePreferencesVideoPage {};
+          }
+
+          Adw.ViewStackPage {
+            name: "input";
+            title: _("Input");
+            icon-name: "preferences-input-symbolic";
+
+            child: $HighscorePreferencesInputPage {};
+          }
+
+          Adw.ViewStackPage {
+            name: "firmware";
+            title: _("Firmware");
+            icon-name: "preferences-firmware-symbolic";
+
+            child: $HighscorePreferencesFirmwarePage firmware_page {};
+          }
+
+          Adw.ViewStackPage {
+            name: "backup-restore";
+            title: _("Backup & Restore");
+            icon-name: "preferences-backup-restore-symbolic";
+
+            child: $HighscorePreferencesBackupRestorePage snapshot_page {};
+          }
+        };
+      };
+    };
+  };
+}

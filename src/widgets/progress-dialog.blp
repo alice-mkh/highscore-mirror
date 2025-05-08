@@ -1,0 +1,25 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreProgressDialog: Adw.AlertDialog {
+  extra-child: Box {
+    orientation: vertical;
+    spacing: 12;
+
+    ProgressBar {
+      fraction: bind template.progress;
+    }
+
+    Label status_label {
+      styles [
+        "caption",
+        "dimmed",
+        "numeric",
+      ]
+    }
+  };
+
+  responses [
+    cancel: _("_Cancel"),
+  ]
+}

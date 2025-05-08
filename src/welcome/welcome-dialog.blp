@@ -1,0 +1,42 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreWelcomeDialog: Adw.Dialog {
+  content-width: 450;
+  content-height: 500;
+
+  child: Overlay {
+    [overlay]
+    Revealer prev_revealer {
+      reveal-child: bind prev_button.sensitive;
+      transition-type: crossfade;
+      halign: start;
+      valign: center;
+      margin-start: 18;
+      overflow: visible;
+      can-target: bind prev_revealer.child-revealed;
+
+      child: Button prev_button {
+        icon-name: "go-previous-symbolic";
+        tooltip-text: _("Previous");
+        action-name: "welcome.prev-page";
+
+        styles [
+          "circular",
+          "welcome-page-button",
+        ]
+      };
+    }
+
+    child: Stack stack {
+      transition-type: slide_left_right;
+      notify::visible-child => $notify_visible_child_cb();
+
+      $HighscoreWelcomeStartPage {}
+      $HighscoreWelcomePlatformsPage {}
+      $HighscoreWelcomeLibraryPage {}
+      $HighscoreWelcomeGamepadsPage {}
+      $HighscoreWelcomeFinishPage {}
+    };
+  };
+}

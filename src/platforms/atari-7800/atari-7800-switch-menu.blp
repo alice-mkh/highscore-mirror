@@ -1,0 +1,70 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreAtari7800SwitchMenu: Adw.Bin {
+  child: MenuButton button {
+    child: $HighscoreSwitchIcon icon {
+      valign: center;
+      n-switches: 2;
+    };
+
+    always-show-arrow: true;
+    tooltip-text: _("Switches");
+    menu-model: menu;
+
+    styles [
+      "image-button",
+    ]
+  };
+}
+
+menu menu {
+  section {
+    label: _("Left Difficulty");
+
+    item {
+      label: _("Beginner");
+      action: "atari7800.left-difficulty";
+      target: "beginner";
+    }
+
+    item {
+      label: _("Advanced");
+      action: "atari7800.left-difficulty";
+      target: "advanced";
+    }
+  }
+
+  section {
+    label: _("Right Difficulty");
+
+    item {
+      label: _("Beginner");
+      action: "atari7800.right-difficulty";
+      target: "beginner";
+    }
+
+    item {
+      label: _("Advanced");
+      action: "atari7800.right-difficulty";
+      target: "advanced";
+    }
+  }
+
+  section {
+    item {
+      label: _("Pause");
+      action: "atari7800.pause";
+    }
+
+    item {
+      label: _("Select");
+      action: "atari7800.select";
+    }
+
+    item {
+      label: _("Reset");
+      action: "atari7800.reset";
+    }
+  }
+}

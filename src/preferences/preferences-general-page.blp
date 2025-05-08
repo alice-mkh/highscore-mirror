@@ -1,0 +1,58 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscorePreferencesGeneralPage: $HighscorePreferencesPage {
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        title: _("Library");
+
+        Adw.ActionRow {
+          title: _("Library Folder");
+          subtitle: bind template.library-dir;
+          tooltip-text: _("Browse…");
+          activatable: true;
+          action-name: "preferences.select-library-folder";
+
+          styles [
+            "property",
+          ]
+
+          Image {
+            icon-name: "folder-symbolic";
+            margin-start: 6;
+            margin-end: 6;
+          }
+        }
+
+        Adw.SwitchRow {
+          title: _("Show Empty Platforms");
+          active: bind template.show-empty-platforms bidirectional;
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Game");
+
+        Adw.SwitchRow {
+          title: _("Pause When Inactive");
+          active: bind template.pause-when-inactive bidirectional;
+        }
+
+        Adw.SwitchRow {
+          title: _("Load State on Startup");
+          active: bind template.load-state-on-startup bidirectional;
+        }
+
+        Adw.SwitchRow {
+          title: _("Automatic Saving");
+          subtitle: _("Take a snapshot every 5 minutes while the game is running");
+          active: bind template.autosave bidirectional;
+        }
+      }
+    };
+  };
+}

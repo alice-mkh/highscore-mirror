@@ -1,0 +1,33 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreOverlayMenuPage: Adw.Bin {
+  ShortcutController {
+    propagation-phase: capture;
+
+    Shortcut {
+      trigger: "Escape";
+      action: "action(menu.back)";
+    }
+
+    Shortcut {
+      trigger: "Up|KP_Up";
+      action: "action(menu.up)";
+    }
+
+    Shortcut {
+      trigger: "Down|KP_Down";
+      action: "action(menu.down)";
+    }
+
+    Shortcut {
+      trigger: "Left|KP_Left";
+      action: "action(menu.left)";
+    }
+
+    Shortcut {
+      trigger: "Right|KP_Right";
+      action: "action(menu.right)";
+    }
+  }
+}

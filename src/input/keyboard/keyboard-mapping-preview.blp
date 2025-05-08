@@ -1,0 +1,35 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreKeyboardMappingPreview: Adw.Bin {
+  child: Adw.BreakpointBin {
+    width-request: 100;
+    height-request: 100;
+
+    Adw.Breakpoint {
+      condition ("max-width: 400px")
+
+      setters {
+        controls_box.row-spacing: 24;
+        template.compact: true;
+      }
+    }
+
+    child: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Adw.Clamp {
+        maximum-size: 700;
+
+        child: FlowBox controls_box {
+          valign: center;
+          column-spacing: 36;
+          row-spacing: 36;
+          max-children-per-line: 3;
+          can-focus: false;
+          selection-mode: none;
+        };
+      };
+    };
+  };
+}

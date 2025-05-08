@@ -1,0 +1,126 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreSecondaryWindow: Adw.ApplicationWindow {
+  content: Stack stack {
+    transition-type: crossfade;
+
+    StackPage {
+      name: "game";
+
+      child: $HighscoreFullscreenView fullscreen_view {
+        fullscreen: bind template.fullscreened bidirectional;
+
+        [top]
+        Stack header_stack {
+          transition-type: crossfade;
+
+          StackPage {
+            name: "loading";
+
+            child: Adw.HeaderBar {
+              show-start-title-buttons: bind template.fullscreened inverted;
+              show-end-title-buttons: bind template.fullscreened inverted;
+
+              title-widget: Adw.WindowTitle {
+                title: bind template.view-title;
+              };
+
+              [end]
+              Button {
+                visible: bind template.fullscreened;
+                icon-name: "view-restore-symbolic";
+                tooltip-text: _("Restore");
+                sensitive: false;
+              }
+
+              [end]
+              Button {
+                visible: bind template.fullscreened inverted;
+                icon-name: "view-fullscreen-symbolic";
+                tooltip-text: _("Fullscreen");
+                sensitive: false;
+              }
+            };
+          }
+
+          StackPage {
+            name: "game";
+
+            child: Adw.HeaderBar {
+              can-focus: false;
+              show-start-title-buttons: bind template.fullscreened inverted;
+              show-end-title-buttons: bind template.fullscreened inverted;
+
+              title-widget: Adw.WindowTitle {
+                title: bind template.view-title;
+                subtitle: bind template.subtitle;
+              };
+
+              [end]
+              Button {
+                visible: bind template.fullscreened;
+                icon-name: "view-restore-symbolic";
+                tooltip-text: _("Restore");
+                action-name: "game.toggle-fullscreen";
+              }
+
+              [end]
+              Button {
+                visible: bind template.fullscreened inverted;
+                icon-name: "view-fullscreen-symbolic";
+                tooltip-text: _("Fullscreen");
+                action-name: "game.toggle-fullscreen";
+              }
+            };
+          }
+        }
+
+        content: Overlay main_overlay {
+          [overlay]
+          Revealer loading_revealer {
+            can-target: false;
+            transition-type: crossfade;
+            transition-duration: 200;
+            notify::child-revealed => $spinner_revealed_cb();
+
+            child: Adw.Bin {
+              styles [
+                "loading",
+              ]
+
+              child: $HighscoreFadeInSpinner {};
+            };
+          }
+
+          [overlay]
+          Revealer menu_revealer {
+            can-focus: bind menu_revealer.reveal-child;
+            can-target: bind menu_revealer.reveal-child;
+            transition-type: crossfade;
+            transition-duration: 200;
+
+            $HighscoreOverlayMenuProxy menu_proxy {}
+          }
+        };
+      };
+    }
+
+    StackPage {
+      name: "error";
+
+      child: Adw.ToolbarView {
+        styles [
+          "background",
+        ]
+
+        [top]
+        Adw.HeaderBar {
+          show-title: false;
+        }
+
+        content: $HighscoreErrorPage error_page {};
+      };
+    }
+  };
+}

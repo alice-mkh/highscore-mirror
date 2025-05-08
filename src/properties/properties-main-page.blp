@@ -1,0 +1,152 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscorePropertiesMainPage: $HighscorePropertiesPage {
+  title: _("Properties");
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-title: false;
+    }
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+      propagate-natural-height: true;
+
+      child: Adw.Clamp {
+        child: Box main_box {
+          orientation: vertical;
+          margin-start: 12;
+          margin-end: 12;
+          margin-bottom: 24;
+          spacing: 24;
+
+          Adw.PreferencesGroup {
+            Overlay {
+              halign: center;
+              margin-top: 12;
+              margin-bottom: 12;
+
+              child: $HighscoreGameCover {
+                width-for-height: true;
+                game: bind template.game;
+
+                styles [
+                  "properties",
+                ]
+              };
+
+              [overlay]
+              Adw.Bin {
+                visible: bind remove_custom_cover_btn.sensitive;
+                halign: end;
+                valign: start;
+
+                child: Button remove_custom_cover_btn {
+                  icon-name: "remove-custom-cover-symbolic";
+                  tooltip-text: _("Remove Custom Cover");
+                  action-name: "game.remove-custom-cover";
+
+                  styles [
+                    "circular",
+                  ]
+                };
+
+                styles [
+                  "cover-overlay-button-bg",
+                ]
+              }
+
+              [overlay]
+              Adw.Bin {
+                visible: bind set_custom_cover_btn.sensitive;
+                halign: end;
+                valign: end;
+
+                child: Button set_custom_cover_btn {
+                  icon-name: "document-edit-symbolic";
+                  tooltip-text: _("Set Custom Cover…");
+                  action-name: "game.set-custom-cover";
+
+                  styles [
+                    "circular",
+                  ]
+                };
+
+                styles [
+                  "cover-overlay-button-bg",
+                ]
+              }
+            }
+
+            CenterBox {
+              halign: center;
+              margin-top: 12;
+              margin-bottom: 6;
+
+              center-widget: Label {
+                wrap: true;
+                wrap-mode: word_char;
+                justify: center;
+                label: bind template.game as <$HighscoreGame>.title;
+
+                styles [
+                  "title-1",
+                ]
+              };
+
+              end-widget: Button {
+                icon-name: "document-edit-symbolic";
+                tooltip-text: _("Edit Title…");
+                margin-start: 12;
+                valign: start;
+                action-name: "game.edit-title";
+
+                styles [
+                  "circular",
+                ]
+              };
+            }
+
+            Label {
+              wrap: true;
+              wrap-mode: word_char;
+              justify: center;
+              label: bind template.game as <$HighscoreGame>.platform as <$HighscorePlatform>.name;
+
+              styles [
+                "dimmed",
+              ]
+            }
+          }
+
+          Adw.PreferencesGroup {
+            Adw.ActionRow {
+              title: _("_Controls");
+              use-underline: true;
+              sensitive: false;
+
+              Image {
+                icon-name: "go-next-symbolic";
+                accessible-role: presentation;
+              }
+            }
+
+            Adw.ActionRow {
+              title: _("_Preferences");
+              use-underline: true;
+              activatable: true;
+              action-name: "properties.preferences";
+
+              Image {
+                icon-name: "go-next-symbolic";
+                accessible-role: presentation;
+              }
+            }
+          }
+        };
+      };
+    };
+  };
+}

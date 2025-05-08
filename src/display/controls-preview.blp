@@ -1,0 +1,96 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreControlsPreview: Adw.Bin {
+  child: Overlay {
+    child: Adw.ViewStack stack {
+      enable-transitions: true;
+      transition-duration: 150;
+      notify::visible-child => $visible_child_cb();
+    };
+
+    [overlay]
+    Adw.Clamp {
+      halign: center;
+      valign: start;
+
+      child: Box {
+        orientation: horizontal;
+
+        Revealer prev_revealer {
+          transition-type: crossfade;
+          transition-duration: 150;
+          overflow: visible;
+
+          child: Button {
+            margin-start: 12;
+            margin-end: 12;
+            can-focus: false;
+
+            styles [
+              "flat",
+            ]
+
+            clicked => $prev_player_clicked_cb();
+
+            child: Box {
+              orientation: horizontal;
+              spacing: 6;
+
+              Image {
+                icon-name: "go-previous-symbolic";
+              }
+
+              $HighscoreGamepadHintIcon {
+                controller: bind template.controller;
+                button: l;
+              }
+            };
+          };
+        }
+
+        Label buttons_placeholder_label {
+          hexpand: true;
+          opacity: 0;
+          ellipsize: middle;
+
+          styles [
+            "title-1",
+            "numeric",
+          ]
+        }
+
+        Revealer next_revealer {
+          transition-type: crossfade;
+          transition-duration: 150;
+          overflow: visible;
+
+          child: Button {
+            margin-start: 12;
+            margin-end: 12;
+            can-focus: false;
+            clicked => $next_player_clicked_cb();
+
+            styles [
+              "flat",
+            ]
+
+            child: Box {
+              orientation: horizontal;
+              spacing: 6;
+
+              $HighscoreGamepadHintIcon {
+                controller: bind template.controller;
+                button: r;
+              }
+
+              Image {
+                icon-name: "go-next-symbolic";
+              }
+            };
+          };
+        }
+      };
+    }
+  };
+}
