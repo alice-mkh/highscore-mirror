@@ -243,12 +243,12 @@ public class Highscore.Snapshot : Object {
         if (manager.game == null)
             return;
 
-        var list = manager.game.platform.firmware_list;
-        if (list != null && keyfile.has_group ("Firmware")) {
+        if (keyfile.has_group ("Firmware")) {
             foreach (var k in keyfile.get_keys ("Firmware")) {
                 var sums = keyfile.get_string_list ("Firmware", k);
                 if (sums.length != 2)
                     continue;
+
                 firmware_checksums[k] = { sums[0], sums[1] };
             }
         }

@@ -46,7 +46,8 @@ public class Highscore.SnapshotManager : Object {
         if (core.state_version != snapshot.state_version)
             snapshot.set_incompatible (VERSION);
 
-        var list = game.platform.firmware_list;
+        var manager = FirmwareManager.get_instance ();
+        var list = manager.get_list_for_platform (game.platform);
         if (list == null)
             return;
 

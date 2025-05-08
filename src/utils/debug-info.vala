@@ -235,8 +235,9 @@ namespace Highscore.DebugInfo {
         builder.append ("Firmware:\n");
 
         var platforms = PlatformRegister.get_register ().get_all_platforms ();
+        var manager = FirmwareManager.get_instance ();
         foreach (var platform in platforms) {
-            var list = FirmwareList.create (platform);
+            var list = manager.get_list_for_platform (platform, false);
             if (list == null)
                 continue;
 

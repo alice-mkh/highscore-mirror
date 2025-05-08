@@ -58,8 +58,9 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
         rows = new HashTable<Firmware, PreferencesFirmwareRow> (direct_hash, direct_equal);
 
         var platforms = PlatformRegister.get_register ().get_all_platforms ();
+        var manager = FirmwareManager.get_instance ();
         foreach (var platform in platforms) {
-            var list = platform.firmware_list;
+            var list = manager.get_list_for_platform (platform);
             if (list == null)
                 continue;
 

@@ -3,22 +3,34 @@
 public class Highscore.FirmwareManager : Object {
     private static FirmwareManager? instance;
 
+    private FirmwareList[] lists;
     private Firmware[] all_firmware;
+    private HashTable<Platform, FirmwareList?> platform_to_list;
 
     private FirmwareManager () {}
 
     construct {
+        platform_to_list = new HashTable<Platform, FirmwareList?> (
+            Platform.hash, Platform.equal
+        );
+        lists = {};
         all_firmware = {};
+
         var platforms = PlatformRegister.get_register ().get_all_platforms ();
 
         foreach (var platform in platforms) {
-            var list = platform.firmware_list;
-            if (list == null)
+            var type = platform.firmware_list_type;
+            if (type == Type.NONE)
                 continue;
 
+            var list = Object.new (type, platform: platform) as FirmwareList;
+
+            lists += list;
+            platform_to_list[platform] = list;
+        }
+
+        foreach (var list in lists) {
             var firmware = list.list_firmware ();
-            if (firmware.length == 0)
-                continue;
 
             foreach (var f in firmware)
                 all_firmware += f;
@@ -30,6 +42,19 @@ public class Highscore.FirmwareManager : Object {
             instance = new FirmwareManager ();
 
         return instance;
+    }
+
+    public FirmwareList? get_list_for_platform (Platform platform, bool include_parent = true) {
+        if (platform in platform_to_list)
+            return platform_to_list[platform];
+
+        if (include_parent) {
+            var parent = platform.parent;
+            if (parent != null && parent in platform_to_list)
+                return platform_to_list[parent];
+        }
+
+        return null;
     }
 
     public async bool install_firmware (File file) throws Error {

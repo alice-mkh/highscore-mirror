@@ -308,7 +308,8 @@ public class Highscore.Runner : Object {
     public async void start () throws Error requires (!running) {
         yield start_process ();
 
-        var list = game.platform.firmware_list;
+        var manager = FirmwareManager.get_instance ();
+        var list = manager.get_list_for_platform (game.platform);
         if (list != null) {
             foreach (var f in list.list_firmware ()) {
                 var file = f.get_file ();
@@ -462,7 +463,8 @@ public class Highscore.Runner : Object {
             yield delegate.save_state (platform_metadata);
 
         Firmware[] firmware = {};
-        var list = game.platform.firmware_list;
+        var manager = FirmwareManager.get_instance ();
+        var list = manager.get_list_for_platform (game.platform);
         if (list != null)
             firmware = yield list.get_used_firmware (this);
 

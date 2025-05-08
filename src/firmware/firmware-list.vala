@@ -29,18 +29,6 @@ public abstract class Highscore.FirmwareList : Object {
         firmware.changed.connect (() => changed (firmware));
     }
 
-    public static FirmwareList? create (Platform platform) {
-        var type = platform.firmware_list_type;
-
-        if (type == Type.NONE && platform.parent != null)
-            type = platform.parent.firmware_list_type;
-
-        if (type == Type.NONE)
-            return null;
-
-        return Object.new (type, platform: platform) as FirmwareList;
-    }
-
     public void check () throws Error {
         foreach (var f in firmware)
             f.check ();

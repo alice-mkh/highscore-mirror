@@ -10,6 +10,8 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
     public LibraryViewType view_type { get; construct; }
     public Platform? platform { get; construct; }
 
+    private FirmwareList? firmware_list;
+
     private Gtk.Button firmware_button;
 
     public LibrarySidebarRow (LibraryViewType view_type, Platform? platform) {
@@ -58,26 +60,36 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
 
         child = box;
 
-        if (platform != null && platform.firmware_list != null) {
-            firmware_button = new Gtk.Button.from_icon_name ("dialog-warning-symbolic") {
-                visible = false,
-                valign = CENTER,
-                tooltip_text = _("Firmware Missing"),
-                action_name = "library.open-firmware-preferences",
-            };
-            firmware_button.add_css_class ("sidebar-button");
+        if (platform != null) {
+            var manager = FirmwareManager.get_instance ();
+            firmware_list = manager.get_list_for_platform (platform);
 
-            box.append (firmware_button);
+            if (firmware_list != null) {
+                firmware_button = new Gtk.Button.from_icon_name ("dialog-warning-symbolic") {
+                    visible = false,
+                    valign = CENTER,
+                    tooltip_text = _("Firmware Missing"),
+                    action_name = "library.open-firmware-preferences",
+                };
+                firmware_button.add_css_class ("sidebar-button");
 
-            update_firmware_icon ();
+                box.append (firmware_button);
 
-            platform.firmware_list.changed.connect (update_firmware_icon);
+                update_firmware_icon ();
+
+                firmware_list.changed.connect (update_firmware_icon);
+            }
         }
+    }
+
+    ~LibrarySidebarRow () {
+        if (firmware_list != null)
+            firmware_list.changed.disconnect (update_firmware_icon);
     }
 
     private void update_firmware_icon () {
         try {
-            platform.firmware_list.check ();
+            firmware_list.check ();
             firmware_button.visible = false;
             tooltip_text = null;
         } catch (Error e) {
