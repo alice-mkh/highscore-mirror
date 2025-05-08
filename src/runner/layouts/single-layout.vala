@@ -76,7 +76,7 @@ public class Highscore.SingleLayout : ScreenLayout {
 
             float screen_width, screen_height;
 
-            if (view_aspect_ratio > screen_aspect_ratio) {
+            if (view_aspect_ratio >= screen_aspect_ratio) {
                 screen_width = Math.ceilf (height * screen_aspect_ratio);
                 screen_height = height;
             } else {

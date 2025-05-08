@@ -1504,17 +1504,20 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         else
             screen_layout = screenshot_screen_set.layout;
 
+        var overscan = get_effective_overscan ();
+
         float screenshot_width, screenshot_height;
 
         screen_layout.measure (
-            current_frame.texture.width, current_frame.texture.height, screens,
+            current_frame.texture.width - overscan.left - overscan.right,
+            current_frame.texture.height - overscan.top - overscan.bottom,
+            screens,
             out screenshot_width, out screenshot_height
         );
 
         screenshot_width = Math.roundf (screenshot_width);
         screenshot_height = Math.roundf (screenshot_height);
 
-        var overscan = get_effective_overscan ();
         var normalized_overscan = NormalizedOverscan (
             overscan, current_frame.texture.width, current_frame.texture.height
         );
@@ -1558,13 +1561,24 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             });
 
             snapshot.transform (result.transform);
+            snapshot.translate ({ -overscan.left, -overscan.top });
 
             Graphene.Rect rect = {
-                { 0, 0 }, { result.width, result.height }
+                { 0, 0 },
+                {
+                    result.width + overscan.left + overscan.right,
+                    result.height + overscan.top + overscan.bottom
+                }
             };
+
+            snapshot.push_clip ({
+                { overscan.left, overscan.top },
+                { result.width, result.height }
+            });
 
             snapshot.append_texture (texture, rect);
 
+            snapshot.pop ();
             snapshot.restore ();
         }
 
