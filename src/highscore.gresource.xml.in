@@ -149,9 +149,9 @@
     <file preprocess="xml-stripblanks">display/secondary-window.ui</file>
     <file>display/blend.glsl</file>
     <file>display/blit.glsl</file>
-    <file>display/composite.glsl</file>
     <file>display/display.css</file>
     <file>display/display-hc.css</file>
+    <file>display/finalize.glsl</file>
 
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-micro.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-pro-2.svg</file>

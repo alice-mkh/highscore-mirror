@@ -174,7 +174,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private GLShader? blit_shader;
     private GLShader? blend_shader;
-    private GLShader? composite_shader;
+    private GLShader? finalize_shader;
 
     private bool frame_changed;
 
@@ -577,7 +577,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         blit_shader = null;
         blend_shader = null;
-        composite_shader = null;
+        finalize_shader = null;
 
         base.unrealize ();
     }
@@ -1174,21 +1174,21 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int[] indices,
         Gsk.Transform?[] transforms
     ) {
-        if (composite_shader == null) {
+        if (finalize_shader == null) {
             var src = ResourceUtils.load_to_string (
-                "/app/drey/Highscore/display/composite.glsl"
+                "/app/drey/Highscore/display/finalize.glsl"
             );
 
             try {
-                composite_shader = new GLShader (context, src);
+                finalize_shader = new GLShader (context, src);
             } catch (GLShaderError e) {
-                error ("Error in the composite shader: %s", e.message);
+                error ("Error in the finalize shader: %s", e.message);
             }
         }
 
-        composite_shader.bind ();
-        composite_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
-        composite_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
+        finalize_shader.bind ();
+        finalize_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
+        finalize_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
 
         GLUtils.set_active_texture (0);
 
@@ -1221,20 +1221,20 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             );
             output_size.init (result.width, result.height);
 
-            composite_shader.set_uniform_int ("u_source", 0);
-            composite_shader.set_uniform_matrix ("u_mvp", mvp);
-            composite_shader.set_uniform_float ("u_opacity", (float) opacity);
-            composite_shader.set_uniform_vec2 ("u_originalSize", original_size);
-            composite_shader.set_uniform_vec2 ("u_sourceSize", source_size);
-            composite_shader.set_uniform_vec2 ("u_outputSize", output_size);
-            composite_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
+            finalize_shader.set_uniform_int ("u_source", 0);
+            finalize_shader.set_uniform_matrix ("u_mvp", mvp);
+            finalize_shader.set_uniform_float ("u_opacity", (float) opacity);
+            finalize_shader.set_uniform_vec2 ("u_originalSize", original_size);
+            finalize_shader.set_uniform_vec2 ("u_sourceSize", source_size);
+            finalize_shader.set_uniform_vec2 ("u_outputSize", output_size);
+            finalize_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
 
             element_buffer.draw ();
 
             fb.unbind_texture ();
         }
 
-        composite_shader.unbind ();
+        finalize_shader.unbind ();
     }
 
     private void transform_coords_do (
