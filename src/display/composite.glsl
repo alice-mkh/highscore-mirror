@@ -30,8 +30,15 @@ in vec2 texCoord;
 out vec2 v_texCoord;
 
 void main() {
-  vec2 origin = floor(u_overscan.xy * u_sourceSize / u_originalSize);
-  vec2 size = ceil((u_originalSize - u_overscan.xy - u_overscan.zw) * u_sourceSize / u_originalSize);
+  vec2 origin, size;
+
+  if (u_overscan.x > 0.5 || u_overscan.y > 0.5 || u_overscan.z > 0.5 || u_overscan.w > 0.5) {
+    origin = floor(u_overscan.xy * u_sourceSize / u_originalSize);
+    size = ceil((u_originalSize - u_overscan.xy - u_overscan.zw) * u_sourceSize / u_originalSize);
+  } else {
+    origin = vec2(0.0);
+    size = u_sourceSize;
+  }
 
   v_texCoord = (origin + texCoord * size) / u_sourceSize;
 
