@@ -49,6 +49,9 @@ public class Highscore.PlayerHandler {
         public int index;
         public bool active;
 
+        public GenericSet<Gamepad.Button> buttons_held;
+        public GenericSet<Gamepad.Trigger> triggers_held;
+
         public HashTable<Gamepad.Button, ControlHandler> button_handlers;
         public HashTable<Gamepad.Trigger, ControlHandler> trigger_handlers;
         public HashTable<Gamepad.Stick, StickData> stick_data;
@@ -57,6 +60,9 @@ public class Highscore.PlayerHandler {
             this.index = index;
             this.button = button;
             this.trigger = trigger;
+
+            buttons_held = new GenericSet<Gamepad.Button> (direct_hash, direct_equal);
+            triggers_held = new GenericSet<Gamepad.Trigger> (direct_hash, direct_equal);
 
             button_handlers = new HashTable<Gamepad.Button, ControlHandler> (direct_hash, direct_equal);
             trigger_handlers = new HashTable<Gamepad.Trigger, ControlHandler> (direct_hash, direct_equal);
@@ -572,6 +578,12 @@ public class Highscore.PlayerHandler {
     private LayerData? find_topmost_layer_for_button (Gamepad.Button button) {
         for (int i = layers.length - 1; i >= 0; i--) {
             var layer = layers[i];
+            if (layer.buttons_held.contains (button))
+                return layer;
+        }
+
+        for (int i = layers.length - 1; i >= 0; i--) {
+            var layer = layers[i];
 
             if (!layer.active)
                 continue;
@@ -586,6 +598,12 @@ public class Highscore.PlayerHandler {
     }
 
     private LayerData? find_topmost_layer_for_trigger (Gamepad.Trigger trigger) {
+        for (int i = layers.length - 1; i >= 0; i--) {
+            var layer = layers[i];
+            if (layer.triggers_held.contains (trigger))
+                return layer;
+        }
+
         for (int i = layers.length - 1; i >= 0; i--) {
             var layer = layers[i];
 
@@ -632,6 +650,8 @@ public class Highscore.PlayerHandler {
         if (handler == null)
             return;
 
+        layer.buttons_held.add (button);
+
         handler.button_pressed (button);
     }
 
@@ -650,6 +670,8 @@ public class Highscore.PlayerHandler {
         if (handler == null)
             return;
 
+        layer.buttons_held.remove (button);
+
         handler.button_released (button);
     }
 
@@ -667,6 +689,13 @@ public class Highscore.PlayerHandler {
         var handler = layer.trigger_handlers[trigger];
         if (handler == null)
             return;
+
+        var held = layer.triggers_held.contains (trigger);
+        if (!held && pressure > 0) {
+            layer.triggers_held.add (trigger);
+        } else if (held && pressure <= 0) {
+            layer.triggers_held.remove (trigger);
+        }
 
         handler.trigger_moved (trigger, pressure);
     }
@@ -696,55 +725,6 @@ public class Highscore.PlayerHandler {
     private void set_layer_active (LayerData layer, bool active) {
         if (!active)
             layer.active = false;
-
-        foreach (var button in layer.button_handlers.get_keys ()) {
-            if (!gamepad.get_button_pressed (button))
-                continue;
-
-            var prev_layer = find_topmost_layer_for_button (button);
-            if (prev_layer == null) {
-                if (active)
-                    layer.button_handlers[button].button_pressed (button);
-                else
-                    layer.button_handlers[button].button_released (button);
-
-                continue;
-            }
-
-            if (prev_layer.index < layer.index) {
-                if (active) {
-                    prev_layer.button_handlers[button].button_released (button);
-                    layer.button_handlers[button].button_pressed (button);
-                } else {
-                    layer.button_handlers[button].button_released (button);
-                    prev_layer.button_handlers[button].button_pressed (button);
-                }
-            }
-        }
-
-        foreach (var trigger in layer.trigger_handlers.get_keys ()) {
-            double pressure = gamepad.get_trigger_pressure (trigger);
-
-            var prev_layer = find_topmost_layer_for_trigger (trigger);
-            if (prev_layer == null) {
-                if (active)
-                    layer.trigger_handlers[trigger].trigger_moved (trigger, pressure);
-                else
-                    layer.trigger_handlers[trigger].trigger_moved (trigger, 0);
-
-                continue;
-            }
-
-            if (prev_layer.index < layer.index) {
-                if (active) {
-                    prev_layer.trigger_handlers[trigger].trigger_moved (trigger, 0);
-                    layer.trigger_handlers[trigger].trigger_moved (trigger, pressure);
-                } else {
-                    layer.trigger_handlers[trigger].trigger_moved (trigger, 0);
-                    prev_layer.trigger_handlers[trigger].trigger_moved (trigger, pressure);
-                }
-            }
-        }
 
         foreach (var stick in layer.stick_data.get_keys ()) {
             double x = gamepad.get_stick_x (stick);
