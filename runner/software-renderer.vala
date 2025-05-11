@@ -9,6 +9,7 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
     private Hs.Rectangle area;
     private uint row_stride;
 
+    private Hs.InterlacingMode interlacing_mode;
     private Hs.Border overscan;
     private int colorburst_phase;
 
@@ -21,6 +22,7 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         area.init (0, 0, (int) width, (int) height);
         row_stride = width * format.get_pixel_size ();
 
+        interlacing_mode = NONE;
         overscan.init (0, 0);
 
         buffer.lock ();
@@ -34,6 +36,10 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
 
     public void set_row_stride (uint row_stride) {
         this.row_stride = row_stride;
+    }
+
+    public void set_interlacing (Hs.InterlacingMode mode) {
+        interlacing_mode = mode;
     }
 
     public void set_overscan (Hs.Border overscan) {
@@ -56,7 +62,8 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
 
     public bool end_frame () {
         buffer.set_frame_data (
-            format, area, row_stride, false, overscan, colorburst_phase
+            format, area, row_stride, false,
+            interlacing_mode, overscan, colorburst_phase
         );
         buffer.unlock ();
         return true;

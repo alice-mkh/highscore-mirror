@@ -23,6 +23,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
     private int invalidated;
 
+    private Hs.InterlacingMode interlacing_mode;
     private Hs.Border overscan;
     private int colorburst_phase;
 
@@ -39,6 +40,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         this.minor_version = minor_version;
         this.flags = flags;
 
+        interlacing_mode = NONE;
         overscan.init (0, 0);
     }
 
@@ -230,6 +232,12 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         AtomicInt.set (ref invalidated, 1);
     }
 
+    public void set_interlacing (Hs.InterlacingMode mode) {
+        buffer.lock ();
+        interlacing_mode = mode;
+        buffer.unlock ();
+    }
+
     public void set_overscan (Hs.Border overscan) {
         buffer.lock ();
         this.overscan = overscan;
@@ -255,7 +263,8 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         buffer.lock ();
         buffer.set_frame_data (
-            R8G8B8X8, area, width * 4, FLIPPED in flags, overscan, colorburst_phase
+            R8G8B8X8, area, width * 4, FLIPPED in flags,
+            interlacing_mode, overscan, colorburst_phase
         );
         buffer.unlock ();
 

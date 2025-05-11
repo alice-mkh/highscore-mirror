@@ -8,7 +8,6 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cy
 
 [Pass 1]
 Filter=linear
-Modulo=2
 Vertex=crt-cyclon.vs
 Fragment=crt-cyclon.fs
 Uniform ScanlineWeight=0.4

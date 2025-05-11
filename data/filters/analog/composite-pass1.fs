@@ -43,21 +43,13 @@ vec3 rotate_hue(vec3 yuv, float angle) {
 
 float get_mod_phase(vec2 uv, float auto_res) {
   vec2 pix_no = uv * u_sourceSize.xy * vec2(auto_res, 1.0);
+  float field = float(u_colorburstPhase);
+  float line = pix_no.y;
 
-  float field, line;
-
-  if (u_sourceSize.y > 360.0) {
-    // Switch field and restart line count for the bottom half when interlaced
-    if (uv.y > 0.5) {
-      field = float(u_colorburstPhase + 1);
-      line = pix_no.y - u_sourceSize.y * 0.5;
-    } else {
-      field = float(u_colorburstPhase);
-      line = pix_no.y;
-    }
-  } else {
-    field = float(u_colorburstPhase);
-    line = pix_no.y;
+  // Switch field and restart line count for the bottom half when interlaced
+  if (u_interlaced && uv.y > 0.5) {
+    field += 0.5;
+    line -= u_sourceSize.y * 0.5;
   }
 
   line = floor(line + 0.25);
@@ -124,20 +116,13 @@ float get_mod_phase(vec2 uv, float auto_res) {
 
 float alternate_phase(vec2 uv, float phase) {
   float y = uv.y * u_sourceSize.y;
-  float field, line;
+  float field = float(u_colorburstPhase);
+  float line = y;
 
-  if (u_sourceSize.y > 360.0) {
-    // Switch field and restart line count for the bottom half when interlaced
-    if (uv.y > 0.5) {
-      field = float(u_colorburstPhase + 1);
-      line = y - u_sourceSize.y * 0.5;
-    } else {
-      field = float(u_colorburstPhase);
-      line = y;
-    }
-  } else {
-    field = float(u_colorburstPhase);
-    line = y;
+  // Switch field and restart line count for the bottom half when interlaced
+  if (u_interlaced && uv.y > 0.5) {
+    field += 0.5;
+    line -= u_sourceSize.y * 0.5;
   }
 
   line = floor(line + 0.25);

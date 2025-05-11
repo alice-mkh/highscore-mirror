@@ -12,7 +12,6 @@ Width=1920px
 Height=100%
 Filter=nearest
 Format=rgba16f
-Modulo=2
 Fragment=composite-pass1.fs
 Uniform PAL=true
 Uniform Mode=4

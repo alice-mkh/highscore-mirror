@@ -5,7 +5,7 @@ float snap_to_scanline(float y, float height, float offset) {
 }
 
 vec4 hs_main() {
-  if (u_originalSize.y > 360.0) {
+  if (u_interlaced) {
     vec2 uv = v_texCoord;
     float offset = uv.y > 0.5 ? 0.0 : 1.0;
 

@@ -39,6 +39,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     region = runner.region;
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
+                    interlacing_mode = runner.interlacing_mode;
                     overscan = runner.overscan;
                     colorburst_phase = runner.colorburst_phase;
                     next_texture = runner.texture;
@@ -61,6 +62,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     region = runner.region;
                     aspect_ratio = runner.get_aspect_ratio ();
                     flipped = runner.flipped;
+                    interlacing_mode = runner.interlacing_mode;
                     overscan = runner.overscan;
                     colorburst_phase = runner.colorburst_phase;
                     next_texture = runner.texture;
@@ -90,6 +92,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private Hs.Region region;
     private double aspect_ratio;
     private bool flipped;
+    private Hs.InterlacingMode interlacing_mode;
     private Hs.Border overscan;
     private int colorburst_phase;
 
@@ -977,6 +980,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
 
         video_filter.resize (sizes, (float) scale);
+        video_filter.set_interlacing_mode (interlacing_mode);
         video_filter.set_overscan (overscan);
         video_filter.set_colorburst_phase (colorburst_phase);
 
@@ -1365,6 +1369,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             region = snapshot.region;
             aspect_ratio = snapshot.aspect_ratio;
             flipped = snapshot.flipped;
+            interlacing_mode = snapshot.interlacing;
             overscan = snapshot.overscan;
             colorburst_phase = snapshot.colorburst_phase;
 
@@ -1388,6 +1393,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             region = runner.region;
             aspect_ratio = runner.get_aspect_ratio ();
             flipped = runner.flipped;
+            interlacing_mode = runner.interlacing_mode;
             overscan = runner.overscan;
             colorburst_phase = runner.colorburst_phase;
             frame_number = runner.get_frame_number ();

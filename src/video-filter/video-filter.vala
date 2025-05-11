@@ -93,8 +93,9 @@ public class Highscore.VideoFilter : Object {
     private int n_screens;
     private float scale;
 
-    private int colorburst_phase;
+    private Hs.InterlacingMode interlacing_mode;
     private Hs.Border overscan;
+    private int colorburst_phase;
 
     private bool realized;
 
@@ -468,7 +469,23 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_float ("u_scaleFactor", scale);
 
         shader.set_uniform_float ("u_aspectRatio", screen_data.aspect_ratio);
-        shader.set_uniform_int ("u_colorburstPhase", colorburst_phase);
+
+        switch (interlacing_mode) {
+            case NONE:
+                shader.set_uniform_bool ("u_interlaced", false);
+                shader.set_uniform_int ("u_dominantField", 0);
+                break;
+            case ODD_FIELD:
+                shader.set_uniform_bool ("u_interlaced", true);
+                shader.set_uniform_int ("u_dominantField", 0);
+                break;
+            case EVEN_FIELD:
+                shader.set_uniform_bool ("u_interlaced", true);
+                shader.set_uniform_int ("u_dominantField", 1);
+                break;
+            default:
+                assert_not_reached ();
+        }
 
         Graphene.Vec4 overscan_vec = {};
         overscan_vec.init (
@@ -476,6 +493,8 @@ public class Highscore.VideoFilter : Object {
             overscan.right, overscan.bottom
         );
         shader.set_uniform_vec4 ("u_overscan", overscan_vec);
+
+        shader.set_uniform_int ("u_colorburstPhase", colorburst_phase);
 
         shader.set_uniform_int ("u_phase", pass_data.phase);
 
@@ -559,6 +578,10 @@ public class Highscore.VideoFilter : Object {
 
     public void set_colorburst_phase (int phase) {
         colorburst_phase = phase;
+    }
+
+    public void set_interlacing_mode (Hs.InterlacingMode mode) {
+        interlacing_mode = mode;
     }
 
     public void set_overscan (Hs.Border overscan) {

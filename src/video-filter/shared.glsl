@@ -26,7 +26,12 @@ uniform float u_aspectRatio;
 uniform float u_scaleFactor;
 uniform int u_phase;
 uniform vec4 u_overscan;
+uniform bool u_interlaced;
+uniform int u_dominantField;
 uniform int u_colorburstPhase;
+
+#define FIELD_ODD 0
+#define FIELD_EVEN 1
 
 #ifdef VERTEX
 

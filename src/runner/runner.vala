@@ -27,6 +27,7 @@ public class Highscore.Runner : Object {
 
     public Hs.Region region { get; private set; }
     public bool flipped { get; private set; }
+    public Hs.InterlacingMode interlacing_mode { get; private set; }
     public Hs.Border overscan { get; private set; }
     public int colorburst_phase { get; private set; }
     public Gdk.Texture? texture { get; private set; }
@@ -248,6 +249,7 @@ public class Highscore.Runner : Object {
         frame_number = new_frame_number;
         aspect_ratio = video_buffer.get_aspect_ratio ();
         flipped = video_buffer.get_flipped ();
+        interlacing_mode = video_buffer.get_interlacing_mode ();
         overscan = video_buffer.get_overscan ();
         colorburst_phase = video_buffer.get_colorburst_phase ();
 
@@ -476,6 +478,7 @@ public class Highscore.Runner : Object {
             controllers,
             flipped,
             get_aspect_ratio (),
+            interlacing_mode,
             overscan,
             colorburst_phase,
             firmware,

@@ -19,7 +19,6 @@ Uniform BlendStrength=0.8
 
 [Pass 2]
 Filter=linear
-Modulo=2
 Vertex=crt-cyclon.vs
 Fragment=crt-cyclon.fs
 Uniform ScanlineWeight=0.4

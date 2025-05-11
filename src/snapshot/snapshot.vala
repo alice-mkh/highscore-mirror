@@ -24,6 +24,7 @@ public class Highscore.Snapshot : Object {
 
     public bool flipped { get; private set; }
     public double aspect_ratio { get; private set; }
+    public Hs.InterlacingMode interlacing { get; private set; }
     public Hs.Border overscan { get; private set; }
     public int colorburst_phase { get; private set; }
 
@@ -225,6 +226,19 @@ public class Highscore.Snapshot : Object {
         else
             colorburst_phase = 0;
 
+        if (keyfile.has_key ("Screenshot", "Interlacing")) {
+            int field = keyfile.get_integer ("Screenshot", "Interlacing");
+
+            if (field == 0)
+                interlacing = ODD_FIELD;
+            else if (field == 1)
+                interlacing = EVEN_FIELD;
+            else
+                interlacing = NONE;
+        } else {
+            interlacing = NONE;
+        }
+
         Hs.Border overscan = {};
 
         if (keyfile.has_group ("Overscan")) {
@@ -266,6 +280,7 @@ public class Highscore.Snapshot : Object {
         string[] controllers,
         bool flipped,
         double aspect_ratio,
+        Hs.InterlacingMode interlacing,
         Hs.Border overscan,
         int colorburst_phase,
         Firmware[] firmware,
@@ -284,6 +299,7 @@ public class Highscore.Snapshot : Object {
         this.controllers = controllers;
         this.flipped = flipped;
         this.aspect_ratio = aspect_ratio;
+        this.interlacing = interlacing;
         this.overscan = overscan;
         this.colorburst_phase = colorburst_phase;
         this.platform_metadata = platform_metadata;
@@ -336,6 +352,20 @@ public class Highscore.Snapshot : Object {
         keyfile.set_boolean ("Screenshot", "Flipped", flipped);
         keyfile.set_double ("Screenshot", "Aspect Ratio", aspect_ratio);
         keyfile.set_integer ("Screenshot", "Colorburst Phase", colorburst_phase);
+
+        switch (interlacing) {
+            case ODD_FIELD:
+                keyfile.set_integer ("Screenshot", "Interlacing", 0);
+                break;
+            case EVEN_FIELD:
+                keyfile.set_integer ("Screenshot", "Interlacing", 1);
+                break;
+            case NONE:
+                keyfile.set_integer ("Screenshot", "Interlacing", -1);
+                break;
+            default:
+                assert_not_reached ();
+        }
 
         keyfile.set_integer ("Overscan", "Top",    overscan.top);
         keyfile.set_integer ("Overscan", "Bottom", overscan.bottom);

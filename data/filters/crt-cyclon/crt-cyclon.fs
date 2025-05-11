@@ -226,11 +226,14 @@ vec4 hs_main() {
   );
 
   vec3 res;
-  if (u_originalSize.y > 360.0) {
-    vec3 res0 = process_field(0.5, u_phase == 0 ? 0.5 : 0.0, u_phase == 0 ? 0.0 : 1.0);
-    vec3 res1 = process_field(0.5, u_phase == 0 ? 0.0 : 0.5, u_phase == 0 ? 1.0 : 0.0);
+  if (u_interlaced) {
+    vec3 odd = process_field(0.5, 0.0, 1.0);
+    vec3 even = process_field(0.5, 0.5, 0.0);
 
-    res = mix(res0, res1, BlendStrength * 0.5);
+    if (u_dominantField == 0)
+      res = mix(even, odd, BlendStrength * 0.5);
+    else
+      res = mix(odd, even, BlendStrength * 0.5);
   } else {
     res = process_field(1.0, 0.0, 0.0);
   }

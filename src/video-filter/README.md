@@ -142,6 +142,15 @@ uniform float u_aspectRatio; // Aspect ratio of the game screen
 // Overscan area size in pixels, in the following order: left, top, right, bottom
 uniform vec4 u_overscan;
 
+// Whether the output is interlaced
+uniform bool u_interlaced;
+
+// Dominant field for interlaced output. 0 means odd field, 1 - even field
+// Will be set to FIELD_ODD for progressive output
+#define FIELD_ODD 0
+#define FIELD_EVEN 1
+uniform int u_dominantField;
+
 // Colorburst phase for the current frame; will vary between 0-1 for platforms
 // like PlayStation, and between 0-2 for platforms like NES.
 // Will be set to 0 for systems that never alternate phase, or don't use
