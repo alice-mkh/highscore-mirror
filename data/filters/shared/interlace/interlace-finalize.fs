@@ -8,10 +8,10 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
 
 vec4 hs_main() {
   if (u_interlaced) {
-    vec4 field1 = process_field(0.5, 0.0, 1.0);
-    vec4 field2 = process_field(0.5, 0.5, 0.0);
+    vec4 odd  = process_field(0.5, 0.0, 0.0);
+    vec4 even = process_field(0.5, 0.5, 1.0);
 
-    return mix(field1, field2, 0.5);
+    return mix(odd, even, 0.5);
   }
 
   return texture(u_source, v_texCoord);

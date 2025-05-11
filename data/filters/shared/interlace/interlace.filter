@@ -11,5 +11,4 @@ HistoryFrames=1
 Width=100%
 Height=100%
 Filter=nearest
-Wrap=repeat
 Fragment=interlace.fs
