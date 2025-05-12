@@ -17,12 +17,35 @@ public enum Highscore.VideoFilterCategory {
 public enum Highscore.VideoFilterOverscanMode {
     KEEP,
     BLANK,
-    CLAMP,
+    CLAMP;
+
+    public static VideoFilterOverscanMode? from_string (string value) {
+        if (value == "keep")
+            return KEEP;
+
+        if (value == "blank")
+            return BLANK;
+
+        if (value == "clamp")
+            return CLAMP;
+
+        return null;
+    }
 }
 
 public enum Highscore.VideoFilterDeinterlacingMode {
     WEAVE,
-    STACK,
+    STACK;
+
+    public static VideoFilterDeinterlacingMode? from_string (string value) {
+        if (value == "weave")
+            return WEAVE;
+
+        if (value == "stack")
+            return STACK;
+
+        return null;
+    }
 }
 
 public class Highscore.VideoFilter : Object {

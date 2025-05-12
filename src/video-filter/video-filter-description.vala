@@ -162,15 +162,14 @@ public class Highscore.VideoFilterDescription : Object {
 
             if (keyfile.has_key ("Metadata", "Deinterlacing")) {
                 var deinterlacing_str = keyfile.get_string ("Metadata", "Deinterlacing");
+                var mode = VideoFilterDeinterlacingMode.from_string (deinterlacing_str);
 
-                if (deinterlacing_str == "weave") {
-                    deinterlacing_mode = WEAVE;
-                } else if (deinterlacing_str == "stack") {
-                    deinterlacing_mode = STACK;
-                } else {
+                if (mode == null) {
                     throw new VideoFilterError.INVALID_DEINTERLACING_MODE (
                         "Invalid deinterlacing mode: %s", deinterlacing_str
                     );
+                } else {
+                    deinterlacing_mode = mode;
                 }
             } else {
                 deinterlacing_mode = DEFAULT_DEINTERLACING;
@@ -178,17 +177,14 @@ public class Highscore.VideoFilterDescription : Object {
 
             if (keyfile.has_key ("Metadata", "Overscan")) {
                 var overscan_str = keyfile.get_string ("Metadata", "Overscan");
+                var mode = VideoFilterOverscanMode.from_string (overscan_str);
 
-                if (overscan_str == "keep") {
-                    overscan_mode = KEEP;
-                } else if (overscan_str == "blank") {
-                    overscan_mode = BLANK;
-                } else if (overscan_str == "clamp") {
-                    overscan_mode = CLAMP;
-                } else {
+                if (mode == null) {
                     throw new VideoFilterError.INVALID_OVERSCAN_MODE (
                         "Invalid overscan mode: %s", overscan_str
                     );
+                } else {
+                    overscan_mode = mode;
                 }
             } else {
                 overscan_mode = DEFAULT_OVERSCAN;
