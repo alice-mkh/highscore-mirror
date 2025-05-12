@@ -6,18 +6,10 @@ Authors=DariusG;
 License=GPL-2.0-or-later
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cyclon.slang;
 HistoryFrames=1
-Passes=2
 Overscan=blank
+Deinterlacing=stack
 
 [Pass 1]
-Width=100%
-Height=100%
-Filter=nearest
-Wrap=repeat
-Fragment=../shared/interlace/interlace.fs
-Uniform BlendStrength=0.8
-
-[Pass 2]
 Filter=linear
 Vertex=crt-cyclon.vs
 Fragment=crt-cyclon.fs

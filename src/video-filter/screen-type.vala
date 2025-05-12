@@ -182,7 +182,7 @@ public class Highscore.CRTScreenType : ScreenType {
     public override string? get_composite_filter () {
         var composite = get_composite_name ();
 
-        return @"blank-overscan | $composite | interlace-finalize | aann";
+        return @"blank-overscan | $composite | deinterlace | aann";
     }
 
     public override string? get_composite_crt_filter () {

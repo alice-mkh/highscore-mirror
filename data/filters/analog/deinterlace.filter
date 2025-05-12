@@ -1,14 +1,18 @@
 [Metadata]
-Name=Interlace
+Name=Deinterlace
 Internal=true
-InternalName=Interlace
+InternalName=Deinterlace
 Authors=Alice Mikhaylenko;
 Copyright=Copyright (C) 2024 Alice Mikhaylenko;
 License=GPL-3.0-or-later
-HistoryFrames=1
+Passes=2
 
 [Pass 1]
 Width=100%
-Height=100%
+Height=200%
 Filter=nearest
-Fragment=interlace.fs
+Fragment=deinterlace.fs
+
+[Pass 2]
+Height=100%
+Filter=linear
