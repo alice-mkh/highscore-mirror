@@ -8,8 +8,8 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
 
 vec4 hs_main() {
   if (u_interlaced) {
-    vec4 odd  = process_field(0.5, 0.0, 0.5);
-    vec4 even = process_field(0.5, 0.5, 1.5);
+    vec4 odd  = process_field(0.5, 0.0, 1.5);
+    vec4 even = process_field(0.5, 0.5, 0.5);
 
     return mix(odd, even, 0.5);
   }

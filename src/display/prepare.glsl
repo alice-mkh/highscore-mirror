@@ -107,7 +107,7 @@ vec4 get_texel(vec2 uv) {
 vec4 deinterlace_stack(vec2 uv) {
   float line = floor(uv.y * 2.0 + 0.5) + 0.5;
 
-  if (uv.y > u_sourceSize.y / 2.0)
+  if (uv.y <= u_sourceSize.y / 2.0)
     line++;
 
   if (line > u_sourceSize.y)

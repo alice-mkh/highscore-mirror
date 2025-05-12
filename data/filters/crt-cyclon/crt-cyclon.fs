@@ -227,8 +227,8 @@ vec4 hs_main() {
 
   vec3 res;
   if (u_interlaced) {
-    vec3 odd  = process_field(0.5, 0.0, 0.5);
-    vec3 even = process_field(0.5, 0.5, 1.5);
+    vec3 odd  = process_field(0.5, 0.0, 1.5);
+    vec3 even = process_field(0.5, 0.5, 0.5);
 
     if (u_dominantField == FIELD_ODD)
       res = mix(odd, even, BlendStrength * 0.5);
