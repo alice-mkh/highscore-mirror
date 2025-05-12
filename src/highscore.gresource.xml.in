@@ -152,6 +152,7 @@
     <file>display/display.css</file>
     <file>display/display-hc.css</file>
     <file>display/finalize.glsl</file>
+    <file>display/prepare.glsl</file>
 
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-micro.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-pro-2.svg</file>
@@ -217,7 +218,6 @@
     <file>preferences/preferences.css</file>
 
     <file>runner/screen/platform-default.glsl</file>
-    <file>runner/screen/platform-shared.glsl</file>
 
     <file preprocess="xml-stripblanks">properties/properties-dialog.ui</file>
     <file preprocess="xml-stripblanks">properties/properties-main-page.ui</file>

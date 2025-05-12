@@ -71,7 +71,7 @@ public class Highscore.GameBoy.PaletteThumbnail : Gtk.GLArea {
         texture = new GLTexture ();
 
         var shared = ResourceUtils.load_to_string (
-            "/app/drey/Highscore/runner/screen/platform-shared.glsl"
+            "/app/drey/Highscore/display/prepare.glsl"
         );
 
         var main = ResourceUtils.load_to_string (
