@@ -105,7 +105,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private GLVertexArray vertex_array;
     private GLVertexBuffer vertex_buffer;
     private GLElementBuffer element_buffer;
-    private GLShader platform_shader;
+    private GLShader prepare_shader;
 
     private class FrameData {
         public GLTexture texture;
@@ -193,8 +193,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private Settings global_settings;
 
     private bool filter_changed;
-    private bool platform_filter_changed;
-    private bool platform_filter_recreated;
+    private bool prepare_filter_changed;
+    private bool prepare_filter_recreated;
 
     private bool blending_changed;
 
@@ -335,7 +335,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         video_filter = create_filter (new_name ?? "nearest");
         filter_changed = true;
-        platform_filter_changed = true;
+        prepare_filter_changed = true;
 
         update_history ();
 
@@ -572,7 +572,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         vertex_array = null;
         vertex_buffer = null;
         element_buffer = null;
-        platform_shader = null;
+        prepare_shader = null;
 
         current_frame = null;
         frame_history = {};
@@ -636,8 +636,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         frame_changed = false;
         filter_changed = false;
         screens_changed = false;
-        platform_filter_changed = false;
-        platform_filter_recreated = false;
+        prepare_filter_changed = false;
+        prepare_filter_recreated = false;
         blending_changed = false;
         context_recreated = false;
         will_clear_history = false;
@@ -737,33 +737,43 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             overscan.right, overscan.bottom
         );
 
-        platform_shader.bind ();
-        platform_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
-        platform_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
+        prepare_shader.bind ();
+        prepare_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
+        prepare_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
 
         Graphene.Matrix mvp = {};
         mvp.init_identity ();
         mvp.scale (2, 2, 1);
         mvp.translate ({ -1, -1, 0 });
 
-        platform_shader.set_uniform_bool ("u_flipped", flipped);
-        platform_shader.set_uniform_matrix ("u_mvp", mvp);
+        prepare_shader.set_uniform_bool ("u_flipped", flipped);
+        prepare_shader.set_uniform_matrix ("u_mvp", mvp);
 
-        switch (video_filter.overscan_mode) {
-            case KEEP:
-                platform_shader.set_uniform_int ("u_overscanMode", 0);
+        prepare_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
+        prepare_shader.set_uniform_int (
+            "u_overscanMode", (int) video_filter.overscan_mode
+        );
+
+        switch (interlacing_mode) {
+            case NONE:
+                prepare_shader.set_uniform_bool ("u_interlaced", false);
+                prepare_shader.set_uniform_int ("u_dominantField", 0);
                 break;
-            case BLANK:
-                platform_shader.set_uniform_int ("u_overscanMode", 1);
+            case ODD_FIELD:
+                prepare_shader.set_uniform_bool ("u_interlaced", true);
+                prepare_shader.set_uniform_int ("u_dominantField", 0);
                 break;
-            case CLAMP:
-                platform_shader.set_uniform_int ("u_overscanMode", 2);
+            case EVEN_FIELD:
+                prepare_shader.set_uniform_bool ("u_interlaced", true);
+                prepare_shader.set_uniform_int ("u_dominantField", 1);
                 break;
             default:
                 assert_not_reached ();
         }
 
-        platform_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
+        prepare_shader.set_uniform_int (
+            "u_deinterlacingMode", (int) video_filter.deinterlacing_mode
+        );
 
         for (int i = 0; i < screens.length; i++) {
             var screen = screens[i];
@@ -776,20 +786,20 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             GLUtils.set_active_texture (0);
             frame.texture.set_params (NEAREST, NEAREST, EDGE);
-            platform_shader.set_uniform_int ("u_source", 0);
+            prepare_shader.set_uniform_int ("u_source", 0);
 
             Graphene.Vec2 source_size = {};
             source_size.init (frame.texture.width, frame.texture.height);
-            platform_shader.set_uniform_vec2 ("u_sourceSize", source_size);
+            prepare_shader.set_uniform_vec2 ("u_sourceSize", source_size);
 
             Graphene.Vec2 position = {}, size = {};
             position.init (screen.area.origin.x, screen.area.origin.y);
             size.init (screen.area.size.width, screen.area.size.height);
 
-            platform_shader.set_uniform_vec2 ("u_screenPosition", position);
-            platform_shader.set_uniform_vec2 ("u_screenSize", size);
+            prepare_shader.set_uniform_vec2 ("u_screenPosition", position);
+            prepare_shader.set_uniform_vec2 ("u_screenSize", size);
 
-            screen_set.setup_filter (platform_shader, screen.id);
+            screen_set.setup_filter (prepare_shader, screen.id);
 
             frame.framebuffers[i].bind (GL_DRAW_FRAMEBUFFER);
             glViewport (
@@ -805,7 +815,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             frame.texture.unbind ();
         }
 
-        platform_shader.unbind ();
+        prepare_shader.unbind ();
     }
 
     private void blend_frames (FrameData new_frame, FrameData old_frame) {
@@ -925,8 +935,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         assert (screens.length == layout_result.length);
 
-        if (platform_filter_recreated || context_recreated)
-            create_platform_filter ();
+        if (prepare_filter_recreated || context_recreated)
+            create_prepare_shader ();
 
         if (current_frame.texture.width != last_width ||
             current_frame.texture.height != last_height ||
@@ -1018,7 +1028,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         draw_first_pass (current_frame, screen_set, screens, layout_result);
 
         if (enable_frame_history && frame_history.length > 0) {
-            if (screens_changed || platform_filter_changed ||
+            if (screens_changed || prepare_filter_changed ||
                 context_recreated || framebuffers_recreated) {
                 foreach (var frame in frame_history) {
                     if (frame == null)
@@ -1043,7 +1053,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (frame_history[0] != null)
             blend_frames (current_frame, frame_history[0]);
 
-        if (blending_changed || screens_changed || platform_filter_changed ||
+        if (blending_changed || screens_changed || prepare_filter_changed ||
             context_recreated || framebuffers_recreated) {
             for (int i = 0; i < frame_history.length - 1; i++) {
                 if (frame_history[i] == null || frame_history[i + 1] == null)
@@ -1436,20 +1446,20 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
 
         screen_set.filter_changed.connect (() => {
-            platform_filter_changed = true;
+            prepare_filter_changed = true;
 
             queue_render ();
         });
 
         screen_set.screen_type_changed.connect (update_screen_type);
 
-        platform_filter_recreated = true;
-        platform_filter_changed = true;
+        prepare_filter_recreated = true;
+        prepare_filter_changed = true;
 
         update_screen_type ();
     }
 
-    private void create_platform_filter () {
+    private void create_prepare_shader () {
         var shared = ResourceUtils.load_to_string (
             "/app/drey/Highscore/display/prepare.glsl"
         );
@@ -1459,7 +1469,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         );
 
         try {
-            platform_shader = new GLShader (context, @"$shared\n\n$main");
+            prepare_shader = new GLShader (context, @"$shared\n\n$main");
         } catch (GLShaderError e) {
             error ("Error in platform shader: %s", e.message);
         }

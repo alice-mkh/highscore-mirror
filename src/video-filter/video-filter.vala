@@ -14,11 +14,15 @@ public enum Highscore.VideoFilterCategory {
     HANDHELD,
 }
 
-[Flags]
 public enum Highscore.VideoFilterOverscanMode {
     KEEP,
     BLANK,
     CLAMP,
+}
+
+public enum Highscore.VideoFilterDeinterlacingMode {
+    WEAVE,
+    STACK,
 }
 
 public class Highscore.VideoFilter : Object {
@@ -52,6 +56,10 @@ public class Highscore.VideoFilter : Object {
 
     public VideoFilterOverscanMode overscan_mode {
         get { return description.overscan_mode; }
+    }
+
+    public VideoFilterDeinterlacingMode deinterlacing_mode {
+        get { return description.deinterlacing_mode; }
     }
 
     public int history_frames {

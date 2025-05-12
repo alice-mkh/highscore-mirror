@@ -176,20 +176,20 @@ public class Highscore.CRTScreenType : ScreenType {
     public override string? get_crt_filter () {
         var region_name = get_region_name ();
 
-        return @"blank-overscan | interlace | rgb | crt-cyclon-$region_name";
+        return @"blank-overscan | rgb | crt-cyclon-$region_name";
     }
 
     public override string? get_composite_filter () {
         var composite = get_composite_name ();
 
-        return @"blank-overscan | interlace | $composite | interlace-finalize | aann";
+        return @"blank-overscan | $composite | interlace-finalize | aann";
     }
 
     public override string? get_composite_crt_filter () {
         var composite = get_composite_name ();
         var region_name = get_region_name ();
 
-        return @"blank-overscan | interlace | $composite | crt-cyclon-$region_name";
+        return @"blank-overscan | $composite | crt-cyclon-$region_name";
     }
 
     public override bool warp_pointer (

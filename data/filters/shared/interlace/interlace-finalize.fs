@@ -1,7 +1,7 @@
 vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   vec2 pos = v_texCoord - vec2(0.0, scanlineOffset * u_sourceSize.w);
 
-  pos.y = max(0.0, min(pos.y * multiplier + offset, 1.0));
+  pos.y = clamp(pos.y * multiplier + offset, 0.0, 1.0);
 
   return texture(u_source, pos);
 }

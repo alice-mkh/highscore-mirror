@@ -37,14 +37,21 @@ Sources=https://example.org;
 # Number of history frames to pass to the shaders. If not specified, assume 0 frames
 # HistoryFrames=2
 
+# How to handle overscan area before the first pass:
+#  - "keep" - leave it untouched
+#  - "blank" - replace it with black pixels
+#  - "clamp" - clamp the texture coordinates within the visible area
+# Overscan=clamp
+
+# How to deinterlace interlaced input before the first pass:
+#  - "weave" - show both fields, essentially do nothing
+#  - "stack" - separate fields and stack them vertically. The filter is expected
+#    to deinterlace it itself later in the pipeline, such as for emulating a CRT
+# Deinterlace=weave
+
 # Number of shader passes. Add a [Pass N] group for each of them, see [Pass 1] below for an example
 # If not present, assume 1 pass
 # Passes=1
-
-# How to handle overscan area before the first pass: "keep" to leave it
-# untouched, "blank" to replace it with black pixels, "clamp" to clamp the
-# texture coordinates within the visible area
-# Overscan=clamp
 
 
 # Data for the first pass

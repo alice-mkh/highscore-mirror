@@ -10,6 +10,7 @@ public errordomain Highscore.VideoFilterError {
     INVALID_VECTOR,
     INVALID_FILTER_MODE,
     INVALID_OVERSCAN_MODE,
+    INVALID_DEINTERLACING_MODE,
     INVALID_WRAP_MODE,
     INVALID_FORMAT,
     INVALID_MODULO,
@@ -30,6 +31,7 @@ public class Highscore.VideoFilterDescription : Object {
     private const GLFilterMode DEFAULT_FILTER = NEAREST;
     private const GLWrapMode DEFAULT_WRAP = BORDER;
     private const GLInternalTextureFormat DEFAULT_FORMAT = RGBA8;
+    private const VideoFilterDeinterlacingMode DEFAULT_DEINTERLACING = WEAVE;
     private const VideoFilterOverscanMode DEFAULT_OVERSCAN = CLAMP;
     private const int DEFAULT_MODULO = 300;
 
@@ -43,6 +45,7 @@ public class Highscore.VideoFilterDescription : Object {
     public string? license_text { get; private set; }
     public string[]? sources { get; private set; }
     public int history_frames { get; private set; }
+    public VideoFilterDeinterlacingMode deinterlacing_mode { get; private set; }
     public VideoFilterOverscanMode overscan_mode { get; private set; }
 
     private Pass[] passes;
@@ -155,6 +158,22 @@ public class Highscore.VideoFilterDescription : Object {
                 }
             } else {
                 history_frames = 0;
+            }
+
+            if (keyfile.has_key ("Metadata", "Deinterlacing")) {
+                var deinterlacing_str = keyfile.get_string ("Metadata", "Deinterlacing");
+
+                if (deinterlacing_str == "weave") {
+                    deinterlacing_mode = WEAVE;
+                } else if (deinterlacing_str == "stack") {
+                    deinterlacing_mode = STACK;
+                } else {
+                    throw new VideoFilterError.INVALID_DEINTERLACING_MODE (
+                        "Invalid deinterlacing mode: %s", deinterlacing_str
+                    );
+                }
+            } else {
+                deinterlacing_mode = DEFAULT_DEINTERLACING;
             }
 
             if (keyfile.has_key ("Metadata", "Overscan")) {
@@ -307,6 +326,7 @@ public class Highscore.VideoFilterDescription : Object {
         this.copyright = copyright;
         this.sources = sources;
         this.overscan_mode = children[0].overscan_mode;
+        this.deinterlacing_mode = children[0].deinterlacing_mode;
 
         if (license_texts != null)
             license_text = string.joinv ("\n\n", license_texts);
