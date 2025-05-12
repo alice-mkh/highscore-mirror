@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-05-10 19:55+0000\n"
-"PO-Revision-Date: 2025-05-11 10:14+0200\n"
+"POT-Creation-Date: 2025-05-11 08:15+0000\n"
+"PO-Revision-Date: 2025-05-12 22:52+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -2419,7 +2419,6 @@ msgid "Crop Overscan"
 msgstr "Prekomerno pregledovanje obrezanega"
 
 #: src/preferences/preferences-video-page.blp:40
-#, fuzzy
 msgid "Handheld"
 msgstr "Iz roke"
 
