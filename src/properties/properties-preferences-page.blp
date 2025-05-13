@@ -4,6 +4,7 @@ using Adw 1;
 template $HighscorePropertiesPreferencesPage: $HighscorePropertiesPage {
   console-video-filter: bind console_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.id;
   handheld-video-filter: bind handheld_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.id;
+  deinterlacing: bind deinterlacing_row.selected-item as <$HighscoreDeinterlacingModeModelItem>.id;
   title: _("Preferences");
 
   child: Adw.ToolbarView {
@@ -54,6 +55,24 @@ template $HighscorePropertiesPreferencesPage: $HighscorePropertiesPage {
 
               model: $HighscoreVideoFilterModel console_video_filter_model {
                 category: console;
+                show-default: true;
+              };
+
+              header-factory: BuilderListItemFactory {
+                template ListHeader {
+                  child: Separator {
+                    visible: bind template.start;
+                  };
+                }
+              };
+            }
+
+            Adw.ComboRow deinterlacing_row {
+              title: _("Deinterlacing");
+              expression: expr item as <$HighscoreDeinterlacingModeModelItem>.name;
+              sensitive: bind console_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.supports-deinterlacing;
+
+              model: $HighscoreDeinterlacingModeModel deinterlacing_model {
                 show-default: true;
               };
 

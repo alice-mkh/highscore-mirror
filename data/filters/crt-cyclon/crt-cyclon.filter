@@ -7,7 +7,7 @@ License=GPL-2.0-or-later
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cyclon.slang;
 HistoryFrames=1
 Overscan=blank
-Deinterlacing=stack
+Deinterlace=false
 
 [Pass 1]
 Filter=linear

@@ -13,15 +13,21 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     [GtkChild]
     private unowned Adw.ComboRow handheld_video_filter_row;
     [GtkChild]
+    private unowned Adw.ComboRow deinterlacing_row;
+    [GtkChild]
     private unowned VideoFilterModel console_video_filter_model;
     [GtkChild]
     private unowned VideoFilterModel handheld_video_filter_model;
+    [GtkChild]
+    private unowned DeinterlacingModeModel deinterlacing_model;
 
     public bool load_state_on_startup { get; set; }
     public bool load_state_on_startup_modified { get; set; }
 
     public string console_video_filter { get; set; }
     public string handheld_video_filter { get; set; }
+
+    public string deinterlacing { get; set; }
 
     public bool crop_overscan { get; set; }
     public bool crop_overscan_modified { get; set; }
@@ -61,6 +67,11 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         );
 
         game_settings.bind_property (
+            "local-deinterlacing", this,
+            "deinterlacing", SYNC_CREATE | BIDIRECTIONAL
+        );
+
+        game_settings.bind_property (
             "crop-overscan", this,
             "crop-overscan", SYNC_CREATE | BIDIRECTIONAL
         );
@@ -82,6 +93,7 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
 
         console_video_filter_row.selected = console_video_filter_model.find_by_id (console_video_filter);
         handheld_video_filter_row.selected = handheld_video_filter_model.find_by_id (handheld_video_filter);
+        deinterlacing_row.selected = deinterlacing_model.find_by_id (deinterlacing);
 
         notify["console-video-filter"].connect (() => {
             console_video_filter_row.selected = console_video_filter_model.find_by_id (console_video_filter);
@@ -89,6 +101,10 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
 
         notify["handheld-video-filter"].connect (() => {
             handheld_video_filter_row.selected = handheld_video_filter_model.find_by_id (handheld_video_filter);
+        });
+
+        notify["deinterlacing"].connect (() => {
+            deinterlacing_row.selected = deinterlacing_model.find_by_id (deinterlacing);
         });
 
         var categories = game.platform.filter_categories;

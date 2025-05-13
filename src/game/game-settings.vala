@@ -80,6 +80,29 @@ public class Highscore.GameSettings : Object {
 
     public bool crop_overscan_modified { get; private set; }
 
+    public DeinterlacingMode deinterlacing {
+        get {
+            var str = local_deinterlacing;
+            if (str == "default")
+                str = settings.get_string ("deinterlacing");
+
+            var mode = DeinterlacingMode.from_string (str);
+            if (mode == null)
+                return BLEND;
+
+            return (DeinterlacingMode) mode;
+        }
+    }
+
+    public string local_deinterlacing {
+        owned get {
+            return game_settings.get_string ("deinterlacing");
+        }
+        set {
+            game_settings.set_string ("deinterlacing", value);
+        }
+    }
+
     public bool interframe_blending {
         get {
             if (interframe_blending_modified)
@@ -126,18 +149,21 @@ public class Highscore.GameSettings : Object {
         settings.changed["console-video-filter"].connect (update_console_video_filter);
         settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
         settings.changed["crop-overscan"].connect (update_crop_overscan);
+        settings.changed["deinterlacing"].connect (update_deinterlacing);
         settings.changed["interframe-blending"].connect (update_interframe_blending);
 
         game_settings.changed["load-state-on-startup"].connect (update_load_state_on_startup);
         game_settings.changed["console-video-filter"].connect (update_console_video_filter);
         game_settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
         game_settings.changed["crop-overscan"].connect (update_crop_overscan);
+        game_settings.changed["deinterlacing"].connect (update_deinterlacing);
         game_settings.changed["interframe-blending"].connect (update_interframe_blending);
 
         update_load_state_on_startup ();
         update_console_video_filter ();
         update_handheld_video_filter ();
         update_crop_overscan ();
+        update_deinterlacing ();
         update_interframe_blending ();
     }
 
@@ -189,6 +215,10 @@ public class Highscore.GameSettings : Object {
         crop_overscan_modified = game_settings.get_user_value ("crop-overscan") != null;
 
         notify_property ("crop-overscan");
+    }
+
+    private void update_deinterlacing () {
+        notify_property ("deinterlacing");
     }
 
     private void update_interframe_blending () {

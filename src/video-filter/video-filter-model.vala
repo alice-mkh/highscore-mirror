@@ -6,9 +6,10 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
     public class Item : Object {
         public string id { get; set; }
         public string name { get; set; }
+        public bool supports_deinterlacing { get; set; }
 
-        public Item (string id, string name) {
-            Object (id: id, name: name);
+        public Item (string id, string name, bool supports_deinterlacing = true) {
+            Object (id: id, name: name, supports_deinterlacing: supports_deinterlacing);
         }
     }
 
@@ -40,8 +41,8 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
 
         if (category == CONSOLE) {
             data.append (new Item ("composite",     _("Composite")));
-            data.append (new Item ("composite-crt", _("CRT (Composite)")));
-            data.append (new Item ("crt",           _("CRT (RGB)")));
+            data.append (new Item ("composite-crt", _("CRT (Composite)"), false));
+            data.append (new Item ("crt",           _("CRT (RGB)"), false));
         }
 
         n_builtin = data.get_n_items () - (show_default ? 1 : 0);
@@ -49,7 +50,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
         if (FILTERS in Debug.get_flags ()) {
             var internal_filters = register.get_internal_filters ();
             foreach (var filter in internal_filters)
-                data.append (new Item (filter.name, filter.display_name));
+                data.append (new Item (filter.name, filter.display_name, filter.deinterlace));
 
             n_internal_filters = internal_filters.length;
         } else {
@@ -58,7 +59,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
 
         var user_filters = register.get_user_filters ();
         foreach (var filter in user_filters)
-            data.append (new Item (filter.name, filter.display_name));
+            data.append (new Item (filter.name, filter.display_name, filter.deinterlace));
     }
 
     public Type get_item_type () {

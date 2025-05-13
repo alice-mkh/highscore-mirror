@@ -61,18 +61,10 @@ uniform int u_overscanMode;
 uniform vec4 u_overscan;
 
 uniform bool u_interlaced;
-uniform int u_dominantField;
-uniform int u_deinterlacingMode;
 
 #define OVERSCAN_KEEP 0
 #define OVERSCAN_BLANK 1
 #define OVERSCAN_CLAMP 2
-
-#define FIELD_ODD 0
-#define FIELD_EVEN 1
-
-#define DEINTERLACING_WEAVE 0
-#define DEINTERLACING_STACK 1
 
 vec4 hs_main(vec2 uv);
 
@@ -83,28 +75,7 @@ bool is_overscan(vec2 uv) {
          uv.y > (u_screenPosition.y + u_screenSize.y) * u_sourceSize.y - u_overscan.w;
 }
 
-vec4 get_texel(vec2 uv) {
-  if (is_overscan(uv)) {
-    // do nothing for OVERSCAN_KEEP
-
-    if (u_overscanMode == OVERSCAN_BLANK)
-      return vec4(vec3(0.0), 1.0);
-
-    if (u_overscanMode == OVERSCAN_CLAMP) {
-      uv = clamp(uv,
-        u_screenPosition * u_sourceSize + u_overscan.xy + vec2(0.5),
-        (u_screenPosition + u_screenSize) * u_sourceSize - u_overscan.zw - vec2(0.5)
-      );
-    }
-  }
-
-  // Platform filter output
-  vec3 color = hs_main(uv / u_sourceSize).rgb;
-
-  return vec4(color, 1.0);
-}
-
-vec4 deinterlace_stack(vec2 uv) {
+vec2 separate_fields(vec2 uv) {
   float line = floor(uv.y * 2.0 + 0.5) + 0.5;
 
   if (uv.y <= u_sourceSize.y / 2.0)
@@ -115,23 +86,36 @@ vec4 deinterlace_stack(vec2 uv) {
 
   uv.y = clamp(line, 0.0, u_sourceSize.y);
 
-  return get_texel(uv);
+  return uv;
 }
 
 void main() {
   vec2 uv = floor(v_texCoord * u_sourceSize) + 0.5;
 
-  // Deinterlace
-  if (u_interlaced) {
-    // Do nothing for DEINTERLACING_WEAVE as this is our input
+  // Separate interlaced input into 2 fields stacked on top of each other
+  if (u_interlaced)
+    uv = separate_fields(uv);
 
-    if (u_deinterlacingMode == DEINTERLACING_STACK) {
-      outputColor = deinterlace_stack(uv);
+  if (is_overscan(uv)) {
+    if (u_overscanMode == OVERSCAN_BLANK) {
+      outputColor = vec4(vec3(0.0), 1.0);
       return;
     }
+
+    if (u_overscanMode == OVERSCAN_CLAMP) {
+      uv = clamp(uv,
+        u_screenPosition * u_sourceSize + u_overscan.xy + vec2(0.5),
+        (u_screenPosition + u_screenSize) * u_sourceSize - u_overscan.zw - vec2(0.5)
+      );
+    }
+
+    // do nothing for OVERSCAN_KEEP
   }
 
-  outputColor = get_texel(uv);
+  // Platform filter output
+  vec3 color = hs_main(uv / u_sourceSize).rgb;
+
+  outputColor = vec4(color, 1.0);
 }
 
 #endif

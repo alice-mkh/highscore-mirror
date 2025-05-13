@@ -6,7 +6,6 @@ Authors=Alice Mikhaylenko;
 Copyright=Copyright (C) 2025 Alice Mikhaylenko;
 License=GPL-3.0-or-later
 Overscan=blank
-Deinterlacing=stack
 
 [Pass 1]
 Width=100%

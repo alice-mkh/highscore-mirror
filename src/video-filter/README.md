@@ -43,11 +43,19 @@ Sources=https://example.org;
 #  - "clamp" - clamp the texture coordinates within the visible area
 # Overscan=clamp
 
-# How to deinterlace interlaced input before the first pass:
-#  - "weave" - show both fields, essentially do nothing
-#  - "stack" - separate fields and stack them vertically. The filter is expected
-#    to deinterlace it itself later in the pipeline, such as for emulating a CRT
-# Deinterlace=weave
+# Whether to automatically deinterlace the output. If set to false, the
+# deinterlace preference will be inactive for this filter, and interlaced input
+# have the two fields separated and stacked vertically. It's the filter's
+# responsibility to deinterlace it itself. This is intended for filters that
+# emulate a CRT display.
+# Deinterlace=true
+
+# By default, deinterlacing is done before the first pass. This key allows to
+# defer it until later, only doing it after the specified pass. This key can only
+# be used if Deinterlace is not set to false, and the specified pass, as well as
+# all the preceding passes have Height=100%, as the buffer height must be
+# unchanged from the input.
+# DeinterlaceAfter=example
 
 # Number of shader passes. Add a [Pass N] group for each of them, see [Pass 1] below for an example
 # If not present, assume 1 pass

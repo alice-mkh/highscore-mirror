@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
+  <enum id="app.drey.Highscore.game.deinterlacing-mode">
+    <value nick="default" value="-1"/>
+    <value nick="bob" value="0"/>
+    <value nick="weave" value="1"/>
+    <value nick="blend" value="2"/>
+  </enum>
   <schema id="app.drey.Highscore.game" path="/app/drey/Highscore/game/">
     <key name="load-state-on-startup" type="b">
       <default>true</default>
@@ -12,6 +18,9 @@
     </key>
     <key name="crop-overscan" type="b">
       <default>true</default>
+    </key>
+    <key name="deinterlacing" enum="app.drey.Highscore.game.deinterlacing-mode">
+      <default>'default'</default>
     </key>
     <key name="interframe-blending" type="b">
       <default>false</default>

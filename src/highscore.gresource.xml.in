@@ -134,6 +134,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-portrait-symbolic.svg</file>
 
+    <file>video-filter/deinterlace.glsl</file>
     <file>video-filter/shared.glsl</file>
 
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu.ui</file>

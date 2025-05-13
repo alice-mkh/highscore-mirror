@@ -5,7 +5,8 @@ using GL;
 public enum Highscore.VideoFilterDimensionType {
     FILL,
     PERCENTAGE,
-    ABSOLUTE
+    ABSOLUTE,
+    DEINTERLACING
 }
 
 [Flags]
@@ -28,21 +29,6 @@ public enum Highscore.VideoFilterOverscanMode {
 
         if (value == "clamp")
             return CLAMP;
-
-        return null;
-    }
-}
-
-public enum Highscore.VideoFilterDeinterlacingMode {
-    WEAVE,
-    STACK;
-
-    public static VideoFilterDeinterlacingMode? from_string (string value) {
-        if (value == "weave")
-            return WEAVE;
-
-        if (value == "stack")
-            return STACK;
 
         return null;
     }
@@ -79,10 +65,6 @@ public class Highscore.VideoFilter : Object {
 
     public VideoFilterOverscanMode overscan_mode {
         get { return description.overscan_mode; }
-    }
-
-    public VideoFilterDeinterlacingMode deinterlacing_mode {
-        get { return description.deinterlacing_mode; }
     }
 
     public int history_frames {
@@ -125,6 +107,7 @@ public class Highscore.VideoFilter : Object {
     private float scale;
 
     private Hs.InterlacingMode interlacing_mode;
+    private DeinterlacingMode deinterlacing_mode;
     private Hs.Border overscan;
     private int colorburst_phase;
 
@@ -138,34 +121,41 @@ public class Highscore.VideoFilter : Object {
         foreach (var desc in description.get_passes ()) {
             var data = new PassData ();
 
-            if (desc.vertex != null) {
-                try {
-                    data.vertex = description.read_file (desc, desc.vertex);
-                } catch (Error e) {
-                    critical (
-                        "Failed to read vertex shader %s: %s",
-                        desc.vertex, e.message
-                    );
+            if (desc.deinterlacing) {
+                data.vertex = DEFAULT_VERTEX_SHADER;
+                data.fragment = ResourceUtils.load_to_string (
+                    "/app/drey/Highscore/video-filter/deinterlace.glsl"
+                );
+            } else {
+                if (desc.vertex != null) {
+                    try {
+                        data.vertex = description.read_file (desc, desc.vertex);
+                    } catch (Error e) {
+                        critical (
+                            "Failed to read vertex shader %s: %s",
+                            desc.vertex, e.message
+                        );
 
+                        data.vertex = DEFAULT_VERTEX_SHADER;
+                    }
+                } else {
                     data.vertex = DEFAULT_VERTEX_SHADER;
                 }
-            } else {
-                data.vertex = DEFAULT_VERTEX_SHADER;
-            }
 
-            if (desc.fragment != null) {
-                try {
-                    data.fragment = description.read_file (desc, desc.fragment);
-                } catch (Error e) {
-                    critical (
-                        "Failed to read fragment shader %s: %s",
-                        desc.fragment, e.message
-                    );
+                if (desc.fragment != null) {
+                    try {
+                        data.fragment = description.read_file (desc, desc.fragment);
+                    } catch (Error e) {
+                        critical (
+                            "Failed to read fragment shader %s: %s",
+                            desc.fragment, e.message
+                        );
 
+                        data.fragment = DEFAULT_FRAGMENT_SHADER;
+                    }
+                } else {
                     data.fragment = DEFAULT_FRAGMENT_SHADER;
                 }
-            } else {
-                data.fragment = DEFAULT_FRAGMENT_SHADER;
             }
 
             data.is_final = false;
@@ -285,8 +275,16 @@ public class Highscore.VideoFilter : Object {
         float aspect_ratio;
     }
 
-    public void resize (ScreenSize[] screen_sizes, float scale) requires (realized) {
+    public void resize (
+        ScreenSize[] screen_sizes,
+        Hs.InterlacingMode interlacing,
+        DeinterlacingMode deinterlacing,
+        float scale
+    ) requires (realized) {
         set_n_screens (screen_sizes.length);
+
+        interlacing_mode = interlacing;
+        deinterlacing_mode = deinterlacing;
 
         for (int i = 0; i < screens.length; i++) {
             float width = screen_sizes[i].width;
@@ -314,6 +312,9 @@ public class Highscore.VideoFilter : Object {
                     case ABSOLUTE:
                         width = desc.width;
                         break;
+                    case DEINTERLACING:
+                        // This type can only be used for height
+                        assert_not_reached ();
                 }
 
                 if (desc.min_width >= 0)
@@ -330,6 +331,10 @@ public class Highscore.VideoFilter : Object {
                         break;
                     case ABSOLUTE:
                         height = desc.height;
+                        break;
+                    case DEINTERLACING:
+                        if (interlacing_mode != NONE)
+                            height *= deinterlacing_mode.get_height ();
                         break;
                 }
 
@@ -412,7 +417,17 @@ public class Highscore.VideoFilter : Object {
         var shader = pass_data.shader;
 
         int next_texture = 0;
-        bind_fb_texture (shader, next_texture, "u_original", screen_data.framebuffer);
+        GLFramebuffer orig;
+
+        if (description.get_passes ()[0].deinterlacing && pass > 0) {
+            // Special case for when deinterlacing is done as the first pass:
+            // treat output of the implicit pass as the original value
+            orig = passes[0].screens[screen].framebuffer;
+        } else {
+            orig = screen_data.framebuffer;
+        }
+
+        bind_fb_texture (shader, next_texture, "u_original", orig);
 
         if (pass > 0) {
             var prev_pass_data = passes[pass - 1];
@@ -557,6 +572,9 @@ public class Highscore.VideoFilter : Object {
                 }
             }
         }
+
+        if (desc.deinterlacing)
+            shader.set_uniform_int ("u_deinterlacingMode", (int) deinterlacing_mode);
     }
 
     public void end_render (int pass, int screen) requires (realized) {
@@ -609,10 +627,6 @@ public class Highscore.VideoFilter : Object {
 
     public void set_colorburst_phase (int phase) {
         colorburst_phase = phase;
-    }
-
-    public void set_interlacing_mode (Hs.InterlacingMode mode) {
-        interlacing_mode = mode;
     }
 
     public void set_overscan (Hs.Border overscan) {

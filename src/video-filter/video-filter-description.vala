@@ -10,7 +10,7 @@ public errordomain Highscore.VideoFilterError {
     INVALID_VECTOR,
     INVALID_FILTER_MODE,
     INVALID_OVERSCAN_MODE,
-    INVALID_DEINTERLACING_MODE,
+    INVALID_DEINTERLACING,
     INVALID_WRAP_MODE,
     INVALID_FORMAT,
     INVALID_MODULO,
@@ -31,7 +31,6 @@ public class Highscore.VideoFilterDescription : Object {
     private const GLFilterMode DEFAULT_FILTER = NEAREST;
     private const GLWrapMode DEFAULT_WRAP = BORDER;
     private const GLInternalTextureFormat DEFAULT_FORMAT = RGBA8;
-    private const VideoFilterDeinterlacingMode DEFAULT_DEINTERLACING = WEAVE;
     private const VideoFilterOverscanMode DEFAULT_OVERSCAN = CLAMP;
     private const int DEFAULT_MODULO = 300;
 
@@ -45,8 +44,8 @@ public class Highscore.VideoFilterDescription : Object {
     public string? license_text { get; private set; }
     public string[]? sources { get; private set; }
     public int history_frames { get; private set; }
-    public VideoFilterDeinterlacingMode deinterlacing_mode { get; private set; }
     public VideoFilterOverscanMode overscan_mode { get; private set; }
+    public bool deinterlace { get; private set; }
 
     private Pass[] passes;
 
@@ -68,6 +67,7 @@ public class Highscore.VideoFilterDescription : Object {
         string? fragment;
         HashTable<string, VideoFilterUniform> uniforms;
         File dir;
+        bool deinterlacing;
     }
 
     public VideoFilterDescription (File dir, string name) throws VideoFilterError {
@@ -160,21 +160,6 @@ public class Highscore.VideoFilterDescription : Object {
                 history_frames = 0;
             }
 
-            if (keyfile.has_key ("Metadata", "Deinterlacing")) {
-                var deinterlacing_str = keyfile.get_string ("Metadata", "Deinterlacing");
-                var mode = VideoFilterDeinterlacingMode.from_string (deinterlacing_str);
-
-                if (mode == null) {
-                    throw new VideoFilterError.INVALID_DEINTERLACING_MODE (
-                        "Invalid deinterlacing mode: %s", deinterlacing_str
-                    );
-                } else {
-                    deinterlacing_mode = mode;
-                }
-            } else {
-                deinterlacing_mode = DEFAULT_DEINTERLACING;
-            }
-
             if (keyfile.has_key ("Metadata", "Overscan")) {
                 var overscan_str = keyfile.get_string ("Metadata", "Overscan");
                 var mode = VideoFilterOverscanMode.from_string (overscan_str);
@@ -190,8 +175,27 @@ public class Highscore.VideoFilterDescription : Object {
                 overscan_mode = DEFAULT_OVERSCAN;
             }
 
+            if (keyfile.has_key ("Metadata", "Deinterlace"))
+                deinterlace = keyfile.get_boolean ("Metadata", "Deinterlace");
+            else
+                deinterlace = true;
+
+            string? deinterlace_after = null;
+
+            if (keyfile.has_key ("Metadata", "DeinterlaceAfter")) {
+                deinterlace_after = keyfile.get_string ("Metadata", "DeinterlaceAfter");
+
+                if (deinterlace_after == "none")
+                    deinterlace_after = null;
+            } else {
+                deinterlace_after = null;
+            }
+
             passes = {};
             var pass_names = new GenericSet<string> (str_hash, str_equal);
+
+            if (deinterlace && deinterlace_after == null)
+                insert_deinterlacing_pass ();
 
             for (int i = 0; i < n_passes; i++) {
                 var pass = try_parse_pass (dir, keyfile, i);
@@ -231,12 +235,65 @@ public class Highscore.VideoFilterDescription : Object {
                 }
 
                 passes += pass;
+
+                if (deinterlace && deinterlace_after != null && pass.name == deinterlace_after)
+                    insert_deinterlacing_pass ();
+            }
+
+            if (!deinterlace && deinterlace_after != null) {
+                throw new VideoFilterError.INVALID_DEINTERLACING (
+                    "DeinterlaceAfter is specified while Deinterlace is false"
+                );
+            }
+
+            if (deinterlace_after != null) {
+                if (!(deinterlace_after in pass_names)) {
+                    throw new VideoFilterError.INVALID_DEINTERLACING (
+                        "DeinterlaceAfter pass doesn't exist: %s", deinterlace_after
+                    );
+                }
+
+                foreach (var pass in passes) {
+                    if (pass.deinterlacing)
+                        break;
+
+                    if (pass.height_type != PERCENTAGE || pass.height != 1.0) {
+                        throw new VideoFilterError.INVALID_DEINTERLACING (
+                            "All passes before the DeinterlaceAfter pass must have height set to 100%"
+                        );
+                    }
+                }
             }
         } catch (KeyFileError e) {
             throw new VideoFilterError.INVALID_FILTER ("Invalid filter: %s", e.message);
         } catch (FileError e) {
             throw new VideoFilterError.INVALID_FILTER ("Invalid filter: %s", e.message);
         }
+    }
+
+    private void insert_deinterlacing_pass () {
+        Pass data = {};
+
+        data.deinterlacing = true;
+        data.name = null;
+        data.width_type = PERCENTAGE;
+        data.width = 1;
+        data.min_width = -1;
+        data.max_width = -1;
+        data.height_type = DEINTERLACING;
+        data.height = 1;
+        data.min_height = -1;
+        data.max_height = -1;
+        data.filter_mode = DEFAULT_FILTER;
+        data.wrap_mode = DEFAULT_WRAP;
+        data.format = DEFAULT_FORMAT;
+        data.modulo = DEFAULT_MODULO;
+        data.vertex = null;
+        data.fragment = null;
+        data.uniforms = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
+        data.dir = null;
+
+        passes += data;
     }
 
     public VideoFilterDescription.concatenate (VideoFilterDescription[] children) throws VideoFilterError {
@@ -257,6 +314,8 @@ public class Highscore.VideoFilterDescription : Object {
         passes = {};
 
         var pass_names = new GenericSet<string> (str_hash, str_equal);
+
+        bool has_deinterlace_pass = false;
 
         foreach (var child in children) {
             is_internal = true;
@@ -302,6 +361,13 @@ public class Highscore.VideoFilterDescription : Object {
             history_frames = int.max (history_frames, child.history_frames);
 
             foreach (var pass in child.passes) {
+                if (pass.deinterlacing) {
+                    if (child != children[children.length - 1])
+                        continue;
+
+                    has_deinterlace_pass = true;
+                }
+
                 if (pass.name != null) {
                     if (pass.name in pass_names) {
                         throw new VideoFilterError.DUPLICATE_PASS_NAME (
@@ -322,7 +388,19 @@ public class Highscore.VideoFilterDescription : Object {
         this.copyright = copyright;
         this.sources = sources;
         this.overscan_mode = children[0].overscan_mode;
-        this.deinterlacing_mode = children[0].deinterlacing_mode;
+
+        if (has_deinterlace_pass) {
+            foreach (var pass in passes) {
+                if (pass.deinterlacing)
+                    break;
+
+                if (pass.height_type != PERCENTAGE || pass.height != 1.0) {
+                    throw new VideoFilterError.INVALID_DEINTERLACING (
+                        "All passes before the DeinterlaceAfter pass must have height set to 100%"
+                    );
+                }
+            }
+        }
 
         if (license_texts != null)
             license_text = string.joinv ("\n\n", license_texts);
@@ -333,6 +411,7 @@ public class Highscore.VideoFilterDescription : Object {
         var group_name = @"Pass $(i + 1)";
 
         ret.dir = dir;
+        ret.deinterlacing = false;
 
         if (keyfile.has_key (group_name, "Name"))
             ret.name = keyfile.get_string (group_name, "Name").strip ();

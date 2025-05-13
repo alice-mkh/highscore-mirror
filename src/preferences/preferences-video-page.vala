@@ -5,6 +5,7 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
     public string console_video_filter { get; set; }
     public string handheld_video_filter { get; set; }
     public bool crop_overscan { get; set; }
+    public string deinterlacing { get; set; }
     public bool interframe_blending { get; set; }
 
     [GtkChild]
@@ -12,9 +13,13 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
     [GtkChild]
     private unowned Adw.ComboRow handheld_video_filter_row;
     [GtkChild]
+    private unowned Adw.ComboRow deinterlacing_row;
+    [GtkChild]
     private unowned VideoFilterModel console_video_filter_model;
     [GtkChild]
     private unowned VideoFilterModel handheld_video_filter_model;
+    [GtkChild]
+    private unowned DeinterlacingModeModel deinterlacing_model;
 
     private Settings settings;
 
@@ -24,20 +29,25 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
         settings.bind ("console-video-filter", this, "console-video-filter", DEFAULT);
         settings.bind ("handheld-video-filter", this, "handheld-video-filter", DEFAULT);
         settings.bind ("crop-overscan", this, "crop-overscan", DEFAULT);
+        settings.bind ("deinterlacing", this, "deinterlacing", DEFAULT);
         settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
 
-        notify["console-video-filter"].connect (update_filters);
-        notify["handheld-video-filter"].connect (update_filters);
+        notify["console-video-filter"].connect (update);
+        notify["handheld-video-filter"].connect (update);
+        notify["deinterlacing"].connect (update);
 
-        update_filters ();
+        update ();
     }
 
-    private void update_filters () {
+    private void update () {
         console_video_filter_row.selected = console_video_filter_model.find_by_id (
             console_video_filter
         );
         handheld_video_filter_row.selected = handheld_video_filter_model.find_by_id (
             handheld_video_filter
+        );
+        deinterlacing_row.selected = deinterlacing_model.find_by_id (
+            deinterlacing
         );
     }
 }

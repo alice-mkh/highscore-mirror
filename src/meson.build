@@ -364,6 +364,7 @@ highscore_sources = [
   'utils/vector-utils.vala',
   'utils/widget-utils.vala',
 
+  'video-filter/deinterlacing-mode.vala',
   'video-filter/screen-type.vala',
   'video-filter/video-filter.vala',
   'video-filter/video-filter-description.vala',

@@ -5,14 +5,19 @@ InternalName=Deinterlace
 Authors=Alice Mikhaylenko;
 Copyright=Copyright (C) 2024 Alice Mikhaylenko;
 License=GPL-3.0-or-later
-Passes=2
+DeinterlaceAfter=Ref
+Passes=3
 
 [Pass 1]
+Name=Ref
 Width=100%
-Height=200%
-Filter=nearest
-Fragment=deinterlace.fs
+Height=100%
 
 [Pass 2]
 Height=100%
 Filter=linear
+
+[Pass 3]
+Filter=nearest
+Wrap=edge
+Fragment=../aann/aann.fs

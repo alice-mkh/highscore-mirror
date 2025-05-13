@@ -203,6 +203,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public string console_video_filter_name { get; set; }
     public string handheld_video_filter_name { get; set; }
     public bool crop_overscan { get; set; }
+    public DeinterlacingMode deinterlacing { get; set; }
     public bool interframe_blending { get; set; }
 
     public bool dmabuf_changed;
@@ -222,10 +223,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings.bind_property ("console-video-filter", this, "console-video-filter-name", SYNC_CREATE);
         settings.bind_property ("handheld-video-filter", this, "handheld-video-filter-name", SYNC_CREATE);
         settings.bind_property ("crop-overscan", this, "crop-overscan", SYNC_CREATE);
+        settings.bind_property ("deinterlacing", this, "deinterlacing", SYNC_CREATE);
         settings.bind_property ("interframe-blending", this, "interframe-blending", SYNC_CREATE);
 
         notify["console-video-filter-name"].connect (update_filter);
         notify["handheld-video-filter-name"].connect (update_filter);
+        notify["deinterlacing"].connect (queue_render);
         notify["interframe-blending"].connect (() => {
             blending_changed = true;
             queue_render ();
@@ -754,26 +757,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             "u_overscanMode", (int) video_filter.overscan_mode
         );
 
-        switch (interlacing_mode) {
-            case NONE:
-                prepare_shader.set_uniform_bool ("u_interlaced", false);
-                prepare_shader.set_uniform_int ("u_dominantField", 0);
-                break;
-            case ODD_FIELD:
-                prepare_shader.set_uniform_bool ("u_interlaced", true);
-                prepare_shader.set_uniform_int ("u_dominantField", 0);
-                break;
-            case EVEN_FIELD:
-                prepare_shader.set_uniform_bool ("u_interlaced", true);
-                prepare_shader.set_uniform_int ("u_dominantField", 1);
-                break;
-            default:
-                assert_not_reached ();
-        }
-
-        prepare_shader.set_uniform_int (
-            "u_deinterlacingMode", (int) video_filter.deinterlacing_mode
-        );
+        prepare_shader.set_uniform_bool ("u_interlaced", interlacing_mode != NONE);
 
         for (int i = 0; i < screens.length; i++) {
             var screen = screens[i];
@@ -989,8 +973,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             sizes += size;
         }
 
-        video_filter.resize (sizes, (float) scale);
-        video_filter.set_interlacing_mode (interlacing_mode);
+        video_filter.resize (sizes, interlacing_mode, deinterlacing, (float) scale);
+
         video_filter.set_overscan (overscan);
         video_filter.set_colorburst_phase (colorburst_phase);
 
