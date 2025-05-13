@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-04-21 19:43+0000\n"
-"PO-Revision-Date: 2025-04-22 21:51+1000\n"
+"POT-Creation-Date: 2025-05-09 17:04+0000\n"
+"PO-Revision-Date: 2025-05-10 20:11+1000\n"
 "Last-Translator: Ser82-png <asvmail.as@gmail.com>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -20,9 +20,9 @@ msgstr ""
 "X-Generator: Poedit 3.0.1\n"
 
 #: data/app.drey.Highscore.desktop.in.in:3
-#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:11
-#: src/library/library-page.ui:124 src/main-window.ui:6 src/main-window.vala:68
-#: src/standalone-window.ui:6
+#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:13
+#: src/library/library-page.blp:114 src/main-window.blp:5
+#: src/main-window.vala:68 src/standalone-window.blp:5
 msgid "Highscore"
 msgstr "Highscore"
 
@@ -51,7 +51,7 @@ msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:88
+#: src/platforms/platform-register.vala:89
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
@@ -59,13 +59,13 @@ msgstr "Atari 7800"
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:5
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:58
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:113
-#: src/platforms/platform-register.vala:101
+#: src/platforms/platform-register.vala:103
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:366
+#: src/platforms/platform-register.vala:385
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -73,42 +73,42 @@ msgstr "Famicom Disk System"
 #: src/platforms/game-boy/game-boy-controls.vala:5
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:43
-#: src/platforms/game-boy/game-boy-properties.ui:30
-#: src/platforms/platform-register.vala:116
+#: src/platforms/game-boy/palette/game-boy-palette-list.blp:38
+#: src/platforms/game-boy/game-boy-properties.blp:27
+#: src/platforms/platform-register.vala:119
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:8
-#: src/platforms/platform-register.vala:135
+#: src/platforms/game-boy-advance/game-boy-advance-properties.blp:6
+#: src/platforms/platform-register.vala:139
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-gear/game-gear-controls.vala:5
-#: src/platforms/platform-register.vala:148
+#: src/platforms/platform-register.vala:153
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:16
-#: src/platforms/master-system/master-system-properties.ui:8
-#: src/platforms/platform-register.vala:162
+#: src/platforms/master-system/master-system-properties.blp:6
+#: src/platforms/platform-register.vala:168
 msgid "Master System"
 msgstr "Master System"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:179
+#: src/platforms/platform-register.vala:186
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:18
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
-#: src/platforms/platform-register.vala:193
+#: src/platforms/platform-register.vala:201
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -116,50 +116,50 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:212
+#: src/platforms/platform-register.vala:221
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:20
-#: src/platforms/platform-register.vala:229
+#: src/platforms/platform-register.vala:239
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:78
-#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:8
-#: src/platforms/platform-register.vala:244
+#: src/platforms/nintendo-ds/nintendo-ds-properties.blp:6
+#: src/platforms/platform-register.vala:255
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:22
-#: src/platforms/pc-engine/pc-engine-properties.ui:8
-#: src/platforms/platform-register.vala:260
+#: src/platforms/pc-engine/pc-engine-properties.blp:6
+#: src/platforms/platform-register.vala:272
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:379
+#: src/platforms/platform-register.vala:398
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
-#: src/platforms/playstation/playstation-properties.ui:9
-#: src/platforms/platform-register.vala:274
+#: src/platforms/playstation/playstation-properties.blp:8
+#: src/platforms/platform-register.vala:287
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:290
+#: src/platforms/platform-register.vala:304
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:305
+#: src/platforms/platform-register.vala:320
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -168,18 +168,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:321
+#: src/platforms/platform-register.vala:337
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:333
+#: src/platforms/platform-register.vala:350
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:346
+#: src/platforms/platform-register.vala:364
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -200,7 +200,7 @@ msgstr "Клавиатура"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:40
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:114
 #: src/preferences/preferences-controller-row.vala:60
-#: src/preferences/preferences-input-page.ui:64
+#: src/preferences/preferences-input-page.blp:56
 msgid "Touchscreen"
 msgstr "Сенсорный экран"
 
@@ -208,72 +208,73 @@ msgstr "Сенсорный экран"
 msgid "No Controller"
 msgstr "Нет контроллеров"
 
-#: src/display/display-page.ui:89 src/display/display-page.ui:155
-#: src/library/library-page.ui:6 src/preferences/preferences-general-page.ui:20
+#: src/display/display-page.blp:84 src/display/display-page.blp:148
+#: src/library/library-page.blp:5
+#: src/preferences/preferences-general-page.blp:11
 msgid "Library"
 msgstr "Библиотека"
 
-#: src/display/display-page.ui:92 src/display/display-page.ui:158
+#: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:42
-#: src/library/library-page.vala:728 src/library/library-page.vala:731
+#: src/library/library-page.vala:740 src/library/library-page.vala:743
 msgid "Back"
 msgstr "Назад"
 
-#: src/display/display-page.ui:103 src/display/display-page.ui:169
+#: src/display/display-page.blp:99 src/display/display-page.blp:163
 msgid "_Add to Library"
 msgstr "_Добавить в библиотеку"
 
-#: src/display/display-page.ui:114 src/display/display-page.ui:186
-#: src/display/secondary-window.ui:34 src/display/secondary-window.ui:68
+#: src/display/display-page.blp:109 src/display/display-page.blp:178
+#: src/display/secondary-window.blp:33 src/display/secondary-window.blp:64
 msgid "Restore"
 msgstr "Восстановить"
 
-#: src/display/display-page.ui:134 src/display/display-page.ui:208
-#: src/display/secondary-window.ui:42 src/display/secondary-window.ui:76
+#: src/display/display-page.blp:129 src/display/display-page.blp:200
+#: src/display/secondary-window.blp:41 src/display/secondary-window.blp:72
 msgid "Fullscreen"
 msgstr "Во весь экран"
 
-#: src/display/display-page.ui:317 src/display/display-page.ui:358
+#: src/display/display-page.blp:293 src/display/display-page.blp:340
 msgid "_Restart"
 msgstr "_Начать заново"
 
-#: src/display/display-page.ui:322 src/display/display-page.ui:363
+#: src/display/display-page.blp:299 src/display/display-page.blp:346
 msgid "_Snapshots"
 msgstr "_Снимки состояния"
 
-#: src/display/display-page.ui:329 src/display/display-page.ui:370
-#: src/display/overlay-menu/overlay-menu.ui:65
+#: src/display/display-page.blp:307 src/display/display-page.blp:354
+#: src/display/overlay-menu/overlay-menu.blp:67
 msgid "Show Con_trols"
 msgstr "Показывать средства _управления"
 
-#: src/display/display-page.ui:336 src/display/display-page.ui:377
+#: src/display/display-page.blp:315 src/display/display-page.blp:362
 msgid "_Screenshot"
 msgstr "_Снимок экрана"
 
-#: src/display/display-page.ui:343 src/display/display-page.ui:384
-#: src/library/library-grid-item.ui:58
+#: src/display/display-page.blp:323 src/display/display-page.blp:370
+#: src/library/library-grid-item.blp:52
 msgid "_Properties"
 msgstr "_Свойства"
 
-#: src/display/display-page.ui:350 src/display/display-page.ui:397
-#: src/library/library-page.ui:323 src/properties/properties-main-page.ui:157
-#: src/standalone-window.ui:92
+#: src/display/display-page.blp:331 src/display/display-page.blp:385
+#: src/library/library-page.blp:280 src/properties/properties-main-page.blp:137
+#: src/standalone-window.blp:79
 msgid "_Preferences"
 msgstr "_Параметры"
 
-#: src/display/display-page.ui:391 src/library/library-page.ui:311
-#: src/standalone-window.ui:86
+#: src/display/display-page.blp:378 src/library/library-page.blp:266
+#: src/standalone-window.blp:72
 msgid "_Open Game"
 msgstr "_Открыть игру"
 
-#: src/display/display-page.ui:401 src/library/library-page.ui:327
-#: src/standalone-window.ui:96
+#: src/display/display-page.blp:390 src/library/library-page.blp:285
+#: src/standalone-window.blp:84
 msgid "_Keyboard Shortcuts"
 msgstr "_Комбинации клавиш"
 
-#: src/display/display-page.ui:405 src/library/library-page.ui:331
-#: src/standalone-window.ui:100
+#: src/display/display-page.blp:395 src/library/library-page.blp:290
+#: src/standalone-window.blp:89
 msgid "_About Highscore"
 msgstr "_О приложении"
 
@@ -376,26 +377,26 @@ msgstr "Снимок экрана сохранён"
 msgid "Click to open"
 msgstr "Нажмите для открытия"
 
-#: src/display/overlay-menu/overlay-menu.ui:42
+#: src/display/overlay-menu/overlay-menu.blp:39
 msgid "_Resume"
 msgstr "_Возобновить"
 
-#: src/display/overlay-menu/overlay-menu.ui:46
+#: src/display/overlay-menu/overlay-menu.blp:44
 msgid "R_estart"
 msgstr "_Начать заново"
 
-#: src/display/overlay-menu/overlay-menu.ui:52
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:79
+#: src/display/overlay-menu/overlay-menu.blp:51
+#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:64
 msgid "_Save"
 msgstr "_Сохранить"
 
-#: src/display/overlay-menu/overlay-menu.ui:56
-#: src/snapshot/snapshot-list.ui:138
+#: src/display/overlay-menu/overlay-menu.blp:56
+#: src/snapshot/snapshot-list.blp:104
 msgid "_Load"
 msgstr "_Загрузить"
 
-#: src/display/overlay-menu/overlay-menu.ui:71
-#: src/welcome/welcome-finish-page.ui:13
+#: src/display/overlay-menu/overlay-menu.blp:74
+#: src/welcome/welcome-finish-page.blp:11
 msgid "_Close"
 msgstr "За_крыть"
 
@@ -403,7 +404,7 @@ msgstr "За_крыть"
 msgid "Continue"
 msgstr "Продолжить"
 
-#: src/display/overlay-menu/overlay-menu-page-controls.ui:21
+#: src/display/overlay-menu/overlay-menu-page-controls.blp:22
 msgid "Controls can be viewed from menu at any time later"
 msgstr ""
 "Средства управления можно будет просмотреть в любое время с помощью меню"
@@ -412,8 +413,8 @@ msgstr ""
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:42
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:45
 #: src/input/gamepad/types/gamepad-type-unknown.vala:15
-#: src/library/library-page.vala:724
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:56
+#: src/library/library-page.vala:736
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controls.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:32
 #: src/platforms/nes/nes-controls.vala:28
@@ -424,12 +425,17 @@ msgstr ""
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:109
 #: src/platforms/super-nes/super-nes-controls.vala:36
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:40
+#: src/preferences/preferences-backup-restore-page.vala:37
 msgid "Select"
 msgstr "Выбрать"
 
 #: src/display/screenshot.vala:57
 msgid "Screenshots"
 msgstr "Снимки экрана"
+
+#: src/firmware/firmware-manager.vala:99
+msgid "Not a firmware"
+msgstr "Не прошивка"
 
 #: src/gtk/help-overlay.ui:11
 msgctxt "shortcut window"
@@ -900,8 +906,8 @@ msgid "Move the stick horizontally"
 msgstr "Переместите стик горизонтально"
 
 #: src/input/gamepad/gamepad-map-stick-popover.vala:63
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:18
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:11
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:16
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:10
 msgid "Vertical"
 msgstr "Вертикально"
 
@@ -931,30 +937,80 @@ msgstr "Кнопки на лицевой стороне"
 msgid "Pointer"
 msgstr "Указатель"
 
-#: src/input/gamepad/gamepad-mapping-view.ui:12
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:40
+#: src/input/gamepad/gamepad-mapping-view.blp:8
+#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:34
 msgid "Name"
 msgstr "Название"
 
-#: src/input/gamepad/gamepad-mapping-view.ui:18
+#: src/input/gamepad/gamepad-mapping-view.blp:13
 msgid "Type"
 msgstr "Тип"
 
-#: src/input/gamepad/gamepad-mapping-view.ui:44
+#: src/input/gamepad/gamepad-mapping-view.blp:26
 msgid "Invert Navigation"
 msgstr "Инвертированная навигация"
 
-#: src/input/gamepad/gamepad-mapping-view.ui:45
+#: src/input/gamepad/gamepad-mapping-view.blp:27
 msgid "Swap select and cancel buttons"
 msgstr "Поменять местами кнопки выбора и отмены"
 
-#: src/input/gamepad/gamepad-mapping-view.ui:67
+#: src/input/gamepad/gamepad-mapping-view.blp:44
 msgid "Click on the controls to remap them"
 msgstr "Нажмите на элементы управления, чтобы переназначить их"
 
-#: src/input/gamepad/gamepad-mapping-view.ui:77
+#: src/input/gamepad/gamepad-mapping-view.blp:54
 msgid "Connect the gamepad to remap controls"
 msgstr "Подключите геймпад, чтобы переназначить элементы управления"
+
+#: src/input/keyboard/keyboard-utils.vala:35
+msgctxt "keyboard label"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/input/keyboard/keyboard-utils.vala:39
+msgctxt "keyboard label"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/input/keyboard/keyboard-utils.vala:43
+msgctxt "keyboard label"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/input/keyboard/keyboard-utils.vala:47
+msgctxt "keyboard label"
+msgid "Meta"
+msgstr "Meta"
+
+#: src/input/keyboard/keyboard-utils.vala:51
+msgctxt "keyboard label"
+msgid "Super"
+msgstr "Super"
+
+#: src/input/keyboard/keyboard-utils.vala:55
+msgctxt "keyboard label"
+msgid "Hyper"
+msgstr "Hyper"
+
+#: src/input/keyboard/keyboard-utils.vala:68
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "L"
+
+#: src/input/keyboard/keyboard-utils.vala:76
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "R"
+
+#: src/input/keyboard/keyboard-utils.vala:115
+msgctxt "keyboard label"
+msgid "Page Up"
+msgstr "Page Up"
+
+#: src/input/keyboard/keyboard-utils.vala:117
+msgctxt "keyboard label"
+msgid "Page Down"
+msgstr "Page Down"
 
 #: src/library/game-loader.vala:136
 #, c-format
@@ -975,73 +1031,74 @@ msgstr "Неподдерживаемый формат"
 msgid "Failed to move '%s' to trash: %s"
 msgstr "Не удалось переместить «%s» в корзину: %s"
 
-#: src/library/library-grid-item.ui:41
+#: src/library/library-grid-item.blp:32
 msgid "_Open in New Window"
 msgstr "_Открыть в новом окне"
 
-#: src/library/library-grid-item.ui:47
+#: src/library/library-grid-item.blp:39
 msgid "_Remove from Recent"
 msgstr "_Удалить из списка недавних"
 
-#: src/library/library-grid-item.ui:52
+#: src/library/library-grid-item.blp:45
 msgid "_Move to Trash"
 msgstr "_Переместить в корзину"
 
-#: src/library/library-page.ui:51 src/welcome/welcome-library-page.ui:43
+#: src/library/library-page.blp:45 src/welcome/welcome-library-page.blp:38
 msgid "Scanning…"
 msgstr "Сканирование…"
 
-#: src/library/library-page.ui:72 src/library/library-page.vala:888
+#: src/library/library-page.blp:65 src/library/library-page.vala:900
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:332
 #: src/properties/properties-main-page.vala:55
-#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.ui:64
+#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:58
+#: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
 msgstr "_Отменить"
 
-#: src/library/library-page.ui:159
+#: src/library/library-page.blp:145
 msgid "Show Sidebar"
 msgstr "Показывать боковую панель"
 
-#: src/library/library-page.ui:177
+#: src/library/library-page.blp:162
 msgid "Search"
 msgstr "Поиск"
 
-#: src/library/library-page.ui:191
+#: src/library/library-page.blp:175
 msgid "Search games"
 msgstr "Поиск игр"
 
-#: src/library/library-page.ui:220
+#: src/library/library-page.blp:200
 msgid "Open Library Folder"
 msgstr "Открыть папку библиотеки"
 
-#: src/library/library-page.ui:247 src/library/library-page.vala:580
-#: src/library/library-page.vala:600
+#: src/library/library-page.blp:223 src/library/library-page.vala:592
+#: src/library/library-page.vala:612
 msgid "No Games Found"
 msgstr "Игры не найдены"
 
-#: src/library/library-page.ui:248
+#: src/library/library-page.blp:224
 msgid "Try a different search"
 msgstr "Попробуйте изменить поисковой запрос"
 
-#: src/library/library-page.ui:317
+#: src/library/library-page.blp:273
 msgid "_Rescan Library"
 msgstr "_Пересканировать библиотеку"
 
-#: src/library/library-page.vala:26 src/library/library-page.vala:578
+#: src/library/library-page.vala:28 src/library/library-page.vala:590
 #: src/application.vala:183
 msgid "All Games"
 msgstr "Все игры"
 
-#: src/library/library-page.vala:30 src/library/library-page.vala:588
+#: src/library/library-page.vala:32 src/library/library-page.vala:600
 msgid "Recently Played"
 msgstr "Недавно запущенные"
 
-#: src/library/library-page.vala:65
+#: src/library/library-page.vala:71
 msgid "Firmware Missing"
 msgstr "Прошивка отсутствует"
 
-#: src/library/library-page.vala:457 src/welcome/welcome-library-page.vala:91
+#: src/library/library-page.vala:469 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1049,46 +1106,46 @@ msgstr[0] "Найдена %u игра"
 msgstr[1] "Найдено %u игр"
 msgstr[2] "Найдено %u игр"
 
-#: src/library/library-page.vala:506 src/welcome/welcome-library-page.vala:83
+#: src/library/library-page.vala:518 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "Отмена…"
 
-#: src/library/library-page.vala:560
+#: src/library/library-page.vala:572
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Расширения игровых файлов: %s"
 
-#: src/library/library-page.vala:581 src/library/library-page.vala:601
+#: src/library/library-page.vala:593 src/library/library-page.vala:613
 msgid "Add some games to your library"
 msgstr "Добавьте какие-нибудь игры в свою библиотеку"
 
-#: src/library/library-page.vala:590
+#: src/library/library-page.vala:602
 msgid "No Recent Games"
 msgstr "Отсутствуют недавно запущенные игры"
 
-#: src/library/library-page.vala:591
+#: src/library/library-page.vala:603
 msgid "Games will appear here if you play them"
 msgstr "Здесь будут показаны игры, в которые вы играли"
 
-#: src/library/library-page.vala:730
+#: src/library/library-page.vala:742
 msgid "Run"
 msgstr "Запустить"
 
-#: src/library/library-page.vala:811
+#: src/library/library-page.vala:823
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "«%s» удалена из недавних"
 
-#: src/library/library-page.vala:814
+#: src/library/library-page.vala:826
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "«%s» перемещена в корзину"
 
-#: src/library/library-page.vala:822
+#: src/library/library-page.vala:834
 msgid "_Undo"
 msgstr "_Отменить"
 
-#: src/library/library-page.vala:833
+#: src/library/library-page.vala:845
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
@@ -1096,7 +1153,7 @@ msgstr[0] "<span font_features='tnum=1'>%d</span> игра удалена из �
 msgstr[1] "<span font_features='tnum=1'>%d</span> игры удалено из недавних"
 msgstr[2] "<span font_features='tnum=1'>%d</span> игр удалено из недавних"
 
-#: src/library/library-page.vala:840
+#: src/library/library-page.vala:852
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
@@ -1104,26 +1161,26 @@ msgstr[0] "<span font_features='tnum=1'>%d</span> игра перемещена 
 msgstr[1] "<span font_features='tnum=1'>%d</span> игры перемещено в корзину"
 msgstr[2] "<span font_features='tnum=1'>%d</span> игр перемещено в корзину"
 
-#: src/library/library-page.vala:869
+#: src/library/library-page.vala:881
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Не удалось переместить в корзину: %s"
 
-#: src/library/library-page.vala:884
+#: src/library/library-page.vala:896
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "Удалить «%s»?"
 
-#: src/library/library-page.vala:885
+#: src/library/library-page.vala:897
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Эту игру нельзя переместить в корзину. Следует ли вместо этого удалить её "
 "полностью?"
 
-#: src/library/library-page.vala:889
+#: src/library/library-page.vala:901
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:333
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:71
-#: src/snapshot/snapshot-row.ui:107
+#: src/platforms/game-boy/palette/game-boy-palette-row.blp:68
+#: src/snapshot/snapshot-row.blp:75
 msgid "_Delete"
 msgstr "_Удалить"
 
@@ -1196,58 +1253,58 @@ msgid "Built-in"
 msgstr "Встроенный"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:200
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:25
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:23
 msgid "TV Type"
 msgstr "Тип ТВ"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:204
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:38
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:39
 #: src/platforms/atari-7800/atari-7800-controls.vala:67
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:25
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:23
 msgid "Left Difficulty"
 msgstr "Левый переключатель сложности"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:208
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:51
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:55
 #: src/platforms/atari-7800/atari-7800-controls.vala:71
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:38
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:39
 msgid "Right Difficulty"
 msgstr "Правый переключатель сложности"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:212
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:65
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:72
 msgid "Game Select"
 msgstr "Выбор игры"
 
 #: src/platforms/atari-2600/atari-2600-controls.vala:216
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:69
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:77
 msgid "Game Reset"
 msgstr "Сброс игры"
 
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:15
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:15
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:12
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:12
 msgid "Switches"
 msgstr "Переключатели"
 
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:27
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
 msgid "Color"
 msgstr "Цветной"
 
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:32
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:32
 msgid "Black & White"
 msgstr "Чёрно-белый"
 
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:40
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:53
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:32
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:45
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:42
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:58
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:32
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:48
 msgid "Advanced"
 msgstr "Продвинутый"
 
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:45
-#: src/platforms/atari-2600/atari-2600-switch-menu.ui:58
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:27
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:40
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:48
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:64
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:26
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:42
 msgid "Beginner"
 msgstr "Новичок"
 
@@ -1288,14 +1345,14 @@ msgstr "Кнопка «Select»"
 msgid "Reset Button"
 msgstr "Кнопка «Reset»"
 
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:52
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:56
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:26
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:81
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:136
 msgid "Pause"
 msgstr "Пауза"
 
-#: src/platforms/atari-7800/atari-7800-switch-menu.ui:60
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:66
 #: src/widgets/reset-switch-row.vala:12
 msgid "Reset"
 msgstr "Сбросить"
@@ -1373,13 +1430,13 @@ msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:56
+#: src/platforms/game-boy/palette/game-boy-palette-list.blp:50
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:69
-#: src/platforms/game-boy/game-boy-properties.ui:50
+#: src/platforms/game-boy/palette/game-boy-palette-list.blp:62
+#: src/platforms/game-boy/game-boy-properties.blp:44
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1454,23 +1511,23 @@ msgstr "Оттенки серого"
 msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:50
+#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:41
 msgid "Background"
 msgstr "Фон"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:56
+#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:46
 msgid "Sprite Colors"
 msgstr "Цвета спрайтов"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:61
+#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:51
 msgid "Layer 1"
 msgstr "Игрок 1"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:67
+#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:56
 msgid "Layer 2"
 msgstr "Игрок 2"
 
-#: src/platforms/game-boy/palette/game-boy-palette-editor.ui:100
+#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:83
 msgid "_Enter SGB Password…"
 msgstr "_Ввести пароль SGB…"
 
@@ -1488,7 +1545,7 @@ msgid "Edit Palette"
 msgstr "Редактировать палитру"
 
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:83
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:92
+#: src/platforms/game-boy/palette/game-boy-palette-list.blp:85
 msgid "Add Palette"
 msgstr "Добавить палитру"
 
@@ -1504,11 +1561,11 @@ msgstr "Пароль"
 msgid "Invalid password"
 msgstr "Неверный пароль"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:6
+#: src/platforms/game-boy/palette/game-boy-palette-list.blp:5
 msgid "Palette"
 msgstr "Палитра"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.ui:82
+#: src/platforms/game-boy/palette/game-boy-palette-list.blp:74
 msgid "Custom"
 msgstr "Пользовательский"
 
@@ -1542,28 +1599,28 @@ msgstr "Удалить «%s»?"
 msgid "Deleted palettes cannot be restored"
 msgstr "Удалённые палитры не могут быть восстановлены"
 
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:62
+#: src/platforms/game-boy/palette/game-boy-palette-row.blp:57
 msgid "_Edit"
 msgstr "_Изменить"
 
-#: src/platforms/game-boy/palette/game-boy-palette-row.ui:67
+#: src/platforms/game-boy/palette/game-boy-palette-row.blp:63
 msgid "_Duplicate"
 msgstr "_Дублировать"
 
-#: src/platforms/game-boy/game-boy-properties.ui:12
+#: src/platforms/game-boy/game-boy-properties.blp:10
 msgid "Model"
 msgstr "Модель"
 
-#: src/platforms/game-boy/game-boy-properties.ui:16
-#: src/platforms/master-system/master-system-properties.ui:18
+#: src/platforms/game-boy/game-boy-properties.blp:14
+#: src/platforms/master-system/master-system-properties.blp:15
 msgid "Requires restart"
 msgstr "Потребуется начать заново"
 
-#: src/platforms/game-boy/game-boy-properties.ui:33
+#: src/platforms/game-boy/game-boy-properties.blp:30
 msgid "_Palette"
 msgstr "_Палитра"
 
-#: src/platforms/game-boy/game-boy-properties.ui:53
+#: src/platforms/game-boy/game-boy-properties.blp:47
 msgid "_Enable Border"
 msgstr "_Включить рамку"
 
@@ -1585,11 +1642,11 @@ msgstr "Кнопка «L»"
 msgid "R Button"
 msgstr "Кнопка «R»"
 
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:11
+#: src/platforms/game-boy-advance/game-boy-advance-properties.blp:9
 msgid "Backlight"
 msgstr "Подсветка"
 
-#: src/platforms/game-boy-advance/game-boy-advance-properties.ui:12
+#: src/platforms/game-boy-advance/game-boy-advance-properties.blp:10
 msgid "Simulate a newer backlit Game Boy Advance model"
 msgstr "Имитация новой модели Game Boy Advance с подсветкой"
 
@@ -1618,7 +1675,7 @@ msgstr "Кнопка «Start»"
 msgid "Light Phaser"
 msgstr "Световой пистолет"
 
-#: src/platforms/master-system/master-system-properties.ui:11
+#: src/platforms/master-system/master-system-properties.blp:9
 msgid "FM Audio"
 msgstr "FM Audio"
 
@@ -1738,7 +1795,7 @@ msgstr "Controller Pak"
 msgid "Rumble Pak"
 msgstr "Rumble Pak"
 
-#: src/platforms/nintendo-64/nintendo-64-properties.ui:9
+#: src/platforms/nintendo-64/nintendo-64-properties.blp:8
 msgid "Accessories"
 msgstr "Аксессуары"
 
@@ -1761,53 +1818,53 @@ msgid "Shortcuts"
 msgstr "Комбинации"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:158
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:45
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:43
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:48
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:48
 msgid "Swap Screens"
 msgstr "Поменять местами экраны"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:10
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:8
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:8
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:6
 msgid "Screen Layout"
 msgstr "Компоновка экрана"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:23
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:16
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:22
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:16
 msgid "Book"
 msgstr "Книга"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:28
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:21
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:31
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:38
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:28
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:22
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:34
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:40
 msgid "Side by Side"
 msgstr "По обе стороны"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:33
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:26
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:34
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:28
 msgid "Single Screen"
 msgstr "Один экран"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:38
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:31
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:40
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:34
 msgid "Separate Windows"
 msgstr "Отдельные окна"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:50
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:38
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:54
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:42
 msgid "Flip"
 msgstr "Перевернуть"
 
-#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui:55
-#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.ui:48
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:60
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:54
 msgid "Change Screen"
 msgstr "Изменить экран"
 
-#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:11
+#: src/platforms/nintendo-ds/nintendo-ds-properties.blp:9
 msgid "Original DS Colors"
 msgstr "Оригинальные цвета DS"
 
-#: src/platforms/nintendo-ds/nintendo-ds-properties.ui:12
+#: src/platforms/nintendo-ds/nintendo-ds-properties.blp:10
 msgid "Desaturate colors to emulate the original Nintendo DS screens"
 msgstr "Снизить насыщенность цветов для имитирования экранов Nintendo DS"
 
@@ -1866,7 +1923,7 @@ msgstr "Кнопка V"
 msgid "Button VI"
 msgstr "Кнопка VI"
 
-#: src/platforms/pc-engine/pc-engine-properties.ui:11
+#: src/platforms/pc-engine/pc-engine-properties.blp:9
 msgid "Use 6 Button Controller"
 msgstr "Использовать 6-кнопочный контроллер"
 
@@ -1935,7 +1992,7 @@ msgstr "Кнопка «L3»"
 msgid "R3 Button"
 msgstr "Кнопка «R3»"
 
-#: src/platforms/playstation/playstation-properties.ui:12
+#: src/platforms/playstation/playstation-properties.blp:11
 msgid "Analog Mode"
 msgstr "Аналоговый режим"
 
@@ -1994,33 +2051,33 @@ msgstr "Левый Control Pad"
 msgid "Right Control Pad"
 msgstr "Правый Control Pad"
 
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:8
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:10
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:6
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:8
 msgid "Stereoscopic Mode"
 msgstr "Стереоскопический режим"
 
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:11
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:18
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:10
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:16
 msgid "Left Only"
 msgstr "Только левый"
 
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:16
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:23
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:16
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:22
 msgid "Right Only"
 msgstr "Только правый"
 
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:21
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:28
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:22
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:28
 msgid "Red & Blue"
 msgstr "Красный & Синий"
 
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:26
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:33
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:28
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:34
 msgid "Red & Cyan"
 msgstr "Красный & Голубой"
 
-#: src/platforms/virtual-boy/virtual-boy-overlay-menu.ui:38
-#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.ui:45
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:42
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:48
 msgid "Gray Colors"
 msgstr "Серые цвета"
 
@@ -2088,155 +2145,252 @@ msgstr "Повернуть в портретную ориентацию"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:220
+#: src/platforms/platform-register.vala:229
 msgid "nes"
 msgstr "nes"
+
+#: src/preferences/preferences-backup-restore-page.blp:11
+#: src/snapshot/snapshot-list.blp:20
+msgid "Snapshots"
+msgstr "Снимки состояния"
+
+#: src/preferences/preferences-backup-restore-page.blp:12
+msgid ""
+"Snapshot backups allow saved games to be resumed in Highscore on another "
+"device"
+msgstr ""
+"Резервные копии снимков состояния позволяют играть в сохранённые игры в "
+"«Highscore» на другом устройстве"
+
+#: src/preferences/preferences-backup-restore-page.blp:16
+msgid "Create Snapshot Backup"
+msgstr "Создать резервную копию снимка состояния"
+
+#: src/preferences/preferences-backup-restore-page.blp:22
+msgid "Restore Snapshot Backup"
+msgstr "Восстановить резервную копию снимка состояния"
+
+#: src/preferences/preferences-backup-restore-page.blp:29
+#: src/preferences/preferences-dialog.blp:68
+msgid "Firmware"
+msgstr "Прошивка"
+
+#: src/preferences/preferences-backup-restore-page.blp:30
+msgid ""
+"Make the firmware you've installed here available to Highscore on another "
+"device"
+msgstr ""
+"Сделать установленную здесь прошивку доступной для «Highscore» на другом "
+"устройстве"
+
+#: src/preferences/preferences-backup-restore-page.blp:34
+msgid "Create Firmware Backup"
+msgstr "Создать резервную копию прошивки"
+
+#: src/preferences/preferences-backup-restore-page.blp:40
+msgid "Restore Firmware Backup"
+msgstr "Восстановить резервную копию прошивки"
+
+#: src/preferences/preferences-backup-restore-page.vala:14
+msgid "Save Backup"
+msgstr "Сохранить резервную копию"
+
+#: src/preferences/preferences-backup-restore-page.vala:36
+msgid "Select Backup"
+msgstr "Выбрать резервную копию"
+
+#: src/preferences/preferences-backup-restore-page.vala:59
+msgid "No snapshots to back up"
+msgstr "Нет снимков состояния для резервного копирования"
+
+#: src/preferences/preferences-backup-restore-page.vala:64
+msgid "Highscore Snapshots"
+msgstr "Снимки состояния «Highscore»"
+
+#: src/preferences/preferences-backup-restore-page.vala:77
+msgid "Creating Snapshot Backup"
+msgstr "Создание резервной копии снимка состояния"
+
+#: src/preferences/preferences-backup-restore-page.vala:100
+#: src/preferences/preferences-backup-restore-page.vala:296
+#, c-format
+msgid "Backup failed: %s"
+msgstr "Ошибка резервного копирования: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:149
+msgid "Replace Existing Snapshots?"
+msgstr "Заменить существующие снимки состояния?"
+
+#: src/preferences/preferences-backup-restore-page.vala:150
+msgid ""
+"Restoring a backup will delete all existing snapshots and cannot be undone. "
+"Continue anyway?"
+msgstr ""
+"При восстановлении из резервной копии все существующие снимки состояния "
+"будут удалены, отменить это действие будет невозможно. Всё равно продолжить?"
+
+#: src/preferences/preferences-backup-restore-page.vala:153
+msgid "_Keep Existing Snapshots"
+msgstr "_Сохранить существующие снимки состояния"
+
+#: src/preferences/preferences-backup-restore-page.vala:154
+msgid "_Replace Snapshots"
+msgstr "_Заменить снимки состояния"
+
+#: src/preferences/preferences-backup-restore-page.vala:230
+msgid "Restoring Snapshot Backup"
+msgstr "Восстановление резервной копии снимка состояния"
+
+#: src/preferences/preferences-backup-restore-page.vala:243
+#: src/preferences/preferences-backup-restore-page.vala:359
+#, c-format
+msgid "Restore failed: %s"
+msgstr "Ошибка восстановления: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:257
+msgid "No firmware to back up"
+msgstr "Нет прошивки для резервного копирования"
+
+#: src/preferences/preferences-backup-restore-page.vala:262
+msgid "Highscore Firmware"
+msgstr "Прошивка «Highscore»"
+
+#: src/preferences/preferences-backup-restore-page.vala:272
+msgid "Creating Firmware Backup"
+msgstr "Создание резервной копии прошивки"
+
+#: src/preferences/preferences-backup-restore-page.vala:313
+msgid "Extracting Firmware Backup"
+msgstr "Извлечение резервной копии прошивки"
 
 #: src/preferences/preferences-controller-row.vala:57
 msgid "Auto"
 msgstr "Автоматически"
 
-#: src/preferences/preferences-dialog.ui:6
-#: src/preferences/preferences-dialog.ui:26
-#: src/properties/properties-preferences-page.ui:11
+#: src/preferences/preferences-dialog.blp:5
+#: src/preferences/preferences-dialog.blp:23
+#: src/properties/properties-preferences-page.blp:7
 msgid "Preferences"
 msgstr "Параметры"
 
-#: src/preferences/preferences-dialog.ui:57
+#: src/preferences/preferences-dialog.blp:44
 msgid "General"
 msgstr "Общее"
 
-#: src/preferences/preferences-dialog.ui:67
-#: src/preferences/preferences-input-page.ui:10
-msgid "Input"
-msgstr "Ввод"
-
-#: src/preferences/preferences-dialog.ui:77
-msgid "Firmware"
-msgstr "Прошивка"
-
-#: src/preferences/preferences-firmware-page.ui:15
-msgid "Drop Firmware to Install"
-msgstr "Сбросить прошивку для установки"
-
-#: src/preferences/preferences-firmware-page.ui:29
-msgid "_Install Firmware"
-msgstr "_Установить прошивку"
-
-#: src/preferences/preferences-firmware-page.vala:28
-msgid "Installed"
-msgstr "Установлено"
-
-#: src/preferences/preferences-firmware-page.vala:32
-msgid "Missing"
-msgstr "Отсутствует"
-
-#: src/preferences/preferences-firmware-page.vala:99
-msgid "Select Firmware"
-msgstr "Выбрать прошивку"
-
-#: src/preferences/preferences-firmware-page.vala:173
-msgid "Not a firmware"
-msgstr "Не прошивка"
-
-#: src/preferences/preferences-firmware-page.vala:176
-msgid "Replaced existing firmware"
-msgstr "Заменена существующая прошивка"
-
-#: src/preferences/preferences-general-page.ui:23
-msgid "Library Folder"
-msgstr "Папка библиотеки"
-
-#: src/preferences/preferences-general-page.ui:25
-msgid "Browse…"
-msgstr "Обзор…"
-
-#: src/preferences/preferences-general-page.ui:42
-msgid "Show Empty Platforms"
-msgstr "Показывать пустые платформы"
-
-#: src/preferences/preferences-general-page.ui:50
-#: src/properties/properties-preferences-page.ui:43
-msgid "Game"
-msgstr "Игра"
-
-#: src/preferences/preferences-general-page.ui:53
-msgid "Pause When Inactive"
-msgstr "Ставить на паузу при бездействии"
-
-#: src/preferences/preferences-general-page.ui:59
-#: src/properties/properties-preferences-page.ui:46
-msgid "Load State on Startup"
-msgstr "Загружать состояние при запуске"
-
-#: src/preferences/preferences-general-page.ui:65
-msgid "Automatic Saving"
-msgstr "Автоматическое сохранение"
-
-#: src/preferences/preferences-general-page.ui:66
-msgid "Take a snapshot every 5 minutes while the game is running"
-msgstr "Во время игры делать снимки состояния каждые 5 минут"
-
-#: src/preferences/preferences-general-page.ui:74
-#: src/properties/properties-preferences-page.ui:56
+#: src/preferences/preferences-dialog.blp:52
+#: src/properties/properties-preferences-page.vala:99
+#: src/properties/properties-preferences-page.vala:102
 msgid "Video"
 msgstr "Видео"
 
-#: src/preferences/preferences-general-page.ui:77
-msgid "Filter"
-msgstr "Фильтр"
+#: src/preferences/preferences-dialog.blp:60
+#: src/preferences/preferences-input-page.blp:7
+msgid "Input"
+msgstr "Ввод"
 
-#: src/preferences/preferences-general-page.ui:106
-msgid "_Enable CRT"
-msgstr "_Включить ЭЛТ"
+#: src/preferences/preferences-dialog.blp:76
+msgid "Backup & Restore"
+msgstr "Резервное копирование & Восстановление"
 
-#: src/preferences/preferences-general-page.ui:109
-msgid "Simulate a CRT screen for TV consoles"
-msgstr "Имитировать ЭЛТ-экран для ТВ-консолей"
+#: src/preferences/preferences-firmware-page.blp:13
+msgid "Drop Firmware to Install"
+msgstr "Сбросить прошивку для установки"
 
-#: src/preferences/preferences-general-page.ui:117
-#: src/properties/properties-preferences-page.ui:93
-msgid "Accessibility"
-msgstr "Специальные возможности"
+#: src/preferences/preferences-firmware-page.blp:26
+msgid "_Install Firmware"
+msgstr "_Установить прошивку"
 
-#: src/preferences/preferences-general-page.ui:120
-#: src/properties/properties-preferences-page.ui:96
-msgid "_Blend Frames"
-msgstr "_Смешать кадры"
+#: src/preferences/preferences-firmware-page.vala:29
+msgid "Installed"
+msgstr "Установлено"
 
-#: src/preferences/preferences-general-page.ui:122
-#: src/properties/properties-preferences-page.ui:98
-msgid "Simulate screen ghosting to reduce flicker"
-msgstr "Имитировать удвоение изображения для уменьшения мигания"
+#: src/preferences/preferences-firmware-page.vala:33
+msgid "Missing"
+msgstr "Отсутствует"
 
-#: src/preferences/preferences-general-page.vala:58
+#: src/preferences/preferences-firmware-page.vala:105
+msgid "Select Firmware"
+msgstr "Выбрать прошивку"
+
+#: src/preferences/preferences-firmware-page.vala:128
+msgid "Replaced existing firmware"
+msgstr "Заменена существующая прошивка"
+
+#: src/preferences/preferences-firmware-page.vala:131
+#, c-format
+msgid "Error installing: %s"
+msgstr "Ошибка установки: %s"
+
+#: src/preferences/preferences-gamepad-page.blp:11
+msgid "_Reset"
+msgstr "_Сбросить"
+
+#: src/preferences/preferences-gamepad-page.blp:23
+msgid "_Forget"
+msgstr "_Забыть"
+
+#: src/preferences/preferences-general-page.blp:14
+msgid "Library Folder"
+msgstr "Папка библиотеки"
+
+#: src/preferences/preferences-general-page.blp:16
+msgid "Browse…"
+msgstr "Обзор…"
+
+#: src/preferences/preferences-general-page.blp:32
+msgid "Show Empty Platforms"
+msgstr "Показывать пустые платформы"
+
+#: src/preferences/preferences-general-page.blp:38
+#: src/properties/properties-preferences-page.blp:37
+msgid "Game"
+msgstr "Игра"
+
+#: src/preferences/preferences-general-page.blp:41
+msgid "Pause When Inactive"
+msgstr "Ставить на паузу при бездействии"
+
+#: src/preferences/preferences-general-page.blp:46
+#: src/properties/properties-preferences-page.blp:40
+msgid "Load State on Startup"
+msgstr "Загружать состояние при запуске"
+
+#: src/preferences/preferences-general-page.blp:51
+msgid "Automatic Saving"
+msgstr "Автоматическое сохранение"
+
+#: src/preferences/preferences-general-page.blp:52
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Во время игры делать снимки состояния каждые 5 минут"
+
+#: src/preferences/preferences-general-page.vala:35
 #: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "Выбрать папку библиотеки"
 
-#: src/preferences/preferences-general-page.vala:70
+#: src/preferences/preferences-general-page.vala:47
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Не удалось выбрать папку библиотеки: %s"
 
-#: src/preferences/preferences-input-page.ui:21
+#: src/preferences/preferences-input-page.blp:16
 msgid "Controllers"
 msgstr "Контроллеры"
 
-#: src/preferences/preferences-input-page.ui:26
-#: src/welcome/welcome-gamepads-page.ui:12
+#: src/preferences/preferences-input-page.blp:20
+#: src/welcome/welcome-gamepads-page.blp:11
 msgid "Gamepads"
 msgstr "Геймпады"
 
-#: src/preferences/preferences-input-page.ui:47
+#: src/preferences/preferences-input-page.blp:42
 msgid "No Gamepads"
 msgstr "Нет геймпадов"
 
-#: src/preferences/preferences-input-page.ui:67
+#: src/preferences/preferences-input-page.blp:59
 msgid "On-Screen Gamepad"
 msgstr "Экранный гэймпад"
 
-#: src/preferences/preferences-input-page.ui:73
+#: src/preferences/preferences-input-page.blp:64
 msgid "Haptic Feedback"
 msgstr "Тактильный обратный отзыв"
 
@@ -2244,24 +2398,59 @@ msgstr "Тактильный обратный отзыв"
 msgid "Connected"
 msgstr "Подключено"
 
-#: src/properties/properties-dialog.ui:6
-#: src/properties/properties-main-page.ui:6
+#: src/preferences/preferences-video-page.blp:14
+msgid "Console"
+msgstr "Консоль"
+
+#: src/preferences/preferences-video-page.blp:17
+#: src/preferences/preferences-video-page.blp:43
+#: src/properties/properties-preferences-page.blp:51
+#: src/properties/properties-preferences-page.blp:81
+msgid "Filter"
+msgstr "Фильтр"
+
+#: src/preferences/preferences-video-page.blp:34
+#: src/properties/properties-preferences-page.blp:70
+msgid "Crop Overscan"
+msgstr "Обрезать края"
+
+#: src/preferences/preferences-video-page.blp:40
+msgid "Handheld"
+msgstr "Портативная игровая консоль"
+
+#: src/preferences/preferences-video-page.blp:61
+#: src/properties/properties-preferences-page.blp:101
+msgid "Accessibility"
+msgstr "Специальные возможности"
+
+#: src/preferences/preferences-video-page.blp:64
+#: src/properties/properties-preferences-page.blp:104
+msgid "_Blend Frames"
+msgstr "_Смешать кадры"
+
+#: src/preferences/preferences-video-page.blp:66
+#: src/properties/properties-preferences-page.blp:106
+msgid "Simulate screen ghosting to reduce flicker"
+msgstr "Имитировать удвоение изображения для уменьшения мигания"
+
+#: src/properties/properties-dialog.blp:5
+#: src/properties/properties-main-page.blp:5
 msgid "Properties"
 msgstr "Свойства"
 
-#: src/properties/properties-main-page.ui:53
+#: src/properties/properties-main-page.blp:48
 msgid "Remove Custom Cover"
 msgstr "Удалить пользовательскую обложку"
 
-#: src/properties/properties-main-page.ui:73
+#: src/properties/properties-main-page.blp:69
 msgid "Set Custom Cover…"
 msgstr "Установить пользовательскую обложку…"
 
-#: src/properties/properties-main-page.ui:110
+#: src/properties/properties-main-page.blp:101
 msgid "Edit Title…"
 msgstr "Изменить название…"
 
-#: src/properties/properties-main-page.ui:144
+#: src/properties/properties-main-page.blp:126
 msgid "_Controls"
 msgstr "_Управление"
 
@@ -2273,7 +2462,7 @@ msgstr "Изменить название"
 msgid "Enter a new title for this game"
 msgstr "Введите новое название игры"
 
-#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.ui:103
+#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.blp:70
 #: src/snapshot/snapshot-row.vala:40
 msgid "_Rename"
 msgstr "Переи_меновать"
@@ -2310,46 +2499,46 @@ msgstr "Не удалось установить пользовательску�
 msgid "Failed to remove custom cover: %s"
 msgstr "Не удалось удалить пользовательскую обложку: %s"
 
-#: src/properties/properties-preferences-page.ui:59
-msgid "_Filter"
-msgstr "_Фильтр"
+#: src/properties/properties-preferences-page.blp:48
+msgid "Console Video"
+msgstr "Консольное видео"
 
-#: src/properties/properties-preferences-page.vala:27
+#: src/properties/properties-preferences-page.blp:78
+msgid "Handheld Video"
+msgstr "Видео с ручной камеры"
+
+#: src/properties/properties-preferences-page.vala:39
 #, c-format
 msgid "Change preferences for %s"
 msgstr "Изменить параметры для %s"
 
-#: src/snapshot/snapshot-list.ui:16
+#: src/snapshot/snapshot-list.blp:15
 msgid "Close"
 msgstr "Закрыть"
 
-#: src/snapshot/snapshot-list.ui:22
-msgid "Snapshots"
-msgstr "Снимки состояния"
-
-#: src/snapshot/snapshot-list.ui:35
+#: src/snapshot/snapshot-list.blp:30
 msgid "No Snapshots"
 msgstr "Нет снимков состояния"
 
-#: src/snapshot/snapshot-list.ui:36
+#: src/snapshot/snapshot-list.blp:31
 msgid "Save a snapshot to start"
 msgstr "Сохранить снимок состояния для последующего запуска"
 
-#: src/snapshot/snapshot-list.ui:40
+#: src/snapshot/snapshot-list.blp:35
 msgid "_New Snapshot"
 msgstr "_Новый снимок состояния"
 
-#: src/snapshot/snapshot-manager.vala:208 src/snapshot/snapshot-row.vala:94
+#: src/snapshot/snapshot-manager.vala:209 src/snapshot/snapshot-row.vala:94
 msgid "Autosave"
 msgstr "Автосохранение"
 
-#: src/snapshot/snapshot-manager.vala:226
-#: src/snapshot/snapshot-manager.vala:258
+#: src/snapshot/snapshot-manager.vala:227
+#: src/snapshot/snapshot-manager.vala:259
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Новый снимок состояния %s"
 
-#: src/snapshot/snapshot-row.ui:86
+#: src/snapshot/snapshot-row.blp:54
 msgid "More"
 msgstr "Ещё"
 
@@ -2439,70 +2628,82 @@ msgstr "Вверх"
 msgid "Down"
 msgstr "Вниз"
 
-#: src/video-filter/video-filter-model.vala:30
+#: src/video-filter/video-filter-model.vala:31
 msgid "Use Default"
 msgstr "Использовать по умолчанию"
 
-#: src/video-filter/video-filter-model.vala:32
+#: src/video-filter/video-filter-model.vala:33
 msgid "Anti-Aliased"
 msgstr "Сглаживание (Anti-Aliased)"
 
-#: src/video-filter/video-filter-model.vala:33
+#: src/video-filter/video-filter-model.vala:34
 msgid "Sharp"
 msgstr "Резкость"
 
-#: src/video-filter/video-filter-model.vala:34
+#: src/video-filter/video-filter-model.vala:35
 msgid "Blurry"
 msgstr "Размытость"
 
-#: src/video-filter/video-filter-model.vala:35
+#: src/video-filter/video-filter-model.vala:36
 msgid "Smooth"
 msgstr "Сглаживание (Smooth)"
 
-#: src/video-filter/video-filter-model.vala:36
-msgid "Accurate"
-msgstr "Точность"
+#: src/video-filter/video-filter-model.vala:39
+msgid "LCD"
+msgstr "LCD"
 
-#: src/welcome/welcome-dialog.ui:22
+#: src/video-filter/video-filter-model.vala:42
+msgid "Composite"
+msgstr "Композитный"
+
+#: src/video-filter/video-filter-model.vala:43
+msgid "CRT (Composite)"
+msgstr "CRT (композитный)"
+
+#: src/video-filter/video-filter-model.vala:44
+msgid "CRT (RGB)"
+msgstr "CRT (RGB)"
+
+#: src/welcome/welcome-dialog.blp:21
 msgid "Previous"
 msgstr "Предыдущий"
 
-#: src/welcome/welcome-finish-page.ui:9
+#: src/welcome/welcome-finish-page.blp:7
 msgid "All Done"
 msgstr "Всё выполнено"
 
-#: src/welcome/welcome-gamepads-page.ui:13
+#: src/welcome/welcome-gamepads-page.blp:12
 msgid "Connect your gamepads"
 msgstr "Подключение геймпадов"
 
-#: src/welcome/welcome-gamepads-page.ui:35
+#: src/welcome/welcome-gamepads-page.blp:34
 msgid "_Skip"
 msgstr "П_ропустить"
 
-#: src/welcome/welcome-gamepads-page.ui:47
-#: src/welcome/welcome-library-page.ui:97
-#: src/welcome/welcome-platforms-page.ui:20
-#: src/welcome/welcome-start-page.ui:11
+#: src/welcome/welcome-gamepads-page.blp:46
+#: src/welcome/welcome-library-page.blp:87
+#: src/welcome/welcome-platforms-page.blp:18
+#: src/welcome/welcome-start-page.blp:9
 msgid "_Continue"
 msgstr "_Продолжить"
 
-#: src/welcome/welcome-library-page.ui:15
+#: src/welcome/welcome-library-page.blp:13
 msgid "Set Library Folder"
 msgstr "Выбрать папку библиотеки"
 
-#: src/welcome/welcome-library-page.ui:16
+#: src/welcome/welcome-library-page.blp:14
 msgid "Select a library folder to continue"
 msgstr "Прежде чем продолжить, выберите папку библиотеки"
 
-#: src/welcome/welcome-library-page.ui:20
+#: src/welcome/welcome-library-page.blp:18
 msgid "_Select"
 msgstr "_Выбрать"
 
-#: src/welcome/welcome-library-page.ui:89
+#: src/welcome/welcome-library-page.blp:79
 msgid "Library Scanned"
 msgstr "Библиотека просканирована"
 
-#: src/welcome/welcome-library-page.ui:108
+#: src/welcome/welcome-library-page.blp:98
 msgid "_Change Folder"
 msgstr "_Изменить папку"
 
@@ -2511,11 +2712,11 @@ msgstr "_Изменить папку"
 msgid "Found %u games"
 msgstr "Найдено %u игр"
 
-#: src/welcome/welcome-platforms-page.ui:12
+#: src/welcome/welcome-platforms-page.blp:11
 msgid "Platforms"
 msgstr "Платформы"
 
-#: src/welcome/welcome-platforms-page.ui:13
+#: src/welcome/welcome-platforms-page.blp:12
 msgid ""
 "Highscore lets you play games from the following platforms with the matching "
 "game file extensions"
@@ -2523,9 +2724,13 @@ msgstr ""
 "Highscore позволяет вам играть в игры на следующих платформах с "
 "соответствующими расширениями игровых файлов"
 
-#: src/welcome/welcome-start-page.ui:8
+#: src/welcome/welcome-start-page.blp:6
 msgid "Welcome to Highscore"
 msgstr "Добро пожаловать в Highscore"
+
+#: src/widgets/progress-dialog.vala:43
+msgid "%.01lf%% complete"
+msgstr "%.01lf%% выполнено"
 
 #: src/application.vala:28
 msgid "Launch the game with specified uid"
@@ -2591,6 +2796,24 @@ msgstr "Не удалось добавить игру: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Игра добавлена"
+
+#~ msgid "_Console Filter"
+#~ msgstr "Фильтр _консоли"
+
+#~ msgid "_Handheld Filter"
+#~ msgstr "_Handheld-фильтр"
+
+#~ msgid "_Filter"
+#~ msgstr "_Фильтр"
+
+#~ msgid "_Enable CRT"
+#~ msgstr "_Включить ЭЛТ"
+
+#~ msgid "Simulate a CRT screen for TV consoles"
+#~ msgstr "Имитировать ЭЛТ-экран для ТВ-консолей"
+
+#~ msgid "Accurate"
+#~ msgstr "Точность"
 
 #~ msgid "XBox"
 #~ msgstr "XBox"
@@ -2746,9 +2969,6 @@ msgstr "Игра добавлена"
 #~ msgstr ""
 #~ "Определяет, следует ли автоматически делать снимок состояния каждые "
 #~ "несколько минут."
-
-#~ msgid "Video Filter"
-#~ msgstr "Видеофильтр"
 
 #~ msgid "The filter used for the games."
 #~ msgstr "Фильтр, используемый для игр."
@@ -2955,9 +3175,6 @@ msgstr "Игра добавлена"
 
 #~ msgid "S-Video"
 #~ msgstr "S-Video"
-
-#~ msgid "Composite"
-#~ msgstr "Композитный"
 
 #~ msgid "Faithful"
 #~ msgstr "Faithful"
