@@ -66,46 +66,31 @@ uniform bool u_interlaced;
 #define OVERSCAN_BLANK 1
 #define OVERSCAN_CLAMP 2
 
+#define FIELD_NONE -1
+#define FIELD_ODD 0
+#define FIELD_EVEN 1
+
 vec4 hs_main(vec2 uv);
 
-bool is_overscan(vec2 uv) {
+bool is_overscan(vec2 uv, float top, float bottom) {
   return uv.x < u_screenPosition.x * u_sourceSize.x + u_overscan.x ||
          uv.x > (u_screenPosition.x + u_screenSize.x) * u_sourceSize.x - u_overscan.z ||
-         uv.y < u_screenPosition.y * u_sourceSize.y + u_overscan.y ||
-         uv.y > (u_screenPosition.y + u_screenSize.y) * u_sourceSize.y - u_overscan.w;
+         uv.y < u_screenPosition.y * u_sourceSize.y + u_overscan.y + top ||
+         uv.y > (u_screenPosition.y + u_screenSize.y) * u_sourceSize.y - u_overscan.w - bottom;
 }
 
-vec2 separate_fields(vec2 uv) {
-  float line = floor(uv.y * 2.0 + 0.5) + 0.5;
+vec4 get_texel(vec2 uv, int field) {
+  float top = (field == FIELD_EVEN) ? 1.0 : 0.0;
+  float bottom = (field == FIELD_ODD) ? 1.0 : 0.0;
 
-  if (uv.y <= u_sourceSize.y / 2.0)
-    line++;
-
-  if (line > u_sourceSize.y)
-    line -= u_sourceSize.y;
-
-  uv.y = clamp(line, 0.0, u_sourceSize.y);
-
-  return uv;
-}
-
-void main() {
-  vec2 uv = floor(v_texCoord * u_sourceSize) + 0.5;
-
-  // Separate interlaced input into 2 fields stacked on top of each other
-  if (u_interlaced)
-    uv = separate_fields(uv);
-
-  if (is_overscan(uv)) {
-    if (u_overscanMode == OVERSCAN_BLANK) {
-      outputColor = vec4(vec3(0.0), 1.0);
-      return;
-    }
+  if (is_overscan(uv, top, bottom)) {
+    if (u_overscanMode == OVERSCAN_BLANK)
+      return vec4(vec3(0.0), 1.0);
 
     if (u_overscanMode == OVERSCAN_CLAMP) {
       uv = clamp(uv,
-        u_screenPosition * u_sourceSize + u_overscan.xy + vec2(0.5),
-        (u_screenPosition + u_screenSize) * u_sourceSize - u_overscan.zw - vec2(0.5)
+        u_screenPosition * u_sourceSize + u_overscan.xy + vec2(0.5) + vec2(0.0, top),
+        (u_screenPosition + u_screenSize) * u_sourceSize - u_overscan.zw - vec2(0.5) - vec2(0.0, bottom)
       );
     }
 
@@ -115,7 +100,37 @@ void main() {
   // Platform filter output
   vec3 color = hs_main(uv / u_sourceSize).rgb;
 
-  outputColor = vec4(color, 1.0);
+  return vec4(color, 1.0);
+}
+
+vec4 separate_fields(vec2 uv) {
+  float line = floor(uv.y * 2.0 + 0.5) + 0.5;
+
+  if (uv.y <= u_sourceSize.y / 2.0)
+    line++;
+
+  int field = FIELD_ODD;
+
+  if (line > u_sourceSize.y) {
+    line -= u_sourceSize.y;
+    field = FIELD_EVEN;
+  }
+
+  uv.y = clamp(line, 0.0, u_sourceSize.y);
+
+  return get_texel(uv, field);
+}
+
+void main() {
+  vec2 uv = floor(v_texCoord * u_sourceSize) + 0.5;
+
+  // Separate interlaced input into 2 fields stacked on top of each other
+  if (u_interlaced) {
+    outputColor = separate_fields(uv);
+    return;
+  }
+
+  outputColor = get_texel(uv, FIELD_NONE);
 }
 
 #endif
