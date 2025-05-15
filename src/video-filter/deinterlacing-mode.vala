@@ -62,6 +62,8 @@ public enum Highscore.DeinterlacingMode {
 public class Highscore.DeinterlacingModeModel : Object, ListModel, Gtk.SectionModel {
     public bool show_default { get; construct; default = false; }
 
+    private Item[] items;
+
     public class Item : Object {
         public bool is_default { get; private set; }
         public DeinterlacingMode deinterlacing { get; private set; }
@@ -95,25 +97,32 @@ public class Highscore.DeinterlacingModeModel : Object, ListModel, Gtk.SectionMo
         }
     }
 
+    construct {
+        items = {};
+
+        items += new Item (null);
+
+        foreach (var mode in DeinterlacingMode.all ())
+            items += new Item (mode);
+    }
+
     public Type get_item_type () {
         return typeof (Item);
     }
 
     public uint get_n_items () {
-        return (show_default ? 1 : 0) + DeinterlacingMode.all ().length;
+        return items.length - (show_default ? 0 : 1);
     }
 
     public Object get_item (uint position) {
         if (show_default) {
             if (position == 0)
-                return new Item (null);
-
-            position--;
+                return items[0];
+        } else {
+            position++;
         }
 
-        var mode = (DeinterlacingMode) position;
-
-        return new Item (mode);
+        return items[position];
     }
 
     public void get_section (uint position, out uint start, out uint end) {
