@@ -114,7 +114,7 @@ public class Highscore.DeinterlacingModeModel : Object, ListModel, Gtk.SectionMo
         return items.length - (show_default ? 0 : 1);
     }
 
-    public Object get_item (uint position) {
+    public Object? get_item (uint position) {
         if (show_default) {
             if (position == 0)
                 return items[0];
