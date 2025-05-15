@@ -125,6 +125,7 @@ src/snapshot/snapshot-manager.vala
 src/snapshot/snapshot-row.blp
 src/snapshot/snapshot-row.vala
 src/utils/input-direction.vala
+src/video-filter/deinterlacing-mode.vala
 src/video-filter/video-filter-model.vala
 src/welcome/welcome-dialog.blp
 src/welcome/welcome-finish-page.blp
