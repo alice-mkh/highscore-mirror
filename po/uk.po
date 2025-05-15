@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-05-09 14:18+0000\n"
-"PO-Revision-Date: 2025-05-09 17:37+0300\n"
+"POT-Creation-Date: 2025-05-15 15:37+0000\n"
+"PO-Revision-Date: 2025-05-15 22:08+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -2273,7 +2273,7 @@ msgstr "Авто"
 
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:23
-#: src/properties/properties-preferences-page.blp:7
+#: src/properties/properties-preferences-page.blp:8
 msgid "Preferences"
 msgstr "Налаштування"
 
@@ -2282,8 +2282,8 @@ msgid "General"
 msgstr "Загальні"
 
 #: src/preferences/preferences-dialog.blp:52
-#: src/properties/properties-preferences-page.vala:99
-#: src/properties/properties-preferences-page.vala:102
+#: src/properties/properties-preferences-page.vala:115
+#: src/properties/properties-preferences-page.vala:118
 msgid "Video"
 msgstr "Відео"
 
@@ -2346,7 +2346,7 @@ msgid "Show Empty Platforms"
 msgstr "Показувати порожні платформи"
 
 #: src/preferences/preferences-general-page.blp:38
-#: src/properties/properties-preferences-page.blp:37
+#: src/properties/properties-preferences-page.blp:38
 msgid "Game"
 msgstr "Гра"
 
@@ -2355,7 +2355,7 @@ msgid "Pause When Inactive"
 msgstr "Призупиняти при бездіяльності"
 
 #: src/preferences/preferences-general-page.blp:46
-#: src/properties/properties-preferences-page.blp:40
+#: src/properties/properties-preferences-page.blp:41
 msgid "Load State on Startup"
 msgstr "Завантажувати стан при запуску"
 
@@ -2402,38 +2402,43 @@ msgstr "Сенсорний зворотний відгук"
 msgid "Connected"
 msgstr "З'єднано"
 
-#: src/preferences/preferences-video-page.blp:14
+#: src/preferences/preferences-video-page.blp:15
 msgid "Console"
 msgstr "Консоль"
 
-#: src/preferences/preferences-video-page.blp:17
-#: src/preferences/preferences-video-page.blp:43
-#: src/properties/properties-preferences-page.blp:51
-#: src/properties/properties-preferences-page.blp:81
+#: src/preferences/preferences-video-page.blp:18
+#: src/preferences/preferences-video-page.blp:60
+#: src/properties/properties-preferences-page.blp:52
+#: src/properties/properties-preferences-page.blp:100
 msgid "Filter"
 msgstr "Фільтр"
 
-#: src/preferences/preferences-video-page.blp:34
-#: src/properties/properties-preferences-page.blp:70
+#: src/preferences/preferences-video-page.blp:35
+#: src/properties/properties-preferences-page.blp:71
+msgid "Deinterlacing"
+msgstr "Усування черезрядковості"
+
+#: src/preferences/preferences-video-page.blp:51
+#: src/properties/properties-preferences-page.blp:89
 msgid "Crop Overscan"
 msgstr "Обрізати поля"
 
-#: src/preferences/preferences-video-page.blp:40
+#: src/preferences/preferences-video-page.blp:57
 msgid "Handheld"
 msgstr "Кишеньковий пристрій"
 
-#: src/preferences/preferences-video-page.blp:61
-#: src/properties/properties-preferences-page.blp:101
+#: src/preferences/preferences-video-page.blp:78
+#: src/properties/properties-preferences-page.blp:120
 msgid "Accessibility"
 msgstr "Доступність"
 
-#: src/preferences/preferences-video-page.blp:64
-#: src/properties/properties-preferences-page.blp:104
+#: src/preferences/preferences-video-page.blp:81
+#: src/properties/properties-preferences-page.blp:123
 msgid "_Blend Frames"
 msgstr "З_мішати кадри"
 
-#: src/preferences/preferences-video-page.blp:66
-#: src/properties/properties-preferences-page.blp:106
+#: src/preferences/preferences-video-page.blp:83
+#: src/properties/properties-preferences-page.blp:125
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Імітувати подвоєння зображення для зменшення блимання"
 
@@ -2503,15 +2508,15 @@ msgstr "Не вдалося встановити нетипову обклади
 msgid "Failed to remove custom cover: %s"
 msgstr "Не вдалося вилучити нетипову обкладинку: %s"
 
-#: src/properties/properties-preferences-page.blp:48
+#: src/properties/properties-preferences-page.blp:49
 msgid "Console Video"
 msgstr "Консольне відео"
 
-#: src/properties/properties-preferences-page.blp:78
+#: src/properties/properties-preferences-page.blp:97
 msgid "Handheld Video"
 msgstr "Відео кишенькового пристрою"
 
-#: src/properties/properties-preferences-page.vala:39
+#: src/properties/properties-preferences-page.vala:45
 #, c-format
 msgid "Change preferences for %s"
 msgstr "Змінити налаштування для %s"
@@ -2631,39 +2636,52 @@ msgstr "Вгору"
 msgid "Down"
 msgstr "Вниз"
 
-#: src/video-filter/video-filter-model.vala:31
+#: src/video-filter/deinterlacing-mode.vala:38
+msgid "Bob"
+msgstr "Боб"
+
+#: src/video-filter/deinterlacing-mode.vala:40
+msgid "Weave"
+msgstr "Переплетення"
+
+#: src/video-filter/deinterlacing-mode.vala:42
+msgid "Blend"
+msgstr "Накладення"
+
+#: src/video-filter/deinterlacing-mode.vala:83
+#: src/video-filter/video-filter-model.vala:32
 msgid "Use Default"
 msgstr "Використати типові"
 
-#: src/video-filter/video-filter-model.vala:33
+#: src/video-filter/video-filter-model.vala:34
 msgid "Anti-Aliased"
 msgstr "Згладжування"
 
-#: src/video-filter/video-filter-model.vala:34
+#: src/video-filter/video-filter-model.vala:35
 msgid "Sharp"
 msgstr "Різкість"
 
-#: src/video-filter/video-filter-model.vala:35
+#: src/video-filter/video-filter-model.vala:36
 msgid "Blurry"
 msgstr "Розмитість"
 
-#: src/video-filter/video-filter-model.vala:36
+#: src/video-filter/video-filter-model.vala:37
 msgid "Smooth"
 msgstr "Згладжування"
 
-#: src/video-filter/video-filter-model.vala:39
+#: src/video-filter/video-filter-model.vala:40
 msgid "LCD"
 msgstr "LCD"
 
-#: src/video-filter/video-filter-model.vala:42
+#: src/video-filter/video-filter-model.vala:43
 msgid "Composite"
 msgstr "Композитний"
 
-#: src/video-filter/video-filter-model.vala:43
+#: src/video-filter/video-filter-model.vala:44
 msgid "CRT (Composite)"
 msgstr "CRT (композитний)"
 
-#: src/video-filter/video-filter-model.vala:44
+#: src/video-filter/video-filter-model.vala:45
 msgid "CRT (RGB)"
 msgstr "CRT (RGB)"
 
