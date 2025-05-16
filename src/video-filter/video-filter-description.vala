@@ -727,4 +727,3 @@ public class Highscore.VideoFilterDescription : Object {
         return a_name.collate (b_name);
     }
 }
-
