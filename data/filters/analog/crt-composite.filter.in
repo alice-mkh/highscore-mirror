@@ -1,0 +1,60 @@
+[Metadata]
+Name=CRT / @display_name@
+Internal=true
+InternalName=Analog Video
+Authors=Themaister;Shay Green;Alice Mikhaylenko;
+LicensePath=analog.license
+Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
+Overscan=blank
+Deinterlace=false
+Passes=3
+
+[Pass 1]
+Width=@width@
+MaxWidth=@max_width@
+Height=100%
+Filter=@filter@
+Format=rgba16f
+Fragment=composite-pass1.fs
+Uniform PAL=@pal@
+Uniform Mode=@mode@
+Uniform SimulateCrosstalk=@simulate_crosstalk@
+Uniform Gamma=0.75
+
+[Pass 2]
+Width=50%
+Height=100%
+Filter=linear
+Fragment=composite-pass2.fs
+Uniform PAL=@pal@
+Uniform Gamma=0.75
+Uniform Blurry=@blurry@
+
+[Pass 3]
+Filter=linear
+Vertex=../crt-cyclon/crt-cyclon.vs
+Fragment=../crt-cyclon/crt-cyclon.fs
+Uniform ScanlineWeight=0.4
+Uniform MaskType=0
+Uniform MaskSize=1.0
+Uniform SlotMask=true
+Uniform SlotMaskWidth=2.0
+Uniform SubpixelBGR=false
+Uniform MaskBrightnessDark=0.3
+Uniform MaskBrightnessBright=0.75
+Uniform Zoom=vec2(0.0, 0.0)
+Uniform Center=vec2(0.0, 0.0)
+Uniform Warp=vec2(0.01, 0.02)
+Uniform Vignette=true
+Uniform ScanMaskBrightnessDep=0.2
+Uniform ColorSpace=@colorspace@
+Uniform ExternalGamma=false
+Uniform Saturation=1.0
+Uniform Brightness=1.0
+Uniform BlackLevel=0.0
+Uniform HueAdjustment=vec3(0.0, 0.0, 0.0)
+Uniform ConvergenceStrength=0.0
+Uniform Convergence=vec3(0.0, 0.0, 0.0)
+Uniform PotatoBoost=false
+Uniform TVAspectRatio=1.333333333
+Uniform BlendStrength=0.8

@@ -2,7 +2,7 @@ analog_files = [
   'analog.license',
   'composite-pass1.fs',
   'composite-pass2.fs',
-  'deinterlace.filter',
+  'crt-rgb.filter',
   'rgb.filter',
   'rgb-pass1.fs',
   'rgb-pass2.fs',
@@ -50,16 +50,23 @@ foreach variant, variant_values : ntsc_variants
   ntsc_filter_conf.set('blurry', blurry)
   ntsc_filter_conf.set('display_name', 'NTSC (@0@)'.format(display_name))
   ntsc_filter_conf.set('pal', 'false')
+  ntsc_filter_conf.set('colorspace', '2')
 
   if variant == 'generic'
-    output_name = 'ntsc.filter'
+    variant_str = ''
   else
-    output_name = 'ntsc-@0@.filter'.format(variant)
+    variant_str = '-@0@'.format(variant)
   endif
 
   analog_files += configure_file(
     input: 'composite.filter.in',
-    output: output_name,
+    output: 'ntsc@0@.filter'.format(variant_str),
+    configuration: ntsc_filter_conf
+  )
+
+  analog_files += configure_file(
+    input: 'crt-composite.filter.in',
+    output: 'crt-ntsc@0@.filter'.format(variant_str),
     configuration: ntsc_filter_conf
   )
 endforeach
@@ -82,16 +89,23 @@ foreach variant, variant_values : pal_variants
   pal_filter_conf.set('blurry', blurry)
   pal_filter_conf.set('display_name', 'PAL (@0@)'.format(display_name))
   pal_filter_conf.set('pal', 'true')
+  pal_filter_conf.set('colorspace', '1')
 
   if variant == 'generic'
-    output_name = 'pal.filter'
+    variant_str = ''
   else
-    output_name = 'pal-@0@.filter'.format(variant)
+    variant_str = '-@0@'.format(variant)
   endif
 
   analog_files += configure_file(
     input: 'composite.filter.in',
-    output: output_name,
+    output: 'pal@0@.filter'.format(variant_str),
+    configuration: pal_filter_conf
+  )
+
+  analog_files += configure_file(
+    input: 'crt-composite.filter.in',
+    output: 'crt-pal@0@.filter'.format(variant_str),
     configuration: pal_filter_conf
   )
 endforeach

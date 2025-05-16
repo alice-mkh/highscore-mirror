@@ -1,16 +1,38 @@
 [Metadata]
-Name=CRT-Cyclon (PAL)
+Name=CRT (RGB)
 Internal=true
-InternalName=CRT-Cyclon
-Authors=DariusG;
-License=GPL-2.0-or-later
-Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cyclon.slang;
+InternalName=Analog Video
+Authors=Themaister;Shay Green;Alice Mikhaylenko;
+LicensePath=analog.license
+Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
+Overscan=blank
 Deinterlace=false
+Passes=4
 
 [Pass 1]
+Width=400%
+Height=100%
+Filter=nearest
+
+[Pass 2]
+Width=1280px
+Height=100%
 Filter=linear
-Vertex=crt-cyclon.vs
-Fragment=crt-cyclon.fs
+Fragment=rgb-pass1.fs
+Uniform Gamma=0.75
+
+[Pass 3]
+Name=Second
+Width=50%
+Height=100%
+Filter=linear
+Fragment=rgb-pass2.fs
+Uniform Gamma=0.75
+
+[Pass 4]
+Filter=linear
+Vertex=../crt-cyclon/crt-cyclon.vs
+Fragment=../crt-cyclon/crt-cyclon.fs
 Uniform ScanlineWeight=0.4
 Uniform MaskType=0
 Uniform MaskSize=1.0
@@ -24,7 +46,7 @@ Uniform Center=vec2(0.0, 0.0)
 Uniform Warp=vec2(0.01, 0.02)
 Uniform Vignette=true
 Uniform ScanMaskBrightnessDep=0.2
-Uniform ColorSpace=1
+Uniform ColorSpace=0
 Uniform ExternalGamma=false
 Uniform Saturation=1.0
 Uniform Brightness=1.0
