@@ -44,14 +44,12 @@ vec3 rotate_hue(vec3 yuv, float angle) {
 
 float get_mod_phase(vec2 uv, float auto_res) {
   vec2 pix_no = uv * u_sourceSize.xy * vec2(auto_res, 1.0);
-  float field = float(u_colorburstPhase);
+  float phase = float(u_colorburstPhase);
   float line = pix_no.y;
 
-  // Switch field and restart line count for the bottom half when interlaced
-  if (u_interlaced && uv.y > 0.5) {
-    field += 0.5;
+  // Restart line count for the bottom half when interlaced
+  if (u_interlaced && uv.y > 0.5)
     line -= u_sourceSize.y * 0.5;
-  }
 
   line = floor(line + 0.25);
 
@@ -96,45 +94,43 @@ float get_mod_phase(vec2 uv, float auto_res) {
       chroma_mod_freq = 16.0 * PI / 12.0;
     else
       chroma_mod_freq = 16.0 * PI / 15.0;
-    chroma_phase = PI * mod(line + field, 2.0);
+    chroma_phase = PI * mod(line + phase, 2.0);
   } else if (Mode == MODE_NES) {
     if (PAL) {
       chroma_mod_freq = 5.0 * PI / 3.0;
-      chroma_phase = PI / 3.0 * mod(line + field, 6.0);
+      chroma_phase = PI / 3.0 * mod(line + phase, 6.0);
     } else {
       chroma_mod_freq = 4.0 * PI / 3.0;
-      chroma_phase = 2.0 * PI / 3.0 * mod(line + field, 3.0);
+      chroma_phase = 2.0 * PI / 3.0 * mod(line + phase, 3.0);
     }
   } else { // PC Engine, Nintendo 64, PlayStation
     if (PAL) {
       chroma_mod_freq = 5.0 * PI / 3.0;
-      chroma_phase = PI / 2.0 * mod(line + field, 4.0);
+      chroma_phase = PI / 2.0 * mod(line + phase, 4.0);
     } else {
       chroma_mod_freq = 4.0 * PI / 3.0;
-      chroma_phase = PI * mod(line + field, 2.0);
+      chroma_phase = PI * mod(line + phase, 2.0);
     }
   }
 
   return chroma_phase + pix_no.x * chroma_mod_freq;
 }
 
-float alternate_phase(vec2 uv, float phase) {
+float alternate_phase(vec2 uv, float vPhase) {
   float y = uv.y * u_sourceSize.y;
-  float field = float(u_colorburstPhase);
+  float phase = float(u_colorburstPhase);
   float line = y;
 
   // Switch field and restart line count for the bottom half when interlaced
-  if (u_interlaced && uv.y > 0.5) {
-    field += 0.5;
+  if (u_interlaced && uv.y > 0.5)
     line -= u_sourceSize.y * 0.5;
-  }
 
   line = floor(line + 0.25);
 
   if (Mode == MODE_SEGA_SATURN || Mode == MODE_OTHER)
-    return phase + PAL_PHASE_ERROR + PI * mod(line + field, 2.0);
+    return vPhase + PAL_PHASE_ERROR + PI * mod(line + phase, 2.0);
   else
-    return phase + PAL_PHASE_ERROR + PI * mod(line, 2.0);
+    return vPhase + PAL_PHASE_ERROR + PI * mod(line, 2.0);
 }
 
 vec3 get_color(vec2 uv, float auto_res) {
