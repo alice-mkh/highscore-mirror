@@ -74,7 +74,8 @@ Sources=https://example.org;
 # Width=fill
 
 # Minimum and maximum width of the output, can only be used when the width is a
-# percentage. Must be defined in pixels. If not specified, there are no limits
+# percentage. Must be defined in pixels. If not specified or set to "none",
+# there are no limits
 # MinWidth=256px
 # MaxWidth=1280px
 
@@ -83,7 +84,8 @@ Sources=https://example.org;
 # Height=fill
 
 # Minimum and maximum height of the output, can only be used when the height is
-# a percentage. Must be defined in pixels. If not specified, there are no limits
+# a percentage. Must be defined in pixels. If not specified or set to "none",
+# there are no limits
 # MinHeight=256px
 # MaxHeight=1280px
 

@@ -1,6 +1,5 @@
 filters = [
   'aann',
-  'analog',
   'bicubic',
   'crt-cyclon',
   'lcd-monochrome',
@@ -15,4 +14,5 @@ foreach filter : filters
   )
 endforeach
 
+subdir('analog')
 subdir('lcd-color')

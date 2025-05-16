@@ -428,14 +428,22 @@ public class Highscore.VideoFilterDescription : Object {
 
         if (keyfile.has_key (group_name, "MinWidth")) {
             string min_width_str = keyfile.get_string (group_name, "MinWidth");
-            ret.min_width = parse_dimension_px (min_width_str);
+
+            if (min_width_str == "none")
+                ret.min_width = -1;
+            else
+                ret.min_width = parse_dimension_px (min_width_str);
         } else {
             ret.min_width = -1;
         }
 
         if (keyfile.has_key (group_name, "MaxWidth")) {
             string max_width_str = keyfile.get_string (group_name, "MaxWidth");
-            ret.max_width = parse_dimension_px (max_width_str);
+
+            if (max_width_str == "none")
+                ret.max_width = -1;
+            else
+                ret.max_width = parse_dimension_px (max_width_str);
         } else {
             ret.max_width = -1;
         }
@@ -450,14 +458,22 @@ public class Highscore.VideoFilterDescription : Object {
 
         if (keyfile.has_key (group_name, "MinHeight")) {
             string min_height_str = keyfile.get_string (group_name, "MinHeight");
-            ret.min_height = parse_dimension_px (min_height_str);
+
+            if (min_height_str == "none")
+                ret.min_height = -1;
+            else
+                ret.min_height = parse_dimension_px (min_height_str);
         } else {
             ret.min_height = -1;
         }
 
         if (keyfile.has_key (group_name, "MaxHeight")) {
             string max_height_str = keyfile.get_string (group_name, "MaxHeight");
-            ret.max_height = parse_dimension_px (max_height_str);
+
+            if (max_height_str == "none")
+                ret.max_height = -1;
+            else
+                ret.max_height = parse_dimension_px (max_height_str);
         } else {
             ret.max_height = -1;
         }

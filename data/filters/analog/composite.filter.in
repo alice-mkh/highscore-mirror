@@ -1,5 +1,5 @@
 [Metadata]
-Name=PAL
+Name=@display_name@
 Internal=true
 InternalName=Analog Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
@@ -9,14 +9,15 @@ Overscan=blank
 Passes=2
 
 [Pass 1]
-Width=1920px
+Width=@width@
+MaxWidth=@max_width@
 Height=100%
-Filter=nearest
+Filter=@filter@
 Format=rgba16f
 Fragment=composite-pass1.fs
-Uniform PAL=true
-Uniform Mode=0
-Uniform SimulateCrosstalk=false
+Uniform PAL=@pal@
+Uniform Mode=@mode@
+Uniform SimulateCrosstalk=@simulate_crosstalk@
 Uniform Gamma=0.75
 
 [Pass 2]
@@ -24,6 +25,6 @@ Width=50%
 Height=100%
 Filter=linear
 Fragment=composite-pass2.fs
-Uniform PAL=true
+Uniform PAL=@pal@
 Uniform Gamma=0.75
-Uniform Blurry=false
+Uniform Blurry=@blurry@
