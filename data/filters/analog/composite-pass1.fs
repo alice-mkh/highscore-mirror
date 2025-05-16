@@ -96,7 +96,7 @@ float get_mod_phase(vec2 uv, float auto_res) {
   } else if (Mode == MODE_NES) {
     if (PAL) {
       chroma_mod_freq = 5.0 * PI / 3.0;
-      chroma_phase = PI / 3.0 * mod(line, 6.0);
+      chroma_phase = PI / 3.0 * mod(line + field, 6.0);
     } else {
       chroma_mod_freq = 4.0 * PI / 3.0;
       chroma_phase = 2.0 * PI / 3.0 * mod(line + field, 3.0);
