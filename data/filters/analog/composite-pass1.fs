@@ -10,12 +10,13 @@ uniform bool PAL;
 
 #define PI 3.14159265
 
-#define MODE_ATARI 1
-#define MODE_SEGA_8BIT 2
-#define MODE_MEGA_DRIVE 3
-#define MODE_SEGA_SATURN 4
-#define MODE_NES 5
-#define MODE_OTHER 6
+#define MODE_OTHER 0
+#define MODE_ATARI_2600 1
+#define MODE_ATARI_7800 2
+#define MODE_SEGA_8BIT 3
+#define MODE_MEGA_DRIVE 4
+#define MODE_SEGA_SATURN 5
+#define MODE_NES 6
 
 #define ARTIFACTING 0.5
 
@@ -56,7 +57,10 @@ float get_mod_phase(vec2 uv, float auto_res) {
 
   float chroma_mod_freq, chroma_phase;
 
-  if (Mode == MODE_ATARI) {
+  if (Mode == MODE_ATARI_2600) {
+    chroma_mod_freq = 2.0 * PI;
+    chroma_phase = 0.0;
+  } else if (Mode == MODE_ATARI_7800) {
     chroma_mod_freq = PI;
     chroma_phase = 0.0;
   } else if (Mode == MODE_SEGA_8BIT) {

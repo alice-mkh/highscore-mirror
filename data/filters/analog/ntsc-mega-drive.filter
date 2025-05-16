@@ -15,7 +15,7 @@ Filter=linear
 Format=rgba16f
 Fragment=composite-pass1.fs
 Uniform PAL=false
-Uniform Mode=3
+Uniform Mode=4
 Uniform SimulateCrosstalk=true
 Uniform Gamma=0.75
 

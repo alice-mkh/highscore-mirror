@@ -6,15 +6,10 @@ Authors=Themaister;Shay Green;Alice Mikhaylenko;
 LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Overscan=blank
-Passes=3
+Passes=2
 
 [Pass 1]
-Width=200%
-Height=100%
-Filter=nearest
-
-[Pass 2]
-Width=400%
+Width=800%
 Height=100%
 Filter=nearest
 Format=rgba16f
@@ -24,7 +19,7 @@ Uniform Mode=1
 Uniform SimulateCrosstalk=false
 Uniform Gamma=0.75
 
-[Pass 3]
+[Pass 2]
 Width=50%
 Height=100%
 Filter=linear
