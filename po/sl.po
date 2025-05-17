@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-05-11 08:15+0000\n"
-"PO-Revision-Date: 2025-05-12 22:52+0200\n"
+"POT-Creation-Date: 2025-05-15 15:37+0000\n"
+"PO-Revision-Date: 2025-05-17 18:47+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -2272,7 +2272,7 @@ msgstr "Samodejna"
 
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:23
-#: src/properties/properties-preferences-page.blp:7
+#: src/properties/properties-preferences-page.blp:8
 msgid "Preferences"
 msgstr "Možnosti"
 
@@ -2281,8 +2281,8 @@ msgid "General"
 msgstr "Splošno"
 
 #: src/preferences/preferences-dialog.blp:52
-#: src/properties/properties-preferences-page.vala:99
-#: src/properties/properties-preferences-page.vala:102
+#: src/properties/properties-preferences-page.vala:115
+#: src/properties/properties-preferences-page.vala:118
 msgid "Video"
 msgstr "Video"
 
@@ -2345,7 +2345,7 @@ msgid "Show Empty Platforms"
 msgstr "Pokaži prazne platforme"
 
 #: src/preferences/preferences-general-page.blp:38
-#: src/properties/properties-preferences-page.blp:37
+#: src/properties/properties-preferences-page.blp:38
 msgid "Game"
 msgstr "Igra"
 
@@ -2354,7 +2354,7 @@ msgid "Pause When Inactive"
 msgstr "Premor ob neaktivnosti"
 
 #: src/preferences/preferences-general-page.blp:46
-#: src/properties/properties-preferences-page.blp:40
+#: src/properties/properties-preferences-page.blp:41
 msgid "Load State on Startup"
 msgstr "Naloži stanje ob zagonu"
 
@@ -2401,39 +2401,44 @@ msgstr "Haptična odzivnost"
 msgid "Connected"
 msgstr "Povezano"
 
-#: src/preferences/preferences-video-page.blp:14
+#: src/preferences/preferences-video-page.blp:15
 msgid "Console"
 msgstr "Konzola"
 
-#: src/preferences/preferences-video-page.blp:17
-#: src/preferences/preferences-video-page.blp:43
-#: src/properties/properties-preferences-page.blp:51
-#: src/properties/properties-preferences-page.blp:81
+#: src/preferences/preferences-video-page.blp:18
+#: src/preferences/preferences-video-page.blp:60
+#: src/properties/properties-preferences-page.blp:52
+#: src/properties/properties-preferences-page.blp:100
 msgid "Filter"
 msgstr "Filtriraj"
 
-#: src/preferences/preferences-video-page.blp:34
-#: src/properties/properties-preferences-page.blp:70
+#: src/preferences/preferences-video-page.blp:35
+#: src/properties/properties-preferences-page.blp:71
+msgid "Deinterlacing"
+msgstr "Razpletanje"
+
+#: src/preferences/preferences-video-page.blp:51
+#: src/properties/properties-preferences-page.blp:89
 #, fuzzy
 msgid "Crop Overscan"
 msgstr "Prekomerno pregledovanje obrezanega"
 
-#: src/preferences/preferences-video-page.blp:40
+#: src/preferences/preferences-video-page.blp:57
 msgid "Handheld"
 msgstr "Iz roke"
 
-#: src/preferences/preferences-video-page.blp:61
-#: src/properties/properties-preferences-page.blp:101
+#: src/preferences/preferences-video-page.blp:78
+#: src/properties/properties-preferences-page.blp:120
 msgid "Accessibility"
 msgstr "Dostopnost"
 
-#: src/preferences/preferences-video-page.blp:64
-#: src/properties/properties-preferences-page.blp:104
+#: src/preferences/preferences-video-page.blp:81
+#: src/properties/properties-preferences-page.blp:123
 msgid "_Blend Frames"
 msgstr "_Zlivaj sličice"
 
-#: src/preferences/preferences-video-page.blp:66
-#: src/properties/properties-preferences-page.blp:106
+#: src/preferences/preferences-video-page.blp:83
+#: src/properties/properties-preferences-page.blp:125
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr ""
 "Simuliraj prikazovanje zakasnitve gibanja slikovnih točk na zaslonu za "
@@ -2505,15 +2510,15 @@ msgstr "Naslovnice ni bilo mogoče določiti: %s"
 msgid "Failed to remove custom cover: %s"
 msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
 
-#: src/properties/properties-preferences-page.blp:48
+#: src/properties/properties-preferences-page.blp:49
 msgid "Console Video"
 msgstr "Konzolni videoposnetek"
 
-#: src/properties/properties-preferences-page.blp:78
+#: src/properties/properties-preferences-page.blp:97
 msgid "Handheld Video"
 msgstr "Videoposnetek iz roke"
 
-#: src/properties/properties-preferences-page.vala:39
+#: src/properties/properties-preferences-page.vala:45
 #, c-format
 msgid "Change preferences for %s"
 msgstr "Spremeni nastavitve za %s"
@@ -2633,39 +2638,52 @@ msgstr "Navzgor"
 msgid "Down"
 msgstr "Navzdol"
 
-#: src/video-filter/video-filter-model.vala:31
+#: src/video-filter/deinterlacing-mode.vala:38
+msgid "Bob"
+msgstr "Bob"
+
+#: src/video-filter/deinterlacing-mode.vala:40
+msgid "Weave"
+msgstr "Tkanje"
+
+#: src/video-filter/deinterlacing-mode.vala:42
+msgid "Blend"
+msgstr "Zmešaj"
+
+#: src/video-filter/deinterlacing-mode.vala:83
+#: src/video-filter/video-filter-model.vala:32
 msgid "Use Default"
 msgstr "Uporabi privzeto"
 
-#: src/video-filter/video-filter-model.vala:33
+#: src/video-filter/video-filter-model.vala:34
 msgid "Anti-Aliased"
 msgstr "Z glajenimi robovi"
 
-#: src/video-filter/video-filter-model.vala:34
+#: src/video-filter/video-filter-model.vala:35
 msgid "Sharp"
 msgstr "Ostro"
 
-#: src/video-filter/video-filter-model.vala:35
+#: src/video-filter/video-filter-model.vala:36
 msgid "Blurry"
 msgstr "Neostro"
 
-#: src/video-filter/video-filter-model.vala:36
+#: src/video-filter/video-filter-model.vala:37
 msgid "Smooth"
 msgstr "Zgladi"
 
-#: src/video-filter/video-filter-model.vala:39
+#: src/video-filter/video-filter-model.vala:40
 msgid "LCD"
 msgstr "LCD"
 
-#: src/video-filter/video-filter-model.vala:42
+#: src/video-filter/video-filter-model.vala:43
 msgid "Composite"
 msgstr "Kompozitni"
 
-#: src/video-filter/video-filter-model.vala:43
+#: src/video-filter/video-filter-model.vala:44
 msgid "CRT (Composite)"
 msgstr "CRT (kompozitni)"
 
-#: src/video-filter/video-filter-model.vala:44
+#: src/video-filter/video-filter-model.vala:45
 msgid "CRT (RGB)"
 msgstr "CRT (RGB)"
 
