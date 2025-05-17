@@ -95,6 +95,11 @@ namespace Highscore.Screenshot {
             pixbuf.save (output.get_path (), "png", null);
         }
 
+        // Ignore secondary screen here; it's fine most of the time and
+        // it's better than not having anything at all
+        var clipboard = Gdk.Display.get_default ().get_clipboard ();
+        clipboard.set_texture (textures[0]);
+
         return file;
     }
 }
