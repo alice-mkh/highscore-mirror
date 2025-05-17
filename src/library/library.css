@@ -20,6 +20,20 @@ library-grid-item {
   margin-bottom: 0;
 }
 
+.starred-indicator {
+  margin: 6px;
+  color: white;
+  -gtk-icon-shadow: 0 1px 1px var(--star-border-color),
+                    0 -1px 1px var(--star-border-color),
+                    1px 0 1px var(--star-border-color),
+                    -1px 0 1px var(--star-border-color);
+  --star-border-color: rgb(0 0 0 / var(--dim-opacity));
+}
+
+.starred .starred-indicator {
+  opacity: 0;
+}
+
 game-cover {
   min-width: 160px;
   border-radius: 12px;

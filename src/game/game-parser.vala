@@ -101,7 +101,7 @@ public class Highscore.GameParser : Object {
             }
         }
 
-        return new Game (media, platform, uid, title, title, metadata, null);
+        return new Game (media, platform, uid, title, title, metadata, null, false);
     }
 
     public static GameParser create (Platform platform, File file) {

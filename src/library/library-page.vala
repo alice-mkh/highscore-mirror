@@ -3,6 +3,7 @@
 public enum Highscore.LibraryViewType {
     ALL,
     RECENT,
+    STARRED,
     PLATFORM
 }
 
@@ -31,6 +32,10 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
             case RECENT:
                 name = _("Recently Played");
                 icon_name = "recent-games-symbolic";
+                break;
+            case STARRED:
+                name = _("Starred");
+                icon_name = "starred-games-symbolic";
                 break;
             case PLATFORM:
                 assert (platform != null);
@@ -140,6 +145,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
     private LibrarySidebarRow all_games_row;
     private LibrarySidebarRow recent_row;
+    private LibrarySidebarRow starred_row;
 
     private Gtk.StringFilter search_filter;
     private Gtk.CustomFilter view_filter;
@@ -311,6 +317,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 case RECENT:
                     return !trashing && game.last_played != null &&
                            game.deferred_action != REMOVE_FROM_RECENT;
+                case STARRED:
+                    return !trashing && game.starred;
                 case PLATFORM:
                     return !trashing && game.platform == current_platform;
                 default:
@@ -337,12 +345,15 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         recent_row = new LibrarySidebarRow (RECENT, null);
         sidebar.append (recent_row);
 
+        starred_row = new LibrarySidebarRow (STARRED, null);
+        sidebar.append (starred_row);
+
         var platforms = PlatformRegister.get_register ().get_all_platforms ();
         foreach (var platform in platforms)
             sidebar.append (new LibrarySidebarRow (PLATFORM, platform));
 
         sidebar.set_header_func ((row, before) => {
-            if (before == recent_row)
+            if (before == starred_row)
                 row.set_header (new Gtk.Separator (HORIZONTAL));
             else
                 row.set_header (null);
@@ -371,6 +382,14 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         });
         library.recent_removed.connect (() => {
             if (current_view_type == RECENT)
+                view_filter.changed (MORE_STRICT);
+        });
+        library.game_starred.connect (() => {
+            if (current_view_type == STARRED)
+                view_filter.changed (LESS_STRICT);
+        });
+        library.game_unstarred.connect (() => {
+            if (current_view_type == STARRED)
                 view_filter.changed (MORE_STRICT);
         });
         library.deferred_error.connect ((message, error) => {
@@ -605,6 +624,16 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 rom_hint.label = "";
                 rom_hint.visible = false;
                 break;
+            case STARRED:
+                current_platform = null;
+                content_title.title = _("Starred");
+                empty_page.icon_name = "starred-games-symbolic";
+                empty_page.title = _("No Starred Games");
+                empty_page.description = _("Starred games will appear here");
+                empty_page_child.visible = false;
+                rom_hint.label = "";
+                rom_hint.visible = false;
+                break;
             case PLATFORM:
                 current_platform = sidebar_row.platform;
                 content_title.title = sidebar_row.platform.name;
@@ -626,6 +655,11 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         if (selection != null && selection.n_items > 0)
             grid_view.scroll_to (0, SELECT, null);
+
+        if (current_view_type == STARRED)
+            add_css_class ("starred");
+        else
+            remove_css_class ("starred");
     }
 
     [GtkCallback]
@@ -648,6 +682,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         var visible_platforms = new GenericSet<Platform> (Platform.hash, Platform.equal);
         var enabled_platforms = new GenericSet<Platform> (Platform.hash, Platform.equal);
         bool has_recent = false;
+        bool has_starred = false;
 
         bool search_enabled = search_filter.search != null && search_filter.search != "";
 
@@ -660,7 +695,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                     visible_platforms.add (game.platform);
 
                 if (search_enabled) {
-                    if (game.platform in enabled_platforms && has_recent)
+                    if (game.platform in enabled_platforms && has_recent && has_starred)
                         continue;
 
                     if (!search_filter.match (game))
@@ -670,6 +705,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
                     if (game.last_played != null)
                         has_recent = true;
+
+                    if (game.starred)
+                        has_starred = true;
                 }
             }
         }
@@ -680,7 +718,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             if (row == null)
                 break;
 
-            if (row == all_games_row || row == recent_row)
+            if (row == all_games_row || row == recent_row || row == starred_row)
                 continue;
 
             var sidebar_row = row as LibrarySidebarRow;
@@ -691,6 +729,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         all_games_row.sensitive = !search_enabled || enabled_platforms.length > 0;
         recent_row.sensitive = !search_enabled || has_recent;
+        starred_row.sensitive = !search_enabled || has_starred;
 
         var selected = sidebar.get_selected_row ();
 
@@ -807,6 +846,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             case MOVE_TO_TRASH:
                 yield library.move_to_trash (game);
                 break;
+            case UNSTAR:
+                yield library.unstar_game_deferred (game);
+                break;
             default:
                 assert_not_reached ();
         }
@@ -824,6 +866,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                     break;
                 case MOVE_TO_TRASH:
                     str = _("‘%s’ moved to trash").printf (title);
+                    break;
+                case UNSTAR:
+                    str = _("‘%s’ unstarred").printf (title);
                     break;
                 default:
                     assert_not_reached ();
@@ -854,6 +899,13 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                         library.n_deferred_games
                     ).printf (library.n_deferred_games);
                     break;
+                case UNSTAR:
+                    undo_toast.title = ngettext (
+                        "<span font_features='tnum=1'>%d</span> game unstarred",
+                        "<span font_features='tnum=1'>%d</span> games unstarred",
+                        library.n_deferred_games
+                    ).printf (library.n_deferred_games);
+                    break;
                 default:
                     assert_not_reached ();
             }
@@ -864,6 +916,31 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
     public async void remove_from_recent (Game game, uint position) {
         yield start_deferred_action (game, position, REMOVE_FROM_RECENT);
+    }
+
+    public async void star_game (Game game, uint position) {
+        try {
+            var library = Library.get_instance ();
+            yield library.star_game (game);
+        } catch (Error e) {
+            critical (e.message);
+            add_toast (new Adw.Toast (e.message));
+        }
+    }
+
+    public async void unstar_game (Game game, uint position) {
+        if (current_view_type == STARRED) {
+            yield start_deferred_action (game, position, UNSTAR);
+            return;
+        }
+
+        try {
+            var library = Library.get_instance ();
+            yield library.unstar_game (game);
+        } catch (Error e) {
+            critical (e.message);
+            add_toast (new Adw.Toast (e.message));
+        }
     }
 
     public async void move_to_trash (Game game, uint position) {

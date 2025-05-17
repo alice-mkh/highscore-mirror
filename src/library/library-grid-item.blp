@@ -8,8 +8,21 @@ template $HighscoreLibraryGridItem: $HighscoreContextMenuBin {
     orientation: vertical;
     spacing: 6;
 
-    $HighscoreGameCover {
-      game: bind template.game;
+    Overlay {
+      child: $HighscoreGameCover {
+        game: bind template.game;
+      };
+
+      [overlay]
+      Image {
+        visible: bind template.game as <$HighscoreGame>.starred;
+        icon-name: "starred-symbolic";
+        halign: end;
+        valign: start;
+        styles [
+          "starred-indicator",
+        ]
+      }
     }
 
     Inscription {
@@ -35,6 +48,17 @@ menu context_menu {
   }
 
   section {
+    item {
+      label: _("_Star");
+      action: "game.star";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Unstar");
+      action: "game.unstar";
+      hidden-when: "action-disabled";
+    }
     item {
       label: _("_Remove from Recent");
       action: "game.remove-from-recent";

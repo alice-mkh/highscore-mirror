@@ -8,6 +8,7 @@ public class Highscore.Game : Object {
     public GameMetadata? metadata { get; construct; }
     public DateTime? last_played { get; construct set; }
     public File? cover { get; set; }
+    public bool starred { get; set; }
 
     private Media[] media;
 
@@ -22,7 +23,8 @@ public class Highscore.Game : Object {
         string title,
         string default_title,
         GameMetadata? metadata,
-        DateTime? last_played
+        DateTime? last_played,
+        bool starred
     ) {
         Object (
             platform: platform,
@@ -30,7 +32,8 @@ public class Highscore.Game : Object {
             title: title,
             default_title: default_title,
             metadata: metadata,
-            last_played: last_played
+            last_played: last_played,
+            starred: starred
         );
 
         this.media = media;
@@ -38,7 +41,9 @@ public class Highscore.Game : Object {
 
     public void populate_data_from_previous (Game game) {
         assert (uid == game.uid);
+
         last_played = game.last_played;
+        starred = game.starred;
     }
 
     construct {

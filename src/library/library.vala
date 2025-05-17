@@ -11,6 +11,9 @@ public class Highscore.Library : Object {
     public signal void recent_removed ();
     public signal void recent_changed ();
 
+    public signal void game_starred ();
+    public signal void game_unstarred ();
+
     public signal void deferred_error (string message, Error e);
 
     private static Library instance;
@@ -24,6 +27,7 @@ public class Highscore.Library : Object {
         NONE,
         REMOVE_FROM_RECENT,
         MOVE_TO_TRASH,
+        UNSTAR,
     }
 
     private Game[] deferred_games;
@@ -461,7 +465,8 @@ public class Highscore.Library : Object {
             game.title,
             game.default_title,
             game.metadata,
-            game.last_played
+            game.last_played,
+            game.starred
         );
 
         imported_game.cover = game.cover;
@@ -490,6 +495,41 @@ public class Highscore.Library : Object {
         game.title = title;
 
         game_renamed (game);
+    }
+
+    public async void star_game (Game game) throws Error {
+        if (deferred_action == UNSTAR)
+            yield commit ();
+
+        game.starred = true;
+        database.star_game (game);
+
+        game_starred ();
+    }
+
+    public async void unstar_game (Game game) throws Error {
+        if (deferred_action == UNSTAR)
+            yield commit ();
+
+        game.starred = false;
+        database.unstar_game (game);
+
+        game_unstarred ();
+    }
+
+    public async void unstar_game_deferred (Game game) {
+        if (deferred_action != UNSTAR) {
+            if (deferred_action != NONE)
+                yield commit ();
+
+            deferred_action = UNSTAR;
+        }
+
+        game.starred = false;
+        game.deferred_action = deferred_action;
+        deferred_games += game;
+
+        game_unstarred ();
     }
 
     public string? find_title (Game game) throws Error {
@@ -577,6 +617,13 @@ public class Highscore.Library : Object {
         if (deferred_action == MOVE_TO_TRASH)
             game_added ();
 
+        if (deferred_action == UNSTAR) {
+            foreach (var game in deferred_games)
+                game.starred = true;
+
+            game_starred ();
+        }
+
         deferred_games = {};
         deferred_action = NONE;
     }
@@ -612,6 +659,21 @@ public class Highscore.Library : Object {
                 } catch (Error error) {
                     deferred_error (
                         _("Failed to move '%s' to trash: %s").printf (
+                            Markup.escape_text (game.title), error.message
+                        ),
+                        error
+                    );
+                }
+            }
+        }
+
+        if (action == UNSTAR) {
+            foreach (var game in deferred_games) {
+                try {
+                    database.unstar_game (game);
+                } catch (Error error) {
+                    deferred_error (
+                        _("Failed to unstar '%s': %s").printf (
                             Markup.escape_text (game.title), error.message
                         ),
                         error

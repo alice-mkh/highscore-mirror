@@ -42,6 +42,13 @@ private class Highscore.Database : Object {
         );
     """;
 
+    private const string CREATE_STARRED_TABLE_QUERY = """
+        CREATE TABLE IF NOT EXISTS starred (
+            id INTEGER PRIMARY KEY NOT NULL,
+            uid TEXT NOT NULL UNIQUE
+        );
+    """;
+
     private const string CREATE_RECENT_TABLE_QUERY = """
         CREATE TABLE IF NOT EXISTS recent (
             id INTEGER PRIMARY KEY NOT NULL,
@@ -68,6 +75,10 @@ private class Highscore.Database : Object {
 
     private const string CREATE_RECENT_UID_INDEX_QUERY = """
         CREATE UNIQUE INDEX IF NOT EXISTS idx_recent_uid ON recent (uid);
+    """;
+
+    private const string CREATE_STARRED_UID_INDEX_QUERY = """
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_starred_uid ON starred (uid);
     """;
 
     private const string ADD_GAME_QUERY = """
@@ -117,11 +128,13 @@ private class Highscore.Database : Object {
             recent.last_played,
             media.uid,
             media.path,
-            media.extra_paths
+            media.extra_paths,
+            coalesce(starred.uid, '') != ''
         FROM games
             LEFT JOIN titles ON games.uid == titles.uid
             LEFT JOIN recent ON games.uid == recent.uid
             LEFT JOIN media ON games.uid == media.game_uid
+            LEFT JOIN starred ON games.uid == starred.uid
         ORDER BY games.uid, media.position;
     """;
 
@@ -153,6 +166,14 @@ private class Highscore.Database : Object {
         DELETE FROM recent WHERE uid = $UID;
     """;
 
+    private const string STAR_GAME_QUERY = """
+        INSERT INTO starred (uid) values ($UID);
+    """;
+
+    private const string UNSTAR_GAME_QUERY = """
+        DELETE FROM starred WHERE uid = $UID;
+    """;
+
     private Sqlite.Statement add_game_query;
     private Sqlite.Statement update_game_query;
     private Sqlite.Statement remove_game_query;
@@ -167,6 +188,9 @@ private class Highscore.Database : Object {
 
     private Sqlite.Statement update_recent_query;
     private Sqlite.Statement remove_recent_query;
+
+    private Sqlite.Statement star_game_query;
+    private Sqlite.Statement unstar_game_query;
 
     private Sqlite.Statement find_game_by_media_query;
 
@@ -243,6 +267,9 @@ private class Highscore.Database : Object {
         DatabaseUtils.exec (database, CREATE_RECENT_TABLE_QUERY, null);
         DatabaseUtils.exec (database, CREATE_RECENT_UID_INDEX_QUERY, null);
 
+        DatabaseUtils.exec (database, CREATE_STARRED_TABLE_QUERY, null);
+        DatabaseUtils.exec (database, CREATE_STARRED_UID_INDEX_QUERY, null);
+
         add_game_query = DatabaseUtils.prepare (database, ADD_GAME_QUERY);
         update_game_query = DatabaseUtils.prepare (database, UPDATE_GAME_QUERY);
         remove_game_query = DatabaseUtils.prepare (database, REMOVE_GAME_QUERY);
@@ -257,6 +284,9 @@ private class Highscore.Database : Object {
 
         update_recent_query = DatabaseUtils.prepare (database, UPDATE_RECENT_QUERY);
         remove_recent_query = DatabaseUtils.prepare (database, REMOVE_RECENT_QUERY);
+
+        star_game_query = DatabaseUtils.prepare (database, STAR_GAME_QUERY);
+        unstar_game_query = DatabaseUtils.prepare (database, UNSTAR_GAME_QUERY);
 
         find_game_by_media_query = DatabaseUtils.prepare (database, FIND_GAME_BY_MEDIA_QUERY);
     }
@@ -455,6 +485,7 @@ private class Highscore.Database : Object {
 
         string uid = null, title = null, default_title = null, platform_id = null;
         string cover_path = null, metadata = null, last_played = null;
+        bool starred = false;
 
         while (list_games_query.step () == Sqlite.ROW) {
             var new_uid = list_games_query.column_text (0);
@@ -462,7 +493,14 @@ private class Highscore.Database : Object {
             if (uid != null && new_uid != uid && !(uid in invalid_games)) {
                 try {
                     var game = create_game (
-                        media, uid, title, default_title, platform_id, metadata, last_played
+                        media,
+                        uid,
+                        title,
+                        default_title,
+                        platform_id,
+                        metadata,
+                        last_played,
+                        starred
                     );
 
                     if (cover_path != null)
@@ -495,6 +533,8 @@ private class Highscore.Database : Object {
             var path = list_games_query.column_text (8);
             var extra_paths = list_games_query.column_text (9);
 
+            starred = list_games_query.column_int (10) > 0;
+
             try {
                 media += create_media (media_uid, path, extra_paths);
             } catch (DatabaseError.INVALID_GAME error) {
@@ -506,7 +546,14 @@ private class Highscore.Database : Object {
         if (uid != null) {
             try {
                 var game = create_game (
-                    media, uid, title, default_title, platform_id, metadata, last_played
+                    media,
+                    uid,
+                    title,
+                    default_title,
+                    platform_id,
+                    metadata,
+                    last_played,
+                    starred
                 );
 
                 if (cover_path != null)
@@ -562,7 +609,8 @@ private class Highscore.Database : Object {
         string default_title,
         string platform_id,
         string? metadata_str,
-        string? last_played_str
+        string? last_played_str,
+        bool starred
     ) throws DatabaseError {
         var platform = PlatformRegister.get_register ().get_platform (platform_id);
         if (platform == null)
@@ -576,7 +624,16 @@ private class Highscore.Database : Object {
         else
             last_played = null;
 
-        return new Game (media, platform, uid, title, default_title, metadata, last_played);
+        return new Game (
+            media,
+            platform,
+            uid,
+            title,
+            default_title,
+            metadata,
+            last_played,
+            starred
+        );
     }
 
     public void rename_game (Game game, string title) throws DatabaseError {
@@ -650,6 +707,32 @@ private class Highscore.Database : Object {
         if (remove_recent_query.step () != Sqlite.DONE) {
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't remove game '%s' from recent", game.title
+            );
+        }
+    }
+
+    public void star_game (Game game) throws Error {
+        star_game_query.reset ();
+        DatabaseUtils.bind_text (star_game_query, "$UID", game.uid);
+
+        var result = star_game_query.step ();
+
+        if (result != Sqlite.DONE) {
+            throw new DatabaseError.EXECUTION_FAILED (
+                "Couldn't star game '%s'", game.title
+            );
+        }
+    }
+
+    public void unstar_game (Game game) throws Error {
+        unstar_game_query.reset ();
+        DatabaseUtils.bind_text (unstar_game_query, "$UID", game.uid);
+
+        var result = unstar_game_query.step ();
+
+        if (result != Sqlite.DONE) {
+            throw new DatabaseError.EXECUTION_FAILED (
+                "Couldn't star game '%s'", game.title
             );
         }
     }

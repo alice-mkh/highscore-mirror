@@ -16,6 +16,16 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
             self.remove_from_recent ();
         });
 
+        install_action ("game.star", null, widget => {
+            var self = widget as LibraryGridItem;
+            self.star ();
+        });
+
+        install_action ("game.unstar", null, widget => {
+            var self = widget as LibraryGridItem;
+            self.unstar ();
+        });
+
         install_action ("game.move-to-trash", null, widget => {
             var self = widget as LibraryGridItem;
             self.move_to_trash ();
@@ -49,6 +59,20 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
         });
     }
 
+    private void star () {
+        Idle.add_once (() => {
+            var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
+            library_page.star_game.begin (game, position);
+        });
+    }
+
+    private void unstar () {
+        Idle.add_once (() => {
+            var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
+            library_page.unstar_game.begin (game, position);
+        });
+    }
+
     private void open_properties () {
         new PropertiesDialog (game).present (this);
     }
@@ -70,5 +94,7 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
         var window = app.get_window_for_game (game);
 
         action_set_enabled ("game.move-to-trash", window == null);
+        action_set_enabled ("game.star", !game.starred);
+        action_set_enabled ("game.unstar", game.starred);
     }
 }
