@@ -62,7 +62,7 @@ float get_mod_phase(vec2 uv) {
   }
 
   else if (Mode == MODE_ATARI_7800) {
-    px_per_cycle = 2.0;
+    px_per_cycle = 1.0 / 2.0;
     chroma_phase = 0.0;
   }
 
