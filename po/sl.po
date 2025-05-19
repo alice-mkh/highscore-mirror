@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-05-17 16:48+0000\n"
-"PO-Revision-Date: 2025-05-18 10:49+0200\n"
+"POT-Creation-Date: 2025-05-19 01:19+0000\n"
+"PO-Revision-Date: 2025-05-19 07:21+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -218,7 +218,7 @@ msgstr "Knjižnica"
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:42
-#: src/library/library-page.vala:740 src/library/library-page.vala:743
+#: src/library/library-page.vala:779 src/library/library-page.vala:782
 msgid "Back"
 msgstr "Nazaj"
 
@@ -254,7 +254,7 @@ msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
 #: src/display/display-page.blp:323 src/display/display-page.blp:370
-#: src/library/library-grid-item.blp:52
+#: src/library/library-grid-item.blp:73
 msgid "_Properties"
 msgstr "_Lastnosti"
 
@@ -413,7 +413,7 @@ msgstr "Kontrolnike si lahko kadarkoli pozneje ogledate v meniju"
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:42
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:45
 #: src/input/gamepad/types/gamepad-type-unknown.vala:15
-#: src/library/library-page.vala:736
+#: src/library/library-page.vala:775
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controls.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:32
@@ -1026,20 +1026,33 @@ msgstr "Manjkajo naslednji mediji: %s"
 msgid "Unsupported format"
 msgstr "Nepodprta oblika zapisa"
 
-#: src/library/library.vala:614
+#: src/library/library.vala:661
 #, c-format
 msgid "Failed to move '%s' to trash: %s"
 msgstr "»%s« ni bilo mogoče premakniti v koš: %s"
 
-#: src/library/library-grid-item.blp:32
+#: src/library/library.vala:676
+#, c-format
+msgid "Failed to unstar '%s': %s"
+msgstr "Igri »%s« ni bilo mogoče odvzeti zvezdico: %s"
+
+#: src/library/library-grid-item.blp:41
 msgid "_Open in New Window"
 msgstr "Odpri v novem _oknu"
 
-#: src/library/library-grid-item.blp:39
+#: src/library/library-grid-item.blp:48
+msgid "_Star"
+msgstr "_Daj zvezdico"
+
+#: src/library/library-grid-item.blp:54
+msgid "_Unstar"
+msgstr "_Odstrani zvezdico"
+
+#: src/library/library-grid-item.blp:60
 msgid "_Remove from Recent"
 msgstr "_Odstrani iz nedavnih"
 
-#: src/library/library-grid-item.blp:45
+#: src/library/library-grid-item.blp:66
 msgid "_Move to Trash"
 msgstr "_Premakni v koš"
 
@@ -1047,7 +1060,7 @@ msgstr "_Premakni v koš"
 msgid "Scanning…"
 msgstr "Preiskovanje …"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:900
+#: src/library/library-page.blp:65 src/library/library-page.vala:977
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:332
 #: src/properties/properties-main-page.vala:55
@@ -1072,8 +1085,8 @@ msgstr "Iskanje iger"
 msgid "Open Library Folder"
 msgstr "Odpri mapo knjižnice"
 
-#: src/library/library-page.blp:223 src/library/library-page.vala:592
-#: src/library/library-page.vala:612
+#: src/library/library-page.blp:223 src/library/library-page.vala:611
+#: src/library/library-page.vala:641
 msgid "No Games Found"
 msgstr "Ni najdenih iger"
 
@@ -1085,20 +1098,24 @@ msgstr "Poskusite drugačno iskanje"
 msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
-#: src/library/library-page.vala:28 src/library/library-page.vala:590
+#: src/library/library-page.vala:29 src/library/library-page.vala:609
 #: src/application.vala:183
 msgid "All Games"
 msgstr "Vse igre"
 
-#: src/library/library-page.vala:32 src/library/library-page.vala:600
+#: src/library/library-page.vala:33 src/library/library-page.vala:619
 msgid "Recently Played"
 msgstr "Nedavno predvajano"
 
-#: src/library/library-page.vala:71
+#: src/library/library-page.vala:37 src/library/library-page.vala:629
+msgid "Starred"
+msgstr "Z zvezdico"
+
+#: src/library/library-page.vala:76
 msgid "Firmware Missing"
 msgstr "Manjka strojna programska oprema"
 
-#: src/library/library-page.vala:469 src/welcome/welcome-library-page.vala:91
+#: src/library/library-page.vala:488 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1107,46 +1124,59 @@ msgstr[1] "Najdena %u igra"
 msgstr[2] "Najdeni %u igri"
 msgstr[3] "Najdene %u igre"
 
-#: src/library/library-page.vala:518 src/welcome/welcome-library-page.vala:83
+#: src/library/library-page.vala:537 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "V postopku preklica …"
 
-#: src/library/library-page.vala:572
+#: src/library/library-page.vala:591
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Pripone datotek iger: %s"
 
-#: src/library/library-page.vala:593 src/library/library-page.vala:613
+#: src/library/library-page.vala:612 src/library/library-page.vala:642
 msgid "Add some games to your library"
 msgstr "Dodajajte nekatere igre v knjižnico"
 
-#: src/library/library-page.vala:602
+#: src/library/library-page.vala:621
 msgid "No Recent Games"
 msgstr "Ni nedavnih iger"
 
-#: src/library/library-page.vala:603
+#: src/library/library-page.vala:622
 msgid "Games will appear here if you play them"
 msgstr "Igre se bodo prikazale tukaj, če jih boste igrali"
 
-#: src/library/library-page.vala:742
+#: src/library/library-page.vala:631
+msgid "No Starred Games"
+msgstr "Ni iger z zvezdico"
+
+#: src/library/library-page.vala:632
+msgid "Starred games will appear here"
+msgstr "Tukaj se bodo pojavile igre z zvezdico"
+
+#: src/library/library-page.vala:781
 msgid "Run"
 msgstr "Zaženi"
 
-#: src/library/library-page.vala:823
+#: src/library/library-page.vala:865
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "»%s« odstranjeno iz nedavnih"
 
-#: src/library/library-page.vala:826
+#: src/library/library-page.vala:868
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "»%s«: premaknjeno v koš"
 
-#: src/library/library-page.vala:834
+#: src/library/library-page.vala:871
+#, c-format
+msgid "‘%s’ unstarred"
+msgstr "»%s« je odvzeta zvezdica"
+
+#: src/library/library-page.vala:879
 msgid "_Undo"
 msgstr "_Razveljavi"
 
-#: src/library/library-page.vala:845
+#: src/library/library-page.vala:890
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
@@ -1156,7 +1186,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> igra odstranjena iz nedavnih"
 msgstr[2] "<span font_features='tnum=1'>%d</span> igri odstranjeni iz nedavnih"
 msgstr[3] "<span font_features='tnum=1'>%d</span> igre odstranjene iz nedavnih"
 
-#: src/library/library-page.vala:852
+#: src/library/library-page.vala:897
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
@@ -1165,22 +1195,31 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> igra premaknjena v koš"
 msgstr[2] "<span font_features='tnum=1'>%d</span> igri premaknjeni v koš"
 msgstr[3] "<span font_features='tnum=1'>%d</span> igre premaknjene v koš"
 
-#: src/library/library-page.vala:881
+#: src/library/library-page.vala:904
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game unstarred"
+msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
+msgstr[0] "<span font_features='tnum=1'>%d</span> igram odvzeta zvezdica"
+msgstr[1] "<span font_features='tnum=1'>%d</span> igri odvzeta zvezdica"
+msgstr[2] "<span font_features='tnum=1'>%d</span> igrama odvzeta zvezdica"
+msgstr[3] "<span font_features='tnum=1'>%d</span> igram odvzeta zvezdica"
+
+#: src/library/library-page.vala:958
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Premik v koš ni uspel: %s"
 
-#: src/library/library-page.vala:896
+#: src/library/library-page.vala:973
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "Ali želite izbrisati »%s«?"
 
-#: src/library/library-page.vala:897
+#: src/library/library-page.vala:974
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Te igre ni mogoče premakniti v koš. Jo želite namesto tega trajno izbrisati?"
 
-#: src/library/library-page.vala:901
+#: src/library/library-page.vala:978
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:333
 #: src/platforms/game-boy/palette/game-boy-palette-row.blp:68
 #: src/snapshot/snapshot-row.blp:75
