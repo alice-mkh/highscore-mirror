@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-05-15 15:37+0000\n"
-"PO-Revision-Date: 2025-05-15 22:08+0300\n"
+"POT-Creation-Date: 2025-05-19 01:19+0000\n"
+"PO-Revision-Date: 2025-05-19 09:27+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -217,7 +217,7 @@ msgstr "Бібліотека"
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:42
-#: src/library/library-page.vala:740 src/library/library-page.vala:743
+#: src/library/library-page.vala:779 src/library/library-page.vala:782
 msgid "Back"
 msgstr "Назад"
 
@@ -253,7 +253,7 @@ msgid "_Screenshot"
 msgstr "З_німок вікна"
 
 #: src/display/display-page.blp:323 src/display/display-page.blp:370
-#: src/library/library-grid-item.blp:52
+#: src/library/library-grid-item.blp:73
 msgid "_Properties"
 msgstr "В_ластивості"
 
@@ -412,7 +412,7 @@ msgstr "Засоби керування можна буде будь-коли п
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:42
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:45
 #: src/input/gamepad/types/gamepad-type-unknown.vala:15
-#: src/library/library-page.vala:736
+#: src/library/library-page.vala:775
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controls.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:32
@@ -1025,20 +1025,36 @@ msgstr "Не вистачає таких носіїв: %s"
 msgid "Unsupported format"
 msgstr "Непідтримуваний формат"
 
-#: src/library/library.vala:614
+#: src/library/library.vala:661
 #, c-format
 msgid "Failed to move '%s' to trash: %s"
 msgstr "Не вдалося пересунути «%s» до смітника: %s"
 
-#: src/library/library-grid-item.blp:32
+#: src/library/library.vala:676
+#, c-format
+#| msgid "Failed to start the game: %s"
+msgid "Failed to unstar '%s': %s"
+msgstr "Не вдалося скасувати зірочки «%s»: %s"
+
+#: src/library/library-grid-item.blp:41
 msgid "_Open in New Window"
 msgstr "_Відкрити у новому вікні"
 
-#: src/library/library-grid-item.blp:39
+#: src/library/library-grid-item.blp:48
+#| msgid "Start"
+msgid "_Star"
+msgstr "П_означити зірочками"
+
+#: src/library/library-grid-item.blp:54
+#| msgid "_Unset"
+msgid "_Unstar"
+msgstr "_Скасувати зірочки"
+
+#: src/library/library-grid-item.blp:60
 msgid "_Remove from Recent"
 msgstr "Ви_лучити із нещодавніх"
 
-#: src/library/library-grid-item.blp:45
+#: src/library/library-grid-item.blp:66
 msgid "_Move to Trash"
 msgstr "П_ересунути до смітника"
 
@@ -1046,7 +1062,7 @@ msgstr "П_ересунути до смітника"
 msgid "Scanning…"
 msgstr "Сканування…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:900
+#: src/library/library-page.blp:65 src/library/library-page.vala:977
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:332
 #: src/properties/properties-main-page.vala:55
@@ -1071,8 +1087,8 @@ msgstr "Пошук ігор"
 msgid "Open Library Folder"
 msgstr "Відкрити теку бібліотеки"
 
-#: src/library/library-page.blp:223 src/library/library-page.vala:592
-#: src/library/library-page.vala:612
+#: src/library/library-page.blp:223 src/library/library-page.vala:611
+#: src/library/library-page.vala:641
 msgid "No Games Found"
 msgstr "Не знайдено жодної гри"
 
@@ -1084,20 +1100,25 @@ msgstr "Спробувати інші критерії пошуку"
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
-#: src/library/library-page.vala:28 src/library/library-page.vala:590
+#: src/library/library-page.vala:29 src/library/library-page.vala:609
 #: src/application.vala:183
 msgid "All Games"
 msgstr "Усі ігри"
 
-#: src/library/library-page.vala:32 src/library/library-page.vala:600
+#: src/library/library-page.vala:33 src/library/library-page.vala:619
 msgid "Recently Played"
 msgstr "Нещодавно зіграні"
 
-#: src/library/library-page.vala:71
+#: src/library/library-page.vala:37 src/library/library-page.vala:629
+#| msgid "Start"
+msgid "Starred"
+msgstr "З зірочками"
+
+#: src/library/library-page.vala:76
 msgid "Firmware Missing"
 msgstr "Бракує мікропрограми"
 
-#: src/library/library-page.vala:469 src/welcome/welcome-library-page.vala:91
+#: src/library/library-page.vala:488 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1106,46 +1127,61 @@ msgstr[1] "Знайдено %u гри"
 msgstr[2] "Знайдено %u ігор"
 msgstr[3] "Знайдено %u гру"
 
-#: src/library/library-page.vala:518 src/welcome/welcome-library-page.vala:83
+#: src/library/library-page.vala:537 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "Скасування…"
 
-#: src/library/library-page.vala:572
+#: src/library/library-page.vala:591
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Суфікси назв файлів гри: %s"
 
-#: src/library/library-page.vala:593 src/library/library-page.vala:613
+#: src/library/library-page.vala:612 src/library/library-page.vala:642
 msgid "Add some games to your library"
 msgstr "Додайте якісь ігри до вашої бібліотеки"
 
-#: src/library/library-page.vala:602
+#: src/library/library-page.vala:621
 msgid "No Recent Games"
 msgstr "Немає нещодавніх ігор"
 
-#: src/library/library-page.vala:603
+#: src/library/library-page.vala:622
 msgid "Games will appear here if you play them"
 msgstr "Тут буде показано ігри, у які ви зіграли"
 
-#: src/library/library-page.vala:742
+#: src/library/library-page.vala:631
+#| msgid "No Recent Games"
+msgid "No Starred Games"
+msgstr "Немає ігор з зірочками"
+
+#: src/library/library-page.vala:632
+#| msgid "Games will appear here if you play them"
+msgid "Starred games will appear here"
+msgstr "Тут буде показано ігри, у які ви оцінили зірочками"
+
+#: src/library/library-page.vala:781
 msgid "Run"
 msgstr "Запустити"
 
-#: src/library/library-page.vala:823
+#: src/library/library-page.vala:865
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "«%s» вилучено з нещодавніх"
 
-#: src/library/library-page.vala:826
+#: src/library/library-page.vala:868
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "«%s» пересунуто до смітника"
 
-#: src/library/library-page.vala:834
+#: src/library/library-page.vala:871
+#, c-format
+msgid "‘%s’ unstarred"
+msgstr "Знято позначення зірочками «%s»"
+
+#: src/library/library-page.vala:879
 msgid "_Undo"
 msgstr "_Скасувати"
 
-#: src/library/library-page.vala:845
+#: src/library/library-page.vala:890
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural ""
@@ -1155,7 +1191,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з н�
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
 msgstr[3] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 
-#: src/library/library-page.vala:852
+#: src/library/library-page.vala:897
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
@@ -1164,23 +1200,38 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> гри пересунуто д
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор пересунуто до смітника"
 msgstr[3] "<span font_features='tnum=1'>%d</span> гру пересунуто до смітника"
 
-#: src/library/library-page.vala:881
+#: src/library/library-page.vala:904
+#, c-format
+#| msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
+#| msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
+msgid "<span font_features='tnum=1'>%d</span> game unstarred"
+msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
+msgstr[0] ""
+"З <span font_features='tnum=1'>%d</span> гри знято позначенням зірочками"
+msgstr[1] ""
+"З <span font_features='tnum=1'>%d</span> ігор знято позначенням зірочками"
+msgstr[2] ""
+"З <span font_features='tnum=1'>%d</span> ігор знято позначенням зірочками"
+msgstr[3] ""
+"З <span font_features='tnum=1'>%d</span> гри знято позначенням зірочками"
+
+#: src/library/library-page.vala:958
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Не вдалося пересунути до смітника: %s"
 
-#: src/library/library-page.vala:896
+#: src/library/library-page.vala:973
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "Вилучити «%s»?"
 
-#: src/library/library-page.vala:897
+#: src/library/library-page.vala:974
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Цю гру не можна пересунути до смітника. Чи слід натомість її вилучити "
 "остаточно?"
 
-#: src/library/library-page.vala:901
+#: src/library/library-page.vala:978
 #: src/platforms/game-boy/palette/game-boy-palette-list.vala:333
 #: src/platforms/game-boy/palette/game-boy-palette-row.blp:68
 #: src/snapshot/snapshot-row.blp:75
