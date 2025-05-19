@@ -388,6 +388,7 @@ highscore_sources = [
   'widgets/media-switcher.vala',
   'widgets/progress-dialog.vala',
   'widgets/reset-switch-row.vala',
+  'widgets/starred-indicator.vala',
   'widgets/switch-icon.vala',
 
   'application.vala',

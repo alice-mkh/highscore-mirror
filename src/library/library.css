@@ -20,17 +20,20 @@ library-grid-item {
   margin-bottom: 0;
 }
 
-.starred-indicator {
+starred-indicator {
   margin: 6px;
   color: white;
+  --star-border-color: rgb(0 0 0 / var(--dim-opacity));
+}
+
+starred-indicator > image {
   -gtk-icon-shadow: 0 1px 1px var(--star-border-color),
                     0 -1px 1px var(--star-border-color),
                     1px 0 1px var(--star-border-color),
                     -1px 0 1px var(--star-border-color);
-  --star-border-color: rgb(0 0 0 / var(--dim-opacity));
 }
 
-.starred .starred-indicator {
+.starred starred-indicator {
   opacity: 0;
 }
 

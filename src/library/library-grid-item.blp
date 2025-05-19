@@ -14,14 +14,10 @@ template $HighscoreLibraryGridItem: $HighscoreContextMenuBin {
       };
 
       [overlay]
-      Image {
-        visible: bind template.game as <$HighscoreGame>.starred;
-        icon-name: "starred-symbolic";
+      $HighscoreStarredIndicator {
+        revealed: bind template.game as <$HighscoreGame>.starred;
         halign: end;
         valign: start;
-        styles [
-          "starred-indicator",
-        ]
       }
     }
 
@@ -59,6 +55,7 @@ menu context_menu {
       action: "game.unstar";
       hidden-when: "action-disabled";
     }
+
     item {
       label: _("_Remove from Recent");
       action: "game.remove-from-recent";
