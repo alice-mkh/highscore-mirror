@@ -299,11 +299,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (name == "lcd")
             return screen_type.get_lcd_filter ();
 
-        if (name == "crt")
-            return screen_type.get_crt_filter ();
-
         if (name == "composite")
             return screen_type.get_composite_filter ();
+
+        if (name == "rgb")
+            return "rgb";
+
+        if (name == "crt")
+            return screen_type.get_crt_filter ();
 
         if (name == "composite-crt")
             return screen_type.get_composite_crt_filter ();

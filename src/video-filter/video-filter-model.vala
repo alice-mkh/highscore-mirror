@@ -41,6 +41,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
 
         if (category == CONSOLE) {
             data.append (new Item ("composite",     _("Composite")));
+            data.append (new Item ("rgb",           _("RGB")));
             data.append (new Item ("composite-crt", _("CRT (Composite)"), false));
             data.append (new Item ("crt",           _("CRT (RGB)"), false));
         }
