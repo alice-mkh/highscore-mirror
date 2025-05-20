@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-05-19 01:19+0000\n"
-"PO-Revision-Date: 2025-05-19 09:27+0300\n"
+"POT-Creation-Date: 2025-05-20 01:54+0000\n"
+"PO-Revision-Date: 2025-05-20 22:50+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -1032,7 +1032,6 @@ msgstr "Не вдалося пересунути «%s» до смітника: %
 
 #: src/library/library.vala:676
 #, c-format
-#| msgid "Failed to start the game: %s"
 msgid "Failed to unstar '%s': %s"
 msgstr "Не вдалося скасувати зірочки «%s»: %s"
 
@@ -1041,12 +1040,10 @@ msgid "_Open in New Window"
 msgstr "_Відкрити у новому вікні"
 
 #: src/library/library-grid-item.blp:48
-#| msgid "Start"
 msgid "_Star"
 msgstr "П_означити зірочками"
 
 #: src/library/library-grid-item.blp:54
-#| msgid "_Unset"
 msgid "_Unstar"
 msgstr "_Скасувати зірочки"
 
@@ -1110,7 +1107,6 @@ msgid "Recently Played"
 msgstr "Нещодавно зіграні"
 
 #: src/library/library-page.vala:37 src/library/library-page.vala:629
-#| msgid "Start"
 msgid "Starred"
 msgstr "З зірочками"
 
@@ -1149,12 +1145,10 @@ msgid "Games will appear here if you play them"
 msgstr "Тут буде показано ігри, у які ви зіграли"
 
 #: src/library/library-page.vala:631
-#| msgid "No Recent Games"
 msgid "No Starred Games"
 msgstr "Немає ігор з зірочками"
 
 #: src/library/library-page.vala:632
-#| msgid "Games will appear here if you play them"
 msgid "Starred games will appear here"
 msgstr "Тут буде показано ігри, у які ви оцінили зірочками"
 
@@ -1184,8 +1178,7 @@ msgstr "_Скасувати"
 #: src/library/library-page.vala:890
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
-msgid_plural ""
-"<span font_features='tnum=1'>%d</span> games removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з нещодавніх"
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
@@ -1202,8 +1195,6 @@ msgstr[3] "<span font_features='tnum=1'>%d</span> гру пересунуто д
 
 #: src/library/library-page.vala:904
 #, c-format
-#| msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
-#| msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] ""
@@ -2725,14 +2716,19 @@ msgid "LCD"
 msgstr "LCD"
 
 #: src/video-filter/video-filter-model.vala:43
-msgid "Composite"
-msgstr "Композитний"
+#| msgid "CRT (Composite)"
+msgid "NTSC / PAL (Composite)"
+msgstr "NTSC / PAL (композитний)"
 
 #: src/video-filter/video-filter-model.vala:44
+msgid "NTSC / PAL (RGB)"
+msgstr "NTSC / PAL (RGB)"
+
+#: src/video-filter/video-filter-model.vala:45
 msgid "CRT (Composite)"
 msgstr "CRT (композитний)"
 
-#: src/video-filter/video-filter-model.vala:45
+#: src/video-filter/video-filter-model.vala:46
 msgid "CRT (RGB)"
 msgstr "CRT (RGB)"
 
@@ -2868,6 +2864,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Composite"
+#~ msgstr "Композитний"
 
 #~| msgid "_Filter"
 #~ msgid "_Console Filter"
