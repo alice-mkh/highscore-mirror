@@ -15,11 +15,7 @@ public class Highscore.StarredIndicator : Gtk.Widget {
         icon.set_parent (this);
 
         var target = new Adw.CallbackAnimationTarget (animate_cb);
-        animation = new Adw.TimedAnimation (
-            this, 0, 1, 150, target
-        ) {
-            easing = EASE_OUT,
-        };
+        animation = new Adw.TimedAnimation (this, 0, 1, 150, target);
 
         animation.done.connect (() => {
             if (animation.value < 0.5)
@@ -35,6 +31,12 @@ public class Highscore.StarredIndicator : Gtk.Widget {
             hiding = !revealed;
             animation.value_from = 0;
             animation.value_to = 1;
+
+            if (hiding)
+                animation.easing = EASE_IN;
+            else
+                animation.easing = EASE_OUT;
+
             animation.play ();
         });
     }
