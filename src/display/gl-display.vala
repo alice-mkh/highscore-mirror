@@ -267,7 +267,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (screen_type.get_category () != CONSOLE)
             return false;
 
-        return console_video_filter_name == "crt" ||
+        return console_video_filter_name == "rgb-crt" ||
                console_video_filter_name == "composite-crt";
     }
 
@@ -299,14 +299,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (name == "lcd")
             return screen_type.get_lcd_filter ();
 
+        if (name == "rgb")
+            return screen_type.get_rgb_filter ();
+
+        if (name == "rgb-crt")
+            return screen_type.get_rgb_crt_filter ();
+
         if (name == "composite")
             return screen_type.get_composite_filter ();
-
-        if (name == "rgb")
-            return "rgb";
-
-        if (name == "crt")
-            return screen_type.get_crt_filter ();
 
         if (name == "composite-crt")
             return screen_type.get_composite_crt_filter ();

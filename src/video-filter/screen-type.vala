@@ -7,7 +7,11 @@ public abstract class Highscore.ScreenType : Object {
         return null;
     }
 
-    public virtual string? get_crt_filter () {
+    public virtual string? get_rgb_filter () {
+        return null;
+    }
+
+    public virtual string? get_rgb_crt_filter () {
         return null;
     }
 
@@ -173,8 +177,14 @@ public class Highscore.CRTScreenType : ScreenType {
         return CONSOLE;
     }
 
-    public override string? get_crt_filter () {
-        return "crt-rgb";
+    public override string? get_rgb_filter () {
+        return "rgb";
+    }
+
+    public override string? get_rgb_crt_filter () {
+        var region_name = get_region_name ();
+
+        return @"crt-rgb-$region_name";
     }
 
     public override string? get_composite_filter () {
