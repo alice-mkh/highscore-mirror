@@ -106,7 +106,8 @@ float get_mod_phase(vec2 uv) {
   }
 
   else if (Mode == MODE_NES) {
-    float res = max(1.0, u_sourceSize.x / 256.0);
+    // Borderless SGB results in a 160px wide image, treat it same as 256px
+    float res = min(1.0, 256.0 / u_sourceSize.x);
 
     if (PAL) {
       px_per_cycle = 10.0 / 12.0 * res;
