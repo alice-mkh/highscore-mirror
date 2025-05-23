@@ -18,7 +18,6 @@ Format=rgba16f
 Fragment=composite-pass1.fs
 Uniform PAL=@pal@
 Uniform Mode=@mode@
-Uniform SimulateCrosstalk=@simulate_crosstalk@
 Uniform Gamma=0.75
 
 [Pass 2]

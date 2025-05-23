@@ -5,7 +5,6 @@
 
 uniform float Gamma;   // 1.0
 uniform int Mode;
-uniform bool SimulateCrosstalk;
 uniform bool PAL;
 
 #define PI 3.14159265
@@ -170,14 +169,14 @@ vec3 get_color(vec2 uv) {
 
   float chroma_factor;
 
-  if (SimulateCrosstalk)
+  if (Mode == MODE_ATARI_7800)
     chroma_factor = ARTIFACTING;
   else
     chroma_factor = 1.0;
 
   float signal = col.x + dot(col.yz, vec2(i_mod, q_mod) / chroma_factor);
 
-  if (!SimulateCrosstalk)
+  if (Mode != MODE_ATARI_7800)
     col.x = signal;
 
   col.yz = signal * vec2(i_mod, q_mod) * chroma_factor * 2.0;
