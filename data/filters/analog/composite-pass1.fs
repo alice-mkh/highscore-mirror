@@ -147,10 +147,7 @@ float alternate_phase(vec2 uv, float vPhase) {
 
   line = floor(line + 0.25);
 
-  if (Mode == MODE_SEGA_SATURN || Mode == MODE_OTHER)
-    return vPhase + PAL_PHASE_ERROR + PI * mod(line + phase, 2.0);
-  else
-    return vPhase + PAL_PHASE_ERROR + PI * mod(line, 2.0);
+  return vPhase + PAL_PHASE_ERROR + PI * mod(line + phase, 2.0);
 }
 
 vec3 get_color(vec2 uv) {
