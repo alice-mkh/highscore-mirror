@@ -16,8 +16,6 @@ uniform bool PAL;
 #define MODE_SEGA_SATURN 5
 #define MODE_NES 6
 
-#define ARTIFACTING 0.5
-
 #define PAL_PHASE_ERROR (PI / 8.0)
 
 const mat3 yiq_mat = mat3(
@@ -168,16 +166,16 @@ vec3 get_color(vec2 uv) {
   float chroma_factor;
 
   if (Mode == MODE_ATARI_7800)
-    chroma_factor = ARTIFACTING;
+    chroma_factor = 3.0;
   else
     chroma_factor = 1.0;
 
-  float signal = col.x + dot(col.yz, vec2(i_mod, q_mod) / chroma_factor);
+  float signal = col.x + dot(col.yz, vec2(i_mod, q_mod) * chroma_factor);
 
   if (Mode != MODE_ATARI_7800)
     col.x = signal;
 
-  col.yz = signal * vec2(i_mod, q_mod) * chroma_factor * 2.0;
+  col.yz = signal * vec2(i_mod, q_mod) / chroma_factor * 2.0;
 
   return col;
 }
