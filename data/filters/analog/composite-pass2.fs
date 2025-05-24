@@ -6,7 +6,6 @@
 // Filtering functions are based on Blargg's NTSC filter, originally licensed as
 // LGPL-2.1-or-later
 
-uniform float Gamma;       // 1.0, goes from 0.25 to 2.5
 uniform bool Blurry;
 uniform bool PAL;
 
@@ -244,8 +243,6 @@ vec4 hs_main() {
 
   vec3 rgb = yiq2rgb(signal);
 
-  rgb = clamp(rgb, 0.0, 1.0);
-  rgb = pow(rgb, vec3(1.0/Gamma));
   rgb = clamp(rgb, 0.0, 1.0);
 
   return vec4(rgb, 1.0);

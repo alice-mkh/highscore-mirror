@@ -6,8 +6,6 @@
 // Filtering functions are based on Blargg's NTSC filter, originally licensed as
 // LGPL-2.1-or-later
 
-uniform float Gamma;       // 1.0, goes from 0.25 to 2.5
-
 #define PI 3.14159265
 
 // For performance reasons, the luma and chroma filter tap values are precomputed
@@ -101,8 +99,6 @@ vec4 hs_main() {
   signal /= sum;
 
   vec3 rgb = clamp(signal, 0.0, 1.0);
-  rgb = pow(rgb, vec3(1.0/Gamma));
-  rgb = clamp(rgb, 0.0, 1.0);
 
   return vec4(rgb, 1.0);
 }

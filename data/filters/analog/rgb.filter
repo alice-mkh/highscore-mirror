@@ -18,16 +18,13 @@ Filter=nearest
 Width=1280px
 Height=100%
 Filter=linear
-Fragment=rgb-pass1.fs
-Uniform Gamma=0.75
 
 [Pass 3]
 Name=Second
 Width=50%
 Height=100%
 Filter=linear
-Fragment=rgb-pass2.fs
-Uniform Gamma=0.75
+Fragment=rgb.fs
 
 [Pass 4]
 Height=100%

@@ -3,7 +3,6 @@
 
 // Heavily modified to improve accuracy and add PAL support
 
-uniform float Gamma;   // 1.0
 uniform int Mode;
 uniform bool PAL;
 
@@ -152,8 +151,6 @@ float alternate_phase(vec2 uv, float vPhase) {
 
 vec3 get_color(vec2 uv) {
   vec3 rgb = texture(u_source, uv).rgb;
-  rgb = pow(rgb, vec3(Gamma));
-
   vec3 col = rgb2yiq(rgb);
 
   if (PAL)
