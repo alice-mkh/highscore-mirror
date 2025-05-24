@@ -26,8 +26,8 @@ pal_variants = {
   'generic':     [ '1920px', 'none',   'nearest', '0', 'false', 'Generic' ],
   'atari-2600':  [ '1920px', 'none',   'nearest', '1', 'true',  'Atari 2600' ],
   'atari-7800':  [ '1920px', 'none',   'nearest', '2', 'true',  'Atari 7800' ],
-  'sega-8bit':   [ '1920px', 'none',   'nearest', '3', 'false', 'Sega 8-bit' ],
-  'mega-drive':  [ '600%',   'none',   'nearest', '4', 'false', 'Mega Drive' ],
+  'sega-8bit':   [ '600%',   'none',   'nearest', '3', 'false', 'Sega 8-bit' ],
+  'mega-drive':  [ '1920px', 'none',   'nearest', '4', 'false', 'Mega Drive' ],
   'sega-saturn': [ '1920px', 'none',   'nearest', '5', 'false', 'Sega Saturn' ],
   'nes':         [ '600%',   '1920px', 'nearest', '6', 'false', 'NES' ],
 }
