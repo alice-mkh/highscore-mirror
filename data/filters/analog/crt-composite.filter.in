@@ -1,5 +1,5 @@
 [Metadata]
-Name=CRT / @display_name@
+Name=CRT (@display_name_crt@)
 Internal=true
 InternalName=Analog Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;

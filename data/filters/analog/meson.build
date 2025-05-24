@@ -48,6 +48,7 @@ foreach variant, variant_values : ntsc_variants
   ntsc_filter_conf.set('mode', mode)
   ntsc_filter_conf.set('blurry', blurry)
   ntsc_filter_conf.set('display_name', 'NTSC (@0@)'.format(display_name))
+  ntsc_filter_conf.set('display_name_crt', 'NTSC, @0@'.format(display_name))
   ntsc_filter_conf.set('pal', 'false')
   ntsc_filter_conf.set('colorspace', '2')
 
@@ -85,6 +86,7 @@ foreach variant, variant_values : pal_variants
   pal_filter_conf.set('mode', mode)
   pal_filter_conf.set('blurry', blurry)
   pal_filter_conf.set('display_name', 'PAL (@0@)'.format(display_name))
+  pal_filter_conf.set('display_name_crt', 'PAL, @0@'.format(display_name))
   pal_filter_conf.set('pal', 'true')
   pal_filter_conf.set('colorspace', '1')
 
