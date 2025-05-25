@@ -157,25 +157,38 @@ vec3 get_color(vec2 uv) {
   float phase1, phase2;
   phase1 = phase2 = get_mod_phase(uv);
 
+  float chroma_multiplier = 1.0;
+
+  // HACK: Atari 7800 artifact colors in Tower Toppler are weird and don't look
+  // the way they should. For example, the first tower should be grey and we get
+  // green; the second tower should be orange and we get greenish brown, etc.
+  // Meanwhile, white stripes (such as an enemy in the first tower, or the
+  // entire Broken Path tower) is supposed to be green+magenta, not orange+blue
+  // like this shift would do otherwise. So, do it conditionally.
+  // References for how it should look like:
+  // - https://www.youtube.com/watch?v=qHfC0gwkW4k
+  // - https://www.youtube.com/watch?v=VhROjEIFWd0
+  // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
+  bool tower_toppler_hack = Mode == MODE_ATARI_7800 && !PAL && (abs(col.y) > 0.1 || abs(col.z) > 0.1);
+
+  if (tower_toppler_hack) {
+    phase1 += PI / 3.0;
+    phase2 += PI / 3.0;
+    chroma_multiplier = 3.0;
+  }
+
   if (PAL)
     phase2 = alternate_phase(uv, phase2);
 
   float i_mod = cos(phase1);
   float q_mod = sin(phase2);
 
-  float chroma_factor;
+  float signal = col.x + dot(col.yz, vec2(i_mod, q_mod) * chroma_multiplier);
 
-  if (Mode == MODE_ATARI_7800)
-    chroma_factor = 3.0;
-  else
-    chroma_factor = 1.0;
-
-  float signal = col.x + dot(col.yz, vec2(i_mod, q_mod) * chroma_factor);
-
-  if (Mode != MODE_ATARI_7800)
+  if (!tower_toppler_hack)
     col.x = signal;
 
-  col.yz = signal * vec2(i_mod, q_mod) / chroma_factor * 2.0;
+  col.yz = signal * vec2(i_mod, q_mod) / chroma_multiplier * 2.0;
 
   return col;
 }
