@@ -69,13 +69,35 @@ public class Highscore.Library : Object {
         var games_table = new HashTable<string, Game> (str_hash, str_equal);
 
         new Thread<void> ("library-load-thread", () => {
+            Game[] rescan_games = {};
+
             try {
                 database.load_games (game => {
+                    if (game.needs_rescan)
+                        rescan_games += game;
+
                     games.append (game);
                     games_table[game.uid] = game;
                 });
             } catch (DatabaseError e) {
                 critical ("Failed to load games from the database: %s", e.message);
+            }
+
+            foreach (var game in rescan_games) {
+                try {
+                    rescan_game (game);
+                } catch (Error e) {
+                    critical ("Failed to rescan game: %s", game.title);
+
+                    try {
+                        database.remove_game (game, false);
+                    } catch (DatabaseError e) {
+                        critical (
+                            "Failed to remove game %s from the database: %s",
+                            game.title, e.message
+                        );
+                    }
+                }
             }
 
             load_games.callback ();
@@ -86,6 +108,32 @@ public class Highscore.Library : Object {
         model.set_games (games);
         this.games = games;
         this.games_table = games_table;
+    }
+
+    private void rescan_game (Game game) throws Error {
+        GameParser? first_parser = null;
+        Media[] media = {};
+
+        foreach (var m in game.get_media ()) {
+            var parser = GameParser.create (game.platform, m.file);
+
+            if (first_parser == null)
+                first_parser = parser;
+
+            if (!parser.parse ()) {
+                throw new LibraryError.RESCAN_FAILED (
+                    "Failed to rescan %s", game.title
+                );
+            }
+
+            media += parser.create_media ();
+        }
+
+        var new_game = first_parser.create_game (media);
+
+        new_game.populate_data_from_previous (game);
+
+        database.update_game (new_game);
     }
 
     public async void rescan (ScanProgressCallback? callback, Cancellable? cancellable = null) {
@@ -717,5 +765,6 @@ public class Highscore.Library : Object {
 }
 
 private errordomain Highscore.LibraryError {
-    INVALID_COVER_FORMAT
+    INVALID_COVER_FORMAT,
+    RESCAN_FAILED
 }

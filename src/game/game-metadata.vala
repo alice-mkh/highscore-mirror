@@ -7,6 +7,10 @@ public interface Highscore.GameMetadata : Object {
 
     public abstract void deserialize (Variant variant);
 
+    public virtual int get_version () {
+        return 1;
+    }
+
     public static GameMetadata? create (Platform platform) {
         var type = platform.metadata_type;
 

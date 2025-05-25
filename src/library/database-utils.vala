@@ -1,6 +1,14 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.DatabaseUtils {
+    public void begin_transaction (Sqlite.Database database) throws DatabaseError {
+        exec (database, "BEGIN TRANSACTION;", null);
+    }
+
+    public void commit (Sqlite.Database database) throws DatabaseError {
+        exec (database, "COMMIT;", null);
+    }
+
     public void exec (Sqlite.Database database, string query, Sqlite.Callback? callback) throws DatabaseError {
         string error_message;
 

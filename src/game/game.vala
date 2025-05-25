@@ -10,6 +10,8 @@ public class Highscore.Game : Object {
     public File? cover { get; set; }
     public bool starred { get; set; }
 
+    public bool needs_rescan { get; set; }
+
     private Media[] media;
 
     public Library.DeferredAction deferred_action { get; set; }

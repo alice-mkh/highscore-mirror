@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.Database : Object {
-    public const int VERSION = 2;
+    public const int VERSION = 3;
 
     public delegate void GameLoadedCallback (Game game);
 
@@ -14,6 +14,7 @@ private class Highscore.Database : Object {
             title TEXT NOT NULL,
             platform TEXT NOT NULL,
             metadata TEXT NULL,
+            metadata_version INTEGER NOT NULL,
             cover_path TEXT NULL
         );
     """;
@@ -83,9 +84,9 @@ private class Highscore.Database : Object {
 
     private const string ADD_GAME_QUERY = """
         INSERT INTO games (
-            uid, title, platform, cover_path, metadata
+            uid, title, platform, cover_path, metadata, metadata_version
         ) VALUES (
-            $UID, $TITLE, $PLATFORM, $COVER_PATH, $METADATA
+            $UID, $TITLE, $PLATFORM, $COVER_PATH, $METADATA, $METADATA_VERSION
         );
     """;
 
@@ -94,7 +95,8 @@ private class Highscore.Database : Object {
             title = $TITLE,
             platform = $PLATFORM,
             cover_path = $COVER_PATH,
-            metadata = $METADATA
+            metadata = $METADATA,
+            metadata_version = $METADATA_VERSION
         WHERE uid = $UID;
     """;
 
@@ -125,6 +127,7 @@ private class Highscore.Database : Object {
             platform,
             cover_path,
             metadata,
+            metadata_version,
             recent.last_played,
             media.uid,
             media.path,
@@ -227,6 +230,8 @@ private class Highscore.Database : Object {
             if (version < VERSION) {
                 message ("Updating database from version %d to %d", version, VERSION);
 
+                DatabaseUtils.begin_transaction (database);
+
                 if (version <= 0) {
                     DatabaseUtils.exec (database,
                         "ALTER TABLE games ADD cover_path TEXT NULL;",
@@ -250,7 +255,23 @@ private class Highscore.Database : Object {
                     null);
                 }
 
+                if (version <= 2) {
+                    DatabaseUtils.exec (database,
+                        "ALTER TABLE games DROP COLUMN cover_path;",
+                    null);
+
+                    DatabaseUtils.exec (database, """
+                        ALTER TABLE games
+                        ADD COLUMN metadata_version INTEGER NOT NULL DEFAULT 0;
+                    """, null);
+
+                    DatabaseUtils.exec (database,
+                        "ALTER TABLE games ADD COLUMN cover_path TEXT NULL;",
+                    null);
+                }
+
                 DatabaseUtils.exec (database, @"PRAGMA user_version = $VERSION;", null);
+                DatabaseUtils.commit (database);
             }
         }
 
@@ -300,14 +321,20 @@ private class Highscore.Database : Object {
         return new Variant.bytestring_array (paths).print (false);
     }
 
-    private string? serialize_metadata (Game game) {
-        if (game.metadata == null)
+    private string? serialize_metadata (Game game, out int version) {
+        if (game.metadata == null) {
+            version = 0;
             return null;
+        }
 
         var variant = game.metadata.serialize ();
 
-        if (variant == null)
+        if (variant == null) {
+            version = 0;
             return null;
+        }
+
+        version = game.metadata.get_version ();
 
         return variant.print (false);
     }
@@ -332,11 +359,24 @@ private class Highscore.Database : Object {
         return variant.get_bytestring_array ();
     }
 
-    private GameMetadata? deserialize_metadata (Platform platform, string? str) throws DatabaseError {
+    private GameMetadata? deserialize_metadata (
+        Platform platform,
+        string? str,
+        int version
+    ) throws DatabaseError {
         var metadata = GameMetadata.create (platform);
-        if (metadata != null) {
-            Variant variant;
 
+        if (metadata != null) {
+            int required_version = metadata.get_version ();
+
+            if (version < required_version) {
+                throw new DatabaseError.INVALID_GAME (
+                    "Outdated metadata version %d, should be %d",
+                    version, required_version
+                );
+            }
+
+            Variant variant;
             try {
                 var type = metadata.serialize_type ();
                 variant = Variant.parse (type, str);
@@ -357,9 +397,10 @@ private class Highscore.Database : Object {
         var default_title = game.default_title;
         var platform = game.platform.id;
         var cover_path = game.cover != null ? game.cover.get_path () : null;
-        var metadata = serialize_metadata (game);
+        int metadata_version;
+        var metadata = serialize_metadata (game, out metadata_version);
 
-        DatabaseUtils.exec (database, "BEGIN TRANSACTION;", null);
+        DatabaseUtils.begin_transaction (database);
 
         add_game_query.reset ();
         DatabaseUtils.bind_text (add_game_query, "$UID", game_uid);
@@ -367,6 +408,7 @@ private class Highscore.Database : Object {
         DatabaseUtils.bind_text (add_game_query, "$PLATFORM", platform);
         DatabaseUtils.bind_text (add_game_query, "$COVER_PATH", cover_path);
         DatabaseUtils.bind_text (add_game_query, "$METADATA", metadata);
+        DatabaseUtils.bind_int (add_game_query, "$METADATA_VERSION", metadata_version);
 
         var result = add_game_query.step ();
 
@@ -415,7 +457,7 @@ private class Highscore.Database : Object {
             }
         }
 
-        DatabaseUtils.exec (database, "COMMIT;", null);
+        DatabaseUtils.commit (database);
 
         return true;
     }
@@ -425,9 +467,10 @@ private class Highscore.Database : Object {
         var default_title = game.default_title;
         var platform = game.platform.id;
         var cover_path = game.cover != null ? game.cover.get_path () : null;
-        var metadata = serialize_metadata (game);
+        int metadata_version;
+        var metadata = serialize_metadata (game, out metadata_version);
 
-        DatabaseUtils.exec (database, "BEGIN TRANSACTION;", null);
+        DatabaseUtils.begin_transaction (database);
 
         update_game_query.reset ();
         DatabaseUtils.bind_text (update_game_query, "$UID", uid);
@@ -435,6 +478,7 @@ private class Highscore.Database : Object {
         DatabaseUtils.bind_text (update_game_query, "$PLATFORM", platform);
         DatabaseUtils.bind_text (update_game_query, "$COVER_PATH", cover_path);
         DatabaseUtils.bind_text (update_game_query, "$METADATA", metadata);
+        DatabaseUtils.bind_int (update_game_query, "$METADATA_VERSION", metadata_version);
 
         if (update_game_query.step () != Sqlite.DONE) {
             DatabaseUtils.exec (database, "ROLLBACK;", null);
@@ -465,7 +509,7 @@ private class Highscore.Database : Object {
             }
         }
 
-        DatabaseUtils.exec (database, "COMMIT;", null);
+        DatabaseUtils.commit (database);
     }
 
     public void remove_game (Game game, bool remove_metadata) throws DatabaseError {
@@ -485,6 +529,7 @@ private class Highscore.Database : Object {
 
         string uid = null, title = null, default_title = null, platform_id = null;
         string cover_path = null, metadata = null, last_played = null;
+        int metadata_version = 0;
         bool starred = false;
 
         while (list_games_query.step () == Sqlite.ROW) {
@@ -499,6 +544,7 @@ private class Highscore.Database : Object {
                         default_title,
                         platform_id,
                         metadata,
+                        metadata_version,
                         last_played,
                         starred
                     );
@@ -523,17 +569,18 @@ private class Highscore.Database : Object {
                 platform_id = list_games_query.column_text (3);
                 cover_path = list_games_query.column_text (4);
                 metadata = list_games_query.column_text (5);
-                last_played = list_games_query.column_text (6);
+                metadata_version = list_games_query.column_int (6);
+                last_played = list_games_query.column_text (7);
 
                 if (title == null)
                     title = default_title;
             }
 
-            var media_uid = list_games_query.column_text (7);
-            var path = list_games_query.column_text (8);
-            var extra_paths = list_games_query.column_text (9);
+            var media_uid = list_games_query.column_text (8);
+            var path = list_games_query.column_text (9);
+            var extra_paths = list_games_query.column_text (10);
 
-            starred = list_games_query.column_int (10) > 0;
+            starred = list_games_query.column_int (11) > 0;
 
             try {
                 media += create_media (media_uid, path, extra_paths);
@@ -552,6 +599,7 @@ private class Highscore.Database : Object {
                     default_title,
                     platform_id,
                     metadata,
+                    metadata_version,
                     last_played,
                     starred
                 );
@@ -609,6 +657,7 @@ private class Highscore.Database : Object {
         string default_title,
         string platform_id,
         string? metadata_str,
+        int metadata_version,
         string? last_played_str,
         bool starred
     ) throws DatabaseError {
@@ -616,7 +665,14 @@ private class Highscore.Database : Object {
         if (platform == null)
             throw new DatabaseError.INVALID_GAME ("Unknown platform: %s", platform_id);
 
-        var metadata = deserialize_metadata (platform, metadata_str);
+        GameMetadata? metadata = null;
+        bool needs_rescan = false;
+
+        try {
+            metadata = deserialize_metadata (platform, metadata_str, metadata_version);
+        } catch (Error e) {
+            needs_rescan = true;
+        }
 
         DateTime? last_played;
         if (last_played_str != null)
@@ -633,7 +689,9 @@ private class Highscore.Database : Object {
             metadata,
             last_played,
             starred
-        );
+        ) {
+            needs_rescan = needs_rescan
+        };
     }
 
     public void rename_game (Game game, string title) throws DatabaseError {
