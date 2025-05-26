@@ -35,7 +35,7 @@ public class Highscore.GamepadMapButtonSection : Adw.Bin {
         icon.add_css_class ("dimmed");
         box.append (icon);
 
-        box.append (new Gtk.Label (label));
+        box.append (new IconLabel (label));
 
         child = box;
 
