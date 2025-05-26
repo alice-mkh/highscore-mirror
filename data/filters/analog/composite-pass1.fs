@@ -147,50 +147,70 @@ float alternate_phase(vec2 uv, float vPhase) {
   return vPhase + PAL_PHASE_ERROR + PI * mod(line + phase, 2.0);
 }
 
-vec3 get_color(vec2 uv) {
+vec3 get_yuv(vec2 uv) {
   vec3 rgb = texture(u_source, uv).rgb;
-  vec3 col = rgb2yiq(rgb);
+  vec3 yuv = rgb2yiq(rgb);
 
   if (PAL)
-    col = rotate_hue(col, 33.0 * PI / 180.0);
+    yuv = rotate_hue(yuv, 33.0 * PI / 180.0);
 
-  float phase1, phase2;
-  phase1 = phase2 = get_mod_phase(uv);
+  return yuv;
+}
 
-  float chroma_multiplier = 1.0;
+vec3 get_signal(vec2 uv) {
+  vec3 col = get_yuv(uv);
+  float mod_phase = get_mod_phase(uv);
 
-  // HACK: Atari 7800 artifact colors in Tower Toppler are weird and don't look
-  // the way they should. For example, the first tower should be grey and we get
-  // green; the second tower should be orange and we get greenish brown, etc.
-  // Meanwhile, white stripes (such as an enemy in the first tower, or the
-  // entire Broken Path tower) is supposed to be green+magenta, not orange+blue
-  // like this shift would do otherwise. So, do it conditionally.
+  // Atari 7800's 320 mode is weird and it still outputs 160 pixels, but can
+  // toggle luma in the middle. If one half of the pixel is black, we still need
+  // to have the same chroma as in the other pixel for it. So, we take both
+  // pixels and adjust the colors based on that. We also change the phase a bit
+  // as it is different in this case. This is important so that artifact colors
+  // look correct, notably in Tower Toppler. For example, the first tower should
+  // be grey and without this we'll get green; the second tower should be orange
+  // and we'd get greenish brown, etc. Meanwhile, white stripes (Broken Path
+  // tower) is supposed to be green+magenta, not orange+blue, so we only do the
+  // shift when we actually have chroma.
   // References for how it should look like:
   // - https://www.youtube.com/watch?v=qHfC0gwkW4k
   // - https://www.youtube.com/watch?v=VhROjEIFWd0
   // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
-  bool tower_toppler_hack = Mode == MODE_ATARI_7800 && !PAL && (abs(col.y) > 0.1 || abs(col.z) > 0.1);
+  if (Mode == MODE_ATARI_7800) {
+    float column1 = floor(uv.x * u_sourceSize.x / 2.0) * 2.0 + 0.5;
+    float column2 = column1 + 1.0;
 
-  if (tower_toppler_hack) {
-    phase1 += PI / 3.0;
-    phase2 += PI / 3.0;
-    chroma_multiplier = 3.0;
+    vec3 col1 = get_yuv(vec2(column1 * u_sourceSize.z, uv.y));
+    vec3 col2 = get_yuv(vec2(column2 * u_sourceSize.z, uv.y));
+
+    bool has_luma1 = col1.x > 0.05;
+    bool has_luma2 = col2.x > 0.05;
+
+    if (has_luma1 && !has_luma2)
+      col.yz = col1.yz;
+    else if (has_luma2 && !has_luma1)
+      col.yz = col2.yz;
+
+    if (abs(col.y) > 0.05 || abs(col.z) > 0.05)
+      mod_phase += PI / 3.0;
   }
 
+  float mod_phase2;
+
   if (PAL)
-    phase2 = alternate_phase(uv, phase2);
+    mod_phase2 = alternate_phase(uv, mod_phase);
+  else
+    mod_phase2 = mod_phase;
 
-  float i_mod = cos(phase1);
-  float q_mod = sin(phase2);
+  vec2 c_mod = vec2(cos(mod_phase), sin(mod_phase2));
+  float signal = dot(col, vec3(1.0, c_mod));
 
-  float signal = col.x + dot(col.yz, vec2(i_mod, q_mod) * chroma_multiplier);
+  return vec3(signal, c_mod);
+}
 
-  if (!tower_toppler_hack)
-    col.x = signal;
+vec3 get_color(vec2 uv) {
+  vec3 signal = get_signal(uv);
 
-  col.yz = signal * vec2(i_mod, q_mod) / chroma_multiplier * 2.0;
-
-  return col;
+  return signal.x * vec3(1.0, signal.yz * 2.0);
 }
 
 vec4 hs_main() {
