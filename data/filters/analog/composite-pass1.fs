@@ -38,7 +38,7 @@ vec3 rotate_hue(vec3 yuv, float angle) {
   return yuv * rotate_mat;
 }
 
-float get_mod_phase(vec2 uv) {
+float get_mod_phase(vec2 uv, vec3 yuv) {
   vec2 pix_no = uv * u_sourceSize.xy;
   float phase = float(u_colorburstPhase);
   float line = pix_no.y;
@@ -59,7 +59,20 @@ float get_mod_phase(vec2 uv) {
 
   else if (Mode == MODE_ATARI_7800) {
     px_per_cycle = 1.0 / 2.0;
-    chroma_phase = 0.0;
+
+    // Atari 7800 changes artifact color phase between colorful and greyscale
+    // stripes. Notably, in Tower Toppler the first tower should be blueish grey
+    // (blue + orange artifacting), second tower is red/orange (pink + orange
+    // artifacting), but the Broken Path is green even though the stripes are
+    // light grey. So, we use orange/blue artifacting for color, but
+    // green/magenta for grayscale. References for how it should look like:
+    // - https://www.youtube.com/watch?v=qHfC0gwkW4k
+    // - https://www.youtube.com/watch?v=VhROjEIFWd0
+    // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
+    if (abs(yuv.y) < 0.05 || abs(yuv.z) < 0.05)
+      chroma_phase = 0.0;
+    else
+      chroma_phase = PI / 3.0;
   }
 
   else if (Mode == MODE_SEGA_8BIT) {
@@ -157,24 +170,12 @@ vec3 get_yuv(vec2 uv) {
   return yuv;
 }
 
-vec3 get_signal(vec2 uv) {
+vec3 get_adjusted_yuv(vec2 uv) {
   vec3 col = get_yuv(uv);
-  float mod_phase = get_mod_phase(uv);
 
   // Atari 7800's 320 mode is weird and it still outputs 160 pixels, but can
   // toggle luma in the middle. If one half of the pixel is black, we still need
-  // to have the same chroma as in the other pixel for it. So, we take both
-  // pixels and adjust the colors based on that. We also change the phase a bit
-  // as it is different in this case. This is important so that artifact colors
-  // look correct, notably in Tower Toppler. For example, the first tower should
-  // be grey and without this we'll get green; the second tower should be orange
-  // and we'd get greenish brown, etc. Meanwhile, white stripes (Broken Path
-  // tower) is supposed to be green+magenta, not orange+blue, so we only do the
-  // shift when we actually have chroma.
-  // References for how it should look like:
-  // - https://www.youtube.com/watch?v=qHfC0gwkW4k
-  // - https://www.youtube.com/watch?v=VhROjEIFWd0
-  // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
+  // to have the same chroma as in the other pixel for it
   if (Mode == MODE_ATARI_7800) {
     float column1 = floor(uv.x * u_sourceSize.x / 2.0) * 2.0 + 0.5;
     float column2 = column1 + 1.0;
@@ -189,20 +190,22 @@ vec3 get_signal(vec2 uv) {
       col.yz = col1.yz;
     else if (has_luma2 && !has_luma1)
       col.yz = col2.yz;
-
-    if (abs(col.y) > 0.05 || abs(col.z) > 0.05)
-      mod_phase += PI / 3.0;
   }
 
-  float mod_phase2;
+  return col;
+}
+
+vec3 get_signal(vec2 uv) {
+  vec3 yuv = get_adjusted_yuv(uv);
+  float mod_phase, mod_phase2;
+
+  mod_phase = mod_phase2 = get_mod_phase(uv, yuv);
 
   if (PAL)
     mod_phase2 = alternate_phase(uv, mod_phase);
-  else
-    mod_phase2 = mod_phase;
 
   vec2 c_mod = vec2(cos(mod_phase), sin(mod_phase2));
-  float signal = dot(col, vec3(1.0, c_mod));
+  float signal = dot(yuv, vec3(1.0, c_mod));
 
   return vec3(signal, c_mod);
 }
