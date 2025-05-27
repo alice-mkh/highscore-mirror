@@ -49,10 +49,10 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
     // - https://www.youtube.com/watch?v=qHfC0gwkW4k
     // - https://www.youtube.com/watch?v=VhROjEIFWd0
     // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
-    if (abs(yuv.y) < 0.05 || abs(yuv.z) < 0.05)
-      chroma_phase = 0.0;
-    else
+    if (abs(yuv.y) > 0.05 || abs(yuv.z) > 0.05)
       chroma_phase = PI / 3.0;
+    else
+      chroma_phase = 0.0;
   }
 
   else if (Mode == MODE_SEGA_8BIT) {
