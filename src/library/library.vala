@@ -73,11 +73,12 @@ public class Highscore.Library : Object {
 
             try {
                 database.load_games (game => {
-                    if (game.needs_rescan)
+                    if (game.needs_rescan) {
                         rescan_games += game;
-
-                    games.append (game);
-                    games_table[game.uid] = game;
+                    } else {
+                        games.append (game);
+                        games_table[game.uid] = game;
+                    }
                 });
             } catch (DatabaseError e) {
                 critical ("Failed to load games from the database: %s", e.message);
@@ -85,7 +86,10 @@ public class Highscore.Library : Object {
 
             foreach (var game in rescan_games) {
                 try {
-                    rescan_game (game);
+                    var new_game = rescan_game (game);
+                    database.update_game (new_game);
+                    games.append (new_game);
+                    games_table[new_game.uid] = new_game;
                 } catch (Error e) {
                     critical ("Failed to rescan game: %s", game.title);
 
@@ -110,7 +114,7 @@ public class Highscore.Library : Object {
         this.games_table = games_table;
     }
 
-    private void rescan_game (Game game) throws Error {
+    private Game rescan_game (Game game) throws Error {
         GameParser? first_parser = null;
         Media[] media = {};
 
@@ -133,7 +137,7 @@ public class Highscore.Library : Object {
 
         new_game.populate_data_from_previous (game);
 
-        database.update_game (new_game);
+        return new_game;
     }
 
     public async void rescan (ScanProgressCallback? callback, Cancellable? cancellable = null) {
