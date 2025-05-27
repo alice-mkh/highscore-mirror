@@ -18,26 +18,6 @@ uniform bool PAL;
 
 #define PAL_PHASE_ERROR (PI / 8.0)
 
-const mat3 yiq_mat = mat3(
-  0.2989,  0.5870,  0.1140,
-  0.5959, -0.2744, -0.3216,
-  0.2115, -0.5229,  0.3114
-);
-
-vec3 rgb2yiq(vec3 rgb) {
-  return rgb * yiq_mat;
-}
-
-vec3 rotate_hue(vec3 yuv, float angle) {
-  mat3 rotate_mat = mat3(
-    1.0,  0.0,        0.0,
-    0.0, -sin(angle), cos(angle),
-    0.0,  cos(angle), sin(angle)
-  );
-
-  return yuv * rotate_mat;
-}
-
 float get_mod_phase(vec2 uv, vec3 yuv) {
   vec2 pix_no = uv * u_sourceSize.xy;
   float phase = float(u_colorburstPhase);
@@ -160,43 +140,8 @@ float alternate_phase(vec2 uv, float vPhase) {
   return vPhase + PAL_PHASE_ERROR + PI * mod(line + phase, 2.0);
 }
 
-vec3 get_yuv(vec2 uv) {
-  vec3 rgb = texture(u_source, uv).rgb;
-  vec3 yuv = rgb2yiq(rgb);
-
-  if (PAL)
-    yuv = rotate_hue(yuv, 33.0 * PI / 180.0);
-
-  return yuv;
-}
-
-vec3 get_adjusted_yuv(vec2 uv) {
-  vec3 col = get_yuv(uv);
-
-  // Atari 7800's 320 mode is weird and it still outputs 160 pixels, but can
-  // toggle luma in the middle. If one half of the pixel is black, we still need
-  // to have the same chroma as in the other pixel for it
-  if (Mode == MODE_ATARI_7800) {
-    float column1 = floor(uv.x * u_sourceSize.x / 2.0) * 2.0 + 0.5;
-    float column2 = column1 + 1.0;
-
-    vec3 col1 = get_yuv(vec2(column1 * u_sourceSize.z, uv.y));
-    vec3 col2 = get_yuv(vec2(column2 * u_sourceSize.z, uv.y));
-
-    bool has_luma1 = col1.x > 0.05;
-    bool has_luma2 = col2.x > 0.05;
-
-    if (has_luma1 && !has_luma2)
-      col.yz = col1.yz;
-    else if (has_luma2 && !has_luma1)
-      col.yz = col2.yz;
-  }
-
-  return col;
-}
-
 vec3 get_signal(vec2 uv) {
-  vec3 yuv = get_adjusted_yuv(uv);
+  vec3 yuv = texture(u_source, uv).xyz;
   float mod_phase, mod_phase2;
 
   mod_phase = mod_phase2 = get_mod_phase(uv, yuv);

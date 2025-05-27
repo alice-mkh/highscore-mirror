@@ -6,6 +6,7 @@ analog_files = [
   'crt-rgb-pal.filter',
   'rgb.filter',
   'rgb.fs',
+  'rgb2yuv.fs',
 ]
 
 ntsc_variants = {

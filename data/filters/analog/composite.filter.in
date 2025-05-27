@@ -7,9 +7,18 @@ LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Overscan=blank
 DeinterlaceAfter=Second
-Passes=4
+Passes=5
 
 [Pass 1]
+Width=100%
+Height=100%
+Filter=nearest
+Format=rgba16f
+Fragment=rgb2yuv.fs
+Uniform PAL=@pal@
+Uniform Mode=@mode@
+
+[Pass 2]
 Width=@width@
 MaxWidth=@max_width@
 Height=100%
@@ -19,7 +28,7 @@ Fragment=composite-pass1.fs
 Uniform PAL=@pal@
 Uniform Mode=@mode@
 
-[Pass 2]
+[Pass 3]
 Name=Second
 Width=50%
 Height=100%
@@ -28,11 +37,11 @@ Fragment=composite-pass2.fs
 Uniform PAL=@pal@
 Uniform Blurry=@blurry@
 
-[Pass 3]
+[Pass 4]
 Height=100%
 Filter=linear
 
-[Pass 4]
+[Pass 5]
 Filter=nearest
 Wrap=edge
 Fragment=../aann/aann.fs
