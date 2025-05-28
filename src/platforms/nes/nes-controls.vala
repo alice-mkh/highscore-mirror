@@ -104,6 +104,15 @@ public class Highscore.Nes.Controls : PlatformControls {
         gamepad_mapping.map_button (L, "toggle-mic");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad   ("dpad");
+        gamepad_mapping.map_button (SOUTH,  "b");
+        gamepad_mapping.map_button (EAST,   "a");
+        gamepad_mapping.map_button (SELECT, "select");
+        gamepad_mapping.map_button (START,  "start");
+        gamepad_mapping.map_trigger (LEFT, "toggle-mic");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
+
         add_controller (controller);
 
         // Zapper

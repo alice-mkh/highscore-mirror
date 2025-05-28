@@ -58,6 +58,16 @@ public class Highscore.GameBoyAdvance.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad   ("dpad");
+        gamepad_mapping.map_button (SOUTH,  "b");
+        gamepad_mapping.map_button (EAST,   "a");
+        gamepad_mapping.map_trigger (LEFT,  "l");
+        gamepad_mapping.map_trigger (RIGHT, "r");
+        gamepad_mapping.map_button (SELECT, "select");
+        gamepad_mapping.map_button (START,  "start");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
+
         add_controller (controller);
         default_controller = "game-boy-advance";
     }

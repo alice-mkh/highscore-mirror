@@ -34,7 +34,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         var gamepad_mapping = new PlatformGamepadMapping ();
         gamepad_mapping.map_dpad   ("joystick");
-        gamepad_mapping.map_button (EAST, "button");
+        gamepad_mapping.map_button (SOUTH, "button");
         gamepad_mapping.map_stick  (LEFT, "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
 
@@ -125,6 +125,13 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         gamepad_mapping.map_button (WEST,  "three");
         gamepad_mapping.map_stick  (LEFT,  "joystick");
         controller.default_gamepad_mapping = gamepad_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad        ("joystick");
+        gamepad_mapping.map_sega_button (C, "one");
+        gamepad_mapping.map_sega_button (B, "two");
+        gamepad_mapping.map_sega_button (A, "three");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);
 
@@ -232,6 +239,14 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         gamepad_mapping.map_button  (SELECT, "select");
         gamepad_mapping.map_button  (START,  "reset");
         global_controller.default_gamepad_mapping = gamepad_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_sega_button (X,      "tv-type");
+        gamepad_mapping.map_sega_button (Y,      "left-difficulty");
+        gamepad_mapping.map_sega_button (Z,      "right-difficulty");
+        gamepad_mapping.map_button      (SELECT, "select");
+        gamepad_mapping.map_button      (START,  "reset");
+        global_controller.add_gamepad_mapping (SEGA, gamepad_mapping);
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

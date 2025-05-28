@@ -74,6 +74,19 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
         gamepad_mapping.map_stick   (LEFT,  "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad        ("dpad");
+        gamepad_mapping.map_sega_button (A,     "a");
+        gamepad_mapping.map_sega_button (B,     "b");
+        gamepad_mapping.map_sega_button (C,     "c");
+        gamepad_mapping.map_sega_button (X,     "x");
+        gamepad_mapping.map_sega_button (Y,     "y");
+        gamepad_mapping.map_sega_button (Z,     "z");
+        gamepad_mapping.map_button      (START, "start");
+        gamepad_mapping.map_trigger     (LEFT,  "l");
+        gamepad_mapping.map_trigger     (RIGHT, "r");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
+
         add_controller (controller);
 
         controller = new PlatformController (
@@ -161,6 +174,24 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
         gamepad_mapping.map_trigger (RIGHT, "r");
         gamepad_mapping.map_stick   (LEFT,  "stick");
         controller.default_gamepad_mapping = gamepad_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad        ("stick");
+        gamepad_mapping.map_sega_button (A,     "a");
+        gamepad_mapping.map_sega_button (B,     "b");
+        gamepad_mapping.map_sega_button (C,     "c");
+        gamepad_mapping.map_sega_button (X,     "x");
+        gamepad_mapping.map_sega_button (Y,     "y");
+        gamepad_mapping.map_sega_button (Z,     "z");
+        gamepad_mapping.map_button      (START, "start");
+        gamepad_mapping.map_trigger     (LEFT,  "l");
+        gamepad_mapping.map_trigger     (RIGHT, "r");
+
+        var dpad_layer = new PlatformGamepadMapping ();
+        dpad_layer.map_dpad ("dpad");
+        gamepad_mapping.add_layer_for_button (SELECT, _("Directional Pad"), dpad_layer);
+
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);
 

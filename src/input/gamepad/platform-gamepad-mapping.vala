@@ -41,6 +41,10 @@ public class Highscore.PlatformGamepadMapping : Object {
         buttons += mapping;
     }
 
+    public void map_sega_button (GamepadType.SegaButton button, string control) {
+        map_button (button.get_button (), control);
+    }
+
     public void map_dpad (string dpad) {
         map_button (UP,    @"$dpad:up");
         map_button (DOWN,  @"$dpad:down");

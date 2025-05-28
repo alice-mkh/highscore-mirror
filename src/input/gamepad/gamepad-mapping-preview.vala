@@ -78,10 +78,17 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
 
         string[] ret = {};
 
-        if (pos == TOP_RIGHT)
-            secondary_pos = TOP_CENTER;
-        else if (pos == BOTTOM_RIGHT)
-            secondary_pos = BOTTOM_CENTER;
+        if (gamepad_type.layout_type == SEGA) {
+            if (pos == TOP_LEFT)
+                secondary_pos = TOP_CENTER;
+            else if (pos == BOTTOM_LEFT)
+                secondary_pos = BOTTOM_CENTER;
+        } else {
+            if (pos == TOP_RIGHT)
+                secondary_pos = TOP_CENTER;
+            else if (pos == BOTTOM_RIGHT)
+                secondary_pos = BOTTOM_CENTER;
+        }
 
         if (gamepad_type.select_position == pos || gamepad_type.select_position == secondary_pos)
             ret += Gamepad.Button.SELECT.get_id ();
@@ -190,12 +197,12 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
             controller = controls.get_controller (controller_type);
 
         if (global_controller != null)
-            global_mapping = global_controller.default_gamepad_mapping;
+            global_mapping = global_controller.get_gamepad_mapping (gamepad_type);
         else
             global_mapping = null;
 
         if (controller != null)
-            mapping = controller.default_gamepad_mapping;
+            mapping = controller.get_gamepad_mapping (gamepad_type);
         else
             mapping = null;
 
@@ -205,25 +212,33 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
         switch (section_type) {
             case TOP_LEFT:
                 try_add_trigger (LEFT);
-                try_add_button (L);
+                if (gamepad_type.layout_type == STANDARD)
+                    try_add_button (L);
                 break;
             case TOP_RIGHT:
                 try_add_trigger (RIGHT);
-                try_add_button (R);
+                if (gamepad_type.layout_type == STANDARD)
+                    try_add_button (R);
                 break;
             case SYSTEM_TOP_LEFT:
                 try_add_system (TOP_LEFT);
+                if (gamepad_type.layout_type == SEGA)
+                    try_add_system (TOP_CENTER);
                 break;
             case SYSTEM_TOP_RIGHT:
                 try_add_system (TOP_RIGHT);
-                try_add_system (TOP_CENTER);
+                if (gamepad_type.layout_type != SEGA)
+                    try_add_system (TOP_CENTER);
                 break;
             case SYSTEM_BOTTOM_LEFT:
                 try_add_system (BOTTOM_LEFT);
+                if (gamepad_type.layout_type == SEGA)
+                    try_add_system (BOTTOM_CENTER);
                 break;
             case SYSTEM_BOTTOM_RIGHT:
                 try_add_system (BOTTOM_RIGHT);
-                try_add_system (BOTTOM_CENTER);
+                if (gamepad_type.layout_type != SEGA)
+                    try_add_system (BOTTOM_CENTER);
                 break;
             case BACK_LEFT:
                 try_add_button (L4);
@@ -468,10 +483,24 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
         heading.label = _("Face Buttons");
         heading.visible = true;
 
-        try_add_button (NORTH);
-        try_add_button (WEST);
-        try_add_button (EAST);
-        try_add_button (SOUTH);
+        switch (gamepad_type.layout_type) {
+            case STANDARD:
+                try_add_button (NORTH);
+                try_add_button (WEST);
+                try_add_button (EAST);
+                try_add_button (SOUTH);
+                break;
+            case SEGA:
+                try_add_button (SOUTH);
+                try_add_button (EAST);
+                try_add_button (R);
+                try_add_button (WEST);
+                try_add_button (NORTH);
+                try_add_button (L);
+                break;
+            default:
+                assert_not_reached ();
+        }
     }
 
     private void try_add_trigger (Gamepad.Trigger trigger) {
@@ -625,6 +654,7 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
     public Game game { get; construct; }
     public Gamepad gamepad { get; construct; }
     public string controller_type { get; set; }
+    public GamepadType gamepad_type { get; set; }
 
     [GtkChild]
     private unowned GamepadLayoutView gamepad_view;
@@ -694,9 +724,13 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         sections += back_right_section;
         sections += pointer_section;
 
+        gamepad.bind_property (
+            "gamepad-type", this, "gamepad-type", SYNC_CREATE
+        );
+
         gamepad_view.gamepad = gamepad;
 
-        gamepad.bind_property (
+        bind_property (
             "gamepad-type", gamepad_view, "gamepad-type", SYNC_CREATE
         );
 
@@ -706,12 +740,17 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         foreach (var section in sections) {
             section.gamepad = gamepad;
 
-            gamepad.bind_property (
+            bind_property (
                 "gamepad-type", section, "gamepad-type", SYNC_CREATE
             );
         }
 
         notify["controller-type"].connect (() => {
+            update_layers ();
+            update_ui ();
+        });
+
+        notify["gamepad-type"].connect (() => {
             update_layers ();
             update_ui ();
         });
@@ -745,12 +784,12 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         PlatformGamepadMapping? mapping, global_mapping;
 
         if (global_controller != null)
-            global_mapping = global_controller.default_gamepad_mapping;
+            global_mapping = global_controller.get_gamepad_mapping (gamepad_type);
         else
             global_mapping = null;
 
         if (controller != null)
-            mapping = controller.default_gamepad_mapping;
+            mapping = controller.get_gamepad_mapping (gamepad_type);
         else
             mapping = null;
 
@@ -822,12 +861,12 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         PlatformGamepadMapping? mapping, global_mapping;
 
         if (global_controller != null)
-            global_mapping = global_controller.default_gamepad_mapping;
+            global_mapping = global_controller.get_gamepad_mapping (gamepad_type);
         else
             global_mapping = null;
 
         if (controller != null)
-            mapping = controller.default_gamepad_mapping;
+            mapping = controller.get_gamepad_mapping (gamepad_type);
         else
             mapping = null;
 

@@ -60,6 +60,20 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
         gamepad_mapping.map_stick_to_buttons (LEFT, "y1", "y3", "y4", "y2");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_button      (UP,     "x1");
+        gamepad_mapping.map_button      (RIGHT,  "x2");
+        gamepad_mapping.map_button      (DOWN,   "x3");
+        gamepad_mapping.map_button      (LEFT,   "x4");
+        gamepad_mapping.map_sega_button (A,      "b");
+        gamepad_mapping.map_sega_button (B,      "a");
+        gamepad_mapping.map_sega_button (X,      "y4");
+        gamepad_mapping.map_sega_button (Y,      "y1");
+        gamepad_mapping.map_sega_button (Z,      "y3");
+        gamepad_mapping.map_sega_button (C,      "y4");
+        gamepad_mapping.map_button      (START,  "start");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
+
         add_controller (controller);
 
         // portrait
@@ -128,6 +142,22 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
         gamepad_mapping.map_stick_to_buttons (LEFT, "y2", "y4", "y1", "y3");
         gamepad_mapping.map_stick_to_buttons (RIGHT, "x2", "x4", "x1", "x3");
         controller.default_gamepad_mapping = gamepad_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_button       (LEFT,  "y1");
+        gamepad_mapping.map_button       (UP,    "y2");
+        gamepad_mapping.map_button       (RIGHT, "y3");
+        gamepad_mapping.map_button       (DOWN,  "y4");
+        gamepad_mapping.map_button       (WEST,  "x1");
+        gamepad_mapping.map_button       (NORTH, "x2");
+        gamepad_mapping.map_button       (EAST,  "x3");
+        gamepad_mapping.map_button       (SOUTH, "x4");
+        gamepad_mapping.map_sega_button  (C,     "b");
+        gamepad_mapping.map_sega_button  (Z,     "a");
+        gamepad_mapping.map_button       (START, "start");
+        gamepad_mapping.map_stick_to_buttons (LEFT, "y2", "y4", "y1", "y3");
+        gamepad_mapping.map_stick_to_buttons (RIGHT, "x2", "x4", "x1", "x3");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);
 

@@ -29,8 +29,10 @@
 
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-a-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-b-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-c-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-x-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-y-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-z-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-triangle-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-square-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-circle-symbolic.svg</file>
@@ -89,6 +91,8 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-stick-right-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-stick-press-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-l-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-r-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-l2-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-r2-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-lt-symbolic.svg</file>
@@ -156,6 +160,7 @@
     <file>display/finalize.glsl</file>
     <file>display/prepare.glsl</file>
 
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-m30.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-micro.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-pro-2.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-sn30-pro.svg</file>

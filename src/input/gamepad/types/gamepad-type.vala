@@ -10,6 +10,34 @@ public abstract class Highscore.GamepadType : Object {
         BOTTOM_RIGHT;
     }
 
+    public enum LayoutType {
+        STANDARD,
+        SEGA
+    }
+
+    public enum SegaButton {
+        A, B, C, X, Y, Z;
+
+        public Gamepad.Button get_button () {
+            switch (this) {
+                case A:
+                    return SOUTH;
+                case B:
+                    return EAST;
+                case C:
+                    return R;
+                case X:
+                    return WEST;
+                case Y:
+                    return NORTH;
+                case Z:
+                    return L;
+                default:
+                    assert_not_reached ();
+            }
+        }
+    }
+
     public string id { get; set; }
     public string name { get; set; }
 
@@ -34,6 +62,7 @@ public abstract class Highscore.GamepadType : Object {
     public bool east_is_select { get; set; }
     public bool left_stick_above_dpad { get; set; }
     public bool right_stick_above_buttons { get; set; }
+    public LayoutType layout_type { get; set; default = STANDARD; }
     public SystemPosition select_position { get; set; default = BOTTOM_LEFT; }
     public SystemPosition start_position { get; set; default = BOTTOM_RIGHT; }
     public SystemPosition home_position { get; set; default = BOTTOM_CENTER; }
@@ -86,6 +115,10 @@ public abstract class Highscore.GamepadType : Object {
 
         if (icon_name != null)
             button_icons[button] = @"gamepad-button-$icon_name-symbolic";
+    }
+
+    protected void add_sega_button (SegaButton button, string name, string? icon_name = null) {
+        add_button (button.get_button (), name, icon_name);
     }
 
     protected void add_trigger (Gamepad.Trigger trigger, string name, string? icon_name = null) {

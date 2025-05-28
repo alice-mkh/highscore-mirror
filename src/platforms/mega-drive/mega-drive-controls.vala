@@ -48,6 +48,14 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad        ("dpad");
+        gamepad_mapping.map_sega_button (A,      "a");
+        gamepad_mapping.map_sega_button (B,      "b");
+        gamepad_mapping.map_sega_button (C,      "c");
+        gamepad_mapping.map_button      (START,  "start");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
+
         add_controller (controller);
 
         // 6-button controller
@@ -117,6 +125,18 @@ public class Highscore.MegaDrive.Controls : PlatformControls {
         gamepad_mapping.map_button (START,  "start");
         gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad        ("dpad");
+        gamepad_mapping.map_sega_button (A,      "a");
+        gamepad_mapping.map_sega_button (B,      "b");
+        gamepad_mapping.map_sega_button (C,      "c");
+        gamepad_mapping.map_sega_button (X,      "x");
+        gamepad_mapping.map_sega_button (Y,      "y");
+        gamepad_mapping.map_sega_button (Z,      "z");
+        gamepad_mapping.map_button      (SELECT, "mode");
+        gamepad_mapping.map_button      (START,  "start");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);
 

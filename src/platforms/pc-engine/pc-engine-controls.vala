@@ -110,7 +110,20 @@ public class Highscore.PcEngine.Controls : PlatformControls {
         gamepad_mapping.map_button (R,      "vi");
         gamepad_mapping.map_button (SELECT, "select");
         gamepad_mapping.map_button (START,  "run");
+        gamepad_mapping.map_stick  (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad        ("dpad");
+        gamepad_mapping.map_sega_button (C,      "i");
+        gamepad_mapping.map_sega_button (B,      "ii");
+        gamepad_mapping.map_sega_button (A,      "iii");
+        gamepad_mapping.map_sega_button (X,      "iv");
+        gamepad_mapping.map_sega_button (Y,      "v");
+        gamepad_mapping.map_sega_button (Z,      "vi");
+        gamepad_mapping.map_button      (SELECT, "select");
+        gamepad_mapping.map_button      (START,  "run");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);
 

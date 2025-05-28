@@ -13,6 +13,8 @@ public class Highscore.PlatformController : Object {
     private HashTable<string, ControlSection> control_id_to_section;
     private HashTable<int, Control> pointer_controls;
 
+    private HashTable<GamepadType.LayoutType, PlatformGamepadMapping> layout_type_mappings;
+
     public string? similar_to { get; set; default = null; }
 
     public PlatformController (string id, string name, string? icon_name = null) {
@@ -22,6 +24,10 @@ public class Highscore.PlatformController : Object {
         id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);
         control_id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);
         pointer_controls = new HashTable<int, Control> (direct_hash, direct_equal);
+
+        layout_type_mappings = new HashTable<GamepadType.LayoutType, PlatformGamepadMapping> (
+            direct_hash, direct_equal
+        );
 
         touch_overlay_name = id;
     }
@@ -85,5 +91,16 @@ public class Highscore.PlatformController : Object {
 
     public void set_for_screen (int screen_id, Control control) requires (get_control (control.id) != null) {
         pointer_controls[screen_id] = control;
+    }
+
+    public void add_gamepad_mapping (GamepadType.LayoutType layout_type, PlatformGamepadMapping mapping) {
+        layout_type_mappings[layout_type] = mapping;
+    }
+
+    public PlatformGamepadMapping get_gamepad_mapping (GamepadType gamepad_type) {
+        if (gamepad_type.layout_type in layout_type_mappings)
+            return layout_type_mappings[gamepad_type.layout_type];
+
+        return default_gamepad_mapping;
     }
 }

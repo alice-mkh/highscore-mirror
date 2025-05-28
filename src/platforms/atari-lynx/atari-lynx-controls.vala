@@ -49,6 +49,15 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joypad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad        ("joypad");
+        gamepad_mapping.map_sega_button (A,     "b");
+        gamepad_mapping.map_sega_button (B,     "a");
+        gamepad_mapping.map_trigger     (LEFT,  "option1");
+        gamepad_mapping.map_trigger     (RIGHT, "option2");
+        gamepad_mapping.map_button      (START, "pause");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
+
         add_controller (controller);
 
         // Portrait (left)
@@ -104,6 +113,15 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
         gamepad_mapping.map_stick  (LEFT,  "joypad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad        ("joypad");
+        gamepad_mapping.map_sega_button (A,     "b");
+        gamepad_mapping.map_sega_button (B,     "a");
+        gamepad_mapping.map_trigger     (LEFT,  "option1");
+        gamepad_mapping.map_trigger     (RIGHT, "option2");
+        gamepad_mapping.map_button      (START, "pause");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
+
         add_controller (controller);
 
         // Portrait (right)
@@ -158,6 +176,15 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
         gamepad_mapping.map_button (START, "pause");
         gamepad_mapping.map_stick  (LEFT,  "joypad");
         controller.default_gamepad_mapping = gamepad_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad        ("joypad");
+        gamepad_mapping.map_sega_button (A,     "b");
+        gamepad_mapping.map_sega_button (B,     "a");
+        gamepad_mapping.map_trigger     (LEFT,  "option1");
+        gamepad_mapping.map_trigger     (RIGHT, "option2");
+        gamepad_mapping.map_button      (START, "pause");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);
 

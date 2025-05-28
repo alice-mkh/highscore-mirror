@@ -71,6 +71,20 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
         gamepad_mapping.map_stick  (RIGHT,  "rdpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad        ("ldpad");
+        gamepad_mapping.map_sega_button (A,      "a");
+        gamepad_mapping.map_sega_button (X,      "b");
+        gamepad_mapping.map_sega_button (B,      "rdpad:down");
+        gamepad_mapping.map_sega_button (C,      "rdpad:right");
+        gamepad_mapping.map_sega_button (Y,      "rdpad:left");
+        gamepad_mapping.map_sega_button (Z,      "rdpad:up");
+        gamepad_mapping.map_trigger     (LEFT,   "l");
+        gamepad_mapping.map_trigger     (RIGHT,  "r");
+        gamepad_mapping.map_button      (SELECT, "select");
+        gamepad_mapping.map_button      (START,  "start");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
+
         add_controller (controller);
         default_controller = "virtual-boy";
     }

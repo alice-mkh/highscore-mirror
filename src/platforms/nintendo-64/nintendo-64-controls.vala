@@ -93,6 +93,25 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
 
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad        ("stick");
+        gamepad_mapping.map_sega_button (A, "a");
+        gamepad_mapping.map_sega_button (X, "b");
+        gamepad_mapping.map_sega_button (B, "c-down");
+        gamepad_mapping.map_sega_button (C, "c-right");
+        gamepad_mapping.map_sega_button (Y, "c-left");
+        gamepad_mapping.map_sega_button (Z, "c-up");
+        gamepad_mapping.map_trigger     (LEFT,  "z");
+        gamepad_mapping.map_trigger     (RIGHT, "r");
+        gamepad_mapping.map_button      (START, "start");
+
+        var dpad_l_layer = new PlatformGamepadMapping ();
+        dpad_l_layer.map_dpad    ("dpad");
+        dpad_l_layer.map_trigger (LEFT, "l");
+        gamepad_mapping.add_layer_for_button (SELECT, _("Control Pad and L"), dpad_l_layer);
+
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
+
         add_controller (controller);
         default_controller = "nintendo-64";
     }

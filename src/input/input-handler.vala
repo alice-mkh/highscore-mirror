@@ -101,10 +101,13 @@ public class Highscore.InputHandler : Object {
         var handler = player_handlers[player];
 
         if (handler != null) {
+            var gamepad_type = gamepad?.gamepad_type;
+
             if (type == handler.get_controller_type () &&
                 keyboard == handler.enable_keyboard &&
                 touch == handler.enable_touch &&
-                gamepad == handler.gamepad) {
+                gamepad == handler.gamepad &&
+                gamepad_type == handler.gamepad_type) {
                 return;
             }
 
@@ -157,6 +160,8 @@ public class Highscore.InputHandler : Object {
         gamepad.button_released.connect (gamepad_button_released_cb);
         gamepad.trigger_moved.connect (gamepad_trigger_moved_cb);
         gamepad.stick_moved.connect (gamepad_stick_moved_cb);
+
+        gamepad.notify["gamepad-type"].connect (gamepad_type_changed_cb);
     }
 
     private void disconnect_gamepad (Gamepad gamepad) {
@@ -164,6 +169,8 @@ public class Highscore.InputHandler : Object {
         gamepad.button_released.disconnect (gamepad_button_released_cb);
         gamepad.trigger_moved.disconnect (gamepad_trigger_moved_cb);
         gamepad.stick_moved.disconnect (gamepad_stick_moved_cb);
+
+        gamepad.notify["gamepad-type"].disconnect (gamepad_type_changed_cb);
     }
 
     private void gamepad_button_pressed_cb (Gamepad gamepad, Gamepad.Button button) {
@@ -212,6 +219,15 @@ public class Highscore.InputHandler : Object {
 
         if (handler != null)
             handler.stick_moved (stick, x, y);
+    }
+
+    private void gamepad_type_changed_cb (Object object, ParamSpec pspec) {
+        var gamepad = object as Gamepad;
+        var handler = gamepad_handlers[gamepad];
+        if (handler == null)
+            return;
+
+        refresh_player (handler.player);
     }
 
     public bool key_pressed (int keycode) {

@@ -100,6 +100,14 @@ public class Highscore.Atari7800.Controls : PlatformControls {
         gamepad_mapping.map_button (NORTH,  "reset");
         global_controller.default_gamepad_mapping = gamepad_mapping;
 
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_sega_button (X,      "reset");
+        gamepad_mapping.map_sega_button (Y,      "left-difficulty");
+        gamepad_mapping.map_sega_button (Z,      "right-difficulty");
+        gamepad_mapping.map_button      (START,  "pause");
+        gamepad_mapping.map_button      (SELECT, "select");
+        global_controller.add_gamepad_mapping (SEGA, gamepad_mapping);
+
         default_controller = "atari-7800";
     }
 

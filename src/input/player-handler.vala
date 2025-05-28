@@ -13,6 +13,7 @@ public class Highscore.PlayerHandler {
     public bool enable_pointer { get; private set; }
     public bool enable_touch { get; private set; }
     public Gamepad? gamepad { get; private set; }
+    public GamepadType? gamepad_type { get; private set; }
 
     public bool supports_rumble { get; private set; }
     public double rumble_strong { get; private set; }
@@ -98,6 +99,9 @@ public class Highscore.PlayerHandler {
         this.enable_touch = enable_touch;
         this.gamepad = gamepad;
 
+        if (gamepad != null)
+            gamepad_type = gamepad.gamepad_type;
+
         this.active_screen = -1;
 
         if (gamepad != null)
@@ -130,12 +134,14 @@ public class Highscore.PlayerHandler {
                 }
             }
 
-            var gamepad_mapping = controller.default_gamepad_mapping;
-            if (gamepad_mapping != null) {
-                try {
-                    load_gamepad_mapping (controller, gamepad_mapping, layers[0]);
-                } catch (MappingError e) {
-                    error ("Failed to load default gamepad mapping: %s", e.message);
+            if (gamepad != null) {
+                var gamepad_mapping = controller.get_gamepad_mapping (gamepad_type);
+                if (gamepad_mapping != null) {
+                    try {
+                        load_gamepad_mapping (controller, gamepad_mapping, layers[0]);
+                    } catch (MappingError e) {
+                        error ("Failed to load default gamepad mapping: %s", e.message);
+                    }
                 }
             }
 
@@ -158,12 +164,14 @@ public class Highscore.PlayerHandler {
                 }
             }
 
-            var gamepad_mapping = global_controller.default_gamepad_mapping;
-            if (gamepad_mapping != null) {
-                try {
-                    load_gamepad_mapping (global_controller, gamepad_mapping, layers[0]);
-                } catch (MappingError e) {
-                    error ("Failed to load default gamepad mapping: %s", e.message);
+            if (gamepad != null) {
+                var gamepad_mapping = global_controller.get_gamepad_mapping (gamepad_type);
+                if (gamepad_mapping != null) {
+                    try {
+                        load_gamepad_mapping (global_controller, gamepad_mapping, layers[0]);
+                    } catch (MappingError e) {
+                        error ("Failed to load default gamepad mapping: %s", e.message);
+                    }
                 }
             }
 

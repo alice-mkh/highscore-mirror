@@ -76,6 +76,21 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         gamepad_mapping.map_stick   (LEFT,   "dpad");
         controller.default_gamepad_mapping = gamepad_mapping;
 
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad    ("dpad");
+        gamepad_mapping.map_button  (SOUTH,  "x");
+        gamepad_mapping.map_button  (EAST,   "circle");
+        gamepad_mapping.map_button  (WEST,   "square");
+        gamepad_mapping.map_button  (NORTH,  "triangle");
+        gamepad_mapping.map_button  (L,      "l2");
+        gamepad_mapping.map_button  (R,      "r2");
+        gamepad_mapping.map_trigger (LEFT,   "l1");
+        gamepad_mapping.map_trigger (RIGHT,  "r1");
+        gamepad_mapping.map_button  (SELECT, "select");
+        gamepad_mapping.map_button  (START,  "start");
+        gamepad_mapping.map_stick   (LEFT,   "dpad");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
+
         add_controller (controller);
 
         controller = new PlatformController (
@@ -181,6 +196,24 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         gamepad_mapping.map_button  (SELECT, "select");
         gamepad_mapping.map_button  (START,  "start");
         controller.default_gamepad_mapping = gamepad_mapping;
+
+        gamepad_mapping = new PlatformGamepadMapping ();
+        gamepad_mapping.map_dpad    ("left-stick");
+        gamepad_mapping.map_stick   (LEFT,   "dpad");
+        gamepad_mapping.map_stick   (RIGHT,  "right-stick");
+        gamepad_mapping.map_button  (SOUTH,  "x");
+        gamepad_mapping.map_button  (EAST,   "circle");
+        gamepad_mapping.map_button  (WEST,   "square");
+        gamepad_mapping.map_button  (NORTH,  "triangle");
+        gamepad_mapping.map_button  (L,      "l2");
+        gamepad_mapping.map_button  (R,      "r2");
+        gamepad_mapping.map_trigger (LEFT,   "l1");
+        gamepad_mapping.map_trigger (RIGHT,  "r1");
+        gamepad_mapping.map_button  (L3,     "l3");
+        gamepad_mapping.map_button  (R3,     "r3");
+        gamepad_mapping.map_button  (SELECT, "select");
+        gamepad_mapping.map_button  (START,  "start");
+        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);
 
