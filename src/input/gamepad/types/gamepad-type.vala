@@ -45,6 +45,7 @@ public abstract class Highscore.GamepadType : Object {
     public bool east_is_select { get; set; }
     public bool left_stick_above_dpad { get; set; }
     public bool right_stick_above_buttons { get; set; }
+    public bool has_sticks { get; set; default = true; }
     public LayoutType layout_type { get; set; default = STANDARD; }
     public SystemPosition select_position { get; set; default = BOTTOM_LEFT; }
     public SystemPosition start_position { get; set; default = BOTTOM_RIGHT; }

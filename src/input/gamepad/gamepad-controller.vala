@@ -316,17 +316,46 @@ public class Highscore.GamepadController : Object {
             return;
 
         var data = find_player_data (gamepad);
-
         double distance = Math.sqrt (x * x + y * y);
-        if (distance < STICK_DEADZONE) {
-            data.stick_x = data.stick_y = 0;
-            data.stick_active = false;
-            return;
-        }
 
-        data.stick_x = x;
-        data.stick_y = y;
-        data.stick_active = true;
+        if (gamepad.gamepad_type.has_sticks) {
+            if (distance < STICK_DEADZONE) {
+                data.stick_x = data.stick_y = 0;
+                data.stick_active = false;
+                return;
+            }
+
+            data.stick_x = x;
+            data.stick_y = y;
+            data.stick_active = true;
+        } else {
+            if (distance < STICK_DEADZONE) {
+                data.stick_x = data.stick_y = 0;
+                data.stick_active = false;
+                return;
+            } else {
+                bool was_left = data.stick_x < 0;
+                bool was_up = data.stick_y < 0;
+
+                if (x < 0)
+                    data.stick_x = -1;
+                else
+                    data.stick_x = 1;
+
+                if (y < 0)
+                    data.stick_y = -1;
+                else
+                    data.stick_y = 1;
+
+                bool is_left = data.stick_x < 0;
+                bool is_up = data.stick_y < 0;
+
+                data.stick_active = true;
+
+                if (was_left == is_left && was_up == is_up)
+                    return;
+            }
+        }
 
         start_repeat ();
     }
@@ -368,9 +397,21 @@ public class Highscore.GamepadController : Object {
             }
 
             if (data.stick_active) {
-                stick_x += data.stick_x;
-                stick_y += data.stick_y;
-                stick_gamepads++;
+                if (data.gamepad.gamepad_type.has_sticks) {
+                    stick_x += data.stick_x;
+                    stick_y += data.stick_y;
+                    stick_gamepads++;
+                } else {
+                    if (data.stick_x < 0.0)
+                        dpad_pressed[InputDirection.LEFT] = true;
+                    else
+                        dpad_pressed[InputDirection.RIGHT] = true;
+
+                    if (data.stick_y < 0.0)
+                        dpad_pressed[InputDirection.UP] = true;
+                    else
+                        dpad_pressed[InputDirection.DOWN] = true;
+                }
             }
         }
 
@@ -388,12 +429,11 @@ public class Highscore.GamepadController : Object {
             }
         }
 
-        // Normalize to [0-1]
-        double stick_distance = (distance - STICK_DEADZONE) / (1 - STICK_DEADZONE);
-
         if (stick_direction != null) {
             navigate (stick_direction);
 
+            // Normalize to [0-1]
+            double stick_distance = (distance - STICK_DEADZONE) / (1 - STICK_DEADZONE);
             double intensity = stick_distance.clamp (0, 1);
 
             duration = (int) Math.round (Adw.lerp (

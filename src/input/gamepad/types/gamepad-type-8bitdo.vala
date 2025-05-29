@@ -86,7 +86,9 @@ public class Highscore.GamepadType8BitDo : GamepadType {
 
         add_button (HOME, _("Home"), "home");
 
-        if (model != M30 && model != MICRO) {
+        if (model == M30 || model == MICRO) {
+            has_sticks = false;
+        } else {
             add_stick (LEFT,  _("Left Stick"));
             add_stick (RIGHT, _("Right Stick"));
         }
