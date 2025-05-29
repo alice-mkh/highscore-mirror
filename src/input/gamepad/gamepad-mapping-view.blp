@@ -25,6 +25,7 @@ template $HighscoreGamepadMappingView: Adw.Bin {
       Adw.SwitchRow swap_select_cancel_row {
         title: _("Invert Navigation");
         subtitle: _("Swap select and cancel buttons");
+        visible: bind template.gamepad-type as <$HighscoreGamepadType>.can_invert_navigation;
       }
     }
 

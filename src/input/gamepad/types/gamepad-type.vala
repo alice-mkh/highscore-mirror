@@ -41,23 +41,6 @@ public abstract class Highscore.GamepadType : Object {
     public string id { get; set; }
     public string name { get; set; }
 
-    public Gamepad.Button select_button {
-        get {
-            if (east_is_select)
-                return EAST;
-            else
-                return SOUTH;
-        }
-    }
-    public Gamepad.Button cancel_button {
-        get {
-            if (east_is_select)
-                return SOUTH;
-            else
-                return EAST;
-        }
-    }
-
     public bool has_digital_triggers { get; set; }
     public bool east_is_select { get; set; }
     public bool left_stick_above_dpad { get; set; }
@@ -68,6 +51,12 @@ public abstract class Highscore.GamepadType : Object {
     public SystemPosition home_position { get; set; default = BOTTOM_CENTER; }
     public SystemPosition misc1_position { get; set; default = BOTTOM_LEFT; }
     public SystemPosition misc2_position { get; set; default = BOTTOM_RIGHT; }
+
+    public bool can_invert_navigation {
+        get {
+            return layout_type == STANDARD;
+        }
+    }
 
     private string? dpad_name;
     private string? dpad_icon;
@@ -190,6 +179,39 @@ public abstract class Highscore.GamepadType : Object {
 
     public bool get_use_triggers_for_navigation () {
         return layout_type == SEGA;
+    }
+
+    public Gamepad.Button[] get_select_buttons () {
+        switch (layout_type) {
+            case STANDARD:
+                if (east_is_select)
+                    return { EAST };
+                else
+                    return { SOUTH };
+            case SEGA:
+                return {
+                    SegaButton.A.get_button (),
+                    SegaButton.C.get_button ()
+                };
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public Gamepad.Button[] get_cancel_buttons () {
+        switch (layout_type) {
+            case STANDARD:
+                if (east_is_select)
+                    return { SOUTH };
+                else
+                    return { EAST };
+            case SEGA:
+                return {
+                    SegaButton.B.get_button ()
+                };
+            default:
+                assert_not_reached ();
+        }
     }
 
     public static int compare (GamepadType a, GamepadType b) {

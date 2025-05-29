@@ -169,23 +169,6 @@ public class Highscore.Gamepad : Object {
     public bool supports_mapping { get; private set; }
     public bool swap_select_cancel { get; set; }
 
-    public Button select_button {
-        get {
-            if (swap_select_cancel)
-                return gamepad_type.cancel_button;
-            else
-                return gamepad_type.select_button;
-        }
-    }
-    public Button cancel_button {
-        get {
-            if (swap_select_cancel)
-                return gamepad_type.select_button;
-            else
-                return gamepad_type.cancel_button;
-        }
-    }
-
     public bool connected {
         get { return device != null; }
     }
@@ -493,6 +476,20 @@ public class Highscore.Gamepad : Object {
 
     public string[] get_missing_controls () {
         return settings.get_strv ("missing-controls");
+    }
+
+    public Button[] get_select_buttons () {
+        if (gamepad_type.can_invert_navigation && swap_select_cancel)
+            return gamepad_type.get_cancel_buttons ();
+        else
+            return gamepad_type.get_select_buttons ();
+    }
+
+    public Button[] get_cancel_buttons () {
+        if (gamepad_type.can_invert_navigation && swap_select_cancel)
+            return gamepad_type.get_select_buttons ();
+        else
+            return gamepad_type.get_cancel_buttons ();
     }
 
     public uint hash () {

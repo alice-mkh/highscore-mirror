@@ -142,6 +142,42 @@ public class Highscore.GamepadController : Object {
         return false;
     }
 
+    private void update_select_button (Gamepad gamepad) {
+        bool was_pressed = get_button_pressed (SELECT);
+        bool pressed = false;
+        var data = find_player_data (gamepad);
+
+        foreach (var button in data.gamepad.get_select_buttons ()) {
+            if (gamepad.get_button_pressed (button)) {
+                pressed = true;
+                break;
+            }
+        }
+
+        data.button_pressed[Button.SELECT] = pressed;
+
+        if (was_pressed && !get_button_pressed (SELECT))
+            select ();
+    }
+
+    private void update_cancel_button (Gamepad gamepad) {
+        bool was_pressed = get_button_pressed (CANCEL);
+        bool pressed = false;
+        var data = find_player_data (gamepad);
+
+        foreach (var button in data.gamepad.get_cancel_buttons ()) {
+            if (gamepad.get_button_pressed (button)) {
+                pressed = true;
+                break;
+            }
+        }
+
+        data.button_pressed[Button.CANCEL] = pressed;
+
+        if (was_pressed && !get_button_pressed (CANCEL))
+            cancel ();
+    }
+
     private inline bool get_use_triggers (Gamepad gamepad) {
         return gamepad.gamepad_type.get_use_triggers_for_navigation ();
     }
@@ -164,15 +200,13 @@ public class Highscore.GamepadController : Object {
             }
         }
 
-        if (button == gamepad.select_button) {
-            var data = find_player_data (gamepad);
-            data.button_pressed[Button.SELECT] = true;
+        if (button in gamepad.get_select_buttons ()) {
+            update_select_button (gamepad);
             return;
         }
 
-        if (button == gamepad.cancel_button) {
-            var data = find_player_data (gamepad);
-            data.button_pressed[Button.CANCEL] = true;
+        if (button in gamepad.get_cancel_buttons ()) {
+            update_cancel_button (gamepad);
             return;
         }
 
@@ -215,21 +249,13 @@ public class Highscore.GamepadController : Object {
             }
         }
 
-        if (button == gamepad.select_button) {
-            var data = find_player_data (gamepad);
-            data.button_pressed[Button.SELECT] = false;
-
-            if (!get_button_pressed (SELECT))
-                select ();
+        if (button in gamepad.get_select_buttons ()) {
+            update_select_button (gamepad);
             return;
         }
 
-        if (button == gamepad.cancel_button) {
-            var data = find_player_data (gamepad);
-            data.button_pressed[Button.CANCEL] = false;
-
-            if (!get_button_pressed (CANCEL))
-                cancel ();
+        if (button in gamepad.get_cancel_buttons ()) {
+            update_cancel_button (gamepad);
             return;
         }
 
@@ -524,14 +550,14 @@ public class Highscore.GamepadController : Object {
         if (main_gamepad_type == null)
             return "";
 
-        return main_gamepad_type.get_button_icon_name (main_gamepad.select_button);
+        return main_gamepad_type.get_button_icon_name (main_gamepad.get_select_buttons ()[0]);
     }
 
     public string get_cancel_icon_name () {
         if (main_gamepad_type == null)
             return "";
 
-        return main_gamepad_type.get_button_icon_name (main_gamepad.cancel_button);
+        return main_gamepad_type.get_button_icon_name (main_gamepad.get_cancel_buttons ()[0]);
     }
 
     public string get_prev_page_icon_name () {
