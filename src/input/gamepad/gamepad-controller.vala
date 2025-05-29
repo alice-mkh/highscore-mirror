@@ -5,6 +5,7 @@ public class Highscore.GamepadController : Object {
     private const int REPEAT_INTERVAL_SLOW = 250;
     private const int REPEAT_INTERVAL_FAST = 50;
     private const double STICK_DEADZONE = 0.3;
+    private const double TRIGGER_THRESHOLD = 0.8;
 
     public signal void buttons_changed ();
 
@@ -25,6 +26,7 @@ public class Highscore.GamepadController : Object {
 
     public Gamepad? main_gamepad { get; private set; }
     public GamepadType? main_gamepad_type { get; private set; }
+    public bool triggers_switch_pages { get; private set; }
 
     private ulong gamepad_type_id;
     private ulong swapped_id;
@@ -140,6 +142,10 @@ public class Highscore.GamepadController : Object {
         return false;
     }
 
+    private inline bool get_use_triggers (Gamepad gamepad) {
+        return gamepad.gamepad_type.get_use_triggers_for_navigation ();
+    }
+
     private void button_pressed_cb (Gamepad gamepad, Gamepad.Button button) {
         if (!input_enabled)
             return;
@@ -176,7 +182,7 @@ public class Highscore.GamepadController : Object {
             return;
         }
 
-        if (button == L) {
+        if (button == L && !get_use_triggers (gamepad)) {
             var data = find_player_data (gamepad);
             if (!get_button_pressed (L))
                 left_page ();
@@ -184,7 +190,7 @@ public class Highscore.GamepadController : Object {
             return;
         }
 
-        if (button == R) {
+        if (button == R && !get_use_triggers (gamepad)) {
             var data = find_player_data (gamepad);
             if (!get_button_pressed (R))
                 right_page ();
@@ -236,13 +242,13 @@ public class Highscore.GamepadController : Object {
             return;
         }
 
-        if (button == L) {
+        if (button == L && !get_use_triggers (gamepad)) {
             var data = find_player_data (gamepad);
             data.button_pressed[Button.L] = false;
             return;
         }
 
-        if (button == R) {
+        if (button == R && !get_use_triggers (gamepad)) {
             var data = find_player_data (gamepad);
             data.button_pressed[Button.R] = false;
             return;
@@ -251,6 +257,31 @@ public class Highscore.GamepadController : Object {
         if (repeat_delay_cb_id > 0) {
             Source.remove (repeat_delay_cb_id);
             repeat_delay_cb_id = 0;
+        }
+    }
+
+    private void trigger_moved_cb (Gamepad gamepad, Gamepad.Trigger trigger, double value) {
+        if (!input_enabled || !get_use_triggers (gamepad))
+            return;
+
+        var data = find_player_data (gamepad);
+
+        if (trigger == LEFT) {
+            bool was_pressed = data.button_pressed[Button.L];
+
+            data.button_pressed[Button.L] = value > TRIGGER_THRESHOLD;
+
+            if (!was_pressed && data.button_pressed[Button.L])
+                left_page ();
+        }
+
+        if (trigger == RIGHT) {
+            bool was_pressed = data.button_pressed[Button.R];
+
+            data.button_pressed[Button.R] = value > TRIGGER_THRESHOLD;
+
+            if (!was_pressed && data.button_pressed[Button.R])
+                right_page ();
         }
     }
 
@@ -432,6 +463,7 @@ public class Highscore.GamepadController : Object {
         if (prev_gamepad != null) {
             prev_gamepad.button_pressed.disconnect (button_pressed_cb);
             prev_gamepad.button_released.disconnect (button_released_cb);
+            prev_gamepad.trigger_moved.disconnect (trigger_moved_cb);
             prev_gamepad.stick_moved.disconnect (stick_moved_cb);
 
             for (int i = 0; i < N_BUTTONS; i++)
@@ -443,6 +475,7 @@ public class Highscore.GamepadController : Object {
         if (gamepad != null) {
             gamepad.button_pressed.connect (button_pressed_cb);
             gamepad.button_released.connect (button_released_cb);
+            gamepad.trigger_moved.connect (trigger_moved_cb);
             gamepad.stick_moved.connect (stick_moved_cb);
         }
     }
@@ -499,5 +532,25 @@ public class Highscore.GamepadController : Object {
             return "";
 
         return main_gamepad_type.get_button_icon_name (main_gamepad.cancel_button);
+    }
+
+    public string get_prev_page_icon_name () {
+        if (main_gamepad_type == null)
+            return "";
+
+        if (main_gamepad_type.get_use_triggers_for_navigation ())
+            return main_gamepad_type.get_trigger_icon_name (LEFT);
+
+        return main_gamepad_type.get_button_icon_name (L);
+    }
+
+    public string get_next_page_icon_name () {
+        if (main_gamepad_type == null)
+            return "";
+
+        if (main_gamepad_type.get_use_triggers_for_navigation ())
+            return main_gamepad_type.get_trigger_icon_name (RIGHT);
+
+        return main_gamepad_type.get_button_icon_name (R);
     }
 }

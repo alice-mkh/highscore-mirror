@@ -188,6 +188,10 @@ public abstract class Highscore.GamepadType : Object {
         return @"gamepad-stick-$dir-symbolic";
     }
 
+    public bool get_use_triggers_for_navigation () {
+        return layout_type == SEGA;
+    }
+
     public static int compare (GamepadType a, GamepadType b) {
         return a.name.collate (b.name);
     }

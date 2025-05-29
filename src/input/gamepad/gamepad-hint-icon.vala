@@ -3,11 +3,16 @@
 public class Highscore.GamepadHintIcon : Adw.Bin {
     private Gtk.Image icon;
 
-    private Gamepad.Button _button;
-    public Gamepad.Button button {
-        get { return _button; }
+    public enum HintType {
+        PREV_PAGE,
+        NEXT_PAGE,
+    }
+
+    private HintType _hint_type;
+    public HintType hint_type {
+        get { return _hint_type; }
         set {
-            _button = value;
+            _hint_type = value;
 
             update_ui ();
         }
@@ -56,7 +61,14 @@ public class Highscore.GamepadHintIcon : Adw.Bin {
             return;
         }
 
-        icon.icon_name = controller.main_gamepad_type.get_button_icon_name (button);
+        switch (hint_type) {
+            case PREV_PAGE:
+                icon.icon_name = controller.get_prev_page_icon_name ();
+                break;
+            case NEXT_PAGE:
+                icon.icon_name = controller.get_next_page_icon_name ();
+                break;
+        }
 
         visible = true;
     }
