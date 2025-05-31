@@ -8,7 +8,7 @@
     "sources" : [
         {
             "type" : "git",
-            "url" : "https://gitlab.com/alice-m/prosystem.git",
+            "url" : "https://gitlab.com/highscore-emu/prosystem.git",
             "branch" : "highscore"
         }
     ]

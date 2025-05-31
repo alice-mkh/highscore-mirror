@@ -30,7 +30,7 @@
     "sources" : [
         {
             "type" : "git",
-            "url" : "https://github.com/alice-mkh/mgba.git",
+            "url" : "https://github.com/highscore-emu/mgba.git",
             "branch" : "highscore"
         }
     ]

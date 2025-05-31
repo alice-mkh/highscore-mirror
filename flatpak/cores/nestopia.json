@@ -8,7 +8,7 @@
     "sources" : [
         {
             "type" : "git",
-            "url" : "https://gitlab.com/alice-m/nestopia.git",
+            "url" : "https://gitlab.com/highscore-emu/nestopia.git",
             "branch" : "highscore"
         }
     ]

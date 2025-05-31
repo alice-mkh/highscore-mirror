@@ -4,7 +4,7 @@
     "sources" : [
         {
             "type" : "git",
-            "url" : "https://github.com/alice-mkh/mupen64plus-highscore.git",
+            "url" : "https://github.com/highscore-emu/mupen64plus-highscore.git",
             "branch" : "highscore"
         }
     ],
@@ -34,7 +34,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://github.com/alice-mkh/parallel-rsp",
+                    "url" : "https://github.com/highscore-emu/parallel-rsp",
                     "branch" : "highscore"
                 }
             ]
@@ -48,7 +48,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://github.com/alice-mkh/parallel-rdp",
+                    "url" : "https://github.com/highscore-emu/parallel-rdp",
                     "branch" : "highscore"
                 }
             ]

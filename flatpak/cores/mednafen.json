@@ -8,7 +8,7 @@
     "sources" : [
         {
             "type" : "git",
-            "url" : "https://github.com/alice-mkh/mednafen-highscore.git",
+            "url" : "https://github.com/highscore-emu/mednafen-highscore.git",
             "branch" : "highscore"
         }
     ]

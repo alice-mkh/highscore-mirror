@@ -9,7 +9,7 @@ fi
 pushd cores
 
 if [ ! -d 'blastem-highscore' ]; then
-  git clone https://github.com/alice-mkh/blastem-highscore
+  git clone https://github.com/highscore-emu/blastem-highscore
   cd blastem-highscore
   git remote add upstream hg::https://www.retrodev.com/repos/blastem
   git fetch upstream
@@ -18,7 +18,7 @@ if [ ! -d 'blastem-highscore' ]; then
 fi
 
 if [ ! -d 'bsnes' ]; then
-  git clone https://github.com/alice-mkh/bsnes
+  git clone https://github.com/highscore-emu/bsnes
   cd bsnes
   git remote add upstream https://github.com/bsnes-emu/bsnes
   git fetch upstream
@@ -26,15 +26,7 @@ if [ ! -d 'bsnes' ]; then
 fi
 
 if [ ! -d 'desmume' ]; then
-  git clone https://github.com/alice-mkh/desmume
-  cd desmume
-  git remote add upstream https://github.com/TASEmulators/desmume
-  git fetch upstream
-  cd ..
-fi
-
-if [ ! -d 'desmume' ]; then
-  git clone https://github.com/alice-mkh/desmume
+  git clone https://github.com/highscore-emu/desmume
   cd desmume
   git remote add upstream https://github.com/TASEmulators/desmume
   git fetch upstream
@@ -42,7 +34,7 @@ if [ ! -d 'desmume' ]; then
 fi
 
 if [ ! -d 'Gearsystem' ]; then
-  git clone https://github.com/alice-mkh/Gearsystem
+  git clone https://github.com/highscore-emu/Gearsystem
   cd Gearsystem
   git remote add upstream https://github.com/drhelius/Gearsystem
   git fetch upstream
@@ -50,11 +42,11 @@ if [ ! -d 'Gearsystem' ]; then
 fi
 
 if [ ! -d 'mednafen-highscore' ]; then
-  git clone https://github.com/alice-mkh/mednafen-highscore
+  git clone https://github.com/highscore-emu/mednafen-highscore
 fi
 
 if [ ! -d 'mgba' ]; then
-  git clone https://github.com/alice-mkh/mgba
+  git clone https://github.com/highscore-emu/mgba
   cd mgba
   git remote add upstream https://github.com/mgba-emu/mgba
   git fetch upstream
@@ -62,14 +54,14 @@ if [ ! -d 'mgba' ]; then
 fi
 
 if [ ! -d 'mupen64plus-highscore' ]; then
-  git clone https://github.com/alice-mkh/mupen64plus-highscore
+  git clone https://github.com/highscore-emu/mupen64plus-highscore
   cd mupen64plus-highscore
   ./clone-deps.sh
   cd ..
 fi
 
 if [ ! -d 'nestopia' ]; then
-  git clone https://gitlab.com/alice-m/nestopia.git
+  git clone https://gitlab.com/highscore-emu/nestopia.git
   cd nestopia
   git remote add upstream https://gitlab.com/jgemu/nestopia.git
   git fetch upstream
@@ -77,7 +69,7 @@ if [ ! -d 'nestopia' ]; then
 fi
 
 if [ ! -d 'prosystem' ]; then
-  git clone https://gitlab.com/alice-m/prosystem.git
+  git clone https://gitlab.com/highscore-emu/prosystem.git
   cd prosystem
   git remote add upstream https://gitlab.com/jgemu/prosystem.git
   git fetch upstream
@@ -85,7 +77,7 @@ if [ ! -d 'prosystem' ]; then
 fi
 
 if [ ! -d 'stella' ]; then
-  git clone https://github.com/alice-mkh/stella
+  git clone https://github.com/highscore-emu/stella
   cd stella
   git remote add upstream https://github.com/stella-emu/stella
   git fetch upstream
@@ -93,3 +85,4 @@ if [ ! -d 'stella' ]; then
 fi
 
 popd
+

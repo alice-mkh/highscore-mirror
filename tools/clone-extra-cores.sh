@@ -8,16 +8,16 @@ fi
 
 pushd cores
 
-if [ ! -d 'kronos' ]; then
-  git clone https://github.com/alice-mkh/kronos
-  cd kronos
+if [ ! -d 'Kronos' ]; then
+  git clone https://github.com/highscore-emu/Kronos
+  cd Kronos
   git remote add upstream https://github.com/FCare/Kronos
   git fetch upstream
   cd ..
 fi
 
 if [ ! -d 'melonDS' ]; then
-  git clone https://github.com/alice-mkh/melonDS
+  git clone https://github.com/highscore-emu/melonDS
   cd melonDS
   git remote add upstream https://github.com/melonDS-emu/melonDS
   git fetch upstream
