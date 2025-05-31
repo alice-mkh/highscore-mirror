@@ -389,7 +389,10 @@ public class Highscore.Application : Adw.Application {
 
     private void on_about_action () {
         var appdata = "/app/drey/Highscore/app.drey.Highscore.metainfo.xml";
-        string[] developers = { _("Alice Mikhaylenko") };
+        string[] developers = {
+            _("Alice Mikhaylenko"),
+            _("Victoria Lacroix https://www.vtrlx.ca/about/")
+        };
 
         var about = new Adw.AboutDialog.from_appdata (appdata, null) {
             version = @"$(Config.VERSION)$(Config.VERSION_SUFFIX)",
