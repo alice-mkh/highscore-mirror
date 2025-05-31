@@ -11,11 +11,22 @@ variables:
 
 flatpak:
   extends: '.flatpak'
+  stage: test
 
 flatpak-aarch64:
   extends: '.flatpak@aarch64'
   stage: test
   allow_failure: true
+  only:
+    - main
+
+flatpak-aarch64-manual:
+  extends: '.flatpak@aarch64'
+  stage: test
+  allow_failure: true
+  when: manual
+  except:
+    - main
 
 lint:
   image: "valalang/lint:latest"
