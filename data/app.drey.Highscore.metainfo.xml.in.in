@@ -5,8 +5,8 @@
   <project_license>GPL-3.0-or-later</project_license>
   <launchable type="desktop-id">@appid@.desktop</launchable>
   <project_group>GNOME</project_group>
-  <developer id="app.drey.alicem">
-    <name>Alice Mikhaylenko</name>
+  <developer id="app.drey.Highscore">
+    <name>Highscore developers</name>
   </developer>
   <update_contact>alicem@gnome.org</update_contact>
 
