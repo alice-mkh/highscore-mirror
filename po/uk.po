@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-05-29 00:58+0000\n"
-"PO-Revision-Date: 2025-05-29 15:58+0300\n"
+"POT-Creation-Date: 2025-05-31 19:46+0000\n"
+"PO-Revision-Date: 2025-06-01 21:34+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -20,7 +20,7 @@ msgstr ""
 "X-Generator: Lokalize 23.04.3\n"
 
 #: data/app.drey.Highscore.desktop.in.in:3
-#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:13
+#: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
 #: src/library/library-page.blp:114 src/main-window.blp:5
 #: src/main-window.vala:68 src/standalone-window.blp:5
 msgid "Highscore"
@@ -31,7 +31,7 @@ msgid "Retro game player"
 msgstr "Програвач застарілих ігор"
 
 #: data/app.drey.Highscore.desktop.in.in:5
-#: data/app.drey.Highscore.metainfo.xml.in.in:14
+#: data/app.drey.Highscore.metainfo.xml.in.in:13
 msgid "Play retro games"
 msgstr "Гра у давні ігри"
 
@@ -42,7 +42,7 @@ msgstr ""
 "game;videogame;video game;player;retro;гра;відеогра;відео;гравець;програвач;"
 "ретро;застарілі;"
 
-#: data/app.drey.Highscore.metainfo.xml.in.in:17
+#: data/app.drey.Highscore.metainfo.xml.in.in:16
 msgid "No description"
 msgstr "Немає опису"
 
@@ -481,7 +481,6 @@ msgid "Auto (%s)"
 msgstr "Авто (%s)"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:21
-#| msgid "8BitDo"
 msgid "8BitDo M30"
 msgstr "8BitDo M30"
 
@@ -550,14 +549,12 @@ msgstr "Z"
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:56
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:59
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:62
-#| msgid "Select"
 msgid "-Select"
 msgstr "-Select"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:57
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:60
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:63
-#| msgid "Start"
 msgid "+Start"
 msgstr "+Start"
 
@@ -615,7 +612,7 @@ msgstr "P1"
 msgid "Home"
 msgstr "Home"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:90
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:92
 #: src/input/gamepad/types/gamepad-type-sony.vala:50
 #: src/input/gamepad/types/gamepad-type-stadia.vala:32
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:24
@@ -627,7 +624,7 @@ msgstr "Home"
 msgid "Left Stick"
 msgstr "Лівий стік"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:91
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:93
 #: src/input/gamepad/types/gamepad-type-sony.vala:51
 #: src/input/gamepad/types/gamepad-type-stadia.vala:33
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:25
@@ -961,11 +958,11 @@ msgstr "Обернена навігація"
 msgid "Swap select and cancel buttons"
 msgstr "Поміняти місцями кнопки «Вибрати» і «Скасувати»"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:44
+#: src/input/gamepad/gamepad-mapping-view.blp:45
 msgid "Click on the controls to remap them"
 msgstr "Клацніть на елементі керування, щоб перепризначити його"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:54
+#: src/input/gamepad/gamepad-mapping-view.blp:55
 msgid "Connect the gamepad to remap controls"
 msgstr "З'єднайте ігровий пульт з комп'ютером, щоб перепризначити кнопки"
 
@@ -1842,7 +1839,6 @@ msgid "C Buttons"
 msgstr "Кнопки C"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:111
-#| msgid "Control Pad"
 msgid "Control Pad and L"
 msgstr "Контрольний пульт і L"
 
@@ -2854,30 +2850,34 @@ msgstr "Відкрити гру"
 msgid "_Add Files"
 msgstr "_Додати файли"
 
-#: src/application.vala:392
+#: src/application.vala:393
 msgid "Alice Mikhaylenko"
 msgstr "Еліс Михайленко"
 
-#: src/application.vala:398
+#: src/application.vala:394
+msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
+msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
+
+#: src/application.vala:401
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 
-#: src/application.vala:403
+#: src/application.vala:406
 msgid "_Chat"
 msgstr "_Обговорення"
 
-#: src/application.vala:421
+#: src/application.vala:424
 #, c-format
 msgid "%s Shader"
 msgstr "Шейдер %s"
 
-#: src/application.vala:436
+#: src/application.vala:439
 #, c-format
 msgid "By %s"
 msgstr "Автор: %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:444
+#: src/application.vala:447
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "Шейдери виправлення кольорів GBC, GBA, NDS"
 
