@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-05-29 15:20+0000\n"
-"PO-Revision-Date: 2025-05-30 08:18+0800\n"
+"POT-Creation-Date: 2025-05-31 19:46+0000\n"
+"PO-Revision-Date: 2025-06-01 08:48+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: data/app.drey.Highscore.desktop.in.in:3
-#: data/app.drey.Highscore.metainfo.xml.in.in:13 runner/main.vala:13
+#: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
 #: src/library/library-page.blp:114 src/main-window.blp:5
 #: src/main-window.vala:68 src/standalone-window.blp:5
 msgid "Highscore"
@@ -33,7 +33,7 @@ msgid "Retro game player"
 msgstr "复古游戏机"
 
 #: data/app.drey.Highscore.desktop.in.in:5
-#: data/app.drey.Highscore.metainfo.xml.in.in:14
+#: data/app.drey.Highscore.metainfo.xml.in.in:13
 msgid "Play retro games"
 msgstr "玩复古游戏"
 
@@ -42,7 +42,7 @@ msgstr "玩复古游戏"
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;videogame;video game;player;retro;游戏;视频游戏;播放器;复古;"
 
-#: data/app.drey.Highscore.metainfo.xml.in.in:17
+#: data/app.drey.Highscore.metainfo.xml.in.in:16
 msgid "No description"
 msgstr "没有描述"
 
@@ -2822,11 +2822,15 @@ msgstr "打开游戏"
 msgid "_Add Files"
 msgstr "添加文件(_A)"
 
-#: src/application.vala:392
+#: src/application.vala:393
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:398
+#: src/application.vala:394
+msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
+msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
+
+#: src/application.vala:401
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
@@ -2834,22 +2838,22 @@ msgstr ""
 "Dingzhong Chen <wsxy162@gmail.com>, 2020.\n"
 "lumingzh <lumingzh@qq.com>, 2022-2025."
 
-#: src/application.vala:403
+#: src/application.vala:406
 msgid "_Chat"
 msgstr "聊天(_C)"
 
-#: src/application.vala:421
+#: src/application.vala:424
 #, c-format
 msgid "%s Shader"
 msgstr "%s 着色器"
 
-#: src/application.vala:436
+#: src/application.vala:439
 #, c-format
 msgid "By %s"
 msgstr "作者 %s"
 
 #. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:444
+#: src/application.vala:447
 msgid "GBC, GBA, NDS Color Correction Shaders"
 msgstr "GBC、GBA、NDS 颜色校正着色器"
 
