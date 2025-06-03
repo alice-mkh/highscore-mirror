@@ -388,6 +388,7 @@ highscore_sources = [
   'widgets/media-switcher.vala',
   'widgets/progress-dialog.vala',
   'widgets/reset-switch-row.vala',
+  'widgets/scalable-image.vala',
   'widgets/starred-indicator.vala',
   'widgets/switch-icon.vala',
 
@@ -540,4 +541,3 @@ executable('highscore', highscore_sources,
   vala_args: highscore_vala_args,
   install: true,
 )
-

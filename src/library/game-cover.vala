@@ -18,8 +18,8 @@ private class Highscore.GameCover : Gtk.Widget {
             if (game != null) {
                 empty.icon_name = game.platform.icon_name;
                 stack.visible_child = empty_bin;
-                cover1.paintable = null;
-                cover2.paintable = null;
+                cover1.texture = null;
+                cover2.texture = null;
 
                 reload_cover_cb ();
 
@@ -35,8 +35,8 @@ private class Highscore.GameCover : Gtk.Widget {
     private Gtk.Stack stack;
     private Adw.Bin empty_bin;
     private Gtk.Image empty;
-    private Gtk.Image cover1;
-    private Gtk.Image cover2;
+    private ScalableImage cover1;
+    private ScalableImage cover2;
 
     private uint map_idle_id;
     private Cancellable cancellable;
@@ -60,10 +60,10 @@ private class Highscore.GameCover : Gtk.Widget {
         empty_bin.add_css_class ("empty");
         stack.add_child (empty_bin);
 
-        cover1 = new Gtk.Image ();
+        cover1 = new ScalableImage ();
         stack.add_child (cover1);
 
-        cover2 = new Gtk.Image ();
+        cover2 = new ScalableImage ();
         stack.add_child (cover2);
 
         stack.visible_child = empty_bin;
@@ -104,7 +104,7 @@ private class Highscore.GameCover : Gtk.Widget {
         } else {
             var new_cover = (stack.visible_child == cover1) ? cover2 : cover1;
 
-            new_cover.paintable = texture;
+            new_cover.texture = texture;
             stack.visible_child = new_cover;
         }
 
