@@ -23,9 +23,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="9.0860502"
-     inkscape:cx="194.584"
-     inkscape:cy="705.58712"
+     inkscape:zoom="2.3031453"
+     inkscape:cx="202.98328"
+     inkscape:cy="646.50719"
      inkscape:document-units="px"
      showgrid="true"
      units="px"
@@ -3139,7 +3139,7 @@
          style="font-variation-settings:'opsz' 32, 'wght' 800;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:none;stroke-width:0.666674;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;paint-order:normal" /></g><g
        id="g132"
        inkscape:label="tags separated by space"
-       transform="matrix(1.5,0,0,1.4999694,305,-23.763523)"
+       transform="matrix(1.5,0,0,1.4999694,59,-223.76351)"
        style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;stroke-width:0.666674"><title
          id="title34">gamepad-button-z</title><rect
          y="522.51965"
@@ -3150,7 +3150,7 @@
          style="font-variation-settings:'opsz' 32, 'wght' 800;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:none;stroke-width:0.666674;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;paint-order:normal" /><path
          id="path126"
          style="font-variation-settings:'opsz' 32, 'wght' 800;fill:#000000;stroke-width:1.33335;stroke-linecap:round"
-         d="M 90.000001 522.51973 C 85.581735 522.51973 82.000001 526.1016 82.000001 530.51987 C 82.000001 534.93813 85.581735 538.52001 90.000001 538.52001 C 94.418267 538.52001 98.000001 534.93813 98.000001 530.51987 C 98.000001 526.1016 94.418267 522.51973 90.000001 522.51973 z M 86.934896 526.63959 L 93.122396 526.63959 L 93.122396 528.0667 L 89.997396 531.86364 C 89.775174 532.12406 89.547744 532.38622 89.315105 532.65011 C 89.268639 532.70213 89.222525 532.75421 89.175782 532.80637 L 89.419271 532.80637 L 90.450521 532.80637 L 93.158855 532.80637 L 93.158855 534.40015 L 86.841146 534.40015 L 86.841146 532.97304 L 90.01823 529.16047 C 90.23698 528.90005 90.462674 528.64136 90.695313 528.38441 C 90.740838 528.33413 90.786109 528.28378 90.832032 528.23337 L 90.591146 528.23337 L 89.559896 528.23337 L 86.934896 528.23337 L 86.934896 526.63959 z " /></g><g
+         d="m 90.000001,522.51973 c -4.418266,0 -8,3.58187 -8,8.00014 0,4.41826 3.581734,8.00014 8,8.00014 4.418266,0 8,-3.58188 8,-8.00014 0,-4.41827 -3.581734,-8.00014 -8,-8.00014 z m -3.065105,4.11986 h 6.1875 v 1.42711 l -3.125,3.79694 c -0.222222,0.26042 -0.449652,0.52258 -0.682291,0.78647 -0.04647,0.052 -0.09258,0.1041 -0.139323,0.15626 h 0.243489 1.03125 2.708334 v 1.59378 h -6.317709 v -1.42711 l 3.177084,-3.81257 c 0.21875,-0.26042 0.444444,-0.51911 0.677083,-0.77606 0.04552,-0.0503 0.0908,-0.10063 0.136719,-0.15104 h -0.240886 -1.03125 -2.625 z" /></g><g
        id="g138"
        inkscape:label="tags separated by space"
        transform="matrix(1.5,0,0,1.4999734,-25,-223.76569)"
