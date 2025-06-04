@@ -69,7 +69,7 @@ public class Highscore.RumbleIndicator : Adw.Bin {
             indicator.opacity = 0;
 
             box.prepend (indicator);
-            indicators[i] = indicator;
+            indicators += indicator;
         }
 
         visible = runner.n_rumble_indicators > 0;
