@@ -10,7 +10,6 @@ void hs_main() {}
 
 #else // FRAGMENT
 
-uniform bool u_correctColors;
 uniform bool u_backlight;
 
 #define WHITE_BALANCE

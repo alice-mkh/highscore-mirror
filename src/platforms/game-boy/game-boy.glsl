@@ -10,7 +10,7 @@ void hs_main() {}
 #else // FRAGMENT
 
 uniform bool u_recolor;
-uniform bool u_correctColors;
+uniform bool u_isGBC;
 uniform bool u_isGBA;
 uniform vec3 u_palette[12];
 
@@ -89,7 +89,7 @@ vec4 hs_main(vec2 uv) {
   if (u_recolor)
     rgba = gb_apply_palette(rgba);
 
-  if (u_correctColors)
+  if (u_correctColors && (u_isGBC || u_isGBA))
     rgba = gbc_correct_color(rgba);
 
   return rgba;

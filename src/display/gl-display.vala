@@ -204,6 +204,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public string handheld_video_filter_name { get; set; }
     public bool crop_overscan { get; set; }
     public DeinterlacingMode deinterlacing { get; set; }
+    public bool color_correction { get; set; }
     public bool interframe_blending { get; set; }
 
     public bool dmabuf_changed;
@@ -224,11 +225,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings.bind_property ("handheld-video-filter", this, "handheld-video-filter-name", SYNC_CREATE);
         settings.bind_property ("crop-overscan", this, "crop-overscan", SYNC_CREATE);
         settings.bind_property ("deinterlacing", this, "deinterlacing", SYNC_CREATE);
+        settings.bind_property ("color-correction", this, "color-correction", SYNC_CREATE);
         settings.bind_property ("interframe-blending", this, "interframe-blending", SYNC_CREATE);
 
         notify["console-video-filter-name"].connect (update_filter);
         notify["handheld-video-filter-name"].connect (update_filter);
         notify["deinterlacing"].connect (queue_render);
+        notify["color-correction"].connect (queue_render);
         notify["interframe-blending"].connect (() => {
             blending_changed = true;
             queue_render ();
@@ -737,11 +740,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         ScreenLayout.Result[] layout_result
     ) {
         var overscan = get_effective_overscan ();
-        Graphene.Vec4 overscan_vec = {};
-        overscan_vec.init (
-            overscan.left, overscan.top,
-            overscan.right, overscan.bottom
-        );
 
         prepare_shader.bind ();
         prepare_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
@@ -755,12 +753,32 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         prepare_shader.set_uniform_bool ("u_flipped", flipped);
         prepare_shader.set_uniform_matrix ("u_mvp", mvp);
 
-        prepare_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
-        prepare_shader.set_uniform_int (
-            "u_overscanMode", (int) video_filter.overscan_mode
-        );
+        var category = screen_type.get_category ();
+        if (category == CONSOLE) {
+            Graphene.Vec4 overscan_vec = {};
+            overscan_vec.init (
+                overscan.left, overscan.top,
+                overscan.right, overscan.bottom
+            );
 
-        prepare_shader.set_uniform_bool ("u_interlaced", interlacing_mode != NONE);
+            prepare_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
+            prepare_shader.set_uniform_int (
+                "u_overscanMode", (int) video_filter.overscan_mode
+            );
+
+            prepare_shader.set_uniform_bool ("u_interlaced", interlacing_mode != NONE);
+
+            prepare_shader.set_uniform_bool ("u_correctColors", false);
+        } else /* HANDHELD */ {
+            prepare_shader.set_uniform_bool ("u_interlaced", false);
+            prepare_shader.set_uniform_vec4 ("u_overscan", Graphene.Vec4.zero ());
+            prepare_shader.set_uniform_int ("u_overscanMode", (int) VideoFilterOverscanMode.CLAMP);
+
+            // FIXME: Mark this in the filter itself somehow
+            bool is_lcd = settings.is_lcd_filter;
+
+            prepare_shader.set_uniform_bool ("u_correctColors", color_correction || is_lcd);
+        }
 
         for (int i = 0; i < screens.length; i++) {
             var screen = screens[i];

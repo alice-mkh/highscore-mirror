@@ -22,7 +22,6 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     public bool sgb_border { get; set; }
 
     public bool is_lcd_filter { get; set; }
-    public bool color_correction { get; set; }
 
     private GameSettings game_settings;
     private Settings platform_settings;
@@ -61,14 +60,12 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
 
         game_settings = new GameSettings (game);
         game_settings.bind_property ("is-lcd-filter", this, "is-lcd-filter", SYNC_CREATE);
-        game_settings.bind_property ("color-correction", this, "color-correction", SYNC_CREATE);
 
         platform_settings = game_settings.get_platform ();
         platform_settings.bind ("palette", this, "palette", DEFAULT);
         platform_settings.bind ("sgb-border", this, "sgb-border", GET);
 
         notify["is-lcd-filter"].connect (palette_changed);
-        notify["color-correction"].connect (() => filter_changed ());
 
         if (snapshot != null) {
             var metadata = snapshot.platform_metadata as SnapshotMetadata;
@@ -180,10 +177,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         bool is_gba = model == GAME_BOY_ADVANCE;
 
         shader.set_uniform_bool ("u_recolor", has_palettes);
-        shader.set_uniform_bool (
-            "u_correctColors",
-            (color_correction || is_lcd_filter) && (is_gbc || is_gba)
-        );
+        shader.set_uniform_bool ("u_isGBC", is_gbc);
         shader.set_uniform_bool ("u_isGBA", is_gba);
         shader.set_uniform_vec3_array ("u_palette", shader_colors);
     }

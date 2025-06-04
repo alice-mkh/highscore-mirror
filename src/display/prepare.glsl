@@ -61,6 +61,7 @@ uniform int u_overscanMode;
 uniform vec4 u_overscan;
 
 uniform bool u_interlaced;
+uniform bool u_correctColors;
 
 #define OVERSCAN_KEEP 0
 #define OVERSCAN_BLANK 1

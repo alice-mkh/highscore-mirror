@@ -48,8 +48,20 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
                 settings = new GameSettings (snapshot.manager.game);
                 settings.bind_property ("crop-overscan", this, "crop-overscan", SYNC_CREATE);
+                settings.bind_property ("color-correction", this, "color-correction", SYNC_CREATE);
+                settings.bind_property ("is-lcd-filter", this, "is-lcd-filter", SYNC_CREATE);
 
                 notify["crop-overscan"].connect (() => {
+                    platform_filter_changed = true;
+                    queue_render ();
+                });
+
+                notify["color-correction"].connect (() => {
+                    platform_filter_changed = true;
+                    queue_render ();
+                });
+
+                notify["is-lcd-filter"].connect (() => {
                     platform_filter_changed = true;
                     queue_render ();
                 });
@@ -65,6 +77,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     private GameSettings settings;
 
     public bool crop_overscan { get; set; }
+    public bool color_correction { get; set; }
+    public bool is_lcd_filter { get; set; }
 
     private bool platform_filter_changed;
     private bool platform_filter_recreated;
@@ -257,13 +271,27 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             source_size.init (texture.width, texture.height);
             platform_shader.set_uniform_vec2 ("u_sourceSize", source_size);
 
-            Graphene.Vec4 overscan_vec = {};
-            overscan_vec.init (
-                overscan.left, overscan.top,
-                overscan.right, overscan.bottom
-            );
-            platform_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
-            platform_shader.set_uniform_int ("u_overscanMode", 2); // CLAMP
+            var category = screen_set.get_screen_type (snapshot.region).get_category ();
+            if (category == CONSOLE) {
+                Graphene.Vec4 overscan_vec = {};
+                overscan_vec.init (
+                    overscan.left, overscan.top,
+                    overscan.right, overscan.bottom
+                );
+                platform_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
+
+                platform_shader.set_uniform_bool ("u_correctColors", false);
+            } else /* HANDHELD */ {
+                platform_shader.set_uniform_bool ("u_interlaced", false);
+                platform_shader.set_uniform_vec4 ("u_overscan", Graphene.Vec4.zero ());
+
+                // FIXME: Mark this in the filter itself somehow
+                bool is_lcd = settings.is_lcd_filter;
+
+                platform_shader.set_uniform_bool ("u_correctColors", color_correction || is_lcd);
+            }
+
+            platform_shader.set_uniform_int ("u_overscanMode", (int) VideoFilterOverscanMode.CLAMP);
 
             for (int i = 0; i < screens.length; i++) {
                 var screen = screens[i];
