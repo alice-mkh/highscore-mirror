@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-05-31 19:46+0000\n"
-"PO-Revision-Date: 2025-06-01 08:48+0800\n"
+"POT-Creation-Date: 2025-06-04 01:32+0000\n"
+"PO-Revision-Date: 2025-06-04 09:55+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -1476,62 +1476,62 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:150
 msgid "Brown"
 msgstr "棕色"
 
 #. UP
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:151
 msgid "Blue"
 msgstr "蓝色"
 
 #. LEFT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:162
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:152
 msgid "Pale Yellow"
 msgstr "浅黄"
 
 #. DOWN
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:163
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:153
 msgid "Green"
 msgstr "绿色"
 
 #. RIGHT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:164
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:154
 msgid "Red"
 msgstr "红色"
 
 #. UP_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:165
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:155
 msgid "Dark Blue"
 msgstr "深蓝"
 
 #. LEFT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:166
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:156
 msgid "Orange"
 msgstr "橙色"
 
 #. DOWN_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:167
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:157
 msgid "Dark Green"
 msgstr "深绿"
 
 #. RIGHT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:168
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:158
 msgid "Dark Brown"
 msgstr "深棕"
 
 #. UP_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:169
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:159
 msgid "Gray"
 msgstr "灰色"
 
 #. LEFT_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:170
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
 msgid "Yellow"
 msgstr "黄色"
 
 #. DOWN_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:171
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
 msgid "Reverse"
 msgstr "反向"
 
@@ -2308,8 +2308,8 @@ msgid "General"
 msgstr "常规"
 
 #: src/preferences/preferences-dialog.blp:52
-#: src/properties/properties-preferences-page.vala:115
-#: src/properties/properties-preferences-page.vala:118
+#: src/properties/properties-preferences-page.vala:126
+#: src/properties/properties-preferences-page.vala:129
 msgid "Video"
 msgstr "视频"
 
@@ -2453,18 +2453,23 @@ msgstr "剪裁过扫描"
 msgid "Handheld"
 msgstr "掌机"
 
-#: src/preferences/preferences-video-page.blp:78
-#: src/properties/properties-preferences-page.blp:120
+#: src/preferences/preferences-video-page.blp:77
+#: src/properties/properties-preferences-page.blp:119
+msgid "Color Correction"
+msgstr "色彩校正"
+
+#: src/preferences/preferences-video-page.blp:84
+#: src/properties/properties-preferences-page.blp:128
 msgid "Accessibility"
 msgstr "无障碍"
 
-#: src/preferences/preferences-video-page.blp:81
-#: src/properties/properties-preferences-page.blp:123
+#: src/preferences/preferences-video-page.blp:87
+#: src/properties/properties-preferences-page.blp:131
 msgid "_Blend Frames"
 msgstr "混合帧(_B)"
 
-#: src/preferences/preferences-video-page.blp:83
-#: src/properties/properties-preferences-page.blp:125
+#: src/preferences/preferences-video-page.blp:89
+#: src/properties/properties-preferences-page.blp:133
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "模拟屏幕重影以减少闪烁"
 
@@ -2542,7 +2547,7 @@ msgstr "主机视频"
 msgid "Handheld Video"
 msgstr "掌机视频"
 
-#: src/properties/properties-preferences-page.vala:45
+#: src/properties/properties-preferences-page.vala:46
 #, c-format
 msgid "Change preferences for %s"
 msgstr "更改 %s 的首选项"
@@ -2675,43 +2680,43 @@ msgid "Blend"
 msgstr "混合"
 
 #: src/video-filter/deinterlacing-mode.vala:83
-#: src/video-filter/video-filter-model.vala:32
+#: src/video-filter/video-filter-model.vala:43
 msgid "Use Default"
 msgstr "使用默认值"
 
-#: src/video-filter/video-filter-model.vala:34
+#: src/video-filter/video-filter-model.vala:45
 msgid "Anti-Aliased"
 msgstr "抗锯齿"
 
-#: src/video-filter/video-filter-model.vala:35
+#: src/video-filter/video-filter-model.vala:46
 msgid "Sharp"
 msgstr "锐利"
 
-#: src/video-filter/video-filter-model.vala:36
+#: src/video-filter/video-filter-model.vala:47
 msgid "Blurry"
 msgstr "模糊"
 
-#: src/video-filter/video-filter-model.vala:37
+#: src/video-filter/video-filter-model.vala:48
 msgid "Smooth"
 msgstr "平滑"
 
-#: src/video-filter/video-filter-model.vala:40
+#: src/video-filter/video-filter-model.vala:51
 msgid "LCD"
 msgstr "LCD"
 
-#: src/video-filter/video-filter-model.vala:43
+#: src/video-filter/video-filter-model.vala:54
 msgid "NTSC / PAL (Composite)"
 msgstr "NTSC / PAL（合成）"
 
-#: src/video-filter/video-filter-model.vala:44
+#: src/video-filter/video-filter-model.vala:55
 msgid "NTSC / PAL (RGB)"
 msgstr "NTSC / PAL（RGB）"
 
-#: src/video-filter/video-filter-model.vala:45
+#: src/video-filter/video-filter-model.vala:56
 msgid "CRT (Composite)"
 msgstr "CRT（合成）"
 
-#: src/video-filter/video-filter-model.vala:46
+#: src/video-filter/video-filter-model.vala:57
 msgid "CRT (RGB)"
 msgstr "CRT（RGB）"
 
@@ -3685,9 +3690,6 @@ msgstr "游戏已添加"
 #~ msgctxt "shortcut window"
 #~ msgid "Go back"
 #~ msgstr "返回"
-
-#~ msgid "Collection"
-#~ msgstr "游戏集"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Search"
