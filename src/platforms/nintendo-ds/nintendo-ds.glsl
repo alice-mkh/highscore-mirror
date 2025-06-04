@@ -10,6 +10,7 @@ void hs_main() {}
 
 #else // FRAGMENT
 
+uniform bool u_correctColors;
 uniform bool u_dsPhatColors;
 
 #define WHITE_BALANCE
@@ -63,7 +64,12 @@ vec4 ds_correct_color(vec4 rgba) {
 }
 
 vec4 hs_main(vec2 uv) {
-  return ds_correct_color(texture(u_source, uv));
+  vec4 color = texture(u_source, uv);
+
+  if (u_correctColors)
+    return ds_correct_color(color);
+
+  return color;
 }
 
 #endif

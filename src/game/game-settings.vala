@@ -103,6 +103,20 @@ public class Highscore.GameSettings : Object {
         }
     }
 
+    public bool color_correction {
+        get {
+            if (color_correction_modified)
+                return game_settings.get_boolean ("color-correction");
+
+            return settings.get_boolean ("color-correction");
+        }
+        set {
+            game_settings.set_boolean ("color-correction", value);
+        }
+    }
+
+    public bool color_correction_modified { get; private set; }
+
     public bool interframe_blending {
         get {
             if (interframe_blending_modified)
@@ -150,6 +164,7 @@ public class Highscore.GameSettings : Object {
         settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
         settings.changed["crop-overscan"].connect (update_crop_overscan);
         settings.changed["deinterlacing"].connect (update_deinterlacing);
+        settings.changed["color-correction"].connect (update_color_correction);
         settings.changed["interframe-blending"].connect (update_interframe_blending);
 
         game_settings.changed["load-state-on-startup"].connect (update_load_state_on_startup);
@@ -157,6 +172,7 @@ public class Highscore.GameSettings : Object {
         game_settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
         game_settings.changed["crop-overscan"].connect (update_crop_overscan);
         game_settings.changed["deinterlacing"].connect (update_deinterlacing);
+        game_settings.changed["color-correction"].connect (update_color_correction);
         game_settings.changed["interframe-blending"].connect (update_interframe_blending);
 
         update_load_state_on_startup ();
@@ -164,6 +180,7 @@ public class Highscore.GameSettings : Object {
         update_handheld_video_filter ();
         update_crop_overscan ();
         update_deinterlacing ();
+        update_color_correction ();
         update_interframe_blending ();
     }
 
@@ -221,6 +238,12 @@ public class Highscore.GameSettings : Object {
         notify_property ("deinterlacing");
     }
 
+    private void update_color_correction () {
+        color_correction_modified = game_settings.get_user_value ("color-correction") != null;
+
+        notify_property ("color-correction");
+    }
+
     private void update_interframe_blending () {
         interframe_blending_modified = game_settings.get_user_value ("interframe-blending") != null;
 
@@ -233,6 +256,10 @@ public class Highscore.GameSettings : Object {
 
     public void reset_crop_overscan () {
         game_settings.reset ("crop-overscan");
+    }
+
+    public void reset_color_correction () {
+        game_settings.reset ("color-correction");
     }
 
     public void reset_interframe_blending () {

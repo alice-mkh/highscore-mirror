@@ -22,6 +22,9 @@
     <key name="deinterlacing" enum="app.drey.Highscore.game.deinterlacing-mode">
       <default>'default'</default>
     </key>
+    <key name="color-correction" type="b">
+      <default>false</default>
+    </key>
     <key name="interframe-blending" type="b">
       <default>false</default>
     </key>

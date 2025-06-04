@@ -9,12 +9,6 @@ namespace Highscore.GameBoy {
         uint8 shuffle_flags;
 
         public int[] get_colors () {
-            var colors = get_raw_colors ();
-
-            return correct_gbc_colors (colors);
-        }
-
-        public int[] get_raw_colors () {
             assert (entry <= MAX_GBC_ENTRY);
             assert (shuffle_flags <= MAX_GBC_FLAGS);
 
@@ -65,10 +59,6 @@ namespace Highscore.GameBoy {
 
         public int[] get_colors () {
             return get_palette ().get_colors ();
-        }
-
-        public int[] get_raw_colors () {
-            return get_palette ().get_raw_colors ();
         }
 
         public string get_id () {
@@ -172,38 +162,4 @@ namespace Highscore.GameBoy {
     };
 
     public const ManualGbcPalette DEFAULT_GBC_PALETTE = RIGHT_A;
-
-    // Adapted from https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gbc-color.slang
-    // Authors: hunterk, Pokefan531
-    // License: Public domain
-    private int[] correct_gbc_colors (int[] colors) {
-        const float LIGHTEN_INTENSITY = 0.5f;
-        const float TARGET_GAMMA = 2.2f;
-        const float DISPLAY_GAMMA = 2.2f;
-        const float LUM = 0.93f;
-
-        Graphene.Matrix color_matrix = {};
-        color_matrix.init_from_float ({
-             0.80f,  0.135f, 0.195f, 0.0f, // red
-             0.275f, 0.64f,  0.155f, 0.0f, // green
-            -0.075f, 0.225f, 0.65f,  0.0f, // blue
-             0.0f,   0.0f,   0.0f,   0.0f, // alpha
-        });
-
-        int[] ret = {};
-
-        foreach (int color in colors) {
-            var screen = ColorUtils.rgb_to_vec3 (color);
-
-            screen = VectorUtils.pow3 (screen, TARGET_GAMMA - LIGHTEN_INTENSITY);
-            screen = screen.scale (LUM);
-            screen = VectorUtils.clamp3 (screen, 0.0f, 1.0f);
-            screen = color_matrix.transform_vec3 (screen);
-            screen = VectorUtils.pow3 (screen, 1.0f / DISPLAY_GAMMA);
-
-            ret += ColorUtils.vec3_to_rgb (screen);
-        }
-
-        return ret;
-    }
 }

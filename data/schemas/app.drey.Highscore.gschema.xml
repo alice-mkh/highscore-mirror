@@ -33,6 +33,9 @@
     <key name="deinterlacing" enum="app.drey.Highscore.deinterlacing-mode">
       <default>'blend'</default>
     </key>
+    <key name="color-correction" type="b">
+      <default>false</default>
+    </key>
     <key name="interframe-blending" type="b">
       <default>false</default>
     </key>

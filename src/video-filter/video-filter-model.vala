@@ -7,9 +7,20 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
         public string id { get; set; }
         public string name { get; set; }
         public bool supports_deinterlacing { get; set; }
+        public bool supports_color_correction { get; set; }
 
-        public Item (string id, string name, bool supports_deinterlacing = true) {
-            Object (id: id, name: name, supports_deinterlacing: supports_deinterlacing);
+        public Item (
+            string id,
+            string name,
+            bool supports_deinterlacing = true,
+            bool supports_color_correction = true
+        ) {
+            Object (
+                id: id,
+                name: name,
+                supports_deinterlacing: supports_deinterlacing,
+                supports_color_correction: supports_color_correction
+            );
         }
     }
 
@@ -37,7 +48,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
         data.append (new Item ("smooth",      _("Smooth")));
 
         if (category == HANDHELD)
-            data.append (new Item ("lcd", _("LCD")));
+            data.append (new Item ("lcd", _("LCD"), true, false));
 
         if (category == CONSOLE) {
             data.append (new Item ("composite",     _("NTSC / PAL (Composite)")));

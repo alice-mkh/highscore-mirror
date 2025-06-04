@@ -25,12 +25,13 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     public bool load_state_on_startup_modified { get; set; }
 
     public string console_video_filter { get; set; }
-    public string handheld_video_filter { get; set; }
-
     public string deinterlacing { get; set; }
-
     public bool crop_overscan { get; set; }
     public bool crop_overscan_modified { get; set; }
+
+    public string handheld_video_filter { get; set; }
+    public bool color_correction { get; set; }
+    public bool color_correction_modified { get; set; }
 
     public bool interframe_blending { get; set; }
     public bool interframe_blending_modified { get; set; }
@@ -62,11 +63,6 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         );
 
         game_settings.bind_property (
-            "local-handheld-video-filter", this,
-            "handheld-video-filter", SYNC_CREATE | BIDIRECTIONAL
-        );
-
-        game_settings.bind_property (
             "local-deinterlacing", this,
             "deinterlacing", SYNC_CREATE | BIDIRECTIONAL
         );
@@ -79,6 +75,21 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         game_settings.bind_property (
             "crop-overscan-modified", this,
             "crop-overscan-modified", SYNC_CREATE
+        );
+
+        game_settings.bind_property (
+            "local-handheld-video-filter", this,
+            "handheld-video-filter", SYNC_CREATE | BIDIRECTIONAL
+        );
+
+        game_settings.bind_property (
+            "color-correction", this,
+            "color-correction", SYNC_CREATE | BIDIRECTIONAL
+        );
+
+        game_settings.bind_property (
+            "color-correction-modified", this,
+            "color-correction-modified", SYNC_CREATE
         );
 
         game_settings.bind_property (
@@ -128,6 +139,11 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     [GtkCallback]
     private void reset_crop_overscan () {
         game_settings.reset_crop_overscan ();
+    }
+
+    [GtkCallback]
+    private void reset_color_correction () {
+        game_settings.reset_color_correction ();
     }
 
     [GtkCallback]

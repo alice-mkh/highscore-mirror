@@ -9,7 +9,10 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public bool show_bottom_screen { get; set; }
     public bool flipped { get; set; }
     public bool ds_phat_colors { get; set; }
+    public bool is_lcd_filter { get; set; }
+    public bool color_correction { get; set; }
 
+    private GameSettings game_settings;
     private Settings settings;
 
     construct {
@@ -21,7 +24,11 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
 
         update_layout (false);
 
-        settings = new GameSettings (game).get_platform ();
+        game_settings = new GameSettings (game);
+        game_settings.bind_property ("is-lcd-filter", this, "is-lcd-filter", SYNC_CREATE);
+        game_settings.bind_property ("color-correction", this, "color-correction", SYNC_CREATE);
+
+        settings = game_settings.get_platform ();
 
         LayoutMode.bind_settings (
             settings, "layout-mode", this, "layout-mode", GET
@@ -31,6 +38,9 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", GET);
         settings.bind ("flipped",            this, "flipped",            GET);
         settings.bind ("ds-phat-colors",     this, "ds-phat-colors",     GET);
+
+        notify["is-lcd-filter"].connect (() => filter_changed ());
+        notify["color-correction"].connect (() => filter_changed ());
     }
 
     private void update_layout (bool animate) {
@@ -87,6 +97,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     }
 
     public override void setup_filter (GLShader shader, int screen_id) {
+        shader.set_uniform_bool ("u_correctColors", is_lcd_filter || color_correction);
         shader.set_uniform_bool ("u_dsPhatColors", ds_phat_colors);
     }
 

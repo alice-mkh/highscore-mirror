@@ -72,6 +72,12 @@ template $HighscorePreferencesVideoPage: $HighscorePreferencesPage {
             }
           };
         }
+
+        Adw.SwitchRow {
+          title: _("Color Correction");
+          active: bind template.color-correction bidirectional;
+          sensitive: bind handheld_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.supports-color-correction;
+        }
       }
 
       Adw.PreferencesGroup {
