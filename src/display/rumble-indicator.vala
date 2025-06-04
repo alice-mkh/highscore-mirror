@@ -68,7 +68,7 @@ public class Highscore.RumbleIndicator : Adw.Bin {
 
             indicator.opacity = 0;
 
-            box.append (indicator);
+            box.prepend (indicator);
             indicators[i] = indicator;
         }
 
