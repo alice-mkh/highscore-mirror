@@ -60,8 +60,7 @@ public class Highscore.LCDScreenType : ScreenType {
         WONDERSWAN,
 
         // Color
-        RGB,
-        BGR,
+        ATARI_LYNX,
         GAME_BOY_COLOR,
         GAME_BOY_ADVANCE,
         GAME_BOY_ADVANCE_BACKLIT,
@@ -93,10 +92,9 @@ public class Highscore.LCDScreenType : ScreenType {
                 return "lcd-neo-geo-pocket";
             case WONDERSWAN:
                 return "lcd-wonderswan";
-            case RGB:
-                return "lcd-rgb";
-            case BGR:
-                return "lcd-bgr";
+
+            case ATARI_LYNX:
+                return "lcd-atari-lynx";
             case GAME_BOY_COLOR:
                 return "lcd-game-boy-color";
             case GAME_BOY_ADVANCE:
