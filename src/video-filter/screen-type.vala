@@ -65,6 +65,7 @@ public class Highscore.LCDScreenType : ScreenType {
         GAME_BOY_COLOR,
         GAME_BOY_ADVANCE,
         GAME_BOY_ADVANCE_BACKLIT,
+        GAME_GEAR,
         NEO_GEO_POCKET_COLOR,
         NINTENDO_DS;
     }
@@ -101,6 +102,8 @@ public class Highscore.LCDScreenType : ScreenType {
                 return "lcd-game-boy-advance";
             case GAME_BOY_ADVANCE_BACKLIT:
                 return "lcd-game-boy-advance-backlit";
+            case GAME_GEAR:
+                return "lcd-game-gear";
             case NEO_GEO_POCKET_COLOR:
                 return "lcd-neo-geo-pocket-color";
             case NINTENDO_DS:

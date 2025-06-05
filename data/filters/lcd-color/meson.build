@@ -1,6 +1,8 @@
 lcd_color_files = [
   'lcd-grid-v2.fs',
   'lcd-grid-v2.vs',
+  'lcd-vertical-blend.fs',
+  'lcd-game-gear.filter',
 ]
 
 lcd_color_variants = {

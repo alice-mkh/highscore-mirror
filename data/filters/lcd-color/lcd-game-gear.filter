@@ -1,0 +1,37 @@
+[Metadata]
+Name=LCD (Game Gear)
+Internal=true
+InternalName=LCD Grid v2
+Authors=cgwg;
+License=GPL-2.0-or-later
+Sources=https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/lcd-cgwg/lcd-grid-v2.slang;
+HistoryFrames=15
+Passes=3
+
+[Pass 1]
+Width=100%
+Height=100%
+Filter=nearest
+Fragment=../shared/response-time/response-time.fs
+Uniform ResponseTime=0.333
+
+[Pass 2]
+Width=100%
+Height=145px
+Wrap=border
+Filter=nearest
+Fragment=lcd-vertical-blend.fs
+
+[Pass 3]
+Filter=nearest
+Vertex=lcd-grid-v2.vs
+Fragment=lcd-grid-v2.fs
+Uniform RedSubpixel=vec3(1.0, 0.0, 0.0)
+Uniform GreenSubpixel=vec3(0.0, 1.0, 0.0)
+Uniform BlueSubpixel=vec3(0.0, 0.0, 1.0)
+Uniform Gain=1.0
+Uniform Gamma=2.6
+Uniform OutGamma=2.2
+Uniform BlackLevel=0.0
+Uniform Ambient=0.0
+Uniform BGR=false

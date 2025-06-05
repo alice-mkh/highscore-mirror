@@ -200,6 +200,7 @@
     <file>platforms/game-boy/game-boy.glsl</file>
     <file preprocess="xml-stripblanks">platforms/game-boy-advance/game-boy-advance-properties.ui</file>
     <file>platforms/game-boy-advance/game-boy-advance.glsl</file>
+    <file>platforms/game-gear/game-gear.glsl</file>
     <file preprocess="xml-stripblanks">platforms/master-system/master-system-properties.ui</file>
     <file>platforms/neo-geo-pocket/neo-geo-pocket.glsl</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-64/nintendo-64-properties.ui</file>
