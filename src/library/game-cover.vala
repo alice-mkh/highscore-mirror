@@ -21,6 +21,8 @@ private class Highscore.GameCover : Gtk.Widget {
                 cover1.texture = null;
                 cover2.texture = null;
 
+                notify_property ("is-empty");
+
                 reload_cover_cb ();
 
                 game.cover_changed.connect (reload_cover_cb);
@@ -28,6 +30,10 @@ private class Highscore.GameCover : Gtk.Widget {
                 cancellable.cancel ();
             }
         }
+    }
+
+    public bool is_empty {
+        get { return stack.visible_child == empty_bin; }
     }
 
     public bool width_for_height { get; set; }
@@ -107,6 +113,8 @@ private class Highscore.GameCover : Gtk.Widget {
             new_cover.texture = texture;
             stack.visible_child = new_cover;
         }
+
+        notify_property ("is-empty");
 
         has_cover = true;
     }
