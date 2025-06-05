@@ -33,9 +33,9 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
     public override void setup_filter (GLShader shader, int screen_id) {
         var metadata = game.metadata as Metadata;
 
+        shader.set_uniform_bool ("u_isColor", metadata.color);
         shader.set_uniform_bool (
-            "u_monochromeColors",
-            !metadata.color && mode != DISPLAY && is_lcd_filter
+            "u_monochromeColors", mode != DISPLAY && is_lcd_filter
         );
     }
 
@@ -43,7 +43,7 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
         var metadata = game.metadata as Metadata;
 
         if (metadata.color)
-            return new LCDScreenType (RGB);
+            return new LCDScreenType (WONDERSWAN_COLOR);
 
         return new LCDScreenType (WONDERSWAN);
     }

@@ -443,8 +443,7 @@ public class Highscore.Application : Adw.Application {
         }
 
         about.add_credit_section (
-            // Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-            _("GBC, GBA, NDS Color Correction Shaders"),
+            _("Color Correction Shaders"),
             { "hunterk", "Pokefan531" }
         );
 

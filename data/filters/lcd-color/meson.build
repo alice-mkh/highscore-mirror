@@ -14,6 +14,7 @@ lcd_color_variants = {
   'game-boy-advance-backlit': [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Game Boy Advance SP, Backlit' ],
   'neo-geo-pocket-color':     [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Neo Geo Pocket Color' ],
   'nintendo-ds':              [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '2.2', 'false', 'Nintendo DS' ],
+  'wonderswan-color':         [ '0.333', '1.0',  '1.0',  '1.0',  '1.0', '1.6', 'false', 'WonderSwan Color' ],
 
   # Generic fallbacks
   'rgb':                      [ '0.333', '0.75', '0.75', '0.75', '1.5', '2.2', 'false', 'RGB' ],

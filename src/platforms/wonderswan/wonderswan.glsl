@@ -1,9 +1,14 @@
+// Author of the color correction function: hunterk, Pokefan531
+// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gbc-color.slang
+// License: Public domain
+
 #ifdef VERTEX
 
 void hs_main() {}
 
 #else // FRAGMENT
 
+uniform bool u_isColor;
 uniform bool u_monochromeColors;
 
 #define MinInputLuminance 0.0
@@ -12,6 +17,29 @@ uniform bool u_monochromeColors;
 #define OutputGamma 1.0
 #define BackgroundColor vec3(0.43529411764705883, 0.5333333333333333, 0.41568627450980394)
 #define ForegroundColor vec3(0.13333333333333333, 0.13725490196078433, 0.10588235294117647)
+
+#define LIGHTEN_INTENSITY 0.0
+#define TARGET_GAMMA 2.2
+#define DISPLAY_GAMMA 2.2
+
+vec4 ws_correct_color(vec4 rgba) {
+  mat4 profile = mat4(
+      0.80,  0.135, 0.195, 0.0, //red
+      0.275, 0.64,  0.155, 0.0, //green
+     -0.075, 0.225, 0.65,  0.0, //blue
+      0.0,   0.0,   0.0,   0.93 //alpha
+  );
+
+  // bring out our stored luminance value
+  float lum = profile[3].w;
+
+  vec4 screen = pow(rgba, vec4(TARGET_GAMMA - LIGHTEN_INTENSITY)).rgba;
+
+  screen = clamp(screen * lum, 0.0, 1.0);
+  screen = profile * screen;
+
+  return pow(screen, vec4(1.0 / DISPLAY_GAMMA));
+}
 
 vec4 apply_monochrome_colors(vec3 color) {
   float luminance = 0.299 * color.r + 0.587 * color.g + 0.114 * color.b;
@@ -30,8 +58,11 @@ vec4 apply_monochrome_colors(vec3 color) {
 vec4 hs_main(vec2 uv) {
   vec4 color = texture(u_source, uv);
 
-  if (u_monochromeColors)
+  if (!u_isColor && u_monochromeColors)
     return apply_monochrome_colors(color.rgb);
+
+  if (u_isColor && u_correctColors)
+    return ws_correct_color(color);
 
   return color;
 }

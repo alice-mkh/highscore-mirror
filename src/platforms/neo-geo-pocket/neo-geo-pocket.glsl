@@ -1,6 +1,5 @@
-// Shader that replicates the LCD dynamics from a Game Boy Advance
-// Author: hunterk, Pokefan531
-// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gba-color.slang
+// Author of the color correction function: hunterk, Pokefan531
+// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gbc-color.slang
 // License: Public domain
 
 #ifdef VERTEX

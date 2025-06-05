@@ -67,7 +67,8 @@ public class Highscore.LCDScreenType : ScreenType {
         GAME_BOY_ADVANCE_BACKLIT,
         GAME_GEAR,
         NEO_GEO_POCKET_COLOR,
-        NINTENDO_DS;
+        NINTENDO_DS,
+        WONDERSWAN_COLOR,
     }
 
     public Variant variant { get; construct; }
@@ -108,6 +109,8 @@ public class Highscore.LCDScreenType : ScreenType {
                 return "lcd-neo-geo-pocket-color";
             case NINTENDO_DS:
                 return "lcd-nintendo-ds";
+            case WONDERSWAN_COLOR:
+                return "lcd-wonderswan-color";
             default:
                 assert_not_reached ();
         }
