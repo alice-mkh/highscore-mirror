@@ -22,11 +22,17 @@ library-grid-item {
 
 starred-indicator {
   margin: 6px;
-  color: white;
   --star-border-color: rgb(0 0 0 / var(--dim-opacity));
 }
 
 starred-indicator > image {
+  transition-property: -gtk-icon-shadow, color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+starred-indicator.high-visibility > image {
+  color: white;
   -gtk-icon-shadow: 0 1px 1px var(--star-border-color),
                     0 -1px 1px var(--star-border-color),
                     1px 0 1px var(--star-border-color),
@@ -43,7 +49,7 @@ game-cover {
 
   transition-property: outline, outline-width, outline-offset, outline-color;
   transition-duration: 100ms;
-  animation-timing-function: ease-in-out;
+  transition-timing-function: ease-out;
 
   outline: 0 solid transparent;
   outline-offset: 2px;

@@ -2,6 +2,7 @@
 
 public class Highscore.StarredIndicator : Gtk.Widget {
     public bool revealed { get; set; }
+    public bool high_visibility { get; set; }
 
     private Gtk.Image icon;
 
@@ -38,6 +39,13 @@ public class Highscore.StarredIndicator : Gtk.Widget {
                 animation.easing = EASE_OUT;
 
             animation.play ();
+        });
+
+        notify["high-visibility"].connect (() => {
+            if (high_visibility)
+                add_css_class ("high-visibility");
+            else
+                remove_css_class ("high-visibility");
         });
     }
 

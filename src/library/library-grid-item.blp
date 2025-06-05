@@ -9,7 +9,7 @@ template $HighscoreLibraryGridItem: $HighscoreContextMenuBin {
     spacing: 6;
 
     Overlay {
-      child: $HighscoreGameCover {
+      child: $HighscoreGameCover cover {
         game: bind template.game;
       };
 
@@ -18,6 +18,7 @@ template $HighscoreLibraryGridItem: $HighscoreContextMenuBin {
         revealed: bind template.game as <$HighscoreGame>.starred;
         halign: end;
         valign: start;
+        high-visibility: bind cover.is-empty inverted;
       }
     }
 
