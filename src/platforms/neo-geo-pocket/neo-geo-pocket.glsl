@@ -12,7 +12,7 @@ void hs_main() {}
 uniform bool u_isColor;
 uniform bool u_monochromeColors;
 
-#define TARGET_GAMMA 1.6
+#define TARGET_GAMMA 2.2
 #define DISPLAY_GAMMA 2.2
 
 #define MinInputLuminance 0.066666667
