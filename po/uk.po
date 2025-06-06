@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-05-31 19:46+0000\n"
-"PO-Revision-Date: 2025-06-01 21:34+0300\n"
+"POT-Creation-Date: 2025-06-05 16:16+0000\n"
+"PO-Revision-Date: 2025-06-06 15:51+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -253,7 +253,7 @@ msgid "_Screenshot"
 msgstr "З_німок вікна"
 
 #: src/display/display-page.blp:323 src/display/display-page.blp:370
-#: src/library/library-grid-item.blp:73
+#: src/library/library-grid-item.blp:74
 msgid "_Properties"
 msgstr "В_ластивості"
 
@@ -1040,23 +1040,23 @@ msgstr "Не вдалося пересунути «%s» до смітника: %
 msgid "Failed to unstar '%s': %s"
 msgstr "Не вдалося скасувати зірочки «%s»: %s"
 
-#: src/library/library-grid-item.blp:41
+#: src/library/library-grid-item.blp:42
 msgid "_Open in New Window"
 msgstr "_Відкрити у новому вікні"
 
-#: src/library/library-grid-item.blp:48
+#: src/library/library-grid-item.blp:49
 msgid "_Star"
 msgstr "П_означити зірочками"
 
-#: src/library/library-grid-item.blp:54
+#: src/library/library-grid-item.blp:55
 msgid "_Unstar"
 msgstr "_Скасувати зірочки"
 
-#: src/library/library-grid-item.blp:60
+#: src/library/library-grid-item.blp:61
 msgid "_Remove from Recent"
 msgstr "Ви_лучити із нещодавніх"
 
-#: src/library/library-grid-item.blp:66
+#: src/library/library-grid-item.blp:67
 msgid "_Move to Trash"
 msgstr "П_ересунути до смітника"
 
@@ -1495,62 +1495,62 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:150
 msgid "Brown"
 msgstr "Коричневий"
 
 #. UP
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:151
 msgid "Blue"
 msgstr "Синій"
 
 #. LEFT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:162
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:152
 msgid "Pale Yellow"
 msgstr "Блідо-жовтий"
 
 #. DOWN
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:163
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:153
 msgid "Green"
 msgstr "Зелений"
 
 #. RIGHT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:164
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:154
 msgid "Red"
 msgstr "Червоний"
 
 #. UP_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:165
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:155
 msgid "Dark Blue"
 msgstr "Темно-синій"
 
 #. LEFT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:166
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:156
 msgid "Orange"
 msgstr "Помаранчевий"
 
 #. DOWN_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:167
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:157
 msgid "Dark Green"
 msgstr "Темно-зелений"
 
 #. RIGHT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:168
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:158
 msgid "Dark Brown"
 msgstr "Темно-коричневий"
 
 #. UP_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:169
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:159
 msgid "Gray"
 msgstr "Сірий"
 
 #. LEFT_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:170
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
 msgid "Yellow"
 msgstr "Жовтий"
 
 #. DOWN_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:171
+#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
 msgid "Reverse"
 msgstr "Інверсія"
 
@@ -2334,8 +2334,8 @@ msgid "General"
 msgstr "Загальні"
 
 #: src/preferences/preferences-dialog.blp:52
-#: src/properties/properties-preferences-page.vala:115
-#: src/properties/properties-preferences-page.vala:118
+#: src/properties/properties-preferences-page.vala:126
+#: src/properties/properties-preferences-page.vala:129
 msgid "Video"
 msgstr "Відео"
 
@@ -2479,18 +2479,24 @@ msgstr "Обрізати поля"
 msgid "Handheld"
 msgstr "Кишеньковий пристрій"
 
-#: src/preferences/preferences-video-page.blp:78
-#: src/properties/properties-preferences-page.blp:120
+#: src/preferences/preferences-video-page.blp:77
+#: src/properties/properties-preferences-page.blp:119
+#| msgid "Collection"
+msgid "Color Correction"
+msgstr "Виправлення кольорів"
+
+#: src/preferences/preferences-video-page.blp:84
+#: src/properties/properties-preferences-page.blp:128
 msgid "Accessibility"
 msgstr "Доступність"
 
-#: src/preferences/preferences-video-page.blp:81
-#: src/properties/properties-preferences-page.blp:123
+#: src/preferences/preferences-video-page.blp:87
+#: src/properties/properties-preferences-page.blp:131
 msgid "_Blend Frames"
 msgstr "З_мішати кадри"
 
-#: src/preferences/preferences-video-page.blp:83
-#: src/properties/properties-preferences-page.blp:125
+#: src/preferences/preferences-video-page.blp:89
+#: src/properties/properties-preferences-page.blp:133
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Імітувати подвоєння зображення для зменшення блимання"
 
@@ -2568,7 +2574,7 @@ msgstr "Консольне відео"
 msgid "Handheld Video"
 msgstr "Відео кишенькового пристрою"
 
-#: src/properties/properties-preferences-page.vala:45
+#: src/properties/properties-preferences-page.vala:46
 #, c-format
 msgid "Change preferences for %s"
 msgstr "Змінити налаштування для %s"
@@ -2701,43 +2707,43 @@ msgid "Blend"
 msgstr "Накладення"
 
 #: src/video-filter/deinterlacing-mode.vala:83
-#: src/video-filter/video-filter-model.vala:32
+#: src/video-filter/video-filter-model.vala:43
 msgid "Use Default"
 msgstr "Використати типові"
 
-#: src/video-filter/video-filter-model.vala:34
+#: src/video-filter/video-filter-model.vala:45
 msgid "Anti-Aliased"
 msgstr "Згладжування"
 
-#: src/video-filter/video-filter-model.vala:35
+#: src/video-filter/video-filter-model.vala:46
 msgid "Sharp"
 msgstr "Різкість"
 
-#: src/video-filter/video-filter-model.vala:36
+#: src/video-filter/video-filter-model.vala:47
 msgid "Blurry"
 msgstr "Розмитість"
 
-#: src/video-filter/video-filter-model.vala:37
+#: src/video-filter/video-filter-model.vala:48
 msgid "Smooth"
 msgstr "Згладжування"
 
-#: src/video-filter/video-filter-model.vala:40
+#: src/video-filter/video-filter-model.vala:51
 msgid "LCD"
 msgstr "LCD"
 
-#: src/video-filter/video-filter-model.vala:43
+#: src/video-filter/video-filter-model.vala:54
 msgid "NTSC / PAL (Composite)"
 msgstr "NTSC / PAL (композитний)"
 
-#: src/video-filter/video-filter-model.vala:44
+#: src/video-filter/video-filter-model.vala:55
 msgid "NTSC / PAL (RGB)"
 msgstr "NTSC / PAL (RGB)"
 
-#: src/video-filter/video-filter-model.vala:45
+#: src/video-filter/video-filter-model.vala:56
 msgid "CRT (Composite)"
 msgstr "CRT (композитний)"
 
-#: src/video-filter/video-filter-model.vala:46
+#: src/video-filter/video-filter-model.vala:57
 msgid "CRT (RGB)"
 msgstr "CRT (RGB)"
 
@@ -2876,10 +2882,10 @@ msgstr "Шейдер %s"
 msgid "By %s"
 msgstr "Автор: %s"
 
-#. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:447
-msgid "GBC, GBA, NDS Color Correction Shaders"
-msgstr "Шейдери виправлення кольорів GBC, GBA, NDS"
+#: src/application.vala:446
+#| msgid "GBC, GBA, NDS Color Correction Shaders"
+msgid "Color Correction Shaders"
+msgstr "Шейдери виправлення кольорів"
 
 #: src/standalone-window.vala:147
 #, c-format
@@ -3847,9 +3853,6 @@ msgstr "Додано гру"
 #~ msgctxt "shortcut window"
 #~ msgid "Go back"
 #~ msgstr "Повернутися"
-
-#~ msgid "Collection"
-#~ msgstr "Збірка"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Search"
