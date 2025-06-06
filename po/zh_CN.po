@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-06-04 01:32+0000\n"
-"PO-Revision-Date: 2025-06-04 09:55+0800\n"
+"POT-Creation-Date: 2025-06-05 16:16+0000\n"
+"PO-Revision-Date: 2025-06-06 09:27+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -253,7 +253,7 @@ msgid "_Screenshot"
 msgstr "截图(_S)"
 
 #: src/display/display-page.blp:323 src/display/display-page.blp:370
-#: src/library/library-grid-item.blp:73
+#: src/library/library-grid-item.blp:74
 msgid "_Properties"
 msgstr "属性(_P)"
 
@@ -1040,23 +1040,23 @@ msgstr "将“%s”移至回收站失败：%s"
 msgid "Failed to unstar '%s': %s"
 msgstr "取消收藏“%s”失败：%s"
 
-#: src/library/library-grid-item.blp:41
+#: src/library/library-grid-item.blp:42
 msgid "_Open in New Window"
 msgstr "在新窗口中打开(_O)"
 
-#: src/library/library-grid-item.blp:48
+#: src/library/library-grid-item.blp:49
 msgid "_Star"
 msgstr "收藏(_S)"
 
-#: src/library/library-grid-item.blp:54
+#: src/library/library-grid-item.blp:55
 msgid "_Unstar"
 msgstr "取消收藏(_U)"
 
-#: src/library/library-grid-item.blp:60
+#: src/library/library-grid-item.blp:61
 msgid "_Remove from Recent"
 msgstr "从最近列表移除(_R)"
 
-#: src/library/library-grid-item.blp:66
+#: src/library/library-grid-item.blp:67
 msgid "_Move to Trash"
 msgstr "移至回收站(_M)"
 
@@ -2857,10 +2857,9 @@ msgstr "%s 着色器"
 msgid "By %s"
 msgstr "作者 %s"
 
-#. Translators: Game Boy Color, Game Boy Advance, Nintendo DS
-#: src/application.vala:447
-msgid "GBC, GBA, NDS Color Correction Shaders"
-msgstr "GBC、GBA、NDS 颜色校正着色器"
+#: src/application.vala:446
+msgid "Color Correction Shaders"
+msgstr "色彩校正着色器"
 
 #: src/standalone-window.vala:147
 #, c-format
@@ -2870,6 +2869,9 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "GBC, GBA, NDS Color Correction Shaders"
+#~ msgstr "GBC、GBA、NDS 颜色校正着色器"
 
 #~ msgid "Cross"
 #~ msgstr "交叉"
