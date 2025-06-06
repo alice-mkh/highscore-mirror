@@ -17,7 +17,10 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         notify["bottom-screen-left"].connect (() => update_layout (true));
         notify["show-bottom-screen"].connect (() => update_layout (true));
         notify["flipped"].connect (() => update_layout (true));
-        notify["ds-phat-colors"].connect (() => filter_changed ());
+        notify["ds-phat-colors"].connect (() => {
+            filter_changed ();
+            screen_type_changed ();
+        });
 
         update_layout (false);
 
@@ -91,6 +94,9 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     }
 
     public override ScreenType get_screen_type (Hs.Region region) {
-        return new LCDScreenType (NINTENDO_DS);
+        if (ds_phat_colors)
+            return new LCDScreenType (NINTENDO_DS);
+        else
+            return new LCDScreenType (NINTENDO_DS_LITE);
     }
 }

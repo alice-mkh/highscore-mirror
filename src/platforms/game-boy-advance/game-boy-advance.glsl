@@ -1,7 +1,7 @@
 // Shader that replicates the LCD dynamics from a Game Boy Advance
 // Author: hunterk, Pokefan531
-// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/sp101-color.slang (backlit colors)
-// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gba-color.slang (non-backlit colors)
+// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/sp101-color.slang (AGS101 colors)
+// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gba-color.slang (original colors)
 // License: Public domain
 
 #ifdef VERTEX
@@ -14,8 +14,8 @@ uniform bool u_backlight;
 
 #define WHITE_BALANCE
 
-#define TARGET_GAMMA 2.2
-#define DISPLAY_GAMMA 2.2
+#define TARGET_GAMMA 2.0
+#define DISPLAY_GAMMA 2.0
 
 vec4 gba_correct_color(vec4 rgba) {
   float darken_intensity;

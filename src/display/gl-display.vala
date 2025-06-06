@@ -777,7 +777,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             // FIXME: Mark this in the filter itself somehow
             bool is_lcd = settings.is_lcd_filter;
 
-            prepare_shader.set_uniform_bool ("u_correctColors", color_correction || is_lcd);
+            prepare_shader.set_uniform_bool ("u_correctColors", color_correction && !is_lcd);
         }
 
         for (int i = 0; i < screens.length; i++) {

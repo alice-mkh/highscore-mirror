@@ -1,13 +1,13 @@
-uniform float Gain;         // 1.0
-uniform float Gamma;        // 3.0
-uniform float OutGamma;     // 2.2
 uniform float BlackLevel;   // 0.05
 uniform float Ambient;      // 0.0
-uniform bool BGR;           // false
 
+in float gamma;
+in float outGamma;
+in float gain;
+in float bgr;
 in mat3 colorMatrix;
 
-#define fetch_offset(coord) (pow(vec3(Gain) * get_texel(coord).rgb + vec3(BlackLevel), vec3(Gamma)) + vec3(Ambient))
+#define fetch_offset(coord) (pow(vec3(gain) * get_texel(coord).rgb + vec3(BlackLevel), vec3(gamma)) + vec3(Ambient))
 
 vec4 get_texel(vec2 coord)
 {
@@ -71,7 +71,7 @@ vec4 hs_main()
                 intsmear(subpix-3.0, rsubpix, 1.5, coeffs_x),
                 intsmear(subpix-4.0, rsubpix, 1.5, coeffs_x));
 
-    if (BGR) {
+    if (bgr > 0.5) {
         lcol.rgb = lcol.bgr;
         rcol.rgb = rcol.bgr;
     }
@@ -91,5 +91,5 @@ vec4 hs_main()
 
     averageColor *= colorMatrix;
 
-    return vec4(pow(averageColor, vec3(1.0/OutGamma)),1.0);
+    return vec4(pow(averageColor, vec3(1.0/outGamma)),1.0);
 }

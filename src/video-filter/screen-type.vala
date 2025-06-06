@@ -67,6 +67,7 @@ public class Highscore.LCDScreenType : ScreenType {
         GAME_GEAR,
         NEO_GEO_POCKET_COLOR,
         NINTENDO_DS,
+        NINTENDO_DS_LITE,
         WONDERSWAN_COLOR,
     }
 
@@ -100,13 +101,15 @@ public class Highscore.LCDScreenType : ScreenType {
             case GAME_BOY_ADVANCE:
                 return "lcd-game-boy-advance";
             case GAME_BOY_ADVANCE_BACKLIT:
-                return "lcd-game-boy-advance-backlit";
+                return "lcd-game-boy-advance-ags101";
             case GAME_GEAR:
                 return "lcd-game-gear";
             case NEO_GEO_POCKET_COLOR:
                 return "lcd-neo-geo-pocket-color";
             case NINTENDO_DS:
                 return "lcd-nintendo-ds";
+            case NINTENDO_DS_LITE:
+                return "lcd-nintendo-ds-lite";
             case WONDERSWAN_COLOR:
                 return "lcd-wonderswan-color";
             default:
