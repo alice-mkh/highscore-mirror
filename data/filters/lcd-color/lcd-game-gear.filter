@@ -6,7 +6,7 @@ Authors=cgwg;
 License=GPL-2.0-or-later
 Sources=https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/lcd-cgwg/lcd-grid-v2.slang;
 HistoryFrames=15
-Passes=3
+Passes=5
 
 [Pass 1]
 Width=100%
@@ -16,6 +16,7 @@ Fragment=../shared/response-time/response-time.fs
 Uniform ResponseTime=0.333
 
 [Pass 2]
+Name=Ref
 Width=100%
 Height=145px
 Wrap=border
@@ -23,6 +24,22 @@ Filter=nearest
 Fragment=lcd-vertical-blend.fs
 
 [Pass 3]
+Name=Horizontal
+Width=fill
+Height=2px
+Filter=nearest
+Format=rgba16f
+Fragment=lcd-grid-v2-horiz.fs
+
+[Pass 4]
+Name=Vertical
+Width=1px
+Height=fill
+Filter=nearest
+Format=rgba16f
+Fragment=lcd-grid-v2-vert.fs
+
+[Pass 5]
 Filter=nearest
 Vertex=lcd-grid-v2.vs
 Fragment=lcd-grid-v2.fs

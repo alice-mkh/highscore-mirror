@@ -1,4 +1,6 @@
 lcd_color_files = [
+  'lcd-grid-v2-horiz.fs',
+  'lcd-grid-v2-vert.fs',
   'lcd-grid-v2.fs',
   'lcd-grid-v2.vs',
   'lcd-vertical-blend.fs',
