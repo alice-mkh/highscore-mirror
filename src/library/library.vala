@@ -373,7 +373,7 @@ public class Highscore.Library : Object {
         if (!parent.query_exists ())
             parent.make_directory_with_parents ();
 
-        yield file.copy_async (override_file, OVERWRITE);
+        yield file.copy_async (override_file, OVERWRITE | TARGET_DEFAULT_PERMS);
         yield invalidate_cover_cache (game);
     }
 
