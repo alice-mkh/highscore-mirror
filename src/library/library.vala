@@ -333,6 +333,8 @@ public class Highscore.Library : Object {
 
     public async void invalidate_cover_cache (Game game) throws Error {
         var cache_dir = LibraryUtils.get_cover_cache_dir ();
+        if (!cache_dir.query_exists ())
+            return;
 
         var enumerator = yield cache_dir.enumerate_children_async (
             FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
