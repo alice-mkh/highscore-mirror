@@ -466,7 +466,7 @@ public class Highscore.Library : Object {
             var rom_name = media.file.get_basename ();
             var dest = FileUtils.get_file_with_unique_name (dest_dir, rom_name);
 
-            yield media.file.copy_async (dest, NONE);
+            yield media.file.copy_async (dest, TARGET_DEFAULT_PERMS);
 
             if (media.extra_paths != null) {
                 extra_paths = {};
@@ -475,7 +475,7 @@ public class Highscore.Library : Object {
                     var extra_file = File.new_for_path (extra_path);
                     var extra_dest = dest_dir.get_child (extra_file.get_basename ());
 
-                    yield extra_file.copy_async (extra_dest, NONE);
+                    yield extra_file.copy_async (extra_dest, TARGET_DEFAULT_PERMS);
 
                     extra_paths += extra_dest.get_path ();
                 }
@@ -507,7 +507,7 @@ public class Highscore.Library : Object {
                 imported_media[0].file, cover_extension
             );
 
-            yield game.cover.copy_async (dest, NONE);
+            yield game.cover.copy_async (dest, TARGET_DEFAULT_PERMS);
         }
 
         var imported_game = new Game (
