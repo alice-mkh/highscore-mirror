@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-06-07 02:19+0000\n"
-"PO-Revision-Date: 2025-06-08 00:57+0200\n"
+"POT-Creation-Date: 2025-06-08 14:30+0000\n"
+"PO-Revision-Date: 2025-06-08 18:58+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -2262,17 +2262,17 @@ msgstr "Posnetki Visokega rezultata"
 msgid "Creating Snapshot Backup"
 msgstr "Ustvarjanje varnostne kopije posnetka"
 
-#: src/preferences/preferences-backup-restore-page.vala:100
-#: src/preferences/preferences-backup-restore-page.vala:296
+#: src/preferences/preferences-backup-restore-page.vala:101
+#: src/preferences/preferences-backup-restore-page.vala:325
 #, c-format
 msgid "Backup failed: %s"
 msgstr "Varnostno kopiranje ni uspelo: %s"
 
-#: src/preferences/preferences-backup-restore-page.vala:149
+#: src/preferences/preferences-backup-restore-page.vala:150
 msgid "Replace Existing Snapshots?"
 msgstr "Ali želite zamenjati obstoječe posnetke?"
 
-#: src/preferences/preferences-backup-restore-page.vala:150
+#: src/preferences/preferences-backup-restore-page.vala:151
 msgid ""
 "Restoring a backup will delete all existing snapshots and cannot be undone. "
 "Continue anyway?"
@@ -2280,37 +2280,50 @@ msgstr ""
 "Če obnovite varnostno kopijo, boste izbrisali vse obstoječe posnetke in tega "
 "ni mogoče razveljaviti. Ali želite vseeno nadaljevati?"
 
-#: src/preferences/preferences-backup-restore-page.vala:153
+#: src/preferences/preferences-backup-restore-page.vala:154
 msgid "_Keep Existing Snapshots"
 msgstr "_Ohrani obstoječe posnetke"
 
-#: src/preferences/preferences-backup-restore-page.vala:154
+#: src/preferences/preferences-backup-restore-page.vala:155
 msgid "_Replace Snapshots"
 msgstr "_Zamenjaj posnetke"
 
-#: src/preferences/preferences-backup-restore-page.vala:230
+#: src/preferences/preferences-backup-restore-page.vala:231
 msgid "Restoring Snapshot Backup"
 msgstr "Obnavljanje varnostne kopije posnetkov"
 
-#: src/preferences/preferences-backup-restore-page.vala:243
-#: src/preferences/preferences-backup-restore-page.vala:359
+#: src/preferences/preferences-backup-restore-page.vala:244
+#: src/preferences/preferences-backup-restore-page.vala:388
 #, c-format
 msgid "Restore failed: %s"
 msgstr "Obnovitev ni uspela: %s"
 
-#: src/preferences/preferences-backup-restore-page.vala:257
+#: src/preferences/preferences-backup-restore-page.vala:258
 msgid "No firmware to back up"
 msgstr "Ni vdelane programske opreme za varnostno kopiranje"
 
-#: src/preferences/preferences-backup-restore-page.vala:262
+#: src/preferences/preferences-backup-restore-page.vala:263
 msgid "Highscore Firmware"
 msgstr "Vdelana programska oprema Visokega rezultata"
 
-#: src/preferences/preferences-backup-restore-page.vala:272
+#: src/preferences/preferences-backup-restore-page.vala:273
 msgid "Creating Firmware Backup"
 msgstr "Ustvarjanje varnostne kopije vdelane programske opreme"
 
-#: src/preferences/preferences-backup-restore-page.vala:313
+#: src/preferences/preferences-backup-restore-page.vala:296
+#, c-format
+msgid "Failed to show in Files: %s"
+msgstr "Prikaz v Datotekah je spodletel: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:302
+msgid "Backup Created"
+msgstr "Varnostna kopija je ustvarjena"
+
+#: src/preferences/preferences-backup-restore-page.vala:303
+msgid "Show in Files"
+msgstr "Pokaži v Datotekah"
+
+#: src/preferences/preferences-backup-restore-page.vala:342
 msgid "Extracting Firmware Backup"
 msgstr "Ekstrahiranje varnostne kopije vdelane programske opreme"
 
