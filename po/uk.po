@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-06-05 16:16+0000\n"
-"PO-Revision-Date: 2025-06-06 15:51+0300\n"
+"POT-Creation-Date: 2025-06-08 14:30+0000\n"
+"PO-Revision-Date: 2025-06-08 17:35+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -1030,12 +1030,12 @@ msgstr "Не вистачає таких носіїв: %s"
 msgid "Unsupported format"
 msgstr "Непідтримуваний формат"
 
-#: src/library/library.vala:713
+#: src/library/library.vala:715
 #, c-format
 msgid "Failed to move '%s' to trash: %s"
 msgstr "Не вдалося пересунути «%s» до смітника: %s"
 
-#: src/library/library.vala:728
+#: src/library/library.vala:730
 #, c-format
 msgid "Failed to unstar '%s': %s"
 msgstr "Не вдалося скасувати зірочки «%s»: %s"
@@ -2267,17 +2267,17 @@ msgstr "Знімки Highscore"
 msgid "Creating Snapshot Backup"
 msgstr "Створення знімка — резервної копії"
 
-#: src/preferences/preferences-backup-restore-page.vala:100
-#: src/preferences/preferences-backup-restore-page.vala:296
+#: src/preferences/preferences-backup-restore-page.vala:101
+#: src/preferences/preferences-backup-restore-page.vala:325
 #, c-format
 msgid "Backup failed: %s"
 msgstr "Помилка резервного копіювання: %s"
 
-#: src/preferences/preferences-backup-restore-page.vala:149
+#: src/preferences/preferences-backup-restore-page.vala:150
 msgid "Replace Existing Snapshots?"
 msgstr "Замінити наявні знімки?"
 
-#: src/preferences/preferences-backup-restore-page.vala:150
+#: src/preferences/preferences-backup-restore-page.vala:151
 msgid ""
 "Restoring a backup will delete all existing snapshots and cannot be undone. "
 "Continue anyway?"
@@ -2285,37 +2285,53 @@ msgstr ""
 "Відновлення резервної копії призведе до вилучення усіх наявних знімків. Його "
 "не можна буде скасувати. Продовжити попри це?"
 
-#: src/preferences/preferences-backup-restore-page.vala:153
+#: src/preferences/preferences-backup-restore-page.vala:154
 msgid "_Keep Existing Snapshots"
 msgstr "З_берегти наявні знімки"
 
-#: src/preferences/preferences-backup-restore-page.vala:154
+#: src/preferences/preferences-backup-restore-page.vala:155
 msgid "_Replace Snapshots"
 msgstr "З_амінити знімки"
 
-#: src/preferences/preferences-backup-restore-page.vala:230
+#: src/preferences/preferences-backup-restore-page.vala:231
 msgid "Restoring Snapshot Backup"
 msgstr "Відновлення знімка — резервної копії"
 
-#: src/preferences/preferences-backup-restore-page.vala:243
-#: src/preferences/preferences-backup-restore-page.vala:359
+#: src/preferences/preferences-backup-restore-page.vala:244
+#: src/preferences/preferences-backup-restore-page.vala:388
 #, c-format
 msgid "Restore failed: %s"
 msgstr "Не вдалося відновити: %s"
 
-#: src/preferences/preferences-backup-restore-page.vala:257
+#: src/preferences/preferences-backup-restore-page.vala:258
 msgid "No firmware to back up"
 msgstr "Немає мікропрограми для резервного копіювання"
 
-#: src/preferences/preferences-backup-restore-page.vala:262
+#: src/preferences/preferences-backup-restore-page.vala:263
 msgid "Highscore Firmware"
 msgstr "Мікропрограма Highscore"
 
-#: src/preferences/preferences-backup-restore-page.vala:272
+#: src/preferences/preferences-backup-restore-page.vala:273
 msgid "Creating Firmware Backup"
 msgstr "Створення резервної копії мікропрограми"
 
-#: src/preferences/preferences-backup-restore-page.vala:313
+#: src/preferences/preferences-backup-restore-page.vala:296
+#, c-format
+#| msgid "Failed to open Files: %s"
+msgid "Failed to show in Files: %s"
+msgstr "Не вдалося показати у «Файлах»: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:302
+#| msgid "Backup & Restore"
+msgid "Backup Created"
+msgstr "Створено резервну копію"
+
+#: src/preferences/preferences-backup-restore-page.vala:303
+#| msgid "Click to show in Files"
+msgid "Show in Files"
+msgstr "Показати у «Файлах»"
+
+#: src/preferences/preferences-backup-restore-page.vala:342
 msgid "Extracting Firmware Backup"
 msgstr "Видобування резервної копії мікропрограми"
 
@@ -2481,7 +2497,6 @@ msgstr "Кишеньковий пристрій"
 
 #: src/preferences/preferences-video-page.blp:77
 #: src/properties/properties-preferences-page.blp:119
-#| msgid "Collection"
 msgid "Color Correction"
 msgstr "Виправлення кольорів"
 
@@ -2883,7 +2898,6 @@ msgid "By %s"
 msgstr "Автор: %s"
 
 #: src/application.vala:446
-#| msgid "GBC, GBA, NDS Color Correction Shaders"
 msgid "Color Correction Shaders"
 msgstr "Шейдери виправлення кольорів"
 
@@ -2924,15 +2938,6 @@ msgstr "Додано гру"
 
 #~ msgid "XBox"
 #~ msgstr "XBox"
-
-#, c-format
-#~| msgid "Failed to open file: %s"
-#~ msgid "Failed to open Files: %s"
-#~ msgstr "Не вдалося відкрити файли: %s"
-
-#~| msgid "Click to View Controls"
-#~ msgid "Click to show in Files"
-#~ msgstr "Натисніть, щоб переглянути у «Файлах»"
 
 #~ msgid "Save Screenshot"
 #~ msgstr "Зберегти знімок екрана"
