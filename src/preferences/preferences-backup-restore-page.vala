@@ -83,6 +83,7 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
             yield writer.write ();
         } finally {
             progress_dialog.finish ();
+            show_backup_created_toast (file);
         }
     }
 
@@ -278,7 +279,35 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
             yield writer.write ();
         } finally {
             progress_dialog.finish ();
+            show_backup_created_toast (file);
         }
+    }
+
+    private async void backup_created_show_in_files_cb (File file) {
+        var launcher = new Gtk.FileLauncher (file);
+        var window = get_root () as Gtk.Window;
+
+        try {
+            yield launcher.open_containing_folder (window, null);
+        } catch (Error e) {
+            critical ("Failed to show in Files: %s", e.message);
+
+            show_toast (new Adw.Toast.format (
+                _("Failed to show in Files: %s"), e.message
+            ));
+        }
+    }
+
+    private void show_backup_created_toast (File file) {
+        var toast = new Adw.Toast (_("Backup Created")) {
+            button_label = _("Show in Files"),
+        };
+
+        toast.button_clicked.connect (() => {
+            backup_created_show_in_files_cb.begin (file);
+        });
+
+        show_toast (toast);
     }
 
     [GtkCallback]
