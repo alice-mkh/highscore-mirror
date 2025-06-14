@@ -129,7 +129,7 @@ public class Highscore.VideoFilter : Object {
             } else {
                 if (desc.vertex != null) {
                     try {
-                        data.vertex = description.read_file (desc, desc.vertex);
+                        data.vertex = description.read_file (desc.vertex);
                     } catch (Error e) {
                         critical (
                             "Failed to read vertex shader %s: %s",
@@ -144,7 +144,7 @@ public class Highscore.VideoFilter : Object {
 
                 if (desc.fragment != null) {
                     try {
-                        data.fragment = description.read_file (desc, desc.fragment);
+                        data.fragment = description.read_file (desc.fragment);
                     } catch (Error e) {
                         critical (
                             "Failed to read fragment shader %s: %s",

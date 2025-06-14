@@ -20,8 +20,8 @@ public class Highscore.VideoFilterRegister : Object {
             } catch (IOError.EXISTS e) {
             }
 
-            enumerate_dir (system_dir);
-            enumerate_dir (user_dir);
+            enumerate_dir (system_dir, false);
+            enumerate_dir (user_dir, true);
         } catch (Error e) {
             critical ("%s", e.message);
         }
@@ -32,7 +32,7 @@ public class Highscore.VideoFilterRegister : Object {
         assert (get_filter ("xbrz")    != null);
     }
 
-    private void enumerate_dir (File dir) throws Error {
+    private void enumerate_dir (File dir, bool user) throws Error {
         var enumerator = dir.enumerate_children (
             FileAttribute.STANDARD_NAME + "," + FileAttribute.STANDARD_TYPE, 0
         );
@@ -42,13 +42,15 @@ public class Highscore.VideoFilterRegister : Object {
             var name = info.get_name ();
 
             if (info.get_file_type () == FileType.DIRECTORY) {
-                enumerate_dir (dir.get_child (name));
+                enumerate_dir (dir.get_child (name), user);
 
                 continue;
             }
 
             if (!name.has_suffix (".filter"))
                 continue;
+
+            var file = dir.get_child (name);
 
             // Remove the ".filter" suffix
             name = name.substring (0, name.length - 7);
@@ -59,7 +61,7 @@ public class Highscore.VideoFilterRegister : Object {
             }
 
             try {
-                filters[name] = new VideoFilterDescription (dir, name);
+                filters[name] = new VideoFilterDescription (file, name);
             } catch (Error e) {
                 critical (
                     "Error when parsing '%s' filter: %s", name, e.message

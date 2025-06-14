@@ -48,6 +48,7 @@ public class Highscore.VideoFilterDescription : Object {
     public bool deinterlace { get; private set; }
 
     private Pass[] passes;
+    private File dir;
 
     public struct Pass {
         string? name;
@@ -66,15 +67,16 @@ public class Highscore.VideoFilterDescription : Object {
         string? vertex;
         string? fragment;
         HashTable<string, VideoFilterUniform> uniforms;
-        File dir;
         bool deinterlacing;
     }
 
-    public VideoFilterDescription (File dir, string name) throws VideoFilterError {
+    public VideoFilterDescription (File file, string name) throws VideoFilterError {
         this.name = name;
 
+        dir = file.get_parent ();
+
         try {
-            var path = Path.build_filename (dir.peek_path (), @"$name.filter");
+            var path = file.get_path ();
             var keyfile = new KeyFile ();
             keyfile.load_from_file (path, KeyFileFlags.NONE);
 
@@ -113,7 +115,7 @@ public class Highscore.VideoFilterDescription : Object {
                 var license_path = keyfile.get_string ("Metadata", "LicensePath");
 
                 try {
-                    license_text = read_file_with_dir (dir, license_path).strip ();
+                    license_text = read_file (license_path).strip ();
                 } catch (Error e) {
                     throw new VideoFilterError.INVALID_FILE (
                         "Failed to read license: %s", e.message
@@ -198,7 +200,7 @@ public class Highscore.VideoFilterDescription : Object {
                 insert_deinterlacing_pass ();
 
             for (int i = 0; i < n_passes; i++) {
-                var pass = try_parse_pass (dir, keyfile, i);
+                var pass = try_parse_pass (keyfile, i);
 
                 if ((pass.min_width >= 0 || pass.max_width >= 0) && pass.width_type != PERCENTAGE) {
                     throw new VideoFilterError.INVALID_DIMENSION (
@@ -291,16 +293,14 @@ public class Highscore.VideoFilterDescription : Object {
         data.vertex = null;
         data.fragment = null;
         data.uniforms = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
-        data.dir = null;
 
         passes += data;
     }
 
-    private Pass try_parse_pass (File dir, KeyFile keyfile, int i) throws KeyFileError, VideoFilterError {
+    private Pass try_parse_pass (KeyFile keyfile, int i) throws KeyFileError, VideoFilterError {
         Pass ret = {};
         var group_name = @"Pass $(i + 1)";
 
-        ret.dir = dir;
         ret.deinterlacing = false;
 
         if (keyfile.has_key (group_name, "Name"))
@@ -428,7 +428,7 @@ public class Highscore.VideoFilterDescription : Object {
         if (keyfile.has_key (group_name, "Vertex")) {
             ret.vertex = keyfile.get_string (group_name, "Vertex");
 
-            ensure_file (dir, ret.vertex);
+            ensure_file (ret.vertex);
         } else {
             ret.vertex = null;
         }
@@ -436,7 +436,7 @@ public class Highscore.VideoFilterDescription : Object {
         if (keyfile.has_key (group_name, "Fragment")) {
             ret.fragment = keyfile.get_string (group_name, "Fragment");
 
-            ensure_file (dir, ret.fragment);
+            ensure_file (ret.fragment);
         } else {
             ret.fragment = null;
         }
@@ -689,11 +689,7 @@ public class Highscore.VideoFilterDescription : Object {
         return ret;
     }
 
-    public string read_file (Pass pass, string file_path) throws Error {
-        return read_file_with_dir (pass.dir, file_path);
-    }
-
-    public string read_file_with_dir (File dir, string file_path) throws Error {
+    public string read_file (string file_path) throws Error {
         var file = File.new_build_filename (dir.peek_path (), file_path);
 
         uint8[] contents;
@@ -702,7 +698,7 @@ public class Highscore.VideoFilterDescription : Object {
         return (string) contents;
     }
 
-    private void ensure_file (File dir, string file_path) throws VideoFilterError {
+    private void ensure_file (string file_path) throws VideoFilterError {
         var file = File.new_build_filename (dir.peek_path (), file_path);
 
         if (!file.query_exists ()) {
