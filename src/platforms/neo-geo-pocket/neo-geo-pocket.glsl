@@ -9,7 +9,6 @@ void hs_main() {}
 #else // FRAGMENT
 
 uniform bool u_isColor;
-uniform bool u_monochromeColors;
 
 #define TARGET_GAMMA 2.2
 #define DISPLAY_GAMMA 2.2
@@ -53,11 +52,12 @@ vec4 correct_color(vec4 rgba) {
 vec4 hs_main(vec2 uv) {
   vec4 color = texture(u_source, uv);
 
-  if (u_isColor && u_correctColors)
-    return correct_color(color);
-
-  if (!u_isColor && u_monochromeColors)
-    return apply_monochrome_colors(color.rgb);
+  if (u_correctColors) {
+    if (u_isColor)
+      return correct_color(color);
+    else
+      return apply_monochrome_colors(color.rgb);
+  }
 
   return color;
 }
