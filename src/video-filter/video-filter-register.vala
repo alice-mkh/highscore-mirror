@@ -55,7 +55,7 @@ public class Highscore.VideoFilterRegister : Object {
 
             if (name in filters) {
                 critical ("Duplicate filter: %s", name);
-                return;
+                continue;
             }
 
             try {
