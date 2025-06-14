@@ -55,6 +55,9 @@ public class Highscore.VideoFilterRegister : Object {
             // Remove the ".filter" suffix
             name = name.substring (0, name.length - 7);
 
+            if (user)
+                name = @"user:$name";
+
             if (name in filters) {
                 critical ("Duplicate filter: %s", name);
                 continue;
