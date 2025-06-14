@@ -2,9 +2,7 @@
 
 public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
     public bool rotated { get; set; }
-    public bool is_lcd_filter { get; set; }
 
-    private GameSettings game_settings;
     private Settings platform_settings;
 
     construct {
@@ -17,13 +15,8 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
             layout_changed (true);
         });
 
-        game_settings = new GameSettings (game);
-        game_settings.bind_property ("is-lcd-filter", this, "is-lcd-filter", SYNC_CREATE);
-
-        platform_settings = game_settings.get_platform ();
+        platform_settings = new GameSettings (game).get_platform ();
         platform_settings.bind ("rotated", this, "rotated", GET);
-
-        notify["is-lcd-filter"].connect (() => filter_changed ());
     }
 
     public override string get_filter_path () {
@@ -34,9 +27,6 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
         var metadata = game.metadata as Metadata;
 
         shader.set_uniform_bool ("u_isColor", metadata.color);
-        shader.set_uniform_bool (
-            "u_monochromeColors", mode != DISPLAY && is_lcd_filter
-        );
     }
 
     public override ScreenType get_screen_type (Hs.Region region) {

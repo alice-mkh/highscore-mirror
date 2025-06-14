@@ -9,7 +9,6 @@ void hs_main() {}
 #else // FRAGMENT
 
 uniform bool u_isColor;
-uniform bool u_monochromeColors;
 
 #define MinInputLuminance 0.0
 #define MaxInputLuminance 1.0
@@ -58,11 +57,12 @@ vec4 apply_monochrome_colors(vec3 color) {
 vec4 hs_main(vec2 uv) {
   vec4 color = texture(u_source, uv);
 
-  if (!u_isColor && u_monochromeColors)
-    return apply_monochrome_colors(color.rgb);
-
-  if (u_isColor && u_correctColors)
-    return ws_correct_color(color);
+  if (u_correctColors) {
+    if (u_isColor)
+      return ws_correct_color(color);
+    else
+      return apply_monochrome_colors(color.rgb);
+  }
 
   return color;
 }
