@@ -37,11 +37,8 @@ template $HighscorePropertiesPreferencesPage: $HighscorePropertiesPage {
           Adw.PreferencesGroup {
             title: _("Game");
 
-            $HighscoreResetSwitchRow {
+            $HighscoreResetSwitchRow load_state_on_startup_row {
               title: _("Load State on Startup");
-              active: bind template.load-state-on-startup bidirectional;
-              modified: bind template.load-state-on-startup-modified bidirectional;
-              reset => $reset_load_state_on_startup();
             }
           }
 
@@ -85,11 +82,8 @@ template $HighscorePropertiesPreferencesPage: $HighscorePropertiesPage {
               };
             }
 
-            $HighscoreResetSwitchRow {
+            $HighscoreResetSwitchRow crop_overscan_row {
               title: _("Crop Overscan");
-              active: bind template.crop-overscan bidirectional;
-              modified: bind template.crop-overscan-modified bidirectional;
-              reset => $reset_crop_overscan();
             }
           }
 
@@ -115,25 +109,19 @@ template $HighscorePropertiesPreferencesPage: $HighscorePropertiesPage {
               };
             }
 
-            $HighscoreResetSwitchRow {
+            $HighscoreResetSwitchRow color_correction_row {
               title: _("Color Correction");
-              active: bind template.color-correction bidirectional;
-              modified: bind template.color-correction-modified bidirectional;
               sensitive: bind handheld_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.supports-color-correction;
-              reset => $reset_color_correction();
             }
           }
 
           Adw.PreferencesGroup {
             title: _("Accessibility");
 
-            $HighscoreResetSwitchRow {
+            $HighscoreResetSwitchRow interframe_blending_row {
               title: _("_Blend Frames");
               use-underline: true;
               subtitle: _("Simulate screen ghosting to reduce flicker");
-              active: bind template.interframe-blending bidirectional;
-              modified: bind template.interframe-blending-modified bidirectional;
-              reset => $reset_interframe_blending();
             }
           }
         };

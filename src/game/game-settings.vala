@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GameSettings : Object {
+    public signal void changed (string key);
+
     public Game game { get; construct; }
 
     private SettingsBackend backend;
@@ -8,19 +10,11 @@ public class Highscore.GameSettings : Object {
     private Settings settings;
     private Settings game_settings;
 
+    private GenericSet<string> boolean_settings;
+
     public bool load_state_on_startup {
-        get {
-            if (load_state_on_startup_modified)
-                return game_settings.get_boolean ("load-state-on-startup");
-
-            return settings.get_boolean ("load-state-on-startup");
-        }
-        set {
-            game_settings.set_boolean ("load-state-on-startup", value);
-        }
+        get { return get_boolean ("load-state-on-startup"); }
     }
-
-    public bool load_state_on_startup_modified { get; private set; }
 
     public string console_video_filter {
         owned get {
@@ -67,18 +61,8 @@ public class Highscore.GameSettings : Object {
     }
 
     public bool crop_overscan {
-        get {
-            if (crop_overscan_modified)
-                return game_settings.get_boolean ("crop-overscan");
-
-            return settings.get_boolean ("crop-overscan");
-        }
-        set {
-            game_settings.set_boolean ("crop-overscan", value);
-        }
+        get { return get_boolean ("crop-overscan"); }
     }
-
-    public bool crop_overscan_modified { get; private set; }
 
     public DeinterlacingMode deinterlacing {
         get {
@@ -104,32 +88,12 @@ public class Highscore.GameSettings : Object {
     }
 
     public bool color_correction {
-        get {
-            if (color_correction_modified)
-                return game_settings.get_boolean ("color-correction");
-
-            return settings.get_boolean ("color-correction");
-        }
-        set {
-            game_settings.set_boolean ("color-correction", value);
-        }
+        get { return get_boolean ("color-correction"); }
     }
-
-    public bool color_correction_modified { get; private set; }
 
     public bool interframe_blending {
-        get {
-            if (interframe_blending_modified)
-                return game_settings.get_boolean ("interframe-blending");
-
-            return settings.get_boolean ("interframe-blending");
-        }
-        set {
-            game_settings.set_boolean ("interframe-blending", value);
-        }
+        get { return get_boolean ("interframe-blending"); }
     }
-
-    public bool interframe_blending_modified { get; private set; }
 
     public GameSettings (Game game) {
         Object (game: game);
@@ -159,29 +123,42 @@ public class Highscore.GameSettings : Object {
             "app.drey.Highscore.game", backend
         );
 
-        settings.changed["load-state-on-startup"].connect (update_load_state_on_startup);
+        boolean_settings = new GenericSet<string> (str_hash, str_equal);
+
+        register_boolean_setting ("load-state-on-startup");
+
         settings.changed["console-video-filter"].connect (update_console_video_filter);
-        settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
-        settings.changed["crop-overscan"].connect (update_crop_overscan);
-        settings.changed["deinterlacing"].connect (update_deinterlacing);
-        settings.changed["color-correction"].connect (update_color_correction);
-        settings.changed["interframe-blending"].connect (update_interframe_blending);
-
-        game_settings.changed["load-state-on-startup"].connect (update_load_state_on_startup);
         game_settings.changed["console-video-filter"].connect (update_console_video_filter);
-        game_settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
-        game_settings.changed["crop-overscan"].connect (update_crop_overscan);
-        game_settings.changed["deinterlacing"].connect (update_deinterlacing);
-        game_settings.changed["color-correction"].connect (update_color_correction);
-        game_settings.changed["interframe-blending"].connect (update_interframe_blending);
-
-        update_load_state_on_startup ();
         update_console_video_filter ();
+
+        game_settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
+        settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
         update_handheld_video_filter ();
-        update_crop_overscan ();
+
+        register_boolean_setting ("crop-overscan");
+
+        settings.changed["deinterlacing"].connect (update_deinterlacing);
+        game_settings.changed["deinterlacing"].connect (update_deinterlacing);
         update_deinterlacing ();
-        update_color_correction ();
-        update_interframe_blending ();
+
+        register_boolean_setting ("color-correction");
+        register_boolean_setting ("interframe-blending");
+    }
+
+    private void register_boolean_setting (string key) {
+        assert (!(key in boolean_settings));
+
+        boolean_settings.add (key);
+
+        settings.changed[key].connect (update_boolean_setting);
+        game_settings.changed[key].connect (update_boolean_setting);
+
+        update_boolean_setting (key);
+    }
+
+    private void update_boolean_setting (string key) {
+        changed (key);
+        notify_property (key);
     }
 
     private File get_settings_dir () {
@@ -213,12 +190,6 @@ public class Highscore.GameSettings : Object {
         return new Settings.with_backend (schema, backend);
     }
 
-    private void update_load_state_on_startup () {
-        load_state_on_startup_modified = game_settings.get_user_value ("load-state-on-startup") != null;
-
-        notify_property ("load-state-on-startup");
-    }
-
     private void update_console_video_filter () {
         notify_property ("console-video-filter");
     }
@@ -228,41 +199,26 @@ public class Highscore.GameSettings : Object {
         notify_property ("is-lcd-filter");
     }
 
-    private void update_crop_overscan () {
-        crop_overscan_modified = game_settings.get_user_value ("crop-overscan") != null;
-
-        notify_property ("crop-overscan");
-    }
-
     private void update_deinterlacing () {
         notify_property ("deinterlacing");
     }
 
-    private void update_color_correction () {
-        color_correction_modified = game_settings.get_user_value ("color-correction") != null;
+    public bool get_boolean (string key) requires (key in boolean_settings) {
+        if (get_modified (key))
+            return game_settings.get_boolean (key);
 
-        notify_property ("color-correction");
+        return settings.get_boolean (key);
     }
 
-    private void update_interframe_blending () {
-        interframe_blending_modified = game_settings.get_user_value ("interframe-blending") != null;
-
-        notify_property ("interframe-blending");
+    public void set_boolean (string key, bool value) requires (key in boolean_settings) {
+        game_settings.set_boolean (key, value);
     }
 
-    public void reset_load_state_on_startup () {
-        game_settings.reset ("load-state-on-startup");
+    public bool get_modified (string key) requires (key in boolean_settings) {
+        return game_settings.get_user_value (key) != null;
     }
 
-    public void reset_crop_overscan () {
-        game_settings.reset ("crop-overscan");
-    }
-
-    public void reset_color_correction () {
-        game_settings.reset ("color-correction");
-    }
-
-    public void reset_interframe_blending () {
-        game_settings.reset ("interframe-blending");
+    public void reset (string key) requires (key in boolean_settings) {
+        game_settings.reset (key);
     }
 }

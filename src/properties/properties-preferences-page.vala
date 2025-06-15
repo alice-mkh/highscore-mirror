@@ -5,6 +5,8 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     [GtkChild]
     private unowned Gtk.Label description;
     [GtkChild]
+    private unowned ResetSwitchRow load_state_on_startup_row;
+    [GtkChild]
     private unowned Adw.PreferencesGroup console_video_group;
     [GtkChild]
     private unowned Adw.PreferencesGroup handheld_video_group;
@@ -15,26 +17,21 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     [GtkChild]
     private unowned Adw.ComboRow deinterlacing_row;
     [GtkChild]
+    private unowned ResetSwitchRow crop_overscan_row;
+    [GtkChild]
+    private unowned ResetSwitchRow color_correction_row;
+    [GtkChild]
+    private unowned ResetSwitchRow interframe_blending_row;
+    [GtkChild]
     private unowned VideoFilterModel console_video_filter_model;
     [GtkChild]
     private unowned VideoFilterModel handheld_video_filter_model;
     [GtkChild]
     private unowned DeinterlacingModeModel deinterlacing_model;
 
-    public bool load_state_on_startup { get; set; }
-    public bool load_state_on_startup_modified { get; set; }
-
     public string console_video_filter { get; set; }
-    public string deinterlacing { get; set; }
-    public bool crop_overscan { get; set; }
-    public bool crop_overscan_modified { get; set; }
-
     public string handheld_video_filter { get; set; }
-    public bool color_correction { get; set; }
-    public bool color_correction_modified { get; set; }
-
-    public bool interframe_blending { get; set; }
-    public bool interframe_blending_modified { get; set; }
+    public string deinterlacing { get; set; }
 
     private GameSettings game_settings;
 
@@ -47,34 +44,14 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
 
         game_settings = new GameSettings (game);
 
-        game_settings.bind_property (
-            "load-state-on-startup", this,
-            "load-state-on-startup", SYNC_CREATE | BIDIRECTIONAL
-        );
-
-        game_settings.bind_property (
-            "load-state-on-startup-modified", this,
-            "load-state-on-startup-modified", SYNC_CREATE
-        );
+        bind_boolean_setting (load_state_on_startup_row, "load-state-on-startup");
+        bind_boolean_setting (crop_overscan_row, "crop-overscan");
+        bind_boolean_setting (color_correction_row, "color-correction");
+        bind_boolean_setting (interframe_blending_row, "interframe-blending");
 
         game_settings.bind_property (
             "local-console-video-filter", this,
             "console-video-filter", SYNC_CREATE | BIDIRECTIONAL
-        );
-
-        game_settings.bind_property (
-            "local-deinterlacing", this,
-            "deinterlacing", SYNC_CREATE | BIDIRECTIONAL
-        );
-
-        game_settings.bind_property (
-            "crop-overscan", this,
-            "crop-overscan", SYNC_CREATE | BIDIRECTIONAL
-        );
-
-        game_settings.bind_property (
-            "crop-overscan-modified", this,
-            "crop-overscan-modified", SYNC_CREATE
         );
 
         game_settings.bind_property (
@@ -83,23 +60,8 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         );
 
         game_settings.bind_property (
-            "color-correction", this,
-            "color-correction", SYNC_CREATE | BIDIRECTIONAL
-        );
-
-        game_settings.bind_property (
-            "color-correction-modified", this,
-            "color-correction-modified", SYNC_CREATE
-        );
-
-        game_settings.bind_property (
-            "interframe-blending", this,
-            "interframe-blending", SYNC_CREATE | BIDIRECTIONAL
-        );
-
-        game_settings.bind_property (
-            "interframe-blending-modified", this,
-            "interframe-blending-modified", SYNC_CREATE
+            "local-deinterlacing", this,
+            "deinterlacing", SYNC_CREATE | BIDIRECTIONAL
         );
 
         console_video_filter_row.selected = console_video_filter_model.find_by_id (console_video_filter);
@@ -131,23 +93,25 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         }
     }
 
-    [GtkCallback]
-    private void reset_load_state_on_startup () {
-        game_settings.reset_load_state_on_startup ();
-    }
+    private void bind_boolean_setting (ResetSwitchRow row, string key) {
+        row.active = game_settings.get_boolean (key);
+        row.modified = game_settings.get_modified (key);
 
-    [GtkCallback]
-    private void reset_crop_overscan () {
-        game_settings.reset_crop_overscan ();
-    }
+        game_settings.changed.connect ((changed_key) => {
+            if (changed_key != key)
+                return;
 
-    [GtkCallback]
-    private void reset_color_correction () {
-        game_settings.reset_color_correction ();
-    }
+            row.active = game_settings.get_boolean (key);
+            row.modified = game_settings.get_modified (key);
+        });
 
-    [GtkCallback]
-    private void reset_interframe_blending () {
-        game_settings.reset_interframe_blending ();
+        row.notify["active"].connect (() => {
+            game_settings.set_boolean (key, row.active);
+        });
+
+        row.reset.connect (() => {
+            game_settings.reset (key);
+            row.modified = false;
+        });
     }
 }
