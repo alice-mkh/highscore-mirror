@@ -38,6 +38,48 @@ public abstract class Highscore.ScreenType : Object {
         out_y = -1;
         return false;
     }
+
+    public string? get_effective_filter (string console_name, string handheld_name) {
+        var category = get_category ();
+
+        string name;
+
+        if (category == CONSOLE)
+            name = console_name;
+        else if (category == HANDHELD)
+            name = handheld_name;
+        else
+            assert_not_reached ();
+
+        if (name == "antialiased")
+            return "aann";
+
+        if (name == "sharp")
+            return "nearest";
+
+        if (name == "blurry")
+            return "bicubic";
+
+        if (name == "smooth")
+            return "xbrz";
+
+        if (name == "lcd")
+            return get_lcd_filter ();
+
+        if (name == "rgb")
+            return get_rgb_filter ();
+
+        if (name == "rgb-crt")
+            return get_rgb_crt_filter ();
+
+        if (name == "composite")
+            return get_composite_filter ();
+
+        if (name == "composite-crt")
+            return get_composite_crt_filter ();
+
+        return name;
+    }
 }
 
 public class Highscore.PlaceholderScreenType : ScreenType {

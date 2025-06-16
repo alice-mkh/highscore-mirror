@@ -47,9 +47,20 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 });
 
                 settings = new GameSettings (snapshot.manager.game);
+                settings.bind_property ("console-video-filter", this, "console-video-filter", SYNC_CREATE);
+                settings.bind_property ("handheld-video-filter", this, "handheld-video-filter", SYNC_CREATE);
                 settings.bind_property ("crop-overscan", this, "crop-overscan", SYNC_CREATE);
                 settings.bind_property ("color-correction", this, "color-correction", SYNC_CREATE);
-                settings.bind_property ("is-lcd-filter", this, "is-lcd-filter", SYNC_CREATE);
+
+                notify["console-video-filter"].connect (() => {
+                    platform_filter_changed = true;
+                    queue_render ();
+                });
+
+                notify["handheld-video-filter"].connect (() => {
+                    platform_filter_changed = true;
+                    queue_render ();
+                });
 
                 notify["crop-overscan"].connect (() => {
                     platform_filter_changed = true;
@@ -57,11 +68,6 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 });
 
                 notify["color-correction"].connect (() => {
-                    platform_filter_changed = true;
-                    queue_render ();
-                });
-
-                notify["is-lcd-filter"].connect (() => {
                     platform_filter_changed = true;
                     queue_render ();
                 });
@@ -76,9 +82,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
     private GameSettings settings;
 
+    public string console_video_filter { get; set; }
+    public string handheld_video_filter { get; set; }
     public bool crop_overscan { get; set; }
     public bool color_correction { get; set; }
-    public bool is_lcd_filter { get; set; }
 
     private bool platform_filter_changed;
     private bool platform_filter_recreated;
@@ -215,6 +222,15 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         return { 0, 0, 0, 0 };
     }
 
+    private string? get_effective_filter (ScreenType screen_type) {
+        if (screen_type == null)
+            return null;
+
+        return screen_type.get_effective_filter (
+            settings.console_video_filter, settings.handheld_video_filter
+        );
+    }
+
     private void draw_frame () {
         if (current_frame == null)
             return;
@@ -271,7 +287,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             source_size.init (texture.width, texture.height);
             platform_shader.set_uniform_vec2 ("u_sourceSize", source_size);
 
-            var category = screen_set.get_screen_type (snapshot.region).get_category ();
+            var screen_type = screen_set.get_screen_type (snapshot.region);
+            var category = screen_type.get_category ();
             if (category == CONSOLE) {
                 Graphene.Vec4 overscan_vec = {};
                 overscan_vec.init (
@@ -285,10 +302,17 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 platform_shader.set_uniform_bool ("u_interlaced", false);
                 platform_shader.set_uniform_vec4 ("u_overscan", Graphene.Vec4.zero ());
 
-                // FIXME: Mark this in the filter itself somehow
-                bool is_lcd = settings.is_lcd_filter;
+                string filter_str = get_effective_filter (screen_type) ?? "nearest";
+                var filter = VideoFilterRegister.get_instance ().get_filter (filter_str);
 
-                platform_shader.set_uniform_bool ("u_correctColors", color_correction || is_lcd);
+                bool filter_color_correction = filter == null || filter.color_correction;
+
+                // We want to always color-correct thumbnails when using LCD filter,
+                // snce we don't have a filter here. For comparison, the actual game
+                // view skips color correction here instead as the filter will do it
+                platform_shader.set_uniform_bool (
+                    "u_correctColors", color_correction || !filter_color_correction
+                );
             }
 
             platform_shader.set_uniform_int ("u_overscanMode", (int) VideoFilterOverscanMode.CLAMP);

@@ -57,6 +57,11 @@ Sources=https://example.org;
 # unchanged from the input.
 # DeinterlaceAfter=example
 
+# Whether to apply color correction to the output for handheld LCD games. If set
+# to false, the color correction preference will be inactive for this filter,
+# and the filter is expected to apply it itself.
+# ColorCorrection=true
+
 # Number of shader passes. Add a [Pass N] group for each of them, see [Pass 1] below for an example
 # If not present, assume 1 pass
 # Passes=1

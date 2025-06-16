@@ -46,6 +46,7 @@ public class Highscore.VideoFilterDescription : Object {
     public int history_frames { get; private set; }
     public VideoFilterOverscanMode overscan_mode { get; private set; }
     public bool deinterlace { get; private set; }
+    public bool color_correction { get; private set; }
 
     private Pass[] passes;
     private File dir;
@@ -192,6 +193,11 @@ public class Highscore.VideoFilterDescription : Object {
             } else {
                 deinterlace_after = null;
             }
+
+            if (keyfile.has_key ("Metadata", "ColorCorrection"))
+                color_correction = keyfile.get_boolean ("Metadata", "ColorCorrection");
+            else
+                color_correction = true;
 
             passes = {};
             var pass_names = new GenericSet<string> (str_hash, str_equal);

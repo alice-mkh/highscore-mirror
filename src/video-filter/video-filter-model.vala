@@ -62,7 +62,12 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
         if (FILTERS in Debug.get_flags ()) {
             var internal_filters = register.get_internal_filters ();
             foreach (var filter in internal_filters)
-                data.append (new Item (filter.name, filter.display_name, filter.deinterlace));
+                data.append (new Item (
+                    filter.name,
+                    filter.display_name,
+                    filter.deinterlace,
+                    filter.color_correction
+                ));
 
             n_internal_filters = internal_filters.length;
         } else {

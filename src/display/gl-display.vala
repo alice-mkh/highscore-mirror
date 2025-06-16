@@ -278,43 +278,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (screen_type == null || screen_set == null)
             return null;
 
-        var category = screen_type.get_category ();
-
-        if (category == CONSOLE)
-            name = console_video_filter_name;
-        else if (category == HANDHELD)
-            name = handheld_video_filter_name;
-        else
-            assert_not_reached ();
-
-        if (name == "antialiased")
-            return "aann";
-
-        if (name == "sharp")
-            return "nearest";
-
-        if (name == "blurry")
-            return "bicubic";
-
-        if (name == "smooth")
-            return "xbrz";
-
-        if (name == "lcd")
-            return screen_type.get_lcd_filter ();
-
-        if (name == "rgb")
-            return screen_type.get_rgb_filter ();
-
-        if (name == "rgb-crt")
-            return screen_type.get_rgb_crt_filter ();
-
-        if (name == "composite")
-            return screen_type.get_composite_filter ();
-
-        if (name == "composite-crt")
-            return screen_type.get_composite_crt_filter ();
-
-        return name;
+        return screen_type.get_effective_filter (
+            console_video_filter_name, handheld_video_filter_name
+        );
     }
 
     private VideoFilter create_filter (string name) {
@@ -337,12 +303,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (video_filter != null)
             current_name = video_filter.name;
 
-        var new_name = get_effective_filter ();
+        var new_name = get_effective_filter () ?? "nearest";
 
         if (current_name == new_name && video_filter != null)
             return;
 
-        video_filter = create_filter (new_name ?? "nearest");
+        video_filter = create_filter (new_name);
         filter_changed = true;
         prepare_filter_changed = true;
 
@@ -774,10 +740,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             prepare_shader.set_uniform_vec4 ("u_overscan", Graphene.Vec4.zero ());
             prepare_shader.set_uniform_int ("u_overscanMode", (int) VideoFilterOverscanMode.CLAMP);
 
-            // FIXME: Mark this in the filter itself somehow
-            bool is_lcd = settings.is_lcd_filter;
-
-            prepare_shader.set_uniform_bool ("u_correctColors", color_correction && !is_lcd);
+            prepare_shader.set_uniform_bool (
+                "u_correctColors", color_correction && video_filter.color_correction
+            );
         }
 
         for (int i = 0; i < screens.length; i++) {
