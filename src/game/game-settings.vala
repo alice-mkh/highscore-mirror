@@ -11,6 +11,7 @@ public class Highscore.GameSettings : Object {
     private Settings game_settings;
 
     private GenericSet<string> boolean_settings;
+    private GenericSet<string> enum_settings;
 
     public bool load_state_on_startup {
         get { return get_boolean ("load-state-on-startup"); }
@@ -59,26 +60,7 @@ public class Highscore.GameSettings : Object {
     }
 
     public DeinterlacingMode deinterlacing {
-        get {
-            var str = local_deinterlacing;
-            if (str == "default")
-                str = settings.get_string ("deinterlacing");
-
-            var mode = DeinterlacingMode.from_string (str);
-            if (mode == null)
-                return BLEND;
-
-            return (DeinterlacingMode) mode;
-        }
-    }
-
-    public string local_deinterlacing {
-        owned get {
-            return game_settings.get_string ("deinterlacing");
-        }
-        set {
-            game_settings.set_string ("deinterlacing", value);
-        }
+        get { return (DeinterlacingMode) get_enum ("deinterlacing"); }
     }
 
     public bool color_correction {
@@ -118,6 +100,7 @@ public class Highscore.GameSettings : Object {
         );
 
         boolean_settings = new GenericSet<string> (str_hash, str_equal);
+        enum_settings = new GenericSet<string> (str_hash, str_equal);
 
         register_boolean_setting ("load-state-on-startup");
 
@@ -125,15 +108,12 @@ public class Highscore.GameSettings : Object {
         game_settings.changed["console-video-filter"].connect (update_console_video_filter);
         update_console_video_filter ();
 
+        register_enum_setting ("deinterlacing");
+        register_boolean_setting ("crop-overscan");
+
         game_settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
         settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
         update_handheld_video_filter ();
-
-        register_boolean_setting ("crop-overscan");
-
-        settings.changed["deinterlacing"].connect (update_deinterlacing);
-        game_settings.changed["deinterlacing"].connect (update_deinterlacing);
-        update_deinterlacing ();
 
         register_boolean_setting ("color-correction");
         register_boolean_setting ("interframe-blending");
@@ -144,13 +124,24 @@ public class Highscore.GameSettings : Object {
 
         boolean_settings.add (key);
 
-        settings.changed[key].connect (update_boolean_setting);
-        game_settings.changed[key].connect (update_boolean_setting);
+        settings.changed[key].connect (update_setting);
+        game_settings.changed[key].connect (update_setting);
 
-        update_boolean_setting (key);
+        update_setting (key);
     }
 
-    private void update_boolean_setting (string key) {
+    private void register_enum_setting (string key) {
+        assert (!(key in enum_settings));
+
+        enum_settings.add (key);
+
+        settings.changed["deinterlacing"].connect (update_setting);
+        game_settings.changed["deinterlacing"].connect (update_setting);
+
+        update_setting (key);
+    }
+
+    private void update_setting (string key) {
         changed (key);
         notify_property (key);
     }
@@ -192,10 +183,6 @@ public class Highscore.GameSettings : Object {
         notify_property ("handheld-video-filter");
     }
 
-    private void update_deinterlacing () {
-        notify_property ("deinterlacing");
-    }
-
     public bool get_boolean (string key) requires (key in boolean_settings) {
         if (get_modified (key))
             return game_settings.get_boolean (key);
@@ -207,11 +194,31 @@ public class Highscore.GameSettings : Object {
         game_settings.set_boolean (key, value);
     }
 
-    public bool get_modified (string key) requires (key in boolean_settings) {
+    public int? get_enum_local (string key) requires (key in enum_settings) {
+        if (get_modified (key))
+            return game_settings.get_enum (key);
+
+        return null;
+    }
+
+    public int get_enum (string key) requires (key in enum_settings) {
+        var mode = get_enum_local (key);
+
+        if (mode == null)
+            return settings.get_enum (key);
+        else
+            return mode;
+    }
+
+    public void set_enum (string key, int value) requires (key in enum_settings) {
+        game_settings.set_enum (key, value);
+    }
+
+    public bool get_modified (string key) {
         return game_settings.get_user_value (key) != null;
     }
 
-    public void reset (string key) requires (key in boolean_settings) {
+    public void reset (string key) {
         game_settings.reset (key);
     }
 }

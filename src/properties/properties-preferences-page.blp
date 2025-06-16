@@ -4,7 +4,6 @@ using Adw 1;
 template $HighscorePropertiesPreferencesPage: $HighscorePropertiesPage {
   console-video-filter: bind $get_filter_item(console_video_filter_row.selected-item as <$HighscorePlaceholderModelItem>.object as <$HighscoreVideoFilterModelItem>) as <$HighscoreVideoFilterModelItem>.id;
   handheld-video-filter: bind $get_filter_item(handheld_video_filter_row.selected-item as <$HighscorePlaceholderModelItem>.object as <$HighscoreVideoFilterModelItem>) as <$HighscoreVideoFilterModelItem>.id;
-  deinterlacing: bind $get_deinterlacing_mode_id(deinterlacing_row.selected-item as <$HighscorePlaceholderModelItem>.object as <Adw.EnumListItem>) as <string>;
   title: _("Preferences");
 
   child: Adw.ToolbarView {

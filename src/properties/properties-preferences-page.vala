@@ -26,15 +26,12 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     private unowned PlaceholderModel console_video_filter_model;
     [GtkChild]
     private unowned PlaceholderModel handheld_video_filter_model;
-    [GtkChild]
-    private unowned PlaceholderModel deinterlacing_model;
 
     public string console_video_filter { get; set; }
     public string handheld_video_filter { get; set; }
-    public string deinterlacing { get; set; }
 
     private GameSettings game_settings;
-    private bool block_active_changed;
+    private bool block_changes;
 
     public PropertiesPreferencesPage (Game game) {
         Object (game: game);
@@ -60,14 +57,10 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             "handheld-video-filter", SYNC_CREATE | BIDIRECTIONAL
         );
 
-        game_settings.bind_property (
-            "local-deinterlacing", this,
-            "deinterlacing", SYNC_CREATE | BIDIRECTIONAL
-        );
+        bind_enum_setting (deinterlacing_row, "deinterlacing");
 
         notify["console-video-filter"].connect (update);
         notify["handheld-video-filter"].connect (update);
-        notify["deinterlacing"].connect (update);
 
         var categories = game.platform.filter_categories;
         if (categories == 0 && game.platform.parent != null)
@@ -91,9 +84,6 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         handheld_video_filter_row.selected = handheld_video_filter_model.find_item (
             handheld_video_filter, filter_find_func
         );
-        deinterlacing_row.selected = deinterlacing_model.find_item (
-            deinterlacing, deinterlacing_find_func
-        );
     }
 
     private static bool filter_find_func (string id, Object? object) {
@@ -105,32 +95,12 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         return item.id == id;
     }
 
-    private static bool deinterlacing_find_func (string id, Object? object) {
-        if (object == null)
-            return id == "default";
-
-        var item = object as Adw.EnumListItem;
-        var mode = (DeinterlacingMode) item.value;
-
-        return mode.to_string () == id;
-    }
-
     [GtkCallback]
     private VideoFilterModel.Item get_filter_item (VideoFilterModel.Item? item) {
         if (item != null)
             return item;
 
         return new VideoFilterModel.Item ("", _("Use Default"));
-    }
-
-    [GtkCallback]
-    private string get_deinterlacing_mode_id (Adw.EnumListItem? item) {
-        if (item == null)
-            return "default";
-
-        var mode = (DeinterlacingMode) item.value;
-
-        return mode.to_string ();
     }
 
     [GtkCallback]
@@ -147,18 +117,18 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         row.active = game_settings.get_boolean (key);
         row.modified = game_settings.get_modified (key);
 
-        game_settings.changed.connect ((changed_key) => {
+        game_settings.changed.connect (changed_key => {
             if (changed_key != key)
                 return;
 
-            block_active_changed = true;
+            block_changes = true;
             row.active = game_settings.get_boolean (key);
             row.modified = game_settings.get_modified (key);
-            block_active_changed = false;
+            block_changes = false;
         });
 
         row.notify["active"].connect (() => {
-            if (block_active_changed)
+            if (block_changes)
                 return;
 
             game_settings.set_boolean (key, row.active);
@@ -167,6 +137,44 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         row.reset.connect (() => {
             game_settings.reset (key);
             row.modified = false;
+        });
+    }
+
+    private void bind_enum_setting (Adw.ComboRow row, string key) {
+        int? value = game_settings.get_enum_local (key);
+        if (value == null)
+            row.selected = 0;
+        else
+            row.selected = 1 + (int) value;
+
+        game_settings.changed.connect (changed_key => {
+            if (changed_key != key)
+                return;
+
+            block_changes = true;
+
+            int? v = game_settings.get_enum_local (key);
+            if (v == null)
+                row.selected = 0;
+            else
+                row.selected = 1 + (int) v;
+
+            block_changes = false;
+        });
+
+        row.notify["selected"].connect (() => {
+            if (block_changes)
+                return;
+
+            var item = row.selected_item as PlaceholderModel.Item;
+
+            if (item.is_placeholder) {
+                game_settings.reset (key);
+            } else {
+                var enum_item = item.object as Adw.EnumListItem;
+
+                game_settings.set_enum (key, enum_item.value);
+            }
         });
     }
 }
