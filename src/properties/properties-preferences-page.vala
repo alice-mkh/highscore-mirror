@@ -47,19 +47,18 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         bind_boolean_setting (color_correction_row, "color-correction");
         bind_boolean_setting (interframe_blending_row, "interframe-blending");
 
+        bind_enum_setting (deinterlacing_row, "deinterlacing");
+
         game_settings.bind_property (
             "local-console-video-filter", this,
             "console-video-filter", SYNC_CREATE | BIDIRECTIONAL
         );
+        notify["console-video-filter"].connect (update);
 
         game_settings.bind_property (
             "local-handheld-video-filter", this,
             "handheld-video-filter", SYNC_CREATE | BIDIRECTIONAL
         );
-
-        bind_enum_setting (deinterlacing_row, "deinterlacing");
-
-        notify["console-video-filter"].connect (update);
         notify["handheld-video-filter"].connect (update);
 
         var categories = game.platform.filter_categories;
