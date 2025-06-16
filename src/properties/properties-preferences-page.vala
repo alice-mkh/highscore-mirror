@@ -41,7 +41,7 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     }
 
     construct {
-        description.label = _("Change preferences for %s").printf (game.title);
+        description.label = _("Override preferences for %s").printf (game.title);
 
         game_settings = new GameSettings (game);
 
