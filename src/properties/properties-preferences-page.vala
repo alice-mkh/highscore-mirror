@@ -27,7 +27,7 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     [GtkChild]
     private unowned PlaceholderModel handheld_video_filter_model;
     [GtkChild]
-    private unowned DeinterlacingModeModel deinterlacing_model;
+    private unowned PlaceholderModel deinterlacing_model;
 
     public string console_video_filter { get; set; }
     public string handheld_video_filter { get; set; }
@@ -65,7 +65,6 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             "deinterlacing", SYNC_CREATE | BIDIRECTIONAL
         );
 
-
         notify["console-video-filter"].connect (update);
         notify["handheld-video-filter"].connect (update);
         notify["deinterlacing"].connect (update);
@@ -92,15 +91,28 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         handheld_video_filter_row.selected = handheld_video_filter_model.find_item (
             handheld_video_filter, filter_find_func
         );
-        deinterlacing_row.selected = deinterlacing_model.find_by_id (
-            deinterlacing
+        deinterlacing_row.selected = deinterlacing_model.find_item (
+            deinterlacing, deinterlacing_find_func
         );
     }
 
-    private static bool filter_find_func (string id, Object object) {
+    private static bool filter_find_func (string id, Object? object) {
+        if (object == null)
+            return id == "";
+
         var item = object as VideoFilterModel.Item;
 
         return item.id == id;
+    }
+
+    private static bool deinterlacing_find_func (string id, Object? object) {
+        if (object == null)
+            return id == "default";
+
+        var item = object as Adw.EnumListItem;
+        var mode = (DeinterlacingMode) item.value;
+
+        return mode.to_string () == id;
     }
 
     [GtkCallback]
@@ -109,6 +121,26 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             return item;
 
         return new VideoFilterModel.Item ("", _("Use Default"));
+    }
+
+    [GtkCallback]
+    private string get_deinterlacing_mode_id (Adw.EnumListItem? item) {
+        if (item == null)
+            return "default";
+
+        var mode = (DeinterlacingMode) item.value;
+
+        return mode.to_string ();
+    }
+
+    [GtkCallback]
+    private string get_deinterlacing_mode_name (Adw.EnumListItem? item) {
+        if (item == null)
+            return _("Use Default");
+
+        var mode = (DeinterlacingMode) item.value;
+
+        return mode.get_display_name ();
     }
 
     private void bind_boolean_setting (ResetSwitchRow row, string key) {

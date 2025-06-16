@@ -132,13 +132,11 @@ public class Highscore.PlaceholderModel : Object, ListModel, Gtk.SectionModel {
         end = get_n_items ();
     }
 
-    public uint find_item<G> (G needle, ArraySearchFunc<G, Object> search_func) {
+    public uint find_item<G> (G needle, ArraySearchFunc<G, Object?> search_func) {
         uint n = get_n_items ();
 
-        for (uint i = get_offset (); i < n; i++) {
+        for (uint i = 0; i < n; i++) {
             var item = get_item (i) as Item;
-
-            assert (item.object != null);
 
             if (search_func (needle, item.object))
                 return i;
