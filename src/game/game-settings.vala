@@ -54,12 +54,6 @@ public class Highscore.GameSettings : Object {
         }
     }
 
-    public bool is_lcd_filter {
-        get {
-            return handheld_video_filter == "lcd";
-        }
-    }
-
     public bool crop_overscan {
         get { return get_boolean ("crop-overscan"); }
     }
@@ -196,7 +190,6 @@ public class Highscore.GameSettings : Object {
 
     private void update_handheld_video_filter () {
         notify_property ("handheld-video-filter");
-        notify_property ("is-lcd-filter");
     }
 
     private void update_deinterlacing () {

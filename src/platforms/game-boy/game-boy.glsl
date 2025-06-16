@@ -54,7 +54,7 @@ vec4 gb_apply_palette(vec4 rgba) {
   int g = int(rgba.g * 255.0);
   int b = int(rgba.b * 255.0);
 
-  int layer, brightness;
+  int layer, brightness, offset;
 
   if (b > 0)
     layer = 0;
@@ -69,18 +69,17 @@ vec4 gb_apply_palette(vec4 rgba) {
     brightness = r;
 
   if (brightness == 0xFF)
-    return vec4(u_palette[layer * 4], 1);
+    offset = 0;
+  else if (brightness == 0xC6)
+    offset = 1;
+  else if (brightness == 0x84)
+    offset = 2;
+  else if (brightness == 0x42)
+    offset = 3;
+  else
+    return vec4(1, 0, 1, 1);
 
-  if (brightness == 0xC6)
-    return vec4(u_palette[layer * 4 + 1], 1);
-
-  if (brightness == 0x84)
-    return vec4(u_palette[layer * 4 + 2], 1);
-
-  if (brightness == 0x42)
-    return vec4(u_palette[layer * 4 + 3], 1);
-
-  return vec4(1, 0, 1, 1);
+  return vec4(u_palette[layer * 4 + offset], 1);
 }
 
 vec4 hs_main(vec2 uv) {
