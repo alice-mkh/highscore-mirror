@@ -65,29 +65,10 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             "deinterlacing", SYNC_CREATE | BIDIRECTIONAL
         );
 
-        console_video_filter_row.selected = console_video_filter_model.find_item (
-            console_video_filter, filter_find_func
-        );
-        handheld_video_filter_row.selected = handheld_video_filter_model.find_item (
-            handheld_video_filter, filter_find_func
-        );
-        deinterlacing_row.selected = deinterlacing_model.find_by_id (deinterlacing);
 
-        notify["console-video-filter"].connect (() => {
-            console_video_filter_row.selected = console_video_filter_model.find_item (
-                console_video_filter, filter_find_func
-            );
-        });
-
-        notify["handheld-video-filter"].connect (() => {
-            handheld_video_filter_row.selected = handheld_video_filter_model.find_item (
-                handheld_video_filter, filter_find_func
-            );
-        });
-
-        notify["deinterlacing"].connect (() => {
-            deinterlacing_row.selected = deinterlacing_model.find_by_id (deinterlacing);
-        });
+        notify["console-video-filter"].connect (update);
+        notify["handheld-video-filter"].connect (update);
+        notify["deinterlacing"].connect (update);
 
         var categories = game.platform.filter_categories;
         if (categories == 0 && game.platform.parent != null)
@@ -100,6 +81,20 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             handheld_video_group.title = _("Video");
             console_video_group.visible = false;
         }
+
+        update ();
+    }
+
+    private void update () {
+        console_video_filter_row.selected = console_video_filter_model.find_item (
+            console_video_filter, filter_find_func
+        );
+        handheld_video_filter_row.selected = handheld_video_filter_model.find_item (
+            handheld_video_filter, filter_find_func
+        );
+        deinterlacing_row.selected = deinterlacing_model.find_by_id (
+            deinterlacing
+        );
     }
 
     private static bool filter_find_func (string id, Object object) {
