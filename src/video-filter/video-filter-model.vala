@@ -1,8 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
-    private uint n_builtin;
-
     public class Item : Object {
         public string id { get; set; }
         public string name { get; set; }
@@ -25,22 +23,19 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
     }
 
     private ListStore data;
-    private int n_internal_filters;
+    private uint n_builtin_filters;
+    private uint n_internal_filters;
 
     public VideoFilterCategory category { get; construct; }
-    public bool show_default { get; construct; default = false; }
 
-    public VideoFilterModel (VideoFilterCategory category, bool show_default) {
-        Object (category: category, show_default: show_default);
+    public VideoFilterModel (VideoFilterCategory category) {
+        Object (category: category);
     }
 
     construct {
         var register = VideoFilterRegister.get_instance ();
 
         data = new ListStore (typeof (Item));
-
-        if (show_default)
-            data.append (new Item ("", _("Use Default")));
 
         data.append (new Item ("antialiased", _("Anti-Aliased")));
         data.append (new Item ("sharp",       _("Sharp")));
@@ -57,7 +52,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
             data.append (new Item ("rgb-crt",       _("CRT (RGB)"), false));
         }
 
-        n_builtin = data.get_n_items () - (show_default ? 1 : 0);
+        n_builtin_filters = data.get_n_items ();
 
         if (FILTERS in Debug.get_flags ()) {
             var internal_filters = register.get_internal_filters ();
@@ -92,27 +87,19 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
     }
 
     public void get_section (uint position, out uint start, out uint end) {
-        if (show_default && position == 0) {
+        if (position < n_builtin_filters) {
             start = 0;
-            end = 1;
+            end = n_builtin_filters;
             return;
         }
 
-        int builtin_start = show_default ? 1 : 0;
-
-        if (position < n_builtin + builtin_start) {
-            start = builtin_start;
-            end = builtin_start + n_builtin;
+        if (position < n_internal_filters + n_builtin_filters) {
+            start = n_builtin_filters;
+            end = n_internal_filters + n_builtin_filters;
             return;
         }
 
-        if (position < n_internal_filters + n_builtin + builtin_start) {
-            start = builtin_start + n_builtin;
-            end = builtin_start + n_internal_filters + n_builtin;
-            return;
-        }
-
-        start = builtin_start + n_internal_filters + n_builtin;
+        start = n_internal_filters + n_builtin_filters;
         end = get_n_items ();
     }
 

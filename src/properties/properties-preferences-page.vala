@@ -23,9 +23,9 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     [GtkChild]
     private unowned ResetSwitchRow interframe_blending_row;
     [GtkChild]
-    private unowned VideoFilterModel console_video_filter_model;
+    private unowned PlaceholderModel console_video_filter_model;
     [GtkChild]
-    private unowned VideoFilterModel handheld_video_filter_model;
+    private unowned PlaceholderModel handheld_video_filter_model;
     [GtkChild]
     private unowned DeinterlacingModeModel deinterlacing_model;
 
@@ -65,16 +65,24 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             "deinterlacing", SYNC_CREATE | BIDIRECTIONAL
         );
 
-        console_video_filter_row.selected = console_video_filter_model.find_by_id (console_video_filter);
-        handheld_video_filter_row.selected = handheld_video_filter_model.find_by_id (handheld_video_filter);
+        console_video_filter_row.selected = console_video_filter_model.find_item (
+            console_video_filter, filter_find_func
+        );
+        handheld_video_filter_row.selected = handheld_video_filter_model.find_item (
+            handheld_video_filter, filter_find_func
+        );
         deinterlacing_row.selected = deinterlacing_model.find_by_id (deinterlacing);
 
         notify["console-video-filter"].connect (() => {
-            console_video_filter_row.selected = console_video_filter_model.find_by_id (console_video_filter);
+            console_video_filter_row.selected = console_video_filter_model.find_item (
+                console_video_filter, filter_find_func
+            );
         });
 
         notify["handheld-video-filter"].connect (() => {
-            handheld_video_filter_row.selected = handheld_video_filter_model.find_by_id (handheld_video_filter);
+            handheld_video_filter_row.selected = handheld_video_filter_model.find_item (
+                handheld_video_filter, filter_find_func
+            );
         });
 
         notify["deinterlacing"].connect (() => {
@@ -92,6 +100,20 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             handheld_video_group.title = _("Video");
             console_video_group.visible = false;
         }
+    }
+
+    private static bool filter_find_func (string id, Object object) {
+        var item = object as VideoFilterModel.Item;
+
+        return item.id == id;
+    }
+
+    [GtkCallback]
+    private VideoFilterModel.Item get_filter_item (VideoFilterModel.Item? item) {
+        if (item != null)
+            return item;
+
+        return new VideoFilterModel.Item ("", _("Use Default"));
     }
 
     private void bind_boolean_setting (ResetSwitchRow row, string key) {

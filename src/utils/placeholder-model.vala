@@ -23,6 +23,12 @@ public class Highscore.PlaceholderModel : Object, ListModel, Gtk.SectionModel {
 
             if (model != null) {
                 model.items_changed.disconnect (model_changed);
+
+                if (model is Gtk.SectionModel) {
+                    var section_model = model as Gtk.SectionModel;
+                    section_model.sections_changed.disconnect (sections_changed);
+                }
+
                 old_n = model.get_n_items ();
             }
 
@@ -30,6 +36,12 @@ public class Highscore.PlaceholderModel : Object, ListModel, Gtk.SectionModel {
 
             if (model != null) {
                 model.items_changed.connect (model_changed);
+
+                if (model is Gtk.SectionModel) {
+                    var section_model = model as Gtk.SectionModel;
+                    section_model.sections_changed.connect (sections_changed);
+                }
+
                 new_n = model.get_n_items ();
             }
 
@@ -80,6 +92,10 @@ public class Highscore.PlaceholderModel : Object, ListModel, Gtk.SectionModel {
         items.splice (get_offset () + pos, removed, additions);
     }
 
+    private void sections_changed (uint position, uint n_items) {
+        sections_changed (position + get_offset (), n_items);
+    }
+
     public Type get_item_type () {
         return typeof (Item);
     }
@@ -93,21 +109,41 @@ public class Highscore.PlaceholderModel : Object, ListModel, Gtk.SectionModel {
     }
 
     public void get_section (uint position, out uint start, out uint end) {
-        if (placeholder_enabled && position == 0) {
+        uint offset = get_offset ();
+
+        if (position < offset) {
             start = 0;
-            end = 1;
+            end = offset;
             return;
         }
 
         if (model is Gtk.SectionModel) {
             var section_model = model as Gtk.SectionModel;
 
-            section_model.get_section (position - get_offset (), out start, out end);
+            section_model.get_section (position - offset, out start, out end);
+
+            start += offset;
+            end += offset;
 
             return;
         }
 
-        start = get_offset ();
+        start = offset;
         end = get_n_items ();
+    }
+
+    public uint find_item<G> (G needle, ArraySearchFunc<G, Object> search_func) {
+        uint n = get_n_items ();
+
+        for (uint i = get_offset (); i < n; i++) {
+            var item = get_item (i) as Item;
+
+            assert (item.object != null);
+
+            if (search_func (needle, item.object))
+                return i;
+        }
+
+        return Gtk.INVALID_LIST_POSITION;
     }
 }
