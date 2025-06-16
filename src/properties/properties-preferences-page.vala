@@ -34,6 +34,7 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     public string deinterlacing { get; set; }
 
     private GameSettings game_settings;
+    private bool block_active_changed;
 
     public PropertiesPreferencesPage (Game game) {
         Object (game: game);
@@ -101,11 +102,16 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             if (changed_key != key)
                 return;
 
+            block_active_changed = true;
             row.active = game_settings.get_boolean (key);
             row.modified = game_settings.get_modified (key);
+            block_active_changed = false;
         });
 
         row.notify["active"].connect (() => {
+            if (block_active_changed)
+                return;
+
             game_settings.set_boolean (key, row.active);
         });
 
