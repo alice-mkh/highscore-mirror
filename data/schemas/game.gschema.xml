@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
   <enum id="app.drey.Highscore.game.deinterlacing-mode">
-    <value nick="default" value="-1"/>
     <value nick="bob" value="0"/>
     <value nick="weave" value="1"/>
     <value nick="blend" value="2"/>
@@ -20,7 +19,7 @@
       <default>true</default>
     </key>
     <key name="deinterlacing" enum="app.drey.Highscore.game.deinterlacing-mode">
-      <default>'default'</default>
+      <default>'blend'</default>
     </key>
     <key name="color-correction" type="b">
       <default>false</default>
