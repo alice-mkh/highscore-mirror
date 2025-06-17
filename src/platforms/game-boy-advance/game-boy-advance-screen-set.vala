@@ -109,7 +109,7 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
             case ORIGINAL:
                 return new LCDScreenType (GAME_BOY_ADVANCE);
             case AGS101:
-                return new LCDScreenType (GAME_BOY_ADVANCE_BACKLIT);
+                return new LCDScreenType (GAME_BOY_ADVANCE_AGS101);
             default:
                 assert_not_reached ();
         }
