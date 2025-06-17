@@ -13,9 +13,9 @@ void hs_main() {}
 
 uniform int u_colorCorrectionMode;
 
-#define COLOR_CORRECTION_ORIGINAL 0
-#define COLOR_CORRECTION_DARK     1
-#define COLOR_CORRECTION_AGS101   2
+#define COLOR_CORRECTION_AGS101   0
+#define COLOR_CORRECTION_ORIGINAL 1
+#define COLOR_CORRECTION_DARK     2
 
 #define WHITE_BALANCE
 
@@ -43,7 +43,7 @@ vec4 gba_correct_color(vec4 rgba) {
       0.0,  0.24,  0.675, 0.0, //blue channel
       0.0,  0.0,   0.0,   1.0  //alpha
     );
-  } else {
+  } else if (u_colorCorrectionMode == COLOR_CORRECTION_AGS101) {
     darken_intensity = 0.0;
     target_gamma = 2.0;
     display_gamma = 2.0;

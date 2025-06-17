@@ -12,8 +12,8 @@ void hs_main() {}
 
 uniform int u_colorCorrectionMode;
 
-#define COLOR_CORRECTION_ORIGINAL 0
-#define COLOR_CORRECTION_DS_LITE  1
+#define COLOR_CORRECTION_DS_LITE  0
+#define COLOR_CORRECTION_ORIGINAL 1
 
 #define WHITE_BALANCE
 
@@ -37,7 +37,7 @@ vec4 ds_correct_color(vec4 rgba) {
       0.0,   0.0,   0.0,    1.0  //alpha
 #endif
     );
-  } else {
+  } else if (u_colorCorrectionMode == COLOR_CORRECTION_DS_LITE) {
     profile = mat4(
 #ifdef WHITE_BALANCE
       0.955, 0.0375,  0.0025, 0.0, //red channel

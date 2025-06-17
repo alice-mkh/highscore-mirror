@@ -1,36 +1,36 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public enum Highscore.NintendoDs.ColorCorrectionMode {
-    ORIGINAL,
-    DS_LITE;
+    DS_LITE,
+    ORIGINAL;
 
     public string get_display_name () {
         switch (this) {
-            case ORIGINAL:
-                return _("Original");
             case DS_LITE:
                 return _("DS Lite");
+            case ORIGINAL:
+                return _("Original");
             default:
                 assert_not_reached ();
         }
     }
     public string to_string () {
         switch (this) {
-            case ORIGINAL:
-                return "original";
             case DS_LITE:
                 return "ds-lite";
+            case ORIGINAL:
+                return "original";
             default:
                 assert_not_reached ();
         }
     }
 
     public static ColorCorrectionMode? from_string (string value) {
-        if (value == "original")
-            return ORIGINAL;
-
         if (value == "ds-lite")
             return DS_LITE;
+
+        if (value == "original")
+            return ORIGINAL;
 
         return null;
     }
@@ -179,10 +179,10 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
 
     public override ScreenType get_screen_type (Hs.Region region) {
         switch (color_correction_mode) {
-            case ORIGINAL:
-                return new LCDScreenType (NINTENDO_DS);
             case DS_LITE:
                 return new LCDScreenType (NINTENDO_DS_LITE);
+            case ORIGINAL:
+                return new LCDScreenType (NINTENDO_DS);
             default:
                 assert_not_reached ();
         }

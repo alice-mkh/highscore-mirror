@@ -1,18 +1,18 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public enum Highscore.GameBoyAdvance.ColorCorrectionMode {
+    AGS101,
     ORIGINAL,
-    DARK,
-    AGS101;
+    DARK;
 
     public string get_display_name () {
         switch (this) {
+            case AGS101:
+                return _("GBA SP");
             case ORIGINAL:
                 return _("Original");
             case DARK:
                 return _("Dark");
-            case AGS101:
-                return _("GBA SP");
             default:
                 assert_not_reached ();
         }
@@ -20,26 +20,26 @@ public enum Highscore.GameBoyAdvance.ColorCorrectionMode {
 
     public string to_string () {
         switch (this) {
+            case AGS101:
+                return "ags101";
             case ORIGINAL:
                 return "original";
             case DARK:
                 return "dark";
-            case AGS101:
-                return "ags101";
             default:
                 assert_not_reached ();
         }
     }
 
     public static ColorCorrectionMode? from_string (string value) {
+        if (value == "ags101")
+            return AGS101;
+
         if (value == "original")
             return ORIGINAL;
 
         if (value == "dark")
             return DARK;
-
-        if (value == "ags101")
-            return AGS101;
 
         return null;
     }
@@ -114,12 +114,12 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
 
     public override ScreenType get_screen_type (Hs.Region region) {
         switch (color_correction_mode) {
+            case AGS101:
+                return new LCDScreenType (GAME_BOY_ADVANCE_AGS101);
             case ORIGINAL:
                 return new LCDScreenType (GAME_BOY_ADVANCE);
             case DARK:
                 return new LCDScreenType (GAME_BOY_ADVANCE_DARK);
-            case AGS101:
-                return new LCDScreenType (GAME_BOY_ADVANCE_AGS101);
             default:
                 assert_not_reached ();
         }

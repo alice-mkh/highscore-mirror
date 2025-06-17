@@ -9,8 +9,8 @@
   </enum>
 
   <enum id="app.drey.Highscore.platforms.nintendo-ds.color-correction-mode">
-    <value nick="original" value="0"/>
-    <value nick="ds-lite" value="1"/>
+    <value nick="ds-lite" value="0"/>
+    <value nick="original" value="1"/>
   </enum>
 
   <schema id="app.drey.Highscore.platforms.nintendo-ds" path="/app/drey/Highscore/platforms/nintendo-ds/">
