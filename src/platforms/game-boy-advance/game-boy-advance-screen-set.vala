@@ -92,10 +92,7 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
     construct {
         settings = new GameSettings (game);
 
-        settings.changed.connect (key => {
-            if (key != "color-correction-mode")
-                return;
-
+        settings.changed["color-correction-mode"].connect (() => {
             color_correction_mode = (ColorCorrectionMode) settings.get_enum ("color-correction-mode");
             filter_changed ();
             screen_type_changed ();

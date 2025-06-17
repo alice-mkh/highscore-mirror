@@ -108,10 +108,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", GET);
         settings.bind ("flipped",            this, "flipped",            GET);
 
-        game_settings.changed.connect (key => {
-            if (key != "color-correction-mode")
-                return;
-
+        game_settings.changed["color-correction-mode"].connect (() => {
             color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
             filter_changed ();
             screen_type_changed ();

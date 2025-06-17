@@ -174,10 +174,7 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         row.active = game_settings.get_boolean (key);
         row.modified = game_settings.get_modified (key);
 
-        game_settings.changed.connect (changed_key => {
-            if (changed_key != key)
-                return;
-
+        game_settings.changed[key].connect (() => {
             block_changes = true;
             row.active = game_settings.get_boolean (key);
             row.modified = game_settings.get_modified (key);
@@ -204,10 +201,7 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         else
             row.selected = 1 + (int) value;
 
-        game_settings.changed.connect (changed_key => {
-            if (changed_key != key)
-                return;
-
+        game_settings.changed[key].connect (() => {
             block_changes = true;
 
             int? v = game_settings.get_enum_local (key);

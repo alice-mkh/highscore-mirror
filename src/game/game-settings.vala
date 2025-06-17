@@ -1,6 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GameSettings : Object {
+    [Signal (detailed=true)]
     public signal void changed (string key);
 
     public Game game { get; construct; }
@@ -173,12 +174,12 @@ public class Highscore.GameSettings : Object {
     }
 
     private void update_setting (string key) {
-        changed (key);
+        changed[key] (key);
         notify_property (key);
     }
 
     private void update_platform_setting (string key) {
-        changed (key);
+        changed[key] (key);
     }
 
     private File get_settings_dir () {
