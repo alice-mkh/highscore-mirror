@@ -221,7 +221,6 @@ highscore_sources = [
   'platforms/nintendo-ds/nintendo-ds-overlay-menu.vala',
   'platforms/nintendo-ds/nintendo-ds-overrides.vala',
   'platforms/nintendo-ds/nintendo-ds-parser.vala',
-  'platforms/nintendo-ds/nintendo-ds-properties.vala',
   'platforms/nintendo-ds/nintendo-ds-runner-delegate.vala',
   'platforms/nintendo-ds/nintendo-ds-screen-set.vala',
 
@@ -440,7 +439,6 @@ highscore_blueprints = [
 
   'platforms/nintendo-ds/nintendo-ds-layout-switcher.blp',
   'platforms/nintendo-ds/nintendo-ds-overlay-menu.blp',
-  'platforms/nintendo-ds/nintendo-ds-properties.blp',
 
   'platforms/pc-engine/pc-engine-properties.blp',
 

@@ -1,5 +1,81 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+public enum Highscore.NintendoDs.ColorCorrectionMode {
+    ORIGINAL,
+    DS_LITE;
+
+    public string get_display_name () {
+        switch (this) {
+            case ORIGINAL:
+                return _("Original");
+            case DS_LITE:
+                return _("DS Lite");
+            default:
+                assert_not_reached ();
+        }
+    }
+    public string to_string () {
+        switch (this) {
+            case ORIGINAL:
+                return "original";
+            case DS_LITE:
+                return "ds-lite";
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public static ColorCorrectionMode? from_string (string value) {
+        if (value == "original")
+            return ORIGINAL;
+
+        if (value == "ds-lite")
+            return DS_LITE;
+
+        return null;
+    }
+
+    public static void bind_settings (
+        Settings settings,
+        string key,
+        Object obj,
+        string prop,
+        SettingsBindFlags flags
+    ) {
+        settings.bind_with_mapping (
+            key, obj, prop, flags,
+            (value, variant, user_data) => {
+                var str = variant.get_string ();
+                var mode = from_string (str);
+
+                if (mode == null) {
+                    critical ("Unknown color correction mode: %s", str);
+                    value = ORIGINAL;
+                } else {
+                    value = (ColorCorrectionMode) mode;
+                }
+
+                return true;
+            },
+            (value, variant_type, user_data) => {
+                ColorCorrectionMode mode;
+
+                if (value.holds (Type.ENUM))
+                    mode = (ColorCorrectionMode) value.get_enum ();
+                else if (value.holds (Type.UINT))
+                    mode = (ColorCorrectionMode) value.get_uint ();
+                else if (value.holds (Type.INT))
+                    mode = (ColorCorrectionMode) value.get_int ();
+                else
+                    return "";
+
+                return mode.to_string ();
+            },
+            null, null
+        );
+    }
+}
+
 public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public const int MAIN_ID = 0;
     public const int TOUCH_ID = 1;
@@ -8,8 +84,9 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
     public bool flipped { get; set; }
-    public bool ds_phat_colors { get; set; }
 
+    private ColorCorrectionMode color_correction_mode;
+    private GameSettings game_settings;
     private Settings settings;
 
     construct {
@@ -17,14 +94,11 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         notify["bottom-screen-left"].connect (() => update_layout (true));
         notify["show-bottom-screen"].connect (() => update_layout (true));
         notify["flipped"].connect (() => update_layout (true));
-        notify["ds-phat-colors"].connect (() => {
-            filter_changed ();
-            screen_type_changed ();
-        });
 
         update_layout (false);
 
-        settings = new GameSettings (game).get_platform ();
+        game_settings = new GameSettings (game);
+        settings = game_settings.get_platform ();
 
         LayoutMode.bind_settings (
             settings, "layout-mode", this, "layout-mode", GET
@@ -33,7 +107,17 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         settings.bind ("bottom-screen-left", this, "bottom-screen-left", GET);
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", GET);
         settings.bind ("flipped",            this, "flipped",            GET);
-        settings.bind ("ds-phat-colors",     this, "ds-phat-colors",     GET);
+
+        game_settings.changed.connect (key => {
+            if (key != "color-correction-mode")
+                return;
+
+            color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
+            filter_changed ();
+            screen_type_changed ();
+        });
+
+        color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
     }
 
     private void update_layout (bool animate) {
@@ -90,13 +174,17 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     }
 
     public override void setup_filter (GLShader shader, int screen_id) {
-        shader.set_uniform_bool ("u_dsPhatColors", ds_phat_colors);
+        shader.set_uniform_int ("u_colorCorrectionMode", color_correction_mode);
     }
 
     public override ScreenType get_screen_type (Hs.Region region) {
-        if (ds_phat_colors)
-            return new LCDScreenType (NINTENDO_DS);
-        else
-            return new LCDScreenType (NINTENDO_DS_LITE);
+        switch (color_correction_mode) {
+            case ORIGINAL:
+                return new LCDScreenType (NINTENDO_DS);
+            case DS_LITE:
+                return new LCDScreenType (NINTENDO_DS_LITE);
+            default:
+                assert_not_reached ();
+        }
     }
 }

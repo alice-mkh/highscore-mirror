@@ -82,7 +82,6 @@ src/platforms/nintendo-64/nintendo-64-properties.vala
 src/platforms/nintendo-ds/nintendo-ds-controls.vala
 src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp
 src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp
-src/platforms/nintendo-ds/nintendo-ds-properties.blp
 src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala
 src/platforms/pc-engine/pc-engine-controls.vala
 src/platforms/pc-engine/pc-engine-properties.blp

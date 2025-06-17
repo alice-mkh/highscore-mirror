@@ -284,10 +284,17 @@ private class Highscore.PlatformRegister : Object {
         platform.controls_type = typeof (NintendoDs.Controls);
         platform.metadata_type = typeof (NintendoDs.Metadata);
         platform.parser_type = typeof (NintendoDs.Parser);
-        platform.properties_type = typeof (NintendoDs.Properties);
         platform.runner_delegate_type = typeof (NintendoDs.RunnerDelegate);
         platform.screen_set_type = typeof (NintendoDs.ScreenSet);
         platform.filter_categories = HANDHELD;
+        platform.add_color_correction_preference (new ColorCorrectionPreference (
+            platform,
+            "color-correction-mode",
+            null,
+            typeof (NintendoDs.ColorCorrectionMode),
+            value => ((NintendoDs.ColorCorrectionMode) value).get_display_name (),
+            NintendoDs.ColorCorrectionMode.bind_settings
+        ));
         add_platform (platform);
 
         platform = new Platform (

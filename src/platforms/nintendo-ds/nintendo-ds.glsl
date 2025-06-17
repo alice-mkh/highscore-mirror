@@ -10,7 +10,10 @@ void hs_main() {}
 
 #else // FRAGMENT
 
-uniform bool u_dsPhatColors;
+uniform int u_colorCorrectionMode;
+
+#define COLOR_CORRECTION_ORIGINAL 0
+#define COLOR_CORRECTION_DS_LITE  1
 
 #define WHITE_BALANCE
 
@@ -20,7 +23,7 @@ uniform bool u_dsPhatColors;
 vec4 ds_correct_color(vec4 rgba) {
   mat4 profile;
 
-  if (u_dsPhatColors) {
+  if (u_colorCorrectionMode == COLOR_CORRECTION_ORIGINAL) {
     profile = mat4(
 #ifdef WHITE_BALANCE
       0.815, 0.10, 0.1075, 0.0,  //red channel

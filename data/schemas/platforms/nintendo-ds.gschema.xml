@@ -8,10 +8,16 @@
     <value nick="separate-windows" value="4"/>
   </enum>
 
-  <enum id="app.drey.Highscore.platforms.nintendo-ds.model">
-    <value nick="ds-phat" value="0"/>
+  <enum id="app.drey.Highscore.platforms.nintendo-ds.color-correction-mode">
+    <value nick="original" value="0"/>
     <value nick="ds-lite" value="1"/>
   </enum>
+
+  <schema id="app.drey.Highscore.platforms.nintendo-ds" path="/app/drey/Highscore/platforms/nintendo-ds/">
+    <key name="color-correction-mode" enum="app.drey.Highscore.platforms.nintendo-ds.color-correction-mode">
+      <default>'ds-lite'</default>
+    </key>
+  </schema>
 
   <schema id="app.drey.Highscore.game.platforms.nintendo-ds" path="/app/drey/Highscore/game/platforms/nintendo-ds/">
     <key name="layout-mode" enum="app.drey.Highscore.platforms.nintendo-ds.layout-mode">
@@ -26,8 +32,8 @@
     <key name="flipped" type="b">
       <default>false</default>
     </key>
-    <key name="ds-phat-colors" type="b">
-      <default>false</default>
+    <key name="color-correction-mode" enum="app.drey.Highscore.platforms.nintendo-ds.color-correction-mode">
+      <default>'ds-lite'</default>
     </key>
   </schema>
 </schemalist>

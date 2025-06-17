@@ -206,7 +206,6 @@
     <file preprocess="xml-stripblanks">platforms/nintendo-64/nintendo-64-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-overlay-menu.ui</file>
-    <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-properties.ui</file>
     <file>platforms/nintendo-ds/nintendo-ds.glsl</file>
     <file preprocess="xml-stripblanks">platforms/pc-engine/pc-engine-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/playstation/playstation-properties.ui</file>
