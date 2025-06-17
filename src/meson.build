@@ -286,6 +286,7 @@ highscore_sources = [
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 
+  'preferences/color-correction-preference.vala',
   'preferences/preferences-backup-restore-page.vala',
   'preferences/preferences-controller-row.vala',
   'preferences/preferences-dialog.vala',

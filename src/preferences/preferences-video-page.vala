@@ -18,6 +18,8 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
     [GtkChild]
     private unowned Adw.ComboRow deinterlacing_row;
     [GtkChild]
+    private unowned Adw.PreferencesGroup color_correction_group;
+    [GtkChild]
     private unowned VideoFilterModel console_video_filter_model;
     [GtkChild]
     private unowned VideoFilterModel handheld_video_filter_model;
@@ -25,6 +27,7 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
     private unowned Adw.EnumListModel deinterlacing_model;
 
     private Settings settings;
+    private Settings[] platform_settings;
 
     construct {
         settings = new Settings ("app.drey.Highscore");
@@ -43,8 +46,36 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
         notify["console-video-filter"].connect (update);
         notify["handheld-video-filter"].connect (update);
         notify["deinterlacing"].connect (update);
+        notify["color-correction"].connect (update);
 
         update ();
+
+        platform_settings = {};
+
+        var register = PlatformRegister.get_register ();
+        var color_correction_prefs = register.list_color_correction_preferences ();
+
+        foreach (var pref in color_correction_prefs) {
+            var settings = pref.platform.get_settings ();
+
+            platform_settings += settings;
+
+            var row = new Adw.ComboRow () {
+                title = pref.title,
+                expression = new Gtk.CClosureExpression (
+                    typeof (string), null, {}, (Callback) get_color_correction_name, pref, null
+                ),
+                model = new Adw.EnumListModel (pref.value_type),
+            };
+
+            pref.bind_settings (settings, row, "selected", DEFAULT);
+
+            color_correction_group.add (row);
+        }
+    }
+
+    private static string get_color_correction_name (Adw.EnumListItem item, ColorCorrectionPreference pref) {
+        return pref.get_value_name (item.value);
     }
 
     [GtkCallback]
@@ -60,5 +91,8 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
             handheld_video_filter
         );
         deinterlacing_row.selected = deinterlacing_model.find_position ((int) deinterlacing);
+
+        var item = handheld_video_filter_row.selected_item as VideoFilterModel.Item;
+        color_correction_group.visible = color_correction || !item.supports_color_correction;
     }
 }

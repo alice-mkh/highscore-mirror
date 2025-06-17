@@ -68,6 +68,24 @@ private class Highscore.PlatformRegister : Object {
         return ret;
     }
 
+    public List<ColorCorrectionPreference> list_color_correction_preferences () {
+        var values = platforms.get_values ();
+        var result = new List<ColorCorrectionPreference> ();
+
+        foreach (var platform in values) {
+            var prefs = platform.get_color_correction_preferences ();
+            if (prefs == null)
+                continue;
+
+            foreach (var pref in prefs)
+                result.prepend (pref);
+        }
+
+        result.sort (ColorCorrectionPreference.compare);
+
+        return result;
+    }
+
     private void init_platforms () {
         var platform = new Platform (
             ATARI_2600,

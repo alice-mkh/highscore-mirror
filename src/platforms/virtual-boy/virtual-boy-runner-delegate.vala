@@ -7,7 +7,7 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings settings;
 
     construct {
-        settings = new Settings ("app.drey.Highscore.platforms.virtual-boy");
+        settings = runner.game.platform.get_settings ();
 
         StereoMode.bind_settings (
             settings, "stereo-mode", this, "stereo-mode", DEFAULT

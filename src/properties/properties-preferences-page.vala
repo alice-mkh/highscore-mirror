@@ -21,6 +21,8 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     [GtkChild]
     private unowned ResetSwitchRow color_correction_row;
     [GtkChild]
+    private unowned Adw.PreferencesGroup color_correction_group;
+    [GtkChild]
     private unowned ResetSwitchRow interframe_blending_row;
     [GtkChild]
     private unowned PlaceholderModel console_video_filter_model;
@@ -32,6 +34,8 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
 
     private GameSettings game_settings;
     private bool block_changes;
+
+    private Adw.ComboRow[] color_correction_rows;
 
     public PropertiesPreferencesPage (Game game) {
         Object (game: game);
@@ -61,6 +65,8 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         );
         notify["handheld-video-filter"].connect (update);
 
+        game_settings.notify["color-correction"].connect (update);
+
         var categories = game.platform.filter_categories;
         if (categories == 0 && game.platform.parent != null)
             categories = game.platform.parent.filter_categories;
@@ -73,16 +79,68 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             console_video_group.visible = false;
         }
 
+        var color_correction_prefs = game.platform.get_color_correction_preferences_sorted ();
+        bool only_one_pref = color_correction_prefs.length () == 1;
+
+        foreach (var pref in color_correction_prefs) {
+            if (color_correction_rows == null)
+                color_correction_rows = {};
+
+            var row = new Adw.ComboRow () {
+                title = only_one_pref ? _("Color Correction Mode") : pref.title,
+                expression = new Gtk.CClosureExpression (
+                    typeof (string), null, {}, (Callback) get_color_correction_name, pref, null
+                ),
+                header_factory = WidgetUtils.create_separator_header_factory (),
+                model = new PlaceholderModel (new Adw.EnumListModel (pref.value_type)),
+            };
+
+            bind_enum_setting (row, pref.key);
+
+            color_correction_rows += row;
+
+            if (only_one_pref) {
+                handheld_video_group.add (row);
+            } else {
+                color_correction_group.add (row);
+                color_correction_group.visible = true;
+            }
+        }
+
         update ();
+    }
+
+    private static string get_color_correction_name (PlaceholderModel.Item item, ColorCorrectionPreference pref) {
+        if (item.is_placeholder)
+            return _("Use Default");
+
+        var enum_item = item.object as Adw.EnumListItem;
+        int value = enum_item.value;
+
+        return pref.get_value_name (value);
     }
 
     private void update () {
         console_video_filter_row.selected = console_video_filter_model.find_item (
             console_video_filter, filter_find_func
         );
+
         handheld_video_filter_row.selected = handheld_video_filter_model.find_item (
             handheld_video_filter, filter_find_func
         );
+
+        if (color_correction_rows != null) {
+            bool supports_color_correction = true;
+
+            var item = handheld_video_filter_row.selected_item as PlaceholderModel.Item;
+            if (!item.is_placeholder) {
+                var filter_item = item.object as VideoFilterModel.Item;
+                supports_color_correction = filter_item.supports_color_correction;
+            }
+
+            foreach (var row in color_correction_rows)
+                row.sensitive = game_settings.color_correction || !supports_color_correction;
+        }
     }
 
     private static bool filter_find_func (string id, Object? object) {

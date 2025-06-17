@@ -49,4 +49,23 @@ namespace Highscore.WidgetUtils {
 
         return null;
     }
+
+    public Gtk.ListItemFactory create_separator_header_factory () {
+        var factory = new Gtk.SignalListItemFactory ();
+
+        factory.setup.connect (object => {
+            var header = object as Gtk.ListHeader;
+
+            header.set_child (new Gtk.Separator (HORIZONTAL));
+        });
+
+        factory.bind.connect (object => {
+            var header = object as Gtk.ListHeader;
+            var separator = header.child;
+
+            separator.visible = header.start > 0;
+        });
+
+        return factory;
+    }
 }

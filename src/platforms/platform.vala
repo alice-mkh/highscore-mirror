@@ -23,6 +23,8 @@ public class Highscore.Platform : Object {
     private string[] mime_types;
     private string[] extensions;
 
+    private ColorCorrectionPreference[]? color_correction_preferences = {};
+
     public Platform (Hs.Platform platform, string id, string name, string[] mime_types, string[] extensions) {
         Object (platform: platform, id: id, name: name);
 
@@ -31,12 +33,42 @@ public class Highscore.Platform : Object {
         this.extensions = extensions;
     }
 
+    public void add_color_correction_preference (ColorCorrectionPreference pref) {
+        if (color_correction_preferences == null)
+            color_correction_preferences = {};
+
+        color_correction_preferences += pref;
+    }
+
+    public ColorCorrectionPreference[]? get_color_correction_preferences () {
+        return color_correction_preferences;
+    }
+
+    public List<ColorCorrectionPreference> get_color_correction_preferences_sorted () {
+        var result = new List<ColorCorrectionPreference> ();
+
+        var prefs = get_color_correction_preferences ();
+        if (prefs == null)
+            return result;
+
+        foreach (var pref in prefs)
+            result.prepend (pref);
+
+        result.sort (ColorCorrectionPreference.compare);
+
+        return result;
+    }
+
     public string[] get_mime_types () {
         return mime_types;
     }
 
     public string[] get_extensions () {
         return extensions;
+    }
+
+    public Settings get_settings () {
+        return new Settings (@"app.drey.Highscore.platforms.$id");
     }
 
     public static uint hash (Platform platform) {

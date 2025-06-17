@@ -8,10 +8,21 @@ public class Highscore.GameSettings : Object {
     private SettingsBackend backend;
 
     private Settings settings;
+    private Settings platform_settings;
     private Settings game_settings;
+    private Settings platform_game_settings;
 
-    private GenericSet<string> boolean_settings;
-    private GenericSet<string> enum_settings;
+    private enum SettingType {
+        BOOLEAN,
+        ENUM
+    }
+
+    private struct SettingData {
+        bool platform;
+        SettingType type;
+    }
+
+    private HashTable<string, SettingData?> settings_data;
 
     public bool load_state_on_startup {
         get { return get_boolean ("load-state-on-startup"); }
@@ -94,13 +105,11 @@ public class Highscore.GameSettings : Object {
         );
 
         settings = new Settings ("app.drey.Highscore");
-
         game_settings = new Settings.with_backend (
             "app.drey.Highscore.game", backend
         );
 
-        boolean_settings = new GenericSet<string> (str_hash, str_equal);
-        enum_settings = new GenericSet<string> (str_hash, str_equal);
+        settings_data = new HashTable<string, SettingData?> (str_hash, str_equal);
 
         register_boolean_setting ("load-state-on-startup");
 
@@ -117,12 +126,23 @@ public class Highscore.GameSettings : Object {
 
         register_boolean_setting ("color-correction");
         register_boolean_setting ("interframe-blending");
+
+        var color_correction_prefs = game.platform.get_color_correction_preferences_sorted ();
+
+        foreach (var pref in color_correction_prefs) {
+            if (platform_settings == null) {
+                platform_settings = game.platform.get_settings ();
+                platform_game_settings = get_platform ();
+            }
+
+            register_platform_enum_setting (pref.key);
+        }
     }
 
     private void register_boolean_setting (string key) {
-        assert (!(key in boolean_settings));
+        assert (!(key in settings_data));
 
-        boolean_settings.add (key);
+        settings_data[key] = { false, BOOLEAN };
 
         settings.changed[key].connect (update_setting);
         game_settings.changed[key].connect (update_setting);
@@ -131,19 +151,34 @@ public class Highscore.GameSettings : Object {
     }
 
     private void register_enum_setting (string key) {
-        assert (!(key in enum_settings));
+        assert (!(key in settings_data));
 
-        enum_settings.add (key);
+        settings_data[key] = { false, ENUM };
 
-        settings.changed["deinterlacing"].connect (update_setting);
-        game_settings.changed["deinterlacing"].connect (update_setting);
+        settings.changed[key].connect (update_setting);
+        game_settings.changed[key].connect (update_setting);
 
         update_setting (key);
+    }
+
+    private void register_platform_enum_setting (string key) {
+        assert (!(key in settings_data));
+
+        settings_data[key] = { true, ENUM };
+
+        platform_settings.changed[key].connect (update_platform_setting);
+        platform_game_settings.changed[key].connect (update_platform_setting);
+
+        update_platform_setting (key);
     }
 
     private void update_setting (string key) {
         changed (key);
         notify_property (key);
+    }
+
+    private void update_platform_setting (string key) {
+        changed (key);
     }
 
     private File get_settings_dir () {
@@ -183,42 +218,50 @@ public class Highscore.GameSettings : Object {
         notify_property ("handheld-video-filter");
     }
 
-    public bool get_boolean (string key) requires (key in boolean_settings) {
-        if (get_modified (key))
-            return game_settings.get_boolean (key);
-
-        return settings.get_boolean (key);
+    private inline Settings get_settings (string key) {
+        return settings_data[key].platform ? platform_settings : settings;
     }
 
-    public void set_boolean (string key, bool value) requires (key in boolean_settings) {
-        game_settings.set_boolean (key, value);
+    private inline Settings get_game_settings (string key) {
+        return settings_data[key].platform ? platform_game_settings : game_settings;
     }
 
-    public int? get_enum_local (string key) requires (key in enum_settings) {
+    public bool get_boolean (string key) requires (key in settings_data && settings_data[key].type == BOOLEAN) {
         if (get_modified (key))
-            return game_settings.get_enum (key);
+            return get_game_settings (key).get_boolean (key);
+
+        return get_settings (key).get_boolean (key);
+    }
+
+    public void set_boolean (string key, bool value) requires (key in settings_data && settings_data[key].type == BOOLEAN) {
+        get_game_settings (key).set_boolean (key, value);
+    }
+
+    public int? get_enum_local (string key) requires (key in settings_data && settings_data[key].type == ENUM) {
+        if (get_modified (key))
+            return get_game_settings (key).get_enum (key);
 
         return null;
     }
 
-    public int get_enum (string key) requires (key in enum_settings) {
+    public int get_enum (string key) requires (key in settings_data && settings_data[key].type == ENUM) {
         var mode = get_enum_local (key);
 
         if (mode == null)
-            return settings.get_enum (key);
+            return get_settings (key).get_enum (key);
         else
             return mode;
     }
 
-    public void set_enum (string key, int value) requires (key in enum_settings) {
-        game_settings.set_enum (key, value);
+    public void set_enum (string key, int value) requires (key in settings_data && settings_data[key].type == ENUM) {
+        get_game_settings (key).set_enum (key, value);
     }
 
-    public bool get_modified (string key) {
-        return game_settings.get_user_value (key) != null;
+    public bool get_modified (string key) requires (key in settings_data) {
+        return get_game_settings (key).get_user_value (key) != null;
     }
 
-    public void reset (string key) {
-        game_settings.reset (key);
+    public void reset (string key) requires (key in settings_data) {
+        get_game_settings (key).reset (key);
     }
 }
