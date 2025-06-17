@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-06-08 14:30+0000\n"
-"PO-Revision-Date: 2025-06-08 18:58+0200\n"
+"POT-Creation-Date: 2025-06-17 01:49+0000\n"
+"PO-Revision-Date: 2025-06-17 13:37+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -47,12 +47,12 @@ msgstr "game;igra;videoigra;igralec;zabava;igralnik;igranje;retro;"
 msgid "No description"
 msgstr "Brez opisa"
 
-#: search-provider/platform-list.vala:9 src/platforms/platform-register.vala:75
+#: search-provider/platform-list.vala:9 src/platforms/platform-register.vala:93
 msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:89
+#: src/platforms/platform-register.vala:107
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
@@ -60,13 +60,13 @@ msgstr "Atari 7800"
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:5
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:67
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:131
-#: src/platforms/platform-register.vala:103
+#: src/platforms/platform-register.vala:121
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:385
+#: src/platforms/platform-register.vala:417
 msgid "Famicom Disk System"
 msgstr "Sistem Famicom"
 
@@ -76,40 +76,39 @@ msgstr "Sistem Famicom"
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.blp:38
 #: src/platforms/game-boy/game-boy-properties.blp:27
-#: src/platforms/platform-register.vala:119
+#: src/platforms/platform-register.vala:137
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
-#: src/platforms/game-boy-advance/game-boy-advance-properties.blp:6
-#: src/platforms/platform-register.vala:139
+#: src/platforms/platform-register.vala:157
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-gear/game-gear-controls.vala:5
-#: src/platforms/platform-register.vala:153
+#: src/platforms/platform-register.vala:178
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:16
 #: src/platforms/master-system/master-system-properties.blp:6
-#: src/platforms/platform-register.vala:168
+#: src/platforms/platform-register.vala:193
 msgid "Master System"
 msgstr "Master System"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:186
+#: src/platforms/platform-register.vala:211
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:18
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
-#: src/platforms/platform-register.vala:201
+#: src/platforms/platform-register.vala:226
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -117,50 +116,49 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:221
+#: src/platforms/platform-register.vala:246
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:20
-#: src/platforms/platform-register.vala:239
+#: src/platforms/platform-register.vala:264
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:90
-#: src/platforms/nintendo-ds/nintendo-ds-properties.blp:6
-#: src/platforms/platform-register.vala:255
+#: src/platforms/platform-register.vala:280
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
-#: src/platforms/platform-register.vala:272
+#: src/platforms/platform-register.vala:304
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:398
+#: src/platforms/platform-register.vala:430
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
 #: src/platforms/playstation/playstation-properties.blp:8
-#: src/platforms/platform-register.vala:287
+#: src/platforms/platform-register.vala:319
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:336
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:320
+#: src/platforms/platform-register.vala:352
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -169,18 +167,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:337
+#: src/platforms/platform-register.vala:369
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:350
+#: src/platforms/platform-register.vala:382
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:364
+#: src/platforms/platform-register.vala:396
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -1689,13 +1687,18 @@ msgstr "Gumb L"
 msgid "R Button"
 msgstr "Gumb D"
 
-#: src/platforms/game-boy-advance/game-boy-advance-properties.blp:9
-msgid "Backlight"
-msgstr "Osvetlitev ozadja"
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:11
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:10
+msgid "Original"
+msgstr "Izvirnik"
 
-#: src/platforms/game-boy-advance/game-boy-advance-properties.blp:10
-msgid "Simulate a newer backlit Game Boy Advance model"
-msgstr "Simuliraj novejši model Game Boy Advance z osvetlitvijo od zadaj"
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:13
+msgid "Dark"
+msgstr "Temna"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:15
+msgid "GBA SP"
+msgstr "GBA SP"
 
 #: src/platforms/game-gear/game-gear-controls.vala:10
 #: src/platforms/master-system/master-system-controls.vala:12
@@ -1911,14 +1914,6 @@ msgstr "Preobrni"
 msgid "Change Screen"
 msgstr "Zamenjaj zaslon"
 
-#: src/platforms/nintendo-ds/nintendo-ds-properties.blp:9
-msgid "Original DS Colors"
-msgstr "Originalne barve DS"
-
-#: src/platforms/nintendo-ds/nintendo-ds-properties.blp:10
-msgid "Desaturate colors to emulate the original Nintendo DS screens"
-msgstr "Zmanjšajte nasičenost barv, da posnemate zaslone Nintendo DS"
-
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:56
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
 msgid "Bottom Screen"
@@ -1928,6 +1923,10 @@ msgstr "Spodnji zaslon"
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
 msgid "Top Screen"
 msgstr "Zgornji zaslon"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:12
+msgid "DS Lite"
+msgstr "DS Lite"
 
 #. 2 button controller
 #: src/platforms/pc-engine/pc-engine-controls.vala:8
@@ -2196,7 +2195,7 @@ msgstr "Zasukaj v pokončno"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:229
+#: src/platforms/platform-register.vala:254
 msgid "nes"
 msgstr "nes"
 
@@ -2333,7 +2332,7 @@ msgstr "Samodejna"
 
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:23
-#: src/properties/properties-preferences-page.blp:8
+#: src/properties/properties-preferences-page.blp:7
 msgid "Preferences"
 msgstr "Možnosti"
 
@@ -2342,8 +2341,8 @@ msgid "General"
 msgstr "Splošno"
 
 #: src/preferences/preferences-dialog.blp:52
-#: src/properties/properties-preferences-page.vala:126
-#: src/properties/properties-preferences-page.vala:129
+#: src/properties/properties-preferences-page.vala:75
+#: src/properties/properties-preferences-page.vala:78
 msgid "Video"
 msgstr "Video"
 
@@ -2406,7 +2405,7 @@ msgid "Show Empty Platforms"
 msgstr "Pokaži prazne platforme"
 
 #: src/preferences/preferences-general-page.blp:38
-#: src/properties/properties-preferences-page.blp:38
+#: src/properties/properties-preferences-page.blp:37
 msgid "Game"
 msgstr "Igra"
 
@@ -2415,7 +2414,7 @@ msgid "Pause When Inactive"
 msgstr "Premor ob neaktivnosti"
 
 #: src/preferences/preferences-general-page.blp:46
-#: src/properties/properties-preferences-page.blp:41
+#: src/properties/properties-preferences-page.blp:40
 msgid "Load State on Startup"
 msgstr "Naloži stanje ob zagonu"
 
@@ -2467,43 +2466,44 @@ msgid "Console"
 msgstr "Konzola"
 
 #: src/preferences/preferences-video-page.blp:18
-#: src/preferences/preferences-video-page.blp:60
-#: src/properties/properties-preferences-page.blp:52
-#: src/properties/properties-preferences-page.blp:100
+#: src/preferences/preferences-video-page.blp:62
+#: src/properties/properties-preferences-page.blp:48
+#: src/properties/properties-preferences-page.blp:96
 msgid "Filter"
 msgstr "Filtriraj"
 
 #: src/preferences/preferences-video-page.blp:35
-#: src/properties/properties-preferences-page.blp:71
+#: src/properties/properties-preferences-page.blp:68
 msgid "Deinterlacing"
 msgstr "Razpletanje"
 
-#: src/preferences/preferences-video-page.blp:51
-#: src/properties/properties-preferences-page.blp:89
+#: src/preferences/preferences-video-page.blp:53
+#: src/properties/properties-preferences-page.blp:88
 msgid "Crop Overscan"
 msgstr "Obreži prekomerne vrstice"
 
-#: src/preferences/preferences-video-page.blp:57
+#: src/preferences/preferences-video-page.blp:59
 msgid "Handheld"
 msgstr "Iz roke"
 
-#: src/preferences/preferences-video-page.blp:77
-#: src/properties/properties-preferences-page.blp:119
+#: src/preferences/preferences-video-page.blp:79
+#: src/preferences/preferences-video-page.blp:86
+#: src/properties/properties-preferences-page.blp:116
 msgid "Color Correction"
 msgstr "Popravek barv"
 
-#: src/preferences/preferences-video-page.blp:84
-#: src/properties/properties-preferences-page.blp:128
+#: src/preferences/preferences-video-page.blp:90
+#: src/properties/properties-preferences-page.blp:127
 msgid "Accessibility"
 msgstr "Dostopnost"
 
-#: src/preferences/preferences-video-page.blp:87
-#: src/properties/properties-preferences-page.blp:131
+#: src/preferences/preferences-video-page.blp:93
+#: src/properties/properties-preferences-page.blp:130
 msgid "_Blend Frames"
 msgstr "_Zlivaj sličice"
 
-#: src/preferences/preferences-video-page.blp:89
-#: src/properties/properties-preferences-page.blp:133
+#: src/preferences/preferences-video-page.blp:95
+#: src/properties/properties-preferences-page.blp:132
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr ""
 "Simuliraj prikazovanje zakasnitve gibanja slikovnih točk na zaslonu za "
@@ -2575,18 +2575,32 @@ msgstr "Naslovnice ni bilo mogoče določiti: %s"
 msgid "Failed to remove custom cover: %s"
 msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
 
-#: src/properties/properties-preferences-page.blp:49
+#: src/properties/properties-preferences-page.blp:45
 msgid "Console Video"
 msgstr "Konzolni videoposnetek"
 
-#: src/properties/properties-preferences-page.blp:97
+#: src/properties/properties-preferences-page.blp:93
 msgid "Handheld Video"
 msgstr "Videoposnetek iz roke"
 
-#: src/properties/properties-preferences-page.vala:46
+#: src/properties/properties-preferences-page.blp:123
+msgid "Color Correction "
+msgstr "Barvna korekcija"
+
+#: src/properties/properties-preferences-page.vala:45
 #, c-format
-msgid "Change preferences for %s"
-msgstr "Spremeni nastavitve za %s"
+msgid "Override preferences for %s"
+msgstr "Preglasi nastavitve za %s"
+
+#: src/properties/properties-preferences-page.vala:90
+msgid "Color Correction Mode"
+msgstr "Način korekcije barv"
+
+#: src/properties/properties-preferences-page.vala:115
+#: src/properties/properties-preferences-page.vala:160
+#: src/properties/properties-preferences-page.vala:166
+msgid "Use Default"
+msgstr "Uporabi privzeto"
 
 #: src/snapshot/snapshot-list.blp:15
 msgid "Close"
@@ -2715,44 +2729,39 @@ msgstr "Tkanje"
 msgid "Blend"
 msgstr "Zmešaj"
 
-#: src/video-filter/deinterlacing-mode.vala:83
-#: src/video-filter/video-filter-model.vala:43
-msgid "Use Default"
-msgstr "Uporabi privzeto"
-
-#: src/video-filter/video-filter-model.vala:45
+#: src/video-filter/video-filter-model.vala:40
 msgid "Anti-Aliased"
 msgstr "Z glajenimi robovi"
 
-#: src/video-filter/video-filter-model.vala:46
+#: src/video-filter/video-filter-model.vala:41
 msgid "Sharp"
 msgstr "Ostro"
 
-#: src/video-filter/video-filter-model.vala:47
+#: src/video-filter/video-filter-model.vala:42
 msgid "Blurry"
 msgstr "Neostro"
 
-#: src/video-filter/video-filter-model.vala:48
+#: src/video-filter/video-filter-model.vala:43
 msgid "Smooth"
 msgstr "Zgladi"
 
-#: src/video-filter/video-filter-model.vala:51
+#: src/video-filter/video-filter-model.vala:46
 msgid "LCD"
 msgstr "LCD"
 
-#: src/video-filter/video-filter-model.vala:54
+#: src/video-filter/video-filter-model.vala:49
 msgid "NTSC / PAL (Composite)"
 msgstr "NTSC / PAL (kompozitni)"
 
-#: src/video-filter/video-filter-model.vala:55
+#: src/video-filter/video-filter-model.vala:50
 msgid "NTSC / PAL (RGB)"
 msgstr "NTSC / PAL (RGB)"
 
-#: src/video-filter/video-filter-model.vala:56
+#: src/video-filter/video-filter-model.vala:51
 msgid "CRT (Composite)"
 msgstr "CRT (kompozitni)"
 
-#: src/video-filter/video-filter-model.vala:57
+#: src/video-filter/video-filter-model.vala:52
 msgid "CRT (RGB)"
 msgstr "CRT (RGB)"
 
