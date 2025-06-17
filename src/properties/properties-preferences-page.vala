@@ -130,10 +130,13 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         );
 
         if (color_correction_rows != null) {
-            var item = handheld_video_filter_row.selected_item as PlaceholderModel.Item;
-            var filter_item = get_filter_item ((VideoFilterModel.Item?) item.object);
+            bool supports_color_correction = false;
 
-            bool supports_color_correction = filter_item.supports_color_correction;
+            var item = handheld_video_filter_row.selected_item as PlaceholderModel.Item;
+            if (!item.is_placeholder) {
+                var filter_item = item.object as VideoFilterModel.Item;
+                supports_color_correction = filter_item.supports_color_correction;
+            }
 
             foreach (var row in color_correction_rows)
                 row.sensitive = game_settings.color_correction || !supports_color_correction;
@@ -154,7 +157,7 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         if (item != null)
             return item;
 
-        return new VideoFilterModel.Item ("", _("Use Default"), true, false);
+        return new VideoFilterModel.Item ("", _("Use Default"));
     }
 
     [GtkCallback]
