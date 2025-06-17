@@ -2,12 +2,15 @@
 
 public enum Highscore.GameBoyAdvance.ColorCorrectionMode {
     ORIGINAL,
+    DARK,
     AGS101;
 
     public string get_display_name () {
         switch (this) {
             case ORIGINAL:
                 return _("Original");
+            case DARK:
+                return _("Dark");
             case AGS101:
                 return _("GBA SP");
             default:
@@ -19,6 +22,8 @@ public enum Highscore.GameBoyAdvance.ColorCorrectionMode {
         switch (this) {
             case ORIGINAL:
                 return "original";
+            case DARK:
+                return "dark";
             case AGS101:
                 return "ags101";
             default:
@@ -29,6 +34,9 @@ public enum Highscore.GameBoyAdvance.ColorCorrectionMode {
     public static ColorCorrectionMode? from_string (string value) {
         if (value == "original")
             return ORIGINAL;
+
+        if (value == "dark")
+            return DARK;
 
         if (value == "ags101")
             return AGS101;
@@ -108,6 +116,8 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
         switch (color_correction_mode) {
             case ORIGINAL:
                 return new LCDScreenType (GAME_BOY_ADVANCE);
+            case DARK:
+                return new LCDScreenType (GAME_BOY_ADVANCE_DARK);
             case AGS101:
                 return new LCDScreenType (GAME_BOY_ADVANCE_AGS101);
             default:

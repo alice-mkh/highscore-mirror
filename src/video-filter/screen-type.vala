@@ -105,6 +105,7 @@ public class Highscore.LCDScreenType : ScreenType {
         ATARI_LYNX,
         GAME_BOY_COLOR,
         GAME_BOY_ADVANCE,
+        GAME_BOY_ADVANCE_DARK,
         GAME_BOY_ADVANCE_AGS101,
         GAME_GEAR,
         NEO_GEO_POCKET_COLOR,
@@ -142,6 +143,8 @@ public class Highscore.LCDScreenType : ScreenType {
                 return "lcd-game-boy-color";
             case GAME_BOY_ADVANCE:
                 return "lcd-game-boy-advance";
+            case GAME_BOY_ADVANCE_DARK:
+                return "lcd-game-boy-advance-dark";
             case GAME_BOY_ADVANCE_AGS101:
                 return "lcd-game-boy-advance-ags101";
             case GAME_GEAR:

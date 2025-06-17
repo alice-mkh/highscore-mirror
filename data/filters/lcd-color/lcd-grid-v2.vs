@@ -5,11 +5,12 @@ uniform int Mode;
 #define MODE_GAME_GEAR 2
 #define MODE_GBC 3
 #define MODE_GBA_ORIGINAL 4
-#define MODE_GBA_AGS101 5
-#define MODE_DS_PHAT 6
-#define MODE_DS_LITE 7
-#define MODE_NGPC 8
-#define MODE_WS_COLOR 9
+#define MODE_GBA_DARK 5
+#define MODE_GBA_AGS101 6
+#define MODE_DS 7
+#define MODE_DS_LITE 8
+#define MODE_NGPC 9
+#define MODE_WS_COLOR 10
 
 out float gamma;
 out float outGamma;
@@ -68,7 +69,16 @@ mat4 getProfile() {
     );
   }
 
-  if (Mode == MODE_DS_PHAT) {
+  if (Mode == MODE_GBA_DARK) {
+    return mat4(
+      0.73, 0.085, 0.085, 1.45 + 1.7,
+      0.27, 0.675, 0.24,  1.45,
+      0.0,  0.24,  0.675, 1.0,
+      0.0,  0.0,   0.0,   1.0
+    );
+  }
+
+  if (Mode == MODE_DS) {
     return mat4(
       0.815, 0.10, 0.1075, 2.0,
       0.275, 0.64, 0.1725, 2.0,
