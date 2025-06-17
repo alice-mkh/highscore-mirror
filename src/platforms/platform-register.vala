@@ -159,10 +159,17 @@ private class Highscore.PlatformRegister : Object {
             { "gba", "agb" }
         );
         platform.controls_type = typeof (GameBoyAdvance.Controls);
-        platform.properties_type = typeof (GameBoyAdvance.Properties);
         platform.runner_delegate_type = typeof (GameBoyAdvance.RunnerDelegate);
         platform.screen_set_type = typeof (GameBoyAdvance.ScreenSet);
         platform.filter_categories = HANDHELD;
+        platform.add_color_correction_preference (new ColorCorrectionPreference (
+            platform,
+            "color-correction-mode",
+            null,
+            typeof (GameBoyAdvance.ColorCorrectionMode),
+            value => ((GameBoyAdvance.ColorCorrectionMode) value).get_display_name (),
+            GameBoyAdvance.ColorCorrectionMode.bind_settings
+        ));
         add_platform (platform);
 
         platform = new Platform (

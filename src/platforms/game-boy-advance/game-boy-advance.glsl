@@ -10,7 +10,10 @@ void hs_main() {}
 
 #else // FRAGMENT
 
-uniform bool u_backlight;
+uniform int u_colorCorrectionMode;
+
+#define COLOR_CORRECTION_ORIGINAL 0
+#define COLOR_CORRECTION_AGS101   1
 
 #define WHITE_BALANCE
 
@@ -21,7 +24,15 @@ vec4 gba_correct_color(vec4 rgba) {
   float darken_intensity;
   mat4 profile;
 
-  if (u_backlight) {
+  if (u_colorCorrectionMode == COLOR_CORRECTION_ORIGINAL) {
+    darken_intensity = 0.5;
+    profile = mat4(
+      0.80,  0.135, 0.195, 0.0, //red channel
+      0.275, 0.64,  0.155, 0.0, //green channel
+     -0.075, 0.225, 0.65,  0.0, //blue channel
+      0.0,   0.0,   0.0,   0.93 //alpha
+    );
+  } else {
     darken_intensity = 0.0;
     profile = mat4(
 #ifdef WHITE_BALANCE
@@ -35,14 +46,6 @@ vec4 gba_correct_color(vec4 rgba) {
      -0.06, 0.0675, 1.0275, 0.0, //blue channel
       0.0,  0.0,    0.0,    0.97 //alpha channel
 #endif
-    );
-  } else {
-    darken_intensity = 0.5;
-    profile = mat4(
-      0.80,  0.135, 0.195, 0.0, //red channel
-      0.275, 0.64,  0.155, 0.0, //green channel
-     -0.075, 0.225, 0.65,  0.0, //blue channel
-      0.0,   0.0,   0.0,   0.93 //alpha
     );
   }
 

@@ -68,7 +68,6 @@ src/platforms/game-boy/palette/game-boy-palette-list.vala
 src/platforms/game-boy/palette/game-boy-palette-row.blp
 src/platforms/game-boy/game-boy-properties.blp
 src/platforms/game-boy-advance/game-boy-advance-controls.vala
-src/platforms/game-boy-advance/game-boy-advance-properties.blp
 src/platforms/game-gear/game-gear-controls.vala
 src/platforms/master-system/master-system-controls.vala
 src/platforms/master-system/master-system-properties.blp

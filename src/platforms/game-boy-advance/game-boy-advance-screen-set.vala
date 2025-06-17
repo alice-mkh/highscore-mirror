@@ -1,18 +1,99 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
-    public bool backlight { get; set; }
+public enum Highscore.GameBoyAdvance.ColorCorrectionMode {
+    ORIGINAL,
+    AGS101;
 
-    private Settings settings;
+    public string get_display_name () {
+        switch (this) {
+            case ORIGINAL:
+                return _("Original");
+            case AGS101:
+                return _("GBA SP");
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public string to_string () {
+        switch (this) {
+            case ORIGINAL:
+                return "original";
+            case AGS101:
+                return "ags101";
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public static ColorCorrectionMode? from_string (string value) {
+        if (value == "original")
+            return ORIGINAL;
+
+        if (value == "ags101")
+            return AGS101;
+
+        return null;
+    }
+
+    public static void bind_settings (
+        Settings settings,
+        string key,
+        Object obj,
+        string prop,
+        SettingsBindFlags flags
+    ) {
+        settings.bind_with_mapping (
+            key, obj, prop, flags,
+            (value, variant, user_data) => {
+                var str = variant.get_string ();
+                var mode = from_string (str);
+
+                if (mode == null) {
+                    critical ("Unknown color correction mode: %s", str);
+                    value = ORIGINAL;
+                } else {
+                    value = (ColorCorrectionMode) mode;
+                }
+
+                return true;
+            },
+            (value, variant_type, user_data) => {
+                ColorCorrectionMode mode;
+
+                if (value.holds (Type.ENUM))
+                    mode = (ColorCorrectionMode) value.get_enum ();
+                else if (value.holds (Type.UINT))
+                    mode = (ColorCorrectionMode) value.get_uint ();
+                else if (value.holds (Type.INT))
+                    mode = (ColorCorrectionMode) value.get_int ();
+                else
+                    return "";
+
+                return mode.to_string ();
+            },
+            null, null
+        );
+    }
+}
+
+public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
+    private ColorCorrectionMode color_correction_mode;
+    private GameSettings settings;
 
     construct {
-        settings = new GameSettings (game).get_platform ();
-        settings.bind ("backlight", this, "backlight", GET);
+        settings = new GameSettings (game);
 
-        notify["backlight"].connect (() => {
+        settings.changed.connect (key => {
+            if (key != "color-correction-mode")
+                return;
+
+            color_correction_mode = (ColorCorrectionMode) settings.get_enum ("color-correction-mode");
             filter_changed ();
             screen_type_changed ();
         });
+
+        color_correction_mode = (ColorCorrectionMode) settings.get_enum ("color-correction-mode");
     }
 
     public override string get_filter_path () {
@@ -20,13 +101,17 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
     }
 
     public override void setup_filter (GLShader shader, int screen_id) {
-        shader.set_uniform_bool ("u_backlight", backlight);
+        shader.set_uniform_int ("u_colorCorrectionMode", color_correction_mode);
     }
 
     public override ScreenType get_screen_type (Hs.Region region) {
-        if (backlight)
-            return new LCDScreenType (GAME_BOY_ADVANCE_BACKLIT);
-
-        return new LCDScreenType (GAME_BOY_ADVANCE);
+        switch (color_correction_mode) {
+            case ORIGINAL:
+                return new LCDScreenType (GAME_BOY_ADVANCE);
+            case AGS101:
+                return new LCDScreenType (GAME_BOY_ADVANCE_BACKLIT);
+            default:
+                assert_not_reached ();
+        }
     }
 }

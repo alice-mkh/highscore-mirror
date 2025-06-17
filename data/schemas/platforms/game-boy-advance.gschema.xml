@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
+  <enum id="app.drey.Highscore.platforms.game-boy-advance.color-correction-mode">
+    <value nick="original" value="0"/>
+    <value nick="ags101" value="1"/>
+  </enum>
+
+  <schema id="app.drey.Highscore.platforms.game-boy-advance" path="/app/drey/Highscore/platforms/game-boy-advance/">
+    <key name="color-correction-mode" enum="app.drey.Highscore.platforms.game-boy-advance.color-correction-mode">
+      <default>'ags101'</default>
+    </key>
+  </schema>
+
   <schema id="app.drey.Highscore.game.platforms.game-boy-advance" path="/app/drey/Highscore/game/platforms/game-boy-advance/">
-    <key name="backlight" type="b">
-      <default>true</default>
+    <key name="color-correction-mode" enum="app.drey.Highscore.platforms.game-boy-advance.color-correction-mode">
+      <default>'ags101'</default>
     </key>
   </schema>
 </schemalist>

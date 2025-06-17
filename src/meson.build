@@ -167,7 +167,6 @@ highscore_sources = [
   'platforms/game-boy/game-boy-snapshot-metadata.vala',
 
   'platforms/game-boy-advance/game-boy-advance-controls.vala',
-  'platforms/game-boy-advance/game-boy-advance-properties.vala',
   'platforms/game-boy-advance/game-boy-advance-runner-delegate.vala',
   'platforms/game-boy-advance/game-boy-advance-screen-set.vala',
 
@@ -428,8 +427,6 @@ highscore_blueprints = [
   'platforms/atari-2600/atari-2600-switch-menu.blp',
 
   'platforms/atari-7800/atari-7800-switch-menu.blp',
-
-  'platforms/game-boy-advance/game-boy-advance-properties.blp',
 
   'platforms/game-boy/palette/game-boy-palette-editor.blp',
   'platforms/game-boy/palette/game-boy-palette-list.blp',
