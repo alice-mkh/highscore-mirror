@@ -67,6 +67,7 @@ src/platforms/game-boy/palette/game-boy-palette-list.blp
 src/platforms/game-boy/palette/game-boy-palette-list.vala
 src/platforms/game-boy/palette/game-boy-palette-row.blp
 src/platforms/game-boy/game-boy-properties.blp
+src/platforms/game-boy/game-boy-screen-set.vala
 src/platforms/game-boy-advance/game-boy-advance-controls.vala
 src/platforms/game-boy-advance/game-boy-advance-screen-set.vala
 src/platforms/game-gear/game-gear-controls.vala
@@ -143,4 +144,5 @@ src/main-window.blp
 src/main-window.vala
 src/standalone-window.blp
 src/standalone-window.vala
+
 
