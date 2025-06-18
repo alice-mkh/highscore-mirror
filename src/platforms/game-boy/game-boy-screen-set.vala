@@ -1,5 +1,90 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+public enum Highscore.GameBoy.ColorCorrectionMode {
+    DMG,
+    GAME_BOY_POCKET,
+    GAME_BOY_LIGHT;
+
+    public string get_display_name () {
+        switch (this) {
+            case DMG:
+                return _("Game Boy");
+            case GAME_BOY_POCKET:
+                return _("Game Boy Pocket");
+            case GAME_BOY_LIGHT:
+                return _("Game Boy Light");
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public string to_string () {
+        switch (this) {
+            case DMG:
+                return "dmg";
+            case GAME_BOY_POCKET:
+                return "pocket";
+            case GAME_BOY_LIGHT:
+                return "light";
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public static ColorCorrectionMode? from_string (string value) {
+        if (value == "dmg")
+            return DMG;
+
+        if (value == "pocket")
+            return GAME_BOY_POCKET;
+
+        if (value == "light")
+            return GAME_BOY_LIGHT;
+
+        return null;
+    }
+
+    public static void bind_settings (
+        Settings settings,
+        string key,
+        Object obj,
+        string prop,
+        SettingsBindFlags flags
+    ) {
+        settings.bind_with_mapping (
+            key, obj, prop, flags,
+            (value, variant, user_data) => {
+                var str = variant.get_string ();
+                var mode = from_string (str);
+
+                if (mode == null) {
+                    critical ("Unknown color correction mode: %s", str);
+                    value = DMG;
+                } else {
+                    value = (ColorCorrectionMode) mode;
+                }
+
+                return true;
+            },
+            (value, variant_type, user_data) => {
+                ColorCorrectionMode mode;
+
+                if (value.holds (Type.ENUM))
+                    mode = (ColorCorrectionMode) value.get_enum ();
+                else if (value.holds (Type.UINT))
+                    mode = (ColorCorrectionMode) value.get_uint ();
+                else if (value.holds (Type.INT))
+                    mode = (ColorCorrectionMode) value.get_int ();
+                else
+                    return "";
+
+                return mode.to_string ();
+            },
+            null, null
+        );
+    }
+}
+
 public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     public const int[] SOURCE_PALETTE = {
         0xFFFFFF, 0xC6C6C6, 0x848484, 0x424242,
@@ -21,10 +106,9 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     public Hs.GameBoyModel model { get; set; }
     public bool sgb_border { get; set; }
 
-    public string handheld_video_filter { get; set; }
-
     private GameSettings game_settings;
     private Settings platform_settings;
+    private ColorCorrectionMode color_correction_mode;
     private Graphene.Vec3 shader_colors[12];
 
     private CustomPalette custom_palette;
@@ -59,13 +143,18 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         });
 
         game_settings = new GameSettings (game);
-        game_settings.bind_property ("handheld-video-filter", this, "handheld-video-filter", SYNC_CREATE);
+
+        game_settings.changed["color-correction-mode"].connect (() => {
+            color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
+            filter_changed ();
+            screen_type_changed ();
+        });
+
+        color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
 
         platform_settings = game_settings.get_platform ();
         platform_settings.bind ("palette", this, "palette", DEFAULT);
         platform_settings.bind ("sgb-border", this, "sgb-border", GET);
-
-        notify["handheld-video-filter"].connect (palette_changed);
 
         if (snapshot != null) {
             var metadata = snapshot.platform_metadata as SnapshotMetadata;
@@ -91,18 +180,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     private void palette_changed () {
-        var effective_palette = palette;
-
-        // TODO hook up into the color correction preference
-        if (handheld_video_filter == "lcd") {
-            if (mode == DISPLAY && (palette == "dmg" || palette == "pocket" || palette == "light"))
-                effective_palette = "grayscale";
-
-            if (mode != DISPLAY && palette == "grayscale")
-                effective_palette = "dmg";
-        }
-
-        var colors = Palette.get_colors (game, effective_palette);
+        var colors = Palette.get_colors (game, palette);
 
         for (int i = 0; i < colors.length; i++) {
             var vec = ColorUtils.rgb_to_vec3 (colors[i]);
@@ -157,13 +235,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     private bool is_gbc_palette () {
-        if (palette == "grayscale" || palette == "dmg")
-            return false;
-
-        if (palette == "pocket")
-            return false;
-
-        if (palette == "light")
+        if (palette == "none")
             return false;
 
         if (palette.has_prefix ("sgb"))
@@ -177,34 +249,37 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         bool is_gbc = model == GAME_BOY_COLOR || is_gbc_palette ();
         bool is_gba = model == GAME_BOY_ADVANCE;
 
-        shader.set_uniform_bool ("u_recolor", has_palettes);
+        shader.set_uniform_bool ("u_isMonochrome", has_palettes);
+        shader.set_uniform_bool ("u_usePalette", has_palettes && palette != "none");
         shader.set_uniform_bool ("u_isGBC", is_gbc);
         shader.set_uniform_bool ("u_isGBA", is_gba);
+        shader.set_uniform_int ("u_colorCorrectionMode", color_correction_mode);
+
         shader.set_uniform_vec3_array ("u_palette", shader_colors);
     }
 
     public override ScreenType get_screen_type (Hs.Region region) {
-        bool is_sgb = model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2;
-        bool is_gbc = model == GAME_BOY_COLOR;
-        bool is_gba = model == GAME_BOY_ADVANCE;
+        if (palette == "none") {
+            switch (color_correction_mode) {
+                case DMG:
+                    return new LCDScreenType (GAME_BOY_DMG);
+                case GAME_BOY_POCKET:
+                    return new LCDScreenType (GAME_BOY_POCKET);
+                case GAME_BOY_LIGHT:
+                    return new LCDScreenType (GAME_BOY_LIGHT);
+                default:
+                    assert_not_reached ();
+            }
+        }
 
-        if (is_sgb)
+        if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2)
             return new CRTScreenType (NTSC, NES);
 
-        if (is_gba)
+        if (model == GAME_BOY_ADVANCE)
             return new LCDScreenType (GAME_BOY_ADVANCE);
 
-        if (is_gbc)
+        if (model == GAME_BOY_COLOR)
             return new LCDScreenType (GAME_BOY_COLOR);
-
-        if (palette == "grayscale" || palette == "dmg")
-            return new LCDScreenType (GAME_BOY_DMG);
-
-        if (palette == "pocket")
-            return new LCDScreenType (GAME_BOY_POCKET);
-
-        if (palette == "light")
-            return new LCDScreenType (GAME_BOY_LIGHT);
 
         return new LCDScreenType (GAME_BOY_COLOR);
     }

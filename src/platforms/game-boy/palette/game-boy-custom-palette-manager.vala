@@ -22,7 +22,7 @@ public class Highscore.GameBoy.CustomPalette : Object {
         Object (id: Uuid.string_random ());
 
         colors = {};
-        var grayscale_colors = Palette.SimplePalette.GRAYSCALE.get_colors ();
+        var grayscale_colors = Palette.GRAYSCALE;
 
         for (int i = 0; i < 3; i++) {
             colors += grayscale_colors[0];

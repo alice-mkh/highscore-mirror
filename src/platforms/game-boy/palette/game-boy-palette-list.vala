@@ -18,8 +18,6 @@ public class Highscore.GameBoy.PaletteList : PropertiesPage {
     [GtkChild]
     private unowned PaletteThumbnail thumbnail;
     [GtkChild]
-    private unowned Gtk.ListBox simple_list;
-    [GtkChild]
     private unowned Gtk.ListBox special_list;
     [GtkChild]
     private unowned Gtk.ListBox gbc_list;
@@ -77,16 +75,9 @@ public class Highscore.GameBoy.PaletteList : PropertiesPage {
         var gbc_palette = metadata.get_special_gbc_palette ();
         var sgb_palette = metadata.get_special_sgb_palette ();
 
-        foreach (var palette in Palette.SimplePalette.all ()) {
-            var list = simple_list;
-
-            if (palette == GRAYSCALE)
-                list = special_list;
-
-            list.append (create_row (
-                palette.get_id (), palette.get_name (), palette.get_colors ()
-            ));
-        }
+        special_list.append (create_row (
+            "none", _("None"), Palette.GRAYSCALE
+        ));
 
         foreach (var palette in ManualGbcPalette.all ()) {
             var name = palette.get_name ();

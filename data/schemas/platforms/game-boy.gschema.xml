@@ -9,9 +9,18 @@
     <value nick="super-game-boy-2" value="5"/>
   </enum>
 
+    <enum id="app.drey.Highscore.platforms.game-boy.color-correction-mode">
+    <value nick="dmg" value="0"/>
+    <value nick="pocket" value="1"/>
+    <value nick="light" value="2"/>
+  </enum>
+
   <schema id="app.drey.Highscore.platforms.game-boy" path="/app/drey/Highscore/platforms/game-boy/">
     <key name="custom-palettes" type="as">
       <default>[]</default>
+    </key>
+    <key name="color-correction-mode" enum="app.drey.Highscore.platforms.game-boy.color-correction-mode">
+      <default>'dmg'</default>
     </key>
   </schema>
 
@@ -33,6 +42,9 @@
     </key>
     <key name="sgb-border" type="b">
       <default>false</default>
+    </key>
+    <key name="color-correction-mode" enum="app.drey.Highscore.platforms.game-boy.color-correction-mode">
+      <default>'dmg'</default>
     </key>
   </schema>
 </schemalist>

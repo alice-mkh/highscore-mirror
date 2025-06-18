@@ -116,6 +116,6 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         if (sgb_palette != null)
             return "sgb-special";
 
-        return "grayscale";
+        return "none";
     }
 }

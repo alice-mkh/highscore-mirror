@@ -149,6 +149,14 @@ private class Highscore.PlatformRegister : Object {
         platform.screen_set_type = typeof (GameBoy.ScreenSet);
         platform.snapshot_metadata_type = typeof (GameBoy.SnapshotMetadata);
         platform.filter_categories = HANDHELD | CONSOLE;
+        platform.add_color_correction_preference (new ColorCorrectionPreference (
+            platform,
+            "color-correction-mode",
+            null,
+            typeof (GameBoy.ColorCorrectionMode),
+            value => ((GameBoy.ColorCorrectionMode) value).get_display_name (),
+            GameBoy.ColorCorrectionMode.bind_settings
+        ));
         add_platform (platform);
 
         platform = new Platform (

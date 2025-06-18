@@ -171,7 +171,11 @@ public class Highscore.GameBoy.PaletteThumbnail : Gtk.GLArea {
         shader.set_uniform_bool ("u_flipped", false);
         shader.set_uniform_matrix ("u_mvp", mvp);
 
-        shader.set_uniform_bool ("u_recolor", true);
+        shader.set_uniform_bool ("u_isMonochrome", true);
+        shader.set_uniform_bool ("u_usePalette", true);
+        shader.set_uniform_int ("u_colorCorrectionMode", ColorCorrectionMode.DMG);
+        shader.set_uniform_bool ("u_isGBC", false);
+        shader.set_uniform_bool ("u_isGBA", false);
         shader.set_uniform_vec3_array ("u_palette", shader_colors);
 
         element_buffer.draw ();
