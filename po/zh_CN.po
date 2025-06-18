@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-06-05 16:16+0000\n"
-"PO-Revision-Date: 2025-06-06 09:27+0800\n"
+"POT-Creation-Date: 2025-06-17 17:08+0000\n"
+"PO-Revision-Date: 2025-06-18 08:57+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -46,12 +46,12 @@ msgstr "game;videogame;video game;player;retro;游戏;视频游戏;播放器;复
 msgid "No description"
 msgstr "没有描述"
 
-#: search-provider/platform-list.vala:9 src/platforms/platform-register.vala:75
+#: search-provider/platform-list.vala:9 src/platforms/platform-register.vala:93
 msgid "Atari 2600"
 msgstr "雅达利 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:89
+#: src/platforms/platform-register.vala:107
 msgid "Atari 7800"
 msgstr "雅达利 7800"
 
@@ -59,13 +59,13 @@ msgstr "雅达利 7800"
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:5
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:67
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:131
-#: src/platforms/platform-register.vala:103
+#: src/platforms/platform-register.vala:121
 msgid "Atari Lynx"
 msgstr "雅达利 Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:385
+#: src/platforms/platform-register.vala:417
 msgid "Famicom Disk System"
 msgstr "红白机磁盘系统"
 
@@ -75,40 +75,39 @@ msgstr "红白机磁盘系统"
 #: src/platforms/game-boy/palette/game-boy-palette.vala:12
 #: src/platforms/game-boy/palette/game-boy-palette-list.blp:38
 #: src/platforms/game-boy/game-boy-properties.blp:27
-#: src/platforms/platform-register.vala:119
+#: src/platforms/platform-register.vala:137
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
-#: src/platforms/game-boy-advance/game-boy-advance-properties.blp:6
-#: src/platforms/platform-register.vala:139
+#: src/platforms/platform-register.vala:157
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-gear/game-gear-controls.vala:5
-#: src/platforms/platform-register.vala:153
+#: src/platforms/platform-register.vala:178
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:16
 #: src/platforms/master-system/master-system-properties.blp:6
-#: src/platforms/platform-register.vala:168
+#: src/platforms/platform-register.vala:193
 msgid "Master System"
 msgstr "世嘉 Mark III"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:186
+#: src/platforms/platform-register.vala:211
 msgid "Sega Genesis"
 msgstr "世嘉 Genesis"
 
 #: search-provider/platform-list.vala:18
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
-#: src/platforms/platform-register.vala:201
+#: src/platforms/platform-register.vala:226
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -116,50 +115,49 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:221
+#: src/platforms/platform-register.vala:246
 msgid "Nintendo (NES)"
 msgstr "任天堂（NES）"
 
 #: search-provider/platform-list.vala:20
-#: src/platforms/platform-register.vala:239
+#: src/platforms/platform-register.vala:264
 msgid "Nintendo 64"
 msgstr "任天堂 64"
 
 #: search-provider/platform-list.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:90
-#: src/platforms/nintendo-ds/nintendo-ds-properties.blp:6
-#: src/platforms/platform-register.vala:255
+#: src/platforms/platform-register.vala:280
 msgid "Nintendo DS"
 msgstr "任天堂 DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
-#: src/platforms/platform-register.vala:272
+#: src/platforms/platform-register.vala:304
 msgid "TurboGrafx-16"
 msgstr "PC Engine"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:398
+#: src/platforms/platform-register.vala:430
 msgid "TurboGrafx-CD"
 msgstr "CD-ROM²"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
 #: src/platforms/playstation/playstation-properties.blp:8
-#: src/platforms/platform-register.vala:287
+#: src/platforms/platform-register.vala:319
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:336
 msgid "Sega Saturn"
 msgstr "世嘉土星"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:320
+#: src/platforms/platform-register.vala:352
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -168,18 +166,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:337
+#: src/platforms/platform-register.vala:369
 msgid "Super Nintendo (SNES)"
 msgstr "超级任天堂（SNES）"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:350
+#: src/platforms/platform-register.vala:382
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:364
+#: src/platforms/platform-register.vala:396
 msgid "WonderSwan"
 msgstr "神奇天鹅"
 
@@ -1030,12 +1028,12 @@ msgstr "缺失媒体：%s"
 msgid "Unsupported format"
 msgstr "不支持的格式"
 
-#: src/library/library.vala:713
+#: src/library/library.vala:715
 #, c-format
 msgid "Failed to move '%s' to trash: %s"
 msgstr "将“%s”移至回收站失败：%s"
 
-#: src/library/library.vala:728
+#: src/library/library.vala:730
 #, c-format
 msgid "Failed to unstar '%s': %s"
 msgstr "取消收藏“%s”失败：%s"
@@ -1674,13 +1672,18 @@ msgstr "L 按钮"
 msgid "R Button"
 msgstr "R 按钮"
 
-#: src/platforms/game-boy-advance/game-boy-advance-properties.blp:9
-msgid "Backlight"
-msgstr "背光"
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:11
+msgid "GBA SP"
+msgstr "GBA SP"
 
-#: src/platforms/game-boy-advance/game-boy-advance-properties.blp:10
-msgid "Simulate a newer backlit Game Boy Advance model"
-msgstr "模拟新的背光 Game Boy Advance 型号"
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:13
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:12
+msgid "Original"
+msgstr "原始"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:15
+msgid "Dark"
+msgstr "深色"
 
 #: src/platforms/game-gear/game-gear-controls.vala:10
 #: src/platforms/master-system/master-system-controls.vala:12
@@ -1896,14 +1899,6 @@ msgstr "翻转"
 msgid "Change Screen"
 msgstr "更改屏幕"
 
-#: src/platforms/nintendo-ds/nintendo-ds-properties.blp:9
-msgid "Original DS Colors"
-msgstr "原始 DS 颜色"
-
-#: src/platforms/nintendo-ds/nintendo-ds-properties.blp:10
-msgid "Desaturate colors to emulate the original Nintendo DS screens"
-msgstr "降低颜色饱和度以仿真原始任天堂 DS 屏幕"
-
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:56
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
 msgid "Bottom Screen"
@@ -1913,6 +1908,10 @@ msgstr "底部屏幕"
 #: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
 msgid "Top Screen"
 msgstr "顶部屏幕"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:10
+msgid "DS Lite"
+msgstr "DS Lite"
 
 #. 2 button controller
 #: src/platforms/pc-engine/pc-engine-controls.vala:8
@@ -2181,7 +2180,7 @@ msgstr "旋转为竖向"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:229
+#: src/platforms/platform-register.vala:254
 msgid "nes"
 msgstr "famicom"
 
@@ -2243,53 +2242,66 @@ msgstr "高分榜快照"
 msgid "Creating Snapshot Backup"
 msgstr "正在创建快照备份"
 
-#: src/preferences/preferences-backup-restore-page.vala:100
-#: src/preferences/preferences-backup-restore-page.vala:296
+#: src/preferences/preferences-backup-restore-page.vala:101
+#: src/preferences/preferences-backup-restore-page.vala:325
 #, c-format
 msgid "Backup failed: %s"
 msgstr "备份失败：%s"
 
-#: src/preferences/preferences-backup-restore-page.vala:149
+#: src/preferences/preferences-backup-restore-page.vala:150
 msgid "Replace Existing Snapshots?"
 msgstr "替换现有快照吗？"
 
-#: src/preferences/preferences-backup-restore-page.vala:150
+#: src/preferences/preferences-backup-restore-page.vala:151
 msgid ""
 "Restoring a backup will delete all existing snapshots and cannot be undone. "
 "Continue anyway?"
 msgstr "恢复备份将删除所有现有快照且无法撤消。继续吗？"
 
-#: src/preferences/preferences-backup-restore-page.vala:153
+#: src/preferences/preferences-backup-restore-page.vala:154
 msgid "_Keep Existing Snapshots"
 msgstr "保留现有快照(_K)"
 
-#: src/preferences/preferences-backup-restore-page.vala:154
+#: src/preferences/preferences-backup-restore-page.vala:155
 msgid "_Replace Snapshots"
 msgstr "替换快照(_R)"
 
-#: src/preferences/preferences-backup-restore-page.vala:230
+#: src/preferences/preferences-backup-restore-page.vala:231
 msgid "Restoring Snapshot Backup"
 msgstr "正在恢复快照备份"
 
-#: src/preferences/preferences-backup-restore-page.vala:243
-#: src/preferences/preferences-backup-restore-page.vala:359
+#: src/preferences/preferences-backup-restore-page.vala:244
+#: src/preferences/preferences-backup-restore-page.vala:388
 #, c-format
 msgid "Restore failed: %s"
 msgstr "恢复失败：%s"
 
-#: src/preferences/preferences-backup-restore-page.vala:257
+#: src/preferences/preferences-backup-restore-page.vala:258
 msgid "No firmware to back up"
 msgstr "无可备份固件"
 
-#: src/preferences/preferences-backup-restore-page.vala:262
+#: src/preferences/preferences-backup-restore-page.vala:263
 msgid "Highscore Firmware"
 msgstr "高分榜固件"
 
-#: src/preferences/preferences-backup-restore-page.vala:272
+#: src/preferences/preferences-backup-restore-page.vala:273
 msgid "Creating Firmware Backup"
 msgstr "正在创建固件备份"
 
-#: src/preferences/preferences-backup-restore-page.vala:313
+#: src/preferences/preferences-backup-restore-page.vala:296
+#, c-format
+msgid "Failed to show in Files: %s"
+msgstr "显示文件位置失败：%s"
+
+#: src/preferences/preferences-backup-restore-page.vala:302
+msgid "Backup Created"
+msgstr "已创建备份"
+
+#: src/preferences/preferences-backup-restore-page.vala:303
+msgid "Show in Files"
+msgstr "在文件管理器中显示"
+
+#: src/preferences/preferences-backup-restore-page.vala:342
 msgid "Extracting Firmware Backup"
 msgstr "正在提取固件备份"
 
@@ -2299,7 +2311,7 @@ msgstr "自动"
 
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:23
-#: src/properties/properties-preferences-page.blp:8
+#: src/properties/properties-preferences-page.blp:7
 msgid "Preferences"
 msgstr "首选项"
 
@@ -2308,8 +2320,8 @@ msgid "General"
 msgstr "常规"
 
 #: src/preferences/preferences-dialog.blp:52
-#: src/properties/properties-preferences-page.vala:126
-#: src/properties/properties-preferences-page.vala:129
+#: src/properties/properties-preferences-page.vala:75
+#: src/properties/properties-preferences-page.vala:78
 msgid "Video"
 msgstr "视频"
 
@@ -2372,7 +2384,7 @@ msgid "Show Empty Platforms"
 msgstr "显示空平台"
 
 #: src/preferences/preferences-general-page.blp:38
-#: src/properties/properties-preferences-page.blp:38
+#: src/properties/properties-preferences-page.blp:37
 msgid "Game"
 msgstr "游戏"
 
@@ -2381,7 +2393,7 @@ msgid "Pause When Inactive"
 msgstr "不活动时暂停"
 
 #: src/preferences/preferences-general-page.blp:46
-#: src/properties/properties-preferences-page.blp:41
+#: src/properties/properties-preferences-page.blp:40
 msgid "Load State on Startup"
 msgstr "启动时加载状态"
 
@@ -2433,43 +2445,44 @@ msgid "Console"
 msgstr "主机"
 
 #: src/preferences/preferences-video-page.blp:18
-#: src/preferences/preferences-video-page.blp:60
-#: src/properties/properties-preferences-page.blp:52
-#: src/properties/properties-preferences-page.blp:100
+#: src/preferences/preferences-video-page.blp:62
+#: src/properties/properties-preferences-page.blp:48
+#: src/properties/properties-preferences-page.blp:96
 msgid "Filter"
 msgstr "滤镜"
 
 #: src/preferences/preferences-video-page.blp:35
-#: src/properties/properties-preferences-page.blp:71
+#: src/properties/properties-preferences-page.blp:68
 msgid "Deinterlacing"
 msgstr "去交错"
 
-#: src/preferences/preferences-video-page.blp:51
-#: src/properties/properties-preferences-page.blp:89
+#: src/preferences/preferences-video-page.blp:53
+#: src/properties/properties-preferences-page.blp:88
 msgid "Crop Overscan"
 msgstr "剪裁过扫描"
 
-#: src/preferences/preferences-video-page.blp:57
+#: src/preferences/preferences-video-page.blp:59
 msgid "Handheld"
 msgstr "掌机"
 
-#: src/preferences/preferences-video-page.blp:77
-#: src/properties/properties-preferences-page.blp:119
+#: src/preferences/preferences-video-page.blp:79
+#: src/preferences/preferences-video-page.blp:86
+#: src/properties/properties-preferences-page.blp:116
 msgid "Color Correction"
 msgstr "色彩校正"
 
-#: src/preferences/preferences-video-page.blp:84
-#: src/properties/properties-preferences-page.blp:128
+#: src/preferences/preferences-video-page.blp:90
+#: src/properties/properties-preferences-page.blp:127
 msgid "Accessibility"
 msgstr "无障碍"
 
-#: src/preferences/preferences-video-page.blp:87
-#: src/properties/properties-preferences-page.blp:131
+#: src/preferences/preferences-video-page.blp:93
+#: src/properties/properties-preferences-page.blp:130
 msgid "_Blend Frames"
 msgstr "混合帧(_B)"
 
-#: src/preferences/preferences-video-page.blp:89
-#: src/properties/properties-preferences-page.blp:133
+#: src/preferences/preferences-video-page.blp:95
+#: src/properties/properties-preferences-page.blp:132
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "模拟屏幕重影以减少闪烁"
 
@@ -2539,18 +2552,32 @@ msgstr "设置自定义封面失败：%s"
 msgid "Failed to remove custom cover: %s"
 msgstr "移除自定义封面失败：%s"
 
-#: src/properties/properties-preferences-page.blp:49
+#: src/properties/properties-preferences-page.blp:45
 msgid "Console Video"
 msgstr "主机视频"
 
-#: src/properties/properties-preferences-page.blp:97
+#: src/properties/properties-preferences-page.blp:93
 msgid "Handheld Video"
 msgstr "掌机视频"
 
-#: src/properties/properties-preferences-page.vala:46
+#: src/properties/properties-preferences-page.blp:123
+msgid "Color Correction "
+msgstr "色彩校正"
+
+#: src/properties/properties-preferences-page.vala:45
 #, c-format
-msgid "Change preferences for %s"
-msgstr "更改 %s 的首选项"
+msgid "Override preferences for %s"
+msgstr "覆盖 %s 的首选项"
+
+#: src/properties/properties-preferences-page.vala:90
+msgid "Color Correction Mode"
+msgstr "色彩校正模式"
+
+#: src/properties/properties-preferences-page.vala:115
+#: src/properties/properties-preferences-page.vala:160
+#: src/properties/properties-preferences-page.vala:166
+msgid "Use Default"
+msgstr "使用默认值"
 
 #: src/snapshot/snapshot-list.blp:15
 msgid "Close"
@@ -2679,44 +2706,39 @@ msgstr "交织"
 msgid "Blend"
 msgstr "混合"
 
-#: src/video-filter/deinterlacing-mode.vala:83
-#: src/video-filter/video-filter-model.vala:43
-msgid "Use Default"
-msgstr "使用默认值"
-
-#: src/video-filter/video-filter-model.vala:45
+#: src/video-filter/video-filter-model.vala:40
 msgid "Anti-Aliased"
 msgstr "抗锯齿"
 
-#: src/video-filter/video-filter-model.vala:46
+#: src/video-filter/video-filter-model.vala:41
 msgid "Sharp"
 msgstr "锐利"
 
-#: src/video-filter/video-filter-model.vala:47
+#: src/video-filter/video-filter-model.vala:42
 msgid "Blurry"
 msgstr "模糊"
 
-#: src/video-filter/video-filter-model.vala:48
+#: src/video-filter/video-filter-model.vala:43
 msgid "Smooth"
 msgstr "平滑"
 
-#: src/video-filter/video-filter-model.vala:51
+#: src/video-filter/video-filter-model.vala:46
 msgid "LCD"
 msgstr "LCD"
 
-#: src/video-filter/video-filter-model.vala:54
+#: src/video-filter/video-filter-model.vala:49
 msgid "NTSC / PAL (Composite)"
 msgstr "NTSC / PAL（合成）"
 
-#: src/video-filter/video-filter-model.vala:55
+#: src/video-filter/video-filter-model.vala:50
 msgid "NTSC / PAL (RGB)"
 msgstr "NTSC / PAL（RGB）"
 
-#: src/video-filter/video-filter-model.vala:56
+#: src/video-filter/video-filter-model.vala:51
 msgid "CRT (Composite)"
 msgstr "CRT（合成）"
 
-#: src/video-filter/video-filter-model.vala:57
+#: src/video-filter/video-filter-model.vala:52
 msgid "CRT (RGB)"
 msgstr "CRT（RGB）"
 
@@ -2870,6 +2892,15 @@ msgstr "添加游戏失败：%s"
 msgid "Game Added"
 msgstr "游戏已添加"
 
+#~ msgid "Backlight"
+#~ msgstr "背光"
+
+#~ msgid "Simulate a newer backlit Game Boy Advance model"
+#~ msgstr "模拟新的背光 Game Boy Advance 型号"
+
+#~ msgid "Desaturate colors to emulate the original Nintendo DS screens"
+#~ msgstr "降低颜色饱和度以仿真原始任天堂 DS 屏幕"
+
 #~ msgid "GBC, GBA, NDS Color Correction Shaders"
 #~ msgstr "GBC、GBA、NDS 颜色校正着色器"
 
@@ -2899,13 +2930,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Accurate"
 #~ msgstr "精确"
-
-#, c-format
-#~ msgid "Failed to open Files: %s"
-#~ msgstr "打开文件管理器失败：%s"
-
-#~ msgid "Click to show in Files"
-#~ msgstr "点击以在文件管理器中显示"
 
 #~ msgid "Save Screenshot"
 #~ msgstr "保存截图"
