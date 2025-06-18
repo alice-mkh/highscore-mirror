@@ -72,11 +72,24 @@ public class Highscore.GameBoy.PaletteList : PropertiesPage {
         rows = new HashTable<string, PaletteRow> (str_hash, str_equal);
 
         var metadata = game.metadata as Metadata;
-        var gbc_palette = metadata.get_special_gbc_palette ();
-        var sgb_palette = metadata.get_special_sgb_palette ();
+        var gbc_palette = metadata.get_special_gbc_palette () ?? DEFAULT_GBC_PALETTE.get_palette ();
+        var sgb_palette = metadata.get_special_sgb_palette () ?? DEFAULT_SGB_PALETTE;
 
         special_list.append (create_row (
-            "none", _("None"), Palette.GRAYSCALE
+            "none", _("Game Boy"), Palette.GRAYSCALE
+        ));
+
+        special_list.append (create_row (
+            "gbc-special", _("Game Boy Color"), gbc_palette.get_colors ()
+        ));
+
+        char sgb_column = 'A' + (char) sgb_palette % 8;
+        int sgb_row = sgb_palette / 8 + 1;
+
+        special_list.append (create_row (
+            "sgb-special",
+            _("Super Game Boy (%d-%c)").printf (sgb_row, sgb_column),
+            sgb_palette.get_colors ()
         ));
 
         foreach (var palette in ManualGbcPalette.all ()) {
@@ -99,29 +112,6 @@ public class Highscore.GameBoy.PaletteList : PropertiesPage {
             sgb_list.append (create_row (
                 palette.get_id (), name, palette.get_colors ()
             ));
-        }
-
-        if (gbc_palette != null) {
-            special_list.append (create_row (
-                "gbc-special",
-                _("Special (Game Boy Color)"),
-                gbc_palette.get_colors ()
-            ));
-        } else {
-            rows["gbc-special"] = rows[DEFAULT_GBC_PALETTE.get_id ()];
-        }
-
-        if (sgb_palette != null) {
-            char column = 'A' + (char) sgb_palette % 8;
-            int row = sgb_palette / 8 + 1;
-
-            special_list.append (create_row (
-                "sgb-special",
-                _("Special (Super Game Boy, %d-%c)").printf (row, column),
-                sgb_palette.get_colors ()
-            ));
-        } else {
-            rows["sgb-special"] = rows[DEFAULT_SGB_PALETTE.get_id ()];
         }
 
         var manager = CustomPaletteManager.get_instance ();
