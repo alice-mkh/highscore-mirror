@@ -278,9 +278,9 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         if (model == GAME_BOY_ADVANCE)
             return new LCDScreenType (GAME_BOY_ADVANCE);
 
-        if (model == GAME_BOY_COLOR)
+        if (model == GAME_BOY_COLOR || is_gbc_palette ())
             return new LCDScreenType (GAME_BOY_COLOR);
 
-        return new LCDScreenType (GAME_BOY_COLOR);
+        return new CRTScreenType (NTSC, NES);
     }
 }
