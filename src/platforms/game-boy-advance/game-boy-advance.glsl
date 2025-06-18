@@ -1,8 +1,5 @@
-// Shader that replicates the LCD dynamics from a Game Boy Advance
-// Author: hunterk, Pokefan531
-// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/sp101-color.slang (AGS101 colors)
-// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gba-color.slang (original colors)
-// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/vba-color.slang (darker colors)
+// Author of the color correction function: Pokefan531
+// Source: https://pokefan531.tumblr.com/post/766008194709454848/handheld-lcd-shader-projects
 // License: Public domain
 
 #ifdef VERTEX
@@ -24,41 +21,43 @@ vec4 gba_correct_color(vec4 rgba) {
   mat4 profile;
 
   if (u_colorCorrectionMode == COLOR_CORRECTION_ORIGINAL) {
-    darken_intensity = 0.5;
-    target_gamma = 2.0;
-    display_gamma = 2.0;
+    darken_intensity = 0.0;
+    target_gamma = 2.2;
+    display_gamma = 2.2;
     profile = mat4(
-      0.80,  0.135, 0.195, 0.0, //red channel
-      0.275, 0.64,  0.155, 0.0, //green channel
-     -0.075, 0.225, 0.65,  0.0, //blue channel
-      0.0,   0.0,   0.0,   0.93 //alpha
+      0.905, 0.10, 0.1575, 0.0, //red channel
+      0.195, 0.65, 0.1425, 0.0, //green channel
+     -0.10,  0.25, 0.70,   0.0, //blue channel
+      0.0,   0.0,  0.0,    0.91 //alpha channel
     );
   } else if (u_colorCorrectionMode == COLOR_CORRECTION_DARK) {
-    darken_intensity = 1.7;
+    darken_intensity = 1.0;
     target_gamma = 1.45;
     display_gamma = 1.45;
+#ifdef VBA_COLD
     profile = mat4(
-      0.73, 0.085, 0.085, 0.0, //red channel
-      0.27, 0.675, 0.24,  0.0, //green channel
-      0.0,  0.24,  0.675, 0.0, //blue channel
-      0.0,  0.0,   0.0,   1.0  //alpha
+      0.68, 0.0825, 0.0825, 0.0, //red channel
+      0.24, 0.6775, 0.24,   0.0, //green channel
+      0.0,  0.24,   0.6775, 0.0, //blue channel
+      0.0,  0.0,    0.0,    1.0  //alpha
     );
+#else
+    profile = mat4(
+      0.73, 0.0825, 0.0825, 0.0, //red channel
+      0.27, 0.6775, 0.24,   0.0, //green channel
+      0.0,  0.24,   0.6775, 0.0, //blue channel
+      0.0,  0.0,    0.0,    1.0  //alpha
+    );
+#endif
   } else if (u_colorCorrectionMode == COLOR_CORRECTION_AGS101) {
     darken_intensity = 0.0;
-    target_gamma = 2.0;
-    display_gamma = 2.0;
+    target_gamma = 2.2;
+    display_gamma = 2.2;
     profile = mat4(
-#ifdef WHITE_BALANCE
-      0.955, 0.0375,  0.0025, 0.0, //red channel
-      0.11,  0.885,  -0.03,   0.0, //green channel
-     -0.065, 0.0775,  1.0275, 0.0, //blue channel
-      0.0,   0.0,     0.0,    0.94 //alpha channel
-#else
-      0.86, 0.03,   0.0025, 0.0, //red channel
-      0.10, 0.745, -0.03,   0.0, //green channel
-     -0.06, 0.0675, 1.0275, 0.0, //blue channel
-      0.0,  0.0,    0.0,    0.97 //alpha channel
-#endif
+      0.96, 0.0325,  0.001, 0.0,  //red channel
+      0.11, 0.89,   -0.03,  0.0,  //green channel
+     -0.07, 0.0775,  1.029, 0.0,  //blue channel
+      0.0,  0.0,     0.0,   0.935 //alpha channel
     );
   }
 

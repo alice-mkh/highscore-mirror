@@ -1,6 +1,7 @@
-// Author of the color correction function: hunterk, Pokefan531
-// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gbc-color.slang
+// Author of the original color correction function: Pokefan531
+// Source: https://pokefan531.tumblr.com/post/766008194709454848/handheld-lcd-shader-projects
 // License: Public domain
+// Modified by Alice Mikhaylenko to support NGPC
 
 #ifdef VERTEX
 
@@ -30,18 +31,18 @@ vec4 apply_monochrome_colors (vec3 color) {
 }
 
 vec4 correct_color(vec4 rgba) {
-  float darken_intensity = 0.5;
+  // Based on GBC colors but with tweaked blue
   mat4 profile = mat4(
-    0.80,  0.135, 0.195, 0.0, //red channel
-    0.275, 0.64,  0.155, 0.0, //green channel
-   -0.075, 0.30,  0.65,  0.0, //blue channel
-    0.0,   0.0,   0.0,   0.93 //alpha
+    0.905, 0.10, 0.1575, 0.0, //red channel
+    0.195, 0.65, 0.1425, 0.0, //green channel
+   -0.10,  0.30, 0.65,   0.0, //blue channel
+    0.0,   0.0,  0.0,    0.91 //alpha channel
   );
 
   // bring out our stored luminance value
   float lum = profile[3].w;
 
-  vec4 screen = pow(rgba, vec4(TARGET_GAMMA + darken_intensity)).rgba;
+  vec4 screen = pow(rgba, vec4(TARGET_GAMMA)).rgba;
 
   screen = clamp(screen * lum, 0.0, 1.0);
   screen = profile * screen;

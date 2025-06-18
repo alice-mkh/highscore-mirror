@@ -1,6 +1,5 @@
-// Author of the color correction function: hunterk, Pokefan531
-// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gbc-color.slang
-// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gba-color.slang
+// Author of the color correction function: Pokefan531
+// Source: https://pokefan531.tumblr.com/post/766008194709454848/handheld-lcd-shader-projects
 // License: Public domain
 
 #ifdef VERTEX
@@ -20,12 +19,10 @@ uniform vec3 u_palette[12];
 #define COLOR_CORRECTION_POCKET 1
 #define COLOR_CORRECTION_LIGHT  2
 
-#define gbc_lighten_intensity 0.5 /* 0 to 1 */
-#define gba_darken_intensity 0.5 /* -0.25 to 1 */
-#define target_gamma_gbc 2.2
-#define display_gamma_gbc 2.2
-#define target_gamma_gba 2.0
-#define display_gamma_gba 2.0
+#define gbc_lighten_intensity 0.0
+#define gba_darken_intensity 0.0
+#define target_gamma 2.2
+#define display_gamma 2.2
 #define display_gamma_mono 1.6
 
 vec4 apply_monochrome_colors(vec4 rgba) {
@@ -60,25 +57,21 @@ vec4 apply_monochrome_colors(vec4 rgba) {
 
 vec4 gbc_correct_color(vec4 rgba) {
   mat4 profile = mat4(
-      0.80,  0.135, 0.195, 0.0, //red
-      0.275, 0.64,  0.155, 0.0, //green
-     -0.075, 0.225, 0.65,  0.0, //blue
-      0.0,   0.0,   0.0,   0.93 //alpha
+    0.905, 0.10, 0.1575, 0.0, //red channel
+    0.195, 0.65, 0.1425, 0.0, //green channel
+   -0.10,  0.25, 0.70,   0.0, //blue channel
+    0.0,   0.0,  0.0,    0.91 //alpha channel
   );
 
   // bring out our stored luminance value
   float lum = profile[3].w;
 
-  float display_gamma;
   vec4 screen;
 
-  if (u_isGBA) {
-    screen = pow(rgba, vec4(target_gamma_gba + gba_darken_intensity)).rgba;
-    display_gamma = display_gamma_gba;
-  } else {
-    screen = pow(rgba, vec4(target_gamma_gbc - gbc_lighten_intensity)).rgba;
-    display_gamma = display_gamma_gbc;
-  }
+  if (u_isGBA)
+    screen = pow(rgba, vec4(target_gamma + gba_darken_intensity)).rgba;
+  else
+    screen = pow(rgba, vec4(target_gamma - gbc_lighten_intensity)).rgba;
 
   screen = clamp(screen * lum, 0.0, 1.0);
   screen = profile * screen;

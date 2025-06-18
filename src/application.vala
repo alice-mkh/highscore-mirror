@@ -442,10 +442,7 @@ public class Highscore.Application : Adw.Application {
             }
         }
 
-        about.add_credit_section (
-            _("Color Correction Shaders"),
-            { "hunterk", "Pokefan531" }
-        );
+        about.add_credit_section (_("LCD Color Correction Shaders"), { "Pokefan531" });
 
         about.present (active_window);
     }

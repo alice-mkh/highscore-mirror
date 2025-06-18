@@ -8,7 +8,7 @@ public enum Highscore.GameBoyAdvance.ColorCorrectionMode {
     public string get_display_name () {
         switch (this) {
             case AGS101:
-                return _("GBA SP");
+                return _("GBA SP 101");
             case ORIGINAL:
                 return _("Original");
             case DARK:

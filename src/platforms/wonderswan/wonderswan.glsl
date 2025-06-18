@@ -1,6 +1,7 @@
-// Author of the color correction function: hunterk, Pokefan531
-// Source: https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/color/gbc-color.slang
+// Author of the original color correction function: Pokefan531
+// Source: https://pokefan531.tumblr.com/post/766008194709454848/handheld-lcd-shader-projects
 // License: Public domain
+// Reusing Game Boy Color variant here
 
 #ifdef VERTEX
 
@@ -23,10 +24,10 @@ uniform bool u_isColor;
 
 vec4 ws_correct_color(vec4 rgba) {
   mat4 profile = mat4(
-      0.80,  0.135, 0.195, 0.0, //red
-      0.275, 0.64,  0.155, 0.0, //green
-     -0.075, 0.225, 0.65,  0.0, //blue
-      0.0,   0.0,   0.0,   0.93 //alpha
+    0.905, 0.10, 0.1575, 0.0, //red channel
+    0.195, 0.65, 0.1425, 0.0, //green channel
+   -0.10,  0.25, 0.70,   0.0, //blue channel
+    0.0,   0.0,  0.0,    0.91 //alpha channel
   );
 
   // bring out our stored luminance value
