@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-06-17 17:08+0000\n"
-"PO-Revision-Date: 2025-06-18 08:57+0800\n"
+"POT-Creation-Date: 2025-06-18 17:02+0000\n"
+"PO-Revision-Date: 2025-06-20 07:27+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -65,16 +65,16 @@ msgstr "雅达利 Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:417
+#: src/platforms/platform-register.vala:425
 msgid "Famicom Disk System"
 msgstr "红白机磁盘系统"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-controls.vala:5
 #: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/palette/game-boy-palette.vala:12
-#: src/platforms/game-boy/palette/game-boy-palette-list.blp:38
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:79
 #: src/platforms/game-boy/game-boy-properties.blp:27
+#: src/platforms/game-boy/game-boy-screen-set.vala:11
 #: src/platforms/platform-register.vala:137
 msgid "Game Boy"
 msgstr "Game Boy"
@@ -82,32 +82,32 @@ msgstr "Game Boy"
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
-#: src/platforms/platform-register.vala:157
+#: src/platforms/platform-register.vala:165
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-gear/game-gear-controls.vala:5
-#: src/platforms/platform-register.vala:178
+#: src/platforms/platform-register.vala:186
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:16
 #: src/platforms/master-system/master-system-properties.blp:6
-#: src/platforms/platform-register.vala:193
+#: src/platforms/platform-register.vala:201
 msgid "Master System"
 msgstr "世嘉 Mark III"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:211
+#: src/platforms/platform-register.vala:219
 msgid "Sega Genesis"
 msgstr "世嘉 Genesis"
 
 #: search-provider/platform-list.vala:18
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
-#: src/platforms/platform-register.vala:226
+#: src/platforms/platform-register.vala:234
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -115,49 +115,49 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:246
+#: src/platforms/platform-register.vala:254
 msgid "Nintendo (NES)"
 msgstr "任天堂（NES）"
 
 #: search-provider/platform-list.vala:20
-#: src/platforms/platform-register.vala:264
+#: src/platforms/platform-register.vala:272
 msgid "Nintendo 64"
 msgstr "任天堂 64"
 
 #: search-provider/platform-list.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:90
-#: src/platforms/platform-register.vala:280
+#: src/platforms/platform-register.vala:288
 msgid "Nintendo DS"
 msgstr "任天堂 DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
-#: src/platforms/platform-register.vala:304
+#: src/platforms/platform-register.vala:312
 msgid "TurboGrafx-16"
 msgstr "PC Engine"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:430
+#: src/platforms/platform-register.vala:438
 msgid "TurboGrafx-CD"
 msgstr "CD-ROM²"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
 #: src/platforms/playstation/playstation-properties.blp:8
-#: src/platforms/platform-register.vala:319
+#: src/platforms/platform-register.vala:327
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:336
+#: src/platforms/platform-register.vala:344
 msgid "Sega Saturn"
 msgstr "世嘉土星"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:352
+#: src/platforms/platform-register.vala:360
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -166,18 +166,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:369
+#: src/platforms/platform-register.vala:377
 msgid "Super Nintendo (SNES)"
 msgstr "超级任天堂（SNES）"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:382
+#: src/platforms/platform-register.vala:390
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:396
+#: src/platforms/platform-register.vala:404
 msgid "WonderSwan"
 msgstr "神奇天鹅"
 
@@ -1064,7 +1064,7 @@ msgstr "正在扫描…"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:977
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:332
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:313
 #: src/properties/properties-main-page.vala:55
 #: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:58
 #: src/widgets/progress-dialog.blp:23
@@ -1208,7 +1208,7 @@ msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr "此游戏无法移至回收站。是否将其永久删除？"
 
 #: src/library/library-page.vala:978
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:333
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:314
 #: src/platforms/game-boy/palette/game-boy-palette-row.blp:68
 #: src/snapshot/snapshot-row.blp:75
 msgid "_Delete"
@@ -1455,17 +1455,18 @@ msgid "Switch Disk Side"
 msgstr "切换光盘盘面"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
-#: src/platforms/game-boy/palette/game-boy-palette.vala:13
+#: src/platforms/game-boy/game-boy-screen-set.vala:13
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
-#: src/platforms/game-boy/palette/game-boy-palette-list.blp:50
+#: src/platforms/game-boy/palette/game-boy-palette-list.blp:38
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:83
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/game-boy/palette/game-boy-palette-list.blp:62
+#: src/platforms/game-boy/palette/game-boy-palette-list.blp:50
 #: src/platforms/game-boy/game-boy-properties.blp:44
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
@@ -1533,14 +1534,6 @@ msgstr "黄色"
 msgid "Reverse"
 msgstr "反向"
 
-#: src/platforms/game-boy/palette/game-boy-palette.vala:11
-msgid "Grayscale"
-msgstr "灰度"
-
-#: src/platforms/game-boy/palette/game-boy-palette.vala:14
-msgid "Game Boy Light"
-msgstr "Game Boy Light"
-
 #: src/platforms/game-boy/palette/game-boy-palette-editor.blp:41
 msgid "Background"
 msgstr "背景"
@@ -1575,7 +1568,7 @@ msgid "Edit Palette"
 msgstr "编辑色板"
 
 #: src/platforms/game-boy/palette/game-boy-palette-editor.vala:83
-#: src/platforms/game-boy/palette/game-boy-palette-list.blp:85
+#: src/platforms/game-boy/palette/game-boy-palette-list.blp:73
 msgid "Add Palette"
 msgstr "添加色板"
 
@@ -1595,37 +1588,33 @@ msgstr "无效密码"
 msgid "Palette"
 msgstr "色板"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.blp:74
+#: src/platforms/game-boy/palette/game-boy-palette-list.blp:62
 msgid "Custom"
 msgstr "自定义"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:95
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:106
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:91
+#, c-format
+msgid "Super Game Boy (%d-%c)"
+msgstr "Super Game Boy (%d-%c)"
+
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:99
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:110
 #, c-format
 msgid "%s (Default)"
 msgstr "%s（默认）"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:116
-msgid "Special (Game Boy Color)"
-msgstr "特殊（Game Boy Color）"
-
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:129
-#, c-format
-msgid "Special (Super Game Boy, %d-%c)"
-msgstr "特殊（Super Game Boy，%d-%c）"
-
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:290
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:293
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:271
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:274
 #, c-format
 msgid "%s (Copy)"
 msgstr "%s（副本）"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:328
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:309
 #, c-format
 msgid "Delete “%s”?"
 msgstr "删除“%s”吗？"
 
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:329
+#: src/platforms/game-boy/palette/game-boy-palette-list.vala:310
 msgid "Deleted palettes cannot be restored"
 msgstr "已删除的色板无法恢复"
 
@@ -1654,6 +1643,10 @@ msgstr "色板(_P)"
 msgid "_Enable Border"
 msgstr "启用边框(_E)"
 
+#: src/platforms/game-boy/game-boy-screen-set.vala:15
+msgid "Game Boy Light"
+msgstr "Game Boy Light"
+
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:26
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:44
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:29
@@ -1673,8 +1666,8 @@ msgid "R Button"
 msgstr "R 按钮"
 
 #: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:11
-msgid "GBA SP"
-msgstr "GBA SP"
+msgid "GBA SP 101"
+msgstr "GBA SP 101"
 
 #: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:13
 #: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:12
@@ -2180,7 +2173,7 @@ msgstr "旋转为竖向"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:254
+#: src/platforms/platform-register.vala:262
 msgid "nes"
 msgstr "famicom"
 
@@ -2879,9 +2872,9 @@ msgstr "%s 着色器"
 msgid "By %s"
 msgstr "作者 %s"
 
-#: src/application.vala:446
-msgid "Color Correction Shaders"
-msgstr "色彩校正着色器"
+#: src/application.vala:445
+msgid "LCD Color Correction Shaders"
+msgstr "LCD 色彩校正着色器"
 
 #: src/standalone-window.vala:147
 #, c-format
@@ -2891,6 +2884,12 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Grayscale"
+#~ msgstr "灰度"
+
+#~ msgid "Special (Game Boy Color)"
+#~ msgstr "特殊（Game Boy Color）"
 
 #~ msgid "Backlight"
 #~ msgstr "背光"
