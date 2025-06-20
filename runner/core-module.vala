@@ -3,6 +3,7 @@
 private class Highscore.CoreModule : TypeModule {
     private string module_path;
     private string name;
+    private string id;
 
     private Module module;
     private bool loaded;
@@ -15,6 +16,8 @@ private class Highscore.CoreModule : TypeModule {
 
     public CoreModule (string core_filename) throws CoreModuleError {
         assert (Module.supported ());
+
+        id = core_filename;
 
         try {
             var keyfile_path = Path.build_filename (
@@ -51,6 +54,7 @@ private class Highscore.CoreModule : TypeModule {
 
         var object = Object.new (
             type,
+            id: id,
             name: name,
             platform: platform
         );
