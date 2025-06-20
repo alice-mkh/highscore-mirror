@@ -188,19 +188,12 @@ using the `-Dnew_core=true` build option.
 The old and new core have incompatible savestates and use different state
 versions because of that.
 
-### bsnes
+### bsnes JG
 
-Incremental build + install (run from `bsnes` subdir):
-
-```sh
-make -j 4 target=highscore binary=library build=performance local=false platform=linux
-sudo make target=highscore binary=library build=performance libdir=/usr/lib64 install local=false platform=linux
-```
-
-Cleaning build files:
+Incremental build + install (run from `highscore` subdir):
 
 ```sh
-rm -rf obj out
+ninja -C build && sudo ninja -C build install
 ```
 
 ### DeSmuME
@@ -293,6 +286,21 @@ ninja -C build && sudo ninja -C build install
 ```
 
 ## Unstable cores
+
+### bsnes (old)
+
+Incremental build + install (run from `bsnes` subdir):
+
+```sh
+make -j 4 target=highscore binary=library build=performance local=false platform=linux
+sudo make target=highscore binary=library build=performance libdir=/usr/lib64 install local=false platform=linux
+```
+
+Cleaning build files:
+
+```sh
+rm -rf obj out
+```
 
 ### Kronos
 

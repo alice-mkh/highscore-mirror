@@ -14,10 +14,11 @@ sudo ninja -C build install
 popd
 echo
 
-echo "Building bsnes..."
-pushd bsnes/bsnes
-make -j 4 target=highscore binary=library build=performance local=false platform=linux
-sudo make target=highscore binary=library build=performance libdir=/usr/lib64 install local=false platform=linux
+echo "Building bsnes JG..."
+pushd bsnes/highscore
+meson setup build --prefix=/usr --optimization=2
+ninja -C build
+sudo ninja -C build install
 popd
 echo
 
@@ -65,7 +66,7 @@ sudo ninja -C build install
 popd
 echo
 
-echo "Building Nestopia-JG..."
+echo "Building Nestopia JG..."
 pushd nestopia/highscore
 meson setup build --prefix=/usr --optimization=2
 ninja -C build
@@ -73,7 +74,7 @@ sudo ninja -C build install
 popd
 echo
 
-echo "Building Prosystem-JG..."
+echo "Building Prosystem JG..."
 pushd prosystem/highscore
 meson setup build --prefix=/usr --optimization=2
 ninja -C build

@@ -8,6 +8,14 @@ fi
 
 pushd cores
 
+if [ ! -d 'bsnes-old' ]; then
+  git clone https://github.com/highscore-emu/bsnes bsnes-old
+  cd bsnes-old
+  git remote add upstream https://github.com/bsnes-emu/bsnes
+  git fetch upstream
+  cd ..
+fi
+
 if [ ! -d 'Kronos' ]; then
   git clone https://github.com/highscore-emu/Kronos
   cd Kronos
