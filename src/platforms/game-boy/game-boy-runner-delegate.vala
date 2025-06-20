@@ -40,7 +40,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield reset_model ();
     }
 
-    public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
+    public override async void before_load_state (SnapshotPlatformMetadata? metadata) throws Error {
         var platform_metadata = metadata as SnapshotMetadata;
 
         model = platform_metadata.model;

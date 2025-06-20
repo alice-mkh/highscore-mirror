@@ -111,7 +111,7 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
-    public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
+    public override async void after_load_state (SnapshotPlatformMetadata? metadata) throws Error {
         var platform_metadata = metadata as SnapshotMetadata;
 
         tv_type = platform_metadata.tv_type;

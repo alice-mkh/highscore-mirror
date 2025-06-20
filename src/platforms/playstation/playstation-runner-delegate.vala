@@ -48,7 +48,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         yield update_controllers ();
     }
 
-    public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
+    public override async void after_load_state (SnapshotPlatformMetadata? metadata) throws Error {
         yield update_controllers ();
     }
 

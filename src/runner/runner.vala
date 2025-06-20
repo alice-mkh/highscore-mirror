@@ -425,10 +425,12 @@ public class Highscore.Runner : Object {
                 );
             }
 
+            yield delegate.before_load_state (snapshot.platform_metadata);
+
             var savestate_path = snapshot.get_savestate_path ();
             yield proxy.load_state (savestate_path);
 
-            yield delegate.load_state (snapshot.platform_metadata);
+            yield delegate.after_load_state (snapshot.platform_metadata);
         } finally {
             loading_state = false;
         }

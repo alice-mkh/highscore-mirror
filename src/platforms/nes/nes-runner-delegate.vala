@@ -46,7 +46,7 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         mic_level = QUIET;
     }
 
-    public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
+    public override async void after_load_state (SnapshotPlatformMetadata? metadata) throws Error {
         mic_level = QUIET;
     }
 

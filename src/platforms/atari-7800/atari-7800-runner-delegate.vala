@@ -58,7 +58,7 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
-    public override async void load_state (SnapshotPlatformMetadata? metadata) throws Error {
+    public override async void after_load_state (SnapshotPlatformMetadata? metadata) throws Error {
         var platform_metadata = metadata as SnapshotMetadata;
 
         left_difficulty = platform_metadata.left_difficulty;
