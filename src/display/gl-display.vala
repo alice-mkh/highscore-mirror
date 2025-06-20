@@ -382,7 +382,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return;
 
         for (int i = 0; i < frame_history.length; i++)
-            frame_history = null;
+            frame_history[i] = null;
 
         update_history ();
     }
