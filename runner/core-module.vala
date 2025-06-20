@@ -8,8 +8,6 @@ private class Highscore.CoreModule : TypeModule {
     private Module module;
     private bool loaded;
 
-    private bool openmp_policy_hack;
-
     private Type type;
 
     private delegate Type GetCoreTypeFunc ();
@@ -30,10 +28,6 @@ private class Highscore.CoreModule : TypeModule {
             var module_name = keyfile.get_string ("Highscore", "Module");
             module_path = Path.build_filename (Config.CORES_DIR, module_name);
             name = keyfile.get_string ("Highscore", "Name");
-
-            if (keyfile.has_group ("Hacks")) {
-                openmp_policy_hack = keyfile.get_boolean ("Hacks", "OpenMPPolicyHack");
-            }
         }
         catch (Error e) {
             throw new CoreModuleError.INVALID_CORE_DESCRIPTOR ("Invalid core descriptor: %s", e.message);
@@ -44,10 +38,6 @@ private class Highscore.CoreModule : TypeModule {
 
     public Hs.Core get_core (Hs.Platform platform) throws CoreModuleError {
         if (!loaded) {
-            // See https://github.com/bsnes-emu/bsnes/issues/254
-            if (openmp_policy_hack)
-                Environment.set_variable ("OMP_WAIT_POLICY", "passive", true);
-
             if (!load ())
                 throw new CoreModuleError.NOT_A_CORE ("Failed to load the core module: %s", Module.error ());
         }
