@@ -260,7 +260,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
 
     public override ScreenType get_screen_type (Hs.Region region) {
         if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2)
-            return new CRTScreenType (NTSC, NES);
+            return new CRTScreenType (region, NES);
 
         if (model == GAME_BOY_ADVANCE)
             return new LCDScreenType (GAME_BOY_ADVANCE);
@@ -281,6 +281,6 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
             }
         }
 
-        return new CRTScreenType (NTSC, NES);
+        return new CRTScreenType (region, NES);
     }
 }
