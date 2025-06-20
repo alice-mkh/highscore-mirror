@@ -92,15 +92,12 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         0x00FF00, 0x00C600, 0x008400, 0x004200,
     };
 
-    public const int SGB_WITH_BORDER = 1;
-    public const int SGB_WITHOUT_BORDER = 2;
+    public const int SGB_WITHOUT_BORDER = 1;
 
     public const int SGB_SCREEN_WIDTH = 256;
     public const int SGB_SCREEN_HEIGHT = 224;
     public const int SGB_BORDER_WIDTH = 48;
     public const int SGB_BORDER_HEIGHT = 40;
-
-    private const float SGB_ASPECT_RATIO = 256.0f / 224.0f * 8.0f / 7.0f;
 
     public string palette { get; set; }
     public Hs.GameBoyModel model { get; set; }
@@ -202,13 +199,10 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     private void update_layout () {
-        if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2) {
-            layout = new SingleLayout (
-                sgb_border ? SGB_WITH_BORDER : SGB_WITHOUT_BORDER
-            );
-        } else {
+        if ((model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2) && !sgb_border)
+            layout = new SingleLayout (SGB_WITHOUT_BORDER);
+        else
             layout = new SingleLayout (DEFAULT_SCREEN);
-        }
 
         layout_changed (false);
     }
@@ -220,14 +214,11 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         float small_h = (float) (SGB_SCREEN_HEIGHT - SGB_BORDER_HEIGHT * 2) / SGB_SCREEN_HEIGHT;
 
         var whole_screen  = new Screen (DEFAULT_SCREEN, {{ 0, 0 }, { 1, 1 }});
-        var sgb_with_border = new Screen (
-            SGB_WITH_BORDER, {{ 0, 0 }, { 1, 1 }}, SGB_ASPECT_RATIO
-        );
         var sgb_without_border = new Screen (SGB_WITHOUT_BORDER, {
             { small_x, small_y }, { small_w, small_h }
         });
 
-        return ({ whole_screen, sgb_with_border, sgb_without_border });
+        return ({ whole_screen, sgb_without_border });
     }
 
     public override string get_filter_path () {
