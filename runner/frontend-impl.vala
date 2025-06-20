@@ -48,7 +48,7 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
         return Path.build_filename (
             Environment.get_user_cache_dir (),
             "highscore",
-            runner.core.name,
+            runner.core.id,
             null
         );
     }
