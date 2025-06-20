@@ -609,7 +609,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 yield runner.stop ();
             } catch (Error e2) {
                 DBusError.strip_remote_error (e2);
-                critical ("Failed to stop core: %s", e2.message);
+                warning ("Failed to stop core: %s", e2.message);
             }
             view.runner = null;
             this.runner = null;
