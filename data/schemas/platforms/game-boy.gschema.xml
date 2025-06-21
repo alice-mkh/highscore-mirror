@@ -26,7 +26,7 @@
       <default>'game-boy'</default>
     </key>
     <key name="sgb-border" type="b">
-      <default>false</default>
+      <default>true</default>
     </key>
     <key name="color-correction-mode" enum="app.drey.Highscore.platforms.game-boy.color-correction-mode">
       <default>'dmg'</default>
