@@ -60,7 +60,7 @@ namespace Highscore.GameBoy.Model {
     public Hs.GameBoyModel get_auto_for_game (Game game) {
         var metadata = game.metadata as Metadata;
 
-        if (metadata.requires_gbc) {
+        if (metadata.supports_gbc) {
             if (metadata.is_gba_enhanced ())
                 return GAME_BOY_ADVANCE;
 
