@@ -9,11 +9,9 @@ void hs_main() {}
 #else // FRAGMENT
 
 uniform bool u_isMonochrome;
-uniform bool u_usePalette;
 uniform int u_colorCorrectionMode;
 uniform bool u_isGBC;
 uniform bool u_isGBA;
-uniform vec3 u_palette[12];
 
 #define COLOR_CORRECTION_DMG    0
 #define COLOR_CORRECTION_POCKET 1
@@ -79,47 +77,11 @@ vec4 gbc_correct_color(vec4 rgba) {
   return pow(screen, vec4(1.0 / display_gamma));
 }
 
-vec4 gb_apply_palette(vec4 rgba) {
-  int r = int(rgba.r * 255.0);
-  int g = int(rgba.g * 255.0);
-  int b = int(rgba.b * 255.0);
-
-  int layer, brightness, offset;
-
-  if (b > 0)
-    layer = 0;
-  else if (r > 0)
-    layer = 1;
-  else
-    layer = 2;
-
-  if (layer == 2)
-    brightness = g;
-  else
-    brightness = r;
-
-  if (brightness == 0xFF)
-    offset = 0;
-  else if (brightness == 0xC6)
-    offset = 1;
-  else if (brightness == 0x84)
-    offset = 2;
-  else if (brightness == 0x42)
-    offset = 3;
-  else
-    return vec4(1, 0, 1, 1);
-
-  return vec4(u_palette[layer * 4 + offset], 1);
-}
-
 vec4 hs_main(vec2 uv) {
   vec4 rgba = texture(u_source, uv);
 
-  if (u_isMonochrome)
-    rgba = gb_apply_palette(rgba);
-
   if (u_correctColors) {
-    if (u_isMonochrome && !u_usePalette)
+    if (u_isMonochrome)
       rgba = apply_monochrome_colors(rgba);
     else if (u_isGBC || u_isGBA)
       rgba = gbc_correct_color(rgba);

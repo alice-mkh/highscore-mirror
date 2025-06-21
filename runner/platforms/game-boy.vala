@@ -6,9 +6,4 @@ public class Highscore.GameBoy.Server : PlatformServer {
         var gb_core = core as Hs.GameBoyCore;
         gb_core.set_model (model);
     }
-
-    public async void set_palette (int[] colors) throws Error {
-        var gb_core = core as Hs.GameBoyCore;
-        gb_core.set_palette (colors);
-    }
 }

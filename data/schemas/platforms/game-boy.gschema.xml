@@ -16,29 +16,14 @@
   </enum>
 
   <schema id="app.drey.Highscore.platforms.game-boy" path="/app/drey/Highscore/platforms/game-boy/">
-    <key name="custom-palettes" type="as">
-      <default>[]</default>
-    </key>
     <key name="color-correction-mode" enum="app.drey.Highscore.platforms.game-boy.color-correction-mode">
       <default>'dmg'</default>
-    </key>
-  </schema>
-
-  <schema id="app.drey.Highscore.platforms.game-boy.palette">
-    <key name="name" type="s">
-      <default>''</default>
-    </key>
-    <key name="colors" type="ai">
-      <default>[]</default>
     </key>
   </schema>
 
   <schema id="app.drey.Highscore.game.platforms.game-boy" path="/app/drey/Highscore/game/platforms/game-boy/">
     <key name="model" enum="app.drey.Highscore.platforms.game-boy.model">
       <default>'game-boy'</default>
-    </key>
-    <key name="palette" type="s">
-      <default>'grayscale'</default>
     </key>
     <key name="sgb-border" type="b">
       <default>false</default>

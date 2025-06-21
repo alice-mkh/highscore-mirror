@@ -23,23 +23,6 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         );
     }
 
-    public GbcPalette? get_special_gbc_palette () {
-        if (!is_nintendo)
-            return null;
-
-        if (requires_gbc)
-            return null;
-
-        return Overrides.find_gbc_palette (title);
-    }
-
-    public SgbPalette? get_special_sgb_palette () {
-        if (!is_nintendo)
-            return null;
-
-        return Overrides.find_sgb_palette (title);
-    }
-
     public bool is_gba_enhanced () {
         if (!supports_gbc)
             return false;
@@ -88,14 +71,12 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         if (!requires_gbc)
             models += Hs.GameBoyModel.GAME_BOY;
 
-        if (supports_gbc) {
-            models += Hs.GameBoyModel.GAME_BOY_COLOR;
+        models += Hs.GameBoyModel.GAME_BOY_COLOR;
 
-            if (is_gba_enhanced ())
-                models += Hs.GameBoyModel.GAME_BOY_ADVANCE;
-        }
+        if (is_gba_enhanced ())
+            models += Hs.GameBoyModel.GAME_BOY_ADVANCE;
 
-        if (supports_sgb) {
+        if (!requires_gbc) {
             models += Hs.GameBoyModel.SUPER_GAME_BOY;
 
             if (is_sgb2_enhanced ()) {
@@ -104,18 +85,5 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         }
 
         return models;
-    }
-
-    public string get_default_palette () {
-        var gbc_palette = get_special_gbc_palette ();
-        var sgb_palette = get_special_sgb_palette ();
-
-        if (gbc_palette != null)
-            return "gbc-special";
-
-        if (sgb_palette != null)
-            return "sgb-special";
-
-        return "none";
     }
 }

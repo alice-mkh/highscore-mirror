@@ -144,17 +144,6 @@ highscore_sources = [
   'platforms/fds/fds-proxy.vala',
   'platforms/fds/fds-runner-delegate.vala',
 
-  'platforms/game-boy/palette/game-boy-custom-palette-manager.vala',
-  'platforms/game-boy/palette/game-boy-gbc-palette.vala',
-  'platforms/game-boy/palette/game-boy-gbc-palette-data.vala',
-  'platforms/game-boy/palette/game-boy-palette.vala',
-  'platforms/game-boy/palette/game-boy-palette-editor.vala',
-  'platforms/game-boy/palette/game-boy-palette-list.vala',
-  'platforms/game-boy/palette/game-boy-palette-row.vala',
-  'platforms/game-boy/palette/game-boy-palette-thumbnail.vala',
-  'platforms/game-boy/palette/game-boy-sgb-palette.vala',
-  'platforms/game-boy/palette/game-boy-sgb-palette-data.vala',
-
   'platforms/game-boy/game-boy-controls.vala',
   'platforms/game-boy/game-boy-metadata.vala',
   'platforms/game-boy/game-boy-model.vala',
@@ -349,7 +338,6 @@ highscore_sources = [
 
   'utils/analog-utils.vala',
   'utils/cd-utils.vala',
-  'utils/color-utils.vala',
   'utils/crc-utils.c',
   'utils/crc-utils.vala',
   'utils/debug-info.vala',
@@ -426,10 +414,6 @@ highscore_blueprints = [
   'platforms/atari-2600/atari-2600-switch-menu.blp',
 
   'platforms/atari-7800/atari-7800-switch-menu.blp',
-
-  'platforms/game-boy/palette/game-boy-palette-editor.blp',
-  'platforms/game-boy/palette/game-boy-palette-list.blp',
-  'platforms/game-boy/palette/game-boy-palette-row.blp',
 
   'platforms/game-boy/game-boy-properties.blp',
 

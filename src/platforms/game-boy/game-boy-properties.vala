@@ -5,8 +5,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
     [GtkChild]
     private unowned Adw.PreferencesGroup model_group;
     [GtkChild]
-    private unowned Adw.PreferencesGroup gb_group;
-    [GtkChild]
     private unowned Adw.PreferencesGroup sgb_group;
 
     private Settings settings;
@@ -30,11 +28,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
     static construct {
         install_property_action ("gb.model", "model");
-        install_action ("gb.palette", null, widget => {
-            var self = widget as Properties;
-
-            self.push_page (new PaletteList (self.game));
-        });
     }
 
     protected override void map () {
@@ -71,18 +64,14 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         }
 
         foreach (var m in models) {
-            if (m == GAME_BOY || m == GAME_BOY_POCKET)
-                gb_group.visible = true;
-
             if (m == SUPER_GAME_BOY || m == SUPER_GAME_BOY_2)
                 sgb_group.visible = true;
         }
 
-        visible = model_group.visible || gb_group.visible || sgb_group.visible;
+        visible = model_group.visible || sgb_group.visible;
     }
 
     private void update_sensitivity () {
-        gb_group.sensitive = (model == GAME_BOY || model == GAME_BOY_POCKET);
         sgb_group.sensitive = (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2);
     }
 }
