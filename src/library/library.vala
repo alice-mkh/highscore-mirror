@@ -185,7 +185,7 @@ public class Highscore.Library : Object {
                     if (has_game (game) || !database.add_game (game))
                         database.update_game (game);
                 } catch (DatabaseError e) {
-                    critical ("Failed to add game: %s", e.message);
+                    critical ("Failed to add or update game: %s", e.message);
                 }
 
                 try {

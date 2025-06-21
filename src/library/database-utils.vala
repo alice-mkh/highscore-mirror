@@ -9,6 +9,10 @@ namespace Highscore.DatabaseUtils {
         exec (database, "COMMIT;", null);
     }
 
+    public void rollback (Sqlite.Database database) throws DatabaseError {
+        exec (database, "ROLLBACK;", null);
+    }
+
     public void exec (Sqlite.Database database, string query, Sqlite.Callback? callback) throws DatabaseError {
         string error_message;
 

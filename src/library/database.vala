@@ -413,12 +413,12 @@ private class Highscore.Database : Object {
         var result = add_game_query.step ();
 
         if (result == Sqlite.CONSTRAINT) {
-            DatabaseUtils.exec (database, "ROLLBACK;", null);
+            DatabaseUtils.rollback (database);
             return false;
         }
 
         if (result != Sqlite.DONE) {
-            DatabaseUtils.exec (database, "ROLLBACK;", null);
+            DatabaseUtils.rollback (database);
 
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't add game (%s, %s, %s, %s)",
@@ -443,12 +443,12 @@ private class Highscore.Database : Object {
             result = add_media_query.step ();
 
             if (result == Sqlite.CONSTRAINT) {
-                DatabaseUtils.exec (database, "ROLLBACK;", null);
+                DatabaseUtils.rollback (database);
                 return false;
             }
 
             if (result != Sqlite.DONE) {
-                DatabaseUtils.exec (database, "ROLLBACK;", null);
+                DatabaseUtils.rollback (database);
 
                 throw new DatabaseError.EXECUTION_FAILED (
                     "Couldn't add media (%s, %s, %s, %s)",
@@ -481,7 +481,7 @@ private class Highscore.Database : Object {
         DatabaseUtils.bind_int (update_game_query, "$METADATA_VERSION", metadata_version);
 
         if (update_game_query.step () != Sqlite.DONE) {
-            DatabaseUtils.exec (database, "ROLLBACK;", null);
+            DatabaseUtils.rollback (database);
 
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't update game (%s, %s, %s, %s)",
@@ -500,7 +500,7 @@ private class Highscore.Database : Object {
             DatabaseUtils.bind_text (update_media_query, "$EXTRA_PATHS", extra_paths);
 
             if (update_media_query.step () != Sqlite.DONE) {
-                DatabaseUtils.exec (database, "ROLLBACK;", null);
+                DatabaseUtils.rollback (database);
 
                 throw new DatabaseError.EXECUTION_FAILED (
                     "Couldn't update media (%s, %s, %s)",
