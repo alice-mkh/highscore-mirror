@@ -32,7 +32,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         runner.set_rumble_enabled (0, true);
     }
 
-    public override async void after_load () throws Error {
+    public override async void before_load () throws Error {
         yield reset_model ();
     }
 
