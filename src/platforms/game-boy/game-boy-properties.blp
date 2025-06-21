@@ -7,7 +7,10 @@ template $HighscoreGameBoyProperties: $HighscorePlatformProperties {
     spacing: 24;
 
     Adw.PreferencesGroup model_group {
-      title: _("Model");
+
+      Adw.ComboRow model_row {
+        title: _("Model");
+      }
 
       Label {
         margin-top: 12;

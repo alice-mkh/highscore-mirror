@@ -5,6 +5,8 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
     [GtkChild]
     private unowned Adw.PreferencesGroup model_group;
     [GtkChild]
+    private unowned Adw.ComboRow model_row;
+    [GtkChild]
     private unowned Adw.PreferencesGroup sgb_group;
 
     private Settings settings;
@@ -20,7 +22,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
             settings.set_string ("model", Model.to_string (model));
         }
 
-        setup_model_group ();
+        setup_models ();
 
         settings.bind ("model", this, "model", DEFAULT);
         settings.bind ("sgb-border", this, "sgb-border", DEFAULT);
@@ -34,27 +36,44 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         base.map ();
     }
 
-    private void setup_model_group () {
+    private void setup_models () {
         var metadata = game.metadata as Metadata;
         var models = metadata.get_supported_models ();
 
         if (models.length > 1) {
-            foreach (var m in models) {
-                var radio = new Gtk.CheckButton () {
-                    valign = CENTER,
-                    action_name = "gb.model",
-                    action_target = new Variant.string (Model.to_string (m)),
-                };
+            var models_model = new Gtk.StringList (null);
+            foreach (var model in models)
+                models_model.append (Model.to_display_name (model));
 
-                var row = new Adw.ActionRow () {
-                    title = Model.to_display_name (m),
-                    activatable_widget = radio,
-                };
+            model_row.model = models_model;
 
-                row.add_prefix (radio);
+            bind_property (
+                "model", model_row, "selected", SYNC_CREATE | BIDIRECTIONAL,
+                (binding, from_value, ref to_value) => {
+                    var model = (Hs.GameBoyModel) from_value.get_enum ();
 
-                model_group.add (row);
-            }
+                    int index = -1;
+
+                    for (int i = 0; i < models.length; i++) {
+                        if (models[i] == model)
+                            index = i;
+                    }
+
+                    to_value = index < 0 ? Gtk.INVALID_LIST_POSITION : (uint) index;
+                    return true;
+                },
+                (binding, from_value, ref to_value) => {
+                    uint selected = from_value.get_uint ();
+
+                    if (selected == Gtk.INVALID_LIST_POSITION)
+                        return false;
+
+                    var model = models[selected];
+
+                    to_value = model;
+                    return true;
+                }
+            );
 
             notify["model"].connect (update_sensitivity);
 
