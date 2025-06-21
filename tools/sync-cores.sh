@@ -89,6 +89,15 @@ git merge master
 cd ..
 echo
 
+echo 'Syncing SameBoy...'
+cd SameBoy
+git checkout master
+git pull upstream master
+git checkout highscore
+git merge master
+cd ..
+echo
+
 echo 'Syncing Stella...'
 cd stella
 git checkout master

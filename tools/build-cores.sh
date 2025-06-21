@@ -82,6 +82,13 @@ sudo ninja -C build install
 popd
 echo
 
+echo "Building SameBoy..."
+pushd SameBoy/highscore
+meson setup build --prefix=/usr --optimization=2
+ninja -C build
+sudo ninja -C build install
+popd
+
 echo "Building Stella..."
 pushd stella/src/os/highscore
 meson setup build --prefix=/usr --optimization=2

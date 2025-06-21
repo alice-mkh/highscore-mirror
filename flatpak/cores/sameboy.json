@@ -1,0 +1,33 @@
+{
+    "name" : "sameboy",
+    "buildsystem" : "meson",
+    "subdir" : "highscore",
+    "config-opts": [
+        "--optimization=2"
+    ],
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://github.com/highscore-emu/SameBoy.git",
+            "branch" : "highscore"
+        }
+    ],
+    "modules": [
+        {
+            "name" : "rgbds",
+            "buildsystem" : "cmake-ninja",
+            "builddir" : true,
+            "cleanup": [ "*" ],
+            "config-opts": [
+                "-DCMAKE_BUILD_TYPE=Release"
+            ],
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://github.com/gbdev/rgbds.git",
+                    "branch" : "master"
+                }
+            ]
+        }
+    ]
+}

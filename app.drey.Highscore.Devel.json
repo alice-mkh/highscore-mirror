@@ -63,6 +63,7 @@
         "flatpak/cores/mupen64plus.json",
         "flatpak/cores/nestopia.json",
         "flatpak/cores/prosystem.json",
+        "flatpak/cores/sameboy.json",
         "flatpak/cores/stella.json",
         {
             "name" : "libfeedback",

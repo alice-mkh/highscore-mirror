@@ -76,6 +76,14 @@ if [ ! -d 'prosystem' ]; then
   cd ..
 fi
 
+if [ ! -d 'SameBoy' ]; then
+  git clone https://github.com/highscore-emu/SameBoy
+  cd SameBoy
+  git remote add upstream https://github.com/LIJI32/SameBoy
+  git fetch upstream
+  cd ..
+fi
+
 if [ ! -d 'stella' ]; then
   git clone https://github.com/highscore-emu/stella
   cd stella

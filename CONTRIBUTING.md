@@ -19,7 +19,7 @@ Install dependencies:
 
 ```sh
 sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
-    intltool nasm ccache "pkgconfig(gee-0.8)" "pkgconfig(sqlite3)" \
+    intltool bison rgbds nasm ccache "pkgconfig(gee-0.8)" "pkgconfig(sqlite3)" \
     "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" "pkgconfig(libpcap)" \
     "pkgconfig(epoxy)" "pkgconfig(libfeedback-0.0)" "pkgconfig(sdl2)" \
     "pkgconfig(libarchive") desktop-file-utils
@@ -270,6 +270,14 @@ ninja -C build && sudo ninja -C build install
 ```
 
 ### ProSystem JG
+
+Incremental build + install (run from `highscore` subdir):
+
+```sh
+ninja -C build && sudo ninja -C build install
+```
+
+### SameBoy
 
 Incremental build + install (run from `highscore` subdir):
 
