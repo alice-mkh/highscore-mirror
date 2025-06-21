@@ -483,10 +483,15 @@ highscore_deps = [
 resource_conf = configuration_data()
 resource_conf.set('appid', application_id)
 
+highscore_ui = []
+foreach blp : highscore_blueprints
+  highscore_ui += fs.replace_suffix(fs.name(blp), '.ui')
+endforeach
+
 blueprints = custom_target('blueprints',
   input: highscore_blueprints,
-  output: '.',
-  command: [find_program('blueprint-compiler'), 'batch-compile', '@OUTPUT@', '@CURRENT_SOURCE_DIR@', '@INPUT@'],
+  output: highscore_ui,
+  command: [find_program('blueprint-compiler'), 'batch-compile', '@OUTDIR@', '@CURRENT_SOURCE_DIR@', '@INPUT@'],
 )
 
 highscore_sources += gnome.compile_resources('highscore-resources',

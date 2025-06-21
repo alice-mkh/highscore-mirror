@@ -59,6 +59,7 @@ confinc = include_directories('.')
 
 i18n = import('i18n')
 gnome = import('gnome')
+fs = import('fs')
 
 gee = dependency('gee-0.8')
 gio = dependency('gio-2.0', version: '>= 2.74')
