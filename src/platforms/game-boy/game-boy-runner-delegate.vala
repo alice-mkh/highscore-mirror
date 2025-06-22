@@ -9,7 +9,8 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         settings = new GameSettings (runner.game).get_platform ();
 
         if (settings.get_user_value ("model") == null) {
-            var model = Model.get_auto_for_game (runner.game);
+            var metadata = runner.game.metadata as Metadata;
+            var model = metadata.get_default_model ();
             settings.set_string ("model", Model.to_string (model));
         }
 
@@ -49,7 +50,8 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
             var model_str = settings.get_string ("model");
             model = Model.from_string (model_str);
         } else {
-            model = Model.get_auto_for_game (runner.game);
+            var metadata = runner.game.metadata as Metadata;
+            model = metadata.get_default_model ();
         }
 
         yield proxy.set_model (model);

@@ -13,7 +13,8 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         settings = new GameSettings (game).get_platform ();
 
         if (settings.get_user_value ("model") == null) {
-            var model = Model.get_auto_for_game (game);
+            var metadata = game.metadata as Metadata;
+            var model = metadata.get_default_model ();
             settings.set_string ("model", Model.to_string (model));
         }
 

@@ -56,17 +56,4 @@ namespace Highscore.GameBoy.Model {
                 assert_not_reached ();
         }
     }
-
-    public Hs.GameBoyModel get_auto_for_game (Game game) {
-        var metadata = game.metadata as Metadata;
-
-        if (metadata.supports_gbc) {
-            if (metadata.is_gba_enhanced ())
-                return GAME_BOY_ADVANCE;
-
-            return GAME_BOY_COLOR;
-        }
-
-        return GAME_BOY;
-    }
 }

@@ -58,6 +58,17 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         is_nintendo = variant.get_child_value (4).get_boolean ();
     }
 
+    public Hs.GameBoyModel get_default_model () {
+        if (supports_gbc) {
+            if (is_gba_enhanced ())
+                return GAME_BOY_ADVANCE;
+
+            return GAME_BOY_COLOR;
+        }
+
+        return GAME_BOY;
+    }
+
     public Hs.GameBoyModel[] get_supported_models () {
         Hs.GameBoyModel[] models = {};
 
