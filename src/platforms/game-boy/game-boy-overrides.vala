@@ -8,15 +8,7 @@ namespace Highscore.GameBoy.Overrides {
         "ZELDA NAYRU", // Legend of Zelda, The - Oracle of Ages / Zelda no Densetsu - Fushigi no Kinomi - Jikuu no Shou
     };
 
-    private const string[] SGB2_ENHANCED_GAMES = {
-        "TETRIS DX", // Tetris DX
-    };
-
     public bool is_gba_enhanced (string title) {
         return title in GBA_ENHANCED_GAMES;
-    }
-
-    public bool is_sgb2_enhanced (string title) {
-        return title in SGB2_ENHANCED_GAMES;
     }
 }

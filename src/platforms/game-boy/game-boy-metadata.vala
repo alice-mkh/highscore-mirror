@@ -30,13 +30,6 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         return Overrides.is_gba_enhanced (title);
     }
 
-    public bool is_sgb2_enhanced () {
-        if (!supports_sgb)
-            return false;
-
-        return Overrides.is_sgb2_enhanced (title);
-    }
-
     protected VariantType serialize_type () {
         return new VariantType.tuple ({
             VariantType.BYTESTRING,
@@ -78,10 +71,7 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
 
         if (!requires_gbc) {
             models += Hs.GameBoyModel.SUPER_GAME_BOY;
-
-            if (is_sgb2_enhanced ()) {
-                models += Hs.GameBoyModel.SUPER_GAME_BOY_2;
-            }
+            models += Hs.GameBoyModel.SUPER_GAME_BOY_2;
         }
 
         return models;
