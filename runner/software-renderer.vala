@@ -50,17 +50,22 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         colorburst_phase = phase;
     }
 
-    public void* get_framebuffer () {
+    public void* acquire_framebuffer () {
+        buffer.lock ();
         return buffer.get_pixels ();
+    }
+
+    public void release_framebuffer () {
+        buffer.unlock ();
     }
 
     // Frontend functions
 
     public void start_frame () {
-        buffer.lock ();
     }
 
     public bool end_frame () {
+        buffer.lock ();
         buffer.set_frame_data (
             format, area, row_stride, false,
             interlacing_mode, overscan, colorburst_phase
