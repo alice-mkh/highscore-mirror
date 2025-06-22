@@ -101,14 +101,10 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
         glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
-        if (!(DIRECT_FB_ACCESS in flags)) {
-            try {
-                dmabuf = new Dmabuf.export (texture);
-            } catch (Error e) {
-                debug (e.message);
-                dmabuf = null;
-            }
-        } else {
+        try {
+            dmabuf = new Dmabuf.export (texture);
+        } catch (Error e) {
+            debug (e.message);
             dmabuf = null;
         }
 
@@ -194,39 +190,20 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         return EGL.get_proc_address (name);
     }
 
-    public void* acquire_framebuffer () {
-        if (dmabuf != null) {
-            critical ("Direct framebuffer access is not allowed when using dmabuf");
-            return null;
-        }
-
-        buffer.lock ();
-
-        return buffer.get_pixels ();
-    }
-
-    public void release_framebuffer () {
-        if (dmabuf != null) {
-            critical ("Direct framebuffer access is not allowed when using dmabuf");
-            return;
-        }
-
-        buffer.unlock ();
-    }
-
     public void swap_buffers () {
         glFlush ();
 
-        if (dmabuf != null || DIRECT_FB_ACCESS in flags) {
+        if (dmabuf != null) {
             // UI process already got the data, nothing to do here
         } else {
             // Slow path, read pixels into the same framebuffer as for
             // software rendering
             glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
 
-            var buffer = acquire_framebuffer ();
-            glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) buffer);
-            release_framebuffer ();
+            buffer.lock ();
+            var fb = buffer.get_pixels ();
+            glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) fb);
+            buffer.unlock ();
         }
 
         AtomicInt.set (ref invalidated, 1);
