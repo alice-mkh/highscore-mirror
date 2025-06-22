@@ -20,7 +20,6 @@ Uniform Mode=@mode@
 
 [Pass 2]
 Width=@width@
-MaxWidth=@max_width@
 Height=100%
 Filter=@filter@
 Format=rgba16f

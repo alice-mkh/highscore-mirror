@@ -12,38 +12,36 @@ analog_files = [
 ntsc_variants = {
   # Variant: width, max width, filter, mode, blurry, display name
 
-  'generic':     [ '1280px', 'none',   'nearest', '0', 'false', 'Generic' ],
-  'atari-2600':  [ '1280px', 'none',   'nearest', '1', 'true',  'Atari 2600' ],
-  'atari-7800':  [ '1280px', 'none',   'linear',  '2', 'true',  'Atari 7800' ],
-  'sega-8bit':   [ '500%',   'none',   'nearest', '3', 'false', 'Sega 8-bit' ],
-  'mega-drive':  [ '1280px', 'none',   'linear',  '4', 'false', 'Mega Drive' ],
-  'sega-saturn': [ '1280px', 'none',   'linear',  '5', 'false', 'Sega Saturn' ],
-  'nes':         [ '500%',   '1280px', 'nearest', '6', 'false', 'NES' ],
+  'generic':     [ '1280px', 'nearest', '0', 'false', 'Generic' ],
+  'atari-2600':  [ '1280px', 'nearest', '1', 'true',  'Atari 2600' ],
+  'atari-7800':  [ '1280px', 'linear',  '2', 'true',  'Atari 7800' ],
+  'sega-8bit':   [ '500%',   'nearest', '3', 'false', 'Sega 8-bit' ],
+  'mega-drive':  [ '1280px', 'linear',  '4', 'false', 'Mega Drive' ],
+  'sega-saturn': [ '1280px', 'linear',  '5', 'false', 'Sega Saturn' ],
+  'nes':         [ '1280px', 'nearest', '6', 'false', 'NES' ],
 }
 
 pal_variants = {
   # Variant: width, max width, filter, mode, blurry, display name
 
-  'generic':     [ '1920px', 'none',   'nearest', '0', 'false', 'Generic' ],
-  'atari-2600':  [ '1920px', 'none',   'nearest', '1', 'true',  'Atari 2600' ],
-  'atari-7800':  [ '1920px', 'none',   'linear',  '2', 'true',  'Atari 7800' ],
-  'sega-8bit':   [ '600%',   'none',   'nearest', '3', 'false', 'Sega 8-bit' ],
-  'mega-drive':  [ '1920px', 'none',   'nearest', '4', 'false', 'Mega Drive' ],
-  'sega-saturn': [ '1920px', 'none',   'nearest', '5', 'false', 'Sega Saturn' ],
-  'nes':         [ '600%',   '1920px', 'nearest', '6', 'false', 'NES' ],
+  'generic':     [ '1920px', 'nearest', '0', 'false', 'Generic' ],
+  'atari-2600':  [ '1920px', 'nearest', '1', 'true',  'Atari 2600' ],
+  'atari-7800':  [ '1920px', 'linear',  '2', 'true',  'Atari 7800' ],
+  'sega-8bit':   [ '600%',   'nearest', '3', 'false', 'Sega 8-bit' ],
+  'mega-drive':  [ '1920px', 'nearest', '4', 'false', 'Mega Drive' ],
+  'sega-saturn': [ '1920px', 'nearest', '5', 'false', 'Sega Saturn' ],
+  'nes':         [ '1920px', 'nearest', '6', 'false', 'NES' ],
 }
 
 foreach variant, variant_values : ntsc_variants
   width = variant_values[0]
-  max_width = variant_values[1]
-  filter = variant_values[2]
-  mode = variant_values[3]
-  blurry = variant_values[4]
-  display_name = variant_values[5]
+  filter = variant_values[1]
+  mode = variant_values[2]
+  blurry = variant_values[3]
+  display_name = variant_values[4]
 
   ntsc_filter_conf = configuration_data()
   ntsc_filter_conf.set('width', width)
-  ntsc_filter_conf.set('max_width', max_width)
   ntsc_filter_conf.set('filter', filter)
   ntsc_filter_conf.set('mode', mode)
   ntsc_filter_conf.set('blurry', blurry)
@@ -73,15 +71,13 @@ endforeach
 
 foreach variant, variant_values : pal_variants
   width = variant_values[0]
-  max_width = variant_values[1]
-  filter = variant_values[2]
-  mode = variant_values[3]
-  blurry = variant_values[4]
-  display_name = variant_values[5]
+  filter = variant_values[1]
+  mode = variant_values[2]
+  blurry = variant_values[3]
+  display_name = variant_values[4]
 
   pal_filter_conf = configuration_data()
   pal_filter_conf.set('width', width)
-  pal_filter_conf.set('max_width', max_width)
   pal_filter_conf.set('filter', filter)
   pal_filter_conf.set('mode', mode)
   pal_filter_conf.set('blurry', blurry)

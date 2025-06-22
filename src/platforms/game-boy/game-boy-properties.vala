@@ -3,16 +3,11 @@
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/game-boy-properties.ui")]
 public class Highscore.GameBoy.Properties : PlatformProperties {
     [GtkChild]
-    private unowned Adw.PreferencesGroup model_group;
-    [GtkChild]
     private unowned Adw.ComboRow model_row;
-    [GtkChild]
-    private unowned Adw.PreferencesGroup sgb_group;
 
     private Settings settings;
 
     public Hs.GameBoyModel model { get; set; }
-    public bool sgb_border { get; set; }
 
     construct {
         settings = new GameSettings (game).get_platform ();
@@ -25,7 +20,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         setup_models ();
 
         settings.bind ("model", this, "model", DEFAULT);
-        settings.bind ("sgb-border", this, "sgb-border", DEFAULT);
     }
 
     static construct {
@@ -74,23 +68,8 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
                     return true;
                 }
             );
-
-            notify["model"].connect (update_sensitivity);
-
-            update_sensitivity ();
         } else {
-            model_group.visible = false;
+            visible = false;
         }
-
-        foreach (var m in models) {
-            if (m == SUPER_GAME_BOY || m == SUPER_GAME_BOY_2)
-                sgb_group.visible = true;
-        }
-
-        visible = model_group.visible || sgb_group.visible;
-    }
-
-    private void update_sensitivity () {
-        sgb_group.sensitive = (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2);
     }
 }
