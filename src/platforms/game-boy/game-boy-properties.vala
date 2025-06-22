@@ -4,10 +4,14 @@
 public class Highscore.GameBoy.Properties : PlatformProperties {
     [GtkChild]
     private unowned Adw.ComboRow model_row;
+    [GtkChild]
+    private unowned Gtk.Label error_message;
 
     private Settings settings;
 
     public Hs.GameBoyModel model { get; set; }
+
+    private FirmwareList firmware_list;
 
     construct {
         settings = new GameSettings (game).get_platform ();
@@ -21,14 +25,31 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         setup_models ();
 
         settings.bind ("model", this, "model", DEFAULT);
+
+        var platform = PlatformRegister.get_register ().get_platform ("super-game-boy");
+        var manager = FirmwareManager.get_instance ();
+
+        firmware_list = manager.get_list_for_platform (platform);
+
+        firmware_list.changed.connect (update_error);
+
+        update_error ();
+
+        notify["model"].connect (update_error);
+    }
+
+    ~Properties () {
+        firmware_list.changed.disconnect (update_error);
     }
 
     static construct {
         install_property_action ("gb.model", "model");
     }
 
-    protected override void map () {
+    public override void map () {
         base.map ();
+
+        reset_height ();
     }
 
     private void setup_models () {
@@ -72,5 +93,28 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         } else {
             visible = false;
         }
+    }
+
+    private void update_error () {
+        if (model != SUPER_GAME_BOY && model != SUPER_GAME_BOY_2) {
+            error_message.visible = false;
+            reset_height ();
+            return;
+        }
+
+        string firmware_id = (model == SUPER_GAME_BOY_2) ? "sgb2" : "sgb";
+        var firmware = firmware_list.get_firmware (firmware_id);
+
+        try {
+            firmware.check ();
+            error_message.visible = false;
+        } catch (Error e) {
+            // Translators: the %s will be either "Super Game Boy ROM"
+            // or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
+            error_message.label = _("Requires %s").printf (firmware.name);
+            error_message.visible = true;
+        }
+
+        reset_height ();
     }
 }

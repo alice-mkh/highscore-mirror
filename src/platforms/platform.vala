@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Platform : Object {
+    public delegate Platform GetPlatformFunc (Game game);
+
     public Hs.Platform platform { get; construct; }
     public string id { get; construct; }
     public string name { get; construct; }
@@ -19,11 +21,15 @@ public class Highscore.Platform : Object {
     public Type snapshot_metadata_type { get; set; default = Type.NONE; }
 
     public Platform parent { get; set; }
+    public Platform guest { get; set; }
+
+    public unowned GetPlatformFunc? get_effective_platform_func;
 
     private string[] mime_types;
     private string[] extensions;
 
-    private ColorCorrectionPreference[]? color_correction_preferences = {};
+    private ColorCorrectionPreference[] color_correction_preferences;
+    private Platform[] adapter_platforms;
 
     public Platform (Hs.Platform platform, string id, string name, string[] mime_types, string[] extensions) {
         Object (platform: platform, id: id, name: name);
@@ -31,16 +37,37 @@ public class Highscore.Platform : Object {
         icon_name = @"platform-$id-symbolic";
         this.mime_types = mime_types;
         this.extensions = extensions;
+
+        color_correction_preferences = {};
+        adapter_platforms = {};
+    }
+
+    public void add_adapter_platform (Platform platform) {
+        adapter_platforms += platform;
+
+        platform.guest = this;
+    }
+
+    public Platform[] get_adapter_platforms () {
+        return adapter_platforms;
+    }
+
+    public void set_get_effective_platform_func (GetPlatformFunc func) {
+        get_effective_platform_func = func;
+    }
+
+    public Platform get_effective_platform (Game game) {
+        if (get_effective_platform_func != null)
+            return get_effective_platform_func (game);
+
+        return game.platform;
     }
 
     public void add_color_correction_preference (ColorCorrectionPreference pref) {
-        if (color_correction_preferences == null)
-            color_correction_preferences = {};
-
         color_correction_preferences += pref;
     }
 
-    public ColorCorrectionPreference[]? get_color_correction_preferences () {
+    public ColorCorrectionPreference[] get_color_correction_preferences () {
         return color_correction_preferences;
     }
 

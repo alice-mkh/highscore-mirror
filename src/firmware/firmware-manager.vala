@@ -16,7 +16,9 @@ public class Highscore.FirmwareManager : Object {
         lists = {};
         all_firmware = {};
 
-        var platforms = PlatformRegister.get_register ().get_all_platforms ();
+        var platforms = PlatformRegister.get_register ().get_all_platforms (
+            INCLUDE_ADAPTERS
+        );
 
         foreach (var platform in platforms) {
             var type = platform.firmware_list_type;
@@ -55,6 +57,27 @@ public class Highscore.FirmwareManager : Object {
         }
 
         return null;
+    }
+
+    public Firmware[] list_firmware_for_platform_and_adapters (Platform platform) {
+        Firmware[] ret = {};
+
+        var list = get_list_for_platform (platform);
+        if (list != null) {
+            foreach (var firmware in list.list_firmware ())
+                ret += firmware;
+        }
+
+        var adapters = platform.get_adapter_platforms ();
+        foreach (var adapter in adapters) {
+            var list2 = get_list_for_platform (adapter);
+            if (list2 != null) {
+                foreach (var firmware in list2.list_firmware ())
+                    ret += firmware;
+            }
+        }
+
+        return ret;
     }
 
     public async bool install_firmware (File file) throws Error {

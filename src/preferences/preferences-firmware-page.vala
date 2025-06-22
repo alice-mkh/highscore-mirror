@@ -57,23 +57,24 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
     construct {
         rows = new HashTable<Firmware, PreferencesFirmwareRow> (direct_hash, direct_equal);
 
-        var platforms = PlatformRegister.get_register ().get_all_platforms ();
         var manager = FirmwareManager.get_instance ();
+        var platforms = PlatformRegister.get_register ().get_all_platforms (
+            INCLUDE_ADAPTERS
+        );
+
         foreach (var platform in platforms) {
-            var list = manager.get_list_for_platform (platform);
-            if (list == null)
+            if (platform.guest != null)
                 continue;
 
-            var firmware = list.list_firmware ();
-
-            if (firmware.length == 0)
+            var list = manager.list_firmware_for_platform_and_adapters (platform);
+            if (list.length == 0)
                 continue;
 
             var group = new Adw.PreferencesGroup () {
                 title = platform.name,
             };
 
-            foreach (var f in firmware) {
+            foreach (var f in list) {
                 var row = new PreferencesFirmwareRow (f);
                 rows[f] = row;
                 group.add (row);

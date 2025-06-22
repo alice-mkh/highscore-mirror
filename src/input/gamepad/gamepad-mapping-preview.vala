@@ -651,7 +651,7 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
 
 [GtkTemplate (ui = "/app/drey/Highscore/input/gamepad/gamepad-mapping-preview.ui")]
 public class Highscore.GamepadMappingPreview : Adw.Bin {
-    public Game game { get; construct; }
+    public Platform platform { get; construct; }
     public Gamepad gamepad { get; construct; }
     public string controller_type { get; set; }
     public GamepadType gamepad_type { get; set; }
@@ -704,8 +704,8 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
 
     private LayerData[] layers;
 
-    public GamepadMappingPreview (Game game, Gamepad gamepad) {
-        Object (game: game, gamepad: gamepad);
+    public GamepadMappingPreview (Platform platform, Gamepad gamepad) {
+        Object (platform: platform, gamepad: gamepad);
     }
 
     construct {
@@ -734,7 +734,8 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
             "gamepad-type", gamepad_view, "gamepad-type", SYNC_CREATE
         );
 
-        controls = PlatformControls.create (game.platform);
+        controls = PlatformControls.create (platform);
+
         controller_type = controls.default_controller;
 
         foreach (var section in sections) {

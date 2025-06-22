@@ -2,7 +2,7 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/input/keyboard/keyboard-mapping-preview.ui")]
 public class Highscore.KeyboardMappingPreview : Adw.Bin {
-    public Game game { get; construct; }
+    public Platform platform { get; construct; }
     public string? controller_type { get; set; }
 
     public bool compact { get; set; }
@@ -13,12 +13,13 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     [GtkChild]
     private unowned Gtk.FlowBox controls_box;
 
-    public KeyboardMappingPreview (Game game) {
-        Object (game: game);
+    public KeyboardMappingPreview (Platform platform) {
+        Object (platform: platform);
     }
 
     construct {
-        controls = PlatformControls.create (game.platform);
+        controls = PlatformControls.create (platform);
+
         controller_type = controls.default_controller;
 
         sections = new HashTable<string, Gtk.Box> (str_hash, str_equal);

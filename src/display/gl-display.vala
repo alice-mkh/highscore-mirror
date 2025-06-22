@@ -318,7 +318,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void update_screen_type () {
-        screen_type = screen_set.get_screen_type (region);
+        if (screen_set == null)
+            screen_type = new PlaceholderScreenType ();
+        else
+            screen_type = screen_set.get_screen_type (region);
+
         update_filter ();
         queue_render ();
     }
@@ -612,7 +616,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         filter_changed = false;
         screens_changed = false;
         prepare_filter_changed = false;
-        prepare_filter_recreated = false;
         blending_changed = false;
         context_recreated = false;
         will_clear_history = false;
@@ -905,8 +908,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         assert (screens.length == layout_result.length);
 
-        if (prepare_filter_recreated || context_recreated)
+        if (prepare_filter_recreated || context_recreated) {
             create_prepare_shader ();
+            prepare_filter_recreated = false;
+        }
 
         if (current_frame.texture.width != last_width ||
             current_frame.texture.height != last_height ||
@@ -1391,37 +1396,53 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
     }
 
-    private void set_screen_set (ScreenSet new_screen_set) {
+    public void clear () {
+        next_texture = null;
+        current_frame = null;
+        set_screen_set (null);
+
+        frame_changed = true;
+        will_clear_history = true;
+        queue_render ();
+    }
+
+    private void set_screen_set (ScreenSet? new_screen_set) {
         if (screen_set != null) {
             screen_set.disconnect (screen_layout_id);
             screen_layout_id = 0;
         }
 
         screen_set = new_screen_set;
-        screens = screen_set.get_screens ();
         screens_changed = true;
 
-        if (secondary) {
-            set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), false);
+        if (screen_set != null) {
+            screens = screen_set.get_screens ();
 
-            screen_layout_id = screen_set.secondary_layout_changed.connect (animate => {
-                set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), animate);
+            if (secondary) {
+                set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), false);
+
+                screen_layout_id = screen_set.secondary_layout_changed.connect (animate => {
+                    set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), animate);
+                });
+            } else {
+                set_screen_layout (screen_set.layout, false);
+
+                screen_layout_id = screen_set.layout_changed.connect (animate => {
+                    set_screen_layout (screen_set.layout, animate);
+                });
+            }
+
+            screen_set.filter_changed.connect (() => {
+                prepare_filter_changed = true;
+
+                queue_render ();
             });
+
+            screen_set.screen_type_changed.connect (update_screen_type);
         } else {
-            set_screen_layout (screen_set.layout, false);
-
-            screen_layout_id = screen_set.layout_changed.connect (animate => {
-                set_screen_layout (screen_set.layout, animate);
-            });
+            screens = {};
+            set_screen_layout (new SingleLayout (0), false);
         }
-
-        screen_set.filter_changed.connect (() => {
-            prepare_filter_changed = true;
-
-            queue_render ();
-        });
-
-        screen_set.screen_type_changed.connect (update_screen_type);
 
         prepare_filter_recreated = true;
         prepare_filter_changed = true;

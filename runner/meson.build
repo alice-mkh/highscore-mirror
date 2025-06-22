@@ -15,6 +15,7 @@ runner_sources = [
   'platforms/playstation.vala',
   'platforms/sega-saturn.vala',
   'platforms/sg-1000.vala',
+  'platforms/super-game-boy.vala',
   'platforms/super-nes.vala',
 
   'core-module.vala',

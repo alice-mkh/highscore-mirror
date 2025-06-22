@@ -5,7 +5,8 @@ public class Highscore.Snapshot : Object {
     public enum IncompatibleFlags {
         CORE,
         VERSION,
-        BIOS,
+        DIFFERENT_BIOS,
+        MISSING_BIOS
     }
 
     public unowned SnapshotManager manager { get; construct; }
@@ -304,8 +305,9 @@ public class Highscore.Snapshot : Object {
         this.colorburst_phase = colorburst_phase;
         this.platform_metadata = platform_metadata;
 
-        foreach (var f in firmware)
+        foreach (var f in firmware) {
             firmware_checksums[f.id] = { f.get_md5sum (), f.get_sha512sum () };
+        }
 
         block_metadata_writes = false;
 

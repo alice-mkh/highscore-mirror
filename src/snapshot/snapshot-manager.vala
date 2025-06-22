@@ -10,7 +10,6 @@ public class Highscore.SnapshotManager : Object {
     }
 
     public Game game { get; construct; }
-    public unowned Core? core { get; construct; }
     public bool readonly { get; construct; }
 
     public Snapshot? autoload_snapshot { get; set; }
@@ -19,8 +18,8 @@ public class Highscore.SnapshotManager : Object {
 
     private static Regex new_snapshot_regex = null;
 
-    public SnapshotManager (Game game, Core? core, bool readonly = false) {
-        Object (game: game, core: core, readonly: readonly);
+    public SnapshotManager (Game game, bool readonly = false) {
+        Object (game: game, readonly: readonly);
     }
 
     private File get_save_dir () {
@@ -36,19 +35,23 @@ public class Highscore.SnapshotManager : Object {
         snapshots = new ListStore (typeof (Snapshot));
     }
 
-    private void check_compatible (Snapshot snapshot) throws Error {
-        if (core == null)
-            return;
+    private void check_compatible (Snapshot snapshot, Core[] cores, Firmware[] firmware) throws Error {
+        Core? used_core = null;
 
-        if (core.filename != snapshot.core_name)
+        foreach (var core in cores) {
+            if (core.filename == snapshot.core_name) {
+                used_core = core;
+                break;
+            }
+        }
+
+        if (used_core == null)
             snapshot.set_incompatible (CORE);
 
-        if (core.state_version != snapshot.state_version)
+        if (used_core != null && used_core.state_version != snapshot.state_version)
             snapshot.set_incompatible (VERSION);
 
-        var manager = FirmwareManager.get_instance ();
-        var list = manager.get_list_for_platform (game.platform);
-        if (list == null)
+        if (firmware.length == 0)
             return;
 
         var keys = snapshot.firmware_checksums.get_keys_as_array ();
@@ -57,11 +60,26 @@ public class Highscore.SnapshotManager : Object {
 
         foreach (var k in keys) {
             var sums = snapshot.firmware_checksums[k];
-            var f = list.get_firmware (k);
+            Firmware? matching_firmware = null;
 
-            if (f.get_md5sum () != sums.md5 || f.get_sha512sum () != sums.sha512) {
-                snapshot.set_incompatible (BIOS);
-                return;
+            foreach (var f in firmware) {
+                if (k == f.id) {
+                    matching_firmware = f;
+                    break;
+                }
+            }
+
+            if (matching_firmware == null)
+                continue;
+
+            try {
+                if (matching_firmware.get_md5sum () != sums.md5 ||
+                    matching_firmware.get_sha512sum () != sums.sha512) {
+                    snapshot.set_incompatible (DIFFERENT_BIOS);
+                    return;
+                }
+            } catch (Error e) {
+                snapshot.set_incompatible (MISSING_BIOS);
             }
         }
     }
@@ -78,6 +96,10 @@ public class Highscore.SnapshotManager : Object {
                 FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
             );
 
+            var manager = FirmwareManager.get_instance ();
+            var cores = CoreRegister.get_register ().find_cores_for_platform_or_adapters (game.platform);
+            var firmware = manager.list_firmware_for_platform_and_adapters (game.platform);
+
             for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
                 var name = info.get_name ();
                 var child = save_dir.get_child (name);
@@ -93,7 +115,7 @@ public class Highscore.SnapshotManager : Object {
                     continue;
                 }
 
-                check_compatible (snapshot);
+                check_compatible (snapshot, cores, firmware);
                 snapshots.append (snapshot);
             }
 

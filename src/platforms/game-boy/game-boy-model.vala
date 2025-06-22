@@ -56,4 +56,23 @@ namespace Highscore.GameBoy.Model {
                 assert_not_reached ();
         }
     }
+
+    public Platform get_effective_platform (Game game) {
+        var settings = new GameSettings (game).get_platform ();
+        bool model_set = settings.get_user_value ("model") != null;
+        Hs.GameBoyModel model;
+
+        if (model_set) {
+            var model_str = settings.get_string ("model");
+            model = GameBoy.Model.from_string (model_str);
+        } else {
+            var metadata = game.metadata as GameBoy.Metadata;
+            model = metadata.get_default_model ();
+        }
+
+        if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2)
+            return PlatformRegister.get_register ().get_platform ("super-game-boy");
+
+        return game.platform;
+    }
 }

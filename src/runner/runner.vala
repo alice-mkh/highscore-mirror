@@ -18,6 +18,11 @@ public class Highscore.Runner : Object {
     public uint current_media { get; set; }
 
     public Game game { get; construct; }
+    public Platform platform {
+        get {
+            return adapter_platform ?? game.platform;
+        }
+    }
 
     public bool uses_pointer { get; private set; }
     public bool running { get; private set; }
@@ -36,9 +41,11 @@ public class Highscore.Runner : Object {
     private RunnerProcess process;
     private RunnerProxy proxy;
     private InputHandler input_handler;
+    private Platform? adapter_platform;
 
     public Object? platform_proxy { get; private set; }
     public Object? addon_proxy { get; private set; }
+    public Object? guest_proxy { get; private set; }
     public SharedInputBuffer input_buffer { get; private set; }
     public RunnerDelegate delegate { get; private set; }
     public string view_name { get; set; }
@@ -60,19 +67,28 @@ public class Highscore.Runner : Object {
     private CursorType[] screen_cursors;
 
     public Snapshot? initial_snapshot { get; private set; }
+    public bool load_on_startup { get; private set; }
 
     private uint redraw_idle_id;
 
     private uint frame_number;
 
-    public Runner (Core core, Game game, Snapshot? initial_snapshot, bool will_show_snapshot) {
+    public Runner (
+        Core core,
+        Game game,
+        Platform? adapter_platform,
+        Snapshot? initial_snapshot,
+        bool will_show_snapshot
+    ) {
         Object (game: game);
 
         this.core = core;
+        this.adapter_platform = adapter_platform;
         this.initial_snapshot = initial_snapshot;
+        load_on_startup = will_show_snapshot;
 
         process = new RunnerProcess (
-            game.title, core.filename, game.platform.platform.get_name ()
+            game.title, core.filename, platform.platform
         );
 
         process.stopped.connect (error => {
@@ -132,7 +148,10 @@ public class Highscore.Runner : Object {
     }
 
     private RunnerDelegate create_delegate () {
-        var type = game.platform.runner_delegate_type;
+        var type = platform.runner_delegate_type;
+
+        if (type == Type.NONE && game.platform != platform)
+            type = game.platform.runner_delegate_type;
 
         if (type == Type.NONE && game.platform.parent != null)
             type = game.platform.parent.runner_delegate_type;
@@ -162,6 +181,7 @@ public class Highscore.Runner : Object {
         proxy = process.proxy;
         platform_proxy = process.platform_proxy;
         addon_proxy = process.addon_proxy;
+        guest_proxy = process.guest_proxy;
 
         input_buffer = new SharedInputBuffer (yield proxy.get_input_buffer ());
         video_buffer = new SharedVideoBuffer (yield proxy.get_video_buffer ());
@@ -311,7 +331,7 @@ public class Highscore.Runner : Object {
         yield start_process ();
 
         var manager = FirmwareManager.get_instance ();
-        var list = manager.get_list_for_platform (game.platform);
+        var list = manager.get_list_for_platform (platform);
         if (list != null) {
             foreach (var f in list.list_firmware ()) {
                 var file = f.get_file ();
@@ -468,7 +488,7 @@ public class Highscore.Runner : Object {
 
         Firmware[] firmware = {};
         var manager = FirmwareManager.get_instance ();
-        var list = manager.get_list_for_platform (game.platform);
+        var list = manager.get_list_for_platform (platform);
         if (list != null)
             firmware = yield list.get_used_firmware (this);
 

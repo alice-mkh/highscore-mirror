@@ -11,7 +11,7 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
     public LibraryViewType view_type { get; construct; }
     public Platform? platform { get; construct; }
 
-    private FirmwareList? firmware_list;
+    private FirmwareList[] firmware_lists;
 
     private Gtk.Button firmware_button;
 
@@ -66,10 +66,21 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
         child = box;
 
         if (platform != null) {
-            var manager = FirmwareManager.get_instance ();
-            firmware_list = manager.get_list_for_platform (platform);
+            firmware_lists = {};
 
-            if (firmware_list != null) {
+            var manager = FirmwareManager.get_instance ();
+            var platform_list = manager.get_list_for_platform (platform);
+
+            if (platform_list != null)
+                firmware_lists += platform_list;
+
+            foreach (var adapter in platform.get_adapter_platforms ()) {
+                var adapter_list = manager.get_list_for_platform (adapter);
+                if (adapter_list != null)
+                    firmware_lists += adapter_list;
+            }
+
+            if (firmware_lists.length > 0) {
                 firmware_button = new Gtk.Button.from_icon_name ("dialog-warning-symbolic") {
                     visible = false,
                     valign = CENTER,
@@ -82,19 +93,23 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
 
                 update_firmware_icon ();
 
-                firmware_list.changed.connect (update_firmware_icon);
+                foreach (var list in firmware_lists)
+                    list.changed.connect (update_firmware_icon);
             }
         }
     }
 
     ~LibrarySidebarRow () {
-        if (firmware_list != null)
-            firmware_list.changed.disconnect (update_firmware_icon);
+        if (firmware_lists != null) {
+            foreach (var list in firmware_lists)
+                list.changed.disconnect (update_firmware_icon);
+        }
     }
 
     private void update_firmware_icon () {
         try {
-            firmware_list.check ();
+            foreach (var list in firmware_lists)
+                list.check ();
             firmware_button.visible = false;
             tooltip_text = null;
         } catch (Error e) {

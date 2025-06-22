@@ -62,6 +62,16 @@ public class Highscore.RunnerServer : Object {
                 "/app/drey/Highscore/Runner/"
             );
         }
+
+        var guest_platform = platform.get_guest_platform ();
+        if (guest_platform != UNKNOWN &&
+            guest_platform != platform &&
+            guest_platform != base_platform) {
+            register_platform_server (
+                runner, guest_platform, connection,
+                "/app/drey/Highscore/Runner/"
+            );
+        }
     }
 
     public async void load_rom (string[] rom_paths, string save_path) throws Error {

@@ -3,20 +3,38 @@ using Adw 1;
 
 template $HighscoreGameBoyProperties: $HighscorePlatformProperties {
   child: Adw.PreferencesGroup {
+    title: _("Game Boy");
+
     Adw.ComboRow model_row {
       title: _("Model");
     }
 
-    Label {
+    Box {
+      orientation: vertical;
+      spacing: 3;
       margin-top: 12;
-      label: _("Requires restart");
-      xalign: 0;
-      wrap-mode: word_char;
-      wrap: true;
 
-      styles [
-        "dimmed",
-      ]
+      Label error_message {
+        visible: false;
+        xalign: 0;
+        wrap-mode: word_char;
+        wrap: true;
+
+        styles [
+          "error",
+        ]
+      }
+
+      Label {
+        label: _("Requires restart");
+        xalign: 0;
+        wrap-mode: word_char;
+        wrap: true;
+
+        styles [
+          "dimmed",
+        ]
+      }
     }
   };
 }

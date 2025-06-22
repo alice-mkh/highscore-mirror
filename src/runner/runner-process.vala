@@ -8,18 +8,19 @@ public class Highscore.RunnerProcess : Object {
     public RunnerProxy proxy { get; private set; }
     public Object? platform_proxy { get; private set; }
     public Object? addon_proxy { get; private set; }
+    public Object? guest_proxy { get; private set; }
     public bool running { get; private set; }
 
     private DBusConnection connection;
     private Cancellable cancellable;
     private string filename;
-    private string platform_name;
+    private Hs.Platform platform;
     private string game_title;
 
-    public RunnerProcess (string game_title, string filename, string platform_name) {
+    public RunnerProcess (string game_title, string filename, Hs.Platform platform) {
         this.game_title = game_title;
         this.filename = filename;
-        this.platform_name = platform_name;
+        this.platform = platform;
     }
 
     ~RunnerProcess () {
@@ -89,7 +90,7 @@ public class Highscore.RunnerProcess : Object {
         args += path;
         args += game_title;
         args += filename;
-        args += platform_name;
+        args += platform.get_name ();
 
         var process = launcher.spawnv (args);
 
@@ -109,8 +110,8 @@ public class Highscore.RunnerProcess : Object {
             DO_NOT_LOAD_PROPERTIES
         );
 
-        var platform = Hs.Platform.get_from_name (platform_name);
         var base_platform = platform.get_base_platform ();
+        var guest_platform = platform.get_guest_platform ();
 
         platform_proxy = yield create_platform_proxy (
             base_platform,
@@ -121,6 +122,16 @@ public class Highscore.RunnerProcess : Object {
         if (platform != base_platform) {
             addon_proxy = yield create_platform_proxy (
                 platform,
+                connection,
+                "/app/drey/Highscore/Runner/"
+            );
+        }
+
+        if (guest_platform != UNKNOWN &&
+            guest_platform != platform &&
+            guest_platform != base_platform) {
+            guest_proxy = yield create_platform_proxy (
+                guest_platform,
                 connection,
                 "/app/drey/Highscore/Runner/"
             );

@@ -4,18 +4,29 @@ public class Highscore.PlatformProperties : Adw.Bin {
     public Game game { get; construct; }
 
     private inline PropertiesDialog get_dialog () {
-        var dialog = get_ancestor (typeof (PropertiesDialog)) as PropertiesDialog;
+        return get_ancestor (typeof (PropertiesDialog)) as PropertiesDialog;
+    }
 
-        assert (dialog != null);
+    protected void reset_height () {
+        var dialog = get_dialog ();
 
-        return dialog;
+        if (dialog != null)
+            dialog.content_height = -1;
     }
 
     protected void show_toast (Adw.Toast toast) {
-        get_dialog ().add_toast (toast);
+        var dialog = get_dialog ();
+
+        assert (dialog != null);
+
+        dialog.add_toast (toast);
     }
 
     protected void push_page (PropertiesPage page) {
-        get_dialog ().push_page (page);
+        var dialog = get_dialog ();
+
+        assert (dialog != null);
+
+        dialog.push_page (page);
     }
 }

@@ -304,7 +304,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 runner, this, AUTOMATIC | MARK_AS_AUTOLOAD
             );
             yield snapshot_manager.trim_autosaves ();
-            yield runner.reset (true);
+
+            var platform = game.get_effective_platform ();
+
+            if (platform != runner.platform)
+                yield switch_core (platform, null);
+            else
+                yield runner.reset (true);
+
             update_autosave ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
@@ -353,14 +360,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             secondary_window.show_snapshot (snapshot);
 
         try {
+            var snapshot_platform = find_platform_for_snapshot (snapshot);
+
+            if (snapshot_platform != null)
+                yield switch_core (snapshot_platform, snapshot);
+
             yield runner.load_snapshot (snapshot, true);
         } catch (Error e) {
-            DBusError.strip_remote_error (e);
-            critical ("Failed to load snapshot: %s", e.message);
-
-            add_toast (new Adw.Toast.format (
-                _("Failed to load snapshot: %s"), e.message)
-            );
+            yield show_error_page (e);
+            return;
         }
 
         view.clear_snapshot (false);
@@ -509,6 +517,61 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         }
     }
 
+    private Platform? find_platform_for_snapshot (Snapshot snapshot) {
+        if (!snapshot.is_compatible ()) {
+            return null;
+        }
+
+        var core = CoreRegister.get_register ().get_core (snapshot.core_name);
+        if (core == null)
+            return null;
+
+        var core_platforms = core.get_platforms ();
+
+        if (game.platform.platform in core_platforms)
+            return game.platform;
+
+        var adapters = game.platform.get_adapter_platforms ();
+
+        foreach (var adapter in adapters) {
+            if (adapter.platform in core_platforms)
+                return adapter;
+        }
+
+        return null;
+    }
+
+    private async void show_error_page (Error e) {
+        var remote = DBusError.get_remote_error (e);
+
+        if (remote == "org.gnome.gitlab.alicem.libhighscore.Error.MissingBIOS") {
+            error_page.show_error (
+                _("Missing Firmware"),
+                _("Install %s firmware to run the game").printf (runner.platform.name),
+                "preferences-firmware-symbolic",
+                _("Install _Firmware"),
+                "game.install-firmware"
+            );
+        } else {
+            DBusError.strip_remote_error (e);
+            error_page.show_error (
+                _("Unable to run the game"),
+                _("Failed to start the game: %s").printf (e.message)
+            );
+        }
+
+        set_page ("error");
+        try {
+            yield runner.stop ();
+        } catch (Error e2) {
+            DBusError.strip_remote_error (e2);
+            warning ("Failed to stop core: %s", e2.message);
+        }
+        view.runner = null;
+        this.runner = null;
+        update_secondary_window ();
+    }
+
     public async void start_game () {
         try {
             Library.get_instance ().update_last_played (game);
@@ -519,9 +582,32 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         var game_settings = new GameSettings (game);
         bool load_state = game_settings.load_state_on_startup;
 
-        var core = CoreRegister.get_register ().get_core_for_platform (
-            game.platform
-        );
+        if (snapshot_manager == null) {
+            snapshot_manager = new SnapshotManager (game);
+            snapshot_manager.notify["autoload-snapshot"].connect (update_actions);
+            yield snapshot_manager.scan ();
+        }
+
+        Core? core = null;
+        var snapshot = snapshot_manager.get_latest (true);
+        Platform platform = game.platform;
+
+        if (snapshot != null && snapshot.is_compatible ()) {
+            var snapshot_platform = find_platform_for_snapshot (snapshot);
+
+            if (snapshot_platform != null)
+                platform = snapshot_platform;
+
+            if (load_state)
+                core = CoreRegister.get_register ().get_core (snapshot.core_name);
+        } else {
+            load_state = false;
+        }
+
+        if (core == null) {
+            platform = game.get_effective_platform ();
+            core = CoreRegister.get_register ().get_core_for_platform (platform);
+        }
 
         if (core == null) {
             error_page.show_error (
@@ -532,20 +618,51 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             return;
         }
 
-        if (snapshot_manager == null) {
-            snapshot_manager = new SnapshotManager (game, core);
-            snapshot_manager.notify["autoload-snapshot"].connect (update_actions);
-            yield snapshot_manager.scan ();
-        }
-
-        var snapshot = snapshot_manager.get_latest (true);
-        if (snapshot == null || !snapshot.is_compatible ())
-            load_state = false;
-
         if (load_state)
             view.show_snapshot (snapshot);
 
-        var runner = new Runner (core, game, snapshot, load_state);
+        yield start_runner (core, platform, snapshot, load_state, true);
+    }
+
+    private async void switch_core (Platform platform, Snapshot? initial_snapshot) {
+        try {
+            yield runner.stop ();
+        } catch (Error e) {
+            error_page.show_error (_("Unable to stop core"), e.message);
+            set_page ("error");
+            return;
+        }
+
+        runner = null;
+        view.runner = null;
+
+        if (initial_snapshot == null)
+            view.clear ();
+
+        var core = CoreRegister.get_register ().get_core_for_platform (platform);
+
+        if (core == null) {
+            error_page.show_error (
+                _("Unable to switch core"),
+                _("No matching core found")
+            );
+            set_page ("error");
+            return;
+        }
+
+        var snapshot = initial_snapshot ?? snapshot_manager.get_latest (true);
+
+        yield start_runner (core, platform, snapshot, initial_snapshot != null, false);
+    }
+
+    private async void start_runner (
+        Core core,
+        Platform platform,
+        Snapshot? snapshot,
+        bool load_state,
+        bool first_time
+    ) {
+        var runner = new Runner (core, game, platform, snapshot, load_state);
         runner.stopped.connect (error => {
             uninhibit (LOGOUT);
 
@@ -568,8 +685,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         this.runner = runner;
         view.runner = runner;
-        view.clear_snapshot (false);
-        view.grab_focus ();
+
+        if (first_time) {
+            view.clear_snapshot (false);
+            view.grab_focus ();
+        }
 
         runner.screen_set.secondary_layout_changed.connect (() => {
             update_secondary_window ();
@@ -586,34 +706,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         try {
             yield runner.start ();
         } catch (Error e) {
-            var remote = DBusError.get_remote_error (e);
-
-            if (remote == "org.gnome.gitlab.alicem.libhighscore.Error.MissingBIOS") {
-                error_page.show_error (
-                    _("Missing Firmware"),
-                    _("Install %s firmware to run the game").printf (game.platform.name),
-                    "preferences-firmware-symbolic",
-                    _("Install _Firmware"),
-                    "game.install-firmware"
-                );
-            } else {
-                DBusError.strip_remote_error (e);
-                error_page.show_error (
-                    _("Unable to run the game"),
-                    _("Failed to start the game: %s").printf (e.message)
-                );
-            }
-
-            set_page ("error");
-            try {
-                yield runner.stop ();
-            } catch (Error e2) {
-                DBusError.strip_remote_error (e2);
-                warning ("Failed to stop core: %s", e2.message);
-            }
-            view.runner = null;
-            this.runner = null;
-            update_secondary_window ();
+            yield show_error_page (e);
             return;
         }
 
@@ -629,7 +722,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             });
         });
 
-        if (load_state) {
+        if (first_time && load_state) {
             try {
                 if (!yield runner.load_snapshot (snapshot, false))
                     yield runner.reset (true);
@@ -723,8 +816,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private string make_subtitle () {
-        string view_name = runner.view_name;
-        bool paused = runner.paused;
+        string view_name = runner?.view_name;
+        bool paused = runner == null || runner.paused;
 
         if (paused && !snapshots_open && !menu_revealer.reveal_child) {
             if (view_name != null && view_name != "")
@@ -737,7 +830,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private void update_paused () {
-        if (runner.paused)
+        if (runner == null || runner.paused)
             uninhibit (IDLE | SUSPEND);
         else
             inhibit (IDLE | SUSPEND);
@@ -945,24 +1038,26 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
         }
 
-        var controls = PlatformControls.create (game.platform);
+        var controls = PlatformControls.create (runner.platform);
         var controller_type = runner.get_controller_type (0);
         var controller = controls.get_controller (controller_type);
 
         if (last_controller_type != null) {
             var last_controller = controls.get_controller (last_controller_type);
 
-            if (controller == last_controller)
-                return;
+            if (last_controller != null) {
+                if (controller == last_controller)
+                    return;
 
-            if (controller.similar_to == last_controller_type)
-                return;
+                if (controller.similar_to == last_controller_type)
+                    return;
 
-            if (last_controller.similar_to == controller_type)
-                return;
+                if (last_controller.similar_to == controller_type)
+                    return;
+            }
         }
 
-        var base_platform = game.platform;
+        var base_platform = runner.platform;
         while (base_platform.parent != null)
             base_platform = base_platform.parent;
 

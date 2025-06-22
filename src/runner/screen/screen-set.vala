@@ -46,16 +46,21 @@ public abstract class Highscore.ScreenSet : Object {
         Runner? runner,
         Snapshot? snapshot
     ) requires (runner != null || snapshot != null) {
+        Platform platform;
         Game game;
-        if (runner != null)
+
+        if (runner != null) {
             game = runner.game;
-        else
+            platform = runner.platform;
+        } else {
             game = snapshot.manager.game;
+            platform = game.platform;
+        }
 
-        var type = game.platform.screen_set_type;
+        var type = platform.screen_set_type;
 
-        if (type == Type.NONE && game.platform.parent != null)
-            type = game.platform.parent.screen_set_type;
+        if (type == Type.NONE && platform.parent != null)
+            type = platform.parent.screen_set_type;
 
         if (type == Type.NONE)
             type = typeof (ScreenSet);

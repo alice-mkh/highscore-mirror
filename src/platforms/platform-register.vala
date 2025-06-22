@@ -1,6 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.PlatformRegister : Object {
+    [Flags]
+    public enum ListPlatformsFlags {
+        DEFAULT = 0,
+        INCLUDE_ADAPTERS
+    }
+
     private static PlatformRegister instance;
     private HashTable<string, Platform> platforms;
 
@@ -23,12 +29,16 @@ private class Highscore.PlatformRegister : Object {
         platforms[platform.id] = platform;
     }
 
-    public List<Platform> get_all_platforms () {
+    public List<Platform> get_all_platforms (ListPlatformsFlags flags = DEFAULT) {
         var values = platforms.get_values ();
 
         var result = new List<Platform> ();
-        foreach (var platform in values)
+        foreach (var platform in values) {
+            if (!(INCLUDE_ADAPTERS in flags) && platform.guest != null)
+                continue;
+
             result.prepend (platform);
+        }
 
         result.sort (Platform.compare);
 
@@ -148,6 +158,7 @@ private class Highscore.PlatformRegister : Object {
         platform.properties_type = typeof (GameBoy.Properties);
         platform.screen_set_type = typeof (GameBoy.ScreenSet);
         platform.snapshot_metadata_type = typeof (GameBoy.SnapshotMetadata);
+        platform.set_get_effective_platform_func (GameBoy.Model.get_effective_platform);
         platform.filter_categories = HANDHELD | CONSOLE;
         platform.add_color_correction_preference (new ColorCorrectionPreference (
             platform,
@@ -443,5 +454,23 @@ private class Highscore.PlatformRegister : Object {
         platform.parser_type = typeof (PcEngineCd.Parser);
         platform.parent = get_platform ("pc-engine");
         add_platform (platform);
+
+        var gb_platform = get_platform ("game-boy");
+        platform = new Platform (
+            SUPER_GAME_BOY,
+            "super-game-boy",
+            _("Super Game Boy"),
+            {}, {}
+        );
+        platform.metadata_type = gb_platform.metadata_type;
+        platform.parser_type = gb_platform.parser_type;
+        platform.firmware_list_type = typeof (SuperGameBoy.FirmwareList);
+        platform.runner_delegate_type = gb_platform.runner_delegate_type;
+        platform.snapshot_metadata_type = gb_platform.snapshot_metadata_type;
+        platform.set_get_effective_platform_func (gb_platform.get_effective_platform_func);
+        platform.filter_categories = CONSOLE;
+        platform.parent = get_platform ("snes");
+        add_platform (platform);
+        gb_platform.add_adapter_platform (platform);
     }
 }

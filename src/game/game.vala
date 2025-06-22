@@ -84,6 +84,10 @@ public class Highscore.Game : Object {
         return ret;
     }
 
+    public Platform get_effective_platform () {
+        return platform.get_effective_platform (this);
+    }
+
     public static uint hash (Game key) {
         return str_hash (key.uid);
     }

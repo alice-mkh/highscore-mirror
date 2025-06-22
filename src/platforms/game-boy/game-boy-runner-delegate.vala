@@ -18,11 +18,19 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void before_load () throws Error {
-        yield reset_model ();
+        if (!runner.load_on_startup)
+            yield reset_model ();
     }
 
     public override async void before_reset (bool hard) throws Error {
         yield reset_model ();
+    }
+
+    private inline Proxy get_proxy () {
+        if (runner.platform.platform == SUPER_GAME_BOY)
+            return runner.guest_proxy as Proxy;
+        else
+            return runner.platform_proxy as Proxy;
     }
 
     public override async void before_load_state (SnapshotPlatformMetadata? metadata) throws Error {
@@ -30,7 +38,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
         model = platform_metadata.model;
 
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = get_proxy ();
         yield proxy.set_model (model);
     }
 
@@ -41,7 +49,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     private async void reset_model () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = get_proxy ();
 
         var settings = new GameSettings (runner.game).get_platform ();
         bool model_set = settings.get_user_value ("model") != null;

@@ -250,6 +250,9 @@ highscore_sources = [
   'platforms/sg-1000/sg-1000-runner-delegate.vala',
   'platforms/sg-1000/sg-1000-screen-set.vala',
 
+  'platforms/super-game-boy/super-game-boy-firmware-list.vala',
+  'platforms/super-game-boy/super-game-boy-proxy.vala',
+
   'platforms/super-nes/super-nes-controls.vala',
   'platforms/super-nes/super-nes-proxy.vala',
   'platforms/super-nes/super-nes-runner-delegate.vala',

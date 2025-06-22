@@ -216,7 +216,9 @@ namespace Highscore.DebugInfo {
         builder.append ("Used cores:\n");
 
         var register = CoreRegister.get_register ();
-        var platforms = PlatformRegister.get_register ().get_all_platforms ();
+        var platforms = PlatformRegister.get_register ().get_all_platforms (
+            INCLUDE_ADAPTERS
+        );
         foreach (var platform in platforms) {
             var used_core = register.get_core_for_platform (platform);
 
@@ -234,7 +236,9 @@ namespace Highscore.DebugInfo {
     private void append_firmware (StringBuilder builder) {
         builder.append ("Firmware:\n");
 
-        var platforms = PlatformRegister.get_register ().get_all_platforms ();
+        var platforms = PlatformRegister.get_register ().get_all_platforms (
+            INCLUDE_ADAPTERS
+        );
         var manager = FirmwareManager.get_instance ();
         foreach (var platform in platforms) {
             var list = manager.get_list_for_platform (platform, false);

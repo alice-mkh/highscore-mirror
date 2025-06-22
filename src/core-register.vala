@@ -121,6 +121,10 @@ public class Highscore.CoreRegister : Object {
         return result.to_array ();
     }
 
+    public Core get_core (string filename) {
+        return cores[filename];
+    }
+
     public Core[] find_cores_for_platform (Platform platform) {
         var values = cores.get_values ();
         var result = new Gee.ArrayList<Core> ();
@@ -130,6 +134,32 @@ public class Highscore.CoreRegister : Object {
 
             if (platform.platform in platforms)
                 result.add (core);
+        }
+
+        result.sort (Core.compare);
+
+        return result.to_array ();
+    }
+
+    public Core[] find_cores_for_platform_or_adapters (Platform platform) {
+        var values = cores.get_values ();
+        var result = new Gee.ArrayList<Core> ();
+
+        var adapters = platform.get_adapter_platforms ();
+
+        foreach (var core in values) {
+            var platforms = core.get_platforms ();
+
+            if (platform.platform in platforms)
+                result.add (core);
+
+            foreach (var adapter in adapters) {
+                if (adapter == platform)
+                    continue;
+
+                if (adapter.platform in platforms)
+                    result.add (core);
+            }
         }
 
         result.sort (Core.compare);
