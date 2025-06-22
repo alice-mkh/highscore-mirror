@@ -13,6 +13,8 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
     private Hs.Border overscan;
     private int colorburst_phase;
 
+    private bool invalidated;
+
     public SoftwareRenderer (SharedVideoBuffer buffer, uint width, uint height, Hs.PixelFormat format) {
         this.buffer = buffer;
         this.width = width;
@@ -56,6 +58,7 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
     }
 
     public void release_framebuffer () {
+        invalidated = true;
         buffer.unlock ();
     }
 
@@ -66,6 +69,13 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
 
     public bool end_frame () {
         buffer.lock ();
+
+        if (!invalidated) {
+            buffer.unlock ();
+            return false;
+        }
+
+        invalidated = false;
         buffer.set_frame_data (
             format, area, row_stride, false,
             interlacing_mode, overscan, colorburst_phase
