@@ -89,6 +89,7 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         gamepad_mapping.map_button  (SELECT, "select");
         gamepad_mapping.map_button  (START,  "start");
         gamepad_mapping.map_stick   (LEFT,   "dpad");
+        gamepad_mapping.map_stick   (RIGHT,  "dpad");
         controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);

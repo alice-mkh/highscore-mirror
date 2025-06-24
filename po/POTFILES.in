@@ -86,6 +86,7 @@ src/platforms/nintendo-ds/nintendo-ds-screen-set.vala
 src/platforms/pc-engine/pc-engine-controls.vala
 src/platforms/pc-engine/pc-engine-properties.blp
 src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala
+src/platforms/playstation/playstation-analog-mode.vala
 src/platforms/playstation/playstation-controls.vala
 src/platforms/playstation/playstation-firmware-list.vala
 src/platforms/playstation/playstation-properties.blp

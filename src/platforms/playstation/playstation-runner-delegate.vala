@@ -2,7 +2,7 @@
 
 public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
-    public bool dualshock_analog { get; set; }
+    public AnalogMode analog_mode { get; set; }
 
     private Overrides.ControllerFlags controller_flags;
     private Hs.PlayStationDualShockMode ds_mode[Hs.PLAYSTATION_MAX_PLAYERS];
@@ -12,6 +12,10 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     construct {
         settings = new GameSettings (runner.game).get_platform ("playstation");
 
+        var manager = ControllerManager.get_instance ();
+
+        manager.controller_changed.connect (controller_changed_cb);
+
         var metadata = runner.game.metadata as Metadata;
 
         controller_flags = Overrides.get_controllers (metadata.disc_id);
@@ -19,14 +23,20 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         for (uint player = 0; player < Hs.PLAYSTATION_MAX_PLAYERS; player++)
             ds_mode[player] = ANALOG;
 
-        notify["dualshock-analog"].connect (() => {
-            update_controllers.begin ();
+        notify["analog-mode"].connect (() => {
+            try_update_controllers.begin ();
         });
 
-        settings.bind ("dualshock-analog", this, "dualshock-analog", DEFAULT);
+        AnalogMode.bind_settings (settings, "analog-mode", this, "analog-mode", DEFAULT);
 
-        if (settings.get_user_value ("dualshock-analog") == null)
-            settings.set_boolean ("dualshock-analog", ANALOG in controller_flags);
+        if (settings.get_user_value ("analog-mode") == null)
+            settings.set_enum ("analog-mode", AnalogMode.AUTO);
+    }
+
+    ~RunnerDelegate () {
+        var manager = ControllerManager.get_instance ();
+
+        manager.controller_changed.disconnect (controller_changed_cb);
     }
 
     public override async void after_load () throws Error {
@@ -41,7 +51,9 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         for (uint player = 0; player < n_players; player++)
             runner.set_rumble_enabled (player, true);
 
-        yield update_controllers ();
+        yield load_controllers_from_game ();
+
+        yield try_update_controllers ();
     }
 
     public override async void after_reset (bool hard) throws Error {
@@ -49,7 +61,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load_state (SnapshotPlatformMetadata? metadata) throws Error {
-        yield update_controllers ();
+        yield try_update_controllers ();
     }
 
     public override uint get_n_players () {
@@ -96,9 +108,46 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         return switcher;
     }
 
+    private async void load_controllers_from_game () throws Error {
+        var proxy = runner.get_platform_proxy (PLAYSTATION) as Proxy;
+
+        for (uint player = 0; player < n_players; player++) {
+            ds_mode[player] = yield proxy.get_dualshock_mode (player);
+            if (ds_mode[player] == ANALOG)
+                runner.set_controller_type (player, "playstation-dualshock");
+            else
+                runner.set_controller_type (player, "playstation");
+        }
+    }
+
     private async void update_controllers () throws Error {
         for (uint player = 0; player < n_players; player++)
             yield update_controller_for_player (player);
+    }
+
+    private async void try_update_controllers () throws Error {
+        for (uint player = 0; player < n_players; player++)
+            yield try_update_controller_for_player (player);
+    }
+
+    private bool player_has_analog_sticks (uint player) {
+        var manager = ControllerManager.get_instance ();
+
+        var type = manager.get_controller_type (player);
+
+        switch (type) {
+            case NONE:
+            case KEYBOARD:
+                return false;
+            case TOUCHSCREEN:
+                return true;
+            case GAMEPAD:
+                var pad = manager.get_gamepad (player);
+                assert (pad != null);
+                return pad.gamepad_type.has_sticks;
+            default:
+                assert_not_reached ();
+        }
     }
 
     private async void update_controller_for_player (uint player) throws Error {
@@ -109,10 +158,22 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
 
         if (is_digital && (is_dualshock || is_analog)) {
             // User-configurable
-            if (dualshock_analog)
-                ds_mode[player] = ANALOG;
-            else
-                ds_mode[player] = DIGITAL;
+            switch (analog_mode) {
+                case DIGITAL:
+                    ds_mode[player] = DIGITAL;
+                    break;
+                case ANALOG:
+                    ds_mode[player] = ANALOG;
+                    break;
+                case AUTO:
+                    if (player_has_analog_sticks (player))
+                        ds_mode[player] = ANALOG;
+                    else
+                        ds_mode[player] = DIGITAL;
+                    break;
+                default:
+                    assert_not_reached ();
+            }
         } else if (is_digital) {
             ds_mode[player] = DIGITAL;
         } else {
@@ -128,6 +189,21 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
             runner.set_controller_type (player, "playstation-dualshock");
         else
             runner.set_controller_type (player, "playstation");
+    }
+
+    // Check if the game misbehaves when changing controllers, and avoid updating controllers if so.
+    private async void try_update_controller_for_player (uint player) throws Error {
+        var metadata = runner.game.metadata as Metadata;
+        var avoid_switching = Overrides.should_avoid_switching_controller (metadata.disc_id);
+
+        if (avoid_switching)
+            return;
+
+        yield update_controller_for_player (player);
+    }
+
+    private void controller_changed_cb (uint player) {
+        try_update_controller_for_player.begin (player);
     }
 
     private async void dualshock_mode_changed_cb (uint player) throws Error {

@@ -236,6 +236,19 @@ namespace Highscore.PlayStation.Overrides {
         "SLES-32969", // Final Fantasy IX (Spain) (Disc 4)
     };
 
+    // These games misbehave when switching between the standard and DualShock controllers.
+    private const string[] CONTROLLER_SWITCH_PROBLEM_GAMES = {
+        "SLES-00658", // Need for Speed II [E][F][G][I][S][Se]
+        "SLES-00880", // NASCAR 98 [G]
+        "SLES-00905", // NASCAR 98 [E]
+        "SLES-01154", // Need for Speed III — Hot Pursuit [E][F][G][I][S][Se]
+        "SLPS-01295", // NASCAR 98 [J]
+        "SLUS-00276", // Need for Speed II [E][F][G][I][S][Se]
+        "SLUS-00521", // NASCAR 98 [E]
+        "SLUS-00620", // Need for Speed III — Hot Pursuit [E][F][G][I][S][Se]
+        "SLUS-00647", // NASCAR 98 — Collector's Edition [E]
+    };
+
     private inline DiscIdOverride? find_disc_id_override (string checksum) {
         void *ret = Posix.bsearch (
             checksum,
@@ -280,7 +293,24 @@ namespace Highscore.PlayStation.Overrides {
         return ret != null;
     }
 
-     private inline GameInputEntry? get_game_entry (string disc_id) {
+    public bool should_avoid_switching_controller (string disc_id) {
+        void *ret = Posix.bsearch (
+            disc_id,
+            CONTROLLER_SWITCH_PROBLEM_GAMES,
+            CONTROLLER_SWITCH_PROBLEM_GAMES.length,
+            sizeof (string),
+            (a, b) => {
+                var needle = (string) a;
+                var hay_pointer = (string **) b;
+
+                return strcmp (needle, *hay_pointer);
+            }
+        );
+
+        return ret != null;
+    }
+
+    private inline GameInputEntry? get_game_entry (string disc_id) {
         void *ret = Posix.bsearch (
             disc_id,
             GAME_INPUT_DATA,

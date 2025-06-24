@@ -229,6 +229,7 @@ highscore_sources = [
   'platforms/pc-engine-cd/pc-engine-cd-parser.vala',
   'platforms/pc-engine-cd/pc-engine-cd-proxy.vala',
 
+  'platforms/playstation/playstation-analog-mode.vala',
   'platforms/playstation/playstation-controls.vala',
   'platforms/playstation/playstation-disc-sets.vala',
   'platforms/playstation/playstation-disc-sets-data.vala',
