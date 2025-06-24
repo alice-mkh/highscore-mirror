@@ -171,5 +171,5 @@ public class Highscore.Firmware : Object {
         }
 
         return false;
-   }
+    }
 }

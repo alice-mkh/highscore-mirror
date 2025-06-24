@@ -391,6 +391,7 @@ private class Highscore.PlatformRegister : Object {
         );
         platform.controls_type = typeof (SuperNes.Controls);
         platform.runner_delegate_type = typeof (SuperNes.RunnerDelegate);
+        platform.parser_type = typeof (SuperNes.Parser);
         platform.screen_set_type = typeof (SuperNes.ScreenSet);
         platform.filter_categories = CONSOLE;
         add_platform (platform);

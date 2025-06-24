@@ -254,6 +254,7 @@ highscore_sources = [
   'platforms/super-game-boy/super-game-boy-proxy.vala',
 
   'platforms/super-nes/super-nes-controls.vala',
+  'platforms/super-nes/super-nes-parser.vala',
   'platforms/super-nes/super-nes-proxy.vala',
   'platforms/super-nes/super-nes-runner-delegate.vala',
   'platforms/super-nes/super-nes-screen-set.vala',
