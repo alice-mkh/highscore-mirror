@@ -102,7 +102,7 @@ public class Highscore.Runner : Object {
         running = false;
     }
 
-    public void reset (bool hard) {
+    public void reset (bool hard) throws Error {
         core.reset (hard);
     }
 
