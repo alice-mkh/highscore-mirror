@@ -64,7 +64,7 @@ public class Highscore.Core : Object {
     }
 
     public static int compare (Core a, Core b) {
-        return a.name.collate (b.name);
+        return strcmp (a.filename.ascii_down (), b.filename.ascii_down ());
     }
 }
 
