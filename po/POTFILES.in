@@ -60,6 +60,7 @@ src/platforms/fds/fds-runner-delegate.vala
 src/platforms/game-boy/game-boy-controls.vala
 src/platforms/game-boy/game-boy-model.vala
 src/platforms/game-boy/game-boy-properties.blp
+src/platforms/game-boy/game-boy-properties.vala
 src/platforms/game-boy/game-boy-screen-set.vala
 src/platforms/game-boy-advance/game-boy-advance-controls.vala
 src/platforms/game-boy-advance/game-boy-advance-screen-set.vala
@@ -89,6 +90,7 @@ src/platforms/sega-saturn/sega-saturn-controls.vala
 src/platforms/sega-saturn/sega-saturn-runner-delegate.vala
 src/platforms/sg-1000/sg-1000-controls.vala
 src/platforms/sg-1000/sg-1000-runner-delegate.vala
+src/platforms/super-game-boy/super-game-boy-firmware-list.vala
 src/platforms/super-nes/super-nes-controls.vala
 src/platforms/virtual-boy/virtual-boy-controls.vala
 src/platforms/virtual-boy/virtual-boy-overlay-menu.blp
