@@ -33,7 +33,7 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (ATARI_7800) as Proxy;
         Hs.Atari7800Controller controllers[2];
 
         for (int i = 0; i < 2; i++) {
@@ -51,7 +51,7 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override async void after_reset (bool hard) throws Error {
         if (hard) {
-            var proxy = runner.platform_proxy as Proxy;
+            var proxy = runner.get_platform_proxy (ATARI_7800) as Proxy;
 
             left_difficulty = yield proxy.get_default_difficulty (0);
             right_difficulty = yield proxy.get_default_difficulty (1);
@@ -88,11 +88,11 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
             "right-difficulty", menu, "right-difficulty", BIDIRECTIONAL | SYNC_CREATE
         );
         menu.pause.connect (() => {
-            var proxy = runner.platform_proxy as Proxy;
+            var proxy = runner.get_platform_proxy (ATARI_7800) as Proxy;
             proxy.press_pause.begin ();
         });
         menu.select.connect (() => {
-            var proxy = runner.platform_proxy as Proxy;
+            var proxy = runner.get_platform_proxy (ATARI_7800) as Proxy;
             proxy.press_select.begin ();
         });
         menu.reset.connect (() => {

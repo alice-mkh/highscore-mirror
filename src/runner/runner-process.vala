@@ -6,10 +6,9 @@ public class Highscore.RunnerProcess : Object {
     public signal void stopped (string? error);
 
     public RunnerProxy proxy { get; private set; }
-    public Object? platform_proxy { get; private set; }
-    public Object? addon_proxy { get; private set; }
-    public Object? guest_proxy { get; private set; }
     public bool running { get; private set; }
+
+    private HashTable<Hs.Platform, Object> platform_proxies;
 
     private DBusConnection connection;
     private Cancellable cancellable;
@@ -21,6 +20,8 @@ public class Highscore.RunnerProcess : Object {
         this.game_title = game_title;
         this.filename = filename;
         this.platform = platform;
+
+        platform_proxies = new HashTable<Hs.Platform, Object> (direct_hash, direct_equal);
     }
 
     ~RunnerProcess () {
@@ -59,6 +60,7 @@ public class Highscore.RunnerProcess : Object {
                 message = e.message;
         }
 
+        platform_proxies.remove_all ();
         proxy = null;
         connection = null;
         cancellable = null;
@@ -110,27 +112,26 @@ public class Highscore.RunnerProcess : Object {
             DO_NOT_LOAD_PROPERTIES
         );
 
-        var base_platform = platform.get_base_platform ();
-        var guest_platform = platform.get_guest_platform ();
-
-        platform_proxy = yield create_platform_proxy (
-            base_platform,
+        platform_proxies[platform] = yield create_platform_proxy (
+            platform,
             connection,
             "/app/drey/Highscore/Runner/"
         );
 
-        if (platform != base_platform) {
-            addon_proxy = yield create_platform_proxy (
-                platform,
+        var base_platform = platform.get_base_platform ();
+        if (base_platform != UNKNOWN && base_platform != platform) {
+            platform_proxies[base_platform] = yield create_platform_proxy (
+                base_platform,
                 connection,
                 "/app/drey/Highscore/Runner/"
             );
         }
 
+        var guest_platform = platform.get_guest_platform ();
         if (guest_platform != UNKNOWN &&
             guest_platform != platform &&
             guest_platform != base_platform) {
-            guest_proxy = yield create_platform_proxy (
+            platform_proxies[guest_platform] = yield create_platform_proxy (
                 guest_platform,
                 connection,
                 "/app/drey/Highscore/Runner/"
@@ -138,6 +139,13 @@ public class Highscore.RunnerProcess : Object {
         }
 
         running = true;
+    }
+
+    public Object? get_platform_proxy (Hs.Platform platform) {
+        if (platform in platform_proxies)
+            return platform_proxies[platform];
+
+        return null;
     }
 
     public async void stop () throws Error requires (running) {
@@ -148,7 +156,7 @@ public class Highscore.RunnerProcess : Object {
         if (connection != null)
             yield connection.close ();
 
-        proxy = null;
+        platform_proxies.remove_all ();
         connection = null;
         cancellable = null;
         running = false;

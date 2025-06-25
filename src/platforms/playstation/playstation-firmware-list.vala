@@ -132,7 +132,7 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
     }
 
     public override async void load (string id, File file, Runner runner) throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (PLAYSTATION) as Proxy;
 
         if (id == "jp")
             yield proxy.set_bios_path (JP, file.get_path ());
@@ -143,7 +143,7 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
     }
 
     public override async Firmware[] get_used_firmware (Runner runner) throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (PLAYSTATION)  as Proxy;
 
         switch (yield proxy.get_used_bios ()) {
             case JP:

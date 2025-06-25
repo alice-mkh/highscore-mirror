@@ -67,7 +67,7 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
             return;
 
         var manager = ControllerManager.get_instance ();
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (NINTENDO_64) as Proxy;
 
         var type = manager.get_controller_type (player);
 
@@ -83,7 +83,7 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override async void after_load () throws Error {
         var manager = ControllerManager.get_instance ();
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (NINTENDO_64) as Proxy;
 
         for (uint p = 0; p < Hs.NINTENDO_64_MAX_PLAYERS; p++) {
             ControllerManager.ControllerType type;

@@ -15,7 +15,7 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (NES) as Proxy;
 
         n_players = yield proxy.get_players ();
 

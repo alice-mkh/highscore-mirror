@@ -23,7 +23,7 @@ public class Highscore.PcEngineCd.FirmwareList : Highscore.FirmwareList {
     }
 
     public override async void load (string id, File file, Runner runner) throws Error {
-        var proxy = runner.addon_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (PC_ENGINE_CD) as Proxy;
 
         if (id == "syscard3")
             yield proxy.set_bios_path (file.get_path ());

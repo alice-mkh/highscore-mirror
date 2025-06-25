@@ -6,7 +6,7 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
 
     construct {
         notify["side"].connect (() => {
-            var proxy = runner.addon_proxy as Proxy;
+            var proxy = runner.get_platform_proxy (FAMICOM_DISK_SYSTEM) as Proxy;
             proxy.set_side.begin (side);
         });
     }
@@ -14,7 +14,7 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
     public override async void after_load () throws Error {
         yield base.after_load ();
 
-        var proxy = runner.addon_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (FAMICOM_DISK_SYSTEM) as Proxy;
 
         n_sides = yield proxy.get_n_sides ();
     }
@@ -29,7 +29,7 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
     public override async void after_load_state (SnapshotPlatformMetadata? metadata) throws Error {
         yield base.after_load_state (metadata);
 
-        var proxy = runner.addon_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (FAMICOM_DISK_SYSTEM) as Proxy;
 
         side = yield proxy.get_side ();
     }

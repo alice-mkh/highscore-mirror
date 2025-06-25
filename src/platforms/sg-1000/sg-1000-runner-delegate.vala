@@ -4,7 +4,7 @@ public class Highscore.Sg1000.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
 
     public override async void after_load () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (SG1000) as Proxy;
 
         n_players = yield proxy.get_players ();
     }

@@ -5,7 +5,7 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
 
     public override async void after_load () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (MASTER_SYSTEM) as Proxy;
 
         n_players = yield proxy.get_players ();
 
@@ -29,7 +29,7 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
 
         enable_fm_audio = settings.get_boolean ("fm-audio");
 
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (MASTER_SYSTEM) as Proxy;
         yield proxy.set_enable_fm_audio (enable_fm_audio);
     }
 
@@ -38,7 +38,7 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
 
         enable_fm_audio = platform_metadata.enable_fm_audio;
 
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (MASTER_SYSTEM) as Proxy;
         yield proxy.set_enable_fm_audio (enable_fm_audio);
     }
 

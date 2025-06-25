@@ -4,7 +4,7 @@ public class Highscore.SegaSaturn.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
 
     public override async void after_load () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (SEGA_SATURN) as Proxy;
 
         n_players = yield proxy.get_players ();
 
@@ -20,7 +20,7 @@ public class Highscore.SegaSaturn.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     private async void update_controllers () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (SEGA_SATURN) as Proxy;
         var metadata = runner.game.metadata as Metadata;
 
         bool supports_3d_pad = metadata.supports_3d_control_pad ();

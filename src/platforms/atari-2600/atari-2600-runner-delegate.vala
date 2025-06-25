@@ -49,7 +49,7 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
 
     public override async void after_load () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (ATARI_2600) as Proxy;
 
         var left_controller = yield proxy.get_controller (0);
         var left_type = get_controller_type (left_controller);
@@ -103,7 +103,7 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override async void after_reset (bool hard) throws Error {
         if (hard) {
-            var proxy = runner.platform_proxy as Proxy;
+            var proxy = runner.get_platform_proxy (ATARI_2600) as Proxy;
 
             tv_type = COLOR;
             left_difficulty = yield proxy.get_default_difficulty (0);
@@ -146,7 +146,7 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
             "right-difficulty", menu, "right-difficulty", BIDIRECTIONAL | SYNC_CREATE
         );
         menu.select.connect (() => {
-            var proxy = runner.platform_proxy as Proxy;
+            var proxy = runner.get_platform_proxy (ATARI_2600) as Proxy;
             proxy.flick_select.begin ();
         });
         menu.reset.connect (() => {

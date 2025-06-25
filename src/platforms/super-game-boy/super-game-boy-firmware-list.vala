@@ -44,7 +44,7 @@ public class Highscore.SuperGameBoy.FirmwareList : Highscore.FirmwareList {
     }
 
     public override async void load (string id, File file, Runner runner) throws Error {
-        var proxy = runner.addon_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (SUPER_GAME_BOY) as Proxy;
 
         if (id == "sgb")
             yield proxy.set_bios_path (SGB, file.get_path ());
@@ -53,7 +53,7 @@ public class Highscore.SuperGameBoy.FirmwareList : Highscore.FirmwareList {
     }
 
     public override async Firmware[] get_used_firmware (Runner runner) throws Error {
-        var proxy = runner.addon_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (SUPER_GAME_BOY) as Proxy;
 
         switch (yield proxy.get_used_bios ()) {
             case SGB:

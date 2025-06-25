@@ -513,12 +513,8 @@ files.
 If it doesn't, create those files, and update `src/meson.build`,
 `runner/meson.build` and `shared/platform-server-factory.vala` (in 2 places).
 
-To call the new API from your runner delegate, access the `runner.platform_proxy`
-property and cast it to your proxy type.
-
-Note: when dealing with an add-in platforms, use `runner.addon_proxy` instead.
-For example, for FDS `platform_proxy` will be the NES proxy, while `addon_proxy`
-will be the FDS proxy.
+To call the new API from your runner delegate, use the
+`runner.get_platform_proxy ()` method for the given platform.
 
 # Use of Generative AI
 
@@ -539,3 +535,4 @@ encourage contributors to avoid them in favor of using
 [chats and forums](https://welcome.gnome.org). Since AI generated information is
 frequently misleading or false, we cannot supply support on anything referencing
 AI output.
+

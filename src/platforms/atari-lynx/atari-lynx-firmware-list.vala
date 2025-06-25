@@ -16,7 +16,7 @@ public class Highscore.AtariLynx.FirmwareList : Highscore.FirmwareList {
     }
 
     public override async void load (string id, File file, Runner runner) throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (ATARI_LYNX) as Proxy;
 
         if (id == "lynxboot")
             yield proxy.set_bios_path (file.get_path ());

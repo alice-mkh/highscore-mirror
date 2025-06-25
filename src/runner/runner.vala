@@ -43,9 +43,6 @@ public class Highscore.Runner : Object {
     private InputHandler input_handler;
     private Platform? adapter_platform;
 
-    public Object? platform_proxy { get; private set; }
-    public Object? addon_proxy { get; private set; }
-    public Object? guest_proxy { get; private set; }
     public SharedInputBuffer input_buffer { get; private set; }
     public RunnerDelegate delegate { get; private set; }
     public string view_name { get; set; }
@@ -147,6 +144,13 @@ public class Highscore.Runner : Object {
             Source.remove (redraw_idle_id);
     }
 
+    public Object? get_platform_proxy (Hs.Platform platform) {
+        if (process == null)
+            return null;
+
+        return process.get_platform_proxy (platform);
+    }
+
     private RunnerDelegate create_delegate () {
         var type = platform.runner_delegate_type;
 
@@ -179,9 +183,6 @@ public class Highscore.Runner : Object {
         yield process.start ();
 
         proxy = process.proxy;
-        platform_proxy = process.platform_proxy;
-        addon_proxy = process.addon_proxy;
-        guest_proxy = process.guest_proxy;
 
         input_buffer = new SharedInputBuffer (yield proxy.get_input_buffer ());
         video_buffer = new SharedVideoBuffer (yield proxy.get_video_buffer ());

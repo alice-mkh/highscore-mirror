@@ -30,7 +30,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (PLAYSTATION) as Proxy;
 
         n_players = yield proxy.get_players ();
 
@@ -102,7 +102,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     private async void update_controller_for_player (uint player) throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (PLAYSTATION) as Proxy;
         bool is_digital = DIGITAL in controller_flags;
         bool is_analog = ANALOG in controller_flags;
         bool is_dualshock = DUALSHOCK in controller_flags;
@@ -131,7 +131,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     private async void dualshock_mode_changed_cb (uint player) throws Error {
-        var proxy = runner.platform_proxy as Proxy;
+        var proxy = runner.get_platform_proxy (PLAYSTATION) as Proxy;
         var mode = yield proxy.get_dualshock_mode (player);
 
         if (mode == ds_mode[player])
