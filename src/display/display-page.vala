@@ -304,19 +304,26 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 runner, this, AUTOMATIC | MARK_AS_AUTOLOAD
             );
             yield snapshot_manager.trim_autosaves ();
-
-            var platform = game.get_effective_platform ();
-
-            if (platform != runner.platform)
-                yield switch_core (platform, null);
-            else
-                yield runner.reset (true);
-
-            update_autosave ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
             critical ("Failed to save state and restart: %s", e.message);
         }
+
+        var platform = game.get_effective_platform ();
+
+        if (platform != runner.platform) {
+            yield switch_core (platform, null);
+        } else {
+            try {
+                yield runner.reset (true);
+            } catch (Error e) {
+                print ("it is here\n");
+                yield show_error_page (e);
+                return;
+            }
+        }
+
+        update_autosave ();
 
         view.grab_focus ();
     }
@@ -737,22 +744,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 try {
                     yield runner.reset (true);
                 } catch (Error e) {
-                    DBusError.strip_remote_error (e);
-                    error_page.show_error (
-                        _("Failed to reset the game"),
-                        e.message
-                    );
-                    set_page ("error");
-                    try {
-                        yield runner.stop ();
-                    } catch (Error e2) {
-                        DBusError.strip_remote_error (e2);
-                        critical ("Failed to stop core: %s", e2.message);
-                    }
-                    view.runner = null;
-                    this.runner = null;
-                    update_secondary_window ();
-
+                    yield show_error_page (e);
                     return;
                 }
             }
