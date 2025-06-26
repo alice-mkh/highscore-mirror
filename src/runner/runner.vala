@@ -17,12 +17,11 @@ public class Highscore.Runner : Object {
     private uint last_current_media;
     public uint current_media { get; set; }
 
+    public unowned Core core { get; construct; }
+    public Platform platform { get; construct; }
     public Game game { get; construct; }
-    public Platform platform {
-        get {
-            return adapter_platform ?? game.platform;
-        }
-    }
+    public Snapshot? initial_snapshot { get; construct; }
+    public bool load_on_startup { get; construct; }
 
     public bool uses_pointer { get; private set; }
     public bool running { get; private set; }
@@ -37,11 +36,9 @@ public class Highscore.Runner : Object {
     public int colorburst_phase { get; private set; }
     public Gdk.Texture? texture { get; private set; }
 
-    private unowned Core core;
     private RunnerProcess process;
     private RunnerProxy proxy;
     private InputHandler input_handler;
-    private Platform? adapter_platform;
 
     public SharedInputBuffer input_buffer { get; private set; }
     public RunnerDelegate delegate { get; private set; }
@@ -63,26 +60,24 @@ public class Highscore.Runner : Object {
     private Screen[] screens;
     private CursorType[] screen_cursors;
 
-    public Snapshot? initial_snapshot { get; private set; }
-    public bool load_on_startup { get; private set; }
-
     private uint redraw_idle_id;
 
     private uint frame_number;
 
     public Runner (
         Core core,
+        Platform platform,
         Game game,
-        Platform? adapter_platform,
         Snapshot? initial_snapshot,
         bool will_show_snapshot
     ) {
-        Object (game: game);
-
-        this.core = core;
-        this.adapter_platform = adapter_platform;
-        this.initial_snapshot = initial_snapshot;
-        load_on_startup = will_show_snapshot;
+        Object (
+            core: core,
+            platform: platform,
+            game: game,
+            initial_snapshot: initial_snapshot,
+            load_on_startup: will_show_snapshot
+        );
 
         process = new RunnerProcess (
             game.title, core.filename, platform.platform

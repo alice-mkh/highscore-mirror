@@ -310,9 +310,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         }
 
         var platform = game.get_effective_platform ();
+        var core = CoreRegister.get_register ().get_core_for_platform (platform);
 
-        if (platform != runner.platform) {
-            yield switch_core (platform, null);
+        if (core != null && core != runner.core) {
+            yield switch_core (core, platform, null);
         } else {
             try {
                 yield runner.reset (true);
@@ -367,10 +368,16 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             secondary_window.show_snapshot (snapshot);
 
         try {
-            var snapshot_platform = find_platform_for_snapshot (snapshot);
+            var snapshot_core = CoreRegister.get_register ().get_core (snapshot.core_name);
 
-            if (snapshot_platform != null)
-                yield switch_core (snapshot_platform, snapshot);
+            assert (snapshot_core != null);
+
+            if (snapshot_core != runner.core) {
+                var snapshot_platform = find_platform_for_snapshot (snapshot);
+
+                if (snapshot_platform != null)
+                    yield switch_core (snapshot_core, snapshot_platform, snapshot);
+            }
 
             yield runner.load_snapshot (snapshot, true);
         } catch (Error e) {
@@ -525,9 +532,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private Platform? find_platform_for_snapshot (Snapshot snapshot) {
-        if (!snapshot.is_compatible ()) {
+        if (!snapshot.is_compatible ())
             return null;
-        }
 
         var core = CoreRegister.get_register ().get_core (snapshot.core_name);
         if (core == null)
@@ -631,7 +637,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         yield start_runner (core, platform, snapshot, load_state, true);
     }
 
-    private async void switch_core (Platform platform, Snapshot? initial_snapshot) {
+    private async void switch_core (Core core, Platform platform, Snapshot? initial_snapshot) {
         try {
             yield runner.stop ();
         } catch (Error e) {
@@ -646,17 +652,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         if (initial_snapshot == null)
             view.clear ();
 
-        var core = CoreRegister.get_register ().get_core_for_platform (platform);
-
-        if (core == null) {
-            error_page.show_error (
-                _("Unable to switch core"),
-                _("No matching core found")
-            );
-            set_page ("error");
-            return;
-        }
-
         var snapshot = initial_snapshot ?? snapshot_manager.get_latest (true);
 
         yield start_runner (core, platform, snapshot, initial_snapshot != null, false);
@@ -669,7 +664,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         bool load_state,
         bool first_time
     ) {
-        var runner = new Runner (core, game, platform, snapshot, load_state);
+        var runner = new Runner (core, platform, game, snapshot, load_state);
         runner.stopped.connect (error => {
             uninhibit (LOGOUT);
 
