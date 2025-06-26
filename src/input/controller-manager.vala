@@ -280,12 +280,33 @@ public class Highscore.ControllerManager : Object {
 
     private void update_touch_cb () {
         if (!touch_enabled) {
-            for (int i = 0; i < N_PLAYERS; i++) {
-                if (controller_data[i].type == TOUCHSCREEN)
-                    set_controller (i, true, null, null);
-            }
+            int touch_player = find_touch_player ();
+
+            if (touch_player >= 0)
+                set_controller (touch_player, true, null, null);
         }
 
         refresh_auto_controllers ();
+    }
+
+    public int find_keyboard_player () {
+        for (int i = 0; i < N_PLAYERS; i++) {
+            if (controller_data[i].type == KEYBOARD)
+                return i;
+        }
+
+        return -1;
+    }
+
+    public int find_touch_player () {
+        if (!touch_enabled)
+            return -1;
+
+        for (int i = 0; i < N_PLAYERS; i++) {
+            if (controller_data[i].type == TOUCHSCREEN)
+                return i;
+        }
+
+        return -1;
     }
 }

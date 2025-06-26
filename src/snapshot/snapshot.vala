@@ -393,6 +393,30 @@ public class Highscore.Snapshot : Object {
         return incompatible_flags == 0;
     }
 
+    public Platform? guess_platform () {
+        if (!is_compatible ())
+            return null;
+
+        var core = CoreRegister.get_register ().get_core (core_name);
+        if (core == null)
+            return null;
+
+        var core_platforms = core.get_platforms ();
+
+        if (manager.game.platform.platform in core_platforms)
+            return manager.game.platform;
+
+        var adapters = manager.game.platform.get_adapter_platforms ();
+
+        foreach (var adapter in adapters) {
+            if (adapter.platform in core_platforms)
+                return adapter;
+        }
+
+        return null;
+    }
+
+
     public async void delete_files () throws Error {
         yield FileUtils.delete_recursively (dir);
     }

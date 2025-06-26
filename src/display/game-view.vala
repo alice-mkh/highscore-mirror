@@ -76,6 +76,8 @@ public class Highscore.GameView : Adw.Bin {
     private bool has_sequence;
     private bool pointer_pressed;
 
+    private Snapshot? previewed_snapshot;
+
     public GameView (Game game, bool secondary) {
         Object (game: game, secondary: secondary);
     }
@@ -340,8 +342,44 @@ public class Highscore.GameView : Adw.Bin {
         set_css_name ("game-view");
     }
 
+    private string? get_snapshot_overlay_name (Snapshot snapshot) {
+        var platform = snapshot.guess_platform ();
+        if (platform == null)
+            return null;
+
+        var controller_manager = ControllerManager.get_instance ();
+        if (!controller_manager.touch_enabled)
+            return null;
+
+        int player = controller_manager.find_touch_player ();
+        if (player < 0)
+            return null;
+
+        var type = snapshot.controllers[player];
+        if (type == null)
+            return null;
+
+        var controls = PlatformControls.create (platform);
+        var controller = controls.get_controller (type);
+        if (controller == null)
+            return null;
+
+        return controller.touch_overlay_name;
+    }
+
     private void recreate_touch_overlay () {
-        if (runner == null)
+        string? overlay_name = null;
+
+        if (previewed_snapshot != null) {
+            overlay_name = get_snapshot_overlay_name (previewed_snapshot);
+        } else {
+            if (runner == null)
+                return;
+
+            overlay_name = runner.touch_overlay_name;
+        }
+
+        if (touch_overlay != null && overlay_name == touch_overlay.desc.name)
             return;
 
         if (touch_overlay != null) {
@@ -349,13 +387,13 @@ public class Highscore.GameView : Adw.Bin {
             touch_overlay = null;
         }
 
-        if (runner.touch_overlay_name == null) {
+        if (overlay_name == null) {
             update_insets ();
             return;
         }
 
         var register = OverlayRegister.get_instance ();
-        var desc = register.get_overlay (runner.touch_overlay_name);
+        var desc = register.get_overlay (overlay_name);
 
         if (desc == null)
             return;
@@ -465,11 +503,19 @@ public class Highscore.GameView : Adw.Bin {
     }
 
     public void show_snapshot (Snapshot snapshot) {
+        previewed_snapshot = snapshot;
+
         display.show_snapshot (snapshot);
+
+        recreate_touch_overlay ();
     }
 
     public void clear_snapshot (bool now) {
+        previewed_snapshot = null;
+
         display.clear_snapshot (now);
+
+        recreate_touch_overlay ();
     }
 
     public void clear () {
