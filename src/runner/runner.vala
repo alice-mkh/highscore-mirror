@@ -490,6 +490,7 @@ public class Highscore.Runner : Object {
 
         snapshot.save_metadata (
             new DateTime.now (),
+            platform,
             core,
             name,
             region,

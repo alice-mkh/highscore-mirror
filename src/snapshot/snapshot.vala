@@ -13,6 +13,7 @@ public class Highscore.Snapshot : Object {
     public File dir { get; construct; }
 
     public DateTime creation_date { get; private set; }
+    public Platform platform { get; private set; }
     public string core_name { get; private set; }
     public string core_version { get; private set; }
     public string? core_commit { get; private set; }
@@ -168,6 +169,15 @@ public class Highscore.Snapshot : Object {
         else
             core_commit = null;
 
+        if (keyfile.has_key ("Metadata", "Platform")) {
+            var platform_str = keyfile.get_string ("Metadata", "Platform");
+            var register = PlatformRegister.get_register ();
+
+            platform = register.get_platform (platform_str) ?? manager.game.platform;
+        } else {
+            platform = guess_platform () ?? manager.game.platform;
+        }
+
         if (keyfile.has_key ("Metadata", "Name")) {
             block_metadata_writes = true;
             try {
@@ -275,6 +285,7 @@ public class Highscore.Snapshot : Object {
 
     public void save_metadata (
         DateTime creation_date,
+        Platform platform,
         Core core,
         string? name,
         Hs.Region region,
@@ -290,6 +301,7 @@ public class Highscore.Snapshot : Object {
         block_metadata_writes = true;
 
         this.creation_date = creation_date;
+        this.platform = platform;
         this.core_name = core.filename;
         this.core_version = core.version;
         this.core_commit = core.commit;
@@ -305,9 +317,8 @@ public class Highscore.Snapshot : Object {
         this.colorburst_phase = colorburst_phase;
         this.platform_metadata = platform_metadata;
 
-        foreach (var f in firmware) {
+        foreach (var f in firmware)
             firmware_checksums[f.id] = { f.get_md5sum (), f.get_sha512sum () };
-        }
 
         block_metadata_writes = false;
 
@@ -318,6 +329,7 @@ public class Highscore.Snapshot : Object {
         var keyfile = new KeyFile ();
 
         keyfile.set_string ("Metadata", "Creation Date", creation_date.to_string ());
+        keyfile.set_string ("Metadata", "Platform", platform.id);
         keyfile.set_string ("Metadata", "Core", core_name);
         keyfile.set_string ("Metadata", "Core Version", core_version);
         if (core_commit != null)
@@ -393,7 +405,7 @@ public class Highscore.Snapshot : Object {
         return incompatible_flags == 0;
     }
 
-    public Platform? guess_platform () {
+    private Platform? guess_platform () {
         if (!is_compatible ())
             return null;
 
@@ -415,7 +427,6 @@ public class Highscore.Snapshot : Object {
 
         return null;
     }
-
 
     public async void delete_files () throws Error {
         yield FileUtils.delete_recursively (dir);

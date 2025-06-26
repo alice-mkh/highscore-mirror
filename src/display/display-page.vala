@@ -373,10 +373,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             assert (snapshot_core != null);
 
             if (snapshot_core != runner.core) {
-                var snapshot_platform = snapshot.guess_platform ();
-
-                if (snapshot_platform != null)
-                    yield switch_core (snapshot_core, snapshot_platform, snapshot);
+                yield switch_core (snapshot_core, snapshot.platform, snapshot);
             }
 
             yield runner.load_snapshot (snapshot, true);
@@ -583,10 +580,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         Platform platform = game.platform;
 
         if (snapshot != null && snapshot.is_compatible ()) {
-            var snapshot_platform = snapshot.guess_platform ();
-
-            if (snapshot_platform != null)
-                platform = snapshot_platform;
+            platform = snapshot.platform;
 
             if (load_state)
                 core = CoreRegister.get_register ().get_core (snapshot.core_name);

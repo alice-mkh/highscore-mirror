@@ -343,10 +343,6 @@ public class Highscore.GameView : Adw.Bin {
     }
 
     private string? get_snapshot_overlay_name (Snapshot snapshot) {
-        var platform = snapshot.guess_platform ();
-        if (platform == null)
-            return null;
-
         var controller_manager = ControllerManager.get_instance ();
         if (!controller_manager.touch_enabled)
             return null;
@@ -359,7 +355,7 @@ public class Highscore.GameView : Adw.Bin {
         if (type == null)
             return null;
 
-        var controls = PlatformControls.create (platform);
+        var controls = PlatformControls.create (snapshot.platform);
         var controller = controls.get_controller (type);
         if (controller == null)
             return null;
