@@ -3,9 +3,10 @@
     "buildsystem" : "cmake-ninja",
     "builddir" : true,
     "config-opts": [
+        "-DBUILD_HIGHSCORE=ON",
         "-DBUILD_QT_SDL=OFF",
         "-DENABLE_GDBSTUB=OFF",
-        "-DBUILD_HIGHSCORE=ON",
+        "-DENABLE_LTO=ON",
         "-DCMAKE_BUILD_TYPE=Release"
     ],
     "sources" : [
