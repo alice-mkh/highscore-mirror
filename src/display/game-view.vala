@@ -53,9 +53,10 @@ public class Highscore.GameView : Adw.Bin {
 
                 runner.notify["touch-overlay-name"].connect (recreate_touch_overlay);
                 runner.notify["loading"].connect (recreate_touch_overlay);
-            }
 
-            recreate_touch_overlay ();
+                if (runner.touch_overlay_name != null)
+                    recreate_touch_overlay ();
+            }
         }
     }
 
