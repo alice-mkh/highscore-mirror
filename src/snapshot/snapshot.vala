@@ -302,7 +302,7 @@ public class Highscore.Snapshot : Object {
 
         this.creation_date = creation_date;
         this.platform = platform;
-        this.core_name = core.filename;
+        this.core_name = core.id;
         this.core_version = core.version;
         this.core_commit = core.commit;
         this.state_version = core.state_version;

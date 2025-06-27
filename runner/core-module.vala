@@ -12,21 +12,22 @@ private class Highscore.CoreModule : TypeModule {
 
     private delegate Type GetCoreTypeFunc ();
 
-    public CoreModule (string core_filename) throws CoreModuleError {
+    public CoreModule (string core_path) throws CoreModuleError {
         assert (Module.supported ());
 
-        id = core_filename;
+        var core_file = File.new_for_path (core_path);
+        var parent = core_file.get_parent ();
+        var basename = core_file.get_basename ();
+
+        // Remove the ".highscore" suffix
+        assert (basename.has_suffix (".highscore"));
+        id = basename.substring (0, basename.length - 10);
 
         try {
-            var keyfile_path = Path.build_filename (
-                Config.CORES_DIR,
-                @"$core_filename.highscore"
-            );
-
             var keyfile = new KeyFile ();
-            keyfile.load_from_file (keyfile_path, KeyFileFlags.NONE);
+            keyfile.load_from_file (core_path, NONE);
             var module_name = keyfile.get_string ("Highscore", "Module");
-            module_path = Path.build_filename (Config.CORES_DIR, module_name);
+            module_path = parent.get_child (module_name).get_path ();
             name = keyfile.get_string ("Highscore", "Name");
         }
         catch (Error e) {

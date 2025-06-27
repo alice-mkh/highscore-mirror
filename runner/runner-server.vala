@@ -14,13 +14,13 @@ public class Highscore.RunnerServer : Object {
 
     private CoreModule module;
 
-    public RunnerServer (string game_title, string core_name, string platform_name) {
+    public RunnerServer (string game_title, string core_filename, string platform_name) {
         var platform = Hs.Platform.get_from_name (platform_name);
 
         Hs.Core core = null;
 
         try {
-            module = new CoreModule (core_name);
+            module = new CoreModule (core_filename);
             core = module.get_core (platform);
         } catch (Error e) {
             error ("Failed to load core: %s", e.message);

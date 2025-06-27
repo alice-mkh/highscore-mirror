@@ -6,7 +6,8 @@ public errordomain Highscore.CoreError {
 }
 
 public class Highscore.Core : Object {
-    public string filename { get; private set; }
+    public File file { get; private set; }
+    public string id { get; private set; }
     public string name { get; private set; }
     public string version { get; private set; }
     public string? commit { get; private set; }
@@ -17,19 +18,20 @@ public class Highscore.Core : Object {
 
     private Hs.Platform[] platforms;
 
-    public Core (string core_filename) throws CoreError {
+    public Core (File file) throws CoreError {
         assert (Module.supported ());
 
-        filename = core_filename;
+        this.file = file;
+
+        var basename = file.get_basename ();
+
+        // Remove the ".highscore" suffix
+        assert (basename.has_suffix (".highscore"));
+        id = basename.substring (0, basename.length - 10);
 
         try {
-            var keyfile_path = Path.build_filename (
-                Config.CORES_DIR,
-                @"$core_filename.highscore"
-            );
-
             var keyfile = new KeyFile ();
-            keyfile.load_from_file (keyfile_path, KeyFileFlags.NONE);
+            keyfile.load_from_file (file.peek_path (), NONE);
             name = keyfile.get_string ("Highscore", "Name");
             version = keyfile.get_string ("Highscore", "Version");
 
@@ -64,7 +66,7 @@ public class Highscore.Core : Object {
     }
 
     public static int compare (Core a, Core b) {
-        return strcmp (a.filename.ascii_down (), b.filename.ascii_down ());
+        return strcmp (a.id.ascii_down (), b.id.ascii_down ());
     }
 }
 
@@ -76,29 +78,48 @@ public class Highscore.CoreRegister : Object {
         cores = new HashTable<string, Core> (str_hash, str_equal);
 
         try {
-            var directory = File.new_for_path (Config.CORES_DIR);
-            var enumerator = directory.enumerate_children (FileAttribute.STANDARD_NAME, 0);
-
-            FileInfo info;
-            while ((info = enumerator.next_file ()) != null) {
-                var name = info.get_name ();
-                if (!name.has_suffix (".highscore"))
-                    continue;
-
-                // Remove the ".highscore" suffix
-                name = name.substring (0, name.length - 10);
-
-                try {
-                    cores[name] = new Core (name);
-                } catch (Error e) {
-                    critical (
-                        "Error when parsing '%s' descriptor: %s", name, e.message
-                    );
-                }
-            }
+            scan_directory (File.new_for_path (Config.CORES_DIR));
+        } catch (Error e) {
+            critical ("Failed to scan cores: %s", e.message);
         }
-        catch (Error e) {
-            debug (e.message);
+    }
+
+    private void scan_directory (File directory) throws Error {
+        if (!directory.query_exists ())
+            return;
+
+        var enumerator = directory.enumerate_children (
+            FileAttribute.STANDARD_NAME + "," + FileAttribute.STANDARD_TYPE, 0
+        );
+
+        FileInfo info;
+        while ((info = enumerator.next_file ()) != null) {
+            var name = info.get_name ();
+            var child_file = directory.get_child (name);
+
+            if (info.get_file_type () == DIRECTORY) {
+                scan_directory (child_file);
+                continue;
+            }
+
+            if (!name.has_suffix (".highscore"))
+                continue;
+
+            // Remove the ".highscore" suffix
+            var id = name.substring (0, name.length - 10);
+
+            try {
+                if (id in cores) {
+                    warning ("Duplicate core: %s\n", id);
+                    continue;
+                }
+
+                cores[id] = new Core (child_file);
+            } catch (Error e) {
+                critical (
+                    "Error when parsing '%s' descriptor: %s", id, e.message
+                );
+            }
         }
     }
 

@@ -39,7 +39,7 @@ public class Highscore.SnapshotManager : Object {
         Core? used_core = null;
 
         foreach (var core in cores) {
-            if (core.filename == snapshot.core_name) {
+            if (core.id == snapshot.core_name) {
                 used_core = core;
                 break;
             }

@@ -203,7 +203,7 @@ namespace Highscore.DebugInfo {
         var register = CoreRegister.get_register ();
         var cores = register.get_cores ();
         foreach (var core in cores) {
-            builder.append (@"- $(core.filename) $(core.version)");
+            builder.append (@"- $(core.id) $(core.version)");
 
             if (core.commit != null)
                 builder.append (@" ($(core.commit))");
@@ -225,7 +225,7 @@ namespace Highscore.DebugInfo {
             string name;
 
             if (used_core != null)
-                name = used_core.filename;
+                name = used_core.id;
             else
                 name = "(missing)";
 
