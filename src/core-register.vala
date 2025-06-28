@@ -59,6 +59,8 @@ public class Highscore.Core : Object {
         catch (Error e) {
             throw new CoreError.INVALID_CORE_DESCRIPTOR ("Invalid core descriptor: %s", e.message);
         }
+
+        debug ("Found core '%s' at %s", id, file.peek_path ());
     }
 
     public Hs.Platform[] get_platforms () {
@@ -110,7 +112,7 @@ public class Highscore.CoreRegister : Object {
 
             try {
                 if (id in cores) {
-                    warning ("Duplicate core: %s\n", id);
+                    debug ("Duplicate core: %s", id);
                     continue;
                 }
 
