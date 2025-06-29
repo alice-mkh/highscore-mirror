@@ -2,7 +2,8 @@
 
 public errordomain Highscore.CoreError {
     INVALID_CORE_DESCRIPTOR,
-    NOT_A_CORE,
+    INVALID_FILE,
+    MISSING_LICENSE,
 }
 
 public class Highscore.Core : Object {
@@ -13,7 +14,8 @@ public class Highscore.Core : Object {
     public string? commit { get; private set; }
     public string[] authors { get; private set; }
     public string[] copyright { get; private set; }
-    public string license { get; private set; }
+    public Gtk.License license { get; private set; }
+    public string? license_text { get; private set; }
     public int state_version { get; private set; }
 
     private Hs.Platform[] platforms;
@@ -43,7 +45,34 @@ public class Highscore.Core : Object {
 
             authors = keyfile.get_string_list ("Highscore", "Authors");
             copyright = keyfile.get_string_list ("Highscore", "Copyright");
-            license = keyfile.get_string ("Highscore", "License");
+
+            string? license_type_str;
+            if (keyfile.has_key ("Highscore", "License"))
+                license_type_str = keyfile.get_string ("Highscore", "License");
+            else
+                license_type_str = null;
+
+            if (keyfile.has_key ("Highscore", "LicensePath")) {
+                var license_path = keyfile.get_string ("Highscore", "LicensePath");
+
+                try {
+                    license_text = read_license (license_path).strip ();
+                } catch (Error e) {
+                    throw new CoreError.INVALID_FILE (
+                        "Failed to read license: %s", e.message
+                    );
+                }
+            } else {
+                license_text = null;
+            }
+
+            if (license_type_str != null)
+                license = LicenseUtils.spdx_to_license (license_type_str);
+            else if (license_text != null)
+                license = CUSTOM;
+            else
+                throw new CoreError.MISSING_LICENSE ("Missing license");
+
             var platform_names = keyfile.get_string_list ("Highscore", "Platforms");
 
             if (keyfile.has_key ("Highscore", "StateVersion"))
@@ -61,6 +90,16 @@ public class Highscore.Core : Object {
         }
 
         debug ("Found core '%s' at %s", id, file.peek_path ());
+    }
+
+    private string read_license (string path) throws Error {
+        var dir = file.get_parent ();
+        var license_file = File.new_build_filename (dir.peek_path (), path);
+
+        uint8[] contents;
+        license_file.load_contents (null, out contents, null);
+
+        return (string) contents;
     }
 
     public Hs.Platform[] get_platforms () {

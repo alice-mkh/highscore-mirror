@@ -413,8 +413,8 @@ public class Highscore.Application : Adw.Application {
             about.add_legal_section (
                 core.name,
                 string.joinv ("\n", core.copyright),
-                LicenseUtils.spdx_to_license (core.license),
-                null
+                core.license,
+                core.license_text
             );
         }
 
