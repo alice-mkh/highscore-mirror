@@ -23,8 +23,9 @@ Copyright=Copyright (C) 2024 Jane Doe;
 
 # SPDX license identifier. Supported licenses:
 #   GPL-2.0-only, GPL-3.0-only, LGPL-3.0-only, LGPL-2.1-only, AGPL-3.0-only,
-#   GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.1-or-later, LGPL-3.0-or-later, AGPL-3.0-or-later,
-#   0BSD, BSD-2-Clause, BSD-3-Clause, MIT, Artistic-2.0, Apache-2.0 MPL-2.0
+#   GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.1-or-later, LGPL-3.0-or-later,
+#   AGPL-3.0-or-later, 0BSD, BSD-2-Clause, BSD-3-Clause, MIT, Artistic-2.0,
+#   Apache-2.0, MPL-2.0
 # For other licences, or multi-licensing, use LicensePath instead
 License=GPL-3.0-or-later
 
