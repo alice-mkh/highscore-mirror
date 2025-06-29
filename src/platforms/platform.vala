@@ -109,4 +109,8 @@ public class Highscore.Platform : Object {
     public static int compare (Platform a, Platform b) {
         return a.name.collate (b.name);
     }
+
+    public static int compare_id (Platform a, Platform b) {
+        return strcmp (a.id, b.id);
+    }
 }
