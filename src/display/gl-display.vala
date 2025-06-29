@@ -1217,6 +1217,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             finalize_shader.set_uniform_vec2 ("u_sourceSize", source_size);
             finalize_shader.set_uniform_vec2 ("u_outputSize", output_size);
             finalize_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
+            finalize_shader.set_uniform_int (
+                "u_overscanMode", (int) video_filter.overscan_mode
+            );
 
             element_buffer.draw ();
 
