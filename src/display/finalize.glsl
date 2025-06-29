@@ -28,6 +28,8 @@ in vec2 position;
 in vec2 texCoord;
 
 out vec2 v_texCoord;
+out vec2 cropStart;
+out vec2 cropEnd;
 
 void main() {
   vec2 origin, size;
@@ -35,9 +37,15 @@ void main() {
   if (u_overscan.x > 0.5 || u_overscan.y > 0.5 || u_overscan.z > 0.5 || u_overscan.w > 0.5) {
     origin = floor(u_overscan.xy * u_sourceSize / u_originalSize);
     size = ceil((u_originalSize - u_overscan.xy - u_overscan.zw) * u_sourceSize / u_originalSize);
+
+    cropStart = ceil((u_overscan.xy + vec2(0.5)) * u_sourceSize / u_originalSize) / u_sourceSize;
+    cropEnd = floor((u_originalSize - u_overscan.zw - vec2(0.5)) * u_sourceSize / u_originalSize) / u_sourceSize;
   } else {
     origin = vec2(0.0);
     size = u_sourceSize;
+
+    cropStart = vec2(0.0);
+    cropEnd = vec2(1.0);
   }
 
   v_texCoord = (origin + texCoord * size) / u_sourceSize;
@@ -48,6 +56,8 @@ void main() {
 #else // FRAGMENT
 
 in vec2 v_texCoord;
+in vec2 cropStart;
+in vec2 cropEnd;
 
 #ifdef CORE
 out vec4 outputColor;
@@ -56,7 +66,12 @@ out vec4 outputColor;
 #endif
 
 void main() {
-  outputColor = vec4(texture(u_source, v_texCoord).rgb, 1.0) * u_opacity;
+  vec2 uv = v_texCoord;
+
+  if (u_overscan.x > 0.5 || u_overscan.y > 0.5 || u_overscan.z > 0.5 || u_overscan.w > 0.5)
+    uv = clamp(uv, cropStart, cropEnd);
+
+  outputColor = vec4(texture(u_source, uv).rgb, 1.0) * u_opacity;
 }
 
 #endif
