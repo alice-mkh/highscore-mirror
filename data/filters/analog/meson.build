@@ -10,7 +10,7 @@ analog_files = [
 ]
 
 ntsc_variants = {
-  # Variant: width, max width, filter, mode, blurry, display name
+  # Variant: width, filter, mode, blurry, display name
 
   'generic':     [ '1280px', 'nearest', '0', 'false', 'Generic' ],
   'atari-2600':  [ '1280px', 'nearest', '1', 'true',  'Atari 2600' ],
@@ -22,7 +22,7 @@ ntsc_variants = {
 }
 
 pal_variants = {
-  # Variant: width, max width, filter, mode, blurry, display name
+  # Variant: width, filter, mode, blurry, display name
 
   'generic':     [ '1920px', 'nearest', '0', 'false', 'Generic' ],
   'atari-2600':  [ '1920px', 'nearest', '1', 'true',  'Atari 2600' ],
