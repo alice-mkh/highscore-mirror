@@ -70,21 +70,24 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
       // 320px mode
       if (PAL) {
         px_per_cycle = 8.0 / 12.0;
-        chroma_phase = 13.0 * PI / 12.0;
+        chroma_phase = 1.0 * PI / 12.0;
       } else {
         px_per_cycle = 8.0 / 15.0;
-        chroma_phase = 13.0 * PI / 15.0;
+        chroma_phase = -2.0 * PI / 15.0;
       }
     } else {
       // 256px mode
       if (PAL) {
         px_per_cycle = 10.0 / 12.0;
-        chroma_phase = 0.0;
+        chroma_phase = PI;
       } else {
         px_per_cycle = 10.0 / 15.0;
-        chroma_phase = -PI / 6.0;
+        chroma_phase = 5.0 * PI / 6.0;
       }
     }
+
+    if (mod(u_originalSize.x, 2.0) > 0.5)
+      chroma_phase -= PI;
   }
 
   else if (Mode == MODE_SEGA_SATURN) {
