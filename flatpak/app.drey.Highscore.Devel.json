@@ -1,0 +1,74 @@
+{
+    "app-id" : "app.drey.Highscore.Devel",
+    "runtime" : "org.gnome.Platform",
+    "runtime-version" : "master",
+    "sdk" : "org.gnome.Sdk",
+    "sdk-extensions" : [
+        "org.freedesktop.Sdk.Extension.vala-nightly"
+    ],
+    "command" : "highscore",
+    "finish-args" : [
+        "--share=network",
+        "--share=ipc",
+        "--socket=fallback-x11",
+        "--device=dri",
+        "--socket=wayland",
+        "--socket=pulseaudio",
+        "--device=all",
+        "--filesystem=home",
+        "--filesystem=xdg-pictures/Highscore:create",
+        "--talk-name=org.sigxcpu.Feedback"
+    ],
+    "build-options" : {
+        "append-path" : "/usr/lib/sdk/vala-nightly/bin",
+        "prepend-ld-library-path" : "/usr/lib/sdk/vala-nightly/lib"
+    },
+    "cleanup" : [
+        "/include",
+        "/lib/girepository-1.0",
+        "/lib/*/girepository-1.0",
+        "/lib/pkgconfig",
+        "/man",
+        "/share/doc",
+        "/share/gir-1.0",
+        "/share/gtk-doc",
+        "/share/man",
+        "/share/pkgconfig",
+        "/share/vala",
+        "*.la",
+        "*.a"
+    ],
+    "modules" : [
+        "libmirage.json",
+        "libhighscore.json",
+        "cores/blastem.json",
+        "cores/bsnes.json",
+        "cores/gearsystem.json",
+        "cores/mednafen.json",
+        "cores/melonds.json",
+        "cores/mgba.json",
+        "cores/mupen64plus.json",
+        "cores/nestopia.json",
+        "cores/prosystem.json",
+        "cores/sameboy.json",
+        "cores/stella.json",
+        "libfeedback.json",
+        "libmanette.json",
+        "blueprint.json",
+        {
+            "name" : "highscore",
+            "builddir" : true,
+            "buildsystem" : "meson",
+            "config-opts" : [
+                "--libdir=/app/lib",
+                "-Dprofile=development"
+            ],
+            "sources" : [
+                {
+                    "type" : "dir",
+                    "path" : "."
+                }
+            ]
+        }
+    ]
+}

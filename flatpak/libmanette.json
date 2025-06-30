@@ -1,0 +1,16 @@
+{
+    "name" : "libmanette",
+    "buildsystem" : "meson",
+    "config-opts" : [
+        "-Dgudev=disabled",
+        "-Dbuild-tests=false",
+        "-Ddemos=false"
+    ],
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://gitlab.gnome.org/GNOME/libmanette.git",
+            "branch" : "main"
+        }
+    ]
+}

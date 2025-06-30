@@ -1,0 +1,11 @@
+{
+    "name" : "libhighscore",
+    "buildsystem" : "meson",
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://gitlab.gnome.org/alicem/libhighscore.git",
+            "branch" : "main"
+        }
+    ]
+}

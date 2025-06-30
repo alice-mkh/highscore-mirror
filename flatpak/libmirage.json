@@ -12,5 +12,8 @@
             "url" : "https://github.com/cdemu/cdemu",
             "tag" : "libmirage-3.2.10"
         }
+    ],
+    "modules" : [
+        "intltool-0.51.json"
     ]
 }

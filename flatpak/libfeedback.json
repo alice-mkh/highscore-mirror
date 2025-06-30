@@ -1,0 +1,21 @@
+{
+    "name" : "libfeedback",
+    "buildsystem" : "meson",
+    "cleanup": [
+        "/bin"
+    ],
+    "config-opts" : [
+        "-Dudev=false",
+        "-Ddaemon=false",
+        "-Dtests=false",
+        "-Dintrospection=enabled",
+        "-Dvapi=true"
+    ],
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://github.com/agx/feedbackd",
+            "branch" : "main"
+        }
+    ]
+}
