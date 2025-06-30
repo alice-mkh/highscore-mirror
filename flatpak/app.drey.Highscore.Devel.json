@@ -40,6 +40,8 @@
     ],
     "modules" : [
         "libmirage.json",
+        "libfeedback.json",
+        "libmanette.json",
         "libhighscore.json",
         "cores/blastem.json",
         "cores/bsnes.json",
@@ -52,8 +54,6 @@
         "cores/prosystem.json",
         "cores/sameboy.json",
         "cores/stella.json",
-        "libfeedback.json",
-        "libmanette.json",
         "blueprint.json",
         {
             "name" : "highscore",
