@@ -399,8 +399,8 @@ add a group matching your platform, and set the `preferred-core` key in it. For
 example:
 
 ```ini
-[app/drey/Highscore/platform/nintendo-ds]
-preferred-core=melonds
+[app/drey/Highscore/platform/mega-drive]
+preferred-core=blastem
 ```
 
 # Debug variables
