@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-06-18 17:02+0000\n"
-"PO-Revision-Date: 2025-06-20 07:27+0800\n"
+"POT-Creation-Date: 2025-06-26 17:06+0000\n"
+"PO-Revision-Date: 2025-07-01 08:18+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -46,12 +46,13 @@ msgstr "game;videogame;video game;player;retro;游戏;视频游戏;播放器;复
 msgid "No description"
 msgstr "没有描述"
 
-#: search-provider/platform-list.vala:9 src/platforms/platform-register.vala:93
+#: search-provider/platform-list.vala:9
+#: src/platforms/platform-register.vala:103
 msgid "Atari 2600"
 msgstr "雅达利 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:107
+#: src/platforms/platform-register.vala:117
 msgid "Atari 7800"
 msgstr "雅达利 7800"
 
@@ -59,55 +60,54 @@ msgstr "雅达利 7800"
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:5
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:67
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:131
-#: src/platforms/platform-register.vala:121
+#: src/platforms/platform-register.vala:131
 msgid "Atari Lynx"
 msgstr "雅达利 Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:425
+#: src/platforms/platform-register.vala:437
 msgid "Famicom Disk System"
 msgstr "红白机磁盘系统"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-controls.vala:5
 #: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:79
-#: src/platforms/game-boy/game-boy-properties.blp:27
+#: src/platforms/game-boy/game-boy-properties.blp:6
 #: src/platforms/game-boy/game-boy-screen-set.vala:11
-#: src/platforms/platform-register.vala:137
+#: src/platforms/platform-register.vala:147
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
-#: src/platforms/platform-register.vala:165
+#: src/platforms/platform-register.vala:176
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-gear/game-gear-controls.vala:5
-#: src/platforms/platform-register.vala:186
+#: src/platforms/platform-register.vala:197
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:16
 #: src/platforms/master-system/master-system-properties.blp:6
-#: src/platforms/platform-register.vala:201
+#: src/platforms/platform-register.vala:212
 msgid "Master System"
 msgstr "世嘉 Mark III"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:219
+#: src/platforms/platform-register.vala:230
 msgid "Sega Genesis"
 msgstr "世嘉 Genesis"
 
 #: search-provider/platform-list.vala:18
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
-#: src/platforms/platform-register.vala:234
+#: src/platforms/platform-register.vala:245
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -115,49 +115,49 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:254
+#: src/platforms/platform-register.vala:265
 msgid "Nintendo (NES)"
 msgstr "任天堂（NES）"
 
 #: search-provider/platform-list.vala:20
-#: src/platforms/platform-register.vala:272
+#: src/platforms/platform-register.vala:283
 msgid "Nintendo 64"
 msgstr "任天堂 64"
 
 #: search-provider/platform-list.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:90
-#: src/platforms/platform-register.vala:288
+#: src/platforms/platform-register.vala:299
 msgid "Nintendo DS"
 msgstr "任天堂 DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
-#: src/platforms/platform-register.vala:312
+#: src/platforms/platform-register.vala:323
 msgid "TurboGrafx-16"
 msgstr "PC Engine"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:438
+#: src/platforms/platform-register.vala:450
 msgid "TurboGrafx-CD"
 msgstr "CD-ROM²"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
 #: src/platforms/playstation/playstation-properties.blp:8
-#: src/platforms/platform-register.vala:327
+#: src/platforms/platform-register.vala:338
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/platform-register.vala:344
+#: src/platforms/platform-register.vala:355
 msgid "Sega Saturn"
 msgstr "世嘉土星"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:360
+#: src/platforms/platform-register.vala:371
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -166,18 +166,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:377
+#: src/platforms/platform-register.vala:388
 msgid "Super Nintendo (SNES)"
 msgstr "超级任天堂（SNES）"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:390
+#: src/platforms/platform-register.vala:402
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:404
+#: src/platforms/platform-register.vala:416
 msgid "WonderSwan"
 msgstr "神奇天鹅"
 
@@ -215,7 +215,7 @@ msgstr "游戏库"
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:42
-#: src/library/library-page.vala:779 src/library/library-page.vala:782
+#: src/library/library-page.vala:794 src/library/library-page.vala:797
 msgid "Back"
 msgstr "返回"
 
@@ -276,71 +276,71 @@ msgstr "键盘快捷键(_K)"
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:326
+#: src/display/display-page.vala:341
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "保存游戏失败：%s"
 
-#: src/display/display-page.vala:340
+#: src/display/display-page.vala:355
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:362 src/display/display-page.vala:641
-#, c-format
-msgid "Failed to load snapshot: %s"
-msgstr "加载快照失败：%s"
-
-#: src/display/display-page.vala:454
+#: src/display/display-page.vala:473
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "保存截图失败：%s"
 
-#: src/display/display-page.vala:528 src/display/display-page.vala:602
-#: src/standalone-window.vala:72 src/standalone-window.vala:79
-msgid "Unable to run the game"
-msgstr "无法运行游戏"
-
-#: src/display/display-page.vala:529
-msgid "No matching core found"
-msgstr "未找到匹配核心"
-
-#: src/display/display-page.vala:560 src/display/secondary-window.vala:177
-msgid "Game Crashed"
-msgstr "游戏已崩溃"
-
-#: src/display/display-page.vala:593
+#: src/display/display-page.vala:536
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:594
+#: src/display/display-page.vala:537
 #, c-format
 msgid "Install %s firmware to run the game"
 msgstr "安装 %s 固件以运行游戏"
 
-#: src/display/display-page.vala:596
+#: src/display/display-page.vala:539
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:603
+#: src/display/display-page.vala:545 src/display/display-page.vala:598
+#: src/standalone-window.vala:72 src/standalone-window.vala:79
+msgid "Unable to run the game"
+msgstr "无法运行游戏"
+
+#: src/display/display-page.vala:546
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:649
-msgid "Failed to reset the game"
-msgstr "重置游戏失败"
+#: src/display/display-page.vala:599
+msgid "No matching core found"
+msgstr "未找到匹配核心"
 
-#: src/display/display-page.vala:731 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:615
+msgid "Unable to stop core"
+msgstr "无法停止核心"
+
+#: src/display/display-page.vala:650 src/display/secondary-window.vala:177
+msgid "Game Crashed"
+msgstr "游戏已崩溃"
+
+#: src/display/display-page.vala:707
+#, c-format
+msgid "Failed to load snapshot: %s"
+msgstr "加载快照失败：%s"
+
+#: src/display/display-page.vala:782 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:733 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:784 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:757 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:808 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -348,30 +348,30 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:798
+#: src/display/display-page.vala:849
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/display-page.vala:969
+#: src/display/display-page.vala:1022
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:973
+#: src/display/display-page.vala:1026
 msgid "Click to View Controls"
 msgstr "点击以查看控制"
 
-#: src/display/display-page.vala:1001
+#: src/display/display-page.vala:1054
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "打开截图失败：%s"
 
-#: src/display/display-page.vala:1009
+#: src/display/display-page.vala:1062
 msgid "Screenshot saved"
 msgstr "截图已保存"
 
-#: src/display/display-page.vala:1010
+#: src/display/display-page.vala:1063
 msgid "Click to open"
 msgstr "点击以打开"
 
@@ -384,7 +384,6 @@ msgid "R_estart"
 msgstr "重启(_E)"
 
 #: src/display/overlay-menu/overlay-menu.blp:51
-#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:64
 msgid "_Save"
 msgstr "保存(_S)"
 
@@ -408,7 +407,7 @@ msgstr "随后可随时从菜单查看控制按键"
 
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-unknown.vala:15
-#: src/library/library-page.vala:775
+#: src/library/library-page.vala:790
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controls.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:32
@@ -428,7 +427,7 @@ msgstr "选择"
 msgid "Screenshots"
 msgstr "截图"
 
-#: src/firmware/firmware-manager.vala:99
+#: src/firmware/firmware-manager.vala:122
 msgid "Not a firmware"
 msgstr "不是固件"
 
@@ -940,7 +939,6 @@ msgid "Pointer"
 msgstr "指针"
 
 #: src/input/gamepad/gamepad-mapping-view.blp:8
-#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:34
 msgid "Name"
 msgstr "名称"
 
@@ -1062,9 +1060,7 @@ msgstr "移至回收站(_M)"
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:977
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:183
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:313
+#: src/library/library-page.blp:65 src/library/library-page.vala:992
 #: src/properties/properties-main-page.vala:55
 #: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:58
 #: src/widgets/progress-dialog.blp:23
@@ -1087,8 +1083,8 @@ msgstr "搜索游戏"
 msgid "Open Library Folder"
 msgstr "打开游戏库文件夹"
 
-#: src/library/library-page.blp:223 src/library/library-page.vala:611
-#: src/library/library-page.vala:641
+#: src/library/library-page.blp:223 src/library/library-page.vala:626
+#: src/library/library-page.vala:656
 msgid "No Games Found"
 msgstr "未找到游戏"
 
@@ -1100,117 +1096,114 @@ msgstr "尝试不同的搜索"
 msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:609
+#: src/library/library-page.vala:29 src/library/library-page.vala:624
 #: src/application.vala:183
 msgid "All Games"
 msgstr "所有游戏"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:619
+#: src/library/library-page.vala:33 src/library/library-page.vala:634
 msgid "Recently Played"
 msgstr "最近玩过"
 
-#: src/library/library-page.vala:37 src/library/library-page.vala:629
+#: src/library/library-page.vala:37 src/library/library-page.vala:644
 msgid "Starred"
 msgstr "收藏游戏"
 
-#: src/library/library-page.vala:76
+#: src/library/library-page.vala:87
 msgid "Firmware Missing"
 msgstr "缺少固件"
 
-#: src/library/library-page.vala:488 src/welcome/welcome-library-page.vala:91
+#: src/library/library-page.vala:503 src/welcome/welcome-library-page.vala:91
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "找到 %u 个游戏"
 
-#: src/library/library-page.vala:537 src/welcome/welcome-library-page.vala:83
+#: src/library/library-page.vala:552 src/welcome/welcome-library-page.vala:83
 msgid "Cancelling…"
 msgstr "正在取消…"
 
-#: src/library/library-page.vala:591
+#: src/library/library-page.vala:606
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "游戏文件扩展名：%s"
 
-#: src/library/library-page.vala:612 src/library/library-page.vala:642
+#: src/library/library-page.vala:627 src/library/library-page.vala:657
 msgid "Add some games to your library"
 msgstr "将一些游戏添加到您的游戏库"
 
-#: src/library/library-page.vala:621
+#: src/library/library-page.vala:636
 msgid "No Recent Games"
 msgstr "无最近游戏"
 
-#: src/library/library-page.vala:622
+#: src/library/library-page.vala:637
 msgid "Games will appear here if you play them"
 msgstr "您游玩过的游戏会出现在这里"
 
-#: src/library/library-page.vala:631
+#: src/library/library-page.vala:646
 msgid "No Starred Games"
 msgstr "无收藏游戏"
 
-#: src/library/library-page.vala:632
+#: src/library/library-page.vala:647
 msgid "Starred games will appear here"
 msgstr "已收藏的游戏会出现在这里"
 
-#: src/library/library-page.vala:781
+#: src/library/library-page.vala:796
 msgid "Run"
 msgstr "运行"
 
-#: src/library/library-page.vala:865
+#: src/library/library-page.vala:880
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "已从最近列表移除“%s”"
 
-#: src/library/library-page.vala:868
+#: src/library/library-page.vala:883
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "已将“%s”移至回收站"
 
-#: src/library/library-page.vala:871
+#: src/library/library-page.vala:886
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "已取消收藏“%s”"
 
-#: src/library/library-page.vala:879
+#: src/library/library-page.vala:894
 msgid "_Undo"
 msgstr "撤消(_U)"
 
-#: src/library/library-page.vala:890
+#: src/library/library-page.vala:905
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "已从最近列表移除 <span font_features='tnum=1'>%d</span> 个游戏"
 
-#: src/library/library-page.vala:897
+#: src/library/library-page.vala:912
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgstr[0] "已将 <span font_features='tnum=1'>%d</span> 个游戏移至回收站"
 
-#: src/library/library-page.vala:904
+#: src/library/library-page.vala:919
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] "已取消收藏 <span font_features='tnum=1'>%d</span> 个游戏"
 
-#: src/library/library-page.vala:958
+#: src/library/library-page.vala:973
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "移至回收站失败：%s"
 
-#: src/library/library-page.vala:973
+#: src/library/library-page.vala:988
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "删除“%s”吗？"
 
-#: src/library/library-page.vala:974
+#: src/library/library-page.vala:989
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr "此游戏无法移至回收站。是否将其永久删除？"
 
-#: src/library/library-page.vala:978
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:314
-#: src/platforms/game-boy/palette/game-boy-palette-row.blp:68
-#: src/snapshot/snapshot-row.blp:75
+#: src/library/library-page.vala:993 src/snapshot/snapshot-row.blp:75
 msgid "_Delete"
 msgstr "删除(_D)"
 
@@ -1460,14 +1453,11 @@ msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
-#: src/platforms/game-boy/palette/game-boy-palette-list.blp:38
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:83
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/game-boy/palette/game-boy-palette-list.blp:50
-#: src/platforms/game-boy/game-boy-properties.blp:44
+#: src/platforms/platform-register.vala:463
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1475,173 +1465,21 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:150
-msgid "Brown"
-msgstr "棕色"
-
-#. UP
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:151
-msgid "Blue"
-msgstr "蓝色"
-
-#. LEFT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:152
-msgid "Pale Yellow"
-msgstr "浅黄"
-
-#. DOWN
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:153
-msgid "Green"
-msgstr "绿色"
-
-#. RIGHT
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:154
-msgid "Red"
-msgstr "红色"
-
-#. UP_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:155
-msgid "Dark Blue"
-msgstr "深蓝"
-
-#. LEFT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:156
-msgid "Orange"
-msgstr "橙色"
-
-#. DOWN_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:157
-msgid "Dark Green"
-msgstr "深绿"
-
-#. RIGHT_A
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:158
-msgid "Dark Brown"
-msgstr "深棕"
-
-#. UP_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:159
-msgid "Gray"
-msgstr "灰色"
-
-#. LEFT_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:160
-msgid "Yellow"
-msgstr "黄色"
-
-#. DOWN_B
-#: src/platforms/game-boy/palette/game-boy-gbc-palette.vala:161
-msgid "Reverse"
-msgstr "反向"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:41
-msgid "Background"
-msgstr "背景"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:46
-msgid "Sprite Colors"
-msgstr "精灵颜色"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:51
-msgid "Layer 1"
-msgstr "图层 1"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:56
-msgid "Layer 2"
-msgstr "图层 2"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.blp:83
-msgid "_Enter SGB Password…"
-msgstr "输入 SGB 密码(_E)…"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:16
-#, c-format
-msgid "Color %u"
-msgstr "颜色 %u"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:62
-msgid "New Palette"
-msgstr "新建色板"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:83
-msgid "Edit Palette"
-msgstr "编辑色板"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:83
-#: src/platforms/game-boy/palette/game-boy-palette-list.blp:73
-msgid "Add Palette"
-msgstr "添加色板"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:184
-msgid "_Enter"
-msgstr "确定(_E)"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:192
-msgid "Password"
-msgstr "密码"
-
-#: src/platforms/game-boy/palette/game-boy-palette-editor.vala:218
-msgid "Invalid password"
-msgstr "无效密码"
-
-#: src/platforms/game-boy/palette/game-boy-palette-list.blp:5
-msgid "Palette"
-msgstr "色板"
-
-#: src/platforms/game-boy/palette/game-boy-palette-list.blp:62
-msgid "Custom"
-msgstr "自定义"
-
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:91
-#, c-format
-msgid "Super Game Boy (%d-%c)"
-msgstr "Super Game Boy (%d-%c)"
-
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:99
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:110
-#, c-format
-msgid "%s (Default)"
-msgstr "%s（默认）"
-
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:271
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:274
-#, c-format
-msgid "%s (Copy)"
-msgstr "%s（副本）"
-
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:309
-#, c-format
-msgid "Delete “%s”?"
-msgstr "删除“%s”吗？"
-
-#: src/platforms/game-boy/palette/game-boy-palette-list.vala:310
-msgid "Deleted palettes cannot be restored"
-msgstr "已删除的色板无法恢复"
-
-#: src/platforms/game-boy/palette/game-boy-palette-row.blp:57
-msgid "_Edit"
-msgstr "编辑(_E)"
-
-#: src/platforms/game-boy/palette/game-boy-palette-row.blp:63
-msgid "_Duplicate"
-msgstr "再制(_D)"
-
-#: src/platforms/game-boy/game-boy-properties.blp:10
+#: src/platforms/game-boy/game-boy-properties.blp:9
 msgid "Model"
 msgstr "型号"
 
-#: src/platforms/game-boy/game-boy-properties.blp:14
+#: src/platforms/game-boy/game-boy-properties.blp:29
 #: src/platforms/master-system/master-system-properties.blp:15
 msgid "Requires restart"
 msgstr "需要重启"
 
-#: src/platforms/game-boy/game-boy-properties.blp:30
-msgid "_Palette"
-msgstr "色板(_P)"
-
-#: src/platforms/game-boy/game-boy-properties.blp:47
-msgid "_Enable Border"
-msgstr "启用边框(_E)"
+#. Translators: the %s will be either "Super Game Boy ROM"
+#. or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
+#: src/platforms/game-boy/game-boy-properties.vala:114
+#, c-format
+msgid "Requires %s"
+msgstr "需要 %s"
 
 #: src/platforms/game-boy/game-boy-screen-set.vala:15
 msgid "Game Boy Light"
@@ -2067,6 +1905,14 @@ msgstr "右扳机"
 msgid "SG-1000 Joystick"
 msgstr "SG-1000 摇杆"
 
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:6
+msgid "Super Game Boy ROM"
+msgstr "Super Game Boy ROM"
+
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:33
+msgid "Super Game Boy 2 ROM"
+msgstr "Super Game Boy 2 ROM"
+
 #: src/platforms/super-nes/super-nes-controls.vala:7
 msgid "Super NES Controller"
 msgstr "超级任天堂控制器"
@@ -2173,7 +2019,7 @@ msgstr "旋转为竖向"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:262
+#: src/platforms/platform-register.vala:273
 msgid "nes"
 msgstr "famicom"
 
@@ -2343,15 +2189,15 @@ msgstr "已安装"
 msgid "Missing"
 msgstr "缺失"
 
-#: src/preferences/preferences-firmware-page.vala:105
+#: src/preferences/preferences-firmware-page.vala:106
 msgid "Select Firmware"
 msgstr "选择固件"
 
-#: src/preferences/preferences-firmware-page.vala:128
+#: src/preferences/preferences-firmware-page.vala:129
 msgid "Replaced existing firmware"
 msgstr "替换现有固件"
 
-#: src/preferences/preferences-firmware-page.vala:131
+#: src/preferences/preferences-firmware-page.vala:132
 #, c-format
 msgid "Error installing: %s"
 msgstr "安装出错：%s"
@@ -2588,12 +2434,12 @@ msgstr "保存快照以开始"
 msgid "_New Snapshot"
 msgstr "新建快照(_N)"
 
-#: src/snapshot/snapshot-manager.vala:209 src/snapshot/snapshot-row.vala:94
+#: src/snapshot/snapshot-manager.vala:231 src/snapshot/snapshot-row.vala:94
 msgid "Autosave"
 msgstr "自动保存"
 
-#: src/snapshot/snapshot-manager.vala:227
-#: src/snapshot/snapshot-manager.vala:259
+#: src/snapshot/snapshot-manager.vala:249
+#: src/snapshot/snapshot-manager.vala:281
 #, c-format
 msgid "New Snapshot %s"
 msgstr "新建快照 %s"
@@ -2627,38 +2473,46 @@ msgstr "此快照是用旧版本核心创建的"
 msgid "This snapshot was created with different firmware"
 msgstr "此快照是用不同固件创建的"
 
-#: src/snapshot/snapshot-row.vala:122
+#: src/snapshot/snapshot-row.vala:120
+msgid "This snapshot was created with firmware that is missing"
+msgstr "此快照是用缺失的固件创建的"
+
+#: src/snapshot/snapshot-row.vala:125
 msgid "Different core"
 msgstr "不同核心"
 
-#: src/snapshot/snapshot-row.vala:124
+#: src/snapshot/snapshot-row.vala:127
 msgid "Older core version"
 msgstr "旧版本核心"
 
-#: src/snapshot/snapshot-row.vala:126
+#: src/snapshot/snapshot-row.vala:129
 msgid "Different firmware"
 msgstr "不同固件"
 
-#: src/snapshot/snapshot-row.vala:130
+#: src/snapshot/snapshot-row.vala:131
+msgid "Missing firmware"
+msgstr "缺少固件"
+
+#: src/snapshot/snapshot-row.vala:135
 msgid "This snapshot is incompatible:"
 msgstr "不兼容此快照："
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:159
+#: src/snapshot/snapshot-row.vala:164
 #, no-c-format
 msgid "%X"
 msgstr "%-H:%M:%S"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:165
+#: src/snapshot/snapshot-row.vala:170
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "昨天 %-H:%M:%S"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:171
+#: src/snapshot/snapshot-row.vala:176
 #, no-c-format
 msgid "%a %X"
 msgstr "%A %-H:%M:%S"
@@ -2666,7 +2520,7 @@ msgstr "%A %-H:%M:%S"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:178
+#: src/snapshot/snapshot-row.vala:183
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-m月%-e日 %-H:%M:%S"
@@ -2674,7 +2528,7 @@ msgstr "%-m月%-e日 %-H:%M:%S"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:185
+#: src/snapshot/snapshot-row.vala:190
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%Y年%-m月%-e日 %-H:%M:%S"
@@ -2884,6 +2738,119 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Failed to reset the game"
+#~ msgstr "重置游戏失败"
+
+#~ msgid "Brown"
+#~ msgstr "棕色"
+
+#~ msgid "Blue"
+#~ msgstr "蓝色"
+
+#~ msgid "Pale Yellow"
+#~ msgstr "浅黄"
+
+#~ msgid "Green"
+#~ msgstr "绿色"
+
+#~ msgid "Red"
+#~ msgstr "红色"
+
+#~ msgid "Dark Blue"
+#~ msgstr "深蓝"
+
+#~ msgid "Orange"
+#~ msgstr "橙色"
+
+#~ msgid "Dark Green"
+#~ msgstr "深绿"
+
+#~ msgid "Dark Brown"
+#~ msgstr "深棕"
+
+#~ msgid "Gray"
+#~ msgstr "灰色"
+
+#~ msgid "Yellow"
+#~ msgstr "黄色"
+
+#~ msgid "Reverse"
+#~ msgstr "反向"
+
+#~ msgid "Background"
+#~ msgstr "背景"
+
+#~ msgid "Sprite Colors"
+#~ msgstr "精灵颜色"
+
+#~ msgid "Layer 1"
+#~ msgstr "图层 1"
+
+#~ msgid "Layer 2"
+#~ msgstr "图层 2"
+
+#~ msgid "_Enter SGB Password…"
+#~ msgstr "输入 SGB 密码(_E)…"
+
+#, c-format
+#~ msgid "Color %u"
+#~ msgstr "颜色 %u"
+
+#~ msgid "New Palette"
+#~ msgstr "新建色板"
+
+#~ msgid "Edit Palette"
+#~ msgstr "编辑色板"
+
+#~ msgid "Add Palette"
+#~ msgstr "添加色板"
+
+#~ msgid "_Enter"
+#~ msgstr "确定(_E)"
+
+#~ msgid "Password"
+#~ msgstr "密码"
+
+#~ msgid "Invalid password"
+#~ msgstr "无效密码"
+
+#~ msgid "Palette"
+#~ msgstr "色板"
+
+#~ msgid "Custom"
+#~ msgstr "自定义"
+
+#, c-format
+#~ msgid "Super Game Boy (%d-%c)"
+#~ msgstr "Super Game Boy (%d-%c)"
+
+#, c-format
+#~ msgid "%s (Default)"
+#~ msgstr "%s（默认）"
+
+#, c-format
+#~ msgid "%s (Copy)"
+#~ msgstr "%s（副本）"
+
+#, c-format
+#~ msgid "Delete “%s”?"
+#~ msgstr "删除“%s”吗？"
+
+#~ msgid "Deleted palettes cannot be restored"
+#~ msgstr "已删除的色板无法恢复"
+
+#~ msgid "_Edit"
+#~ msgstr "编辑(_E)"
+
+#~ msgid "_Duplicate"
+#~ msgstr "再制(_D)"
+
+#~ msgid "_Palette"
+#~ msgstr "色板(_P)"
+
+#~ msgid "_Enable Border"
+#~ msgstr "启用边框(_E)"
 
 #~ msgid "Grayscale"
 #~ msgstr "灰度"
