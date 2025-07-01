@@ -8,6 +8,15 @@ fi
 
 pushd cores
 
+if [ ! -d 'blastem-highscore' ]; then
+  git clone https://github.com/highscore-emu/blastem-highscore
+  cd blastem-highscore
+  git remote add upstream hg::https://www.retrodev.com/repos/blastem
+  git fetch upstream
+  git gc --aggressive
+  cd ..
+fi
+
 if [ ! -d 'bsnes-old' ]; then
   git clone https://github.com/highscore-emu/bsnes bsnes-old
   cd bsnes-old

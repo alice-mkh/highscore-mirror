@@ -8,25 +8,37 @@ variables:
   FLATPAK_MODULE: 'highscore'
   APP_ID: 'app.drey.Highscore.Devel'
   BUNDLE: 'app.drey.Highscore.Devel.flatpak'
+  APP_ID_GENPLUSGX: 'app.drey.Highscore.Devel.Core.GenesisPlusGX'
+  BUNDLE_GENPLUSGX: 'app.drey.Highscore.Devel.Core.GenesisPlusGX.flatpak'
+
+.flatpak-base:
+  after_script:
+    - flatpak build-bundle repo "${BUNDLE_GENPLUSGX}" --runtime --runtime-repo="${RUNTIME_REPO:-$NIGHTLY_REPO}" "${APP_ID_GENPLUSGX}" ${BRANCH}
+  artifacts:
+    name: 'Flatpak artifacts'
+    when: 'always'
+    paths:
+      - $BUNDLE
+      - $BUNDLE_GENPLUSGX
+      - 'repo.tar'
+      - '.flatpak-builder/build/**/_flatpak_build/meson-logs/'
+      - '.flatpak-builder/build/**/_flatpak_build/meson-dist/'
+      - 'public-dist'
+    reports:
+      junit: ".flatpak-builder/build/${FLATPAK_MODULE}*/_flatpak_build/meson-logs/testlog*.junit.xml"
+    expire_in: 14 days
 
 flatpak:
-  extends: '.flatpak'
+  extends:
+    - '.flatpak'
+    - '.flatpak-base'
   stage: test
 
 flatpak-aarch64:
-  extends: '.flatpak@aarch64'
+  extends:
+    - '.flatpak@aarch64'
+    - '.flatpak-base'
   stage: test
-  allow_failure: true
-  only:
-    - main
-
-flatpak-aarch64-manual:
-  extends: '.flatpak@aarch64'
-  stage: test
-  allow_failure: true
-  when: manual
-  except:
-    - main
 
 vala-lint:
   image: "valalang/lint:latest"

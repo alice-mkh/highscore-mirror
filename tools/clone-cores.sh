@@ -8,15 +8,6 @@ fi
 
 pushd cores
 
-if [ ! -d 'blastem-highscore' ]; then
-  git clone https://github.com/highscore-emu/blastem-highscore
-  cd blastem-highscore
-  git remote add upstream hg::https://www.retrodev.com/repos/blastem
-  git fetch upstream
-  git gc --aggressive
-  cd ..
-fi
-
 if [ ! -d 'bsnes' ]; then
   git clone https://gitlab.com/highscore-emu/bsnes.git
   cd bsnes
@@ -29,6 +20,14 @@ if [ ! -d 'Gearsystem' ]; then
   git clone https://github.com/highscore-emu/Gearsystem
   cd Gearsystem
   git remote add upstream https://github.com/drhelius/Gearsystem
+  git fetch upstream
+  cd ..
+fi
+
+if [ ! -d 'Genesis-Plus-GX' ]; then
+  git clone https://github.com/highscore-emu/Genesis-Plus-GX
+  cd Genesis-Plus-GX
+  git remote add upstream github.com/ekeeke/Genesis-Plus-GX
   git fetch upstream
   cd ..
 fi

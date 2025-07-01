@@ -20,9 +20,9 @@ Install dependencies:
 ```sh
 sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
     intltool bison rgbds nasm ccache "pkgconfig(gee-0.8)" "pkgconfig(sqlite3)" \
-    "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" "pkgconfig(libpcap)" \
-    "pkgconfig(epoxy)" "pkgconfig(libfeedback-0.0)" "pkgconfig(sdl2)" \
-    "pkgconfig(libarchive") desktop-file-utils
+    "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" "pkgconfig(flac)" \
+    "pkgconfig(vorbisfile)" "pkgconfig(epoxy)" "pkgconfig(libfeedback-0.0)" \
+    "pkgconfig(sdl2)" "pkgconfig(libarchive") desktop-file-utils
 ```
 
 Switch to a directory you'll use for the dependencies.
@@ -169,25 +169,6 @@ Below are incremental build steps, as well as notes for individual cores.
 
 ## Stable cores
 
-### BlastEm
-
-Incremental build + install (run from `highscore` subdir):
-
-```sh
-ninja -C build && sudo ninja -C build install
-```
-
-Notes: BlastEm's upstream repository uses hg instead of git, so the fork has a
-mirror for its main branch. When syncing, make sure to push the `master` branch
-as well.
-
-BlastEm can optionally use new experiment CPU core. It's always using the new
-core on non-x86 architectures such as aarch64, but on x86_64 it can be enabled
-using the `-Dnew_core=true` build option.
-
-The old and new core have incompatible savestates and use different state
-versions because of that.
-
 ### bsnes JG
 
 Incremental build + install (run from `highscore` subdir):
@@ -199,6 +180,14 @@ ninja -C build && sudo ninja -C build install
 ### Gearsystem
 
 Incremental build + install (run from `platforms/highscore` subdir):
+
+```sh
+ninja -C build && sudo ninja -C build install
+```
+
+### Genesis Plus GX
+
+Incremental build + install (run from `highscore` subdir):
 
 ```sh
 ninja -C build && sudo ninja -C build install
@@ -299,6 +288,25 @@ ninja -C build && sudo ninja -C build install
 
 ## Extra cores
 
+### BlastEm
+
+Incremental build + install (run from `highscore` subdir):
+
+```sh
+ninja -C build && sudo ninja -C build install
+```
+
+Notes: BlastEm's upstream repository uses hg instead of git, so the fork has a
+mirror for its main branch. When syncing, make sure to push the `master` branch
+as well.
+
+BlastEm can optionally use new experiment CPU core. It's always using the new
+core on non-x86 architectures such as aarch64, but on x86_64 it can be enabled
+using the `-Dnew_core=true` build option.
+
+The old and new core have incompatible savestates and use different state
+versions because of that.
+
 ### bsnes (old)
 
 Incremental build + install (run from `bsnes` subdir):
@@ -374,16 +382,16 @@ When running in toolbox, use the `gsettings` CLI:
 gsettings set app.drey.Highscore.platform:/app/drey/Highscore/platform/(platform ID)/ preferred-core (core name)
 ```
 
-For example, to use melonDS instead of DeSmuME for Nintendo DS:
+For example, to use BlastEm instead of Genesis Plus GX for Mega Drive:
 
 ```sh
-gsettings set app.drey.Highscore.platform:/app/drey/Highscore/platform/nintendo-ds/ preferred-core melonds
+gsettings set app.drey.Highscore.platform:/app/drey/Highscore/platform/mega-drive/ preferred-core blastem
 ```
 
 To reset to default:
 
 ```sh
-gsettings reset app.drey.Highscore.platform:/app/drey/Highscore/platform/nintendo-ds/ preferred-core
+gsettings reset app.drey.Highscore.platform:/app/drey/Highscore/platform/mega-drive/ preferred-core
 ```
 
 For Flatpak, edit `~/.var/app/app.drey.Highscore.Devel/config/glib-2.0/settings/keyfile`:

@@ -6,15 +6,6 @@ fi
 
 pushd cores
 
-echo 'Syncing blastem...'
-cd blastem-highscore
-git checkout master
-git pull upstream master
-git checkout highscore
-git merge master
-cd ..
-echo
-
 echo 'Syncing bsnes...'
 cd bsnes
 git checkout master
@@ -26,6 +17,15 @@ echo
 
 echo 'Syncing Gearsystem...'
 cd Gearsystem
+git checkout master
+git pull upstream master
+git checkout highscore
+git merge master
+cd ..
+echo
+
+echo 'Syncing Genesis Plus GX...'
+cd Genesis-Plus-GX
 git checkout master
 git pull upstream master
 git checkout highscore

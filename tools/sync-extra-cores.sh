@@ -6,6 +6,15 @@ fi
 
 pushd cores
 
+echo 'Syncing blastem...'
+cd blastem-highscore
+git checkout master
+git pull upstream master
+git checkout highscore
+git merge master
+cd ..
+echo
+
 echo 'Syncing bsnes (old)...'
 cd bsnes-old
 git checkout master

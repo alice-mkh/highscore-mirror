@@ -1,0 +1,28 @@
+{
+    "name" : "genesis-plus-gx",
+    "buildsystem" : "meson",
+    "subdir" : "highscore",
+    "config-opts": [
+        "--optimization=2",
+        "-Dcore_install_dir=."
+    ],
+    "build-options" : {
+        "prefix" : "/app/lib/highscore/cores/extensions/GenesisPlusGX"
+    },
+    "post-install" : [
+        "install -Dm644 -t /app/lib/highscore/cores/extensions/GenesisPlusGX/share/metainfo ../../app.drey.Highscore.Devel.Core.GenesisPlusGX.metainfo.xml",
+        "appstreamcli compose --components=app.drey.Highscore.Devel.Core.GenesisPlusGX --prefix=/ --origin=app.drey.Highscore.Devel.Core.GenesisPlusGX --result-root=/app/lib/highscore/cores/extensions/GenesisPlusGX --data-dir=/app/lib/highscore/cores/extensions/GenesisPlusGX/share/app-info/xmls /app/lib/highscore/cores/extensions/GenesisPlusGX"
+    ],
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://github.com/highscore-emu/Genesis-Plus-GX",
+            "branch" : "highscore"
+        },
+        {
+            "type" : "file",
+            "path" : "genesis-plus-gx.metainfo.xml",
+            "dest-filename" : "app.drey.Highscore.Devel.Core.GenesisPlusGX.metainfo.xml"
+        }
+    ]
+}

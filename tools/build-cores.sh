@@ -6,14 +6,6 @@ fi
 
 pushd cores
 
-echo "Building blastem..."
-pushd blastem-highscore/highscore
-meson setup build --prefix=/usr --optimization=2
-ninja -C build
-sudo ninja -C build install
-popd
-echo
-
 echo "Building bsnes JG..."
 pushd bsnes/highscore
 meson setup build --prefix=/usr --optimization=2
@@ -24,6 +16,14 @@ echo
 
 echo "Building Gearsystem..."
 pushd Gearsystem/platforms/highscore
+meson setup build --prefix=/usr --optimization=2
+ninja -C build
+sudo ninja -C build install
+popd
+echo
+
+echo "Building Genesis Plus GX..."
+pushd Genesis-Plus-GX/highscore
 meson setup build --prefix=/usr --optimization=2
 ninja -C build
 sudo ninja -C build install
