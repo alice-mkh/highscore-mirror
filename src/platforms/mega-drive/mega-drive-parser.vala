@@ -18,6 +18,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
 
     private string serial;
     private string devices;
+    private string fingerprint;
 
     public Parser (Platform platform, File file) {
         base (platform, file);
@@ -97,9 +98,25 @@ public class Highscore.MegaDrive.Parser : GameParser {
         }
 
         devices = device_builder.free_and_steal ();
+
+        fingerprint = Fingerprint.get_uid (file, platform.id);
+
+        var checksum = fingerprint.replace ("mega-drive-", "");
+
+        var mcd_platform = PlatformRegister.get_register ().get_platform ("mega-cd");
+        var list = FirmwareManager.get_instance ().get_list_for_platform (mcd_platform);
+
+        // Mega-CD ROMs are valid MD ROMs, but we should skip them
+        if (list.matches (checksum, null))
+            return false;
+
         parser_debug ("Found metadata: serial '%s', devices '%s'", serial, devices);
 
         return true;
+    }
+
+    public override string get_media_uid () throws Error {
+        return fingerprint;
     }
 
     public override GameMetadata? get_metadata () throws Error {
