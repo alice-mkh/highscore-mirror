@@ -24,22 +24,30 @@ public class Highscore.MegaCd.Parser : GameParser {
         var context = Object.new (typeof (Mirage.Context)) as Mirage.Context;
         var disc = context.load_image ({ file.get_path () });
 
-        if (disc.get_medium_type () != CD)
+        if (disc.get_medium_type () != CD) {
+            parser_debug ("Not a CD, discarding");
             return false;
+        }
 
-        if (disc.get_number_of_tracks () < 1)
+        if (disc.get_number_of_tracks () < 1) {
+            parser_debug ("Game must have at least 1 track, discarding");
             return false;
+        }
 
         var track = disc.get_track_by_index (0);
-        if (track.get_sector_type () != MODE1)
+        if (track.get_sector_type () != MODE1) {
+            parser_debug ("Track 1 is not Mode 1, discarding");
             return false;
+        }
 
         var parser = new ISO9660.Parser (track);
         uint8[] system_area = parser.get_system_area ();
 
         var hw_id = ISO9660.sanitize_string ((char[]) &system_area[0], 16);
-        if (hw_id != "SEGADISCSYSTEM")
+        if (hw_id != "SEGADISCSYSTEM") {
+            parser_debug ("Wrong hardware ID, discarding");
             return false;
+        }
 
         var system_str = ISO9660.sanitize_string ((char[]) &system_area[OFFSET], 15);
         if (system_str != "SEGA MEGA DRIVE" &&
@@ -47,6 +55,7 @@ public class Highscore.MegaCd.Parser : GameParser {
             system_str != " SEGA MEGA DRIV" &&
             system_str != "SEGA_SEGA_CD" &&
             system_str != "SEGA are Regist") {
+            parser_debug ("Wrong magic string, discarding");
             return false;
         }
 
@@ -69,6 +78,11 @@ public class Highscore.MegaCd.Parser : GameParser {
 
         data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
         checksum = CdUtils.get_disc_checksum (disc);
+
+        parser_debug (
+            "Found metadata: serial '%s', devices '%s'",
+            serial, devices
+        );
 
         return true;
     }

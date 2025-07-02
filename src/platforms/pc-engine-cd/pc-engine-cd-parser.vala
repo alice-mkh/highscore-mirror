@@ -27,7 +27,7 @@ public class Highscore.PcEngineCd.Parser : GameParser {
 
         var track = disc.get_track_by_index (1);
         if (track.get_sector_type () != MODE1) {
-            parser_debug ("Track 1 is not Mode 1, discarding");
+            parser_debug ("Track 2 is not Mode 1, discarding");
             return false;
         }
 
