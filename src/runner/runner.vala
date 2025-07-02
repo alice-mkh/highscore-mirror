@@ -482,11 +482,7 @@ public class Highscore.Runner : Object {
         if (platform_metadata != null)
             yield delegate.save_state (platform_metadata);
 
-        Firmware[] firmware = {};
-        var manager = FirmwareManager.get_instance ();
-        var list = manager.get_list_for_platform (platform);
-        if (list != null)
-            firmware = yield list.get_used_firmware (this);
+        var firmware = yield get_used_firmware ();
 
         snapshot.save_metadata (
             new DateTime.now (),
@@ -503,6 +499,15 @@ public class Highscore.Runner : Object {
             firmware,
             platform_metadata
         );
+    }
+
+    public async Firmware[] get_used_firmware () throws Error {
+        var manager = FirmwareManager.get_instance ();
+        var list = manager.get_list_for_platform (platform);
+        if (list == null)
+            return {};
+
+        return yield list.get_used_firmware (this);
     }
 
     public double get_aspect_ratio () requires (running) {

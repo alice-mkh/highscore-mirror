@@ -532,9 +532,34 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         var remote = DBusError.get_remote_error (e);
 
         if (remote == "org.gnome.gitlab.alicem.libhighscore.Error.MissingBIOS") {
+            Firmware[] firmware = {};
+
+            try {
+                firmware = yield runner.get_used_firmware ();
+            } catch (Error error) {
+                critical ("Failed to get used firmware: %s", error.message);
+                firmware = {};
+            }
+
+            assert (firmware.length > 0);
+
+            string description;
+
+            if (firmware.length == 1) {
+                description = _("Install %s to run the game").printf (firmware[0].name);
+            } else {
+                string[] names = {};
+
+                foreach (var f in firmware)
+                    names += f.name;
+
+                var joined = string.joinv (", ", names);
+                description = _("Install the following firmware to run the game: %s").printf (joined);
+            }
+
             error_page.show_error (
                 _("Missing Firmware"),
-                _("Install %s firmware to run the game").printf (runner.platform.name),
+                description,
                 "preferences-firmware-symbolic",
                 _("Install _Firmware"),
                 "game.install-firmware"
