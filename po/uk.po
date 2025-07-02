@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-06-25 02:11+0000\n"
-"PO-Revision-Date: 2025-06-25 10:57+0300\n"
+"POT-Creation-Date: 2025-07-02 01:41+0000\n"
+"PO-Revision-Date: 2025-07-02 13:50+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -140,7 +140,7 @@ msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:450
+#: src/platforms/platform-register.vala:463
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
@@ -276,77 +276,78 @@ msgstr "_Клавіатурні скорочення"
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
 
-#: src/display/display-page.vala:340
+#: src/display/display-page.vala:341
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Не вдалося зберегти гру: %s"
 
-#: src/display/display-page.vala:354
+#: src/display/display-page.vala:355
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
-#: src/display/display-page.vala:469
+#: src/display/display-page.vala:473
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
 
-#: src/display/display-page.vala:556
-msgid "Missing Firmware"
-msgstr "Немає мікропрограми"
+#: src/display/display-page.vala:549
+#, c-format
+#| msgid "Install %s firmware to run the game"
+msgid "Install %s to run the game"
+msgstr "Встановіть %s, щоб почати гру"
 
 #: src/display/display-page.vala:557
 #, c-format
-msgid "Install %s firmware to run the game"
-msgstr "Встановіть мікропрограму %s, щоб почати гру"
+#| msgid "Install %s firmware to run the game"
+msgid "Install the following firmware to run the game: %s"
+msgstr "Встановіть цю мікропрограму для запуску гри: %s"
 
-#: src/display/display-page.vala:559
+#: src/display/display-page.vala:561
+msgid "Missing Firmware"
+msgstr "Немає мікропрограми"
+
+#: src/display/display-page.vala:564
 msgid "Install _Firmware"
 msgstr "Встановити _мікропрограму"
 
-#: src/display/display-page.vala:565 src/display/display-page.vala:621
+#: src/display/display-page.vala:570 src/display/display-page.vala:623
 #: src/standalone-window.vala:72 src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:566
+#: src/display/display-page.vala:571
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:622 src/display/display-page.vala:654
+#: src/display/display-page.vala:624
 msgid "No matching core found"
 msgstr "Не знайдено відповідного ядра"
 
-#: src/display/display-page.vala:638
-#| msgid "Unable to run the game"
+#: src/display/display-page.vala:640
 msgid "Unable to stop core"
 msgstr "Не вдалося зупинити ядро"
 
-#: src/display/display-page.vala:653
-#| msgid "Unable to run the game"
-msgid "Unable to switch core"
-msgstr "Не вдалося перемкнути ядро"
-
-#: src/display/display-page.vala:684 src/display/secondary-window.vala:177
+#: src/display/display-page.vala:675 src/display/secondary-window.vala:177
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:741
+#: src/display/display-page.vala:732
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:816 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:807 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:818 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:809 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:842 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:833 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -354,30 +355,30 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:883
+#: src/display/display-page.vala:874
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1056
+#: src/display/display-page.vala:1047
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1060
+#: src/display/display-page.vala:1051
 msgid "Click to View Controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1088
+#: src/display/display-page.vala:1079
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1096
+#: src/display/display-page.vala:1087
 msgid "Screenshot saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1097
+#: src/display/display-page.vala:1088
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
@@ -1405,6 +1406,10 @@ msgstr "Пауза"
 msgid "Reset"
 msgstr "Скинути"
 
+#: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:6
+msgid "Lynx boot ROM"
+msgstr "ROM завантаження Lynx"
+
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:10
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:74
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:138
@@ -1461,6 +1466,11 @@ msgstr "Параметр 1"
 msgid "Option 2"
 msgstr "Параметр 2"
 
+#: src/platforms/fds/fds-firmware-list.vala:6
+#| msgid "Famicom Disk System"
+msgid "Famicom Disk System BIOS"
+msgstr "BIOS Системного диска Famicom"
+
 #: src/platforms/fds/fds-runner-delegate.vala:43
 #: src/platforms/fds/fds-runner-delegate.vala:64
 #, c-format
@@ -1482,7 +1492,7 @@ msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/platform-register.vala:463
+#: src/platforms/platform-register.vala:476
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1503,7 +1513,6 @@ msgstr "Потребує перезапуску"
 #. or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
 #: src/platforms/game-boy/game-boy-properties.vala:114
 #, c-format
-#| msgid "Requires restart"
 msgid "Requires %s"
 msgstr "Потребує %s"
 
@@ -1570,6 +1579,18 @@ msgstr "Світловий пістолет"
 #: src/platforms/master-system/master-system-properties.blp:9
 msgid "FM Audio"
 msgstr "FM-звук"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:5
+msgid "Sega CD BIOS (US)"
+msgstr "Sega CD BIOS (США)"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:71
+msgid "Mega-CD BIOS (Japan)"
+msgstr "Mega-CD BIOS (Японія)"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:143
+msgid "Mega-CD BIOS (Europe)"
+msgstr "Mega-CD BIOS (Європа)"
 
 #: src/platforms/mega-drive/mega-drive-controls.vala:20
 #: src/platforms/mega-drive/mega-drive-controls.vala:82
@@ -1819,6 +1840,10 @@ msgstr "Кнопка VI"
 msgid "Use 6 Button Controller"
 msgstr "Використовувати 6-кнопковий контролер"
 
+#: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:6
+msgid "System Card 3 ROM"
+msgstr "System Card 3 ROM"
+
 #: src/platforms/playstation/playstation-controls.vala:7
 msgid "PlayStation Controller"
 msgstr "Контролер PlayStation"
@@ -1884,6 +1909,20 @@ msgstr "Кнопка L3"
 msgid "R3 Button"
 msgstr "Кнопка R3"
 
+#: src/platforms/playstation/playstation-firmware-list.vala:6
+#| msgid "PlayStation"
+msgid "PlayStation BIOS (Japan)"
+msgstr "PlayStation BIOS (Японія)"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:54
+msgid "PlayStation BIOS (North America)"
+msgstr "PlayStation BIOS (Північна Америка)"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:97
+#| msgid "PlayStation Controller"
+msgid "PlayStation BIOS (Europe)"
+msgstr "PlayStation BIOS (Європа)"
+
 #: src/platforms/playstation/playstation-properties.blp:11
 msgid "Analog Mode"
 msgstr "Аналоговий режим"
@@ -1927,17 +1966,24 @@ msgstr "Лівий перемикач"
 msgid "Right Trigger"
 msgstr "Правий перемикач"
 
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:6
+#| msgid "Sega Saturn"
+msgid "Sega Saturn BIOS (Japan)"
+msgstr "Sega Saturn BIOS (Японія)"
+
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:28
+msgid "Sega Saturn BIOS (International)"
+msgstr "Sega Saturn BIOS (Міжнародний)"
+
 #: src/platforms/sg-1000/sg-1000-controls.vala:7
 msgid "SG-1000 Joystick"
 msgstr "Джойстик SG-1000"
 
 #: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:6
-#| msgid "Super Game Boy 2"
 msgid "Super Game Boy ROM"
 msgstr "Super Game Boy ROM"
 
 #: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:33
-#| msgid "Super Game Boy 2"
 msgid "Super Game Boy 2 ROM"
 msgstr "Super Game Boy 2 ROM"
 
@@ -2050,6 +2096,11 @@ msgstr "Обертати до книжкової"
 #: src/platforms/platform-register.vala:273
 msgid "nes"
 msgstr "nes"
+
+#. translators: known as "Mega-CD" in most of the world
+#: src/platforms/platform-register.vala:450
+msgid "Sega CD"
+msgstr "Sega CD"
 
 #: src/preferences/preferences-backup-restore-page.blp:11
 #: src/snapshot/snapshot-list.blp:20
@@ -2508,7 +2559,6 @@ msgid "This snapshot was created with different firmware"
 msgstr "Цей знімок було створено за допомогою іншої мікропрограми"
 
 #: src/snapshot/snapshot-row.vala:120
-#| msgid "This snapshot was created with different firmware"
 msgid "This snapshot was created with firmware that is missing"
 msgstr "Цей знімок було створено за допомогою мікропрограми, якої у нас немає"
 
@@ -2525,7 +2575,6 @@ msgid "Different firmware"
 msgstr "Інша мікропрограма"
 
 #: src/snapshot/snapshot-row.vala:131
-#| msgid "Missing Firmware"
 msgid "Missing firmware"
 msgstr "Немає мікропрограми"
 
@@ -2772,6 +2821,10 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~| msgid "Unable to run the game"
+#~ msgid "Unable to switch core"
+#~ msgstr "Не вдалося перемкнути ядро"
 
 #~ msgid "Failed to reset the game"
 #~ msgstr "Не вдалося скинути гру"
@@ -3564,9 +3617,6 @@ msgstr "Додано гру"
 
 #~ msgid "Controller Expansion"
 #~ msgstr "Розширення контролера"
-
-#~ msgid "Sega CD"
-#~ msgstr "Sega CD"
 
 #~ msgid "Sega CD 32X"
 #~ msgstr "Sega CD 32X"
