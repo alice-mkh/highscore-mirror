@@ -55,7 +55,7 @@ src/platforms/atari-2600/atari-2600-controls.vala
 src/platforms/atari-2600/atari-2600-switch-menu.blp
 src/platforms/atari-7800/atari-7800-controls.vala
 src/platforms/atari-7800/atari-7800-switch-menu.blp
-src/platforms/atari-lynx/atari-firmware-list.vala
+src/platforms/atari-lynx/atari-lynx-firmware-list.vala
 src/platforms/atari-lynx/atari-lynx-controls.vala
 src/platforms/fds/fds-firmware-list.vala
 src/platforms/fds/fds-runner-delegate.vala
