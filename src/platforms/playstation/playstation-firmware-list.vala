@@ -3,7 +3,7 @@
 
 public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
     construct {
-        var jp_firmware = new Firmware ("jp", "BIOS (Japan)");
+        var jp_firmware = new Firmware ("jp", _("PlayStation BIOS (Japan)"));
 
         jp_firmware.filename = "psx_bios_jp.bin";
 
@@ -51,7 +51,7 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (jp_firmware);
 
-        var us_firmware = new Firmware ("us", "BIOS (North America)");
+        var us_firmware = new Firmware ("us", _("PlayStation BIOS (North America)"));
 
         us_firmware.filename = "psx_bios_us.bin";
 
@@ -94,7 +94,7 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (us_firmware);
 
-        var eu_firmware = new Firmware ("eu", "BIOS (Europe)");
+        var eu_firmware = new Firmware ("eu", _("PlayStation BIOS (Europe)"));
 
         eu_firmware.filename = "psx_bios_eu.bin";
 

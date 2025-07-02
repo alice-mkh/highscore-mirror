@@ -55,7 +55,9 @@ src/platforms/atari-2600/atari-2600-controls.vala
 src/platforms/atari-2600/atari-2600-switch-menu.blp
 src/platforms/atari-7800/atari-7800-controls.vala
 src/platforms/atari-7800/atari-7800-switch-menu.blp
+src/platforms/atari-lynx/atari-firmware-list.vala
 src/platforms/atari-lynx/atari-lynx-controls.vala
+src/platforms/fds/fds-firmware-list.vala
 src/platforms/fds/fds-runner-delegate.vala
 src/platforms/game-boy/game-boy-controls.vala
 src/platforms/game-boy/game-boy-model.vala
@@ -68,6 +70,7 @@ src/platforms/game-gear/game-gear-controls.vala
 src/platforms/master-system/master-system-controls.vala
 src/platforms/master-system/master-system-properties.blp
 src/platforms/master-system/master-system-runner-delegate.vala
+src/platforms/mega-cd/mega-cd-firmware-list.vala
 src/platforms/mega-drive/mega-drive-controls.vala
 src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala
 src/platforms/nes/nes-controls.vala
@@ -82,11 +85,14 @@ src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala
 src/platforms/nintendo-ds/nintendo-ds-screen-set.vala
 src/platforms/pc-engine/pc-engine-controls.vala
 src/platforms/pc-engine/pc-engine-properties.blp
+src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala
 src/platforms/playstation/playstation-controls.vala
+src/platforms/playstation/playstation-firmware-list.vala
 src/platforms/playstation/playstation-properties.blp
 src/platforms/playstation/playstation-properties.vala
 src/platforms/playstation/playstation-runner-delegate.vala
 src/platforms/sega-saturn/sega-saturn-controls.vala
+src/platforms/sega-saturn/sega-saturn-firmware-list.vala
 src/platforms/sega-saturn/sega-saturn-runner-delegate.vala
 src/platforms/sg-1000/sg-1000-controls.vala
 src/platforms/sg-1000/sg-1000-runner-delegate.vala

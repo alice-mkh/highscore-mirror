@@ -3,7 +3,7 @@
 
 public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
     construct {
-        var jp_firmware = new Firmware ("jp", "BIOS (Japan)");
+        var jp_firmware = new Firmware ("jp", _("Sega Saturn BIOS (Japan)"));
 
         jp_firmware.filename = "saturn_bios_jp.bin";
 
@@ -25,7 +25,7 @@ public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (jp_firmware);
 
-        var us_eu_firmware = new Firmware ("us-eu", "BIOS (North America/Europe)");
+        var us_eu_firmware = new Firmware ("us-eu", _("Sega Saturn BIOS (International)"));
 
         us_eu_firmware.filename = "saturn_bios_us_eu.bin";
 

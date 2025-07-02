@@ -2,7 +2,7 @@
 
 public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
     construct {
-        var us_firmware = new Firmware ("us", "Sega CD BIOS (US)");
+        var us_firmware = new Firmware ("us", _("Sega CD BIOS (US)"));
 
         us_firmware.filename = "bios_CD_U.bin";
 
@@ -68,7 +68,7 @@ public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (us_firmware);
 
-        var jp_firmware = new Firmware ("jp", "Mega-CD BIOS (Japan)");
+        var jp_firmware = new Firmware ("jp", _("Mega-CD BIOS (Japan)"));
 
         jp_firmware.filename = "bios_CD_J.bin";
 
@@ -140,7 +140,7 @@ public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (jp_firmware);
 
-        var eu_firmware = new Firmware ("eu", "Mega-CD BIOS (Europe)");
+        var eu_firmware = new Firmware ("eu", _("Mega-CD BIOS (Europe)"));
 
         eu_firmware.filename = "bios_CD_E.bin";
 

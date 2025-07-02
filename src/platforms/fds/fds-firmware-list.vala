@@ -3,7 +3,7 @@
 
 public class Highscore.Fds.FirmwareList : Highscore.FirmwareList {
     construct {
-        var firmware = new Firmware ("fds", "BIOS");
+        var firmware = new Firmware ("fds", _("Famicom Disk System BIOS"));
 
         firmware.filename = "disksys.rom";
 
