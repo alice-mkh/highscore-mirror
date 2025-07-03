@@ -67,6 +67,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
 
         if (!check_magic (magic_buffer)) {
             parser_debug ("Missing header");
+            fingerprint = Fingerprint.get_uid (file, platform.id);
             serial = "";
             devices = "";
             return true;
@@ -106,7 +107,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
         var mcd_platform = PlatformRegister.get_register ().get_platform ("mega-cd");
         var list = FirmwareManager.get_instance ().get_list_for_platform (mcd_platform);
 
-        // Mega-CD ROMs are valid MD ROMs, but we should skip them
+        // Mega-CD BIOS are valid MD ROMs, but we should skip them
         if (list.matches (checksum, null))
             return false;
 
