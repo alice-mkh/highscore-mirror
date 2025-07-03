@@ -34,7 +34,7 @@ template $HighscorePreferencesDialog: Adw.Dialog {
       };
 
       content: Adw.NavigationPage {
-        title: bind stack.pages as <Adw.ViewStackPages>.selected-page as <Adw.ViewStackPage>.title;
+        title: bind stack.pages as <Adw.ViewStackPages>.selected-page.title;
 
         child: Adw.ViewStack stack {
           notify::visible-child => $stack_page_changed_cb();
