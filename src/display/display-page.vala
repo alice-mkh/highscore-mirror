@@ -312,13 +312,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         var platform = game.get_effective_platform ();
         var core = CoreRegister.get_register ().get_core_for_platform (platform);
 
-        if (core != null && core != runner.core) {
+        if (core != runner.core) {
             yield switch_core (core, platform, null);
         } else {
             try {
                 yield runner.reset (true);
             } catch (Error e) {
-                print ("it is here\n");
                 yield show_error_page (e);
                 return;
             }
@@ -618,22 +617,13 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             core = CoreRegister.get_register ().get_core_for_platform (platform);
         }
 
-        if (core == null) {
-            error_page.show_error (
-                _("Unable to run the game"),
-                _("No matching core found")
-            );
-            set_page ("error");
-            return;
-        }
-
         if (load_state)
             view.show_snapshot (snapshot);
 
         yield start_runner (core, platform, snapshot, load_state, true);
     }
 
-    private async void switch_core (Core core, Platform platform, Snapshot? initial_snapshot) {
+    private async void switch_core (Core? core, Platform platform, Snapshot? initial_snapshot) {
         try {
             yield runner.stop ();
         } catch (Error e) {
@@ -654,12 +644,21 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private async void start_runner (
-        Core core,
+        Core? core,
         Platform platform,
         Snapshot? snapshot,
         bool load_state,
         bool first_time
     ) {
+        if (core == null) {
+            error_page.show_error (
+                _("Unable to run the game"),
+                _("No matching core found")
+            );
+            set_page ("error");
+            return;
+        }
+
         var runner = new Runner (core, platform, game, snapshot, load_state);
         runner.stopped.connect (error => {
             uninhibit (LOGOUT);
