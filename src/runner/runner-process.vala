@@ -118,19 +118,23 @@ public class Highscore.RunnerProcess : Object {
             "/app/drey/Highscore/Runner/"
         );
 
-        var base_platform = platform.get_base_platform ();
-        if (base_platform != UNKNOWN && base_platform != platform) {
+        var last_platform = platform;
+        while (true) {
+            var base_platform = last_platform.get_base_platform ();
+            if (base_platform == last_platform)
+                break;
+
             platform_proxies[base_platform] = yield create_platform_proxy (
                 base_platform,
                 connection,
                 "/app/drey/Highscore/Runner/"
             );
+
+            last_platform = base_platform;
         }
 
         var guest_platform = platform.get_guest_platform ();
-        if (guest_platform != UNKNOWN &&
-            guest_platform != platform &&
-            guest_platform != base_platform) {
+        if (guest_platform != UNKNOWN && !(guest_platform in platform_proxies)) {
             platform_proxies[guest_platform] = yield create_platform_proxy (
                 guest_platform,
                 connection,

@@ -7,7 +7,7 @@ public class Highscore.PlayStation.Properties : PlatformProperties {
     private Settings settings;
 
     construct {
-        settings = new GameSettings (game).get_platform ();
+        settings = new GameSettings (game).get_platform ("playstation");
         settings.bind ("dualshock-analog", this, "dualshock-analog", DEFAULT);
 
         var metadata = game.metadata as Metadata;

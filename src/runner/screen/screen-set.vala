@@ -59,8 +59,15 @@ public abstract class Highscore.ScreenSet : Object {
 
         var type = platform.screen_set_type;
 
-        if (type == Type.NONE && platform.parent != null)
-            type = platform.parent.screen_set_type;
+        if (type == Type.NONE) {
+            var parents = platform.get_parents ();
+            foreach (var parent in parents) {
+                if (parent.screen_set_type != Type.NONE) {
+                    type = parent.screen_set_type;
+                    break;
+                }
+            }
+        }
 
         if (type == Type.NONE)
             type = typeof (ScreenSet);

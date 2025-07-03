@@ -14,8 +14,15 @@ public interface Highscore.GameMetadata : Object {
     public static GameMetadata? create (Platform platform) {
         var type = platform.metadata_type;
 
-        if (type == Type.NONE && platform.parent != null)
-            type = platform.parent.metadata_type;
+        if (type == Type.NONE) {
+            var parents = platform.get_parents ();
+            foreach (var parent in parents) {
+                if (parent.metadata_type != Type.NONE) {
+                    type = parent.metadata_type;
+                    break;
+                }
+            }
+        }
 
         if (type == Type.NONE)
             return null;

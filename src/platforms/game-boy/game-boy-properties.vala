@@ -14,7 +14,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
     private FirmwareList firmware_list;
 
     construct {
-        settings = new GameSettings (game).get_platform ();
+        settings = new GameSettings (game).get_platform ("game-boy");
 
         if (settings.get_user_value ("model") == null) {
             var metadata = game.metadata as Metadata;

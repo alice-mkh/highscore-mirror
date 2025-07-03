@@ -94,6 +94,26 @@ public class Highscore.Platform : Object {
         return extensions;
     }
 
+    public Platform[] get_parents () {
+        Platform[] ret = {};
+
+        var p = this;
+        while (p.parent != null) {
+            p = p.parent;
+            ret += p;
+        }
+
+        return ret;
+    }
+
+    public Platform get_first_parent () {
+        var p = this;
+        while (p.parent != null)
+            p = p.parent;
+
+        return p;
+    }
+
     public Settings get_settings () {
         return new Settings (@"app.drey.Highscore.platforms.$id");
     }

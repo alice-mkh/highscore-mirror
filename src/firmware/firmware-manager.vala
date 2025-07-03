@@ -51,9 +51,12 @@ public class Highscore.FirmwareManager : Object {
             return platform_to_list[platform];
 
         if (include_parent) {
-            var parent = platform.parent;
-            if (parent != null && parent in platform_to_list)
-                return platform_to_list[parent];
+            var parents = platform.get_parents ();
+
+            foreach (var parent in parents) {
+                if (parent in platform_to_list)
+                    return platform_to_list[parent];
+            }
         }
 
         return null;

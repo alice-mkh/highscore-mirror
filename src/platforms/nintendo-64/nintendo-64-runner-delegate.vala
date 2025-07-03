@@ -39,7 +39,7 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
 
         manager.controller_changed.connect (controller_changed_cb);
 
-        settings = new GameSettings (runner.game).get_platform ();
+        settings = new GameSettings (runner.game).get_platform ("nintendo-64");
 
         var metadata = runner.game.metadata as Metadata;
 

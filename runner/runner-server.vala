@@ -50,23 +50,31 @@ public class Highscore.RunnerServer : Object {
     internal void register_platform (DBusConnection connection) throws Error {
         var platform = runner.core.platform;
 
+        Hs.Platform[] registered_platforms = {};
+
         register_platform_server (
             runner, platform, connection,
             "/app/drey/Highscore/Runner/"
         );
+        registered_platforms += platform;
 
-        var base_platform = platform.get_base_platform ();
-        if (base_platform != platform) {
+        var last_platform = platform;
+        while (true) {
+            var base_platform = last_platform.get_base_platform ();
+            if (base_platform == last_platform)
+                break;
+
             register_platform_server (
                 runner, base_platform, connection,
                 "/app/drey/Highscore/Runner/"
             );
+
+            registered_platforms += base_platform;
+            last_platform = base_platform;
         }
 
         var guest_platform = platform.get_guest_platform ();
-        if (guest_platform != UNKNOWN &&
-            guest_platform != platform &&
-            guest_platform != base_platform) {
+        if (guest_platform != UNKNOWN && !(guest_platform in registered_platforms)) {
             register_platform_server (
                 runner, guest_platform, connection,
                 "/app/drey/Highscore/Runner/"

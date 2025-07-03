@@ -23,8 +23,15 @@ public class Highscore.PlatformControls : Object {
     public static PlatformControls create (Platform platform) {
         var type = platform.controls_type;
 
-        if (type == Type.NONE && platform.parent != null)
-            type = platform.parent.controls_type;
+        if (type == Type.NONE) {
+            var parents = platform.get_parents ();
+            foreach (var parent in parents) {
+                if (parent.controls_type != Type.NONE) {
+                    type = parent.controls_type;
+                    break;
+                }
+            }
+        }
 
         if (type == Type.NONE)
             type = typeof (PlatformControls);

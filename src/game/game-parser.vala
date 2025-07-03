@@ -107,8 +107,15 @@ public class Highscore.GameParser : Object {
     public static GameParser create (Platform platform, File file) {
         var type = platform.parser_type;
 
-        if (type == Type.NONE && platform.parent != null)
-            type = platform.parent.parser_type;
+        if (type == Type.NONE) {
+            var parents = platform.get_parents ();
+            foreach (var parent in parents) {
+                if (parent.parser_type != Type.NONE) {
+                    type = parent.parser_type;
+                    break;
+                }
+            }
+        }
 
         if (type == Type.NONE)
             type = typeof (GameParser);

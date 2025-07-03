@@ -7,8 +7,15 @@ public abstract class Highscore.SnapshotPlatformMetadata : Object {
     public static SnapshotPlatformMetadata? create (Game game) {
         var type = game.platform.snapshot_metadata_type;
 
-        if (type == Type.NONE && game.platform.parent != null)
-            type = game.platform.parent.snapshot_metadata_type;
+        if (type == Type.NONE) {
+            var parents = game.platform.get_parents ();
+            foreach (var parent in parents) {
+                if (parent.snapshot_metadata_type != Type.NONE) {
+                    type = parent.snapshot_metadata_type;
+                    break;
+                }
+            }
+        }
 
         if (type == Type.NONE)
             return null;

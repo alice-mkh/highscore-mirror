@@ -8,7 +8,7 @@ public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
     construct {
         var metadata = runner.game.metadata as Metadata;
 
-        settings = new GameSettings (runner.game).get_platform ();
+        settings = new GameSettings (runner.game).get_platform ("wonderswan");
 
         if (settings.get_user_value ("rotated") == null)
             settings.set_boolean ("rotated", metadata.vertical);

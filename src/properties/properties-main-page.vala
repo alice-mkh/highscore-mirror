@@ -171,8 +171,15 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
         var platform = game.platform;
         var type = platform.properties_type;
 
-        if (type == Type.NONE && platform.parent != null)
-            type = platform.parent.properties_type;
+        if (type == Type.NONE) {
+            var parents = platform.get_parents ();
+            foreach (var parent in parents) {
+                if (parent.properties_type != Type.NONE) {
+                    type = parent.properties_type;
+                    break;
+                }
+            }
+        }
 
         if (type == Type.NONE)
             return null;

@@ -1040,9 +1040,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
         }
 
-        var base_platform = runner.platform;
-        while (base_platform.parent != null)
-            base_platform = base_platform.parent;
+        var base_platform = runner.platform.get_first_parent ();
 
         var title = _("%s").printf (controller.name);
         var popup = new NotificationPopup (

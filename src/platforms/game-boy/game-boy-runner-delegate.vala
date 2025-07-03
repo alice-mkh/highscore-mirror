@@ -7,7 +7,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
 
     construct {
-        settings = new GameSettings (runner.game).get_platform ();
+        settings = new GameSettings (runner.game).get_platform ("game-boy");
 
         if (settings.get_user_value ("model") == null) {
             var metadata = runner.game.metadata as Metadata;
@@ -53,8 +53,6 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
     private async void reset_model () throws Error {
         var proxy = runner.get_platform_proxy (GAME_BOY) as Proxy;
-
-        var settings = new GameSettings (runner.game).get_platform ();
         bool model_set = settings.get_user_value ("model") != null;
 
         if (model_set) {

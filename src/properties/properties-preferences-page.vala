@@ -68,8 +68,16 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         game_settings.notify["color-correction"].connect (update);
 
         var categories = game.platform.filter_categories;
-        if (categories == 0 && game.platform.parent != null)
-            categories = game.platform.parent.filter_categories;
+
+        if (categories == 0) {
+            var parents = game.platform.get_parents ();
+            foreach (var parent in parents) {
+                if (categories != 0)
+                    break;
+
+                categories = parent.filter_categories;
+            }
+        }
 
         if (categories == CONSOLE) {
             console_video_group.title = _("Video");

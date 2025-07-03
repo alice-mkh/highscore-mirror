@@ -10,7 +10,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings settings;
 
     construct {
-        settings = new GameSettings (runner.game).get_platform ();
+        settings = new GameSettings (runner.game).get_platform ("playstation");
 
         var metadata = runner.game.metadata as Metadata;
 

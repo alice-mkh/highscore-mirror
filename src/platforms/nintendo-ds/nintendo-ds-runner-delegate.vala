@@ -31,7 +31,7 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
 
         var game_settings = new GameSettings (runner.game);
 
-        settings = game_settings.get_platform ();
+        settings = game_settings.get_platform ("nintendo-ds");
 
         LayoutMode.bind_settings (
             settings, "layout-mode", this, "layout-mode", DEFAULT
