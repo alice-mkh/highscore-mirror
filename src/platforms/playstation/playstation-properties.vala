@@ -23,9 +23,6 @@ public class Highscore.PlayStation.Properties : PlatformProperties {
         if (is_digital && (is_dualshock || is_analog)) {
             visible = true;
 
-            if (settings.get_user_value ("analog-mode") == null)
-                settings.set_enum ("analog-mode", AnalogMode.AUTO);
-
             AnalogMode.bind_settings (settings, "analog-mode", this, "analog-mode", DEFAULT);
             notify["analog-mode"].connect (update);
             update ();

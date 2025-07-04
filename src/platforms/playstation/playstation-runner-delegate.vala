@@ -28,9 +28,6 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         });
 
         AnalogMode.bind_settings (settings, "analog-mode", this, "analog-mode", DEFAULT);
-
-        if (settings.get_user_value ("analog-mode") == null)
-            settings.set_enum ("analog-mode", AnalogMode.AUTO);
     }
 
     ~RunnerDelegate () {
