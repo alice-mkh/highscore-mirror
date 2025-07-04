@@ -260,6 +260,7 @@ highscore_sources = [
 
   'platforms/super-game-boy/super-game-boy-firmware-list.vala',
   'platforms/super-game-boy/super-game-boy-proxy.vala',
+  'platforms/super-game-boy/super-game-boy-runner-delegate.vala',
 
   'platforms/super-nes/super-nes-controls.vala',
   'platforms/super-nes/super-nes-parser.vala',

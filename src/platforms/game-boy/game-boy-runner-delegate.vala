@@ -4,7 +4,6 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     public Hs.GameBoyModel model { get; private set; }
 
     private Settings settings;
-    private uint n_players;
 
     construct {
         settings = new GameSettings (runner.game).get_platform ("game-boy");
@@ -16,20 +15,11 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         }
 
         runner.set_rumble_enabled (0, true);
-
-        n_players = 1;
     }
 
     public override async void before_load () throws Error {
         if (!runner.load_on_startup)
             yield reset_model ();
-    }
-
-    public override async void after_load () throws Error {
-        if (runner.platform.platform == SUPER_GAME_BOY) {
-            var snes_proxy = runner.get_platform_proxy (SUPER_NES) as SuperNes.Proxy;
-            n_players = yield snes_proxy.get_players ();
-        }
     }
 
     public override async void before_reset (bool hard) throws Error {
@@ -64,9 +54,5 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         }
 
         yield proxy.set_model (model);
-    }
-
-    public override uint get_n_players () {
-        return n_players;
     }
 }

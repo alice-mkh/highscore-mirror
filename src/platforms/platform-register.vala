@@ -507,7 +507,7 @@ private class Highscore.PlatformRegister : Object {
         platform.metadata_type = gb_platform.metadata_type;
         platform.parser_type = gb_platform.parser_type;
         platform.firmware_list_type = typeof (SuperGameBoy.FirmwareList);
-        platform.runner_delegate_type = gb_platform.runner_delegate_type;
+        platform.runner_delegate_type = typeof (SuperGameBoy.RunnerDelegate);
         platform.snapshot_metadata_type = gb_platform.snapshot_metadata_type;
         platform.set_get_effective_platform_func (gb_platform.get_effective_platform_func);
         platform.filter_categories = CONSOLE;
