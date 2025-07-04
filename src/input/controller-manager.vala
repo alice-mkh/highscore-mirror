@@ -309,4 +309,22 @@ public class Highscore.ControllerManager : Object {
 
         return -1;
     }
+
+    public bool get_prefers_analog_sticks (uint player) {
+        var type = get_controller_type (player);
+
+        switch (type) {
+            case NONE:
+            case KEYBOARD:
+                return false;
+            case TOUCHSCREEN:
+                return true;
+            case GAMEPAD:
+                var pad = get_gamepad (player);
+                assert (pad != null);
+                return pad.gamepad_type.has_sticks;
+            default:
+                assert_not_reached ();
+        }
+    }
 }

@@ -130,31 +130,13 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
             yield try_update_controller_for_player (player);
     }
 
-    private bool player_has_analog_sticks (uint player) {
-        var manager = ControllerManager.get_instance ();
-
-        var type = manager.get_controller_type (player);
-
-        switch (type) {
-            case NONE:
-            case KEYBOARD:
-                return false;
-            case TOUCHSCREEN:
-                return true;
-            case GAMEPAD:
-                var pad = manager.get_gamepad (player);
-                assert (pad != null);
-                return pad.gamepad_type.has_sticks;
-            default:
-                assert_not_reached ();
-        }
-    }
-
     private async void update_controller_for_player (uint player) throws Error {
         var proxy = runner.get_platform_proxy (PLAYSTATION) as Proxy;
         bool is_digital = DIGITAL in controller_flags;
         bool is_analog = ANALOG in controller_flags;
         bool is_dualshock = DUALSHOCK in controller_flags;
+
+        var manager = ControllerManager.get_instance ();
 
         if (is_digital && (is_dualshock || is_analog)) {
             // User-configurable
@@ -166,7 +148,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
                     ds_mode[player] = ANALOG;
                     break;
                 case AUTO:
-                    if (player_has_analog_sticks (player))
+                    if (manager.get_prefers_analog_sticks (player))
                         ds_mode[player] = ANALOG;
                     else
                         ds_mode[player] = DIGITAL;
