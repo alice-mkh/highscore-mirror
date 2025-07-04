@@ -79,6 +79,15 @@ git merge master
 cd ..
 echo
 
+echo 'Syncing PicoDrive...'
+cd picodrive
+git checkout master
+git pull upstream master
+git checkout highscore
+git merge master
+cd ..
+echo
+
 echo 'Syncing ProSystem...'
 cd prosystem
 git checkout master

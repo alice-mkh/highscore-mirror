@@ -76,6 +76,14 @@ sudo ninja -C build install
 popd
 echo
 
+echo "Building PicoDrive..."
+pushd picodrive/platform/highscore
+meson setup build --prefix=/usr --optimization=2
+ninja -C build
+sudo ninja -C build install
+popd
+echo
+
 echo "Building Prosystem JG..."
 pushd prosystem/highscore
 meson setup build --prefix=/usr --optimization=2

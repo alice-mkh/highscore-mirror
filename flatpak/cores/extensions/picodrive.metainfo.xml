@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>app.drey.Highscore.Devel.Core.PicoDrive</id>
+  <extends>app.drey.Highscore.Devel</extends>
+  <name>Genesis Plus GX</name>
+  <summary>Sega 32X emulator</summary>
+  <description>
+    <p>Required to run Sega 32X games in Highscore.</p>
+  </description>
+  <url type="homepage">https://notaz.gp2x.de/pico.php</url>
+  <project_license>LicenseRef-MAME=https://github.com/highscore-emu/picodrive/blob/highscore/COPYING</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <update_contact>alicem@gnome.org</update_contact>
+</component>

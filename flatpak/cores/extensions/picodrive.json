@@ -1,0 +1,28 @@
+{
+    "name" : "picodrive",
+    "buildsystem" : "meson",
+    "subdir" : "platform/highscore",
+    "config-opts": [
+        "--optimization=2",
+        "-Dcore_install_dir=."
+    ],
+    "build-options" : {
+        "prefix" : "/app/lib/highscore/cores/extensions/PicoDrive"
+    },
+    "post-install" : [
+        "install -Dm644 -t /app/lib/highscore/cores/extensions/PicoDrive/share/metainfo ../../../app.drey.Highscore.Devel.Core.PicoDrive.metainfo.xml",
+        "appstreamcli compose --components=app.drey.Highscore.Devel.Core.PicoDrive --prefix=/ --origin=app.drey.Highscore.Devel.Core.PicoDrive --result-root=/app/lib/highscore/cores/extensions/PicoDrive --data-dir=/app/lib/highscore/cores/extensions/PicoDrive/share/app-info/xmls /app/lib/highscore/cores/extensions/PicoDrive"
+    ],
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://github.com/highscore-emu/picodrive",
+            "branch" : "highscore"
+        },
+        {
+            "type" : "file",
+            "path" : "picodrive.metainfo.xml",
+            "dest-filename" : "app.drey.Highscore.Devel.Core.PicoDrive.metainfo.xml"
+        }
+    ]
+}

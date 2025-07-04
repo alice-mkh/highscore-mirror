@@ -35,6 +35,11 @@
             "directory" : "lib/highscore/cores/extensions/GenesisPlusGX",
             "version" : "master",
             "bundle" : true
+        },
+        "app.drey.Highscore.Devel.Core.PicoDrive" : {
+            "directory" : "lib/highscore/cores/extensions/PicoDrive",
+            "version" : "master",
+            "bundle" : true
         }
     },
     "cleanup" : [
@@ -69,6 +74,7 @@
         "cores/sameboy.json",
         "cores/stella.json",
         "cores/extensions/genesis-plus-gx.json",
+        "cores/extensions/picodrive.json",
         "blueprint.json",
         {
             "name" : "highscore",

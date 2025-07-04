@@ -262,6 +262,14 @@ Incremental build + install (run from `highscore` subdir):
 ninja -C build && sudo ninja -C build install
 ```
 
+### PicoDrive
+
+Incremental build + install (run from `platform/highscore` subdir):
+
+```sh
+ninja -C build && sudo ninja -C build install
+```
+
 ### ProSystem JG
 
 Incremental build + install (run from `highscore` subdir):

@@ -10,16 +10,20 @@ variables:
   BUNDLE: 'app.drey.Highscore.Devel.flatpak'
   APP_ID_GENPLUSGX: 'app.drey.Highscore.Devel.Core.GenesisPlusGX'
   BUNDLE_GENPLUSGX: 'app.drey.Highscore.Devel.Core.GenesisPlusGX.flatpak'
+  APP_ID_PICODRIVE: 'app.drey.Highscore.Devel.Core.PicoDrive'
+  BUNDLE_PICODRIVE: 'app.drey.Highscore.Devel.Core.PicoDrive.flatpak'
 
 .flatpak-base:
   after_script:
     - flatpak build-bundle repo "${BUNDLE_GENPLUSGX}" --runtime --runtime-repo="${RUNTIME_REPO:-$NIGHTLY_REPO}" "${APP_ID_GENPLUSGX}" ${BRANCH}
+    - flatpak build-bundle repo "${BUNDLE_PICODRIVE}" --runtime --runtime-repo="${RUNTIME_REPO:-$NIGHTLY_REPO}" "${APP_ID_PICODRIVE}" ${BRANCH}
   artifacts:
     name: 'Flatpak artifacts'
     when: 'always'
     paths:
       - $BUNDLE
       - $BUNDLE_GENPLUSGX
+      - $BUNDLE_PICODRIVE
       - 'repo.tar'
       - '.flatpak-builder/build/**/_flatpak_build/meson-logs/'
       - '.flatpak-builder/build/**/_flatpak_build/meson-dist/'

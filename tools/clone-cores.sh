@@ -67,6 +67,14 @@ if [ ! -d 'nestopia' ]; then
   cd ..
 fi
 
+if [ ! -d 'picodrive' ]; then
+  git clone https://gitlab.com/highscore-emu/picodrive.git
+  cd picodrive
+  git remote add upstream https://github.com/irixxxx/picodrive.git
+  git fetch upstream
+  cd ..
+fi
+
 if [ ! -d 'prosystem' ]; then
   git clone https://gitlab.com/highscore-emu/prosystem.git
   cd prosystem
