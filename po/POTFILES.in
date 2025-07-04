@@ -92,7 +92,7 @@ src/platforms/playstation/playstation-firmware-list.vala
 src/platforms/playstation/playstation-properties.blp
 src/platforms/playstation/playstation-properties.vala
 src/platforms/playstation/playstation-runner-delegate.vala
-src/platforms/sega-saturn/sega-saturn-analog-mode.valala
+src/platforms/sega-saturn/sega-saturn-analog-mode.vala
 src/platforms/sega-saturn/sega-saturn-controls.vala
 src/platforms/sega-saturn/sega-saturn-firmware-list.vala
 src/platforms/sega-saturn/sega-saturn-properties.blp
