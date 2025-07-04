@@ -243,10 +243,12 @@ highscore_sources = [
   'platforms/playstation/playstation-runner-delegate.vala',
   'platforms/playstation/playstation-screen-set.vala',
 
+  'platforms/sega-saturn/sega-saturn-analog-mode.vala',
   'platforms/sega-saturn/sega-saturn-controls.vala',
   'platforms/sega-saturn/sega-saturn-firmware-list.vala',
   'platforms/sega-saturn/sega-saturn-metadata.vala',
   'platforms/sega-saturn/sega-saturn-parser.vala',
+  'platforms/sega-saturn/sega-saturn-properties.vala',
   'platforms/sega-saturn/sega-saturn-proxy.vala',
   'platforms/sega-saturn/sega-saturn-runner-delegate.vala',
   'platforms/sega-saturn/sega-saturn-screen-set.vala',
@@ -437,6 +439,8 @@ highscore_blueprints = [
   'platforms/pc-engine/pc-engine-properties.blp',
 
   'platforms/playstation/playstation-properties.blp',
+
+  'platforms/sega-saturn/sega-saturn-properties.blp',
 
   'platforms/virtual-boy/virtual-boy-overlay-menu.blp',
   'platforms/virtual-boy/virtual-boy-stereo-switcher.blp',

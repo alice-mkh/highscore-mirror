@@ -207,6 +207,7 @@
     <file>platforms/nintendo-ds/nintendo-ds.glsl</file>
     <file preprocess="xml-stripblanks">platforms/pc-engine/pc-engine-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/playstation/playstation-properties.ui</file>
+    <file preprocess="xml-stripblanks">platforms/sega-saturn/sega-saturn-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-overlay-menu.ui</file>
     <file preprocess="xml-stripblanks">platforms/virtual-boy/virtual-boy-stereo-switcher.ui</file>
     <file>platforms/virtual-boy/virtual-boy.glsl</file>

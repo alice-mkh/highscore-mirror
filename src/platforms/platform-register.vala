@@ -360,6 +360,7 @@ private class Highscore.PlatformRegister : Object {
         platform.firmware_list_type = typeof (SegaSaturn.FirmwareList);
         platform.metadata_type = typeof (SegaSaturn.Metadata);
         platform.parser_type = typeof (SegaSaturn.Parser);
+        platform.properties_type = typeof (SegaSaturn.Properties);
         platform.runner_delegate_type = typeof (SegaSaturn.RunnerDelegate);
         platform.screen_set_type = typeof (SegaSaturn.ScreenSet);
         platform.filter_categories = CONSOLE;

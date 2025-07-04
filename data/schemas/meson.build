@@ -13,6 +13,7 @@ platform_schemas = [
   'nintendo-ds',
   'pc-engine',
   'playstation',
+  'sega-saturn',
   'virtual-boy',
   'wonderswan',
 ]
