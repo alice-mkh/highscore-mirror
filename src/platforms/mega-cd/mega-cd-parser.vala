@@ -12,6 +12,7 @@ public class Highscore.MegaCd.Parser : GameParser {
 
     private string serial;
     private string devices;
+    private bool requires_32x;
 
     private string[] data_paths;
     private string checksum;
@@ -54,10 +55,13 @@ public class Highscore.MegaCd.Parser : GameParser {
             system_str != "SEGA GENESIS" &&
             system_str != " SEGA MEGA DRIV" &&
             system_str != "SEGA_SEGA_CD" &&
-            system_str != "SEGA are Regist") {
+            system_str != "SEGA are Regist" &&
+            system_str != "SEGA 32X") {
             parser_debug ("Wrong magic string, discarding");
             return false;
         }
+
+        requires_32x = system_str == "SEGA 32X";
 
         serial = ISO9660.sanitize_string (
             (char[]) &system_area[SERIAL_OFFSET], (int) SERIAL_LENGTH
@@ -113,6 +117,6 @@ public class Highscore.MegaCd.Parser : GameParser {
     }
 
     public override GameMetadata? get_metadata () throws Error {
-        return new MegaDrive.Metadata (serial, devices);
+        return new Metadata (serial, devices, requires_32x);
     }
 }

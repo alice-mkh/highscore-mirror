@@ -8,21 +8,21 @@ public class Highscore.MegaDrive.Metadata : Object, GameMetadata {
         Object (serial: serial, devices: devices);
     }
 
-    protected VariantType serialize_type () {
+    protected virtual VariantType serialize_type () {
         return new VariantType.tuple ({
             VariantType.BYTESTRING,
             VariantType.BYTESTRING
         });
     }
 
-    protected Variant serialize () {
+    protected virtual Variant serialize () {
         return new Variant.tuple ({
             new Variant.bytestring (serial),
             new Variant.bytestring (devices),
         });
     }
 
-    protected void deserialize (Variant variant) {
+    protected virtual void deserialize (Variant variant) {
         serial = variant.get_child_value (0).get_bytestring ();
         devices = variant.get_child_value (1).get_bytestring ();
     }

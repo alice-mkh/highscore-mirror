@@ -444,6 +444,17 @@ private class Highscore.PlatformRegister : Object {
         add_platform (platform);
 
         platform = new Platform (
+            MEGA_DRIVE_32X,
+            "mega-drive-32x",
+            /* translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places */
+            _("Sega 32X"),
+            { "application/x-genesis-32x-rom" },
+            { "32x", "mdx" }
+        );
+        platform.parent = get_platform ("mega-drive");
+        add_platform (platform);
+
+        platform = new Platform (
             MEGA_CD,
             "mega-cd",
             /* translators: known as "Mega-CD" in most of the world */
@@ -451,10 +462,26 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-cue" },
             { "bin+cue" }
         );
+        platform.set_get_effective_platform_func (MegaCd.Metadata.get_effective_platform);
         platform.firmware_list_type = typeof (MegaCd.FirmwareList);
+        platform.metadata_type = typeof (MegaCd.Metadata);
         platform.parser_type = typeof (MegaCd.Parser);
         platform.parent = get_platform ("mega-drive");
         add_platform (platform);
+
+        var mcd_platform = get_platform ("mega-cd");
+        platform = new Platform (
+            MEGA_CD_32X,
+            "mega-cd-32x",
+            /* translators: known as "Mega-CD 32X" or "Super 32X CD" in other places */
+            _("Sega CD 32X"),
+            { "application/x-cue" },
+            { "bin+cue" }
+        );
+        platform.set_get_effective_platform_func (mcd_platform.get_effective_platform_func);
+        platform.parent = get_platform ("mega-cd");
+        add_platform (platform);
+        mcd_platform.add_adapter_platform (platform);
 
         platform = new Platform (
             PC_ENGINE_CD,

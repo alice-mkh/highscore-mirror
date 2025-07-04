@@ -175,6 +175,7 @@ highscore_sources = [
   'platforms/master-system/master-system-snapshot-metadata.vala',
 
   'platforms/mega-cd/mega-cd-firmware-list.vala',
+  'platforms/mega-cd/mega-cd-metadata.vala',
   'platforms/mega-cd/mega-cd-parser.vala',
   'platforms/mega-cd/mega-cd-proxy.vala',
 

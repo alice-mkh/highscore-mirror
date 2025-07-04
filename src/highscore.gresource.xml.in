@@ -120,6 +120,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-master-system-light-phaser-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-mega-cd-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-mega-drive-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-mega-drive-32x-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-mega-drive-6button-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-neo-geo-pocket-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-nes-symbolic.svg</file>

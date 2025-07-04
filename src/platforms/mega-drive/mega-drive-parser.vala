@@ -9,6 +9,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
     private const string MAGIC_SEGA = "SEGA ";
     private const string MAGIC_GENESIS = "GENESIS";
     private const string MAGIC_MEGA_DRIVE = "MEGA DRIVE";
+    private const string MAGIC_32X = "32X";
 
     private const size_t SERIAL_OFFSET = 0x180;
     private const size_t SERIAL_LENGTH = 14;
@@ -28,6 +29,13 @@ public class Highscore.MegaDrive.Parser : GameParser {
         for (int i = 0; i < MAGIC_SEGA.length; i++) {
             if (magic[i] != ((uint8[]) MAGIC_SEGA)[i])
                 return false;
+        }
+
+        if (platform.platform == MEGA_DRIVE_32X) {
+            for (int i = 0; i < MAGIC_32X.length; i++) {
+                if (magic[MAGIC_SEGA.length + i] != ((uint8[]) MAGIC_32X)[i])
+                    return false;
+            }
         }
 
         bool is_genesis = true, is_mega_drive = true;
