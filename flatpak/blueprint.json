@@ -6,7 +6,7 @@
         {
             "type": "git",
             "url": "https://gitlab.gnome.org/GNOME/blueprint-compiler",
-            "tag": "wip/alice/skip-unchanged"
+            "tag": "main"
         }
     ]
 }
