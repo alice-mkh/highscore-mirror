@@ -160,7 +160,11 @@ uniform vec4 u_historyNSize;
 uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass
 
-uniform float u_aspectRatio; // Aspect ratio of the game screen
+// Aspect ratio of the game screen
+uniform float u_aspectRatio;
+
+// Screen rotation, in radians
+uniform float u_rotationAngle;
 
 // Overscan area size in pixels, in the following order: left, top, right, bottom
 uniform vec4 u_overscan;

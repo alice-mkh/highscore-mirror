@@ -83,6 +83,7 @@ public class Highscore.VideoFilter : Object {
         public int viewport_height;
 
         public float aspect_ratio;
+        public float angle;
     }
 
     private class PassScreenData {
@@ -277,6 +278,7 @@ public class Highscore.VideoFilter : Object {
         int viewport_width;
         int viewport_height;
         float aspect_ratio;
+        float angle;
     }
 
     public void resize (
@@ -298,6 +300,7 @@ public class Highscore.VideoFilter : Object {
             screens[i].viewport_height = screen_sizes[i].viewport_height;
 
             screens[i].aspect_ratio = (float) screen_sizes[i].aspect_ratio;
+            screens[i].angle = (float) (screen_sizes[i].angle * Math.PI / 180.0);
 
             this.scale = scale;
 
@@ -519,6 +522,7 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_float ("u_scaleFactor", scale);
 
         shader.set_uniform_float ("u_aspectRatio", screen_data.aspect_ratio);
+        shader.set_uniform_float ("u_rotationAngle", screen_data.angle);
 
         switch (interlacing_mode) {
             case NONE:

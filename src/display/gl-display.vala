@@ -960,6 +960,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 (float) screens[i].get_effective_aspect_ratio (
                     (float) aspect_ratio, NormalizedOverscan.empty ()
                 ),
+                result.angle
             };
             sizes += size;
         }
