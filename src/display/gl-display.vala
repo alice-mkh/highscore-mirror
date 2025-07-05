@@ -1073,15 +1073,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             float left = left_inset * scale;
             float right = right_inset * scale;
 
-            transform = transform.translate ({
-                left + (widget_width - left - right) / 2.0f,
-                top + (widget_height - top - bottom) / 2.0f
-            });
+            float x = Math.ceilf (left + (widget_width - left - right) / 2.0f);
+            float y = Math.ceilf (top + (widget_height - top - bottom) / 2.0f);
+
+            transform = transform.translate ({ x, y });
             transform = transform.rotate (result.angle);
-            transform = transform.translate ({
-                -left - (widget_width - left - right) / 2.0f,
-                -top - (widget_height - top - bottom) / 2.0f
-            });
+            transform = transform.translate ({ -x, -y });
 
             transform = transform.transform (result.transform);
             transform = transform.scale (result.width, result.height);
@@ -1287,15 +1284,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             transform = transform.scale (1 / layout_info[i].width, 1 / layout_info[i].height);
             transform = transform.transform (layout_info[i].transform.invert ());
 
-            transform = transform.translate ({
-                left + (widget_width - left - right) / 2.0f,
-                top + (widget_height - top - bottom) / 2.0f
-            });
+            float x = Math.roundf (left + (widget_width - left - right) / 2.0f);
+            float y = Math.roundf (top + (widget_height - top - bottom) / 2.0f);
+
+            transform = transform.translate ({ x, y });
             transform = transform.rotate (-layout_info[i].angle);
-            transform = transform.translate ({
-                -left - (widget_width - left - right) / 2.0f,
-                -top - (widget_height - top - bottom) / 2.0f
-            });
+            transform = transform.translate ({ -x, -y });
 
             transform = transform.scale (scale, scale);
 
@@ -1661,15 +1655,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             var transform = new Gsk.Transform ();
 
-            transform = transform.translate ({
-                left + (widget_width - left - right) / 2.0f,
-                top + (widget_height - top - bottom) / 2.0f
-            });
+            float x = Math.roundf (left + (widget_width - left - right) / 2.0f);
+            float y = Math.roundf (top + (widget_height - top - bottom) / 2.0f);
+
+            transform = transform.translate ({ x, y });
             transform = transform.rotate (result.angle);
-            transform = transform.translate ({
-                -left - (widget_width - left - right) / 2.0f,
-                -top - (widget_height - top - bottom) / 2.0f
-            });
+            transform = transform.translate ({ -x, -y });
 
             transform = transform.transform (result.transform);
             transform = transform.scale (result.width, result.height);
