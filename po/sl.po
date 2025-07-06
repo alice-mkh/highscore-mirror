@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-07-02 01:41+0000\n"
-"PO-Revision-Date: 2025-07-02 16:57+0200\n"
+"POT-Creation-Date: 2025-07-04 23:12+0000\n"
+"PO-Revision-Date: 2025-07-06 12:39+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -67,7 +67,7 @@ msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:437
+#: src/platforms/platform-register.vala:438
 msgid "Famicom Disk System"
 msgstr "Sistem Famicom"
 
@@ -141,24 +141,25 @@ msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:463
+#: src/platforms/platform-register.vala:491
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
-#: src/platforms/playstation/playstation-properties.blp:8
+#: src/platforms/playstation/playstation-properties.blp:9
 #: src/platforms/platform-register.vala:338
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:9
 #: src/platforms/platform-register.vala:355
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:371
+#: src/platforms/platform-register.vala:372
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -167,18 +168,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:388
+#: src/platforms/platform-register.vala:389
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:402
+#: src/platforms/platform-register.vala:403
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:416
+#: src/platforms/platform-register.vala:417
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -277,76 +278,76 @@ msgstr "_Tipkovne bližnjice"
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
 
-#: src/display/display-page.vala:341
+#: src/display/display-page.vala:340
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Igre ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:355
+#: src/display/display-page.vala:354
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:473
+#: src/display/display-page.vala:472
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:549
+#: src/display/display-page.vala:548
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Namestite %s za zagon igre"
 
-#: src/display/display-page.vala:557
+#: src/display/display-page.vala:556
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Namestite naslednjo vdelano programsko opremo za zagon igre: %s"
 
-#: src/display/display-page.vala:561
+#: src/display/display-page.vala:560
 msgid "Missing Firmware"
 msgstr "Manjka vdelana programska oprema"
 
-#: src/display/display-page.vala:564
+#: src/display/display-page.vala:563
 msgid "Install _Firmware"
 msgstr "Namesti s_trojno programsko opremo"
 
-#: src/display/display-page.vala:570 src/display/display-page.vala:623
+#: src/display/display-page.vala:569 src/display/display-page.vala:655
 #: src/standalone-window.vala:72 src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:571
+#: src/display/display-page.vala:570
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:624
-msgid "No matching core found"
-msgstr "Ujemajoče se jedro ni najdeno"
-
-#: src/display/display-page.vala:640
+#: src/display/display-page.vala:630
 msgid "Unable to stop core"
 msgstr "Jedra ni mogoče ustaviti"
 
-#: src/display/display-page.vala:675 src/display/secondary-window.vala:177
+#: src/display/display-page.vala:656
+msgid "No matching core found"
+msgstr "Ujemajoče se jedro ni najdeno"
+
+#: src/display/display-page.vala:674 src/display/secondary-window.vala:177
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:732
+#: src/display/display-page.vala:731
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka ni uspelo: %s"
 
-#: src/display/display-page.vala:807 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:806 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:809 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:808 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:833 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:832 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -354,30 +355,30 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:874
+#: src/display/display-page.vala:873
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/display-page.vala:1047
+#: src/display/display-page.vala:1044
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1051
+#: src/display/display-page.vala:1048
 msgid "Click to View Controls"
 msgstr "Kliknite za ogled kontrolnikov"
 
-#: src/display/display-page.vala:1079
+#: src/display/display-page.vala:1076
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče odpreti: %s"
 
-#: src/display/display-page.vala:1087
+#: src/display/display-page.vala:1084
 msgid "Screenshot saved"
 msgstr "Posnetek zaslona je shranjen"
 
-#: src/display/display-page.vala:1088
+#: src/display/display-page.vala:1085
 msgid "Click to open"
 msgstr "Kliknite za odpiranje"
 
@@ -433,7 +434,7 @@ msgstr "Izberi"
 msgid "Screenshots"
 msgstr "Posnetki zaslona"
 
-#: src/firmware/firmware-manager.vala:122
+#: src/firmware/firmware-manager.vala:125
 msgid "Not a firmware"
 msgstr "Ni strojno prog. oprema"
 
@@ -623,7 +624,7 @@ msgstr "Domov"
 #: src/input/gamepad/types/gamepad-type-unknown.vala:24
 #: src/input/gamepad/types/gamepad-type-unknown.vala:29
 #: src/input/gamepad/types/gamepad-type-xbox.vala:72
-#: src/platforms/playstation/playstation-controls.vala:141
+#: src/platforms/playstation/playstation-controls.vala:142
 msgid "Left Stick"
 msgstr "Leva palica"
 
@@ -635,7 +636,7 @@ msgstr "Leva palica"
 #: src/input/gamepad/types/gamepad-type-unknown.vala:25
 #: src/input/gamepad/types/gamepad-type-unknown.vala:30
 #: src/input/gamepad/types/gamepad-type-xbox.vala:73
-#: src/platforms/playstation/playstation-controls.vala:144
+#: src/platforms/playstation/playstation-controls.vala:145
 msgid "Right Stick"
 msgstr "Desna palica"
 
@@ -1380,7 +1381,7 @@ msgstr "Gumb »Ustavi«"
 #: src/platforms/pc-engine/pc-engine-controls.vala:27
 #: src/platforms/pc-engine/pc-engine-controls.vala:83
 #: src/platforms/playstation/playstation-controls.vala:42
-#: src/platforms/playstation/playstation-controls.vala:136
+#: src/platforms/playstation/playstation-controls.vala:137
 msgid "Select Button"
 msgstr "Gumb »Izberi«"
 
@@ -1485,7 +1486,7 @@ msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/platform-register.vala:476
+#: src/platforms/platform-register.vala:504
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1556,7 +1557,7 @@ msgstr "Smerni gumb"
 #: src/platforms/mega-drive/mega-drive-controls.vala:27
 #: src/platforms/mega-drive/mega-drive-controls.vala:97
 #: src/platforms/playstation/playstation-controls.vala:43
-#: src/platforms/playstation/playstation-controls.vala:137
+#: src/platforms/playstation/playstation-controls.vala:138
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:43
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:140
 #: src/platforms/wonderswan/wonderswan-controls.vala:34
@@ -1837,68 +1838,83 @@ msgstr "Uporabi krmilnik s 6 gumbi"
 msgid "System Card 3 ROM"
 msgstr "Sistemska kartica 3 ROM"
 
+#: src/platforms/playstation/playstation-analog-mode.vala:34
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:34
+msgid "Automatic"
+msgstr "Samodejno"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:36
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:36
+msgid "Digital"
+msgstr "Digitalno"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:38
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:38
+msgid "Analog"
+msgstr "Analogno"
+
 #: src/platforms/playstation/playstation-controls.vala:7
 msgid "PlayStation Controller"
 msgstr "Krmilnik PlayStation"
 
 #: src/platforms/playstation/playstation-controls.vala:14
-#: src/platforms/playstation/playstation-controls.vala:108
+#: src/platforms/playstation/playstation-controls.vala:109
 msgid "Directional Buttons"
 msgstr "Smerni gumbi"
 
 #. Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:23
-#: src/platforms/playstation/playstation-controls.vala:117
+#: src/platforms/playstation/playstation-controls.vala:118
 msgid "@PS_TRIANGLE@ Button"
 msgstr "Gumb @PS_TRIANGLE@"
 
 #. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:25
-#: src/platforms/playstation/playstation-controls.vala:119
+#: src/platforms/playstation/playstation-controls.vala:120
 msgid "@PS_SQUARE@ Button"
 msgstr "Gumb @PS_SQUARE@"
 
 #. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:27
-#: src/platforms/playstation/playstation-controls.vala:121
+#: src/platforms/playstation/playstation-controls.vala:122
 msgid "@PS_CIRCLE@ Button"
 msgstr "Gumb @PS_CIRCLE@"
 
 #. Translators: @PS_X@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:29
-#: src/platforms/playstation/playstation-controls.vala:123
+#: src/platforms/playstation/playstation-controls.vala:124
 msgid "@PS_X@ Button"
 msgstr "Gumb @PS_X@"
 
 #: src/platforms/playstation/playstation-controls.vala:34
-#: src/platforms/playstation/playstation-controls.vala:128
+#: src/platforms/playstation/playstation-controls.vala:129
 msgid "L1 Button"
 msgstr "Gumb L1"
 
 #: src/platforms/playstation/playstation-controls.vala:35
-#: src/platforms/playstation/playstation-controls.vala:129
+#: src/platforms/playstation/playstation-controls.vala:130
 msgid "L2 Button"
 msgstr "Gumb L2"
 
 #: src/platforms/playstation/playstation-controls.vala:36
-#: src/platforms/playstation/playstation-controls.vala:130
+#: src/platforms/playstation/playstation-controls.vala:131
 msgid "R1 Button"
 msgstr "Gumb D1"
 
 #: src/platforms/playstation/playstation-controls.vala:37
-#: src/platforms/playstation/playstation-controls.vala:131
+#: src/platforms/playstation/playstation-controls.vala:132
 msgid "R2 Button"
 msgstr "Gumb D2"
 
-#: src/platforms/playstation/playstation-controls.vala:98
+#: src/platforms/playstation/playstation-controls.vala:99
 msgid "DualShock"
 msgstr "DualShock"
 
-#: src/platforms/playstation/playstation-controls.vala:150
+#: src/platforms/playstation/playstation-controls.vala:151
 msgid "L3 Button"
 msgstr "Gumb L3"
 
-#: src/platforms/playstation/playstation-controls.vala:151
+#: src/platforms/playstation/playstation-controls.vala:152
 msgid "R3 Button"
 msgstr "Gumb D3"
 
@@ -1914,22 +1930,23 @@ msgstr "PlayStation BIOS (Severna Amerika)"
 msgid "PlayStation BIOS (Europe)"
 msgstr "PlayStation BIOS (Evropa)"
 
-#: src/platforms/playstation/playstation-properties.blp:11
+#: src/platforms/playstation/playstation-properties.blp:12
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:12
 msgid "Analog Mode"
 msgstr "Analogni način"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:67
-#: src/platforms/playstation/playstation-runner-delegate.vala:88
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:56
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:77
+#: src/platforms/playstation/playstation-runner-delegate.vala:76
+#: src/platforms/playstation/playstation-runner-delegate.vala:97
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:109
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:130
 #, c-format
 msgid "Disc %u"
 msgstr "Disk %u"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:69
-#: src/platforms/playstation/playstation-runner-delegate.vala:90
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:58
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:79
+#: src/platforms/playstation/playstation-runner-delegate.vala:78
+#: src/platforms/playstation/playstation-runner-delegate.vala:99
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:111
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:132
 msgid "Switch Disc"
 msgstr "Preklopi disk"
 
@@ -2087,10 +2104,20 @@ msgstr "Zasukaj v pokončno"
 msgid "nes"
 msgstr "nes"
 
+#. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
+#: src/platforms/platform-register.vala:451
+msgid "Sega 32X"
+msgstr "Sega 32X"
+
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:450
+#: src/platforms/platform-register.vala:462
 msgid "Sega CD"
 msgstr "Sega CD"
+
+#. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
+#: src/platforms/platform-register.vala:478
+msgid "Sega CD 32X"
+msgstr "Sega CD 32X"
 
 #: src/preferences/preferences-backup-restore-page.blp:11
 #: src/snapshot/snapshot-list.blp:20
@@ -2234,8 +2261,8 @@ msgid "General"
 msgstr "Splošno"
 
 #: src/preferences/preferences-dialog.blp:52
-#: src/properties/properties-preferences-page.vala:75
-#: src/properties/properties-preferences-page.vala:78
+#: src/properties/properties-preferences-page.vala:83
+#: src/properties/properties-preferences-page.vala:86
 msgid "Video"
 msgstr "Video"
 
@@ -2485,13 +2512,13 @@ msgstr "Barvna korekcija"
 msgid "Override preferences for %s"
 msgstr "Preglasi nastavitve za %s"
 
-#: src/properties/properties-preferences-page.vala:90
+#: src/properties/properties-preferences-page.vala:98
 msgid "Color Correction Mode"
 msgstr "Način korekcije barv"
 
-#: src/properties/properties-preferences-page.vala:115
-#: src/properties/properties-preferences-page.vala:160
-#: src/properties/properties-preferences-page.vala:166
+#: src/properties/properties-preferences-page.vala:123
+#: src/properties/properties-preferences-page.vala:168
+#: src/properties/properties-preferences-page.vala:174
 msgid "Use Default"
 msgstr "Uporabi privzeto"
 
