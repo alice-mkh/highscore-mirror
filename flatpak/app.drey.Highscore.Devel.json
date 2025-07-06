@@ -75,7 +75,6 @@
         "cores/stella.json",
         "cores/extensions/genesis-plus-gx.json",
         "cores/extensions/picodrive.json",
-        "blueprint.json",
         {
             "name" : "highscore",
             "builddir" : true,
