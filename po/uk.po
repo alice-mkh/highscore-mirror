@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-07-04 02:38+0000\n"
-"PO-Revision-Date: 2025-07-04 11:57+0300\n"
+"POT-Creation-Date: 2025-07-04 23:12+0000\n"
+"PO-Revision-Date: 2025-07-06 09:51+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -66,7 +66,7 @@ msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:437
+#: src/platforms/platform-register.vala:438
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -140,24 +140,25 @@ msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:490
+#: src/platforms/platform-register.vala:491
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
-#: src/platforms/playstation/playstation-properties.blp:8
+#: src/platforms/playstation/playstation-properties.blp:9
 #: src/platforms/platform-register.vala:338
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:9
 #: src/platforms/platform-register.vala:355
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:371
+#: src/platforms/platform-register.vala:372
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -166,18 +167,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:388
+#: src/platforms/platform-register.vala:389
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:402
+#: src/platforms/platform-register.vala:403
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:416
+#: src/platforms/platform-register.vala:417
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -622,7 +623,7 @@ msgstr "Home"
 #: src/input/gamepad/types/gamepad-type-unknown.vala:24
 #: src/input/gamepad/types/gamepad-type-unknown.vala:29
 #: src/input/gamepad/types/gamepad-type-xbox.vala:72
-#: src/platforms/playstation/playstation-controls.vala:141
+#: src/platforms/playstation/playstation-controls.vala:142
 msgid "Left Stick"
 msgstr "Лівий стік"
 
@@ -634,7 +635,7 @@ msgstr "Лівий стік"
 #: src/input/gamepad/types/gamepad-type-unknown.vala:25
 #: src/input/gamepad/types/gamepad-type-unknown.vala:30
 #: src/input/gamepad/types/gamepad-type-xbox.vala:73
-#: src/platforms/playstation/playstation-controls.vala:144
+#: src/platforms/playstation/playstation-controls.vala:145
 msgid "Right Stick"
 msgstr "Правий стік"
 
@@ -1384,7 +1385,7 @@ msgstr "Кнопка «Пауза»"
 #: src/platforms/pc-engine/pc-engine-controls.vala:27
 #: src/platforms/pc-engine/pc-engine-controls.vala:83
 #: src/platforms/playstation/playstation-controls.vala:42
-#: src/platforms/playstation/playstation-controls.vala:136
+#: src/platforms/playstation/playstation-controls.vala:137
 msgid "Select Button"
 msgstr "Кнопка вибору"
 
@@ -1489,7 +1490,7 @@ msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/platform-register.vala:503
+#: src/platforms/platform-register.vala:504
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1560,7 +1561,7 @@ msgstr "Кнопка напрямку"
 #: src/platforms/mega-drive/mega-drive-controls.vala:27
 #: src/platforms/mega-drive/mega-drive-controls.vala:97
 #: src/platforms/playstation/playstation-controls.vala:43
-#: src/platforms/playstation/playstation-controls.vala:137
+#: src/platforms/playstation/playstation-controls.vala:138
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:43
 #: src/platforms/sega-saturn/sega-saturn-controls.vala:140
 #: src/platforms/wonderswan/wonderswan-controls.vala:34
@@ -1841,68 +1842,85 @@ msgstr "Використовувати 6-кнопковий контролер"
 msgid "System Card 3 ROM"
 msgstr "System Card 3 ROM"
 
+#: src/platforms/playstation/playstation-analog-mode.vala:34
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:34
+#| msgid "Automatic Saving"
+msgid "Automatic"
+msgstr "Автоматичний"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:36
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:36
+msgid "Digital"
+msgstr "Цифровий"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:38
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:38
+#| msgid "Analog Mode"
+msgid "Analog"
+msgstr "Аналоговий"
+
 #: src/platforms/playstation/playstation-controls.vala:7
 msgid "PlayStation Controller"
 msgstr "Контролер PlayStation"
 
 #: src/platforms/playstation/playstation-controls.vala:14
-#: src/platforms/playstation/playstation-controls.vala:108
+#: src/platforms/playstation/playstation-controls.vala:109
 msgid "Directional Buttons"
 msgstr "Кнопки напрямку"
 
 #. Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:23
-#: src/platforms/playstation/playstation-controls.vala:117
+#: src/platforms/playstation/playstation-controls.vala:118
 msgid "@PS_TRIANGLE@ Button"
 msgstr "Кнопка @PS_TRIANGLE@"
 
 #. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:25
-#: src/platforms/playstation/playstation-controls.vala:119
+#: src/platforms/playstation/playstation-controls.vala:120
 msgid "@PS_SQUARE@ Button"
 msgstr "Кнопка @PS_SQUARE@"
 
 #. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:27
-#: src/platforms/playstation/playstation-controls.vala:121
+#: src/platforms/playstation/playstation-controls.vala:122
 msgid "@PS_CIRCLE@ Button"
 msgstr "Кнопка @PS_CIRCLE@"
 
 #. Translators: @PS_X@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controls.vala:29
-#: src/platforms/playstation/playstation-controls.vala:123
+#: src/platforms/playstation/playstation-controls.vala:124
 msgid "@PS_X@ Button"
 msgstr "Кнопка @PS_X@"
 
 #: src/platforms/playstation/playstation-controls.vala:34
-#: src/platforms/playstation/playstation-controls.vala:128
+#: src/platforms/playstation/playstation-controls.vala:129
 msgid "L1 Button"
 msgstr "Кнопка L1"
 
 #: src/platforms/playstation/playstation-controls.vala:35
-#: src/platforms/playstation/playstation-controls.vala:129
+#: src/platforms/playstation/playstation-controls.vala:130
 msgid "L2 Button"
 msgstr "Кнопка L2"
 
 #: src/platforms/playstation/playstation-controls.vala:36
-#: src/platforms/playstation/playstation-controls.vala:130
+#: src/platforms/playstation/playstation-controls.vala:131
 msgid "R1 Button"
 msgstr "Кнопка R1"
 
 #: src/platforms/playstation/playstation-controls.vala:37
-#: src/platforms/playstation/playstation-controls.vala:131
+#: src/platforms/playstation/playstation-controls.vala:132
 msgid "R2 Button"
 msgstr "Кнопка R2"
 
-#: src/platforms/playstation/playstation-controls.vala:98
+#: src/platforms/playstation/playstation-controls.vala:99
 msgid "DualShock"
 msgstr "DualShock"
 
-#: src/platforms/playstation/playstation-controls.vala:150
+#: src/platforms/playstation/playstation-controls.vala:151
 msgid "L3 Button"
 msgstr "Кнопка L3"
 
-#: src/platforms/playstation/playstation-controls.vala:151
+#: src/platforms/playstation/playstation-controls.vala:152
 msgid "R3 Button"
 msgstr "Кнопка R3"
 
@@ -1918,22 +1936,23 @@ msgstr "PlayStation BIOS (Північна Америка)"
 msgid "PlayStation BIOS (Europe)"
 msgstr "PlayStation BIOS (Європа)"
 
-#: src/platforms/playstation/playstation-properties.blp:11
+#: src/platforms/playstation/playstation-properties.blp:12
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:12
 msgid "Analog Mode"
 msgstr "Аналоговий режим"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:67
-#: src/platforms/playstation/playstation-runner-delegate.vala:88
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:56
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:77
+#: src/platforms/playstation/playstation-runner-delegate.vala:76
+#: src/platforms/playstation/playstation-runner-delegate.vala:97
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:109
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:130
 #, c-format
 msgid "Disc %u"
 msgstr "Диск %u"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:69
-#: src/platforms/playstation/playstation-runner-delegate.vala:90
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:58
-#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:79
+#: src/platforms/playstation/playstation-runner-delegate.vala:78
+#: src/platforms/playstation/playstation-runner-delegate.vala:99
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:111
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:132
 msgid "Switch Disc"
 msgstr "Перемкнути диск"
 
@@ -2092,18 +2111,17 @@ msgid "nes"
 msgstr "nes"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:450
-#| msgid "Sega CD 32X"
+#: src/platforms/platform-register.vala:451
 msgid "Sega 32X"
 msgstr "Sega 32X"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:461
+#: src/platforms/platform-register.vala:462
 msgid "Sega CD"
 msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
-#: src/platforms/platform-register.vala:477
+#: src/platforms/platform-register.vala:478
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
