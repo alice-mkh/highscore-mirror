@@ -28,7 +28,7 @@ public abstract class Highscore.ScreenType : Object {
         float width,
         float height,
         float aspect_ratio,
-        NormalizedOverscan overscan,
+        Hs.Border overscan,
         float x,
         float y,
         out float out_x,
@@ -254,7 +254,7 @@ public class Highscore.CRTScreenType : ScreenType {
         float width,
         float height,
         float aspect_ratio,
-        NormalizedOverscan overscan,
+        Hs.Border overscan,
         float x,
         float y,
         out float out_x,
@@ -272,7 +272,7 @@ public class Highscore.CRTScreenType : ScreenType {
         const float WARP_X = 0.01f;
         const float WARP_Y = 0.02f;
 
-        Graphene.Vec2 coords = {}, vec = {}, letterboxing = {};
+        Graphene.Vec2 coords = {}, vec = {}, letterboxing = {}, overscan_multiplier = {};
 
         coords.init (x, y);
 
@@ -280,6 +280,13 @@ public class Highscore.CRTScreenType : ScreenType {
             letterboxing.init (1, TV_ASPECT_RATIO / aspect_ratio);
         else
             letterboxing.init (aspect_ratio / TV_ASPECT_RATIO, 1);
+
+        overscan_multiplier.init (
+            1 - (overscan.left + overscan.right) / width,
+            1 - (overscan.top + overscan.bottom) / height
+        );
+
+        letterboxing = letterboxing.multiply (overscan_multiplier);
 
         coords = coords.scale (2);
         coords = coords.subtract (Graphene.Vec2.one ());

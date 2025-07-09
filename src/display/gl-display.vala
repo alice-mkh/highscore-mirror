@@ -1307,10 +1307,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 get_is_crt (),
                 last_width * screens[i].area.size.width,
                 last_height * screens[i].area.size.height,
-                (float) screens[i].get_effective_aspect_ratio (
-                    (float) aspect_ratio, normalized_overscan
-                ),
-                normalized_overscan,
+                (float) aspect_ratio,
+                overscan,
                 point.x, point.y,
                 out warped_x, out warped_y
             );
