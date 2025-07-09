@@ -224,7 +224,7 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
     }
 
     private static void swap_screens_cb (Runner runner, uint player, bool pressed) {
-        if (!pressed)
+        if (runner.paused || !pressed)
             return;
 
         var delegate = runner.delegate as RunnerDelegate;

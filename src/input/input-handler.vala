@@ -174,7 +174,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void gamepad_button_pressed_cb (Gamepad gamepad, Gamepad.Button button) {
-        if (!running || paused)
+        if (!running)
             return;
 
         if (button == HOME)
@@ -187,7 +187,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void gamepad_button_released_cb (Gamepad gamepad, Gamepad.Button button) {
-        if (!running || paused)
+        if (!running)
             return;
 
         if (button == HOME) {
@@ -202,7 +202,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void gamepad_trigger_moved_cb (Gamepad gamepad, Gamepad.Trigger trigger, double pressure) {
-        if (!running || paused)
+        if (!running)
             return;
 
         var handler = gamepad_handlers[gamepad];
@@ -212,7 +212,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void gamepad_stick_moved_cb (Gamepad gamepad, Gamepad.Stick stick, double x, double y) {
-        if (!running || paused)
+        if (!running)
             return;
 
         var handler = gamepad_handlers[gamepad];
@@ -237,12 +237,12 @@ public class Highscore.InputHandler : Object {
 
         pressed_keys.add (keycode);
 
-        if (running && !paused && keycode == Linux.Input.KEY_ESC) {
+        if (running && keycode == Linux.Input.KEY_ESC) {
             home_pressed ();
             return Gdk.EVENT_STOP;
         }
 
-        if (running && !paused && keyboard_player >= 0) {
+        if (running && keyboard_player >= 0) {
             var handler = player_handlers[keyboard_player];
             return handler.key_pressed (keycode);
         }
@@ -251,7 +251,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void key_released (int keycode) {
-        if (running && !paused && keyboard_player >= 0) {
+        if (running && keyboard_player >= 0) {
             var handler = player_handlers[keyboard_player];
             handler.key_released (keycode);
         }
@@ -271,7 +271,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public bool drag_begin (int screen_id, double x, double y) {
-        if (!running || paused || pointer_player < 0)
+        if (!running || pointer_player < 0)
             return Gdk.EVENT_PROPAGATE;
 
         var handler = player_handlers[pointer_player];
@@ -279,7 +279,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void drag_update (double x, double y) {
-        if (!running || paused || pointer_player < 0)
+        if (!running || pointer_player < 0)
             return;
 
         var handler = player_handlers[pointer_player];
@@ -287,7 +287,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void drag_end () {
-        if (!running || paused || pointer_player < 0)
+        if (!running || pointer_player < 0)
             return;
 
         var handler = player_handlers[pointer_player];
@@ -299,7 +299,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void touch_button_pressed (string element) {
-        if (!running || paused || touch_player < 0)
+        if (!running || touch_player < 0)
             return;
 
         if (element == "menu")
@@ -310,7 +310,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void touch_button_released (string element) {
-        if (!running || paused || touch_player < 0)
+        if (!running || touch_player < 0)
             return;
 
         if (element == "menu") {
@@ -323,7 +323,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void touch_stick_moved (string element, double x, double y) {
-        if (!running || paused || touch_player < 0)
+        if (!running || touch_player < 0)
             return;
 
         var handler = player_handlers[touch_player];
