@@ -10,6 +10,7 @@ public class Highscore.RunnerProcess : Object {
 
     private HashTable<Hs.Platform, Object> platform_proxies;
 
+    private Subprocess process;
     private DBusConnection connection;
     private Cancellable cancellable;
     private string filename;
@@ -47,17 +48,19 @@ public class Highscore.RunnerProcess : Object {
         return conn;
     }
 
-    private async void wait_for_errors (Subprocess process) {
+    private async void wait_for_errors () {
         bool success = false;
         string message = null;
 
         try {
             success = yield process.wait_check_async (cancellable);
         } catch (Error e) {
-            if (e.domain == IOError.quark () && e.code == IOError.CANCELLED)
+            if (e.domain == IOError.quark () && e.code == IOError.CANCELLED) {
                 success = true;
-            else
+
+            } else {
                 message = e.message;
+            }
         }
 
         platform_proxies.remove_all ();
@@ -73,6 +76,9 @@ public class Highscore.RunnerProcess : Object {
 
         warning ("Subprocess stopped unexpectedly: %s", message);
         stopped (message);
+
+        process.force_exit ();
+        process = null;
     }
 
     public async void start () throws Error requires (!running) {
@@ -94,7 +100,7 @@ public class Highscore.RunnerProcess : Object {
         args += filename;
         args += platform.get_name ();
 
-        var process = launcher.spawnv (args);
+        process = launcher.spawnv (args);
 
         connection = yield new DBusConnection (
             conn, null,
@@ -104,7 +110,7 @@ public class Highscore.RunnerProcess : Object {
         connection.start_message_processing ();
 
         cancellable = new Cancellable ();
-        wait_for_errors.begin (process);
+        wait_for_errors.begin ();
 
         proxy = yield connection.get_proxy<RunnerProxy> (
             null,
@@ -160,8 +166,9 @@ public class Highscore.RunnerProcess : Object {
         if (connection != null)
             yield connection.close ();
 
-        platform_proxies.remove_all ();
-        connection = null;
+        process.force_exit ();
+        process = null;
+
         cancellable = null;
         running = false;
     }
