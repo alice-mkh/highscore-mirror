@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-07-04 23:12+0000\n"
-"PO-Revision-Date: 2025-07-06 09:51+0300\n"
+"POT-Creation-Date: 2025-07-10 16:54+0000\n"
+"PO-Revision-Date: 2025-07-10 21:30+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -292,61 +292,85 @@ msgstr "Не вдалося зберегти до завантаження: %s"
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
 
-#: src/display/display-page.vala:548
+#: src/display/display-page.vala:532
+#, c-format
+#| msgid "Failed to load snapshot: %s"
+msgid "Failed to launch URI: %s"
+msgstr "Не вдалося відкрити адресу: %s"
+
+#: src/display/display-page.vala:582
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Встановіть %s, щоб почати гру"
 
-#: src/display/display-page.vala:556
+#: src/display/display-page.vala:590
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Встановіть цю мікропрограму для запуску гри: %s"
 
-#: src/display/display-page.vala:560
+#: src/display/display-page.vala:594
 msgid "Missing Firmware"
 msgstr "Немає мікропрограми"
 
-#: src/display/display-page.vala:563
+#: src/display/display-page.vala:597
 msgid "Install _Firmware"
 msgstr "Встановити _мікропрограму"
 
-#: src/display/display-page.vala:569 src/display/display-page.vala:655
-#: src/standalone-window.vala:72 src/standalone-window.vala:79
+#: src/display/display-page.vala:603 src/standalone-window.vala:72
+#: src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:570
+#: src/display/display-page.vala:604
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:630
+#: src/display/display-page.vala:664
 msgid "Unable to stop core"
 msgstr "Не вдалося зупинити ядро"
 
-#: src/display/display-page.vala:656
-msgid "No matching core found"
-msgstr "Не знайдено відповідного ядра"
+#: src/display/display-page.vala:695 src/display/display-page.vala:709
+#| msgid "Missing Controls"
+msgid "Missing Core"
+msgstr "Немає ядра"
 
-#: src/display/display-page.vala:674 src/display/secondary-window.vala:177
+#: src/display/display-page.vala:696
+#, c-format
+#| msgid "Install %s to run the game"
+msgid "Install %s extension to run the game"
+msgstr "Встановіть розширення %s, щоб почати гру"
+
+#: src/display/display-page.vala:698
+#| msgid "Controller Expansion"
+msgid "Install _Extension"
+msgstr "Встановити _розширення"
+
+#: src/display/display-page.vala:710
+#, c-format
+#| msgid "No matching core found"
+msgid "No %s core found"
+msgstr "Не знайдено ядра %s"
+
+#: src/display/display-page.vala:729 src/display/secondary-window.vala:177
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:731
+#: src/display/display-page.vala:786
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:806 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:861 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:808 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:863 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:832 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:887 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -354,30 +378,30 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:873
+#: src/display/display-page.vala:928
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1044
+#: src/display/display-page.vala:1099
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1048
+#: src/display/display-page.vala:1103
 msgid "Click to View Controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1076
+#: src/display/display-page.vala:1131
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1084
+#: src/display/display-page.vala:1139
 msgid "Screenshot saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1085
+#: src/display/display-page.vala:1140
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
@@ -1844,7 +1868,6 @@ msgstr "System Card 3 ROM"
 
 #: src/platforms/playstation/playstation-analog-mode.vala:34
 #: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:34
-#| msgid "Automatic Saving"
 msgid "Automatic"
 msgstr "Автоматичний"
 
@@ -1855,7 +1878,6 @@ msgstr "Цифровий"
 
 #: src/platforms/playstation/playstation-analog-mode.vala:38
 #: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:38
-#| msgid "Analog Mode"
 msgid "Analog"
 msgstr "Аналоговий"
 
@@ -3215,9 +3237,6 @@ msgstr "Додано гру"
 #~ msgid "Whether the gamepad supports mapping."
 #~ msgstr "Визначає, чи підтримує ігровий пульт прив'язку."
 
-#~ msgid "Missing Controls"
-#~ msgstr "Ел. керування, яких немає"
-
 #~ msgid "Lists the controls missing from this gamepad."
 #~ msgstr ""
 #~ "Показує список елементів керування, яких немає на цьому ігровому пульті."
@@ -3637,9 +3656,6 @@ msgstr "Додано гру"
 
 #~ msgid "Nintendo 3DS"
 #~ msgstr "Nintendo 3DS"
-
-#~ msgid "Controller Expansion"
-#~ msgstr "Розширення контролера"
 
 #~ msgid "Wii"
 #~ msgstr "Wii"
