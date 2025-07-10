@@ -14,7 +14,8 @@ public class Highscore.ErrorPage : Adw.Bin {
         string description,
         string icon_name = "dialog-error-symbolic",
         string? button_label = null,
-        string? button_action = null
+        string? button_action = null,
+        Variant? button_action_target = null
     ) {
         status_page.icon_name = icon_name;
         status_page.title = title;
@@ -25,7 +26,8 @@ public class Highscore.ErrorPage : Adw.Bin {
                 halign = CENTER,
                 can_shrink = true,
                 use_underline = true,
-                action_name = button_action
+                action_name = button_action,
+                action_target = button_action_target,
             };
             button.add_css_class ("pill");
             button.add_css_class ("suggested-action");

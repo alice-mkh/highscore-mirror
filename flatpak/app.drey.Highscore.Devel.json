@@ -76,6 +76,19 @@
         "cores/extensions/genesis-plus-gx.json",
         "cores/extensions/picodrive.json",
         {
+            "name" : "highcore-suggested-cores",
+            "buildsystem" : "simple",
+            "build-commands" : [
+                "install -Dm644 -t /app/share/highscore suggested-cores"
+            ],
+            "sources" : [
+                {
+                    "type" : "file",
+                    "path" : "suggested-cores"
+                }
+            ]
+        },
+        {
             "name" : "highscore",
             "builddir" : true,
             "buildsystem" : "meson",

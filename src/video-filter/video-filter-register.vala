@@ -8,7 +8,9 @@ public class Highscore.VideoFilterRegister : Object {
         filters = new HashTable<string, VideoFilterDescription> (str_hash, str_equal);
 
         try {
-            var system_dir = File.new_for_path (Config.FILTERS_DIR);
+            var system_dir = File.new_build_filename (
+                Config.DATA_DIR, "filters"
+            );
             var user_dir = File.new_build_filename (
                 Environment.get_user_data_dir (), "highscore", "filters"
             );

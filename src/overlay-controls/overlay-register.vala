@@ -9,7 +9,9 @@ public class Highscore.OverlayRegister : Object {
         overlays = new HashTable<string, OverlayDescription> (str_hash, str_equal);
 
         try {
-            var system_dir = File.new_for_path (Config.OVERLAYS_DIR);
+            var system_dir = File.new_build_filename (
+                Config.DATA_DIR, "overlays"
+            );
             var user_dir = File.new_build_filename (
                 Environment.get_user_data_dir (), "highscore", "overlays"
             );

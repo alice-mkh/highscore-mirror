@@ -500,6 +500,38 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 }
             });
         });
+
+        install_action ("game.install-extension", "s", (widget, action_name, param) => {
+            var self = widget as DisplayPage;
+
+            self.show_extension.begin (param.get_string ());
+        });
+    }
+
+    private async void show_extension (string extension) {
+        // FIXME: Looks like gnome-software can't open add-ons, so
+        // link to the app's own page instead
+        // var uri = "appstream:%s.Core.%s".printf (
+        //     Config.APPLICATION_ID, extension
+        // );
+        var uri = "appstream:%s".printf (Config.APPLICATION_ID);
+        var launcher = new Gtk.UriLauncher (uri);
+
+        var root = get_root ();
+        if (root == null)
+            return;
+
+        assert (root is Gtk.Window);
+
+        try {
+            yield launcher.launch (root as Gtk.Window, null);
+        } catch (Error e) {
+            critical ("Failed to launch URI %s: %s", uri, e.message);
+
+            add_toast (new Adw.Toast.format (
+                _("Failed to launch URI: %s"), uri, e.message
+            ));
+        }
     }
 
     private void update_secondary_window () {
@@ -529,6 +561,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     private async void show_error_page (Error e) {
         var remote = DBusError.get_remote_error (e);
+
+//        get_suggested_core
 
         if (remote == "org.gnome.gitlab.alicem.libhighscore.Error.MissingBIOS") {
             Firmware[] firmware = {};
@@ -651,9 +685,30 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         bool first_time
     ) {
         if (core == null) {
+            if (FlatpakUtils.is_flatpak ()) {
+                var suggested_core = CoreRegister.get_register ().get_suggested_core (
+                    platform
+                );
+
+                if (suggested_core != null && suggested_core.extension != null) {
+                    error_page.show_error (
+                        _("Missing Core"),
+                        _("Install %s extension to run the game").printf (suggested_core.name),
+                        "application-x-addon-symbolic",
+                        _("Install _Extension"),
+                        "game.install-extension",
+                        suggested_core.extension
+                    );
+
+                    set_page ("error");
+                    return;
+                }
+            }
+
             error_page.show_error (
-                _("Unable to run the game"),
-                _("No matching core found")
+                _("Missing Core"),
+                _("No %s core found").printf (platform.name),
+                "application-x-addon-symbolic"
             );
             set_page ("error");
             return;

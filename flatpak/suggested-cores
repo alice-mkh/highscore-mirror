@@ -1,0 +1,15 @@
+[MegaDrive]
+Extension=GenesisPlusGX
+Name=Genesis Plus GX
+
+[MegaDrive32X]
+Extension=PicoDrive
+Name=PicoDrive
+
+[MegaCD]
+Extension=GenesisPlusGX
+Name=Genesis Plus GX
+
+[MegaCD32X]
+Extension=PicoDrive
+Name=PicoDrive

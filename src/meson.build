@@ -357,6 +357,7 @@ highscore_sources = [
   'utils/filename.vala',
   'utils/file-utils.vala',
   'utils/fingerprint.vala',
+  'utils/flatpak-utils.vala',
   'utils/input-direction.vala',
   'utils/license-utils.vala',
   'utils/placeholder-model.vala',

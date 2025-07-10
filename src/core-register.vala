@@ -84,8 +84,7 @@ public class Highscore.Core : Object {
 
             foreach (var platform_name in platform_names)
                 platforms += Hs.Platform.get_from_name (platform_name);
-        }
-        catch (Error e) {
+        } catch (Error e) {
             throw new CoreError.INVALID_CORE_DESCRIPTOR ("Invalid core descriptor: %s", e.message);
         }
 
@@ -112,17 +111,26 @@ public class Highscore.Core : Object {
 }
 
 public class Highscore.CoreRegister : Object {
+    public struct SuggestedCore {
+        string name;
+        string extension;
+    }
+
     private static CoreRegister instance;
     private HashTable<string, Core> cores;
+    private HashTable<string, SuggestedCore?> suggested_cores;
 
     private CoreRegister () {
         cores = new HashTable<string, Core> (str_hash, str_equal);
+        suggested_cores = new HashTable<string, SuggestedCore?> (str_hash, str_equal);
 
         try {
             scan_directory (File.new_for_path (Config.CORES_DIR));
         } catch (Error e) {
             critical ("Failed to scan cores: %s", e.message);
         }
+
+        parse_suggested_cores ();
     }
 
     private void scan_directory (File directory) throws Error {
@@ -247,5 +255,43 @@ public class Highscore.CoreRegister : Object {
         }
 
         return cores[preferred_core];
+    }
+
+    public SuggestedCore? get_suggested_core (Platform platform) {
+        var name = platform.platform.get_name ();
+
+        if (name in suggested_cores)
+            return suggested_cores[name];
+
+        return null;
+    }
+
+    private void parse_suggested_cores () {
+        var keyfile_file = File.new_build_filename (Config.DATA_DIR, "suggested-cores");
+        if (!keyfile_file.query_exists ())
+            return;
+
+        try {
+            var keyfile = new KeyFile ();
+            keyfile.load_from_file (keyfile_file.peek_path (), NONE);
+
+            foreach (var group in keyfile.get_groups ()) {
+                var platform = Hs.Platform.get_from_name (group);
+                if (platform == UNKNOWN) {
+                    warning ("Unknown platform in suggested cores: %s", group);
+                    continue;
+                }
+
+                var name = keyfile.get_string (group, "Name");
+                var extension = keyfile.get_string (group, "Extension");
+
+                SuggestedCore core = { name, extension };
+
+                suggested_cores[group] = core;
+            }
+        } catch (Error e) {
+            critical ("Failed to parse suggested cores: %s", e.message);
+            suggested_cores.remove_all ();
+        }
     }
 }

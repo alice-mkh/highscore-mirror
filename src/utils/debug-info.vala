@@ -135,8 +135,7 @@ namespace Highscore.DebugInfo {
     }
 
     private bool append_flatpak (StringBuilder builder) {
-        var file = File.new_for_path ("/.flatpak-info");
-        if (!file.query_exists (null))
+        if (!FlatpakUtils.is_flatpak ())
             return false;
 
         try {
