@@ -2,7 +2,7 @@
 <component type="addon">
   <id>app.drey.Highscore.Devel.Core.PicoDrive</id>
   <extends>app.drey.Highscore.Devel</extends>
-  <name>Genesis Plus GX</name>
+  <name>PicoDrive</name>
   <summary>Sega 32X emulator</summary>
   <description>
     <p>Required to run Sega 32X games in Highscore.</p>
