@@ -56,11 +56,6 @@ def gaussian(x: float, sigma: float) -> float:
   return exp(-x * x / (2.0 * sigma * sigma));
 
 for i in range(0, LOWPASS_SIZE + 1):
-    print('      coeffs[{}] = {:6f};'.format(i, gaussian(i + 1, 0.25)))
-
-print()
-
-for i in range(0, LOWPASS_SIZE + 1):
     print('      coeffs[{}] = {:6f};'.format(i, gaussian(i + 1, 0.47)))
 
 print()

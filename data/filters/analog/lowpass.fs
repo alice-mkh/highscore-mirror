@@ -30,16 +30,6 @@ vec4 hs_main() {
   if (Strength == 1) {
 #if FILTER_DEBUG
     for (int i = 0; i < SIZE; i++)
-      coeffs[i] = gaussian(float(i + 1), 0.25);
-#else
-      coeffs[0] = 0.000335;
-      coeffs[1] = 0.000000;
-      coeffs[2] = 0.000000;
-      coeffs[3] = 0.000000;
-#endif
-  } else if (Strength == 2) {
-#if FILTER_DEBUG
-    for (int i = 0; i < SIZE; i++)
       coeffs[i] = gaussian(float(i + 1), 0.47);
 #else
       coeffs[0] = 0.103989;
@@ -47,7 +37,7 @@ vec4 hs_main() {
       coeffs[2] = 0.000000;
       coeffs[3] = 0.000000;
 #endif
-  } else if (Strength == 3) {
+  } else if (Strength == 2) {
 #if FILTER_DEBUG
     for (int i = 0; i < SIZE; i++)
       coeffs[i] = gaussian(float(i + 1), 0.65);
@@ -57,7 +47,7 @@ vec4 hs_main() {
       coeffs[2] = 0.000024;
       coeffs[3] = 0.000000;
 #endif
-  } else if (Strength == 4) {
+  } else if (Strength == 3) {
 #if FILTER_DEBUG
     for (int i = 0; i < SIZE; i++)
       coeffs[i] = gaussian(float(i + 1), 0.8);
