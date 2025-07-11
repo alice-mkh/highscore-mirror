@@ -4,47 +4,48 @@ analog_files = [
   'composite-pass2.fs',
   'crt-rgb-ntsc.filter',
   'crt-rgb-pal.filter',
+  'lowpass.fs',
   'rgb.filter',
   'rgb.fs',
   'rgb2yuv.fs',
 ]
 
 ntsc_variants = {
-  # Variant: width, filter, mode, blurry, display name
+  # Variant: width, lowpass strength, mode, blurry, display name
 
-  'generic':     [ '1280px', 'nearest', '0', 'false', 'Generic' ],
-  'atari-2600':  [ '1280px', 'nearest', '1', 'true',  'Atari 2600' ],
-  'atari-7800':  [ '1280px', 'linear',  '2', 'true',  'Atari 7800' ],
-  'sega-8bit':   [ '500%',   'nearest', '3', 'false', 'Sega 8-bit' ],
-  'mega-drive':  [ '1280px', 'linear',  '4', 'false', 'Mega Drive' ],
-  'sega-32x':    [ '1280px', 'linear',  '5', 'false', 'Sega 32X' ],
-  'sega-saturn': [ '1280px', 'linear',  '6', 'false', 'Sega Saturn' ],
-  'nes':         [ '1280px', 'nearest', '7', 'false', 'NES' ],
+  'generic':     [ '1280px', '1', '0', 'false', 'Generic' ],
+  'atari-2600':  [ '1280px', '0', '1', 'true',  'Atari 2600' ],
+  'atari-7800':  [ '1280px', '2', '2', 'true',  'Atari 7800' ],
+  'sega-8bit':   [ '500%',   '0', '3', 'false', 'Sega 8-bit' ],
+  'mega-drive':  [ '1392px', '3', '4', 'false', 'Mega Drive' ],
+  'sega-32x':    [ '1392px', '4', '5', 'false', 'Sega 32X' ],
+  'sega-saturn': [ '1280px', '4', '6', 'false', 'Sega Saturn' ],
+  'nes':         [ '1280px', '0', '7', 'false', 'NES' ],
 }
 
 pal_variants = {
-  # Variant: width, filter, mode, blurry, display name
+  # Variant: width, lowpass strength, mode, blurry, display name
 
-  'generic':     [ '1920px', 'nearest', '0', 'false', 'Generic' ],
-  'atari-2600':  [ '1920px', 'nearest', '1', 'true',  'Atari 2600' ],
-  'atari-7800':  [ '1920px', 'linear',  '2', 'true',  'Atari 7800' ],
-  'sega-8bit':   [ '600%',   'nearest', '3', 'false', 'Sega 8-bit' ],
-  'mega-drive':  [ '1920px', 'nearest', '4', 'false', 'Mega Drive' ],
-  'sega-32x':    [ '1920px', 'nearest', '5', 'false', 'Sega 32X' ],
-  'sega-saturn': [ '1920px', 'nearest', '6', 'false', 'Sega Saturn' ],
-  'nes':         [ '1920px', 'nearest', '7', 'false', 'NES' ],
+  'generic':     [ '1920px', '1', '0', 'false', 'Generic' ],
+  'atari-2600':  [ '1920px', '0', '1', 'true',  'Atari 2600' ],
+  'atari-7800':  [ '1920px', '2', '2', 'true',  'Atari 7800' ],
+  'sega-8bit':   [ '600%',   '0', '3', 'false', 'Sega 8-bit' ],
+  'mega-drive':  [ '1920px', '1', '4', 'false', 'Mega Drive' ],
+  'sega-32x':    [ '1920px', '1', '5', 'false', 'Sega 32X' ],
+  'sega-saturn': [ '1920px', '1', '6', 'false', 'Sega Saturn' ],
+  'nes':         [ '1920px', '0', '7', 'false', 'NES' ],
 }
 
 foreach variant, variant_values : ntsc_variants
   width = variant_values[0]
-  filter = variant_values[1]
+  lowpass_strength = variant_values[1]
   mode = variant_values[2]
   blurry = variant_values[3]
   display_name = variant_values[4]
 
   ntsc_filter_conf = configuration_data()
   ntsc_filter_conf.set('width', width)
-  ntsc_filter_conf.set('filter', filter)
+  ntsc_filter_conf.set('lowpass_strength', lowpass_strength)
   ntsc_filter_conf.set('mode', mode)
   ntsc_filter_conf.set('blurry', blurry)
   ntsc_filter_conf.set('display_name', 'NTSC (@0@)'.format(display_name))
@@ -73,14 +74,14 @@ endforeach
 
 foreach variant, variant_values : pal_variants
   width = variant_values[0]
-  filter = variant_values[1]
+  lowpass_strength = variant_values[1]
   mode = variant_values[2]
   blurry = variant_values[3]
   display_name = variant_values[4]
 
   pal_filter_conf = configuration_data()
   pal_filter_conf.set('width', width)
-  pal_filter_conf.set('filter', filter)
+  pal_filter_conf.set('lowpass_strength', lowpass_strength)
   pal_filter_conf.set('mode', mode)
   pal_filter_conf.set('blurry', blurry)
   pal_filter_conf.set('display_name', 'PAL (@0@)'.format(display_name))

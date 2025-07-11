@@ -2,6 +2,7 @@
 
 from math import sin, cos, pi, exp
 
+LOWPASS_SIZE=3
 KERNEL_SIZE=16
 
 def blackman(i: int, kernel_size: int) -> float:
@@ -50,6 +51,29 @@ def chroma_tap(i: int, kernel_size: int, bleed: float) -> float:
     x = float(i - kernel_size)
 
     return exp(cutoff * x * x)
+
+def gaussian(x: float, sigma: float) -> float:
+  return exp(-x * x / (2.0 * sigma * sigma));
+
+for i in range(0, LOWPASS_SIZE + 1):
+    print('      coeffs[{}] = {:6f};'.format(i, gaussian(i + 1, 0.23)))
+
+print()
+
+for i in range(0, LOWPASS_SIZE + 1):
+    print('      coeffs[{}] = {:6f};'.format(i, gaussian(i + 1, 0.46)))
+
+print()
+
+for i in range(0, LOWPASS_SIZE + 1):
+    print('      coeffs[{}] = {:6f};'.format(i, gaussian(i + 1, 0.69)))
+
+print()
+
+for i in range(0, LOWPASS_SIZE + 1):
+    print('      coeffs[{}] = {:6f};'.format(i, gaussian(i + 1, 0.92)))
+
+print()
 
 for i in range(0, KERNEL_SIZE + 1):
     print('      luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.5, 0.1, 0.125)))

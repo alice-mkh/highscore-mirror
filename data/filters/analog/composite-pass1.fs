@@ -20,13 +20,13 @@ uniform bool PAL;
 #define PAL_PHASE_ERROR (PI / 8.0)
 
 float get_mod_phase(vec2 uv, vec3 yuv) {
-  vec2 pix_no = uv * u_sourceSize.xy;
+  vec2 pix_no = uv * u_originalSize.xy;
   float phase = float(u_colorburstPhase);
   float line = pix_no.y;
 
   // Restart line count for the bottom half when interlaced
   if (u_interlaced && uv.y > 0.5)
-    line -= u_sourceSize.y * 0.5;
+    line -= u_originalSize.y * 0.5;
 
   line = floor(line + 0.25);
 
@@ -67,7 +67,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
   }
 
   else if (Mode == MODE_MEGA_DRIVE || Mode == MODE_SEGA_32X) {
-    if (u_sourceSize.x > 288.0) {
+    if (u_originalSize.x > 288.0) {
       // 320px mode
       if (PAL) {
         px_per_cycle = 8.0 / 12.0;
@@ -105,7 +105,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
 
   else if (Mode == MODE_NES) {
     // Borderless SGB results in a 160px wide image, treat it same as 256px
-    float res = min(1.0, 256.0 / u_sourceSize.x);
+    float res = min(1.0, 256.0 / u_originalSize.x);
 
     if (PAL) {
       px_per_cycle = 10.0 / 12.0 * res;
@@ -119,7 +119,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
   else { // PC Engine, Nintendo 64, PlayStation
     float res = 1.0;
 
-    if (u_sourceSize.x > 450.0)
+    if (u_originalSize.x > 450.0)
       res = 0.5;
 
     if (PAL) {
@@ -135,13 +135,13 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
 }
 
 float alternate_phase(vec2 uv, float vPhase) {
-  float y = uv.y * u_sourceSize.y;
+  float y = uv.y * u_originalSize.y;
   float phase = float(u_colorburstPhase);
   float line = y;
 
   // Switch field and restart line count for the bottom half when interlaced
   if (u_interlaced && uv.y > 0.5)
-    line -= u_sourceSize.y * 0.5;
+    line -= u_originalSize.y * 0.5;
 
   line = floor(line + 0.25);
 
@@ -176,7 +176,7 @@ vec4 hs_main() {
     // Delay-line technique - remove Hanover bars by averaging chroma from
     // the current line and the one above, at the cost of reduced vertical
     // color resolution
-    vec3 col2 = get_color(v_texCoord - vec2(0.0, u_sourceSize.w));
+    vec3 col2 = get_color(v_texCoord - vec2(0.0, u_originalSize.w));
     col.yz = mix(col.yz, col2.yz, 0.5);
   }
 

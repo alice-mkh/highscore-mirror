@@ -7,7 +7,7 @@ LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Overscan=blank
 Deinterlace=false
-Passes=4
+Passes=5
 
 [Pass 1]
 Width=100%
@@ -19,15 +19,23 @@ Uniform PAL=@pal@
 Uniform Mode=@mode@
 
 [Pass 2]
+Width=100%
+Height=100%
+Filter=nearest
+Format=rgba16f
+Fragment=lowpass.fs
+Uniform Strength=@lowpass_strength@
+
+[Pass 3]
 Width=@width@
 Height=100%
-Filter=@filter@
+Filter=nearest
 Format=rgba16f
 Fragment=composite-pass1.fs
 Uniform PAL=@pal@
 Uniform Mode=@mode@
 
-[Pass 3]
+[Pass 4]
 Width=50%
 Height=100%
 Filter=linear
@@ -35,7 +43,7 @@ Fragment=composite-pass2.fs
 Uniform PAL=@pal@
 Uniform Blurry=@blurry@
 
-[Pass 4]
+[Pass 5]
 Filter=linear
 Vertex=../crt-cyclon/crt-cyclon.vs
 Fragment=../crt-cyclon/crt-cyclon.fs
