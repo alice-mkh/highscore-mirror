@@ -2,13 +2,14 @@
 <component type="addon">
   <id>app.drey.Highscore.Devel.Core.GenesisPlusGX</id>
   <extends>app.drey.Highscore.Devel</extends>
-  <name>Genesis Plus GX</name>
-  <summary>Sega Genesis (Mega Drive) emulator</summary>
+  <name>Genesis Plus GX Core</name>
+  <summary>Sega Genesis (Mega Drive) core for Highscore</summary>
   <description>
     <p>Required to run Sega Genesis (Mega Drive) games in Highscore.</p>
   </description>
   <url type="homepage">https://github.com/highscore-emu/Genesis-Plus-GX</url>
-  <project_license>LicenseRef-MAME=https://github.com/highscore-emu/Genesis-Plus-GX/blob/highscore/LICENSE.txt</project_license>
+  <project_license>LicenseRef-proprietary=https://github.com/highscore-emu/Genesis-Plus-GX/blob/highscore/LICENSE.txt</project_license>
+  <developer_name>Genesis Plus GX developers</developer_name>
   <metadata_license>CC0-1.0</metadata_license>
   <update_contact>alicem@gnome.org</update_contact>
 </component>

@@ -2,13 +2,14 @@
 <component type="addon">
   <id>app.drey.Highscore.Devel.Core.PicoDrive</id>
   <extends>app.drey.Highscore.Devel</extends>
-  <name>PicoDrive</name>
-  <summary>Sega 32X emulator</summary>
+  <name>PicoDrive Core</name>
+  <summary>Sega 32X core for Highscore</summary>
   <description>
     <p>Required to run Sega 32X games in Highscore.</p>
   </description>
   <url type="homepage">https://notaz.gp2x.de/pico.php</url>
-  <project_license>LicenseRef-MAME=https://github.com/highscore-emu/picodrive/blob/highscore/COPYING</project_license>
+  <project_license>LicenseRef-proprietary=https://github.com/highscore-emu/picodrive/blob/highscore/COPYING</project_license>
+  <developer_name>PicoDrive developers</developer_name>
   <metadata_license>CC0-1.0</metadata_license>
   <update_contact>alicem@gnome.org</update_contact>
 </component>
