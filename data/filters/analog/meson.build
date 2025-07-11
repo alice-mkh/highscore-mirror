@@ -17,8 +17,9 @@ ntsc_variants = {
   'atari-7800':  [ '1280px', 'linear',  '2', 'true',  'Atari 7800' ],
   'sega-8bit':   [ '500%',   'nearest', '3', 'false', 'Sega 8-bit' ],
   'mega-drive':  [ '1280px', 'linear',  '4', 'false', 'Mega Drive' ],
-  'sega-saturn': [ '1280px', 'linear',  '5', 'false', 'Sega Saturn' ],
-  'nes':         [ '1280px', 'nearest', '6', 'false', 'NES' ],
+  'sega-32x':    [ '1280px', 'linear',  '5', 'false', 'Sega 32X' ],
+  'sega-saturn': [ '1280px', 'linear',  '6', 'false', 'Sega Saturn' ],
+  'nes':         [ '1280px', 'nearest', '7', 'false', 'NES' ],
 }
 
 pal_variants = {
@@ -29,8 +30,9 @@ pal_variants = {
   'atari-7800':  [ '1920px', 'linear',  '2', 'true',  'Atari 7800' ],
   'sega-8bit':   [ '600%',   'nearest', '3', 'false', 'Sega 8-bit' ],
   'mega-drive':  [ '1920px', 'nearest', '4', 'false', 'Mega Drive' ],
-  'sega-saturn': [ '1920px', 'nearest', '5', 'false', 'Sega Saturn' ],
-  'nes':         [ '1920px', 'nearest', '6', 'false', 'NES' ],
+  'sega-32x':    [ '1920px', 'nearest', '5', 'false', 'Sega 32X' ],
+  'sega-saturn': [ '1920px', 'nearest', '6', 'false', 'Sega Saturn' ],
+  'nes':         [ '1920px', 'nearest', '7', 'false', 'NES' ],
 }
 
 foreach variant, variant_values : ntsc_variants

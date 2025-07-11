@@ -170,6 +170,7 @@ public class Highscore.CRTScreenType : ScreenType {
         NES,
         SEGA_8BIT,
         MEGA_DRIVE,
+        SEGA_32X,
         SEGA_SATURN,
         OTHER,
     }
@@ -206,6 +207,8 @@ public class Highscore.CRTScreenType : ScreenType {
                 return "sega-8bit";
             case MEGA_DRIVE:
                 return "mega-drive";
+            case SEGA_32X:
+                return "sega-32x";
             case SEGA_SATURN:
                 return "sega-saturn";
             case OTHER:

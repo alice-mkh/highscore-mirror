@@ -13,8 +13,9 @@ uniform bool PAL;
 #define MODE_ATARI_7800 2
 #define MODE_SEGA_8BIT 3
 #define MODE_MEGA_DRIVE 4
-#define MODE_SEGA_SATURN 5
-#define MODE_NES 6
+#define MODE_SEGA_32X 5
+#define MODE_SEGA_SATURN 6
+#define MODE_NES 7
 
 #define PAL_PHASE_ERROR (PI / 8.0)
 
@@ -65,7 +66,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
     }
   }
 
-  else if (Mode == MODE_MEGA_DRIVE) {
+  else if (Mode == MODE_MEGA_DRIVE || Mode == MODE_SEGA_32X) {
     if (u_sourceSize.x > 288.0) {
       // 320px mode
       if (PAL) {
@@ -73,7 +74,11 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
         chroma_phase = 1.0 * PI / 12.0;
       } else {
         px_per_cycle = 8.0 / 15.0;
-        chroma_phase = -2.0 * PI / 15.0;
+
+        if (Mode == MODE_SEGA_32X)
+          chroma_phase = 13.0 * PI / 15.0;
+        else
+          chroma_phase = -2.0 * PI / 15.0;
       }
     } else {
       // 256px mode
