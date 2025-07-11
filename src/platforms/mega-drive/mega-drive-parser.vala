@@ -129,6 +129,8 @@ public class Highscore.MegaDrive.Parser : GameParser {
     }
 
     public override GameMetadata? get_metadata () throws Error {
-        return new Metadata (serial, devices);
+        bool requires_32x = (platform.platform == MEGA_DRIVE_32X);
+
+        return new Metadata (serial, devices, requires_32x);
     }
 }

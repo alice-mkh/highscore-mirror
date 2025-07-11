@@ -463,9 +463,8 @@ private class Highscore.PlatformRegister : Object {
             { "application/x-cue" },
             { "bin+cue" }
         );
-        platform.set_get_effective_platform_func (MegaCd.Metadata.get_effective_platform);
+        platform.set_get_effective_platform_func (MegaDrive.Metadata.get_effective_cd_platform);
         platform.firmware_list_type = typeof (MegaCd.FirmwareList);
-        platform.metadata_type = typeof (MegaCd.Metadata);
         platform.parser_type = typeof (MegaCd.Parser);
         platform.parent = get_platform ("mega-drive");
         add_platform (platform);

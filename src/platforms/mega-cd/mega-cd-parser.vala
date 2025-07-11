@@ -117,6 +117,6 @@ public class Highscore.MegaCd.Parser : GameParser {
     }
 
     public override GameMetadata? get_metadata () throws Error {
-        return new Metadata (serial, devices, requires_32x);
+        return new MegaDrive.Metadata (serial, devices, requires_32x);
     }
 }
