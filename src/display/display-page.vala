@@ -454,25 +454,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         install_action ("game.screenshot", null, widget => {
             var self = widget as DisplayPage;
 
-            try {
-                ScreenshotProvider[] providers = {};
-
-                providers += self;
-
-                if (self.secondary_window != null)
-                    providers += self.secondary_window;
-
-                var file = Screenshot.take_screenshot (
-                    self.game, providers, FILTERED
-                );
-
-                self.show_screenshot_notification (file);
-            } catch (Error e) {
-                self.add_toast (new Adw.Toast.format (
-                    _("Failed to save screenshot: %s"),
-                    e.message
-                ));
-            }
+            self.do_take_screenshot.begin ();
         });
 
         install_action ("game.properties", null, widget => {
@@ -1161,5 +1143,27 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             return null;
 
         return runner.view_name;
+    }
+
+    private async void do_take_screenshot () {
+        try {
+            ScreenshotProvider[] providers = {};
+
+            providers += this;
+
+            if (secondary_window != null)
+                providers += secondary_window;
+
+            var file = yield Screenshot.take_screenshot (
+                game, providers, FILTERED
+            );
+
+            show_screenshot_notification (file);
+        } catch (Error e) {
+            add_toast (new Adw.Toast.format (
+                _("Failed to save screenshot: %s"),
+                e.message
+            ));
+        }
     }
 }

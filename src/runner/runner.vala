@@ -489,7 +489,7 @@ public class Highscore.Runner : Object {
 
         // Screenshot
         var screenshot = provider.take_screenshot (RAW);
-        snapshot.save_screenshot (screenshot);
+        yield snapshot.save_screenshot (screenshot);
 
         // Metadata
         string[] controllers = {};

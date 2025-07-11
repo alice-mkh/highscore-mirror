@@ -127,25 +127,32 @@ public class Highscore.Snapshot : Object {
         return Gdk.Texture.from_file (file);
     }
 
-    public void save_screenshot (Gdk.Texture texture) throws Error {
-        var downloader = new Gdk.TextureDownloader (texture);
-        downloader.set_format (R8G8B8A8);
+    public async void save_screenshot (Gdk.Texture texture) throws Error {
+        // FIXME: Work around a bug with corrupted textures
+        // Try saving state in NFS3 or Silent Hill on PSX without this code
+        if (true) {
+            uint8[] data = new uint8[texture.width * texture.height * 4];
+            texture.download (data, texture.width * 4);
 
-        size_t rowstride;
-        var bytes = downloader.download_bytes (out rowstride);
+            var bytes = new Bytes.take (data);
 
-        var pixbuf = new Gdk.Pixbuf.from_data (
-            bytes.get_data (),
-            RGB,
-            true,
-            8,
-            texture.get_width (),
-            texture.get_height (),
-            (int) rowstride
-        );
+            var texture2 = new Gdk.MemoryTexture (
+                texture.width,
+                texture.height,
+                B8G8R8A8,
+                bytes,
+                texture.width * 4
+            );
 
+            texture = texture2;
+        }
+
+        var bytes = texture.save_to_png_bytes ();
         var file = get_screenshot_file ();
-        pixbuf.save (file.get_path (), "png", null);
+
+        yield file.replace_contents_bytes_async (
+            bytes, null, false, REPLACE_DESTINATION, null, null
+        );
     }
 
     public void load_metadata () throws Error {

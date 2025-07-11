@@ -43,7 +43,7 @@ namespace Highscore.Screenshot {
         return FileUtils.get_file_with_unique_name (parent, file_basename);
     }
 
-    private File take_screenshot (Game game, ScreenshotProvider[] providers, ScreenshotType type) throws Error {
+    private async File take_screenshot (Game game, ScreenshotProvider[] providers, ScreenshotType type) throws Error {
         Gdk.Texture[] textures = {};
         var current_time = new DateTime.now_local ();
 
@@ -66,21 +66,7 @@ namespace Highscore.Screenshot {
             var name = providers[i].get_screenshot_name ();
             var texture = textures[i];
 
-            var downloader = new Gdk.TextureDownloader (texture);
-            downloader.set_format (R8G8B8A8);
-
-            size_t rowstride;
-            var bytes = downloader.download_bytes (out rowstride);
-
-            var pixbuf = new Gdk.Pixbuf.from_data (
-                bytes.get_data (),
-                RGB,
-                true,
-                8,
-                texture.width,
-                texture.height,
-                (int) rowstride
-            );
+            var bytes = texture.save_to_png_bytes ();
 
             File output;
 
@@ -92,7 +78,9 @@ namespace Highscore.Screenshot {
                 output = file;
             }
 
-            pixbuf.save (output.get_path (), "png", null);
+            yield output.replace_contents_bytes_async (
+                bytes, null, false, REPLACE_DESTINATION, null, null
+            );
         }
 
         // Ignore secondary screen here; it's fine most of the time and
