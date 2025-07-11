@@ -11,7 +11,7 @@ uniform int Strength;
 // Set FILTER_DEBUG to 1 to compute them dynamically, then they can be tweaked.
 // Once done, adjust tools/generate-ntsc-filters.py, run it, copy the output
 // into the shader and set it back to 0
-#define FILTER_DEBUG 1
+#define FILTER_DEBUG 0
 
 #if FILTER_DEBUG
 #define invsqrsigma (1.0/(2.0*sigma*sigma))
