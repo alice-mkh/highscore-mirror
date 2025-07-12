@@ -10,6 +10,7 @@ echo 'Syncing bsnes...'
 cd bsnes
 git checkout master
 git pull upstream master
+git fetch upstream -t
 git checkout highscore
 git merge master
 cd ..
@@ -19,6 +20,7 @@ echo 'Syncing Gearsystem...'
 cd Gearsystem
 git checkout master
 git pull upstream master
+git fetch upstream -t
 git checkout highscore
 git merge master
 cd ..
@@ -28,6 +30,7 @@ echo 'Syncing Genesis Plus GX...'
 cd Genesis-Plus-GX
 git checkout master
 git pull upstream master
+git fetch upstream -t
 git checkout highscore
 git merge master
 cd ..
@@ -51,6 +54,7 @@ echo 'Syncing melonDS...'
 cd melonDS
 git checkout master
 git pull upstream master
+git fetch upstream -t
 git checkout highscore
 git merge master
 cd ..
@@ -59,6 +63,7 @@ echo 'Syncing mGBA...'
 cd mgba
 git checkout master
 git pull upstream master
+git fetch upstream -t
 git checkout highscore
 git merge master
 cd ..
@@ -74,6 +79,7 @@ echo 'Syncing Nestopia...'
 cd nestopia
 git checkout master
 git pull upstream master
+git fetch upstream -t
 git checkout highscore
 git merge master
 cd ..
@@ -83,6 +89,7 @@ echo 'Syncing PicoDrive...'
 cd picodrive
 git checkout master
 git pull upstream master
+git fetch upstream -t
 git checkout highscore
 git merge master
 cd ..
@@ -92,6 +99,7 @@ echo 'Syncing ProSystem...'
 cd prosystem
 git checkout master
 git pull upstream master
+git fetch upstream -t
 git checkout highscore
 git merge master
 cd ..
@@ -101,6 +109,7 @@ echo 'Syncing SameBoy...'
 cd SameBoy
 git checkout master
 git pull upstream master
+git fetch upstream -t
 git checkout highscore
 git merge master
 cd ..
@@ -110,6 +119,7 @@ echo 'Syncing Stella...'
 cd stella
 git checkout master
 git pull upstream master
+git fetch upstream -t
 git checkout highscore
 git merge master
 cd ..
