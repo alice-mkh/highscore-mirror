@@ -40,11 +40,11 @@ vec4 hs_main() {
   } else if (Strength == 2) {
 #if FILTER_DEBUG
     for (int i = 0; i < SIZE; i++)
-      coeffs[i] = gaussian(float(i + 1), 0.65);
+      coeffs[i] = gaussian(float(i + 1), 0.7);
 #else
-      coeffs[0] = 0.306226;
-      coeffs[1] = 0.008794;
-      coeffs[2] = 0.000024;
+      coeffs[0] = 0.360448;
+      coeffs[1] = 0.016880;
+      coeffs[2] = 0.000103;
       coeffs[3] = 0.000000;
 #endif
   } else if (Strength == 3) {

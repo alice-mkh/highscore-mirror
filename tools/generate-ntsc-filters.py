@@ -61,7 +61,7 @@ for i in range(0, LOWPASS_SIZE + 1):
 print()
 
 for i in range(0, LOWPASS_SIZE + 1):
-    print('      coeffs[{}] = {:6f};'.format(i, gaussian(i + 1, 0.65)))
+    print('      coeffs[{}] = {:6f};'.format(i, gaussian(i + 1, 0.7)))
 
 print()
 
