@@ -20,7 +20,6 @@ Height=100%
 Filter=linear
 
 [Pass 3]
-Name=Second
 Width=50%
 Height=100%
 Filter=linear
