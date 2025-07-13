@@ -5,9 +5,9 @@ InternalName=Analog Video
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
 LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
-Overscan=blank
+Overscan=keep
 Deinterlace=false
-Passes=5
+Passes=6
 
 [Pass 1]
 Width=100%
@@ -44,6 +44,12 @@ Uniform PAL=@pal@
 Uniform Blurry=@blurry@
 
 [Pass 5]
+Width=100%
+Height=100%
+Filter=nearest
+Fragment=../crt-cyclon/crt-cyclon-blank-overscan.fs
+
+[Pass 6]
 Filter=linear
 Vertex=../crt-cyclon/crt-cyclon.vs
 Fragment=../crt-cyclon/crt-cyclon.fs
