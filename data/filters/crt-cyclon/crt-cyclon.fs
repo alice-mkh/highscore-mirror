@@ -256,7 +256,7 @@ vec4 hs_main() {
   // Masks
   float maskSize = min(
     MaskSize * u_scaleFactor,
-    max(1.0, ceil(min(u_outputSize.x, u_outputSize.y) / u_scaleFactor / 400.0))
+    max(1.0, ceil(min(u_outputSize.x, u_outputSize.y) / u_scaleFactor / u_scaleFactor / 400.0))
   );
 
   vec2 xy = v_texCoord*u_outputSize.xy/maskSize;
