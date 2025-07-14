@@ -17,11 +17,13 @@ public class Highscore.Application : Adw.Application {
             { "open", on_open_action },
             { "about", on_about_action },
             { "preferences", on_preferences_action },
+            { "help", on_help_action },
             { "quit", on_quit_action }
         };
         add_action_entries (action_entries, this);
         set_accels_for_action ("app.open",        {"<primary>o"});
         set_accels_for_action ("app.preferences", {"<primary>comma"});
+        set_accels_for_action ("app.help",        {"F1"});
         set_accels_for_action ("app.quit",        {"<primary>q"});
 
         OptionEntry[] options = {
@@ -449,6 +451,25 @@ public class Highscore.Application : Adw.Application {
 
     private void on_preferences_action () {
         new PreferencesDialog ().present (active_window);
+    }
+
+    public async void show_help (string page) {
+        if (active_window == null)
+            return;
+
+        var uri = @"help:$(Config.APPLICATION_ID)/$page";
+
+        var context = active_window.get_display ().get_app_launch_context ();
+
+        try {
+            yield AppInfo.launch_default_for_uri_async (uri, context);
+        } catch (Error e) {
+             warning ("Failed to show help: %s", e.message);
+        }
+    }
+
+    private void on_help_action () {
+        show_help.begin ("index");
     }
 
     private void on_quit_action () {

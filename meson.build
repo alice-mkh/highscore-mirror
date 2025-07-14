@@ -82,6 +82,7 @@ pulse = dependency('libpulse-simple')
 add_global_arguments('-w', language: 'c')
 
 subdir('data')
+subdir('help')
 subdir('shared')
 subdir('runner')
 subdir('src')

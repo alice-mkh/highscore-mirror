@@ -23,7 +23,7 @@ sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
     "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" "pkgconfig(flac)" \
     "pkgconfig(vorbisfile)" "pkgconfig(epoxy)" "pkgconfig(libfeedback-0.0)" \
     "pkgconfig(sdl2)" "pkgconfig(libarchive)" "pkgconfig(libzstd)" \
-    desktop-file-utils
+    desktop-file-utils ducktype
 ```
 
 Switch to a directory you'll use for the dependencies.
