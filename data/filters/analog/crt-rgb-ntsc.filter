@@ -29,7 +29,7 @@ Fragment=rgb.fs
 Width=100%
 Height=100%
 Filter=nearest
-Fragment=../crt-cyclon/crt-cyclon-blank-overscan.fs
+Fragment=../shared/blank-overscan/blank-overscan.fs
 
 [Pass 5]
 Filter=linear
