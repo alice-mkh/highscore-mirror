@@ -50,15 +50,15 @@ Sources=https://example.org;
 
 # Whether to automatically deinterlace the output. If set to false, the
 # deinterlace preference will be inactive for this filter, and interlaced input
-# have the two fields separated and stacked vertically. It's the filter's
+# will have the two fields separated and stacked vertically. It's the filter's
 # responsibility to deinterlace it itself. This is intended for filters that
 # emulate a CRT display.
 # Deinterlace=true
 
 # By default, deinterlacing is done before the first pass. This key allows to
-# defer it until later, only doing it after the specified pass. This key can only
+# delay it until later, only doing it after the specified pass. This key can only
 # be used if Deinterlace is not set to false, and the specified pass, as well as
-# all the preceding passes have Height=100%, as the buffer height must be
+# all the preceding passes, have Height=100%, as the buffer height must be
 # unchanged from the input.
 # DeinterlaceAfter=example
 
@@ -82,12 +82,6 @@ Sources=https://example.org;
 # Width of the output: "fill" to fill the entire width, a percentage of the
 # source width or an absolute value ending in px. Examples: fill, 200%, 1024px
 # Width=fill
-
-# Minimum and maximum width of the output, can only be used when the width is a
-# percentage. Must be defined in pixels. If not specified or set to "none",
-# there are no limits
-# MinWidth=256px
-# MaxWidth=1280px
 
 # Height of the output: "fill" to fill the entire height, a percentage of the
 # source height or an absolute value ending in px. Examples: fill, 200%, 1024px
