@@ -56,22 +56,33 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
 
         if (FILTERS in Debug.get_flags ()) {
             var internal_filters = register.get_internal_filters ();
-            foreach (var filter in internal_filters)
+            foreach (var filter in internal_filters) {
+                if ((category & filter.categories) > 0) {
+                    data.append (new Item (
+                        filter.name,
+                        filter.display_name,
+                        filter.deinterlace,
+                        filter.color_correction
+                    ));
+
+                    n_internal_filters++;
+                }
+            }
+        } else {
+            n_internal_filters = 0;
+        }
+
+        var user_filters = register.get_user_filters ();
+        foreach (var filter in user_filters) {
+            if ((category & filter.categories) > 0) {
                 data.append (new Item (
                     filter.name,
                     filter.display_name,
                     filter.deinterlace,
                     filter.color_correction
                 ));
-
-            n_internal_filters = internal_filters.length;
-        } else {
-            n_internal_filters = 0;
+            }
         }
-
-        var user_filters = register.get_user_filters ();
-        foreach (var filter in user_filters)
-            data.append (new Item (filter.name, filter.display_name, filter.deinterlace));
     }
 
     public Type get_item_type () {

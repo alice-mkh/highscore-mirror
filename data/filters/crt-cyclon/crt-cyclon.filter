@@ -2,6 +2,7 @@
 Name=CRT-Cyclon
 Internal=true
 InternalName=CRT-Cyclon
+Categories=console;
 Authors=DariusG;
 License=GPL-2.0-or-later
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cyclon.slang;

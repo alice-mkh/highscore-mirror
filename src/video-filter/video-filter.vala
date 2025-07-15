@@ -13,6 +13,17 @@ public enum Highscore.VideoFilterDimensionType {
 public enum Highscore.VideoFilterCategory {
     CONSOLE,
     HANDHELD,
+    ALL = CONSOLE | HANDHELD;
+
+    public static VideoFilterCategory? from_string (string str) {
+        if (str == "console")
+            return CONSOLE;
+
+        if (str == "handheld")
+            return HANDHELD;
+
+        return null;
+    }
 }
 
 public enum Highscore.VideoFilterOverscanMode {

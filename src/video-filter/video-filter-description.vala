@@ -4,6 +4,7 @@ public errordomain Highscore.VideoFilterError {
     INVALID_FILTER,
     DUPLICATE_PASS_NAME,
     MISSING_NAME,
+    INVALID_CATEGORY,
     INVALID_HISTORY,
     INVALID_PASSES,
     INVALID_DIMENSION,
@@ -27,6 +28,7 @@ public class Highscore.VideoFilterDescription : Object {
     private static Regex? vec4_regex = null;
     private const string FLOAT_REGEX = "(-?[0-9]+\\.[0-9]+)";
 
+    private const VideoFilterCategory DEFAULT_CATEGORIES = ALL;
     private const VideoFilterDimensionType DEFAULT_DIMENSION = FILL;
     private const GLFilterMode DEFAULT_FILTER = NEAREST;
     private const GLWrapMode DEFAULT_WRAP = BORDER;
@@ -38,6 +40,7 @@ public class Highscore.VideoFilterDescription : Object {
     public string display_name { get; private set; }
     public bool is_internal { get; private set; }
     public string? internal_name { get; private set; }
+    public VideoFilterCategory categories { get; private set; }
     public string[]? authors { get; private set; }
     public string[]? copyright { get; private set; }
     public Gtk.License license { get; private set; }
@@ -95,6 +98,25 @@ public class Highscore.VideoFilterDescription : Object {
                 internal_name = keyfile.get_string ("Metadata", "InternalName");
             else
                 internal_name = null;
+
+            if (keyfile.has_key ("Metadata", "Categories")) {
+                var categories_list = keyfile.get_string_list ("Metadata", "Categories");
+
+                categories = 0;
+
+                foreach (var category_str in categories_list) {
+                    var c2 = VideoFilterCategory.from_string (category_str);
+                    if (c2 == null) {
+                        throw new VideoFilterError.INVALID_CATEGORY (
+                            "Unknown category: %s", category_str
+                        );
+                    }
+
+                    categories = categories | c2;
+                }
+            } else {
+                categories = DEFAULT_CATEGORIES;
+            }
 
             if (keyfile.has_key ("Metadata", "Authors"))
                 authors = keyfile.get_string_list ("Metadata", "Authors");

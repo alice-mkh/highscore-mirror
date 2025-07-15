@@ -15,6 +15,10 @@ Name=Example
 # If multiple filters have the same name, only one will be shown i
 # InternalName=Example
 
+# Which categories to display this filter for. For example, a CRT filter should only be shown for
+# consoles and not handhelds. Possible values are "console" and "handheld".
+Categories=console;handheld;
+
 # List of authors, separated with semicolons. If not present, the information will not be shown
 Authors=Jane Doe;
 

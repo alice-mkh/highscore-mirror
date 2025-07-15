@@ -2,6 +2,7 @@
 Name=LCD (@display_name@)
 Internal=true
 InternalName=LCD Grid v2
+Categories=handheld;
 Authors=cgwg;
 License=GPL-2.0-or-later
 Sources=https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/lcd-cgwg/lcd-grid-v2.slang;

@@ -2,6 +2,7 @@
 Name=CRT (RGB, PAL)
 Internal=true
 InternalName=Analog Video
+Categories=console;
 Authors=Themaister;Shay Green;Alice Mikhaylenko;
 LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
