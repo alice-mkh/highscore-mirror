@@ -117,8 +117,14 @@ public class Highscore.VideoFilter : Object {
         public bool is_final;
     }
 
+    private class TextureData {
+        public Gdk.Texture gdk_texture;
+        public GLTexture texture;
+    }
+
     private ScreenData[] screens;
     private PassData[] passes;
+    private TextureData[] textures;
     private int n_screens;
     private float scale;
 
@@ -134,6 +140,8 @@ public class Highscore.VideoFilter : Object {
     }
 
     construct {
+        passes = {};
+
         foreach (var desc in description.get_passes ()) {
             var data = new PassData ();
 
@@ -180,6 +188,23 @@ public class Highscore.VideoFilter : Object {
             data.screens = {};
         }
 
+        textures = {};
+
+        foreach (var desc in description.get_textures ()) {
+            var data = new TextureData ();
+
+            try {
+                data.gdk_texture = description.read_texture (desc.path);
+            } catch (Error e) {
+                critical (
+                    "Failed to load texture %s: %s",
+                    desc.path, e.message
+                );
+            }
+
+            textures += data;
+        }
+
         passes[passes.length - 1].is_final = true;
 
         screens = {};
@@ -189,6 +214,23 @@ public class Highscore.VideoFilter : Object {
         var shared = ResourceUtils.load_to_string (
             "/app/drey/Highscore/video-filter/shared.glsl"
         );
+
+        for (int i = 0; i < textures.length; i++) {
+            var data = textures[i];
+            var desc = description.get_textures ()[i];
+
+            var tex = data.gdk_texture;
+
+            data.texture = new GLTexture ();
+
+            data.texture.bind ();
+            data.texture.upload (tex);
+            data.texture.set_storage (tex.width, tex.height, RGBA8, GL_RGBA);
+            data.texture.set_params (
+                desc.filter_mode, desc.filter_mode, desc.wrap_mode
+            );
+            data.texture.unbind ();
+        }
 
         for (int i = 0; i < passes.length; i++) {
             var data = passes[i];
@@ -214,6 +256,12 @@ public class Highscore.VideoFilter : Object {
             for (int j = 0; j < history_frames; j++) {
                 builder.append_printf ("uniform sampler2D u_history%d;\n", j + 1);
                 builder.append_printf ("uniform vec4 u_history%dSize;\n", j + 1);
+                builder.append ("\n");
+            }
+
+            foreach (var desc in description.get_textures ()) {
+                builder.append_printf ("uniform sampler2D u_texture%s;\n", desc.name);
+                builder.append_printf ("uniform vec4 u_texture%sSize;\n", desc.name);
                 builder.append ("\n");
             }
 
@@ -427,6 +475,24 @@ public class Highscore.VideoFilter : Object {
         framebuffer.unbind_texture ();
     }
 
+    private inline void bind_texture (GLShader shader, int tex, string name, GLTexture texture) {
+        GLUtils.set_active_texture (tex);
+        texture.bind ();
+        shader.set_uniform_int (name, tex);
+
+        int width = texture.width;
+        int height = texture.height;
+
+        Graphene.Vec4 size = {};
+        size.init (width, height, 1.0f / width, 1.0f / height);
+        shader.set_uniform_vec4 (@"$(name)Size", size);
+    }
+
+    private inline void unbind_texture (int tex, GLTexture texture) {
+        GLUtils.set_active_texture (tex);
+        texture.unbind ();
+    }
+
     public void start_render (int pass, int screen) requires (realized) {
         var screen_data = screens[screen];
         var desc = description.get_passes ()[pass];
@@ -501,6 +567,18 @@ public class Highscore.VideoFilter : Object {
                 fb = screen_data.history[j];
 
             bind_fb_texture (shader, ++next_texture, @"u_history$(j + 1)", fb);
+        }
+
+        for (int i = 0; i < textures.length; i++) {
+            var texture_data = textures[i];
+            var texture_desc = description.get_textures ()[i];
+
+            bind_texture (
+                shader,
+                ++next_texture,
+                @"u_texture$(texture_desc.name)",
+                texture_data.texture
+            );
         }
 
         pass_screen_data.framebuffer.bind (GL_DRAW_FRAMEBUFFER);
@@ -620,6 +698,22 @@ public class Highscore.VideoFilter : Object {
                 );
             }
         }
+
+        for (int j = 0; j < history_frames; j++) {
+            GLFramebuffer fb;
+
+            if (screen_data.history.length == 0)
+                fb = screen_data.framebuffer;
+            else if (j >= screen_data.history.length)
+                fb = screen_data.history[screen_data.history.length - 1];
+            else
+                fb = screen_data.history[j];
+
+            unbind_fb_texture (++next_texture, fb);
+        }
+
+        foreach (var data in textures)
+            unbind_texture (++next_texture, data.texture);
 
         GLUtils.set_active_texture (0);
 

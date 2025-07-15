@@ -1,7 +1,9 @@
 # Description file example:
 
 ```ini
-# An example filter description
+# An example filter description. Every filter must have the [Metadata] group,
+# 1 or more pass groups, and 0 or more texture groups.
+
 [Metadata]
 
 # Filter name
@@ -94,7 +96,7 @@ Sources=https://example.org;
 # MaxHeight=1280px
 
 # Filter of the source texture. Values: "nearest" (pixelated) or "linear" (blurred)
-# Filter=linear
+# Filter=nearest
 
 # Wrap mode of the source texture, determines how sampling it outside the [0-1] range is handled
 # Values: "border" (use a border color), "edge" (clamp texture coordinates), repeat" (repeat the texture)
@@ -107,10 +109,10 @@ Sources=https://example.org;
 # The number of frames before phase is reset to 0
 # Modulo=300
 
-# Vertex shader. If omitted, uses a minimal shader
+# Relative path to the vertex shader. If omitted, uses a minimal shader
 # Vertex=example.vs
 
-# Fragment shader. If omitted, uses a minimal shader
+# Relative path to the fragment shader. If omitted, uses a minimal shader
 # Fragment=example.fs
 
 # Keys that start from "Uniform" define uniforms
@@ -124,6 +126,20 @@ Sources=https://example.org;
 # Uniform Vec2Value = vec2(1.0, 2.0)
 # Uniform Vec3Value = vec3(-1.0, 0.0, 1.0)
 # Uniform Vec4Value = vec4(1.0, 1.0, 1.0, 1.0)
+
+
+# Data for a texture with the name Example
+[Texture Example]
+
+# Relative path to the image file
+Path=example.png
+
+# Filter of the texture. Values: "nearest" (pixelated) or "linear" (blurred)
+# Filter=nearest
+
+# Wrap mode of the texture, determines how sampling it outside the [0-1] range is handled
+# Values: "border" (use a border color), "edge" (clamp texture coordinates), repeat" (repeat the texture)
+# Wrap=border
 ```
 
 # Uniforms
@@ -154,6 +170,11 @@ uniform vec4 u_passOutputNAMESize;
 // is determined by the HistoryFrames value in the metadata
 uniform sampler2D u_historyN;
 uniform vec4 u_historyNSize;
+
+// External textures, accessed by the name. For example, [Texture Example]
+// corresponds to u_textureExample and u_textureExampleSize.
+uniform sampler2D u_textureNAME;
+uniform vec4 u_textureNAMESize;
 
 uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass

@@ -3,7 +3,9 @@
 public errordomain Highscore.VideoFilterError {
     INVALID_FILTER,
     DUPLICATE_PASS_NAME,
+    DUPLICATE_TEXTURE_NAME,
     MISSING_NAME,
+    MISSING_PATH,
     INVALID_CATEGORY,
     INVALID_HISTORY,
     INVALID_PASSES,
@@ -52,6 +54,7 @@ public class Highscore.VideoFilterDescription : Object {
     public bool color_correction { get; private set; }
 
     private Pass[] passes;
+    private Texture[] textures;
     private File dir;
 
     public struct Pass {
@@ -72,6 +75,13 @@ public class Highscore.VideoFilterDescription : Object {
         string? fragment;
         HashTable<string, VideoFilterUniform> uniforms;
         bool deinterlacing;
+    }
+
+    public struct Texture {
+        string name;
+        string path;
+        GLFilterMode filter_mode;
+        GLWrapMode wrap_mode;
     }
 
     public VideoFilterDescription (File file, string name) throws VideoFilterError {
@@ -270,6 +280,25 @@ public class Highscore.VideoFilterDescription : Object {
                     insert_deinterlacing_pass ();
             }
 
+            var groups = keyfile.get_groups ();
+            var texture_names = new GenericSet<string> (str_hash, str_equal);
+
+            foreach (var group in groups) {
+                if (!group.has_prefix ("Texture "))
+                    continue;
+
+                var texture_name = group.substring (8).strip ();
+
+                if (texture_name in texture_names) {
+                    throw new VideoFilterError.DUPLICATE_TEXTURE_NAME (
+                        "Duplicate texture name: %s", texture_name
+                    );
+                }
+
+                texture_names.add (texture_name);
+                textures += try_parse_texture (keyfile, texture_name);
+            }
+
             if (!deinterlace && deinterlace_after != null) {
                 throw new VideoFilterError.INVALID_DEINTERLACING (
                     "DeinterlaceAfter is specified while Deinterlace is false"
@@ -326,8 +355,8 @@ public class Highscore.VideoFilterDescription : Object {
     }
 
     private Pass try_parse_pass (KeyFile keyfile, int i) throws KeyFileError, VideoFilterError {
-        Pass ret = {};
         var group_name = @"Pass $(i + 1)";
+        Pass ret = {};
 
         ret.deinterlacing = false;
 
@@ -536,6 +565,53 @@ public class Highscore.VideoFilterDescription : Object {
         return ret;
     }
 
+    private Texture try_parse_texture (KeyFile keyfile, string name) throws KeyFileError, VideoFilterError {
+        var group_name = @"Texture $(name)";
+        Texture ret = {};
+
+        ret.name = name;
+
+        if (keyfile.has_key (group_name, "Path")) {
+            ret.path = keyfile.get_string (group_name, "Path");
+
+            ensure_file (ret.path);
+        } else {
+            throw new VideoFilterError.MISSING_PATH ("Texture %s must have a path", name);
+        }
+
+        if (keyfile.has_key (group_name, "Filter")) {
+            string filter_str = keyfile.get_string (group_name, "Filter");
+            var filter_mode = GLFilterMode.from_string (filter_str);
+
+            if (filter_mode == null) {
+                throw new VideoFilterError.INVALID_FILTER_MODE (
+                    "Invalid filter mode: %s", filter_str
+                );
+            } else {
+                ret.filter_mode = filter_mode;
+            }
+        } else {
+            ret.filter_mode = DEFAULT_FILTER;
+        }
+
+        if (keyfile.has_key (group_name, "Wrap")) {
+            string wrap_str = keyfile.get_string (group_name, "Wrap");
+            var wrap_mode = GLWrapMode.from_string (wrap_str);
+
+            if (wrap_mode == null) {
+                throw new VideoFilterError.INVALID_WRAP_MODE (
+                    "Invalid wrap mode: %s", wrap_str
+                );
+            } else {
+                ret.wrap_mode = wrap_mode;
+            }
+        } else {
+            ret.wrap_mode = DEFAULT_WRAP;
+        }
+
+        return ret;
+    }
+
     private float parse_dimension (
         string dimension_str,
         out VideoFilterDimensionType dimension_type
@@ -717,6 +793,12 @@ public class Highscore.VideoFilterDescription : Object {
         return ret;
     }
 
+    public Gdk.Texture read_texture (string file_path) throws Error {
+        var file = File.new_build_filename (dir.peek_path (), file_path);
+
+        return Gdk.Texture.from_file (file);
+    }
+
     public string read_file (string file_path) throws Error {
         var file = File.new_build_filename (dir.peek_path (), file_path);
 
@@ -738,6 +820,10 @@ public class Highscore.VideoFilterDescription : Object {
 
     public Pass[] get_passes () {
         return passes;
+    }
+
+    public Texture[] get_textures () {
+        return textures;
     }
 
     public static int compare (VideoFilterDescription a, VideoFilterDescription b) {
