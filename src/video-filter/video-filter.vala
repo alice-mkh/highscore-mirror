@@ -225,7 +225,6 @@ public class Highscore.VideoFilter : Object {
 
             data.texture.bind ();
             data.texture.upload (tex);
-            data.texture.set_storage (tex.width, tex.height, RGBA8, GL_RGBA);
             data.texture.set_params (
                 desc.filter_mode, desc.filter_mode, desc.wrap_mode
             );
