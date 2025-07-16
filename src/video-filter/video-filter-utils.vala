@@ -94,43 +94,23 @@ namespace Highscore.VideoFilterUtils {
         out float out_x,
         out float out_y
     ) {
-        // Adapted from CRT-Cyclon shader
-        // See warp() in data/filters/shared/crt-cyclon/crt-cyclon.fs
-        const float TV_ASPECT_RATIO = 4.0f / 3.0f;
-        const float WARP_X = 0.01f;
-        const float WARP_Y = 0.02f;
+        // Adapted from CRT-Hyllian
+        // See h_warp() in data/filters/crt-hyllian/blur-glow-mask-geom.fs
+        // License: MIT
 
-        Graphene.Vec2 coords = {}, vec = {}, letterboxing = {}, overscan_multiplier = {};
+        const float CURVATURE_RADIUS = 5.0f;
 
-        coords.init (x, y);
+        float r2 = CURVATURE_RADIUS * CURVATURE_RADIUS;
+        float max_x = Math.sqrtf ((r2 - 2.0f) / (r2 - 1.0f));
+        float max_y = 1.0f;
 
-        if (aspect_ratio > TV_ASPECT_RATIO)
-            letterboxing.init (1, TV_ASPECT_RATIO / aspect_ratio);
-        else
-            letterboxing.init (aspect_ratio / TV_ASPECT_RATIO, 1);
+        x = 2.0f * x - 1.0f;
+        y = 2.0f * y - 1.0f;
 
-        overscan_multiplier.init (
-            1 - (overscan.left + overscan.right) / width,
-            1 - (overscan.top + overscan.bottom) / height
-        );
+        x *= Math.sqrtf ((r2 - x * x) / (r2 - 2.0f * x * x)) * max_x;
+        y *= Math.sqrtf ((r2 - x * x) / (r2 - 2.0f * x * x)) * max_y;
 
-        letterboxing = letterboxing.multiply (overscan_multiplier);
-
-        coords = coords.scale (2);
-        coords = coords.subtract (Graphene.Vec2.one ());
-        coords = coords.multiply (letterboxing);
-
-        vec.init (
-            1 + coords.get_y () * coords.get_y () * WARP_X,
-            1 + coords.get_x () * coords.get_x () * WARP_Y
-        );
-        coords = coords.multiply (vec);
-
-        coords = coords.divide (letterboxing);
-        coords = coords.add (Graphene.Vec2.one ());
-        coords = coords.scale (0.5f);
-
-        out_x = coords.get_x ();
-        out_y = coords.get_y ();
+        out_x = x * 0.5f + 0.5f;
+        out_y = y * 0.5f + 0.5f;
     }
 }

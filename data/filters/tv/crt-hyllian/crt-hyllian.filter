@@ -1,0 +1,95 @@
+[Metadata]
+Name=CRT-Hyllian
+Internal=true
+Categories=console;
+Authors=Hyllian;
+Copyright=Copyright (C) 2011-2024 Hyllian;
+License=MIT
+Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/hyllian;
+Overscan=keep
+Deinterlace=false
+Passes=6
+
+# Preset options
+Uniform MaskPreset=0
+Uniform DisplayRes=0
+
+# Color settings
+Uniform InputGamma=2.4
+Uniform OutputGamma=2.2
+Uniform BrightBoost=1.0
+
+# Scanlines settings
+Uniform MinBeamWidth=0.72
+Uniform MaxBeamWidth=1.0
+Uniform ScanlinesStrength=0.72
+Uniform ScanlinesShape=1
+Uniform VerticalScanlines=false
+
+# Mask settings
+Uniform PhosphorLayout=2
+Uniform MaskStrength=1.0
+Uniform MaskGamma=2.4
+Uniform MonitorBGR=false
+
+# Scaling settings
+Uniform HighResScanlines=false
+
+# Filtering settings
+Uniform AntiRinging=true
+
+# Glow settings
+Uniform EnableGlow=false
+Uniform GlowRadius=4.0
+Uniform GlowStrength=0.05
+Uniform GlowWhitepoint=0.9
+Uniform GlowRolloff=2.0
+
+# Curvature settings
+Uniform Curvature=true
+Uniform CurvatureCylinder=true
+Uniform CurvatureRadius=5.0
+Uniform CornerSize=0.0
+Uniform CornerSmoothness=0.5
+
+# Interlacing settings
+Uniform InterlacingBlendStrength=0.5
+
+[Texture CRTLut]
+Path=Sony_Wega_29FA310_no_gamma-v2.png
+Filter=linear
+
+[Pass 1]
+Width=100%
+Height=100%
+Filter=nearest
+Format=rgba16f
+Fragment=lut.fs
+
+[Pass 2]
+Width=100%
+Height=100%
+Filter=nearest
+Format=rgba16f
+Fragment=../../shared/blank-overscan/blank-overscan.fs
+
+[Pass 3]
+Name=CRT
+Filter=nearest
+Format=rgba16f
+Vertex=crt-hyllian-base.vs
+Fragment=crt-hyllian-base.fs
+
+[Pass 4]
+Format=rgba16f
+Fragment=threshold.fs
+
+[Pass 5]
+Width=20%
+Format=rgba16f
+Fragment=blur-horiz.fs
+
+[Pass 6]
+Wrap=border
+Vertex=blur-glow-mask-geom.vs
+Fragment=blur-glow-mask-geom.fs
