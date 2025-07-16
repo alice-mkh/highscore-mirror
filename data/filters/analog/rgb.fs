@@ -56,25 +56,25 @@ vec4 hs_main() {
 
 #if FILTER_DEBUG
   for (int i = 0; i <= KERNEL_SIZE; i++)
-    rgb_filter[i] = luma_tap(i, KERNEL_SIZE, 0.5, 0.1, 0.2);
+    rgb_filter[i] = luma_tap(i, KERNEL_SIZE, 0.7, 0.2, 0.2);
 #else
-  rgb_filter[0] =  0.005277;
-  rgb_filter[1] = -0.012127;
-  rgb_filter[2] =  0.003561;
-  rgb_filter[3] =  0.049658;
-  rgb_filter[4] = -0.094856;
-  rgb_filter[5] = -0.025070;
-  rgb_filter[6] =  0.304002;
-  rgb_filter[7] = -0.347957;
-  rgb_filter[8] = -0.287888;
-  rgb_filter[9] =  1.120152;
-  rgb_filter[10] = -0.791958;
-  rgb_filter[11] = -1.412365;
-  rgb_filter[12] =  3.273299;
-  rgb_filter[13] = -1.251936;
-  rgb_filter[14] = -6.583370;
-  rgb_filter[15] = 14.273492;
-  rgb_filter[16] = 33.139157;
+  rgb_filter[0] =  0.005229;
+  rgb_filter[1] = -0.011971;
+  rgb_filter[2] =  0.020166;
+  rgb_filter[3] = -0.007611;
+  rgb_filter[4] = -0.059816;
+  rgb_filter[5] =  0.175832;
+  rgb_filter[6] = -0.263563;
+  rgb_filter[7] =  0.147778;
+  rgb_filter[8] =  0.276037;
+  rgb_filter[9] = -0.964031;
+  rgb_filter[10] =  1.422486;
+  rgb_filter[11] = -1.106823;
+  rgb_filter[12] = -0.734630;
+  rgb_filter[13] =  3.705019;
+  rgb_filter[14] = -7.703411;
+  rgb_filter[15] =  8.466366;
+  rgb_filter[16] = 34.887301;
 #endif
 
   vec2 dx = vec2(u_sourceSize.z * 2.0, 0.0);

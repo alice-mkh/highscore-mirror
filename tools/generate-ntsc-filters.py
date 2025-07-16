@@ -96,5 +96,5 @@ for i in range(0, KERNEL_SIZE + 1):
 print()
 
 for i in range(0, KERNEL_SIZE + 1):
-    print('  rgb_filter[{}] = {:9f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.5, 0.1, 0.2)))
+    print('  rgb_filter[{}] = {:9f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.7, 0.2, 0.2)))
 
