@@ -1318,8 +1318,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 point.y = warped_y;
             }
 
-            if (screen_id == null && (point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1))
+            if (screen_id == null &&
+                (point.x < normalized_overscan.left ||
+                 point.x > 1 - normalized_overscan.right ||
+                 point.y < normalized_overscan.top ||
+                 point.y > 1 - normalized_overscan.bottom)) {
                 continue;
+            }
+
+            print ("WTF %f %f\n", warped_x, warped_y);
 
             out_screen = screens[i];
             out_x = point.x.clamp (0, 1);
