@@ -520,10 +520,6 @@ public class Highscore.VideoFilter : Object {
                 shader, ++next_texture, "u_source",
                 prev_pass_screen_data.framebuffer
             );
-            bind_fb_texture (
-                shader, next_texture, @"u_passOutput$(pass)",
-                prev_pass_screen_data.framebuffer
-            );
 
             if (prev_pass_desc.name != null) {
                 bind_fb_texture (
@@ -537,16 +533,9 @@ public class Highscore.VideoFilter : Object {
                 var nth_pass_desc = description.get_passes ()[i];
                 var nth_pass_screen_data = nth_pass_data.screens[screen];
 
-                next_texture++;
-
-                bind_fb_texture (
-                    shader, next_texture, @"u_passOutput$(i + 1)",
-                    nth_pass_screen_data.framebuffer
-                );
-
                 if (nth_pass_desc.name != null) {
                     bind_fb_texture (
-                        shader, next_texture, @"u_passOutput$(nth_pass_desc.name)",
+                        shader, ++next_texture, @"u_passOutput$(nth_pass_desc.name)",
                         nth_pass_screen_data.framebuffer
                     );
                 }
@@ -690,11 +679,14 @@ public class Highscore.VideoFilter : Object {
 
             for (int i = 0; i < pass - 1; i++) {
                 var nth_pass_data = passes[i];
+                var nth_pass_desc = description.get_passes ()[i];
                 var nth_pass_screen_data = nth_pass_data.screens[screen];
 
-                unbind_fb_texture (
-                    ++next_texture, nth_pass_screen_data.framebuffer
-                );
+                if (nth_pass_desc.name != null) {
+                    unbind_fb_texture (
+                        ++next_texture, nth_pass_screen_data.framebuffer
+                    );
+                }
             }
         }
 
