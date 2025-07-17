@@ -16,6 +16,7 @@ uniform bool PAL;
 #define MODE_SEGA_32X 5
 #define MODE_SEGA_SATURN 6
 #define MODE_NES 7
+#define MODE_SUPER_NES 8
 
 #define PAL_PHASE_ERROR (PI / 8.0)
 
@@ -103,9 +104,8 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
     chroma_phase = PI * mod(line + phase, 2.0);
   }
 
-  else if (Mode == MODE_NES) {
-    // Borderless SGB results in a 160px wide image, treat it same as 256px
-    float res = min(1.0, 256.0 / u_originalSize.x);
+  else if (Mode == MODE_NES || Mode == MODE_SUPER_NES) {
+    float res = 256.0 / u_originalSize.x;
 
     if (PAL) {
       px_per_cycle = 10.0 / 12.0 * res;

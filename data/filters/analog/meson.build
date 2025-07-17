@@ -21,6 +21,7 @@ ntsc_variants = {
   'sega-32x':    [ '1392px', '3', '5', 'false', 'Sega 32X' ],
   'sega-saturn': [ '1280px', '3', '6', 'false', 'Sega Saturn' ],
   'nes':         [ '1280px', '0', '7', 'false', 'NES' ],
+  'super-nes':   [ '1280px', '2', '8', 'false', 'Super NES' ],
 }
 
 pal_variants = {
@@ -34,6 +35,7 @@ pal_variants = {
   'sega-32x':    [ '1920px', '0', '5', 'false', 'Sega 32X' ],
   'sega-saturn': [ '1920px', '0', '6', 'false', 'Sega Saturn' ],
   'nes':         [ '1920px', '0', '7', 'false', 'NES' ],
+  'super-nes':   [ '1920px', '2', '8', 'false', 'Super NES' ],
 }
 
 foreach variant, variant_values : ntsc_variants
