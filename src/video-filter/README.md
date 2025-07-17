@@ -85,6 +85,12 @@ Sources=https://example.org;
 # source width or an absolute value ending in px. Examples: fill, 200%, 1024px
 # Width=fill
 
+# Minimum and maximum width of the output, can only be used when the width is a
+# percentage. Must be defined in pixels. If not specified or set to "none",
+# there are no limits
+# MinWidth=256px
+# MaxWidth=1280px
+
 # Height of the output: "fill" to fill the entire height, a percentage of the
 # source height or an absolute value ending in px. Examples: fill, 200%, 1024px
 # Height=fill
