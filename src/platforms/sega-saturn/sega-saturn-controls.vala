@@ -33,7 +33,7 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "shoulder-buttons",
+            controller, shoulder_set_pressed, "shoulder-buttons",
             "l", _("Button L"), Hs.SegaSaturnButton.L,
             "r", _("Button R"), Hs.SegaSaturnButton.R,
             null
@@ -201,6 +201,18 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->saturn.pad_buttons[player], button, pressed);
+        });
+    }
+
+    private static void shoulder_set_pressed (Runner runner, uint player, int button, bool pressed) {
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->saturn.pad_buttons[player], button, pressed);
+
+            // 3D Control Pad in digital mode still needs triggers
+            if (button == Hs.SegaSaturnButton.L)
+                state->saturn.pad_left_trigger[player] = (pressed ? 1.0 : 0.0);
+            else if (button == Hs.SegaSaturnButton.R)
+                state->saturn.pad_right_trigger[player] = (pressed ? 1.0 : 0.0);
         });
     }
 
