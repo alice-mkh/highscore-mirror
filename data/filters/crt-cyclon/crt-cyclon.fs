@@ -211,6 +211,19 @@ vec3 process_field(float multiplier, float offset, float scanlineOffset) {
   float weight2 = scanlineWeights(1.0-s, res, x);
   res *= weight + weight2;
 
+  // Color Spaces
+  if(!ExternalGamma) res *= res;
+  if (ColorSpace != 0) {
+    if (ColorSpace == 1) res *= PAL;
+    if (ColorSpace == 2) res *= NTSC;
+    if (ColorSpace == 3) res *= NTSC_J;
+
+    // Apply CRT-like luminances
+    res /= vec3(0.24,0.69,0.07);
+    res *= vec3(0.29,0.6,0.11);
+    res = clamp(res,0.0,1.0);
+  }
+
   return res;
 }
 
@@ -239,19 +252,6 @@ vec4 hs_main() {
   }
 
   float l = dot(vec3(ScanMaskBrightnessDep),res);
-
-  // Color Spaces
-  if(!ExternalGamma) res *= res;
-  if (ColorSpace != 0) {
-    if (ColorSpace == 1) res *= PAL;
-    if (ColorSpace == 2) res *= NTSC;
-    if (ColorSpace == 3) res *= NTSC_J;
-
-    // Apply CRT-like luminances
-    res /= vec3(0.24,0.69,0.07);
-    res *= vec3(0.29,0.6,0.11);
-    res = clamp(res,0.0,1.0);
-  }
 
   // Masks
   float maskSize = min(
