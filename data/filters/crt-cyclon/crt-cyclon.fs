@@ -166,7 +166,7 @@ vec2 warp(vec2 pos) {
   return pos;
 }
 
-vec3 process_field(float multiplier, float offset, float scanlineOffset) {
+vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   vec2 pos = warp(v_texCoord - vec2(0.0, scanlineOffset * u_originalSize.w));
   float bounds = 1.0;
 
@@ -185,13 +185,6 @@ vec3 process_field(float multiplier, float offset, float scanlineOffset) {
   float f = ogl2.y - i.y;
   pos.y = (i.y + 4.0*f*f*f)*ps.y; // smooth
 
-  // Vignette
-  float x = 0.0;
-  if (Vignette) {
-    x = v_texCoord.x-0.5;
-    x = x*x;
-  }
-
   // Convergence
   vec3  res0 = texture(u_source,pos).rgb;
   float resr = texture(u_source,pos + dx*Convergence.r).r;
@@ -203,13 +196,14 @@ vec3 process_field(float multiplier, float offset, float scanlineOffset) {
                     res0.b*(1.0-ConvergenceStrength) +  resb*ConvergenceStrength
                  );
 
-  res = mix(vec3(0.0), res, vec3(bounds));
+  // Vignette
+  float x = 0.0;
+  if (Vignette) {
+    x = v_texCoord.x-0.5;
+    x = x*x;
+  }
 
-  float s = fract(bpos.y*u_originalSize.y-0.5);
-  // Calculate CRT-Geom scanlines weight and apply
-  float weight  = scanlineWeights(s, res, x);
-  float weight2 = scanlineWeights(1.0-s, res, x);
-  res *= weight + weight2;
+  float l = dot(vec3(ScanMaskBrightnessDep),res);
 
   // Color Spaces
   if(!ExternalGamma) res *= res;
@@ -224,7 +218,15 @@ vec3 process_field(float multiplier, float offset, float scanlineOffset) {
     res = clamp(res,0.0,1.0);
   }
 
-  return res;
+  res = mix(vec3(0.0), res, vec3(bounds));
+
+  float s = fract(bpos.y*u_originalSize.y-0.5);
+  // Calculate CRT-Geom scanlines weight and apply
+  float weight  = scanlineWeights(s, res, x);
+  float weight2 = scanlineWeights(1.0-s, res, x);
+  res *= weight + weight2;
+
+  return vec4(res, l);
 }
 
 vec4 hs_main() {
@@ -239,19 +241,25 @@ vec4 hs_main() {
   );
 
   vec3 res;
+  float l;
   if (u_interlaced) {
-    vec3 odd  = process_field(0.5, 0.0, 1.5);
-    vec3 even = process_field(0.5, 0.5, 0.5);
+    vec4 odd  = process_field(0.5, 0.0, 1.5);
+    vec4 even = process_field(0.5, 0.5, 0.5);
+    vec4 mixed;
 
     if (u_dominantField == FIELD_ODD)
-      res = mix(odd, even, BlendStrength * 0.5);
+      mixed = mix(odd, even, BlendStrength * 0.5);
     else
-      res = mix(even, odd, BlendStrength * 0.5);
-  } else {
-    res = process_field(1.0, 0.0, 0.0);
-  }
+      mixed = mix(even, odd, BlendStrength * 0.5);
 
-  float l = dot(vec3(ScanMaskBrightnessDep),res);
+    res = mixed.rgb;
+    l = mixed.w;
+  } else {
+    vec4 field = process_field(1.0, 0.0, 0.0);
+
+    res = field.rgb;
+    l = field.w;
+  }
 
   // Masks
   float maskSize = min(
