@@ -1326,8 +1326,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 continue;
             }
 
-            print ("WTF %f %f\n", warped_x, warped_y);
-
             out_screen = screens[i];
             out_x = point.x.clamp (0, 1);
             out_y = point.y.clamp (0, 1);
@@ -1710,3 +1708,4 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
     }
 }
+
