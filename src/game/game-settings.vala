@@ -211,25 +211,34 @@ public class Highscore.GameSettings : Object {
         return settings_data[key].platform ? platform_game_settings : game_settings;
     }
 
-    public bool get_boolean (string key) requires (key in settings_data && settings_data[key].type == BOOLEAN) {
+    public bool get_boolean (
+        string key
+    ) requires (key in settings_data && settings_data[key].type == BOOLEAN) {
         if (get_modified (key))
             return get_game_settings (key).get_boolean (key);
 
         return get_settings (key).get_boolean (key);
     }
 
-    public void set_boolean (string key, bool value) requires (key in settings_data && settings_data[key].type == BOOLEAN) {
+    public void set_boolean (
+        string key,
+        bool value
+    ) requires (key in settings_data && settings_data[key].type == BOOLEAN) {
         get_game_settings (key).set_boolean (key, value);
     }
 
-    public int? get_enum_local (string key) requires (key in settings_data && settings_data[key].type == ENUM) {
+    public int? get_enum_local (
+        string key
+    ) requires (key in settings_data && settings_data[key].type == ENUM) {
         if (get_modified (key))
             return get_game_settings (key).get_enum (key);
 
         return null;
     }
 
-    public int get_enum (string key) requires (key in settings_data && settings_data[key].type == ENUM) {
+    public int get_enum (
+        string key
+    ) requires (key in settings_data && settings_data[key].type == ENUM) {
         var mode = get_enum_local (key);
 
         if (mode == null)
@@ -238,7 +247,10 @@ public class Highscore.GameSettings : Object {
             return mode;
     }
 
-    public void set_enum (string key, int value) requires (key in settings_data && settings_data[key].type == ENUM) {
+    public void set_enum (
+        string key,
+        int value
+    ) requires (key in settings_data && settings_data[key].type == ENUM) {
         get_game_settings (key).set_enum (key, value);
     }
 
