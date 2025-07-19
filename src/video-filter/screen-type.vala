@@ -9,14 +9,6 @@ public abstract class Highscore.ScreenType : Object {
         return null;
     }
 
-    public virtual string? get_rgb_filter () {
-        return null;
-    }
-
-    public virtual string? get_rgb_crt_filter () {
-        return null;
-    }
-
     public virtual string? get_composite_filter () {
         return null;
     }
@@ -69,10 +61,10 @@ public abstract class Highscore.ScreenType : Object {
             return get_lcd_filter ();
 
         if (name == "rgb")
-            return get_rgb_filter ();
+            return "rgb";
 
         if (name == "rgb-crt")
-            return get_rgb_crt_filter ();
+            return "crt-rgb";
 
         if (name == "composite")
             return get_composite_filter ();
@@ -191,14 +183,6 @@ public class Highscore.CRTScreenType : ScreenType {
 
     public override VideoFilterCategory get_category () {
         return CONSOLE;
-    }
-
-    public override string? get_rgb_filter () {
-        return "rgb";
-    }
-
-    public override string? get_rgb_crt_filter () {
-        return "crt-rgb";
     }
 
     public override string? get_composite_filter () {
