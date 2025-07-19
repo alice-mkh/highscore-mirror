@@ -28,6 +28,7 @@ Uniform Warp=vec2(0.0, 0.02)
 Uniform Vignette=true
 Uniform ScanMaskBrightnessDep=0.2
 Uniform InputGamma=2.4
+Uniform OutputGamma=2.2
 Uniform Saturation=1.0
 Uniform Brightness=1.0
 Uniform BlackLevel=0.0
