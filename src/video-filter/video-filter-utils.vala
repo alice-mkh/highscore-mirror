@@ -1,22 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.VideoFilterUtils {
-    public string? get_effective_filter (
-        VideoFilterPlatform platform,
-        string console_name,
-        string handheld_name
-    ) {
-        var category = platform.get_category ();
-
-        string name;
-
-        if (category == CONSOLE)
-            name = console_name;
-        else if (category == HANDHELD)
-            name = handheld_name;
-        else
-            assert_not_reached ();
-
+    public string? get_effective_filter (VideoFilterPlatform platform, string name) {
         if (name == "antialiased")
             return "aann";
 

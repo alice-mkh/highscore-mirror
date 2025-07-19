@@ -223,11 +223,18 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     }
 
     private string? get_effective_filter (VideoFilterPlatform filter_platform) {
-        return VideoFilterUtils.get_effective_filter (
-            filter_platform,
-            settings.console_video_filter,
-            settings.handheld_video_filter
-        );
+        var category = filter_platform.get_category ();
+
+        string name;
+
+        if (category == CONSOLE)
+            name = settings.console_video_filter;
+        else if (category == HANDHELD)
+            name = settings.handheld_video_filter;
+        else
+            assert_not_reached ();
+
+        return VideoFilterUtils.get_effective_filter (filter_platform, name);
     }
 
     private void draw_frame () {

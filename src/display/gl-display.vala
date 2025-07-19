@@ -280,11 +280,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (screen_set == null)
             return null;
 
-        return VideoFilterUtils.get_effective_filter (
-            filter_platform,
-            console_video_filter_name,
-            handheld_video_filter_name
-        );
+        var category = filter_platform.get_category ();
+
+        string name;
+
+        if (category == CONSOLE)
+            name = console_video_filter_name;
+        else if (category == HANDHELD)
+            name = handheld_video_filter_name;
+        else
+            assert_not_reached ();
+
+        return VideoFilterUtils.get_effective_filter (filter_platform, name);
     }
 
     private VideoFilter create_filter (string name) {
