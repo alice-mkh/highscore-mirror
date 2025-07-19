@@ -51,8 +51,8 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
         shader.set_uniform_matrix ("u_colorMatrix", matrix);
     }
 
-    public override ScreenType get_screen_type (Hs.Region region) {
-        return new ScreenType (VIRTUAL_BOY);
+    public override VideoFilterPlatform get_filter_platform () {
+        return VIRTUAL_BOY;
     }
 
     private Graphene.Matrix get_color_matrix (int screen_id) {

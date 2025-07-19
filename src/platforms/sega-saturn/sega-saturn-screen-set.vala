@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.SegaSaturn.ScreenSet : Highscore.ScreenSet {
-    public override ScreenType get_screen_type (Hs.Region region) {
-        return new ScreenType (SEGA_SATURN);
+    public override VideoFilterPlatform get_filter_platform () {
+        return SEGA_SATURN;
     }
 }

@@ -222,12 +222,11 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         return { 0, 0, 0, 0 };
     }
 
-    private string? get_effective_filter (ScreenType screen_type) {
-        if (screen_type == null)
-            return null;
-
-        return screen_type.get_effective_filter (
-            settings.console_video_filter, settings.handheld_video_filter
+    private string? get_effective_filter (VideoFilterPlatform filter_platform) {
+        return VideoFilterUtils.get_effective_filter (
+            filter_platform,
+            settings.console_video_filter,
+            settings.handheld_video_filter
         );
     }
 
@@ -287,8 +286,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             source_size.init (texture.width, texture.height);
             platform_shader.set_uniform_vec2 ("u_sourceSize", source_size);
 
-            var screen_type = screen_set.get_screen_type (snapshot.region);
-            var category = screen_type.platform.get_category ();
+            var filter_platform = screen_set.get_filter_platform ();
+            var category = filter_platform.get_category ();
             if (category == CONSOLE) {
                 Graphene.Vec4 overscan_vec = {};
                 overscan_vec.init (
@@ -302,7 +301,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 platform_shader.set_uniform_bool ("u_interlaced", false);
                 platform_shader.set_uniform_vec4 ("u_overscan", Graphene.Vec4.zero ());
 
-                string filter_str = get_effective_filter (screen_type) ?? "nearest";
+                string filter_str = get_effective_filter (filter_platform) ?? "nearest";
                 var filter = VideoFilterRegister.get_instance ().get_filter (filter_str);
 
                 bool filter_color_correction = filter == null || filter.color_correction;

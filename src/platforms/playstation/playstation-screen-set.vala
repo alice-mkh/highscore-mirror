@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.PlayStation.ScreenSet : Highscore.ScreenSet {
-    public override ScreenType get_screen_type (Hs.Region region) {
-        return new ScreenType (PLAYSTATION);
+    public override VideoFilterPlatform get_filter_platform () {
+        return PLAYSTATION;
     }
 }

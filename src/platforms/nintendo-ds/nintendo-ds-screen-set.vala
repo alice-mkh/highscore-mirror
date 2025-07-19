@@ -111,7 +111,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         game_settings.changed["color-correction-mode"].connect (() => {
             color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
             filter_changed ();
-            screen_type_changed ();
+            filter_platform_changed ();
         });
 
         color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
@@ -174,12 +174,12 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         shader.set_uniform_int ("u_colorCorrectionMode", color_correction_mode);
     }
 
-    public override ScreenType get_screen_type (Hs.Region region) {
+    public override VideoFilterPlatform get_filter_platform () {
         switch (color_correction_mode) {
             case DS_LITE:
-                return new ScreenType (NINTENDO_DS_LITE);
+                return NINTENDO_DS_LITE;
             case ORIGINAL:
-                return new ScreenType (NINTENDO_DS);
+                return NINTENDO_DS;
             default:
                 assert_not_reached ();
         }

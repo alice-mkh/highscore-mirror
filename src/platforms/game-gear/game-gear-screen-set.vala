@@ -5,7 +5,7 @@ public class Highscore.GameGear.ScreenSet : Highscore.ScreenSet {
         return "/app/drey/Highscore/platforms/game-gear/game-gear.glsl";
     }
 
-    public override ScreenType get_screen_type (Hs.Region region) {
-        return new ScreenType (GAME_GEAR);
+    public override VideoFilterPlatform get_filter_platform () {
+        return GAME_GEAR;
     }
 }

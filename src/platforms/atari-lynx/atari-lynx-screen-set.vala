@@ -23,7 +23,7 @@ public class Highscore.AtariLynx.ScreenSet : Highscore.ScreenSet {
         return "/app/drey/Highscore/platforms/atari-lynx/atari-lynx.glsl";
     }
 
-    public override ScreenType get_screen_type (Hs.Region region) {
-        return new ScreenType (ATARI_LYNX);
+    public override VideoFilterPlatform get_filter_platform () {
+        return ATARI_LYNX;
     }
 }

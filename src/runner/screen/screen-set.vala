@@ -12,7 +12,7 @@ public abstract class Highscore.ScreenSet : Object {
     public signal void layout_changed (bool animate);
     public signal void secondary_layout_changed (bool animate);
     public signal void filter_changed ();
-    public signal void screen_type_changed ();
+    public signal void filter_platform_changed ();
 
     public Mode mode { get; construct; }
     public Game game { get; construct; }
@@ -39,7 +39,9 @@ public abstract class Highscore.ScreenSet : Object {
     public virtual void setup_filter (GLShader shader, int screen_id) {
     }
 
-    public abstract ScreenType get_screen_type (Hs.Region region);
+    public virtual VideoFilterPlatform get_filter_platform () {
+        return UNKNOWN;
+    }
 
     public static ScreenSet? create (
         Mode mode,

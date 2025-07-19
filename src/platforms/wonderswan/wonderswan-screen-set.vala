@@ -29,12 +29,12 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
         shader.set_uniform_bool ("u_isColor", metadata.color);
     }
 
-    public override ScreenType get_screen_type (Hs.Region region) {
+    public override VideoFilterPlatform get_filter_platform () {
         var metadata = game.metadata as Metadata;
 
         if (metadata.color)
-            return new ScreenType (WONDERSWAN_COLOR);
+            return WONDERSWAN_COLOR;
 
-        return new ScreenType (WONDERSWAN);
+        return WONDERSWAN;
     }
 }

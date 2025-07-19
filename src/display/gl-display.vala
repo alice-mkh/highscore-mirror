@@ -85,7 +85,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private ScreenSet screen_set;
     private Screen[]? screens;
-    private ScreenType screen_type;
+    private VideoFilterPlatform filter_platform;
 
     private bool screens_changed;
 
@@ -255,6 +255,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         screen_layout_animation.done.connect (() => prev_screen_layout = null);
 
         enable_frame_history = true;
+
+        filter_platform = UNKNOWN;
     }
 
     private void update_dmabuf () {
@@ -264,10 +266,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private bool get_is_crt () {
-        if (screen_type == null || screen_set == null)
+        if (screen_set == null)
             return false;
 
-        if (screen_type.platform.get_category () != CONSOLE)
+        if (filter_platform.get_category () != CONSOLE)
             return false;
 
         return console_video_filter_name == "rgb-crt" ||
@@ -275,11 +277,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private string? get_effective_filter () {
-        if (screen_type == null || screen_set == null)
+        if (screen_set == null)
             return null;
 
-        return screen_type.get_effective_filter (
-            console_video_filter_name, handheld_video_filter_name
+        return VideoFilterUtils.get_effective_filter (
+            filter_platform,
+            console_video_filter_name,
+            handheld_video_filter_name
         );
     }
 
@@ -317,11 +321,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         queue_render ();
     }
 
-    private void update_screen_type () {
+    private void update_filter_platform () {
         if (screen_set == null)
-            screen_type = new ScreenType (UNKNOWN);
+            filter_platform = UNKNOWN;
         else
-            screen_type = screen_set.get_screen_type (region);
+            filter_platform = screen_set.get_filter_platform ();
 
         update_filter ();
         queue_render ();
@@ -722,7 +726,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         prepare_shader.set_uniform_bool ("u_flipped", flipped);
         prepare_shader.set_uniform_matrix ("u_mvp", mvp);
 
-        var category = screen_type.platform.get_category ();
+        var category = filter_platform.get_category ();
         if (category == CONSOLE) {
             Graphene.Vec4 overscan_vec = {};
             overscan_vec.init (
@@ -967,13 +971,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         video_filter.resize (sizes, interlacing_mode, deinterlacing, (float) scale);
 
-        VideoFilterPlatform platform = UNKNOWN;
-
-        if (screen_type != null)
-            platform = screen_type.platform;
-
         video_filter.set_metadata (
-            overscan, crop_overscan, colorburst_phase, platform, region
+            overscan, crop_overscan, colorburst_phase, filter_platform, region
         );
 
         int[] indices = new int[screens.length];
@@ -1308,20 +1307,21 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 1.0f - normalized_overscan.top - normalized_overscan.bottom
             );
 
-            float warped_x, warped_y;
-            bool warped = screen_type.warp_pointer (
-                get_is_crt (),
-                last_width * screens[i].area.size.width,
-                last_height * screens[i].area.size.height,
-                (float) aspect_ratio,
-                overscan,
-                point.x, point.y,
-                out warped_x, out warped_y
-            );
+            if (get_is_crt ()) {
+                float warped_x, warped_y;
+                bool warped = VideoFilterUtils.warp_pointer_crt (
+                    last_width * screens[i].area.size.width,
+                    last_height * screens[i].area.size.height,
+                    (float) aspect_ratio,
+                    overscan,
+                    point.x, point.y,
+                    out warped_x, out warped_y
+                );
 
-            if (warped) {
-                point.x = warped_x;
-                point.y = warped_y;
+                if (warped) {
+                    point.x = warped_x;
+                    point.y = warped_y;
+                }
             }
 
             if (screen_id == null &&
@@ -1445,7 +1445,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 queue_render ();
             });
 
-            screen_set.screen_type_changed.connect (update_screen_type);
+            screen_set.filter_platform_changed.connect (update_filter_platform);
         } else {
             screens = {};
             set_screen_layout (new SingleLayout (0), false);
@@ -1454,7 +1454,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         prepare_filter_recreated = true;
         prepare_filter_changed = true;
 
-        update_screen_type ();
+        update_filter_platform ();
     }
 
     private void create_prepare_shader () {

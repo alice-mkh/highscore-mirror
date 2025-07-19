@@ -95,7 +95,7 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
         settings.changed["color-correction-mode"].connect (() => {
             color_correction_mode = (ColorCorrectionMode) settings.get_enum ("color-correction-mode");
             filter_changed ();
-            screen_type_changed ();
+            filter_platform_changed ();
         });
 
         color_correction_mode = (ColorCorrectionMode) settings.get_enum ("color-correction-mode");
@@ -109,14 +109,14 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
         shader.set_uniform_int ("u_colorCorrectionMode", color_correction_mode);
     }
 
-    public override ScreenType get_screen_type (Hs.Region region) {
+    public override VideoFilterPlatform get_filter_platform () {
         switch (color_correction_mode) {
             case AGS101:
-                return new ScreenType (GAME_BOY_ADVANCE_AGS101);
+                return GAME_BOY_ADVANCE_AGS101;
             case ORIGINAL:
-                return new ScreenType (GAME_BOY_ADVANCE);
+                return GAME_BOY_ADVANCE;
             case DARK:
-                return new ScreenType (GAME_BOY_ADVANCE_DARK);
+                return GAME_BOY_ADVANCE_DARK;
             default:
                 assert_not_reached ();
         }

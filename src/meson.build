@@ -364,13 +364,13 @@ highscore_sources = [
   'utils/widget-utils.vala',
 
   'video-filter/deinterlacing-mode.vala',
-  'video-filter/screen-type.vala',
   'video-filter/video-filter.vala',
   'video-filter/video-filter-description.vala',
   'video-filter/video-filter-model.vala',
   'video-filter/video-filter-platform.vala',
   'video-filter/video-filter-register.vala',
   'video-filter/video-filter-uniform.vala',
+  'video-filter/video-filter-utils.vala',
 
   'welcome/welcome-dialog.vala',
   'welcome/welcome-finish-page.vala',

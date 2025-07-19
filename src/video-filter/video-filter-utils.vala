@@ -1,52 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ScreenType : Object {
-    public VideoFilterPlatform platform { get; construct; }
-
-    public ScreenType (VideoFilterPlatform platform) {
-        Object (platform: platform);
-    }
-
-    private string? get_lcd_filter () {
-        switch (platform) {
-            case GAME_BOY:
-                return "lcd-game-boy-dmg";
-            case GAME_BOY_POCKET:
-                return "lcd-game-boy-pocket";
-            case GAME_BOY_LIGHT:
-                return "lcd-game-boy-light";
-            case NEO_GEO_POCKET:
-                return "lcd-neo-geo-pocket";
-            case WONDERSWAN:
-                return "lcd-wonderswan";
-
-            case ATARI_LYNX:
-                return "lcd-atari-lynx";
-            case GAME_BOY_COLOR:
-                return "lcd-game-boy-color";
-            case GAME_BOY_ADVANCE:
-                return "lcd-game-boy-advance";
-            case GAME_BOY_ADVANCE_DARK:
-                return "lcd-game-boy-advance-dark";
-            case GAME_BOY_ADVANCE_AGS101:
-                return "lcd-game-boy-advance-ags101";
-            case GAME_GEAR:
-                return "lcd-game-gear";
-            case NEO_GEO_POCKET_COLOR:
-                return "lcd-neo-geo-pocket-color";
-            case NINTENDO_DS:
-                return "lcd-nintendo-ds";
-            case NINTENDO_DS_LITE:
-                return "lcd-nintendo-ds-lite";
-            case WONDERSWAN_COLOR:
-                return "lcd-wonderswan-color";
-
-            default:
-                return null;
-        }
-    }
-
-    public string? get_effective_filter (string console_name, string handheld_name) {
+namespace Highscore.VideoFilterUtils {
+    public string? get_effective_filter (
+        VideoFilterPlatform platform,
+        string console_name,
+        string handheld_name
+    ) {
         var category = platform.get_category ();
 
         string name;
@@ -71,7 +30,7 @@ public class Highscore.ScreenType : Object {
             return "xbrz";
 
         if (name == "lcd")
-            return get_lcd_filter () ?? "aann";
+            return platform.get_lcd_filter () ?? "aann";
 
         if (name == "rgb")
             return "rgb";
@@ -88,8 +47,7 @@ public class Highscore.ScreenType : Object {
         return name;
     }
 
-    public bool warp_pointer (
-        bool enable_crt,
+    public bool warp_pointer_crt (
         float width,
         float height,
         float aspect_ratio,
@@ -99,12 +57,6 @@ public class Highscore.ScreenType : Object {
         out float out_x,
         out float out_y
     ) {
-        if (!enable_crt) {
-            out_x = -1;
-            out_y = -1;
-            return false;
-        }
-
         // Adapted from CRT-Cyclon shader
         // See warp() in data/filters/shared/crt-cyclon/crt-cyclon.fs
         const float TV_ASPECT_RATIO = 4.0f / 3.0f;

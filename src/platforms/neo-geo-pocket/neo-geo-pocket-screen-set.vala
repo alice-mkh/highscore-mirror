@@ -11,12 +11,12 @@ public class Highscore.NeoGeoPocket.ScreenSet : Highscore.ScreenSet {
         shader.set_uniform_bool ("u_isColor", metadata.color);
     }
 
-    public override ScreenType get_screen_type (Hs.Region region) {
+    public override VideoFilterPlatform get_filter_platform () {
         var metadata = game.metadata as Metadata;
 
         if (metadata.color)
-            return new ScreenType (NEO_GEO_POCKET_COLOR);
+            return NEO_GEO_POCKET_COLOR;
 
-        return new ScreenType (NEO_GEO_POCKET);
+        return NEO_GEO_POCKET;
     }
 }

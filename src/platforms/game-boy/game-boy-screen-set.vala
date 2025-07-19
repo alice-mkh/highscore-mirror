@@ -94,7 +94,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     construct {
         notify["model"].connect (() => {
             filter_changed ();
-            screen_type_changed ();
+            filter_platform_changed ();
         });
 
         game_settings = new GameSettings (game);
@@ -102,7 +102,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         game_settings.changed["color-correction-mode"].connect (() => {
             color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
             filter_changed ();
-            screen_type_changed ();
+            filter_platform_changed ();
         });
 
         color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
@@ -134,23 +134,23 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         shader.set_uniform_int ("u_colorCorrectionMode", color_correction_mode);
     }
 
-    public override ScreenType get_screen_type (Hs.Region region) {
+    public override VideoFilterPlatform get_filter_platform () {
         if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2)
-            return new ScreenType (SUPER_NES);
+            return SUPER_NES;
 
         if (model == GAME_BOY_ADVANCE)
-            return new ScreenType (GAME_BOY_ADVANCE);
+            return GAME_BOY_ADVANCE;
 
         if (model == GAME_BOY_COLOR)
-            return new ScreenType (GAME_BOY_COLOR);
+            return GAME_BOY_COLOR;
 
         switch (color_correction_mode) {
             case DMG:
-                return new ScreenType (GAME_BOY);
+                return GAME_BOY;
             case GAME_BOY_POCKET:
-                return new ScreenType (GAME_BOY_POCKET);
+                return GAME_BOY_POCKET;
             case GAME_BOY_LIGHT:
-                return new ScreenType (GAME_BOY_LIGHT);
+                return GAME_BOY_LIGHT;
             default:
                 assert_not_reached ();
         }
