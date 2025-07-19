@@ -6,8 +6,6 @@
 // Filtering functions are based on Blargg's NTSC filter, originally licensed as
 // LGPL-2.1-or-later
 
-uniform bool Blurry;
-
 #define PI 3.14159265
 
 // For performance reasons, the luma and chroma filter tap values are precomputed
@@ -97,7 +95,7 @@ vec4 hs_main() {
   bool PAL = (u_region == REGION_PAL);
 
   if (PAL) {
-    if (Blurry) {
+    if (u_platform == PLATFORM_ATARI_2600 || u_platform == PLATFORM_ATARI_7800) {
 #if FILTER_DEBUG
       for (int i = 0; i <= KERNEL_SIZE; i++)
         luma_filter[i] = luma_tap(i, KERNEL_SIZE, 0.5, 0.1, 0.125);
@@ -145,7 +143,7 @@ vec4 hs_main() {
 #endif
     }
   } else {
-    if (Blurry) {
+    if (u_platform == PLATFORM_ATARI_2600 || u_platform == PLATFORM_ATARI_7800) {
 #if FILTER_DEBUG
       for (int i = 0; i <= KERNEL_SIZE; i++)
         luma_filter[i] = luma_tap(i, KERNEL_SIZE, -0.1, 0.1, 0.2);

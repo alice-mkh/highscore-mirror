@@ -3,11 +3,7 @@
 
 // Heavily modified to improve accuracy and add PAL support
 
-uniform int Mode;
-
 #define PI 3.14159265
-
-#define MODE_ATARI_7800 2
 
 const mat3 yiq_mat = mat3(
   0.2989,  0.5870,  0.1140,
@@ -45,7 +41,7 @@ vec4 hs_main() {
   // Atari 7800's 320 mode is weird and it still outputs 160 pixels, but can
   // toggle luma in the middle. If one half of the pixel is black, we still need
   // to have the same chroma as in the other pixel for it
-  if (Mode == MODE_ATARI_7800) {
+  if (u_platform == PLATFORM_ATARI_7800) {
     float column1 = floor(v_texCoord.x * u_sourceSize.x / 2.0) * 2.0 + 0.5;
     float column2 = column1 + 1.0;
 

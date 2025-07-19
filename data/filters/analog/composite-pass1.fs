@@ -3,19 +3,7 @@
 
 // Heavily modified to improve accuracy and add PAL support
 
-uniform int Mode;
-
 #define PI 3.14159265
-
-#define MODE_OTHER 0
-#define MODE_ATARI_2600 1
-#define MODE_ATARI_7800 2
-#define MODE_SEGA_8BIT 3
-#define MODE_MEGA_DRIVE 4
-#define MODE_SEGA_32X 5
-#define MODE_SEGA_SATURN 6
-#define MODE_NES 7
-#define MODE_SUPER_NES 8
 
 #define PAL_PHASE_ERROR (PI / 8.0)
 
@@ -35,12 +23,12 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
   float chroma_phase;
   float px_per_cycle;
 
-  if (Mode == MODE_ATARI_2600) {
+  if (u_platform == PLATFORM_ATARI_2600) {
     px_per_cycle = 1.0;
     chroma_phase = 0.0;
   }
 
-  else if (Mode == MODE_ATARI_7800) {
+  else if (u_platform == PLATFORM_ATARI_7800) {
     px_per_cycle = 1.0 / 2.0;
 
     // Atari 7800 changes artifact color phase between colorful and greyscale
@@ -58,7 +46,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
       chroma_phase = 0.0;
   }
 
-  else if (Mode == MODE_SEGA_8BIT) {
+  else if (u_platform == PLATFORM_SG1000 || u_platform == PLATFORM_MASTER_SYSTEM) {
     if (PAL) {
       px_per_cycle = 10.0 / 12.0;
       chroma_phase = 0.0;
@@ -68,7 +56,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
     }
   }
 
-  else if (Mode == MODE_MEGA_DRIVE || Mode == MODE_SEGA_32X) {
+  else if (u_platform == PLATFORM_MEGA_DRIVE || u_platform == PLATFORM_MEGA_DRIVE_32X) {
     if (u_originalSize.x > 288.0) {
       // 320px mode
       if (PAL) {
@@ -77,7 +65,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
       } else {
         px_per_cycle = 8.0 / 15.0;
 
-        if (Mode == MODE_SEGA_32X)
+        if (u_platform == PLATFORM_MEGA_DRIVE_32X)
           chroma_phase = 13.0 * PI / 15.0;
         else
           chroma_phase = -2.0 * PI / 15.0;
@@ -97,7 +85,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
       chroma_phase -= PI;
   }
 
-  else if (Mode == MODE_SEGA_SATURN) {
+  else if (u_platform == PLATFORM_SEGA_SATURN) {
     if (PAL)
       px_per_cycle = 8.0 / 12.0;
     else
@@ -105,7 +93,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
     chroma_phase = PI * mod(line + phase, 2.0);
   }
 
-  else if (Mode == MODE_NES || Mode == MODE_SUPER_NES) {
+  else if (u_platform == PLATFORM_NES || u_platform == PLATFORM_SUPER_NES) {
     float res = 256.0 / u_originalSize.x;
 
     if (PAL) {
@@ -117,7 +105,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
     }
   }
 
-  else { // PC Engine, Nintendo 64, PlayStation
+  else { // PLATFORM_NINTENDO_64, PLATFORM_PC_ENGINE, PLATFORM_PLAYSTATION
     float res = 1.0;
 
     if (u_originalSize.x > 450.0)

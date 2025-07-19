@@ -262,29 +262,14 @@ public class Highscore.CRTScreenType : ScreenType {
 
     private string? get_variant_name () {
         switch (variant) {
-            case ATARI_2600:
-                return "atari-2600";
-            case ATARI_7800:
-                return "atari-7800";
-            case NES:
-                return "nes";
-            case SUPER_NES:
-                return "super-nes";
             case SG1000:
             case MASTER_SYSTEM:
                 return "sega-8bit";
             case MEGA_DRIVE:
-                return "mega-drive";
             case MEGA_DRIVE_32X:
-                return "sega-32x";
-            case SEGA_SATURN:
-                return "sega-saturn";
-            case NINTENDO_64:
-            case PC_ENGINE:
-            case PLAYSTATION:
-                return null;
+                return "mega-drive";
             default:
-                assert_not_reached ();
+                return null;
         }
     }
 

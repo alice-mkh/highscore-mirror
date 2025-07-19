@@ -16,7 +16,6 @@ Height=100%
 Filter=nearest
 Format=rgba16f
 Fragment=rgb2yuv.fs
-Uniform Mode=@mode@
 
 [Pass 2]
 Width=100%
@@ -24,7 +23,6 @@ Height=100%
 Filter=nearest
 Format=rgba16f
 Fragment=lowpass.fs
-Uniform Strength=@lowpass_strength@
 
 [Pass 3]
 Width=@width@
@@ -32,7 +30,6 @@ Height=100%
 Filter=nearest
 Format=rgba16f
 Fragment=composite-pass1.fs
-Uniform Mode=@mode@
 
 [Pass 4]
 Name=Second
@@ -40,7 +37,6 @@ Width=50%
 Height=100%
 Filter=linear
 Fragment=composite-pass2.fs
-Uniform Blurry=@blurry@
 
 [Pass 5]
 Height=100%
