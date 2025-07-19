@@ -498,6 +498,7 @@ private class Highscore.PlatformRegister : Object {
         platform.firmware_list_type = typeof (SuperGameBoy.FirmwareList);
         platform.runner_delegate_type = typeof (SuperGameBoy.RunnerDelegate);
         platform.snapshot_metadata_type = gb_platform.snapshot_metadata_type;
+        platform.screen_set_type = gb_platform.screen_set_type;
         platform.set_get_effective_platform_func (gb_platform.get_effective_platform_func);
         platform.filter_categories = CONSOLE;
         platform.parent = get_platform ("snes");
