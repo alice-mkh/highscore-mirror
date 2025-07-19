@@ -9,14 +9,6 @@ public abstract class Highscore.ScreenType : Object {
         return null;
     }
 
-    public virtual string? get_composite_filter () {
-        return null;
-    }
-
-    public virtual string? get_composite_crt_filter () {
-        return null;
-    }
-
     public virtual bool warp_pointer (
         bool enable_crt,
         float width,
@@ -67,10 +59,10 @@ public abstract class Highscore.ScreenType : Object {
             return "crt-rgb";
 
         if (name == "composite")
-            return get_composite_filter ();
+            return "composite";
 
         if (name == "composite-crt")
-            return get_composite_crt_filter ();
+            return "crt-composite";
 
         return name;
     }
@@ -145,54 +137,8 @@ public class Highscore.CRTScreenType : ScreenType {
         Object (region: region, platform: platform);
     }
 
-    private string get_region_name () {
-        switch (region) {
-            case NTSC:
-                return "ntsc";
-            case PAL:
-                return "pal";
-            case UNKNOWN:
-                return "ntsc";
-            default:
-                assert_not_reached ();
-        }
-    }
-
-    private string? get_variant_name () {
-        switch (platform) {
-            case SG1000:
-            case MASTER_SYSTEM:
-                return "sega-8bit";
-            case MEGA_DRIVE:
-            case MEGA_DRIVE_32X:
-                return "mega-drive";
-            default:
-                return null;
-        }
-    }
-
-    private string get_composite_name () {
-        var region_name = get_region_name ();
-        var variant_name = get_variant_name ();
-
-        if (variant_name == null)
-            return region_name;
-
-        return @"$region_name-$variant_name";
-    }
-
     public override VideoFilterCategory get_category () {
         return CONSOLE;
-    }
-
-    public override string? get_composite_filter () {
-        return get_composite_name ();
-    }
-
-    public override string? get_composite_crt_filter () {
-        var composite = get_composite_name ();
-
-        return @"crt-$composite";
     }
 
     public override bool warp_pointer (

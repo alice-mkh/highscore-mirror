@@ -7,8 +7,12 @@
 
 #define PAL_PHASE_ERROR (PI / 8.0)
 
+in vec2 paddedWidth;
+in vec2 paddingStart;
+
 float get_mod_phase(vec2 uv, vec3 yuv) {
   vec2 pix_no = uv * u_originalSize.xy;
+  float width = u_originalSize.x - u_overscan.x - u_overscan.z;
   float phase = float(u_colorburstPhase);
   float line = pix_no.y;
 
@@ -57,7 +61,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
   }
 
   else if (u_platform == PLATFORM_MEGA_DRIVE || u_platform == PLATFORM_MEGA_DRIVE_32X) {
-    if (u_originalSize.x > 288.0) {
+    if (width > 288.0) {
       // 320px mode
       if (PAL) {
         px_per_cycle = 8.0 / 12.0;
@@ -80,9 +84,6 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
         chroma_phase = 5.0 * PI / 6.0;
       }
     }
-
-    if (mod(u_originalSize.x, 2.0) > 0.5)
-      chroma_phase -= PI;
   }
 
   else if (u_platform == PLATFORM_SEGA_SATURN) {
@@ -94,7 +95,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
   }
 
   else if (u_platform == PLATFORM_NES || u_platform == PLATFORM_SUPER_NES) {
-    float res = 256.0 / u_originalSize.x;
+    float res = 256.0 / width;
 
     if (PAL) {
       px_per_cycle = 10.0 / 12.0 * res;
@@ -108,7 +109,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
   else { // PLATFORM_NINTENDO_64, PLATFORM_PC_ENGINE, PLATFORM_PLAYSTATION
     float res = 1.0;
 
-    if (u_originalSize.x > 450.0)
+    if (width > 450.0)
       res = 0.5;
 
     if (PAL) {

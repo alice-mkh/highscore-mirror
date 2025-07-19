@@ -215,7 +215,7 @@ vec4 hs_main() {
   chroma_filter[16] =  1.000000;
 #endif
 
-  vec2 dx = vec2(u_sourceSize.z * (PAL ? 3.0 : 2.0), 0.0);
+  vec2 dx = vec2(u_sourceSize.z * 2.0, 0.0);
   vec3 signal = vec3(0.0);
   vec3 sum = vec3(0.0);
 

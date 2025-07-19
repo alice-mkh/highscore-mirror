@@ -1,5 +1,5 @@
 [Metadata]
-Name=CRT (@display_name_crt@)
+Name=CRT (Composite)
 Internal=true
 InternalName=Analog Video
 Categories=console;
@@ -8,7 +8,7 @@ LicensePath=analog.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Overscan=keep
 Deinterlace=false
-Passes=6
+Passes=7
 
 [Pass 1]
 Width=100%
@@ -25,10 +25,13 @@ Format=rgba16f
 Fragment=lowpass.fs
 
 [Pass 3]
-Width=@width@
+Name=Encode
+# max((256 + 14 * 2) * 5, (320 + 14 * 2) * 4)
+Width=1420px
 Height=100%
 Filter=nearest
 Format=rgba16f
+Vertex=composite-pass1.vs
 Fragment=composite-pass1.fs
 
 [Pass 4]
@@ -38,12 +41,18 @@ Filter=linear
 Fragment=composite-pass2.fs
 
 [Pass 5]
+Height=100%
+Filter=linear
+Vertex=composite-pass3.vs
+Uniform Padding=0.0
+
+[Pass 6]
 Width=100%
 Height=100%
 Filter=nearest
 Fragment=../shared/blank-overscan/blank-overscan.fs
 
-[Pass 6]
+[Pass 7]
 Filter=linear
 Vertex=../crt-cyclon/crt-cyclon.vs
 Fragment=../crt-cyclon/crt-cyclon.fs
