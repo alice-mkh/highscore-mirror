@@ -23,7 +23,7 @@ namespace Highscore.VideoFilterUtils {
         return name;
     }
 
-    public bool warp_pointer_crt (
+    public void warp_pointer_crt (
         float width,
         float height,
         float aspect_ratio,
@@ -71,7 +71,5 @@ namespace Highscore.VideoFilterUtils {
 
         out_x = coords.get_x ();
         out_y = coords.get_y ();
-
-        return true;
     }
 }

@@ -1316,7 +1316,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             if (get_is_crt ()) {
                 float warped_x, warped_y;
-                bool warped = VideoFilterUtils.warp_pointer_crt (
+
+                VideoFilterUtils.warp_pointer_crt (
                     last_width * screens[i].area.size.width,
                     last_height * screens[i].area.size.height,
                     (float) aspect_ratio,
@@ -1325,10 +1326,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     out warped_x, out warped_y
                 );
 
-                if (warped) {
-                    point.x = warped_x;
-                    point.y = warped_y;
-                }
+                point.x = warped_x;
+                point.y = warped_y;
             }
 
             if (screen_id == null &&
@@ -1721,3 +1720,4 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
     }
 }
+
