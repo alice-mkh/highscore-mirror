@@ -5,8 +5,8 @@ public class Highscore.MegaDrive.ScreenSet : Highscore.ScreenSet {
         var metadata = game.metadata as Metadata;
 
         if (metadata.requires_32x)
-            return new CRTScreenType (region, MEGA_DRIVE_32X);
+            return new CRTScreenType (MEGA_DRIVE_32X);
 
-        return new CRTScreenType (region, MEGA_DRIVE);
+        return new CRTScreenType (MEGA_DRIVE);
     }
 }

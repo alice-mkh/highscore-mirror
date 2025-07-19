@@ -131,10 +131,8 @@ public class Highscore.LCDScreenType : ScreenType {
 }
 
 public class Highscore.CRTScreenType : ScreenType {
-    public Hs.Region region { get; construct; }
-
-    public CRTScreenType (Hs.Region region, VideoFilterPlatform platform) {
-        Object (region: region, platform: platform);
+    public CRTScreenType (VideoFilterPlatform platform) {
+        Object (platform: platform);
     }
 
     public override VideoFilterCategory get_category () {

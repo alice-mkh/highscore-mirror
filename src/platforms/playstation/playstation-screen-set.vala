@@ -2,6 +2,6 @@
 
 public class Highscore.PlayStation.ScreenSet : Highscore.ScreenSet {
     public override ScreenType get_screen_type (Hs.Region region) {
-        return new CRTScreenType (region, PLAYSTATION);
+        return new CRTScreenType (PLAYSTATION);
     }
 }

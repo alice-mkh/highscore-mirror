@@ -2,6 +2,6 @@
 
 public class Highscore.Nes.ScreenSet : Highscore.ScreenSet {
     public override ScreenType get_screen_type (Hs.Region region) {
-        return new CRTScreenType (region, NES);
+        return new CRTScreenType (NES);
     }
 }
