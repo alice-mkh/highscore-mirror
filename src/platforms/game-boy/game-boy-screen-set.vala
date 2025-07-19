@@ -146,7 +146,7 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
 
         switch (color_correction_mode) {
             case DMG:
-                return new LCDScreenType (GAME_BOY_DMG);
+                return new LCDScreenType (GAME_BOY);
             case GAME_BOY_POCKET:
                 return new LCDScreenType (GAME_BOY_POCKET);
             case GAME_BOY_LIGHT:

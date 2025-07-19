@@ -970,7 +970,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         VideoFilterPlatform platform = UNKNOWN;
 
         if (screen_type != null)
-            platform = screen_type.get_platform ();
+            platform = screen_type.platform;
 
         video_filter.set_metadata (overscan, colorburst_phase, platform, region);
 
