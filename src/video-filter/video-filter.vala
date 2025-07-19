@@ -131,6 +131,7 @@ public class Highscore.VideoFilter : Object {
     private Hs.InterlacingMode interlacing_mode;
     private DeinterlacingMode deinterlacing_mode;
     private Hs.Border overscan;
+    private bool crop_overscan;
     private int colorburst_phase;
     private VideoFilterPlatform platform;
     private Hs.Region region;
@@ -628,6 +629,7 @@ public class Highscore.VideoFilter : Object {
             overscan.right, overscan.bottom
         );
         shader.set_uniform_vec4 ("u_overscan", overscan_vec);
+        shader.set_uniform_bool ("u_cropOverscan", crop_overscan);
 
         shader.set_uniform_int ("u_colorburstPhase", colorburst_phase);
         shader.set_uniform_int ("u_platform", platform);
@@ -735,11 +737,13 @@ public class Highscore.VideoFilter : Object {
 
     public void set_metadata (
         Hs.Border overscan,
+        bool crop_overscan,
         int colorburst_phase,
         VideoFilterPlatform platform,
         Hs.Region region
     ) {
         this.overscan = overscan;
+        this.crop_overscan = crop_overscan;
         this.colorburst_phase = colorburst_phase;
         this.platform = platform;
         this.region = region;

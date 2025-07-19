@@ -882,9 +882,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int widget_width = get_width () * scale;
         int widget_height = get_height () * scale;
 
-        var overscan = get_effective_overscan ();
+        var effective_overscan = get_effective_overscan ();
         var normalized_overscan = NormalizedOverscan (
-            overscan, current_frame.texture.width, current_frame.texture.height
+            effective_overscan, current_frame.texture.width, current_frame.texture.height
         );
 
         double[] opacities;
@@ -952,10 +952,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             VideoFilter.ScreenSize size = {
                 w, h,
                 (int) Math.floor (result.width * w / (double) (
-                    w - overscan.left - overscan.right
+                    w - effective_overscan.left - effective_overscan.right
                 )),
                 (int) Math.floor (result.height * h / (double) (
-                    h - overscan.top - overscan.bottom
+                    h - effective_overscan.top - effective_overscan.bottom
                 )),
                 (float) screens[i].get_effective_aspect_ratio (
                     (float) aspect_ratio, NormalizedOverscan.empty ()
@@ -972,7 +972,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (screen_type != null)
             platform = screen_type.platform;
 
-        video_filter.set_metadata (overscan, colorburst_phase, platform, region);
+        video_filter.set_metadata (
+            overscan, crop_overscan, colorburst_phase, platform, region
+        );
 
         int[] indices = new int[screens.length];
         for (int i = 0; i < screens.length; i++)
@@ -1712,3 +1714,4 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
     }
 }
+

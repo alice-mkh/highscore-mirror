@@ -198,6 +198,9 @@ uniform float u_rotationAngle;
 // Overscan area size in pixels, in the following order: left, top, right, bottom
 uniform vec4 u_overscan;
 
+// Whether to crop overscan
+uniform bool cropOverscan;
+
 // Whether the output is interlaced
 uniform bool u_interlaced;
 

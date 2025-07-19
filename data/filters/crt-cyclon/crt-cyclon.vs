@@ -12,5 +12,6 @@ void hs_main() {
   else
     letterboxingScale.x = u_aspectRatio / TVAspectRatio;
 
-  letterboxingScale *= 1.0 - (u_overscan.xy + u_overscan.zw) * u_originalSize.zw;
+  if (u_cropOverscan)
+    letterboxingScale *= 1.0 - (u_overscan.xy + u_overscan.zw) * u_originalSize.zw;
 }

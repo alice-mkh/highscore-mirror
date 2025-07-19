@@ -29,6 +29,7 @@ uniform float u_scaleFactor;
 uniform int u_platform;
 uniform int u_region;
 uniform vec4 u_overscan;
+uniform bool u_cropOverscan;
 uniform bool u_interlaced;
 uniform int u_dominantField;
 uniform int u_colorburstPhase;
