@@ -22,14 +22,19 @@ uniform vec4 u_sourceSize;
 
 uniform vec4 u_outputSize;
 uniform vec4 u_viewportSize;
+uniform int u_phase;
 uniform float u_aspectRatio;
 uniform float u_rotationAngle;
 uniform float u_scaleFactor;
-uniform int u_phase;
+uniform int u_region;
 uniform vec4 u_overscan;
 uniform bool u_interlaced;
 uniform int u_dominantField;
 uniform int u_colorburstPhase;
+
+#define REGION_UNKNOWN 0
+#define REGION_NTSC 1
+#define REGION_PAL 2
 
 #define FIELD_ODD 0
 #define FIELD_EVEN 1

@@ -185,6 +185,10 @@ uniform vec4 u_textureNAMESize;
 uniform vec4 u_outputSize; // Output size for this pass
 uniform vec4 u_viewportSize; // Final viewport size after the last pass
 
+// A number that is incremented every frame until it reaches `Modulo`,
+// then resets to 0
+uniform int u_phase;
+
 // Aspect ratio of the game screen
 uniform float u_aspectRatio;
 
@@ -212,7 +216,9 @@ uniform int u_colorburstPhase;
 // Scale factor of the viewport - e.g. 1.0 on LoDPI systems and 2.0 on HiDPI
 uniform float u_scaleFactor;
 
-uniform int u_phase; // A number that gets incremented every frame
+// Current region. Possible values: REGION_NTSC, REGION_PAL, REGION_UNKNOWN
+uniform int u_region;
+
 ```
 
 # Vertex shader

@@ -132,6 +132,7 @@ public class Highscore.VideoFilter : Object {
     private DeinterlacingMode deinterlacing_mode;
     private Hs.Border overscan;
     private int colorburst_phase;
+    private Hs.Region region;
 
     private bool realized;
 
@@ -598,6 +599,8 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_vec4 ("u_viewportSize", size);
         shader.set_uniform_float ("u_scaleFactor", scale);
 
+        shader.set_uniform_int ("u_phase", pass_data.phase);
+
         shader.set_uniform_float ("u_aspectRatio", screen_data.aspect_ratio);
         shader.set_uniform_float ("u_rotationAngle", screen_data.angle);
 
@@ -627,7 +630,7 @@ public class Highscore.VideoFilter : Object {
 
         shader.set_uniform_int ("u_colorburstPhase", colorburst_phase);
 
-        shader.set_uniform_int ("u_phase", pass_data.phase);
+        shader.set_uniform_int ("u_region", region);
 
         if (desc.uniforms != null) {
             foreach (var key in desc.uniforms.get_keys ()) {
@@ -729,12 +732,10 @@ public class Highscore.VideoFilter : Object {
         screens[screen].history = history;
     }
 
-    public void set_colorburst_phase (int phase) {
-        colorburst_phase = phase;
-    }
-
-    public void set_overscan (Hs.Border overscan) {
+    public void set_metadata (Hs.Border overscan, int colorburst_phase, Hs.Region region) {
         this.overscan = overscan;
+        this.colorburst_phase = colorburst_phase;
+        this.region = region;
     }
 
     public GLFramebuffer get_output (int screen) {

@@ -967,8 +967,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         video_filter.resize (sizes, interlacing_mode, deinterlacing, (float) scale);
 
-        video_filter.set_overscan (overscan);
-        video_filter.set_colorburst_phase (colorburst_phase);
+        video_filter.set_metadata (overscan, colorburst_phase, region);
 
         int[] indices = new int[screens.length];
         for (int i = 0; i < screens.length; i++)
