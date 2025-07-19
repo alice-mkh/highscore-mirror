@@ -26,6 +26,7 @@ uniform int u_phase;
 uniform float u_aspectRatio;
 uniform float u_rotationAngle;
 uniform float u_scaleFactor;
+uniform int u_platform;
 uniform int u_region;
 uniform vec4 u_overscan;
 uniform bool u_interlaced;
@@ -38,6 +39,36 @@ uniform int u_colorburstPhase;
 
 #define FIELD_ODD 0
 #define FIELD_EVEN 1
+
+#define PLATFORM_ATARI_2600 0
+#define PLATFORM_ATARI_7800 1
+#define PLATFORM_ATARI_LYNX 2
+#define PLATFORM_GAME_BOY 3
+#define PLATFORM_GAME_BOY_POCKET 4
+#define PLATFORM_GAME_BOY_LIGHT 5
+#define PLATFORM_GAME_BOY_COLOR 6
+#define PLATFORM_GAME_BOY_ADVANCE 7
+#define PLATFORM_GAME_BOY_ADVANCE_AGS101 8
+#define PLATFORM_GAME_BOY_ADVANCE_DARK 9
+#define PLATFORM_GAME_GEAR 10
+#define PLATFORM_MASTER_SYSTEM 11
+#define PLATFORM_MEGA_DRIVE 12
+#define PLATFORM_MEGA_DRIVE_32X 13
+#define PLATFORM_NEO_GEO_POCKET 14
+#define PLATFORM_NEO_GEO_POCKET_COLOR 15
+#define PLATFORM_NES 16
+#define PLATFORM_NINTENDO_64 17
+#define PLATFORM_NINTENDO_DS 18
+#define PLATFORM_NINTENDO_DS_LITE 19
+#define PLATFORM_PC_ENGINE 20
+#define PLATFORM_PLAYSTATION 21
+#define PLATFORM_SEGA_SATURN 22
+#define PLATFORM_SG1000 23
+#define PLATFORM_SUPER_NES 24
+#define PLATFORM_VIRTUAL_BOY 25
+#define PLATFORM_WONDERSWAN 26
+#define PLATFORM_WONDERSWAN_COLOR 27
+#define PLATFORM_UNKNOWN -1
 
 #ifdef VERTEX
 

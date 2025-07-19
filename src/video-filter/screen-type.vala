@@ -3,6 +3,8 @@
 public abstract class Highscore.ScreenType : Object {
     public abstract VideoFilterCategory get_category ();
 
+    public abstract VideoFilterPlatform get_platform ();
+
     public virtual string? get_lcd_filter () {
         return null;
     }
@@ -82,9 +84,31 @@ public abstract class Highscore.ScreenType : Object {
     }
 }
 
-public class Highscore.PlaceholderScreenType : ScreenType {
+public class Highscore.OtherScreenType : ScreenType {
+    public enum Variant {
+        VIRTUAL_BOY,
+        UNKNOWN,
+    }
+
+    public Variant variant { get; construct; }
+
+    public OtherScreenType (Variant variant) {
+        Object (variant: variant);
+    }
+
     public override VideoFilterCategory get_category () {
         return HANDHELD;
+    }
+
+    public override VideoFilterPlatform get_platform () {
+        switch (variant) {
+            case VIRTUAL_BOY:
+                return VIRTUAL_BOY;
+            case UNKNOWN:
+                return UNKNOWN;
+            default:
+                assert_not_reached ();
+        }
     }
 
     public override string? get_lcd_filter () {
@@ -122,6 +146,43 @@ public class Highscore.LCDScreenType : ScreenType {
 
     public override VideoFilterCategory get_category () {
         return HANDHELD;
+    }
+
+    public override VideoFilterPlatform get_platform () {
+        switch (variant) {
+            case ATARI_LYNX:
+                return ATARI_LYNX;
+            case GAME_BOY_DMG:
+                return GAME_BOY;
+            case GAME_BOY_POCKET:
+                return GAME_BOY_POCKET;
+            case GAME_BOY_LIGHT:
+                return GAME_BOY_LIGHT;
+            case GAME_BOY_COLOR:
+                return GAME_BOY_COLOR;
+            case GAME_BOY_ADVANCE:
+                return GAME_BOY_ADVANCE;
+            case GAME_BOY_ADVANCE_DARK:
+                return GAME_BOY_ADVANCE_DARK;
+            case GAME_BOY_ADVANCE_AGS101:
+                return GAME_BOY_ADVANCE_AGS101;
+            case GAME_GEAR:
+                return GAME_GEAR;
+            case NEO_GEO_POCKET:
+                return NEO_GEO_POCKET;
+            case NEO_GEO_POCKET_COLOR:
+                return NEO_GEO_POCKET_COLOR;
+            case NINTENDO_DS:
+                return NINTENDO_DS;
+            case NINTENDO_DS_LITE:
+                return NINTENDO_DS_LITE;
+            case WONDERSWAN:
+                return WONDERSWAN;
+            case WONDERSWAN_COLOR:
+                return WONDERSWAN_COLOR;
+            default:
+                assert_not_reached ();
+        }
     }
 
     public override string? get_lcd_filter () {
@@ -169,11 +230,14 @@ public class Highscore.CRTScreenType : ScreenType {
         ATARI_7800,
         NES,
         SUPER_NES,
-        SEGA_8BIT,
+        NINTENDO_64,
+        SG1000,
+        MASTER_SYSTEM,
         MEGA_DRIVE,
-        SEGA_32X,
+        MEGA_DRIVE_32X,
         SEGA_SATURN,
-        OTHER,
+        PC_ENGINE,
+        PLAYSTATION,
     }
 
     public Hs.Region region { get; construct; }
@@ -206,15 +270,18 @@ public class Highscore.CRTScreenType : ScreenType {
                 return "nes";
             case SUPER_NES:
                 return "super-nes";
-            case SEGA_8BIT:
+            case SG1000:
+            case MASTER_SYSTEM:
                 return "sega-8bit";
             case MEGA_DRIVE:
                 return "mega-drive";
-            case SEGA_32X:
+            case MEGA_DRIVE_32X:
                 return "sega-32x";
             case SEGA_SATURN:
                 return "sega-saturn";
-            case OTHER:
+            case NINTENDO_64:
+            case PC_ENGINE:
+            case PLAYSTATION:
                 return null;
             default:
                 assert_not_reached ();
@@ -233,6 +300,37 @@ public class Highscore.CRTScreenType : ScreenType {
 
     public override VideoFilterCategory get_category () {
         return CONSOLE;
+    }
+
+    public override VideoFilterPlatform get_platform () {
+        switch (variant) {
+            case ATARI_2600:
+                return ATARI_2600;
+            case ATARI_7800:
+                return ATARI_7800;
+            case NES:
+                return NES;
+            case SUPER_NES:
+                return SUPER_NES;
+            case NINTENDO_64:
+                return NINTENDO_64;
+            case SG1000:
+                return SG1000;
+            case MASTER_SYSTEM:
+                return MASTER_SYSTEM;
+            case MEGA_DRIVE:
+                return MEGA_DRIVE;
+            case MEGA_DRIVE_32X:
+                return MEGA_DRIVE_32X;
+            case SEGA_SATURN:
+                return SEGA_SATURN;
+            case PC_ENGINE:
+                return PC_ENGINE;
+            case PLAYSTATION:
+                return PLAYSTATION;
+            default:
+                assert_not_reached ();
+        }
     }
 
     public override string? get_rgb_filter () {

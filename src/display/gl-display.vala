@@ -319,7 +319,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private void update_screen_type () {
         if (screen_set == null)
-            screen_type = new PlaceholderScreenType ();
+            screen_type = new OtherScreenType (UNKNOWN);
         else
             screen_type = screen_set.get_screen_type (region);
 
@@ -967,7 +967,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         video_filter.resize (sizes, interlacing_mode, deinterlacing, (float) scale);
 
-        video_filter.set_metadata (overscan, colorburst_phase, region);
+        VideoFilterPlatform platform = UNKNOWN;
+
+        if (screen_type != null)
+            platform = screen_type.get_platform ();
+
+        video_filter.set_metadata (overscan, colorburst_phase, platform, region);
 
         int[] indices = new int[screens.length];
         for (int i = 0; i < screens.length; i++)

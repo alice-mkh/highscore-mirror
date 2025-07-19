@@ -52,7 +52,7 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     public override ScreenType get_screen_type (Hs.Region region) {
-        return new PlaceholderScreenType ();
+        return new OtherScreenType (VIRTUAL_BOY);
     }
 
     private Graphene.Matrix get_color_matrix (int screen_id) {

@@ -132,6 +132,7 @@ public class Highscore.VideoFilter : Object {
     private DeinterlacingMode deinterlacing_mode;
     private Hs.Border overscan;
     private int colorburst_phase;
+    private VideoFilterPlatform platform;
     private Hs.Region region;
 
     private bool realized;
@@ -629,7 +630,7 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_vec4 ("u_overscan", overscan_vec);
 
         shader.set_uniform_int ("u_colorburstPhase", colorburst_phase);
-
+        shader.set_uniform_int ("u_platform", platform);
         shader.set_uniform_int ("u_region", region);
 
         if (desc.uniforms != null) {
@@ -732,9 +733,15 @@ public class Highscore.VideoFilter : Object {
         screens[screen].history = history;
     }
 
-    public void set_metadata (Hs.Border overscan, int colorburst_phase, Hs.Region region) {
+    public void set_metadata (
+        Hs.Border overscan,
+        int colorburst_phase,
+        VideoFilterPlatform platform,
+        Hs.Region region
+    ) {
         this.overscan = overscan;
         this.colorburst_phase = colorburst_phase;
+        this.platform = platform;
         this.region = region;
     }
 
