@@ -29,20 +29,11 @@ namespace Highscore.VideoFilterUtils {
         if (name == "smooth")
             return "xbrz";
 
+        if (name == "crt" || name == "rgb-crt")
+            return "crt-cyclon";
+
         if (name == "lcd")
             return platform.get_lcd_filter () ?? "aann";
-
-        if (name == "rgb")
-            return "rgb";
-
-        if (name == "rgb-crt")
-            return "crt-rgb";
-
-        if (name == "composite")
-            return "composite";
-
-        if (name == "composite-crt")
-            return "crt-composite";
 
         return name;
     }

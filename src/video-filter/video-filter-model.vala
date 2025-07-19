@@ -46,10 +46,9 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
             data.append (new Item ("lcd", _("LCD"), true, false));
 
         if (category == CONSOLE) {
-            data.append (new Item ("composite",     _("NTSC / PAL (Composite)")));
-            data.append (new Item ("rgb",           _("NTSC / PAL (RGB)")));
-            data.append (new Item ("composite-crt", _("CRT (Composite)"), false));
-            data.append (new Item ("rgb-crt",       _("CRT (RGB)"), false));
+            data.append (new Item ("composite",     _("Composite")));
+            data.append (new Item ("crt-composite", _("CRT (Composite)"), false));
+            data.append (new Item ("crt",           _("CRT (RGB)"), false));
         }
 
         n_builtin_filters = data.get_n_items ();

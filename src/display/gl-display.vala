@@ -272,8 +272,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (filter_platform.get_category () != CONSOLE)
             return false;
 
-        return console_video_filter_name == "rgb-crt" ||
-               console_video_filter_name == "composite-crt";
+        return console_video_filter_name == "crt" ||
+               console_video_filter_name == "crt-composite";
     }
 
     private string? get_effective_filter () {
