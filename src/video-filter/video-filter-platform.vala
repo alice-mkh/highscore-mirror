@@ -150,25 +150,17 @@ public enum Highscore.VideoFilterPlatform {
                 return "lcd-wonderswan";
 
             case ATARI_LYNX:
-                return "lcd-atari-lynx";
             case GAME_BOY_COLOR:
-                return "lcd-game-boy-color";
             case GAME_BOY_ADVANCE:
-                return "lcd-game-boy-advance";
             case GAME_BOY_ADVANCE_DARK:
-                return "lcd-game-boy-advance-dark";
             case GAME_BOY_ADVANCE_AGS101:
-                return "lcd-game-boy-advance-ags101";
+            case NEO_GEO_POCKET_COLOR:
+            case NINTENDO_DS:
+            case NINTENDO_DS_LITE:
+            case WONDERSWAN_COLOR:
+                return "lcd-color";
             case GAME_GEAR:
                 return "lcd-game-gear";
-            case NEO_GEO_POCKET_COLOR:
-                return "lcd-neo-geo-pocket-color";
-            case NINTENDO_DS:
-                return "lcd-nintendo-ds";
-            case NINTENDO_DS_LITE:
-                return "lcd-nintendo-ds-lite";
-            case WONDERSWAN_COLOR:
-                return "lcd-wonderswan-color";
 
             default:
                 return null;

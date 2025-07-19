@@ -1,17 +1,3 @@
-uniform int Mode;
-
-#define MODE_GENERIC 0
-#define MODE_ATARI_LYNX 1
-#define MODE_GAME_GEAR 2
-#define MODE_GBC 3
-#define MODE_GBA_ORIGINAL 4
-#define MODE_GBA_DARK 5
-#define MODE_GBA_AGS101 6
-#define MODE_DS 7
-#define MODE_DS_LITE 8
-#define MODE_NGPC 9
-#define MODE_WS_COLOR 10
-
 // #define VBA_COLD
 
 out float gamma;
@@ -31,16 +17,7 @@ mat4 getProfile() {
   // Last row: all 0
   // Last element: Gain
 
-  if (Mode == MODE_GENERIC) {
-    return mat4(
-      0.75, 0.0,  0.0,  2.2,
-      0.0,  0.75, 0.0,  2.2,
-      0.0,  0.0,  0.75, 0.0,
-      0.0,  0.0,  0.0,  1.5
-    );
-  }
-
-  if (Mode == MODE_ATARI_LYNX || Mode == MODE_GAME_GEAR) {
+  if (u_platform == PLATFORM_ATARI_LYNX || u_platform == PLATFORM_GAME_GEAR) {
     return mat4(
       0.905, 0.10, 0.1575, 2.2,
       0.195, 0.65, 0.1425, 2.2,
@@ -49,7 +26,7 @@ mat4 getProfile() {
     );
   }
 
-  if (Mode == MODE_GBC || Mode == MODE_WS_COLOR) {
+  if (u_platform == PLATFORM_GAME_BOY_COLOR || u_platform == PLATFORM_WONDERSWAN_COLOR) {
     return mat4(
       0.905, 0.10, 0.1575, 2.2,
       0.195, 0.65, 0.1425, 2.2,
@@ -58,7 +35,7 @@ mat4 getProfile() {
     );
   }
 
-  if (Mode == MODE_GBA_ORIGINAL) {
+  if (u_platform == PLATFORM_GAME_BOY_ADVANCE) {
     return mat4(
       0.905, 0.10, 0.1575, 2.2,
       0.195, 0.65, 0.1425, 2.2,
@@ -67,7 +44,7 @@ mat4 getProfile() {
     );
   }
 
-  if (Mode == MODE_GBA_DARK) {
+  if (u_platform == PLATFORM_GAME_BOY_ADVANCE_DARK) {
 #ifdef VBA_COLD
     profile = mat4(
       0.68, 0.0825, 0.0825, 1.45 + 1.0,
@@ -85,7 +62,7 @@ mat4 getProfile() {
 #endif
   }
 
-  if (Mode == MODE_GBA_AGS101) {
+  if (u_platform == PLATFORM_GAME_BOY_ADVANCE_AGS101) {
     return mat4(
       0.96, 0.0325,  0.001, 2.2,
       0.11, 0.89,   -0.03,  2.2,
@@ -94,7 +71,7 @@ mat4 getProfile() {
     );
   }
 
-  if (Mode == MODE_DS) {
+  if (u_platform == PLATFORM_NINTENDO_DS) {
     return mat4(
       0.835, 0.10,   0.105, 2.2,
       0.27,  0.6375, 0.175, 2.2,
@@ -103,7 +80,7 @@ mat4 getProfile() {
     );
   }
 
-  if (Mode == MODE_DS_LITE) {
+  if (u_platform == PLATFORM_NINTENDO_DS_LITE) {
     return mat4(
       0.93, 0.025, 0.008, 2.2,
       0.14, 0.90, -0.03,  2.2,
@@ -112,7 +89,7 @@ mat4 getProfile() {
     );
   }
 
-  if (Mode == MODE_NGPC) {
+  if (u_platform == PLATFORM_NEO_GEO_POCKET_COLOR) {
     return mat4(
       0.905, 0.10, 0.1575, 2.2,
       0.195, 0.65, 0.1425, 2.2,
@@ -120,6 +97,13 @@ mat4 getProfile() {
       0.0,   0.0,  0.0,    0.91
     );
   }
+
+  return mat4(
+    0.75, 0.0,  0.0,  2.2,
+    0.0,  0.75, 0.0,  2.2,
+    0.0,  0.0,  0.75, 0.0,
+    0.0,  0.0,  0.0,  1.5
+  );
 }
 
 void hs_main() {
