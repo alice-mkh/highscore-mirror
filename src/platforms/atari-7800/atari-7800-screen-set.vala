@@ -1,7 +1,0 @@
-// This file is part of Highscore. License: GPL-3.0-or-later
-
-public class Highscore.Atari7800.ScreenSet : Highscore.ScreenSet {
-    public override VideoFilterPlatform get_filter_platform () {
-        return ATARI_7800;
-    }
-}

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public abstract class Highscore.ScreenSet : Object {
+public class Highscore.ScreenSet : Object {
     public enum Mode {
         DISPLAY,
         THUMBNAIL,
@@ -40,7 +40,9 @@ public abstract class Highscore.ScreenSet : Object {
     }
 
     public virtual VideoFilterPlatform get_filter_platform () {
-        return UNKNOWN;
+        var platform = game.platform.get_first_parent ();
+
+        return VideoFilterPlatform.from_platform (platform.platform);
     }
 
     public static ScreenSet? create (

@@ -48,6 +48,52 @@ public enum Highscore.VideoFilterPlatform {
     WONDERSWAN,
     WONDERSWAN_COLOR;
 
+    public static VideoFilterPlatform from_platform (Hs.Platform platform) {
+        switch (platform) {
+            case Hs.Platform.ATARI_2600:
+                return ATARI_2600;
+            case Hs.Platform.ATARI_7800:
+                return ATARI_7800;
+            case Hs.Platform.ATARI_LYNX:
+                return ATARI_LYNX;
+            case Hs.Platform.GAME_BOY:
+                return GAME_BOY;
+            case Hs.Platform.GAME_BOY_ADVANCE:
+                return GAME_BOY_ADVANCE;
+            case Hs.Platform.GAME_GEAR:
+                return GAME_GEAR;
+            case Hs.Platform.MASTER_SYSTEM:
+                return MASTER_SYSTEM;
+            case Hs.Platform.MEGA_DRIVE:
+                return MEGA_DRIVE;
+            case Hs.Platform.NEO_GEO_POCKET:
+                return NEO_GEO_POCKET;
+            case Hs.Platform.NES:
+                return NES;
+            case Hs.Platform.NINTENDO_64:
+                return NINTENDO_64;
+            case Hs.Platform.NINTENDO_DS:
+                return NINTENDO_DS;
+            case Hs.Platform.PC_ENGINE:
+                return PC_ENGINE;
+            case Hs.Platform.PLAYSTATION:
+                return PLAYSTATION;
+            case Hs.Platform.SEGA_SATURN:
+                return SEGA_SATURN;
+            case Hs.Platform.SG1000:
+                return SG1000;
+            case Hs.Platform.SUPER_NES:
+                return SUPER_NES;
+            case Hs.Platform.VIRTUAL_BOY:
+                return VIRTUAL_BOY;
+            case Hs.Platform.WONDERSWAN:
+                return WONDERSWAN;
+            case Hs.Platform.UNKNOWN:
+            default:
+                return UNKNOWN;
+        }
+    }
+
     public VideoFilterCategory get_category () {
         switch (this) {
             case ATARI_2600:

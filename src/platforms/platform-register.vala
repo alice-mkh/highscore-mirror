@@ -107,7 +107,6 @@ private class Highscore.PlatformRegister : Object {
         platform.filter_categories = CONSOLE;
         platform.controls_type = typeof (Atari2600.Controls);
         platform.runner_delegate_type = typeof (Atari2600.RunnerDelegate);
-        platform.screen_set_type = typeof (Atari2600.ScreenSet);
         platform.snapshot_metadata_type = typeof (Atari2600.SnapshotMetadata);
         add_platform (platform);
 
@@ -120,7 +119,6 @@ private class Highscore.PlatformRegister : Object {
         );
         platform.controls_type = typeof (Atari7800.Controls);
         platform.runner_delegate_type = typeof (Atari7800.RunnerDelegate);
-        platform.screen_set_type = typeof (Atari7800.ScreenSet);
         platform.snapshot_metadata_type = typeof (Atari7800.SnapshotMetadata);
         platform.filter_categories = CONSOLE;
         add_platform (platform);
@@ -219,7 +217,6 @@ private class Highscore.PlatformRegister : Object {
         platform.runner_delegate_type = typeof (MasterSystem.RunnerDelegate);
         platform.properties_type = typeof (MasterSystem.Properties);
         platform.snapshot_metadata_type = typeof (MasterSystem.SnapshotMetadata);
-        platform.screen_set_type = typeof (MasterSystem.ScreenSet);
         platform.filter_categories = CONSOLE;
         add_platform (platform);
 
@@ -273,7 +270,6 @@ private class Highscore.PlatformRegister : Object {
         platform.icon_name = "platform-%s-symbolic".printf (_("nes"));
         platform.controls_type = typeof (Nes.Controls);
         platform.runner_delegate_type = typeof (Nes.RunnerDelegate);
-        platform.screen_set_type = typeof (Nes.ScreenSet);
         platform.filter_categories = CONSOLE;
         add_platform (platform);
 
@@ -289,7 +285,6 @@ private class Highscore.PlatformRegister : Object {
         platform.metadata_type = typeof (Nintendo64.Metadata);
         platform.parser_type = typeof (Nintendo64.Parser);
         platform.properties_type = typeof (Nintendo64.Properties);
-        platform.screen_set_type = typeof (Nintendo64.ScreenSet);
         platform.filter_categories = CONSOLE;
         add_platform (platform);
 
@@ -328,7 +323,6 @@ private class Highscore.PlatformRegister : Object {
         platform.parser_type = typeof (PcEngine.Parser);
         platform.properties_type = typeof (PcEngine.Properties);
         platform.runner_delegate_type = typeof (PcEngine.RunnerDelegate);
-        platform.screen_set_type = typeof (PcEngine.ScreenSet);
         platform.filter_categories = CONSOLE;
         add_platform (platform);
 
@@ -345,7 +339,6 @@ private class Highscore.PlatformRegister : Object {
         platform.parser_type = typeof (PlayStation.Parser);
         platform.properties_type = typeof (PlayStation.Properties);
         platform.runner_delegate_type = typeof (PlayStation.RunnerDelegate);
-        platform.screen_set_type = typeof (PlayStation.ScreenSet);
         platform.filter_categories = CONSOLE;
         add_platform (platform);
 
@@ -362,7 +355,6 @@ private class Highscore.PlatformRegister : Object {
         platform.parser_type = typeof (SegaSaturn.Parser);
         platform.properties_type = typeof (SegaSaturn.Properties);
         platform.runner_delegate_type = typeof (SegaSaturn.RunnerDelegate);
-        platform.screen_set_type = typeof (SegaSaturn.ScreenSet);
         platform.filter_categories = CONSOLE;
         add_platform (platform);
 
@@ -375,7 +367,6 @@ private class Highscore.PlatformRegister : Object {
         );
         platform.controls_type = typeof (Sg1000.Controls);
         platform.runner_delegate_type = typeof (Sg1000.RunnerDelegate);
-        platform.screen_set_type = typeof (Sg1000.ScreenSet);
         platform.filter_categories = CONSOLE;
         add_platform (platform);
 
@@ -393,7 +384,6 @@ private class Highscore.PlatformRegister : Object {
         platform.controls_type = typeof (SuperNes.Controls);
         platform.runner_delegate_type = typeof (SuperNes.RunnerDelegate);
         platform.parser_type = typeof (SuperNes.Parser);
-        platform.screen_set_type = typeof (SuperNes.ScreenSet);
         platform.filter_categories = CONSOLE;
         add_platform (platform);
 

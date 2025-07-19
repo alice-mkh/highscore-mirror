@@ -22,8 +22,4 @@ public class Highscore.AtariLynx.ScreenSet : Highscore.ScreenSet {
     public override string get_filter_path () {
         return "/app/drey/Highscore/platforms/atari-lynx/atari-lynx.glsl";
     }
-
-    public override VideoFilterPlatform get_filter_platform () {
-        return ATARI_LYNX;
-    }
 }

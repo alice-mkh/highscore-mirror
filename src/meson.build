@@ -119,14 +119,12 @@ highscore_sources = [
   'platforms/atari-2600/atari-2600-controls.vala',
   'platforms/atari-2600/atari-2600-proxy.vala',
   'platforms/atari-2600/atari-2600-runner-delegate.vala',
-  'platforms/atari-2600/atari-2600-screen-set.vala',
   'platforms/atari-2600/atari-2600-snapshot-metadata.vala',
   'platforms/atari-2600/atari-2600-switch-menu.vala',
 
   'platforms/atari-7800/atari-7800-controls.vala',
   'platforms/atari-7800/atari-7800-proxy.vala',
   'platforms/atari-7800/atari-7800-runner-delegate.vala',
-  'platforms/atari-7800/atari-7800-screen-set.vala',
   'platforms/atari-7800/atari-7800-snapshot-metadata.vala',
   'platforms/atari-7800/atari-7800-switch-menu.vala',
 
@@ -171,7 +169,6 @@ highscore_sources = [
   'platforms/master-system/master-system-properties.vala',
   'platforms/master-system/master-system-proxy.vala',
   'platforms/master-system/master-system-runner-delegate.vala',
-  'platforms/master-system/master-system-screen-set.vala',
   'platforms/master-system/master-system-snapshot-metadata.vala',
 
   'platforms/mega-cd/mega-cd-firmware-list.vala',
@@ -194,7 +191,6 @@ highscore_sources = [
   'platforms/nes/nes-controls.vala',
   'platforms/nes/nes-proxy.vala',
   'platforms/nes/nes-runner-delegate.vala',
-  'platforms/nes/nes-screen-set.vala',
 
   'platforms/nintendo-64/nintendo-64-controls.vala',
   'platforms/nintendo-64/nintendo-64-game-data.vala',
@@ -205,7 +201,6 @@ highscore_sources = [
   'platforms/nintendo-64/nintendo-64-properties.vala',
   'platforms/nintendo-64/nintendo-64-proxy.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
-  'platforms/nintendo-64/nintendo-64-screen-set.vala',
 
   'platforms/nintendo-ds/nintendo-ds-controls.vala',
   'platforms/nintendo-ds/nintendo-ds-metadata.vala',
@@ -222,7 +217,6 @@ highscore_sources = [
   'platforms/pc-engine/pc-engine-properties.vala',
   'platforms/pc-engine/pc-engine-proxy.vala',
   'platforms/pc-engine/pc-engine-runner-delegate.vala',
-  'platforms/pc-engine/pc-engine-screen-set.vala',
 
   'platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala',
   'platforms/pc-engine-cd/pc-engine-cd-parser.vala',
@@ -240,7 +234,6 @@ highscore_sources = [
   'platforms/playstation/playstation-properties.vala',
   'platforms/playstation/playstation-proxy.vala',
   'platforms/playstation/playstation-runner-delegate.vala',
-  'platforms/playstation/playstation-screen-set.vala',
 
   'platforms/sega-saturn/sega-saturn-analog-mode.vala',
   'platforms/sega-saturn/sega-saturn-controls.vala',
@@ -250,12 +243,10 @@ highscore_sources = [
   'platforms/sega-saturn/sega-saturn-properties.vala',
   'platforms/sega-saturn/sega-saturn-proxy.vala',
   'platforms/sega-saturn/sega-saturn-runner-delegate.vala',
-  'platforms/sega-saturn/sega-saturn-screen-set.vala',
 
   'platforms/sg-1000/sg-1000-controls.vala',
   'platforms/sg-1000/sg-1000-proxy.vala',
   'platforms/sg-1000/sg-1000-runner-delegate.vala',
-  'platforms/sg-1000/sg-1000-screen-set.vala',
 
   'platforms/super-game-boy/super-game-boy-firmware-list.vala',
   'platforms/super-game-boy/super-game-boy-proxy.vala',
@@ -265,7 +256,6 @@ highscore_sources = [
   'platforms/super-nes/super-nes-parser.vala',
   'platforms/super-nes/super-nes-proxy.vala',
   'platforms/super-nes/super-nes-runner-delegate.vala',
-  'platforms/super-nes/super-nes-screen-set.vala',
 
   'platforms/virtual-boy/virtual-boy-controls.vala',
   'platforms/virtual-boy/virtual-boy-parser.vala',
