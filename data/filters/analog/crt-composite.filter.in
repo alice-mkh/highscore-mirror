@@ -67,7 +67,6 @@ Uniform Center=vec2(0.0, 0.0)
 Uniform Warp=vec2(0.0, 0.02)
 Uniform Vignette=true
 Uniform ScanMaskBrightnessDep=0.2
-Uniform ColorSpace=@colorspace@
 Uniform InputGamma=2.4
 Uniform Saturation=1.0
 Uniform Brightness=1.0

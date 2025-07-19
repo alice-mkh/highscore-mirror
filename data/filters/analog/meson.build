@@ -2,8 +2,7 @@ analog_files = [
   'analog.license',
   'composite-pass1.fs',
   'composite-pass2.fs',
-  'crt-rgb-ntsc.filter',
-  'crt-rgb-pal.filter',
+  'crt-rgb.filter',
   'lowpass.fs',
   'rgb.filter',
   'rgb.fs',
@@ -113,3 +112,4 @@ endforeach
 install_data (analog_files,
   install_dir: datadir / 'highscore' / 'filters' / 'analog'
 )
+

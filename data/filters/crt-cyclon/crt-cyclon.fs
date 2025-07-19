@@ -44,7 +44,6 @@ uniform bool Vignette;               // Enable vignette, default: true
 
 // Color
 uniform float ScanMaskBrightnessDep; // 0.2, goes between 0.0 and 0.333
-uniform int ColorSpace;              // 0 - sRGB, 1 - PAL, 2 - NTSC-U, 3 - NTSC-J
 uniform float InputGamma;
 uniform float Saturation;            // 1.0, goes from 0.0 to 2.0
 uniform float Brightness;            // 1.0, Sega fix: 1.06, goes from 0.0 to 2.0
@@ -134,12 +133,6 @@ mat3 NTSC = mat3(
 0.0135  ,   0.9711  ,   0.0148  ,
 0.0055  ,   -0.0143 ,   1.0085  );
 
-// standard 8500k
-mat3 NTSC_J = mat3(
-0.9501  ,   -0.0431 ,   0.0857  ,
-0.0265  ,   0.9278  ,   0.0432  ,
-0.0011  ,   -0.0206 ,   1.3153  );
-
 vec3 slot(vec2 pos) {
   float h = fract(pos.x/SlotMaskWidth);
   float v = fract(pos.y);
@@ -207,10 +200,8 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
 
   // Color Spaces
   res = pow(res, vec3(InputGamma));
-  if (ColorSpace != 0) {
-    if (ColorSpace == 1) res *= PAL;
-    if (ColorSpace == 2) res *= NTSC;
-    if (ColorSpace == 3) res *= NTSC_J;
+  if (u_region != REGION_UNKNOWN) {
+    res *= (u_region == REGION_PAL) ? PAL : NTSC;
 
     // Apply CRT-like luminances
     res /= vec3(0.24,0.69,0.07);

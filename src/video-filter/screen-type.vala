@@ -240,9 +240,7 @@ public class Highscore.CRTScreenType : ScreenType {
     }
 
     public override string? get_rgb_crt_filter () {
-        var region_name = get_region_name ();
-
-        return @"crt-rgb-$region_name";
+        return "crt-rgb";
     }
 
     public override string? get_composite_filter () {
