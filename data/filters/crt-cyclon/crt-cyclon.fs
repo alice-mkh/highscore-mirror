@@ -45,7 +45,7 @@ uniform bool Vignette;               // Enable vignette, default: true
 // Color
 uniform float ScanMaskBrightnessDep; // 0.2, goes between 0.0 and 0.333
 uniform int ColorSpace;              // 0 - sRGB, 1 - PAL, 2 - NTSC-U, 3 - NTSC-J
-uniform bool ExternalGamma;          // default: false
+uniform float InputGamma;
 uniform float Saturation;            // 1.0, goes from 0.0 to 2.0
 uniform float Brightness;            // 1.0, Sega fix: 1.06, goes from 0.0 to 2.0
 uniform float BlackLevel;            // 0.0, goes from -0.2 to 0.2
@@ -206,7 +206,7 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   float l = dot(vec3(ScanMaskBrightnessDep),res);
 
   // Color Spaces
-  if(!ExternalGamma) res *= res;
+  res = pow(res, vec3(InputGamma));
   if (ColorSpace != 0) {
     if (ColorSpace == 1) res *= PAL;
     if (ColorSpace == 2) res *= NTSC;
