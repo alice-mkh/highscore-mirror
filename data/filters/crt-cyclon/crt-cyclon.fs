@@ -47,7 +47,7 @@ uniform float ScanMaskBrightnessDep; // 0.2, goes between 0.0 and 0.333
 uniform float InputGamma;
 uniform float OutputGamma;
 uniform float Saturation;            // 1.0, goes from 0.0 to 2.0
-uniform float Brightness;            // 1.0, Sega fix: 1.06, goes from 0.0 to 2.0
+uniform float Brightness;            // 1.0, goes from 0.0 to 2.0
 uniform float BlackLevel;            // 0.0, goes from -0.2 to 0.2
 uniform vec3 HueAdjustment;          // vec3(0.0, 0.0, 0.0), G<->R, B<->R, B<->G, goes from -0.25 to 0.25
 
@@ -276,6 +276,9 @@ vec4 hs_main() {
 
   // Brightness, Hue and Black Level
   res *= Brightness;
+  // Sega fix
+  if (u_platform == PLATFORM_MEGA_DRIVE)
+    res *= 1.06;
   res *= hue;
   res -= vec3(BlackLevel);
   res *= blck;
