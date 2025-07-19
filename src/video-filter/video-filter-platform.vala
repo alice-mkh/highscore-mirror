@@ -1,5 +1,22 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+[Flags]
+public enum Highscore.VideoFilterCategory {
+    CONSOLE,
+    HANDHELD,
+    ALL = CONSOLE | HANDHELD;
+
+    public static VideoFilterCategory? from_string (string str) {
+        if (str == "console")
+            return CONSOLE;
+
+        if (str == "handheld")
+            return HANDHELD;
+
+        return null;
+    }
+}
+
 public enum Highscore.VideoFilterPlatform {
     UNKNOWN = -1,
     ATARI_2600,
@@ -29,5 +46,47 @@ public enum Highscore.VideoFilterPlatform {
     SUPER_NES,
     VIRTUAL_BOY,
     WONDERSWAN,
-    WONDERSWAN_COLOR,
+    WONDERSWAN_COLOR;
+
+    public VideoFilterCategory get_category () {
+        switch (this) {
+            case ATARI_2600:
+            case ATARI_7800:
+            case MASTER_SYSTEM:
+            case MEGA_DRIVE:
+            case MEGA_DRIVE_32X:
+            case NES:
+            case NINTENDO_64:
+            case PC_ENGINE:
+            case PLAYSTATION:
+            case SEGA_SATURN:
+            case SG1000:
+            case SUPER_NES:
+                return CONSOLE;
+
+            case ATARI_LYNX:
+            case GAME_BOY:
+            case GAME_BOY_POCKET:
+            case GAME_BOY_LIGHT:
+            case GAME_BOY_COLOR:
+            case GAME_BOY_ADVANCE:
+            case GAME_BOY_ADVANCE_AGS101:
+            case GAME_BOY_ADVANCE_DARK:
+            case GAME_GEAR:
+            case NEO_GEO_POCKET:
+            case NEO_GEO_POCKET_COLOR:
+            case NINTENDO_DS:
+            case NINTENDO_DS_LITE:
+            case WONDERSWAN:
+            case WONDERSWAN_COLOR:
+                return HANDHELD;
+
+            case VIRTUAL_BOY:
+            case UNKNOWN:
+                return HANDHELD;
+
+            default:
+                assert_not_reached ();
+        }
+    }
 }

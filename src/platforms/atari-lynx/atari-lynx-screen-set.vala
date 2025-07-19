@@ -24,6 +24,6 @@ public class Highscore.AtariLynx.ScreenSet : Highscore.ScreenSet {
     }
 
     public override ScreenType get_screen_type (Hs.Region region) {
-        return new LCDScreenType (ATARI_LYNX);
+        return new ScreenType (ATARI_LYNX);
     }
 }

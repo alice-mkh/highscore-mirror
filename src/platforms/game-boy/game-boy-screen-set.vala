@@ -136,21 +136,21 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
 
     public override ScreenType get_screen_type (Hs.Region region) {
         if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2)
-            return new CRTScreenType (SUPER_NES);
+            return new ScreenType (SUPER_NES);
 
         if (model == GAME_BOY_ADVANCE)
-            return new LCDScreenType (GAME_BOY_ADVANCE);
+            return new ScreenType (GAME_BOY_ADVANCE);
 
         if (model == GAME_BOY_COLOR)
-            return new LCDScreenType (GAME_BOY_COLOR);
+            return new ScreenType (GAME_BOY_COLOR);
 
         switch (color_correction_mode) {
             case DMG:
-                return new LCDScreenType (GAME_BOY);
+                return new ScreenType (GAME_BOY);
             case GAME_BOY_POCKET:
-                return new LCDScreenType (GAME_BOY_POCKET);
+                return new ScreenType (GAME_BOY_POCKET);
             case GAME_BOY_LIGHT:
-                return new LCDScreenType (GAME_BOY_LIGHT);
+                return new ScreenType (GAME_BOY_LIGHT);
             default:
                 assert_not_reached ();
         }

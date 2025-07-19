@@ -177,9 +177,9 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public override ScreenType get_screen_type (Hs.Region region) {
         switch (color_correction_mode) {
             case DS_LITE:
-                return new LCDScreenType (NINTENDO_DS_LITE);
+                return new ScreenType (NINTENDO_DS_LITE);
             case ORIGINAL:
-                return new LCDScreenType (NINTENDO_DS);
+                return new ScreenType (NINTENDO_DS);
             default:
                 assert_not_reached ();
         }

@@ -2,6 +2,6 @@
 
 public class Highscore.SegaSaturn.ScreenSet : Highscore.ScreenSet {
     public override ScreenType get_screen_type (Hs.Region region) {
-        return new CRTScreenType (SEGA_SATURN);
+        return new ScreenType (SEGA_SATURN);
     }
 }

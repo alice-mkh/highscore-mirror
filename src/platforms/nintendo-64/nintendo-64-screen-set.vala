@@ -2,6 +2,6 @@
 
 public class Highscore.Nintendo64.ScreenSet : Highscore.ScreenSet {
     public override ScreenType get_screen_type (Hs.Region region) {
-        return new CRTScreenType (NINTENDO_64);
+        return new ScreenType (NINTENDO_64);
     }
 }

@@ -6,6 +6,6 @@ public class Highscore.GameGear.ScreenSet : Highscore.ScreenSet {
     }
 
     public override ScreenType get_screen_type (Hs.Region region) {
-        return new LCDScreenType (GAME_GEAR);
+        return new ScreenType (GAME_GEAR);
     }
 }

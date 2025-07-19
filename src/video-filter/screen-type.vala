@@ -1,97 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public abstract class Highscore.ScreenType : Object {
+public class Highscore.ScreenType : Object {
     public VideoFilterPlatform platform { get; construct; }
 
-    public abstract VideoFilterCategory get_category ();
-
-    public virtual string? get_lcd_filter () {
-        return null;
-    }
-
-    public virtual bool warp_pointer (
-        bool enable_crt,
-        float width,
-        float height,
-        float aspect_ratio,
-        Hs.Border overscan,
-        float x,
-        float y,
-        out float out_x,
-        out float out_y
-    ) {
-        out_x = -1;
-        out_y = -1;
-        return false;
-    }
-
-    public string? get_effective_filter (string console_name, string handheld_name) {
-        var category = get_category ();
-
-        string name;
-
-        if (category == CONSOLE)
-            name = console_name;
-        else if (category == HANDHELD)
-            name = handheld_name;
-        else
-            assert_not_reached ();
-
-        if (name == "antialiased")
-            return "aann";
-
-        if (name == "sharp")
-            return "nearest";
-
-        if (name == "blurry")
-            return "bicubic";
-
-        if (name == "smooth")
-            return "xbrz";
-
-        if (name == "lcd")
-            return get_lcd_filter ();
-
-        if (name == "rgb")
-            return "rgb";
-
-        if (name == "rgb-crt")
-            return "crt-rgb";
-
-        if (name == "composite")
-            return "composite";
-
-        if (name == "composite-crt")
-            return "crt-composite";
-
-        return name;
-    }
-}
-
-public class Highscore.OtherScreenType : ScreenType {
-    public OtherScreenType (VideoFilterPlatform platform) {
+    public ScreenType (VideoFilterPlatform platform) {
         Object (platform: platform);
     }
 
-    public override VideoFilterCategory get_category () {
-        return HANDHELD;
-    }
-
-    public override string? get_lcd_filter () {
-        return "aann";
-    }
-}
-
-public class Highscore.LCDScreenType : ScreenType {
-    public LCDScreenType (VideoFilterPlatform platform) {
-        Object (platform: platform);
-    }
-
-    public override VideoFilterCategory get_category () {
-        return HANDHELD;
-    }
-
-    public override string? get_lcd_filter () {
+    private string? get_lcd_filter () {
         switch (platform) {
             case GAME_BOY:
                 return "lcd-game-boy-dmg";
@@ -124,22 +40,55 @@ public class Highscore.LCDScreenType : ScreenType {
                 return "lcd-nintendo-ds-lite";
             case WONDERSWAN_COLOR:
                 return "lcd-wonderswan-color";
+
             default:
-                assert_not_reached ();
+                return null;
         }
     }
-}
 
-public class Highscore.CRTScreenType : ScreenType {
-    public CRTScreenType (VideoFilterPlatform platform) {
-        Object (platform: platform);
+    public string? get_effective_filter (string console_name, string handheld_name) {
+        var category = platform.get_category ();
+
+        string name;
+
+        if (category == CONSOLE)
+            name = console_name;
+        else if (category == HANDHELD)
+            name = handheld_name;
+        else
+            assert_not_reached ();
+
+        if (name == "antialiased")
+            return "aann";
+
+        if (name == "sharp")
+            return "nearest";
+
+        if (name == "blurry")
+            return "bicubic";
+
+        if (name == "smooth")
+            return "xbrz";
+
+        if (name == "lcd")
+            return get_lcd_filter () ?? "aann";
+
+        if (name == "rgb")
+            return "rgb";
+
+        if (name == "rgb-crt")
+            return "crt-rgb";
+
+        if (name == "composite")
+            return "composite";
+
+        if (name == "composite-crt")
+            return "crt-composite";
+
+        return name;
     }
 
-    public override VideoFilterCategory get_category () {
-        return CONSOLE;
-    }
-
-    public override bool warp_pointer (
+    public bool warp_pointer (
         bool enable_crt,
         float width,
         float height,

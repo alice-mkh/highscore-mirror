@@ -288,7 +288,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             platform_shader.set_uniform_vec2 ("u_sourceSize", source_size);
 
             var screen_type = screen_set.get_screen_type (snapshot.region);
-            var category = screen_type.get_category ();
+            var category = screen_type.platform.get_category ();
             if (category == CONSOLE) {
                 Graphene.Vec4 overscan_vec = {};
                 overscan_vec.init (

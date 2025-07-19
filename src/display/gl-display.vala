@@ -267,7 +267,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (screen_type == null || screen_set == null)
             return false;
 
-        if (screen_type.get_category () != CONSOLE)
+        if (screen_type.platform.get_category () != CONSOLE)
             return false;
 
         return console_video_filter_name == "rgb-crt" ||
@@ -319,7 +319,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private void update_screen_type () {
         if (screen_set == null)
-            screen_type = new OtherScreenType (UNKNOWN);
+            screen_type = new ScreenType (UNKNOWN);
         else
             screen_type = screen_set.get_screen_type (region);
 
@@ -722,7 +722,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         prepare_shader.set_uniform_bool ("u_flipped", flipped);
         prepare_shader.set_uniform_matrix ("u_mvp", mvp);
 
-        var category = screen_type.get_category ();
+        var category = screen_type.platform.get_category ();
         if (category == CONSOLE) {
             Graphene.Vec4 overscan_vec = {};
             overscan_vec.init (

@@ -2,6 +2,6 @@
 
 public class Highscore.Atari7800.ScreenSet : Highscore.ScreenSet {
     public override ScreenType get_screen_type (Hs.Region region) {
-        return new CRTScreenType (ATARI_7800);
+        return new ScreenType (ATARI_7800);
     }
 }

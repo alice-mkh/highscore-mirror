@@ -112,11 +112,11 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
     public override ScreenType get_screen_type (Hs.Region region) {
         switch (color_correction_mode) {
             case AGS101:
-                return new LCDScreenType (GAME_BOY_ADVANCE_AGS101);
+                return new ScreenType (GAME_BOY_ADVANCE_AGS101);
             case ORIGINAL:
-                return new LCDScreenType (GAME_BOY_ADVANCE);
+                return new ScreenType (GAME_BOY_ADVANCE);
             case DARK:
-                return new LCDScreenType (GAME_BOY_ADVANCE_DARK);
+                return new ScreenType (GAME_BOY_ADVANCE_DARK);
             default:
                 assert_not_reached ();
         }

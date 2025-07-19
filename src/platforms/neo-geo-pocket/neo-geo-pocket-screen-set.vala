@@ -15,8 +15,8 @@ public class Highscore.NeoGeoPocket.ScreenSet : Highscore.ScreenSet {
         var metadata = game.metadata as Metadata;
 
         if (metadata.color)
-            return new LCDScreenType (NEO_GEO_POCKET_COLOR);
+            return new ScreenType (NEO_GEO_POCKET_COLOR);
 
-        return new LCDScreenType (NEO_GEO_POCKET);
+        return new ScreenType (NEO_GEO_POCKET);
     }
 }
