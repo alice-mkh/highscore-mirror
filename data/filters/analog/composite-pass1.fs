@@ -4,7 +4,6 @@
 // Heavily modified to improve accuracy and add PAL support
 
 uniform int Mode;
-uniform bool PAL;
 
 #define PI 3.14159265
 
@@ -30,6 +29,8 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
     line -= u_originalSize.y * 0.5;
 
   line = floor(line + 0.25);
+
+  bool PAL = (u_region == REGION_PAL);
 
   float chroma_phase;
   float px_per_cycle;
@@ -154,7 +155,7 @@ vec3 get_signal(vec2 uv) {
 
   mod_phase = mod_phase2 = get_mod_phase(uv, yuv);
 
-  if (PAL)
+  if (u_region == REGION_PAL)
     mod_phase2 = alternate_phase(uv, mod_phase);
 
   vec2 c_mod = vec2(cos(mod_phase), sin(mod_phase2));
@@ -172,7 +173,7 @@ vec3 get_color(vec2 uv) {
 vec4 hs_main() {
   vec3 col = get_color(v_texCoord);
 
-  if (PAL) {
+  if (u_region == REGION_PAL) {
     // Delay-line technique - remove Hanover bars by averaging chroma from
     // the current line and the one above, at the cost of reduced vertical
     // color resolution

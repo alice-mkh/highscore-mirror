@@ -7,7 +7,6 @@
 // LGPL-2.1-or-later
 
 uniform bool Blurry;
-uniform bool PAL;
 
 #define PI 3.14159265
 
@@ -95,6 +94,7 @@ float chroma_tap(int i, int kernel_size, float bleed) {
 vec4 hs_main() {
   float luma_filter[KERNEL_SIZE + 1];
   float chroma_filter[KERNEL_SIZE + 1];
+  bool PAL = (u_region == REGION_PAL);
 
   if (PAL) {
     if (Blurry) {

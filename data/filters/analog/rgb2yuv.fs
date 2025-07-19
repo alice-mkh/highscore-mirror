@@ -4,7 +4,6 @@
 // Heavily modified to improve accuracy and add PAL support
 
 uniform int Mode;
-uniform bool PAL;
 
 #define PI 3.14159265
 
@@ -34,7 +33,7 @@ vec3 get_yuv(vec2 uv) {
   vec3 rgb = texture(u_source, uv).rgb;
   vec3 yuv = rgb2yiq(rgb);
 
-  if (PAL)
+  if (u_region == REGION_PAL)
     yuv = rotate_hue(yuv, 33.0 * PI / 180.0);
 
   return yuv;

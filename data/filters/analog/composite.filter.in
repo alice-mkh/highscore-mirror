@@ -16,7 +16,6 @@ Height=100%
 Filter=nearest
 Format=rgba16f
 Fragment=rgb2yuv.fs
-Uniform PAL=@pal@
 Uniform Mode=@mode@
 
 [Pass 2]
@@ -33,7 +32,6 @@ Height=100%
 Filter=nearest
 Format=rgba16f
 Fragment=composite-pass1.fs
-Uniform PAL=@pal@
 Uniform Mode=@mode@
 
 [Pass 4]
@@ -42,7 +40,6 @@ Width=50%
 Height=100%
 Filter=linear
 Fragment=composite-pass2.fs
-Uniform PAL=@pal@
 Uniform Blurry=@blurry@
 
 [Pass 5]
