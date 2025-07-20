@@ -44,7 +44,7 @@ Fragment=composite-pass2.fs
 Height=100%
 Filter=linear
 Vertex=composite-pass3.vs
-Uniform Padding=0.0
+Uniform Padding=0.5
 
 [Pass 6]
 Width=100%
