@@ -73,7 +73,8 @@ Sources=https://example.org;
 # If not present, assume 1 pass
 # Passes=1
 
-# Keys that start from "Uniform" define uniforms
+# Keys that start from "Uniform" define uniforms, defined to all passes at once
+# Uniforms can be defined within the individual passes as well.
 # Supported types: bool, int, float, vec2, vec3, vec4
 # bool values can be: true, false
 # float values must have a point, otherwise it will be interpreted as int
@@ -133,7 +134,8 @@ Sources=https://example.org;
 # Relative path to the fragment shader. If omitted, uses a minimal shader
 # Fragment=example.fs
 
-# Keys that start from "Uniform" define uniforms
+# Keys that start from "Uniform" define uniforms, like in the [Metadata] group.
+# If both a global and a per-pass uniform are defined, the latter has priority.
 # Supported types: bool, int, float, vec2, vec3, vec4
 # bool values can be: true, false
 # float values must have a point, otherwise it will be interpreted as int
