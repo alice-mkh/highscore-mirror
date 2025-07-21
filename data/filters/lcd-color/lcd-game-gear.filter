@@ -10,12 +10,15 @@ HistoryFrames=15
 Passes=5
 ColorCorrection=false
 
+Uniform ResponseTime=0.333
+Uniform BlackLevel=0.0
+Uniform Ambient=0.0
+
 [Pass 1]
 Width=100%
 Height=100%
 Filter=nearest
 Fragment=../shared/response-time/response-time.fs
-Uniform ResponseTime=0.333
 
 [Pass 2]
 Name=Ref
@@ -45,5 +48,3 @@ Fragment=lcd-grid-v2-vert.fs
 Filter=nearest
 Vertex=lcd-grid-v2.vs
 Fragment=lcd-grid-v2.fs
-Uniform BlackLevel=0.0
-Uniform Ambient=0.0

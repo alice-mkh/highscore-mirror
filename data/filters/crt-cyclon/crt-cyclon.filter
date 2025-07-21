@@ -9,10 +9,6 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cy
 Overscan=blank
 Deinterlace=false
 
-[Pass 1]
-Filter=linear
-Vertex=crt-cyclon.vs
-Fragment=crt-cyclon.fs
 Uniform ScanlineWeight=0.3
 Uniform MaskType=1
 Uniform MaskSize=1.0
@@ -37,3 +33,8 @@ Uniform Convergence=vec3(0.0, 0.0, 0.0)
 Uniform PotatoBoost=false
 Uniform TVAspectRatio=1.333333333
 Uniform BlendStrength=0.5
+
+[Pass 1]
+Filter=linear
+Vertex=crt-cyclon.vs
+Fragment=crt-cyclon.fs

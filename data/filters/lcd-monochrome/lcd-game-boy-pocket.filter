@@ -10,12 +10,26 @@ HistoryFrames=15
 Passes=6
 ColorCorrection=false
 
+Uniform ResponseTime=0.6
+Uniform MinInputLuminance=0.0
+Uniform MaxInputLuminance=1.0
+Uniform Gamma=1.6
+Uniform GridStrength=0.5
+# #6e8d71, #172813
+Uniform BackgroundColor=vec3(0.43137254901960786, 0.5529411764705883, 0.44313725490196076)
+Uniform ForegroundColor=vec3(0.09019607843137255, 0.1568627450980392, 0.07450980392156863)
+Uniform OutputGamma=2.2
+Uniform MinimumOpacity=0.0
+Uniform Size=5.0
+Uniform Sigma=0.5
+Uniform ShadowStrength=0.4
+Uniform ShadowOffset=vec2(0.0, 1.0)
+
 [Pass 1]
 Width=100%
 Height=100%
 Filter=nearest
 Fragment=../shared/response-time/response-time.fs
-Uniform ResponseTime=0.6
 
 [Pass 2]
 Width=100%
@@ -23,42 +37,27 @@ Height=100%
 Name=Decolor
 Filter=nearest
 Fragment=lcd-monochrome-decolor.fs
-Uniform MinInputLuminance=0.0
-Uniform MaxInputLuminance=1.0
-Uniform Gamma=1.6
 
 [Pass 3]
 Height=100%
 Filter=nearest
 Wrap=edge
 Fragment=../shared/gaussian-blur/gaussian-horizontal.fs
-Uniform Size=5.0
-Uniform Sigma=0.5
 
 [Pass 4]
 Name=Shadow
 Filter=nearest
 Wrap=edge
 Fragment=../shared/gaussian-blur/gaussian-vertical.fs
-Uniform Size=5.0
-Uniform Sigma=0.5
 
 [Pass 5]
 Name=Grid
 Filter=nearest
 Vertex=lcd-monochrome-grid.vs
 Fragment=lcd-monochrome-grid.fs
-Uniform GridStrength=0.5
 
 [Pass 6]
 Filter=linear
 Wrap=edge
 Vertex=lcd-monochrome-combine.vs
 Fragment=lcd-monochrome-combine-shadow.fs
-# #6e8d71, #172813
-Uniform BackgroundColor=vec3(0.43137254901960786, 0.5529411764705883, 0.44313725490196076)
-Uniform ForegroundColor=vec3(0.09019607843137255, 0.1568627450980392, 0.07450980392156863)
-Uniform OutputGamma=2.2
-Uniform MinimumOpacity=0.0
-Uniform ShadowStrength=0.4
-Uniform ShadowOffset=vec2(0.0, 1.0)

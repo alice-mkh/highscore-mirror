@@ -6,17 +6,16 @@ Copyright=Copyright (C) 2020 guest(r) - guest.r@gmail.com;
 License=GPL-2.0-or-later
 Passes=2
 
+Uniform Size=5.0
+Uniform Sigma=1.0
+
 [Pass 1]
 Height=100%
 Filter=nearest
 Wrap=edge
 Fragment=gaussian-horizontal.fs
-Uniform Size=5.0
-Uniform Sigma=1.0
 
 [Pass 2]
 Filter=nearest
 Wrap=edge
 Fragment=gaussian-vertical.fs
-Uniform Size=5.0
-Uniform Sigma=1.0

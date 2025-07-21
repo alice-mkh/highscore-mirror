@@ -9,7 +9,9 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/
 Overscan=keep
 DeinterlaceAfter=Decode
 Passes=6
+
 Uniform SignalType=0
+Uniform Padding=0.5
 
 [Pass 1]
 Width=100%
@@ -46,7 +48,6 @@ Fragment=composite-pass2.fs
 Height=100%
 Filter=linear
 Vertex=composite-pass3.vs
-Uniform Padding=0.5
 
 [Pass 6]
 Filter=nearest
