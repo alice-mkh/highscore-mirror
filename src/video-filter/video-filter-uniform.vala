@@ -12,6 +12,7 @@ public class Highscore.VideoFilterUniform {
     }
 
     private ValueType value_type;
+    private string name;
 
     private bool bool_value;
     private int int_value;
@@ -20,34 +21,44 @@ public class Highscore.VideoFilterUniform {
     private Graphene.Vec3 vec3_value;
     private Graphene.Vec4 vec4_value;
 
-    public VideoFilterUniform.bool (bool value) {
+    public VideoFilterUniform.bool (string name, bool value) {
+        this.name = name;
         value_type = BOOLEAN;
         bool_value = value;
     }
 
-    public VideoFilterUniform.int (int value) {
+    public VideoFilterUniform.int (string name, int value) {
+        this.name = name;
         value_type = INT;
         int_value = value;
     }
 
-    public VideoFilterUniform.float (float value) {
+    public VideoFilterUniform.float (string name, float value) {
+        this.name = name;
         value_type = FLOAT;
         float_value = value;
     }
 
-    public VideoFilterUniform.vec2 (Graphene.Vec2 value) {
+    public VideoFilterUniform.vec2 (string name, Graphene.Vec2 value) {
+        this.name = name;
         value_type = VEC2;
         vec2_value = value;
     }
 
-    public VideoFilterUniform.vec3 (Graphene.Vec3 value) {
+    public VideoFilterUniform.vec3 (string name, Graphene.Vec3 value) {
+        this.name = name;
         value_type = VEC3;
         vec3_value = value;
     }
 
-    public VideoFilterUniform.vec4 (Graphene.Vec4 value) {
+    public VideoFilterUniform.vec4 (string name, Graphene.Vec4 value) {
+        this.name = name;
         value_type = VEC4;
         vec4_value = value;
+    }
+
+    public string get_name () {
+        return name;
     }
 
     public ValueType get_type () {
@@ -78,25 +89,25 @@ public class Highscore.VideoFilterUniform {
         return vec4_value;
     }
 
-    public void apply (GLShader shader, string key) {
+    public void apply (GLShader shader) {
         switch (value_type) {
             case BOOLEAN:
-                shader.set_uniform_bool (key, bool_value);
+                shader.set_uniform_bool (name, bool_value);
                 break;
             case INT:
-                shader.set_uniform_int (key, int_value);
+                shader.set_uniform_int (name, int_value);
                 break;
             case FLOAT:
-                shader.set_uniform_float (key, float_value);
+                shader.set_uniform_float (name, float_value);
                 break;
             case VEC2:
-                shader.set_uniform_vec2 (key, vec2_value);
+                shader.set_uniform_vec2 (name, vec2_value);
                 break;
             case VEC3:
-                shader.set_uniform_vec3 (key, vec3_value);
+                shader.set_uniform_vec3 (name, vec3_value);
                 break;
             case VEC4:
-                shader.set_uniform_vec4 (key, vec4_value);
+                shader.set_uniform_vec4 (name, vec4_value);
                 break;
             default:
                 assert_not_reached ();

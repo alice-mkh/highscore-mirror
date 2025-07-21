@@ -56,7 +56,7 @@ public class Highscore.VideoFilterDescription : Object {
     private Pass[] passes;
     private Texture[] textures;
     private File dir;
-    private HashTable<string, VideoFilterUniform> uniforms;
+    private (unowned VideoFilterUniform)[]? uniforms;
 
     public struct Pass {
         string? name;
@@ -74,7 +74,7 @@ public class Highscore.VideoFilterDescription : Object {
         int modulo;
         string? vertex;
         string? fragment;
-        HashTable<string, VideoFilterUniform> uniforms;
+        (unowned VideoFilterUniform)[]? uniforms;
         bool deinterlacing;
     }
 
@@ -89,7 +89,6 @@ public class Highscore.VideoFilterDescription : Object {
         this.name = name;
 
         dir = file.get_parent ();
-        uniforms = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
 
         try {
             var path = file.get_path ();
@@ -233,7 +232,7 @@ public class Highscore.VideoFilterDescription : Object {
             else
                 color_correction = true;
 
-            try_parse_uniforms (keyfile, "Metadata", -1, uniforms);
+            uniforms = try_parse_uniforms (keyfile, "Metadata", -1);
 
             passes = {};
             var pass_names = new GenericSet<string> (str_hash, str_equal);
@@ -353,7 +352,7 @@ public class Highscore.VideoFilterDescription : Object {
         data.modulo = DEFAULT_MODULO;
         data.vertex = null;
         data.fragment = null;
-        data.uniforms = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
+        data.uniforms = null;
 
         passes += data;
     }
@@ -502,20 +501,18 @@ public class Highscore.VideoFilterDescription : Object {
             ret.fragment = null;
         }
 
-        ret.uniforms = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
-
-        try_parse_uniforms (keyfile, group_name, i, ret.uniforms);
+        ret.uniforms = try_parse_uniforms (keyfile, group_name, i);
 
         return ret;
     }
 
-    private void try_parse_uniforms (
+    private VideoFilterUniform[]? try_parse_uniforms (
         KeyFile keyfile,
         string group_name,
-        int pass,
-        HashTable<string, VideoFilterUniform> output
+        int pass
     ) throws KeyFileError, VideoFilterError {
         var keys = keyfile.get_keys (group_name);
+        VideoFilterUniform[] ret = {};
 
         foreach (var key in keys) {
             if (!key.has_prefix ("Uniform "))
@@ -525,19 +522,19 @@ public class Highscore.VideoFilterDescription : Object {
             var str_value = keyfile.get_string (group_name, key).strip ();
 
             if (str_value == "true") {
-                output[param_name] = new VideoFilterUniform.bool (true);
+                ret += new VideoFilterUniform.bool (param_name, true);
                 continue;
             }
 
             if (str_value == "false") {
-                output[param_name] = new VideoFilterUniform.bool (false);
+                ret += new VideoFilterUniform.bool (param_name, false);
                 continue;
             }
 
             try {
                 int value = keyfile.get_integer (group_name, key);
 
-                output[param_name] = new VideoFilterUniform.int (value);
+                ret += new VideoFilterUniform.int (param_name, value);
                 continue;
             } catch (Error e) {
                 // Do nothing, we should try it as double as well
@@ -546,7 +543,7 @@ public class Highscore.VideoFilterDescription : Object {
             try {
                 float value = (float) keyfile.get_double (group_name, key);
 
-                output[param_name] = new VideoFilterUniform.float (value);
+                ret += new VideoFilterUniform.float (param_name, value);
                 continue;
             } catch (Error e) {
             }
@@ -554,21 +551,21 @@ public class Highscore.VideoFilterDescription : Object {
             if (str_value.has_prefix ("vec2")) {
                 var vec = parse_vec2 (str_value);
 
-                output[param_name] = new VideoFilterUniform.vec2 (vec);
+                ret += new VideoFilterUniform.vec2 (param_name, vec);
                 continue;
             }
 
             if (str_value.has_prefix ("vec3")) {
                 var vec = parse_vec3 (str_value);
 
-                output[param_name] = new VideoFilterUniform.vec3 (vec);
+                ret += new VideoFilterUniform.vec3 (param_name, vec);
                 continue;
             }
 
             if (str_value.has_prefix ("vec4")) {
                 var vec = parse_vec4 (str_value);
 
-                output[param_name] = new VideoFilterUniform.vec4 (vec);
+                ret += new VideoFilterUniform.vec4 (param_name, vec);
                 continue;
             }
 
@@ -584,6 +581,11 @@ public class Highscore.VideoFilterDescription : Object {
                 );
             }
         }
+
+        if (ret.length == 0)
+            return null;
+
+        return ret;
     }
 
     private Texture try_parse_texture (KeyFile keyfile, string name) throws KeyFileError, VideoFilterError {
@@ -847,7 +849,7 @@ public class Highscore.VideoFilterDescription : Object {
         return textures;
     }
 
-    public HashTable<string, VideoFilterUniform> get_uniforms () {
+    public (unowned VideoFilterUniform)[]? get_uniforms () {
         return uniforms;
     }
 

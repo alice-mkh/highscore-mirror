@@ -619,18 +619,14 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_int ("u_region", region);
 
         var uniforms = description.get_uniforms ();
-        foreach (var key in uniforms.get_keys ()) {
-            unowned var uniform = uniforms[key];
-
-            uniform.apply (shader, key);
+        if (uniforms != null) {
+            foreach (unowned var uniform in uniforms)
+                uniform.apply (shader);
         }
 
         if (desc.uniforms != null) {
-            foreach (var key in desc.uniforms.get_keys ()) {
-                unowned var uniform = desc.uniforms[key];
-
-                uniform.apply (shader, key);
-            }
+            foreach (unowned var uniform in desc.uniforms)
+                uniform.apply (shader);
         }
 
         if (desc.deinterlacing)
