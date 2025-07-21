@@ -9,6 +9,7 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/
 Overscan=keep
 Deinterlace=false
 Passes=7
+Uniform SignalType=0
 
 [Pass 1]
 Width=100%
@@ -16,7 +17,6 @@ Height=100%
 Filter=nearest
 Format=rgba16f
 Fragment=rgb2yuv.fs
-Uniform SignalType=0
 
 [Pass 2]
 Width=100%
@@ -24,7 +24,6 @@ Height=100%
 Filter=nearest
 Format=rgba16f
 Fragment=lowpass.fs
-Uniform SignalType=0
 
 [Pass 3]
 Name=Encode
@@ -35,14 +34,12 @@ Filter=nearest
 Format=rgba16f
 Vertex=composite-pass1.vs
 Fragment=composite-pass1.fs
-Uniform SignalType=0
 
 [Pass 4]
 Width=50%
 Height=100%
 Filter=linear
 Fragment=composite-pass2.fs
-Uniform SignalType=0
 
 [Pass 5]
 Height=100%

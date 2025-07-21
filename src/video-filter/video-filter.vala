@@ -618,32 +618,18 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_int ("u_platform", platform);
         shader.set_uniform_int ("u_region", region);
 
+        var uniforms = description.get_uniforms ();
+        foreach (var key in uniforms.get_keys ()) {
+            unowned var uniform = uniforms[key];
+
+            uniform.apply (shader, key);
+        }
+
         if (desc.uniforms != null) {
             foreach (var key in desc.uniforms.get_keys ()) {
                 unowned var uniform = desc.uniforms[key];
 
-                switch (uniform.get_type ()) {
-                    case BOOLEAN:
-                        shader.set_uniform_bool (key, uniform.get_bool ());
-                        break;
-                    case INT:
-                        shader.set_uniform_int (key, uniform.get_int ());
-                        break;
-                    case FLOAT:
-                        shader.set_uniform_float (key, uniform.get_float ());
-                        break;
-                    case VEC2:
-                        shader.set_uniform_vec2 (key, uniform.get_vec2 ());
-                        break;
-                    case VEC3:
-                        shader.set_uniform_vec3 (key, uniform.get_vec3 ());
-                        break;
-                    case VEC4:
-                        shader.set_uniform_vec4 (key, uniform.get_vec4 ());
-                        break;
-                    default:
-                        assert_not_reached ();
-                }
+                uniform.apply (shader, key);
             }
         }
 

@@ -77,4 +77,29 @@ public class Highscore.VideoFilterUniform {
     public Graphene.Vec4 get_vec4 () requires (value_type == VEC4) {
         return vec4_value;
     }
+
+    public void apply (GLShader shader, string key) {
+        switch (value_type) {
+            case BOOLEAN:
+                shader.set_uniform_bool (key, bool_value);
+                break;
+            case INT:
+                shader.set_uniform_int (key, int_value);
+                break;
+            case FLOAT:
+                shader.set_uniform_float (key, float_value);
+                break;
+            case VEC2:
+                shader.set_uniform_vec2 (key, vec2_value);
+                break;
+            case VEC3:
+                shader.set_uniform_vec3 (key, vec3_value);
+                break;
+            case VEC4:
+                shader.set_uniform_vec4 (key, vec4_value);
+                break;
+            default:
+                assert_not_reached ();
+        }
+    }
 }

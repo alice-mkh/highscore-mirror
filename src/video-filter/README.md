@@ -73,6 +73,18 @@ Sources=https://example.org;
 # If not present, assume 1 pass
 # Passes=1
 
+# Keys that start from "Uniform" define uniforms
+# Supported types: bool, int, float, vec2, vec3, vec4
+# bool values can be: true, false
+# float values must have a point, otherwise it will be interpreted as int
+# vector types must have float components
+# Uniform BoolValue = true
+# Uniform IntValue = 10
+# Uniform FloatValue = 0.1
+# Uniform Vec2Value = vec2(1.0, 2.0)
+# Uniform Vec3Value = vec3(-1.0, 0.0, 1.0)
+# Uniform Vec4Value = vec4(1.0, 1.0, 1.0, 1.0)
+
 
 # Data for the first pass
 [Pass 1]

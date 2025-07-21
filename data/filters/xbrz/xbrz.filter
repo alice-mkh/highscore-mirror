@@ -7,6 +7,9 @@ Copyright=Copyright (C) 2010 Team XBMC;Copyright (C) 2011 Stefanos A.;
 Sources=https://github.com/libretro/slang-shaders/tree/master/edge-smoothing/xbrz/shaders/xbrz-freescale-multipass;
 Overscan=keep
 Passes=2
+Uniform BlendNone=0
+Uniform BlendNormal=1
+Uniform BlendDominant=2
 
 [Pass 1]
 Width=100%
@@ -14,12 +17,8 @@ Height=100%
 Filter=nearest
 Wrap=edge
 Fragment=xbrz-freescale-pass0.fs
-Uniform BlendNone=0
-Uniform BlendNormal=1
-Uniform BlendDominant=2
 
 [Pass 2]
 Filter=nearest
 Wrap=edge
 Fragment=xbrz-freescale-pass1.fs
-Uniform BlendNone=0

@@ -56,6 +56,7 @@ public class Highscore.VideoFilterDescription : Object {
     private Pass[] passes;
     private Texture[] textures;
     private File dir;
+    private HashTable<string, VideoFilterUniform> uniforms;
 
     public struct Pass {
         string? name;
@@ -88,6 +89,7 @@ public class Highscore.VideoFilterDescription : Object {
         this.name = name;
 
         dir = file.get_parent ();
+        uniforms = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
 
         try {
             var path = file.get_path ();
@@ -230,6 +232,8 @@ public class Highscore.VideoFilterDescription : Object {
                 color_correction = keyfile.get_boolean ("Metadata", "ColorCorrection");
             else
                 color_correction = true;
+
+            try_parse_uniforms (keyfile, "Metadata", -1, uniforms);
 
             passes = {};
             var pass_names = new GenericSet<string> (str_hash, str_equal);
@@ -500,6 +504,17 @@ public class Highscore.VideoFilterDescription : Object {
 
         ret.uniforms = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
 
+        try_parse_uniforms (keyfile, group_name, i, ret.uniforms);
+
+        return ret;
+    }
+
+    private void try_parse_uniforms (
+        KeyFile keyfile,
+        string group_name,
+        int pass,
+        HashTable<string, VideoFilterUniform> output
+    ) throws KeyFileError, VideoFilterError {
         var keys = keyfile.get_keys (group_name);
 
         foreach (var key in keys) {
@@ -510,19 +525,19 @@ public class Highscore.VideoFilterDescription : Object {
             var str_value = keyfile.get_string (group_name, key).strip ();
 
             if (str_value == "true") {
-                ret.uniforms[param_name] = new VideoFilterUniform.bool (true);
+                output[param_name] = new VideoFilterUniform.bool (true);
                 continue;
             }
 
             if (str_value == "false") {
-                ret.uniforms[param_name] = new VideoFilterUniform.bool (false);
+                output[param_name] = new VideoFilterUniform.bool (false);
                 continue;
             }
 
             try {
                 int value = keyfile.get_integer (group_name, key);
 
-                ret.uniforms[param_name] = new VideoFilterUniform.int (value);
+                output[param_name] = new VideoFilterUniform.int (value);
                 continue;
             } catch (Error e) {
                 // Do nothing, we should try it as double as well
@@ -531,7 +546,7 @@ public class Highscore.VideoFilterDescription : Object {
             try {
                 float value = (float) keyfile.get_double (group_name, key);
 
-                ret.uniforms[param_name] = new VideoFilterUniform.float (value);
+                output[param_name] = new VideoFilterUniform.float (value);
                 continue;
             } catch (Error e) {
             }
@@ -539,30 +554,36 @@ public class Highscore.VideoFilterDescription : Object {
             if (str_value.has_prefix ("vec2")) {
                 var vec = parse_vec2 (str_value);
 
-                ret.uniforms[param_name] = new VideoFilterUniform.vec2 (vec);
+                output[param_name] = new VideoFilterUniform.vec2 (vec);
                 continue;
             }
 
             if (str_value.has_prefix ("vec3")) {
                 var vec = parse_vec3 (str_value);
 
-                ret.uniforms[param_name] = new VideoFilterUniform.vec3 (vec);
+                output[param_name] = new VideoFilterUniform.vec3 (vec);
                 continue;
             }
 
             if (str_value.has_prefix ("vec4")) {
                 var vec = parse_vec4 (str_value);
 
-                ret.uniforms[param_name] = new VideoFilterUniform.vec4 (vec);
+                output[param_name] = new VideoFilterUniform.vec4 (vec);
                 continue;
             }
 
-            throw new VideoFilterError.INVALID_UNIFORM (
-                "Uniform %s for pass %d has invalid value: %s", param_name, i + 1, str_value
-            );
+            if (pass < 0) {
+                throw new VideoFilterError.INVALID_UNIFORM (
+                    "Global uniform %s has invalid value: %s",
+                    param_name, str_value
+                );
+            } else {
+                throw new VideoFilterError.INVALID_UNIFORM (
+                    "Uniform %s for pass %d has invalid value: %s",
+                    param_name, pass + 1, str_value
+                );
+            }
         }
-
-        return ret;
     }
 
     private Texture try_parse_texture (KeyFile keyfile, string name) throws KeyFileError, VideoFilterError {
@@ -824,6 +845,10 @@ public class Highscore.VideoFilterDescription : Object {
 
     public Texture[] get_textures () {
         return textures;
+    }
+
+    public HashTable<string, VideoFilterUniform> get_uniforms () {
+        return uniforms;
     }
 
     public static int compare (VideoFilterDescription a, VideoFilterDescription b) {
