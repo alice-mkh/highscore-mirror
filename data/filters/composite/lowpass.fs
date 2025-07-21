@@ -3,6 +3,12 @@
 
 // Heavily modified to improve accuracy and add PAL support
 
+uniform int SignalType;
+
+#define SIGNAL_COMPOSITE 0
+#define SIGNAL_SVIDEO 1
+#define SIGNAL_COMPONENT 2
+
 #define SIZE 4
 
 // For performance reasons, the tap values are precomputed
@@ -22,6 +28,9 @@ float gaussian(float x, float sigma) {
 vec4 hs_main() {
   float coeffs[SIZE];
   int length = 0;
+
+  if (SignalType > SIGNAL_COMPOSITE)
+    return texture(u_source, v_texCoord);
 
   if (u_platform == PLATFORM_ATARI_7800) {
 #if FILTER_DEBUG

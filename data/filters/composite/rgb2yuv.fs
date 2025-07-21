@@ -3,6 +3,12 @@
 
 // Heavily modified to improve accuracy and add PAL support
 
+uniform int SignalType;
+
+#define SIGNAL_COMPOSITE 0
+#define SIGNAL_SVIDEO 1
+#define SIGNAL_COMPONENT 2
+
 #define PI 3.14159265
 
 const mat3 yiq_mat = mat3(
@@ -29,7 +35,7 @@ vec3 get_yuv(vec2 uv) {
   vec3 rgb = texture(u_source, uv).rgb;
   vec3 yuv = rgb2yiq(rgb);
 
-  if (u_region == REGION_PAL)
+  if (u_region == REGION_PAL || SignalType == SIGNAL_COMPONENT)
     yuv = rotate_hue(yuv, 33.0 * PI / 180.0);
 
   return yuv;

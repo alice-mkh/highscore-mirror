@@ -71,24 +71,29 @@ for i in range(0, LOWPASS_SIZE + 1):
 print()
 
 for i in range(0, KERNEL_SIZE + 1):
-    print('      luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.5, 0.1, 0.125)))
+    print('        luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.5, 0.1, 0.125)))
 
 print()
 
 for i in range(0, KERNEL_SIZE + 1):
-    print('      luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, 1.0, 0.1, 0.115)))
+    print('        luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, 1.0, 0.1, 0.115)))
 
 print()
 
 for i in range(0, KERNEL_SIZE + 1):
-    print('      luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, -0.1, 0.1, 0.2)))
+    print('        luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, -0.1, 0.1, 0.2)))
 
 print()
 
 for i in range(0, KERNEL_SIZE + 1):
-    print('      luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.0, 0.1, 0.2)))
+    print('        luma_filter[{}] = {:6f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.0, 0.1, 0.2)))
 
 print()
 
 for i in range(0, KERNEL_SIZE + 1):
-    print('  chroma_filter[{}] = {:9f};'.format(i, chroma_tap(i, KERNEL_SIZE, 0.0)))
+    print('    chroma_filter[{}] = {:9f};'.format(i, chroma_tap(i, KERNEL_SIZE, 0.0)))
+
+print()
+
+for i in range(0, KERNEL_SIZE + 1):
+    print('    sharp_filter[{}] = {:9f};'.format(i, luma_tap(i, KERNEL_SIZE, 0.7, 0.2, 0.2)))

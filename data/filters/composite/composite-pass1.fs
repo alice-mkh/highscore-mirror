@@ -5,6 +5,12 @@
 
 #define PI 3.14159265
 
+uniform int SignalType;
+
+#define SIGNAL_COMPOSITE 0
+#define SIGNAL_SVIDEO 1
+#define SIGNAL_COMPONENT 2
+
 #define PAL_PHASE_ERROR (PI / 8.0)
 
 in vec2 paddedWidth;
@@ -138,8 +144,12 @@ float alternate_phase(vec2 uv, float vPhase) {
   return vPhase + PAL_PHASE_ERROR + PI * mod(line + phase, 2.0);
 }
 
-vec3 get_signal(vec2 uv) {
+vec4 get_signal(vec2 uv) {
   vec3 yuv = texture(u_source, uv).xyz;
+
+  if (SignalType == SIGNAL_COMPONENT)
+    return vec4(yuv, 0.0);
+
   float mod_phase, mod_phase2;
 
   mod_phase = mod_phase2 = get_mod_phase(uv, yuv);
@@ -148,21 +158,38 @@ vec3 get_signal(vec2 uv) {
     mod_phase2 = alternate_phase(uv, mod_phase);
 
   vec2 c_mod = vec2(cos(mod_phase), sin(mod_phase2));
-  float signal = dot(yuv, vec3(1.0, c_mod));
 
-  return vec3(signal, c_mod);
+  if (SignalType == SIGNAL_SVIDEO) {
+    float luma = yuv.x;
+    float chroma = dot(yuv.yz, c_mod);
+
+    return vec4(luma, chroma, c_mod);
+  } else { // SIGNAL_COMPOSITE
+    float signal = dot(yuv, vec3(1.0, c_mod));
+
+    return vec4(signal, 0.0, c_mod);
+  }
 }
 
 vec3 get_color(vec2 uv) {
-  vec3 signal = get_signal(uv);
+  vec4 signal = get_signal(uv);
 
-  return signal.x * vec3(1.0, signal.yz * 2.0);
+  if (SignalType == SIGNAL_COMPONENT)
+    return signal.xyz;
+
+  vec2 c_mod = signal.zw;
+
+  if (SignalType == SIGNAL_SVIDEO)
+    return vec3(signal.x, signal.y * c_mod * 2.0);
+
+  if (SignalType == SIGNAL_COMPOSITE)
+    return vec3(signal.x * vec3(1.0, c_mod * 2.0));
 }
 
 vec4 hs_main() {
   vec3 col = get_color(v_texCoord);
 
-  if (u_region == REGION_PAL) {
+  if (u_region == REGION_PAL && SignalType < SIGNAL_COMPONENT) {
     // Delay-line technique - remove Hanover bars by averaging chroma from
     // the current line and the one above, at the cost of reduced vertical
     // color resolution
