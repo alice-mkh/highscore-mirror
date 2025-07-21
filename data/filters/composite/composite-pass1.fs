@@ -13,9 +13,6 @@ uniform int SignalType;
 
 #define PAL_PHASE_ERROR (PI / 8.0)
 
-in vec2 paddedWidth;
-in vec2 paddingStart;
-
 float get_mod_phase(vec2 uv, vec3 yuv) {
   vec2 pix_no = uv * u_originalSize.xy;
   float width = u_originalSize.x - u_overscan.x - u_overscan.z;
