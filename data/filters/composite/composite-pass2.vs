@@ -80,8 +80,14 @@ void hs_main() {
   float res, cutoff;
 
   if (SignalType == SIGNAL_COMPOSITE) {
-    res = PAL ? 0.5 : 0.0;
-    cutoff = PAL ? 0.12 : 0.2;
+
+    if (u_platform == PLATFORM_ATARI_2600 || u_platform == PLATFORM_ATARI_7800) {
+      res = PAL ? 0.5 : -0.1;
+      cutoff = PAL ? 0.12 : 0.2;
+    } else {
+      res = 0.0;
+      cutoff = 0.2;
+    }
   } else if (SignalType == SIGNAL_SVIDEO) {
     res = 0.2;
     cutoff = 0.2;
