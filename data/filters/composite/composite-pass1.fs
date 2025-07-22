@@ -67,14 +67,16 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
   }
 
   else if (u_platform == PLATFORM_MEGA_DRIVE || u_platform == PLATFORM_MEGA_DRIVE_32X) {
+    if (PAL)
+      px_per_cycle = 2560.0 / width / 12.0;
+    else
+      px_per_cycle = 2560.0 / width / 15.0;
+
     if (width > 288.0) {
       // 320px mode
       if (PAL) {
-        px_per_cycle = 8.0 / 12.0;
         chroma_phase = 1.0 * PI / 12.0;
       } else {
-        px_per_cycle = 8.0 / 15.0;
-
         if (u_platform == PLATFORM_MEGA_DRIVE_32X)
           chroma_phase = 13.0 * PI / 15.0;
         else
@@ -82,32 +84,28 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
       }
     } else {
       // 256px mode
-      if (PAL) {
-        px_per_cycle = 10.0 / 12.0;
+      if (PAL)
         chroma_phase = PI;
-      } else {
-        px_per_cycle = 10.0 / 15.0;
+      else
         chroma_phase = 5.0 * PI / 6.0;
-      }
     }
   }
 
   else if (u_platform == PLATFORM_SEGA_SATURN) {
     if (PAL)
-      px_per_cycle = 8.0 / 12.0;
+      px_per_cycle = 2560.0 / width / 12.0;
     else
-      px_per_cycle = 8.0 / 15.0;
+      px_per_cycle = 2560.0 / width / 15.0;
+
     chroma_phase = PI * mod(line + phase, 2.0);
   }
 
   else if (u_platform == PLATFORM_NES || u_platform == PLATFORM_SUPER_NES) {
-    float res = 256.0 / width;
-
     if (PAL) {
-      px_per_cycle = 10.0 / 12.0 * res;
+      px_per_cycle = 2560.0 / width / 12.0;
       chroma_phase = PI / 3.0 * mod(line + phase, 6.0);
     } else {
-      px_per_cycle = 8.0 / 12.0 * res;
+      px_per_cycle = 2048.0 / width / 12.0;
       chroma_phase = 2.0 * PI / 3.0 * mod(line + phase, 3.0);
     }
   }
@@ -119,7 +117,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
       res = 0.5;
 
     if (PAL) {
-      px_per_cycle = 10.0 / 12.0 * res;
+      px_per_cycle = 2560.0 / width / 12.0;
       chroma_phase = PI / 2.0 * mod(line + phase, 4.0);
     } else {
       px_per_cycle = 8.0 / 12.0 * res;
@@ -144,14 +142,13 @@ float alternate_phase(vec2 uv, float vPhase) {
   return vPhase + PAL_PHASE_ERROR + PI * mod(line + phase, 2.0);
 }
 
-vec4 get_signal(vec2 uv) {
+vec3 get_color(vec2 uv) {
   vec3 yuv = texture(u_source, uv).xyz;
 
   if (SignalType == SIGNAL_COMPONENT)
-    return vec4(yuv, 0.0);
+    return yuv * vec3(1.0, vec2(Saturation));
 
   float mod_phase, mod_phase2;
-
   mod_phase = mod_phase2 = get_mod_phase(uv, yuv);
 
   if (u_region == REGION_PAL)
@@ -165,31 +162,18 @@ vec4 get_signal(vec2 uv) {
 
   vec2 decodeChromaMod = vec2(cos(mod_phase), sin(mod_phase2));
 
+  if (SignalType == SIGNAL_COMPOSITE) {
+    float signal = dot(yuv, vec3(1.0, encodeChromaMod));
+
+    return signal * vec3(1.0, decodeChromaMod * 2.0 * Saturation);
+  }
+
   if (SignalType == SIGNAL_SVIDEO) {
     float luma = yuv.x;
     float chroma = dot(yuv.yz, encodeChromaMod);
 
-    return vec4(luma, chroma, decodeChromaMod);
-  } else { // SIGNAL_COMPOSITE
-    float signal = dot(yuv, vec3(1.0, encodeChromaMod));
-
-    return vec4(signal, 0.0, decodeChromaMod);
+    return vec3(luma, chroma * vec2(decodeChromaMod * 2.0 * Saturation));
   }
-}
-
-vec3 get_color(vec2 uv) {
-  vec4 signal = get_signal(uv);
-
-  if (SignalType == SIGNAL_COMPONENT)
-    return signal.xyz * vec3(1.0, vec2(Saturation));
-
-  vec2 c_mod = signal.zw;
-
-  if (SignalType == SIGNAL_SVIDEO)
-    return vec3(signal.x, signal.y * c_mod * 2.0 * Saturation);
-
-  if (SignalType == SIGNAL_COMPOSITE)
-    return vec3(signal.x * vec3(1.0, c_mod * 2.0 * Saturation));
 }
 
 vec4 hs_main() {
