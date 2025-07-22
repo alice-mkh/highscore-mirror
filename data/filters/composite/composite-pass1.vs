@@ -1,8 +1,11 @@
-#define NTSC_WIDTH 1280.0
+float getScale(float baseWidth) {
+  return 1280.0 / baseWidth; // 4 for 320px or 5 for 256px
+}
 
 void hs_main() {
   float baseWidth = u_originalSize.x - u_overscan.x - u_overscan.z;
-  float width = floor(u_originalSize.x * NTSC_WIDTH / baseWidth + 0.5);
+  float scale = getScale(baseWidth);
+  float width = floor(u_originalSize.x * scale + 0.5);
 
   width = min(width, u_outputSize.x);
 

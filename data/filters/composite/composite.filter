@@ -14,7 +14,7 @@ Uniform SignalType=0
 Uniform Brightness=1.0
 Uniform Contrast=1.0
 Uniform Saturation=1.0
-Uniform Sharpness=0.2
+Uniform Sharpness=0.0
 Uniform HueShift=0.0
 Uniform Padding=0.5
 

@@ -11,8 +11,6 @@ uniform float Contrast;
 #define SIGNAL_SVIDEO 1
 #define SIGNAL_COMPONENT 2
 
-#define GAMMA 1.1333
-
 #define PI 3.14159265
 
 const mat3 yiq_mat = mat3(
@@ -40,7 +38,7 @@ vec3 get_yuv(vec2 uv) {
   float contrast = (Contrast + 1.0) * 0.5;
 
   vec3 rgb = texture(u_source, uv).rgb;
-  rgb = pow(rgb, vec3(GAMMA)) * contrast + brightness;
+  rgb = rgb * contrast + brightness;
   vec3 yuv = rgb2yiq(rgb);
 
   if (u_region == REGION_PAL || SignalType == SIGNAL_COMPONENT)

@@ -14,6 +14,7 @@ uniform float Sharpness;
 #define SIGNAL_COMPONENT 2
 
 #define KERNEL_SIZE 16
+#define LUMA_CUTOFF 0.2
 
 out float lumaFilter[KERNEL_SIZE + 1];
 out float chromaFilter[KERNEL_SIZE + 1];
@@ -26,21 +27,21 @@ float blackman(int i) {
   return 0.42 - 0.5 * cos(x) + 0.08 * cos(2.0 * x);
 }
 
-// Sinc window
-float luma_tap(int i, float resolution, float cutoff) {
-  float to_angle = resolution + 1.0;
+// Sinc with rolloff (dsf)
+float luma_tap(int i, float resolution) {
   float rolloff = 1.0 + Sharpness * 0.032;
   float maxh = float(KERNEL_SIZE * 2);
   float pow_a_n = pow(rolloff, maxh);
-  to_angle = PI / maxh * cutoff * (to_angle * to_angle + 1.0);
+  /* quadratic mapping to reduce negative (blurring) range */
+  float to_angle = resolution + 1.0;
+  to_angle = PI / maxh * LUMA_CUTOFF * (to_angle * to_angle + 1.0);
 
-  float x = float(i - KERNEL_SIZE);
-  float angle = x * to_angle;
-
-  float kernel = 0.0;
+  int x = i - KERNEL_SIZE;
+  float angle = float(x) * to_angle;
+  float kernel;
 
   // instability occurs at center point with rolloff very close to 1.0
-  if (x > 1.056 || pow_a_n > 1.056 || pow_a_n < 0.981) {
+  if (x != 0 || pow_a_n > 1.056 || pow_a_n < 0.981) {
     float rolloff_cos_a = rolloff * cos(angle);
     float num = 1.0 - rolloff_cos_a -
                 pow_a_n * cos(maxh * angle) +
@@ -48,6 +49,8 @@ float luma_tap(int i, float resolution, float cutoff) {
     float den = 1.0 - rolloff_cos_a - rolloff_cos_a + rolloff * rolloff;
     float dsf = num / den;
     kernel = dsf - 0.5;
+  } else {
+    kernel = maxh;
   }
 
   return kernel * blackman(i);
@@ -72,34 +75,23 @@ float chroma_tap(int i, float bleed) {
 }
 
 void hs_main() {
-  bool PAL = (u_region == REGION_PAL);
-
-  float luma[KERNEL_SIZE + 1];
-  float chroma[KERNEL_SIZE + 1];
-
-  float res, cutoff;
+  float res;
 
   if (SignalType == SIGNAL_COMPOSITE) {
-
-    if (u_platform == PLATFORM_ATARI_2600 || u_platform == PLATFORM_ATARI_7800) {
-      res = PAL ? 0.5 : -0.1;
-      cutoff = PAL ? 0.12 : 0.2;
-    } else {
+    if (u_platform == PLATFORM_ATARI_2600 || u_platform == PLATFORM_ATARI_7800)
+      res = -0.05;
+    else
       res = 0.0;
-      cutoff = 0.2;
-    }
   } else if (SignalType == SIGNAL_SVIDEO) {
     res = 0.2;
-    cutoff = 0.2;
   } else {
     res = 0.7;
-    cutoff = 0.2;
   }
 
   float sum = 0.0;
 
   for (int i = 0; i <= KERNEL_SIZE; i++) {
-    lumaFilter[i] = luma_tap(i, res, cutoff);
+    lumaFilter[i] = luma_tap(i, res);
     sum += lumaFilter[i];
   }
 
