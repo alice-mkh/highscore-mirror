@@ -9,4 +9,6 @@ void hs_main() {
   float start = floor((u_outputSize.x - width) / 2.0);
 
   v_texCoord.x = (v_texCoord.x - start * u_outputSize.z) / (width * u_outputSize.z);
+
+  v_texCoord.x *= 1.0001;
 }

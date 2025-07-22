@@ -6,6 +6,9 @@
 #define PI 3.14159265
 
 uniform int SignalType;
+uniform float Brightness;
+uniform float Saturation;
+uniform float HueShift;
 
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
@@ -154,17 +157,23 @@ vec4 get_signal(vec2 uv) {
   if (u_region == REGION_PAL)
     mod_phase2 = alternate_phase(uv, mod_phase);
 
-  vec2 c_mod = vec2(cos(mod_phase), sin(mod_phase2));
+  vec2 encodeChromaMod = vec2(cos(mod_phase), sin(mod_phase2));
+
+  float hueShift = HueShift * PI / 180.0;
+  mod_phase += hueShift;
+  mod_phase2 += hueShift;
+
+  vec2 decodeChromaMod = vec2(cos(mod_phase), sin(mod_phase2));
 
   if (SignalType == SIGNAL_SVIDEO) {
     float luma = yuv.x;
-    float chroma = dot(yuv.yz, c_mod);
+    float chroma = dot(yuv.yz, encodeChromaMod);
 
-    return vec4(luma, chroma, c_mod);
+    return vec4(luma, chroma, decodeChromaMod);
   } else { // SIGNAL_COMPOSITE
-    float signal = dot(yuv, vec3(1.0, c_mod));
+    float signal = dot(yuv, vec3(1.0, encodeChromaMod));
 
-    return vec4(signal, 0.0, c_mod);
+    return vec4(signal, 0.0, decodeChromaMod);
   }
 }
 
@@ -172,15 +181,15 @@ vec3 get_color(vec2 uv) {
   vec4 signal = get_signal(uv);
 
   if (SignalType == SIGNAL_COMPONENT)
-    return signal.xyz;
+    return signal.xyz * vec3(1.0, vec2(Saturation));
 
   vec2 c_mod = signal.zw;
 
   if (SignalType == SIGNAL_SVIDEO)
-    return vec3(signal.x, signal.y * c_mod * 2.0);
+    return vec3(signal.x, signal.y * c_mod * 2.0 * Saturation);
 
   if (SignalType == SIGNAL_COMPOSITE)
-    return vec3(signal.x * vec3(1.0, c_mod * 2.0));
+    return vec3(signal.x * vec3(1.0, c_mod * 2.0 * Saturation));
 }
 
 vec4 hs_main() {

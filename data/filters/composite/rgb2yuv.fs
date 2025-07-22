@@ -4,10 +4,14 @@
 // Heavily modified to improve accuracy and add PAL support
 
 uniform int SignalType;
+uniform float Brightness;
+uniform float Contrast;
 
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
 #define SIGNAL_COMPONENT 2
+
+#define GAMMA 1.1333
 
 #define PI 3.14159265
 
@@ -32,7 +36,11 @@ vec3 rotate_hue(vec3 yuv, float angle) {
 }
 
 vec3 get_yuv(vec2 uv) {
+  float brightness = (Brightness - 1.0) * 0.5;
+  float contrast = (Contrast + 1.0) * 0.5;
+
   vec3 rgb = texture(u_source, uv).rgb;
+  rgb = pow(rgb, vec3(GAMMA)) * contrast + brightness;
   vec3 yuv = rgb2yiq(rgb);
 
   if (u_region == REGION_PAL || SignalType == SIGNAL_COMPONENT)
@@ -47,7 +55,7 @@ vec4 hs_main() {
   // Atari 7800's 320 mode is weird and it still outputs 160 pixels, but can
   // toggle luma in the middle. If one half of the pixel is black, we still need
   // to have the same chroma as in the other pixel for it
-  if (u_platform == PLATFORM_ATARI_7800) {
+  if (u_platform == PLATFORM_ATARI_7800 && SignalType <= SIGNAL_SVIDEO) {
     float column1 = floor(v_texCoord.x * u_sourceSize.x / 2.0) * 2.0 + 0.5;
     float column2 = column1 + 1.0;
 
