@@ -17,7 +17,7 @@ Uniform Contrast=1.0
 Uniform Saturation=1.0
 Uniform Sharpness=0.0
 Uniform HueShift=0.0
-Uniform Padding=0.5
+Uniform Padding=1.0
 
 # CRT uniforms
 Uniform ScanlineWeight=0.3
