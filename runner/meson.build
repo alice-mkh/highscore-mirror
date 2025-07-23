@@ -23,7 +23,6 @@ runner_sources = [
   'frame-source.vala',
   'frontend-impl.vala',
   'main.vala',
-  'game-mode-manager.vala',
   'opengl-renderer.vala',
   'pa-player.vala',
   'platform-server.vala',
