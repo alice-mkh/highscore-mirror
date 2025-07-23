@@ -9,12 +9,12 @@ void hs_main() {
   float scale = getScale(baseWidth);
   float width = floor(u_originalSize.x * scale + 0.5);
 
-  width = min(width, u_passOutputEncodeSize.x) + Padding * 2.0 * scale;
+  width = min(width, u_passOutputColorburstSize.x) + Padding * 2.0 * scale;
 
-  float start = floor((u_passOutputEncodeSize.x - width) / 2.0);
+  float start = floor((u_passOutputColorburstSize.x - width) / 2.0);
 
-  start *= u_passOutputEncodeSize.z;
-  width *= u_passOutputEncodeSize.z;
+  start *= u_passOutputColorburstSize.z;
+  width *= u_passOutputColorburstSize.z;
 
   v_texCoord.x = (v_texCoord.x * width) + start;
 }

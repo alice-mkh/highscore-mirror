@@ -8,7 +8,7 @@ LicensePath=composite.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Overscan=keep
 Deinterlace=false
-Passes=7
+Passes=10
 
 # Composite uniforms
 Uniform SignalType=0
@@ -51,6 +51,7 @@ Format=rgba16f
 Fragment=rgb2yuv.fs
 
 [Pass 2]
+Name=Lowpass
 Width=100%
 Height=100%
 Filter=nearest
@@ -59,34 +60,60 @@ Vertex=lowpass.vs
 Fragment=lowpass.fs
 
 [Pass 3]
-Name=Encode
+Name=Colorburst
 # max((256 + 14 * 2) * 5, (320 + 14 * 2) * 4)
 Width=1420px
 Height=100%
 Filter=nearest
 Format=rgba16f
-Vertex=composite-pass1.vs
-Fragment=composite-pass1.fs
+Vertex=colorburst-encode.vs
+Fragment=colorburst.fs
 
 [Pass 4]
-Width=50%
+Width=100%
 Height=100%
-Filter=linear
-Vertex=composite-pass2.vs
-Fragment=composite-pass2.fs
+Filter=nearest
+Format=rgba16f
+Vertex=colorburst-encode.vs
+Fragment=encode.fs
 
 [Pass 5]
+Width=100%
 Height=100%
-Filter=linear
-Vertex=composite-pass3.vs
+Filter=nearest
+Format=rgba16f
+Vertex=decode-chroma.vs
+Fragment=decode-chroma.fs
 
 [Pass 6]
 Width=100%
 Height=100%
 Filter=nearest
-Fragment=../shared/blank-overscan/blank-overscan.fs
+Format=rgba16f
+Fragment=filter.fs
 
 [Pass 7]
+Width=50%
+Height=100%
+Filter=linear
+Format=rgba16f
+Vertex=decode-luma.vs
+Fragment=decode-luma.fs
+
+[Pass 8]
+Name=Finalize
+Height=100%
+Filter=linear
+Vertex=finalize.vs
+Fragment=finalize.fs
+
+[Pass 9]
+Width=100%
+Height=100%
+Filter=nearest
+Fragment=../shared/blank-overscan/blank-overscan.fs
+
+[Pass 10]
 Filter=linear
 Vertex=../crt-cyclon/crt-cyclon.vs
 Fragment=../crt-cyclon/crt-cyclon.fs

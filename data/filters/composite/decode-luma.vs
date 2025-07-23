@@ -17,7 +17,6 @@ uniform float Sharpness;
 #define LUMA_CUTOFF 0.2
 
 out float lumaFilter[KERNEL_SIZE + 1];
-out float chromaFilter[KERNEL_SIZE + 1];
 
 #define PI 3.14159265
 
@@ -56,34 +55,13 @@ float luma_tap(int i, float resolution) {
   return kernel * blackman(i);
 }
 
-// Gaussian kernel
-float chroma_tap(int i, float bleed) {
-  float cutoff_factor = -0.03125;
-  float cutoff = bleed;
-  if (cutoff < 0.0) {
-    // keep extreme value accessible only near upper end of scale (1.0)
-    cutoff *= cutoff;
-    cutoff *= cutoff;
-    cutoff *= cutoff;
-    cutoff *= -30.0 / 0.65;
-  }
-  cutoff = cutoff_factor - 0.65 * cutoff_factor * cutoff;
-
-  float x = float(i - KERNEL_SIZE);
-
-  return exp(cutoff * x * x);
-}
-
 void hs_main() {
   float res;
 
   if (SignalType == SIGNAL_COMPOSITE) {
-    if (u_platform == PLATFORM_ATARI_2600 || u_platform == PLATFORM_ATARI_7800)
-      res = -0.05;
-    else
-      res = 0.0;
+    res = 0.15;
   } else if (SignalType == SIGNAL_SVIDEO) {
-    res = 0.2;
+    res = 0.3;
   } else {
     res = 0.7;
   }
@@ -98,18 +76,5 @@ void hs_main() {
   for (int i = 0; i <= KERNEL_SIZE; i++)
     lumaFilter[i] /= sum;
 
-  if (SignalType < SIGNAL_COMPONENT) {
-    sum = 0.0;
-
-    for (int i = 0; i <= KERNEL_SIZE; i++) {
-      chromaFilter[i] = chroma_tap(i, 0.0);
-      sum += chromaFilter[i];
-    }
-
-    for (int i = 0; i <= KERNEL_SIZE; i++)
-      chromaFilter[i] /= sum;
-  } else {
-    for (int i = 0; i <= KERNEL_SIZE; i++)
-      chromaFilter[i] = lumaFilter[i];
-  }
+  v_texCoord.x *= 1.0001;
 }

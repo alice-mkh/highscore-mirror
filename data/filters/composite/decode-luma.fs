@@ -4,17 +4,15 @@
 // Heavily modified to improve accuracy and add PAL support
 
 uniform int SignalType;
+uniform float Saturation;
 
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
 #define SIGNAL_COMPONENT 2
 
-#define PI 3.14159265
-
 #define KERNEL_SIZE 16
 
 in float lumaFilter[KERNEL_SIZE + 1];
-in float chromaFilter[KERNEL_SIZE + 1];
 
 const mat3 yiq2rgb_mat = mat3(
   1.0, 0.956, 0.6210,
@@ -39,30 +37,41 @@ vec3 rotate_hue(vec3 yuv, float angle) {
 vec4 hs_main() {
   vec2 dx = vec2(u_sourceSize.z * 2.0, 0.0);
   vec3 signal = vec3(0.0);
-  vec3 sum = vec3(0.0);
+  float sum = 0.0;
 
   for (int i = 0; i < KERNEL_SIZE; i++) {
-    vec3 filters = vec3(lumaFilter[i], vec2(chromaFilter[i]));
+    float filter = lumaFilter[i];
     vec2 offset = float(i - KERNEL_SIZE) * dx;
 
     vec3 tex = texture(u_source, v_texCoord + offset).xyz +
                texture(u_source, v_texCoord - offset).xyz;
 
-    signal += tex * filters;
-    sum += filters * 2.0;
+    if (SignalType == SIGNAL_COMPONENT)
+      signal += tex * filter;
+    else
+      signal.x += tex.x * filter;
+
+    sum += filter * 2.0;
   }
 
-  vec3 filters = vec3(lumaFilter[KERNEL_SIZE], vec2(chromaFilter[KERNEL_SIZE]));
-  signal += texture(u_source, v_texCoord).xyz * filters;
-  sum += filters;
+  vec4 tex = texture(u_source, v_texCoord);
+  float filter = lumaFilter[KERNEL_SIZE];
+
+  if (SignalType == SIGNAL_COMPONENT)
+    signal += tex.xyz * filter;
+  else
+    signal.x += tex.x * filter;
+
+  sum += filter;
 
   signal /= sum;
 
-  if (u_region == REGION_PAL || SignalType == SIGNAL_COMPONENT)
-    signal = rotate_hue(signal, 33.0 * PI / 180.0);
+  vec3 yuv;
 
-  vec3 rgb = yiq2rgb(signal);
-  rgb = clamp(rgb, 0.0, 1.0);
+  if (SignalType == SIGNAL_COMPONENT)
+    yuv = signal * vec3(1.0, vec2(Saturation));
+  else
+    yuv = vec3(signal.x, tex.yz * vec2(Saturation));
 
-  return vec4(rgb, 1.0);
+  return vec4(yuv, 0.0);
 }
