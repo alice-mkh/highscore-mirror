@@ -41,7 +41,6 @@ runner_deps = [
   gtk,
   gmodule,
   pulse,
-  gamemode,
   valac.find_library('posix'),
 ]
 

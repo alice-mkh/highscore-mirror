@@ -77,7 +77,6 @@ epoxy = dependency('epoxy')
 egl = dependency('egl')
 gl = dependency('gl')
 pulse = dependency('libpulse-simple')
-gamemode = dependency('gamemode')
 
 # FIXME: Remove this once meson is fixed
 add_global_arguments('-w', language: 'c')

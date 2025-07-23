@@ -30,8 +30,6 @@ public class Highscore.Runner : Object {
 
     private List<void*> scheduled_adjusts;
 
-    private bool game_mode_active;
-
     public Runner (
         Hs.Core core,
         SharedVideoBuffer video_buffer,
@@ -72,8 +70,6 @@ public class Highscore.Runner : Object {
     public void start () {
         assert (!running);
 
-        start_game_mode ();
-
         core.start ();
 
         player.start ();
@@ -104,8 +100,6 @@ public class Highscore.Runner : Object {
         player.stop ();
 
         running = false;
-
-        stop_game_mode ();
     }
 
     public void reset (bool hard) throws Error {
@@ -164,15 +158,11 @@ public class Highscore.Runner : Object {
         core.pause ();
 
         player.paused = true;
-
-        stop_game_mode ();
     }
 
     public void resume () {
         if (!running || main_loop > 0)
             return;
-
-        start_game_mode ();
 
         frame_source = new FrameSource (core.get_frame_rate ());
         frame_source.set_callback (run_frame);
@@ -220,31 +210,5 @@ public class Highscore.Runner : Object {
 
     public void set_renderer (Renderer renderer) {
         this.renderer = renderer;
-    }
-
-    private void start_game_mode () {
-        if (game_mode_active)
-            return;
-
-        if (GameMode.request_start () < 0) {
-            warning ("Failed to start GameMode: %s", GameMode.error_string ());
-            return;
-        }
-
-        debug ("Started GameMode");
-        game_mode_active = true;
-    }
-
-    private void stop_game_mode () {
-        if (!game_mode_active)
-            return;
-
-        if (GameMode.request_end () < 0) {
-            warning ("Failed to stop GameMode: %s", GameMode.error_string ());
-            return;
-        }
-
-        debug ("Stopped GameMode");
-        game_mode_active = false;
     }
 }
