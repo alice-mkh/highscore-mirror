@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-07-11 19:22+0000\n"
-"PO-Revision-Date: 2025-07-16 09:42+0200\n"
+"POT-Creation-Date: 2025-07-22 22:40+0000\n"
+"PO-Revision-Date: 2025-07-23 13:23+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -22,24 +22,24 @@ msgstr ""
 "X-Poedit-SourceCharset: utf-8\n"
 "X-Generator: Poedit 2.2.1\n"
 
-#: data/app.drey.Highscore.desktop.in.in:3
+#: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
 #: src/library/library-page.blp:114 src/main-window.blp:5
 #: src/main-window.vala:68 src/standalone-window.blp:5
 msgid "Highscore"
 msgstr "Visok rezultat"
 
-#: data/app.drey.Highscore.desktop.in.in:4
+#: data/app.drey.Highscore.desktop.in.in:3
 msgid "Retro game player"
 msgstr "Igralnik retro videoiger"
 
-#: data/app.drey.Highscore.desktop.in.in:5
+#: data/app.drey.Highscore.desktop.in.in:4
 #: data/app.drey.Highscore.metainfo.xml.in.in:13
 msgid "Play retro games"
 msgstr "Igrajte retro igre"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/app.drey.Highscore.desktop.in.in:7
+#: data/app.drey.Highscore.desktop.in.in:6
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;igra;videoigra;igralec;zabava;igralnik;igranje;retro;"
 
@@ -53,7 +53,7 @@ msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:117
+#: src/platforms/platform-register.vala:116
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
@@ -61,13 +61,13 @@ msgstr "Atari 7800"
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:5
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:67
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:131
-#: src/platforms/platform-register.vala:131
+#: src/platforms/platform-register.vala:129
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:438
+#: src/platforms/platform-register.vala:428
 msgid "Famicom Disk System"
 msgstr "Sistem Famicom"
 
@@ -76,39 +76,39 @@ msgstr "Sistem Famicom"
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-properties.blp:6
 #: src/platforms/game-boy/game-boy-screen-set.vala:11
-#: src/platforms/platform-register.vala:147
+#: src/platforms/platform-register.vala:145
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
-#: src/platforms/platform-register.vala:176
+#: src/platforms/platform-register.vala:174
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-gear/game-gear-controls.vala:5
-#: src/platforms/platform-register.vala:197
+#: src/platforms/platform-register.vala:195
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:16
 #: src/platforms/master-system/master-system-properties.blp:6
-#: src/platforms/platform-register.vala:212
+#: src/platforms/platform-register.vala:210
 msgid "Master System"
 msgstr "Master System"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:230
+#: src/platforms/platform-register.vala:227
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:18
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
-#: src/platforms/platform-register.vala:245
+#: src/platforms/platform-register.vala:242
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -116,50 +116,50 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:265
+#: src/platforms/platform-register.vala:262
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:20
-#: src/platforms/platform-register.vala:283
+#: src/platforms/platform-register.vala:279
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:90
-#: src/platforms/platform-register.vala:299
+#: src/platforms/platform-register.vala:294
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
-#: src/platforms/platform-register.vala:323
+#: src/platforms/platform-register.vala:318
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:490
+#: src/platforms/platform-register.vala:480
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
 #: src/platforms/playstation/playstation-properties.blp:9
-#: src/platforms/platform-register.vala:338
+#: src/platforms/platform-register.vala:332
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
 #: src/platforms/sega-saturn/sega-saturn-properties.blp:9
-#: src/platforms/platform-register.vala:355
+#: src/platforms/platform-register.vala:348
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:372
+#: src/platforms/platform-register.vala:364
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -168,18 +168,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:389
+#: src/platforms/platform-register.vala:380
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:403
+#: src/platforms/platform-register.vala:393
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:417
+#: src/platforms/platform-register.vala:407
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -1505,7 +1505,7 @@ msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/platform-register.vala:503
+#: src/platforms/platform-register.vala:493
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1593,15 +1593,15 @@ msgstr "Svetlobni faznik"
 msgid "FM Audio"
 msgstr "Zvok FM"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:5
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:6
 msgid "Sega CD BIOS (US)"
 msgstr "Sega CD BIOS (ZDA)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:71
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:72
 msgid "Mega-CD BIOS (Japan)"
 msgstr "BIOS Mega-CD (Japonska)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:143
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:144
 msgid "Mega-CD BIOS (Europe)"
 msgstr "Mega-CD BIOS (Evropa)"
 
@@ -2119,22 +2119,22 @@ msgstr "Zasukaj v pokončno"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:273
+#: src/platforms/platform-register.vala:270
 msgid "nes"
 msgstr "nes"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:451
+#: src/platforms/platform-register.vala:441
 msgid "Sega 32X"
 msgstr "Sega 32X"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:462
+#: src/platforms/platform-register.vala:452
 msgid "Sega CD"
 msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
-#: src/platforms/platform-register.vala:477
+#: src/platforms/platform-register.vala:467
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
@@ -2697,18 +2697,14 @@ msgid "LCD"
 msgstr "LCD"
 
 #: src/video-filter/video-filter-model.vala:49
-msgid "NTSC / PAL (Composite)"
-msgstr "NTSC / PAL (kompozitni)"
+msgid "Composite"
+msgstr "Kompozitni"
 
 #: src/video-filter/video-filter-model.vala:50
-msgid "NTSC / PAL (RGB)"
-msgstr "NTSC / PAL (RGB)"
-
-#: src/video-filter/video-filter-model.vala:51
 msgid "CRT (Composite)"
 msgstr "CRT (kompozitni)"
 
-#: src/video-filter/video-filter-model.vala:52
+#: src/video-filter/video-filter-model.vala:51
 msgid "CRT (RGB)"
 msgstr "CRT (RGB)"
 
@@ -2861,3 +2857,9 @@ msgstr "Igre ni bilo mogoče dodati: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Dodana igra"
+
+#~ msgid "NTSC / PAL (Composite)"
+#~ msgstr "NTSC / PAL (kompozitni)"
+
+#~ msgid "NTSC / PAL (RGB)"
+#~ msgstr "NTSC / PAL (RGB)"
