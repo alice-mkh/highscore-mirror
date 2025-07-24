@@ -6,6 +6,8 @@ public class Highscore.GamepadMappingView : Adw.Bin {
     public GamepadType gamepad_type { get; set; }
 
     [GtkChild]
+    private unowned Adw.SwitchRow enabled_row;
+    [GtkChild]
     private unowned Adw.EntryRow name_row;
     [GtkChild]
     private unowned Adw.ComboRow type_row;
@@ -48,6 +50,10 @@ public class Highscore.GamepadMappingView : Adw.Bin {
         gamepad_bindings.bind (
             "name", name_row,
             "text", SYNC_CREATE | BIDIRECTIONAL
+        );
+        gamepad_bindings.bind (
+            "enabled", enabled_row,
+            "active", SYNC_CREATE | BIDIRECTIONAL
         );
         gamepad_bindings.bind_property (
             "gamepad-type", type_row,

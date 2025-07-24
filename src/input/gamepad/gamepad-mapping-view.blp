@@ -4,14 +4,20 @@ using Adw 1;
 template $HighscoreGamepadMappingView: Adw.Bin {
   child: Adw.PreferencesPage {
     Adw.PreferencesGroup {
+      Adw.SwitchRow enabled_row {
+        title: _("Enabled");
+      }
+
       Adw.EntryRow name_row {
         title: _("Name");
+        sensitive: bind enabled_row.active;
       }
 
       Adw.ComboRow type_row {
         visible: bind template.supports-mapping;
         title: _("Type");
         expression: expr item as <$HighscoreGamepadType>.name;
+        sensitive: bind enabled_row.active;
 
         header-factory: BuilderListItemFactory {
           template ListHeader {
@@ -26,10 +32,13 @@ template $HighscoreGamepadMappingView: Adw.Bin {
         title: _("Invert Navigation");
         subtitle: _("Swap select and cancel buttons");
         visible: bind template.gamepad-type as <$HighscoreGamepadType>.can_invert_navigation;
+        sensitive: bind enabled_row.active;
       }
     }
 
     Adw.PreferencesGroup {
+      sensitive: bind enabled_row.active;
+
       $HighscoreGamepadLayoutView layout_view {
         show-input: true;
         show-hidden: true;
@@ -40,6 +49,7 @@ template $HighscoreGamepadMappingView: Adw.Bin {
 
     Adw.PreferencesGroup {
       visible: bind template.supports-mapping;
+      sensitive: bind enabled_row.active;
 
       Label hint_label {
         label: _("Click on the controls to remap them");

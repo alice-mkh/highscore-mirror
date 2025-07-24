@@ -131,7 +131,11 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
     private void gamepad_added (Gamepad gamepad) {
         gamepad.notify["name"].connect (update_gamepad_row);
 
-        listbox.append (make_row (gamepad.name));
+        var row = make_row (gamepad.name);
+
+        gamepad.bind_property ("enabled", row, "sensitive", SYNC_CREATE);
+
+        listbox.append (row);
     }
 
     private void gamepad_forgotten (Gamepad gamepad, uint index) {

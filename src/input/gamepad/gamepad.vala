@@ -165,6 +165,7 @@ public class Highscore.Gamepad : Object {
     public Manette.Device? device { get; private set; }
     public unowned GamepadType gamepad_type { get; set; }
     public string name { get; set; }
+    public bool enabled { get; set; }
     public bool supports_rumble { get; private set; }
     public bool supports_mapping { get; private set; }
     public bool swap_select_cancel { get; set; }
@@ -243,6 +244,7 @@ public class Highscore.Gamepad : Object {
 
         settings.bind ("swap-select-cancel", this, "swap-select-cancel", DEFAULT);
         settings.bind ("name", this, "name", DEFAULT);
+        settings.bind ("enabled", this, "enabled", DEFAULT);
 
         settings.changed["missing-controls"].connect (update_missing);
 
@@ -251,6 +253,7 @@ public class Highscore.Gamepad : Object {
         notify["gamepad-type"].connect (() => notify_property ("modified"));
         notify["swap-select-cancel"].connect (() => notify_property ("modified"));
         notify["name"].connect (() => notify_property ("modified"));
+        notify["enabled"].connect (() => notify_property ("modified"));
         notify["connected"].connect (() => notify_property ("modified"));
 
         update_missing ();

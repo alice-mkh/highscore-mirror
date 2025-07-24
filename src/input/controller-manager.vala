@@ -197,10 +197,12 @@ public class Highscore.ControllerManager : Object {
 
     public void connect_to_gamepad (Gamepad gamepad) {
         gamepad.notify["connected"].connect (refresh_auto_controllers);
+        gamepad.notify["enabled"].connect (update_controller_enabled);
     }
 
     public void disconnect_from_gamepad (Gamepad gamepad, uint index) {
         gamepad.notify["connected"].disconnect (refresh_auto_controllers);
+        gamepad.notify["enabled"].disconnect (update_controller_enabled);
 
         for (uint p = 0; p < N_PLAYERS; p++) {
             if (get_gamepad (p) == gamepad)
@@ -240,7 +242,7 @@ public class Highscore.ControllerManager : Object {
         for (uint i = 0; i < n; i++) {
             var gamepad = gamepad_manager.gamepads.get_item (i) as Gamepad;
 
-            if (gamepad.connected && !(gamepad in used_gamepads))
+            if (gamepad.connected && gamepad.enabled && !(gamepad in used_gamepads))
                 available_gamepads += gamepad;
         }
 
@@ -278,6 +280,19 @@ public class Highscore.ControllerManager : Object {
         }
     }
 
+    private void update_controller_enabled (Object object, ParamSpec pspec) {
+        var gamepad = object as Gamepad;
+
+        if (!gamepad.enabled) {
+            int player = find_gamepad_player (gamepad);
+
+            if (player >= 0)
+                set_controller (player, true, null, null);
+        }
+
+        refresh_auto_controllers ();
+    }
+
     private void update_touch_cb () {
         if (!touch_enabled) {
             int touch_player = find_touch_player ();
@@ -292,6 +307,15 @@ public class Highscore.ControllerManager : Object {
     public int find_keyboard_player () {
         for (int i = 0; i < N_PLAYERS; i++) {
             if (controller_data[i].type == KEYBOARD)
+                return i;
+        }
+
+        return -1;
+    }
+
+    public int find_gamepad_player (Gamepad gamepad) {
+        for (int i = 0; i < N_PLAYERS; i++) {
+            if (controller_data[i].gamepad == gamepad)
                 return i;
         }
 
