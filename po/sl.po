@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-07-22 22:40+0000\n"
-"PO-Revision-Date: 2025-07-23 13:23+0200\n"
+"POT-Creation-Date: 2025-07-24 23:42+0000\n"
+"PO-Revision-Date: 2025-07-25 22:56+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -965,26 +965,30 @@ msgid "Pointer"
 msgstr "Kazalec"
 
 #: src/input/gamepad/gamepad-mapping-view.blp:8
+msgid "Enabled"
+msgstr "Omogočeno"
+
+#: src/input/gamepad/gamepad-mapping-view.blp:12
 msgid "Name"
 msgstr "Ime"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:13
+#: src/input/gamepad/gamepad-mapping-view.blp:18
 msgid "Type"
 msgstr "Vrsta"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:26
+#: src/input/gamepad/gamepad-mapping-view.blp:32
 msgid "Invert Navigation"
 msgstr "Preobrni krmarjenje"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:27
+#: src/input/gamepad/gamepad-mapping-view.blp:33
 msgid "Swap select and cancel buttons"
 msgstr "Zamenjaj gumba za izbor in preklic"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:45
+#: src/input/gamepad/gamepad-mapping-view.blp:55
 msgid "Click on the controls to remap them"
 msgstr "Kliknite kontrolnike, da jih preslikate"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:55
+#: src/input/gamepad/gamepad-mapping-view.blp:65
 msgid "Connect the gamepad to remap controls"
 msgstr "Priključite igralno konzolo za preslikavo kontrolnikov"
 
@@ -2857,9 +2861,3 @@ msgstr "Igre ni bilo mogoče dodati: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Dodana igra"
-
-#~ msgid "NTSC / PAL (Composite)"
-#~ msgstr "NTSC / PAL (kompozitni)"
-
-#~ msgid "NTSC / PAL (RGB)"
-#~ msgstr "NTSC / PAL (RGB)"
