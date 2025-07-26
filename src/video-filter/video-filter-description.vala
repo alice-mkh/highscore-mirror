@@ -32,7 +32,7 @@ public class Highscore.VideoFilterDescription : Object {
 
     private const VideoFilterCategory DEFAULT_CATEGORIES = ALL;
     private const VideoFilterDimensionType DEFAULT_DIMENSION = FILL;
-    private const GLFilterMode DEFAULT_FILTER = NEAREST;
+    private const GLFilterMode DEFAULT_FILTER = LINEAR;
     private const GLWrapMode DEFAULT_WRAP = BORDER;
     private const GLInternalTextureFormat DEFAULT_FORMAT = RGBA8;
     private const VideoFilterOverscanMode DEFAULT_OVERSCAN = CLAMP;

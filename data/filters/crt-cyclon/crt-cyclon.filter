@@ -35,6 +35,5 @@ Uniform TVAspectRatio=1.333333333
 Uniform BlendStrength=0.5
 
 [Pass 1]
-Filter=linear
 Vertex=crt-cyclon.vs
 Fragment=crt-cyclon.fs

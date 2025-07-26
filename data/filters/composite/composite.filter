@@ -31,7 +31,6 @@ Name=Colorburst
 # max((256 + 14 * 2) * 5, (320 + 14 * 2) * 4)
 Width=1420px
 Height=100%
-Filter=linear
 Format=rgba16f
 Vertex=colorburst-encode.vs
 Fragment=colorburst.fs
@@ -39,7 +38,6 @@ Fragment=colorburst.fs
 [Pass 3]
 Width=100%
 Height=100%
-Filter=linear
 Format=rgba16f
 Vertex=colorburst-encode.vs
 Fragment=encode.fs
@@ -62,7 +60,6 @@ Fragment=filter.fs
 [Pass 6]
 Width=50%
 Height=100%
-Filter=linear
 Format=rgba16f
 Vertex=decode-luma.vs
 Fragment=decode-luma.fs
@@ -70,7 +67,6 @@ Fragment=decode-luma.fs
 [Pass 7]
 Name=Finalize
 Height=100%
-Filter=linear
 Vertex=finalize.vs
 Fragment=finalize.fs
 

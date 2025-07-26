@@ -40,7 +40,6 @@ Vertex=lcd-monochrome-grid.vs
 Fragment=lcd-monochrome-grid.fs
 
 [Pass 4]
-Filter=linear
 Wrap=edge
 Vertex=lcd-monochrome-combine.vs
 Fragment=lcd-monochrome-combine-inverted.fs
