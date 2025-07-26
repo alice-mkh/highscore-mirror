@@ -13,8 +13,27 @@ uniform float Saturation;
 
 in vec2 originalTexCoord;
 
+vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
+  uv = (floor(uv * size.xy + vec2(0.1)) + vec2(0.5)) * size.zw;
+
+  return texture(tex, uv);
+}
+
+bool reduceArtifacting() {
+  return u_platform == PLATFORM_ATARI_7800 ||
+         u_platform == PLATFORM_SUPER_NES ||
+         u_platform == PLATFORM_MEGA_DRIVE ||
+         u_platform == PLATFORM_MEGA_DRIVE_32X ||
+         u_platform == PLATFORM_SEGA_SATURN;
+}
+
 vec4 hs_main() {
-  vec3 yuv = texture(u_passOutputLowpass, v_texCoord).xyz;
+  vec3 yuv;
+
+  if (reduceArtifacting())
+    yuv = texture(u_passOutputYUV, v_texCoord).xyz;
+  else
+    yuv = getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
 
   if (SignalType == SIGNAL_COMPONENT)
     return vec4(yuv, 0.0);

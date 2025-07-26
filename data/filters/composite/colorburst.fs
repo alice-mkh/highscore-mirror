@@ -60,23 +60,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
     else
       px_per_cycle = 2560.0 / width / 15.0;
 
-    if (width > 288.0) {
-      // 320px mode
-      if (PAL) {
-        chroma_phase = 1.0 * PI / 12.0;
-      } else {
-        if (u_platform == PLATFORM_MEGA_DRIVE_32X)
-          chroma_phase = 13.0 * PI / 15.0;
-        else
-          chroma_phase = -2.0 * PI / 15.0;
-      }
-    } else {
-      // 256px mode
-      if (PAL)
-        chroma_phase = PI;
-      else
-        chroma_phase = 5.0 * PI / 6.0;
-    }
+    chroma_phase = PI / 2.0;
   }
 
   else if (u_platform == PLATFORM_SEGA_SATURN) {
