@@ -14,7 +14,7 @@ uniform float Saturation;
 in vec2 originalTexCoord;
 
 vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
-  uv = (floor(uv * size.xy + vec2(0.1)) + vec2(0.5)) * size.zw;
+  uv.x = (floor(uv.x * size.x) + 0.5) * size.z;
 
   return texture(tex, uv);
 }
