@@ -28,7 +28,7 @@ vec4 hs_main() {
     vec4 tex1 = texture(u_source, v_texCoord + offset);
     vec4 tex2 = texture(u_source, v_texCoord - offset);
 
-    vec2 tex = tex1.y * tex1.zw * 2.0 + tex2.y * tex2.zw * 2.0;
+    vec2 tex = tex1.yz + tex2.yz;
 
     chroma += tex * filter;
     sum += filter * 2.0;
@@ -36,7 +36,7 @@ vec4 hs_main() {
 
   vec4 tex = texture(u_source, v_texCoord);
   float filter = chromaFilter[KERNEL_SIZE];
-  chroma += tex.y * tex.zw * 2.0 * filter;
+  chroma += tex.yz * filter;
   sum += filter;
 
   chroma /= sum;

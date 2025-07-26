@@ -45,13 +45,13 @@ vec4 hs_main() {
   if (SignalType == SIGNAL_COMPOSITE) {
     float signal = dot(yuv, vec3(1.0, encodeChromaMod));
 
-    return vec4(signal, signal, decodeChromaMod);
+    return vec4(signal, signal * decodeChromaMod * 2.0, 0.0);
   }
 
   if (SignalType == SIGNAL_SVIDEO) {
     float luma = yuv.x;
     float chroma = dot(yuv.yz, encodeChromaMod);
 
-    return vec4(luma, chroma, decodeChromaMod);
+    return vec4(luma, chroma * decodeChromaMod * 2.0, 0.0);
   }
 }
