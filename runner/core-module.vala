@@ -8,7 +8,7 @@ private class Highscore.CoreModule : TypeModule {
     private Module module;
     private bool loaded;
 
-    private bool openmp_policy_hack;
+    private HashTable<string, string> env_variables;
 
     private Type type;
 
@@ -32,8 +32,16 @@ private class Highscore.CoreModule : TypeModule {
             module_path = parent.get_child (module_name).get_path ();
             name = keyfile.get_string ("Highscore", "Name");
 
-            if (keyfile.has_group ("Hacks")) {
-                openmp_policy_hack = keyfile.get_boolean ("Hacks", "OpenMPPolicyHack");
+            if (keyfile.has_group ("Environment")) {
+                env_variables = new HashTable<string, string> (str_hash, str_equal);
+
+                var keys = keyfile.get_keys ("Environment");
+
+                foreach (var key in keys) {
+                    var value = keyfile.get_string ("Environment", key).strip ();
+
+                    env_variables[key] = value;
+                }
             }
         }
         catch (Error e) {
@@ -46,8 +54,15 @@ private class Highscore.CoreModule : TypeModule {
     public Hs.Core get_core (Hs.Platform platform) throws CoreModuleError {
         if (!loaded) {
             // See https://github.com/bsnes-emu/bsnes/issues/254
-            if (openmp_policy_hack)
-                Environment.set_variable ("OMP_WAIT_POLICY", "passive", true);
+            if (env_variables != null) {
+                foreach (var key in env_variables.get_keys ()) {
+                    var value = env_variables[key];
+
+                    Environment.set_variable (key, value, true);
+
+                    debug ("Set %s=%s for %s", key, value, name);
+                }
+            }
 
             if (!load ())
                 throw new CoreModuleError.NOT_A_CORE ("Failed to load the core module: %s", Module.error ());
