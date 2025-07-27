@@ -13,13 +13,11 @@ allowed to be there.
 Instead, it can be installed from CI Flatpak builds, using the following scripts
 in the `tools` directory:
 
-- [`./install-nightly.sh`](tools/install-nightly.sh) - download CI artifacts,
+- [`install-nightly.sh`](tools/install-nightly.sh) - download CI artifacts,
   create a `highscore-nightly` remote and install from it.
-
-- [`./update-nightly.sh`](tools/update-nightly.sh) - download updated CI
+- [`update-nightly.sh`](tools/update-nightly.sh) - download updated CI
   artifacts and run `flatpak update`
-
-- [`./remove-nightly.sh`](tools/remove-nightly.sh) - delete the app and the
+- [`remove-nightly.sh`](tools/remove-nightly.sh) - delete the app and the
   remote
 
 All of the scripts can take `--user` or `--system` (or `-u` or `-s`)
