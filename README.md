@@ -31,6 +31,9 @@ cd highscore/tools
 ./install-nightly.sh --user
 ```
 
+Note: the scripts only work on x86_64 and aarch64 machines, and require `curl`
+to be installed.
+
 ## Code of Conduct
 
 When interacting with the project, the
