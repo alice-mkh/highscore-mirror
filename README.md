@@ -23,14 +23,14 @@ in the `tools` directory:
   remote
 
 All of the scripts can take `--user` or `--system` (or `-u` or `-s`)
-parameters to pass the respectie parameter to `flatpak`.
+parameters and pass them to `flatpak`.
 
 For example, to install the app as user, run:
 
 ```bash
 git clone https://gitlab.gnome.org/World/highscore.git
 cd highscore/tools
-./install-nightly/sh --user
+./install-nightly.sh --user
 ```
 
 ## Code of Conduct
