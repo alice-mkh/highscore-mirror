@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-07-10 16:54+0000\n"
-"PO-Revision-Date: 2025-07-10 21:30+0300\n"
+"POT-Creation-Date: 2025-07-27 16:58+0000\n"
+"PO-Revision-Date: 2025-07-27 21:31+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -19,28 +19,28 @@ msgstr ""
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 23.04.3\n"
 
-#: data/app.drey.Highscore.desktop.in.in:3
+#: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
 #: src/library/library-page.blp:114 src/main-window.blp:5
 #: src/main-window.vala:68 src/standalone-window.blp:5
 msgid "Highscore"
 msgstr "Highscore"
 
-#: data/app.drey.Highscore.desktop.in.in:4
+#: data/app.drey.Highscore.desktop.in.in:3
 msgid "Retro game player"
 msgstr "Програвач застарілих ігор"
 
-#: data/app.drey.Highscore.desktop.in.in:5
+#: data/app.drey.Highscore.desktop.in.in:4
 #: data/app.drey.Highscore.metainfo.xml.in.in:13
 msgid "Play retro games"
 msgstr "Гра у давні ігри"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/app.drey.Highscore.desktop.in.in:7
+#: data/app.drey.Highscore.desktop.in.in:6
 msgid "game;videogame;video game;player;retro;"
 msgstr ""
-"game;videogame;video game;player;retro;гра;відеогра;відео;гравець;програвач;"
-"ретро;застарілі;"
+"game;videogame;video "
+"game;player;retro;гра;відеогра;відео;гравець;програвач;ретро;застарілі;"
 
 #: data/app.drey.Highscore.metainfo.xml.in.in:16
 msgid "No description"
@@ -52,7 +52,7 @@ msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/platform-register.vala:117
+#: src/platforms/platform-register.vala:116
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
@@ -60,13 +60,13 @@ msgstr "Atari 7800"
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:5
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:67
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:131
-#: src/platforms/platform-register.vala:131
+#: src/platforms/platform-register.vala:129
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:438
+#: src/platforms/platform-register.vala:428
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -75,39 +75,39 @@ msgstr "Famicom Disk System"
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-properties.blp:6
 #: src/platforms/game-boy/game-boy-screen-set.vala:11
-#: src/platforms/platform-register.vala:147
+#: src/platforms/platform-register.vala:145
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
-#: src/platforms/platform-register.vala:176
+#: src/platforms/platform-register.vala:174
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-gear/game-gear-controls.vala:5
-#: src/platforms/platform-register.vala:197
+#: src/platforms/platform-register.vala:195
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:16
 #: src/platforms/master-system/master-system-properties.blp:6
-#: src/platforms/platform-register.vala:212
+#: src/platforms/platform-register.vala:210
 msgid "Master System"
 msgstr "Master System"
 
 #. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:17
-#: src/platforms/platform-register.vala:230
+#: src/platforms/platform-register.vala:227
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #: search-provider/platform-list.vala:18
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
-#: src/platforms/platform-register.vala:245
+#: src/platforms/platform-register.vala:242
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -115,50 +115,50 @@ msgstr "Neo Geo Pocket"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
 #: search-provider/platform-list.vala:19
-#: src/platforms/platform-register.vala:265
+#: src/platforms/platform-register.vala:262
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:20
-#: src/platforms/platform-register.vala:283
+#: src/platforms/platform-register.vala:279
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:90
-#: src/platforms/platform-register.vala:299
+#: src/platforms/platform-register.vala:294
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
-#: src/platforms/platform-register.vala:323
+#: src/platforms/platform-register.vala:318
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:491
+#: src/platforms/platform-register.vala:480
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
 #: src/platforms/playstation/playstation-properties.blp:9
-#: src/platforms/platform-register.vala:338
+#: src/platforms/platform-register.vala:332
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
 #: src/platforms/sega-saturn/sega-saturn-properties.blp:9
-#: src/platforms/platform-register.vala:355
+#: src/platforms/platform-register.vala:348
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:372
+#: src/platforms/platform-register.vala:364
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -167,18 +167,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:389
+#: src/platforms/platform-register.vala:380
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:403
+#: src/platforms/platform-register.vala:393
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:417
+#: src/platforms/platform-register.vala:407
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -287,90 +287,80 @@ msgstr "Не вдалося зберегти гру: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
-#: src/display/display-page.vala:472
+#: src/display/display-page.vala:514
 #, c-format
-msgid "Failed to save screenshot: %s"
-msgstr "Не вдалося зберегти знімок: %s"
-
-#: src/display/display-page.vala:532
-#, c-format
-#| msgid "Failed to load snapshot: %s"
 msgid "Failed to launch URI: %s"
 msgstr "Не вдалося відкрити адресу: %s"
 
-#: src/display/display-page.vala:582
+#: src/display/display-page.vala:564
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Встановіть %s, щоб почати гру"
 
-#: src/display/display-page.vala:590
+#: src/display/display-page.vala:572
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Встановіть цю мікропрограму для запуску гри: %s"
 
-#: src/display/display-page.vala:594
+#: src/display/display-page.vala:576
 msgid "Missing Firmware"
 msgstr "Немає мікропрограми"
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:579
 msgid "Install _Firmware"
 msgstr "Встановити _мікропрограму"
 
-#: src/display/display-page.vala:603 src/standalone-window.vala:72
+#: src/display/display-page.vala:585 src/standalone-window.vala:72
 #: src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:604
+#: src/display/display-page.vala:586
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:664
+#: src/display/display-page.vala:646
 msgid "Unable to stop core"
 msgstr "Не вдалося зупинити ядро"
 
-#: src/display/display-page.vala:695 src/display/display-page.vala:709
-#| msgid "Missing Controls"
+#: src/display/display-page.vala:677 src/display/display-page.vala:691
 msgid "Missing Core"
 msgstr "Немає ядра"
 
-#: src/display/display-page.vala:696
+#: src/display/display-page.vala:678
 #, c-format
-#| msgid "Install %s to run the game"
 msgid "Install %s extension to run the game"
 msgstr "Встановіть розширення %s, щоб почати гру"
 
-#: src/display/display-page.vala:698
-#| msgid "Controller Expansion"
+#: src/display/display-page.vala:680
 msgid "Install _Extension"
 msgstr "Встановити _розширення"
 
-#: src/display/display-page.vala:710
+#: src/display/display-page.vala:692
 #, c-format
-#| msgid "No matching core found"
 msgid "No %s core found"
 msgstr "Не знайдено ядра %s"
 
-#: src/display/display-page.vala:729 src/display/secondary-window.vala:177
+#: src/display/display-page.vala:711 src/display/secondary-window.vala:177
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:786
+#: src/display/display-page.vala:768
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:861 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:843 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:863 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:845 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:887 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:869 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -378,32 +368,37 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:928
+#: src/display/display-page.vala:910
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1099
+#: src/display/display-page.vala:1081
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1103
+#: src/display/display-page.vala:1085
 msgid "Click to View Controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1131
+#: src/display/display-page.vala:1113
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1139
+#: src/display/display-page.vala:1121
 msgid "Screenshot saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1140
+#: src/display/display-page.vala:1122
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
+
+#: src/display/display-page.vala:1164
+#, c-format
+msgid "Failed to save screenshot: %s"
+msgstr "Не вдалося зберегти знімок: %s"
 
 #: src/display/overlay-menu/overlay-menu.blp:39
 msgid "_Resume"
@@ -969,26 +964,31 @@ msgid "Pointer"
 msgstr "Вказівник"
 
 #: src/input/gamepad/gamepad-mapping-view.blp:8
+#| msgid "Enable CRT"
+msgid "Enabled"
+msgstr "Увімкнено"
+
+#: src/input/gamepad/gamepad-mapping-view.blp:12
 msgid "Name"
 msgstr "Назва"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:13
+#: src/input/gamepad/gamepad-mapping-view.blp:18
 msgid "Type"
 msgstr "Тип"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:26
+#: src/input/gamepad/gamepad-mapping-view.blp:32
 msgid "Invert Navigation"
 msgstr "Обернена навігація"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:27
+#: src/input/gamepad/gamepad-mapping-view.blp:33
 msgid "Swap select and cancel buttons"
 msgstr "Поміняти місцями кнопки «Вибрати» і «Скасувати»"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:45
+#: src/input/gamepad/gamepad-mapping-view.blp:55
 msgid "Click on the controls to remap them"
 msgstr "Клацніть на елементі керування, щоб перепризначити його"
 
-#: src/input/gamepad/gamepad-mapping-view.blp:55
+#: src/input/gamepad/gamepad-mapping-view.blp:65
 msgid "Connect the gamepad to remap controls"
 msgstr "З'єднайте ігровий пульт з комп'ютером, щоб перепризначити кнопки"
 
@@ -1207,8 +1207,7 @@ msgstr "_Скасувати"
 #: src/library/library-page.vala:905
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
-msgid_plural ""
-"<span font_features='tnum=1'>%d</span> games removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з нещодавніх"
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
@@ -1514,7 +1513,7 @@ msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/platform-register.vala:504
+#: src/platforms/platform-register.vala:493
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1602,15 +1601,15 @@ msgstr "Світловий пістолет"
 msgid "FM Audio"
 msgstr "FM-звук"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:5
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:6
 msgid "Sega CD BIOS (US)"
 msgstr "Sega CD BIOS (США)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:71
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:72
 msgid "Mega-CD BIOS (Japan)"
 msgstr "Mega-CD BIOS (Японія)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:143
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:144
 msgid "Mega-CD BIOS (Europe)"
 msgstr "Mega-CD BIOS (Європа)"
 
@@ -2128,22 +2127,22 @@ msgstr "Обертати до книжкової"
 #. must be *exactly* "nes" or "famicom" depending on which name you use
 #. elsewhere. This string selects an icon and only those two values are
 #. allowed.
-#: src/platforms/platform-register.vala:273
+#: src/platforms/platform-register.vala:270
 msgid "nes"
 msgstr "nes"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:451
+#: src/platforms/platform-register.vala:441
 msgid "Sega 32X"
 msgstr "Sega 32X"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:462
+#: src/platforms/platform-register.vala:452
 msgid "Sega CD"
 msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
-#: src/platforms/platform-register.vala:478
+#: src/platforms/platform-register.vala:467
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
@@ -2704,18 +2703,14 @@ msgid "LCD"
 msgstr "LCD"
 
 #: src/video-filter/video-filter-model.vala:49
-msgid "NTSC / PAL (Composite)"
-msgstr "NTSC / PAL (композитний)"
+msgid "Composite"
+msgstr "Композитний"
 
 #: src/video-filter/video-filter-model.vala:50
-msgid "NTSC / PAL (RGB)"
-msgstr "NTSC / PAL (RGB)"
-
-#: src/video-filter/video-filter-model.vala:51
 msgid "CRT (Composite)"
 msgstr "CRT (композитний)"
 
-#: src/video-filter/video-filter-model.vala:52
+#: src/video-filter/video-filter-model.vala:51
 msgid "CRT (RGB)"
 msgstr "CRT (RGB)"
 
@@ -2867,6 +2862,12 @@ msgstr "Не вдалося додати гру: %s"
 msgid "Game Added"
 msgstr "Додано гру"
 
+#~ msgid "NTSC / PAL (Composite)"
+#~ msgstr "NTSC / PAL (композитний)"
+
+#~ msgid "NTSC / PAL (RGB)"
+#~ msgstr "NTSC / PAL (RGB)"
+
 #~| msgid "Unable to run the game"
 #~ msgid "Unable to switch core"
 #~ msgstr "Не вдалося перемкнути ядро"
@@ -3003,9 +3004,6 @@ msgstr "Додано гру"
 
 #~ msgid "Cross"
 #~ msgstr "Хрестик"
-
-#~ msgid "Composite"
-#~ msgstr "Композитний"
 
 #~| msgid "_Filter"
 #~ msgid "_Console Filter"
@@ -3172,9 +3170,6 @@ msgstr "Додано гру"
 
 #~ msgid "The filter used for the games."
 #~ msgstr "Фільтр для ігор."
-
-#~ msgid "Enable CRT"
-#~ msgstr "Увімкнути ЕПТ"
 
 #~ msgid "Whether to simulate a CRT TV for home consoles."
 #~ msgstr "Визначає, чи слід імітувати ЕПТ ТБ для домашніх консолей."
