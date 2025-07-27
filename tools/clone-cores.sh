@@ -9,9 +9,9 @@ fi
 pushd cores
 
 if [ ! -d 'bsnes' ]; then
-  git clone https://gitlab.com/highscore-emu/bsnes.git
+  git clone https://github.com/highscore-emu/bsnes
   cd bsnes
-  git remote add upstream https://gitlab.com/jgemu/bsnes.git
+  git remote add upstream https://github.com/bsnes-emu/bsnes
   git fetch upstream
   cd ..
 fi

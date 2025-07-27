@@ -6,11 +6,10 @@ fi
 
 pushd cores
 
-echo "Building bsnes JG..."
-pushd bsnes/highscore
-meson setup build --prefix=/usr --optimization=2
-ninja -C build
-sudo ninja -C build install
+echo "Building bsnes..."
+pushd bsnes/bsnes
+make -j 4 target=highscore binary=library build=performance local=false platform=linux
+sudo make target=highscore binary=library build=performance libdir=/usr/lib64 install local=false platform=linux
 popd
 echo
 

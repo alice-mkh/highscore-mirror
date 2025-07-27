@@ -1,15 +1,16 @@
 {
     "name" : "bsnes",
-    "buildsystem" : "meson",
-    "subdir" : "highscore",
-    "config-opts": [
-        "--optimization=3"
+    "buildsystem" : "simple",
+    "subdir" : "bsnes",
+    "build-commands" : [
+        "make -j $FLATPAK_BUILDER_N_JOBS target=highscore binary=library build=performance local=false platform=linux",
+        "make target=highscore binary=library build=performance libdir=$FLATPAK_DEST/lib install local=false platform=linux"
     ],
     "sources" : [
         {
             "type" : "git",
-            "url" : "https://gitlab.com/highscore-emu/bsnes.git",
-            "branch" : "highscore"
+            "url" : "https://github.com/highscore-emu/bsnes.git",
+            "branch" : "tmp"
         }
     ]
 }

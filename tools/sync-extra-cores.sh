@@ -16,8 +16,8 @@ git merge master
 cd ..
 echo
 
-echo 'Syncing bsnes (old)...'
-cd bsnes-old
+echo 'Syncing bsnes JG...'
+cd bsnes-jg
 git checkout master
 git pull upstream master
 git fetch upstream -t

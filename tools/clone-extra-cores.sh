@@ -17,10 +17,10 @@ if [ ! -d 'blastem-highscore' ]; then
   cd ..
 fi
 
-if [ ! -d 'bsnes-old' ]; then
-  git clone https://github.com/highscore-emu/bsnes bsnes-old
-  cd bsnes-old
-  git remote add upstream https://github.com/bsnes-emu/bsnes
+if [ ! -d 'bsnes-jg' ]; then
+  git clone https://gitlab.com/highscore-emu/bsnes.git bsnes-jg
+  cd bsnes-jg
+  git remote add upstream https://gitlab.com/jgemu/bsnes.git
   git fetch upstream
   cd ..
 fi

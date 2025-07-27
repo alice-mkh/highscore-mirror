@@ -14,10 +14,11 @@ sudo ninja -C build install
 popd
 echo
 
-echo "Building bsnes (old)..."
-pushd bsnes-old/bsnes
-make -j 4 target=highscore binary=library build=performance local=false platform=linux
-sudo make target=highscore binary=library build=performance libdir=/usr/lib64 install local=false platform=linux
+echo "Building bsnes JG..."
+pushd bsnes-jg/highscore
+meson setup build --prefix=/usr --optimization=2
+ninja -C build
+sudo ninja -C build install
 popd
 echo
 
