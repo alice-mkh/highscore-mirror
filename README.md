@@ -4,6 +4,35 @@ This is a rewrite of Highscore, formerly gnome-games.
 
 See the `pre-rewrite` branch for the old codebase.
 
+# Installing
+
+Highscore is still in development and doesn't have a release on Flathub. It's
+also not in the GNOME Nightly remote, because only core and Circle apps are
+allowed to be there.
+
+Instead, it can be installed from CI Flatpak builds, using the following scripts
+in the `tools` directory:
+
+- [`./install-nightly.sh`](tools/install-nightly.sh) - download CI artifacts,
+  create a `highscore-nightly` remote and install from it.
+
+- [`./update-nightly.sh`](tools/update-nightly.sh) - download updated CI
+  artifacts and run `flatpak update`
+
+- [`./remove-nightly.sh`](tools/remove-nightly.sh) - delete the app and the
+  remote
+
+All of the scripts can take `--user` or `--system` (or `-u` or `-s`)
+parameters to pass the respectie parameter to `flatpak`.
+
+For example, to install the app as user, run:
+
+```bash
+git clone https://gitlab.gnome.org/World/highscore.git
+cd highscore/tools
+./install-nightly/sh --user
+```
+
 ## Code of Conduct
 
 When interacting with the project, the

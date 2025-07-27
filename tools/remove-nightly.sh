@@ -15,3 +15,5 @@ fi
 
 flatpak $FLATPAK_ARG remove app.drey.Highscore.Devel
 flatpak $FLATPAK_ARG remote-delete highscore-nightly
+
+rm -rf repo
