@@ -4,3 +4,4 @@ _build
 subprojects/blueprint-compiler
 tools/cache
 tools/cores
+tools/repo
