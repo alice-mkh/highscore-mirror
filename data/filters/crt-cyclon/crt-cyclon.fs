@@ -276,9 +276,6 @@ vec4 hs_main() {
 
   // Brightness, Hue and Black Level
   res *= Brightness;
-  // Sega fix
-  if (u_platform == PLATFORM_MEGA_DRIVE)
-    res *= 1.06;
   res *= hue;
   res -= vec3(BlackLevel);
   res *= blck;

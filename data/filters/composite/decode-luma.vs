@@ -28,7 +28,7 @@ float blackman(int i) {
 
 // Sinc with rolloff (dsf)
 float luma_tap(int i, float resolution) {
-  float rolloff = 1.0 + Sharpness * 0.032;
+  float rolloff = 1.0 + (Sharpness - 1.0) * 0.032;
   float maxh = float(KERNEL_SIZE * 2);
   float pow_a_n = pow(rolloff, maxh);
   /* quadratic mapping to reduce negative (blurring) range */

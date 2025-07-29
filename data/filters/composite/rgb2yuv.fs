@@ -4,8 +4,6 @@
 // Heavily modified to improve accuracy and add PAL support
 
 uniform int SignalType;
-uniform float Brightness;
-uniform float Contrast;
 
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
@@ -34,11 +32,11 @@ vec3 rotate_hue(vec3 yuv, float angle) {
 }
 
 vec3 get_yuv(vec2 uv) {
-  float brightness = (Brightness - 1.0) * 0.5;
-  float contrast = (Contrast + 1.0) * 0.5;
-
   vec3 rgb = texture(u_source, uv).rgb;
-  rgb = rgb * contrast + brightness;
+
+  if (u_platform == PLATFORM_MEGA_DRIVE)
+    rgb *= 255.0 / 239.0;
+
   vec3 yuv = rgb2yiq(rgb);
 
   if (u_region == REGION_PAL || SignalType == SIGNAL_COMPONENT)

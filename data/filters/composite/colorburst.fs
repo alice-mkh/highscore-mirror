@@ -1,4 +1,4 @@
-uniform float HueShift;
+uniform float Tint;
 
 #define PI 3.14159265
 
@@ -125,9 +125,9 @@ vec4 hs_main() {
 
   vec2 encodeChromaMod = vec2(cos(mod_phase), sin(mod_phase2));
 
-  float hueShift = HueShift * PI / 180.0;
-  mod_phase += hueShift;
-  mod_phase2 += hueShift;
+  float tint = Tint * PI / 180.0;
+  mod_phase += tint;
+  mod_phase2 += tint;
 
   vec2 decodeChromaMod = vec2(cos(mod_phase), sin(mod_phase2));
 

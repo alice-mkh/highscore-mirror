@@ -30,7 +30,7 @@ bool reduceArtifacting() {
 vec4 hs_main() {
   vec3 yuv;
 
-  if (reduceArtifacting())
+  if (SignalType == SIGNAL_COMPOSITE && reduceArtifacting())
     yuv = texture(u_passOutputYUV, v_texCoord).xyz;
   else
     yuv = getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;

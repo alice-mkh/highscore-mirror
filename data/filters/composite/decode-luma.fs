@@ -4,7 +4,6 @@
 // Heavily modified to improve accuracy and add PAL support
 
 uniform int SignalType;
-uniform float Saturation;
 
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
@@ -69,9 +68,9 @@ vec4 hs_main() {
   vec3 yuv;
 
   if (SignalType == SIGNAL_COMPONENT)
-    yuv = signal * vec3(1.0, vec2(Saturation));
+    yuv = signal;
   else
-    yuv = vec3(signal.x, tex.yz * vec2(Saturation));
+    yuv = vec3(signal.x, tex.yz);
 
   return vec4(yuv, 0.0);
 }

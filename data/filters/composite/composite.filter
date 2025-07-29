@@ -10,13 +10,53 @@ Overscan=keep
 DeinterlaceAfter=Finalize
 Passes=8
 
-Uniform SignalType=0
-Uniform Brightness=1.0
-Uniform Contrast=1.0
-Uniform Saturation=1.0
-Uniform Sharpness=0.0
-Uniform HueShift=0.0
 Uniform Padding=1.0
+
+[Setting signal]
+Uniform=SignalType
+Type=enum
+Default=composite
+Values=composite;svideo;component;
+
+[Setting brightness]
+Uniform=Brightness
+Type=float
+Default=1.0
+Minimum=0.0
+Maximum=2.0
+Increment=0.1
+
+[Setting contrast]
+Uniform=Contrast
+Type=float
+Default=1.0
+Minimum=0.0
+Maximum=2.0
+Increment=0.1
+
+[Setting sharpness]
+Uniform=Sharpness
+Type=float
+Default=1.0
+Minimum=0.0
+Maximum=2.0
+Increment=0.1
+
+[Setting saturation]
+Uniform=Saturation
+Type=float
+Default=1.0
+Minimum=0.0
+Maximum=2.0
+Increment=0.1
+
+[Setting tint]
+Uniform=Tint
+Type=float
+Default=0.0
+Minimum=-180.0
+Maximum=180.0
+Increment=18.0
 
 [Pass 1]
 Name=YUV
