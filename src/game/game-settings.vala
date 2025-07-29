@@ -118,7 +118,7 @@ public class Highscore.GameSettings : Object {
     public double tv_sharpness {
         get {
             if (local_console_video_filter != "" && !tv_defaults)
-                return settings.get_double ("tv-sharpness");
+                return game_settings.get_double ("tv-sharpness");
 
             return settings.get_double ("tv-sharpness");
         }
