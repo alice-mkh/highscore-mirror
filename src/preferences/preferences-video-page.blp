@@ -9,6 +9,7 @@ template $HighscorePreferencesVideoPage: $HighscorePreferencesPage {
   child: Adw.NavigationView nav_view {
     Adw.NavigationPage {
       title: _("Video");
+
       child: Adw.ToolbarView {
         [top]
         Adw.HeaderBar {}
@@ -39,7 +40,9 @@ template $HighscorePreferencesVideoPage: $HighscorePreferencesPage {
                 tooltip-text: _("Settings");
                 clicked => $console_filter_settings_clicked_cb();
 
-                styles [ "flat" ]
+                styles [
+                  "flat",
+                ]
               }
             }
 
@@ -92,7 +95,9 @@ template $HighscorePreferencesVideoPage: $HighscorePreferencesPage {
                 tooltip-text: _("Settings");
                 clicked => $handheld_filter_settings_clicked_cb();
 
-                styles [ "flat" ]
+                styles [
+                  "flat",
+                ]
               }
             }
 

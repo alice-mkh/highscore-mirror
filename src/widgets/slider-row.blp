@@ -6,7 +6,9 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
     labelled-by: title;
   }
 
-  styles [ "slider" ]
+  styles [
+    "slider",
+  ]
 
   child: Box {
     orientation: vertical;
@@ -21,7 +23,10 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
       wrap-mode: word_char;
       xalign: 0;
       use-markup: bind template.use-markup;
-      styles [ "title" ]
+
+      styles [
+        "title",
+      ]
     }
 
     Gtk.Scale scale {

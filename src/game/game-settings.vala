@@ -377,4 +377,3 @@ public class Highscore.GameSettings : Object {
         return game_settings;
     }
 }
-
