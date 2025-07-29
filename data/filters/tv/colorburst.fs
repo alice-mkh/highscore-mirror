@@ -124,12 +124,15 @@ vec4 hs_main() {
     mod_phase2 = alternate_phase(v_texCoord, mod_phase);
 
   vec2 encodeChromaMod = vec2(cos(mod_phase), sin(mod_phase2));
+  vec2 decodeChromaMod;
 
-  float tint = Tint * PI / 180.0;
-  mod_phase += tint;
-  mod_phase2 += tint;
+  if (u_region == REGION_NTSC) {
+    float tint = Tint * PI / 180.0;
 
-  vec2 decodeChromaMod = vec2(cos(mod_phase), sin(mod_phase2));
+    decodeChromaMod = vec2(cos(mod_phase + tint), sin(mod_phase2 + tint));
+  } else {
+    decodeChromaMod = encodeChromaMod;
+  }
 
   return vec4(encodeChromaMod, decodeChromaMod);
 }
