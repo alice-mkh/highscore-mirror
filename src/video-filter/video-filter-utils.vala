@@ -30,8 +30,8 @@ namespace Highscore.VideoFilterUtils {
         return name == "tv-crt" || name == "crt-cyclon";
     }
 
-    public HashTable<string, VideoFilterUniform> create_tv_settings (
-        VideoFilterDescription desc,
+    public void apply_tv_settings (
+        VideoFilter filter,
         TVSignal signal_type,
         double brightness,
         double contrast,
@@ -39,33 +39,49 @@ namespace Highscore.VideoFilterUtils {
         double sharpness,
         double tint
     ) {
-        var ret = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
+        var desc = filter.description;
 
         var setting = desc.get_setting ("signal");
         assert (setting != null);
-        ret[setting.name] = new VideoFilterUniform.int (setting.uniform, signal_type);
+        filter.set_setting (
+            setting.name,
+            new VideoFilterUniform.int (setting.uniform, signal_type)
+        );
 
         setting = desc.get_setting ("brightness");
         assert (setting != null);
-        ret[setting.name] = new VideoFilterUniform.float (setting.uniform, (float) brightness);
+        filter.set_setting (
+            setting.name,
+            new VideoFilterUniform.float (setting.uniform, (float) brightness)
+        );
 
         setting = desc.get_setting ("contrast");
         assert (setting != null);
-        ret[setting.name] = new VideoFilterUniform.float (setting.uniform, (float) contrast);
+        filter.set_setting (
+            setting.name,
+            new VideoFilterUniform.float (setting.uniform, (float) contrast)
+        );
 
         setting = desc.get_setting ("saturation");
         assert (setting != null);
-        ret[setting.name] = new VideoFilterUniform.float (setting.uniform, (float) saturation);
+        filter.set_setting (
+            setting.name,
+            new VideoFilterUniform.float (setting.uniform, (float) saturation)
+        );
 
         setting = desc.get_setting ("sharpness");
         assert (setting != null);
-        ret[setting.name] = new VideoFilterUniform.float (setting.uniform, (float) sharpness);
+        filter.set_setting (
+            setting.name,
+            new VideoFilterUniform.float (setting.uniform, (float) sharpness)
+        );
 
         setting = desc.get_setting ("tint");
         assert (setting != null);
-        ret[setting.name] = new VideoFilterUniform.float (setting.uniform, (float) tint);
-
-        return ret;
+        filter.set_setting (
+            setting.name,
+            new VideoFilterUniform.float (setting.uniform, (float) tint)
+        );
     }
 
     public void warp_pointer_crt (

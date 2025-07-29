@@ -105,7 +105,7 @@ public class Highscore.VideoFilter : Object {
         public GLTexture texture;
     }
 
-    private HashTable<string, VideoFilterUniform>? settings;
+    private HashTable<string, VideoFilterUniform>? setting_values;
     private ScreenData[] screens;
     private PassData[] passes;
     private TextureData[] textures;
@@ -122,13 +122,8 @@ public class Highscore.VideoFilter : Object {
 
     private bool realized;
 
-    public VideoFilter (
-        VideoFilterDescription description,
-        HashTable<string, VideoFilterUniform>? settings
-    ) {
+    public VideoFilter (VideoFilterDescription description) {
         Object (description: description);
-
-        this.settings = settings;
     }
 
     construct {
@@ -633,8 +628,8 @@ public class Highscore.VideoFilter : Object {
         var settings = description.get_settings ();
         if (settings != null) {
             foreach (unowned var setting_name in settings) {
-                if (this.settings != null && setting_name in this.settings) {
-                    unowned var uniform = this.settings[setting_name];
+                if (setting_values != null && setting_name in setting_values) {
+                    unowned var uniform = setting_values[setting_name];
                     uniform.apply (shader);
                     continue;
                 }
@@ -744,5 +739,49 @@ public class Highscore.VideoFilter : Object {
 
     public int get_viewport_height (int screen) {
         return screens[screen].viewport_height;
+    }
+
+    public VideoFilterUniform? get_setting (string name) {
+        if (setting_values == null)
+            return null;
+
+        return setting_values[name];
+    }
+
+    public void set_setting (string name, VideoFilterUniform uniform) {
+        if (setting_values == null)
+            setting_values = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
+
+        var setting = description.get_setting (name);
+        if (setting == null) {
+            critical ("Nonexistent setting: %s", name);
+            return;
+        }
+
+        if (setting.setting_type.get_uniform_type () != uniform.get_value_type ()) {
+            critical ("Mismatched uniform type");
+            return;
+        }
+
+        setting_values[name] = uniform;
+    }
+
+    public void reset_setting (string name) {
+        if (setting_values == null)
+            return;
+
+        if (name in setting_values)
+            setting_values.remove (name);
+
+        if (setting_values.size () == 0)
+            setting_values = null;
+    }
+
+    public void reset_settings () {
+        if (setting_values == null)
+            return;
+
+        setting_values.remove_all ();
+        setting_values = null;
     }
 }

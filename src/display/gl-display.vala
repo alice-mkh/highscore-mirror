@@ -332,16 +332,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return create_filter ("nearest");
         }
 
-        HashTable<string, VideoFilterUniform>? settings = null;
+        return new VideoFilter (desc);
+    }
 
-        if (get_is_tv ()) {
-            settings = VideoFilterUtils.create_tv_settings (
-                desc, tv_signal, tv_brightness, tv_contrast,
-                tv_saturation, tv_sharpness, tv_tint
-            );
-        }
-
-        return new VideoFilter (desc, settings);
+    private inline void apply_tv_settings () {
+        VideoFilterUtils.apply_tv_settings (
+            video_filter, tv_signal, tv_brightness, tv_contrast,
+            tv_saturation, tv_sharpness, tv_tint
+        );
     }
 
     private void update_filter () {
@@ -351,12 +349,21 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         var new_name = get_effective_filter () ?? "nearest";
 
-        bool tv_changed = get_is_tv () && tv_filter_changed;
+        if (current_name == new_name && video_filter != null) {
+            if (get_is_tv () && tv_filter_changed) {
+                apply_tv_settings ();
+                tv_filter_changed = false;
+                queue_render ();
+            }
 
-        if (current_name == new_name && video_filter != null && !tv_changed)
             return;
+        }
 
         video_filter = create_filter (new_name);
+
+        if (get_is_tv ())
+            apply_tv_settings ();
+
         filter_changed = true;
         prepare_filter_changed = true;
         tv_filter_changed = false;

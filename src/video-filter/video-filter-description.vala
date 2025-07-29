@@ -60,7 +60,7 @@ public class Highscore.VideoFilterDescription : Object {
     private HashTable<string, VideoFilterSetting>? settings;
     private string[] setting_names;
     private File dir;
-    private (unowned VideoFilterUniform)[]? uniforms;
+    private VideoFilterUniform[]? uniforms;
 
     public struct Pass {
         string? name;
@@ -78,7 +78,7 @@ public class Highscore.VideoFilterDescription : Object {
         int modulo;
         string? vertex;
         string? fragment;
-        (unowned VideoFilterUniform)[]? uniforms;
+        VideoFilterUniform[]? uniforms;
         bool deinterlacing;
     }
 
@@ -1142,7 +1142,7 @@ public class Highscore.VideoFilterDescription : Object {
         return textures;
     }
 
-    public (unowned VideoFilterUniform)[]? get_uniforms () {
+    public VideoFilterUniform[]? get_uniforms () {
         return uniforms;
     }
 

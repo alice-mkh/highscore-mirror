@@ -7,6 +7,21 @@ public abstract class Highscore.VideoFilterSetting : Object {
         FLOAT,
         ENUM;
 
+        public VideoFilterUniform.ValueType get_uniform_type () {
+            switch (this) {
+                case BOOL:
+                    return VideoFilterUniform.ValueType.BOOL;
+                case INT:
+                    return VideoFilterUniform.ValueType.INT;
+                case FLOAT:
+                    return VideoFilterUniform.ValueType.FLOAT;
+                case ENUM:
+                    return VideoFilterUniform.ValueType.INT;
+                default:
+                    assert_not_reached ();
+            }
+        }
+
         public static SettingType? from_string (string str) {
             if (str == "bool")
                 return BOOL;

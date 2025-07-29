@@ -1,9 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[Compact (opaque = true)]
-public class Highscore.VideoFilterUniform {
+public class Highscore.VideoFilterUniform : Object {
     public enum ValueType {
-        BOOLEAN,
+        BOOL,
         INT,
         FLOAT,
         VEC2,
@@ -23,7 +22,7 @@ public class Highscore.VideoFilterUniform {
 
     public VideoFilterUniform.bool (string name, bool value) {
         this.name = name;
-        value_type = BOOLEAN;
+        value_type = BOOL;
         bool_value = value;
     }
 
@@ -61,11 +60,11 @@ public class Highscore.VideoFilterUniform {
         return name;
     }
 
-    public ValueType get_type () {
+    public ValueType get_value_type () {
         return value_type;
     }
 
-    public bool get_bool () requires (value_type == BOOLEAN) {
+    public bool get_bool () requires (value_type == BOOL) {
         return bool_value;
     }
 
@@ -91,7 +90,7 @@ public class Highscore.VideoFilterUniform {
 
     public void apply (GLShader shader) {
         switch (value_type) {
-            case BOOLEAN:
+            case BOOL:
                 shader.set_uniform_bool (name, bool_value);
                 break;
             case INT:
