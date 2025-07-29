@@ -14,12 +14,6 @@ namespace Highscore.VideoFilterUtils {
         if (name == "smooth")
             return "xbrz";
 
-        if (name == "tv")
-            return "composite";
-
-        if (name == "tv-crt")
-            return "crt-composite";
-
         if (name == "lcd")
             return platform.get_lcd_filter () ?? "aann";
 
@@ -33,7 +27,7 @@ namespace Highscore.VideoFilterUtils {
 
     public bool is_crt_filter (string name) {
         // TODO make this more generic
-        return name == "crt" || name == "crt-composite" || name == "tv-crt";
+        return name == "tv-crt" || name == "crt-cyclon";
     }
 
     public HashTable<string, VideoFilterUniform> create_tv_settings (
