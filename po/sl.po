@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-07-24 23:42+0000\n"
-"PO-Revision-Date: 2025-07-25 22:56+0200\n"
+"POT-Creation-Date: 2025-07-29 02:58+0000\n"
+"PO-Revision-Date: 2025-07-29 10:51+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -1354,6 +1354,7 @@ msgid "Switches"
 msgstr "Stikala"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
+#: src/preferences/tv-settings-page.blp:73
 msgid "Color"
 msgstr "Barva"
 
@@ -2284,8 +2285,9 @@ msgid "General"
 msgstr "Splošno"
 
 #: src/preferences/preferences-dialog.blp:52
-#: src/properties/properties-preferences-page.vala:83
-#: src/properties/properties-preferences-page.vala:86
+#: src/preferences/preferences-video-page.blp:11
+#: src/properties/properties-preferences-page.vala:87
+#: src/properties/properties-preferences-page.vala:90
 msgid "Video"
 msgstr "Video"
 
@@ -2404,53 +2406,88 @@ msgstr "Haptična odzivnost"
 msgid "Connected"
 msgstr "Povezano"
 
-#: src/preferences/preferences-video-page.blp:15
+#: src/preferences/preferences-video-page.blp:19
 msgid "Console"
 msgstr "Konzola"
 
-#: src/preferences/preferences-video-page.blp:18
-#: src/preferences/preferences-video-page.blp:62
+#: src/preferences/preferences-video-page.blp:22
+#: src/preferences/preferences-video-page.blp:77
 #: src/properties/properties-preferences-page.blp:48
-#: src/properties/properties-preferences-page.blp:96
+#: src/properties/properties-preferences-page.blp:107
 msgid "Filter"
 msgstr "Filtriraj"
 
-#: src/preferences/preferences-video-page.blp:35
-#: src/properties/properties-preferences-page.blp:68
+#: src/preferences/preferences-video-page.blp:40
+#: src/preferences/preferences-video-page.blp:95
+#: src/properties/properties-preferences-page.blp:69
+#: src/properties/properties-preferences-page.blp:128
+msgid "Settings"
+msgstr "Nastavitve"
+
+#: src/preferences/preferences-video-page.blp:50
+#: src/properties/properties-preferences-page.blp:79
 msgid "Deinterlacing"
 msgstr "Razpletanje"
 
-#: src/preferences/preferences-video-page.blp:53
-#: src/properties/properties-preferences-page.blp:88
+#: src/preferences/preferences-video-page.blp:68
+#: src/properties/properties-preferences-page.blp:99
 msgid "Crop Overscan"
 msgstr "Obreži prekomerne vrstice"
 
-#: src/preferences/preferences-video-page.blp:59
+#: src/preferences/preferences-video-page.blp:74
 msgid "Handheld"
 msgstr "Iz roke"
 
-#: src/preferences/preferences-video-page.blp:79
-#: src/preferences/preferences-video-page.blp:86
-#: src/properties/properties-preferences-page.blp:116
+#: src/preferences/preferences-video-page.blp:105
+#: src/preferences/preferences-video-page.blp:112
+#: src/properties/properties-preferences-page.blp:138
 msgid "Color Correction"
 msgstr "Popravek barv"
 
-#: src/preferences/preferences-video-page.blp:90
-#: src/properties/properties-preferences-page.blp:127
+#: src/preferences/preferences-video-page.blp:116
+#: src/properties/properties-preferences-page.blp:149
 msgid "Accessibility"
 msgstr "Dostopnost"
 
-#: src/preferences/preferences-video-page.blp:93
-#: src/properties/properties-preferences-page.blp:130
+#: src/preferences/preferences-video-page.blp:119
+#: src/properties/properties-preferences-page.blp:152
 msgid "_Blend Frames"
 msgstr "_Zlivaj sličice"
 
-#: src/preferences/preferences-video-page.blp:95
-#: src/properties/properties-preferences-page.blp:132
+#: src/preferences/preferences-video-page.blp:121
+#: src/properties/properties-preferences-page.blp:154
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr ""
 "Simuliraj prikazovanje zakasnitve gibanja slikovnih točk na zaslonu za "
 "zmanjšanje utripanja"
+
+#: src/preferences/tv-settings-page.blp:5
+msgid "TV Settings"
+msgstr "Nastavitve televizorja"
+
+#: src/preferences/tv-settings-page.blp:16
+msgid "Use Defaults"
+msgstr "Uporabi privzete nastavitve"
+
+#: src/preferences/tv-settings-page.blp:25
+msgid "Signal"
+msgstr "Signal"
+
+#: src/preferences/tv-settings-page.blp:34
+msgid "Brightness"
+msgstr "Svetlost"
+
+#: src/preferences/tv-settings-page.blp:47
+msgid "Contrast"
+msgstr "Kontrast"
+
+#: src/preferences/tv-settings-page.blp:60
+msgid "Sharpness"
+msgstr "Ostrina"
+
+#: src/preferences/tv-settings-page.blp:86
+msgid "Tint"
+msgstr "Obarvanost"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
@@ -2522,26 +2559,26 @@ msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
 msgid "Console Video"
 msgstr "Konzolni videoposnetek"
 
-#: src/properties/properties-preferences-page.blp:93
+#: src/properties/properties-preferences-page.blp:104
 msgid "Handheld Video"
 msgstr "Videoposnetek iz roke"
 
-#: src/properties/properties-preferences-page.blp:123
+#: src/properties/properties-preferences-page.blp:145
 msgid "Color Correction "
 msgstr "Barvna korekcija"
 
-#: src/properties/properties-preferences-page.vala:45
+#: src/properties/properties-preferences-page.vala:49
 #, c-format
 msgid "Override preferences for %s"
 msgstr "Preglasi nastavitve za %s"
 
-#: src/properties/properties-preferences-page.vala:98
+#: src/properties/properties-preferences-page.vala:102
 msgid "Color Correction Mode"
 msgstr "Način korekcije barv"
 
-#: src/properties/properties-preferences-page.vala:123
-#: src/properties/properties-preferences-page.vala:168
-#: src/properties/properties-preferences-page.vala:174
+#: src/properties/properties-preferences-page.vala:127
+#: src/properties/properties-preferences-page.vala:175
+#: src/properties/properties-preferences-page.vala:181
 msgid "Use Default"
 msgstr "Uporabi privzeto"
 
@@ -2680,6 +2717,18 @@ msgstr "Tkanje"
 msgid "Blend"
 msgstr "Zmešaj"
 
+#: src/video-filter/tv-signal.vala:38
+msgid "Composite"
+msgstr "Kompozitni"
+
+#: src/video-filter/tv-signal.vala:40
+msgid "S-Video"
+msgstr "S-video"
+
+#: src/video-filter/tv-signal.vala:42
+msgid "Component"
+msgstr "Komponentni"
+
 #: src/video-filter/video-filter-model.vala:40
 msgid "Anti-Aliased"
 msgstr "Z glajenimi robovi"
@@ -2701,16 +2750,12 @@ msgid "LCD"
 msgstr "LCD"
 
 #: src/video-filter/video-filter-model.vala:49
-msgid "Composite"
-msgstr "Kompozitni"
+msgid "TV"
+msgstr "Televizor"
 
 #: src/video-filter/video-filter-model.vala:50
-msgid "CRT (Composite)"
-msgstr "CRT (kompozitni)"
-
-#: src/video-filter/video-filter-model.vala:51
-msgid "CRT (RGB)"
-msgstr "CRT (RGB)"
+msgid "TV (CRT)"
+msgstr "Televizor (CRT)"
 
 #: src/welcome/welcome-dialog.blp:21
 msgid "Previous"
