@@ -1,0 +1,133 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+public abstract class Highscore.VideoFilterSetting : Object {
+    public enum SettingType {
+        BOOL,
+        INT,
+        FLOAT,
+        ENUM;
+
+        public static SettingType? from_string (string str) {
+            if (str == "bool")
+                return BOOL;
+
+            if (str == "int")
+                return INT;
+
+            if (str == "float")
+                return FLOAT;
+
+            if (str == "enum")
+                return ENUM;
+
+            return null;
+        }
+    }
+
+    public SettingType setting_type { get; construct; }
+    public string name { get; construct; }
+    public string uniform { get; construct; }
+
+    public abstract VideoFilterUniform get_default ();
+}
+
+public class Highscore.VideoFilterSettingBool : VideoFilterSetting {
+    public bool default_value { get; construct; }
+
+    public VideoFilterSettingBool (string name, string uniform, bool default_value) {
+        Object (
+            setting_type: SettingType.BOOL,
+            name: name,
+            uniform: uniform,
+            default_value: default_value
+        );
+    }
+
+    public override VideoFilterUniform get_default () {
+        return new VideoFilterUniform.bool (uniform, default_value);
+    }
+}
+
+public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
+    public int default_value { get; construct; }
+    public int minimum { get; construct; }
+    public int maximum { get; construct; }
+    public int increment { get; construct; }
+
+    public VideoFilterSettingInt (
+        string name,
+        string uniform,
+        int default_value,
+        int minimum,
+        int maximum,
+        int increment
+    ) {
+        Object (
+            setting_type: SettingType.INT,
+            name: name,
+            uniform: uniform,
+            default_value: default_value,
+            minimum: minimum,
+            maximum: maximum,
+            increment: increment
+        );
+    }
+
+    public override VideoFilterUniform get_default () {
+        return new VideoFilterUniform.int (uniform, default_value);
+    }
+}
+
+public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
+    public float default_value { get; construct; }
+    public float minimum { get; construct; }
+    public float maximum { get; construct; }
+    public float increment { get; construct; }
+
+    public VideoFilterSettingFloat (
+        string name,
+        string uniform,
+        float default_value,
+        float minimum,
+        float maximum,
+        float increment
+    ) {
+        Object (
+            setting_type: SettingType.FLOAT,
+            name: name,
+            uniform: uniform,
+            default_value: default_value,
+            minimum: minimum,
+            maximum: maximum,
+            increment: increment
+        );
+    }
+
+    public override VideoFilterUniform get_default () {
+        return new VideoFilterUniform.float (uniform, default_value);
+    }
+}
+
+public class Highscore.VideoFilterSettingEnum : VideoFilterSetting {
+    public int default_value { get; construct; }
+    public string[] values { get; construct; }
+
+    public VideoFilterSettingEnum (
+        string name,
+        string uniform,
+        int default_value,
+        string[] values
+    ) {
+        Object (
+            setting_type: SettingType.ENUM,
+            name: name,
+            uniform: uniform,
+            default_value: default_value,
+            values: values
+        );
+    }
+
+    public override VideoFilterUniform get_default () {
+        return new VideoFilterUniform.int (uniform, default_value);
+    }
+}

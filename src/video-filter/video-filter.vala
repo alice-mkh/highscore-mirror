@@ -105,6 +105,7 @@ public class Highscore.VideoFilter : Object {
         public GLTexture texture;
     }
 
+    private HashTable<string, VideoFilterUniform>? settings;
     private ScreenData[] screens;
     private PassData[] passes;
     private TextureData[] textures;
@@ -121,8 +122,13 @@ public class Highscore.VideoFilter : Object {
 
     private bool realized;
 
-    public VideoFilter (VideoFilterDescription description) {
+    public VideoFilter (
+        VideoFilterDescription description,
+        HashTable<string, VideoFilterUniform>? settings
+    ) {
         Object (description: description);
+
+        this.settings = settings;
     }
 
     construct {
@@ -622,6 +628,20 @@ public class Highscore.VideoFilter : Object {
         if (uniforms != null) {
             foreach (unowned var uniform in uniforms)
                 uniform.apply (shader);
+        }
+
+        var settings = description.get_settings ();
+        if (settings != null) {
+            foreach (unowned var setting_name in settings) {
+                if (this.settings != null && setting_name in this.settings) {
+                    unowned var uniform = this.settings[setting_name];
+                    uniform.apply (shader);
+                    continue;
+                }
+
+                var uniform = description.get_setting (setting_name).get_default ();
+                uniform.apply (shader);
+            }
         }
 
         if (desc.uniforms != null) {

@@ -359,6 +359,7 @@ highscore_sources = [
   'video-filter/video-filter-model.vala',
   'video-filter/video-filter-platform.vala',
   'video-filter/video-filter-register.vala',
+  'video-filter/video-filter-setting.vala',
   'video-filter/video-filter-uniform.vala',
   'video-filter/video-filter-utils.vala',
 

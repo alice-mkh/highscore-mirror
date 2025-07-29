@@ -160,6 +160,35 @@ Path=example.png
 # Wrap mode of the texture, determines how sampling it outside the [0-1] range is handled
 # Values: "border" (use a border color), "edge" (clamp texture coordinates), repeat" (repeat the texture)
 # Wrap=border
+
+
+# Settings examples (WIP)
+[Setting invert]
+Uniform=Invert
+Type=bool
+Default=false
+
+[Setting sharpness]
+Uniform=Sharpness
+Type=float
+Default=0.0
+Minimum=-1.0
+Maximum=1.0
+Increment=0.1
+
+[Setting size]
+Uniform=Size
+Type=int
+Default=200
+Minimum=100
+Maximum=500
+Increment=10
+
+[Setting signal]
+Uniform=SignalType
+Type=enum
+Default=composite
+Values=composite;svideo;component;
 ```
 
 # Uniforms

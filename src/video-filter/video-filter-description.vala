@@ -3,7 +3,8 @@
 public errordomain Highscore.VideoFilterError {
     INVALID_FILTER,
     DUPLICATE_PASS_NAME,
-    DUPLICATE_TEXTURE_NAME,
+    DUPLICATE_TEXTURE,
+    DUPLICATE_SETTING,
     MISSING_NAME,
     MISSING_PATH,
     INVALID_CATEGORY,
@@ -19,6 +20,7 @@ public errordomain Highscore.VideoFilterError {
     INVALID_MODULO,
     INVALID_FILE,
     INVALID_UNIFORM,
+    INVALID_SETTING,
     COMPILE_FAILURE,
 }
 
@@ -55,6 +57,8 @@ public class Highscore.VideoFilterDescription : Object {
 
     private Pass[] passes;
     private Texture[] textures;
+    private HashTable<string, VideoFilterSetting>? settings;
+    private string[] setting_names;
     private File dir;
     private (unowned VideoFilterUniform)[]? uniforms;
 
@@ -286,20 +290,38 @@ public class Highscore.VideoFilterDescription : Object {
             var groups = keyfile.get_groups ();
             var texture_names = new GenericSet<string> (str_hash, str_equal);
 
+            setting_names = {};
+
             foreach (var group in groups) {
-                if (!group.has_prefix ("Texture "))
-                    continue;
+                if (group.has_prefix ("Texture ")) {
+                    var texture_name = group.substring (8).strip ();
 
-                var texture_name = group.substring (8).strip ();
+                    if (texture_name in texture_names) {
+                        throw new VideoFilterError.DUPLICATE_TEXTURE (
+                            "Duplicate texture: %s", texture_name
+                        );
+                    }
 
-                if (texture_name in texture_names) {
-                    throw new VideoFilterError.DUPLICATE_TEXTURE_NAME (
-                        "Duplicate texture name: %s", texture_name
-                    );
+                    texture_names.add (texture_name);
+                    textures += try_parse_texture (keyfile, texture_name);
                 }
 
-                texture_names.add (texture_name);
-                textures += try_parse_texture (keyfile, texture_name);
+                if (group.has_prefix ("Setting ")) {
+                    var setting_name = group.substring (7).strip ();
+
+                    if (settings != null && setting_name in settings) {
+                        throw new VideoFilterError.DUPLICATE_SETTING (
+                            "Duplicate setting: %s", setting_name
+                        );
+                    }
+
+                    setting_names += setting_name;
+
+                    if (settings == null)
+                        settings = new HashTable<string, VideoFilterSetting> (str_hash, str_equal);
+
+                    settings[setting_name] = try_parse_setting (keyfile, setting_name);
+                }
             }
 
             if (!deinterlace && deinterlace_after != null) {
@@ -635,6 +657,277 @@ public class Highscore.VideoFilterDescription : Object {
         return ret;
     }
 
+    private VideoFilterSetting try_parse_setting (KeyFile keyfile, string name) throws KeyFileError, VideoFilterError {
+        var group_name = @"Setting $(name)";
+
+        string uniform;
+        if (keyfile.has_key (group_name, "Uniform")) {
+            uniform = keyfile.get_string (group_name, "Uniform");
+
+            bool found_uniform = false;
+            foreach (var u in uniforms) {
+                if (u.get_name () == uniform) {
+                    found_uniform = true;
+                    break;
+                }
+            }
+
+            if (found_uniform) {
+                throw new VideoFilterError.INVALID_SETTING (
+                    "Setting %s specifies already existing uniform %s", name, uniform
+                );
+            }
+
+            VideoFilterSetting dup_setting = null;
+            foreach (var o in settings.get_values ()) {
+                if (o.uniform == uniform) {
+                    dup_setting = o;
+                    break;
+                }
+            }
+
+            if (dup_setting != null) {
+                throw new VideoFilterError.INVALID_SETTING (
+                    "Setting %s specifies the same uniform as setting %s",
+                    name, dup_setting.name
+                );
+            }
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Uniform not specified for setting %s", name
+            );
+        }
+
+        VideoFilterSetting.SettingType type;
+        if (keyfile.has_key (group_name, "Type")) {
+            string type_str = keyfile.get_string (group_name, "Type");
+            var setting_type = VideoFilterSetting.SettingType.from_string (type_str);
+            if (setting_type == null) {
+                throw new VideoFilterError.INVALID_SETTING (
+                    "Setting %s has invalid type %s", name, type_str
+                );
+            }
+            type = setting_type;
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing setting type for setting %s", name
+            );
+        }
+
+        switch (type) {
+            case BOOL:
+                return try_parse_bool_setting (keyfile, name, uniform);
+            case INT:
+                return try_parse_int_setting (keyfile, name, uniform);
+            case FLOAT:
+                return try_parse_float_setting (keyfile, name, uniform);
+            case ENUM:
+                return try_parse_enum_setting (keyfile, name, uniform);
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    private VideoFilterSetting try_parse_bool_setting (
+        KeyFile keyfile,
+        string name,
+        string uniform
+    ) throws KeyFileError, VideoFilterError {
+        var group_name = @"Setting $(name)";
+        bool default_value;
+
+        if (keyfile.has_key (group_name, "Default")) {
+            default_value = keyfile.get_boolean (group_name, "Default");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing default value for setting %s", name
+            );
+        }
+
+        return new VideoFilterSettingBool (name, uniform, default_value);
+    }
+
+    private VideoFilterSetting try_parse_int_setting (
+        KeyFile keyfile,
+        string name,
+        string uniform
+    ) throws KeyFileError, VideoFilterError {
+        var group_name = @"Setting $(name)";
+        int default_value, minimum, maximum, increment;
+
+        if (keyfile.has_key (group_name, "Default")) {
+            default_value = keyfile.get_integer (group_name, "Default");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing default value for setting %s", name
+            );
+        }
+
+        if (keyfile.has_key (group_name, "Minimum")) {
+            minimum = keyfile.get_integer (group_name, "Minimum");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing minimum value for setting %s", name
+            );
+        }
+
+        if (keyfile.has_key (group_name, "Maximum")) {
+            maximum = keyfile.get_integer (group_name, "Maximum");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing minimum value for setting %s", name
+            );
+        }
+
+        if (keyfile.has_key (group_name, "Increment")) {
+            increment = keyfile.get_integer (group_name, "Increment");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing increment value for setting %s", name
+            );
+        }
+
+        if (minimum > maximum) {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Minimum cannot be larger than maximum for setting %s", name
+            );
+        }
+
+        if (default_value < minimum) {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Default cannot be smaller than minimum for setting %s", name
+            );
+        }
+
+        if (default_value > maximum) {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Default cannot be larger than maximum for setting %s", name
+            );
+        }
+
+        return new VideoFilterSettingInt (
+            name, uniform, default_value, minimum, maximum, increment
+        );
+    }
+
+    private VideoFilterSetting try_parse_float_setting (
+        KeyFile keyfile,
+        string name,
+        string uniform
+    ) throws KeyFileError, VideoFilterError {
+        var group_name = @"Setting $(name)";
+        float default_value, minimum, maximum, increment;
+
+        if (keyfile.has_key (group_name, "Default")) {
+            default_value = (float) keyfile.get_double (group_name, "Default");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing default value for setting %s", name
+            );
+        }
+
+        if (keyfile.has_key (group_name, "Minimum")) {
+            minimum = (float) keyfile.get_double (group_name, "Minimum");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing minimum value for setting %s", name
+            );
+        }
+
+        if (keyfile.has_key (group_name, "Maximum")) {
+            maximum = (float) keyfile.get_double (group_name, "Maximum");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing minimum value for setting %s", name
+            );
+        }
+
+        if (keyfile.has_key (group_name, "Increment")) {
+            increment = (float) keyfile.get_double (group_name, "Increment");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing increment value for setting %s", name
+            );
+        }
+
+        if (minimum > maximum) {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Minimum cannot be larger than maximum for setting %s", name
+            );
+        }
+
+        if (default_value < minimum) {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Default cannot be smaller than minimum for setting %s", name
+            );
+        }
+
+        if (default_value > maximum) {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Default cannot be larger than maximum for setting %s", name
+            );
+        }
+
+        return new VideoFilterSettingFloat (
+            name, uniform, default_value, minimum, maximum, increment
+        );
+    }
+
+    private VideoFilterSetting try_parse_enum_setting (
+        KeyFile keyfile,
+        string name,
+        string uniform
+    ) throws KeyFileError, VideoFilterError {
+        var group_name = @"Setting $(name)";
+        string default_value;
+        string[] values;
+
+        if (keyfile.has_key (group_name, "Default")) {
+            default_value = keyfile.get_string (group_name, "Default");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing default value for setting %s", name
+            );
+        }
+
+        if (keyfile.has_key (group_name, "Values")) {
+            values = keyfile.get_string_list (group_name, "Values");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing enum values for setting %s", name
+            );
+        }
+
+        var value_set = new GenericSet<string> (str_hash, str_equal);
+
+        foreach (var value in values) {
+            if (value in value_set) {
+                throw new VideoFilterError.INVALID_SETTING (
+                    "Duplicate value '%s' in setting %s", value, name
+                );
+            }
+
+            value_set.add (value);
+        }
+
+        int index = -1;
+        for (int i = 0; i < values.length; i++) {
+            if (default_value == values[i]) {
+                index = i;
+                break;
+            }
+        }
+
+        if (index < 0) {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Default value '%s' for setting %s is not a value",
+                default_value, name
+            );
+        }
+
+        return new VideoFilterSettingEnum (name, uniform, index, values);
+    }
+
     private float parse_dimension (
         string dimension_str,
         out VideoFilterDimensionType dimension_type
@@ -851,6 +1144,17 @@ public class Highscore.VideoFilterDescription : Object {
 
     public (unowned VideoFilterUniform)[]? get_uniforms () {
         return uniforms;
+    }
+
+    public VideoFilterSetting? get_setting (string name) {
+        if (settings == null)
+            return null;
+
+        return settings[name];
+    }
+
+    public string[]? get_settings () {
+        return setting_names;
     }
 
     public static int compare (VideoFilterDescription a, VideoFilterDescription b) {
