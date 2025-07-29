@@ -42,16 +42,11 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             settings.bind ("tv-defaults", this, "use-defaults", DEFAULT);
 
         notify["signal-type"].connect (update);
-        notify["brightness"].connect (update);
-        notify["contrast"].connect (update);
-        notify["sharpness"].connect (update);
-        notify["saturation"].connect (update);
-        notify["tint"].connect (update);
 
         update ();
     }
 
     private void update () {
-        enable_tint = settings.get_enum ("tv-signal") != TVSignal.COMPONENT;
+        enable_tint = signal_type < TVSignal.COMPONENT;
     }
 }
