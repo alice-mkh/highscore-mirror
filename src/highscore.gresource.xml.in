@@ -246,6 +246,7 @@
 
     <file preprocess="xml-stripblanks">widgets/media-switcher.ui</file>
     <file preprocess="xml-stripblanks">widgets/progress-dialog.ui</file>
+    <file preprocess="xml-stripblanks">widgets/slider-row.ui</file>
     <file>widgets/widgets.css</file>
 
     <file preprocess="xml-stripblanks">main-window.ui</file>

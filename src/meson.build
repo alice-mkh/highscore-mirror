@@ -380,6 +380,7 @@ highscore_sources = [
   'widgets/progress-dialog.vala',
   'widgets/reset-switch-row.vala',
   'widgets/scalable-image.vala',
+  'widgets/slider-row.vala',
   'widgets/starred-indicator.vala',
   'widgets/switch-icon.vala',
 
@@ -463,6 +464,7 @@ highscore_blueprints = [
 
   'widgets/media-switcher.blp',
   'widgets/progress-dialog.blp',
+  'widgets/slider-row.blp',
 
   'main-window.blp',
   'standalone-window.blp',

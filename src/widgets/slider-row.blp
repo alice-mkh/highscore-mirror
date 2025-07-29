@@ -1,0 +1,32 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreSliderRow: Adw.PreferencesRow {
+  accessibility {
+    labelled-by: title;
+  }
+
+  styles [ "slider" ]
+
+  child: Box {
+    orientation: vertical;
+
+    Gtk.Label title {
+      label: bind template.title;
+      ellipsize: none;
+      lines: 0;
+      mnemonic-widget: template;
+      use-underline: bind template.use-underline;
+      wrap: true;
+      wrap-mode: word_char;
+      xalign: 0;
+      use-markup: bind template.use-markup;
+      styles [ "title" ]
+    }
+
+    Gtk.Scale scale {
+      orientation: horizontal;
+      adjustment: bind template.adjustment;
+    }
+  };
+}
