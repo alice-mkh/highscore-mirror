@@ -80,6 +80,10 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
         }
     }
 
+    public override void reset () {
+        nav_view.pop_to_tag ("root");
+    }
+
     private static string get_color_correction_name (Adw.EnumListItem item, ColorCorrectionPreference pref) {
         return pref.get_value_name (item.value);
     }
