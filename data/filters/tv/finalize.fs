@@ -6,6 +6,7 @@ uniform float Saturation;
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
 #define SIGNAL_COMPONENT 2
+#define SIGNAL_RGB 3
 
 #define PI 3.14159265
 
@@ -30,14 +31,20 @@ vec3 rotate_hue(vec3 yuv, float angle) {
 }
 
 vec4 hs_main() {
-  vec3 yuv = texture(u_source, v_texCoord).xyz;
+  vec3 rgb;
 
-  yuv.yz *= Saturation;
+  if (SignalType == SIGNAL_RGB) {
+    rgb = texture(u_source, v_texCoord).xyz;
+  } else {
+    vec3 yuv = texture(u_source, v_texCoord).xyz;
 
-  if (u_region == REGION_PAL || SignalType == SIGNAL_COMPONENT)
-    yuv = rotate_hue(yuv, 33.0 * PI / 180.0);
+    yuv.yz *= Saturation;
 
-  vec3 rgb = yiq2rgb(yuv);
+    if (u_region == REGION_PAL || SignalType == SIGNAL_COMPONENT)
+      yuv = rotate_hue(yuv, 33.0 * PI / 180.0);
+
+    rgb = yiq2rgb(yuv);
+  }
 
   float brightness = (Brightness - 1.0) * 0.25;
   float contrast = 1.0 + (Contrast - 1.0) * 0.25;

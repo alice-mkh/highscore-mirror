@@ -12,6 +12,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     public double saturation { get; set; }
     public double tint { get; set; }
 
+    public bool enable_color { get; private set; }
     public bool enable_tint { get; private set; }
     public bool use_defaults { get; set; }
 
@@ -47,6 +48,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     }
 
     private void update () {
+        enable_color = signal_type < TVSignal.RGB;
         enable_tint = signal_type < TVSignal.COMPONENT;
     }
 }

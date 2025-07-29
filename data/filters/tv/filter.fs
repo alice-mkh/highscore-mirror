@@ -3,6 +3,7 @@ uniform int SignalType;
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
 #define SIGNAL_COMPONENT 2
+#define SIGNAL_RGB 3
 
 vec4 hs_main() {
   if (SignalType == SIGNAL_COMPOSITE) {

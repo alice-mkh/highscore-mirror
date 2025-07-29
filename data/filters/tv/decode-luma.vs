@@ -12,6 +12,7 @@ uniform float Sharpness;
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
 #define SIGNAL_COMPONENT 2
+#define SIGNAL_RGB 3
 
 #define KERNEL_SIZE 16
 #define LUMA_CUTOFF 0.2

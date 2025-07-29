@@ -3,10 +3,11 @@
 public enum Highscore.TVSignal {
     COMPOSITE,
     SVIDEO,
-    COMPONENT;
+    COMPONENT,
+    RGB;
 
     public static TVSignal[] all () {
-        return { COMPOSITE, SVIDEO, COMPONENT };
+        return { COMPOSITE, SVIDEO, COMPONENT, RGB };
     }
 
     public static TVSignal? from_string (string str) {
@@ -16,6 +17,8 @@ public enum Highscore.TVSignal {
             return SVIDEO;
         if (str == "component")
             return COMPONENT;
+        if (str == "rgb")
+            return RGB;
         return null;
     }
 
@@ -27,6 +30,8 @@ public enum Highscore.TVSignal {
                 return "svideo";
             case COMPONENT:
                 return "component";
+            case RGB:
+                return "rgb";
             default:
                 assert_not_reached ();
         }
@@ -40,6 +45,8 @@ public enum Highscore.TVSignal {
                 return _("S-Video");
             case COMPONENT:
                 return _("Component");
+            case RGB:
+                return _("RGB");
             default:
                 assert_not_reached ();
         }

@@ -8,13 +8,14 @@ uniform int SignalType;
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
 #define SIGNAL_COMPONENT 2
+#define SIGNAL_RGB 3
 
 #define KERNEL_SIZE 16
 
 in float chromaFilter[KERNEL_SIZE + 1];
 
 vec4 hs_main() {
-  if (SignalType == SIGNAL_COMPONENT)
+  if (SignalType >= SIGNAL_COMPONENT)
     return texture(u_source, v_texCoord);
 
   vec2 dx = vec2(u_sourceSize.z * 2.0, 0.0);

@@ -73,6 +73,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
           title: _("Color");
           show-mark: true;
           mark: 1;
+          visible: bind template.enable-color;
 
           adjustment: Gtk.Adjustment {
             lower: 0;

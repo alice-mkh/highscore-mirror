@@ -8,6 +8,7 @@ uniform int SignalType;
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
 #define SIGNAL_COMPONENT 2
+#define SIGNAL_RGB 3
 
 #define PI 3.14159265
 
@@ -36,6 +37,9 @@ vec3 get_yuv(vec2 uv) {
 
   if (u_platform == PLATFORM_MEGA_DRIVE)
     rgb *= 255.0 / 239.0;
+
+  if (SignalType == SIGNAL_RGB)
+    return rgb;
 
   vec3 yuv = rgb2yiq(rgb);
 

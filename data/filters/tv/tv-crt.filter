@@ -41,7 +41,7 @@ Uniform BlendStrength=0.5
 Uniform=SignalType
 Type=enum
 Default=composite
-Values=composite;svideo;component;
+Values=composite;svideo;component;rgb;
 
 [Setting brightness]
 Uniform=Brightness

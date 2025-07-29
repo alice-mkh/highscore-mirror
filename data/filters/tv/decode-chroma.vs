@@ -11,6 +11,7 @@ uniform int SignalType;
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
 #define SIGNAL_COMPONENT 2
+#define SIGNAL_RGB 3
 
 #define KERNEL_SIZE 16
 
@@ -35,7 +36,7 @@ float chroma_tap(int i, float bleed) {
 }
 
 void hs_main() {
-  if (SignalType == SIGNAL_COMPONENT)
+  if (SignalType >= SIGNAL_COMPONENT)
     return;
 
   float sum = 0.0;
