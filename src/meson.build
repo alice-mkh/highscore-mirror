@@ -286,6 +286,7 @@ highscore_sources = [
   'preferences/preferences-page.vala',
   'preferences/preferences-sidebar.vala',
   'preferences/preferences-video-page.vala',
+  'preferences/tv-settings-page.vala',
 
   'properties/platform-properties.vala',
   'properties/properties-dialog.vala',
@@ -354,6 +355,7 @@ highscore_sources = [
   'utils/widget-utils.vala',
 
   'video-filter/deinterlacing-mode.vala',
+  'video-filter/tv-signal.vala',
   'video-filter/video-filter.vala',
   'video-filter/video-filter-description.vala',
   'video-filter/video-filter-model.vala',
@@ -446,6 +448,7 @@ highscore_blueprints = [
   'preferences/preferences-general-page.blp',
   'preferences/preferences-input-page.blp',
   'preferences/preferences-video-page.blp',
+  'preferences/tv-settings-page.blp',
 
   'properties/properties-dialog.blp',
   'properties/properties-main-page.blp',

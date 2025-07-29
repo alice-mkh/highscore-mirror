@@ -195,6 +195,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private bool filter_changed;
     private bool prepare_filter_changed;
     private bool prepare_filter_recreated;
+    private bool tv_filter_changed;
 
     private bool blending_changed;
 
@@ -206,6 +207,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public DeinterlacingMode deinterlacing { get; set; }
     public bool color_correction { get; set; }
     public bool interframe_blending { get; set; }
+    public TVSignal tv_signal { get; set; }
+    public double tv_brightness { get; set; }
+    public double tv_contrast { get; set; }
+    public double tv_sharpness { get; set; }
+    public double tv_saturation { get; set; }
+    public double tv_tint { get; set; }
 
     public bool dmabuf_changed;
     private GLTexture? dmabuf_texture;
@@ -227,11 +234,23 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings.bind_property ("deinterlacing", this, "deinterlacing", SYNC_CREATE);
         settings.bind_property ("color-correction", this, "color-correction", SYNC_CREATE);
         settings.bind_property ("interframe-blending", this, "interframe-blending", SYNC_CREATE);
+        settings.bind_property ("tv-signal", this, "tv-signal", SYNC_CREATE);
+        settings.bind_property ("tv-brightness", this, "tv-brightness", SYNC_CREATE);
+        settings.bind_property ("tv-contrast", this, "tv-contrast", SYNC_CREATE);
+        settings.bind_property ("tv-sharpness", this, "tv-sharpness", SYNC_CREATE);
+        settings.bind_property ("tv-saturation", this, "tv-saturation", SYNC_CREATE);
+        settings.bind_property ("tv-tint", this, "tv-tint", SYNC_CREATE);
 
         notify["console-video-filter-name"].connect (update_filter);
         notify["handheld-video-filter-name"].connect (update_filter);
         notify["deinterlacing"].connect (queue_render);
         notify["color-correction"].connect (queue_render);
+        notify["tv-signal"].connect (update_tv_filter);
+        notify["tv-brightness"].connect (update_tv_filter);
+        notify["tv-contrast"].connect (update_tv_filter);
+        notify["tv-saturation"].connect (update_tv_filter);
+        notify["tv-sharpness"].connect (update_tv_filter);
+        notify["tv-tint"].connect (update_tv_filter);
         notify["interframe-blending"].connect (() => {
             blending_changed = true;
             queue_render ();
@@ -265,6 +284,16 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         queue_render ();
     }
 
+    private bool get_is_tv () {
+        if (screen_set == null)
+            return false;
+
+        if (filter_platform.get_category () != CONSOLE)
+            return false;
+
+        return VideoFilterUtils.is_tv_filter (console_video_filter_name);
+    }
+
     private bool get_is_crt () {
         if (screen_set == null)
             return false;
@@ -272,8 +301,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (filter_platform.get_category () != CONSOLE)
             return false;
 
-        return console_video_filter_name == "crt" ||
-               console_video_filter_name == "crt-composite";
+        return VideoFilterUtils.is_crt_filter (console_video_filter_name);
     }
 
     private string? get_effective_filter () {
@@ -299,14 +327,21 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         var desc = register.get_filter (name);
         if (desc == null) {
-            warning (
-                "No such filter: %s, using nearest instead", name
-            );
+            warning ("No such filter: %s, using nearest instead", name);
 
             return create_filter ("nearest");
         }
 
-        return new VideoFilter (desc);
+        HashTable<string, VideoFilterUniform>? settings = null;
+
+        if (get_is_tv ()) {
+            settings = VideoFilterUtils.create_tv_settings (
+                desc, tv_signal, tv_brightness, tv_contrast,
+                tv_saturation, tv_sharpness, tv_tint
+            );
+        }
+
+        return new VideoFilter (desc, settings);
     }
 
     private void update_filter () {
@@ -316,16 +351,24 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         var new_name = get_effective_filter () ?? "nearest";
 
-        if (current_name == new_name && video_filter != null)
+        bool tv_changed = get_is_tv () && tv_filter_changed;
+
+        if (current_name == new_name && video_filter != null && !tv_changed)
             return;
 
         video_filter = create_filter (new_name);
         filter_changed = true;
         prepare_filter_changed = true;
+        tv_filter_changed = false;
 
         update_history ();
 
         queue_render ();
+    }
+
+    private void update_tv_filter () {
+        tv_filter_changed = true;
+        update_filter ();
     }
 
     private void update_filter_platform () {

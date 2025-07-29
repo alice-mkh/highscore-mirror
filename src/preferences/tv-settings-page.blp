@@ -1,0 +1,101 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreTVSettingsPage: Adw.NavigationPage {
+  title: _("TV Settings");
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        visible: bind template.show_use_default;
+
+        Adw.SwitchRow {
+          title: _("Use Defaults");
+          active: bind template.use-defaults bidirectional;
+        }
+      }
+
+      Adw.PreferencesGroup {
+        sensitive: bind template.use-defaults inverted;
+
+        Adw.ComboRow signal_row {
+          title: _("Signal");
+          selected: bind template.signal-type bidirectional;
+        }
+      }
+
+      Adw.PreferencesGroup {
+        sensitive: bind template.use-defaults inverted;
+
+        $HighscoreSliderRow {
+          title: _("Brightness");
+          show-mark: true;
+          mark: 1;
+
+          adjustment: Gtk.Adjustment {
+            lower: 0;
+            upper: 2;
+            step-increment: 0.1;
+            value: bind template.brightness bidirectional;
+          };
+        }
+
+        $HighscoreSliderRow {
+          title: _("Contrast");
+          show-mark: true;
+          mark: 1;
+
+          adjustment: Gtk.Adjustment {
+            lower: 0;
+            upper: 2;
+            step-increment: 0.1;
+            value: bind template.contrast bidirectional;
+          };
+        }
+
+        $HighscoreSliderRow {
+          title: _("Sharpness");
+          show-mark: true;
+          mark: 1;
+
+          adjustment: Gtk.Adjustment {
+            lower: 0;
+            upper: 2;
+            step-increment: 0.1;
+            value: bind template.sharpness bidirectional;
+          };
+        }
+
+        $HighscoreSliderRow {
+          title: _("Color");
+          show-mark: true;
+          mark: 1;
+
+          adjustment: Gtk.Adjustment {
+            lower: 0;
+            upper: 2;
+            step-increment: 0.1;
+            value: bind template.saturation bidirectional;
+          };
+        }
+
+        $HighscoreSliderRow {
+          title: _("Tint");
+          show-mark: true;
+          mark: 0;
+          visible: bind template.enable-tint;
+
+          adjustment: Gtk.Adjustment {
+            lower: -30;
+            upper: 30;
+            step-increment: 3;
+            value: bind template.tint bidirectional;
+          };
+        }
+      }
+    };
+  };
+}

@@ -12,9 +12,15 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
     public bool interframe_blending { get; set; }
 
     [GtkChild]
+    private unowned Adw.NavigationView nav_view;
+    [GtkChild]
     private unowned Adw.ComboRow console_video_filter_row;
     [GtkChild]
     private unowned Adw.ComboRow handheld_video_filter_row;
+    [GtkChild]
+    private unowned Gtk.Button console_video_filter_settings;
+    [GtkChild]
+    private unowned Gtk.Button handheld_video_filter_settings;
     [GtkChild]
     private unowned Adw.ComboRow deinterlacing_row;
     [GtkChild]
@@ -92,7 +98,32 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
         );
         deinterlacing_row.selected = deinterlacing_model.find_position ((int) deinterlacing);
 
+        console_video_filter_settings.visible = VideoFilterUtils.is_tv_filter (console_video_filter);
+        handheld_video_filter_settings.visible = VideoFilterUtils.is_tv_filter (handheld_video_filter);
+
         var item = handheld_video_filter_row.selected_item as VideoFilterModel.Item;
         color_correction_group.visible = color_correction || !item.supports_color_correction;
+    }
+
+    private void show_settings_page (VideoFilterModel.Item item) {
+        bool is_tv = VideoFilterUtils.is_tv_filter (item.id);
+
+        assert (is_tv);
+
+        nav_view.push (new TVSettingsPage (settings, false));
+    }
+
+    [GtkCallback]
+    private void console_filter_settings_clicked_cb () {
+        var item = console_video_filter_row.selected_item as VideoFilterModel.Item;
+
+        show_settings_page (item);
+    }
+
+    [GtkCallback]
+    private void handheld_filter_settings_clicked_cb () {
+        var item = handheld_video_filter_row.selected_item as VideoFilterModel.Item;
+
+        show_settings_page (item);
     }
 }

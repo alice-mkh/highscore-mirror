@@ -21,7 +21,7 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
         toast_overlay.add_toast (toast);
     }
 
-    public void push_page (PropertiesPage page) {
+    public void push_page (Adw.NavigationPage page) {
         nav_view.push (page);
     }
 

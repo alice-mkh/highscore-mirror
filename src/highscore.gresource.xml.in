@@ -22,6 +22,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-general-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-input-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-video-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/video-filter-settings-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/ps-button-triangle-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/ps-button-square-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/ps-button-circle-symbolic.svg</file>
@@ -221,6 +222,7 @@
     <file preprocess="xml-stripblanks">preferences/preferences-general-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-input-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-video-page.ui</file>
+    <file preprocess="xml-stripblanks">preferences/tv-settings-page.ui</file>
     <file>preferences/preferences.css</file>
 
     <file>runner/screen/platform-default.glsl</file>

@@ -5,7 +5,15 @@
     <value nick="weave" value="1"/>
     <value nick="blend" value="2"/>
   </enum>
+
+  <enum id="app.drey.Highscore.tv-signal">
+    <value nick="composite" value="0"/>
+    <value nick="svideo" value="1"/>
+    <value nick="component" value="2"/>
+  </enum>
+
   <schema id="app.drey.Highscore" path="/app/drey/Highscore/">
+    <!-- General -->
     <key name="library-dir" type="s">
       <default>''</default>
     </key>
@@ -21,6 +29,8 @@
     <key name="autosave" type="b">
       <default>true</default>
     </key>
+
+    <!-- Video -->
     <key name="console-video-filter" type="s">
       <default>'antialiased'</default>
     </key>
@@ -39,6 +49,26 @@
     <key name="interframe-blending" type="b">
       <default>false</default>
     </key>
+    <key name="tv-signal" enum="app.drey.Highscore.tv-signal">
+      <default>'composite'</default>
+    </key>
+    <key name="tv-brightness" type="d">
+      <default>1.0</default>
+    </key>
+    <key name="tv-contrast" type="d">
+      <default>1.0</default>
+    </key>
+    <key name="tv-sharpness" type="d">
+      <default>1.0</default>
+    </key>
+    <key name="tv-saturation" type="d">
+      <default>1.0</default>
+    </key>
+    <key name="tv-tint" type="d">
+      <default>0.0</default>
+    </key>
+
+    <!-- Input -->
     <key name="touch-controls" type="b">
       <default>false</default>
     </key>

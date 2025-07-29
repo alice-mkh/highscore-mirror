@@ -13,7 +13,11 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     [GtkChild]
     private unowned Adw.ComboRow console_video_filter_row;
     [GtkChild]
+    private unowned Gtk.Button console_video_filter_settings;
+    [GtkChild]
     private unowned Adw.ComboRow handheld_video_filter_row;
+    [GtkChild]
+    private unowned Gtk.Button handheld_video_filter_settings;
     [GtkChild]
     private unowned Adw.ComboRow deinterlacing_row;
     [GtkChild]
@@ -137,6 +141,9 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             handheld_video_filter, filter_find_func
         );
 
+        console_video_filter_settings.visible = VideoFilterUtils.is_tv_filter (console_video_filter);
+        handheld_video_filter_settings.visible = VideoFilterUtils.is_tv_filter (handheld_video_filter);
+
         if (color_correction_rows != null) {
             bool supports_color_correction = false;
 
@@ -235,5 +242,37 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
                 game_settings.set_enum (key, enum_item.value);
             }
         });
+    }
+
+    private void show_settings_page (VideoFilterModel.Item item) {
+        bool is_tv = VideoFilterUtils.is_tv_filter (item.id);
+
+        assert (is_tv);
+
+        var page = new TVSettingsPage (game_settings.get_game_settings (), true);
+
+        push_page (page);
+    }
+
+    [GtkCallback]
+    private void console_filter_settings_clicked_cb () {
+        var item = console_video_filter_row.selected_item as PlaceholderModel.Item;
+        if (item.is_placeholder)
+            return;
+
+        var filter_item = item.object as VideoFilterModel.Item;
+
+        show_settings_page (filter_item);
+    }
+
+    [GtkCallback]
+    private void handheld_filter_settings_clicked_cb () {
+        var item = handheld_video_filter_row.selected_item as PlaceholderModel.Item;
+        if (item.is_placeholder)
+            return;
+
+        var filter_item = item.object as VideoFilterModel.Item;
+
+        show_settings_page (filter_item);
     }
 }

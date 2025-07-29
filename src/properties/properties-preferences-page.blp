@@ -62,6 +62,15 @@ template $HighscorePropertiesPreferencesPage: $HighscorePropertiesPage {
                   };
                 }
               };
+
+              Button console_video_filter_settings {
+                valign: center;
+                icon-name: "video-filter-settings-symbolic";
+                tooltip-text: _("Settings");
+                clicked => $console_filter_settings_clicked_cb();
+
+                styles [ "flat" ]
+              }
             }
 
             Adw.ComboRow deinterlacing_row {
@@ -110,6 +119,15 @@ template $HighscorePropertiesPreferencesPage: $HighscorePropertiesPage {
                   };
                 }
               };
+
+              Button handheld_video_filter_settings {
+                valign: center;
+                icon-name: "video-filter-settings-symbolic";
+                tooltip-text: _("Settings");
+                clicked => $handheld_filter_settings_clicked_cb();
+
+                styles [ "flat" ]
+              }
             }
 
             $HighscoreResetSwitchRow color_correction_row {

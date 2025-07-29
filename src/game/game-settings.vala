@@ -15,7 +15,8 @@ public class Highscore.GameSettings : Object {
 
     private enum SettingType {
         BOOLEAN,
-        ENUM
+        ENUM,
+        DOUBLE
     }
 
     private struct SettingData {
@@ -83,6 +84,64 @@ public class Highscore.GameSettings : Object {
         get { return get_boolean ("interframe-blending"); }
     }
 
+    private bool tv_defaults {
+        get { return game_settings.get_boolean ("tv-defaults"); }
+    }
+
+    public TVSignal tv_signal {
+        get {
+            if (local_console_video_filter != "" && !tv_defaults)
+                return (TVSignal) game_settings.get_enum ("tv-signal");
+
+            return (TVSignal) settings.get_enum ("tv-signal");
+        }
+    }
+
+    public double tv_brightness {
+        get {
+            if (local_console_video_filter != "" && !tv_defaults)
+                return game_settings.get_double ("tv-brightness");
+
+            return settings.get_double ("tv-brightness");
+        }
+    }
+
+    public double tv_contrast {
+        get {
+            if (local_console_video_filter != "" && !tv_defaults)
+                return game_settings.get_double ("tv-contrast");
+
+            return settings.get_double ("tv-contrast");
+        }
+    }
+
+    public double tv_sharpness {
+        get {
+            if (local_console_video_filter != "" && !tv_defaults)
+                return settings.get_double ("tv-sharpness");
+
+            return settings.get_double ("tv-sharpness");
+        }
+    }
+
+    public double tv_saturation {
+        get {
+            if (local_console_video_filter != "" && !tv_defaults)
+                return game_settings.get_double ("tv-saturation");
+
+            return settings.get_double ("tv-saturation");
+        }
+    }
+
+    public double tv_tint {
+        get {
+            if (local_console_video_filter != "" && !tv_defaults)
+                return game_settings.get_double ("tv-tint");
+
+            return settings.get_double ("tv-tint");
+        }
+    }
+
     public GameSettings (Game game) {
         Object (game: game);
     }
@@ -128,6 +187,17 @@ public class Highscore.GameSettings : Object {
         register_boolean_setting ("color-correction");
         register_boolean_setting ("interframe-blending");
 
+        register_enum_setting ("tv-signal");
+        register_double_setting ("tv-brightness");
+        register_double_setting ("tv-contrast");
+        register_double_setting ("tv-sharpness");
+        register_double_setting ("tv-saturation");
+        register_double_setting ("tv-tint");
+
+        setup_tv ();
+
+        notify["console-video-filter"].connect (update_tv);
+
         var color_correction_prefs = game.platform.get_color_correction_preferences_sorted ();
 
         foreach (var pref in color_correction_prefs) {
@@ -162,6 +232,17 @@ public class Highscore.GameSettings : Object {
         update_setting (key);
     }
 
+    private void register_double_setting (string key) {
+        assert (!(key in settings_data));
+
+        settings_data[key] = { false, DOUBLE };
+
+        settings.changed[key].connect (update_setting);
+        game_settings.changed[key].connect (update_setting);
+
+        update_setting (key);
+    }
+
     private void register_platform_enum_setting (string key) {
         assert (!(key in settings_data));
 
@@ -171,6 +252,20 @@ public class Highscore.GameSettings : Object {
         platform_game_settings.changed[key].connect (update_platform_setting);
 
         update_platform_setting (key);
+    }
+
+    private void setup_tv () {
+        game_settings.changed["tv-defaults"].connect (update_tv);
+        update_tv ();
+    }
+
+    private void update_tv () {
+        update_setting ("tv-signal");
+        update_setting ("tv-brightness");
+        update_setting ("tv-contrast");
+        update_setting ("tv-sharpness");
+        update_setting ("tv-saturation");
+        update_setting ("tv-tint");
     }
 
     private void update_setting (string key) {
@@ -207,7 +302,7 @@ public class Highscore.GameSettings : Object {
         return settings_data[key].platform ? platform_settings : settings;
     }
 
-    private inline Settings get_game_settings (string key) {
+    private inline Settings get_game_settings_for_key (string key) {
         return settings_data[key].platform ? platform_game_settings : game_settings;
     }
 
@@ -215,7 +310,7 @@ public class Highscore.GameSettings : Object {
         string key
     ) requires (key in settings_data && settings_data[key].type == BOOLEAN) {
         if (get_modified (key))
-            return get_game_settings (key).get_boolean (key);
+            return get_game_settings_for_key (key).get_boolean (key);
 
         return get_settings (key).get_boolean (key);
     }
@@ -224,14 +319,14 @@ public class Highscore.GameSettings : Object {
         string key,
         bool value
     ) requires (key in settings_data && settings_data[key].type == BOOLEAN) {
-        get_game_settings (key).set_boolean (key, value);
+        get_game_settings_for_key (key).set_boolean (key, value);
     }
 
     public int? get_enum_local (
         string key
     ) requires (key in settings_data && settings_data[key].type == ENUM) {
         if (get_modified (key))
-            return get_game_settings (key).get_enum (key);
+            return get_game_settings_for_key (key).get_enum (key);
 
         return null;
     }
@@ -247,18 +342,39 @@ public class Highscore.GameSettings : Object {
             return mode;
     }
 
+    public double get_double (
+        string key
+    ) requires (key in settings_data && settings_data[key].type == DOUBLE) {
+        if (get_modified (key))
+            return get_game_settings_for_key (key).get_double (key);
+
+        return get_settings (key).get_double (key);
+    }
+
+    public void set_double (
+        string key,
+        double value
+    ) requires (key in settings_data && settings_data[key].type == DOUBLE) {
+        get_game_settings_for_key (key).set_double (key, value);
+    }
+
     public void set_enum (
         string key,
         int value
     ) requires (key in settings_data && settings_data[key].type == ENUM) {
-        get_game_settings (key).set_enum (key, value);
+        get_game_settings_for_key (key).set_enum (key, value);
     }
 
     public bool get_modified (string key) requires (key in settings_data) {
-        return get_game_settings (key).get_user_value (key) != null;
+        return get_game_settings_for_key (key).get_user_value (key) != null;
     }
 
     public void reset (string key) requires (key in settings_data) {
-        get_game_settings (key).reset (key);
+        get_game_settings_for_key (key).reset (key);
+    }
+
+    public Settings get_game_settings () {
+        return game_settings;
     }
 }
+
