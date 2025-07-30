@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-07-27 16:58+0000\n"
-"PO-Revision-Date: 2025-07-27 21:31+0300\n"
+"POT-Creation-Date: 2025-07-29 21:22+0000\n"
+"PO-Revision-Date: 2025-07-30 22:03+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -964,7 +964,6 @@ msgid "Pointer"
 msgstr "Вказівник"
 
 #: src/input/gamepad/gamepad-mapping-view.blp:8
-#| msgid "Enable CRT"
 msgid "Enabled"
 msgstr "Увімкнено"
 
@@ -1207,7 +1206,8 @@ msgstr "_Скасувати"
 #: src/library/library-page.vala:905
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
-msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
+msgid_plural ""
+"<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з нещодавніх"
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
@@ -1358,6 +1358,7 @@ msgid "Switches"
 msgstr "Перемикачі"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
+#: src/preferences/tv-settings-page.blp:73
 msgid "Color"
 msgstr "Кольоровий"
 
@@ -2288,8 +2289,9 @@ msgid "General"
 msgstr "Загальні"
 
 #: src/preferences/preferences-dialog.blp:52
-#: src/properties/properties-preferences-page.vala:83
-#: src/properties/properties-preferences-page.vala:86
+#: src/preferences/preferences-video-page.blp:11
+#: src/properties/properties-preferences-page.vala:87
+#: src/properties/properties-preferences-page.vala:90
 msgid "Video"
 msgstr "Відео"
 
@@ -2408,51 +2410,91 @@ msgstr "Сенсорний зворотний відгук"
 msgid "Connected"
 msgstr "З'єднано"
 
-#: src/preferences/preferences-video-page.blp:15
+#: src/preferences/preferences-video-page.blp:20
 msgid "Console"
 msgstr "Консоль"
 
-#: src/preferences/preferences-video-page.blp:18
-#: src/preferences/preferences-video-page.blp:62
+#: src/preferences/preferences-video-page.blp:23
+#: src/preferences/preferences-video-page.blp:78
 #: src/properties/properties-preferences-page.blp:48
-#: src/properties/properties-preferences-page.blp:96
+#: src/properties/properties-preferences-page.blp:107
 msgid "Filter"
 msgstr "Фільтр"
 
-#: src/preferences/preferences-video-page.blp:35
-#: src/properties/properties-preferences-page.blp:68
+#: src/preferences/preferences-video-page.blp:41
+#: src/preferences/preferences-video-page.blp:96
+#: src/properties/properties-preferences-page.blp:69
+#: src/properties/properties-preferences-page.blp:128
+#| msgid "Testing %s"
+msgid "Settings"
+msgstr "Параметри"
+
+#: src/preferences/preferences-video-page.blp:51
+#: src/properties/properties-preferences-page.blp:79
 msgid "Deinterlacing"
 msgstr "Усування черезрядковості"
 
-#: src/preferences/preferences-video-page.blp:53
-#: src/properties/properties-preferences-page.blp:88
+#: src/preferences/preferences-video-page.blp:69
+#: src/properties/properties-preferences-page.blp:99
 msgid "Crop Overscan"
 msgstr "Обрізати поля"
 
-#: src/preferences/preferences-video-page.blp:59
+#: src/preferences/preferences-video-page.blp:75
 msgid "Handheld"
 msgstr "Кишеньковий пристрій"
 
-#: src/preferences/preferences-video-page.blp:79
-#: src/preferences/preferences-video-page.blp:86
-#: src/properties/properties-preferences-page.blp:116
+#: src/preferences/preferences-video-page.blp:106
+#: src/preferences/preferences-video-page.blp:113
+#: src/properties/properties-preferences-page.blp:138
 msgid "Color Correction"
 msgstr "Виправлення кольорів"
 
-#: src/preferences/preferences-video-page.blp:90
-#: src/properties/properties-preferences-page.blp:127
+#: src/preferences/preferences-video-page.blp:117
+#: src/properties/properties-preferences-page.blp:149
 msgid "Accessibility"
 msgstr "Доступність"
 
-#: src/preferences/preferences-video-page.blp:93
-#: src/properties/properties-preferences-page.blp:130
+#: src/preferences/preferences-video-page.blp:120
+#: src/properties/properties-preferences-page.blp:152
 msgid "_Blend Frames"
 msgstr "З_мішати кадри"
 
-#: src/preferences/preferences-video-page.blp:95
-#: src/properties/properties-preferences-page.blp:132
+#: src/preferences/preferences-video-page.blp:122
+#: src/properties/properties-preferences-page.blp:154
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Імітувати подвоєння зображення для зменшення блимання"
+
+#: src/preferences/tv-settings-page.blp:5
+#| msgid "Testing %s"
+msgid "TV Settings"
+msgstr "Параметри ТБ"
+
+#: src/preferences/tv-settings-page.blp:16
+#| msgid "Use Default"
+msgid "Use Defaults"
+msgstr "Типові значення"
+
+#: src/preferences/tv-settings-page.blp:25
+msgid "Signal"
+msgstr "Сигнал"
+
+#: src/preferences/tv-settings-page.blp:34
+msgid "Brightness"
+msgstr "Яскравість"
+
+#: src/preferences/tv-settings-page.blp:47
+#| msgid "_Controls"
+msgid "Contrast"
+msgstr "Контрастність"
+
+#: src/preferences/tv-settings-page.blp:60
+#| msgid "Sharp"
+msgid "Sharpness"
+msgstr "Різкість"
+
+#: src/preferences/tv-settings-page.blp:86
+msgid "Tint"
+msgstr "Зміна відтінку"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
@@ -2524,26 +2566,26 @@ msgstr "Не вдалося вилучити нетипову обкладинк
 msgid "Console Video"
 msgstr "Консольне відео"
 
-#: src/properties/properties-preferences-page.blp:93
+#: src/properties/properties-preferences-page.blp:104
 msgid "Handheld Video"
 msgstr "Відео кишенькового пристрою"
 
-#: src/properties/properties-preferences-page.blp:123
+#: src/properties/properties-preferences-page.blp:145
 msgid "Color Correction "
 msgstr "Виправлення кольорів "
 
-#: src/properties/properties-preferences-page.vala:45
+#: src/properties/properties-preferences-page.vala:49
 #, c-format
 msgid "Override preferences for %s"
 msgstr "Перевизначити налаштування для %s"
 
-#: src/properties/properties-preferences-page.vala:98
+#: src/properties/properties-preferences-page.vala:102
 msgid "Color Correction Mode"
 msgstr "Режим виправлення кольорів"
 
-#: src/properties/properties-preferences-page.vala:123
-#: src/properties/properties-preferences-page.vala:168
-#: src/properties/properties-preferences-page.vala:174
+#: src/properties/properties-preferences-page.vala:127
+#: src/properties/properties-preferences-page.vala:175
+#: src/properties/properties-preferences-page.vala:181
 msgid "Use Default"
 msgstr "Використати типові"
 
@@ -2682,6 +2724,19 @@ msgstr "Переплетення"
 msgid "Blend"
 msgstr "Накладення"
 
+#: src/video-filter/tv-signal.vala:38
+msgid "Composite"
+msgstr "Композитний"
+
+#: src/video-filter/tv-signal.vala:40
+msgid "S-Video"
+msgstr "S-відео"
+
+#: src/video-filter/tv-signal.vala:42
+#| msgid "Composite"
+msgid "Component"
+msgstr "Компонент"
+
 #: src/video-filter/video-filter-model.vala:40
 msgid "Anti-Aliased"
 msgstr "Згладжування"
@@ -2703,16 +2758,13 @@ msgid "LCD"
 msgstr "LCD"
 
 #: src/video-filter/video-filter-model.vala:49
-msgid "Composite"
-msgstr "Композитний"
+#| msgid "V"
+msgid "TV"
+msgstr "ТБ"
 
 #: src/video-filter/video-filter-model.vala:50
-msgid "CRT (Composite)"
-msgstr "CRT (композитний)"
-
-#: src/video-filter/video-filter-model.vala:51
-msgid "CRT (RGB)"
-msgstr "CRT (RGB)"
+msgid "TV (CRT)"
+msgstr "ТБ (ЕПТ)"
 
 #: src/welcome/welcome-dialog.blp:21
 msgid "Previous"
@@ -2861,6 +2913,12 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "CRT (Composite)"
+#~ msgstr "CRT (композитний)"
+
+#~ msgid "CRT (RGB)"
+#~ msgstr "CRT (RGB)"
 
 #~ msgid "NTSC / PAL (Composite)"
 #~ msgstr "NTSC / PAL (композитний)"
@@ -3363,9 +3421,6 @@ msgstr "Додано гру"
 #~ msgid "R_eset"
 #~ msgstr "С_кинути"
 
-#~ msgid "S-Video"
-#~ msgstr "S-відео"
-
 #~ msgid "Faithful"
 #~ msgstr "Faithful"
 
@@ -3443,9 +3498,6 @@ msgstr "Додано гру"
 
 #~ msgid "IV"
 #~ msgstr "IV"
-
-#~ msgid "V"
-#~ msgstr "V"
 
 #~ msgid "VI"
 #~ msgstr "VI"
@@ -3722,10 +3774,6 @@ msgstr "Додано гру"
 
 #~ msgid "Cancel"
 #~ msgstr "Скасувати"
-
-#, c-format
-#~ msgid "Testing %s"
-#~ msgstr "Тестування %s"
 
 #, c-format
 #~ msgid "Configuring %s"
