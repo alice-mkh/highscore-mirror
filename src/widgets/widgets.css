@@ -22,9 +22,11 @@ drop-overlay .overlay-status label {
 }
 
 row.slider {
-  padding: 3px;
-  padding-top: 16px;
-  padding-bottom: 12px;
+  padding: 12px 2px;
+}
+
+row.slider .title-box {
+  min-height: 20px;
 }
 
 row.slider .title,

@@ -13,36 +13,48 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
 
   child: Box {
     orientation: vertical;
+    vexpand: false;
 
-    Gtk.Label title {
-      label: bind template.title;
-      ellipsize: none;
-      lines: 0;
-      mnemonic-widget: template;
-      use-underline: bind template.use-underline;
-      wrap: true;
-      wrap-mode: word_char;
-      xalign: 0;
-      use-markup: bind template.use-markup;
+    Box {
+      orientation: vertical;
+      valign: center;
+      vexpand: true;
 
       styles [
-        "title",
+        "title-box",
       ]
-    }
 
-    Gtk.Label subtitle {
-      label: bind template.subtitle;
-      visible: bind $string_is_not_empty(template.subtitle) as <bool>;
-      ellipsize: none;
-      lines: 0;
-      wrap: true;
-      wrap-mode: word_char;
-      xalign: 0;
-      use-markup: bind template.use-markup;
+      Gtk.Label title {
+        label: bind template.title;
+        ellipsize: none;
+        lines: 0;
+        mnemonic-widget: template;
+        use-underline: bind template.use-underline;
+        wrap: true;
+        wrap-mode: word_char;
+        xalign: 0;
+        use-markup: bind template.use-markup;
+        vexpand: true;
 
-      styles [
-        "subtitle",
-      ]
+        styles [
+          "title",
+        ]
+      }
+
+      Gtk.Label subtitle {
+        label: bind template.subtitle;
+        visible: bind $string_is_not_empty(template.subtitle) as <bool>;
+        ellipsize: none;
+        lines: 0;
+        wrap: true;
+        wrap-mode: word_char;
+        xalign: 0;
+        use-markup: bind template.use-markup;
+
+        styles [
+          "subtitle",
+        ]
+      }
     }
 
     Gtk.Scale scale {
