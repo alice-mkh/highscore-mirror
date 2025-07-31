@@ -27,7 +27,8 @@ row.slider {
   padding-bottom: 12px;
 }
 
-row.slider .title {
+row.slider .title,
+row.slider .subtitle {
   margin-left: 12px;
   margin-right: 12px;
 }

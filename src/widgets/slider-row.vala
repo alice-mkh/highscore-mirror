@@ -2,6 +2,7 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/widgets/slider-row.ui")]
 public class Highscore.SliderRow : Adw.PreferencesRow {
+    public string subtitle { get; set; }
     public Gtk.Adjustment adjustment { get; set; }
     public bool show_mark { get; set; }
     public double mark { get; set; }
@@ -21,5 +22,10 @@ public class Highscore.SliderRow : Adw.PreferencesRow {
 
         if (show_mark)
             scale.add_mark (mark, BOTTOM, null);
+    }
+
+    [GtkCallback]
+    private bool string_is_not_empty (string? str) {
+        return str != null && str != "";
     }
 }

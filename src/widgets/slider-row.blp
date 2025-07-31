@@ -4,6 +4,7 @@ using Adw 1;
 template $HighscoreSliderRow: Adw.PreferencesRow {
   accessibility {
     labelled-by: title;
+    described-by: subtitle;
   }
 
   styles [
@@ -26,6 +27,21 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
 
       styles [
         "title",
+      ]
+    }
+
+    Gtk.Label subtitle {
+      label: bind template.subtitle;
+      visible: bind $string_is_not_empty(template.subtitle) as <bool>;
+      ellipsize: none;
+      lines: 0;
+      wrap: true;
+      wrap-mode: word_char;
+      xalign: 0;
+      use-markup: bind template.use-markup;
+
+      styles [
+        "subtitle",
       ]
     }
 
