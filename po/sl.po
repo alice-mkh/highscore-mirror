@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-07-29 02:58+0000\n"
-"PO-Revision-Date: 2025-07-29 10:51+0200\n"
+"POT-Creation-Date: 2025-08-01 06:42+0000\n"
+"PO-Revision-Date: 2025-08-01 12:35+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -2406,55 +2406,55 @@ msgstr "Haptična odzivnost"
 msgid "Connected"
 msgstr "Povezano"
 
-#: src/preferences/preferences-video-page.blp:19
+#: src/preferences/preferences-video-page.blp:20
 msgid "Console"
 msgstr "Konzola"
 
-#: src/preferences/preferences-video-page.blp:22
-#: src/preferences/preferences-video-page.blp:77
+#: src/preferences/preferences-video-page.blp:23
+#: src/preferences/preferences-video-page.blp:78
 #: src/properties/properties-preferences-page.blp:48
 #: src/properties/properties-preferences-page.blp:107
 msgid "Filter"
 msgstr "Filtriraj"
 
-#: src/preferences/preferences-video-page.blp:40
-#: src/preferences/preferences-video-page.blp:95
+#: src/preferences/preferences-video-page.blp:41
+#: src/preferences/preferences-video-page.blp:96
 #: src/properties/properties-preferences-page.blp:69
 #: src/properties/properties-preferences-page.blp:128
 msgid "Settings"
 msgstr "Nastavitve"
 
-#: src/preferences/preferences-video-page.blp:50
+#: src/preferences/preferences-video-page.blp:51
 #: src/properties/properties-preferences-page.blp:79
 msgid "Deinterlacing"
 msgstr "Razpletanje"
 
-#: src/preferences/preferences-video-page.blp:68
+#: src/preferences/preferences-video-page.blp:69
 #: src/properties/properties-preferences-page.blp:99
 msgid "Crop Overscan"
 msgstr "Obreži prekomerne vrstice"
 
-#: src/preferences/preferences-video-page.blp:74
+#: src/preferences/preferences-video-page.blp:75
 msgid "Handheld"
 msgstr "Iz roke"
 
-#: src/preferences/preferences-video-page.blp:105
-#: src/preferences/preferences-video-page.blp:112
+#: src/preferences/preferences-video-page.blp:106
+#: src/preferences/preferences-video-page.blp:113
 #: src/properties/properties-preferences-page.blp:138
 msgid "Color Correction"
 msgstr "Popravek barv"
 
-#: src/preferences/preferences-video-page.blp:116
+#: src/preferences/preferences-video-page.blp:117
 #: src/properties/properties-preferences-page.blp:149
 msgid "Accessibility"
 msgstr "Dostopnost"
 
-#: src/preferences/preferences-video-page.blp:119
+#: src/preferences/preferences-video-page.blp:120
 #: src/properties/properties-preferences-page.blp:152
 msgid "_Blend Frames"
 msgstr "_Zlivaj sličice"
 
-#: src/preferences/preferences-video-page.blp:121
+#: src/preferences/preferences-video-page.blp:122
 #: src/properties/properties-preferences-page.blp:154
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr ""
@@ -2488,6 +2488,10 @@ msgstr "Ostrina"
 #: src/preferences/tv-settings-page.blp:86
 msgid "Tint"
 msgstr "Obarvanost"
+
+#: src/preferences/tv-settings-page.blp:87
+msgid "Only applies to NTSC games"
+msgstr "Velja samo za igre NTSC"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
