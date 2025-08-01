@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-07-29 21:22+0000\n"
-"PO-Revision-Date: 2025-07-30 22:03+0300\n"
+"POT-Creation-Date: 2025-07-31 21:43+0000\n"
+"PO-Revision-Date: 2025-08-01 09:41+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -2425,7 +2425,6 @@ msgstr "Фільтр"
 #: src/preferences/preferences-video-page.blp:96
 #: src/properties/properties-preferences-page.blp:69
 #: src/properties/properties-preferences-page.blp:128
-#| msgid "Testing %s"
 msgid "Settings"
 msgstr "Параметри"
 
@@ -2465,12 +2464,10 @@ msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Імітувати подвоєння зображення для зменшення блимання"
 
 #: src/preferences/tv-settings-page.blp:5
-#| msgid "Testing %s"
 msgid "TV Settings"
 msgstr "Параметри ТБ"
 
 #: src/preferences/tv-settings-page.blp:16
-#| msgid "Use Default"
 msgid "Use Defaults"
 msgstr "Типові значення"
 
@@ -2483,18 +2480,20 @@ msgid "Brightness"
 msgstr "Яскравість"
 
 #: src/preferences/tv-settings-page.blp:47
-#| msgid "_Controls"
 msgid "Contrast"
 msgstr "Контрастність"
 
 #: src/preferences/tv-settings-page.blp:60
-#| msgid "Sharp"
 msgid "Sharpness"
 msgstr "Різкість"
 
 #: src/preferences/tv-settings-page.blp:86
 msgid "Tint"
 msgstr "Зміна відтінку"
+
+#: src/preferences/tv-settings-page.blp:87
+msgid "Only applies to NTSC games"
+msgstr "Стосується лише ігор NTSC"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
@@ -2733,7 +2732,6 @@ msgid "S-Video"
 msgstr "S-відео"
 
 #: src/video-filter/tv-signal.vala:42
-#| msgid "Composite"
 msgid "Component"
 msgstr "Компонент"
 
@@ -2758,7 +2756,6 @@ msgid "LCD"
 msgstr "LCD"
 
 #: src/video-filter/video-filter-model.vala:49
-#| msgid "V"
 msgid "TV"
 msgstr "ТБ"
 
