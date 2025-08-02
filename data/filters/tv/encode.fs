@@ -9,7 +9,7 @@ uniform float Saturation;
 
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
-#define SIGNAL_COMPONENT 2
+#define SIGNAL_RGB 2
 
 in vec2 originalTexCoord;
 
@@ -35,7 +35,7 @@ vec4 hs_main() {
   else
     yuv = getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
 
-  if (SignalType == SIGNAL_COMPONENT)
+  if (SignalType == SIGNAL_RGB)
     return vec4(yuv, 0.0);
 
   vec4 colorburst = texture(u_passOutputColorburst, originalTexCoord);

@@ -33,7 +33,8 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
       }
 
       Adw.PreferencesGroup {
-        sensitive: bind template.use-defaults inverted;
+        sensitive: bind template.is-rgb inverted;
+        visible: bind template.is-rgb inverted;
 
         $HighscoreSliderRow {
           title: _("Brightness");
@@ -92,13 +93,32 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
           subtitle: _("Only applies to NTSC games");
           show-mark: true;
           mark: 0;
-          visible: bind template.enable-tint;
 
           adjustment: Gtk.Adjustment {
             lower: -30;
             upper: 30;
             step-increment: 3;
             value: bind template.tint bidirectional;
+          };
+        }
+      }
+
+      Adw.PreferencesGroup {
+        visible: bind template.is-rgb;
+
+        Adw.PreferencesRow {
+          height-request: 54;
+          activatable: false;
+
+          child: Label {
+            label: _("Unavailable when using RGB");
+            justify: center;
+            wrap: true;
+            wrap-mode: word_char;
+
+            styles [
+              "dimmed",
+            ]
           };
         }
       }

@@ -16,7 +16,7 @@ Uniform Padding=1.0
 Uniform=SignalType
 Type=enum
 Default=composite
-Values=composite;svideo;component;
+Values=composite;svideo;rgb;
 
 [Setting brightness]
 Uniform=Brightness

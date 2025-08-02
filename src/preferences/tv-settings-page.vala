@@ -12,7 +12,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     public double saturation { get; set; }
     public double tint { get; set; }
 
-    public bool enable_tint { get; private set; }
+    public bool is_rgb { get; private set; }
     public bool use_defaults { get; set; }
 
     public TVSettingsPage (Settings settings, bool show_use_default) {
@@ -37,7 +37,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     }
 
     private void update () {
-        enable_tint = signal_type < TVSignal.COMPONENT;
+        is_rgb = signal_type == TVSignal.RGB;
     }
 
     [GtkCallback]

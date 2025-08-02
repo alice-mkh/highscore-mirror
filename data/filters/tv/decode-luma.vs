@@ -11,7 +11,7 @@ uniform float Sharpness;
 
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
-#define SIGNAL_COMPONENT 2
+#define SIGNAL_RGB 2
 
 #define KERNEL_SIZE 16
 #define LUMA_CUTOFF 0.2
@@ -27,8 +27,8 @@ float blackman(int i) {
 }
 
 // Sinc with rolloff (dsf)
-float luma_tap(int i, float resolution) {
-  float rolloff = 1.0 + (Sharpness - 1.0) * 0.032;
+float luma_tap(int i, float resolution, float sharpness) {
+  float rolloff = 1.0 + (sharpness - 1.0) * 0.032;
   float maxh = float(KERNEL_SIZE * 2);
   float pow_a_n = pow(rolloff, maxh);
   /* quadratic mapping to reduce negative (blurring) range */
@@ -56,7 +56,7 @@ float luma_tap(int i, float resolution) {
 }
 
 void hs_main() {
-  float res;
+  float res, sharpness = Sharpness;
 
   if (SignalType == SIGNAL_COMPOSITE) {
     res = 0.15;
@@ -64,12 +64,13 @@ void hs_main() {
     res = 0.3;
   } else {
     res = 0.7;
+    sharpness = 1.0;
   }
 
   float sum = 0.0;
 
   for (int i = 0; i <= KERNEL_SIZE; i++) {
-    lumaFilter[i] = luma_tap(i, res);
+    lumaFilter[i] = luma_tap(i, res, sharpness);
     sum += lumaFilter[i];
   }
 

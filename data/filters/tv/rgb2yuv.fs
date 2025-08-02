@@ -7,7 +7,7 @@ uniform int SignalType;
 
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
-#define SIGNAL_COMPONENT 2
+#define SIGNAL_RGB 2
 
 #define PI 3.14159265
 
@@ -31,27 +31,34 @@ vec3 rotate_hue(vec3 yuv, float angle) {
   return yuv * rotate_mat;
 }
 
-vec3 get_yuv(vec2 uv) {
+vec3 get_rgb(vec2 uv) {
   vec3 rgb = texture(u_source, uv).rgb;
 
   if (u_platform == PLATFORM_MEGA_DRIVE)
     rgb *= 255.0 / 239.0;
 
-  vec3 yuv = rgb2yiq(rgb);
+  return rgb;
+}
 
-  if (u_region == REGION_PAL || SignalType == SIGNAL_COMPONENT)
+vec3 get_yuv(vec2 uv) {
+  vec3 yuv = rgb2yiq(get_rgb(uv));
+
+  if (u_region == REGION_PAL)
     yuv = rotate_hue(yuv, 33.0 * PI / 180.0);
 
   return yuv;
 }
 
 vec4 hs_main() {
+  if (SignalType == SIGNAL_RGB)
+    return vec4(get_rgb(v_texCoord), 0.0);
+
   vec3 col = get_yuv(v_texCoord);
 
   // Atari 7800's 320 mode is weird and it still outputs 160 pixels, but can
   // toggle luma in the middle. If one half of the pixel is black, we still need
   // to have the same chroma as in the other pixel for it
-  if (u_platform == PLATFORM_ATARI_7800 && SignalType <= SIGNAL_SVIDEO) {
+  if (u_platform == PLATFORM_ATARI_7800) {
     float column1 = floor(v_texCoord.x * u_sourceSize.x / 2.0) * 2.0 + 0.5;
     float column2 = column1 + 1.0;
 

@@ -7,7 +7,7 @@ uniform int SignalType;
 
 #define SIGNAL_COMPOSITE 0
 #define SIGNAL_SVIDEO 1
-#define SIGNAL_COMPONENT 2
+#define SIGNAL_RGB 2
 
 #define KERNEL_SIZE 16
 
@@ -45,7 +45,7 @@ vec4 hs_main() {
     vec3 tex = texture(u_source, v_texCoord + offset).xyz +
                texture(u_source, v_texCoord - offset).xyz;
 
-    if (SignalType == SIGNAL_COMPONENT)
+    if (SignalType == SIGNAL_RGB)
       signal += tex * filter;
     else
       signal.x += tex.x * filter;
@@ -56,7 +56,7 @@ vec4 hs_main() {
   vec4 tex = texture(u_source, v_texCoord);
   float filter = lumaFilter[KERNEL_SIZE];
 
-  if (SignalType == SIGNAL_COMPONENT)
+  if (SignalType == SIGNAL_RGB)
     signal += tex.xyz * filter;
   else
     signal.x += tex.x * filter;
@@ -67,7 +67,7 @@ vec4 hs_main() {
 
   vec3 yuv;
 
-  if (SignalType == SIGNAL_COMPONENT)
+  if (SignalType == SIGNAL_RGB)
     yuv = signal;
   else
     yuv = vec3(signal.x, tex.yz);
