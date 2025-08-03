@@ -24,6 +24,7 @@ bool reduceArtifacting() {
          u_platform == PLATFORM_SUPER_NES ||
          u_platform == PLATFORM_MEGA_DRIVE ||
          u_platform == PLATFORM_MEGA_DRIVE_32X ||
+         u_platform == PLATFORM_PC_ENGINE ||
          u_platform == PLATFORM_SEGA_SATURN;
 }
 
