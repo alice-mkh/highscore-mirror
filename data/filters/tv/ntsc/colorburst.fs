@@ -50,7 +50,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
       chroma_phase = 0.0;
     } else {
       px_per_cycle = 8.0 / 12.0;
-      chroma_phase = -PI / 6.0;
+      chroma_phase = -PI / 3.0;
     }
   }
 
