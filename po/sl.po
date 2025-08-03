@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-08-01 06:42+0000\n"
-"PO-Revision-Date: 2025-08-01 12:35+0200\n"
+"POT-Creation-Date: 2025-08-03 02:35+0000\n"
+"PO-Revision-Date: 2025-08-03 16:55+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -1354,7 +1354,7 @@ msgid "Switches"
 msgstr "Stikala"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/tv-settings-page.blp:73
+#: src/preferences/tv-settings-page.blp:79
 msgid "Color"
 msgstr "Barva"
 
@@ -2473,25 +2473,29 @@ msgstr "Uporabi privzete nastavitve"
 msgid "Signal"
 msgstr "Signal"
 
-#: src/preferences/tv-settings-page.blp:34
+#: src/preferences/tv-settings-page.blp:40
 msgid "Brightness"
 msgstr "Svetlost"
 
-#: src/preferences/tv-settings-page.blp:47
+#: src/preferences/tv-settings-page.blp:53
 msgid "Contrast"
 msgstr "Kontrast"
 
-#: src/preferences/tv-settings-page.blp:60
+#: src/preferences/tv-settings-page.blp:66
 msgid "Sharpness"
 msgstr "Ostrina"
 
-#: src/preferences/tv-settings-page.blp:86
+#: src/preferences/tv-settings-page.blp:92
 msgid "Tint"
 msgstr "Obarvanost"
 
-#: src/preferences/tv-settings-page.blp:87
+#: src/preferences/tv-settings-page.blp:93
 msgid "Only applies to NTSC games"
 msgstr "Velja samo za igre NTSC"
+
+#: src/preferences/tv-settings-page.blp:114
+msgid "Unavailable when using RGB"
+msgstr "Ni na voljo pri uporabi RGB"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
@@ -2730,8 +2734,8 @@ msgid "S-Video"
 msgstr "S-video"
 
 #: src/video-filter/tv-signal.vala:42
-msgid "Component"
-msgstr "Komponentni"
+msgid "RGB"
+msgstr "RGB"
 
 #: src/video-filter/video-filter-model.vala:40
 msgid "Anti-Aliased"
