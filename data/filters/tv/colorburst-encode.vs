@@ -1,7 +1,7 @@
 out vec2 originalTexCoord;
 
 float getScale(float baseWidth) {
-  return 1280.0 / baseWidth; // 4 for 320px or 5 for 256px
+  return ceil(1280.0 / baseWidth / 2.0) * 2.0; // 4 for 320px or 6 for 256px
 }
 
 void hs_main() {

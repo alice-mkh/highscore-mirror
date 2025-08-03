@@ -68,8 +68,8 @@ Fragment=rgb2yuv.fs
 
 [Pass 2]
 Name=Colorburst
-# max((256 + 14 * 2) * 5, (320 + 14 * 2) * 4)
-Width=1420px
+# max((256 + 14 * 2) * 6, (320 + 14 * 2) * 4)
+Width=1704px
 Height=100%
 Format=rgba16f
 Vertex=colorburst-encode.vs
