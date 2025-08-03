@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-07-31 21:43+0000\n"
-"PO-Revision-Date: 2025-08-01 09:41+0300\n"
+"POT-Creation-Date: 2025-08-03 16:53+0000\n"
+"PO-Revision-Date: 2025-08-03 20:52+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -1358,7 +1358,7 @@ msgid "Switches"
 msgstr "Перемикачі"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/tv-settings-page.blp:73
+#: src/preferences/tv-settings-page.blp:79
 msgid "Color"
 msgstr "Кольоровий"
 
@@ -2475,25 +2475,29 @@ msgstr "Типові значення"
 msgid "Signal"
 msgstr "Сигнал"
 
-#: src/preferences/tv-settings-page.blp:34
+#: src/preferences/tv-settings-page.blp:40
 msgid "Brightness"
 msgstr "Яскравість"
 
-#: src/preferences/tv-settings-page.blp:47
+#: src/preferences/tv-settings-page.blp:53
 msgid "Contrast"
 msgstr "Контрастність"
 
-#: src/preferences/tv-settings-page.blp:60
+#: src/preferences/tv-settings-page.blp:66
 msgid "Sharpness"
 msgstr "Різкість"
 
-#: src/preferences/tv-settings-page.blp:86
+#: src/preferences/tv-settings-page.blp:92
 msgid "Tint"
 msgstr "Зміна відтінку"
 
-#: src/preferences/tv-settings-page.blp:87
+#: src/preferences/tv-settings-page.blp:93
 msgid "Only applies to NTSC games"
 msgstr "Стосується лише ігор NTSC"
+
+#: src/preferences/tv-settings-page.blp:114
+msgid "Unavailable when using RGB"
+msgstr "Недоступне, якщо використано RGB"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
@@ -2732,8 +2736,9 @@ msgid "S-Video"
 msgstr "S-відео"
 
 #: src/video-filter/tv-signal.vala:42
-msgid "Component"
-msgstr "Компонент"
+#| msgid "RB"
+msgid "RGB"
+msgstr "RGB"
 
 #: src/video-filter/video-filter-model.vala:40
 msgid "Anti-Aliased"
@@ -2910,6 +2915,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Component"
+#~ msgstr "Компонент"
 
 #~ msgid "CRT (Composite)"
 #~ msgstr "CRT (композитний)"
