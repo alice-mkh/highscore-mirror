@@ -10,7 +10,7 @@ Overscan=keep
 DeinterlaceAfter=Finalize
 Passes=8
 
-Uniform Padding=1.0
+Uniform Padding=0.5
 
 [Setting signal]
 Uniform=SignalType

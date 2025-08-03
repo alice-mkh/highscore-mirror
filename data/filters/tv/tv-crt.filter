@@ -10,8 +10,8 @@ Overscan=keep
 Deinterlace=false
 Passes=9
 
-# Composite uniforms
-Uniform Padding=1.0
+# NTSC uniforms
+Uniform Padding=0.5
 
 # CRT uniforms
 Uniform ScanlineWeight=0.3
