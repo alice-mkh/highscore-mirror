@@ -63,7 +63,7 @@ void hs_main() {
   } else if (SignalType == SIGNAL_SVIDEO) {
     res = 0.3;
   } else {
-    res = 0.7;
+    res = 0.8;
     sharpness = 1.0;
   }
 
