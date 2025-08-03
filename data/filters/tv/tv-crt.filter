@@ -89,7 +89,7 @@ Width=100%
 Height=100%
 Filter=nearest
 Format=rgba16f
-Fragment=rgb2yuv.fs
+Fragment=ntsc/rgb2yuv.fs
 
 [Pass 2]
 Name=Colorburst
@@ -97,43 +97,43 @@ Name=Colorburst
 Width=1704px
 Height=100%
 Format=rgba16f
-Vertex=colorburst-encode.vs
-Fragment=colorburst.fs
+Vertex=ntsc/colorburst-encode.vs
+Fragment=ntsc/colorburst.fs
 
 [Pass 3]
 Width=100%
 Height=100%
 Format=rgba16f
-Vertex=colorburst-encode.vs
-Fragment=encode.fs
+Vertex=ntsc/colorburst-encode.vs
+Fragment=ntsc/encode.fs
 
 [Pass 4]
 Width=100%
 Height=100%
 Filter=nearest
 Format=rgba16f
-Vertex=decode-chroma.vs
-Fragment=decode-chroma.fs
+Vertex=ntsc/decode-chroma.vs
+Fragment=ntsc/decode-chroma.fs
 
 [Pass 5]
 Width=100%
 Height=100%
 Filter=nearest
 Format=rgba16f
-Fragment=filter.fs
+Fragment=ntsc/filter.fs
 
 [Pass 6]
 Width=50%
 Height=100%
 Format=rgba16f
-Vertex=decode-luma.vs
-Fragment=decode-luma.fs
+Vertex=ntsc/decode-luma.vs
+Fragment=ntsc/decode-luma.fs
 
 [Pass 7]
 Name=Finalize
 Height=100%
-Vertex=finalize.vs
-Fragment=finalize.fs
+Vertex=ntsc/finalize.vs
+Fragment=ntsc/finalize.fs
 
 [Pass 8]
 Width=100%
@@ -142,7 +142,7 @@ Filter=nearest
 Fragment=../shared/blank-overscan/blank-overscan.fs
 
 [Pass 9]
-Vertex=../crt-cyclon/crt-cyclon.vs
-Fragment=../crt-cyclon/crt-cyclon.fs
+Vertex=crt-cyclon/crt-cyclon.vs
+Fragment=crt-cyclon/crt-cyclon.fs
 Uniform Saturation=1.0
 Uniform Brightness=1.0
