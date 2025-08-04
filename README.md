@@ -20,15 +20,26 @@ in the `tools` directory:
 - [`remove-nightly.sh`](tools/remove-nightly.sh) - delete the app and the
   remote
 
+CI builds requires nightly GNOME platform. As such, the `gnome-nightly` remote
+must be present. If it's not, follow instructions at https://nightly.gnome.org/
+
 All of the scripts can take `--user` or `--system` (or `-u` or `-s`)
 parameters and pass them to `flatpak`.
 
-For example, to install the app as user, run:
+For example, to install the app as system, run:
 
 ```bash
+flatpak remote-add --if-not-exists gnome-nightly https://nightly.gnome.org/gnome-nightly.flatpakrepo
 git clone https://gitlab.gnome.org/World/highscore.git
 cd highscore/tools
-./install-nightly.sh --user
+./install-nightly.sh --system
+```
+
+To update it, run:
+
+```bash
+cd highscore/tools
+./update-nightly.sh --system
 ```
 
 Note: the scripts only work on x86_64 and aarch64 machines, and require `curl`
