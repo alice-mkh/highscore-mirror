@@ -1,10 +1,15 @@
+uniform int SignalType;
 uniform float Tint;
+
+#define SIGNAL_COMPOSITE 0
+#define SIGNAL_SVIDEO 1
+#define SIGNAL_RGB 2
 
 #define PI 3.14159265
 
 in vec2 originalTexCoord;
 
-float get_mod_phase(vec2 uv, vec3 yuv) {
+float getColorburstPhase(vec2 uv, vec3 yuv) {
   vec2 pix_no = uv * u_originalSize.xy;
   float width = u_originalSize.x - u_overscan.x - u_overscan.z;
   float phase = float(u_colorburstPhase);
@@ -100,7 +105,7 @@ float get_mod_phase(vec2 uv, vec3 yuv) {
   return chroma_phase + pix_no.x * px_per_cycle * 2.0 * PI;
 }
 
-float alternate_phase(vec2 uv, float vPhase) {
+float getVSign(vec2 uv) {
   float y = uv.y * u_originalSize.y;
   float phase = float(u_colorburstPhase);
   float line = y;
@@ -111,27 +116,45 @@ float alternate_phase(vec2 uv, float vPhase) {
 
   line = floor(line + 0.25);
 
-  return vPhase + PI * mod(line + phase, 2.0);
+  if (mod(line + phase, 2.0) > 0.5)
+    return -1.0;
+
+  return 1.0;
+}
+
+float getDifferentialPhaseDistortion(float luma) {
+  if (u_region == REGION_PAL)
+    return luma * PI / 3.0;
+
+  return 0.0;
 }
 
 vec4 hs_main() {
+  if (SignalType == SIGNAL_RGB)
+    return vec4(0.0);
+
   vec3 yuv = texture(u_source, v_texCoord).xyz;
 
-  float mod_phase, mod_phase2;
-  mod_phase = mod_phase2 = get_mod_phase(v_texCoord, yuv);
+  float phase, phaseDec;
+  phase = phaseDec = getColorburstPhase(v_texCoord, yuv);
 
+  phase += getDifferentialPhaseDistortion(yuv.x);
+
+  float vSign;
   if (u_region == REGION_PAL)
-    mod_phase2 = alternate_phase(v_texCoord, mod_phase);
+    vSign = getVSign(v_texCoord);
+  else
+    vSign = 1.0;
 
-  vec2 encodeChromaMod = vec2(cos(mod_phase), sin(mod_phase2));
+  vec2 encodeChromaMod = vec2(cos(phase), sin(phase * vSign));
   vec2 decodeChromaMod;
 
   if (u_region == REGION_NTSC) {
     float tint = Tint * PI / 180.0;
 
-    decodeChromaMod = vec2(cos(mod_phase + tint), sin(mod_phase2 + tint));
+    decodeChromaMod = vec2(cos(phaseDec + tint), sin(phaseDec * vSign + tint));
   } else {
-    decodeChromaMod = encodeChromaMod;
+    decodeChromaMod = vec2(cos(phaseDec), sin(phaseDec * vSign));
   }
 
   return vec4(encodeChromaMod, decodeChromaMod);
