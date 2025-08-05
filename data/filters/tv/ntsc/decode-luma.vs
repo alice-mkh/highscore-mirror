@@ -56,7 +56,7 @@ float luma_tap(int i, float resolution, float sharpness) {
 }
 
 void hs_main() {
-  float res = (SignalType == SIGNAL_COMPOSITE && u_colorburstPhase >= 0) ? 0.15 : 0.7;
+  float res = SignalType == SIGNAL_COMPOSITE ? 0.15 : 0.7;
   float sharpness = (SignalType == SIGNAL_RGB) ? 1.0 : Sharpness;
   float sum = 0.0;
 
