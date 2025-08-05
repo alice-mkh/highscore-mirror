@@ -130,7 +130,7 @@ float getDifferentialPhaseDistortion(float luma) {
 }
 
 vec4 hs_main() {
-  if (SignalType == SIGNAL_RGB)
+  if (SignalType == SIGNAL_RGB || u_colorburstPhase < 0)
     return vec4(0.0);
 
   vec3 yuv = texture(u_source, v_texCoord).xyz;
