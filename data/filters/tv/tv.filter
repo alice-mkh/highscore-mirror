@@ -58,6 +58,10 @@ Minimum=-180.0
 Maximum=180.0
 Increment=18.0
 
+[Texture PCELut]
+Path=ntsc/pce-lut.png
+Filter=nearest
+
 [Pass 1]
 Name=YUV
 Width=100%
