@@ -69,6 +69,11 @@ Sources=https://example.org;
 # and the filter is expected to apply it itself.
 # ColorCorrection=true
 
+# Whether to handle grayscale for console games when they don't have a
+# colorburst. If not, the filter is supposed to handle it itself, via the
+# u_colorburstPhase uniform.
+# Grayscale=true
+
 # Number of shader passes. Add a [Pass N] group for each of them, see [Pass 1] below for an example
 # If not present, assume 1 pass
 # Passes=1

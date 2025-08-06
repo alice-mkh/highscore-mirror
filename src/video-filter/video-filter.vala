@@ -69,6 +69,10 @@ public class Highscore.VideoFilter : Object {
         get { return description.color_correction; }
     }
 
+    public bool grayscale {
+        get { return description.grayscale; }
+    }
+
     private class ScreenData {
         public GLFramebuffer framebuffer;
         public GLFramebuffer[] history;

@@ -33,6 +33,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 aspect_ratio = snapshot.aspect_ratio;
                 flipped = snapshot.flipped;
                 overscan = snapshot.overscan;
+                colorburst_phase = snapshot.colorburst_phase;
 
                 try {
                     current_frame = snapshot.get_screenshot ();
@@ -101,6 +102,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     private double aspect_ratio;
     private bool flipped;
     private Hs.Border overscan;
+    private int colorburst_phase;
 
     private bool context_recreated;
 
@@ -304,6 +306,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 platform_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
 
                 platform_shader.set_uniform_bool ("u_correctColors", false);
+
+                platform_shader.set_uniform_bool (
+                    "u_grayscale", colorburst_phase < 0
+                );
             } else /* HANDHELD */ {
                 platform_shader.set_uniform_bool ("u_interlaced", false);
                 platform_shader.set_uniform_vec4 ("u_overscan", Graphene.Vec4.zero ());
@@ -319,6 +325,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 platform_shader.set_uniform_bool (
                     "u_correctColors", color_correction || !filter_color_correction
                 );
+
+                platform_shader.set_uniform_bool ("u_grayscale", false);
             }
 
             platform_shader.set_uniform_int ("u_overscanMode", (int) VideoFilterOverscanMode.CLAMP);

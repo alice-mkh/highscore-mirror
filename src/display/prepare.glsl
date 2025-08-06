@@ -62,6 +62,7 @@ uniform vec4 u_overscan;
 
 uniform bool u_interlaced;
 uniform bool u_correctColors;
+uniform bool u_grayscale;
 
 #define OVERSCAN_KEEP 0
 #define OVERSCAN_BLANK 1
@@ -100,6 +101,12 @@ vec4 get_texel(vec2 uv, int field) {
 
   // Platform filter output
   vec3 color = hs_main(uv / u_sourceSize).rgb;
+
+  if (u_grayscale) {
+    float luma = 0.2989 * color.r + 0.587 * color.g + 0.114 * color.b;
+
+    return vec4(vec3(luma), 1.0);
+  }
 
   return vec4(color, 1.0);
 }

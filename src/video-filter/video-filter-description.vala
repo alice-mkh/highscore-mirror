@@ -54,6 +54,7 @@ public class Highscore.VideoFilterDescription : Object {
     public VideoFilterOverscanMode overscan_mode { get; private set; }
     public bool deinterlace { get; private set; }
     public bool color_correction { get; private set; }
+    public bool grayscale { get; private set; }
 
     private Pass[] passes;
     private Texture[] textures;
@@ -235,6 +236,11 @@ public class Highscore.VideoFilterDescription : Object {
                 color_correction = keyfile.get_boolean ("Metadata", "ColorCorrection");
             else
                 color_correction = true;
+
+            if (keyfile.has_key ("Metadata", "Grayscale"))
+                grayscale = keyfile.get_boolean ("Metadata", "Grayscale");
+            else
+                grayscale = true;
 
             uniforms = try_parse_uniforms (keyfile, "Metadata", -1);
 

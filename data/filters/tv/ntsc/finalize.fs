@@ -52,7 +52,7 @@ vec4 hs_main() {
   rgb = clamp(rgb, 0.0, 1.0);
 
   // We already corrected gamma when applying the LUT
-  if (u_platform == PLATFORM_PC_ENGINE && SignalType != SIGNAL_RGB && u_colorburstPhase >= 0)
+  if (u_platform == PLATFORM_PC_ENGINE && SignalType != SIGNAL_RGB)
     return vec4(rgb, 0.0);
 
   rgb = pow(rgb, vec3(2.4 / 2.2));
