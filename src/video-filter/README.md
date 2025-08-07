@@ -74,8 +74,8 @@ Sources=https://example.org;
 # u_colorburstPhase uniform.
 # Grayscale=true
 
-# Number of shader passes. Add a [Pass N] group for each of them, see [Pass 1] below for an example
-# If not present, assume 1 pass
+# Number of shader passes. Add a [Pass N] group for each of them, see [Pass 1]
+# below for an example. If not present, assume 1 pass
 # Passes=1
 
 # Keys that start from "Uniform" define uniforms, defined to all passes at once
@@ -201,7 +201,7 @@ Values=composite;svideo;component;
 These uniforms are always available both from the vertex and fragment shader.
 
 ```glsl
-// All of the following vectors contain the following values:
+// All of the vec4 u_*Size uniforms contain the following values:
 // width, height, 1.0 / width, 1.0 / height
 
 // Original texture
@@ -213,25 +213,28 @@ uniform vec4 u_originalSize;
 uniform sampler2D u_source;
 uniform vec4 u_sourceSize;
 
+// Output size for this pass
+uniform vec4 u_outputSize;
+
+// Final viewport size after the last pass
+uniform vec4 u_viewportSize;
+
 // Output from the previous passes can be accessed by their name. For example,
 // if a pass is called Example, the texture is u_passOutputExample and the size
-// is u_passOutputExampleSize.
+// is u_passOutputExampleSize
 uniform sampler2D u_passOutputNAME;
 uniform vec4 u_passOutputNAMESize;
 
-// History of the original texture. u_history1 corresponds to the previous frame,
-// u_history2 to the one before that and so on. The number of available frames
-// is determined by the HistoryFrames value in the metadata
+// Frame history. u_history1 corresponds to the previous frame, u_history2 to
+// the one before that and so on. The number of available frames is determined
+// by the HistoryFrames value in the metadata
 uniform sampler2D u_historyN;
 uniform vec4 u_historyNSize;
 
 // External textures, accessed by the name. For example, [Texture Example]
-// corresponds to u_textureExample and u_textureExampleSize.
+// corresponds to u_textureExample and u_textureExampleSize
 uniform sampler2D u_textureNAME;
 uniform vec4 u_textureNAMESize;
-
-uniform vec4 u_outputSize; // Output size for this pass
-uniform vec4 u_viewportSize; // Final viewport size after the last pass
 
 // A number that is incremented every frame until it reaches `Modulo`,
 // then resets to 0
@@ -244,10 +247,11 @@ uniform float u_aspectRatio;
 uniform float u_rotationAngle;
 
 // Overscan area size in pixels, in the following order: left, top, right, bottom
+// Available even when overscan is not being cropped
 uniform vec4 u_overscan;
 
-// Whether to crop overscan
-uniform bool cropOverscan;
+// Whether the "Crop Overscan" preference is on
+uniform bool u_cropOverscan;
 
 // Whether the output is interlaced
 uniform bool u_interlaced;
@@ -261,7 +265,8 @@ uniform int u_dominantField;
 // Colorburst phase for the current frame; will vary between 0-1 for platforms
 // like PlayStation, and between 0-2 for platforms like NES.
 // Will be set to 0 for systems that never alternate phase, or don't use
-// colorbursts
+// colorbursts; or -1 when colorburst is disabled (so the output is in grayscale)
+// Filters that wish to handle colorburst will likely want to set Grayscale=false
 uniform int u_colorburstPhase;
 
 // Scale factor of the viewport - e.g. 1.0 on LoDPI systems and 2.0 on HiDPI
@@ -283,7 +288,6 @@ uniform int u_platform;
 
 // Current region. Possible values: REGION_NTSC, REGION_PAL, REGION_UNKNOWN
 uniform int u_region;
-
 ```
 
 # Vertex shader
