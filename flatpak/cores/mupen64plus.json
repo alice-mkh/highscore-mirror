@@ -87,10 +87,6 @@
                 },
                 {
                     "type" : "patch",
-                    "path" : "gliden64-framebuffer-fix.patch"
-                },
-                {
-                    "type" : "patch",
                     "path" : "gliden64-resize-fix.patch"
                 }
             ]
