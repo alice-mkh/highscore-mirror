@@ -84,10 +84,6 @@
                     "type" : "git",
                     "url" : "https://github.com/gonetz/GLideN64.git",
                     "branch" : "master"
-                },
-                {
-                    "type" : "patch",
-                    "path" : "gliden64-resize-fix.patch"
                 }
             ]
         }
