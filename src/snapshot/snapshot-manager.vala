@@ -54,12 +54,12 @@ public class Highscore.SnapshotManager : Object {
         if (firmware.length == 0)
             return;
 
-        var keys = snapshot.firmware_checksums.get_keys_as_array ();
+        var keys = snapshot.firmware.get_keys_as_array ();
         if (keys.length == 0)
             return;
 
         foreach (var k in keys) {
-            var sums = snapshot.firmware_checksums[k];
+            var snapshot_firmware = snapshot.firmware[k];
             Firmware? matching_firmware = null;
 
             foreach (var f in firmware) {
@@ -73,8 +73,8 @@ public class Highscore.SnapshotManager : Object {
                 continue;
 
             try {
-                if (matching_firmware.get_md5sum () != sums.md5 ||
-                    matching_firmware.get_sha512sum () != sums.sha512) {
+                if (matching_firmware.get_md5sum () != snapshot_firmware.md5 ||
+                    matching_firmware.get_sha512sum () != snapshot_firmware.sha512) {
                     snapshot.set_incompatible (DIFFERENT_BIOS);
                     return;
                 }

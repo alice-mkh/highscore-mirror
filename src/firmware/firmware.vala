@@ -7,23 +7,32 @@ public errordomain Highscore.FirmwareError {
 }
 
 public class Highscore.Firmware : Object {
-    public struct PossibleChecksum {
+    public struct Version {
+        string id;
         string md5;
         string sha512;
+
+        public void check (string md5, string sha512) throws FirmwareError {
+            if (md5 != this.md5)
+                throw new FirmwareError.WRONG_MD5 ("Wrong MD5 sum");
+
+            if (sha512 != this.sha512)
+                throw new FirmwareError.WRONG_SHA512 ("Wrong SHA-512 sum");
+        }
     }
 
     public string id { get; construct; }
     public string name { get; construct; }
 
     public string filename { get; set; }
-    private PossibleChecksum[] checksums;
+    private Version[] versions;
 
     public signal void changed ();
 
     public Firmware (string id, string name) {
         Object (id: id, name: name);
 
-        checksums = {};
+        versions = {};
     }
 
     public File get_file () {
@@ -68,53 +77,41 @@ public class Highscore.Firmware : Object {
         return Checksum.compute_for_bytes (SHA512, bytes);
     }
 
-    public int get_version () {
+    public string? get_version () {
         var file = get_file ();
 
         if (!file.query_exists ())
-            return -1;
+            return null;
 
         Bytes bytes;
         try {
             bytes = file.load_bytes (null, null);
         } catch (Error e) {
             critical ("Failed to get version: %s", e.message);
-            return -1;
+            return null;
         }
 
         var md5 = Checksum.compute_for_bytes (MD5, bytes);
         var sha512 = Checksum.compute_for_bytes (SHA512, bytes);
 
-        for (int i = 0; i < checksums.length; i++) {
-            var checksum = checksums[i];
+        for (int i = 0; i < versions.length; i++) {
+            var version = versions[i];
 
-            if (md5 == checksum.md5 && sha512 == checksum.sha512)
-                return i;
+            if (md5 == version.md5 && sha512 == version.sha512)
+                return version.id;
         }
 
-        return -1;
+        return null;
     }
 
-    public void add_checksum (string md5, string sha512) {
-        PossibleChecksum checksum = { md5, sha512 };
+    public void add_version (string id, string md5, string sha512) {
+        Version version = { id, md5, sha512 };
 
-        checksums += checksum;
+        versions += version;
     }
 
-    public bool has_multiple_checksums () {
-        return checksums.length > 1;
-    }
-
-    private void check_possible_checksum (
-        string md5,
-        string sha512,
-        PossibleChecksum sum
-    ) throws FirmwareError {
-        if (md5 != sum.md5)
-            throw new FirmwareError.WRONG_MD5 ("Wrong MD5 sum");
-
-        if (sha512 != sum.sha512)
-            throw new FirmwareError.WRONG_SHA512 ("Wrong SHA-512 sum");
+    public bool has_multiple_versions () {
+        return versions.length > 1;
     }
 
     public void check () throws Error {
@@ -127,9 +124,9 @@ public class Highscore.Firmware : Object {
         var md5 = Checksum.compute_for_bytes (MD5, bytes);
         var sha512 = Checksum.compute_for_bytes (SHA512, bytes);
 
-        foreach (var checksum in checksums) {
+        foreach (var version in versions) {
             try {
-                check_possible_checksum (md5, sha512, checksum);
+                version.check (md5, sha512);
                 return;
             } catch (FirmwareError e) {
                 continue;
@@ -162,9 +159,9 @@ public class Highscore.Firmware : Object {
     public bool matches (string? md5, string? sha512) {
         assert (md5 != null || sha512 != null);
 
-        foreach (var checksum in checksums) {
-            bool md5_matches = md5 == null || checksum.md5 == md5;
-            bool sha512_matches = sha512 == null || checksum.sha512 == sha512;
+        foreach (var version in versions) {
+            bool md5_matches = md5 == null || version.md5 == md5;
+            bool sha512_matches = sha512 == null || version.sha512 == sha512;
 
             if (md5_matches && sha512_matches)
                 return true;

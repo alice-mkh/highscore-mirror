@@ -30,7 +30,7 @@ public class Highscore.Snapshot : Object {
     public Hs.Border overscan { get; private set; }
     public int colorburst_phase { get; private set; }
 
-    public HashTable<string, Firmware.PossibleChecksum?> firmware_checksums { get; private set; }
+    public HashTable<string, Firmware.Version?> firmware { get; private set; }
     public SnapshotPlatformMetadata? platform_metadata { get; private set; }
 
     private bool block_metadata_writes;
@@ -53,7 +53,7 @@ public class Highscore.Snapshot : Object {
             }
         });
 
-        firmware_checksums = new HashTable<string, Firmware.PossibleChecksum?> (direct_hash, direct_equal);
+        firmware = new HashTable<string, Firmware.Version?> (direct_hash, direct_equal);
 
         controllers = {};
     }
@@ -281,7 +281,7 @@ public class Highscore.Snapshot : Object {
                 if (sums.length != 2)
                     continue;
 
-                firmware_checksums[k] = { sums[0], sums[1] };
+                firmware[k] = { sums[0], sums[1] };
             }
         }
 
@@ -325,7 +325,7 @@ public class Highscore.Snapshot : Object {
         this.platform_metadata = platform_metadata;
 
         foreach (var f in firmware)
-            firmware_checksums[f.id] = { f.get_md5sum (), f.get_sha512sum () };
+            this.firmware[f.id] = { f.get_md5sum (), f.get_sha512sum () };
 
         block_metadata_writes = false;
 
@@ -348,11 +348,11 @@ public class Highscore.Snapshot : Object {
 
         keyfile.set_integer ("Metadata", "State Version", state_version);
 
-        foreach (var k in firmware_checksums.get_keys ()) {
-            Firmware.PossibleChecksum sum = firmware_checksums[k];
+        foreach (var k in firmware.get_keys ()) {
+            Firmware.Version firmware = firmware[k];
             string[] sums = {};
-            sums += sum.md5;
-            sums += sum.sha512;
+            sums += firmware.md5;
+            sums += firmware.sha512;
             keyfile.set_string_list ("Firmware", k, sums);
         }
 

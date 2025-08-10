@@ -273,8 +273,10 @@ namespace Highscore.DebugInfo {
                     continue;
                 }
 
-                if (firmware.has_multiple_checksums ()) {
+                if (firmware.has_multiple_versions ()) {
                     var version = firmware.get_version ();
+
+                    assert (version != null);
 
                     builder.append (@"installed ($version)\n");
                 } else {
