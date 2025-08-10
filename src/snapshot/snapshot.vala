@@ -9,6 +9,11 @@ public class Highscore.Snapshot : Object {
         MISSING_BIOS
     }
 
+    public struct FirmwareChecksums {
+        string md5;
+        string sha512;
+    }
+
     public unowned SnapshotManager manager { get; construct; }
     public File dir { get; construct; }
 
@@ -30,7 +35,7 @@ public class Highscore.Snapshot : Object {
     public Hs.Border overscan { get; private set; }
     public int colorburst_phase { get; private set; }
 
-    public HashTable<string, Firmware.Version?> firmware { get; private set; }
+    public HashTable<string, FirmwareChecksums?> firmware { get; private set; }
     public SnapshotPlatformMetadata? platform_metadata { get; private set; }
 
     private bool block_metadata_writes;
@@ -53,7 +58,7 @@ public class Highscore.Snapshot : Object {
             }
         });
 
-        firmware = new HashTable<string, Firmware.Version?> (direct_hash, direct_equal);
+        firmware = new HashTable<string, FirmwareChecksums?> (direct_hash, direct_equal);
 
         controllers = {};
     }
@@ -324,8 +329,9 @@ public class Highscore.Snapshot : Object {
         this.colorburst_phase = colorburst_phase;
         this.platform_metadata = platform_metadata;
 
-        foreach (var f in firmware)
+        foreach (var f in firmware) {
             this.firmware[f.id] = { f.get_md5sum (), f.get_sha512sum () };
+        }
 
         block_metadata_writes = false;
 
@@ -349,11 +355,11 @@ public class Highscore.Snapshot : Object {
         keyfile.set_integer ("Metadata", "State Version", state_version);
 
         foreach (var k in firmware.get_keys ()) {
-            Firmware.Version firmware = firmware[k];
-            string[] sums = {};
-            sums += firmware.md5;
-            sums += firmware.sha512;
-            keyfile.set_string_list ("Firmware", k, sums);
+            var checksums = firmware[k];
+            string[] checksums_str = {};
+            checksums_str += checksums.md5;
+            checksums_str += checksums.sha512;
+            keyfile.set_string_list ("Firmware", k, checksums_str);
         }
 
         switch (region) {
