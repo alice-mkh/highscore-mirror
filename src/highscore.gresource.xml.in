@@ -150,7 +150,6 @@
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu-page-controls.ui</file>
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu-page-menu.ui</file>
     <file>display/overlay-menu/overlay-menu.css</file>
-    <file>display/overlay-menu/overlay-menu-hc.css</file>
 
     <file preprocess="xml-stripblanks">display/controls-preview.ui</file>
     <file preprocess="xml-stripblanks">display/display-page.ui</file>
@@ -159,7 +158,6 @@
     <file>display/blend.glsl</file>
     <file>display/blit.glsl</file>
     <file>display/display.css</file>
-    <file>display/display-hc.css</file>
     <file>display/finalize.glsl</file>
     <file>display/prepare.glsl</file>
 
@@ -189,7 +187,6 @@
     <file preprocess="xml-stripblanks">library/library-grid-item.ui</file>
     <file preprocess="xml-stripblanks">library/library-page.ui</file>
     <file>library/library.css</file>
-    <file>library/library-hc.css</file>
 
     <file>overlay-controls/overlay-controls.css</file>
 
@@ -256,7 +253,6 @@
     <file preprocess="xml-stripblanks">gtk/help-overlay.ui</file>
 
     <file>style.css</file>
-    <file>style-hc.css</file>
 
     <file preprocess="xml-stripblanks" compressed="true" alias="app.drey.Highscore.metainfo.xml">../data/@appid@.metainfo.xml</file>
   </gresource>

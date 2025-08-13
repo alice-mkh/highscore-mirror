@@ -25,6 +25,25 @@ fullscreen-view .top-bar:not(.raised) {
   -gtk-icon-shadow: 0 0 16px rgb(0 0 0 / 70%);
 }
 
+@media (prefers-contrast: more) {
+  fullscreen-view {
+    --headerbar-bg-color: rgb(24 24 24);
+    --popover-bg-color: rgb(24 24 24);
+  }
+
+  fullscreen-view .scrim {
+    background: none;
+  }
+
+  fullscreen-view .top-bar:not(.raised) {
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    background: var(--headerbar-bg-color);
+    color: var(--headerbar-fg-color);
+    box-shadow: inset 0 -1px var(--border-color);
+  }
+}
+
 fullscreen-view .top-bar.raised.border {
   margin-bottom: 1px;
 }
