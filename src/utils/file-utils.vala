@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.FileUtils {
+    private const string HOST_PATH_ATTR = "xattr::document-portal.host-path";
+
     public File get_directory_safely (File parent, string initial_name) {
         int i = 0;
 
@@ -21,6 +23,20 @@ namespace Highscore.FileUtils {
 
             i++;
         }
+    }
+
+    public File try_get_host_file (File file) throws Error {
+        var info = file.query_info (
+            HOST_PATH_ATTR,
+            NONE
+        );
+
+        if (!info.has_attribute (HOST_PATH_ATTR))
+            return file;
+
+        var path = info.get_attribute_string (HOST_PATH_ATTR);
+
+        return File.new_for_path (path);
     }
 
     public void split_filename (string name, out string basename, out string extension) {

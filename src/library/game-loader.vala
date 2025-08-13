@@ -17,6 +17,12 @@ private class Highscore.GameLoader : Object {
 
     public void add_files (File[] new_files) {
         foreach (var f in new_files) {
+            try {
+                f = FileUtils.try_get_host_file (f);
+            } catch (Error e) {
+                warning ("Failed to get host file: %s", e.message);
+            }
+
             var uri = f.get_uri ();
 
             if (uri in uris)
