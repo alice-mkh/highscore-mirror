@@ -24,7 +24,7 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
         "title-box",
       ]
 
-      Gtk.Label title {
+      Label title {
         label: bind template.title;
         ellipsize: none;
         lines: 0;
@@ -41,7 +41,7 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
         ]
       }
 
-      Gtk.Label subtitle {
+      Label subtitle {
         label: bind template.subtitle;
         visible: bind $string_is_not_empty(template.subtitle) as <bool>;
         ellipsize: none;
@@ -57,7 +57,7 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
       }
     }
 
-    Gtk.Scale scale {
+    Scale scale {
       orientation: horizontal;
       adjustment: bind template.adjustment;
     }
