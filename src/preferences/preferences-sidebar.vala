@@ -75,6 +75,8 @@ public class Highscore.PreferencesSidebar : Adw.Bin {
         var arrow = new Gtk.Image.from_icon_name ("go-next-symbolic");
         row.add_suffix (arrow);
 
+        row.activated.connect (activated_cb);
+
         return row;
     }
 
@@ -118,14 +120,7 @@ public class Highscore.PreferencesSidebar : Adw.Bin {
             var group = new Adw.PreferencesGroup ();
             pref_page.add (group);
 
-            var boxed_list = new Gtk.ListBox () {
-                selection_mode = NONE,
-            };
-            boxed_list.add_css_class ("boxed-list");
-            boxed_list.row_activated.connect (activated_cb);
-            group.add (boxed_list);
-
-            boxed_list.bind_model (pages, create_boxed_list_row);
+            group.bind_model (pages, create_boxed_list_row);
         }
     }
 
