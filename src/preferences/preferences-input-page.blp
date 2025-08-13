@@ -16,39 +16,27 @@ template $HighscorePreferencesInputPage: $HighscorePreferencesPage {
             title: _("Controllers");
           }
 
-          Adw.PreferencesGroup {
+          Adw.PreferencesGroup gamepads_group {
+            title: _("Gamepads");
+          }
+
+          Adw.PreferencesGroup no_gamepads_group {
             title: _("Gamepads");
 
-            ListBox gamepads_list {
-              selection-mode: none;
+            ListBoxRow {
+              height-request: 54;
+              activatable: false;
 
-              styles [
-                "boxed-list",
-              ]
-            }
+              child: Label {
+                label: _("No Gamepads");
+                justify: center;
+                wrap: true;
+                wrap-mode: word_char;
 
-            ListBox no_gamepads_list {
-              selection-mode: none;
-
-              styles [
-                "boxed-list",
-              ]
-
-              ListBoxRow {
-                height-request: 54;
-                activatable: false;
-
-                child: Label {
-                  label: _("No Gamepads");
-                  justify: center;
-                  wrap: true;
-                  wrap-mode: word_char;
-
-                  styles [
-                    "dimmed",
-                  ]
-                };
-              }
+                styles [
+                  "dimmed",
+                ]
+              };
             }
           }
 
