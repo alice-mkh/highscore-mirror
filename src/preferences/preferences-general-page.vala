@@ -11,6 +11,9 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
 
     private Settings settings;
 
+    [GtkChild]
+    private unowned Adw.ActionRow library_row;
+
     construct {
         settings = new Settings ("app.drey.Highscore");
 
@@ -20,6 +23,8 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         settings.bind ("pause-when-inactive", this, "pause-when-inactive", DEFAULT);
         settings.bind ("load-state-on-startup", this, "load-state-on-startup", DEFAULT);
         settings.bind ("autosave", this, "autosave", DEFAULT);
+
+        update_library_row ();
     }
 
     static construct {
@@ -50,5 +55,19 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         }
 
         settings.set_string ("library-dir", folder.get_path ());
+
+        update_library_row ();
+    }
+
+    private void update_library_row () {
+        var file = File.new_for_path (library_dir);
+
+        try {
+            file = FileUtils.try_get_host_file (file);
+        } catch (Error e) {
+            warning ("Failed to get host file: %s", e.message);
+        }
+
+        library_row.set_subtitle (file.peek_path ());
     }
 }

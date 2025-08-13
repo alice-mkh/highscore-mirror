@@ -10,9 +10,8 @@ template $HighscorePreferencesGeneralPage: $HighscorePreferencesPage {
       Adw.PreferencesGroup {
         title: _("Library");
 
-        Adw.ActionRow {
+        Adw.ActionRow library_row {
           title: _("Library Folder");
-          subtitle: bind template.library-dir;
           tooltip-text: _("Browse…");
           activatable: true;
           action-name: "preferences.select-library-folder";
