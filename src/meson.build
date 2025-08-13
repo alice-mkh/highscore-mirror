@@ -406,9 +406,6 @@ highscore_blueprints = [
   'display/notification-popup.blp',
   'display/secondary-window.blp',
 
-  # Keeping this file as a UI file for now, so we don't get unfixable deprecation warnings
-  # 'gtk/help-overlay.blp',
-
   'input/gamepad/gamepad-hint-bar.blp',
   'input/gamepad/gamepad-mapping-preview.blp',
   'input/gamepad/gamepad-mapping-view.blp',
@@ -470,6 +467,7 @@ highscore_blueprints = [
   'widgets/slider-row.blp',
 
   'main-window.blp',
+  'shortcuts-dialog.blp',
   'standalone-window.blp',
 ]
 

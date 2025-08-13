@@ -249,8 +249,8 @@
     <file>widgets/widgets.css</file>
 
     <file preprocess="xml-stripblanks">main-window.ui</file>
+    <file preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
     <file preprocess="xml-stripblanks">standalone-window.ui</file>
-    <file preprocess="xml-stripblanks">gtk/help-overlay.ui</file>
 
     <file>style.css</file>
 

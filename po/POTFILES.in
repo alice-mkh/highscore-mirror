@@ -27,7 +27,6 @@ src/display/screenshot.vala
 src/display/secondary-window.blp
 src/display/secondary-window.vala
 src/firmware/firmware-manager.vala
-src/gtk/help-overlay.ui
 src/input/controller-manager.vala
 src/input/gamepad/types/gamepad-type-8bitdo.vala
 src/input/gamepad/types/gamepad-type-sony.vala
@@ -148,7 +147,7 @@ src/widgets/reset-switch-row.vala
 src/application.vala
 src/main-window.blp
 src/main-window.vala
+src/shortcuts-dialog.blp
 src/standalone-window.blp
 src/standalone-window.vala
-
 
