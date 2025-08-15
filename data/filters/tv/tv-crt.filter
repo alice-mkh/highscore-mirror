@@ -28,7 +28,8 @@ Uniform Center=vec2(0.0, 0.0)
 Uniform Warp=vec2(0.0, 0.02)
 Uniform Vignette=true
 Uniform ScanMaskBrightnessDep=0.2
-Uniform InputGamma=2.4
+# NTSC filter corrected gamma to 2.4, bring it back to 2.2
+Uniform InputGamma=2.016666667
 Uniform OutputGamma=2.2
 Uniform BlackLevel=0.0
 Uniform HueAdjustment=vec3(0.0, 0.0, 0.0)
