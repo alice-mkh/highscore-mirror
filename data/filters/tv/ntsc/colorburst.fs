@@ -123,8 +123,12 @@ float getVSign(vec2 uv) {
 }
 
 float getDifferentialPhaseDistortion(float luma) {
-  if (u_region == REGION_PAL)
-    return luma * PI / 3.0;
+  if (u_region == REGION_PAL) {
+    if (u_platform == PLATFORM_NES)
+      return luma * PI / 3.0;
+
+    return luma * PI / 12.0;
+  }
 
   return 0.0;
 }
