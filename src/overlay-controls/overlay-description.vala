@@ -24,7 +24,7 @@ public class Highscore.OverlayDescription : Object {
 
     public struct LayoutData {
         string name;
-        Adw.BreakpointCondition? condition;
+        string? condition;
         File file;
         PlaneData[] planes;
 
@@ -141,8 +141,10 @@ public class Highscore.OverlayDescription : Object {
         }
 
         if (keyfile.has_key (group_name, "Condition")) {
-            var condition_str = keyfile.get_string (group_name, "Condition");
-            ret.condition = Adw.BreakpointCondition.parse (condition_str);
+            ret.condition = keyfile.get_string (group_name, "Condition");
+
+            if (Adw.BreakpointCondition.parse (ret.condition) == null)
+                throw new OverlayError.INVALID_CONDITION ("Invalid condition: %s", ret.condition);
         } else {
             ret.condition = null;
         }

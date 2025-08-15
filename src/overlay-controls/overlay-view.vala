@@ -39,7 +39,11 @@ public class Highscore.OverlayView : Adw.Bin {
             if (layout.name == desc.default_layout.name)
                 continue;
 
-            var breakpoint = new Adw.Breakpoint (layout.condition);
+            Adw.BreakpointCondition? condition = null;
+            if (layout.condition != null)
+                condition = Adw.BreakpointCondition.parse (layout.condition);
+
+            var breakpoint = new Adw.Breakpoint (condition.copy ());
             layouts[breakpoint] = layout;
             bin.add_breakpoint (breakpoint);
         }
