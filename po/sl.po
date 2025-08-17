@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-08-17 01:37+0000\n"
-"PO-Revision-Date: 2025-08-17 10:55+0200\n"
+"POT-Creation-Date: 2025-08-17 18:51+0000\n"
+"PO-Revision-Date: 2025-08-17 21:41+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -264,9 +264,8 @@ msgid "_Preferences"
 msgstr "_Možnosti"
 
 #: src/display/display-page.blp:378 src/library/library-page.blp:266
-#: src/standalone-window.blp:72
-msgid "_Open Game"
-msgstr "_Odpri igro"
+msgid "_Open Game…"
+msgstr "_Odpri igro …"
 
 #: src/display/display-page.blp:390 src/library/library-page.blp:285
 #: src/standalone-window.blp:84
@@ -1056,13 +1055,13 @@ msgstr "_Odstrani iz nedavnih"
 msgid "_Move to Trash"
 msgstr "_Premakni v koš"
 
-#: src/library/library-page.blp:45 src/welcome/welcome-library-page.blp:38
+#: src/library/library-page.blp:45 src/welcome/welcome-library-page.blp:60
 msgid "Scanning…"
 msgstr "Preiskovanje …"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:992
 #: src/properties/properties-main-page.vala:55
-#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:58
+#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
 msgstr "_Prekliči"
@@ -1113,7 +1112,7 @@ msgstr "Z zvezdico"
 msgid "Firmware Missing"
 msgstr "Manjka strojna programska oprema"
 
-#: src/library/library-page.vala:503 src/welcome/welcome-library-page.vala:91
+#: src/library/library-page.vala:503 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1122,7 +1121,7 @@ msgstr[1] "Najdena %u igra"
 msgstr[2] "Najdeni %u igri"
 msgstr[3] "Najdene %u igre"
 
-#: src/library/library-page.vala:552 src/welcome/welcome-library-page.vala:83
+#: src/library/library-page.vala:552 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "V postopku preklica …"
 
@@ -2342,7 +2341,7 @@ msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "Naredi posnetek vsakih 5 minut, medtem ko igra poteka"
 
 #: src/preferences/preferences-general-page.vala:40
-#: src/welcome/welcome-library-page.vala:35
+#: src/welcome/welcome-library-page.vala:41
 msgid "Select Library Folder"
 msgstr "Izberite mapo knjižnice"
 
@@ -2749,8 +2748,7 @@ msgid "_Skip"
 msgstr "Pre_skoči"
 
 #: src/welcome/welcome-gamepads-page.blp:46
-#: src/welcome/welcome-library-page.blp:87
-#: src/welcome/welcome-platforms-page.blp:18
+#: src/welcome/welcome-library-page.blp:109
 #: src/welcome/welcome-start-page.blp:9
 msgid "_Continue"
 msgstr "_Nadaljuj"
@@ -2763,34 +2761,26 @@ msgstr "Nastavite mapo knjižnice"
 msgid "Select a library folder to continue"
 msgstr "Izberite mapo knjižnice za nadaljevanje"
 
-#: src/welcome/welcome-library-page.blp:18
+#: src/welcome/welcome-library-page.blp:22
 msgid "_Select"
 msgstr "_Izberi"
 
-#: src/welcome/welcome-library-page.blp:79
+#: src/welcome/welcome-library-page.blp:43
+msgid "Supported _Platforms…"
+msgstr "Podprte p_latforme ..."
+
+#: src/welcome/welcome-library-page.blp:101
 msgid "Library Scanned"
 msgstr "Knjižnica pregledana"
 
-#: src/welcome/welcome-library-page.blp:98
+#: src/welcome/welcome-library-page.blp:120
 msgid "_Change Folder"
 msgstr "_Spremeni mapo"
 
-#: src/welcome/welcome-library-page.vala:68
+#: src/welcome/welcome-library-page.vala:74
 #, c-format
 msgid "Found %u games"
 msgstr "Najdeno %u iger"
-
-#: src/welcome/welcome-platforms-page.blp:11
-msgid "Platforms"
-msgstr "Platforme"
-
-#: src/welcome/welcome-platforms-page.blp:12
-msgid ""
-"Highscore lets you play games from the following platforms with the matching "
-"game file extensions"
-msgstr ""
-"Visok rezultat vam omogoča igranje iger z naslednjih platform z ustreznimi "
-"priponami datotek iger"
 
 #: src/welcome/welcome-start-page.blp:6
 msgid "Welcome to Highscore"
@@ -2912,6 +2902,10 @@ msgstr "Zapri trenutno okno"
 msgctxt "shortcut window"
 msgid "Quit App"
 msgstr "Zapusti program"
+
+#: src/standalone-window.blp:72
+msgid "_Open Game"
+msgstr "_Odpri igro"
 
 #: src/standalone-window.vala:147
 #, c-format
