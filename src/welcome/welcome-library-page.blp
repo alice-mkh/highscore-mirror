@@ -13,16 +13,38 @@ template $HighscoreWelcomeLibraryPage: $HighscoreWelcomePage {
         title: _("Set Library Folder");
         description: _("Select a library folder to continue");
 
-        child: Button {
-          halign: center;
-          label: _("_Select");
-          use-underline: true;
-          action-name: "welcome.select-library-dir";
+        child: Box {
+          orientation: vertical;
+          spacing: 12;
 
-          styles [
-            "pill",
-            "suggested-action",
-          ]
+          Button {
+            halign: center;
+            label: _("_Select");
+            use-underline: true;
+            action-name: "welcome.select-library-dir";
+
+            styles [
+              "pill",
+              "suggested-action",
+            ]
+          }
+
+          Button {
+            halign: center;
+            action-name: "welcome.show-platforms";
+
+            styles [
+              "pill",
+              "flat",
+            ]
+
+            child: Adw.ButtonContent {
+              icon-name: "help-about-symbolic";
+              label: _("Supported _Platforms…");
+              use-underline: true;
+              can-shrink: true;
+            };
+          }
         };
       };
     }

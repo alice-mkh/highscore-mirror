@@ -2,11 +2,6 @@
   padding: 6px;
 }
 
-.welcome-platform-icon {
-  -gtk-icon-size: 24px;
-  opacity: .75;
-}
-
 .welcome-padded-page > scrolledwindow > viewport {
   padding-top: 50px;
 }

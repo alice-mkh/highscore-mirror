@@ -138,7 +138,6 @@ src/welcome/welcome-finish-page.blp
 src/welcome/welcome-gamepads-page.blp
 src/welcome/welcome-library-page.blp
 src/welcome/welcome-library-page.vala
-src/welcome/welcome-platforms-page.blp
 src/welcome/welcome-start-page.blp
 src/widgets/icon-label.vala
 src/widgets/progress-dialog.blp

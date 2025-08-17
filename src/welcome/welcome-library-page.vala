@@ -23,6 +23,12 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
             page.select_library_folder.begin ();
         });
 
+        install_action ("welcome.show-platforms", null, widget => {
+            var app = GLib.Application.get_default () as Application;
+
+            app.show_help.begin ("platforms");
+        });
+
         install_action ("welcome.cancel-scan", null, widget => {
             var page = widget as WelcomeLibraryPage;
 

@@ -370,7 +370,6 @@ highscore_sources = [
   'welcome/welcome-gamepads-page.vala',
   'welcome/welcome-library-page.vala',
   'welcome/welcome-page.vala',
-  'welcome/welcome-platforms-page.vala',
   'welcome/welcome-start-page.vala',
 
   'widgets/context-menu-bin.vala',
@@ -459,7 +458,6 @@ highscore_blueprints = [
   'welcome/welcome-finish-page.blp',
   'welcome/welcome-gamepads-page.blp',
   'welcome/welcome-library-page.blp',
-  'welcome/welcome-platforms-page.blp',
   'welcome/welcome-start-page.blp',
 
   'widgets/media-switcher.blp',
