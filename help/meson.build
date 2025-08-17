@@ -1,5 +1,6 @@
 sources = [
   'index.page',
+  'platforms.page',
 ]
 
 media = [

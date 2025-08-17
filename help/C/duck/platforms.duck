@@ -1,0 +1,81 @@
+= Supported Platforms
+  [topic]
+@link[guide >index#additional-features]
+
+@desc View the list of supported platforms.
+
+Highscore allows to run games from the following platforms:
+
+[table]
+[tr]
+- Platform
+- File Extensions
+[tr]
+* Atari 2600
+* *.a26
+[tr]
+* Atari 7800
+* *.a78
+[tr]
+* Atari Lynx
+* *.lnx
+[tr]
+* Famicom Disk System
+* *.fds
+[tr]
+* Game Boy, Game Boy Color
+* *.gb, *.gbc, *.cgb, *.sgb
+[tr]
+* Game Boy Advance
+* *.gba, *.agb
+[tr]
+* Game Gear
+* *.gg
+[tr]
+* Master System
+* *.sms
+[tr]
+* Neo Geo Pocket, Neo Geo Pocket Color
+* *.ngp, *.ngpc
+[tr]
+* Nintendo 64
+* *.n64, *.z64, *.v64
+[tr]
+* Nintendo DS
+* *.nds
+[tr]
+* Nintendo (NES)
+* *.nes, *.nez, *.unf, *.unif
+[tr]
+* PlayStation
+* *.bin + *.cue, *.bin + *.cue + *.sbi
+[tr]
+* Sega 32X
+* *.32x, *.mdx
+[tr]
+* Sega CD
+* *.bin + *.cue
+[tr]
+* Sega Genesis
+* *.gen, *.smd, *.sgd
+[tr]
+* Sega Saturn
+* *.bin + *.cue
+[tr]
+* SG-1000
+* *.sg
+[tr]
+* Super Nintendo (SNES)
+* *.sfc, *.smc
+[tr]
+* TurboGrafx-16
+* *.pce
+[tr]
+* TurboGrafx-CD
+* *.bin + *.cue
+[tr]
+* Virtual Boy
+* *.vb
+[tr]
+* WonderSwan, WonderSwan Color
+* *.ws, *.wsc
