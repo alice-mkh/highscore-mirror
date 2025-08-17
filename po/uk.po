@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-08-03 16:53+0000\n"
-"PO-Revision-Date: 2025-08-03 20:52+0300\n"
+"POT-Creation-Date: 2025-08-17 14:27+0000\n"
+"PO-Revision-Date: 2025-08-17 17:40+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -199,7 +199,7 @@ msgstr "Клавіатура"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:40
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:126
 #: src/preferences/preferences-controller-row.vala:60
-#: src/preferences/preferences-input-page.blp:56
+#: src/preferences/preferences-input-page.blp:44
 msgid "Touchscreen"
 msgstr "Сенсорний екран"
 
@@ -274,6 +274,11 @@ msgstr "_Клавіатурні скорочення"
 
 #: src/display/display-page.blp:395 src/library/library-page.blp:290
 #: src/standalone-window.blp:89
+msgid "_Help"
+msgstr "_Довідка"
+
+#: src/display/display-page.blp:400 src/library/library-page.blp:295
+#: src/standalone-window.blp:94
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
 
@@ -455,41 +460,6 @@ msgstr "Знімки вікон"
 #: src/firmware/firmware-manager.vala:125
 msgid "Not a firmware"
 msgstr "Не є мікропрограмою"
-
-#: src/gtk/help-overlay.ui:11
-msgctxt "shortcut window"
-msgid "General"
-msgstr "Загальне"
-
-#: src/gtk/help-overlay.ui:14
-msgctxt "shortcut window"
-msgid "Open Menu"
-msgstr "Відкрити меню"
-
-#: src/gtk/help-overlay.ui:20
-msgctxt "shortcut window"
-msgid "Open Game"
-msgstr "Відкрити гру"
-
-#: src/gtk/help-overlay.ui:26
-msgctxt "shortcut window"
-msgid "Show Preferences"
-msgstr "Показати налаштування"
-
-#: src/gtk/help-overlay.ui:32
-msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr "Показати клавіатурні скорочення"
-
-#: src/gtk/help-overlay.ui:38
-msgctxt "shortcut window"
-msgid "Close Current Window"
-msgstr "Закрити поточне вікно"
-
-#: src/gtk/help-overlay.ui:44
-msgctxt "shortcut window"
-msgid "Quit App"
-msgstr "Вийти з програми"
 
 #: src/input/controller-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
@@ -1041,17 +1011,17 @@ msgctxt "keyboard label"
 msgid "Page Down"
 msgstr "Page Down"
 
-#: src/library/game-loader.vala:136
+#: src/library/game-loader.vala:142
 #, c-format
 msgid "disc %d"
 msgstr "диск %d"
 
-#: src/library/game-loader.vala:143
+#: src/library/game-loader.vala:149
 #, c-format
 msgid "Missing the following media: %s"
 msgstr "Не вистачає таких носіїв: %s"
 
-#: src/library/game-loader.vala:151
+#: src/library/game-loader.vala:157
 msgid "Unsupported format"
 msgstr "Непідтримуваний формат"
 
@@ -1126,7 +1096,7 @@ msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
 #: src/library/library-page.vala:29 src/library/library-page.vala:624
-#: src/application.vala:183
+#: src/application.vala:185
 msgid "All Games"
 msgstr "Усі ігри"
 
@@ -1606,11 +1576,11 @@ msgstr "FM-звук"
 msgid "Sega CD BIOS (US)"
 msgstr "Sega CD BIOS (США)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:72
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:82
 msgid "Mega-CD BIOS (Japan)"
 msgstr "Mega-CD BIOS (Японія)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:144
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:165
 msgid "Mega-CD BIOS (Europe)"
 msgstr "Mega-CD BIOS (Європа)"
 
@@ -1950,11 +1920,11 @@ msgstr "Кнопка R3"
 msgid "PlayStation BIOS (Japan)"
 msgstr "PlayStation BIOS (Японія)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:54
+#: src/platforms/playstation/playstation-firmware-list.vala:61
 msgid "PlayStation BIOS (North America)"
 msgstr "PlayStation BIOS (Північна Америка)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:97
+#: src/platforms/playstation/playstation-firmware-list.vala:110
 msgid "PlayStation BIOS (Europe)"
 msgstr "PlayStation BIOS (Європа)"
 
@@ -2006,7 +1976,7 @@ msgstr "Правий перемикач"
 msgid "Sega Saturn BIOS (Japan)"
 msgstr "Sega Saturn BIOS (Японія)"
 
-#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:28
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:31
 msgid "Sega Saturn BIOS (International)"
 msgstr "Sega Saturn BIOS (Міжнародний)"
 
@@ -2018,7 +1988,7 @@ msgstr "Джойстик SG-1000"
 msgid "Super Game Boy ROM"
 msgstr "Super Game Boy ROM"
 
-#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:33
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:37
 msgid "Super Game Boy 2 ROM"
 msgstr "Super Game Boy 2 ROM"
 
@@ -2345,42 +2315,42 @@ msgstr "За_бути"
 msgid "Library Folder"
 msgstr "Тека бібліотеки"
 
-#: src/preferences/preferences-general-page.blp:16
+#: src/preferences/preferences-general-page.blp:15
 msgid "Browse…"
 msgstr "Вибрати…"
 
-#: src/preferences/preferences-general-page.blp:32
+#: src/preferences/preferences-general-page.blp:31
 msgid "Show Empty Platforms"
 msgstr "Показувати порожні платформи"
 
-#: src/preferences/preferences-general-page.blp:38
+#: src/preferences/preferences-general-page.blp:37
 #: src/properties/properties-preferences-page.blp:37
 msgid "Game"
 msgstr "Гра"
 
-#: src/preferences/preferences-general-page.blp:41
+#: src/preferences/preferences-general-page.blp:40
 msgid "Pause When Inactive"
 msgstr "Призупиняти при бездіяльності"
 
-#: src/preferences/preferences-general-page.blp:46
+#: src/preferences/preferences-general-page.blp:45
 #: src/properties/properties-preferences-page.blp:40
 msgid "Load State on Startup"
 msgstr "Завантажувати стан при запуску"
 
-#: src/preferences/preferences-general-page.blp:51
+#: src/preferences/preferences-general-page.blp:50
 msgid "Automatic Saving"
 msgstr "Автоматичне збереження"
 
-#: src/preferences/preferences-general-page.blp:52
+#: src/preferences/preferences-general-page.blp:51
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "Робити знімки кожні 5 хвилин, доки відбувається гра"
 
-#: src/preferences/preferences-general-page.vala:35
+#: src/preferences/preferences-general-page.vala:40
 #: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "Виберіть теку бібліотеки"
 
-#: src/preferences/preferences-general-page.vala:47
+#: src/preferences/preferences-general-page.vala:52
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Не вдалося вибрати теку бібліотеки: %s"
@@ -2390,19 +2360,20 @@ msgid "Controllers"
 msgstr "Контролери"
 
 #: src/preferences/preferences-input-page.blp:20
+#: src/preferences/preferences-input-page.blp:24
 #: src/welcome/welcome-gamepads-page.blp:11
 msgid "Gamepads"
 msgstr "Ігрові пульти"
 
-#: src/preferences/preferences-input-page.blp:42
+#: src/preferences/preferences-input-page.blp:31
 msgid "No Gamepads"
 msgstr "Немає ігрових пультів"
 
-#: src/preferences/preferences-input-page.blp:59
+#: src/preferences/preferences-input-page.blp:47
 msgid "On-Screen Gamepad"
 msgstr "Екранна ігрова панель"
 
-#: src/preferences/preferences-input-page.blp:64
+#: src/preferences/preferences-input-page.blp:52
 msgid "Haptic Feedback"
 msgstr "Сенсорний зворотний відгук"
 
@@ -2443,22 +2414,22 @@ msgid "Handheld"
 msgstr "Кишеньковий пристрій"
 
 #: src/preferences/preferences-video-page.blp:106
-#: src/preferences/preferences-video-page.blp:113
 #: src/properties/properties-preferences-page.blp:138
+#: src/properties/properties-preferences-page.blp:145
 msgid "Color Correction"
 msgstr "Виправлення кольорів"
 
-#: src/preferences/preferences-video-page.blp:117
+#: src/preferences/preferences-video-page.blp:112
 #: src/properties/properties-preferences-page.blp:149
 msgid "Accessibility"
 msgstr "Доступність"
 
-#: src/preferences/preferences-video-page.blp:120
+#: src/preferences/preferences-video-page.blp:115
 #: src/properties/properties-preferences-page.blp:152
 msgid "_Blend Frames"
 msgstr "З_мішати кадри"
 
-#: src/preferences/preferences-video-page.blp:122
+#: src/preferences/preferences-video-page.blp:117
 #: src/properties/properties-preferences-page.blp:154
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Імітувати подвоєння зображення для зменшення блимання"
@@ -2572,10 +2543,6 @@ msgstr "Консольне відео"
 #: src/properties/properties-preferences-page.blp:104
 msgid "Handheld Video"
 msgstr "Відео кишенькового пристрою"
-
-#: src/properties/properties-preferences-page.blp:145
-msgid "Color Correction "
-msgstr "Виправлення кольорів "
 
 #: src/properties/properties-preferences-page.vala:49
 #, c-format
@@ -2736,7 +2703,6 @@ msgid "S-Video"
 msgstr "S-відео"
 
 #: src/video-filter/tv-signal.vala:42
-#| msgid "RB"
 msgid "RGB"
 msgstr "RGB"
 
@@ -2848,64 +2814,104 @@ msgstr "Коло"
 msgid "%.01lf%% complete"
 msgstr "Виконано на %.01lf%%"
 
-#: src/application.vala:28
+#: src/application.vala:30
 msgid "Launch the game with specified uid"
 msgstr "Запустити гру з вказаним UID"
 
-#: src/application.vala:29
+#: src/application.vala:31
 msgid "Show games with the given filter"
 msgstr "Показати ігри за вказаним фільтром"
 
-#: src/application.vala:30
+#: src/application.vala:32
 msgid "Show the current version of Highscore"
 msgstr "Показати поточну версію «Highscore»"
 
-#: src/application.vala:31
+#: src/application.vala:33
 msgid "[FILE…]"
 msgstr "[ФАЙЛ…]"
 
-#: src/application.vala:170 src/application.vala:260
+#: src/application.vala:172 src/application.vala:262
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Не вдалося відкрити файл: %s"
 
-#: src/application.vala:202
+#: src/application.vala:204
 msgid "Open Game"
 msgstr "Відкрити гру"
 
-#: src/application.vala:306
+#: src/application.vala:308
 msgid "_Add Files"
 msgstr "_Додати файли"
 
-#: src/application.vala:393
+#: src/application.vala:395
 msgid "Alice Mikhaylenko"
 msgstr "Еліс Михайленко"
 
-#: src/application.vala:394
+#: src/application.vala:396
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:401
+#: src/application.vala:403
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 
-#: src/application.vala:406
+#: src/application.vala:408
 msgid "_Chat"
 msgstr "_Обговорення"
 
-#: src/application.vala:424
+#: src/application.vala:426
 #, c-format
 msgid "%s Shader"
 msgstr "Шейдер %s"
 
-#: src/application.vala:439
+#: src/application.vala:441
 #, c-format
 msgid "By %s"
 msgstr "Автор: %s"
 
-#: src/application.vala:445
+#: src/application.vala:447
 msgid "LCD Color Correction Shaders"
 msgstr "Шейдери виправлення кольорів рідкокристалічного дисплея"
+
+#: src/shortcuts-dialog.blp:6
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Загальне"
+
+#: src/shortcuts-dialog.blp:9
+msgctxt "shortcut window"
+msgid "Open Menu"
+msgstr "Відкрити меню"
+
+#: src/shortcuts-dialog.blp:16
+msgctxt "shortcut window"
+msgid "Open Game"
+msgstr "Відкрити гру"
+
+#: src/shortcuts-dialog.blp:23
+msgctxt "shortcut window"
+msgid "Show Preferences"
+msgstr "Показати налаштування"
+
+#: src/shortcuts-dialog.blp:28
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Показати клавіатурні скорочення"
+
+#: src/shortcuts-dialog.blp:33
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr "Показати довідку"
+
+#: src/shortcuts-dialog.blp:40
+msgctxt "shortcut window"
+msgid "Close Current Window"
+msgstr "Закрити поточне вікно"
+
+#: src/shortcuts-dialog.blp:45
+msgctxt "shortcut window"
+msgid "Quit App"
+msgstr "Вийти з програми"
 
 #: src/standalone-window.vala:147
 #, c-format
@@ -2915,6 +2921,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Color Correction "
+#~ msgstr "Виправлення кольорів "
 
 #~ msgid "Component"
 #~ msgstr "Компонент"
@@ -3942,9 +3951,6 @@ msgstr "Додано гру"
 
 #~ msgid "Pr_eferences"
 #~ msgstr "П_араметри"
-
-#~ msgid "_Help"
-#~ msgstr "_Довідка"
 
 #~ msgid "_About Games"
 #~ msgstr "_Про «Ігри»"
