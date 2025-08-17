@@ -494,6 +494,8 @@ Add the new platform to `search-provider/platform-list.vala` - since search
 provider is independent of the rest of the app, it contains a separate list of
 platform names.
 
+List it in `help/C/duck/platforms.duck` as well.
+
 Add the MIME types for the new platform's ROMs/images to `mime_types` in
 `data/meson.build`.
 
