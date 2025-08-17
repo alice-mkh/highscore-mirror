@@ -10,6 +10,6 @@ probably packaged in you distro and is also
 
 ## Documentation
 
-- [Ducktype specification](https://web.archive.org/web/20240715225834/http://projectmallard.org/ducktype/1.0/index.html);
-- [Mallard specification](https://web.archive.org/web/20240812235945/http://projectmallard.org/1.1/index.html);
-- [Learn Ducktype](https://web.archive.org/web/20240627203740/http://projectmallard.org/about/learn/ducktype.html);
+- [Ducktype specification](https://web.archive.org/web/20240715225834/http://projectmallard.org/ducktype/1.0/index.html)
+- [Mallard specification](https://web.archive.org/web/20240812235945/http://projectmallard.org/1.1/index.html)
+- [Learn Ducktype](https://web.archive.org/web/20240627203740/http://projectmallard.org/about/learn/ducktype.html)
