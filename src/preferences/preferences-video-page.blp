@@ -102,15 +102,10 @@ template $HighscorePreferencesVideoPage: $HighscorePreferencesPage {
               }
             }
 
-            Adw.SwitchRow {
+            Adw.ExpanderRow color_correction_row {
               title: _("Color Correction");
-              active: bind template.color-correction bidirectional;
-              sensitive: bind handheld_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.supports-color-correction;
+              expanded: true;
             }
-          }
-
-          Adw.PreferencesGroup color_correction_group {
-            title: _("Color Correction");
           }
 
           Adw.PreferencesGroup {

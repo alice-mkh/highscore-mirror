@@ -24,7 +24,7 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
     [GtkChild]
     private unowned Adw.ComboRow deinterlacing_row;
     [GtkChild]
-    private unowned Adw.PreferencesGroup color_correction_group;
+    private unowned Adw.ExpanderRow color_correction_row;
     [GtkChild]
     private unowned VideoFilterModel console_video_filter_model;
     [GtkChild]
@@ -34,6 +34,8 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
 
     private Settings settings;
     private Settings[] platform_settings;
+
+    private Binding? color_correction_binding;
 
     construct {
         settings = new Settings ("app.drey.Highscore");
@@ -76,7 +78,7 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
 
             pref.bind_settings (settings, row, "selected", DEFAULT);
 
-            color_correction_group.add (row);
+            color_correction_row.add_row (row);
         }
     }
 
@@ -106,7 +108,26 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
         handheld_video_filter_settings.visible = VideoFilterUtils.is_tv_filter (handheld_video_filter);
 
         var item = handheld_video_filter_row.selected_item as VideoFilterModel.Item;
-        color_correction_group.visible = color_correction || !item.supports_color_correction;
+
+        if (item.supports_color_correction) {
+            color_correction_row.show_enable_switch = true;
+
+            if (color_correction_binding == null) {
+                color_correction_binding = bind_property (
+                    "color-correction", color_correction_row,
+                    "enable-expansion", SYNC_CREATE | BIDIRECTIONAL
+                );
+            }
+        } else {
+            if (color_correction_binding != null) {
+                color_correction_binding.unbind ();
+                color_correction_binding = null;
+            }
+
+            color_correction_row.enable_expansion = true;
+            color_correction_row.expanded = true;
+            color_correction_row.show_enable_switch = false;
+        }
     }
 
     private void show_settings_page (VideoFilterModel.Item item) {
