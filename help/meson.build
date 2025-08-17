@@ -1,5 +1,6 @@
 sources = [
   'index.page',
+  'opening-games.page',
   'platforms.page',
 ]
 

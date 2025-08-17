@@ -1,0 +1,40 @@
+= Opening Games
+  [topic]
+@link[guide >index#getting-started]
+
+@desc Open and play games from files.
+
+== Opening Games From Library
+
+[steps]
+* Click a game in the library.
+
+=== Opening Games In Separate Windows
+
+Highscore allows to run games in separate windows, e.g. to run multiple games at once.
+
+[steps]
+* Right-click a game in the library.
+* Click the $gui[style="menuitem"](Open in New Window) menu item.
+
+== Opening Files
+
+=== From The File Chooser
+
+Highscore allows to pick games with the file chooser.
+
+[steps]
+* Click the $gui[style="menuitem"](Open Game…) menu item, or press $keyseq($key(Ctrl)$key(O)). The $gui(Open Game) file dialog will appear.
+* Select the game you want to open, then click $gui(Open).
+
+=== From The File Manager
+
+Users can also open games in Highscore directly from their file manager.
+
+[steps]
+* Open your preferred file manager application.
+* Navigate to the game you want to view in Loupe.
+* Use the file manager's function for opening files.
+
+[note .tip]
+Keyboard users can also use the corresponding shortcuts presented in the $gui(Keyboard Shortcuts) dialog.
