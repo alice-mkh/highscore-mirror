@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-08-03 02:35+0000\n"
-"PO-Revision-Date: 2025-08-03 16:55+0200\n"
+"POT-Creation-Date: 2025-08-17 01:37+0000\n"
+"PO-Revision-Date: 2025-08-17 10:55+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -200,7 +200,7 @@ msgstr "Tipkovnica"
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:40
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:126
 #: src/preferences/preferences-controller-row.vala:60
-#: src/preferences/preferences-input-page.blp:56
+#: src/preferences/preferences-input-page.blp:44
 msgid "Touchscreen"
 msgstr "Zaslon na dotik"
 
@@ -275,6 +275,11 @@ msgstr "_Tipkovne bližnjice"
 
 #: src/display/display-page.blp:395 src/library/library-page.blp:290
 #: src/standalone-window.blp:89
+msgid "_Help"
+msgstr "Po_moč"
+
+#: src/display/display-page.blp:400 src/library/library-page.blp:295
+#: src/standalone-window.blp:94
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
 
@@ -456,41 +461,6 @@ msgstr "Posnetki zaslona"
 #: src/firmware/firmware-manager.vala:125
 msgid "Not a firmware"
 msgstr "Ni strojno prog. oprema"
-
-#: src/gtk/help-overlay.ui:11
-msgctxt "shortcut window"
-msgid "General"
-msgstr "Splošno"
-
-#: src/gtk/help-overlay.ui:14
-msgctxt "shortcut window"
-msgid "Open Menu"
-msgstr "Odpri meni"
-
-#: src/gtk/help-overlay.ui:20
-msgctxt "shortcut window"
-msgid "Open Game"
-msgstr "Odpri igro"
-
-#: src/gtk/help-overlay.ui:26
-msgctxt "shortcut window"
-msgid "Show Preferences"
-msgstr "Pokaži nastavitve"
-
-#: src/gtk/help-overlay.ui:32
-msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr "Pokaže tipkovne bližnjice"
-
-#: src/gtk/help-overlay.ui:38
-msgctxt "shortcut window"
-msgid "Close Current Window"
-msgstr "Zapri trenutno okno"
-
-#: src/gtk/help-overlay.ui:44
-msgctxt "shortcut window"
-msgid "Quit App"
-msgstr "Zapusti program"
 
 #: src/input/controller-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
@@ -1042,17 +1012,17 @@ msgctxt "keyboard label"
 msgid "Page Down"
 msgstr "Stran navzdol"
 
-#: src/library/game-loader.vala:136
+#: src/library/game-loader.vala:142
 #, c-format
 msgid "disc %d"
 msgstr "disk %d"
 
-#: src/library/game-loader.vala:143
+#: src/library/game-loader.vala:149
 #, c-format
 msgid "Missing the following media: %s"
 msgstr "Manjkajo naslednji mediji: %s"
 
-#: src/library/game-loader.vala:151
+#: src/library/game-loader.vala:157
 msgid "Unsupported format"
 msgstr "Nepodprta oblika zapisa"
 
@@ -1127,7 +1097,7 @@ msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
 #: src/library/library-page.vala:29 src/library/library-page.vala:624
-#: src/application.vala:183
+#: src/application.vala:185
 msgid "All Games"
 msgstr "Vse igre"
 
@@ -1602,11 +1572,11 @@ msgstr "Zvok FM"
 msgid "Sega CD BIOS (US)"
 msgstr "Sega CD BIOS (ZDA)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:72
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:82
 msgid "Mega-CD BIOS (Japan)"
 msgstr "BIOS Mega-CD (Japonska)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:144
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:165
 msgid "Mega-CD BIOS (Europe)"
 msgstr "Mega-CD BIOS (Evropa)"
 
@@ -1946,11 +1916,11 @@ msgstr "Gumb D3"
 msgid "PlayStation BIOS (Japan)"
 msgstr "PlayStation BIOS (Japonska)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:54
+#: src/platforms/playstation/playstation-firmware-list.vala:61
 msgid "PlayStation BIOS (North America)"
 msgstr "PlayStation BIOS (Severna Amerika)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:97
+#: src/platforms/playstation/playstation-firmware-list.vala:110
 msgid "PlayStation BIOS (Europe)"
 msgstr "PlayStation BIOS (Evropa)"
 
@@ -2002,7 +1972,7 @@ msgstr "Desni sprožilec"
 msgid "Sega Saturn BIOS (Japan)"
 msgstr "Sega Saturn BIOS (Japonska)"
 
-#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:28
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:31
 msgid "Sega Saturn BIOS (International)"
 msgstr "Sega Saturn BIOS (mednarodni)"
 
@@ -2014,7 +1984,7 @@ msgstr "Krmilna palica SG-1000"
 msgid "Super Game Boy ROM"
 msgstr "Super Game Boy ROM"
 
-#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:33
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:37
 msgid "Super Game Boy 2 ROM"
 msgstr "Super Game Boy 2 ROM"
 
@@ -2341,42 +2311,42 @@ msgstr "_Pozabi"
 msgid "Library Folder"
 msgstr "Mapa knjižnice"
 
-#: src/preferences/preferences-general-page.blp:16
+#: src/preferences/preferences-general-page.blp:15
 msgid "Browse…"
 msgstr "Prebrskaj …"
 
-#: src/preferences/preferences-general-page.blp:32
+#: src/preferences/preferences-general-page.blp:31
 msgid "Show Empty Platforms"
 msgstr "Pokaži prazne platforme"
 
-#: src/preferences/preferences-general-page.blp:38
+#: src/preferences/preferences-general-page.blp:37
 #: src/properties/properties-preferences-page.blp:37
 msgid "Game"
 msgstr "Igra"
 
-#: src/preferences/preferences-general-page.blp:41
+#: src/preferences/preferences-general-page.blp:40
 msgid "Pause When Inactive"
 msgstr "Premor ob neaktivnosti"
 
-#: src/preferences/preferences-general-page.blp:46
+#: src/preferences/preferences-general-page.blp:45
 #: src/properties/properties-preferences-page.blp:40
 msgid "Load State on Startup"
 msgstr "Naloži stanje ob zagonu"
 
-#: src/preferences/preferences-general-page.blp:51
+#: src/preferences/preferences-general-page.blp:50
 msgid "Automatic Saving"
 msgstr "Samodejno shranjevanje"
 
-#: src/preferences/preferences-general-page.blp:52
+#: src/preferences/preferences-general-page.blp:51
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "Naredi posnetek vsakih 5 minut, medtem ko igra poteka"
 
-#: src/preferences/preferences-general-page.vala:35
+#: src/preferences/preferences-general-page.vala:40
 #: src/welcome/welcome-library-page.vala:35
 msgid "Select Library Folder"
 msgstr "Izberite mapo knjižnice"
 
-#: src/preferences/preferences-general-page.vala:47
+#: src/preferences/preferences-general-page.vala:52
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Mapa knjižnice ni bila izbrana: %s"
@@ -2386,19 +2356,20 @@ msgid "Controllers"
 msgstr "Nadzorniki"
 
 #: src/preferences/preferences-input-page.blp:20
+#: src/preferences/preferences-input-page.blp:24
 #: src/welcome/welcome-gamepads-page.blp:11
 msgid "Gamepads"
 msgstr "Igralne konzole"
 
-#: src/preferences/preferences-input-page.blp:42
+#: src/preferences/preferences-input-page.blp:31
 msgid "No Gamepads"
 msgstr "Brez igralnih konzol"
 
-#: src/preferences/preferences-input-page.blp:59
+#: src/preferences/preferences-input-page.blp:47
 msgid "On-Screen Gamepad"
 msgstr "igralna konzola na zaslonu"
 
-#: src/preferences/preferences-input-page.blp:64
+#: src/preferences/preferences-input-page.blp:52
 msgid "Haptic Feedback"
 msgstr "Haptična odzivnost"
 
@@ -2439,22 +2410,22 @@ msgid "Handheld"
 msgstr "Iz roke"
 
 #: src/preferences/preferences-video-page.blp:106
-#: src/preferences/preferences-video-page.blp:113
 #: src/properties/properties-preferences-page.blp:138
+#: src/properties/properties-preferences-page.blp:145
 msgid "Color Correction"
 msgstr "Popravek barv"
 
-#: src/preferences/preferences-video-page.blp:117
+#: src/preferences/preferences-video-page.blp:112
 #: src/properties/properties-preferences-page.blp:149
 msgid "Accessibility"
 msgstr "Dostopnost"
 
-#: src/preferences/preferences-video-page.blp:120
+#: src/preferences/preferences-video-page.blp:115
 #: src/properties/properties-preferences-page.blp:152
 msgid "_Blend Frames"
 msgstr "_Zlivaj sličice"
 
-#: src/preferences/preferences-video-page.blp:122
+#: src/preferences/preferences-video-page.blp:117
 #: src/properties/properties-preferences-page.blp:154
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr ""
@@ -2570,10 +2541,6 @@ msgstr "Konzolni videoposnetek"
 #: src/properties/properties-preferences-page.blp:104
 msgid "Handheld Video"
 msgstr "Videoposnetek iz roke"
-
-#: src/properties/properties-preferences-page.blp:145
-msgid "Color Correction "
-msgstr "Barvna korekcija"
 
 #: src/properties/properties-preferences-page.vala:49
 #, c-format
@@ -2845,66 +2812,106 @@ msgstr "Krog"
 msgid "%.01lf%% complete"
 msgstr "%.01lf %% dokončano"
 
-#: src/application.vala:28
+#: src/application.vala:30
 msgid "Launch the game with specified uid"
 msgstr "Zaženite igro z določenim uid"
 
-#: src/application.vala:29
+#: src/application.vala:31
 msgid "Show games with the given filter"
 msgstr "Pokaži igre z danim filtrom"
 
-#: src/application.vala:30
+#: src/application.vala:32
 msgid "Show the current version of Highscore"
 msgstr "Pokaži trenutno različico programa Highscore"
 
-#: src/application.vala:31
+#: src/application.vala:33
 msgid "[FILE…]"
 msgstr "[DATOTEKA ...]"
 
-#: src/application.vala:170 src/application.vala:260
+#: src/application.vala:172 src/application.vala:262
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Odpiranje datoteke ni uspelo: %s"
 
-#: src/application.vala:202
+#: src/application.vala:204
 msgid "Open Game"
 msgstr "Odpri igro"
 
-#: src/application.vala:306
+#: src/application.vala:308
 msgid "_Add Files"
 msgstr "_Dodaj datoteke"
 
-#: src/application.vala:393
+#: src/application.vala:395
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:394
+#: src/application.vala:396
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:401
+#: src/application.vala:403
 msgid "translator-credits"
 msgstr ""
 "Matej Urbančič <mateju@src@gnome.org>\n"
 "Martin Srebotnjak <miles@filmsi.net>"
 
-#: src/application.vala:406
+#: src/application.vala:408
 msgid "_Chat"
 msgstr "_Klepetaj"
 
-#: src/application.vala:424
+#: src/application.vala:426
 #, c-format
 msgid "%s Shader"
 msgstr "Senčilnik %s"
 
-#: src/application.vala:439
+#: src/application.vala:441
 #, c-format
 msgid "By %s"
 msgstr "Avtor/ica %s"
 
-#: src/application.vala:445
+#: src/application.vala:447
 msgid "LCD Color Correction Shaders"
 msgstr "Senčilniki za popravo barv LCD"
+
+#: src/shortcuts-dialog.blp:6
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Splošno"
+
+#: src/shortcuts-dialog.blp:9
+msgctxt "shortcut window"
+msgid "Open Menu"
+msgstr "Odpri meni"
+
+#: src/shortcuts-dialog.blp:16
+msgctxt "shortcut window"
+msgid "Open Game"
+msgstr "Odpri igro"
+
+#: src/shortcuts-dialog.blp:23
+msgctxt "shortcut window"
+msgid "Show Preferences"
+msgstr "Pokaži nastavitve"
+
+#: src/shortcuts-dialog.blp:28
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Pokaže tipkovne bližnjice"
+
+#: src/shortcuts-dialog.blp:33
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr "Pokaže pomoč"
+
+#: src/shortcuts-dialog.blp:40
+msgctxt "shortcut window"
+msgid "Close Current Window"
+msgstr "Zapri trenutno okno"
+
+#: src/shortcuts-dialog.blp:45
+msgctxt "shortcut window"
+msgid "Quit App"
+msgstr "Zapusti program"
 
 #: src/standalone-window.vala:147
 #, c-format
