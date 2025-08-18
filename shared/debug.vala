@@ -7,7 +7,8 @@ namespace Highscore.Debug {
         VALGRIND,
         WELCOME,
         NO_DMABUF,
-        FILTERS,
+        INTERNAL_FILTERS,
+        NO_USER_FILTERS,
         PARSERS;
 
         public string get_name () {
@@ -20,8 +21,10 @@ namespace Highscore.Debug {
                     return "welcome";
                 case NO_DMABUF:
                     return "no-dmabuf";
-                case FILTERS:
-                    return "filters";
+                case INTERNAL_FILTERS:
+                    return "internal-filters";
+                case NO_USER_FILTERS:
+                    return "no-user-filters";
                 case PARSERS:
                     return "parsers";
                 default:
@@ -39,8 +42,10 @@ namespace Highscore.Debug {
                     return "Always show the welcome dialog";
                 case NO_DMABUF:
                     return "Disable dmabuf rendering";
-                case FILTERS:
+                case INTERNAL_FILTERS:
                     return "Show internal video filters in preferences";
+                case NO_USER_FILTERS:
+                    return "Hide user video filters in preferences";
                 case PARSERS:
                     return "Print information about game parsing";
                 default:
@@ -57,8 +62,10 @@ namespace Highscore.Debug {
                 return WELCOME;
             if (name == "no-dmabuf")
                 return NO_DMABUF;
-            if (name == "filters")
-                return FILTERS;
+            if (name == "internal-filters")
+                return INTERNAL_FILTERS;
+            if (name == "no-user-filters")
+                return NO_USER_FILTERS;
             if (name == "parsers")
                 return PARSERS;
 
@@ -67,7 +74,8 @@ namespace Highscore.Debug {
 
         public static Flags[] all () {
             return {
-                BACKTRACE, VALGRIND, WELCOME, NO_DMABUF, FILTERS, PARSERS
+                BACKTRACE, VALGRIND, WELCOME, NO_DMABUF,
+                INTERNAL_FILTERS, NO_USER_FILTERS, PARSERS
             };
         }
     }
