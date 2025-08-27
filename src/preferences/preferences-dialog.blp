@@ -13,7 +13,7 @@ template $HighscorePreferencesDialog: Adw.Dialog {
 
     setters {
       split_view.collapsed: true;
-      sidebar.is-sidebar: false;
+      sidebar.mode: page;
     }
   }
 
@@ -26,7 +26,7 @@ template $HighscorePreferencesDialog: Adw.Dialog {
           [top]
           Adw.HeaderBar {}
 
-          content: $HighscorePreferencesSidebar sidebar {
+          content: Adw.ViewSwitcherSidebar sidebar {
             stack: stack;
             activated => $sidebar_activated_cb();
           };

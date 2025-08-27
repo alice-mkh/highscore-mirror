@@ -341,7 +341,6 @@ highscore_sources = [
   'preferences/preferences-firmware-page.vala',
   'preferences/preferences-general-page.vala',
   'preferences/preferences-page.vala',
-  'preferences/preferences-sidebar.vala',
 
   'properties/platform-properties.vala',
   'properties/properties-dialog.vala',
@@ -608,3 +607,4 @@ executable('highscore', highscore_sources,
   vala_args: highscore_vala_args,
   install: true,
 )
+
