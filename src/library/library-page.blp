@@ -125,12 +125,16 @@ template $HighscoreLibraryPage: Adw.NavigationPage {
             content: ScrolledWindow {
               hscrollbar-policy: never;
 
-              child: ListBox sidebar {
-                row-activated => $sidebar_row_activated_cb();
+              child: Adw.Sidebar sidebar {
+                activated => $sidebar_activated_cb();
 
                 styles [
-                  "navigation-sidebar",
+                  "library-sidebar"
                 ]
+
+                Adw.SidebarSection main_section {}
+
+                Adw.SidebarSection platforms_section {}
               };
             };
           };

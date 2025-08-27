@@ -7,7 +7,7 @@ public enum Highscore.LibraryViewType {
     PLATFORM
 }
 
-private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
+private class Highscore.LibrarySidebarItem : Adw.SidebarItem {
     public LibraryViewType view_type { get; construct; }
     public Platform? platform { get; construct; }
 
@@ -15,55 +15,32 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
 
     private Gtk.Button firmware_button;
 
-    public LibrarySidebarRow (LibraryViewType view_type, Platform? platform) {
+    public LibrarySidebarItem (LibraryViewType view_type, Platform? platform) {
         Object (view_type: view_type, platform: platform);
     }
 
     construct {
-        height_request = 44;
-
-        string name, icon_name;
-
         switch (view_type) {
             case ALL:
-                name = _("All Games");
+                title = _("All Games");
                 icon_name = "all-games-symbolic";
                 break;
             case RECENT:
-                name = _("Recently Played");
+                title = _("Recently Played");
                 icon_name = "recent-games-symbolic";
                 break;
             case STARRED:
-                name = _("Starred");
+                title = _("Starred");
                 icon_name = "starred-games-symbolic";
                 break;
             case PLATFORM:
                 assert (platform != null);
-                name = platform.name;
+                title = platform.name;
                 icon_name = platform.icon_name;
                 break;
             default:
                 assert_not_reached ();
         }
-
-        var icon = new Gtk.Image.from_icon_name (icon_name) {
-            pixel_size = 24,
-        };
-        icon.add_css_class ("sidebar-icon");
-
-        var label = new Gtk.Label (name) {
-            xalign = 0,
-            ellipsize = END,
-            hexpand = true,
-        };
-
-        var box = new Gtk.Box (HORIZONTAL, 12) {
-            margin_start = 3,
-        };
-        box.append (icon);
-        box.append (label);
-
-        child = box;
 
         if (platform != null) {
             firmware_lists = {};
@@ -89,7 +66,7 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
                 };
                 firmware_button.add_css_class ("sidebar-button");
 
-                box.append (firmware_button);
+                suffix = firmware_button;
 
                 update_firmware_icon ();
 
@@ -99,7 +76,7 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
         }
     }
 
-    ~LibrarySidebarRow () {
+    ~LibrarySidebarItem () {
         if (firmware_lists != null) {
             foreach (var list in firmware_lists)
                 list.changed.disconnect (update_firmware_icon);
@@ -111,10 +88,10 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
             foreach (var list in firmware_lists)
                 list.check (false);
             firmware_button.visible = false;
-            tooltip_text = null;
+            firmware_button.tooltip_text = null;
         } catch (Error e) {
             firmware_button.visible = true;
-            tooltip_text = e.message;
+            firmware_button.tooltip_text = e.message;
         }
     }
 }
@@ -133,7 +110,11 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.OverlaySplitView split_view;
     [GtkChild]
-    private unowned Gtk.ListBox sidebar;
+    private unowned Adw.Sidebar sidebar;
+    [GtkChild]
+    private unowned Adw.SidebarSection main_section;
+    [GtkChild]
+    private unowned Adw.SidebarSection platforms_section;
     [GtkChild]
     private unowned Adw.WindowTitle content_title;
     [GtkChild]
@@ -158,9 +139,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
     private Settings settings;
 
-    private LibrarySidebarRow all_games_row;
-    private LibrarySidebarRow recent_row;
-    private LibrarySidebarRow starred_row;
+    private LibrarySidebarItem all_games_item;
+    private LibrarySidebarItem recent_item;
+    private LibrarySidebarItem starred_item;
 
     private Gtk.StringFilter search_filter;
     private Gtk.CustomFilter view_filter;
@@ -199,20 +180,20 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
             if (focusing_sidebar) {
                 // We're in sidebar, handle that
-                var selected_row = sidebar.get_selected_row ();
+                var selected_item = sidebar.get_selected_item ();
 
-                if (selected_row == null)
+                if (selected_item == null)
                     return;
 
-                var selected = selected_row.get_index ();
+                int selected = (int) selected_item.get_index ();
 
                 switch (dir) {
                     case UP:
                         while (true) {
                             selected--;
 
-                            var new_row = sidebar.get_row_at_index (selected);
-                            if (new_row == null || (new_row.visible && new_row.sensitive))
+                            var new_item = sidebar.get_item (selected);
+                            if (new_item == null || (new_item.visible && new_item.enabled))
                                 break;
                         }
                         break;
@@ -220,8 +201,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                         while (true) {
                             selected++;
 
-                            var new_row = sidebar.get_row_at_index (selected);
-                            if (new_row == null || (new_row.visible && new_row.sensitive))
+                            var new_item = sidebar.get_item (selected);
+                            if (new_item == null || (new_item.visible && new_item.enabled))
                                 break;
                         }
                         break;
@@ -235,12 +216,12 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                         assert_not_reached ();
                 }
 
-                var new_row = sidebar.get_row_at_index (selected);
+                var new_item = sidebar.get_item (selected);
 
-                if (new_row != null) {
-                    sidebar.select_row (new_row);
-                    sidebar.get_selected_row ().grab_focus ();
-                    show_platform (new_row);
+                if (new_item != null) {
+                    sidebar.selected = new_item.get_index ();
+                    sidebar.grab_focus ();
+                    show_platform (new_item as LibrarySidebarItem);
                 } else {
                     get_display ().beep ();
                 }
@@ -290,7 +271,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
             set_focusing_sidebar (true);
 
-            sidebar.get_selected_row ().grab_focus ();
+            sidebar.grab_focus ();
 
             if (split_view.collapsed)
                 split_view.show_sidebar = true;
@@ -340,28 +321,21 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             return Game.compare (game_a, game_b);
         });
 
-        all_games_row = new LibrarySidebarRow (ALL, null);
-        sidebar.append (all_games_row);
+        all_games_item = new LibrarySidebarItem (ALL, null);
+        main_section.append (all_games_item);
 
-        recent_row = new LibrarySidebarRow (RECENT, null);
-        sidebar.append (recent_row);
+        recent_item = new LibrarySidebarItem (RECENT, null);
+        main_section.append (recent_item);
 
-        starred_row = new LibrarySidebarRow (STARRED, null);
-        sidebar.append (starred_row);
+        starred_item = new LibrarySidebarItem (STARRED, null);
+        main_section.append (starred_item);
 
         var platforms = PlatformRegister.get_instance ().get_all_platforms ();
         foreach (var platform in platforms)
-            sidebar.append (new LibrarySidebarRow (PLATFORM, platform));
+            platforms_section.append (new LibrarySidebarItem (PLATFORM, platform));
 
-        sidebar.set_header_func ((row, before) => {
-            if (before == starred_row)
-                row.set_header (new Gtk.Separator (HORIZONTAL));
-            else
-                row.set_header (null);
-        });
-
-        sidebar.select_row (all_games_row);
-        sidebar_row_activated_cb (all_games_row);
+        sidebar.selected = all_games_item.get_index ();
+        show_platform (all_games_item);
 
         var library = Library.get_instance ();
         library.game_added.connect (() => {
@@ -607,13 +581,11 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         );
     }
 
-    private void show_platform (Gtk.ListBoxRow? row) {
-        var sidebar_row = row as LibrarySidebarRow;
-
+    private void show_platform (LibrarySidebarItem? item) {
         var last_view_type = current_view_type;
 
-        if (sidebar_row != null)
-            current_view_type = sidebar_row.view_type;
+        if (item != null)
+            current_view_type = item.view_type;
         else
             current_view_type = ALL;
 
@@ -649,8 +621,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 rom_hint.visible = false;
                 break;
             case PLATFORM:
-                current_platform = sidebar_row.platform;
-                content_title.title = sidebar_row.platform.name;
+                current_platform = item.platform;
+                content_title.title = item.platform.name;
                 empty_page.icon_name = current_platform.icon_name;
                 empty_page.title = _("No Games Found");
                 empty_page.description = _("Add some games to your library");
@@ -677,8 +649,10 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     }
 
     [GtkCallback]
-    private void sidebar_row_activated_cb (Gtk.ListBoxRow? row) {
-        show_platform (row);
+    private void sidebar_activated_cb (uint index) {
+        var item = sidebar.get_item (index) as LibrarySidebarItem;
+
+        show_platform (item);
 
         if (split_view.collapsed)
             split_view.show_sidebar = false;
@@ -739,34 +713,30 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             }
         }
 
-        for (int i = 0; true; i++) {
-            var row = sidebar.get_row_at_index (i);
-
-            if (row == null)
+        for (uint i = 0; true; i++) {
+            var item = platforms_section.get_item (i);
+            if (item == null)
                 break;
 
-            if (row == all_games_row || row == recent_row || row == starred_row)
-                continue;
+            var sidebar_item = item as LibrarySidebarItem;
 
-            var sidebar_row = row as LibrarySidebarRow;
-
-            row.visible = show_empty_platforms || sidebar_row.platform in visible_platforms;
-            row.sensitive = !search_enabled || sidebar_row.platform in enabled_platforms;
+            item.visible = show_empty_platforms || sidebar_item.platform in visible_platforms;
+            item.enabled = !search_enabled || sidebar_item.platform in enabled_platforms;
         }
 
-        all_games_row.sensitive = !search_enabled || enabled_platforms.length > 0;
-        recent_row.sensitive = !search_enabled || has_recent;
-        starred_row.sensitive = !search_enabled || has_starred;
+        all_games_item.enabled = !search_enabled || enabled_platforms.length > 0;
+        recent_item.enabled = !search_enabled || has_recent;
+        starred_item.enabled = !search_enabled || has_starred;
 
-        var selected = sidebar.get_selected_row ();
+        var selected = sidebar.get_selected_item ();
 
-        if (selected == null || !selected.sensitive || !selected.visible) {
-            if (all_games_row.sensitive) {
-                sidebar.select_row (all_games_row);
-                sidebar_row_activated_cb (all_games_row);
+        if (selected == null || !selected.enabled || !selected.visible) {
+            if (all_games_item.enabled) {
+                sidebar.selected = all_games_item.get_index ();
+                show_platform (all_games_item);
             } else {
-                sidebar.unselect_all ();
-                sidebar_row_activated_cb (null);
+                sidebar.selected = Gtk.INVALID_LIST_POSITION;
+                show_platform (null);
             }
         }
     }

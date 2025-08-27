@@ -109,12 +109,8 @@ game-cover .empty {
   min-height: 128px;
 }
 
-.sidebar-icon {
-  opacity: 1;
-}
-
-.sidebar-icon:disabled {
-  opacity: var(--disabled-opacity);
+.library-sidebar {
+  -gtk-icon-size: 24px;
 }
 
 entry.search.rounded {
