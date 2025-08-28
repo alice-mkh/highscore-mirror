@@ -27,7 +27,7 @@ public abstract class Highscore.GamepadType : Object {
 
     public bool can_invert_navigation {
         get {
-            return layout == STANDARD;
+            return layout.get_can_invert_navigation ();
         }
     }
 
@@ -151,7 +151,7 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public bool get_use_triggers_for_navigation () {
-        return layout == SEGA;
+        return layout.get_use_triggers_for_navigation ();
     }
 
     public Gamepad.Button[] get_select_buttons () {
@@ -162,10 +162,7 @@ public abstract class Highscore.GamepadType : Object {
                 else
                     return { SOUTH };
             case SEGA:
-                return {
-                    GamepadLayoutSega.Button.A.get_button (),
-                    GamepadLayoutSega.Button.C.get_button ()
-                };
+                return GamepadLayoutSega.get_select_buttons ();
             default:
                 assert_not_reached ();
         }
@@ -179,9 +176,7 @@ public abstract class Highscore.GamepadType : Object {
                 else
                     return { EAST };
             case SEGA:
-                return {
-                    GamepadLayoutSega.Button.B.get_button ()
-                };
+                return GamepadLayoutSega.get_cancel_buttons ();
             default:
                 assert_not_reached ();
         }

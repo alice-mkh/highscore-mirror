@@ -108,4 +108,12 @@ namespace Highscore.GamepadLayoutSega {
     public Gamepad.Stick? parse_stick (string id) {
         return Gamepad.Stick.from_id (id);
     }
+
+    public Gamepad.Button[] get_select_buttons () {
+        return { Button.A.get_button (), Button.C.get_button () };
+    }
+
+    public Gamepad.Button[] get_cancel_buttons () {
+        return { Button.B.get_button () };
+    }
 }

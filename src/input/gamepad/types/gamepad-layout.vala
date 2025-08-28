@@ -52,4 +52,26 @@ public enum Highscore.GamepadLayout {
                 assert_not_reached ();
         }
     }
+
+    public bool get_can_invert_navigation () {
+        switch (this) {
+            case STANDARD:
+                return true;
+            case SEGA:
+                return false;
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public bool get_use_triggers_for_navigation () {
+        switch (this) {
+            case STANDARD:
+                return false;
+            case SEGA:
+                return true;
+            default:
+                assert_not_reached ();
+        }
+    }
 }
