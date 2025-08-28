@@ -1,0 +1,17 @@
+[Keyboard]
+Up=dpad:up
+Down=dpad:down
+Left=dpad:left
+Right=dpad:right
+d=i
+s=ii
+BackSpace=select
+Return=run
+
+[Gamepad]
+dpad=dpad
+left-stick=dpad
+east=i
+south=ii
+select=select
+start=run

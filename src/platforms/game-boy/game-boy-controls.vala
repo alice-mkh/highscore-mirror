@@ -26,26 +26,6 @@ public class Highscore.GameBoy.Controls : PlatformControls {
             null
         );
 
-        var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_S,         "b");
-        kbd_mapping.map (Linux.Input.KEY_D,         "a");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("dpad");
-        gamepad_mapping.map_button (SOUTH,  "b");
-        gamepad_mapping.map_button (EAST,   "a");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "start");
-        gamepad_mapping.map_stick  (LEFT,   "dpad");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
         add_controller (controller);
         default_controller = "game-boy";
     }

@@ -30,26 +30,6 @@ public class Highscore.Nes.Controls : PlatformControls {
             null
         );
 
-        var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_S,         "b");
-        kbd_mapping.map (Linux.Input.KEY_D,         "a");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("dpad");
-        gamepad_mapping.map_button (SOUTH,  "b");
-        gamepad_mapping.map_button (EAST,   "a");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "start");
-        gamepad_mapping.map_stick  (LEFT,   "dpad");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
         add_controller (controller);
 
         controller = new PlatformController ("nes-mic", _("NES Controller"));
@@ -81,37 +61,6 @@ public class Highscore.Nes.Controls : PlatformControls {
             set_toggle_mic_button_pressed (runner, pressed);
         });
         controller.add_control ("mic", toggle_mic_button);
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_S,         "b");
-        kbd_mapping.map (Linux.Input.KEY_D,         "a");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
-        kbd_mapping.map (Linux.Input.KEY_M, "toggle-mic");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("dpad");
-        gamepad_mapping.map_button (SOUTH,  "b");
-        gamepad_mapping.map_button (EAST,   "a");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "start");
-        gamepad_mapping.map_stick  (LEFT,   "dpad");
-        gamepad_mapping.map_button (L, "toggle-mic");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("dpad");
-        gamepad_mapping.map_button (SOUTH,  "b");
-        gamepad_mapping.map_button (EAST,   "a");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "start");
-        gamepad_mapping.map_trigger (LEFT, "toggle-mic");
-        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);
 
@@ -153,26 +102,6 @@ public class Highscore.Nes.Controls : PlatformControls {
 
         controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, zapper);
 
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_S,         "b");
-        kbd_mapping.map (Linux.Input.KEY_D,         "a");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("dpad");
-        gamepad_mapping.map_button (SOUTH,  "b");
-        gamepad_mapping.map_button (EAST,   "a");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "start");
-        gamepad_mapping.map_stick  (LEFT,   "dpad");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
         controller.touch_overlay_name = "nes";
 
         add_controller (controller);
@@ -202,23 +131,6 @@ public class Highscore.Nes.Controls : PlatformControls {
         );
 
         add_controller (controller);
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "paddle:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "paddle:right");
-        kbd_mapping.map (Linux.Input.KEY_S,         "button");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_stick (LEFT,    "paddle");
-        gamepad_mapping.map_button (LEFT,   "paddle:left");
-        gamepad_mapping.map_button (RIGHT,  "paddle:right");
-        gamepad_mapping.map_button (SOUTH,  "button");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "start");
-        controller.default_gamepad_mapping = gamepad_mapping;
 
         default_controller = "nes";
     }

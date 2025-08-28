@@ -24,20 +24,6 @@ public class Highscore.Atari2600.Controls : PlatformControls {
             null
         );
 
-        var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,    "joystick:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,  "joystick:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "joystick:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "joystick:right");
-        kbd_mapping.map (Linux.Input.KEY_D,     "button");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("joystick");
-        gamepad_mapping.map_button (SOUTH, "button");
-        gamepad_mapping.map_stick  (LEFT, "joystick");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
         add_controller (controller);
         default_controller = "atari-2600";
 
@@ -64,22 +50,6 @@ public class Highscore.Atari2600.Controls : PlatformControls {
             "two", _("Button 2"), Hs.Atari2600JoystickButton.FIRE_5,
             null
         );
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,    "joystick:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,  "joystick:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "joystick:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "joystick:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "one");
-        kbd_mapping.map (Linux.Input.KEY_D,     "two");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("joystick");
-        gamepad_mapping.map_button (SOUTH, "one");
-        gamepad_mapping.map_button (EAST,  "two");
-        gamepad_mapping.map_stick  (LEFT,  "joystick");
-        controller.default_gamepad_mapping = gamepad_mapping;
 
         add_controller (controller);
 
@@ -108,31 +78,6 @@ public class Highscore.Atari2600.Controls : PlatformControls {
             null
         );
 
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,    "joystick:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,  "joystick:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "joystick:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "joystick:right");
-        kbd_mapping.map (Linux.Input.KEY_A,     "one");
-        kbd_mapping.map (Linux.Input.KEY_S,     "two");
-        kbd_mapping.map (Linux.Input.KEY_D,     "three");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("joystick");
-        gamepad_mapping.map_button (EAST,  "one");
-        gamepad_mapping.map_button (SOUTH, "two");
-        gamepad_mapping.map_button (WEST,  "three");
-        gamepad_mapping.map_stick  (LEFT,  "joystick");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad        ("joystick");
-        gamepad_mapping.map_sega_button (C, "one");
-        gamepad_mapping.map_sega_button (B, "two");
-        gamepad_mapping.map_sega_button (A, "three");
-        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
-
         add_controller (controller);
 
         // paddle
@@ -154,19 +99,6 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         add_controller (controller);
 
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "knob:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "knob:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "button");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_stick  (LEFT,  "knob");
-        gamepad_mapping.map_button (LEFT,  "knob:left");
-        gamepad_mapping.map_button (RIGHT, "knob:right");
-        gamepad_mapping.map_button (SOUTH, "button");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
         // driving
 
         controller = new PlatformController (
@@ -185,19 +117,6 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         controller.add_control ("buttons", button);
 
         add_controller (controller);
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "knob:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "knob:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "button");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_stick  (LEFT,  "knob");
-        gamepad_mapping.map_button (LEFT,  "knob:left");
-        gamepad_mapping.map_button (RIGHT, "knob:right");
-        gamepad_mapping.map_button (SOUTH, "button");
-        controller.default_gamepad_mapping = gamepad_mapping;
 
         // global
 
@@ -223,30 +142,6 @@ public class Highscore.Atari2600.Controls : PlatformControls {
         button = new ButtonControl ("reset", _("Game Reset"));
         button.activate.connect (reset_cb);
         global_controller.add_control ("system", button);
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_1,         "tv-type");
-        kbd_mapping.map (Linux.Input.KEY_2,         "left-difficulty");
-        kbd_mapping.map (Linux.Input.KEY_3,         "right-difficulty");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "reset");
-        global_controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_trigger (LEFT,   "tv-type");
-        gamepad_mapping.map_button  (L,      "left-difficulty");
-        gamepad_mapping.map_button  (R,      "right-difficulty");
-        gamepad_mapping.map_button  (SELECT, "select");
-        gamepad_mapping.map_button  (START,  "reset");
-        global_controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_sega_button (X,      "tv-type");
-        gamepad_mapping.map_sega_button (Y,      "left-difficulty");
-        gamepad_mapping.map_sega_button (Z,      "right-difficulty");
-        gamepad_mapping.map_button      (SELECT, "select");
-        gamepad_mapping.map_button      (START,  "reset");
-        global_controller.add_gamepad_mapping (SEGA, gamepad_mapping);
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

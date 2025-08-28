@@ -22,22 +22,6 @@ public class Highscore.Sg1000.Controls : PlatformControls {
             null
         );
 
-        var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,    "joystick:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,  "joystick:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "joystick:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "joystick:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "left");
-        kbd_mapping.map (Linux.Input.KEY_D,     "right");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("joystick");
-        gamepad_mapping.map_button (SOUTH, "left");
-        gamepad_mapping.map_button (EAST,  "right");
-        gamepad_mapping.map_stick  (LEFT,  "joystick");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
         add_controller (controller);
         default_controller = "sg-1000";
 
@@ -51,14 +35,6 @@ public class Highscore.Sg1000.Controls : PlatformControls {
             set_pause_button_pressed (runner, pressed);
         });
         global_controller.add_control ("system", pause_button);
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_ENTER, "pause");
-        global_controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_button (START, "pause");
-        global_controller.default_gamepad_mapping = gamepad_mapping;
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

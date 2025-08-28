@@ -4,16 +4,12 @@ public class Highscore.PlatformController : Object {
     public string id { get; construct; }
     public string name { get; construct; }
     public string? icon_name { get; construct; }
-    public PlatformKeyboardMapping default_keyboard_mapping { get; set; }
-    public PlatformGamepadMapping default_gamepad_mapping { get; set; }
     public string? touch_overlay_name { get; set; }
 
     private ControlSection[] sections;
     private HashTable<string, ControlSection> id_to_section;
     private HashTable<string, ControlSection> control_id_to_section;
     private HashTable<int, Control> pointer_controls;
-
-    private HashTable<GamepadType.LayoutType, PlatformGamepadMapping> layout_type_mappings;
 
     public string? similar_to { get; set; default = null; }
 
@@ -24,10 +20,6 @@ public class Highscore.PlatformController : Object {
         id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);
         control_id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);
         pointer_controls = new HashTable<int, Control> (direct_hash, direct_equal);
-
-        layout_type_mappings = new HashTable<GamepadType.LayoutType, PlatformGamepadMapping> (
-            direct_hash, direct_equal
-        );
 
         touch_overlay_name = id;
     }
@@ -93,14 +85,23 @@ public class Highscore.PlatformController : Object {
         pointer_controls[screen_id] = control;
     }
 
-    public void add_gamepad_mapping (GamepadType.LayoutType layout_type, PlatformGamepadMapping mapping) {
-        layout_type_mappings[layout_type] = mapping;
+    public PlatformGamepadMapping get_gamepad_mapping (Gamepad gamepad) {
+        var default_mappings = new ControllerMappings.default (id);
+
+        var mapping = default_mappings.get_mapping_for_gamepad (gamepad);
+        if (mapping != null)
+            return mapping;
+
+        var default_mapping = default_mappings.get_default_gamepad_mapping (
+            gamepad.gamepad_type.layout_type
+        );
+
+        return default_mapping;
     }
 
-    public PlatformGamepadMapping get_gamepad_mapping (GamepadType gamepad_type) {
-        if (gamepad_type.layout_type in layout_type_mappings)
-            return layout_type_mappings[gamepad_type.layout_type];
+    public PlatformKeyboardMapping get_keyboard_mapping () {
+        var default_mappings = new ControllerMappings.default (id);
 
-        return default_gamepad_mapping;
+        return default_mappings.get_keyboard_mapping ();
     }
 }

@@ -44,49 +44,6 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
             null
         );
 
-        var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,    "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,  "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_A,     "a");
-        kbd_mapping.map (Linux.Input.KEY_S,     "b");
-        kbd_mapping.map (Linux.Input.KEY_D,     "c");
-        kbd_mapping.map (Linux.Input.KEY_Q,     "x");
-        kbd_mapping.map (Linux.Input.KEY_W,     "y");
-        kbd_mapping.map (Linux.Input.KEY_E,     "z");
-        kbd_mapping.map (Linux.Input.KEY_Z,     "l");
-        kbd_mapping.map (Linux.Input.KEY_X,     "r");
-        kbd_mapping.map (Linux.Input.KEY_ENTER, "start");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad    ("dpad");
-        gamepad_mapping.map_button  (WEST,  "a");
-        gamepad_mapping.map_button  (SOUTH, "b");
-        gamepad_mapping.map_button  (EAST,  "c");
-        gamepad_mapping.map_button  (NORTH, "z");
-        gamepad_mapping.map_button  (L,     "x");
-        gamepad_mapping.map_button  (R,     "y");
-        gamepad_mapping.map_button  (START, "start");
-        gamepad_mapping.map_trigger (LEFT,  "l");
-        gamepad_mapping.map_trigger (RIGHT, "r");
-        gamepad_mapping.map_stick   (LEFT,  "dpad");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad        ("dpad");
-        gamepad_mapping.map_sega_button (A,     "a");
-        gamepad_mapping.map_sega_button (B,     "b");
-        gamepad_mapping.map_sega_button (C,     "c");
-        gamepad_mapping.map_sega_button (X,     "x");
-        gamepad_mapping.map_sega_button (Y,     "y");
-        gamepad_mapping.map_sega_button (Z,     "z");
-        gamepad_mapping.map_button      (START, "start");
-        gamepad_mapping.map_trigger     (LEFT,  "l");
-        gamepad_mapping.map_trigger     (RIGHT, "r");
-        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
-
         add_controller (controller);
 
         controller = new PlatformController (
@@ -140,58 +97,6 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
             "start", _("Start Button"), Hs.SegaSaturnButton.START,
             null
         );
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,    "stick:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,  "stick:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "stick:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "stick:right");
-        kbd_mapping.map (Linux.Input.KEY_I,     "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_K,     "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_J,     "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_L,     "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_A,     "a");
-        kbd_mapping.map (Linux.Input.KEY_S,     "b");
-        kbd_mapping.map (Linux.Input.KEY_D,     "c");
-        kbd_mapping.map (Linux.Input.KEY_Q,     "x");
-        kbd_mapping.map (Linux.Input.KEY_W,     "y");
-        kbd_mapping.map (Linux.Input.KEY_E,     "z");
-        kbd_mapping.map (Linux.Input.KEY_Z,     "l");
-        kbd_mapping.map (Linux.Input.KEY_X,     "r");
-        kbd_mapping.map (Linux.Input.KEY_ENTER, "start");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad    ("dpad");
-        gamepad_mapping.map_button  (WEST,  "a");
-        gamepad_mapping.map_button  (SOUTH, "b");
-        gamepad_mapping.map_button  (EAST,  "c");
-        gamepad_mapping.map_button  (NORTH, "z");
-        gamepad_mapping.map_button  (L,     "x");
-        gamepad_mapping.map_button  (R,     "y");
-        gamepad_mapping.map_button  (START, "start");
-        gamepad_mapping.map_trigger (LEFT,  "l");
-        gamepad_mapping.map_trigger (RIGHT, "r");
-        gamepad_mapping.map_stick   (LEFT,  "stick");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad        ("stick");
-        gamepad_mapping.map_sega_button (A,     "a");
-        gamepad_mapping.map_sega_button (B,     "b");
-        gamepad_mapping.map_sega_button (C,     "c");
-        gamepad_mapping.map_sega_button (X,     "x");
-        gamepad_mapping.map_sega_button (Y,     "y");
-        gamepad_mapping.map_sega_button (Z,     "z");
-        gamepad_mapping.map_button      (START, "start");
-        gamepad_mapping.map_trigger     (LEFT,  "l");
-        gamepad_mapping.map_trigger     (RIGHT, "r");
-
-        var dpad_layer = new PlatformGamepadMapping ();
-        dpad_layer.map_dpad ("dpad");
-        gamepad_mapping.add_layer_for_button (SELECT, _("Directional Pad"), dpad_layer);
-
-        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);
 

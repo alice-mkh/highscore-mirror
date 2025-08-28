@@ -1,0 +1,5 @@
+[Keyboard]
+r=rotate
+
+[Gamepad]
+select=rotate

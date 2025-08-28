@@ -10,13 +10,84 @@ public abstract class Highscore.GamepadType : Object {
         BOTTOM_RIGHT;
     }
 
+    public const int N_LAYOUT_TYPES = 3;
+
     public enum LayoutType {
         STANDARD,
-        SEGA
+        SEGA;
+
+        public static LayoutType? from_string (string str) {
+            if (str == "standard")
+                return STANDARD;
+
+            if (str == "sega")
+                return SEGA;
+
+            return null;
+        }
+
+        public Gamepad.Button? parse_button (string id) {
+            switch (this) {
+                case STANDARD:
+                    break;
+
+                case SEGA:
+                    var sega_button = SegaButton.from_string (id);
+
+                    if (sega_button != null)
+                        return sega_button.get_button ();
+
+                    foreach (var btn in SegaButton.all ()) {
+                        if (id == btn.get_button ().get_id ())
+                            return null;
+                    }
+
+                    break;
+
+                default:
+                    assert_not_reached ();
+            }
+
+            return Gamepad.Button.from_id (id);
+        }
+
+        public Gamepad.Trigger? parse_trigger (string id) {
+            switch (this) {
+                case STANDARD:
+                    break;
+
+                case SEGA:
+                    var sega_trigger = SegaTrigger.from_string (id);
+
+                    if (sega_trigger != null)
+                        return sega_trigger.get_trigger ();
+
+                    foreach (var btn in SegaTrigger.all ()) {
+                        // TODO bake -stick into the trigger IDs
+                        if (id == btn.get_trigger ().get_id () + "-stick")
+                            return null;
+                    }
+
+                    break;
+
+                default:
+                    assert_not_reached ();
+            }
+
+            return Gamepad.Trigger.from_id (id);
+        }
+
+        public Gamepad.Stick? parse_stick (string id) {
+            return Gamepad.Stick.from_id (id);
+        }
     }
 
     public enum SegaButton {
         A, B, C, X, Y, Z;
+
+        public static SegaButton[] all () {
+            return { A, B, C, X, Y, Z };
+        }
 
         public Gamepad.Button get_button () {
             switch (this) {
@@ -35,6 +106,57 @@ public abstract class Highscore.GamepadType : Object {
                 default:
                     assert_not_reached ();
             }
+        }
+
+        public static SegaButton? from_string (string str) {
+            if (str == "a")
+                return A;
+
+            if (str == "b")
+                return B;
+
+            if (str == "c")
+                return C;
+
+            if (str == "x")
+                return X;
+
+            if (str == "y")
+                return Y;
+
+            if (str == "z")
+                return Z;
+
+            return null;
+        }
+    }
+
+    public enum SegaTrigger {
+        L, R;
+
+        public static SegaTrigger[] all () {
+            return { L, R };
+        }
+
+        public Gamepad.Trigger get_trigger () {
+            switch (this) {
+                case L:
+                    return LEFT;
+                case R:
+                    return RIGHT;
+                default:
+                    assert_not_reached ();
+            }
+        }
+
+        public static SegaTrigger? from_string (string str) {
+            if (str == "l")
+                return L;
+
+            if (str == "r")
+                return R;
+
+            return null;
         }
     }
 

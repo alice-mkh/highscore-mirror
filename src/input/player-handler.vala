@@ -125,7 +125,7 @@ public class Highscore.PlayerHandler {
         var controller = controls.get_controller (controller_type);
 
         if (controller != null) {
-            var keyboard_mapping = controller.default_keyboard_mapping;
+            var keyboard_mapping = controller.get_keyboard_mapping ();
             if (keyboard_mapping != null) {
                 try {
                     load_keyboard_mapping (controller, keyboard_mapping);
@@ -135,7 +135,7 @@ public class Highscore.PlayerHandler {
             }
 
             if (gamepad != null) {
-                var gamepad_mapping = controller.get_gamepad_mapping (gamepad_type);
+                var gamepad_mapping = controller.get_gamepad_mapping (gamepad);
                 if (gamepad_mapping != null) {
                     try {
                         load_gamepad_mapping (controller, gamepad_mapping, layers[0]);
@@ -155,7 +155,7 @@ public class Highscore.PlayerHandler {
         var global_controller = controls.global_controller;
 
         if (global_controller != null) {
-            var keyboard_mapping = global_controller.default_keyboard_mapping;
+            var keyboard_mapping = global_controller.get_keyboard_mapping ();
             if (keyboard_mapping != null) {
                 try {
                     load_keyboard_mapping (global_controller, keyboard_mapping);
@@ -165,7 +165,7 @@ public class Highscore.PlayerHandler {
             }
 
             if (gamepad != null) {
-                var gamepad_mapping = global_controller.get_gamepad_mapping (gamepad_type);
+                var gamepad_mapping = global_controller.get_gamepad_mapping (gamepad);
                 if (gamepad_mapping != null) {
                     try {
                         load_gamepad_mapping (global_controller, gamepad_mapping, layers[0]);

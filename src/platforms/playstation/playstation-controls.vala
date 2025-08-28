@@ -44,54 +44,6 @@ public class Highscore.PlayStation.Controls : PlatformControls {
             null
         );
 
-        var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_W,         "triangle");
-        kbd_mapping.map (Linux.Input.KEY_A,         "square");
-        kbd_mapping.map (Linux.Input.KEY_S,         "x");
-        kbd_mapping.map (Linux.Input.KEY_D,         "circle");
-        kbd_mapping.map (Linux.Input.KEY_Q,         "l1");
-        kbd_mapping.map (Linux.Input.KEY_E,         "r1");
-        kbd_mapping.map (Linux.Input.KEY_Z,         "l2");
-        kbd_mapping.map (Linux.Input.KEY_X,         "r2");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad    ("dpad");
-        gamepad_mapping.map_button  (SOUTH,  "x");
-        gamepad_mapping.map_button  (EAST,   "circle");
-        gamepad_mapping.map_button  (WEST,   "square");
-        gamepad_mapping.map_button  (NORTH,  "triangle");
-        gamepad_mapping.map_button  (L,      "l1");
-        gamepad_mapping.map_button  (R,      "r1");
-        gamepad_mapping.map_trigger (LEFT,   "l2");
-        gamepad_mapping.map_trigger (RIGHT,  "r2");
-        gamepad_mapping.map_button  (SELECT, "select");
-        gamepad_mapping.map_button  (START,  "start");
-        gamepad_mapping.map_stick   (LEFT,   "dpad");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad    ("dpad");
-        gamepad_mapping.map_button  (SOUTH,  "x");
-        gamepad_mapping.map_button  (EAST,   "circle");
-        gamepad_mapping.map_button  (WEST,   "square");
-        gamepad_mapping.map_button  (NORTH,  "triangle");
-        gamepad_mapping.map_button  (L,      "l2");
-        gamepad_mapping.map_button  (R,      "r2");
-        gamepad_mapping.map_trigger (LEFT,   "l1");
-        gamepad_mapping.map_trigger (RIGHT,  "r1");
-        gamepad_mapping.map_button  (SELECT, "select");
-        gamepad_mapping.map_button  (START,  "start");
-        gamepad_mapping.map_stick   (LEFT,   "dpad");
-        gamepad_mapping.map_stick   (RIGHT,  "dpad");
-        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
-
         add_controller (controller);
 
         controller = new PlatformController (
@@ -152,69 +104,6 @@ public class Highscore.PlayStation.Controls : PlatformControls {
             "r3", _("R3 Button"), Hs.PlayStationButton.R3,
             null
         );
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,        "left-stick:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,      "left-stick:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "left-stick:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "left-stick:right");
-        kbd_mapping.map (Linux.Input.KEY_T,         "right-stick:up");
-        kbd_mapping.map (Linux.Input.KEY_F,         "right-stick:left");
-        kbd_mapping.map (Linux.Input.KEY_G,         "right-stick:down");
-        kbd_mapping.map (Linux.Input.KEY_H,         "right-stick:right");
-        kbd_mapping.map (Linux.Input.KEY_I,         "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_J,         "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_K,         "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_L,         "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_W,         "triangle");
-        kbd_mapping.map (Linux.Input.KEY_A,         "square");
-        kbd_mapping.map (Linux.Input.KEY_S,         "x");
-        kbd_mapping.map (Linux.Input.KEY_D,         "circle");
-        kbd_mapping.map (Linux.Input.KEY_Q,         "l1");
-        kbd_mapping.map (Linux.Input.KEY_E,         "r1");
-        kbd_mapping.map (Linux.Input.KEY_Z,         "l2");
-        kbd_mapping.map (Linux.Input.KEY_X,         "r2");
-        kbd_mapping.map (Linux.Input.KEY_C,         "l3");
-        kbd_mapping.map (Linux.Input.KEY_V,         "r3");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad    ("dpad");
-        gamepad_mapping.map_stick   (LEFT,   "left-stick");
-        gamepad_mapping.map_stick   (RIGHT,  "right-stick");
-        gamepad_mapping.map_button  (SOUTH,  "x");
-        gamepad_mapping.map_button  (EAST,   "circle");
-        gamepad_mapping.map_button  (WEST,   "square");
-        gamepad_mapping.map_button  (NORTH,  "triangle");
-        gamepad_mapping.map_button  (L,      "l1");
-        gamepad_mapping.map_button  (R,      "r1");
-        gamepad_mapping.map_trigger (LEFT,   "l2");
-        gamepad_mapping.map_trigger (RIGHT,  "r2");
-        gamepad_mapping.map_button  (L3,     "l3");
-        gamepad_mapping.map_button  (R3,     "r3");
-        gamepad_mapping.map_button  (SELECT, "select");
-        gamepad_mapping.map_button  (START,  "start");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad    ("left-stick");
-        gamepad_mapping.map_stick   (LEFT,   "dpad");
-        gamepad_mapping.map_stick   (RIGHT,  "right-stick");
-        gamepad_mapping.map_button  (SOUTH,  "x");
-        gamepad_mapping.map_button  (EAST,   "circle");
-        gamepad_mapping.map_button  (WEST,   "square");
-        gamepad_mapping.map_button  (NORTH,  "triangle");
-        gamepad_mapping.map_button  (L,      "l2");
-        gamepad_mapping.map_button  (R,      "r2");
-        gamepad_mapping.map_trigger (LEFT,   "l1");
-        gamepad_mapping.map_trigger (RIGHT,  "r1");
-        gamepad_mapping.map_button  (L3,     "l3");
-        gamepad_mapping.map_button  (R3,     "r3");
-        gamepad_mapping.map_button  (SELECT, "select");
-        gamepad_mapping.map_button  (START,  "start");
-        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);
 

@@ -45,46 +45,6 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
 
         controller.set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
 
-        var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_W,         "x");
-        kbd_mapping.map (Linux.Input.KEY_A,         "y");
-        kbd_mapping.map (Linux.Input.KEY_S,         "b");
-        kbd_mapping.map (Linux.Input.KEY_D,         "a");
-        kbd_mapping.map (Linux.Input.KEY_Q,         "l");
-        kbd_mapping.map (Linux.Input.KEY_E,         "r");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("dpad");
-        gamepad_mapping.map_button (SOUTH,  "b");
-        gamepad_mapping.map_button (EAST,   "a");
-        gamepad_mapping.map_button (WEST,   "y");
-        gamepad_mapping.map_button (NORTH,  "x");
-        gamepad_mapping.map_button (L,      "l");
-        gamepad_mapping.map_button (R,      "r");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "start");
-        gamepad_mapping.map_stick  (LEFT,   "dpad");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad    ("dpad");
-        gamepad_mapping.map_button  (SOUTH,  "b");
-        gamepad_mapping.map_button  (EAST,   "a");
-        gamepad_mapping.map_button  (WEST,   "y");
-        gamepad_mapping.map_button  (NORTH,  "x");
-        gamepad_mapping.map_trigger (LEFT,   "l");
-        gamepad_mapping.map_trigger (RIGHT,  "r");
-        gamepad_mapping.map_button  (SELECT, "select");
-        gamepad_mapping.map_button  (START,  "start");
-        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
-
         add_controller (controller);
 
         controller = new PlatformController ("nintendo-ds-vertical", _("Nintendo DS"));
@@ -131,46 +91,6 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
 
         controller.set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
 
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_W,         "x");
-        kbd_mapping.map (Linux.Input.KEY_A,         "y");
-        kbd_mapping.map (Linux.Input.KEY_S,         "b");
-        kbd_mapping.map (Linux.Input.KEY_D,         "a");
-        kbd_mapping.map (Linux.Input.KEY_Q,         "l");
-        kbd_mapping.map (Linux.Input.KEY_E,         "r");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("dpad");
-        gamepad_mapping.map_button (SOUTH,  "b");
-        gamepad_mapping.map_button (EAST,   "a");
-        gamepad_mapping.map_button (WEST,   "y");
-        gamepad_mapping.map_button (NORTH,  "x");
-        gamepad_mapping.map_button (L,      "l");
-        gamepad_mapping.map_button (R,      "r");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "start");
-        gamepad_mapping.map_stick  (LEFT,   "dpad");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad    ("dpad");
-        gamepad_mapping.map_button  (SOUTH,  "b");
-        gamepad_mapping.map_button  (EAST,   "a");
-        gamepad_mapping.map_button  (WEST,   "y");
-        gamepad_mapping.map_button  (NORTH,  "x");
-        gamepad_mapping.map_trigger (LEFT,   "l");
-        gamepad_mapping.map_trigger (RIGHT,  "r");
-        gamepad_mapping.map_button  (SELECT, "select");
-        gamepad_mapping.map_button  (START,  "start");
-        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
-
         add_controller (controller);
         default_controller = "nintendo-ds-vertical";
 
@@ -186,21 +106,6 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
         shortcut = new ButtonControl ("toggle-mic", _("Toggle Mic"));
         shortcut.activate.connect (toggle_mic_cb);
         global_controller.add_control ("shortcuts", shortcut);
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_SPACE, "swap-screens");
-        kbd_mapping.map (Linux.Input.KEY_M, "toggle-mic");
-        global_controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_trigger (LEFT,  "swap-screens");
-        gamepad_mapping.map_trigger (RIGHT, "toggle-mic");
-        global_controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_sega_button (C, "swap-screens");
-        gamepad_mapping.map_sega_button (Z, "toggle-mic");
-        global_controller.add_gamepad_mapping (SEGA, gamepad_mapping);
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

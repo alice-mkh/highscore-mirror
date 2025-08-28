@@ -1,20 +1,17 @@
-[Pointer]
-Screen0=touchscreen
-
 [Keyboard]
 Up=dpad:up
 Down=dpad:down
 Left=dpad:left
 Right=dpad:right
-X=a
-Z=b
-Backspace=select
-Enter=start
+s=b
+d=a
+BackSpace=select
+Return=start
 
-[Gamepad:*]
+[Gamepad]
 dpad=dpad
-left=dpad
-east=a
+left-stick=dpad
 south=b
+east=a
 select=select
 start=start

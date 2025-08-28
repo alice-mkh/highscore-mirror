@@ -29,26 +29,6 @@ public class Highscore.PcEngine.Controls : PlatformControls {
             null
         );
 
-        var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_D,         "i");
-        kbd_mapping.map (Linux.Input.KEY_S,         "ii");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "run");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("dpad");
-        gamepad_mapping.map_button (EAST,   "i");
-        gamepad_mapping.map_button (SOUTH,  "ii");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "run");
-        gamepad_mapping.map_stick  (LEFT,   "dpad");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
         add_controller (controller);
 
         // 6 button controller
@@ -84,46 +64,6 @@ public class Highscore.PcEngine.Controls : PlatformControls {
             "run",    _("Run Button"),    Hs.PcEngineButton.RUN,
             null
         );
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,        "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,      "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_D,         "i");
-        kbd_mapping.map (Linux.Input.KEY_S,         "ii");
-        kbd_mapping.map (Linux.Input.KEY_A,         "iii");
-        kbd_mapping.map (Linux.Input.KEY_Q,         "iv");
-        kbd_mapping.map (Linux.Input.KEY_W,         "v");
-        kbd_mapping.map (Linux.Input.KEY_E,         "vi");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "run");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad ("dpad");
-        gamepad_mapping.map_button (EAST,   "i");
-        gamepad_mapping.map_button (SOUTH,  "ii");
-        gamepad_mapping.map_button (WEST,   "iii");
-        gamepad_mapping.map_button (NORTH,  "iv");
-        gamepad_mapping.map_button (L,      "v");
-        gamepad_mapping.map_button (R,      "vi");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "run");
-        gamepad_mapping.map_stick  (LEFT,   "dpad");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad        ("dpad");
-        gamepad_mapping.map_sega_button (C,      "i");
-        gamepad_mapping.map_sega_button (B,      "ii");
-        gamepad_mapping.map_sega_button (A,      "iii");
-        gamepad_mapping.map_sega_button (X,      "iv");
-        gamepad_mapping.map_sega_button (Y,      "v");
-        gamepad_mapping.map_sega_button (Z,      "vi");
-        gamepad_mapping.map_button      (SELECT, "select");
-        gamepad_mapping.map_button      (START,  "run");
-        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
 
         add_controller (controller);
 

@@ -1,0 +1,25 @@
+[Keyboard]
+Up=dpad:up
+Down=dpad:down
+Left=dpad:left
+Right=dpad:right
+a=a
+s=b
+d=c
+Return=start
+
+[Gamepad]
+dpad=dpad
+left-stick=dpad
+west=a
+south=b
+east=c
+start=start
+
+[Gamepad sega]
+dpad=dpad
+left-stick=dpad
+a=a
+b=b
+c=c
+start=start

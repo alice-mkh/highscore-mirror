@@ -79,6 +79,10 @@ install_subdir('filters',
   install_dir: datadir / 'highscore'
 )
 
+install_subdir('mappings',
+  install_dir: datadir / 'highscore'
+)
+
 install_subdir('overlays',
   install_dir: datadir / 'highscore'
 )

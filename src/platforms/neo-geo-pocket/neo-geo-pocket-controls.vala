@@ -25,24 +25,6 @@ public class Highscore.NeoGeoPocket.Controls : PlatformControls {
             null
         );
 
-        var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,    "joystick:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,  "joystick:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "joystick:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "joystick:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "a");
-        kbd_mapping.map (Linux.Input.KEY_D,     "b");
-        kbd_mapping.map (Linux.Input.KEY_ENTER, "option");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("joystick");
-        gamepad_mapping.map_button (SOUTH, "a");
-        gamepad_mapping.map_button (EAST,  "b");
-        gamepad_mapping.map_button (START, "option");
-        gamepad_mapping.map_stick  (LEFT,  "joystick");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
         add_controller (controller);
         default_controller = "neo-geo-pocket";
     }

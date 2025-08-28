@@ -1,0 +1,20 @@
+[Keyboard]
+1=left-difficulty
+2=right-difficulty
+Return=pause
+BackSpace=select
+w=reset
+
+[Gamepad]
+l=left-difficulty
+r=right-difficulty
+start=pause
+select=select
+north=reset
+
+[Gamepad sega]
+x=reset
+y=left-difficulty
+z=right-difficulty
+start=pause
+select=select

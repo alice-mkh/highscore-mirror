@@ -1,0 +1,15 @@
+[Keyboard]
+Up=joystick:up
+Down=joystick:down
+Left=joystick:left
+Right=joystick:right
+s=a
+d=b
+Return=option
+
+[Gamepad]
+dpad=joystick
+left-stick=joystick
+south=a
+east=b
+start=option

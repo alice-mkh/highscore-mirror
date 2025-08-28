@@ -43,12 +43,12 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         PlatformKeyboardMapping? mapping, global_mapping;
 
         if (global_controller != null)
-            global_mapping = global_controller.default_keyboard_mapping;
+            global_mapping = global_controller.get_keyboard_mapping ();
         else
             global_mapping = null;
 
         if (controller != null)
-            mapping = controller.default_keyboard_mapping;
+            mapping = controller.get_keyboard_mapping ();
         else
             mapping = null;
 

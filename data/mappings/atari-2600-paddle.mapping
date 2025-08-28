@@ -1,0 +1,10 @@
+[Keyboard]
+Left=knob:left
+Right=knob:right
+s=button
+
+[Gamepad]
+left-stick=knob
+left=knob:left
+right=knob:right
+south=button

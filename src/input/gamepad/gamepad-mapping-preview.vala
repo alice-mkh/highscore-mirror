@@ -197,12 +197,12 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
             controller = controls.get_controller (controller_type);
 
         if (global_controller != null)
-            global_mapping = global_controller.get_gamepad_mapping (gamepad_type);
+            global_mapping = global_controller.get_gamepad_mapping (gamepad);
         else
             global_mapping = null;
 
         if (controller != null)
-            mapping = controller.get_gamepad_mapping (gamepad_type);
+            mapping = controller.get_gamepad_mapping (gamepad);
         else
             mapping = null;
 
@@ -785,12 +785,12 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         PlatformGamepadMapping? mapping, global_mapping;
 
         if (global_controller != null)
-            global_mapping = global_controller.get_gamepad_mapping (gamepad_type);
+            global_mapping = global_controller.get_gamepad_mapping (gamepad);
         else
             global_mapping = null;
 
         if (controller != null)
-            mapping = controller.get_gamepad_mapping (gamepad_type);
+            mapping = controller.get_gamepad_mapping (gamepad);
         else
             mapping = null;
 
@@ -862,12 +862,12 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         PlatformGamepadMapping? mapping, global_mapping;
 
         if (global_controller != null)
-            global_mapping = global_controller.get_gamepad_mapping (gamepad_type);
+            global_mapping = global_controller.get_gamepad_mapping (gamepad);
         else
             global_mapping = null;
 
         if (controller != null)
-            mapping = controller.get_gamepad_mapping (gamepad_type);
+            mapping = controller.get_gamepad_mapping (gamepad);
         else
             mapping = null;
 

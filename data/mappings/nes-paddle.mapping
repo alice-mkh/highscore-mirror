@@ -1,0 +1,14 @@
+[Keyboard]
+Left=paddle:left
+Right=paddle:right
+s=button
+BackSpace=select
+Return=start
+
+[Gamepad]
+left-stick=paddle
+left=paddle:left
+right=paddle:right
+south=button
+select=select
+start=start

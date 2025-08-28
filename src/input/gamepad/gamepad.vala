@@ -23,6 +23,15 @@ public class Highscore.Gamepad : Object {
             return BUTTON_DATA[this].id;
         }
 
+        public static Button? from_id (string str) {
+            foreach (var button in all ()) {
+                if (str == button.get_id ())
+                    return button;
+            }
+
+            return null;
+        }
+
         public Manette.Button get_button () {
             return BUTTON_DATA[this].button;
         }
@@ -92,6 +101,15 @@ public class Highscore.Gamepad : Object {
             return TRIGGER_DATA[this].id;
         }
 
+        public static Trigger? from_id (string str) {
+            foreach (var trigger in all ()) {
+                if (str == trigger.get_id ())
+                    return trigger;
+            }
+
+            return null;
+        }
+
         public Manette.Axis get_axis () {
             return TRIGGER_DATA[this].axis;
         }
@@ -126,6 +144,19 @@ public class Highscore.Gamepad : Object {
 
         public string get_id () {
             return STICK_DATA[this].id;
+        }
+
+        public static Stick? from_id (string str) {
+            // FIXME: just change these IDs to left-stick and right-stick
+            if (!str.has_suffix ("-stick"))
+                return null;
+
+            foreach (var stick in all ()) {
+                if (str.has_prefix (stick.get_id ()))
+                    return stick;
+            }
+
+            return null;
         }
 
         public Manette.Axis get_x_axis () {

@@ -1,0 +1,22 @@
+[Keyboard]
+Up=joystick:up
+Down=joystick:down
+Left=joystick:left
+Right=joystick:right
+a=one
+s=two
+d=three
+
+[Gamepad]
+dpad=joystick
+left-stick=joystick
+east=one
+south=two
+west=three
+
+[Gamepad sega]
+dpad=joystick
+left-stick=joystick
+c=one
+b=two
+a=three

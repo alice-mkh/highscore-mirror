@@ -22,22 +22,6 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
             null
         );
 
-        var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,    "dpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,  "dpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,  "dpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT, "dpad:right");
-        kbd_mapping.map (Linux.Input.KEY_S,     "one");
-        kbd_mapping.map (Linux.Input.KEY_D,     "two");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("dpad");
-        gamepad_mapping.map_button (SOUTH, "one");
-        gamepad_mapping.map_button (EAST,  "two");
-        gamepad_mapping.map_stick  (LEFT,  "dpad");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
         add_controller (controller);
 
         // light phaser
@@ -69,14 +53,6 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
             set_pause_button_pressed (runner, pressed);
         });
         global_controller.add_control ("system", pause_button);
-
-        kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_ENTER, "pause");
-        global_controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_button (START, "pause");
-        global_controller.default_gamepad_mapping = gamepad_mapping;
 
         default_controller = "master-system";
     }

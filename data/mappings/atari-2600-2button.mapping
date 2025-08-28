@@ -1,0 +1,13 @@
+[Keyboard]
+Up=joystick:up
+Down=joystick:down
+Left=joystick:left
+Right=joystick:right
+s=one
+d=two
+
+[Gamepad]
+dpad=joystick
+left-stick=joystick
+south=one
+east=two

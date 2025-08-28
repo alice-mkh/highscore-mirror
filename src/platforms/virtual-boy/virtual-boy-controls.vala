@@ -42,49 +42,6 @@ public class Highscore.VirtualBoy.Controls : PlatformControls {
             null
         );
 
-        var kbd_mapping = new PlatformKeyboardMapping ();
-        kbd_mapping.map (Linux.Input.KEY_UP,        "ldpad:up");
-        kbd_mapping.map (Linux.Input.KEY_DOWN,      "ldpad:down");
-        kbd_mapping.map (Linux.Input.KEY_LEFT,      "ldpad:left");
-        kbd_mapping.map (Linux.Input.KEY_RIGHT,     "ldpad:right");
-        kbd_mapping.map (Linux.Input.KEY_W,         "rdpad:up");
-        kbd_mapping.map (Linux.Input.KEY_S,         "rdpad:down");
-        kbd_mapping.map (Linux.Input.KEY_A,         "rdpad:left");
-        kbd_mapping.map (Linux.Input.KEY_D,         "rdpad:right");
-        kbd_mapping.map (Linux.Input.KEY_Z,         "b");
-        kbd_mapping.map (Linux.Input.KEY_X,         "a");
-        kbd_mapping.map (Linux.Input.KEY_Q,         "l");
-        kbd_mapping.map (Linux.Input.KEY_E,         "r");
-        kbd_mapping.map (Linux.Input.KEY_BACKSPACE, "select");
-        kbd_mapping.map (Linux.Input.KEY_ENTER,     "start");
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        var gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad   ("ldpad");
-        gamepad_mapping.map_button (SOUTH,  "b");
-        gamepad_mapping.map_button (EAST,   "a");
-        gamepad_mapping.map_button (L,      "l");
-        gamepad_mapping.map_button (R,      "r");
-        gamepad_mapping.map_button (SELECT, "select");
-        gamepad_mapping.map_button (START,  "start");
-        gamepad_mapping.map_stick  (LEFT,   "ldpad");
-        gamepad_mapping.map_stick  (RIGHT,  "rdpad");
-        controller.default_gamepad_mapping = gamepad_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        gamepad_mapping.map_dpad        ("ldpad");
-        gamepad_mapping.map_sega_button (A,      "a");
-        gamepad_mapping.map_sega_button (X,      "b");
-        gamepad_mapping.map_sega_button (B,      "rdpad:down");
-        gamepad_mapping.map_sega_button (C,      "rdpad:right");
-        gamepad_mapping.map_sega_button (Y,      "rdpad:left");
-        gamepad_mapping.map_sega_button (Z,      "rdpad:up");
-        gamepad_mapping.map_trigger     (LEFT,   "l");
-        gamepad_mapping.map_trigger     (RIGHT,  "r");
-        gamepad_mapping.map_button      (SELECT, "select");
-        gamepad_mapping.map_button      (START,  "start");
-        controller.add_gamepad_mapping (SEGA, gamepad_mapping);
-
         add_controller (controller);
         default_controller = "virtual-boy";
     }
