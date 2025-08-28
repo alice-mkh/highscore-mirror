@@ -176,7 +176,7 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
 
         // global
 
-        global_controller = new PlatformController ("shortcuts", _("Shortcuts"));
+        global_controller = new PlatformController ("nintendo-ds-shortcuts", _("Shortcuts"));
         global_controller.add_section ("shortcuts");
 
         var shortcut = new ButtonControl ("swap-screens", _("Swap Screens"));

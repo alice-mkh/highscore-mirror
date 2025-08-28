@@ -201,7 +201,7 @@ public class Highscore.Atari2600.Controls : PlatformControls {
 
         // global
 
-        global_controller = new PlatformController ("console", _("Built-in"));
+        global_controller = new PlatformController ("atari-2600-builtin", _("Built-in"));
         global_controller.add_section ("system");
 
         button = new ButtonControl ("tv-type", _("TV Type"));

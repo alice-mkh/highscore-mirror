@@ -43,7 +43,7 @@ public class Highscore.Sg1000.Controls : PlatformControls {
 
         // global
 
-        global_controller = new PlatformController ("console", _("Built-in"));
+        global_controller = new PlatformController ("sg-1000-builtin", _("Built-in"));
         global_controller.add_section ("system");
 
         var pause_button = new ButtonControl ("pause", _("Pause Button"));

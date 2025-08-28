@@ -61,7 +61,7 @@ public class Highscore.Atari7800.Controls : PlatformControls {
 
         // global
 
-        global_controller = new PlatformController ("console", _("Built-in"));
+        global_controller = new PlatformController ("atari-7800-builtin", _("Built-in"));
         global_controller.add_section ("system");
 
         var button = new ButtonControl ("left-difficulty", _("Left Difficulty"));

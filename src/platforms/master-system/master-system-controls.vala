@@ -67,7 +67,7 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
 
         // global
 
-        global_controller = new PlatformController ("console", _("Built-in"));
+        global_controller = new PlatformController ("master-system-builtin", _("Built-in"));
         global_controller.add_section ("system");
 
         var pause_button = new ButtonControl ("pause", _("Pause Button"));
