@@ -28,6 +28,7 @@ src/display/secondary-window.blp
 src/display/secondary-window.vala
 src/firmware/firmware-manager.vala
 src/input/controller-manager.vala
+src/input/controller-mapping-file.vala
 src/input/gamepad/types/gamepad-type-8bitdo.vala
 src/input/gamepad/types/gamepad-type-sony.vala
 src/input/gamepad/types/gamepad-type-stadia.vala

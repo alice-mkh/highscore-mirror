@@ -42,8 +42,8 @@ z=z
 l=l
 r=r
 start=start
-select=layer(dpad)
+select=layer(saturn-dpad)
 
-[Layer dpad]
+[Layer saturn-dpad]
 dpad=dpad
 left-stick=dpad

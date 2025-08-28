@@ -91,6 +91,19 @@ public class Highscore.ControllerMappingFile : Object {
         return mapping;
     }
 
+    private string get_builtin_layer_name (string layer_id) {
+        if (layer_id == "n64-c-buttons")
+            return _("C Buttons");
+
+        if (layer_id == "n64-dpad-l")
+            return _("Control Pad and L");
+
+        if (layer_id == "saturn-dpad")
+            return _("Directional Pad");
+
+        return layer_id;
+    }
+
     private PlatformGamepadMapping parse_gamepad (
         KeyFile keyfile,
         string group,
@@ -101,6 +114,9 @@ public class Highscore.ControllerMappingFile : Object {
 
         foreach (var key in keyfile.get_keys (group)) {
             var control = keyfile.get_string (group, key);
+
+            if (is_layer && key == "Name")
+                continue;
 
             if (key == "dpad") {
                 mapping.map_dpad (control);
@@ -117,11 +133,19 @@ public class Highscore.ControllerMappingFile : Object {
             var trigger = layout_type.parse_trigger (key);
 
             if (!is_layer && control.has_prefix ("layer(") && control.has_suffix (")")) {
-                var layer_name = control.substring (6, control.length - 7);
+                var layer_id = control.substring (6, control.length - 7);
+                var layer_group = @"Layer $layer_id";
 
                 var layer = parse_gamepad (
-                    keyfile, @"Layer $layer_name", layout_type, true
+                    keyfile, @"Layer $layer_id", layout_type, true
                 );
+
+                string? layer_name = null;
+
+                if (keyfile.has_key (layer_group, "Name"))
+                    layer_name = keyfile.get_string (layer_group, "Name");
+                else
+                    layer_name = get_builtin_layer_name (layer_id);
 
                 if (button != null) {
                     mapping.add_layer_for_button (button, layer_name, layer);

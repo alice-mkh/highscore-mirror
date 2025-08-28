@@ -26,10 +26,10 @@ west=b
 l=l
 r=r
 l2=z
-r2=layer(c-buttons)
+r2=layer(n64-c-buttons)
 start=start
 
-[Layer c-buttons]
+[Layer n64-c-buttons]
 north=c-up
 south=c-down
 west=c-left
@@ -47,9 +47,9 @@ z=c-up
 l=z
 r=r
 start=start
-select=layer(dpad-l)
+select=layer(n64-dpad-l)
 
-[Layer dpad-l]
+[Layer n64-dpad-l]
 dpad=dpad
 left-stick=dpad
 l=l
