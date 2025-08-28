@@ -8,7 +8,7 @@ public class Highscore.ControllerMappingFile : Object {
     public File file { get; construct; }
 
     private PlatformKeyboardMapping? keyboard_mapping;
-    private PlatformGamepadMapping? default_gamepad_mappings[GamepadType.N_LAYOUT_TYPES];
+    private PlatformGamepadMapping? default_gamepad_mappings[GamepadLayout.N_LAYOUTS];
     private HashTable<string, PlatformGamepadMapping>? gamepad_mappings;
 
     public ControllerMappingFile (File file) {
@@ -46,22 +46,22 @@ public class Highscore.ControllerMappingFile : Object {
                 if (group.length > 8)
                     qualifier = group.substring (8).strip ();
 
-                GamepadType.LayoutType? layout_type = null;
+                GamepadLayout? layout = null;
 
                 if (qualifier == null || qualifier == "")
-                    layout_type = STANDARD;
+                    layout = STANDARD;
                 else
-                    layout_type = GamepadType.LayoutType.from_string (qualifier);
+                    layout = GamepadLayout.from_string (qualifier);
 
                 var mapping = parse_gamepad (
                     keyfile,
                     group,
-                    layout_type ?? GamepadType.LayoutType.STANDARD,
+                    layout ?? GamepadLayout.STANDARD,
                     false
                 );
 
-                if (layout_type != null) {
-                    default_gamepad_mappings[(GamepadType.LayoutType) layout_type] = mapping;
+                if (layout != null) {
+                    default_gamepad_mappings[(GamepadLayout) layout] = mapping;
                     continue;
                 }
 
@@ -107,7 +107,7 @@ public class Highscore.ControllerMappingFile : Object {
     private PlatformGamepadMapping parse_gamepad (
         KeyFile keyfile,
         string group,
-        GamepadType.LayoutType layout_type,
+        GamepadLayout layout,
         bool is_layer
     ) throws Error {
         var mapping = new PlatformGamepadMapping ();
@@ -123,21 +123,21 @@ public class Highscore.ControllerMappingFile : Object {
                 continue;
             }
 
-            var stick = layout_type.parse_stick (key);
+            var stick = layout.parse_stick (key);
             if (stick != null) {
                 mapping.map_stick (stick, control);
                 continue;
             }
 
-            var button = layout_type.parse_button (key);
-            var trigger = layout_type.parse_trigger (key);
+            var button = layout.parse_button (key);
+            var trigger = layout.parse_trigger (key);
 
             if (!is_layer && control.has_prefix ("layer(") && control.has_suffix (")")) {
                 var layer_id = control.substring (6, control.length - 7);
                 var layer_group = @"Layer $layer_id";
 
                 var layer = parse_gamepad (
-                    keyfile, @"Layer $layer_id", layout_type, true
+                    keyfile, @"Layer $layer_id", layout, true
                 );
 
                 string? layer_name = null;
@@ -189,10 +189,10 @@ public class Highscore.ControllerMappingFile : Object {
         return null;
     }
 
-    public PlatformGamepadMapping? get_default_gamepad_mapping (GamepadType.LayoutType layout) {
+    public PlatformGamepadMapping? get_default_gamepad_mapping (GamepadLayout layout) {
         if (default_gamepad_mappings[layout] != null)
             return default_gamepad_mappings[layout];
 
-        return default_gamepad_mappings[GamepadType.LayoutType.STANDARD];
+        return default_gamepad_mappings[GamepadLayout.STANDARD];
     }
 }

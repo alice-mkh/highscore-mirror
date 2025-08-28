@@ -78,7 +78,7 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
 
         string[] ret = {};
 
-        if (gamepad_type.layout_type == SEGA) {
+        if (gamepad_type.layout == SEGA) {
             if (pos == TOP_LEFT)
                 secondary_pos = TOP_CENTER;
             else if (pos == BOTTOM_LEFT)
@@ -212,32 +212,32 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
         switch (section_type) {
             case TOP_LEFT:
                 try_add_trigger (LEFT);
-                if (gamepad_type.layout_type == STANDARD)
+                if (gamepad_type.layout == STANDARD)
                     try_add_button (L);
                 break;
             case TOP_RIGHT:
                 try_add_trigger (RIGHT);
-                if (gamepad_type.layout_type == STANDARD)
+                if (gamepad_type.layout == STANDARD)
                     try_add_button (R);
                 break;
             case SYSTEM_TOP_LEFT:
                 try_add_system (TOP_LEFT);
-                if (gamepad_type.layout_type == SEGA)
+                if (gamepad_type.layout == SEGA)
                     try_add_system (TOP_CENTER);
                 break;
             case SYSTEM_TOP_RIGHT:
                 try_add_system (TOP_RIGHT);
-                if (gamepad_type.layout_type != SEGA)
+                if (gamepad_type.layout != SEGA)
                     try_add_system (TOP_CENTER);
                 break;
             case SYSTEM_BOTTOM_LEFT:
                 try_add_system (BOTTOM_LEFT);
-                if (gamepad_type.layout_type == SEGA)
+                if (gamepad_type.layout == SEGA)
                     try_add_system (BOTTOM_CENTER);
                 break;
             case SYSTEM_BOTTOM_RIGHT:
                 try_add_system (BOTTOM_RIGHT);
-                if (gamepad_type.layout_type != SEGA)
+                if (gamepad_type.layout != SEGA)
                     try_add_system (BOTTOM_CENTER);
                 break;
             case BACK_LEFT:
@@ -483,7 +483,7 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
         heading.label = _("Face Buttons");
         heading.visible = true;
 
-        switch (gamepad_type.layout_type) {
+        switch (gamepad_type.layout) {
             case STANDARD:
                 try_add_button (NORTH);
                 try_add_button (WEST);

@@ -10,155 +10,6 @@ public abstract class Highscore.GamepadType : Object {
         BOTTOM_RIGHT;
     }
 
-    public const int N_LAYOUT_TYPES = 3;
-
-    public enum LayoutType {
-        STANDARD,
-        SEGA;
-
-        public static LayoutType? from_string (string str) {
-            if (str == "standard")
-                return STANDARD;
-
-            if (str == "sega")
-                return SEGA;
-
-            return null;
-        }
-
-        public Gamepad.Button? parse_button (string id) {
-            switch (this) {
-                case STANDARD:
-                    break;
-
-                case SEGA:
-                    var sega_button = SegaButton.from_string (id);
-
-                    if (sega_button != null)
-                        return sega_button.get_button ();
-
-                    foreach (var btn in SegaButton.all ()) {
-                        if (id == btn.get_button ().get_id ())
-                            return null;
-                    }
-
-                    break;
-
-                default:
-                    assert_not_reached ();
-            }
-
-            return Gamepad.Button.from_id (id);
-        }
-
-        public Gamepad.Trigger? parse_trigger (string id) {
-            switch (this) {
-                case STANDARD:
-                    break;
-
-                case SEGA:
-                    var sega_trigger = SegaTrigger.from_string (id);
-
-                    if (sega_trigger != null)
-                        return sega_trigger.get_trigger ();
-
-                    foreach (var btn in SegaTrigger.all ()) {
-                        if (id == btn.get_trigger ().get_id ())
-                            return null;
-                    }
-
-                    break;
-
-                default:
-                    assert_not_reached ();
-            }
-
-            return Gamepad.Trigger.from_id (id);
-        }
-
-        public Gamepad.Stick? parse_stick (string id) {
-            return Gamepad.Stick.from_id (id);
-        }
-    }
-
-    public enum SegaButton {
-        A, B, C, X, Y, Z;
-
-        public static SegaButton[] all () {
-            return { A, B, C, X, Y, Z };
-        }
-
-        public Gamepad.Button get_button () {
-            switch (this) {
-                case A:
-                    return SOUTH;
-                case B:
-                    return EAST;
-                case C:
-                    return R;
-                case X:
-                    return WEST;
-                case Y:
-                    return NORTH;
-                case Z:
-                    return L;
-                default:
-                    assert_not_reached ();
-            }
-        }
-
-        public static SegaButton? from_string (string str) {
-            if (str == "a")
-                return A;
-
-            if (str == "b")
-                return B;
-
-            if (str == "c")
-                return C;
-
-            if (str == "x")
-                return X;
-
-            if (str == "y")
-                return Y;
-
-            if (str == "z")
-                return Z;
-
-            return null;
-        }
-    }
-
-    public enum SegaTrigger {
-        L, R;
-
-        public static SegaTrigger[] all () {
-            return { L, R };
-        }
-
-        public Gamepad.Trigger get_trigger () {
-            switch (this) {
-                case L:
-                    return LEFT;
-                case R:
-                    return RIGHT;
-                default:
-                    assert_not_reached ();
-            }
-        }
-
-        public static SegaTrigger? from_string (string str) {
-            if (str == "l")
-                return L;
-
-            if (str == "r")
-                return R;
-
-            return null;
-        }
-    }
-
     public string id { get; set; }
     public string name { get; set; }
 
@@ -167,7 +18,7 @@ public abstract class Highscore.GamepadType : Object {
     public bool left_stick_above_dpad { get; set; }
     public bool right_stick_above_buttons { get; set; }
     public bool has_sticks { get; set; default = true; }
-    public LayoutType layout_type { get; set; default = STANDARD; }
+    public GamepadLayout layout { get; set; default = STANDARD; }
     public SystemPosition select_position { get; set; default = BOTTOM_LEFT; }
     public SystemPosition start_position { get; set; default = BOTTOM_RIGHT; }
     public SystemPosition home_position { get; set; default = BOTTOM_CENTER; }
@@ -176,7 +27,7 @@ public abstract class Highscore.GamepadType : Object {
 
     public bool can_invert_navigation {
         get {
-            return layout_type == STANDARD;
+            return layout == STANDARD;
         }
     }
 
@@ -228,7 +79,7 @@ public abstract class Highscore.GamepadType : Object {
             button_icons[button] = @"gamepad-button-$icon_name-symbolic";
     }
 
-    protected void add_sega_button (SegaButton button, string name, string? icon_name = null) {
+    protected void add_sega_button (GamepadLayoutSega.Button button, string name, string? icon_name = null) {
         add_button (button.get_button (), name, icon_name);
     }
 
@@ -300,11 +151,11 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public bool get_use_triggers_for_navigation () {
-        return layout_type == SEGA;
+        return layout == SEGA;
     }
 
     public Gamepad.Button[] get_select_buttons () {
-        switch (layout_type) {
+        switch (layout) {
             case STANDARD:
                 if (east_is_select)
                     return { EAST };
@@ -312,8 +163,8 @@ public abstract class Highscore.GamepadType : Object {
                     return { SOUTH };
             case SEGA:
                 return {
-                    SegaButton.A.get_button (),
-                    SegaButton.C.get_button ()
+                    GamepadLayoutSega.Button.A.get_button (),
+                    GamepadLayoutSega.Button.C.get_button ()
                 };
             default:
                 assert_not_reached ();
@@ -321,7 +172,7 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public Gamepad.Button[] get_cancel_buttons () {
-        switch (layout_type) {
+        switch (layout) {
             case STANDARD:
                 if (east_is_select)
                     return { SOUTH };
@@ -329,7 +180,7 @@ public abstract class Highscore.GamepadType : Object {
                     return { EAST };
             case SEGA:
                 return {
-                    SegaButton.B.get_button ()
+                    GamepadLayoutSega.Button.B.get_button ()
                 };
             default:
                 assert_not_reached ();

@@ -93,7 +93,7 @@ public class Highscore.PlatformController : Object {
             return mapping;
 
         var default_mapping = mapping_file.get_default_gamepad_mapping (
-            gamepad.gamepad_type.layout_type
+            gamepad.gamepad_type.layout
         );
 
         return default_mapping;

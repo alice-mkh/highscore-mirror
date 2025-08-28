@@ -99,7 +99,7 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             select_position = BOTTOM_CENTER;
             start_position = BOTTOM_CENTER;
             home_position = BOTTOM_CENTER;
-            layout_type = SEGA;
+            layout = SEGA;
         } else if (model == MICRO) {
             select_position = TOP_LEFT;
             start_position = TOP_RIGHT;
