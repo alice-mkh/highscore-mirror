@@ -57,9 +57,9 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
 
         sections.remove_all ();
 
-        if (mapping != null)
+        if (controller != null)
             add_controls (controller, mapping);
-        if (global_mapping != null)
+        if (global_controller != null)
             add_controls (global_controller, global_mapping);
 
         if (controller != null)
@@ -83,7 +83,7 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         }
     }
 
-    private void add_controls (PlatformController controller, PlatformKeyboardMapping mapping) {
+    private void add_controls (PlatformController controller, PlatformKeyboardMapping? mapping) {
         foreach (var section in controller.list_sections ()) {
             var box = new Gtk.Box (VERTICAL, 12);
             box.add_css_class ("section");
@@ -92,6 +92,9 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
             sections[section.id] = box;
 
             controls_box.append (box);
+
+            if (mapping == null)
+                continue;
 
             foreach (var control in section.list_controls ()) {
                 if (control.get_control_type () != POINTER)
