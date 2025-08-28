@@ -63,8 +63,7 @@ public abstract class Highscore.GamepadType : Object {
                         return sega_trigger.get_trigger ();
 
                     foreach (var btn in SegaTrigger.all ()) {
-                        // TODO bake -stick into the trigger IDs
-                        if (id == btn.get_trigger ().get_id () + "-stick")
+                        if (id == btn.get_trigger ().get_id ())
                             return null;
                     }
 

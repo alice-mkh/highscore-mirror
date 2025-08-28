@@ -147,10 +147,6 @@ public class Highscore.Gamepad : Object {
         }
 
         public static Stick? from_id (string str) {
-            // FIXME: just change these IDs to left-stick and right-stick
-            if (!str.has_suffix ("-stick"))
-                return null;
-
             foreach (var stick in all ()) {
                 if (str.has_prefix (stick.get_id ()))
                     return stick;
@@ -185,8 +181,8 @@ public class Highscore.Gamepad : Object {
     }
 
     private const StickData[] STICK_DATA = {
-        { "left",  "leftx",  "lefty",  LEFT_X,  LEFT_Y,  L3 },
-        { "right", "rightx", "righty", RIGHT_X, RIGHT_Y, R3 },
+        { "left-stick",  "leftx",  "lefty",  LEFT_X,  LEFT_Y,  L3 },
+        { "right-stick", "rightx", "righty", RIGHT_X, RIGHT_Y, R3 },
     };
 
     public const int N_STICKS = 2;

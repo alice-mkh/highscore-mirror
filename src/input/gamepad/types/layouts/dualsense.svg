@@ -7,7 +7,7 @@
    viewBox="0 0 192 136"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
    sodipodi:docname="dualsense.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -24,9 +24,9 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="px"
      showgrid="true"
-     inkscape:zoom="5.089053"
-     inkscape:cx="58.557063"
-     inkscape:cy="51.679556"
+     inkscape:zoom="2.5285891"
+     inkscape:cx="131.69399"
+     inkscape:cy="163.33219"
      inkscape:current-layer="layer1"
      showguides="false">
     <inkscape:grid
@@ -537,7 +537,7 @@
        d="m 168,88 c -4.41828,0 -8,3.581726 -8,8 -1e-5,4.41828 3.58172,8 8,8 4.41828,0 8.00001,-3.58172 8,-8 0,-4.418274 -3.58172,-8 -8,-8 z m -4.15625,3.011719 a 1,1 0 0 1 0.86328,0.28125 L 168,94.585938 l 3.29297,-3.292969 a 1,1 0 0 1 1.41406,0 1,1 0 0 1 0,1.414062 L 169.41406,96 l 3.29297,3.292969 a 1,1 0 0 1 0,1.414061 1,1 0 0 1 -1.41406,0 L 168,97.414062 l -3.29297,3.292968 a 1,1 0 0 1 -1.41406,0 1,1 0 0 1 0,-1.414061 L 166.58594,96 163.29297,92.707031 a 1,1 0 0 1 0,-1.414062 1,1 0 0 1 0.55078,-0.28125 z" />
     <circle
        style="font-variation-settings:'wght' 700;opacity:1;fill:#000000;fill-opacity:0.25;stroke-width:0.999992;stroke-linecap:round;stroke-linejoin:round"
-       id="left-base"
+       id="left-stick-base"
        cx="56"
        cy="120"
        r="16" />
@@ -554,18 +554,18 @@
        style="font-variation-settings:'wght' 700;fill:#000000;fill-opacity:1;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"
        d="m 184,72 c -4.41828,0 -8,3.581726 -8,8 0,4.418274 3.58172,8 8,8 4.41828,0 8,-3.581726 8,-8 0,-4.418274 -3.58172,-8 -8,-8 z m 0,3 c 2.74958,0 5,2.250427 5,5 0,2.749573 -2.25042,5 -5,5 -2.74958,0 -5,-2.250427 -5,-5 0,-2.749573 2.25042,-5 5,-5 z m 0,2 c -1.6687,0 -3,1.331305 -3,3 0,1.668695 1.3313,3 3,3 1.6687,0 3,-1.331305 3,-3 0,-1.668695 -1.3313,-3 -3,-3 z" />
     <path
-       id="left"
+       id="left-stick"
        style="font-variation-settings:'wght' 700;fill:#000000;fill-opacity:1;stroke-width:0.999995;stroke-linecap:round;stroke-linejoin:round"
        d="m 56,110 c -5.522847,0 -10,4.47715 -10,10 0,5.52285 4.477153,10 10,10 5.522847,0 10,-4.47715 10,-10 0,-5.52285 -4.477153,-10 -10,-10 z"
        sodipodi:nodetypes="sssss" />
     <circle
        style="font-variation-settings:'wght' 700;opacity:1;fill:#000000;fill-opacity:0.25;stroke-width:0.999992;stroke-linecap:round;stroke-linejoin:round"
-       id="right-base"
+       id="right-stick-base"
        cx="136"
        cy="120"
        r="16" />
     <path
-       id="right"
+       id="right-stick"
        style="font-variation-settings:'wght' 700;fill:#000000;fill-opacity:1;stroke-width:0.999995;stroke-linecap:round;stroke-linejoin:round"
        d="m 136,110 c -5.52285,0 -10,4.47715 -10,10 0,5.52285 4.47715,10 10,10 5.52285,0 10,-4.47715 10,-10 0,-5.52285 -4.47715,-10 -10,-10 z"
        sodipodi:nodetypes="sssss" />
