@@ -7,6 +7,13 @@ keyboard-mapping-preview .pointer-icon {
   -gtk-icon-size: 24px;
 }
 
+keyboard-mapping-preview flowboxchild {
+  background: none;
+  color: inherit;
+  outline: none;
+  padding: 0;
+}
+
 keycap > mask-bin {
   border-radius: 6px;
 }
