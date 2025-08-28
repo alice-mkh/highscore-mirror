@@ -128,20 +128,20 @@ namespace Highscore.KeyboardUtils {
     }
 
     public uint parse_keycode (string name) throws KeyError {
-        uint[] codes;
-        Gdk.ModifierType mods;
-
-        Gtk.accelerator_parse_with_keycode (
-            name,
-            Gdk.Display.get_default (),
-            null,
-            out codes,
-            out mods
-        );
-
-        if (mods != NO_MODIFIER_MASK || codes.length == 0)
+        var keyval = Gdk.keyval_from_name (name);
+        if (keyval == Gdk.Key.VoidSymbol)
             throw new KeyError.INVALID_KEY ("Invalid key: “%s”", name);
 
-        return codes[0] - 8;
+        keyval = Gdk.keyval_to_lower (keyval);
+
+        var display = Gdk.Display.get_default ();
+        Gdk.KeymapKey[] keys;
+
+        display.map_keyval (keyval, out keys);
+
+        if (keys.length == 0)
+            throw new KeyError.INVALID_KEY ("Invalid key: “%s”", name);
+
+        return keys[0].keycode - 8;
     }
 }
