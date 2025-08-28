@@ -27,8 +27,6 @@ start=start
 [Gamepad nintendo-64]
 dpad=dpad
 stick=dpad
-a=a
-b=b
 c-down=b
 c-right=a
 c-left=y
