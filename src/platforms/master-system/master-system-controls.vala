@@ -57,12 +57,6 @@ public class Highscore.MasterSystem.Controls : PlatformControls {
 
         controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, phaser);
 
-        kbd_mapping = new PlatformKeyboardMapping ();
-        controller.default_keyboard_mapping = kbd_mapping;
-
-        gamepad_mapping = new PlatformGamepadMapping ();
-        controller.default_gamepad_mapping = gamepad_mapping;
-
         add_controller (controller);
 
         // global
