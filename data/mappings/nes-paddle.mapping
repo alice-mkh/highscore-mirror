@@ -12,3 +12,11 @@ right=paddle:right
 south=button
 select=select
 start=start
+
+[Gamepad nintendo-64]
+stick=paddle
+left=paddle:left
+right=paddle:right
+a=button
+select=select
+start=start

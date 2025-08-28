@@ -16,6 +16,14 @@ south=b
 east=c
 start=start
 
+[Gamepad nintendo-64]
+dpad=dpad
+stick=dpad
+a=a
+c-down=b
+c-right=c
+start=start
+
 [Gamepad sega]
 dpad=dpad
 left-stick=dpad

@@ -98,6 +98,9 @@ public class Highscore.ControllerMappingFile : Object {
         if (layer_id == "n64-dpad-l")
             return _("Control Pad and L");
 
+        if (layer_id == "psx-dualshock-right-stick")
+            return _("Right Stick");
+
         if (layer_id == "saturn-dpad")
             return _("Directional Pad");
 

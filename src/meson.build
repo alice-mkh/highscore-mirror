@@ -32,6 +32,7 @@ highscore_sources = [
   'game/media.vala',
 
   'input/gamepad/types/gamepad-layout.vala',
+  'input/gamepad/types/gamepad-layout-nintendo-64.vala',
   'input/gamepad/types/gamepad-layout-sega.vala',
   'input/gamepad/types/gamepad-type.vala',
   'input/gamepad/types/gamepad-type-8bitdo.vala',

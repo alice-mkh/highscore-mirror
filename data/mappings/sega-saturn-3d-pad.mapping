@@ -30,6 +30,21 @@ l2=l
 r2=r
 start=start
 
+[Gamepad nintendo-64]
+dpad=dpad
+stick=stick
+a=a
+c-down=b
+c-right=c
+b=x
+c-left=y
+c-up=z
+l=l
+r=r
+z-left=l
+z-right=r
+start=start
+
 [Gamepad sega]
 dpad=stick
 left-stick=stick

@@ -78,7 +78,7 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
 
         string[] ret = {};
 
-        if (gamepad_type.layout == SEGA) {
+        if (gamepad_type.layout == NINTENDO_64 || gamepad_type.layout == SEGA) {
             if (pos == TOP_LEFT)
                 secondary_pos = TOP_CENTER;
             else if (pos == BOTTOM_LEFT)
@@ -102,6 +102,43 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
             ret += Gamepad.Button.MISC2.get_id ();
 
         return ret;
+    }
+
+    private string[] get_face_buttons_controls () {
+        switch (gamepad_type.layout) {
+            case STANDARD:
+                return {
+                    Gamepad.Button.NORTH.get_id (),
+                    Gamepad.Button.WEST.get_id (),
+                    Gamepad.Button.EAST.get_id (),
+                    Gamepad.Button.SOUTH.get_id ()
+                };
+            case NINTENDO_64:
+                return {
+                    GamepadLayoutNintendo64.Button.B.get_button ().get_id (),
+                    GamepadLayoutNintendo64.Button.A.get_button ().get_id (),
+                };
+            case SEGA:
+                return {
+                    GamepadLayoutSega.Button.A.get_button ().get_id (),
+                    GamepadLayoutSega.Button.B.get_button ().get_id (),
+                    GamepadLayoutSega.Button.C.get_button ().get_id (),
+                    GamepadLayoutSega.Button.X.get_button ().get_id (),
+                    GamepadLayoutSega.Button.Y.get_button ().get_id (),
+                    GamepadLayoutSega.Button.Z.get_button ().get_id (),
+                };
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    private inline string[] get_c_buttons_controls () {
+        return {
+            GamepadLayoutNintendo64.Button.C_UP.get_button ().get_id (),
+            GamepadLayoutNintendo64.Button.C_LEFT.get_button ().get_id (),
+            GamepadLayoutNintendo64.Button.C_RIGHT.get_button ().get_id (),
+            GamepadLayoutNintendo64.Button.C_DOWN.get_button ().get_id ()
+        };
     }
 
     private string[] get_stick_controls (Gamepad.Stick stick) {
@@ -159,23 +196,19 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
                     return get_stick_controls (LEFT);
                 }
             case FACE_TOP_RIGHT:
-                if (gamepad_type.right_stick_above_buttons) {
+                if (!gamepad_type.right_stick_above_buttons)
+                    return get_face_buttons_controls ();
+                else if (gamepad_type.layout == NINTENDO_64)
+                    return get_c_buttons_controls ();
+                else
                     return get_stick_controls (RIGHT);
-                } else {
-                    return {
-                        Gamepad.Button.NORTH.get_id (), Gamepad.Button.WEST.get_id (),
-                        Gamepad.Button.EAST.get_id (), Gamepad.Button.SOUTH.get_id ()
-                    };
-                }
             case FACE_BOTTOM_RIGHT:
-                if (gamepad_type.right_stick_above_buttons) {
-                    return {
-                        Gamepad.Button.NORTH.get_id (), Gamepad.Button.WEST.get_id (),
-                        Gamepad.Button.EAST.get_id (), Gamepad.Button.SOUTH.get_id ()
-                    };
-                } else {
+                if (gamepad_type.right_stick_above_buttons)
+                    return get_face_buttons_controls ();
+                else if (gamepad_type.layout == NINTENDO_64)
+                    return get_c_buttons_controls ();
+                else
                     return get_stick_controls (RIGHT);
-                }
             case POINTER:
                 return {};
             default:
@@ -212,32 +245,32 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
         switch (section_type) {
             case TOP_LEFT:
                 try_add_trigger (LEFT);
-                if (gamepad_type.layout == STANDARD)
+                if (gamepad_type.layout != SEGA)
                     try_add_button (L);
                 break;
             case TOP_RIGHT:
                 try_add_trigger (RIGHT);
-                if (gamepad_type.layout == STANDARD)
+                if (gamepad_type.layout != SEGA)
                     try_add_button (R);
                 break;
             case SYSTEM_TOP_LEFT:
                 try_add_system (TOP_LEFT);
-                if (gamepad_type.layout == SEGA)
+                if (gamepad_type.layout == NINTENDO_64 || gamepad_type.layout == SEGA)
                     try_add_system (TOP_CENTER);
                 break;
             case SYSTEM_TOP_RIGHT:
                 try_add_system (TOP_RIGHT);
-                if (gamepad_type.layout != SEGA)
+                if (gamepad_type.layout != NINTENDO_64 && gamepad_type.layout != SEGA)
                     try_add_system (TOP_CENTER);
                 break;
             case SYSTEM_BOTTOM_LEFT:
                 try_add_system (BOTTOM_LEFT);
-                if (gamepad_type.layout == SEGA)
+                if (gamepad_type.layout == NINTENDO_64 || gamepad_type.layout == SEGA)
                     try_add_system (BOTTOM_CENTER);
                 break;
             case SYSTEM_BOTTOM_RIGHT:
                 try_add_system (BOTTOM_RIGHT);
-                if (gamepad_type.layout != SEGA)
+                if (gamepad_type.layout != NINTENDO_64 && gamepad_type.layout != SEGA)
                     try_add_system (BOTTOM_CENTER);
                 break;
             case BACK_LEFT:
@@ -261,14 +294,18 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
                     try_add_stick (LEFT);
                 break;
             case FACE_TOP_RIGHT:
-                if (gamepad_type.right_stick_above_buttons)
-                    try_add_stick (RIGHT);
-                else
+                if (!gamepad_type.right_stick_above_buttons)
                     try_add_face_buttons ();
+                else if (gamepad_type.layout == NINTENDO_64)
+                    try_add_c_buttons ();
+                else
+                    try_add_stick (RIGHT);
                 break;
             case FACE_BOTTOM_RIGHT:
                 if (gamepad_type.right_stick_above_buttons)
                     try_add_face_buttons ();
+                else if (gamepad_type.layout == NINTENDO_64)
+                    try_add_c_buttons ();
                 else
                     try_add_stick (RIGHT);
                 break;
@@ -490,17 +527,33 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
                 try_add_button (EAST);
                 try_add_button (SOUTH);
                 break;
+            case NINTENDO_64:
+                try_add_button (GamepadLayoutNintendo64.Button.B.get_button ());
+                try_add_button (GamepadLayoutNintendo64.Button.A.get_button ());
+                break;
             case SEGA:
-                try_add_button (SOUTH);
-                try_add_button (EAST);
-                try_add_button (R);
-                try_add_button (WEST);
-                try_add_button (NORTH);
-                try_add_button (L);
+                try_add_button (GamepadLayoutSega.Button.A.get_button ());
+                try_add_button (GamepadLayoutSega.Button.B.get_button ());
+                try_add_button (GamepadLayoutSega.Button.C.get_button ());
+                try_add_button (GamepadLayoutSega.Button.X.get_button ());
+                try_add_button (GamepadLayoutSega.Button.Y.get_button ());
+                try_add_button (GamepadLayoutSega.Button.Z.get_button ());
                 break;
             default:
                 assert_not_reached ();
         }
+    }
+
+    private void try_add_c_buttons () {
+        heading.label = _("C Buttons");
+        heading.visible = true;
+
+        assert (gamepad_type.layout == NINTENDO_64);
+
+        try_add_button (GamepadLayoutNintendo64.Button.C_UP.get_button ());
+        try_add_button (GamepadLayoutNintendo64.Button.C_LEFT.get_button ());
+        try_add_button (GamepadLayoutNintendo64.Button.C_RIGHT.get_button ());
+        try_add_button (GamepadLayoutNintendo64.Button.C_DOWN.get_button ());
     }
 
     private void try_add_trigger (Gamepad.Trigger trigger) {

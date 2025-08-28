@@ -7,7 +7,8 @@ public abstract class Highscore.GamepadType : Object {
         TOP_RIGHT,
         BOTTOM_LEFT,
         BOTTOM_CENTER,
-        BOTTOM_RIGHT;
+        BOTTOM_RIGHT,
+        NONE;
     }
 
     public string id { get; set; }
@@ -80,6 +81,10 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     protected void add_sega_button (GamepadLayoutSega.Button button, string name, string? icon_name = null) {
+        add_button (button.get_button (), name, icon_name);
+    }
+
+    protected void add_nintendo_64_button (GamepadLayoutNintendo64.Button button, string name, string? icon_name = null) {
         add_button (button.get_button (), name, icon_name);
     }
 
@@ -161,6 +166,8 @@ public abstract class Highscore.GamepadType : Object {
                     return { EAST };
                 else
                     return { SOUTH };
+            case NINTENDO_64:
+                return GamepadLayoutNintendo64.get_select_buttons ();
             case SEGA:
                 return GamepadLayoutSega.get_select_buttons ();
             default:
@@ -175,6 +182,8 @@ public abstract class Highscore.GamepadType : Object {
                     return { SOUTH };
                 else
                     return { EAST };
+            case NINTENDO_64:
+                return GamepadLayoutNintendo64.get_cancel_buttons ();
             case SEGA:
                 return GamepadLayoutSega.get_cancel_buttons ();
             default:

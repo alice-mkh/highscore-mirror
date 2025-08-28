@@ -34,6 +34,10 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-x-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-y-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-z-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-c-down-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-c-left-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-c-right-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-c-up-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-triangle-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-square-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-circle-symbolic.svg</file>
@@ -61,6 +65,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-plus-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-select-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-start-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-n64-start-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-8bitdo-select-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-8bitdo-start-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-ps4-share-symbolic.svg</file>
@@ -98,6 +103,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-r2-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-lt-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-rt-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-z-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-zl-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-trigger-zr-symbolic.svg</file>
 
@@ -161,6 +167,7 @@
     <file>display/finalize.glsl</file>
     <file>display/prepare.glsl</file>
 
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-64.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-m30.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-micro.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-pro-2.svg</file>

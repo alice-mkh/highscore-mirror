@@ -35,6 +35,21 @@ south=c-down
 west=c-left
 east=c-right
 
+[Gamepad nintendo-64]
+dpad=dpad
+stick=stick
+a=a
+b=b
+c-up=c-up
+c-down=c-down
+c-left=c-left
+c-right=c-right
+l=l
+r=r
+z-left=z
+z-right=z
+start=start
+
 [Gamepad sega]
 dpad=stick
 left-stick=stick

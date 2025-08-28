@@ -8,3 +8,9 @@ left-stick=knob
 left=knob:left
 right=knob:right
 south=button
+
+[Gamepad nintendo-64]
+left=knob:left
+right=knob:right
+stick=knob
+a=button

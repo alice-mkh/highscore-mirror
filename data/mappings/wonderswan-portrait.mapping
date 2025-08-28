@@ -22,6 +22,20 @@ r=b
 r2=a
 start=start
 
+[Gamepad nintendo-64]
+left=y1
+up=y2
+right=y3
+down=y4
+stick=y2|y4|y1|y3
+c-up=x2
+c-down=x4
+c-left=x1
+c-right=x3
+b=a
+a=b
+start=start
+
 [Gamepad sega]
 left=y1
 up=y2

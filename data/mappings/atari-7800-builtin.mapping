@@ -12,6 +12,13 @@ start=pause
 select=select
 north=reset
 
+[Gamepad nintendo-64]
+l=left-difficulty
+r=right-difficulty
+start=pause
+select=select
+c-down=reset
+
 [Gamepad sega]
 x=reset
 y=left-difficulty

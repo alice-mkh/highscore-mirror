@@ -18,6 +18,17 @@ l=option1
 r=option2
 start=pause
 
+[Gamepad nintendo-64]
+dpad=joypad
+stick=joypad
+b=b
+a=a
+c-right=a
+c-down=b
+l=option1
+r=option2
+start=pause
+
 [Gamepad sega]
 dpad=joypad
 left-stick=joypad

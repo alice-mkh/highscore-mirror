@@ -14,6 +14,13 @@ east=one
 south=two
 west=three
 
+[Gamepad nintendo-64]
+dpad=joystick
+stick=joystick
+c-right=one
+c-down=two
+a=three
+
 [Gamepad sega]
 dpad=joystick
 left-stick=joystick

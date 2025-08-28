@@ -78,6 +78,7 @@ namespace Highscore.GamepadLayoutSega {
             return null;
         }
     }
+
     public Gamepad.Button? parse_button (string id) {
         var button = Button.from_string (id);
         if (button != null)

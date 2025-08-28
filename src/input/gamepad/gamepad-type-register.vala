@@ -24,6 +24,7 @@ public class Highscore.GamepadTypeRegister : Object {
         add_type (new GamepadTypeXbox (XBOX_SERIES_SX));
         add_type (new GamepadTypeSony (DUALSHOCK_4));
         add_type (new GamepadTypeSony (DUALSENSE));
+        add_type (new GamepadType8BitDo (N64));
         add_type (new GamepadType8BitDo (M30));
         add_type (new GamepadType8BitDo (MICRO));
         add_type (new GamepadType8BitDo (SN30_PRO));
@@ -86,6 +87,9 @@ public class Highscore.GamepadTypeRegister : Object {
         }
 
         if (lower.contains ("8bitdo")) {
+            if (lower.contains ("64"))
+                return from_id ("8bitdo-64");
+
             if (lower.contains ("m30"))
                 return from_id ("8bitdo-m30");
 

@@ -6,6 +6,7 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         MICRO,
         SN30_PRO,
         PRO_2,
+        N64,
     }
 
     public Model model { get; construct; }
@@ -32,6 +33,10 @@ public class Highscore.GamepadType8BitDo : GamepadType {
                 id = "8bitdo-pro-2";
                 name = _("8BitDo Pro 2");
                 break;
+            case N64:
+                id = "8bitdo-64";
+                name = _("8BitDo 64 Controller");
+                break;
             default:
                 assert_not_reached ();
         }
@@ -45,6 +50,13 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             add_sega_button (X, _("X"), "x");
             add_sega_button (Y, _("Y"), "y");
             add_sega_button (Z, _("Z"), "z");
+        } else if (model == N64) {
+            add_nintendo_64_button (A,       _("A"),       "a");
+            add_nintendo_64_button (B,       _("B"),       "b");
+            add_nintendo_64_button (C_UP,    _("Up C"),    "c-up");
+            add_nintendo_64_button (C_DOWN,  _("Down C"),  "c-down");
+            add_nintendo_64_button (C_LEFT,  _("Left C"),  "c-left");
+            add_nintendo_64_button (C_RIGHT, _("Right C"), "c-right");
         } else {
             add_button (EAST,  _("A"), "a");
             add_button (SOUTH, _("B"), "b");
@@ -55,6 +67,9 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         if (model == M30) {
             add_button (SELECT, _("-Select"), "minus");
             add_button (START,  _("+Start"),  "8bitdo-start");
+        } else if (model == N64) {
+            add_button (SELECT, _("Select"), "minus");
+            add_button (START,  _("Start"),  "n64-start");
         } else if (model == MICRO) {
             add_button (SELECT, _("-Select"), "minus");
             add_button (START,  _("+Start"),  "plus");
@@ -70,13 +85,20 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             add_button (L, _("L"), "l");
             add_button (R, _("R"), "r");
 
-            add_trigger (LEFT,  _("L2"), "l2");
-            add_trigger (RIGHT, _("R2"), "r2");
+            if (model == N64) {
+                add_trigger (LEFT,  _("Z (Left)"),  "z");
+                add_trigger (RIGHT, _("Z (Right)"), "z");
+            } else {
+                add_trigger (LEFT,  _("L2"), "l2");
+                add_trigger (RIGHT, _("R2"), "r2");
+            }
         }
 
         if (model != M30 && model != MICRO) {
             add_button (L3, _("L3"));
-            add_button (R3, _("R3"));
+
+            if (model != N64)
+                add_button (R3, _("R3"));
         }
 
         if (model == PRO_2) {
@@ -88,6 +110,8 @@ public class Highscore.GamepadType8BitDo : GamepadType {
 
         if (model == M30 || model == MICRO) {
             has_sticks = false;
+        } else if (model == N64) {
+            add_stick (LEFT,  _("Joystick"));
         } else {
             add_stick (LEFT,  _("Left Stick"));
             add_stick (RIGHT, _("Right Stick"));
@@ -100,6 +124,15 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             start_position = BOTTOM_CENTER;
             home_position = BOTTOM_CENTER;
             layout = SEGA;
+        } else if (model == N64) {
+            select_position = TOP_CENTER;
+            start_position = TOP_CENTER;
+            home_position = TOP_RIGHT;
+            misc1_position = NONE;
+            misc2_position = NONE;
+            left_stick_above_dpad = true;
+            right_stick_above_buttons = true;
+            layout = NINTENDO_64;
         } else if (model == MICRO) {
             select_position = TOP_LEFT;
             start_position = TOP_RIGHT;

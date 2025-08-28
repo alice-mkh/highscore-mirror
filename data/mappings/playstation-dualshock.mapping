@@ -41,6 +41,27 @@ r3=r3
 select=select
 start=start
 
+[Gamepad nintendo-64]
+dpad=dpad
+stick=left-stick
+c-down=x
+c-right=circle
+c-left=square
+c-up=triangle
+l=l1
+r=r1
+z-left=l2
+z-right=r2
+l3=l3
+select=select
+start=start
+a=layer(psx-dualshock-right-stick)
+b=layer(psx-dualshock-right-stick)
+
+[Layer psx-dualshock-right-stick]
+stick=right-stick
+l3=r3
+
 [Gamepad sega]
 dpad=left-stick
 left-stick=dpad

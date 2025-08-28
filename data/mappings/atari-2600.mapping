@@ -9,3 +9,8 @@ d=button
 dpad=joystick
 left-stick=joystick
 south=button
+
+[Gamepad nintendo-64]
+dpad=joystick
+stick=joystick
+a=button

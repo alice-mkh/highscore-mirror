@@ -1,18 +1,18 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-namespace Highscore {
-    public const int N_GAMEPAD_LAYOUTS = 2;
-}
-
 public enum Highscore.GamepadLayout {
     STANDARD,
+    NINTENDO_64,
     SEGA;
 
-    public const int N_LAYOUTS = 2;
+    public const int N_LAYOUTS = 3;
 
     public static GamepadLayout? from_string (string str) {
         if (str == "standard")
             return STANDARD;
+
+        if (str == "nintendo-64")
+            return NINTENDO_64;
 
         if (str == "sega")
             return SEGA;
@@ -24,6 +24,8 @@ public enum Highscore.GamepadLayout {
         switch (this) {
             case STANDARD:
                 return Gamepad.Button.from_id (id);
+            case NINTENDO_64:
+                return GamepadLayoutNintendo64.parse_button (id);
             case SEGA:
                 return GamepadLayoutSega.parse_button (id);
             default:
@@ -35,6 +37,8 @@ public enum Highscore.GamepadLayout {
         switch (this) {
             case STANDARD:
                 return Gamepad.Trigger.from_id (id);
+            case NINTENDO_64:
+                return GamepadLayoutNintendo64.parse_trigger (id);
             case SEGA:
                 return GamepadLayoutSega.parse_trigger (id);
             default:
@@ -46,6 +50,8 @@ public enum Highscore.GamepadLayout {
         switch (this) {
             case STANDARD:
                 return Gamepad.Stick.from_id (id);
+            case NINTENDO_64:
+                return GamepadLayoutNintendo64.parse_stick (id);
             case SEGA:
                 return GamepadLayoutSega.parse_stick (id);
             default:
@@ -56,9 +62,10 @@ public enum Highscore.GamepadLayout {
     public bool get_can_invert_navigation () {
         switch (this) {
             case STANDARD:
-                return true;
             case SEGA:
                 return false;
+            case NINTENDO_64:
+                return true;
             default:
                 assert_not_reached ();
         }
@@ -67,6 +74,7 @@ public enum Highscore.GamepadLayout {
     public bool get_use_triggers_for_navigation () {
         switch (this) {
             case STANDARD:
+            case NINTENDO_64:
                 return false;
             case SEGA:
                 return true;

@@ -24,6 +24,18 @@ r=vi
 select=select
 start=run
 
+[Gamepad nintendo-64]
+dpad=dpad
+stick=dpad
+c-right=i
+c-down=ii
+a=iii
+b=iv
+c-left=v
+c-up=vi
+select=select
+start=run
+
 [Gamepad sega]
 dpad=dpad
 left-stick=dpad
