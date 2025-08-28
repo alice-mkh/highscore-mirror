@@ -73,7 +73,7 @@ highscore_sources = [
   'input/control-helpers.vala',
   'input/control-section.vala',
   'input/controller-manager.vala',
-  'input/controller-mappings.vala',
+  'input/controller-mapping-file.vala',
   'input/dpad-control.vala',
   'input/dpad-handler.vala',
   'input/feedbackd-rumble.vala',

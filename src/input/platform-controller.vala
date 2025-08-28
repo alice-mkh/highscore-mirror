@@ -86,13 +86,13 @@ public class Highscore.PlatformController : Object {
     }
 
     public PlatformGamepadMapping get_gamepad_mapping (Gamepad gamepad) {
-        var default_mappings = new ControllerMappings.default (id);
+        var mapping_file = new ControllerMappingFile.default (id);
 
-        var mapping = default_mappings.get_mapping_for_gamepad (gamepad);
+        var mapping = mapping_file.get_mapping_for_gamepad (gamepad);
         if (mapping != null)
             return mapping;
 
-        var default_mapping = default_mappings.get_default_gamepad_mapping (
+        var default_mapping = mapping_file.get_default_gamepad_mapping (
             gamepad.gamepad_type.layout_type
         );
 
@@ -100,8 +100,8 @@ public class Highscore.PlatformController : Object {
     }
 
     public PlatformKeyboardMapping get_keyboard_mapping () {
-        var default_mappings = new ControllerMappings.default (id);
+        var mapping_file = new ControllerMappingFile.default (id);
 
-        return default_mappings.get_keyboard_mapping ();
+        return mapping_file.get_keyboard_mapping ();
     }
 }

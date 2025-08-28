@@ -4,18 +4,18 @@ public errordomain Highscore.ControllerMappingError {
     INVALID_CONTROL,
 }
 
-public class Highscore.ControllerMappings : Object {
+public class Highscore.ControllerMappingFile : Object {
     public File file { get; construct; }
 
     private PlatformKeyboardMapping? keyboard_mapping;
     private PlatformGamepadMapping? default_gamepad_mappings[GamepadType.N_LAYOUT_TYPES];
     private HashTable<string, PlatformGamepadMapping>? gamepad_mappings;
 
-    public ControllerMappings (File file) {
+    public ControllerMappingFile (File file) {
         Object (file: file);
     }
 
-    public ControllerMappings.default (string controller_type) {
+    public ControllerMappingFile.default (string controller_type) {
         var file = File.new_build_filename (
             Config.DATA_DIR, "mappings", @"$controller_type.mapping"
         );
