@@ -48,24 +48,14 @@ public class Highscore.PlayStation.Parser : GameParser {
         return null;
     }
 
-    private string? get_disc_id_from_system_cnf (uint8[] data) {
-        var builder = new StringBuilder ();
-        builder.append_len ((string) data, data.length);
-        var str = builder.free_and_steal ();
-
-        var lines = str.split ("\n", 2);
-        if (lines.length < 2)
-            return null;
-
-        var boot_line = lines[0];
-
-        boot_line = boot_line.replace (".", "");
-        boot_line = boot_line.up ();
+    private string? get_disc_id_from_boot_line (string boot_line) {
+        string line = boot_line.replace (".", "");
+        line = line.up ();
 
         ensure_disc_id_regex ();
 
         MatchInfo info;
-        if (disc_id_regex.match (boot_line, 0, out info)) {
+        if (disc_id_regex.match (line, 0, out info)) {
             string letters = info.fetch (1);
             string numbers = info.fetch (2);
 
@@ -157,29 +147,52 @@ public class Highscore.PlayStation.Parser : GameParser {
             return false;
         }
 
+        string? boot_line = null;
+
+        try {
+            if (parser.file_exists ("/SYSTEM.CNF;1")) {
+                var system_cnf = parser.read_file ("/SYSTEM.CNF;1");
+
+                var builder = new StringBuilder ();
+                builder.append_len ((string) system_cnf, system_cnf.length);
+                var system_cnf_str = builder.free_and_steal ();
+
+                var lines = system_cnf_str.split ("\n", 2);
+                if (lines.length < 2) {
+                    parser_debug ("Not enough lines in SYSTEM.CNF, discarding");
+                    return false;
+                }
+
+                boot_line = lines[0];
+            }
+        } catch (Error e) {
+            parser_debug ("Failed to check SYSTEM.CNF (%s), discarding", e.message);
+            return false;
+        }
+
+        if (boot_line != null) {
+            if (boot_line.up ().contains ("BOOT2")) {
+                parser_debug ("This is a PS2 game, skipping");
+                return false;
+            }
+
+            disc_id = get_disc_id_from_boot_line (boot_line);
+            if (disc_id != null) {
+                parser_debug ("Found disc ID in SYSTEM.CNF: %s", disc_id);
+
+                data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
+                ensure_checksum (disc);
+                find_disc_set ();
+                ensure_sbi ();
+
+                return true;
+            }
+        }
+
         disc_id = get_disc_id_from_volume_id (parser.volume_id);
         if (disc_id != null) {
             parser_debug ("Found disc ID in volume ID: %s", disc_id);
 
-            data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
-            ensure_checksum (disc);
-            find_disc_set ();
-            ensure_sbi ();
-
-            return true;
-        }
-
-
-        try {
-            var system_cnf = parser.read_file ("/SYSTEM.CNF;1");
-
-            disc_id = get_disc_id_from_system_cnf (system_cnf);
-
-            parser_debug ("Found disc ID in SYSTEM.CNF: %s", disc_id);
-        } catch (Error e) {
-        }
-
-        if (disc_id != null) {
             data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
             ensure_checksum (disc);
             find_disc_set ();
