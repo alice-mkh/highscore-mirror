@@ -178,7 +178,13 @@ public class Highscore.ISO9660.Parser : Object {
     }
 
     public bool file_exists (string path) throws Error {
-        return find_file (path) != null;
+        try {
+            find_file (path);
+        } catch (ParserError.FILE_NOT_FOUND e) {
+            return false;
+        }
+
+        return true;
     }
 
     public uint8[] read_file (string path) throws Error {
