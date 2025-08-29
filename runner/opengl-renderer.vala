@@ -21,8 +21,6 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     private int width;
     private int height;
 
-    private int invalidated;
-
     private Hs.InterlacingMode interlacing_mode;
     private Hs.Border overscan;
     private int colorburst_phase;
@@ -205,8 +203,6 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) fb);
             buffer.unlock ();
         }
-
-        AtomicInt.set (ref invalidated, 1);
     }
 
     public void set_interlacing (Hs.InterlacingMode mode) {
