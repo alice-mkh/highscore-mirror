@@ -12,7 +12,7 @@
         {
             "type" : "git",
             "url" : "https://github.com/highscore-emu/melonDS.git",
-            "branch" : "highscore"
+            "commit" : "4568c531f798013b1ffbd75ea1ebc929d88f5f15"
         }
     ]
 }
