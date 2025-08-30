@@ -37,22 +37,13 @@ uniform float MaskBrightnessDark;    // 0.3, goes from 0.0 to 1.0
 uniform float MaskBrightnessBright;  // 0.75, goes from 0.0 to 1.0
 
 // Geometry
-uniform vec2 Zoom;                   // vec2(0.0, 0.0), goes from -1.0 to 1.0
-uniform vec2 Center;                 // vec2(0.0, 0.0), goes from -5.0 to 5.0
 uniform vec2 Warp;                   // vec2(0.02, 0.01), goes from 0.0 to 0.25
 uniform bool Vignette;               // Enable vignette, default: true
 
 // Color
 uniform float ScanMaskBrightnessDep; // 0.2, goes between 0.0 and 0.333
-uniform bool ExternalGamma;          // default: false
-uniform float Saturation;            // 1.0, goes from 0.0 to 2.0
-uniform float Brightness;            // 1.0, goes from 0.0 to 2.0
 uniform float BlackLevel;            // 0.0, goes from -0.2 to 0.2
-uniform vec3 HueAdjustment;          // vec3(0.0, 0.0, 0.0), G<->R, B<->R, B<->G, goes from -0.25 to 0.25
 
-// Convergence
-uniform float ConvergenceStrength;   // 0.0, goes from 0.0 to 0.5
-uniform vec3 Convergence;            // vec3(0.0, 0.0, 0.0), RGB components, goes from -1.0 to 1.0
 uniform bool PotatoBoost;            // Simple gamma, adjust mask, default: false
 
 uniform float BlendStrength;
@@ -60,9 +51,6 @@ uniform float BlendStrength;
 in vec2 letterboxingScale;
 
 #define pi 3.1415926535897932384626433
-
-#define blck (1.0)/(1.0-BlackLevel);
-
 
 vec3 Mask(vec2 pos, float CGWG) {
   vec3 mask = vec3(CGWG);
@@ -178,16 +166,7 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   float f = ogl2.y - i.y;
   pos.y = (i.y + 4.0*f*f*f)*ps.y; // smooth
 
-  // Convergence
-  vec3  res0 = texture(u_source,pos).rgb;
-  float resr = texture(u_source,pos + dx*Convergence.r).r;
-  float resb = texture(u_source,pos + dx*Convergence.b).b;
-  float resg = texture(u_source,pos + dx*Convergence.g).g;
-
-  vec3 res = vec3(  res0.r*(1.0-ConvergenceStrength) +  resr*ConvergenceStrength,
-                    res0.g*(1.0-ConvergenceStrength) +  resg*ConvergenceStrength,
-                    res0.b*(1.0-ConvergenceStrength) +  resb*ConvergenceStrength
-                 );
+  vec3 res = texture(u_source,pos).rgb;
 
   // Vignette
   float x = 0.0;
@@ -199,7 +178,7 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   float l = dot(vec3(ScanMaskBrightnessDep),res);
 
   // Color Spaces
-  if(!ExternalGamma) res *= res;
+  res *= res;
   if (u_region != REGION_UNKNOWN) {
     res *= (u_region == REGION_PAL) ? PAL : NTSC;
 
@@ -221,16 +200,6 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
 }
 
 vec4 hs_main() {
-  // Hue matrix inside main() to avoid GLES error
-  float RG = HueAdjustment.x;
-  float RB = HueAdjustment.y;
-  float GB = HueAdjustment.z;
-  mat3 hue = mat3(
-      1.0, -RG, -RB,
-      RG, 1.0, -GB,
-      RB, GB, 1.0
-  );
-
   vec3 res;
   float l;
   if (u_interlaced) {
@@ -267,16 +236,6 @@ vec4 hs_main() {
 
   if (!PotatoBoost) res = inv_gamma(res,pwr);
   else {res = sqrt(res); res *= mix(1.3,1.1,l);}
-
-  // Saturation
-  float lum = dot(vec3(0.29,0.60,0.11),res);
-  res = mix(vec3(lum),res,Saturation);
-
-  // Brightness, Hue and Black Level
-  res *= Brightness;
-  res *= hue;
-  res -= vec3(BlackLevel);
-  res *= blck;
 
   return vec4(res,1.0);
 }
