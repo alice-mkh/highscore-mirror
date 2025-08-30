@@ -44,8 +44,7 @@ uniform bool Vignette;               // Enable vignette, default: true
 
 // Color
 uniform float ScanMaskBrightnessDep; // 0.2, goes between 0.0 and 0.333
-uniform float InputGamma;
-uniform float OutputGamma;
+uniform bool ExternalGamma;          // default: false
 uniform float Saturation;            // 1.0, goes from 0.0 to 2.0
 uniform float Brightness;            // 1.0, goes from 0.0 to 2.0
 uniform float BlackLevel;            // 0.0, goes from -0.2 to 0.2
@@ -116,10 +115,9 @@ float scanlineWeights(float distance, vec3 color, float x) {
 #define pwr vec3(1.0/((-1.0*ScanlineWeight+1.0)*(-0.8*CGWG+1.0))-1.2)
 // Returns gamma corrected output, compensated for scanline+mask embedded gamma
 vec3 inv_gamma(vec3 col, vec3 power) {
-  vec3 gamma = vec3(1.0 / OutputGamma);
   vec3 cir  = col-1.0;
        cir *= cir;
-       col  = mix(pow(col, gamma),pow(1.0-cir, gamma),power);
+       col  = mix(sqrt(col),sqrt(1.0-cir),power);
   return col;
 }
 
@@ -201,7 +199,7 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   float l = dot(vec3(ScanMaskBrightnessDep),res);
 
   // Color Spaces
-  res = pow(res, vec3(InputGamma));
+  if(!ExternalGamma) res *= res;
   if (u_region != REGION_UNKNOWN) {
     res *= (u_region == REGION_PAL) ? PAL : NTSC;
 
@@ -268,7 +266,7 @@ vec4 hs_main() {
   if (SlotMask) res *= mix(slot(xy/2.0),vec3(1.0),CGWG);
 
   if (!PotatoBoost) res = inv_gamma(res,pwr);
-  else {res = pow(res, vec3(1.0 / OutputGamma)); res *= mix(1.3,1.1,l);}
+  else {res = sqrt(res); res *= mix(1.3,1.1,l);}
 
   // Saturation
   float lum = dot(vec3(0.29,0.60,0.11),res);
