@@ -29,7 +29,6 @@ uniform float ScanlineWeight;       // 0.3, goes from 0.2 to 0.6
 
 // Mask
 uniform int MaskType;                // -1: None, 0: CGWG, 1: RGB
-uniform float MaskSize;              // 1.0, goes from 1.0 to 2.0
 uniform bool SlotMask;               // Enable slot mask, default: true
 uniform float SlotMaskWidth;         // 3.0, goes between 2.0 and 3.0
 uniform bool SubpixelBGR;            // Swap subpixel order, default: fa;se
@@ -42,13 +41,13 @@ uniform bool Vignette;               // Enable vignette, default: true
 
 // Color
 uniform float ScanMaskBrightnessDep; // 0.2, goes between 0.0 and 0.333
-uniform float BlackLevel;            // 0.0, goes from -0.2 to 0.2
 
 uniform bool PotatoBoost;            // Simple gamma, adjust mask, default: false
 
 uniform float BlendStrength;
 
 in vec2 letterboxingScale;
+in float maskSize;
 
 #define pi 3.1415926535897932384626433
 
@@ -222,11 +221,6 @@ vec4 hs_main() {
   }
 
   // Masks
-  float maskSize = min(
-    MaskSize * u_scaleFactor,
-    max(1.0, ceil(min(u_outputSize.x, u_outputSize.y) / u_scaleFactor / u_scaleFactor / 400.0))
-  );
-
   vec2 xy = v_texCoord*u_outputSize.xy/maskSize;
   float CGWG = mix(MaskBrightnessDark, MaskBrightnessBright, l);
   res *= Mask(xy, CGWG);
