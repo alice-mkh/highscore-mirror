@@ -105,7 +105,7 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
   return chroma_phase + pix_no.x * px_per_cycle * 2.0 * PI;
 }
 
-float getVSign(vec2 uv) {
+float getVPhase(vec2 uv) {
   float y = uv.y * u_originalSize.y;
   float phase = float(u_colorburstPhase);
   float line = y;
@@ -116,19 +116,12 @@ float getVSign(vec2 uv) {
 
   line = floor(line + 0.25);
 
-  if (mod(line + phase, 2.0) > 0.5)
-    return -1.0;
-
-  return 1.0;
+  return mod(line + phase, 2.0);
 }
 
 float getDifferentialPhaseDistortion(float luma) {
-  if (u_region == REGION_PAL) {
-    if (u_platform == PLATFORM_NES)
-      return luma * PI / 3.0;
-
-    return luma * PI / 12.0;
-  }
+  if (u_region == REGION_PAL)
+    return luma * PI / 3.0;
 
   return 0.0;
 }
@@ -144,21 +137,21 @@ vec4 hs_main() {
 
   phase += getDifferentialPhaseDistortion(yuv.x);
 
-  float vSign;
+  float vPhase;
   if (u_region == REGION_PAL)
-    vSign = getVSign(v_texCoord);
+    vPhase = PI * getVPhase(v_texCoord);
   else
-    vSign = 1.0;
+    vPhase = 0.0;
 
-  vec2 encodeChromaMod = vec2(cos(phase), sin(phase * vSign));
+  vec2 encodeChromaMod = vec2(cos(phase), sin(phase + vPhase));
   vec2 decodeChromaMod;
 
   if (u_region == REGION_NTSC) {
     float tint = Tint * PI / 180.0;
 
-    decodeChromaMod = vec2(cos(phaseDec + tint), sin(phaseDec * vSign + tint));
+    decodeChromaMod = vec2(cos(phaseDec + tint), sin(phaseDec + vPhase + tint));
   } else {
-    decodeChromaMod = vec2(cos(phaseDec), sin(phaseDec * vSign));
+    decodeChromaMod = vec2(cos(phaseDec), sin(phaseDec + vPhase));
   }
 
   return vec4(encodeChromaMod, decodeChromaMod);
