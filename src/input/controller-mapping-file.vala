@@ -15,14 +15,6 @@ public class Highscore.ControllerMappingFile : Object {
         Object (file: file);
     }
 
-    public ControllerMappingFile.default (string controller_type) {
-        var file = File.new_build_filename (
-            Config.DATA_DIR, "mappings", @"$controller_type.mapping"
-        );
-
-        Object (file: file);
-    }
-
     construct {
         var path = file.peek_path ();
 
@@ -197,5 +189,31 @@ public class Highscore.ControllerMappingFile : Object {
             return default_gamepad_mappings[layout];
 
         return default_gamepad_mappings[GamepadLayout.STANDARD];
+    }
+
+    public static File get_default_mapping (string id) {
+        return File.new_build_filename (
+            Config.DATA_DIR, "mappings", @"$id.mapping"
+        );
+    }
+
+    public static File get_user_mapping (string id) {
+        return File.new_build_filename (
+            Environment.get_user_data_dir (),
+            "highscore",
+            "mappings",
+            "global",
+            @"$id.mapping"
+        );
+    }
+
+    public static File get_user_mapping_for_game (Game game, string id) {
+        return File.new_build_filename (
+            Environment.get_user_data_dir (),
+            "highscore",
+            "mappings",
+            game.uid,
+            @"$id.mapping"
+        );
     }
 }

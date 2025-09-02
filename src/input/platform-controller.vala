@@ -87,8 +87,31 @@ public class Highscore.PlatformController : Object {
         pointer_controls[screen_id] = control;
     }
 
-    public PlatformGamepadMapping get_gamepad_mapping (Gamepad gamepad) {
-        var mapping_file = new ControllerMappingFile.default (mapping_name);
+    private ControllerMappingFile get_mapping_file (Game? game) {
+        File? file;
+
+        if (game != null) {
+            file = ControllerMappingFile.get_user_mapping_for_game (
+                game, mapping_name
+            );
+
+            if (file.query_exists ())
+                return new ControllerMappingFile (file);
+        }
+
+        file = ControllerMappingFile.get_user_mapping (mapping_name);
+        if (file.query_exists ())
+            return new ControllerMappingFile (file);
+
+        file = ControllerMappingFile.get_default_mapping (mapping_name);
+
+        assert (file.query_exists ());
+
+        return new ControllerMappingFile (file);
+    }
+
+    public PlatformGamepadMapping get_gamepad_mapping (Game? game, Gamepad gamepad) {
+        var mapping_file = get_mapping_file (game);
 
         var mapping = mapping_file.get_mapping_for_gamepad (gamepad);
         if (mapping != null)
@@ -101,8 +124,8 @@ public class Highscore.PlatformController : Object {
         return default_mapping;
     }
 
-    public PlatformKeyboardMapping get_keyboard_mapping () {
-        var mapping_file = new ControllerMappingFile.default (mapping_name);
+    public PlatformKeyboardMapping get_keyboard_mapping (Game? game) {
+        var mapping_file = get_mapping_file (game);
 
         return mapping_file.get_keyboard_mapping ();
     }

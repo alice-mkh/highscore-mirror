@@ -17,6 +17,7 @@ public enum Highscore.GamepadMappingPreviewSectionType {
 }
 
 public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
+    public Game? game { get; set; }
     public Gamepad gamepad { get; set; }
     public GamepadType gamepad_type { get; set; }
     public PlatformControls controls { get; set; }
@@ -230,12 +231,12 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
             controller = controls.get_controller (controller_type);
 
         if (global_controller != null)
-            global_mapping = global_controller.get_gamepad_mapping (gamepad);
+            global_mapping = global_controller.get_gamepad_mapping (game, gamepad);
         else
             global_mapping = null;
 
         if (controller != null)
-            mapping = controller.get_gamepad_mapping (gamepad);
+            mapping = controller.get_gamepad_mapping (game, gamepad);
         else
             mapping = null;
 
@@ -704,6 +705,7 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
 
 [GtkTemplate (ui = "/app/drey/Highscore/input/gamepad/gamepad-mapping-preview.ui")]
 public class Highscore.GamepadMappingPreview : Adw.Bin {
+    public Game? game { get; construct; }
     public Platform platform { get; construct; }
     public Gamepad gamepad { get; construct; }
     public string controller_type { get; set; }
@@ -757,8 +759,8 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
 
     private LayerData[] layers;
 
-    public GamepadMappingPreview (Platform platform, Gamepad gamepad) {
-        Object (platform: platform, gamepad: gamepad);
+    public GamepadMappingPreview (Game? game, Platform platform, Gamepad gamepad) {
+        Object (game: game, platform: platform, gamepad: gamepad);
     }
 
     construct {
@@ -792,6 +794,7 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         controller_type = controls.default_controller;
 
         foreach (var section in sections) {
+            section.game = game;
             section.gamepad = gamepad;
 
             bind_property (
@@ -838,12 +841,12 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         PlatformGamepadMapping? mapping, global_mapping;
 
         if (global_controller != null)
-            global_mapping = global_controller.get_gamepad_mapping (gamepad);
+            global_mapping = global_controller.get_gamepad_mapping (game, gamepad);
         else
             global_mapping = null;
 
         if (controller != null)
-            mapping = controller.get_gamepad_mapping (gamepad);
+            mapping = controller.get_gamepad_mapping (game, gamepad);
         else
             mapping = null;
 
@@ -915,12 +918,12 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         PlatformGamepadMapping? mapping, global_mapping;
 
         if (global_controller != null)
-            global_mapping = global_controller.get_gamepad_mapping (gamepad);
+            global_mapping = global_controller.get_gamepad_mapping (game, gamepad);
         else
             global_mapping = null;
 
         if (controller != null)
-            mapping = controller.get_gamepad_mapping (gamepad);
+            mapping = controller.get_gamepad_mapping (game, gamepad);
         else
             mapping = null;
 
