@@ -91,6 +91,8 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
 
         controller.set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
 
+        controller.mapping_name = "nintendo-ds";
+
         add_controller (controller);
         default_controller = "nintendo-ds-vertical";
 

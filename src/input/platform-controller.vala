@@ -5,6 +5,7 @@ public class Highscore.PlatformController : Object {
     public string name { get; construct; }
     public string? icon_name { get; construct; }
     public string? touch_overlay_name { get; set; }
+    public string? mapping_name { get; set; }
 
     private ControlSection[] sections;
     private HashTable<string, ControlSection> id_to_section;
@@ -22,6 +23,7 @@ public class Highscore.PlatformController : Object {
         pointer_controls = new HashTable<int, Control> (direct_hash, direct_equal);
 
         touch_overlay_name = id;
+        mapping_name = id;
     }
 
     public void add_section (string id) requires (!(id in id_to_section)) {
@@ -86,7 +88,7 @@ public class Highscore.PlatformController : Object {
     }
 
     public PlatformGamepadMapping get_gamepad_mapping (Gamepad gamepad) {
-        var mapping_file = new ControllerMappingFile.default (id);
+        var mapping_file = new ControllerMappingFile.default (mapping_name);
 
         var mapping = mapping_file.get_mapping_for_gamepad (gamepad);
         if (mapping != null)
@@ -100,7 +102,7 @@ public class Highscore.PlatformController : Object {
     }
 
     public PlatformKeyboardMapping get_keyboard_mapping () {
-        var mapping_file = new ControllerMappingFile.default (id);
+        var mapping_file = new ControllerMappingFile.default (mapping_name);
 
         return mapping_file.get_keyboard_mapping ();
     }

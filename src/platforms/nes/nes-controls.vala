@@ -103,6 +103,7 @@ public class Highscore.Nes.Controls : PlatformControls {
         controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, zapper);
 
         controller.touch_overlay_name = "nes";
+        controller.mapping_name = "nes";
 
         add_controller (controller);
 

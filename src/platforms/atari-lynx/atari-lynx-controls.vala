@@ -27,6 +27,8 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
             null
         );
 
+        controller.mapping_name = "atari-lynx";
+
         add_controller (controller);
 
         // Portrait (left)
@@ -60,6 +62,8 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
             null
         );
 
+        controller.mapping_name = "atari-lynx";
+
         add_controller (controller);
 
         // Portrait (right)
@@ -92,6 +96,8 @@ public class Highscore.AtariLynx.Controls : PlatformControls {
             "pause",   _("Pause"),    Hs.AtariLynxButton.PAUSE,
             null
         );
+
+        controller.mapping_name = "atari-lynx";
 
         add_controller (controller);
 
