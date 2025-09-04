@@ -2,32 +2,52 @@
 
 public errordomain Highscore.ControllerMappingError {
     INVALID_CONTROL,
+    INVALID_GAMEPAD,
 }
 
-public class Highscore.ControllerMappingFile : Object {
-    public File file { get; construct; }
+public class Highscore.ControllerMappingSet : Object {
+    public string name { get; construct; }
 
     private PlatformKeyboardMapping? keyboard_mapping;
     private PlatformGamepadMapping? default_gamepad_mappings[GamepadLayout.N_LAYOUTS];
     private HashTable<string, PlatformGamepadMapping>? gamepad_mappings;
 
-    public ControllerMappingFile (File file) {
-        Object (file: file);
+    private bool loaded_defaults;
+
+    public ControllerMappingSet (string name) {
+        Object (name: name);
     }
 
     construct {
-        var path = file.peek_path ();
+        gamepad_mappings = new HashTable<string, PlatformGamepadMapping> (
+            str_hash, str_equal
+        );
+
+        load_defaults ();
+    }
+
+    public void load_defaults () {
+        var file = File.new_build_filename (
+            Config.DATA_DIR, "mappings", @"$name.mapping"
+        );
 
         try {
-            var keyfile = new KeyFile ();
-            keyfile.load_from_file (path, NONE);
-            parse (keyfile);
+            load_from_file (file);
+            loaded_defaults = true;
         } catch (Error e) {
-            critical ("Invalid mapping %s: %s", path, e.message);
+            error ("Invalid default mapping %s: %s", name, e.message);
         }
     }
 
-    private void parse (KeyFile keyfile) throws Error {
+    public void reload () {
+
+    }
+
+    public void load_from_file (File file) throws Error {
+        var path = file.peek_path ();
+        var keyfile = new KeyFile ();
+        keyfile.load_from_file (path, NONE);
+
         if (keyfile.has_group ("Keyboard"))
             keyboard_mapping = parse_keyboard (keyfile, "Keyboard");
 
@@ -40,10 +60,17 @@ public class Highscore.ControllerMappingFile : Object {
 
                 GamepadLayout? layout = null;
 
-                if (qualifier == null || qualifier == "")
+                if (qualifier == null || qualifier == "") {
                     layout = STANDARD;
-                else
+                } else {
                     layout = GamepadLayout.from_string (qualifier);
+
+                    if (loaded_defaults && layout != null) {
+                        throw new ControllerMappingError.INVALID_GAMEPAD (
+                            "User mappings cannot define mappings for gamepad types"
+                        );
+                    }
+                }
 
                 var mapping = parse_gamepad (
                     keyfile,
@@ -53,17 +80,24 @@ public class Highscore.ControllerMappingFile : Object {
                 );
 
                 if (layout != null) {
+                    if (loaded_defaults) {
+                        for (int i = 0; i < default_gamepad_mappings.length; i++) {
+                            if (i != GamepadLayout.STANDARD)
+                                default_gamepad_mappings[i] = null;
+                        }
+                    }
+
                     default_gamepad_mappings[(GamepadLayout) layout] = mapping;
                     continue;
                 }
 
-                // Interpret qualifier as a gamepad GUID
-
-                if (gamepad_mappings == null) {
-                    gamepad_mappings = new HashTable<string, PlatformGamepadMapping> (
-                        str_hash, str_equal
+                if (!loaded_defaults) {
+                    throw new ControllerMappingError.INVALID_GAMEPAD (
+                        "Default mappings cannot have mappings for specific gamepads"
                     );
                 }
+
+                // Interpret qualifier as a gamepad GUID
 
                 gamepad_mappings[qualifier] = mapping;
             }
@@ -178,7 +212,7 @@ public class Highscore.ControllerMappingFile : Object {
     }
 
     public PlatformGamepadMapping? get_mapping_for_gamepad (Gamepad gamepad) {
-        if (gamepad_mappings != null && gamepad.guid in gamepad_mappings)
+        if (gamepad.guid in gamepad_mappings)
             return gamepad_mappings[gamepad.guid];
 
         return null;
@@ -191,13 +225,7 @@ public class Highscore.ControllerMappingFile : Object {
         return default_gamepad_mappings[GamepadLayout.STANDARD];
     }
 
-    public static File get_default_mapping (string id) {
-        return File.new_build_filename (
-            Config.DATA_DIR, "mappings", @"$id.mapping"
-        );
-    }
-
-    public static File get_user_mapping (string id) {
+    public static File get_user_mapping_file (string id) {
         return File.new_build_filename (
             Environment.get_user_data_dir (),
             "highscore",
@@ -207,7 +235,7 @@ public class Highscore.ControllerMappingFile : Object {
         );
     }
 
-    public static File get_user_mapping_for_game (Game game, string id) {
+    public static File get_user_mapping_file_for_game (Game game, string id) {
         return File.new_build_filename (
             Environment.get_user_data_dir (),
             "highscore",

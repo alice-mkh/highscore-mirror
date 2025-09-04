@@ -87,37 +87,43 @@ public class Highscore.PlatformController : Object {
         pointer_controls[screen_id] = control;
     }
 
-    private ControllerMappingFile get_mapping_file (Game? game) {
-        File? file;
+    private ControllerMappingSet get_mapping_set (Game? game) {
+        var mapping_set = new ControllerMappingSet (mapping_name);
 
-        if (game != null) {
-            file = ControllerMappingFile.get_user_mapping_for_game (
+        try {
+            var file = ControllerMappingSet.get_user_mapping_file (mapping_name);
+
+            if (file.query_exists ())
+                mapping_set.load_from_file (file);
+        } catch (Error e) {
+            warning ("Invalid user mapping %s: %s", mapping_name, e.message);
+        }
+
+        try {
+            var file = ControllerMappingSet.get_user_mapping_file_for_game (
                 game, mapping_name
             );
 
             if (file.query_exists ())
-                return new ControllerMappingFile (file);
+                mapping_set.load_from_file (file);
+        } catch (Error e) {
+            warning (
+                "Invalid user mapping %s for %s: %s",
+                mapping_name, game.title, e.message
+            );
         }
 
-        file = ControllerMappingFile.get_user_mapping (mapping_name);
-        if (file.query_exists ())
-            return new ControllerMappingFile (file);
-
-        file = ControllerMappingFile.get_default_mapping (mapping_name);
-
-        assert (file.query_exists ());
-
-        return new ControllerMappingFile (file);
+        return mapping_set;
     }
 
     public PlatformGamepadMapping get_gamepad_mapping (Game? game, Gamepad gamepad) {
-        var mapping_file = get_mapping_file (game);
+        var mapping_set = get_mapping_set (game);
 
-        var mapping = mapping_file.get_mapping_for_gamepad (gamepad);
+        var mapping = mapping_set.get_mapping_for_gamepad (gamepad);
         if (mapping != null)
             return mapping;
 
-        var default_mapping = mapping_file.get_default_gamepad_mapping (
+        var default_mapping = mapping_set.get_default_gamepad_mapping (
             gamepad.gamepad_type.layout
         );
 
@@ -125,8 +131,8 @@ public class Highscore.PlatformController : Object {
     }
 
     public PlatformKeyboardMapping get_keyboard_mapping (Game? game) {
-        var mapping_file = get_mapping_file (game);
+        var mapping_set = get_mapping_set (game);
 
-        return mapping_file.get_keyboard_mapping ();
+        return mapping_set.get_keyboard_mapping ();
     }
 }
