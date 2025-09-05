@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-08-29 15:13+0000\n"
-"PO-Revision-Date: 2025-08-29 21:28+0300\n"
+"POT-Creation-Date: 2025-09-05 06:06+0000\n"
+"PO-Revision-Date: 2025-09-05 18:18+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -58,15 +58,15 @@ msgstr "Atari 7800"
 
 #: search-provider/platform-list.vala:11
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:5
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:36
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:69
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:38
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:73
 #: src/platforms/platform-register.vala:129
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:428
+#: src/platforms/platform-register.vala:429
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -127,38 +127,38 @@ msgstr "Nintendo 64"
 #: search-provider/platform-list.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:50
-#: src/platforms/platform-register.vala:294
+#: src/platforms/platform-register.vala:295
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
-#: src/platforms/platform-register.vala:318
+#: src/platforms/platform-register.vala:319
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:480
+#: src/platforms/platform-register.vala:481
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
 #: src/platforms/playstation/playstation-properties.blp:9
-#: src/platforms/platform-register.vala:332
+#: src/platforms/platform-register.vala:333
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
 #: src/platforms/sega-saturn/sega-saturn-properties.blp:9
-#: src/platforms/platform-register.vala:348
+#: src/platforms/platform-register.vala:349
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:364
+#: src/platforms/platform-register.vala:365
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -167,18 +167,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:380
+#: src/platforms/platform-register.vala:381
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:393
+#: src/platforms/platform-register.vala:394
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:407
+#: src/platforms/platform-register.vala:408
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -444,7 +444,7 @@ msgstr "Засоби керування можна буде будь-коли п
 #: src/platforms/nes/nes-controls.vala:28
 #: src/platforms/nes/nes-controls.vala:54
 #: src/platforms/nes/nes-controls.vala:92
-#: src/platforms/nes/nes-controls.vala:128
+#: src/platforms/nes/nes-controls.vala:129
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:35
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:81
 #: src/platforms/super-nes/super-nes-controls.vala:36
@@ -472,16 +472,16 @@ msgstr "Немає"
 msgid "Auto (%s)"
 msgstr "Авто (%s)"
 
-#: src/input/controller-mapping-file.vala:96
-#: src/input/gamepad/gamepad-mapping-preview.vala:548
+#: src/input/controller-mapping-set.vala:122
+#: src/input/gamepad/gamepad-mapping-preview.vala:549
 msgid "C Buttons"
 msgstr "Кнопки C"
 
-#: src/input/controller-mapping-file.vala:99
+#: src/input/controller-mapping-set.vala:125
 msgid "Control Pad and L"
 msgstr "Контрольний пульт і L"
 
-#: src/input/controller-mapping-file.vala:102
+#: src/input/controller-mapping-set.vala:128
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:117
 #: src/input/gamepad/types/gamepad-type-sony.vala:51
 #: src/input/gamepad/types/gamepad-type-stadia.vala:33
@@ -494,7 +494,7 @@ msgstr "Контрольний пульт і L"
 msgid "Right Stick"
 msgstr "Правий стік"
 
-#: src/input/controller-mapping-file.vala:105
+#: src/input/controller-mapping-set.vala:131
 #: src/input/gamepad/types/gamepad-type-sony.vala:24
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:8
 #: src/input/gamepad/types/gamepad-type-xbox.vala:34
@@ -519,7 +519,6 @@ msgid "8BitDo Pro 2"
 msgstr "8BitDo Pro 2"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:38
-#| msgid "Nintendo 64 Controller"
 msgid "8BitDo 64 Controller"
 msgstr "Контролер 8BitDo 64"
 
@@ -580,17 +579,14 @@ msgid "Up C"
 msgstr "Верхня C"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:57
-#| msgid "Down"
 msgid "Down C"
 msgstr "Нижня C"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:58
-#| msgid "Left"
 msgid "Left C"
 msgstr "Ліва C"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:59
-#| msgid "Right"
 msgid "Right C"
 msgstr "Права C"
 
@@ -614,7 +610,7 @@ msgstr "+Start"
 #: src/platforms/nes/nes-controls.vala:29
 #: src/platforms/nes/nes-controls.vala:55
 #: src/platforms/nes/nes-controls.vala:93
-#: src/platforms/nes/nes-controls.vala:129
+#: src/platforms/nes/nes-controls.vala:130
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:51
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:36
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:82
@@ -638,12 +634,10 @@ msgid "R"
 msgstr "R"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:89
-#| msgid "C (Left)"
 msgid "Z (Left)"
 msgstr "Z (ліва)"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:90
-#| msgid "C (Right)"
 msgid "Z (Right)"
 msgstr "Z (права)"
 
@@ -977,16 +971,16 @@ msgstr "Натисніть стік"
 msgid "Press the %s trigger"
 msgstr "Натисніть перемикач %s"
 
-#: src/input/gamepad/gamepad-mapping-preview.vala:419
+#: src/input/gamepad/gamepad-mapping-preview.vala:420
 msgid "Open Menu"
 msgstr "Відкрити меню"
 
-#: src/input/gamepad/gamepad-mapping-preview.vala:520
+#: src/input/gamepad/gamepad-mapping-preview.vala:521
 msgid "Face Buttons"
 msgstr "Кнопки переднього боку"
 
-#: src/input/gamepad/gamepad-mapping-preview.vala:671
-#: src/input/gamepad/gamepad-mapping-preview.vala:680
+#: src/input/gamepad/gamepad-mapping-preview.vala:672
+#: src/input/gamepad/gamepad-mapping-preview.vala:681
 msgid "Pointer"
 msgstr "Вказівник"
 
@@ -1290,7 +1284,7 @@ msgstr "Контролер джойстика"
 #: src/platforms/atari-2600/atari-2600-controls.vala:23
 #: src/platforms/atari-2600/atari-2600-controls.vala:96
 #: src/platforms/atari-2600/atari-2600-controls.vala:115
-#: src/platforms/nes/nes-controls.vala:122
+#: src/platforms/nes/nes-controls.vala:123
 msgid "Button"
 msgstr "Кнопка"
 
@@ -1437,8 +1431,8 @@ msgstr "Кнопка скидання"
 
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:56
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:26
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:59
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:92
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:61
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:96
 msgid "Pause"
 msgstr "Пауза"
 
@@ -1452,14 +1446,14 @@ msgid "Lynx boot ROM"
 msgstr "ROM завантаження Lynx"
 
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:10
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:43
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:76
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:45
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:80
 msgid "Joypad"
 msgstr "Ігровий пульт"
 
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:18
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:51
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:84
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:53
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:88
 #: src/platforms/game-boy/game-boy-controls.vala:18
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:18
@@ -1477,8 +1471,8 @@ msgid "A Button"
 msgstr "Кнопка A"
 
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:19
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:52
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:85
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:54
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:89
 #: src/platforms/game-boy/game-boy-controls.vala:19
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:21
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:19
@@ -1496,14 +1490,14 @@ msgid "B Button"
 msgstr "Кнопка B"
 
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:24
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:57
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:90
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:59
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:94
 msgid "Option 1"
 msgstr "Параметр 1"
 
 #: src/platforms/atari-lynx/atari-lynx-controls.vala:25
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:58
-#: src/platforms/atari-lynx/atari-lynx-controls.vala:91
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:60
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:95
 msgid "Option 2"
 msgstr "Параметр 2"
 
@@ -1532,7 +1526,7 @@ msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/platform-register.vala:493
+#: src/platforms/platform-register.vala:494
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1546,6 +1540,7 @@ msgstr "Модель"
 
 #: src/platforms/game-boy/game-boy-properties.blp:29
 #: src/platforms/master-system/master-system-properties.blp:15
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
 msgid "Requires restart"
 msgstr "Потребує перезапуску"
 
@@ -1688,7 +1683,7 @@ msgid "NES Controller"
 msgstr "Контролер NES"
 
 #: src/platforms/nes/nes-controls.vala:59
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:106
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:108
 msgid "Toggle Mic"
 msgstr "Увімкнути або вимкнути мікрофон"
 
@@ -1700,11 +1695,11 @@ msgstr "Зепер NES"
 msgid "Zapper"
 msgstr "Зепер"
 
-#: src/platforms/nes/nes-controls.vala:113
+#: src/platforms/nes/nes-controls.vala:114
 msgid "Arkanoid Controller"
 msgstr "Контролер Арканоїд"
 
-#: src/platforms/nes/nes-controls.vala:118
+#: src/platforms/nes/nes-controls.vala:119
 msgid "Paddle"
 msgstr "Лопатка"
 
@@ -1736,6 +1731,14 @@ msgstr "Права кнопка C"
 msgid "Z Button"
 msgstr "Кнопка Z"
 
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
+msgid "Fast"
+msgstr "Швидкий"
+
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:30
+msgid "Accurate"
+msgstr "Точний"
+
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:34
 msgid "Controller Pak"
 msgstr "Контролер Pak"
@@ -1743,6 +1746,14 @@ msgstr "Контролер Pak"
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:36
 msgid "Rumble Pak"
 msgstr "Rumble Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:6
+msgid "Emulation Mode"
+msgstr "Режим емуляції"
+
+#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:24
+msgid "Accurate mode is unavailable on this device"
+msgstr "На цьому пристрої не можна скористатися точним режимом"
 
 #: src/platforms/nintendo-64/nintendo-64-properties.blp:8
 msgid "Accessories"
@@ -1761,12 +1772,12 @@ msgid "Y Button"
 msgstr "Кнопка Y"
 
 #. global
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:99
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:101
 #: src/platforms/wonderswan/wonderswan-controls.vala:83
 msgid "Shortcuts"
 msgstr "Скорочення"
 
-#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:102
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:104
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:48
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:48
 msgid "Swap Screens"
@@ -2143,17 +2154,17 @@ msgid "nes"
 msgstr "nes"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:441
+#: src/platforms/platform-register.vala:442
 msgid "Sega 32X"
 msgstr "Sega 32X"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:452
+#: src/platforms/platform-register.vala:453
 msgid "Sega CD"
 msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
-#: src/platforms/platform-register.vala:467
+#: src/platforms/platform-register.vala:468
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
@@ -2313,6 +2324,10 @@ msgstr "Введення"
 #: src/preferences/preferences-dialog.blp:76
 msgid "Backup & Restore"
 msgstr "Резервне копіювання і відновлення"
+
+#: src/preferences/preferences-dialog.blp:84
+msgid "Performance"
+msgstr "Швидкодія"
 
 #: src/preferences/preferences-firmware-page.blp:13
 msgid "Drop Firmware to Install"
@@ -3138,9 +3153,6 @@ msgstr "Додано гру"
 
 #~ msgid "Simulate a CRT screen for TV consoles"
 #~ msgstr "Імітувати ЕПТ-екран для ТБ-консолей"
-
-#~ msgid "Accurate"
-#~ msgstr "Точність"
 
 #~ msgid "XBox"
 #~ msgstr "XBox"
