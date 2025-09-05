@@ -284,6 +284,7 @@ private class Highscore.PlatformRegister : Object {
         platform.runner_delegate_type = typeof (Nintendo64.RunnerDelegate);
         platform.metadata_type = typeof (Nintendo64.Metadata);
         platform.parser_type = typeof (Nintendo64.Parser);
+        platform.performance_group_type = typeof (Nintendo64.PerformanceGroup);
         platform.properties_type = typeof (Nintendo64.Properties);
         platform.filter_categories = CONSOLE;
         add_platform (platform);

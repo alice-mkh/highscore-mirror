@@ -197,14 +197,18 @@ highscore_sources = [
   'platforms/nes/nes-runner-delegate.vala',
 
   'platforms/nintendo-64/nintendo-64-controls.vala',
+  'platforms/nintendo-64/nintendo-64-emulation-mode.vala',
   'platforms/nintendo-64/nintendo-64-game-data.vala',
   'platforms/nintendo-64/nintendo-64-metadata.vala',
   'platforms/nintendo-64/nintendo-64-overrides.vala',
   'platforms/nintendo-64/nintendo-64-pak.vala',
   'platforms/nintendo-64/nintendo-64-parser.vala',
+  'platforms/nintendo-64/nintendo-64-performance-group.vala',
   'platforms/nintendo-64/nintendo-64-properties.vala',
   'platforms/nintendo-64/nintendo-64-proxy.vala',
   'platforms/nintendo-64/nintendo-64-runner-delegate.vala',
+  'platforms/nintendo-64/nintendo-64-vulkan.c',
+  'platforms/nintendo-64/nintendo-64-vulkan.vala',
 
   'platforms/nintendo-ds/nintendo-ds-controls.vala',
   'platforms/nintendo-ds/nintendo-ds-metadata.vala',
@@ -429,6 +433,7 @@ highscore_blueprints = [
 
   'platforms/master-system/master-system-properties.blp',
 
+  'platforms/nintendo-64/nintendo-64-performance-group.blp',
   'platforms/nintendo-64/nintendo-64-properties.blp',
 
   'platforms/nintendo-ds/nintendo-ds-layout-switcher.blp',
@@ -492,6 +497,7 @@ highscore_deps = [
   libarchive,
   sqlite,
   gl,
+  vulkan,
   valac.find_library('linux'),
 ]
 

@@ -246,16 +246,16 @@ ninja -C build && sudo ninja -C build install
 
 Mupen64Plus core is just glue code, it requires Mupen64Plus-Core, as well as
 plugins:
-- paraLLEl-RSP and paraLLEl-RDP when possible
-- Mupen64Plus-RSP-HLE and GLideN64 as a HLE fallback
+- paraLLEl-RSP and paraLLEl-RDP in LLE mode (Accurate setting)
+- Mupen64Plus-RSP-HLE and GLideN64 in HLE mode (Fast setting)
+
+Input and audio plugins are provided by the core itself, so no external plugins
+are used.
 
 The `clone-deps.sh` and `build-deps.sh` can be used to build the dependencies.
 The `clone-cores.sh` and `build-cores.sh` scripts do it automatically.
 
 The `sync-deps.sh` script can be used to sync dependencies.
-
-Set the `HIGHSCORE_M64P_PREFER_HLE` environment variable to `1` when running
-Highscore to make the core use the HLE plugins even if LLE ones can be used.
 
 Note: Building GLideN64 needs a lot of RAM. If it fails to build due to running
 out of RAM (e.g. on a phone), edit `build-deps.sh` and remove `--parallel` from

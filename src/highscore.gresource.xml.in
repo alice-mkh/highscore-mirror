@@ -207,6 +207,7 @@
     <file>platforms/game-gear/game-gear.glsl</file>
     <file preprocess="xml-stripblanks">platforms/master-system/master-system-properties.ui</file>
     <file>platforms/neo-geo-pocket/neo-geo-pocket.glsl</file>
+    <file preprocess="xml-stripblanks">platforms/nintendo-64/nintendo-64-performance-group.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-64/nintendo-64-properties.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-layout-switcher.ui</file>
     <file preprocess="xml-stripblanks">platforms/nintendo-ds/nintendo-ds-overlay-menu.ui</file>

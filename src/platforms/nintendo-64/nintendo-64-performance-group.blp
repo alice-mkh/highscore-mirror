@@ -1,0 +1,28 @@
+using Gtk 4.0;
+using Adw 1;
+using Hs 1;
+
+template $HighscoreNintendo64PerformanceGroup: $HighscorePlatformPerformanceGroup {
+  Adw.ComboRow emulation_mode_row {
+    title: _("Emulation Mode");
+    selected: bind template.emulation_mode bidirectional;
+    expression: expr $get_emulation_mode_name(item as <Adw.EnumListItem>.value) as <string>;
+
+    model: Adw.EnumListModel {
+      enum-type: typeof<Hs.Nintendo64EmulationMode>;
+    };
+  }
+
+  Label emulation_mode_label {
+    label: _("Requires restart");
+    margin-top: 12;
+    xalign: 0;
+    wrap: true;
+    wrap-mode: word_char;
+
+    styles [
+      "dimmed",
+      "body",
+    ]
+  }
+}

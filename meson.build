@@ -76,6 +76,7 @@ sqlite = dependency('sqlite3')
 epoxy = dependency('epoxy')
 egl = dependency('egl')
 gl = dependency('gl')
+vulkan = dependency('vulkan')
 pulse = dependency('libpulse-simple')
 
 # FIXME: Remove this once meson is fixed

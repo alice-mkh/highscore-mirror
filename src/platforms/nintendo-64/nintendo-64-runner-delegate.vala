@@ -2,6 +2,7 @@
 
 public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings settings;
+    private Settings game_settings;
     private uint n_players;
 
     private Hs.Nintendo64Pak paks[4];
@@ -34,12 +35,15 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
+    public Hs.Nintendo64EmulationMode emulation_mode { get; set; }
+
     construct {
         var manager = ControllerManager.get_instance ();
 
         manager.controller_changed.connect (controller_changed_cb);
 
-        settings = new GameSettings (runner.game).get_platform ("nintendo-64");
+        settings = runner.game.platform.get_settings ();
+        game_settings = new GameSettings (runner.game).get_platform ("nintendo-64");
 
         var metadata = runner.game.metadata as Metadata;
 
@@ -47,13 +51,17 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
 
         for (uint p = 0; p < n_players; p++) {
             var name = @"pak$(p + 1)";
-            if (settings.get_user_value (name) == null) {
+            if (game_settings.get_user_value (name) == null) {
                 var pak = Pak.get_auto_for_game (runner.game, p);
-                settings.set_string (name, Pak.to_string (pak));
+                game_settings.set_string (name, Pak.to_string (pak));
             }
 
-            Pak.bind_settings (settings, name, this, name, GET);
+            Pak.bind_settings (game_settings, name, this, name, GET);
         }
+
+        EmulationMode.bind_settings (
+            settings, "emulation-mode", this, "emulation-mode", GET
+        );
     }
 
     ~RunnerDelegate () {
@@ -79,6 +87,15 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
             proxy.set_controller.begin (player, true, pak);
             runner.set_rumble_enabled (player, pak == RUMBLE_PAK);
         }
+    }
+
+    public override async void before_load () throws Error {
+        var proxy = runner.get_platform_proxy (NINTENDO_64) as Proxy;
+
+        if (Vulkan.get_lle_available ())
+            yield proxy.set_emulation_mode (emulation_mode);
+        else
+            yield proxy.set_emulation_mode (HLE);
     }
 
     public override async void after_load () throws Error {

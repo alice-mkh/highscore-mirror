@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
+  <enum id="app.drey.Highscore.platforms.nintendo-64.emulation-mode">
+    <value nick="hle" value="0"/>
+    <value nick="lle" value="1"/>
+  </enum>
+
   <enum id="app.drey.Highscore.platforms.nintendo-64.pak">
     <value nick="none" value="0"/>
     <value nick="memory-pak" value="1"/>
     <value nick="rumble-pak" value="2"/>
   </enum>
+
+  <schema id="app.drey.Highscore.platforms.nintendo-64" path="/app/drey/Highscore/platforms/nintendo-64/">
+    <key name="emulation-mode" enum="app.drey.Highscore.platforms.nintendo-64.emulation-mode">
+      <default>'lle'</default>
+    </key>
+  </schema>
 
   <schema id="app.drey.Highscore.game.platforms.nintendo-64" path="/app/drey/Highscore/game/platforms/nintendo-64/">
     <key name="pak1" enum="app.drey.Highscore.platforms.nintendo-64.pak">

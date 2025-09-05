@@ -11,4 +11,9 @@ public class Highscore.Nintendo64.Server : PlatformServer {
         var n64_core = core as Hs.Nintendo64Core;
         n64_core.set_controller (player, present, pak);
     }
+
+    public async void set_emulation_mode (Hs.Nintendo64EmulationMode mode) throws Error {
+        var n64_core = core as Hs.Nintendo64Core;
+        n64_core.set_emulation_mode (mode);
+    }
 }
