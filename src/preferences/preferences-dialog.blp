@@ -76,7 +76,15 @@ template $HighscorePreferencesDialog: Adw.Dialog {
             title: _("Backup & Restore");
             icon-name: "preferences-backup-restore-symbolic";
 
-            child: $HighscorePreferencesBackupRestorePage snapshot_page {};
+            child: $HighscorePreferencesBackupRestorePage {};
+          }
+
+          Adw.ViewStackPage {
+            name: "performance";
+            title: _("Performance");
+            icon-name: "preferences-performance-symbolic";
+
+            child: $HighscorePreferencesPerformancePage {};
           }
         };
       };

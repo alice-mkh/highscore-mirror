@@ -280,6 +280,7 @@ highscore_sources = [
   'platforms/platform-register.vala',
 
   'preferences/color-correction-preference.vala',
+  'preferences/platform-performance-group.vala',
   'preferences/preferences-backup-restore-page.vala',
   'preferences/preferences-controller-row.vala',
   'preferences/preferences-dialog.vala',
@@ -288,6 +289,7 @@ highscore_sources = [
   'preferences/preferences-general-page.vala',
   'preferences/preferences-input-page.vala',
   'preferences/preferences-page.vala',
+  'preferences/preferences-performance-page.vala',
   'preferences/preferences-sidebar.vala',
   'preferences/preferences-video-page.vala',
   'preferences/tv-settings-page.vala',
@@ -447,6 +449,7 @@ highscore_blueprints = [
   'preferences/preferences-gamepad-page.blp',
   'preferences/preferences-general-page.blp',
   'preferences/preferences-input-page.blp',
+  'preferences/preferences-performance-page.blp',
   'preferences/preferences-video-page.blp',
   'preferences/tv-settings-page.blp',
 

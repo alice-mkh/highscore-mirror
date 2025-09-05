@@ -16,6 +16,7 @@ public class Highscore.Platform : Object {
     public Type controls_type { get; set; default = Type.NONE; }
     public Type metadata_type { get; set; default = Type.NONE; }
     public Type properties_type { get; set; default = Type.NONE; }
+    public Type performance_group_type { get; set; default = Type.NONE; }
     public Type screen_set_type { get; set; default = Type.NONE; }
     public Type firmware_list_type { get; set; default = Type.NONE; }
     public Type snapshot_metadata_type { get; set; default = Type.NONE; }

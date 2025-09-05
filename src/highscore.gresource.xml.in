@@ -21,6 +21,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-firmware-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-general-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-input-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-performance-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-video-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/video-filter-settings-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/ps-button-triangle-symbolic.svg</file>
@@ -225,6 +226,7 @@
     <file preprocess="xml-stripblanks">preferences/preferences-gamepad-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-general-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-input-page.ui</file>
+    <file preprocess="xml-stripblanks">preferences/preferences-performance-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-video-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/tv-settings-page.ui</file>
     <file>preferences/preferences.css</file>
