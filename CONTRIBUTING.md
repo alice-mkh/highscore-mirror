@@ -23,7 +23,7 @@ sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
     "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" "pkgconfig(flac)" \
     "pkgconfig(vorbisfile)" "pkgconfig(epoxy)" "pkgconfig(libfeedback-0.0)" \
     "pkgconfig(sdl2)" "pkgconfig(libarchive)" "pkgconfig(libzstd)" \
-    desktop-file-utils itstool ducktype yelp
+    desktop-file-utils itstool ducktype yelp blueprint-compiler
 ```
 
 Switch to a directory you'll use for the dependencies.
@@ -58,13 +58,13 @@ sudo ninja -C build install
 
 ### libadwaita
 
-Build or install libadwaita. Fedora 42 has new enough version, so just install it:
+Build or install libadwaita. Fedora 43 has new enough version, so just install it:
 
 ```sh
 sudo dnf install "pkgconfig(libadwaita-1)"
 ```
 
-For 41 you'll have to build it:
+For 42 you'll have to build it:
 
 ```sh
 sudo dnf build-dep libadwaita
