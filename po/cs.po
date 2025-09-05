@@ -1,0 +1,3279 @@
+# Czech translation for highscore.
+# Copyright (C) 2025 highscore's COPYRIGHT HOLDER
+# This file is distributed under the same license as the highscore package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Dagobert Janota <janotadag@gmail.com>, 2025.
+# Jiri Eischmann <jiri@eischmann.cz>, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: highscore main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
+"POT-Creation-Date: 2025-09-05 02:25+0000\n"
+"PO-Revision-Date: 2025-09-05 17:20+0200\n"
+"Last-Translator: Jiri Eischmann <jiri@eischmann.cz>\n"
+"Language-Team: Czech <gnome-cs-list@gnome.org>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2\n"
+"X-DL-Lang: cs\n"
+"X-DL-Module: highscore\n"
+"X-DL-Branch: main\n"
+"X-DL-Domain: po\n"
+"X-DL-State: Translating\n"
+"X-Generator: Gtranslator 48.0\n"
+
+#: data/app.drey.Highscore.desktop.in.in:2
+#: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
+#: src/library/library-page.blp:114 src/main-window.blp:5
+#: src/main-window.vala:68 src/standalone-window.blp:5
+msgid "Highscore"
+msgstr "Vysoké skóre"
+
+#: data/app.drey.Highscore.desktop.in.in:3
+msgid "Retro game player"
+msgstr "Emulátor retro her"
+
+#: data/app.drey.Highscore.desktop.in.in:4
+#: data/app.drey.Highscore.metainfo.xml.in.in:13
+msgid "Play retro games"
+msgstr "Hrajte retro hry"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/app.drey.Highscore.desktop.in.in:6
+msgid "game;videogame;video game;player;retro;"
+msgstr "hra;videohra;video hra;hráč;retro;"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:16
+msgid "No description"
+msgstr "Bez popisu"
+
+#: search-provider/platform-list.vala:9
+#: src/platforms/platform-register.vala:103
+msgid "Atari 2600"
+msgstr "Atari 2600"
+
+#: search-provider/platform-list.vala:10
+#: src/platforms/platform-register.vala:116
+msgid "Atari 7800"
+msgstr "Atari 7800"
+
+#: search-provider/platform-list.vala:11
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:5
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:38
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:73
+#: src/platforms/platform-register.vala:129
+msgid "Atari Lynx"
+msgstr "Atari Lynx"
+
+#. translators: only released in eastern Asia
+#: search-provider/platform-list.vala:12
+#: src/platforms/platform-register.vala:429
+msgid "Famicom Disk System"
+msgstr "Diskový systém Famicom"
+
+#: search-provider/platform-list.vala:13
+#: src/platforms/game-boy/game-boy-controls.vala:5
+#: src/platforms/game-boy/game-boy-model.vala:44
+#: src/platforms/game-boy/game-boy-properties.blp:6
+#: src/platforms/game-boy/game-boy-screen-set.vala:11
+#: src/platforms/platform-register.vala:145
+msgid "Game Boy"
+msgstr "Game Boy"
+
+#: search-provider/platform-list.vala:14
+#: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:5
+#: src/platforms/platform-register.vala:174
+msgid "Game Boy Advance"
+msgstr "Game Boy Advance"
+
+#: search-provider/platform-list.vala:15
+#: src/platforms/game-gear/game-gear-controls.vala:5
+#: src/platforms/platform-register.vala:195
+msgid "Game Gear"
+msgstr "Game Gear"
+
+#. translators: also known as "Sega Mark III" in eastern Asia
+#: search-provider/platform-list.vala:16
+#: src/platforms/master-system/master-system-properties.blp:6
+#: src/platforms/platform-register.vala:210
+msgid "Master System"
+msgstr "Master System"
+
+#. translators: known as "Mega Drive" in most of the world
+#: search-provider/platform-list.vala:17
+#: src/platforms/platform-register.vala:227
+msgid "Sega Genesis"
+msgstr "Sega Genesis"
+
+#: search-provider/platform-list.vala:18
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:5
+#: src/platforms/platform-register.vala:242
+msgid "Neo Geo Pocket"
+msgstr "Neo Geo Pocket"
+
+#. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
+#. is used instead of "Nintendo Entertainment System" because the
+#. full name doesn't fit into the sidebar
+#: search-provider/platform-list.vala:19
+#: src/platforms/platform-register.vala:262
+msgid "Nintendo (NES)"
+msgstr "Nintendo (NES)"
+
+#: search-provider/platform-list.vala:20
+#: src/platforms/platform-register.vala:279
+msgid "Nintendo 64"
+msgstr "Nintendo 64"
+
+#: search-provider/platform-list.vala:21
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:50
+#: src/platforms/platform-register.vala:295
+msgid "Nintendo DS"
+msgstr "Nintendo DS"
+
+#. translators: known as "PC Engine" in eastern Asia and France
+#: search-provider/platform-list.vala:22
+#: src/platforms/pc-engine/pc-engine-properties.blp:6
+#: src/platforms/platform-register.vala:319
+msgid "TurboGrafx-16"
+msgstr "TurboGrafx-16"
+
+#. translators: known as "CD-ROM²" in eastern Asia and France
+#: search-provider/platform-list.vala:23
+#: src/platforms/platform-register.vala:481
+msgid "TurboGrafx-CD"
+msgstr "TurboGrafx-CD"
+
+#: search-provider/platform-list.vala:24
+#: src/input/gamepad/types/gamepad-type-sony.vala:48
+#: src/platforms/playstation/playstation-properties.blp:9
+#: src/platforms/platform-register.vala:333
+msgid "PlayStation"
+msgstr "PlayStation"
+
+#: search-provider/platform-list.vala:25
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:9
+#: src/platforms/platform-register.vala:349
+msgid "Sega Saturn"
+msgstr "Sega Saturn"
+
+#: search-provider/platform-list.vala:26
+#: src/platforms/platform-register.vala:365
+msgid "SG-1000"
+msgstr "SG-1000"
+
+#. translators: known as "Super Famicom" in eastern Asia.
+#. "Super Nintendo (SNES)" is used instead of
+#. "Super Nintendo Entertainment System" because the full name
+#. doesn't fit into the sidebar
+#: search-provider/platform-list.vala:27
+#: src/platforms/platform-register.vala:381
+msgid "Super Nintendo (SNES)"
+msgstr "Super Nintendo (SNES)"
+
+#: search-provider/platform-list.vala:28
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:5
+#: src/platforms/platform-register.vala:394
+msgid "Virtual Boy"
+msgstr "Virtual Boy"
+
+#: search-provider/platform-list.vala:29
+#: src/platforms/platform-register.vala:408
+msgid "WonderSwan"
+msgstr "WonderSwan"
+
+#: src/display/controls-preview.vala:23 src/display/controls-preview.vala:148
+#: src/display/controls-preview.vala:156
+#: src/platforms/nintendo-64/nintendo-64-properties.vala:53
+#: src/preferences/preferences-controller-row.vala:24
+#, c-format
+msgid "Player %u"
+msgstr "Hráč %u"
+
+#: src/display/controls-preview.vala:92 src/input/controller-manager.vala:46
+#: src/preferences/preferences-controller-row.vala:59
+msgid "Keyboard"
+msgstr "Klávesnice"
+
+#: src/display/controls-preview.vala:101 src/input/controller-manager.vala:48
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:40
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:86
+#: src/preferences/preferences-controller-row.vala:60
+#: src/preferences/preferences-input-page.blp:44
+msgid "Touchscreen"
+msgstr "Dotyková obrazovka"
+
+#: src/display/controls-preview.vala:113
+msgid "No Controller"
+msgstr "Žádný ovladač"
+
+#: src/display/display-page.blp:84 src/display/display-page.blp:148
+#: src/library/library-page.blp:5
+#: src/preferences/preferences-general-page.blp:11
+msgid "Library"
+msgstr "Knihovna"
+
+#: src/display/display-page.blp:88 src/display/display-page.blp:152
+#: src/display/overlay-menu/overlay-menu-page.vala:9
+#: src/input/gamepad/types/gamepad-type-xbox.vala:42
+#: src/library/library-page.vala:794 src/library/library-page.vala:797
+msgid "Back"
+msgstr "Zpět"
+
+#: src/display/display-page.blp:99 src/display/display-page.blp:163
+msgid "_Add to Library"
+msgstr "_Přidat do knihovny"
+
+#: src/display/display-page.blp:109 src/display/display-page.blp:178
+#: src/display/secondary-window.blp:33 src/display/secondary-window.blp:64
+msgid "Restore"
+msgstr "Obnovit"
+
+#: src/display/display-page.blp:129 src/display/display-page.blp:200
+#: src/display/secondary-window.blp:41 src/display/secondary-window.blp:72
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
+
+#: src/display/display-page.blp:293 src/display/display-page.blp:340
+msgid "_Restart"
+msgstr "_Restartovat"
+
+#: src/display/display-page.blp:299 src/display/display-page.blp:346
+msgid "_Snapshots"
+msgstr "_Snímky"
+
+#: src/display/display-page.blp:307 src/display/display-page.blp:354
+#: src/display/overlay-menu/overlay-menu.blp:67
+msgid "Show Con_trols"
+msgstr "Zobrazit _ovládací prvky"
+
+#: src/display/display-page.blp:315 src/display/display-page.blp:362
+msgid "_Screenshot"
+msgstr "S_nímek obrazovky"
+
+#: src/display/display-page.blp:323 src/display/display-page.blp:370
+#: src/library/library-grid-item.blp:74
+msgid "_Properties"
+msgstr "_Vlastnosti"
+
+#: src/display/display-page.blp:331 src/display/display-page.blp:385
+#: src/library/library-page.blp:280 src/properties/properties-main-page.blp:137
+#: src/standalone-window.blp:79
+msgid "_Preferences"
+msgstr "_Předvolby"
+
+#: src/display/display-page.blp:378 src/library/library-page.blp:266
+#, fuzzy
+#| msgid "_Open Game"
+msgid "_Open Game…"
+msgstr "_Otevřít hru"
+
+#: src/display/display-page.blp:390 src/library/library-page.blp:285
+#: src/standalone-window.blp:84
+msgid "_Keyboard Shortcuts"
+msgstr "_Klávesové zkratky"
+
+#: src/display/display-page.blp:395 src/library/library-page.blp:290
+#: src/standalone-window.blp:89
+msgid "_Help"
+msgstr ""
+
+#: src/display/display-page.blp:400 src/library/library-page.blp:295
+#: src/standalone-window.blp:94
+msgid "_About Highscore"
+msgstr "O _Vysokém skóre"
+
+#: src/display/display-page.vala:340
+#, c-format
+msgid "Failed to save the game: %s"
+msgstr "Nepodařilo se uložit hru: %s"
+
+#: src/display/display-page.vala:354
+#, c-format
+msgid "Failed to save before loading: %s"
+msgstr "Nepodařilo se uložit před načtením: %s"
+
+#: src/display/display-page.vala:514
+#, fuzzy, c-format
+#| msgid "Failed to load snapshot: %s"
+msgid "Failed to launch URI: %s"
+msgstr "Nepodařil se načíst snímek: %s"
+
+#: src/display/display-page.vala:564
+#, c-format
+msgid "Install %s to run the game"
+msgstr "Chcete-li spustit hru, nainstalujte firmware %s"
+
+#: src/display/display-page.vala:572
+#, fuzzy, c-format
+#| msgid "Install %s firmware to run the game"
+msgid "Install the following firmware to run the game: %s"
+msgstr "Chcete-li spustit hru, nainstalujte %s firmware"
+
+#: src/display/display-page.vala:576
+msgid "Missing Firmware"
+msgstr "Chybějící Firmware"
+
+#: src/display/display-page.vala:579
+msgid "Install _Firmware"
+msgstr "Nainstalovat _firmware"
+
+#: src/display/display-page.vala:585 src/standalone-window.vala:72
+#: src/standalone-window.vala:79
+msgid "Unable to run the game"
+msgstr "Hra nelze spustit"
+
+#: src/display/display-page.vala:586
+#, c-format
+msgid "Failed to start the game: %s"
+msgstr "Nepodařilo se spustit hru: %s"
+
+#: src/display/display-page.vala:646
+#, fuzzy
+#| msgid "Unable to run the game"
+msgid "Unable to stop core"
+msgstr "Hra nelze spustit"
+
+#: src/display/display-page.vala:677 src/display/display-page.vala:691
+#, fuzzy
+#| msgid "Missing"
+msgid "Missing Core"
+msgstr "Chybí"
+
+#: src/display/display-page.vala:678
+#, fuzzy, c-format
+#| msgid "Install %s firmware to run the game"
+msgid "Install %s extension to run the game"
+msgstr "Chcete-li spustit hru, nainstalujte %s firmware"
+
+#: src/display/display-page.vala:680
+msgid "Install _Extension"
+msgstr ""
+
+#: src/display/display-page.vala:692
+#, fuzzy, c-format
+#| msgid "No matching core found"
+msgid "No %s core found"
+msgstr "Nenalezeno žádné odpovídající jádro"
+
+#: src/display/display-page.vala:711 src/display/secondary-window.vala:177
+msgid "Game Crashed"
+msgstr "Hra spadla"
+
+#: src/display/display-page.vala:768
+#, c-format
+msgid "Failed to load snapshot: %s"
+msgstr "Nepodařil se načíst snímek: %s"
+
+#: src/display/display-page.vala:843 src/display/secondary-window.vala:143
+#, c-format
+msgid "%s – Paused"
+msgstr "%s – pozastaveno"
+
+#: src/display/display-page.vala:845 src/display/secondary-window.vala:145
+msgid "Paused"
+msgstr "Pozastaveno"
+
+#: src/display/display-page.vala:869 src/display/secondary-window.vala:157
+#, c-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#. Translators: This is displayed if the user tries to log out,
+#. * shutdown, or reboot while a game is running, %s is the game's
+#. * title
+#: src/display/display-page.vala:910
+#, c-format
+msgid "Playing %s"
+msgstr "Hraje se %s"
+
+#: src/display/display-page.vala:1081
+#, c-format
+msgid "%s"
+msgstr "%s"
+
+#: src/display/display-page.vala:1085
+msgid "Click to View Controls"
+msgstr "Chcete-li zobrazit ovládací prvky, klikněte"
+
+#: src/display/display-page.vala:1113
+#, fuzzy, c-format
+#| msgid "Failed to load snapshot: %s"
+msgid "Failed to open screenshot: %s"
+msgstr "Nepodařil se načíst snímek: %s"
+
+#: src/display/display-page.vala:1121
+#, fuzzy
+#| msgid "_Screenshot"
+msgid "Screenshot saved"
+msgstr "S_nímek obrazovky"
+
+#: src/display/display-page.vala:1122
+#, fuzzy
+#| msgid "Click to View Controls"
+msgid "Click to open"
+msgstr "Chcete-li zobrazit ovládací prvky, klikněte"
+
+#: src/display/display-page.vala:1164
+#, fuzzy, c-format
+#| msgid "Failed to load snapshot: %s"
+msgid "Failed to save screenshot: %s"
+msgstr "Nepodařil se načíst snímek: %s"
+
+#: src/display/overlay-menu/overlay-menu.blp:39
+msgid "_Resume"
+msgstr "Pok_račovat"
+
+#: src/display/overlay-menu/overlay-menu.blp:44
+msgid "R_estart"
+msgstr "R_estartovat"
+
+#: src/display/overlay-menu/overlay-menu.blp:51
+msgid "_Save"
+msgstr "_Uložit"
+
+#: src/display/overlay-menu/overlay-menu.blp:56
+#: src/snapshot/snapshot-list.blp:104
+msgid "_Load"
+msgstr "_Nahrát"
+
+#: src/display/overlay-menu/overlay-menu.blp:74
+#: src/welcome/welcome-finish-page.blp:11
+msgid "_Close"
+msgstr "_Zavřít"
+
+#: src/display/overlay-menu/overlay-menu-page-controls.vala:24
+msgid "Continue"
+msgstr "Pokračovat"
+
+#: src/display/overlay-menu/overlay-menu-page-controls.blp:22
+msgid "Controls can be viewed from menu at any time later"
+msgstr "Ovládací prvky mohou být zobrazeny kdykoliv z nabídky"
+
+#: src/display/overlay-menu/overlay-menu-page-menu.vala:31
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:71
+#: src/input/gamepad/types/gamepad-type-unknown.vala:15
+#: src/library/library-page.vala:790
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
+#: src/platforms/game-boy/game-boy-controls.vala:24
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:32
+#: src/platforms/nes/nes-controls.vala:28
+#: src/platforms/nes/nes-controls.vala:54
+#: src/platforms/nes/nes-controls.vala:92
+#: src/platforms/nes/nes-controls.vala:129
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:35
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:81
+#: src/platforms/super-nes/super-nes-controls.vala:36
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:40
+#: src/preferences/preferences-backup-restore-page.vala:37
+msgid "Select"
+msgstr "Vybrat"
+
+#: src/display/screenshot.vala:57
+#, fuzzy
+#| msgid "_Screenshot"
+msgid "Screenshots"
+msgstr "S_nímek obrazovky"
+
+#: src/firmware/firmware-manager.vala:125
+msgid "Not a firmware"
+msgstr "Nejedná se o firmware"
+
+#: src/input/controller-manager.vala:44
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/preferences-controller-row.vala:58
+msgid "None"
+msgstr "Nic"
+
+#: src/input/controller-manager.vala:58
+#, c-format
+msgid "Auto (%s)"
+msgstr "Automaticky (%s)"
+
+#: src/input/controller-mapping-set.vala:122
+#: src/input/gamepad/gamepad-mapping-preview.vala:549
+msgid "C Buttons"
+msgstr "Tlačítka C"
+
+#: src/input/controller-mapping-set.vala:125
+#, fuzzy
+#| msgid "Control Pad"
+msgid "Control Pad and L"
+msgstr "Control Pad"
+
+#: src/input/controller-mapping-set.vala:128
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:117
+#: src/input/gamepad/types/gamepad-type-sony.vala:51
+#: src/input/gamepad/types/gamepad-type-stadia.vala:33
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:25
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:30
+#: src/input/gamepad/types/gamepad-type-unknown.vala:25
+#: src/input/gamepad/types/gamepad-type-unknown.vala:30
+#: src/input/gamepad/types/gamepad-type-xbox.vala:73
+#: src/platforms/playstation/playstation-controls.vala:97
+msgid "Right Stick"
+msgstr "Pravá páčka"
+
+#: src/input/controller-mapping-set.vala:131
+#: src/input/gamepad/types/gamepad-type-sony.vala:24
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:8
+#: src/input/gamepad/types/gamepad-type-xbox.vala:34
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:66
+msgid "Directional Pad"
+msgstr "Směrový ovladač"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:22
+#, fuzzy
+#| msgid "8BitDo"
+msgid "8BitDo M30"
+msgstr "8BitDo"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:26
+#, fuzzy
+#| msgid "8BitDo"
+msgid "8BitDo Micro"
+msgstr "8BitDo"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:30
+msgid "8BitDo SN30 Pro"
+msgstr ""
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:34
+#, fuzzy
+#| msgid "8BitDo"
+msgid "8BitDo Pro 2"
+msgstr "8BitDo"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:38
+#, fuzzy
+#| msgid "Nintendo 64 Controller"
+msgid "8BitDo 64 Controller"
+msgstr "Ovladač Nintendo 64"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:44
+#: src/input/gamepad/types/gamepad-type-unknown.vala:8
+msgid "D-Pad"
+msgstr "D-Pad"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:47
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:54
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:61
+#: src/input/gamepad/types/gamepad-type-stadia.vala:10
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:10
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:10
+#: src/input/gamepad/types/gamepad-type-xbox.vala:36
+msgid "A"
+msgstr "A"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:48
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:55
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:62
+#: src/input/gamepad/types/gamepad-type-stadia.vala:11
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:11
+#: src/input/gamepad/types/gamepad-type-xbox.vala:37
+msgid "B"
+msgstr "B"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:49
+msgid "C"
+msgstr ""
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:50
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:63
+#: src/input/gamepad/types/gamepad-type-stadia.vala:12
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:12
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:12
+#: src/input/gamepad/types/gamepad-type-xbox.vala:38
+#: src/widgets/icon-label.vala:66
+msgid "X"
+msgstr "X"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:51
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:64
+#: src/input/gamepad/types/gamepad-type-stadia.vala:13
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:13
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:13
+#: src/input/gamepad/types/gamepad-type-xbox.vala:39
+msgid "Y"
+msgstr "Y"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:52
+#, fuzzy
+#| msgid "ZL"
+msgid "Z"
+msgstr "ZL"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:56
+msgid "Up C"
+msgstr ""
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:57
+#, fuzzy
+#| msgid "Down"
+msgid "Down C"
+msgstr "Dolů"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:58
+#, fuzzy
+#| msgid "Left"
+msgid "Left C"
+msgstr "Levý"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:59
+#, fuzzy
+#| msgid "Right"
+msgid "Right C"
+msgstr "Pravý"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:68
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:74
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:77
+#, fuzzy
+#| msgid "Select"
+msgid "-Select"
+msgstr "Vybrat"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:69
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:75
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:78
+#, fuzzy
+#| msgid "Start"
+msgid "+Start"
+msgstr "Spustit"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:72
+#: src/input/gamepad/types/gamepad-type-unknown.vala:16
+#: src/input/gamepad/types/gamepad-type-xbox.vala:43
+#: src/platforms/game-boy/game-boy-controls.vala:25
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:33
+#: src/platforms/nes/nes-controls.vala:29
+#: src/platforms/nes/nes-controls.vala:55
+#: src/platforms/nes/nes-controls.vala:93
+#: src/platforms/nes/nes-controls.vala:130
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:51
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:36
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:82
+#: src/platforms/super-nes/super-nes-controls.vala:37
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:41
+msgid "Start"
+msgstr "Spustit"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:82
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:85
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:18
+#: src/input/gamepad/types/gamepad-type-xbox.vala:56
+msgid "L"
+msgstr "L"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:83
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:86
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:19
+#: src/input/gamepad/types/gamepad-type-xbox.vala:57
+msgid "R"
+msgstr "R"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:89
+#, fuzzy
+#| msgid "Left"
+msgid "Z (Left)"
+msgstr "Levý"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:90
+#, fuzzy
+#| msgid "Right"
+msgid "Z (Right)"
+msgstr "Pravý"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:92
+#: src/input/gamepad/types/gamepad-type-sony.vala:42
+#: src/input/gamepad/types/gamepad-type-stadia.vala:21
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:21
+msgid "L2"
+msgstr "L2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:93
+#: src/input/gamepad/types/gamepad-type-sony.vala:43
+#: src/input/gamepad/types/gamepad-type-stadia.vala:22
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:22
+msgid "R2"
+msgstr "R2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:98
+#: src/input/gamepad/types/gamepad-type-sony.vala:45
+#: src/input/gamepad/types/gamepad-type-stadia.vala:24
+msgid "L3"
+msgstr "L3"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
+#: src/input/gamepad/types/gamepad-type-sony.vala:46
+#: src/input/gamepad/types/gamepad-type-stadia.vala:25
+msgid "R3"
+msgstr "R3"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:105
+msgid "P2"
+msgstr "P2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:106
+msgid "P1"
+msgstr "P1"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:109
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:27
+#: src/input/gamepad/types/gamepad-type-unknown.vala:27
+msgid "Home"
+msgstr "Domů"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:114
+#: src/platforms/atari-2600/atari-2600-controls.vala:15
+#: src/platforms/atari-2600/atari-2600-controls.vala:41
+#: src/platforms/atari-2600/atari-2600-controls.vala:67
+#: src/platforms/atari-7800/atari-7800-controls.vala:12
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:10
+#: src/platforms/sg-1000/sg-1000-controls.vala:12
+msgid "Joystick"
+msgstr "Joystick"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:116
+#: src/input/gamepad/types/gamepad-type-sony.vala:50
+#: src/input/gamepad/types/gamepad-type-stadia.vala:32
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:24
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:29
+#: src/input/gamepad/types/gamepad-type-unknown.vala:24
+#: src/input/gamepad/types/gamepad-type-unknown.vala:29
+#: src/input/gamepad/types/gamepad-type-xbox.vala:72
+#: src/platforms/playstation/playstation-controls.vala:94
+msgid "Left Stick"
+msgstr "Levá páčka"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:18
+msgid "DualShock 4"
+msgstr "DualShock 4"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:21
+msgid "DualSense"
+msgstr ""
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:32
+#: src/input/gamepad/types/gamepad-type-sony.vala:35
+#: src/input/gamepad/types/gamepad-type-xbox.vala:68
+msgid "Share"
+msgstr "Sdílet"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:33
+#: src/input/gamepad/types/gamepad-type-sony.vala:36
+#: src/input/gamepad/types/gamepad-type-stadia.vala:15
+msgid "Options"
+msgstr "Možnosti"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:39
+#: src/input/gamepad/types/gamepad-type-stadia.vala:18
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:18
+msgid "L1"
+msgstr "L1"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:40
+#: src/input/gamepad/types/gamepad-type-stadia.vala:19
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:19
+msgid "R1"
+msgstr "R1"
+
+#. Translators: Up until PS5 PlayStation controllers used the ⭕ button
+#. as select and the ❌ button as cancel in Japan, and the other way
+#. around in the rest of the world. This string can be "circle" if the
+#. ⭕ button should be used as select (Japan) or "cross" if ❌ is
+#. select. Other values are unsupported.
+#: src/input/gamepad/types/gamepad-type-sony.vala:62
+msgid "cross"
+msgstr "Kříž"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:6
+#, fuzzy
+#| msgid "NES Controller"
+msgid "Stadia Controller"
+msgstr "Ovladač NES"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:8
+#, fuzzy
+#| msgid "Directional Pad"
+msgid "Direction Pad"
+msgstr "Směrový ovladač"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:16
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:16
+#: src/input/gamepad/types/gamepad-type-xbox.vala:46
+msgid "Menu"
+msgstr "Nabídka"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:27
+msgid "Stadia"
+msgstr ""
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:29
+msgid "Assistant"
+msgstr ""
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:30
+msgid "Capture"
+msgstr ""
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:6
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:15
+#: src/input/gamepad/types/gamepad-type-xbox.vala:45
+msgid "View"
+msgstr "Zobrazit"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:24
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:38
+msgid "Left Joystick"
+msgstr "Levý joystick"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:25
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:39
+msgid "Right Joystick"
+msgstr "Pravý joystick"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:27
+msgid "L4"
+msgstr "L4"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:28
+msgid "R4"
+msgstr "R4"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:29
+msgid "L5"
+msgstr "L5"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:30
+msgid "R5"
+msgstr "R5"
+
+#. Translators: Steam button on Steam Deck
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:33
+msgid "Steam"
+msgstr "Steam"
+
+#. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:36
+msgid "QAM"
+msgstr "QAM"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:6
+msgid "Switch Pro Controller"
+msgstr "Ovladač Switch Pro"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:8
+#: src/platforms/game-boy/game-boy-controls.vala:10
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:12
+#: src/platforms/master-system/master-system-controls.vala:7
+#: src/platforms/mega-drive/mega-drive-controls.vala:7
+#: src/platforms/nes/nes-controls.vala:14
+#: src/platforms/nes/nes-controls.vala:40
+#: src/platforms/nes/nes-controls.vala:78
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:21
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:13
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:59
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:7
+#: src/platforms/super-nes/super-nes-controls.vala:14
+msgid "Control Pad"
+msgstr "Control Pad"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:15
+msgid "-"
+msgstr "-"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:16
+msgid "+"
+msgstr "+"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:21
+msgid "ZL"
+msgstr "ZL"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:22
+msgid "ZR"
+msgstr "ZR"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:6
+msgid "Unknown"
+msgstr ""
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:10
+msgid "Top"
+msgstr ""
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:11
+#, fuzzy
+#| msgid "Bottom Screen"
+msgid "Bottom"
+msgstr "Dolní obrazovka"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:12
+#: src/input/gamepad/types/gamepad-type-unknown.vala:21
+#: src/input/rotary-direction.vala:31 src/utils/input-direction.vala:45
+msgid "Left"
+msgstr "Levý"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:13
+#: src/input/gamepad/types/gamepad-type-unknown.vala:22
+#: src/input/rotary-direction.vala:33 src/utils/input-direction.vala:47
+msgid "Right"
+msgstr "Pravý"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:18
+msgid "Left Shoulder"
+msgstr ""
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:19
+#, fuzzy
+#| msgid "Light Phaser"
+msgid "Right Shoulder"
+msgstr "Fázovač světla"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:20
+#, fuzzy
+#| msgid "XBox 360"
+msgid "Xbox 360"
+msgstr "XBox 360"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:24
+#, fuzzy
+#| msgid "XBox One"
+msgid "Xbox One"
+msgstr "XBox One"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:28
+msgid "Xbox Series S|X"
+msgstr ""
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:49
+msgid "LB"
+msgstr "LB"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:50
+msgid "RB"
+msgstr "RB"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:52
+msgid "LT"
+msgstr "LT"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:53
+msgid "RT"
+msgstr "RT"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:59
+msgid "LS"
+msgstr "LS"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:60
+msgid "RS"
+msgstr "RS"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:64
+#, fuzzy
+#| msgid "XBox Guide"
+msgid "Xbox Guide"
+msgstr "XBox nabídka"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:64
+msgid "Xbox"
+msgstr ""
+
+#: src/input/gamepad/gamepad-map-button-popover.vala:15
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:31
+#, c-format
+msgid "Press the %s button"
+msgstr "Stiskněte tlačítko %s"
+
+#: src/input/gamepad/gamepad-map-button-section.vala:42
+#: src/input/gamepad/gamepad-map-stick-section.vala:47
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:39
+msgid "_Unset"
+msgstr "Zr_ušit"
+
+#: src/input/gamepad/gamepad-map-dpad-popover.vala:15
+#, c-format
+msgid "Move %s"
+msgstr "Přesunout %s"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:58
+msgid "Horizontal"
+msgstr "Horizontální"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:58
+msgid "Move the stick horizontally"
+msgstr "Posouvat páčkou horizontálně"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:63
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:16
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:10
+msgid "Vertical"
+msgstr "Vertikální"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:68
+msgid "Press"
+msgstr "Stisknout"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:68
+msgid "Press the stick"
+msgstr "Stisknout páčku"
+
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:33
+#, fuzzy, c-format
+#| msgid "Press the stick"
+msgid "Press the %s trigger"
+msgstr "Stisknout páčku"
+
+#: src/input/gamepad/gamepad-mapping-preview.vala:420
+msgid "Open Menu"
+msgstr "Otevřít nabídku"
+
+#: src/input/gamepad/gamepad-mapping-preview.vala:521
+msgid "Face Buttons"
+msgstr "Přední tlačítka"
+
+#: src/input/gamepad/gamepad-mapping-preview.vala:672
+#: src/input/gamepad/gamepad-mapping-preview.vala:681
+msgid "Pointer"
+msgstr "Ukazatel"
+
+#: src/input/gamepad/gamepad-mapping-view.blp:8
+#, fuzzy
+#| msgid "_Enable Border"
+msgid "Enabled"
+msgstr "Povolit ohranič_ení"
+
+#: src/input/gamepad/gamepad-mapping-view.blp:12
+msgid "Name"
+msgstr "Název"
+
+#: src/input/gamepad/gamepad-mapping-view.blp:18
+msgid "Type"
+msgstr "Typ"
+
+#: src/input/gamepad/gamepad-mapping-view.blp:32
+msgid "Invert Navigation"
+msgstr "Převrátit navigaci"
+
+#: src/input/gamepad/gamepad-mapping-view.blp:33
+msgid "Swap select and cancel buttons"
+msgstr "Prohodit tlačítka vybrání a zrušení"
+
+#: src/input/gamepad/gamepad-mapping-view.blp:55
+msgid "Click on the controls to remap them"
+msgstr "Chcete-li přemapovat ovládací prvky, klikněte na ně"
+
+#: src/input/gamepad/gamepad-mapping-view.blp:65
+msgid "Connect the gamepad to remap controls"
+msgstr "Chcete-li přemapovat ovládací prvky, připojte gamepad"
+
+#: src/input/keyboard/keyboard-utils.vala:35
+msgctxt "keyboard label"
+msgid "Shift"
+msgstr ""
+
+#: src/input/keyboard/keyboard-utils.vala:39
+msgctxt "keyboard label"
+msgid "Ctrl"
+msgstr ""
+
+#: src/input/keyboard/keyboard-utils.vala:43
+msgctxt "keyboard label"
+msgid "Alt"
+msgstr ""
+
+#: src/input/keyboard/keyboard-utils.vala:47
+msgctxt "keyboard label"
+msgid "Meta"
+msgstr ""
+
+#: src/input/keyboard/keyboard-utils.vala:51
+msgctxt "keyboard label"
+msgid "Super"
+msgstr ""
+
+#: src/input/keyboard/keyboard-utils.vala:55
+msgctxt "keyboard label"
+msgid "Hyper"
+msgstr ""
+
+#: src/input/keyboard/keyboard-utils.vala:68
+#, fuzzy
+#| msgid "L"
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "L"
+
+#: src/input/keyboard/keyboard-utils.vala:76
+#, fuzzy
+#| msgid "R"
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "R"
+
+#: src/input/keyboard/keyboard-utils.vala:115
+msgctxt "keyboard label"
+msgid "Page Up"
+msgstr ""
+
+#: src/input/keyboard/keyboard-utils.vala:117
+#, fuzzy
+#| msgid "Down"
+msgctxt "keyboard label"
+msgid "Page Down"
+msgstr "Dolů"
+
+#: src/library/game-loader.vala:142
+#, c-format
+msgid "disc %d"
+msgstr "Disk %d"
+
+#: src/library/game-loader.vala:149
+#, c-format
+msgid "Missing the following media: %s"
+msgstr "Chybí následující medium: %s"
+
+#: src/library/game-loader.vala:157
+msgid "Unsupported format"
+msgstr "Nepodporovaný formát"
+
+#: src/library/library.vala:715
+#, c-format
+msgid "Failed to move '%s' to trash: %s"
+msgstr "Nepodařilo se přesunout %s do koše: %s"
+
+#: src/library/library.vala:730
+#, fuzzy, c-format
+#| msgid "Failed to start the game: %s"
+msgid "Failed to unstar '%s': %s"
+msgstr "Nepodařilo se spustit hru: %s"
+
+#: src/library/library-grid-item.blp:42
+msgid "_Open in New Window"
+msgstr "_Otevřít v novém okně"
+
+#: src/library/library-grid-item.blp:49
+#, fuzzy
+#| msgid "Start"
+msgid "_Star"
+msgstr "Spustit"
+
+#: src/library/library-grid-item.blp:55
+#, fuzzy
+#| msgid "_Unset"
+msgid "_Unstar"
+msgstr "Zr_ušit"
+
+#: src/library/library-grid-item.blp:61
+msgid "_Remove from Recent"
+msgstr "Odst_ranit z nedávných"
+
+#: src/library/library-grid-item.blp:67
+msgid "_Move to Trash"
+msgstr "_Přesunout do koše"
+
+#: src/library/library-page.blp:45 src/welcome/welcome-library-page.blp:60
+msgid "Scanning…"
+msgstr "Skenování…"
+
+#: src/library/library-page.blp:65 src/library/library-page.vala:992
+#: src/properties/properties-main-page.vala:55
+#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:80
+#: src/widgets/progress-dialog.blp:23
+msgid "_Cancel"
+msgstr "_Zrušit"
+
+#: src/library/library-page.blp:145
+msgid "Show Sidebar"
+msgstr "Zobrazit boční nabídku"
+
+#: src/library/library-page.blp:162
+msgid "Search"
+msgstr "Hledat"
+
+#: src/library/library-page.blp:175
+msgid "Search games"
+msgstr "Hledat hry"
+
+#: src/library/library-page.blp:200
+msgid "Open Library Folder"
+msgstr "Otevřít knihovny"
+
+#: src/library/library-page.blp:223 src/library/library-page.vala:626
+#: src/library/library-page.vala:656
+msgid "No Games Found"
+msgstr "Žádné hry nenalezeny"
+
+#: src/library/library-page.blp:224
+msgid "Try a different search"
+msgstr "Zkuste jiné vyhledávání"
+
+#: src/library/library-page.blp:273
+msgid "_Rescan Library"
+msgstr "P_rohledat knihovnu znovu"
+
+#: src/library/library-page.vala:29 src/library/library-page.vala:624
+#: src/application.vala:185
+msgid "All Games"
+msgstr "Všechny hry"
+
+#: src/library/library-page.vala:33 src/library/library-page.vala:634
+msgid "Recently Played"
+msgstr "Naposledy hrané"
+
+#: src/library/library-page.vala:37 src/library/library-page.vala:644
+#, fuzzy
+#| msgid "Start"
+msgid "Starred"
+msgstr "Spustit"
+
+#: src/library/library-page.vala:87
+msgid "Firmware Missing"
+msgstr "Chybí firmware"
+
+#: src/library/library-page.vala:503 src/welcome/welcome-library-page.vala:97
+#, c-format
+msgid "Found %u game"
+msgid_plural "Found %u games"
+msgstr[0] "Nalezena %u hra"
+msgstr[1] "Nalezeny %u hry"
+msgstr[2] "Nalezeno %u her"
+
+#: src/library/library-page.vala:552 src/welcome/welcome-library-page.vala:89
+msgid "Cancelling…"
+msgstr "Rušení…"
+
+#: src/library/library-page.vala:606
+#, c-format
+msgid "Game file extensions: %s"
+msgstr "Herní souborové doplňky: %s"
+
+#: src/library/library-page.vala:627 src/library/library-page.vala:657
+msgid "Add some games to your library"
+msgstr "Přidejte nějaké hry do své knihovny"
+
+#: src/library/library-page.vala:636
+msgid "No Recent Games"
+msgstr "Žádné nedávné hry"
+
+#: src/library/library-page.vala:637
+msgid "Games will appear here if you play them"
+msgstr "Zde se zobrazí hry, které si zahrajete"
+
+#: src/library/library-page.vala:646
+#, fuzzy
+#| msgid "No Recent Games"
+msgid "No Starred Games"
+msgstr "Žádné nedávné hry"
+
+#: src/library/library-page.vala:647
+#, fuzzy
+#| msgid "Games will appear here if you play them"
+msgid "Starred games will appear here"
+msgstr "Zde se zobrazí hry, které si zahrajete"
+
+#: src/library/library-page.vala:796
+msgid "Run"
+msgstr "Spustit"
+
+#: src/library/library-page.vala:880
+#, c-format
+msgid "‘%s’ removed from recent"
+msgstr "„%s“ odstraněno z nedávných"
+
+#: src/library/library-page.vala:883
+#, c-format
+msgid "‘%s’ moved to trash"
+msgstr "„%s“ přesunuto do koše"
+
+#: src/library/library-page.vala:886
+#, c-format
+msgid "‘%s’ unstarred"
+msgstr ""
+
+#: src/library/library-page.vala:894
+msgid "_Undo"
+msgstr "_Vrátit"
+
+#: src/library/library-page.vala:905
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
+msgstr[0] "<span font_features='tnum=1'>%d</span> hra odstraněna z nedávných"
+msgstr[1] "<span font_features='tnum=1'>%d</span> hry odstraněny z nedávných"
+msgstr[2] "<span font_features='tnum=1'>%d</span> her odstraněno z nedávných"
+
+#: src/library/library-page.vala:912
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
+msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
+msgstr[0] "<span font_features='tnum=1'>%d</span> hra byla přesunuta do koše"
+msgstr[1] "<span font_features='tnum=1'>%d</span> hry byly přesunuty do koše"
+msgstr[2] "<span font_features='tnum=1'>%d</span> her bylo přesunuto do koše"
+
+#: src/library/library-page.vala:919
+#, fuzzy, c-format
+#| msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
+#| msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
+msgid "<span font_features='tnum=1'>%d</span> game unstarred"
+msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
+msgstr[0] "<span font_features='tnum=1'>%d</span> hra byla přesunuta do koše"
+msgstr[1] "<span font_features='tnum=1'>%d</span> hry byly přesunuty do koše"
+msgstr[2] "<span font_features='tnum=1'>%d</span> her bylo přesunuto do koše"
+
+#: src/library/library-page.vala:973
+#, c-format
+msgid "Failed to move to trash: %s"
+msgstr "Nepodařilo se přesunout do koše: %s"
+
+#: src/library/library-page.vala:988
+#, c-format
+msgid "Delete ‘%s’?"
+msgstr "Odstranit „%s“?"
+
+#: src/library/library-page.vala:989
+msgid "This game cannot be moved to trash. Permanently delete it instead?"
+msgstr "Tuto hru nelze přesunout do koše. Chcete ji trvale odstranit?"
+
+#: src/library/library-page.vala:993 src/snapshot/snapshot-row.blp:75
+msgid "_Delete"
+msgstr "O_dstranit"
+
+#. There are two paddles for each slot, so there are twice as many players
+#: src/platforms/atari-2600/atari-2600-controls.vala:10
+#, fuzzy
+msgid "Joystick Controller"
+msgstr "Joystick"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:23
+#: src/platforms/atari-2600/atari-2600-controls.vala:96
+#: src/platforms/atari-2600/atari-2600-controls.vala:115
+#: src/platforms/nes/nes-controls.vala:123
+msgid "Button"
+msgstr "Tlačítko"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:34
+msgid "Sega Genesis Controller"
+msgstr "Ovladač Sega Genesis"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:49
+#: src/platforms/atari-2600/atari-2600-controls.vala:75
+#: src/platforms/game-gear/game-gear-controls.vala:18
+#: src/platforms/master-system/master-system-controls.vala:20
+msgid "Button 1"
+msgstr "Tlačítko 1"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:50
+#: src/platforms/atari-2600/atari-2600-controls.vala:76
+#: src/platforms/game-gear/game-gear-controls.vala:19
+#: src/platforms/master-system/master-system-controls.vala:21
+msgid "Button 2"
+msgstr "Tlačítko 2"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:60
+msgid "Three-Button Joystick"
+msgstr "Joystick se 3 tlačítky"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:77
+msgid "Button 3"
+msgstr "Tlačítko 3"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:87
+msgid "Paddle Controller"
+msgstr "Ovladač pálky"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:92
+#: src/platforms/atari-2600/atari-2600-controls.vala:111
+#, fuzzy
+msgid "Knob"
+msgstr "Knoflík"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:106
+msgid "Driving Controller"
+msgstr "Jízdní ovladač"
+
+#. global
+#: src/platforms/atari-2600/atari-2600-controls.vala:123
+#: src/platforms/atari-7800/atari-7800-controls.vala:48
+#: src/platforms/master-system/master-system-controls.vala:48
+#: src/platforms/sg-1000/sg-1000-controls.vala:30
+msgid "Built-in"
+msgstr "Vestavěny"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:126
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:23
+msgid "TV Type"
+msgstr "Typ televize"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:130
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:39
+#: src/platforms/atari-7800/atari-7800-controls.vala:51
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:23
+msgid "Left Difficulty"
+msgstr "Levá obtížnost"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:134
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:55
+#: src/platforms/atari-7800/atari-7800-controls.vala:55
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:39
+msgid "Right Difficulty"
+msgstr "Pravá obtížnost"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:138
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:72
+msgid "Game Select"
+msgstr "Výběr hry"
+
+#: src/platforms/atari-2600/atari-2600-controls.vala:142
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:77
+msgid "Game Reset"
+msgstr "Obnovení hry"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:12
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:12
+msgid "Switches"
+msgstr "Přepínače"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
+#: src/preferences/tv-settings-page.blp:79
+msgid "Color"
+msgstr "Barva"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:32
+msgid "Black & White"
+msgstr "Černobíle"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:42
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:58
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:32
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:48
+msgid "Advanced"
+msgstr "Pokročilý"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:48
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:64
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:26
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:42
+msgid "Beginner"
+msgstr "Začátečník"
+
+#: src/platforms/atari-7800/atari-7800-controls.vala:7
+msgid "Pro-Line Joystick"
+msgstr "Pro-Line Joystick"
+
+#: src/platforms/atari-7800/atari-7800-controls.vala:20
+#: src/platforms/sg-1000/sg-1000-controls.vala:20
+msgid "Left Button"
+msgstr "Levé tlačítko"
+
+#: src/platforms/atari-7800/atari-7800-controls.vala:21
+#: src/platforms/sg-1000/sg-1000-controls.vala:21
+msgid "Right Button"
+msgstr "Pravé tlačítko"
+
+#: src/platforms/atari-7800/atari-7800-controls.vala:31
+#: src/platforms/atari-7800/atari-7800-controls.vala:36
+msgid "Light Gun"
+msgstr "Světelná pistole"
+
+#: src/platforms/atari-7800/atari-7800-controls.vala:59
+#: src/platforms/master-system/master-system-controls.vala:51
+#: src/platforms/sg-1000/sg-1000-controls.vala:33
+msgid "Pause Button"
+msgstr "Tlačítko přerušení"
+
+#: src/platforms/atari-7800/atari-7800-controls.vala:63
+#: src/platforms/pc-engine/pc-engine-controls.vala:27
+#: src/platforms/pc-engine/pc-engine-controls.vala:63
+#: src/platforms/playstation/playstation-controls.vala:42
+#: src/platforms/playstation/playstation-controls.vala:89
+msgid "Select Button"
+msgstr "Tlačítko výběru"
+
+#: src/platforms/atari-7800/atari-7800-controls.vala:67
+msgid "Reset Button"
+msgstr "Tlačítko obnovení"
+
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:56
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:26
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:61
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:96
+msgid "Pause"
+msgstr "Přerušit"
+
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:66
+#: src/widgets/reset-switch-row.vala:12
+msgid "Reset"
+msgstr "Obnovit"
+
+#: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:6
+msgid "Lynx boot ROM"
+msgstr ""
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:10
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:45
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:80
+msgid "Joypad"
+msgstr "Gamepad"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:18
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:53
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:88
+#: src/platforms/game-boy/game-boy-controls.vala:18
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:20
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:18
+#: src/platforms/nes/nes-controls.vala:22
+#: src/platforms/nes/nes-controls.vala:48
+#: src/platforms/nes/nes-controls.vala:86
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:30
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:21
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:67
+#: src/platforms/super-nes/super-nes-controls.vala:22
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:28
+#: src/platforms/wonderswan/wonderswan-controls.vala:28
+#: src/platforms/wonderswan/wonderswan-controls.vala:67
+msgid "A Button"
+msgstr "Tlačítko A"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:19
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:54
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:89
+#: src/platforms/game-boy/game-boy-controls.vala:19
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:21
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:19
+#: src/platforms/nes/nes-controls.vala:23
+#: src/platforms/nes/nes-controls.vala:49
+#: src/platforms/nes/nes-controls.vala:87
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:31
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:22
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:68
+#: src/platforms/super-nes/super-nes-controls.vala:23
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:29
+#: src/platforms/wonderswan/wonderswan-controls.vala:29
+#: src/platforms/wonderswan/wonderswan-controls.vala:68
+msgid "B Button"
+msgstr "Tlačítko B"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:24
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:59
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:94
+msgid "Option 1"
+msgstr "Volba 1"
+
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:25
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:60
+#: src/platforms/atari-lynx/atari-lynx-controls.vala:95
+msgid "Option 2"
+msgstr "Volba 2"
+
+#: src/platforms/fds/fds-firmware-list.vala:6
+#, fuzzy
+#| msgid "Famicom Disk System"
+msgid "Famicom Disk System BIOS"
+msgstr "Diskový systém Famicom"
+
+#: src/platforms/fds/fds-runner-delegate.vala:43
+#: src/platforms/fds/fds-runner-delegate.vala:64
+#, c-format
+msgid "Side %c"
+msgstr "Strana %c"
+
+#: src/platforms/fds/fds-runner-delegate.vala:45
+#: src/platforms/fds/fds-runner-delegate.vala:66
+msgid "Switch Disk Side"
+msgstr "Přepnout stranu disku"
+
+#: src/platforms/game-boy/game-boy-model.vala:46
+#: src/platforms/game-boy/game-boy-screen-set.vala:13
+msgid "Game Boy Pocket"
+msgstr "Game Boy Pocket"
+
+#: src/platforms/game-boy/game-boy-model.vala:48
+msgid "Game Boy Color"
+msgstr "Game Boy Color"
+
+#: src/platforms/game-boy/game-boy-model.vala:52
+#: src/platforms/platform-register.vala:494
+msgid "Super Game Boy"
+msgstr "Super Game Boy"
+
+#: src/platforms/game-boy/game-boy-model.vala:54
+msgid "Super Game Boy 2"
+msgstr "Super Game Boy 2"
+
+#: src/platforms/game-boy/game-boy-properties.blp:9
+msgid "Model"
+msgstr "Model"
+
+#: src/platforms/game-boy/game-boy-properties.blp:29
+#: src/platforms/master-system/master-system-properties.blp:15
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
+msgid "Requires restart"
+msgstr "Vyžaduje restartování"
+
+#. Translators: the %s will be either "Super Game Boy ROM"
+#. or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
+#: src/platforms/game-boy/game-boy-properties.vala:114
+#, fuzzy, c-format
+#| msgid "Requires restart"
+msgid "Requires %s"
+msgstr "Vyžaduje restartování"
+
+#: src/platforms/game-boy/game-boy-screen-set.vala:15
+msgid "Game Boy Light"
+msgstr "Game Boy Light"
+
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:26
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:44
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:29
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:75
+#: src/platforms/super-nes/super-nes-controls.vala:30
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:34
+msgid "L Button"
+msgstr "Tlačítko L"
+
+#: src/platforms/game-boy-advance/game-boy-advance-controls.vala:27
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:45
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:30
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:76
+#: src/platforms/super-nes/super-nes-controls.vala:31
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:35
+msgid "R Button"
+msgstr "Tlačítko R"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:11
+msgid "GBA SP 101"
+msgstr ""
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:13
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:12
+#, fuzzy
+#| msgid "Original DS Colors"
+msgid "Original"
+msgstr "Originální barvy DS"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:15
+#, fuzzy
+#| msgid "Dark Blue"
+msgid "Dark"
+msgstr "Tmavě modrá"
+
+#: src/platforms/game-gear/game-gear-controls.vala:10
+#: src/platforms/master-system/master-system-controls.vala:12
+#: src/platforms/mega-drive/mega-drive-controls.vala:12
+#: src/platforms/mega-drive/mega-drive-controls.vala:46
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:15
+msgid "Directional Button"
+msgstr "Tlačítko směru"
+
+#: src/platforms/game-gear/game-gear-controls.vala:24
+#: src/platforms/mega-drive/mega-drive-controls.vala:27
+#: src/platforms/mega-drive/mega-drive-controls.vala:69
+#: src/platforms/playstation/playstation-controls.vala:43
+#: src/platforms/playstation/playstation-controls.vala:90
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:43
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:97
+#: src/platforms/wonderswan/wonderswan-controls.vala:34
+#: src/platforms/wonderswan/wonderswan-controls.vala:73
+msgid "Start Button"
+msgstr "Tlačítko start"
+
+#: src/platforms/master-system/master-system-controls.vala:31
+#: src/platforms/master-system/master-system-controls.vala:36
+msgid "Light Phaser"
+msgstr "Fázovač světla"
+
+#: src/platforms/master-system/master-system-properties.blp:9
+msgid "FM Audio"
+msgstr "FM Audio"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:6
+msgid "Sega CD BIOS (US)"
+msgstr ""
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:82
+msgid "Mega-CD BIOS (Japan)"
+msgstr ""
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:165
+msgid "Mega-CD BIOS (Europe)"
+msgstr ""
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:20
+#: src/platforms/mega-drive/mega-drive-controls.vala:54
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:23
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:74
+msgid "Button A"
+msgstr "Tlačítko A"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:21
+#: src/platforms/mega-drive/mega-drive-controls.vala:55
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:24
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:75
+msgid "Button B"
+msgstr "Tlačítko B"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:22
+#: src/platforms/mega-drive/mega-drive-controls.vala:56
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:25
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:76
+msgid "Button C"
+msgstr "Tlačítko C"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:37
+#, fuzzy
+#| msgid "Control Pad"
+msgid "Control Pad (6-Button)"
+msgstr "Control Pad"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:61
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:30
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:81
+msgid "Button X"
+msgstr "Tlačítko X"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:62
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:31
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:82
+msgid "Button Y"
+msgstr "Tlačítko Y"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:63
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:32
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:83
+msgid "Button Z"
+msgstr "Tlačítko Z"
+
+#: src/platforms/mega-drive/mega-drive-controls.vala:68
+#, fuzzy
+#| msgid "A Button"
+msgid "Mode Button"
+msgstr "Tlačítko A"
+
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:24
+msgid "Option Button"
+msgstr "Tlačítko volby"
+
+#: src/platforms/nes/nes-controls.vala:9 src/platforms/nes/nes-controls.vala:35
+msgid "NES Controller"
+msgstr "Ovladač NES"
+
+#: src/platforms/nes/nes-controls.vala:59
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:108
+msgid "Toggle Mic"
+msgstr "Přepnout mikrofon"
+
+#: src/platforms/nes/nes-controls.vala:71
+msgid "NES Zapper"
+msgstr "NES Zapper"
+
+#: src/platforms/nes/nes-controls.vala:97
+msgid "Zapper"
+msgstr "Zapper"
+
+#: src/platforms/nes/nes-controls.vala:114
+msgid "Arkanoid Controller"
+msgstr "Ovladač Arkanoid"
+
+#: src/platforms/nes/nes-controls.vala:119
+msgid "Paddle"
+msgstr "Pálka"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:8
+msgid "Nintendo 64 Controller"
+msgstr "Ovladač Nintendo 64"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:15
+msgid "Control Stick"
+msgstr "Knipl"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:36
+msgid "Up C Button"
+msgstr "Horní tlačítko C"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:37
+msgid "Down C Button"
+msgstr "Dolní tlačítko C"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:38
+msgid "Left C Button"
+msgstr "Levé tlačítko C"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:39
+msgid "Right C Button"
+msgstr "Pravé tlačítko C"
+
+#: src/platforms/nintendo-64/nintendo-64-controls.vala:46
+msgid "Z Button"
+msgstr "Tlačítko Z"
+
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
+msgid "Fast"
+msgstr ""
+
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:30
+msgid "Accurate"
+msgstr "Přesné"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:34
+msgid "Controller Pak"
+msgstr "Controller Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:36
+msgid "Rumble Pak"
+msgstr "Rumble Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:6
+msgid "Emulation Mode"
+msgstr ""
+
+#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:24
+msgid "Accurate mode is unavailable on this device"
+msgstr ""
+
+#: src/platforms/nintendo-64/nintendo-64-properties.blp:8
+msgid "Accessories"
+msgstr "Příslušenství"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:69
+#: src/platforms/super-nes/super-nes-controls.vala:24
+msgid "X Button"
+msgstr "Tlačítko X"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:24
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:70
+#: src/platforms/super-nes/super-nes-controls.vala:25
+msgid "Y Button"
+msgstr "Tlačítko Y"
+
+#. global
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:101
+#: src/platforms/wonderswan/wonderswan-controls.vala:83
+msgid "Shortcuts"
+msgstr "Zkratky"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controls.vala:104
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:48
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:48
+msgid "Swap Screens"
+msgstr "Prohodit obrazovky"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:8
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:6
+msgid "Screen Layout"
+msgstr "Rozložení obrazovky"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:22
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:16
+msgid "Book"
+msgstr "Kniha"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:28
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:22
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:34
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:40
+msgid "Side by Side"
+msgstr "Vedle sebe"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:34
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:28
+msgid "Single Screen"
+msgstr "Jediná obrazovka"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:40
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:34
+msgid "Separate Windows"
+msgstr "Oddělit okna"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:54
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:42
+msgid "Flip"
+msgstr "Přehodit"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:60
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:54
+msgid "Change Screen"
+msgstr "Změnit obrazovku"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:56
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
+msgid "Bottom Screen"
+msgstr "Dolní obrazovka"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:56
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
+msgid "Top Screen"
+msgstr "Horní obrazovka"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:10
+msgid "DS Lite"
+msgstr ""
+
+#. 2 button controller
+#: src/platforms/pc-engine/pc-engine-controls.vala:8
+msgid "Turbo Pad"
+msgstr "Turbo Pad"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:13
+#: src/platforms/pc-engine/pc-engine-controls.vala:45
+msgid "Direction Key"
+msgstr "Klávesy směru"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:21
+#: src/platforms/pc-engine/pc-engine-controls.vala:53
+msgid "Button I"
+msgstr "Tlačítko I"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:22
+#: src/platforms/pc-engine/pc-engine-controls.vala:54
+msgid "Button II"
+msgstr "Tlačítko II"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:28
+#: src/platforms/pc-engine/pc-engine-controls.vala:64
+msgid "Run Button"
+msgstr "Tlačítko spustit"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:38
+msgid "Arcade Pad 6"
+msgstr "Arcade Pad 6"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:55
+msgid "Button III"
+msgstr "Tlačítko III"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:56
+msgid "Button IV"
+msgstr "Tlačítko IV"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:57
+msgid "Button V"
+msgstr "Tlačítko V"
+
+#: src/platforms/pc-engine/pc-engine-controls.vala:58
+msgid "Button VI"
+msgstr "Tlačítko VI"
+
+#: src/platforms/pc-engine/pc-engine-properties.blp:9
+msgid "Use 6 Button Controller"
+msgstr "Použít ovladač se 6 tlačítky"
+
+#: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:6
+msgid "System Card 3 ROM"
+msgstr ""
+
+#: src/platforms/playstation/playstation-analog-mode.vala:34
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:34
+#, fuzzy
+#| msgid "Automatic Saving"
+msgid "Automatic"
+msgstr "Automatické ukládání"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:36
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:36
+msgid "Digital"
+msgstr ""
+
+#: src/platforms/playstation/playstation-analog-mode.vala:38
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:38
+msgid "Analog"
+msgstr ""
+
+#: src/platforms/playstation/playstation-controls.vala:7
+msgid "PlayStation Controller"
+msgstr "Ovladač PlayStation"
+
+#: src/platforms/playstation/playstation-controls.vala:14
+#: src/platforms/playstation/playstation-controls.vala:61
+msgid "Directional Buttons"
+msgstr "Tlačítka směru"
+
+#. Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:23
+#: src/platforms/playstation/playstation-controls.vala:70
+msgid "@PS_TRIANGLE@ Button"
+msgstr "Tlačítko @PS_TRIANGLE@"
+
+#. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:25
+#: src/platforms/playstation/playstation-controls.vala:72
+msgid "@PS_SQUARE@ Button"
+msgstr "Tlačítko @PS_SQUARE@"
+
+#. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:27
+#: src/platforms/playstation/playstation-controls.vala:74
+msgid "@PS_CIRCLE@ Button"
+msgstr "Tlačítko @PS_CIRCLE@"
+
+#. Translators: @PS_X@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controls.vala:29
+#: src/platforms/playstation/playstation-controls.vala:76
+msgid "@PS_X@ Button"
+msgstr "Tlačítko @PS_X@"
+
+#: src/platforms/playstation/playstation-controls.vala:34
+#: src/platforms/playstation/playstation-controls.vala:81
+msgid "L1 Button"
+msgstr "Tlačítko L1"
+
+#: src/platforms/playstation/playstation-controls.vala:35
+#: src/platforms/playstation/playstation-controls.vala:82
+msgid "L2 Button"
+msgstr "Tlačítko L2"
+
+#: src/platforms/playstation/playstation-controls.vala:36
+#: src/platforms/playstation/playstation-controls.vala:83
+msgid "R1 Button"
+msgstr "Tlačítko R1"
+
+#: src/platforms/playstation/playstation-controls.vala:37
+#: src/platforms/playstation/playstation-controls.vala:84
+msgid "R2 Button"
+msgstr "Tlačítko R2"
+
+#: src/platforms/playstation/playstation-controls.vala:51
+#, fuzzy
+#| msgid "DualShock 4"
+msgid "DualShock"
+msgstr "DualShock 4"
+
+#: src/platforms/playstation/playstation-controls.vala:103
+#, fuzzy
+#| msgid "L Button"
+msgid "L3 Button"
+msgstr "Tlačítko L"
+
+#: src/platforms/playstation/playstation-controls.vala:104
+#, fuzzy
+#| msgid "R Button"
+msgid "R3 Button"
+msgstr "Tlačítko R"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:6
+#, fuzzy
+#| msgid "PlayStation"
+msgid "PlayStation BIOS (Japan)"
+msgstr "PlayStation"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:61
+msgid "PlayStation BIOS (North America)"
+msgstr ""
+
+#: src/platforms/playstation/playstation-firmware-list.vala:110
+#, fuzzy
+#| msgid "PlayStation Controller"
+msgid "PlayStation BIOS (Europe)"
+msgstr "Ovladač PlayStation"
+
+#: src/platforms/playstation/playstation-properties.blp:12
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:12
+msgid "Analog Mode"
+msgstr ""
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:76
+#: src/platforms/playstation/playstation-runner-delegate.vala:97
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:109
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:130
+#, c-format
+msgid "Disc %u"
+msgstr "Disk %u"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:78
+#: src/platforms/playstation/playstation-runner-delegate.vala:99
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:111
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:132
+msgid "Switch Disc"
+msgstr "Prohodit disk"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:37
+msgid "Button L"
+msgstr "Tlačítko L"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:38
+msgid "Button R"
+msgstr "Tlačítko R"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:51
+#, fuzzy
+#| msgid "Control Pad"
+msgid "3D Control Pad"
+msgstr "Control Pad"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:60
+#, fuzzy
+#| msgid "Directional Pad"
+msgid "3D Directional Pad"
+msgstr "Směrový ovladač"
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:87
+msgid "Left Trigger"
+msgstr ""
+
+#: src/platforms/sega-saturn/sega-saturn-controls.vala:91
+msgid "Right Trigger"
+msgstr ""
+
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:6
+#, fuzzy
+#| msgid "Sega Saturn"
+msgid "Sega Saturn BIOS (Japan)"
+msgstr "Sega Saturn"
+
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:31
+msgid "Sega Saturn BIOS (International)"
+msgstr ""
+
+#: src/platforms/sg-1000/sg-1000-controls.vala:7
+msgid "SG-1000 Joystick"
+msgstr "Joystick SG-1000"
+
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:6
+#, fuzzy
+#| msgid "Super Game Boy 2"
+msgid "Super Game Boy ROM"
+msgstr "Super Game Boy 2"
+
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:37
+#, fuzzy
+#| msgid "Super Game Boy 2"
+msgid "Super Game Boy 2 ROM"
+msgstr "Super Game Boy 2"
+
+#: src/platforms/super-nes/super-nes-controls.vala:7
+msgid "Super NES Controller"
+msgstr "Ovladač Super NES"
+
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:12
+msgid "Left Control Pad"
+msgstr "Levý ovladač"
+
+#: src/platforms/virtual-boy/virtual-boy-controls.vala:20
+msgid "Right Control Pad"
+msgstr "Pravý ovladač"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:6
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:8
+msgid "Stereoscopic Mode"
+msgstr "Stereoskopní režim"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:10
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:16
+msgid "Left Only"
+msgstr "Pouze levý"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:16
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:22
+msgid "Right Only"
+msgstr "Pouze pravý"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:22
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:28
+msgid "Red & Blue"
+msgstr "Červená a modrá"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:28
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:34
+msgid "Red & Cyan"
+msgstr "Červená a tyrkysová"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:42
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:48
+msgid "Gray Colors"
+msgstr "Šedé barvy"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:6
+msgid "WonderSwan (Landscape)"
+msgstr "WonderSwan (na šířku)"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:12
+#: src/platforms/wonderswan/wonderswan-controls.vala:51
+msgid "X1 Button"
+msgstr "Tlačítko X1"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:13
+#: src/platforms/wonderswan/wonderswan-controls.vala:52
+msgid "X2 Button"
+msgstr "Tlačítko X2"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:14
+#: src/platforms/wonderswan/wonderswan-controls.vala:53
+msgid "X3 Button"
+msgstr "Tlačítko X3"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:15
+#: src/platforms/wonderswan/wonderswan-controls.vala:54
+msgid "X4 Button"
+msgstr "Tlačítko X4"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:20
+#: src/platforms/wonderswan/wonderswan-controls.vala:59
+msgid "Y1 Button"
+msgstr "Tlačítko Y1"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:21
+#: src/platforms/wonderswan/wonderswan-controls.vala:60
+msgid "Y2 Button"
+msgstr "Tlačítko Y2"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:22
+#: src/platforms/wonderswan/wonderswan-controls.vala:61
+msgid "Y3 Button"
+msgstr "Tlačítko Y3"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:23
+#: src/platforms/wonderswan/wonderswan-controls.vala:62
+msgid "Y4 Button"
+msgstr "Tlačítko Y4"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:44
+msgid "WonderSwan (Portrait)"
+msgstr "WonderSwan (na výšku)"
+
+#: src/platforms/wonderswan/wonderswan-controls.vala:86
+msgid "Rotate Screen"
+msgstr "Otočit obrazovku"
+
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
+msgid "Rotate to Landscape"
+msgstr "Otočit na šířku"
+
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
+msgid "Rotate to Portrait"
+msgstr "Otočit na délku"
+
+#. translators: "NES" is known as "Famicom" in eastern Asia. This string
+#. must be *exactly* "nes" or "famicom" depending on which name you use
+#. elsewhere. This string selects an icon and only those two values are
+#. allowed.
+#: src/platforms/platform-register.vala:270
+msgid "nes"
+msgstr "nes"
+
+#. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
+#: src/platforms/platform-register.vala:442
+msgid "Sega 32X"
+msgstr ""
+
+#. translators: known as "Mega-CD" in most of the world
+#: src/platforms/platform-register.vala:453
+msgid "Sega CD"
+msgstr ""
+
+#. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
+#: src/platforms/platform-register.vala:468
+msgid "Sega CD 32X"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.blp:11
+#: src/snapshot/snapshot-list.blp:20
+msgid "Snapshots"
+msgstr "Snímky"
+
+#: src/preferences/preferences-backup-restore-page.blp:12
+msgid ""
+"Snapshot backups allow saved games to be resumed in Highscore on another "
+"device"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.blp:16
+msgid "Create Snapshot Backup"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.blp:22
+msgid "Restore Snapshot Backup"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.blp:29
+#: src/preferences/preferences-dialog.blp:68
+msgid "Firmware"
+msgstr "Firmware"
+
+#: src/preferences/preferences-backup-restore-page.blp:30
+msgid ""
+"Make the firmware you've installed here available to Highscore on another "
+"device"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.blp:34
+msgid "Create Firmware Backup"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.blp:40
+msgid "Restore Firmware Backup"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.vala:14
+msgid "Save Backup"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.vala:36
+#, fuzzy
+#| msgid "Select Button"
+msgid "Select Backup"
+msgstr "Tlačítko výběru"
+
+#: src/preferences/preferences-backup-restore-page.vala:59
+#, fuzzy
+#| msgid "No Snapshots"
+msgid "No snapshots to back up"
+msgstr "Žádné snímky"
+
+#: src/preferences/preferences-backup-restore-page.vala:64
+#, fuzzy
+#| msgid "No Snapshots"
+msgid "Highscore Snapshots"
+msgstr "Žádné snímky"
+
+#: src/preferences/preferences-backup-restore-page.vala:77
+msgid "Creating Snapshot Backup"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.vala:101
+#: src/preferences/preferences-backup-restore-page.vala:325
+#, c-format
+msgid "Backup failed: %s"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.vala:150
+msgid "Replace Existing Snapshots?"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.vala:151
+msgid ""
+"Restoring a backup will delete all existing snapshots and cannot be undone. "
+"Continue anyway?"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.vala:154
+msgid "_Keep Existing Snapshots"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.vala:155
+#, fuzzy
+#| msgid "_Snapshots"
+msgid "_Replace Snapshots"
+msgstr "_Snímky"
+
+#: src/preferences/preferences-backup-restore-page.vala:231
+msgid "Restoring Snapshot Backup"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.vala:244
+#: src/preferences/preferences-backup-restore-page.vala:388
+#, fuzzy, c-format
+#| msgid "Failed to open file: %s"
+msgid "Restore failed: %s"
+msgstr "Nepodařilo se otevřít soubor: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:258
+#, fuzzy
+#| msgid "Not a firmware"
+msgid "No firmware to back up"
+msgstr "Není firmware"
+
+#: src/preferences/preferences-backup-restore-page.vala:263
+#, fuzzy
+#| msgid "Highscore"
+msgid "Highscore Firmware"
+msgstr "Vysoké skóre"
+
+#: src/preferences/preferences-backup-restore-page.vala:273
+#, fuzzy
+#| msgid "Missing Firmware"
+msgid "Creating Firmware Backup"
+msgstr "Chybějící Firmware"
+
+#: src/preferences/preferences-backup-restore-page.vala:296
+#, fuzzy, c-format
+#| msgid "Failed to open file: %s"
+msgid "Failed to show in Files: %s"
+msgstr "Nepodařilo se otevřít soubor: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:302
+msgid "Backup Created"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.vala:303
+msgid "Show in Files"
+msgstr ""
+
+#: src/preferences/preferences-backup-restore-page.vala:342
+msgid "Extracting Firmware Backup"
+msgstr ""
+
+#: src/preferences/preferences-controller-row.vala:57
+msgid "Auto"
+msgstr "Automaticky"
+
+#: src/preferences/preferences-dialog.blp:5
+#: src/preferences/preferences-dialog.blp:23
+#: src/properties/properties-preferences-page.blp:7
+msgid "Preferences"
+msgstr "Předvolby"
+
+#: src/preferences/preferences-dialog.blp:44
+msgid "General"
+msgstr "Obecné"
+
+#: src/preferences/preferences-dialog.blp:52
+#: src/preferences/preferences-video-page.blp:11
+#: src/properties/properties-preferences-page.vala:87
+#: src/properties/properties-preferences-page.vala:90
+msgid "Video"
+msgstr "Video"
+
+#: src/preferences/preferences-dialog.blp:60
+#: src/preferences/preferences-input-page.blp:7
+msgid "Input"
+msgstr "Vstup"
+
+#: src/preferences/preferences-dialog.blp:76
+#, fuzzy
+#| msgid "Restore"
+msgid "Backup & Restore"
+msgstr "Obnovit"
+
+#: src/preferences/preferences-dialog.blp:84
+msgid "Performance"
+msgstr ""
+
+#: src/preferences/preferences-firmware-page.blp:13
+msgid "Drop Firmware to Install"
+msgstr "Přetáhněte firmware k instalaci"
+
+#: src/preferences/preferences-firmware-page.blp:26
+msgid "_Install Firmware"
+msgstr "Na_instalovat firmware"
+
+#: src/preferences/preferences-firmware-page.vala:29
+msgid "Installed"
+msgstr "Nainstalováno"
+
+#: src/preferences/preferences-firmware-page.vala:33
+msgid "Missing"
+msgstr "Chybí"
+
+#: src/preferences/preferences-firmware-page.vala:106
+msgid "Select Firmware"
+msgstr "Vybrat firmware"
+
+#: src/preferences/preferences-firmware-page.vala:129
+#, fuzzy
+#| msgid "Missing Firmware"
+msgid "Replaced existing firmware"
+msgstr "Chybějící Firmware"
+
+#: src/preferences/preferences-firmware-page.vala:132
+#, c-format
+msgid "Error installing: %s"
+msgstr ""
+
+#: src/preferences/preferences-gamepad-page.blp:11
+#, fuzzy
+#| msgid "Reset"
+msgid "_Reset"
+msgstr "Obnovit"
+
+#: src/preferences/preferences-gamepad-page.blp:23
+msgid "_Forget"
+msgstr ""
+
+#: src/preferences/preferences-general-page.blp:14
+msgid "Library Folder"
+msgstr "Složka knihovny"
+
+#: src/preferences/preferences-general-page.blp:15
+msgid "Browse…"
+msgstr "Procházet…"
+
+#: src/preferences/preferences-general-page.blp:31
+msgid "Show Empty Platforms"
+msgstr "Zobrazit prázdné platformy"
+
+#: src/preferences/preferences-general-page.blp:37
+#: src/properties/properties-preferences-page.blp:37
+msgid "Game"
+msgstr "Hra"
+
+#: src/preferences/preferences-general-page.blp:40
+msgid "Pause When Inactive"
+msgstr "Přerušit při neaktivitě"
+
+#: src/preferences/preferences-general-page.blp:45
+#: src/properties/properties-preferences-page.blp:40
+msgid "Load State on Startup"
+msgstr "Načíst stav při spuštění"
+
+#: src/preferences/preferences-general-page.blp:50
+msgid "Automatic Saving"
+msgstr "Automatické ukládání"
+
+#: src/preferences/preferences-general-page.blp:51
+#, fuzzy
+#| msgid "Take a snapshot every 5 minutes while the game is running."
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Udělat snímek každých 5 minut během hraní"
+
+#: src/preferences/preferences-general-page.vala:40
+#: src/welcome/welcome-library-page.vala:41
+msgid "Select Library Folder"
+msgstr "Vybrat složku knihovny"
+
+#: src/preferences/preferences-general-page.vala:52
+#, c-format
+msgid "Failed to select library folder: %s"
+msgstr "Nepovedlo se vybrat složku knihovny: %s"
+
+#: src/preferences/preferences-input-page.blp:16
+msgid "Controllers"
+msgstr "Ovladače"
+
+#: src/preferences/preferences-input-page.blp:20
+#: src/preferences/preferences-input-page.blp:24
+#: src/welcome/welcome-gamepads-page.blp:11
+msgid "Gamepads"
+msgstr "Gamepady"
+
+#: src/preferences/preferences-input-page.blp:31
+msgid "No Gamepads"
+msgstr "Žádné gamepady"
+
+#: src/preferences/preferences-input-page.blp:47
+msgid "On-Screen Gamepad"
+msgstr "Gamepad na obrazovce"
+
+#: src/preferences/preferences-input-page.blp:52
+msgid "Haptic Feedback"
+msgstr "Haptická odezva"
+
+#: src/preferences/preferences-input-page.vala:18
+msgid "Connected"
+msgstr "Připojeno"
+
+#: src/preferences/preferences-video-page.blp:20
+msgid "Console"
+msgstr ""
+
+#: src/preferences/preferences-video-page.blp:23
+#: src/preferences/preferences-video-page.blp:78
+#: src/properties/properties-preferences-page.blp:48
+#: src/properties/properties-preferences-page.blp:107
+msgid "Filter"
+msgstr "Filtrovat"
+
+#: src/preferences/preferences-video-page.blp:41
+#: src/preferences/preferences-video-page.blp:96
+#: src/properties/properties-preferences-page.blp:69
+#: src/properties/properties-preferences-page.blp:128
+msgid "Settings"
+msgstr ""
+
+#: src/preferences/preferences-video-page.blp:51
+#: src/properties/properties-preferences-page.blp:79
+msgid "Deinterlacing"
+msgstr ""
+
+#: src/preferences/preferences-video-page.blp:69
+#: src/properties/properties-preferences-page.blp:99
+msgid "Crop Overscan"
+msgstr ""
+
+#: src/preferences/preferences-video-page.blp:75
+msgid "Handheld"
+msgstr ""
+
+#: src/preferences/preferences-video-page.blp:106
+#: src/properties/properties-preferences-page.blp:138
+#: src/properties/properties-preferences-page.blp:145
+msgid "Color Correction"
+msgstr ""
+
+#: src/preferences/preferences-video-page.blp:112
+#: src/properties/properties-preferences-page.blp:149
+msgid "Accessibility"
+msgstr "Přístupnost"
+
+#: src/preferences/preferences-video-page.blp:115
+#: src/properties/properties-preferences-page.blp:152
+msgid "_Blend Frames"
+msgstr "S_míchat snímky"
+
+#: src/preferences/preferences-video-page.blp:117
+#: src/properties/properties-preferences-page.blp:154
+msgid "Simulate screen ghosting to reduce flicker"
+msgstr "Simulovat ghosting pro snížení blikání"
+
+#: src/preferences/tv-settings-page.blp:5
+msgid "TV Settings"
+msgstr ""
+
+#: src/preferences/tv-settings-page.blp:16
+#, fuzzy
+#| msgid "Use Default"
+msgid "Use Defaults"
+msgstr "Použít výchozí"
+
+#: src/preferences/tv-settings-page.blp:25
+msgid "Signal"
+msgstr ""
+
+#: src/preferences/tv-settings-page.blp:40
+msgid "Brightness"
+msgstr ""
+
+#: src/preferences/tv-settings-page.blp:53
+#, fuzzy
+#| msgid "_Controls"
+msgid "Contrast"
+msgstr "_Ovládací prvky"
+
+#: src/preferences/tv-settings-page.blp:66
+#, fuzzy
+#| msgid "Sharp"
+msgid "Sharpness"
+msgstr "Ostré"
+
+#: src/preferences/tv-settings-page.blp:92
+msgid "Tint"
+msgstr ""
+
+#: src/preferences/tv-settings-page.blp:93
+msgid "Only applies to NTSC games"
+msgstr ""
+
+#: src/preferences/tv-settings-page.blp:114
+msgid "Unavailable when using RGB"
+msgstr ""
+
+#: src/properties/properties-dialog.blp:5
+#: src/properties/properties-main-page.blp:5
+msgid "Properties"
+msgstr "Vlastnosti"
+
+#: src/properties/properties-main-page.blp:48
+msgid "Remove Custom Cover"
+msgstr "Odebrat vlastní obal"
+
+#: src/properties/properties-main-page.blp:69
+msgid "Set Custom Cover…"
+msgstr "Nastavit vlastní obal…"
+
+#: src/properties/properties-main-page.blp:101
+msgid "Edit Title…"
+msgstr "Upravit název…"
+
+#: src/properties/properties-main-page.blp:126
+msgid "_Controls"
+msgstr "_Ovládací prvky"
+
+#: src/properties/properties-main-page.vala:51
+msgid "Edit Title"
+msgstr "Upravit název"
+
+#: src/properties/properties-main-page.vala:52
+msgid "Enter a new title for this game"
+msgstr "Zadejte nový název pro tuto hru"
+
+#: src/properties/properties-main-page.vala:56 src/snapshot/snapshot-row.blp:70
+#: src/snapshot/snapshot-row.vala:40
+msgid "_Rename"
+msgstr "_Přejmenovat"
+
+#: src/properties/properties-main-page.vala:66
+#: src/snapshot/snapshot-row.vala:49
+msgid "Enter Name"
+msgstr "Zadejte název"
+
+#: src/properties/properties-main-page.vala:72
+msgid "Reset title"
+msgstr "Obnovit název"
+
+#: src/properties/properties-main-page.vala:111
+#, c-format
+msgid "Failed to rename game: %s"
+msgstr "Nepodařilo se přejmenovat hru: %s"
+
+#: src/properties/properties-main-page.vala:122
+msgid "Select Cover"
+msgstr "Vybrat obálku"
+
+#: src/properties/properties-main-page.vala:127
+msgid "Image Files"
+msgstr "Obrázkové soubory"
+
+#: src/properties/properties-main-page.vala:151
+#, c-format
+msgid "Failed to set custom cover: %s"
+msgstr "Nepodařilo se nastavit vlastní obal: %s"
+
+#: src/properties/properties-main-page.vala:163
+#, c-format
+msgid "Failed to remove custom cover: %s"
+msgstr "Nepodařilo se odebrat vlastní obal: %s"
+
+#: src/properties/properties-preferences-page.blp:45
+msgid "Console Video"
+msgstr ""
+
+#: src/properties/properties-preferences-page.blp:104
+msgid "Handheld Video"
+msgstr ""
+
+#: src/properties/properties-preferences-page.vala:49
+#, fuzzy, c-format
+#| msgid "Change preferences for %s"
+msgid "Override preferences for %s"
+msgstr "Změnit předvolby pro %s"
+
+#: src/properties/properties-preferences-page.vala:102
+#, fuzzy
+#| msgid "GBC, GBA, NDS Color Correction Shaders"
+msgid "Color Correction Mode"
+msgstr "GBC, GBA, NDS shadery korekce barev"
+
+#: src/properties/properties-preferences-page.vala:127
+#: src/properties/properties-preferences-page.vala:175
+#: src/properties/properties-preferences-page.vala:181
+msgid "Use Default"
+msgstr "Použít výchozí"
+
+#: src/snapshot/snapshot-list.blp:15
+msgid "Close"
+msgstr "Zavřít"
+
+#: src/snapshot/snapshot-list.blp:30
+msgid "No Snapshots"
+msgstr "Žádné snímky"
+
+#: src/snapshot/snapshot-list.blp:31
+msgid "Save a snapshot to start"
+msgstr "Chcete-li začít, uložte si snímek"
+
+#: src/snapshot/snapshot-list.blp:35
+msgid "_New Snapshot"
+msgstr "_Nový snímek"
+
+#: src/snapshot/snapshot-manager.vala:231 src/snapshot/snapshot-row.vala:94
+msgid "Autosave"
+msgstr "Automatické ukládání"
+
+#: src/snapshot/snapshot-manager.vala:249
+#: src/snapshot/snapshot-manager.vala:281
+#, c-format
+msgid "New Snapshot %s"
+msgstr "Nový snímek %s"
+
+#: src/snapshot/snapshot-row.blp:54
+msgid "More"
+msgstr "Více"
+
+#: src/snapshot/snapshot-row.vala:33
+msgid "Enter a name for this snapshot"
+msgstr "Zadejte název pro tento snímek"
+
+#: src/snapshot/snapshot-row.vala:35
+#, c-format
+msgid "Enter new name for %s"
+msgstr "Zadejte nový název pro %s"
+
+#: src/snapshot/snapshot-row.vala:37
+msgid "Rename"
+msgstr "Přejmenovat"
+
+#: src/snapshot/snapshot-row.vala:111
+msgid "This snapshot was created with a different core"
+msgstr ""
+
+#: src/snapshot/snapshot-row.vala:114
+msgid "This snapshot was created with an older core version"
+msgstr ""
+
+#: src/snapshot/snapshot-row.vala:117
+msgid "This snapshot was created with different firmware"
+msgstr ""
+
+#: src/snapshot/snapshot-row.vala:120
+msgid "This snapshot was created with firmware that is missing"
+msgstr ""
+
+#: src/snapshot/snapshot-row.vala:125
+msgid "Different core"
+msgstr ""
+
+#: src/snapshot/snapshot-row.vala:127
+msgid "Older core version"
+msgstr ""
+
+#: src/snapshot/snapshot-row.vala:129
+#, fuzzy
+#| msgid "Select Firmware"
+msgid "Different firmware"
+msgstr "Vybrat firmware"
+
+#: src/snapshot/snapshot-row.vala:131
+#, fuzzy
+#| msgid "Missing Firmware"
+msgid "Missing firmware"
+msgstr "Chybějící Firmware"
+
+#: src/snapshot/snapshot-row.vala:135
+#, fuzzy
+#| msgid "This snapshot is incompatible"
+msgid "This snapshot is incompatible:"
+msgstr "Tento snímek je nekompatibilní"
+
+#. Translators: Time in locale format
+#: src/snapshot/snapshot-row.vala:164
+#, no-c-format
+msgid "%X"
+msgstr "%X"
+
+#. Translators: this is the word Yesterday followed by
+#. * a time in locale format. i.e. "Yesterday 23:04:35"
+#: src/snapshot/snapshot-row.vala:170
+#, no-c-format
+msgid "Yesterday %X"
+msgstr "Včera %X"
+
+#. Translators: this is the abbreviated name of the week day followed by
+#. * a time in locale format. i.e. "Monday 23:04:35"
+#: src/snapshot/snapshot-row.vala:176
+#, no-c-format
+msgid "%a %X"
+msgstr "%a %X"
+
+#. Translators: this is the day of the month followed
+#. * by the abbreviated month name followed by a time in
+#. * locale format i.e. "3 Feb 23:04:35"
+#: src/snapshot/snapshot-row.vala:183
+#, no-c-format
+msgid "%-e %b %X"
+msgstr "%-e %b %X"
+
+#. Translators: this is the day number followed
+#. * by the abbreviated month name followed by the year followed
+#. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
+#: src/snapshot/snapshot-row.vala:190
+#, no-c-format
+msgid "%-e %b %Y %X"
+msgstr "%-e %b %Y %X"
+
+#: src/utils/input-direction.vala:41
+msgid "Up"
+msgstr "Nahoru"
+
+#: src/utils/input-direction.vala:43
+msgid "Down"
+msgstr "Dolů"
+
+#: src/video-filter/deinterlacing-mode.vala:38
+msgid "Bob"
+msgstr ""
+
+#: src/video-filter/deinterlacing-mode.vala:40
+msgid "Weave"
+msgstr ""
+
+#: src/video-filter/deinterlacing-mode.vala:42
+msgid "Blend"
+msgstr ""
+
+#: src/video-filter/tv-signal.vala:38
+msgid "Composite"
+msgstr ""
+
+#: src/video-filter/tv-signal.vala:40
+#, fuzzy
+#| msgid "Video"
+msgid "S-Video"
+msgstr "Video"
+
+#: src/video-filter/tv-signal.vala:42
+#, fuzzy
+#| msgid "RB"
+msgid "RGB"
+msgstr "RB"
+
+#: src/video-filter/video-filter-model.vala:40
+msgid "Anti-Aliased"
+msgstr "Vyhlazené"
+
+#: src/video-filter/video-filter-model.vala:41
+msgid "Sharp"
+msgstr "Ostré"
+
+#: src/video-filter/video-filter-model.vala:42
+msgid "Blurry"
+msgstr "Rozmazané"
+
+#: src/video-filter/video-filter-model.vala:43
+msgid "Smooth"
+msgstr "Hladké"
+
+#: src/video-filter/video-filter-model.vala:46
+msgid "LCD"
+msgstr ""
+
+#: src/video-filter/video-filter-model.vala:49
+msgid "TV"
+msgstr ""
+
+#: src/video-filter/video-filter-model.vala:50
+msgid "TV (CRT)"
+msgstr ""
+
+#: src/welcome/welcome-dialog.blp:21
+msgid "Previous"
+msgstr "Předchozí"
+
+#: src/welcome/welcome-finish-page.blp:7
+msgid "All Done"
+msgstr "Vše hotovo"
+
+#: src/welcome/welcome-gamepads-page.blp:12
+msgid "Connect your gamepads"
+msgstr "Připojte gamepad"
+
+#: src/welcome/welcome-gamepads-page.blp:34
+msgid "_Skip"
+msgstr "Pře_skočit"
+
+#: src/welcome/welcome-gamepads-page.blp:46
+#: src/welcome/welcome-library-page.blp:109
+#: src/welcome/welcome-start-page.blp:9
+msgid "_Continue"
+msgstr "_Pokračovat"
+
+#: src/welcome/welcome-library-page.blp:13
+msgid "Set Library Folder"
+msgstr "N"
+
+#: src/welcome/welcome-library-page.blp:14
+msgid "Select a library folder to continue"
+msgstr "Chcete-li pokračovat, vyberte složku knihovny"
+
+#: src/welcome/welcome-library-page.blp:22
+msgid "_Select"
+msgstr "_Vybrat"
+
+#: src/welcome/welcome-library-page.blp:43
+#, fuzzy
+#| msgid "Unsupported format"
+msgid "Supported _Platforms…"
+msgstr "Nepodporovaný formát"
+
+#: src/welcome/welcome-library-page.blp:101
+msgid "Library Scanned"
+msgstr "Knihovna byla naskenovaná"
+
+#: src/welcome/welcome-library-page.blp:120
+msgid "_Change Folder"
+msgstr "_Změnit složku"
+
+#: src/welcome/welcome-library-page.vala:74
+#, c-format
+msgid "Found %u games"
+msgstr "Nalezeno %u her"
+
+#: src/welcome/welcome-start-page.blp:6
+msgid "Welcome to Highscore"
+msgstr "Vítejte ve Vysokém skóre"
+
+#: src/widgets/icon-label.vala:57
+msgid "Triangle"
+msgstr "Trojúhelník"
+
+#: src/widgets/icon-label.vala:60
+msgid "Square"
+msgstr "Čtverec"
+
+#: src/widgets/icon-label.vala:63
+msgid "Circle"
+msgstr "Kruh"
+
+#: src/widgets/progress-dialog.vala:43
+msgid "%.01lf%% complete"
+msgstr ""
+
+#: src/application.vala:30
+msgid "Launch the game with specified uid"
+msgstr "Spustit hru se specifickým uid"
+
+#: src/application.vala:31
+msgid "Show games with the given filter"
+msgstr "Zobrazit hry s daným filtrem"
+
+#: src/application.vala:32
+msgid "Show the current version of Highscore"
+msgstr "Zobrazit stávající verzi Vysokého skóre"
+
+#: src/application.vala:33
+msgid "[FILE…]"
+msgstr "[SOUBOR…]"
+
+#: src/application.vala:172 src/application.vala:262
+#, c-format
+msgid "Failed to open file: %s"
+msgstr "Nepodařilo se otevřít soubor: %s"
+
+#: src/application.vala:204
+msgid "Open Game"
+msgstr "Otevřít hru"
+
+#: src/application.vala:308
+msgid "_Add Files"
+msgstr "Přid_at soubory"
+
+#: src/application.vala:395
+msgid "Alice Mikhaylenko"
+msgstr "Alice Mikhaylenko"
+
+#: src/application.vala:396
+msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
+msgstr ""
+
+#: src/application.vala:403
+msgid "translator-credits"
+msgstr "Dagobert Janota <janotadag@gmail.com>"
+
+#: src/application.vala:408
+msgid "_Chat"
+msgstr "_Napsat"
+
+#: src/application.vala:426
+#, c-format
+msgid "%s Shader"
+msgstr "%s shader"
+
+#: src/application.vala:441
+#, c-format
+msgid "By %s"
+msgstr "Od %s"
+
+#: src/application.vala:447
+#, fuzzy
+#| msgid "GBC, GBA, NDS Color Correction Shaders"
+msgid "LCD Color Correction Shaders"
+msgstr "GBC, GBA, NDS shadery korekce barev"
+
+#: src/shortcuts-dialog.blp:6
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Obecné"
+
+#: src/shortcuts-dialog.blp:9
+msgctxt "shortcut window"
+msgid "Open Menu"
+msgstr "Otevřít nabídku"
+
+#: src/shortcuts-dialog.blp:16
+msgctxt "shortcut window"
+msgid "Open Game"
+msgstr "Otevřít hru"
+
+#: src/shortcuts-dialog.blp:23
+msgctxt "shortcut window"
+msgid "Show Preferences"
+msgstr "Zobrazit předvolby"
+
+#: src/shortcuts-dialog.blp:28
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Zobrazit klávesové zkratky"
+
+#: src/shortcuts-dialog.blp:33
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr ""
+
+#: src/shortcuts-dialog.blp:40
+msgctxt "shortcut window"
+msgid "Close Current Window"
+msgstr "Zavřít aktuální okno"
+
+#: src/shortcuts-dialog.blp:45
+msgctxt "shortcut window"
+msgid "Quit App"
+msgstr "Ukončit aplikaci"
+
+#: src/standalone-window.blp:72
+msgid "_Open Game"
+msgstr "_Otevřít hru"
+
+#: src/standalone-window.vala:147
+#, c-format
+msgid "Failed to add game: %s"
+msgstr "Nepodařilo se přidat hru: %s"
+
+#: src/standalone-window.vala:154
+msgid "Game Added"
+msgstr "Hra přidána"
+
+#~ msgid "Failed to reset the game"
+#~ msgstr "Nepodařilo se obnovit hru"
+
+#~ msgid "Save Screenshot"
+#~ msgstr "Uložit snímek obrazovky"
+
+#~ msgid "XBox"
+#~ msgstr "XBox"
+
+#~ msgid "Cross"
+#~ msgstr "Kříž"
+
+#~ msgid "Brown"
+#~ msgstr "Hnědá"
+
+#~ msgid "Blue"
+#~ msgstr "Modrá"
+
+#~ msgid "Pale Yellow"
+#~ msgstr "Světle žlutá"
+
+#~ msgid "Green"
+#~ msgstr "Zelená"
+
+#~ msgid "Red"
+#~ msgstr "Červená"
+
+#~ msgid "Orange"
+#~ msgstr "Oranžová"
+
+#~ msgid "Dark Green"
+#~ msgstr "Tmavě zelená"
+
+#~ msgid "Dark Brown"
+#~ msgstr "Tmavě hnědá"
+
+#~ msgid "Gray"
+#~ msgstr "Šedá"
+
+#~ msgid "Yellow"
+#~ msgstr "Žlutá"
+
+#~ msgid "Reverse"
+#~ msgstr "Obrátit"
+
+#~ msgid "Grayscale"
+#~ msgstr "Stupně šedi"
+
+#~ msgid "Background"
+#~ msgstr "Pozadí"
+
+#, fuzzy
+#~ msgid "Sprite Colors"
+#~ msgstr "Barva spritu hry"
+
+#~ msgid "Layer 1"
+#~ msgstr "Vrstva 1"
+
+#~ msgid "Layer 2"
+#~ msgstr "Vrstva 2"
+
+#~ msgid "_Enter SGB Password…"
+#~ msgstr "Zad_ejte SGB heslo…"
+
+#, c-format
+#~ msgid "Color %u"
+#~ msgstr "Barva %u"
+
+#~ msgid "New Palette"
+#~ msgstr "Nová paleta"
+
+#~ msgid "Edit Palette"
+#~ msgstr "Upravit paletu"
+
+#~ msgid "Add Palette"
+#~ msgstr "Přidat paletu"
+
+#~ msgid "_Enter"
+#~ msgstr "_Zadat"
+
+#~ msgid "Password"
+#~ msgstr "Heslo"
+
+#~ msgid "Invalid password"
+#~ msgstr "Neplatné heslo"
+
+#~ msgid "Palette"
+#~ msgstr "Paleta"
+
+#~ msgid "Custom"
+#~ msgstr "Vlastní"
+
+#, c-format
+#~ msgid "%s (Default)"
+#~ msgstr "%s (výchozí)"
+
+#~ msgid "Special (Game Boy Color)"
+#~ msgstr "Speciální (Game Boy Color)"
+
+#, c-format
+#~ msgid "Special (Super Game Boy, %d-%c)"
+#~ msgstr "Speciální (Super Game Boy, %d-%c)"
+
+#, c-format
+#~ msgid "%s (Copy)"
+#~ msgstr "%s (kopie)"
+
+#, c-format
+#~ msgid "Delete “%s”?"
+#~ msgstr "Odstranit „%s“?"
+
+#~ msgid "Deleted palettes cannot be restored"
+#~ msgstr "Odstraněné palety nemohou být navráceny"
+
+#~ msgid "_Edit"
+#~ msgstr "_Upravit"
+
+#~ msgid "_Duplicate"
+#~ msgstr "_Duplikovat"
+
+#~ msgid "_Palette"
+#~ msgstr "_Paleta"
+
+#~ msgid "Backlight"
+#~ msgstr "Podsvícení"
+
+#~ msgid "Simulate a newer backlit Game Boy Advance model"
+#~ msgstr "Simulovat novější podsvícení modelu Game Boy Advance"
+
+#~ msgid "6-Button Arcade Pad"
+#~ msgstr "Arkádový ovladač se 6 tlačítky"
+
+#~ msgid "Desaturate colors to emulate the original Nintendo DS screens"
+#~ msgstr "Zmenšit sytost barev pro efekt originálních obrazovek Nintendo DS"
+
+#~ msgid "Already installed"
+#~ msgstr "Již nainstalováno"
+
+#~ msgid "_Enable CRT"
+#~ msgstr "_Povolit CRT"
+
+#~ msgid "Simulate a CRT screen for TV consoles"
+#~ msgstr "Simulovat CRT obrazovku pro televizní konzole"
+
+#~ msgid "_Filter"
+#~ msgstr "_Filtrovat"
+
+#~ msgid "Platforms"
+#~ msgstr "Platformy"
+
+#~ msgid ""
+#~ "Highscore lets you play games from the following platforms with the "
+#~ "matching game file extensions"
+#~ msgstr ""
+#~ "Díky Vysokému skóre můžete hrát hry z následujících platforem s "
+#~ "odpovídajícími soubory her"
