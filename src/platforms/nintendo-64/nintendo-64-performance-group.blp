@@ -1,6 +1,5 @@
 using Gtk 4.0;
 using Adw 1;
-using Hs 1;
 
 template $HighscoreNintendo64PerformanceGroup: $HighscorePlatformPerformanceGroup {
   Adw.ComboRow emulation_mode_row {
@@ -9,7 +8,7 @@ template $HighscoreNintendo64PerformanceGroup: $HighscorePlatformPerformanceGrou
     expression: expr $get_emulation_mode_name(item as <Adw.EnumListItem>.value) as <string>;
 
     model: Adw.EnumListModel {
-      enum-type: typeof<Hs.Nintendo64EmulationMode>;
+      enum-type: typeof<$HsNintendo64EmulationMode>;
     };
   }
 
