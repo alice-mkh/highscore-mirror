@@ -23,6 +23,8 @@ public class Highscore.RunnerDelegate : Object {
     public virtual async void pause () {}
     public virtual async void resume () {}
 
+    public virtual async void underrun () {}
+
     public virtual uint get_n_players () {
         return runner.get_max_players ();
     }

@@ -228,6 +228,10 @@ public class Highscore.Runner : Object {
             last_current_media = current_media = media;
         });
 
+        proxy.underrun.connect (() => {
+            delegate.underrun.begin ();
+        });
+
         last_current_media = current_media = yield proxy.get_current_media ();
 
         notify["current-media"].connect (() => {

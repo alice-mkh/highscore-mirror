@@ -9,7 +9,8 @@ namespace Highscore.Debug {
         NO_DMABUF,
         INTERNAL_FILTERS,
         NO_USER_FILTERS,
-        PARSERS;
+        PARSERS,
+        PERFORMANCE;
 
         public string get_name () {
             switch (this) {
@@ -27,6 +28,8 @@ namespace Highscore.Debug {
                     return "no-user-filters";
                 case PARSERS:
                     return "parsers";
+                case PERFORMANCE:
+                    return "performance";
                 default:
                     assert_not_reached ();
             }
@@ -48,6 +51,8 @@ namespace Highscore.Debug {
                     return "Hide user video filters in preferences";
                 case PARSERS:
                     return "Print information about game parsing";
+                case PERFORMANCE:
+                    return "Print information about game performance";
                 default:
                     assert_not_reached ();
             }
@@ -68,14 +73,16 @@ namespace Highscore.Debug {
                 return NO_USER_FILTERS;
             if (name == "parsers")
                 return PARSERS;
+            if (name == "performance")
+                return PERFORMANCE;
 
             return null;
         }
 
         public static Flags[] all () {
             return {
-                BACKTRACE, VALGRIND, WELCOME, NO_DMABUF,
-                INTERNAL_FILTERS, NO_USER_FILTERS, PARSERS
+                BACKTRACE, VALGRIND, WELCOME, NO_DMABUF, INTERNAL_FILTERS,
+                NO_USER_FILTERS, PARSERS, PERFORMANCE,
             };
         }
     }

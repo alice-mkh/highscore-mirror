@@ -6,6 +6,7 @@ public class Highscore.Runner : Object {
     public signal void redraw ();
     public signal void set_dmabuf (Dmabuf? dmabuf);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
+    public signal void underrun ();
 
     public Hs.Core core { get; construct; }
     public SharedVideoBuffer video_buffer { get; construct; }
@@ -53,6 +54,9 @@ public class Highscore.Runner : Object {
         core.frontend = frontend;
 
         player = new PaPlayer (game_title);
+        player.underrun.connect (() => {
+            underrun ();
+        });
 
         scheduled_adjusts = new List<void*> ();
     }
@@ -156,8 +160,7 @@ public class Highscore.Runner : Object {
         frame_source = null;
 
         core.pause ();
-
-        player.paused = true;
+        player.pause ();
     }
 
     public void resume () {
@@ -168,8 +171,7 @@ public class Highscore.Runner : Object {
         frame_source.set_callback (run_frame);
         main_loop = frame_source.attach ();
 
-        player.paused = false;
-
+        player.resume ();
         core.resume ();
     }
 

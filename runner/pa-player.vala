@@ -1,15 +1,27 @@
 public class Highscore.PaPlayer : Object {
     private const int MAX_QUEUE_LENGTH = 10;
 
+    private const int UNDERRUN_DETECTION_DELAY = 10;
+    private const int UNDERRUN_DETECTION_RATE = 100;
+    private const double UNDERRUN_THRESHOLD = 0.95;
+
+    public signal void underrun ();
+
     private string game_title;
 
     private PulseAudio.Simple simple;
     private Mutex player_mutex;
+    private Mutex underrun_mutex;
 
     private uint8 channels;
     private uint32 sample_rate;
 
-    public bool paused { get; set; }
+    private uint n_batches;
+    private uint n_samples;
+    private int64 start_time;
+    private bool underrun_waiting;
+
+    private bool paused;
 
     private struct AudioBatch {
         int16[] samples;
@@ -45,10 +57,57 @@ public class Highscore.PaPlayer : Object {
                 continue;
             }
 
+            underrun_mutex.lock ();
+
+            if (n_batches == 0)
+                start_time = get_monotonic_time ();
+
+            underrun_mutex.unlock ();
+
             var batch = batch_queue.pop ();
 
             if (play_batch (batch))
                 return;
+
+            underrun_mutex.lock ();
+
+            n_batches++;
+
+            if (underrun_waiting) {
+                if (n_batches > UNDERRUN_DETECTION_DELAY) {
+                    underrun_waiting = false;
+                    n_batches = 0;
+                    n_samples = 0;
+                }
+
+                underrun_mutex.unlock ();
+
+                continue;
+            }
+
+            n_samples += batch.samples.length;
+
+            if (n_batches > UNDERRUN_DETECTION_RATE) {
+                double seconds_elapsed = (get_monotonic_time () - start_time) / 1000000.0;
+                double seconds_played = (double) n_samples / channels / sample_rate;
+                double ratio = seconds_played / seconds_elapsed;
+
+                n_batches = 0;
+                n_samples = 0;
+
+                underrun_mutex.unlock ();
+
+                if (ratio < UNDERRUN_THRESHOLD) {
+                    if (PERFORMANCE in Debug.get_flags ())
+                        message ("Audio buffer underrun: %lf%%", ratio * 100.0);
+
+                    Idle.add_once (() => {
+                        underrun ();
+                    });
+                }
+            } else {
+                underrun_mutex.unlock ();
+            }
         }
     }
 
@@ -68,6 +127,10 @@ public class Highscore.PaPlayer : Object {
     }
 
     public void start () {
+        underrun_mutex.lock ();
+        underrun_waiting = true;
+        underrun_mutex.unlock ();
+
         thread = new Thread<void> (null, run_audio_thread);
     }
 
@@ -110,6 +173,20 @@ public class Highscore.PaPlayer : Object {
         }
 
         player_mutex.unlock ();
+    }
+
+    public void pause () {
+        paused = true;
+
+        underrun_mutex.lock ();
+        n_batches = 0;
+        n_samples = 0;
+        underrun_waiting = true;
+        underrun_mutex.unlock ();
+    }
+
+    public void resume () {
+        paused = false;
     }
 
     public void add_samples (int16[] samples) {
