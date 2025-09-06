@@ -97,10 +97,14 @@ public class Highscore.PaPlayer : Object {
 
                 underrun_mutex.unlock ();
 
-                if (ratio < UNDERRUN_THRESHOLD) {
-                    if (PERFORMANCE in Debug.get_flags ())
+                if (PERFORMANCE in Debug.get_flags ()) {
+                    if (ratio < UNDERRUN_THRESHOLD)
                         message ("Audio buffer underrun: %lf%%", ratio * 100.0);
+                    else
+                        message ("Audio buffer filled: %lf%%", ratio * 100.0);
+                }
 
+                if (ratio < UNDERRUN_THRESHOLD) {
                     Idle.add_once (() => {
                         underrun ();
                     });
