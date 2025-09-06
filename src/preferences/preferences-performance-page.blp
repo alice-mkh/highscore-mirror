@@ -6,6 +6,8 @@ template $HighscorePreferencesPerformancePage: $HighscorePreferencesPage {
     [top]
     Adw.HeaderBar {}
 
-    content: Adw.PreferencesPage contents {};
+    content: Adw.PreferencesPage contents {
+      description: _("Only change these preferences if games run too slow otherwise");
+    };
   };
 }
