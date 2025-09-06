@@ -11,6 +11,7 @@ public class Highscore.Runner : Object {
     public signal void loading_snapshot (Snapshot snapshot);
     public signal void rumble_indicators_changed ();
     public signal void controller_type_changed (uint player);
+    public signal void show_toast (Adw.Toast toast);
 
     public signal void home_pressed ();
 

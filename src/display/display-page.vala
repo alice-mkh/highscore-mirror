@@ -717,6 +717,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             show_overlay_menu ();
         });
 
+        runner.show_toast.connect (toast => {
+            add_toast (toast);
+        });
+
         this.runner = runner;
         view.runner = runner;
 

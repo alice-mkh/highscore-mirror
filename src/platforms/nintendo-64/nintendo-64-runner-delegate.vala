@@ -5,6 +5,8 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     private Settings game_settings;
     private uint n_players;
 
+    private Adw.Toast performance_toast;
+
     private Hs.Nintendo64Pak paks[4];
     public Hs.Nintendo64Pak pak1 {
         get { return paks[0]; }
@@ -36,6 +38,7 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public Hs.Nintendo64EmulationMode emulation_mode { get; set; }
+    public bool performance_prompt_shown { get; set; }
 
     construct {
         var manager = ControllerManager.get_instance ();
@@ -62,12 +65,21 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
         EmulationMode.bind_settings (
             settings, "emulation-mode", this, "emulation-mode", GET
         );
+
+        if (!(PERFORMANCE_PROMPTS in Debug.get_flags ())) {
+            settings.bind (
+                "performance-prompt-shown", this, "performance-prompt-shown", DEFAULT
+            );
+        }
     }
 
     ~RunnerDelegate () {
         var manager = ControllerManager.get_instance ();
 
         manager.controller_changed.disconnect (controller_changed_cb);
+
+        if (performance_toast != null)
+            performance_toast.dismiss ();
     }
 
     private void controller_changed_cb (uint player) {
@@ -119,6 +131,35 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
                 runner.set_rumble_enabled (p, pak == RUMBLE_PAK);
             }
         }
+    }
+
+    public override async void underrun () {
+        if (performance_toast != null || performance_prompt_shown || emulation_mode == HLE)
+            return;
+
+        performance_toast = new Adw.Toast (
+            _("The game is slowing down, consider switching to performance mode")
+        ) {
+            button_label = _("Preferences"),
+            timeout = 0,
+        };
+
+        performance_toast.button_clicked.connect (() => {
+            var app = GLib.Application.get_default () as Application;
+            var window = app.active_window;
+
+            var dialog = new PreferencesDialog ();
+            dialog.show_page ("performance");
+            dialog.present (window);
+        });
+
+        performance_toast.dismissed.connect (() => {
+            performance_toast = null;
+        });
+
+        runner.show_toast (performance_toast);
+
+        performance_prompt_shown = true;
     }
 
     public override uint get_n_players () {

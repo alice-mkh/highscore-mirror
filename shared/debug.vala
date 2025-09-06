@@ -10,7 +10,8 @@ namespace Highscore.Debug {
         INTERNAL_FILTERS,
         NO_USER_FILTERS,
         PARSERS,
-        PERFORMANCE;
+        PERFORMANCE,
+        PERFORMANCE_PROMPTS;
 
         public string get_name () {
             switch (this) {
@@ -30,6 +31,8 @@ namespace Highscore.Debug {
                     return "parsers";
                 case PERFORMANCE:
                     return "performance";
+                case PERFORMANCE_PROMPTS:
+                    return "performance-prompts";
                 default:
                     assert_not_reached ();
             }
@@ -53,6 +56,8 @@ namespace Highscore.Debug {
                     return "Print information about game parsing";
                 case PERFORMANCE:
                     return "Print information about game performance";
+                case PERFORMANCE_PROMPTS:
+                    return "Always show prompts for performance preferences";
                 default:
                     assert_not_reached ();
             }
@@ -75,6 +80,8 @@ namespace Highscore.Debug {
                 return PARSERS;
             if (name == "performance")
                 return PERFORMANCE;
+            if (name == "performance-prompts")
+                return PERFORMANCE_PROMPTS;
 
             return null;
         }
@@ -82,7 +89,7 @@ namespace Highscore.Debug {
         public static Flags[] all () {
             return {
                 BACKTRACE, VALGRIND, WELCOME, NO_DMABUF, INTERNAL_FILTERS,
-                NO_USER_FILTERS, PARSERS, PERFORMANCE,
+                NO_USER_FILTERS, PARSERS, PERFORMANCE, PERFORMANCE_PROMPTS,
             };
         }
     }
@@ -122,7 +129,7 @@ namespace Highscore.Debug {
             print ("Supported HIGHSCORE_DEBUG values:\n");
 
             foreach (var flag in Flags.all ())
-                print ("  %-15s %s\n", flag.get_name (), flag.get_description ());
+                print ("  %-20s %s\n", flag.get_name (), flag.get_description ());
 
             print ("\n");
             print ("Multiple values can be given, separated by :.\n");

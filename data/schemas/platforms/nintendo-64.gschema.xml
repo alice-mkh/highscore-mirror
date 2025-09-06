@@ -15,6 +15,9 @@
     <key name="emulation-mode" enum="app.drey.Highscore.platforms.nintendo-64.emulation-mode">
       <default>'lle'</default>
     </key>
+    <key name="performance-prompt-shown" type="b">
+      <default>false</default>
+    </key>
   </schema>
 
   <schema id="app.drey.Highscore.game.platforms.nintendo-64" path="/app/drey/Highscore/game/platforms/nintendo-64/">
