@@ -25,9 +25,9 @@ namespace Highscore.Nintendo64.EmulationMode {
     public string to_display_name (Hs.Nintendo64EmulationMode mode) {
         switch (mode) {
             case HLE:
-                return _("Fast");
+                return _("Performance");
             case LLE:
-                return _("Accurate");
+                return _("Accuracy");
             default:
                 assert_not_reached ();
         }
