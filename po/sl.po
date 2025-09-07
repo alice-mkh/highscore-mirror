@@ -9,18 +9,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-09-05 02:25+0000\n"
-"PO-Revision-Date: 2025-09-05 08:05+0200\n"
+"POT-Creation-Date: 2025-09-07 01:37+0000\n"
+"PO-Revision-Date: 2025-09-07 13:48+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
-"%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
+"n%100==4 ? 3 : 0);\n"
 "X-Poedit-SourceCharset: utf-8\n"
-"X-Generator: Poedit 2.2.1\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
@@ -351,21 +351,21 @@ msgstr "Jedra %s ni možno najti"
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:768
+#: src/display/display-page.vala:772
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka ni uspelo: %s"
 
-#: src/display/display-page.vala:843 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:847 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:845 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:849 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:869 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:873 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -373,34 +373,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:910
+#: src/display/display-page.vala:914
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/display-page.vala:1081
+#: src/display/display-page.vala:1085
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1085
+#: src/display/display-page.vala:1089
 msgid "Click to View Controls"
 msgstr "Kliknite za ogled kontrolnikov"
 
-#: src/display/display-page.vala:1113
+#: src/display/display-page.vala:1117
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče odpreti: %s"
 
-#: src/display/display-page.vala:1121
+#: src/display/display-page.vala:1125
 msgid "Screenshot saved"
 msgstr "Posnetek zaslona je shranjen"
 
-#: src/display/display-page.vala:1122
+#: src/display/display-page.vala:1126
 msgid "Click to open"
 msgstr "Kliknite za odpiranje"
 
-#: src/display/display-page.vala:1164
+#: src/display/display-page.vala:1168
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče shraniti: %s"
@@ -1728,12 +1728,13 @@ msgid "Z Button"
 msgstr "Gumb Z"
 
 #: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
-msgid "Fast"
-msgstr "Hitro"
+#: src/preferences/preferences-dialog.blp:84
+msgid "Performance"
+msgstr "Hitrost delovanja"
 
 #: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:30
-msgid "Accurate"
-msgstr "Natančno"
+msgid "Accuracy"
+msgstr "Natančnost"
 
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:34
 msgid "Controller Pak"
@@ -1754,6 +1755,17 @@ msgstr "Natančni način v tej napravi ni na voljo"
 #: src/platforms/nintendo-64/nintendo-64-properties.blp:8
 msgid "Accessories"
 msgstr "Pripomočki"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:141
+msgid "The game is slowing down, consider switching to performance mode"
+msgstr "Igra se upočasnjuje, razmislite o prehodu na način hitrega delovanja"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:143
+#: src/preferences/preferences-dialog.blp:5
+#: src/preferences/preferences-dialog.blp:23
+#: src/properties/properties-preferences-page.blp:7
+msgid "Preferences"
+msgstr "Možnosti"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:69
@@ -2295,12 +2307,6 @@ msgstr "Ekstrahiranje varnostne kopije vdelane programske opreme"
 msgid "Auto"
 msgstr "Samodejna"
 
-#: src/preferences/preferences-dialog.blp:5
-#: src/preferences/preferences-dialog.blp:23
-#: src/properties/properties-preferences-page.blp:7
-msgid "Preferences"
-msgstr "Možnosti"
-
 #: src/preferences/preferences-dialog.blp:44
 msgid "General"
 msgstr "Splošno"
@@ -2320,10 +2326,6 @@ msgstr "Vhod"
 #: src/preferences/preferences-dialog.blp:76
 msgid "Backup & Restore"
 msgstr "Varnostno kopiraj in obnovi"
-
-#: src/preferences/preferences-dialog.blp:84
-msgid "Performance"
-msgstr "Hitrost delovanja"
 
 #: src/preferences/preferences-firmware-page.blp:13
 msgid "Drop Firmware to Install"
@@ -2431,6 +2433,10 @@ msgstr "Haptična odzivnost"
 #: src/preferences/preferences-input-page.vala:18
 msgid "Connected"
 msgstr "Povezano"
+
+#: src/preferences/preferences-performance-page.blp:10
+msgid "Only change these preferences if games slow down otherwise"
+msgstr "Te nastavitve spremenite le, če igre delujejo upočasnjeno"
 
 #: src/preferences/preferences-video-page.blp:20
 msgid "Console"
