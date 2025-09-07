@@ -81,6 +81,7 @@ src/platforms/nintendo-64/nintendo-64-performance-group.blp
 src/platforms/nintendo-64/nintendo-64-performance-group.vala
 src/platforms/nintendo-64/nintendo-64-properties.blp
 src/platforms/nintendo-64/nintendo-64-properties.vala
+src/platforms/nintendo-64/nintendo-64-runner-delegate.vala
 src/platforms/nintendo-ds/nintendo-ds-controls.vala
 src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp
 src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp
@@ -121,6 +122,7 @@ src/preferences/preferences-general-page.blp
 src/preferences/preferences-general-page.vala
 src/preferences/preferences-input-page.blp
 src/preferences/preferences-input-page.vala
+src/preferences/preferences-performance-page.blp
 src/preferences/preferences-video-page.blp
 src/preferences/preferences-video-page.vala
 src/preferences/tv-settings-page.blp
