@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-09-05 06:06+0000\n"
-"PO-Revision-Date: 2025-09-05 18:18+0300\n"
+"POT-Creation-Date: 2025-09-07 11:50+0000\n"
+"PO-Revision-Date: 2025-09-07 19:27+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -350,21 +350,21 @@ msgstr "Не знайдено ядра %s"
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:768
+#: src/display/display-page.vala:772
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:843 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:847 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:845 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:849 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:869 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:873 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -372,34 +372,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:910
+#: src/display/display-page.vala:914
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1081
+#: src/display/display-page.vala:1085
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1085
+#: src/display/display-page.vala:1089
 msgid "Click to View Controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1113
+#: src/display/display-page.vala:1117
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1121
+#: src/display/display-page.vala:1125
 msgid "Screenshot saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1122
+#: src/display/display-page.vala:1126
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
-#: src/display/display-page.vala:1164
+#: src/display/display-page.vala:1168
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
@@ -1732,12 +1732,14 @@ msgid "Z Button"
 msgstr "Кнопка Z"
 
 #: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
-msgid "Fast"
-msgstr "Швидкий"
+#: src/preferences/preferences-dialog.blp:84
+msgid "Performance"
+msgstr "Швидкодія"
 
 #: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:30
-msgid "Accurate"
-msgstr "Точний"
+#| msgid "Accurate"
+msgid "Accuracy"
+msgstr "Точність"
 
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:34
 msgid "Controller Pak"
@@ -1758,6 +1760,17 @@ msgstr "На цьому пристрої не можна скористатис�
 #: src/platforms/nintendo-64/nintendo-64-properties.blp:8
 msgid "Accessories"
 msgstr "Інструменти"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:141
+msgid "The game is slowing down, consider switching to performance mode"
+msgstr "Гра уповільнюється, варто перейти у режим швидкодії"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:143
+#: src/preferences/preferences-dialog.blp:5
+#: src/preferences/preferences-dialog.blp:23
+#: src/properties/properties-preferences-page.blp:7
+msgid "Preferences"
+msgstr "Налаштування"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:69
@@ -2299,12 +2312,6 @@ msgstr "Видобування резервної копії мікропрог�
 msgid "Auto"
 msgstr "Авто"
 
-#: src/preferences/preferences-dialog.blp:5
-#: src/preferences/preferences-dialog.blp:23
-#: src/properties/properties-preferences-page.blp:7
-msgid "Preferences"
-msgstr "Налаштування"
-
 #: src/preferences/preferences-dialog.blp:44
 msgid "General"
 msgstr "Загальні"
@@ -2324,10 +2331,6 @@ msgstr "Введення"
 #: src/preferences/preferences-dialog.blp:76
 msgid "Backup & Restore"
 msgstr "Резервне копіювання і відновлення"
-
-#: src/preferences/preferences-dialog.blp:84
-msgid "Performance"
-msgstr "Швидкодія"
 
 #: src/preferences/preferences-firmware-page.blp:13
 msgid "Drop Firmware to Install"
@@ -2435,6 +2438,10 @@ msgstr "Сенсорний зворотний відгук"
 #: src/preferences/preferences-input-page.vala:18
 msgid "Connected"
 msgstr "З'єднано"
+
+#: src/preferences/preferences-performance-page.blp:10
+msgid "Only change these preferences if games slow down otherwise"
+msgstr "Змінюйте ці налаштування, лише якщо ігри уповільнюються"
 
 #: src/preferences/preferences-video-page.blp:20
 msgid "Console"
@@ -2971,6 +2978,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Fast"
+#~ msgstr "Швидкий"
 
 #~ msgid "Platforms"
 #~ msgstr "Платформи"
