@@ -21,6 +21,9 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
 
   line = floor(line + 0.25);
 
+  if (u_interlaced && uv.y > 0.5)
+    line += 0.5;
+
   bool PAL = (u_region == REGION_PAL);
 
   float chroma_phase;
