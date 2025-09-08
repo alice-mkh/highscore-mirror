@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-09-04 03:29+0000\n"
-"PO-Revision-Date: 2025-09-04 18:20+1000\n"
+"POT-Creation-Date: 2025-09-07 01:37+0000\n"
+"PO-Revision-Date: 2025-09-07 21:34+1000\n"
 "Last-Translator: Ser82-png <asvmail.as@gmail.com>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -66,7 +66,7 @@ msgstr "Atari Lynx"
 
 #. translators: only released in eastern Asia
 #: search-provider/platform-list.vala:12
-#: src/platforms/platform-register.vala:428
+#: src/platforms/platform-register.vala:429
 msgid "Famicom Disk System"
 msgstr "Системный диск Famicom"
 
@@ -127,38 +127,38 @@ msgstr "Nintendo 64"
 #: search-provider/platform-list.vala:21
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:5
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:50
-#: src/platforms/platform-register.vala:294
+#: src/platforms/platform-register.vala:295
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:22
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
-#: src/platforms/platform-register.vala:318
+#: src/platforms/platform-register.vala:319
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:23
-#: src/platforms/platform-register.vala:480
+#: src/platforms/platform-register.vala:481
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:24
 #: src/input/gamepad/types/gamepad-type-sony.vala:48
 #: src/platforms/playstation/playstation-properties.blp:9
-#: src/platforms/platform-register.vala:332
+#: src/platforms/platform-register.vala:333
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:25
 #: src/platforms/sega-saturn/sega-saturn-properties.blp:9
-#: src/platforms/platform-register.vala:348
+#: src/platforms/platform-register.vala:349
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:26
-#: src/platforms/platform-register.vala:364
+#: src/platforms/platform-register.vala:365
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -167,18 +167,18 @@ msgstr "SG-1000"
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:27
-#: src/platforms/platform-register.vala:380
+#: src/platforms/platform-register.vala:381
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:28
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:5
-#: src/platforms/platform-register.vala:393
+#: src/platforms/platform-register.vala:394
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:29
-#: src/platforms/platform-register.vala:407
+#: src/platforms/platform-register.vala:408
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
@@ -245,7 +245,7 @@ msgstr "_Снимки состояния"
 #: src/display/display-page.blp:307 src/display/display-page.blp:354
 #: src/display/overlay-menu/overlay-menu.blp:67
 msgid "Show Con_trols"
-msgstr "Показывать средства _управления"
+msgstr "Показать средства _управления"
 
 #: src/display/display-page.blp:315 src/display/display-page.blp:362
 msgid "_Screenshot"
@@ -350,21 +350,21 @@ msgstr "Не найдено ядро %s"
 msgid "Game Crashed"
 msgstr "Игра завершила работу аварийно"
 
-#: src/display/display-page.vala:768
+#: src/display/display-page.vala:772
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не удалось загрузить снимок состояния: %s"
 
-#: src/display/display-page.vala:843 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:847 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Приостановлена"
 
-#: src/display/display-page.vala:845 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:849 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "Приостановлено"
 
-#: src/display/display-page.vala:869 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:873 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -372,34 +372,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:910
+#: src/display/display-page.vala:914
 #, c-format
 msgid "Playing %s"
 msgstr "Играем в %s"
 
-#: src/display/display-page.vala:1081
+#: src/display/display-page.vala:1085
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1085
+#: src/display/display-page.vala:1089
 msgid "Click to View Controls"
 msgstr "Нажмите для просмотра средств управления"
 
-#: src/display/display-page.vala:1113
+#: src/display/display-page.vala:1117
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не удалось открыть снимок экрана: %s"
 
-#: src/display/display-page.vala:1121
+#: src/display/display-page.vala:1125
 msgid "Screenshot saved"
 msgstr "Снимок экрана сохранён"
 
-#: src/display/display-page.vala:1122
+#: src/display/display-page.vala:1126
 msgid "Click to open"
 msgstr "Нажмите для открытия"
 
-#: src/display/display-page.vala:1164
+#: src/display/display-page.vala:1168
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не удалось сохранить снимок экрана: %s"
@@ -635,12 +635,10 @@ msgid "R"
 msgstr "R"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:89
-#| msgid "C (Left)"
 msgid "Z (Left)"
 msgstr "Z (левая)"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:90
-#| msgid "C (Right)"
 msgid "Z (Right)"
 msgstr "Z (правая)"
 
@@ -1520,7 +1518,7 @@ msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/platform-register.vala:493
+#: src/platforms/platform-register.vala:494
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1534,6 +1532,7 @@ msgstr "Модель"
 
 #: src/platforms/game-boy/game-boy-properties.blp:29
 #: src/platforms/master-system/master-system-properties.blp:15
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
 msgid "Requires restart"
 msgstr "Требуется перезагрузка"
 
@@ -1724,6 +1723,15 @@ msgstr "Правая кнопка «С»"
 msgid "Z Button"
 msgstr "Кнопка «Z»"
 
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
+#: src/preferences/preferences-dialog.blp:84
+msgid "Performance"
+msgstr "Производительность"
+
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:30
+msgid "Accuracy"
+msgstr "Точная"
+
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:34
 msgid "Controller Pak"
 msgstr "Controller Pak"
@@ -1732,9 +1740,30 @@ msgstr "Controller Pak"
 msgid "Rumble Pak"
 msgstr "Rumble Pak"
 
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:6
+msgid "Emulation Mode"
+msgstr "Режим эмуляции"
+
+#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:24
+msgid "Accurate mode is unavailable on this device"
+msgstr "Режим точной эмуляции недоступен на этом устройстве"
+
 #: src/platforms/nintendo-64/nintendo-64-properties.blp:8
 msgid "Accessories"
 msgstr "Аксессуары"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:141
+msgid "The game is slowing down, consider switching to performance mode"
+msgstr ""
+"Если игра начинает тормозить, попробуйте изменить настройки режима "
+"производительности"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:143
+#: src/preferences/preferences-dialog.blp:5
+#: src/preferences/preferences-dialog.blp:23
+#: src/properties/properties-preferences-page.blp:7
+msgid "Preferences"
+msgstr "Параметры"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:23
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:69
@@ -2131,17 +2160,17 @@ msgid "nes"
 msgstr "nes"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: src/platforms/platform-register.vala:441
+#: src/platforms/platform-register.vala:442
 msgid "Sega 32X"
 msgstr "Sega 32X"
 
 #. translators: known as "Mega-CD" in most of the world
-#: src/platforms/platform-register.vala:452
+#: src/platforms/platform-register.vala:453
 msgid "Sega CD"
 msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
-#: src/platforms/platform-register.vala:467
+#: src/platforms/platform-register.vala:468
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
@@ -2276,12 +2305,6 @@ msgstr "Извлечение резервной копии прошивки"
 msgid "Auto"
 msgstr "Автоматически"
 
-#: src/preferences/preferences-dialog.blp:5
-#: src/preferences/preferences-dialog.blp:23
-#: src/properties/properties-preferences-page.blp:7
-msgid "Preferences"
-msgstr "Параметры"
-
 #: src/preferences/preferences-dialog.blp:44
 msgid "General"
 msgstr "Общее"
@@ -2408,6 +2431,12 @@ msgstr "Тактильный обратный отзыв"
 #: src/preferences/preferences-input-page.vala:18
 msgid "Connected"
 msgstr "Подключено"
+
+#: src/preferences/preferences-performance-page.blp:10
+msgid "Only change these preferences if games slow down otherwise"
+msgstr ""
+"Изменяйте эти настройки только в том случае, если игры начинают "
+"притормаживать"
 
 #: src/preferences/preferences-video-page.blp:20
 msgid "Console"
@@ -2948,6 +2977,9 @@ msgstr "Не удалось добавить игру: %s"
 msgid "Game Added"
 msgstr "Игра добавлена"
 
+#~ msgid "Fast"
+#~ msgstr "Быстрая"
+
 #~ msgid "Color Correction "
 #~ msgstr "Цветокоррекция "
 
@@ -3122,9 +3154,6 @@ msgstr "Игра добавлена"
 
 #~ msgid "Simulate a CRT screen for TV consoles"
 #~ msgstr "Имитировать ЭЛТ-экран для ТВ-консолей"
-
-#~ msgid "Accurate"
-#~ msgstr "Точность"
 
 #~ msgid "XBox"
 #~ msgstr "XBox"
