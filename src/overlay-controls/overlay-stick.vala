@@ -8,13 +8,19 @@ public class Highscore.OverlayStick : OverlayControl {
 
     public signal void stick_moved (double x, double y);
 
+    private enum State {
+        IDLE,
+        ACTIVE,
+        SNAPPED;
+    }
+
     private double drag_x;
     private double drag_y;
 
     private double initial_x;
     private double initial_y;
 
-    private bool was_active;
+    private State last_state;
     private bool is_octagon;
 
     public OverlayStick (Rsvg.Handle handle, OverlayDescription.ControlData desc, string suffix) {
@@ -29,7 +35,7 @@ public class Highscore.OverlayStick : OverlayControl {
         add_css_class ("stick");
     }
 
-    private bool get_stick_coords (out double x, out double y) {
+    private State get_stick_coords (out double x, out double y) {
         x = (drag_x - initial_x);
         y = (drag_y - initial_y);
 
@@ -37,8 +43,10 @@ public class Highscore.OverlayStick : OverlayControl {
 
         if (distance < DEADZONE) {
             x = y = 0;
-            return false;
+            return IDLE;
         }
+
+        State state = ACTIVE;
 
         double angle = Math.atan2 (y, x);
 
@@ -54,11 +62,15 @@ public class Highscore.OverlayStick : OverlayControl {
 
             // Snap the angle to the closest vertex
             if (distance >= RADIUS) {
-                if (remainder < SNAP_DISTANCE)
+                if (remainder < SNAP_DISTANCE) {
                     remainder = 0;
+                    state = SNAPPED;
+                }
 
-                if (remainder > Math.PI / 4.0 - SNAP_DISTANCE)
+                if (remainder > Math.PI / 4.0 - SNAP_DISTANCE) {
                     remainder = Math.PI / 4.0;
+                    state = SNAPPED;
+                }
             }
 
             // Now constrain the stick to the octagon edges. This is a fairly
@@ -105,7 +117,7 @@ public class Highscore.OverlayStick : OverlayControl {
         x = Math.cos (angle) * distance;
         y = Math.sin (angle) * distance;
 
-        return true;
+        return state;
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
@@ -145,15 +157,18 @@ public class Highscore.OverlayStick : OverlayControl {
     private void notify_moved () {
         double x, y;
 
-        bool active = get_stick_coords (out x, out y);
+        var state = get_stick_coords (out x, out y);
 
         stick_moved (x / RADIUS, y / RADIUS);
         queue_draw ();
 
-        if (active != was_active) {
-            was_active = active;
+        if (state != last_state) {
+            if ((state == ACTIVE && last_state == IDLE) || state == SNAPPED)
+                haptic_feedback.begin (true);
+            else if (state == IDLE)
+                haptic_feedback.begin (false);
 
-            haptic_feedback.begin (active);
+            last_state = state;
         }
     }
 }
