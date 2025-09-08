@@ -1,10 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.OverlayStick : OverlayControl {
-    private const double MAX_DISTANCE = 1.0 / 4.0;
+    private const double RADIUS = 1.0 / 4.0;
     private const double DEADZONE = 0.05;
 
-    private const double SNAP_DISTANCE = Math.PI / 18.0;
+    private const double SNAP_DISTANCE = Math.PI / 24.0;
 
     public signal void stick_moved (double x, double y);
 
@@ -42,24 +42,65 @@ public class Highscore.OverlayStick : OverlayControl {
 
         double angle = Math.atan2 (y, x);
 
-        if (is_nintendo_64 && distance >= MAX_DISTANCE) {
+        if (is_nintendo_64) {
             if (angle < 0)
                 angle += Math.PI * 2.0;
 
+            // First, constrain the angle to the [0; π/4] range - the octagon
+            // is symmetrical.
             double remainder = Math.fmod (angle, Math.PI / 4.0);
 
             angle -= remainder;
 
-            if (remainder < SNAP_DISTANCE)
-                remainder = 0;
+            // Snap the angle to the closest vertex
+            if (distance >= RADIUS) {
+                if (remainder < SNAP_DISTANCE)
+                    remainder = 0;
 
-            if (remainder > Math.PI / 4.0 - SNAP_DISTANCE)
-                remainder = Math.PI / 4.0;
+                if (remainder > Math.PI / 4.0 - SNAP_DISTANCE)
+                    remainder = Math.PI / 4.0;
+            }
+
+            // Now constrain the stick to the octagon edges. This is a fairly
+            // simple middle school geometry problem, but who ever remembers
+            // that? Certainly not me, so I'll document it in way more detail
+            // than needed.
+
+            // Essentially we want to cast a beam from the octagon center at
+            // our angle, and find the intersection with the octagon sides.
+
+            // First, we need to adjust the angle. The angle is constrained to
+            // the [0; π/4] range, and we have 2 vertices: at 0 and π/4 angles.
+            // We want the farthest one. So - split our area in the middle and
+            // use the second half, since everything is symmetrical.
+            double a = double.max (remainder, Math.PI / 4.0 - remainder);
+
+            // Our octagon is regular, so we can easily calculate its side
+            // length (S) from its radius (R): that's just R×√(2-√2). And, the
+            // distance distance from our intersection to that vertex is just
+            // S×a/(π/4) (s).
+
+            // Now, we form a triangle with the edges at:
+            // - the center (C)
+            // - the vertex at angle 0 (V)
+            // - intersection of our beam and the octagon side (I)
+            // We know the ∠C and ∠V; that would be `a` and 3π/8 (135°, split in
+            // half) respectively. We also know the side opposite C - that's s,
+            // and we need to find the side opposite V (d). So:
+            // s / sin(a) = d / sin(3π/8)
+            // d = s / sin(a) × sin(3π/8)
+            // d = S × a/(π/4) / sin(a) × sin(3π/8)
+            // d = R × √(2-√2) × a / (π/4) / sin(a) × sin(3π/8)
+            // d = R × a / sin(a) × (√(2-√2) / (π/4) × sin(3π/8))
+            // The √(2-√2) / (π/4) × sin(3π/8) part is constant, so we can
+            // precompute it (as Vala can't do compile-time sin() and sqrt()).
+            double max_distance = RADIUS * a / Math.sin (a) * 0.900316316;
+            distance = double.min (distance, max_distance);
 
             angle += remainder;
+        } else {
+            distance = double.min (distance, RADIUS);
         }
-
-        distance = double.min (distance, MAX_DISTANCE);
 
         x = Math.cos (angle) * distance;
         y = Math.sin (angle) * distance;
@@ -106,7 +147,7 @@ public class Highscore.OverlayStick : OverlayControl {
 
         bool active = get_stick_coords (out x, out y);
 
-        stick_moved (x / MAX_DISTANCE, y / MAX_DISTANCE);
+        stick_moved (x / RADIUS, y / RADIUS);
         queue_draw ();
 
         if (active != was_active) {
