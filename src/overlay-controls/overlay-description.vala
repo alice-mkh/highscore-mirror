@@ -10,6 +10,7 @@ public errordomain Highscore.OverlayError {
     INVALID_INSET,
     INVALID_CONTROL_TYPE,
     INVALID_HITBOX,
+    INVALID_KEY,
     DUPLICATE_LAYOUT_NAME,
 }
 
@@ -368,6 +369,11 @@ public class Highscore.OverlayDescription : Object {
         }
 
         if (keyfile.has_group (control_group_name)) {
+            if (keyfile.has_key (control_group_name, "ID")) {
+                ret.id = keyfile.get_string (control_group_name, "ID");
+                has_id = true;
+            }
+
             if (keyfile.has_key (control_group_name, "Type")) {
                 var type_str = keyfile.get_string (control_group_name, "Type").strip ();
                 var type = Control.ControlType.from_string (type_str);
@@ -381,8 +387,19 @@ public class Highscore.OverlayDescription : Object {
                 ret.type = type;
                 has_type = true;
             }
+        }
 
+        if (!has_id)
+            ret.id = ret.element;
+
+        if (!has_type)
+            ret.type = guess_control_type (ret.id);
+
+        if (keyfile.has_group (control_group_name)) {
             if (keyfile.has_key (control_group_name, "Hitbox")) {
+                if (ret.type != BUTTON)
+                    throw new OverlayError.INVALID_KEY ("Hitbox can only specified for buttons");
+
                 var hitbox = keyfile.get_string (control_group_name, "Hitbox").strip ();
 
                 if (hitbox == "rect")
@@ -399,18 +416,7 @@ public class Highscore.OverlayDescription : Object {
                 ret.appearance = keyfile.get_string (control_group_name, "Appearance");
             else
                 ret.appearance = null;
-
-            if (keyfile.has_key (control_group_name, "ID")) {
-                ret.id = keyfile.get_string (control_group_name, "ID");
-                has_id = true;
-            }
         }
-
-        if (!has_id)
-            ret.id = ret.element;
-
-        if (!has_type)
-            ret.type = guess_control_type (ret.id);
 
         return ret;
     }
