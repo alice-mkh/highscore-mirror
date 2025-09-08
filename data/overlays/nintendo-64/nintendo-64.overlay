@@ -24,7 +24,7 @@ Hitbox=round
 Hitbox=round
 
 [Control stick]
-Behavior=nintendo-64
+Behavior=octagon
 
 
 # Phones (Landscape, e.g. 720x360)

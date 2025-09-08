@@ -15,7 +15,7 @@ public class Highscore.OverlayStick : OverlayControl {
     private double initial_y;
 
     private bool was_active;
-    private bool is_nintendo_64;
+    private bool is_octagon;
 
     public OverlayStick (Rsvg.Handle handle, OverlayDescription.ControlData desc, string suffix) {
         Object (handle: handle, desc: desc, suffix: suffix);
@@ -24,7 +24,7 @@ public class Highscore.OverlayStick : OverlayControl {
     construct {
         grab_on_press = true;
 
-        is_nintendo_64 = desc.behavior == "nintendo-64";
+        is_octagon = desc.behavior == "octagon";
 
         add_css_class ("stick");
     }
@@ -42,7 +42,7 @@ public class Highscore.OverlayStick : OverlayControl {
 
         double angle = Math.atan2 (y, x);
 
-        if (is_nintendo_64) {
+        if (is_octagon) {
             if (angle < 0)
                 angle += Math.PI * 2.0;
 
