@@ -17,7 +17,7 @@ public class Highscore.StickHandler : ControlHandler {
     private Gee.HashSet<Gamepad.Button>? pressed_buttons;
     private HashTable<Gamepad.Button, InputDirection> button_directions;
     private TriggerData? triggers[Gamepad.N_TRIGGERS];
-    private StickData sticks[Gamepad.N_STICKS];
+    private StickData? sticks[Gamepad.N_STICKS];
     private bool touch_active[InputDirection.N_DIRECTIONS];
     private GenericSet<string>? touch_up;
     private GenericSet<string>? touch_down;
@@ -94,6 +94,8 @@ public class Highscore.StickHandler : ControlHandler {
 
     public override bool add_stick (Gamepad.Stick stick, InputDirection? direction, string? qualifier) {
         assert (direction == null);
+
+        sticks[stick] = {};
 
         return true;
     }
@@ -174,7 +176,10 @@ public class Highscore.StickHandler : ControlHandler {
     }
 
     public override void stick_moved (Gamepad.Stick stick, double x, double y) {
-        sticks[stick] = { x, y };
+        assert (sticks[stick] != null);
+
+        sticks[stick].x = x;
+        sticks[stick].y = y;
 
         notify_control ();
     }
@@ -305,23 +310,32 @@ public class Highscore.StickHandler : ControlHandler {
             y += direction.get_y () * pressure;
         }
 
+        length = Math.sqrt (x * x + y * y);
+        if (length > 1) {
+            x /= length;
+            y /= length;
+        }
+
+        double n_sticks = 0;
+
         for (int i = 0; i < Gamepad.N_STICKS; i++) {
-            x += sticks[i].x;
-            y += sticks[i].y;
+            if (sticks[i] != null) {
+                x += sticks[i].x;
+                y += sticks[i].y;
+                n_sticks++;
+            }
         }
 
         if (touch_sticks != null) {
             foreach (var stick_data in touch_sticks.get_values ()) {
                 x += stick_data.x;
                 y += stick_data.y;
+                n_sticks++;
             }
         }
 
-        length = Math.sqrt (x * x + y * y);
-        if (length > 1) {
-            x /= length;
-            y /= length;
-        }
+        x /= n_sticks;
+        y /= n_sticks;
 
         stick.moved (runner, player, x, y);
     }
