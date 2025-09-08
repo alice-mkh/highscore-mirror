@@ -4,6 +4,8 @@ public class Highscore.OverlayStick : OverlayControl {
     private const double MAX_DISTANCE = 1.0 / 4.0;
     private const double DEADZONE = 0.05;
 
+    private const double SNAP_DISTANCE = Math.PI / 18.0;
+
     public signal void stick_moved (double x, double y);
 
     private double drag_x;
@@ -13,6 +15,7 @@ public class Highscore.OverlayStick : OverlayControl {
     private double initial_y;
 
     private bool was_active;
+    private bool is_nintendo_64;
 
     public OverlayStick (Rsvg.Handle handle, OverlayDescription.ControlData desc, string suffix) {
         Object (handle: handle, desc: desc, suffix: suffix);
@@ -20,6 +23,8 @@ public class Highscore.OverlayStick : OverlayControl {
 
     construct {
         grab_on_press = true;
+
+        is_nintendo_64 = desc.behavior == "nintendo-64";
 
         add_css_class ("stick");
     }
@@ -35,9 +40,26 @@ public class Highscore.OverlayStick : OverlayControl {
             return false;
         }
 
-        distance = double.min (distance, MAX_DISTANCE);
-
         double angle = Math.atan2 (y, x);
+
+        if (is_nintendo_64 && distance >= MAX_DISTANCE) {
+            if (angle < 0)
+                angle += Math.PI * 2.0;
+
+            double remainder = Math.fmod (angle, Math.PI / 4.0);
+
+            angle -= remainder;
+
+            if (remainder < SNAP_DISTANCE)
+                remainder = 0;
+
+            if (remainder > Math.PI / 4.0 - SNAP_DISTANCE)
+                remainder = Math.PI / 4.0;
+
+            angle += remainder;
+        }
+
+        distance = double.min (distance, MAX_DISTANCE);
 
         x = Math.cos (angle) * distance;
         y = Math.sin (angle) * distance;

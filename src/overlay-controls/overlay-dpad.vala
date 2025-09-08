@@ -15,6 +15,8 @@ public class Highscore.OverlayDpad : OverlayControl {
 
     private bool active_directions[InputDirection.N_DIRECTIONS];
 
+    private bool is_thumbstick;
+
     public OverlayDpad (Rsvg.Handle handle, OverlayDescription.ControlData desc, string suffix) {
         Object (handle: handle, desc: desc, suffix: suffix);
     }
@@ -37,6 +39,8 @@ public class Highscore.OverlayDpad : OverlayControl {
         ) {
             easing = EASE_OUT,
         };
+
+        is_thumbstick = desc.behavior == "thumbstick";
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
@@ -45,7 +49,7 @@ public class Highscore.OverlayDpad : OverlayControl {
         int w = get_width ();
         int h = get_height ();
 
-        if (desc.behavior == "thumbstick") {
+        if (is_thumbstick) {
             float distance = float.max (x.abs (), y.abs ());
             float angle = Math.atan2f (y, x);
 

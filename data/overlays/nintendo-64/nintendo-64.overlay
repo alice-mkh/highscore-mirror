@@ -23,6 +23,8 @@ Hitbox=round
 [Control start]
 Hitbox=round
 
+[Control stick]
+Behavior=nintendo-64
 
 
 # Phones (Landscape, e.g. 720x360)
