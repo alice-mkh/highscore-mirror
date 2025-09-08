@@ -56,7 +56,7 @@ public class Highscore.OverlayDescription : Object {
         string element;
         Control.ControlType type;
         HitboxType hitbox;
-        string? appearance;
+        string? behavior;
         string id;
     }
 
@@ -373,10 +373,10 @@ public class Highscore.OverlayDescription : Object {
                 ret.hitbox = RECT;
             }
 
-            if (keyfile.has_key (control_group_name, "Appearance"))
-                ret.appearance = keyfile.get_string (control_group_name, "Appearance");
+            if (keyfile.has_key (control_group_name, "Behavior"))
+                ret.behavior = keyfile.get_string (control_group_name, "Behavior");
             else
-                ret.appearance = null;
+                ret.behavior = null;
         }
 
         return ret;

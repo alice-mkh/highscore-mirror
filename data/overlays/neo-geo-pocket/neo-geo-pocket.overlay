@@ -3,7 +3,7 @@ Name=Neo Geo Pocket
 Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
 
 [Control joystick]
-Appearance=thumbstick
+Behavior=thumbstick
 
 [Control a]
 Hitbox=round

@@ -45,7 +45,7 @@ public class Highscore.OverlayDpad : OverlayControl {
         int w = get_width ();
         int h = get_height ();
 
-        if (desc.appearance == "thumbstick") {
+        if (desc.behavior == "thumbstick") {
             float distance = float.max (x.abs (), y.abs ());
             float angle = Math.atan2f (y, x);
 
