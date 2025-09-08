@@ -1,9 +1,11 @@
 .transparent overlay-control {
-  filter: opacity(50%) drop-shadow(0 1px 3px rgb(0 0 0 / var(--dim-opacity)));
+  filter: opacity(var(--dim-opacity))
+          drop-shadow(0 1px 3px rgb(0 0 0 / var(--dim-opacity)));
 }
 
 .transparent overlay-decoration {
-  filter: opacity(25%) drop-shadow(0 1px 3px rgb(0 0 0 / var(--dim-opacity)));
+  filter: opacity(calc(var(--dim-opacity) * 0.55))
+          drop-shadow(0 1px 3px rgb(0 0 0 / var(--dim-opacity)));
 }
 
 overlay-control.round,
