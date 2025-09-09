@@ -49,6 +49,7 @@ public class Highscore.OverlayStick : OverlayControl {
         State state = ACTIVE;
 
         double angle = Math.atan2 (y, x);
+        double max_distance;
 
         if (is_octagon) {
             if (angle < 0)
@@ -57,8 +58,6 @@ public class Highscore.OverlayStick : OverlayControl {
             // First, constrain the angle to the [0; π/4] range - the octagon
             // is symmetrical.
             double remainder = Math.fmod (angle, Math.PI / 4.0);
-
-            angle -= remainder;
 
             // Snap the angle to the closest vertex
             if (distance >= RADIUS) {
@@ -106,13 +105,13 @@ public class Highscore.OverlayStick : OverlayControl {
             // d = R × a / sin(a) × (√(2-√2) / (π/4) × sin(3π/8))
             // The √(2-√2) / (π/4) × sin(3π/8) part is constant, so we can
             // precompute it (as Vala can't do compile-time sin() and sqrt()).
-            double max_distance = RADIUS * a / Math.sin (a) * 0.900316316;
-            distance = double.min (distance, max_distance);
-
-            angle += remainder;
+            max_distance = RADIUS * a / Math.sin (a) * 0.900316316;
         } else {
-            distance = double.min (distance, RADIUS);
+            max_distance = RADIUS;
         }
+
+        distance = (distance - DEADZONE) / (1 - DEADZONE);
+        distance = distance.clamp (0.0, max_distance);
 
         x = Math.cos (angle) * distance;
         y = Math.sin (angle) * distance;
