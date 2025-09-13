@@ -4,10 +4,18 @@ void hs_main() {}
 
 #else // FRAGMENT
 
-uniform mat4 u_colorMatrix;
+uniform vec3 u_leftColor;
+uniform vec3 u_rightColor;
 
 vec4 hs_main(vec2 uv) {
-  return u_colorMatrix * texture(u_source, uv);
+  mat4 colorMatrix = mat4(
+    u_leftColor, 0.0,
+    0.0,  0.0,  0.0,  0.0,
+    u_rightColor, 0.0,
+    0.0,  0.0,  0.0,  1.0
+  );
+
+  return colorMatrix * texture(u_source, uv);
 }
 
 #endif

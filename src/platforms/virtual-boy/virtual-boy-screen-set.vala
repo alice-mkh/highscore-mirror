@@ -46,53 +46,36 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     public override void setup_filter (GLShader shader, int screen_id) {
-        var matrix = get_color_matrix (screen_id);
+        Graphene.Vec3 left = {}, right = {};
 
-        shader.set_uniform_matrix ("u_colorMatrix", matrix);
-    }
+        Graphene.Vec3 base_color = {};
+        base_color.init (
+            1, gray_colors ? 1 : 0, gray_colors ? 1 : 0
+        );
 
-    private Graphene.Matrix get_color_matrix (int screen_id) {
-        Graphene.Matrix matrix = {};
-
-        float r = 1;
-        float g = gray_colors ? 1 : 0;
-        float b = gray_colors ? 1 : 0;
-
-        float r1 = 0, g1 = 0, b1 = 0, r2 = 0, g2 = 0, b2 = 0;
         if (stereo_mode == LEFT_ONLY) {
-            r1 = r;
-            g1 = g;
-            b1 = b;
+            left = base_color;
+            right = Graphene.Vec3.zero ();
         } else if (stereo_mode == RIGHT_ONLY) {
-            r2 = r;
-            g2 = g;
-            b2 = b;
+            left = Graphene.Vec3.zero ();
+            right = base_color;
         } else if (stereo_mode == RED_BLUE) {
-            r1 = 1;
-            b2 = 1;
+            left.init (1, 0, 0);
+            right.init (0, 0, 1);
         } else if (stereo_mode == RED_CYAN) {
-            r1 = 1;
-            g2 = 1;
-            b2 = 1;
+            left.init (1, 0, 0);
+            right.init (0, 1, 1);
        } else {
             if (screen_id == ScreenSet.RIGHT_ID) {
-                r2 = r;
-                g2 = g;
-                b2 = b;
+                left = Graphene.Vec3.zero ();
+                right = base_color;
             } else {
-                r1 = r;
-                g1 = g;
-                b1 = b;
+                left = base_color;
+                right = Graphene.Vec3.zero ();
             }
         }
 
-        matrix.init_from_float ({
-            r1, g1, b1, 0,
-            0,  0,  0,  0,
-            r2, g2, b2, 0,
-            0,  0,  0,  1,
-        });
-
-        return matrix;
+        shader.set_uniform_vec3 ("u_leftColor", left);
+        shader.set_uniform_vec3 ("u_rightColor", right);
     }
 }
