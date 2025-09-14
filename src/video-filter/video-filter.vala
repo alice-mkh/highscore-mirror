@@ -144,7 +144,9 @@ public class Highscore.VideoFilter : Object {
             } else {
                 if (desc.vertex != null) {
                     try {
-                        data.vertex = description.read_file (desc.vertex);
+                        var file = description.get_file (desc.vertex);
+
+                        data.vertex = GLUtils.preprocess_glsl (file);
                     } catch (Error e) {
                         critical (
                             "Failed to read vertex shader %s: %s",
@@ -159,7 +161,9 @@ public class Highscore.VideoFilter : Object {
 
                 if (desc.fragment != null) {
                     try {
-                        data.fragment = description.read_file (desc.fragment);
+                        var file = description.get_file (desc.fragment);
+
+                        data.fragment = GLUtils.preprocess_glsl (file);
                     } catch (Error e) {
                         critical (
                             "Failed to read fragment shader %s: %s",

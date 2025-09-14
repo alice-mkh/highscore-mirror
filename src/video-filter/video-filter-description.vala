@@ -1115,14 +1115,18 @@ public class Highscore.VideoFilterDescription : Object {
         return ret;
     }
 
+    public File get_file (string file_path) {
+        return File.new_build_filename (dir.peek_path (), file_path);
+    }
+
     public Gdk.Texture read_texture (string file_path) throws Error {
-        var file = File.new_build_filename (dir.peek_path (), file_path);
+        var file = get_file (file_path);
 
         return Gdk.Texture.from_file (file);
     }
 
     public string read_file (string file_path) throws Error {
-        var file = File.new_build_filename (dir.peek_path (), file_path);
+        var file = get_file (file_path);
 
         uint8[] contents;
         file.load_contents (null, out contents, null);
@@ -1131,7 +1135,7 @@ public class Highscore.VideoFilterDescription : Object {
     }
 
     private void ensure_file (string file_path) throws VideoFilterError {
-        var file = File.new_build_filename (dir.peek_path (), file_path);
+        var file = get_file (file_path);
 
         if (!file.query_exists ()) {
             throw new VideoFilterError.INVALID_FILE (

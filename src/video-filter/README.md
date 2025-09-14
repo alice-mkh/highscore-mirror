@@ -196,6 +196,15 @@ Default=composite
 Values=composite;svideo;component;
 ```
 
+# Preprocessor
+
+In addition to standard directives like `#define`, `#include` is supported. It's
+used as follows:
+
+```glsl
+#include "relative_path.inc"
+```
+
 # Uniforms
 
 These uniforms are always available both from the vertex and fragment shader.

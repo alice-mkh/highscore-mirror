@@ -3,6 +3,7 @@
 using GL;
 
 public errordomain Highscore.GLShaderError {
+    PREPROCESSOR_FAILURE,
     COMPILE_FAILURE,
     LINKING_FAILURE,
 }

@@ -17,4 +17,59 @@ namespace Highscore.GLUtils {
 
         glActiveTexture (CONSTANTS[i]);
     }
+
+    private string read_file (File file) throws Error {
+        uint8[] contents;
+        file.load_contents (null, out contents, null);
+
+        return (string) contents;
+    }
+
+    public void preprocess_glsl_file (File file, GenericArray<string> result) throws Error {
+        var source = read_file (file);
+        var lines = source.split ("\n");
+
+        for (int i = 0; i < lines.length; i++) {
+            var orig = lines[i];
+            var line = lines[i].chug ();
+
+            if (line.has_prefix ("#")) {
+                var directive = line.substring (1).strip ();
+                var parts = directive.split (" ", 2);
+
+                if (parts[0] != "include") {
+                    result.add (orig);
+                    continue;
+                }
+
+                var filename = parts[1].strip ();
+                if (!filename.has_prefix ("\"") || !filename.has_suffix ("\"")) {
+                    throw new GLShaderError.PREPROCESSOR_FAILURE (
+                        "Malformed include: %s", line
+                    );
+                }
+
+                filename = filename.substring (1, filename.length - 2);
+
+                var dir = file.get_parent ();
+                var included_file = File.new_build_filename (dir.peek_path (), filename);
+
+                result.add (@"// Start include: $filename");
+                preprocess_glsl_file (included_file, result);
+                result.add (@"// End include: $filename");
+
+                continue;
+            }
+
+            result.add (orig);
+        }
+    }
+
+    public string preprocess_glsl (File file) throws Error {
+        var result = new GenericArray<string> ();
+
+        preprocess_glsl_file (file, result);
+
+        return string.joinv("\n", result.data);
+    }
 }
