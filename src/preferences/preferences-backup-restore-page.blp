@@ -20,7 +20,7 @@ template $HighscorePreferencesBackupRestorePage: $HighscorePreferencesPage {
 
         Adw.ButtonRow {
           title: _("Restore Snapshot Backup");
-          start-icon-name: "list-add-symbolic";
+          start-icon-name: "backup-restore-symbolic";
           activated => $restore_snapshots_clicked_cb();
         }
       }
@@ -38,7 +38,7 @@ template $HighscorePreferencesBackupRestorePage: $HighscorePreferencesPage {
 
         Adw.ButtonRow {
           title: _("Restore Firmware Backup");
-          start-icon-name: "list-add-symbolic";
+          start-icon-name: "backup-restore-symbolic";
           activated => $restore_firmware_clicked_cb();
         }
       }
