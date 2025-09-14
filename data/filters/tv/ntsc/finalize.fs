@@ -1,33 +1,10 @@
-uniform int SignalType;
+#include "defs.inc"
+
 uniform float Brightness;
 uniform float Contrast;
 uniform float Saturation;
 
-#define SIGNAL_COMPOSITE 0
-#define SIGNAL_SVIDEO 1
-#define SIGNAL_RGB 2
-
-#define PI 3.14159265
-
-const mat3 yiq2rgb_mat = mat3(
-  1.0, 0.956, 0.6210,
-  1.0, -0.2720, -0.6474,
-  1.0, -1.1060, 1.7046
-);
-
-vec3 yiq2rgb(vec3 yiq) {
-  return yiq * yiq2rgb_mat;
-}
-
-vec3 rotate_hue(vec3 yuv, float angle) {
-  mat3 rotate_mat = mat3(
-    1.0,  0.0,        0.0,
-    0.0, -sin(angle), cos(angle),
-    0.0,  cos(angle), sin(angle)
-  );
-
-  return yuv * rotate_mat;
-}
+#include "yuv.inc"
 
 vec4 hs_main() {
   vec3 rgb;

@@ -6,11 +6,7 @@
 // Filtering functions are based on Blargg's NTSC filter, originally licensed as
 // LGPL-2.1-or-later
 
-uniform int SignalType;
-
-#define SIGNAL_COMPOSITE 0
-#define SIGNAL_SVIDEO 1
-#define SIGNAL_RGB 2
+#include "defs.inc"
 
 #define KERNEL_SIZE 16
 

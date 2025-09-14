@@ -6,19 +6,14 @@
 // Filtering functions are based on Blargg's NTSC filter, originally licensed as
 // LGPL-2.1-or-later
 
-uniform int SignalType;
-uniform float Sharpness;
+#include "defs.inc"
 
-#define SIGNAL_COMPOSITE 0
-#define SIGNAL_SVIDEO 1
-#define SIGNAL_RGB 2
+uniform float Sharpness;
 
 #define KERNEL_SIZE 16
 #define LUMA_CUTOFF 0.2
 
 out float lumaFilter[KERNEL_SIZE + 1];
-
-#define PI 3.14159265
 
 float blackman(int i) {
   float x = 2.0 * PI * float(i) / float(KERNEL_SIZE * 2);

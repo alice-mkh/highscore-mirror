@@ -1,11 +1,11 @@
-uniform int SignalType;
+// NTSC-Adaptive
+// based on Themaister's NTSC shader
+
+// Heavily modified to improve accuracy and add PAL support
+
+#include "defs.inc"
+
 uniform float Tint;
-
-#define SIGNAL_COMPOSITE 0
-#define SIGNAL_SVIDEO 1
-#define SIGNAL_RGB 2
-
-#define PI 3.14159265
 
 in vec2 originalTexCoord;
 

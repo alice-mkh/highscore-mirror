@@ -3,33 +3,8 @@
 
 // Heavily modified to improve accuracy and add PAL support
 
-uniform int SignalType;
-
-#define SIGNAL_COMPOSITE 0
-#define SIGNAL_SVIDEO 1
-#define SIGNAL_RGB 2
-
-#define PI 3.14159265
-
-const mat3 yiq_mat = mat3(
-  0.2989,  0.5870,  0.1140,
-  0.5959, -0.2744, -0.3216,
-  0.2115, -0.5229,  0.3114
-);
-
-vec3 rgb2yiq(vec3 rgb) {
-  return rgb * yiq_mat;
-}
-
-vec3 rotate_hue(vec3 yuv, float angle) {
-  mat3 rotate_mat = mat3(
-    1.0,  0.0,        0.0,
-    0.0, -sin(angle), cos(angle),
-    0.0,  cos(angle), sin(angle)
-  );
-
-  return yuv * rotate_mat;
-}
+#include "defs.inc"
+#include "yuv.inc"
 
 vec3 get_rgb(vec2 uv) {
   vec3 rgb = texture(u_source, uv).rgb;

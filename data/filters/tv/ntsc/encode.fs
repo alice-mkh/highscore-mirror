@@ -3,13 +3,10 @@
 
 // Heavily modified to improve accuracy and add PAL support
 
-uniform int SignalType;
+#include "defs.inc"
+
 uniform float Brightness;
 uniform float Saturation;
-
-#define SIGNAL_COMPOSITE 0
-#define SIGNAL_SVIDEO 1
-#define SIGNAL_RGB 2
 
 in vec2 originalTexCoord;
 

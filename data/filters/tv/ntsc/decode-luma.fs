@@ -3,11 +3,7 @@
 
 // Heavily modified to improve accuracy and add PAL support
 
-uniform int SignalType;
-
-#define SIGNAL_COMPOSITE 0
-#define SIGNAL_SVIDEO 1
-#define SIGNAL_RGB 2
+#include "defs.inc"
 
 #define KERNEL_SIZE 16
 
