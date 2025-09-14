@@ -7,7 +7,10 @@ template $HighscorePreferencesPerformancePage: $HighscorePreferencesPage {
     Adw.HeaderBar {}
 
     content: Adw.PreferencesPage contents {
-      description: _("Only change these preferences if games slow down otherwise");
+      banner: Adw.Banner {
+        title: _("Change these preferences if games slow down otherwise");
+        revealed: true;
+      };
     };
   };
 }
