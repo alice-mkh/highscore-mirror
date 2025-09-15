@@ -20,10 +20,7 @@ vec4 hs_main() {
     yuv.x = yuv.x * contrast + brightness;
     yuv.yz *= Saturation;
 
-    if (u_region == REGION_PAL)
-      yuv = rotate_hue(yuv, 33.0 * PI / 180.0);
-
-    rgb = yiq2rgb(yuv);
+    rgb = yuv2rgb(yuv);
   }
 
   rgb = clamp(rgb, 0.0, 1.0);

@@ -33,15 +33,6 @@ vec3 get_rgb(vec2 uv) {
   return rgb;
 }
 
-vec3 get_yuv(vec2 uv) {
-  vec3 yuv = rgb2yiq(get_rgb(uv));
-
-  if (u_region == REGION_PAL)
-    yuv = rotate_hue(yuv, 33.0 * PI / 180.0);
-
-  return yuv;
-}
-
 vec4 hs_main() {
   if (SignalType == SIGNAL_RGB) {
     vec3 rgb = get_rgb(v_texCoord);
@@ -56,7 +47,7 @@ vec4 hs_main() {
     return vec4(rgb, 0.0);
   }
 
-  vec3 col = get_yuv(v_texCoord);
+  vec3 col = rgb2yuv(get_rgb(v_texCoord));
 
   // Atari 7800's 320 mode is weird and it still outputs 160 pixels, but can
   // toggle luma in the middle. If one half of the pixel is black, we still need
@@ -65,8 +56,8 @@ vec4 hs_main() {
     float column1 = floor(v_texCoord.x * u_sourceSize.x / 2.0) * 2.0 + 0.5;
     float column2 = column1 + 1.0;
 
-    vec3 col1 = get_yuv(vec2(column1 * u_sourceSize.z, v_texCoord.y));
-    vec3 col2 = get_yuv(vec2(column2 * u_sourceSize.z, v_texCoord.y));
+    vec3 col1 = rgb2yuv(get_rgb(vec2(column1 * u_sourceSize.z, v_texCoord.y)));
+    vec3 col2 = rgb2yuv(get_rgb(vec2(column2 * u_sourceSize.z, v_texCoord.y)));
 
     bool has_luma1 = col1.x > 0.05;
     bool has_luma2 = col2.x > 0.05;
