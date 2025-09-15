@@ -9,18 +9,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-09-07 01:37+0000\n"
-"PO-Revision-Date: 2025-09-07 13:48+0200\n"
+"POT-Creation-Date: 2025-09-15 01:54+0000\n"
+"PO-Revision-Date: 2025-09-15 08:21+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
-"n%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
+"%100==4 ? 3 : 0);\n"
 "X-Poedit-SourceCharset: utf-8\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 2.2.1\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
@@ -2434,8 +2434,8 @@ msgstr "Haptična odzivnost"
 msgid "Connected"
 msgstr "Povezano"
 
-#: src/preferences/preferences-performance-page.blp:10
-msgid "Only change these preferences if games slow down otherwise"
+#: src/preferences/preferences-performance-page.blp:11
+msgid "Change these preferences if games slow down otherwise"
 msgstr "Te nastavitve spremenite le, če igre delujejo upočasnjeno"
 
 #: src/preferences/preferences-video-page.blp:20
