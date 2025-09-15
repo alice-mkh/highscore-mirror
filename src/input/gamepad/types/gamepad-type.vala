@@ -80,11 +80,19 @@ public abstract class Highscore.GamepadType : Object {
             button_icons[button] = @"gamepad-button-$icon_name-symbolic";
     }
 
-    protected void add_sega_button (GamepadLayoutSega.Button button, string name, string? icon_name = null) {
+    protected void add_sega_button (
+        GamepadLayoutSega.Button button,
+        string name,
+        string? icon_name = null
+    ) {
         add_button (button.get_button (), name, icon_name);
     }
 
-    protected void add_nintendo_64_button (GamepadLayoutNintendo64.Button button, string name, string? icon_name = null) {
+    protected void add_nintendo_64_button (
+        GamepadLayoutNintendo64.Button button,
+        string name,
+        string? icon_name = null
+    ) {
         add_button (button.get_button (), name, icon_name);
     }
 

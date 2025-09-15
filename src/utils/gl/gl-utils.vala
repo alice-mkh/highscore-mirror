@@ -70,6 +70,6 @@ namespace Highscore.GLUtils {
 
         preprocess_glsl_file (file, result);
 
-        return string.joinv("\n", result.data);
+        return string.joinv ("\n", result.data);
     }
 }
