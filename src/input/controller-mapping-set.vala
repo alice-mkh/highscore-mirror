@@ -32,7 +32,9 @@ public class Highscore.ControllerMappingSet : Object {
         );
 
         try {
-            load_from_file (file);
+            if (file.query_exists ())
+                load_from_file (file);
+
             loaded_defaults = true;
         } catch (Error e) {
             error ("Invalid default mapping %s: %s", name, e.message);
