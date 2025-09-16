@@ -131,6 +131,7 @@ Name=Finalize
 Height=100%
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
+Uniform Quilez=false
 
 [Pass 8]
 Width=100%
