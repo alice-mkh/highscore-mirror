@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-09-07 11:50+0000\n"
-"PO-Revision-Date: 2025-09-07 19:27+0300\n"
+"POT-Creation-Date: 2025-09-16 13:00+0000\n"
+"PO-Revision-Date: 2025-09-16 17:06+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -472,16 +472,16 @@ msgstr "Немає"
 msgid "Auto (%s)"
 msgstr "Авто (%s)"
 
-#: src/input/controller-mapping-set.vala:122
+#: src/input/controller-mapping-set.vala:124
 #: src/input/gamepad/gamepad-mapping-preview.vala:549
 msgid "C Buttons"
 msgstr "Кнопки C"
 
-#: src/input/controller-mapping-set.vala:125
+#: src/input/controller-mapping-set.vala:127
 msgid "Control Pad and L"
 msgstr "Контрольний пульт і L"
 
-#: src/input/controller-mapping-set.vala:128
+#: src/input/controller-mapping-set.vala:130
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:117
 #: src/input/gamepad/types/gamepad-type-sony.vala:51
 #: src/input/gamepad/types/gamepad-type-stadia.vala:33
@@ -494,7 +494,7 @@ msgstr "Контрольний пульт і L"
 msgid "Right Stick"
 msgstr "Правий стік"
 
-#: src/input/controller-mapping-set.vala:131
+#: src/input/controller-mapping-set.vala:133
 #: src/input/gamepad/types/gamepad-type-sony.vala:24
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:8
 #: src/input/gamepad/types/gamepad-type-xbox.vala:34
@@ -1737,7 +1737,6 @@ msgid "Performance"
 msgstr "Швидкодія"
 
 #: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:30
-#| msgid "Accurate"
 msgid "Accuracy"
 msgstr "Точність"
 
@@ -2439,9 +2438,10 @@ msgstr "Сенсорний зворотний відгук"
 msgid "Connected"
 msgstr "З'єднано"
 
-#: src/preferences/preferences-performance-page.blp:10
-msgid "Only change these preferences if games slow down otherwise"
-msgstr "Змінюйте ці налаштування, лише якщо ігри уповільнюються"
+#: src/preferences/preferences-performance-page.blp:11
+#| msgid "Only change these preferences if games slow down otherwise"
+msgid "Change these preferences if games slow down otherwise"
+msgstr "Змінюйте ці налаштування, якщо ігри уповільнюються"
 
 #: src/preferences/preferences-video-page.blp:20
 msgid "Console"
