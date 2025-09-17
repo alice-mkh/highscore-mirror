@@ -31,7 +31,7 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
 
   if (u_platform == PLATFORM_ATARI_2600) {
     px_per_cycle = 1.0;
-    chroma_phase = -PI / 2.0;
+    chroma_phase = 0.0;
   }
 
   else if (u_platform == PLATFORM_ATARI_7800) {
