@@ -119,12 +119,14 @@ namespace Highscore.KeyboardUtils {
                 break;
         }
 
-        return Gtk.accelerator_get_label_with_keycode (
+        var label = Gtk.accelerator_get_label_with_keycode (
             Gdk.Display.get_default (),
             keyval,
             keycode,
             0
         );
+
+        return Markup.escape_text (label);
     }
 
     public uint parse_keycode (string name) throws KeyError {
