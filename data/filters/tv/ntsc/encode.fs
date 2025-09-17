@@ -18,11 +18,11 @@ vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
 
 bool reduceArtifacting() {
   return u_platform == PLATFORM_ATARI_7800 ||
-         u_platform == PLATFORM_SUPER_NES ||
          u_platform == PLATFORM_MEGA_DRIVE ||
          u_platform == PLATFORM_MEGA_DRIVE_32X ||
          u_platform == PLATFORM_PC_ENGINE ||
-         u_platform == PLATFORM_SEGA_SATURN;
+         u_platform == PLATFORM_SEGA_SATURN ||
+         u_platform == PLATFORM_SUPER_NES;
 }
 
 vec4 hs_main() {
