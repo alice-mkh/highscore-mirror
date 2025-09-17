@@ -67,6 +67,7 @@ highscore_sources = [
   'input/keyboard/keyboard-mapping-preview.vala',
   'input/keyboard/keyboard-utils.vala',
   'input/keyboard/keycap-display.vala',
+  'input/keyboard/linux-keycodes.vala',
   'input/keyboard/platform-keyboard-mapping.vala',
 
   'input/button-control.vala',

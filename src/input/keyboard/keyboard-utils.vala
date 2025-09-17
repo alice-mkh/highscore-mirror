@@ -2,6 +2,7 @@
 
 public errordomain Highscore.KeyError {
     INVALID_KEY,
+    UNKNOWN_KEY,
 }
 
 namespace Highscore.KeyboardUtils {
@@ -16,14 +17,16 @@ namespace Highscore.KeyboardUtils {
     }
 
     public string get_key_name (uint keycode) {
-        uint keyval = keycode_to_keyval (keycode);
+        uint keyval;
 
-        return Gtk.accelerator_name_with_keycode (
-            Gdk.Display.get_default (),
-            keyval,
-            keycode,
-            0
-        );
+        try {
+            keyval = LinuxKeycodes.get_keyval (keycode);
+        } catch (Error e) {
+            warning (e.message);
+            keyval = 0;
+        }
+
+        return Gtk.accelerator_name (keyval, 0);
     }
 
     private string get_modifier_label (uint keyval) {
@@ -136,14 +139,6 @@ namespace Highscore.KeyboardUtils {
 
         keyval = Gdk.keyval_to_lower (keyval);
 
-        var display = Gdk.Display.get_default ();
-        Gdk.KeymapKey[] keys;
-
-        display.map_keyval (keyval, out keys);
-
-        if (keys.length == 0)
-            throw new KeyError.INVALID_KEY ("Invalid key: “%s”", name);
-
-        return keys[0].keycode - 8;
+        return LinuxKeycodes.get_keycode (keyval);
     }
 }
