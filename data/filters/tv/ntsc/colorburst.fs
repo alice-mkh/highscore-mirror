@@ -146,16 +146,11 @@ vec4 hs_main() {
   else
     vPhase = 0.0;
 
+  if (u_region == REGION_NTSC)
+    phaseDec += Tint * PI / 180.0;
+
   vec2 encodeChromaMod = vec2(cos(phase), sin(phase + vPhase));
-  vec2 decodeChromaMod;
-
-  if (u_region == REGION_NTSC) {
-    float tint = Tint * PI / 180.0;
-
-    decodeChromaMod = vec2(cos(phaseDec + tint), sin(phaseDec + vPhase + tint));
-  } else {
-    decodeChromaMod = vec2(cos(phaseDec), sin(phaseDec + vPhase));
-  }
+  vec2 decodeChromaMod = vec2(cos(phaseDec), sin(phaseDec + vPhase));
 
   return vec4(encodeChromaMod, decodeChromaMod);
 }
