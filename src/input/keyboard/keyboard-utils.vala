@@ -6,27 +6,12 @@ public errordomain Highscore.KeyError {
 }
 
 namespace Highscore.KeyboardUtils {
-    private uint keycode_to_keyval (uint keycode) {
-        uint keyval;
-
-        bool ret = Gdk.Display.get_default ().translate_key (
-            keycode + 8, 0, 0, out keyval, null, null, null
-        );
-
-        return ret ? keyval : 0;
-    }
-
-    public string get_key_name (uint keycode) {
-        uint keyval;
-
+    public uint get_layout_independent_keyval (uint keycode) {
         try {
-            keyval = LinuxKeycodes.get_keyval (keycode);
+            return LinuxKeycodes.get_keyval (keycode - 8);
         } catch (Error e) {
-            warning (e.message);
-            keyval = 0;
+            return 0;
         }
-
-        return Gtk.accelerator_name (keyval, 0);
     }
 
     private string get_modifier_label (uint keyval) {
@@ -85,9 +70,7 @@ namespace Highscore.KeyboardUtils {
         return "%s <small><b>%s</b></small>".printf (label, subscript);
     }
 
-    public string get_key_label (uint keycode) {
-        uint keyval = keycode_to_keyval (keycode);
-
+    public string get_key_label (uint keyval) {
         switch (keyval) {
             case Gdk.Key.Shift_L:
             case Gdk.Key.Shift_R:
@@ -122,23 +105,16 @@ namespace Highscore.KeyboardUtils {
                 break;
         }
 
-        var label = Gtk.accelerator_get_label_with_keycode (
-            Gdk.Display.get_default (),
-            keyval,
-            keycode,
-            0
-        );
+        var label = Gtk.accelerator_get_label (keyval, 0);
 
         return Markup.escape_text (label);
     }
 
-    public uint parse_keycode (string name) throws KeyError {
+    public uint parse_keyval (string name) throws KeyError {
         var keyval = Gdk.keyval_from_name (name);
         if (keyval == Gdk.Key.VoidSymbol)
             throw new KeyError.INVALID_KEY ("Invalid key: “%s”", name);
 
-        keyval = Gdk.keyval_to_lower (keyval);
-
-        return LinuxKeycodes.get_keycode (keyval);
+        return Gdk.keyval_to_lower (keyval);
     }
 }

@@ -113,13 +113,21 @@ public class Highscore.GameView : Adw.Bin {
             if (runner == null)
                 return Gdk.EVENT_PROPAGATE;
 
-            return runner.key_pressed ((int) keycode - 8);
+            keyval = KeyboardUtils.get_layout_independent_keyval (keycode);
+            if (keyval == 0)
+                return Gdk.EVENT_PROPAGATE;
+
+            return runner.key_pressed (keyval);
         });
         controller.key_released.connect ((keyval, keycode, state) => {
             if (runner == null)
                 return;
 
-            runner.key_released ((int) keycode - 8);
+            keyval = KeyboardUtils.get_layout_independent_keyval (keycode);
+            if (keyval == 0)
+                return;
+
+            runner.key_released (keyval);
         });
         add_controller (controller);
 

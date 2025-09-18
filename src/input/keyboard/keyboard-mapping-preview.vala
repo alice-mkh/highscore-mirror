@@ -141,7 +141,7 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     }
 
     private void add_control_with_qualifier (Control control, string? qualifier, PlatformKeyboardMapping mapping) {
-        int keycode = mapping.get_key_for_control (control.id, qualifier);
+        uint keyval = mapping.get_key_for_control (control.id, qualifier);
         string control_name;
 
         if (qualifier == null)
@@ -151,7 +151,8 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
 
         var box = new Gtk.Box (HORIZONTAL, 12);
 
-        var keycap = new KeycapDisplay.from_keycode (keycode);
+        var key = Gtk.accelerator_name (keyval, 0);
+        var keycap = new KeycapDisplay (key);
 
         var mapping_label = new IconLabel (control_name);
         mapping_label.add_css_class ("numeric");

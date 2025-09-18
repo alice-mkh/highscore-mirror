@@ -12,7 +12,7 @@ public class Highscore.InputHandler : Object {
     public string? touch_overlay_name { get; private set; }
     public bool uses_pointer { get; private set; }
 
-    private Gee.HashSet<int> pressed_keys;
+    private Gee.HashSet<uint> pressed_keys;
 
     private PlatformControls controls;
 
@@ -36,7 +36,7 @@ public class Highscore.InputHandler : Object {
     public InputHandler (Runner runner) {
         Object (runner: runner);
 
-        pressed_keys = new Gee.HashSet<int> ();
+        pressed_keys = new Gee.HashSet<uint> ();
         gamepad_handlers = new HashTable<Gamepad, PlayerHandler> (
             Gamepad.hash, Gamepad.equal
         );
@@ -230,41 +230,41 @@ public class Highscore.InputHandler : Object {
         refresh_player (handler.player);
     }
 
-    public bool key_pressed (int keycode) {
+    public bool key_pressed (uint keyval) {
         /* Prevent key repeat */
-        if (keycode in pressed_keys)
+        if (keyval in pressed_keys)
             return Gdk.EVENT_PROPAGATE;
 
-        pressed_keys.add (keycode);
+        pressed_keys.add (keyval);
 
-        if (running && keycode == Linux.Input.KEY_ESC) {
+        if (running && keyval == Gdk.Key.Escape) {
             home_pressed ();
             return Gdk.EVENT_STOP;
         }
 
         if (running && keyboard_player >= 0) {
             var handler = player_handlers[keyboard_player];
-            return handler.key_pressed (keycode);
+            return handler.key_pressed (keyval);
         }
 
         return Gdk.EVENT_PROPAGATE;
     }
 
-    public void key_released (int keycode) {
+    public void key_released (uint keyval) {
         if (running && keyboard_player >= 0) {
             var handler = player_handlers[keyboard_player];
-            handler.key_released (keycode);
+            handler.key_released (keyval);
         }
 
-        pressed_keys.remove (keycode);
+        pressed_keys.remove (keyval);
     }
 
     public void focus_leave () {
         if (running && keyboard_player >= 0) {
             var handler = player_handlers[keyboard_player];
 
-            foreach (int keycode in pressed_keys)
-                handler.key_released (keycode);
+            foreach (uint keyval in pressed_keys)
+                handler.key_released (keyval);
         }
 
         pressed_keys.clear ();
@@ -294,8 +294,8 @@ public class Highscore.InputHandler : Object {
         handler.drag_end ();
     }
 
-    public bool get_key_pressed (int keycode) {
-        return keycode in pressed_keys;
+    public bool get_key_pressed (uint keyval) {
+        return keyval in pressed_keys;
     }
 
     public void touch_button_pressed (string element) {

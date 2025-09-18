@@ -72,7 +72,7 @@ public class Highscore.PlayerHandler {
     }
 
     private HashTable<Control, ControlHandler> control_handlers;
-    private HashTable<int, ControlHandler> key_handlers;
+    private HashTable<uint, ControlHandler> key_handlers;
     private HashTable<int, ControlHandler> pointer_handlers;
     private HashTable<string, ControlHandler> touch_handlers;
     private LayerData[] layers;
@@ -118,7 +118,7 @@ public class Highscore.PlayerHandler {
         layers[0].active = true;
 
         control_handlers = new HashTable<Control, ControlHandler> (direct_hash, direct_equal);
-        key_handlers = new HashTable<int, ControlHandler> (direct_hash, direct_equal);
+        key_handlers = new HashTable<uint, ControlHandler> (direct_hash, direct_equal);
         pointer_handlers = new HashTable<int, ControlHandler> (direct_hash, direct_equal);
         touch_handlers = new HashTable<string, ControlHandler> (str_hash, str_equal);
 
@@ -217,12 +217,13 @@ public class Highscore.PlayerHandler {
         foreach (var key in mapping.list_key_mappings ()) {
             var parts = key.control.split (":", 2);
 
-            if (key.keycode in key_handlers) {
-                var control1 = key_handlers[key.keycode].get_id ();
+            if (key.keyval in key_handlers) {
+                var control1 = key_handlers[key.keyval].get_id ();
                 var control2 = parts[0];
                 throw new MappingError.DUPLICATE_MAPPING (
-                    "Key %d cannot be mapped to both '%s' and '%s'",
-                    key.keycode, control1, control2
+                    "Key %s (%u) cannot be mapped to both '%s' and '%s'",
+                    Gtk.accelerator_name (key.keyval, 0),
+                    key.keyval, control1, control2
                 );
             }
 
@@ -236,7 +237,7 @@ public class Highscore.PlayerHandler {
             }
 
             var handler = ensure_handler (control);
-            if (!handler.add_key (key.keycode, qualifier)) {
+            if (!handler.add_key (key.keyval, qualifier)) {
                 if (qualifier == null) {
                     throw new MappingError.INVALID_QUALIFIER (
                         "'%s' needs a qualifier", handler.get_id ()
@@ -249,7 +250,7 @@ public class Highscore.PlayerHandler {
                 }
             }
 
-            key_handlers[key.keycode] = handler;
+            key_handlers[key.keyval] = handler;
         }
     }
 
@@ -766,22 +767,22 @@ public class Highscore.PlayerHandler {
             layer.active = true;
     }
 
-    public bool key_pressed (int keycode) {
-        var handler = key_handlers[keycode];
+    public bool key_pressed (uint keyval) {
+        var handler = key_handlers[keyval];
 
         if (handler != null) {
-            handler.key_pressed (keycode);
+            handler.key_pressed (keyval);
             return Gdk.EVENT_STOP;
         }
 
         return Gdk.EVENT_PROPAGATE;
     }
 
-    public void key_released (int keycode) {
-        var handler = key_handlers[keycode];
+    public void key_released (uint keyval) {
+        var handler = key_handlers[keyval];
 
         if (handler != null)
-            handler.key_released (keycode);
+            handler.key_released (keyval);
     }
 
     public bool drag_begin (int screen_id, double x, double y) {
@@ -862,16 +863,16 @@ public class Highscore.PlayerHandler {
         }
 
         if (enable_keyboard) {
-            foreach (int keycode in key_handlers.get_keys ()) {
-                var handler = key_handlers[keycode];
+            foreach (uint keyval in key_handlers.get_keys ()) {
+                var handler = key_handlers[keyval];
 
-                if (!input_handler.get_key_pressed (keycode))
+                if (!input_handler.get_key_pressed (keyval))
                     continue;
 
                 if (active)
-                    handler.key_pressed (keycode);
+                    handler.key_pressed (keyval);
                 else
-                    handler.key_released (keycode);
+                    handler.key_released (keyval);
             }
         }
 

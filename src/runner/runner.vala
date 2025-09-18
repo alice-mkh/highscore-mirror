@@ -553,16 +553,16 @@ public class Highscore.Runner : Object {
         controller_type_changed (player);
     }
 
-    public bool key_pressed (int keycode) {
+    public bool key_pressed (uint keyval) {
         if (running)
-            return input_handler.key_pressed (keycode);
+            return input_handler.key_pressed (keyval);
 
         return false;
     }
 
-    public void key_released (int keycode) {
+    public void key_released (uint keyval) {
         if (running)
-            input_handler.key_released (keycode);
+            input_handler.key_released (keyval);
     }
 
     public void focus_leave () {
