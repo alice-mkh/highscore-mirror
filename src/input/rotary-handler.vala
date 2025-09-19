@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.RotaryHandler : ControlHandler {
-    private Gee.HashSet<uint>? pressed_keys;
-    private HashTable<uint, RotaryDirection> key_directions;
+    private Gee.HashSet<Keyboard.Key>? pressed_keys;
+    private HashTable<Keyboard.Key, RotaryDirection> key_directions;
 
     private struct TriggerData {
         RotaryDirection direction;
@@ -35,17 +35,19 @@ public class Highscore.RotaryHandler : ControlHandler {
         }
     }
 
-    public override bool add_key (uint keyval, string? qualifier) {
+    public override bool add_key (Keyboard.Key key, string? qualifier) {
         var direction = RotaryDirection.from_string (qualifier);
         if (direction == null)
             return false;
 
         if (pressed_keys == null) {
-            pressed_keys = new Gee.HashSet<uint> ();
-            key_directions = new HashTable<uint, RotaryDirection> (direct_hash, direct_equal);
+            pressed_keys = new Gee.HashSet<Keyboard.Key> ();
+            key_directions = new HashTable<Keyboard.Key, RotaryDirection> (
+                direct_hash, direct_equal
+            );
         }
 
-        key_directions[keyval] = direction;
+        key_directions[key] = direction;
         return true;
     }
 
@@ -126,14 +128,14 @@ public class Highscore.RotaryHandler : ControlHandler {
         return false;
     }
 
-    public override void key_pressed (uint keyval) {
-        pressed_keys.add (keyval);
+    public override void key_pressed (Keyboard.Key key) {
+        pressed_keys.add (key);
 
         notify_control ();
     }
 
-    public override void key_released (uint keyval) {
-        pressed_keys.remove (keyval);
+    public override void key_released (Keyboard.Key key) {
+        pressed_keys.remove (key);
 
         notify_control ();
     }

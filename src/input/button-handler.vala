@@ -19,7 +19,7 @@ public class Highscore.ButtonHandler : ControlHandler {
         }
     }
 
-    private Gee.HashSet<uint>? pressed_keys;
+    private Gee.HashSet<Keyboard.Key>? pressed_keys;
     private Gee.HashSet<Gamepad.Button>? pressed_buttons;
     private bool active_triggers[Gamepad.N_TRIGGERS];
     private StickData? sticks[Gamepad.N_STICKS];
@@ -31,12 +31,12 @@ public class Highscore.ButtonHandler : ControlHandler {
         this.control = control;
     }
 
-    public override bool add_key (uint keyval, string? qualifier) {
+    public override bool add_key (Keyboard.Key key, string? qualifier) {
         if (qualifier != null)
             return false;
 
         if (pressed_keys == null)
-            pressed_keys = new Gee.HashSet<uint> ();
+            pressed_keys = new Gee.HashSet<Keyboard.Key> ();
 
         return true;
     }
@@ -87,23 +87,23 @@ public class Highscore.ButtonHandler : ControlHandler {
         return true;
     }
 
-    public override void key_pressed (uint keyval) {
+    public override void key_pressed (Keyboard.Key key) {
         if (pressed_keys == null)
             return;
 
         bool was_active = is_active ();
 
-        pressed_keys.add (keyval);
+        pressed_keys.add (key);
 
         if (!was_active)
             notify_control ();
     }
 
-    public override void key_released (uint keyval) {
+    public override void key_released (Keyboard.Key key) {
         if (pressed_keys == null)
             return;
 
-        pressed_keys.remove (keyval);
+        pressed_keys.remove (key);
 
         if (!is_active ())
             notify_control ();

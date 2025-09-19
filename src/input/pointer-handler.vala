@@ -11,7 +11,7 @@ public class Highscore.PointerHandler : ControlHandler {
         screen_id = -1;
     }
 
-    public override bool add_key (uint keyval, string? qualifier) {
+    public override bool add_key (Keyboard.Key key, string? qualifier) {
         return false;
     }
 
@@ -39,8 +39,8 @@ public class Highscore.PointerHandler : ControlHandler {
         return false;
     }
 
-    public override void key_pressed (uint keyval) {}
-    public override void key_released (uint keyval) {}
+    public override void key_pressed (Keyboard.Key key) {}
+    public override void key_released (Keyboard.Key key) {}
     public override void button_pressed (Gamepad.Button button) {}
     public override void button_released (Gamepad.Button button) {}
     public override void trigger_moved (Gamepad.Trigger trigger, double pressure) {}

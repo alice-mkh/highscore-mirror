@@ -14,11 +14,11 @@ public class Highscore.DpadHandler : ControlHandler {
         bool active_directions[InputDirection.N_DIRECTIONS];
     }
 
-    private Gee.HashSet<uint>? up_keys;
-    private Gee.HashSet<uint>? down_keys;
-    private Gee.HashSet<uint>? left_keys;
-    private Gee.HashSet<uint>? right_keys;
-    private HashTable<uint, InputDirection> key_directions;
+    private Gee.HashSet<Keyboard.Key>? up_keys;
+    private Gee.HashSet<Keyboard.Key>? down_keys;
+    private Gee.HashSet<Keyboard.Key>? left_keys;
+    private Gee.HashSet<Keyboard.Key>? right_keys;
+    private HashTable<Keyboard.Key, InputDirection> key_directions;
 
     private Gee.HashSet<Gamepad.Button>? up_buttons;
     private Gee.HashSet<Gamepad.Button>? down_buttons;
@@ -43,7 +43,7 @@ public class Highscore.DpadHandler : ControlHandler {
         this.control = control;
     }
 
-    private Gee.HashSet<uint>? get_keys_for_direction (InputDirection direction) {
+    private Gee.HashSet<Keyboard.Key>? get_keys_for_direction (InputDirection direction) {
         switch (direction) {
             case UP:
                 return up_keys;
@@ -88,20 +88,22 @@ public class Highscore.DpadHandler : ControlHandler {
         }
     }
 
-    public override bool add_key (uint keyval, string? qualifier) {
+    public override bool add_key (Keyboard.Key key, string? qualifier) {
         var direction = InputDirection.from_string (qualifier);
         if (direction == null)
             return false;
 
         if (up_keys == null) {
-            up_keys = new Gee.HashSet<uint> ();
-            down_keys = new Gee.HashSet<uint> ();
-            left_keys = new Gee.HashSet<uint> ();
-            right_keys = new Gee.HashSet<uint> ();
-            key_directions = new HashTable<uint, InputDirection> (direct_hash, direct_equal);
+            up_keys = new Gee.HashSet<Keyboard.Key> ();
+            down_keys = new Gee.HashSet<Keyboard.Key> ();
+            left_keys = new Gee.HashSet<Keyboard.Key> ();
+            right_keys = new Gee.HashSet<Keyboard.Key> ();
+            key_directions = new HashTable<Keyboard.Key, InputDirection> (
+                direct_hash, direct_equal
+            );
         }
 
-        key_directions[keyval] = direction;
+        key_directions[key] = direction;
         return true;
     }
 
@@ -196,28 +198,28 @@ public class Highscore.DpadHandler : ControlHandler {
         return false;
     }
 
-    public override void key_pressed (uint keyval) {
-        if (!(keyval in key_directions))
+    public override void key_pressed (Keyboard.Key key) {
+        if (!(key in key_directions))
             return;
 
-        var direction = key_directions[keyval];
+        var direction = key_directions[key];
         bool was_active = is_active (direction);
         var keys = get_keys_for_direction (direction);
 
-        keys.add (keyval);
+        keys.add (key);
 
         if (!was_active)
             notify_control ();
     }
 
-    public override void key_released (uint keyval) {
-        if (!(keyval in key_directions))
+    public override void key_released (Keyboard.Key key) {
+        if (!(key in key_directions))
             return;
 
-        var direction = key_directions[keyval];
+        var direction = key_directions[key];
         var keys = get_keys_for_direction (direction);
 
-        keys.remove (keyval);
+        keys.remove (key);
 
         if (!is_active (direction))
             notify_control ();

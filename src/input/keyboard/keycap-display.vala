@@ -1,11 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.KeycapDisplay : Adw.Bin {
-    public string key { get; set; default = ""; }
+    public Keyboard.Key key { get; set; }
 
     private Gtk.Label label;
 
-    public KeycapDisplay (string key) {
+    public KeycapDisplay (Keyboard.Key key) {
         Object (key: key);
     }
 
@@ -19,13 +19,7 @@ public class Highscore.KeycapDisplay : Adw.Bin {
         bin.child = label;
 
         notify["key"].connect (() => {
-            try {
-                uint keyval = KeyboardUtils.parse_keyval (key);
-
-                label.label = KeyboardUtils.get_key_label (keyval);
-            } catch (Error e) {
-                label.label = "";
-            }
+            label.label = KeyboardUtils.get_key_label (key);
         });
     }
 

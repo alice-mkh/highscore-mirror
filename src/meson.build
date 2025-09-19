@@ -64,6 +64,7 @@ highscore_sources = [
   'input/gamepad/platform-gamepad-mapping.vala',
 
   'input/keyboard/keyboard-hint-bar.vala',
+  'input/keyboard/keyboard-key.vala',
   'input/keyboard/keyboard-mapping-preview.vala',
   'input/keyboard/keyboard-utils.vala',
   'input/keyboard/keycap-display.vala',

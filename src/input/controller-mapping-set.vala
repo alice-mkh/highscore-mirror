@@ -111,9 +111,9 @@ public class Highscore.ControllerMappingSet : Object {
 
         foreach (var key in keyfile.get_keys (group)) {
             var control = keyfile.get_string (group, key);
-            uint keyval = KeyboardUtils.parse_keyval (key);
+            var keyboard_key = Keyboard.Key.parse (key);
 
-            mapping.map (keyval, control.strip ());
+            mapping.map (keyboard_key, control.strip ());
         }
 
         return mapping;

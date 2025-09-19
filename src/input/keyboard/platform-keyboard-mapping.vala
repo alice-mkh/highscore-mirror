@@ -2,7 +2,7 @@
 
 public class Highscore.PlatformKeyboardMapping : Object {
     public struct Key {
-        uint keyval;
+        Keyboard.Key key;
         string control;
     }
 
@@ -14,8 +14,8 @@ public class Highscore.PlatformKeyboardMapping : Object {
         control_to_key = new HashTable<string, Key?> (str_hash, str_equal);
     }
 
-    public void map (uint keyval, string control) {
-        Key mapping = { keyval, control };
+    public void map (Keyboard.Key key, string control) {
+        Key mapping = { key, control };
 
         keys += mapping;
         control_to_key[control] = mapping;
@@ -25,15 +25,15 @@ public class Highscore.PlatformKeyboardMapping : Object {
         return keys;
     }
 
-    public uint get_key_for_control (string control, string? qualifier = null) {
+    public Keyboard.Key? get_key_for_control (string control, string? qualifier = null) {
         var qualified_control = control;
 
         if (qualifier != null)
             qualified_control = @"$control:$qualifier";
 
         if (qualified_control in control_to_key)
-            return control_to_key[qualified_control].keyval;
+            return control_to_key[qualified_control].key;
 
-        return 0;
+        return null;
     }
 }
