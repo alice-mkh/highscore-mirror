@@ -90,9 +90,9 @@ public class Highscore.GameView : Adw.Bin {
         display = new GLDisplay (game, secondary);
         bind_property ("runner", display, "runner", SYNC_CREATE);
 
-        var offload = new Gtk.GraphicsOffload (display);
-        // FIXME: offload.black_background = true; once vapi updates
-        offload.@set ("black-background", true, null);
+        var offload = new Gtk.GraphicsOffload (display) {
+            black_background = true
+        };
 
         overlay = new Gtk.Overlay ();
         overlay.child = offload;
