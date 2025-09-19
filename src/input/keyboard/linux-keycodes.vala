@@ -76,7 +76,7 @@ namespace Highscore.LinuxKeycodes {
         keymap[Linux.Input.KEY_P]                = P;
         keymap[Linux.Input.KEY_LEFTBRACE]        = LEFT_BRACKET;
         keymap[Linux.Input.KEY_RIGHTBRACE]       = RIGHT_BRACKET;
-        keymap[Linux.Input.KEY_BACKSLASH]        = BACKSLASH;
+        keymap[Linux.Input.KEY_ENTER]            = ENTER;
 
         // Middle row
         keymap[Linux.Input.KEY_CAPSLOCK]         = CAPS_LOCK;
@@ -91,10 +91,11 @@ namespace Highscore.LinuxKeycodes {
         keymap[Linux.Input.KEY_L]                = L;
         keymap[Linux.Input.KEY_SEMICOLON]        = SEMICOLON;
         keymap[Linux.Input.KEY_APOSTROPHE]       = APOSTROPHE;
-        keymap[Linux.Input.KEY_ENTER]            = ENTER;
+        keymap[Linux.Input.KEY_BACKSLASH]        = BACKSLASH;
 
         // Bottom row
         keymap[Linux.Input.KEY_LEFTSHIFT]        = LEFT_SHIFT;
+        keymap[Linux.Input.KEY_102ND]            = ISO_BACKSLASH;
         keymap[Linux.Input.KEY_Z]                = Z;
         keymap[Linux.Input.KEY_X]                = X;
         keymap[Linux.Input.KEY_C]                = C;

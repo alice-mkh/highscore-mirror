@@ -17,13 +17,14 @@ namespace Highscore.Keyboard {
         GRAVE, @0, @1, @2, @3, @4, @5, @6, @7, @8, @9, MINUS, EQUAL, BACKSPACE,
 
         // Top row
-        TAB, Q, W, E, R, T, Y, U, I, O, P, LEFT_BRACKET, RIGHT_BRACKET, BACKSLASH,
+        TAB, Q, W, E, R, T, Y, U, I, O, P, LEFT_BRACKET, RIGHT_BRACKET, ENTER,
 
         // Middle row
-        CAPS_LOCK, A, S, D, F, G, H, J, K, L, SEMICOLON, APOSTROPHE, ENTER,
+        CAPS_LOCK, A, S, D, F, G, H, J, K, L, SEMICOLON, APOSTROPHE, BACKSLASH,
 
         // Bottom row
-        LEFT_SHIFT, Z, X, C, V, B, N, M, COMMA, PERIOD, SLASH, RIGHT_SHIFT,
+        LEFT_SHIFT, ISO_BACKSLASH,
+        Z, X, C, V, B, N, M, COMMA, PERIOD, SLASH, RIGHT_SHIFT,
 
         // Spacebar row
         LEFT_CTRL, LEFT_SUPER, LEFT_ALT,
@@ -116,16 +117,20 @@ namespace Highscore.Keyboard {
         Gdk.Key.Tab,
         Gdk.Key.q, Gdk.Key.w, Gdk.Key.e, Gdk.Key.r, Gdk.Key.t,
         Gdk.Key.y, Gdk.Key.u, Gdk.Key.i, Gdk.Key.o, Gdk.Key.p,
-        Gdk.Key.bracketleft, Gdk.Key.bracketright, Gdk.Key.backslash,
+        Gdk.Key.bracketleft, Gdk.Key.bracketright, Gdk.Key.Return,
 
         // Middle row
         Gdk.Key.Caps_Lock,
         Gdk.Key.a, Gdk.Key.s, Gdk.Key.d, Gdk.Key.f, Gdk.Key.g,
         Gdk.Key.h, Gdk.Key.j, Gdk.Key.k, Gdk.Key.l,
-        Gdk.Key.semicolon, Gdk.Key.apostrophe, Gdk.Key.Return,
+        Gdk.Key.semicolon, Gdk.Key.apostrophe, Gdk.Key.backslash,
 
         // Bottom row
         Gdk.Key.Shift_L,
+        // Follow the UK ISO layout, but swap the positions of / and #
+        // Their / is on the left and # is where / is for ANSI, but we'll
+        // pretend they are the other way around so that ANSI / stays as is
+        Gdk.Key.numbersign,
         Gdk.Key.z, Gdk.Key.x, Gdk.Key.c, Gdk.Key.v,
         Gdk.Key.b, Gdk.Key.n, Gdk.Key.m,
         Gdk.Key.comma, Gdk.Key.period, Gdk.Key.slash, Gdk.Key.Shift_R,
