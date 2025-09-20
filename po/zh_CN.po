@@ -10,15 +10,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-09-09 02:22+0000\n"
-"PO-Revision-Date: 2025-09-09 11:40+0800\n"
+"POT-Creation-Date: 2025-09-20 02:26+0000\n"
+"PO-Revision-Date: 2025-09-21 07:43+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Gtranslator 48.0\n"
+"X-Generator: Gtranslator 49.0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
@@ -472,16 +472,16 @@ msgstr "无"
 msgid "Auto (%s)"
 msgstr "自动（%s）"
 
-#: src/input/controller-mapping-set.vala:122
+#: src/input/controller-mapping-set.vala:124
 #: src/input/gamepad/gamepad-mapping-preview.vala:549
 msgid "C Buttons"
 msgstr "C 按钮"
 
-#: src/input/controller-mapping-set.vala:125
+#: src/input/controller-mapping-set.vala:127
 msgid "Control Pad and L"
 msgstr "控制柄和 L 键"
 
-#: src/input/controller-mapping-set.vala:128
+#: src/input/controller-mapping-set.vala:130
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:117
 #: src/input/gamepad/types/gamepad-type-sony.vala:51
 #: src/input/gamepad/types/gamepad-type-stadia.vala:33
@@ -494,7 +494,7 @@ msgstr "控制柄和 L 键"
 msgid "Right Stick"
 msgstr "右摇杆"
 
-#: src/input/controller-mapping-set.vala:131
+#: src/input/controller-mapping-set.vala:133
 #: src/input/gamepad/types/gamepad-type-sony.vala:24
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:8
 #: src/input/gamepad/types/gamepad-type-xbox.vala:34
@@ -1012,52 +1012,42 @@ msgstr "点击控制来重新映射它们"
 msgid "Connect the gamepad to remap controls"
 msgstr "连接游戏手柄来重新映射控制"
 
-#: src/input/keyboard/keyboard-utils.vala:35
+#: src/input/keyboard/keyboard-utils.vala:10
 msgctxt "keyboard label"
 msgid "Shift"
 msgstr "Shift"
 
-#: src/input/keyboard/keyboard-utils.vala:39
+#: src/input/keyboard/keyboard-utils.vala:14
 msgctxt "keyboard label"
 msgid "Ctrl"
 msgstr "Ctrl"
 
-#: src/input/keyboard/keyboard-utils.vala:43
+#: src/input/keyboard/keyboard-utils.vala:18
 msgctxt "keyboard label"
 msgid "Alt"
 msgstr "Alt"
 
-#: src/input/keyboard/keyboard-utils.vala:47
-msgctxt "keyboard label"
-msgid "Meta"
-msgstr "Meta"
-
-#: src/input/keyboard/keyboard-utils.vala:51
+#: src/input/keyboard/keyboard-utils.vala:22
 msgctxt "keyboard label"
 msgid "Super"
 msgstr "Super"
 
-#: src/input/keyboard/keyboard-utils.vala:55
-msgctxt "keyboard label"
-msgid "Hyper"
-msgstr "Hyper"
-
-#: src/input/keyboard/keyboard-utils.vala:68
+#: src/input/keyboard/keyboard-utils.vala:33
 msgctxt "keyboard side marker"
 msgid "L"
 msgstr "左"
 
-#: src/input/keyboard/keyboard-utils.vala:76
+#: src/input/keyboard/keyboard-utils.vala:39
 msgctxt "keyboard side marker"
 msgid "R"
 msgstr "右"
 
-#: src/input/keyboard/keyboard-utils.vala:115
+#: src/input/keyboard/keyboard-utils.vala:72
 msgctxt "keyboard label"
 msgid "Page Up"
 msgstr "Page Up"
 
-#: src/input/keyboard/keyboard-utils.vala:117
+#: src/input/keyboard/keyboard-utils.vala:74
 msgctxt "keyboard label"
 msgid "Page Down"
 msgstr "Page Down"
@@ -2413,8 +2403,8 @@ msgstr "触觉反馈"
 msgid "Connected"
 msgstr "已连接"
 
-#: src/preferences/preferences-performance-page.blp:10
-msgid "Only change these preferences if games slow down otherwise"
+#: src/preferences/preferences-performance-page.blp:11
+msgid "Change these preferences if games slow down otherwise"
 msgstr "仅在游戏性能下降时更改这些首选项"
 
 #: src/preferences/preferences-video-page.blp:20
@@ -2956,6 +2946,14 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgctxt "keyboard label"
+#~ msgid "Meta"
+#~ msgstr "Meta"
+
+#~ msgctxt "keyboard label"
+#~ msgid "Hyper"
+#~ msgstr "Hyper"
 
 #~ msgid "Color Correction "
 #~ msgstr "色彩校正"
