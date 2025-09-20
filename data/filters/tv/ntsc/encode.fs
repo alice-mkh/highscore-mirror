@@ -16,20 +16,38 @@ vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
   return texture(tex, uv);
 }
 
-bool reduceArtifacting() {
+vec4 getTexelQuilez(sampler2D tex, vec4 size, vec2 uv) {
+  uv.x = uv.x * size.x + 0.5;
+  float i = floor(uv.x);
+  float f = uv.x - i;
+  uv.x = i + f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  uv.x = (uv.x - 0.5) * size.z;
+
+  return texture(tex, uv);
+}
+
+bool useLinearFilter() {
   return u_platform == PLATFORM_ATARI_7800 ||
          u_platform == PLATFORM_MEGA_DRIVE ||
          u_platform == PLATFORM_MEGA_DRIVE_32X ||
+         u_platform == PLATFORM_SEGA_SATURN;
+}
+
+bool useQuilezFiler() {
+  return useLinearFilter() ||
+         u_platform == PLATFORM_MASTER_SYSTEM ||
          u_platform == PLATFORM_PC_ENGINE ||
-         u_platform == PLATFORM_SEGA_SATURN ||
+         u_platform == PLATFORM_SG1000 ||
          u_platform == PLATFORM_SUPER_NES;
 }
 
 vec4 hs_main() {
   vec3 yuv;
 
-  if (SignalType == SIGNAL_COMPOSITE && reduceArtifacting())
+  if (SignalType == SIGNAL_COMPOSITE && useLinearFilter())
     yuv = texture(u_passOutputYUV, v_texCoord).xyz;
+  else if (SignalType != SIGNAL_RGB && useQuilezFiler())
+    yuv = getTexelQuilez(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
   else
     yuv = getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
 
