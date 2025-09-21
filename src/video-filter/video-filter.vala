@@ -235,7 +235,9 @@ public class Highscore.VideoFilter : Object {
 
             builder.append ("\n\n");
 
-            foreach (var pass_desc in description.get_passes ()) {
+            for (int j = 0; j < i; j++) {
+                var pass_desc = description.get_passes ()[j];
+
                 if (pass_desc.name != null) {
                     builder.append_printf (
                         "uniform sampler2D u_passOutput%s;\n", pass_desc.name
