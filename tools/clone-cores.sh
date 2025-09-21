@@ -16,6 +16,14 @@ if [ ! -d 'bsnes' ]; then
   cd ..
 fi
 
+if [ ! -d 'desmume' ]; then
+  git clone https://github.com/highscore-emu/desmume
+  cd desmume
+  git remote add upstream https://github.com/TASEmulators/desmume
+  git fetch upstream
+  cd ..
+fi
+
 if [ ! -d 'Gearsystem' ]; then
   git clone https://github.com/highscore-emu/Gearsystem
   cd Gearsystem
@@ -34,14 +42,6 @@ fi
 
 if [ ! -d 'mednafen-highscore' ]; then
   git clone https://github.com/highscore-emu/mednafen-highscore
-fi
-
-if [ ! -d 'melonDS' ]; then
-  git clone https://github.com/highscore-emu/melonDS
-  cd desmume
-  git remote add upstream https://github.com/melonDS-emu/melonDS
-  git fetch upstream
-  cd ..
 fi
 
 if [ ! -d 'mgba' ]; then

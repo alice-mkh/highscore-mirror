@@ -23,7 +23,8 @@ sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
     "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" "pkgconfig(flac)" \
     "pkgconfig(vorbisfile)" "pkgconfig(epoxy)" "pkgconfig(libfeedback-0.0)" \
     "pkgconfig(sdl2)" "pkgconfig(libarchive)" "pkgconfig(libzstd)" \
-    desktop-file-utils itstool ducktype yelp blueprint-compiler
+    "pkgconfig(libpcap)" desktop-file-utils itstool ducktype yelp \
+    blueprint-compiler
 ```
 
 Switch to a directory you'll use for the dependencies.
@@ -185,6 +186,18 @@ Cleaning build files:
 rm -rf obj out
 ```
 
+### DeSmuME
+
+Incremental build + install (run from `desmume/src/frontend/highscore` subdir):
+
+```sh
+ninja -C build && sudo ninja -C build install
+```
+
+Note: DeSmuME uses three renderers: OpenGL 3.2, legacy OpenGL and software, used
+depending on what's available on the current system. Make sure to test all of
+them when making changes to the rendering.
+
 ### Gearsystem
 
 Incremental build + install (run from `platforms/highscore` subdir):
@@ -211,22 +224,6 @@ ninja -C build && sudo ninja -C build install
 
 Note: Mednafen does not have an upstream repository. The latest release is
 listed on their website: https://mednafen.github.io/releases/
-
-### melonDS
-
-Incremental build + install (run from the root dir):
-
-```sh
-cmake --build build && sudo cmake --install build
-```
-
-melonDS has 3 renderers: OpenGL, compute OpenGL and software, with software
-renderer being the default. Set the `HIGHSCORE_MELONDS_RENDERER` environment
-variable to `gl` to use GL renderer, or `compute` for compute GL.
-
-Note: Building melonDS needs a lot of RAM. If it fails to build due to running
-out of RAM (e.g. on a phone), edit `build-cores.sh` and remove `--parallel` from
-the `cmake --build . --parallel` line in the melonDS section.
 
 ### mGBA
 
@@ -301,7 +298,7 @@ Incremental build + install (run from `src/os/highscore` subdir):
 ninja -C build && sudo ninja -C build install
 ```
 
-## Extra cores
+## Unstable cores
 
 ### BlastEm
 
@@ -330,18 +327,6 @@ Incremental build + install (run from `highscore` subdir):
 ninja -C build && sudo ninja -C build install
 ```
 
-### DeSmuME
-
-Incremental build + install (run from `desmume/src/frontend/highscore` subdir):
-
-```sh
-ninja -C build && sudo ninja -C build install
-```
-
-Note: DeSmuME uses three renderers: OpenGL 3.2, legacy OpenGL and software, used
-depending on what's available on the current system. Make sure to test all of
-them when making changes to the rendering.
-
 ### Kronos
 
 Incremental build + install (run from `yabause/src/highscore` subdir):
@@ -352,6 +337,23 @@ ninja -C build && sudo ninja -C build install
 
 Note: this port is very barebones and doesn't have input, save or savestate
 support.
+
+### melonDS
+
+Incremental build + install (run from the root dir):
+
+```sh
+cmake --build build && sudo cmake --install build
+```
+
+melonDS has 3 renderers: OpenGL, compute OpenGL and software. Currently, the
+port defaults to OpenGL and falls back to software if it's unavailable.
+
+To switch to the compute renderer, change `USE_COMPUTE` to `1` in
+`src/frontend/highscore/melonds-highscore.cpp`.
+
+Note: while the port is fully functional, it has rendering issues, so we're
+shipping DeSmuME instead: https://gitlab.gnome.org/World/highscore/-/issues/323
 
 # Syncing cores with upstream
 

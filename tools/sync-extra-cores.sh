@@ -26,16 +26,6 @@ git merge master
 cd ..
 echo
 
-echo 'Syncing DeSmuME...'
-cd desmume
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
-
 echo 'Syncing Kronos...'
 cd kronos
 git checkout extui-align
@@ -45,5 +35,14 @@ git checkout highscore
 git merge extui-align
 cd ..
 echo
+
+echo 'Syncing melonDS...'
+cd melonDS
+git checkout master
+git pull upstream master
+git fetch upstream -t
+git checkout highscore
+git merge master
+cd ..
 
 popd

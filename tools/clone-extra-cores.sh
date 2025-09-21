@@ -25,18 +25,18 @@ if [ ! -d 'bsnes-jg' ]; then
   cd ..
 fi
 
-if [ ! -d 'desmume' ]; then
-  git clone https://github.com/highscore-emu/desmume
-  cd desmume
-  git remote add upstream https://github.com/TASEmulators/desmume
-  git fetch upstream
-  cd ..
-fi
-
 if [ ! -d 'Kronos' ]; then
   git clone https://github.com/highscore-emu/Kronos
   cd Kronos
   git remote add upstream https://github.com/FCare/Kronos
+  git fetch upstream
+  cd ..
+fi
+
+if [ ! -d 'melonDS' ]; then
+  git clone https://github.com/highscore-emu/melonDS
+  cd melonDS
+  git remote add upstream https://github.com/melonDS-emu/melonDS
   git fetch upstream
   cd ..
 fi
