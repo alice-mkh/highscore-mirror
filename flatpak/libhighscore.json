@@ -5,7 +5,7 @@
         {
             "type" : "git",
             "url" : "https://gitlab.gnome.org/alicem/libhighscore.git",
-            "branch" : "main"
+            "branch" : "wip/alice/desmume"
         }
     ]
 }
