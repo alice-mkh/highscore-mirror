@@ -106,3 +106,8 @@ game-cover .empty {
 .sidebar-button {
   opacity: .7;
 }
+
+entry.search {
+  border-radius: 999px;
+  padding: 3px 12px;
+}
