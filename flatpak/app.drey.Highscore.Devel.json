@@ -67,6 +67,7 @@
         "cores/desmume.json",
         "cores/gearsystem.json",
         "cores/mednafen.json",
+        "cores/melonds.json",
         "cores/mgba.json",
         "cores/mupen64plus.json",
         "cores/nestopia.json",
