@@ -5,9 +5,6 @@
 
 #include "defs.inc"
 
-uniform float Brightness;
-uniform float Saturation;
-
 in vec2 originalTexCoord;
 
 vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
