@@ -1,4 +1,5 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
+// vala-lint=skip-file
 
 // Partially adapted from MirageFragment
 /*
