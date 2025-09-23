@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PcEngineCd.Platform : Highscore.Platform {
+public class Highscore.PcEngineCd.Platform : PcEngine.Platform {
     public Platform (PcEngine.Platform parent) {
         Object (parent: parent);
     }
