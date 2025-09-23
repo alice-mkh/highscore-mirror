@@ -12,6 +12,7 @@ public class Highscore.SuperGameBoy.RunnerDelegate : GameBoy.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
+        yield base.after_load ();
         yield snes_delegate.after_load ();
     }
 
