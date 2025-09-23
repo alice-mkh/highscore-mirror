@@ -170,4 +170,3 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
         return n_players;
     }
 }
-
