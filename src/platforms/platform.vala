@@ -9,8 +9,6 @@ public abstract class Highscore.Platform : Object {
 
     public VideoFilterCategory filter_categories { get; protected set; default = 0; }
 
-    public Type snapshot_metadata_type { get; protected set; default = Type.NONE; }
-
     public Platform parent { get; protected set; }
     public Platform guest { get; private set; }
 
@@ -84,6 +82,10 @@ public abstract class Highscore.Platform : Object {
         Snapshot? snapshot
     ) requires (runner != null || snapshot != null) {
         return new ScreenSet (mode, game, runner, snapshot);
+    }
+
+    public virtual SnapshotPlatformMetadata? create_snapshot_metadata () {
+        return null;
     }
 
     public ColorCorrectionPreference[] get_color_correction_preferences () {

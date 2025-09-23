@@ -471,7 +471,7 @@ public class Highscore.Runner : Object {
         for (uint i = 0; i < get_max_players (); i++)
             controllers += get_controller_type (i);
 
-        var platform_metadata = SnapshotPlatformMetadata.create (game);
+        var platform_metadata = platform.create_snapshot_metadata ();
         if (platform_metadata != null)
             yield delegate.save_state (platform_metadata);
 

@@ -290,7 +290,7 @@ public class Highscore.Snapshot : Object {
             }
         }
 
-        platform_metadata = SnapshotPlatformMetadata.create (manager.game);
+        platform_metadata = manager.game.platform.create_snapshot_metadata ();
         if (platform_metadata != null)
             platform_metadata.load (keyfile);
     }

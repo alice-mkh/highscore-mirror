@@ -11,8 +11,6 @@ public class Highscore.Atari7800.Platform : Highscore.Platform {
         set_extensions ({ "a78" });
 
         filter_categories = CONSOLE;
-
-        snapshot_metadata_type = typeof (SnapshotMetadata);
     }
 
     public override PlatformControls create_controls () {
@@ -21,5 +19,9 @@ public class Highscore.Atari7800.Platform : Highscore.Platform {
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
         return new RunnerDelegate (runner);
+    }
+
+    public override SnapshotPlatformMetadata? create_snapshot_metadata () {
+        return new SnapshotMetadata ();
     }
 }

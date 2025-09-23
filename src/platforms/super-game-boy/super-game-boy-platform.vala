@@ -13,9 +13,6 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
 
         set_mime_types ({});
         set_extensions ({});
-
-        // Inherit these from Game Boy
-        snapshot_metadata_type = typeof (GameBoy.SnapshotMetadata);
     }
 
     public override Highscore.Platform get_effective_platform (Game game) {
@@ -49,5 +46,9 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         Snapshot? snapshot
     ) requires (runner != null || snapshot != null) {
         return new GameBoy.ScreenSet (mode, game, runner, snapshot);
+    }
+
+    public override SnapshotPlatformMetadata? create_snapshot_metadata () {
+        return new GameBoy.SnapshotMetadata ();
     }
 }

@@ -15,9 +15,6 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
 
         filter_categories = HANDHELD | CONSOLE;
 
-        // Keep in sync with SuperGameBoy.Platform
-        snapshot_metadata_type = typeof (SnapshotMetadata);
-
         add_color_correction_preference (new ColorCorrectionPreference (
             this,
             "color-correction-mode",
@@ -59,5 +56,9 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         Snapshot? snapshot
     ) requires (runner != null || snapshot != null) {
         return new ScreenSet (mode, game, runner, snapshot);
+    }
+
+    public override SnapshotPlatformMetadata? create_snapshot_metadata () {
+        return new SnapshotMetadata ();
     }
 }
