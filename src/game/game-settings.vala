@@ -198,7 +198,7 @@ public class Highscore.GameSettings : Object {
 
         notify["console-video-filter"].connect (update_tv);
 
-        var color_correction_prefs = game.platform.get_color_correction_preferences_sorted ();
+        var color_correction_prefs = game.platform.get_color_correction_preferences ();
 
         foreach (var pref in color_correction_prefs) {
             if (platform_settings == null) {

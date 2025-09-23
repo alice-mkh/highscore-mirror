@@ -88,18 +88,13 @@ public abstract class Highscore.Platform : Object {
         return null;
     }
 
-    public ColorCorrectionPreference[] get_color_correction_preferences () {
-        return color_correction_preferences;
-    }
-
-    public List<ColorCorrectionPreference> get_color_correction_preferences_sorted () {
+    public List<ColorCorrectionPreference> get_color_correction_preferences () {
         var result = new List<ColorCorrectionPreference> ();
 
-        var prefs = get_color_correction_preferences ();
-        if (prefs == null)
+        if (color_correction_preferences == null)
             return result;
 
-        foreach (var pref in prefs)
+        foreach (var pref in color_correction_preferences)
             result.prepend (pref);
 
         result.sort (ColorCorrectionPreference.compare);
