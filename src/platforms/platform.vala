@@ -3,26 +3,26 @@
 public class Highscore.Platform : Object {
     public delegate Platform GetPlatformFunc (Game game);
 
-    public Hs.Platform platform { get; set; }
-    public string id { get; set; }
-    public string name { get; set; }
+    public Hs.Platform platform { get; protected set; }
+    public string id { get; protected set; }
+    public string name { get; protected set; }
 
-    public string icon_name { get; set; }
+    public string icon_name { get; protected set; }
 
-    public VideoFilterCategory filter_categories { get; set; default = 0; }
+    public VideoFilterCategory filter_categories { get; protected set; default = 0; }
 
-    public Type parser_type { get; set; default = Type.NONE; }
-    public Type runner_delegate_type { get; set; default = Type.NONE; }
-    public Type controls_type { get; set; default = Type.NONE; }
-    public Type metadata_type { get; set; default = Type.NONE; }
-    public Type properties_type { get; set; default = Type.NONE; }
-    public Type performance_group_type { get; set; default = Type.NONE; }
-    public Type screen_set_type { get; set; default = Type.NONE; }
-    public Type firmware_list_type { get; set; default = Type.NONE; }
-    public Type snapshot_metadata_type { get; set; default = Type.NONE; }
+    public Type parser_type { get; protected set; default = Type.NONE; }
+    public Type runner_delegate_type { get; protected set; default = Type.NONE; }
+    public Type controls_type { get; protected set; default = Type.NONE; }
+    public Type metadata_type { get; protected set; default = Type.NONE; }
+    public Type properties_type { get; protected set; default = Type.NONE; }
+    public Type performance_group_type { get; protected set; default = Type.NONE; }
+    public Type screen_set_type { get; protected set; default = Type.NONE; }
+    public Type firmware_list_type { get; protected set; default = Type.NONE; }
+    public Type snapshot_metadata_type { get; protected set; default = Type.NONE; }
 
-    public Platform parent { get; set; }
-    public Platform guest { get; set; }
+    public Platform parent { get; protected set; }
+    public Platform guest { get; private set; }
 
     public unowned GetPlatformFunc? get_effective_platform_func;
 
@@ -55,7 +55,7 @@ public class Highscore.Platform : Object {
         return adapter_platforms;
     }
 
-    public void set_get_effective_platform_func (GetPlatformFunc func) {
+    protected void set_get_effective_platform_func (GetPlatformFunc func) {
         get_effective_platform_func = func;
     }
 
@@ -66,7 +66,7 @@ public class Highscore.Platform : Object {
         return game.platform;
     }
 
-    public void add_color_correction_preference (ColorCorrectionPreference pref) {
+    protected void add_color_correction_preference (ColorCorrectionPreference pref) {
         color_correction_preferences += pref;
     }
 
