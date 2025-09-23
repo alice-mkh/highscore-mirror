@@ -9,6 +9,8 @@ public class Highscore.NintendoDs.Metadata : Object, GameMetadata {
         Object (game_code: game_code);
     }
 
+    public Metadata.empty () {}
+
     public float get_screen_gap () {
         return Overrides.get_screen_gap (game_code) / SCREEN_HEIGHT;
     }

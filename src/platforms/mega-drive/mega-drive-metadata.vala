@@ -9,6 +9,8 @@ public class Highscore.MegaDrive.Metadata : Object, GameMetadata {
         Object (serial: serial, devices: devices, requires_32x: requires_32x);
     }
 
+    public Metadata.empty () {}
+
     protected VariantType serialize_type () {
         return new VariantType.tuple ({
             VariantType.BYTESTRING,

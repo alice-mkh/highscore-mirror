@@ -3,7 +3,7 @@
 public class Highscore.PcEngine.Parser : GameParser {
     private string fingerprint;
 
-    public Parser (Platform platform, File file) {
+    public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }
 

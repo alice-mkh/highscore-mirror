@@ -17,7 +17,7 @@ public class Highscore.MegaCd.Parser : GameParser {
     private string[] data_paths;
     private string checksum;
 
-    public Parser (Platform platform, File file) {
+    public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }
 

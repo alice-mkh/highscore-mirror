@@ -19,6 +19,8 @@ public class Highscore.Nintendo64.Metadata : Object, GameMetadata {
         );
     }
 
+    public Metadata.empty () {}
+
     protected VariantType serialize_type () {
         return new VariantType.tuple ({
             VariantType.UINT16,

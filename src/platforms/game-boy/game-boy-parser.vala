@@ -29,7 +29,7 @@ public class Highscore.GameBoy.Parser : GameParser {
     private bool requires_gbc;
     private bool is_nintendo;
 
-    public Parser (Platform platform, File file) {
+    public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }
 

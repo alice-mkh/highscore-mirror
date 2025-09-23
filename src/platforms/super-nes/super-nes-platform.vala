@@ -16,11 +16,14 @@ public class Highscore.SuperNes.Platform : Highscore.Platform {
 
         filter_categories = CONSOLE;
 
-        parser_type = typeof (Parser);
         runner_delegate_type = typeof (RunnerDelegate);
     }
 
     public override PlatformControls create_controls () {
         return new Controls ();
+    }
+
+    public override GameParser create_parser (File file) {
+        return new Parser (this, file);
     }
 }

@@ -7,6 +7,8 @@ public class Highscore.PlayStation.Metadata : Object, GameMetadata {
         Object (disc_id: disc_id);
     }
 
+    public Metadata.empty () {}
+
     protected VariantType serialize_type () {
         return VariantType.STRING;
     }

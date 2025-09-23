@@ -7,7 +7,7 @@ public class Highscore.PlayStation.Parser : GameParser {
     private string disc_id;
     private string checksum;
 
-    public Parser (Platform platform, File file) {
+    public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }
 

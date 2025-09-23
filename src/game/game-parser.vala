@@ -103,23 +103,4 @@ public class Highscore.GameParser : Object {
 
         return new Game (media, platform, uid, title, title, metadata, null, false);
     }
-
-    public static GameParser create (Platform platform, File file) {
-        var type = platform.parser_type;
-
-        if (type == Type.NONE) {
-            var parents = platform.get_parents ();
-            foreach (var parent in parents) {
-                if (parent.parser_type != Type.NONE) {
-                    type = parent.parser_type;
-                    break;
-                }
-            }
-        }
-
-        if (type == Type.NONE)
-            type = typeof (GameParser);
-
-        return Object.new (type, platform: platform, file: file) as GameParser;
-    }
 }

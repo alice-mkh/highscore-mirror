@@ -15,12 +15,18 @@ public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
 
         filter_categories = HANDHELD;
 
-        metadata_type = typeof (Metadata);
-        parser_type = typeof (Parser);
         screen_set_type = typeof (ScreenSet);
     }
 
     public override PlatformControls create_controls () {
         return new Controls ();
+    }
+
+    public override GameMetadata? create_metadata () {
+        return new Metadata.empty ();
+    }
+
+    public override GameParser create_parser (File file) {
+        return new Parser (this, file);
     }
 }

@@ -10,7 +10,7 @@ public class Highscore.WonderSwan.Parser : GameParser {
     private bool color;
     private bool vertical;
 
-    public Parser (Platform platform, File file) {
+    public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }
 

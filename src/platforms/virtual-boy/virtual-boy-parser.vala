@@ -5,7 +5,7 @@ public class Highscore.VirtualBoy.Parser : GameParser {
     private const size_t MAGIC_OFFSET = 0x20C;
     private const uint8[] MAGIC_VALUE = { 0, 0, 0, 0, 0 };
 
-    public Parser (Platform platform, File file) {
+    public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }
 

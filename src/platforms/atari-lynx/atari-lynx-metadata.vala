@@ -7,6 +7,8 @@ public class Highscore.AtariLynx.Metadata : Object, GameMetadata {
         Object (rotation: rotation);
     }
 
+    public Metadata.empty () {}
+
     protected VariantType serialize_type () {
         return VariantType.UINT16;
     }

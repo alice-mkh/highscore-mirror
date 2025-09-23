@@ -17,8 +17,6 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         runner_delegate_type = typeof (RunnerDelegate);
 
         // Inherit these from Game Boy
-        metadata_type = typeof (GameBoy.Metadata);
-        parser_type = typeof (GameBoy.Parser);
         properties_type = typeof (GameBoy.Properties);
         screen_set_type = typeof (GameBoy.ScreenSet);
         snapshot_metadata_type = typeof (GameBoy.SnapshotMetadata);
@@ -30,5 +28,13 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
 
     public override Highscore.FirmwareList? create_firmware_list () {
         return new FirmwareList ();
+    }
+
+    public override GameMetadata? create_metadata () {
+        return new GameBoy.Metadata.empty ();
+    }
+
+    public override GameParser create_parser (File file) {
+        return new GameBoy.Parser (this, file);
     }
 }

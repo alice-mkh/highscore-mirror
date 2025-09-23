@@ -10,6 +10,8 @@ public class Highscore.SegaSaturn.Metadata : Object, GameMetadata {
         Object (product_number: product_number, regions: regions, devices: devices, title: title);
     }
 
+    public Metadata.empty () {}
+
     protected VariantType serialize_type () {
         return new VariantType.tuple ({
             VariantType.BYTESTRING,

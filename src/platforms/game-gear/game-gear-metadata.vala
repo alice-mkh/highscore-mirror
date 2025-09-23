@@ -7,6 +7,8 @@ public class Highscore.GameGear.Metadata : Object, GameMetadata {
         Object (id: id);
     }
 
+    public Metadata.empty () {}
+
     protected VariantType serialize_type () {
         return VariantType.UINT64;
     }

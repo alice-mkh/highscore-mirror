@@ -11,7 +11,7 @@ public class Highscore.MasterSystem.Parser : GameParser {
 
     private uint64 id;
 
-    public Parser (Platform platform, File file) {
+    public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }
 

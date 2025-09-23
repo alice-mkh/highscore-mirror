@@ -67,7 +67,7 @@ private class Highscore.GameLoader : Object {
 
                 foreach (var platform in platforms) {
                     try {
-                        var parser = GameParser.create (platform, file);
+                        var parser = platform.create_parser (file);
 
                         if (parser.parse ()) {
                             if (parser.get_incomplete ()) {

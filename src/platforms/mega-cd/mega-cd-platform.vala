@@ -14,12 +14,14 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
 
         set_mime_types ({ "application/x-cue" });
         set_extensions ({ "bin+cue" });
-
-        parser_type = typeof (Parser);
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {
         return new FirmwareList ();
+    }
+
+    public override GameParser create_parser (File file) {
+        return new Parser (this, file);
     }
 
     public override Highscore.Platform get_effective_platform (Game game) {

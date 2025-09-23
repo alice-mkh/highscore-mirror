@@ -13,8 +13,6 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
 
         filter_categories = CONSOLE;
 
-        metadata_type = typeof (Metadata);
-        parser_type = typeof (Parser);
         properties_type = typeof (Properties);
         runner_delegate_type = typeof (RunnerDelegate);
         snapshot_metadata_type = typeof (SnapshotMetadata);
@@ -22,5 +20,13 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
 
     public override PlatformControls create_controls () {
         return new Controls ();
+    }
+
+    public override GameMetadata? create_metadata () {
+        return new Metadata.empty ();
+    }
+
+    public override GameParser create_parser (File file) {
+        return new Parser (this, file);
     }
 }

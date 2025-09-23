@@ -7,6 +7,8 @@ public class Highscore.NeoGeoPocket.Metadata : Object, GameMetadata {
         Object (color: color);
     }
 
+    public Metadata.empty () {}
+
     protected VariantType serialize_type () {
         return VariantType.BOOLEAN;
     }

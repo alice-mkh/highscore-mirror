@@ -23,6 +23,8 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         );
     }
 
+    public Metadata.empty () {}
+
     public bool is_gba_enhanced () {
         if (!supports_gbc)
             return false;

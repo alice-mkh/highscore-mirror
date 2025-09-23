@@ -21,7 +21,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
     private string devices;
     private string fingerprint;
 
-    public Parser (Platform platform, File file) {
+    public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }
 

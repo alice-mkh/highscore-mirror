@@ -12,8 +12,6 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
 
         filter_categories = CONSOLE;
 
-        metadata_type = typeof (Metadata);
-        parser_type = typeof (Parser);
         properties_type = typeof (Properties);
         runner_delegate_type = typeof (RunnerDelegate);
     }
@@ -24,5 +22,13 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
 
     public override Highscore.FirmwareList? create_firmware_list () {
         return new FirmwareList ();
+    }
+
+    public override GameMetadata? create_metadata () {
+        return new Metadata.empty ();
+    }
+
+    public override GameParser create_parser (File file) {
+        return new Parser (this, file);
     }
 }

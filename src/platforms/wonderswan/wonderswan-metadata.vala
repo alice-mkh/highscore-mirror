@@ -8,6 +8,8 @@ public class Highscore.WonderSwan.Metadata : Object, GameMetadata {
         Object (vertical: vertical, color: color);
     }
 
+    public Metadata.empty () {}
+
     protected VariantType serialize_type () {
         return new VariantType.tuple ({
             VariantType.BOOLEAN,

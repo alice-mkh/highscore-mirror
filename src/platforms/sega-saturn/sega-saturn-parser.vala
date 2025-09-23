@@ -11,7 +11,7 @@ public class Highscore.SegaSaturn.Parser : GameParser {
     private string devices;
     private string title;
 
-    public Parser (Platform platform, File file) {
+    public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }
 

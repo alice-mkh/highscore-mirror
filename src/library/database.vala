@@ -364,7 +364,7 @@ private class Highscore.Database : Object {
         string? str,
         int version
     ) throws DatabaseError {
-        var metadata = GameMetadata.create (platform);
+        var metadata = platform.create_metadata ();
 
         if (metadata != null) {
             int required_version = metadata.get_version ();

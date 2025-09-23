@@ -9,11 +9,9 @@ public abstract class Highscore.Platform : Object {
 
     public VideoFilterCategory filter_categories { get; protected set; default = 0; }
 
-    public Type parser_type { get; protected set; default = Type.NONE; }
-    public Type runner_delegate_type { get; protected set; default = Type.NONE; }
-    public Type metadata_type { get; protected set; default = Type.NONE; }
-    public Type properties_type { get; protected set; default = Type.NONE; }
     public Type performance_group_type { get; protected set; default = Type.NONE; }
+    public Type properties_type { get; protected set; default = Type.NONE; }
+    public Type runner_delegate_type { get; protected set; default = Type.NONE; }
     public Type screen_set_type { get; protected set; default = Type.NONE; }
     public Type snapshot_metadata_type { get; protected set; default = Type.NONE; }
 
@@ -61,6 +59,14 @@ public abstract class Highscore.Platform : Object {
 
     public virtual FirmwareList? create_firmware_list () {
         return null;
+    }
+
+    public virtual GameMetadata? create_metadata () {
+        return null;
+    }
+
+    public virtual GameParser create_parser (File file) {
+        return new GameParser (this, file);
     }
 
     public ColorCorrectionPreference[] get_color_correction_preferences () {

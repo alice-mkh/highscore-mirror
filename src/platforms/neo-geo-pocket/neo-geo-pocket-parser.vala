@@ -8,7 +8,7 @@ public class Highscore.NeoGeoPocket.Parser : GameParser {
 
     private bool color;
 
-    public Parser (Platform platform, File file) {
+    public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }
 

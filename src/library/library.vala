@@ -119,7 +119,7 @@ public class Highscore.Library : Object {
         Media[] media = {};
 
         foreach (var m in game.get_media ()) {
-            var parser = GameParser.create (game.platform, m.file);
+            var parser = game.platform.create_parser (m.file);
 
             if (first_parser == null)
                 first_parser = parser;

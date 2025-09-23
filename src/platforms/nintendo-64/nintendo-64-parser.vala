@@ -14,7 +14,7 @@ public class Highscore.Nintendo64.Parser : GameParser {
     private uint8 players;
     private SupportedPaks paks[4];
 
-    public Parser (Platform platform, File file) {
+    public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }
 
