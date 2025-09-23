@@ -6,6 +6,10 @@ public class Highscore.MasterSystem.Properties : PlatformProperties {
 
     public bool fm_audio { get; set; }
 
+    public Properties (Game game) {
+        Object (game: game);
+    }
+
     construct {
         settings = new GameSettings (game).get_platform ("master-system");
 

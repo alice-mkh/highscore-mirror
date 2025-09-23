@@ -12,8 +12,6 @@ public class Highscore.Nintendo64.Platform : Highscore.Platform {
 
         filter_categories = CONSOLE;
 
-        performance_group_type = typeof (PerformanceGroup);
-        properties_type = typeof (Properties);
         runner_delegate_type = typeof (RunnerDelegate);
     }
 
@@ -27,5 +25,13 @@ public class Highscore.Nintendo64.Platform : Highscore.Platform {
 
     public override GameParser create_parser (File file) {
         return new Parser (this, file);
+    }
+
+    public override PlatformPerformanceGroup? create_performance_group () {
+        return new PerformanceGroup (this);
+    }
+
+    public override PlatformProperties? create_properties (Game game) {
+        return new Properties (game);
     }
 }

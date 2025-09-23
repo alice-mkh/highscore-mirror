@@ -16,7 +16,6 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         filter_categories = HANDHELD | CONSOLE;
 
         // Keep in sync with SuperGameBoy.Platform
-        properties_type = typeof (Properties);
         screen_set_type = typeof (ScreenSet);
         snapshot_metadata_type = typeof (SnapshotMetadata);
         runner_delegate_type = typeof (RunnerDelegate);
@@ -41,6 +40,10 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
 
     public override GameParser create_parser (File file) {
         return new Parser (this, file);
+    }
+
+    public override PlatformProperties? create_properties (Game game) {
+        return new Properties (game);
     }
 
     public override Highscore.Platform get_effective_platform (Game game) {

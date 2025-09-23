@@ -6,6 +6,10 @@ public class Highscore.PcEngine.Properties : PlatformProperties {
 
     public bool six_button_controller { get; set; }
 
+    public Properties (Game game) {
+        Object (game: game);
+    }
+
     construct {
         settings = new GameSettings (game).get_platform ("pc-engine");
 

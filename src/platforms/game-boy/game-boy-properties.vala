@@ -13,6 +13,10 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
     private FirmwareList firmware_list;
 
+    public Properties (Game game) {
+        Object (game: game);
+    }
+
     construct {
         settings = new GameSettings (game).get_platform ("game-boy");
 

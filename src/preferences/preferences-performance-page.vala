@@ -8,7 +8,7 @@ public class Highscore.PreferencesPerformancePage : PreferencesPage {
     construct {
         var platforms = PlatformRegister.get_register ().get_all_platforms ();
         foreach (var platform in platforms) {
-            var group = PlatformPerformanceGroup.create (platform);
+            var group = platform.create_performance_group ();
             if (group == null)
                 continue;
 

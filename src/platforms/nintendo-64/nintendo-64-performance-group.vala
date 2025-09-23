@@ -11,6 +11,10 @@ public class Highscore.Nintendo64.PerformanceGroup : PlatformPerformanceGroup {
 
     private Settings settings;
 
+    public PerformanceGroup (Platform platform) {
+        Object (platform: platform);
+    }
+
     construct {
         settings = platform.get_settings ();
 

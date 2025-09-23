@@ -11,6 +11,10 @@ public class Highscore.PlayStation.Properties : PlatformProperties {
 
     private Settings settings;
 
+    public Properties (Game game) {
+        Object (game: game);
+    }
+
     construct {
         settings = new GameSettings (game).get_platform ("playstation");
 

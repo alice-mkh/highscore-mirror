@@ -12,8 +12,7 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
     }
 
     construct {
-        var platform_props = create_platform_properties ();
-
+        var platform_props = game.platform.create_properties (game);
         if (platform_props != null)
             main_box.append (platform_props);
 
@@ -165,27 +164,5 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
         }
 
         action_set_enabled ("game.remove-custom-cover", false);
-    }
-
-    private PlatformProperties? create_platform_properties () {
-        var platform = game.platform;
-        var type = platform.properties_type;
-
-        if (type == Type.NONE) {
-            var parents = platform.get_parents ();
-            foreach (var parent in parents) {
-                if (parent.properties_type != Type.NONE) {
-                    type = parent.properties_type;
-                    break;
-                }
-            }
-        }
-
-        if (type == Type.NONE)
-            return null;
-
-        return Object.new (
-            type, game: game
-        ) as PlatformProperties;
     }
 }

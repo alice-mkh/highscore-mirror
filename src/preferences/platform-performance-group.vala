@@ -6,13 +6,4 @@ public class Highscore.PlatformPerformanceGroup : Adw.PreferencesGroup {
     construct {
         title = platform.name;
     }
-
-    public static PlatformPerformanceGroup? create (Platform platform) {
-        var type = platform.performance_group_type;
-
-        if (type == Type.NONE)
-            return null;
-
-        return Object.new (type, platform: platform) as PlatformPerformanceGroup;
-    }
 }

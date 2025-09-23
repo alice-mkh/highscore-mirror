@@ -12,6 +12,10 @@ public class Highscore.Nintendo64.Properties : PlatformProperties {
 
     private Settings settings;
 
+    public Properties (Game game) {
+        Object (game: game);
+    }
+
     construct {
         settings = new GameSettings (game).get_platform ("nintendo-64");
 

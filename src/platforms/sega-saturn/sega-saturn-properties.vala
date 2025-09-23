@@ -11,6 +11,10 @@ public class Highscore.SegaSaturn.Properties : PlatformProperties {
 
     private Settings settings;
 
+    public Properties (Game game) {
+        Object (game: game);
+    }
+
     construct {
         settings = new GameSettings (game).get_platform ("sega-saturn");
 

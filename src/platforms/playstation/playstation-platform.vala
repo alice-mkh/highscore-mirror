@@ -12,7 +12,6 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
 
         filter_categories = CONSOLE;
 
-        properties_type = typeof (Properties);
         runner_delegate_type = typeof (RunnerDelegate);
     }
 
@@ -30,5 +29,9 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
 
     public override GameParser create_parser (File file) {
         return new Parser (this, file);
+    }
+
+    public override PlatformProperties? create_properties (Game game) {
+        return new Properties (game);
     }
 }
