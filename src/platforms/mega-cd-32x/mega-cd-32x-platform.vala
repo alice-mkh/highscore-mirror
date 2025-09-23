@@ -12,8 +12,4 @@ public class Highscore.MegaCd32X.Platform : MegaCd.Platform {
         name = _("Sega CD 32X");
         icon_name = "platform-mega-cd-32x-symbolic";
     }
-
-    public override Highscore.Platform get_effective_platform (Game game) {
-        return MegaDrive.Metadata.get_effective_cd_platform (game);
-    }
 }
