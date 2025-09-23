@@ -33,7 +33,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         var platform = PlatformRegister.get_register ().get_platform ("super-game-boy");
         var manager = FirmwareManager.get_instance ();
 
-        firmware_list = manager.get_list_for_platform (platform);
+        firmware_list = manager.list_firmware_for_platform (platform);
 
         firmware_list.changed.connect (update_error);
 

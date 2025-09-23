@@ -13,7 +13,7 @@ public class Highscore.PcEngine.Parser : GameParser {
         var checksum = fingerprint.replace ("pc-engine-", "");
 
         var cd_platform = PlatformRegister.get_register ().get_platform ("pc-engine-cd");
-        var list = FirmwareManager.get_instance ().get_list_for_platform (cd_platform);
+        var list = FirmwareManager.get_instance ().list_firmware_for_platform (cd_platform);
         var syscard = list.get_firmware ("syscard3");
 
         // syscard3.rom is a valid PC Engine rom, but we don't want to

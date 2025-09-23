@@ -44,7 +44,10 @@ public class Highscore.FirmwareManager : Object {
         return instance;
     }
 
-    public FirmwareList? get_list_for_platform (Platform platform, bool include_parent = true) {
+    public FirmwareList? list_firmware_for_platform (
+        Platform platform,
+        bool include_parent = true
+    ) {
         if (platform in platform_to_list)
             return platform_to_list[platform];
 
@@ -63,7 +66,7 @@ public class Highscore.FirmwareManager : Object {
     public Firmware[] list_firmware_for_platform_and_adapters (Platform platform) {
         Firmware[] ret = {};
 
-        var list = get_list_for_platform (platform);
+        var list = list_firmware_for_platform (platform);
         if (list != null) {
             foreach (var firmware in list.list_firmware ())
                 ret += firmware;
@@ -71,7 +74,7 @@ public class Highscore.FirmwareManager : Object {
 
         var adapters = platform.get_adapter_platforms ();
         foreach (var adapter in adapters) {
-            var list2 = get_list_for_platform (adapter);
+            var list2 = list_firmware_for_platform (adapter);
 
             if (list2 != null && list2.platform == adapter.platform) {
                 foreach (var firmware in list2.list_firmware ())

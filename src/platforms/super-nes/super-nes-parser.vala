@@ -13,7 +13,7 @@ public class Highscore.SuperNes.Parser : GameParser {
         var checksum = fingerprint.replace ("snes-", "");
 
         var sgb_platform = PlatformRegister.get_register ().get_platform ("super-game-boy");
-        var list = FirmwareManager.get_instance ().get_list_for_platform (sgb_platform);
+        var list = FirmwareManager.get_instance ().list_firmware_for_platform (sgb_platform);
 
         // Super Game Boy ROMs are valid SNES ROMs, but we should skip them
         if (list.matches (checksum, null))

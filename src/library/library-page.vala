@@ -69,13 +69,13 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
             firmware_lists = {};
 
             var manager = FirmwareManager.get_instance ();
-            var platform_list = manager.get_list_for_platform (platform);
+            var platform_list = manager.list_firmware_for_platform (platform);
 
             if (platform_list != null)
                 firmware_lists += platform_list;
 
             foreach (var adapter in platform.get_adapter_platforms ()) {
-                var adapter_list = manager.get_list_for_platform (adapter);
+                var adapter_list = manager.list_firmware_for_platform (adapter);
                 if (adapter_list != null)
                     firmware_lists += adapter_list;
             }
