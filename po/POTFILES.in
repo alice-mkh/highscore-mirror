@@ -135,7 +135,6 @@ src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp
 src/platforms/wonderswan/wonderswan-controls.vala
 src/platforms/wonderswan/wonderswan-orientation-button.vala
 src/platforms/wonderswan/wonderswan-platform.vala
-src/platforms/platform-register.vala
 src/preferences/preferences-backup-restore-page.blp
 src/preferences/preferences-backup-restore-page.vala
 src/preferences/preferences-controller-row.vala
