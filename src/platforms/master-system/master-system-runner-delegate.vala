@@ -29,7 +29,7 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     private async void reset_fm_audio () throws Error {
-        var settings = new GameSettings (runner.game).get_platform ("master-system");
+        var settings = new GameSettings (runner.game).get_platform (MASTER_SYSTEM);
 
         enable_fm_audio = settings.get_boolean ("fm-audio");
 

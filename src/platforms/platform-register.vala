@@ -8,10 +8,12 @@ private class Highscore.PlatformRegister : Object {
     }
 
     private static PlatformRegister instance;
-    private HashTable<string, Platform> platforms;
+    private HashTable<Hs.Platform, Platform> platforms;
+    private HashTable<string, Platform> platforms_by_id;
 
     private PlatformRegister () {
-        platforms = new HashTable<string, Platform> (str_hash, str_equal);
+        platforms = new HashTable<Hs.Platform, Platform> (direct_hash, direct_equal);
+        platforms_by_id = new HashTable<string, Platform> (str_hash, str_equal);
 
         init_platforms ();
     }
@@ -24,9 +26,11 @@ private class Highscore.PlatformRegister : Object {
     }
 
     public void add_platform (Platform platform) {
-        assert (!platforms.contains (platform.id));
+        assert (!platforms.contains (platform.platform));
+        assert (!platforms_by_id.contains (platform.id));
 
-        platforms[platform.id] = platform;
+        platforms[platform.platform] = platform;
+        platforms_by_id[platform.id] = platform;
     }
 
     public List<Platform> get_all_platforms (ListPlatformsFlags flags = DEFAULT) {
@@ -45,8 +49,12 @@ private class Highscore.PlatformRegister : Object {
         return result;
     }
 
-    public Platform? get_platform (string id) {
-        return platforms[id];
+    public Platform? get_platform (Hs.Platform platform) {
+        return platforms[platform];
+    }
+
+    public Platform? get_platform_by_id (string id) {
+        return platforms_by_id[id];
     }
 
     public List<Platform> list_platforms_for_mime_type (string mime) {

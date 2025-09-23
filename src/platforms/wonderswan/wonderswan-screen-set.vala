@@ -19,7 +19,7 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
             layout_changed (true);
         });
 
-        platform_settings = new GameSettings (game).get_platform ("wonderswan");
+        platform_settings = new GameSettings (game).get_platform (WONDERSWAN);
         platform_settings.bind ("rotated", this, "rotated", GET);
     }
 

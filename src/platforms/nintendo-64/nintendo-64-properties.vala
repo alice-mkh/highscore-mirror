@@ -17,7 +17,7 @@ public class Highscore.Nintendo64.Properties : PlatformProperties {
     }
 
     construct {
-        settings = new GameSettings (game).get_platform ("nintendo-64");
+        settings = new GameSettings (game).get_platform (NINTENDO_64);
 
         var metadata = game.metadata as Metadata;
 

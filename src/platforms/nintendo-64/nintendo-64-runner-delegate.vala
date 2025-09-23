@@ -50,7 +50,7 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
         manager.controller_changed.connect (controller_changed_cb);
 
         settings = runner.game.platform.get_settings ();
-        game_settings = new GameSettings (runner.game).get_platform ("nintendo-64");
+        game_settings = new GameSettings (runner.game).get_platform (NINTENDO_64);
 
         var metadata = runner.game.metadata as Metadata;
 
@@ -170,3 +170,4 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
         return n_players;
     }
 }
+

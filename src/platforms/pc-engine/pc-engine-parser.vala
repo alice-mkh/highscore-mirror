@@ -12,7 +12,7 @@ public class Highscore.PcEngine.Parser : GameParser {
 
         var checksum = fingerprint.replace ("pc-engine-", "");
 
-        var cd_platform = PlatformRegister.get_instance ().get_platform ("pc-engine-cd");
+        var cd_platform = PlatformRegister.get_instance ().get_platform (PC_ENGINE_CD);
         var list = FirmwareManager.get_instance ().list_firmware_for_platform (cd_platform);
         var syscard = list.get_firmware ("syscard3");
 

@@ -185,7 +185,7 @@ public class Highscore.Snapshot : Object {
             var platform_str = keyfile.get_string ("Metadata", "Platform");
             var register = PlatformRegister.get_instance ();
 
-            platform = register.get_platform (platform_str) ?? manager.game.platform;
+            platform = register.get_platform_by_id (platform_str) ?? manager.game.platform;
         } else {
             platform = guess_platform () ?? manager.game.platform;
         }

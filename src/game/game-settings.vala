@@ -203,7 +203,7 @@ public class Highscore.GameSettings : Object {
         foreach (var pref in color_correction_prefs) {
             if (platform_settings == null) {
                 platform_settings = game.platform.get_settings ();
-                platform_game_settings = get_platform (game.platform.id);
+                platform_game_settings = get_platform (game.platform.platform);
             }
 
             register_platform_enum_setting (pref.key);
@@ -284,7 +284,8 @@ public class Highscore.GameSettings : Object {
         return File.new_for_path (save_dir_path);
     }
 
-    public Settings? get_platform (string id) {
+    public Settings? get_platform (Hs.Platform platform) {
+        var id = PlatformRegister.get_instance ().get_platform (platform).id;
         var schema = @"app.drey.Highscore.game.platforms.$id";
 
         return new Settings.with_backend (schema, backend);

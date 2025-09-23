@@ -102,7 +102,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         update_layout (false);
 
         game_settings = new GameSettings (game);
-        settings = game_settings.get_platform ("nintendo-ds");
+        settings = game_settings.get_platform (NINTENDO_DS);
 
         LayoutMode.bind_settings (
             settings, "layout-mode", this, "layout-mode", GET

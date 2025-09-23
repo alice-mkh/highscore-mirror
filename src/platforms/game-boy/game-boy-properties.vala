@@ -18,7 +18,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
     }
 
     construct {
-        settings = new GameSettings (game).get_platform ("game-boy");
+        settings = new GameSettings (game).get_platform (GAME_BOY);
 
         if (settings.get_user_value ("model") == null) {
             var metadata = game.metadata as Metadata;
@@ -30,7 +30,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
         settings.bind ("model", this, "model", DEFAULT);
 
-        var platform = PlatformRegister.get_instance ().get_platform ("super-game-boy");
+        var platform = PlatformRegister.get_instance ().get_platform (SUPER_GAME_BOY);
         var manager = FirmwareManager.get_instance ();
 
         firmware_list = manager.list_firmware_for_platform (platform);
