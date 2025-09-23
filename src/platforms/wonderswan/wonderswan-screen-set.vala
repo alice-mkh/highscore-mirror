@@ -5,6 +5,10 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
 
     private Settings platform_settings;
 
+    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
+        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
+    }
+
     construct {
         notify["rotated"].connect (() => {
             if (rotated)

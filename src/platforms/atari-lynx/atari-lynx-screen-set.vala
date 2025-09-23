@@ -1,6 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.AtariLynx.ScreenSet : Highscore.ScreenSet {
+    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
+        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
+    }
+
     construct {
         var metadata = game.metadata as Metadata;
 

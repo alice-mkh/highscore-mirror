@@ -9,6 +9,10 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
 
     private Settings settings;
 
+    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
+        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
+    }
+
     construct {
         notify["stereo-mode"].connect (() => update_layout ());
         notify["gray-colors"].connect (() => filter_changed ());

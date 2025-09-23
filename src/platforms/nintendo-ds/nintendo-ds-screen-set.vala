@@ -89,6 +89,10 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     private GameSettings game_settings;
     private Settings settings;
 
+    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
+        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
+    }
+
     construct {
         notify["layout-mode"].connect (() => update_layout (true));
         notify["bottom-screen-left"].connect (() => update_layout (true));

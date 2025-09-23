@@ -16,7 +16,6 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         filter_categories = HANDHELD | CONSOLE;
 
         // Keep in sync with SuperGameBoy.Platform
-        screen_set_type = typeof (ScreenSet);
         snapshot_metadata_type = typeof (SnapshotMetadata);
 
         add_color_correction_preference (new ColorCorrectionPreference (
@@ -51,5 +50,14 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
         return new RunnerDelegate (runner);
+    }
+
+    public override Highscore.ScreenSet? create_screen_set (
+        Highscore.ScreenSet.Mode mode,
+        Game game,
+        Runner? runner,
+        Snapshot? snapshot
+    ) requires (runner != null || snapshot != null) {
+        return new ScreenSet (mode, game, runner, snapshot);
     }
 }

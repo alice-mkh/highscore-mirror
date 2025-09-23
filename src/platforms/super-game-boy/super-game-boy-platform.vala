@@ -15,7 +15,6 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         set_extensions ({});
 
         // Inherit these from Game Boy
-        screen_set_type = typeof (GameBoy.ScreenSet);
         snapshot_metadata_type = typeof (GameBoy.SnapshotMetadata);
     }
 
@@ -41,5 +40,14 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
         return new RunnerDelegate (runner);
+    }
+
+    public override Highscore.ScreenSet? create_screen_set (
+        Highscore.ScreenSet.Mode mode,
+        Game game,
+        Runner? runner,
+        Snapshot? snapshot
+    ) requires (runner != null || snapshot != null) {
+        return new GameBoy.ScreenSet (mode, game, runner, snapshot);
     }
 }

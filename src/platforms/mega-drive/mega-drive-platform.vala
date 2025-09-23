@@ -12,8 +12,6 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
         set_extensions ({ "gen", "smd", "sgd" });
 
         filter_categories = CONSOLE;
-
-        screen_set_type = typeof (ScreenSet);
     }
 
     public override PlatformControls create_controls () {
@@ -30,5 +28,14 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
         return new RunnerDelegate (runner);
+    }
+
+    public override Highscore.ScreenSet? create_screen_set (
+        Highscore.ScreenSet.Mode mode,
+        Game game,
+        Runner? runner,
+        Snapshot? snapshot
+    ) requires (runner != null || snapshot != null) {
+        return new ScreenSet (mode, game, runner, snapshot);
     }
 }

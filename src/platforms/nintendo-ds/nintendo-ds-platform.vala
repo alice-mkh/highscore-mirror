@@ -12,8 +12,6 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
 
         filter_categories = HANDHELD;
 
-        screen_set_type = typeof (ScreenSet);
-
         add_color_correction_preference (new ColorCorrectionPreference (
             this,
             "color-correction-mode",
@@ -38,5 +36,14 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
         return new RunnerDelegate (runner);
+    }
+
+    public override Highscore.ScreenSet? create_screen_set (
+        Highscore.ScreenSet.Mode mode,
+        Game game,
+        Runner? runner,
+        Snapshot? snapshot
+    ) requires (runner != null || snapshot != null) {
+        return new ScreenSet (mode, game, runner, snapshot);
     }
 }

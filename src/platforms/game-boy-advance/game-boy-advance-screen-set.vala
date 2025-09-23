@@ -89,6 +89,10 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
     private ColorCorrectionMode color_correction_mode;
     private GameSettings settings;
 
+    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
+        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
+    }
+
     construct {
         settings = new GameSettings (game);
 

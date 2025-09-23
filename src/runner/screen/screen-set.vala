@@ -22,6 +22,10 @@ public class Highscore.ScreenSet : Object {
     public ScreenLayout layout { get; set; }
     public ScreenLayout? secondary_layout { get; set; }
 
+    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
+        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
+    }
+
     construct {
         layout = new SingleLayout (DEFAULT_SCREEN);
     }
@@ -61,23 +65,6 @@ public class Highscore.ScreenSet : Object {
             platform = game.platform;
         }
 
-        var type = platform.screen_set_type;
-
-        if (type == Type.NONE) {
-            var parents = platform.get_parents ();
-            foreach (var parent in parents) {
-                if (parent.screen_set_type != Type.NONE) {
-                    type = parent.screen_set_type;
-                    break;
-                }
-            }
-        }
-
-        if (type == Type.NONE)
-            type = typeof (ScreenSet);
-
-        return Object.new (
-            type, mode: mode, game: game, runner: runner, snapshot: snapshot
-        ) as ScreenSet;
+        return platform.create_screen_set (mode, game, runner, snapshot);
     }
 }

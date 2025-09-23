@@ -91,6 +91,10 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     private GameSettings game_settings;
     private ColorCorrectionMode color_correction_mode;
 
+    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
+        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
+    }
+
     construct {
         notify["model"].connect (() => {
             filter_changed ();

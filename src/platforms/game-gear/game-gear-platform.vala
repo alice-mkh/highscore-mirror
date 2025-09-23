@@ -11,8 +11,6 @@ public class Highscore.GameGear.Platform : Highscore.Platform {
         set_extensions ({ "gg" });
 
         filter_categories = HANDHELD;
-
-        screen_set_type = typeof (ScreenSet);
     }
 
     public override PlatformControls create_controls () {
@@ -25,5 +23,14 @@ public class Highscore.GameGear.Platform : Highscore.Platform {
 
     public override GameParser create_parser (File file) {
         return new Parser (this, file);
+    }
+
+    public override Highscore.ScreenSet? create_screen_set (
+        Highscore.ScreenSet.Mode mode,
+        Game game,
+        Runner? runner,
+        Snapshot? snapshot
+    ) requires (runner != null || snapshot != null) {
+        return new ScreenSet (mode, game, runner, snapshot);
     }
 }
