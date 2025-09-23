@@ -6,6 +6,10 @@ public class Highscore.SegaSaturn.RunnerDelegate : Highscore.RunnerDelegate {
 
     public AnalogMode analog_mode { get; set; }
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     construct {
         var manager = ControllerManager.get_instance ();
 

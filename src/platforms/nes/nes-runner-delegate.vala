@@ -6,6 +6,10 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
     public bool has_mic { get; private set; }
     public Hs.NesMicLevel mic_level { get; set; default = QUIET; }
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     construct {
         notify["mic-level"].connect (() => {
             runner.input_buffer.modify_input_state (state => {

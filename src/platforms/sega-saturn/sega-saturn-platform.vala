@@ -11,8 +11,6 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
         set_extensions ({ "bin+cue" });
 
         filter_categories = CONSOLE;
-
-        runner_delegate_type = typeof (RunnerDelegate);
     }
 
     public override PlatformControls create_controls () {
@@ -33,5 +31,9 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
 
     public override PlatformProperties? create_properties (Game game) {
         return new Properties (game);
+    }
+
+    public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
+        return new RunnerDelegate (runner);
     }
 }

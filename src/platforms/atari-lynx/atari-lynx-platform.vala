@@ -12,7 +12,6 @@ public class Highscore.AtariLynx.Platform : Highscore.Platform {
 
         filter_categories = HANDHELD;
 
-        runner_delegate_type = typeof (RunnerDelegate);
         screen_set_type = typeof (ScreenSet);
     }
 
@@ -30,5 +29,9 @@ public class Highscore.AtariLynx.Platform : Highscore.Platform {
 
     public override Highscore.FirmwareList? create_firmware_list () {
         return new FirmwareList ();
+    }
+
+    public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
+        return new RunnerDelegate (runner);
     }
 }

@@ -40,6 +40,10 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     public Hs.Nintendo64EmulationMode emulation_mode { get; set; }
     public bool performance_prompt_shown { get; set; }
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     construct {
         var manager = ControllerManager.get_instance ();
 

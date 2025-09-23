@@ -32,6 +32,10 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     public override async void after_load () throws Error {
         var proxy = runner.get_platform_proxy (ATARI_7800) as Proxy;
         Hs.Atari7800Controller controllers[2];

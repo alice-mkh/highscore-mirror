@@ -3,6 +3,10 @@
 public class Highscore.RunnerDelegate : Object {
     public unowned Runner runner { get; construct; }
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     protected override void constructed () {
         base.constructed ();
 

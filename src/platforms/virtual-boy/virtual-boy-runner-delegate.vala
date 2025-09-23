@@ -6,6 +6,10 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
     private Settings settings;
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     construct {
         settings = runner.platform.get_settings ();
 

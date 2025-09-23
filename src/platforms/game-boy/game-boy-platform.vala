@@ -18,7 +18,6 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         // Keep in sync with SuperGameBoy.Platform
         screen_set_type = typeof (ScreenSet);
         snapshot_metadata_type = typeof (SnapshotMetadata);
-        runner_delegate_type = typeof (RunnerDelegate);
 
         add_color_correction_preference (new ColorCorrectionPreference (
             this,
@@ -48,5 +47,9 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
 
     public override Highscore.Platform get_effective_platform (Game game) {
         return Model.get_effective_platform (game);
+    }
+
+    public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
+        return new RunnerDelegate (runner);
     }
 }

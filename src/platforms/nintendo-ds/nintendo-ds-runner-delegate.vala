@@ -12,6 +12,10 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
 
     private Settings settings;
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     construct {
         notify["layout-mode"].connect (() => {
             update_view_names ();

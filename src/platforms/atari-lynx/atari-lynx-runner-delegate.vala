@@ -1,6 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.AtariLynx.RunnerDelegate : Highscore.RunnerDelegate {
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     public override async void after_load () throws Error {
         var metadata = runner.game.metadata as Metadata;
         var controller_type = "";

@@ -12,7 +12,6 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
 
         filter_categories = HANDHELD;
 
-        runner_delegate_type = typeof (RunnerDelegate);
         screen_set_type = typeof (ScreenSet);
 
         add_color_correction_preference (new ColorCorrectionPreference (
@@ -27,5 +26,9 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
 
     public override PlatformControls create_controls () {
         return new Controls ();
+    }
+
+    public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
+        return new RunnerDelegate (runner);
     }
 }

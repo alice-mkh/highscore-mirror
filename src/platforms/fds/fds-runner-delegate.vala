@@ -4,6 +4,10 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
     public uint n_sides { get; private set; }
     public uint side { get; set; }
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     construct {
         notify["side"].connect (() => {
             var proxy = runner.get_platform_proxy (FAMICOM_DISK_SYSTEM) as Proxy;

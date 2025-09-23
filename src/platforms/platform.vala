@@ -9,7 +9,6 @@ public abstract class Highscore.Platform : Object {
 
     public VideoFilterCategory filter_categories { get; protected set; default = 0; }
 
-    public Type runner_delegate_type { get; protected set; default = Type.NONE; }
     public Type screen_set_type { get; protected set; default = Type.NONE; }
     public Type snapshot_metadata_type { get; protected set; default = Type.NONE; }
 
@@ -73,6 +72,10 @@ public abstract class Highscore.Platform : Object {
 
     public virtual PlatformProperties? create_properties (Game game) {
         return null;
+    }
+
+    public virtual RunnerDelegate create_runner_delegate (Runner runner) {
+        return new RunnerDelegate (runner);
     }
 
     public ColorCorrectionPreference[] get_color_correction_preferences () {

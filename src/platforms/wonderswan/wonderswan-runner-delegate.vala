@@ -5,6 +5,10 @@ public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
 
     private Settings settings;
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     construct {
         var metadata = runner.game.metadata as Metadata;
 

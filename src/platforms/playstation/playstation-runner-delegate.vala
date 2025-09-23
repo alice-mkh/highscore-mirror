@@ -9,6 +9,10 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
 
     private Settings settings;
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     construct {
         settings = new GameSettings (runner.game).get_platform ("playstation");
 

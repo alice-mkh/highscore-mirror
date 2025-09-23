@@ -3,6 +3,10 @@
 public class Highscore.MegaDrive.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     public override async void after_load () throws Error {
         var proxy = runner.get_platform_proxy (MEGA_DRIVE) as Proxy;
 

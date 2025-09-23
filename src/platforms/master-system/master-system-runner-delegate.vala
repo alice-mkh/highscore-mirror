@@ -4,6 +4,10 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
     private bool enable_fm_audio;
     private uint n_players;
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     public override async void after_load () throws Error {
         var proxy = runner.get_platform_proxy (MASTER_SYSTEM) as Proxy;
 

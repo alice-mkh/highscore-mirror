@@ -6,6 +6,10 @@ public class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
     private Settings settings;
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     construct {
         settings = new GameSettings (runner.game).get_platform ("pc-engine");
 

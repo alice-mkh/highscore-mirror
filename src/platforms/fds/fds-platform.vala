@@ -14,11 +14,13 @@ public class Highscore.Fds.Platform : Nes.Platform {
 
         set_mime_types ({ "application/x-fds-disk" });
         set_extensions ({ "fds" });
-
-        runner_delegate_type = typeof (RunnerDelegate);
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {
         return new FirmwareList ();
+    }
+
+    public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
+        return new RunnerDelegate (runner);
     }
 }

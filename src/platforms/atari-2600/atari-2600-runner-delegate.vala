@@ -48,6 +48,10 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
 
     private uint n_players;
 
+    public RunnerDelegate (Runner runner) {
+        Object (runner: runner);
+    }
+
     public override async void after_load () throws Error {
         var proxy = runner.get_platform_proxy (ATARI_2600) as Proxy;
 

@@ -115,7 +115,7 @@ public class Highscore.Runner : Object {
                 home_pressed ();
         });
 
-        delegate = create_delegate ();
+        delegate = platform.create_runner_delegate (this);
 
         screen_set = ScreenSet.create (DISPLAY, this, will_show_snapshot ? initial_snapshot : null);
         screens = screen_set.get_screens ();
@@ -148,39 +148,6 @@ public class Highscore.Runner : Object {
             return null;
 
         return process.get_platform_proxy (platform);
-    }
-
-    private RunnerDelegate create_delegate () {
-        var type = platform.runner_delegate_type;
-
-        if (type == Type.NONE) {
-            var parents = platform.get_parents ();
-            foreach (var parent in parents) {
-                if (parent.runner_delegate_type != Type.NONE) {
-                    type = parent.runner_delegate_type;
-                    break;
-                }
-            }
-        }
-
-        if (type == Type.NONE && game.platform != platform) {
-            type = game.platform.runner_delegate_type;
-
-            if (type == Type.NONE) {
-                var parents = game.platform.get_parents ();
-                foreach (var parent in parents) {
-                    if (parent.runner_delegate_type != Type.NONE) {
-                        type = parent.runner_delegate_type;
-                        break;
-                    }
-                }
-            }
-        }
-
-        if (type == Type.NONE)
-            type = typeof (RunnerDelegate);
-
-        return Object.new (type, runner: this) as RunnerDelegate;
     }
 
     private void update_pointer_input () {

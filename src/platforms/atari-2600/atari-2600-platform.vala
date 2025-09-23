@@ -12,11 +12,14 @@ public class Highscore.Atari2600.Platform : Highscore.Platform {
 
         filter_categories = CONSOLE;
 
-        runner_delegate_type = typeof (RunnerDelegate);
         snapshot_metadata_type = typeof (SnapshotMetadata);
     }
 
     public override PlatformControls create_controls () {
         return new Controls ();
+    }
+
+    public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
+        return new RunnerDelegate (runner);
     }
 }

@@ -12,7 +12,6 @@ public class Highscore.VirtualBoy.Platform : Highscore.Platform {
 
         filter_categories = HANDHELD;
 
-        runner_delegate_type = typeof (RunnerDelegate);
         screen_set_type = typeof (ScreenSet);
     }
 
@@ -22,5 +21,9 @@ public class Highscore.VirtualBoy.Platform : Highscore.Platform {
 
     public override GameParser create_parser (File file) {
         return new Parser (this, file);
+    }
+
+    public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
+        return new RunnerDelegate (runner);
     }
 }

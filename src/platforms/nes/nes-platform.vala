@@ -18,11 +18,13 @@ public class Highscore.Nes.Platform : Highscore.Platform {
         set_extensions ({ "nes", "nez", "unf", "unif" });
 
         filter_categories = CONSOLE;
-
-        runner_delegate_type = typeof (RunnerDelegate);
     }
 
     public override PlatformControls create_controls () {
         return new Controls ();
+    }
+
+    public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
+        return new RunnerDelegate (runner);
     }
 }
