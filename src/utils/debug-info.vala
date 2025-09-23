@@ -199,7 +199,7 @@ namespace Highscore.DebugInfo {
     private void append_available_cores (StringBuilder builder) {
         builder.append ("Available cores:\n");
 
-        var register = CoreRegister.get_register ();
+        var register = CoreRegister.get_instance ();
         var cores = register.get_cores ();
         foreach (var core in cores) {
             builder.append (@"- $(core.id) $(core.version)");
@@ -214,8 +214,8 @@ namespace Highscore.DebugInfo {
     private void append_used_cores (StringBuilder builder) {
         builder.append ("Used cores:\n");
 
-        var register = CoreRegister.get_register ();
-        var platforms = PlatformRegister.get_register ().get_all_platforms (
+        var register = CoreRegister.get_instance ();
+        var platforms = PlatformRegister.get_instance ().get_all_platforms (
             INCLUDE_ADAPTERS
         );
         platforms.sort (Platform.compare_id);
@@ -237,7 +237,7 @@ namespace Highscore.DebugInfo {
     private void append_firmware (StringBuilder builder) {
         builder.append ("Firmware:\n");
 
-        var platforms = PlatformRegister.get_register ().get_all_platforms (
+        var platforms = PlatformRegister.get_instance ().get_all_platforms (
             INCLUDE_ADAPTERS
         );
         platforms.sort (Platform.compare_id);

@@ -363,7 +363,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         starred_row = new LibrarySidebarRow (STARRED, null);
         sidebar.append (starred_row);
 
-        var platforms = PlatformRegister.get_register ().get_all_platforms ();
+        var platforms = PlatformRegister.get_instance ().get_all_platforms ();
         foreach (var platform in platforms)
             sidebar.append (new LibrarySidebarRow (PLATFORM, platform));
 

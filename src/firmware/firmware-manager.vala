@@ -16,7 +16,7 @@ public class Highscore.FirmwareManager : Object {
         lists = {};
         all_firmware = {};
 
-        var platforms = PlatformRegister.get_register ().get_all_platforms (
+        var platforms = PlatformRegister.get_instance ().get_all_platforms (
             INCLUDE_ADAPTERS
         );
 

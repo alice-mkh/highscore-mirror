@@ -172,7 +172,7 @@ public class Highscore.CoreRegister : Object {
         }
     }
 
-    public static CoreRegister get_register () {
+    public static CoreRegister get_instance () {
         if (instance == null)
             instance = new CoreRegister ();
 

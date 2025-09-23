@@ -71,7 +71,7 @@ namespace Highscore.GameBoy.Model {
         }
 
         if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2)
-            return PlatformRegister.get_register ().get_platform ("super-game-boy");
+            return PlatformRegister.get_instance ().get_platform ("super-game-boy");
 
         return game.platform;
     }

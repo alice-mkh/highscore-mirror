@@ -16,7 +16,7 @@ private class Highscore.PlatformRegister : Object {
         init_platforms ();
     }
 
-    public static PlatformRegister get_register () {
+    public static PlatformRegister get_instance () {
         if (instance == null)
             instance = new PlatformRegister ();
 

@@ -6,7 +6,7 @@ public class Highscore.PreferencesPerformancePage : PreferencesPage {
     private unowned Adw.PreferencesPage contents;
 
     construct {
-        var platforms = PlatformRegister.get_register ().get_all_platforms ();
+        var platforms = PlatformRegister.get_instance ().get_all_platforms ();
         foreach (var platform in platforms) {
             var group = platform.create_performance_group ();
             if (group == null)

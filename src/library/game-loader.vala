@@ -63,7 +63,7 @@ private class Highscore.GameLoader : Object {
                     return;
                 }
 
-                var platforms = PlatformRegister.get_register ().list_platforms_for_mime_type (mime_type);
+                var platforms = PlatformRegister.get_instance ().list_platforms_for_mime_type (mime_type);
 
                 foreach (var platform in platforms) {
                     try {

@@ -48,7 +48,7 @@ public class Highscore.MegaDrive.Metadata : Object, GameMetadata {
             return game.platform;
 
         if (metadata.requires_32x)
-            return PlatformRegister.get_register ().get_platform ("mega-cd-32x");
+            return PlatformRegister.get_instance ().get_platform ("mega-cd-32x");
 
         return game.platform;
     }

@@ -97,7 +97,7 @@ public class Highscore.SnapshotManager : Object {
             );
 
             var manager = FirmwareManager.get_instance ();
-            var cores = CoreRegister.get_register ().find_cores_for_platform_or_adapters (game.platform);
+            var cores = CoreRegister.get_instance ().find_cores_for_platform_or_adapters (game.platform);
             var firmware = manager.list_firmware_for_platform_and_adapters (game.platform);
 
             for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {

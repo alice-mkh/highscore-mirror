@@ -178,7 +178,7 @@ public class Highscore.Application : Adw.Application {
         var dialog = new Gtk.FileDialog ();
         ListModel? files_model = null;
 
-        var register = PlatformRegister.get_register ();
+        var register = PlatformRegister.get_instance ();
 
         var filters = new ListStore (typeof (Gtk.FileFilter));
         var all_filter = new Gtk.FileFilter ();
@@ -407,7 +407,7 @@ public class Highscore.Application : Adw.Application {
 
         about.add_link (_("_Chat"), "https://matrix.to/#/#highscore:gnome.org");
 
-        var cores = CoreRegister.get_register ().get_cores ();
+        var cores = CoreRegister.get_instance ().get_cores ();
 
         foreach (var core in cores) {
             about.add_credit_section (core.name, core.authors);
