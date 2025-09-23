@@ -1,8 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Platform : Object {
-    public delegate Platform GetPlatformFunc (Game game);
-
     public Hs.Platform platform { get; protected set; }
     public string id { get; protected set; }
     public string name { get; protected set; }
@@ -23,8 +21,6 @@ public class Highscore.Platform : Object {
 
     public Platform parent { get; protected set; }
     public Platform guest { get; private set; }
-
-    public unowned GetPlatformFunc? get_effective_platform_func;
 
     private string[] mime_types;
     private string[] extensions;
@@ -55,14 +51,7 @@ public class Highscore.Platform : Object {
         return adapter_platforms;
     }
 
-    protected void set_get_effective_platform_func (GetPlatformFunc func) {
-        get_effective_platform_func = func;
-    }
-
-    public Platform get_effective_platform (Game game) {
-        if (get_effective_platform_func != null)
-            return get_effective_platform_func (game);
-
+    public virtual Platform get_effective_platform (Game game) {
         return game.platform;
     }
 

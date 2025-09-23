@@ -32,7 +32,9 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
             value => ((ColorCorrectionMode) value).get_display_name (),
             ColorCorrectionMode.bind_settings
         ));
+    }
 
-        set_get_effective_platform_func (Model.get_effective_platform);
+    public override Highscore.Platform get_effective_platform (Game game) {
+        return Model.get_effective_platform (game);
     }
 }

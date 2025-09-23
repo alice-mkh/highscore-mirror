@@ -17,9 +17,9 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
 
         firmware_list_type = typeof (FirmwareList);
         parser_type = typeof (Parser);
+    }
 
-        set_get_effective_platform_func (
-            MegaDrive.Metadata.get_effective_cd_platform
-        );
+    public override Highscore.Platform get_effective_platform (Game game) {
+        return MegaDrive.Metadata.get_effective_cd_platform (game);
     }
 }

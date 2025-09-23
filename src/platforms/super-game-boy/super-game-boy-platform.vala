@@ -23,7 +23,9 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         properties_type = typeof (GameBoy.Properties);
         screen_set_type = typeof (GameBoy.ScreenSet);
         snapshot_metadata_type = typeof (GameBoy.SnapshotMetadata);
+    }
 
-        set_get_effective_platform_func (GameBoy.Model.get_effective_platform);
+    public override Highscore.Platform get_effective_platform (Game game) {
+        return GameBoy.Model.get_effective_platform (game);
     }
 }
