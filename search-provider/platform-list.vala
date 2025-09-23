@@ -15,6 +15,9 @@ public class Highscore.PlatformList : Object {
         platform_names["game-gear"]        = _("Game Gear");
         platform_names["master-system"]    = _("Master System");
         platform_names["mega-drive"]       = _("Sega Genesis");
+        platform_names["mega-drive-32x"]   = _("Sega 32X");
+        platform_names["mega-cd"]          = _("Sega CD");
+        platform_names["mega-cd-32x"]      = _("Sega CD 32X");
         platform_names["neo-geo-pocket"]   = _("Neo Geo Pocket");
         platform_names["nes"]              = _("Nintendo (NES)");
         platform_names["nintendo-64"]      = _("Nintendo 64");
@@ -25,6 +28,7 @@ public class Highscore.PlatformList : Object {
         platform_names["sega-saturn"]      = _("Sega Saturn");
         platform_names["sg-1000"]          = _("SG-1000");
         platform_names["snes"]             = _("Super Nintendo (SNES)");
+        platform_names["super-game-boy"]   = _("Super Game Boy");
         platform_names["virtual-boy"]      = _("Virtual Boy");
         platform_names["wonderswan"]       = _("WonderSwan");
     }
