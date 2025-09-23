@@ -12,11 +12,14 @@ public class Highscore.Nintendo64.Platform : Highscore.Platform {
 
         filter_categories = CONSOLE;
 
-        controls_type = typeof (Controls);
         metadata_type = typeof (Metadata);
         parser_type = typeof (Parser);
         performance_group_type = typeof (PerformanceGroup);
         properties_type = typeof (Properties);
         runner_delegate_type = typeof (RunnerDelegate);
+    }
+
+    public override PlatformControls create_controls () {
+        return new Controls ();
     }
 }

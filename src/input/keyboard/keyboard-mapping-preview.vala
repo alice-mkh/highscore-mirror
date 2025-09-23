@@ -19,7 +19,7 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     }
 
     construct {
-        controls = PlatformControls.create (platform);
+        controls = platform.create_controls ();
 
         controller_type = controls.default_controller;
 

@@ -12,7 +12,10 @@ public class Highscore.Sg1000.Platform : Highscore.Platform {
 
         filter_categories = CONSOLE;
 
-        controls_type = typeof (Controls);
         runner_delegate_type = typeof (RunnerDelegate);
+    }
+
+    public override PlatformControls create_controls () {
+        return new Controls ();
     }
 }

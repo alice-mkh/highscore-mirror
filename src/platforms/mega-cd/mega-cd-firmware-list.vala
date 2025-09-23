@@ -3,6 +3,8 @@
 
 public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
     construct {
+        platform = MEGA_CD;
+
         var us_firmware = new Firmware ("us", _("Sega CD BIOS (US)"));
 
         us_firmware.filename = "bios_CD_U.bin";

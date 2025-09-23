@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Platform : Object {
+public abstract class Highscore.Platform : Object {
     public Hs.Platform platform { get; protected set; }
     public string id { get; protected set; }
     public string name { get; protected set; }
@@ -11,12 +11,10 @@ public class Highscore.Platform : Object {
 
     public Type parser_type { get; protected set; default = Type.NONE; }
     public Type runner_delegate_type { get; protected set; default = Type.NONE; }
-    public Type controls_type { get; protected set; default = Type.NONE; }
     public Type metadata_type { get; protected set; default = Type.NONE; }
     public Type properties_type { get; protected set; default = Type.NONE; }
     public Type performance_group_type { get; protected set; default = Type.NONE; }
     public Type screen_set_type { get; protected set; default = Type.NONE; }
-    public Type firmware_list_type { get; protected set; default = Type.NONE; }
     public Type snapshot_metadata_type { get; protected set; default = Type.NONE; }
 
     public Platform parent { get; protected set; }
@@ -57,6 +55,12 @@ public class Highscore.Platform : Object {
 
     protected void add_color_correction_preference (ColorCorrectionPreference pref) {
         color_correction_preferences += pref;
+    }
+
+    public abstract PlatformControls create_controls ();
+
+    public virtual FirmwareList? create_firmware_list () {
+        return null;
     }
 
     public ColorCorrectionPreference[] get_color_correction_preferences () {

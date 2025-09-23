@@ -3,6 +3,8 @@
 
 public class Highscore.PcEngineCd.FirmwareList : Highscore.FirmwareList {
     construct {
+        platform = PC_ENGINE_CD;
+
         var firmware = new Firmware ("syscard3", _("System Card 3 ROM"));
 
         firmware.filename = "syscard3.pce";

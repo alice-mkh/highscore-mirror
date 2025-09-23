@@ -21,11 +21,9 @@ public class Highscore.FirmwareManager : Object {
         );
 
         foreach (var platform in platforms) {
-            var type = platform.firmware_list_type;
-            if (type == Type.NONE)
+            var list = platform.create_firmware_list ();
+            if (list == null)
                 continue;
-
-            var list = Object.new (type, platform: platform) as FirmwareList;
 
             lists += list;
             platform_to_list[platform] = list;
@@ -74,7 +72,8 @@ public class Highscore.FirmwareManager : Object {
         var adapters = platform.get_adapter_platforms ();
         foreach (var adapter in adapters) {
             var list2 = get_list_for_platform (adapter);
-            if (list2 != null) {
+
+            if (list2 != null && list2.platform == adapter.platform) {
                 foreach (var firmware in list2.list_firmware ())
                     ret += firmware;
             }

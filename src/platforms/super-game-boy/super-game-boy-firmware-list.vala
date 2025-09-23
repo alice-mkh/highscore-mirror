@@ -3,6 +3,8 @@
 
 public class Highscore.SuperGameBoy.FirmwareList : Highscore.FirmwareList {
     construct {
+        platform = SUPER_GAME_BOY;
+
         var sgb_firmware = new Firmware ("sgb", _("Super Game Boy ROM"));
 
         sgb_firmware.filename = "sgb.sfc";

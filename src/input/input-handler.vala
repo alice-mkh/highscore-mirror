@@ -44,7 +44,7 @@ public class Highscore.InputHandler : Object {
         pointer_player = -1;
         touch_player = -1;
 
-        controls = PlatformControls.create (runner.platform);
+        controls = runner.platform.create_controls ();
 
         var manager = ControllerManager.get_instance ();
 

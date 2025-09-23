@@ -12,7 +12,6 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
 
         filter_categories = HANDHELD;
 
-        controls_type = typeof (Controls);
         metadata_type = typeof (Metadata);
         parser_type = typeof (Parser);
         runner_delegate_type = typeof (RunnerDelegate);
@@ -26,5 +25,9 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
             value => ((ColorCorrectionMode) value).get_display_name (),
             ColorCorrectionMode.bind_settings
         ));
+    }
+
+    public override PlatformControls create_controls () {
+        return new Controls ();
     }
 }

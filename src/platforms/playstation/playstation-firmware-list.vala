@@ -3,6 +3,8 @@
 
 public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
     construct {
+        platform = PLAYSTATION;
+
         var jp_firmware = new Firmware ("jp", _("PlayStation BIOS (Japan)"));
 
         jp_firmware.filename = "psx_bios_jp.bin";

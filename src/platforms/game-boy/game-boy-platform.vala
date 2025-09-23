@@ -16,7 +16,6 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         filter_categories = HANDHELD | CONSOLE;
 
         // Keep in sync with SuperGameBoy.Platform
-        controls_type = typeof (Controls);
         metadata_type = typeof (Metadata);
         parser_type = typeof (Parser);
         properties_type = typeof (Properties);
@@ -32,6 +31,10 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
             value => ((ColorCorrectionMode) value).get_display_name (),
             ColorCorrectionMode.bind_settings
         ));
+    }
+
+    public override PlatformControls create_controls () {
+        return new Controls ();
     }
 
     public override Highscore.Platform get_effective_platform (Game game) {

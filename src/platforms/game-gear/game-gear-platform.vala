@@ -12,9 +12,12 @@ public class Highscore.GameGear.Platform : Highscore.Platform {
 
         filter_categories = HANDHELD;
 
-        controls_type = typeof (Controls);
         metadata_type = typeof (Metadata);
         parser_type = typeof (Parser);
         screen_set_type = typeof (ScreenSet);
+    }
+
+    public override PlatformControls create_controls () {
+        return new Controls ();
     }
 }

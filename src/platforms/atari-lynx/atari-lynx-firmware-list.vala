@@ -3,6 +3,8 @@
 
 public class Highscore.AtariLynx.FirmwareList : Highscore.FirmwareList {
     construct {
+        platform = ATARI_LYNX;
+
         var firmware = new Firmware ("lynxboot", _("Lynx boot ROM"));
 
         firmware.filename = "lynxboot.img";

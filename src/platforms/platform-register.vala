@@ -97,11 +97,11 @@ private class Highscore.PlatformRegister : Object {
     }
 
     private void init_platforms () {
-        var nes_platform = new Nes.Platform ();
         var gb_platform = new GameBoy.Platform ();
         var md_platform = new MegaDrive.Platform ();
         var mcd_platform = new MegaCd.Platform (md_platform);
         var mcd32x_platform = new MegaCd32X.Platform (mcd_platform);
+        var nes_platform = new Nes.Platform ();
         var pce_platform = new PcEngine.Platform ();
         var snes_platform = new SuperNes.Platform ();
         var sgb_platform = new SuperGameBoy.Platform (snes_platform);

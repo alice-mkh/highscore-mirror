@@ -363,7 +363,7 @@ public class Highscore.GameView : Adw.Bin {
         if (type == null)
             return null;
 
-        var controls = PlatformControls.create (snapshot.platform);
+        var controls = snapshot.platform.create_controls ();
         var controller = controls.get_controller (type);
         if (controller == null)
             return null;

@@ -12,9 +12,12 @@ public class Highscore.VirtualBoy.Platform : Highscore.Platform {
 
         filter_categories = HANDHELD;
 
-        controls_type = typeof (Controls);
         parser_type = typeof (Parser);
         runner_delegate_type = typeof (RunnerDelegate);
         screen_set_type = typeof (ScreenSet);
+    }
+
+    public override PlatformControls create_controls () {
+        return new Controls ();
     }
 }

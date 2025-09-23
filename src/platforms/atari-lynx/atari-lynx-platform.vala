@@ -12,11 +12,17 @@ public class Highscore.AtariLynx.Platform : Highscore.Platform {
 
         filter_categories = HANDHELD;
 
-        controls_type = typeof (Controls);
-        firmware_list_type = typeof (FirmwareList);
         metadata_type = typeof (Metadata);
         parser_type = typeof (Parser);
         runner_delegate_type = typeof (RunnerDelegate);
         screen_set_type = typeof (ScreenSet);
+    }
+
+    public override PlatformControls create_controls () {
+        return new Controls ();
+    }
+
+    public override Highscore.FirmwareList? create_firmware_list () {
+        return new FirmwareList ();
     }
 }

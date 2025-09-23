@@ -3,6 +3,8 @@
 
 public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
     construct {
+        platform = SEGA_SATURN;
+
         var jp_firmware = new Firmware ("jp", _("Sega Saturn BIOS (Japan)"));
 
         jp_firmware.filename = "saturn_bios_jp.bin";

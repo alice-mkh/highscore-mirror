@@ -789,7 +789,7 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
             "gamepad-type", gamepad_view, "gamepad-type", SYNC_CREATE
         );
 
-        controls = PlatformControls.create (platform);
+        controls = platform.create_controls ();
 
         controller_type = controls.default_controller;
 

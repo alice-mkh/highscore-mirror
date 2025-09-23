@@ -1061,7 +1061,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
         }
 
-        var controls = PlatformControls.create (runner.platform);
+        var controls = runner.platform.create_controls ();
         var controller_type = runner.get_controller_type (0);
         var controller = controls.get_controller (controller_type);
 

@@ -14,7 +14,6 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         set_mime_types ({});
         set_extensions ({});
 
-        firmware_list_type = typeof (FirmwareList);
         runner_delegate_type = typeof (RunnerDelegate);
 
         // Inherit these from Game Boy
@@ -27,5 +26,9 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
 
     public override Highscore.Platform get_effective_platform (Game game) {
         return GameBoy.Model.get_effective_platform (game);
+    }
+
+    public override Highscore.FirmwareList? create_firmware_list () {
+        return new FirmwareList ();
     }
 }

@@ -13,11 +13,14 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
 
         filter_categories = CONSOLE;
 
-        controls_type = typeof (Controls);
         metadata_type = typeof (Metadata);
         parser_type = typeof (Parser);
         properties_type = typeof (Properties);
         runner_delegate_type = typeof (RunnerDelegate);
         snapshot_metadata_type = typeof (SnapshotMetadata);
+    }
+
+    public override PlatformControls create_controls () {
+        return new Controls ();
     }
 }

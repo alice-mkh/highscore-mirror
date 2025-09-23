@@ -12,8 +12,11 @@ public class Highscore.Atari7800.Platform : Highscore.Platform {
 
         filter_categories = CONSOLE;
 
-        controls_type = typeof (Controls);
         runner_delegate_type = typeof (RunnerDelegate);
         snapshot_metadata_type = typeof (SnapshotMetadata);
+    }
+
+    public override PlatformControls create_controls () {
+        return new Controls ();
     }
 }
