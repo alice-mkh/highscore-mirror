@@ -39,7 +39,7 @@ public class Highscore.MegaDrive.Metadata : Object, GameMetadata {
         return devices == "" || devices.contains ("6");
     }
 
-    public static Platform get_effective_cd_platform (Game game) {
+    public static Highscore.Platform get_effective_cd_platform (Game game) {
         var metadata = game.metadata as Metadata;
 
         if (game.platform.platform != MEGA_CD)

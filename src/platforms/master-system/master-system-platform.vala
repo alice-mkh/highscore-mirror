@@ -1,0 +1,23 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+public class Highscore.MasterSystem.Platform : Highscore.Platform {
+    construct {
+        platform = MASTER_SYSTEM;
+        id = "master-system";
+        /* translators: also known as "Sega Mark III" in eastern Asia */
+        name = _("Master System");
+        icon_name = "platform-master-system-symbolic";
+
+        set_mime_types ({ "application/x-sms-rom" });
+        set_extensions ({ "sms" });
+
+        filter_categories = CONSOLE;
+
+        controls_type = typeof (Controls);
+        metadata_type = typeof (Metadata);
+        parser_type = typeof (Parser);
+        properties_type = typeof (Properties);
+        runner_delegate_type = typeof (RunnerDelegate);
+        snapshot_metadata_type = typeof (SnapshotMetadata);
+    }
+}

@@ -3,9 +3,9 @@
 public class Highscore.Platform : Object {
     public delegate Platform GetPlatformFunc (Game game);
 
-    public Hs.Platform platform { get; construct; }
-    public string id { get; construct; }
-    public string name { get; construct; }
+    public Hs.Platform platform { get; set; }
+    public string id { get; set; }
+    public string name { get; set; }
 
     public string icon_name { get; set; }
 
@@ -32,15 +32,17 @@ public class Highscore.Platform : Object {
     private ColorCorrectionPreference[] color_correction_preferences;
     private Platform[] adapter_platforms;
 
-    public Platform (Hs.Platform platform, string id, string name, string[] mime_types, string[] extensions) {
-        Object (platform: platform, id: id, name: name);
-
-        icon_name = @"platform-$id-symbolic";
-        this.mime_types = mime_types;
-        this.extensions = extensions;
-
+    construct {
         color_correction_preferences = {};
         adapter_platforms = {};
+    }
+
+    protected void set_mime_types (string[] mime_types) {
+        this.mime_types = mime_types;
+    }
+
+    protected void set_extensions (string[] extensions) {
+        this.extensions = extensions;
     }
 
     public void add_adapter_platform (Platform platform) {

@@ -1,0 +1,21 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+public class Highscore.PcEngineCd.Platform : Highscore.Platform {
+    public Platform (PcEngine.Platform parent) {
+        Object (parent: parent);
+    }
+
+    construct {
+        platform = PC_ENGINE_CD;
+        id = "pc-engine-cd";
+        /* translators: known as "CD-ROM²" in eastern Asia and France */
+        name = _("TurboGrafx-CD");
+        icon_name = "platform-pc-engine-cd-symbolic";
+
+        set_mime_types ({ "application/x-cue" });
+        set_extensions ({ "bin+cue" });
+
+        firmware_list_type = typeof (FirmwareList);
+        parser_type = typeof (Parser);
+    }
+}

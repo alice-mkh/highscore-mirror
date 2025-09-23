@@ -57,7 +57,7 @@ namespace Highscore.GameBoy.Model {
         }
     }
 
-    public Platform get_effective_platform (Game game) {
+    public Highscore.Platform get_effective_platform (Game game) {
         var settings = new GameSettings (game).get_platform ("game-boy");
         bool model_set = settings.get_user_value ("model") != null;
         Hs.GameBoyModel model;

@@ -1,0 +1,23 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
+    construct {
+        platform = NEO_GEO_POCKET;
+        id = "neo-geo-pocket";
+        name = _("Neo Geo Pocket");
+        icon_name = "platform-neo-geo-pocket-symbolic";
+
+        set_mime_types ({
+            "application/x-neo-geo-pocket-rom",
+            "application/x-neo-geo-pocket-color-rom"
+        });
+        set_extensions ({ "ngp", "ngc" });
+
+        filter_categories = HANDHELD;
+
+        controls_type = typeof (Controls);
+        metadata_type = typeof (Metadata);
+        parser_type = typeof (Parser);
+        screen_set_type = typeof (ScreenSet);
+    }
+}

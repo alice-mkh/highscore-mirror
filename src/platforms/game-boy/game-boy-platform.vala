@@ -1,0 +1,38 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+public class Highscore.GameBoy.Platform : Highscore.Platform {
+    construct {
+        platform = GAME_BOY;
+        id = "game-boy";
+        name = _("Game Boy");
+        icon_name = "platform-game-boy-symbolic";
+
+        set_mime_types ({
+            "application/x-gameboy-rom",
+            "application/x-gameboy-color-rom"
+        });
+        set_extensions ({ "gb", "gbc", "cgb", "sgb" });
+
+        filter_categories = HANDHELD | CONSOLE;
+
+        // Keep in sync with SuperGameBoy.Platform
+        controls_type = typeof (Controls);
+        metadata_type = typeof (Metadata);
+        parser_type = typeof (Parser);
+        properties_type = typeof (Properties);
+        screen_set_type = typeof (ScreenSet);
+        snapshot_metadata_type = typeof (SnapshotMetadata);
+        runner_delegate_type = typeof (RunnerDelegate);
+
+        add_color_correction_preference (new ColorCorrectionPreference (
+            this,
+            "color-correction-mode",
+            null,
+            typeof (ColorCorrectionMode),
+            value => ((ColorCorrectionMode) value).get_display_name (),
+            ColorCorrectionMode.bind_settings
+        ));
+
+        set_get_effective_platform_func (Model.get_effective_platform);
+    }
+}

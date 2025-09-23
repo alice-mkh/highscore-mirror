@@ -1,0 +1,29 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
+    public Platform (SuperNes.Platform parent) {
+        Object (parent: parent);
+    }
+
+    construct {
+        platform = SUPER_GAME_BOY;
+        id = "super-game-boy";
+        name = _("Super Game Boy");
+        icon_name = "platform-super-game-boy-symbolic";
+
+        set_mime_types ({});
+        set_extensions ({});
+
+        firmware_list_type = typeof (FirmwareList);
+        runner_delegate_type = typeof (RunnerDelegate);
+
+        // Inherit these from Game Boy
+        metadata_type = typeof (GameBoy.Metadata);
+        parser_type = typeof (GameBoy.Parser);
+        properties_type = typeof (GameBoy.Properties);
+        screen_set_type = typeof (GameBoy.ScreenSet);
+        snapshot_metadata_type = typeof (GameBoy.SnapshotMetadata);
+
+        set_get_effective_platform_func (GameBoy.Model.get_effective_platform);
+    }
+}
