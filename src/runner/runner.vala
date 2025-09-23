@@ -320,7 +320,7 @@ public class Highscore.Runner : Object {
         yield start_process ();
 
         var manager = FirmwareManager.get_instance ();
-        var list = manager.get_list_for_platform (platform);
+        var list = manager.list_firmware_for_platform (platform);
         if (list != null) {
             foreach (var f in list.list_firmware ()) {
                 var file = f.get_file ();
@@ -496,7 +496,7 @@ public class Highscore.Runner : Object {
 
     public async Firmware[] get_used_firmware () throws Error {
         var manager = FirmwareManager.get_instance ();
-        var list = manager.get_list_for_platform (platform);
+        var list = manager.list_firmware_for_platform (platform);
         if (list == null)
             return {};
 
