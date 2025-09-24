@@ -19,7 +19,8 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
 
         update_layout ();
 
-        settings = new Settings ("app.drey.Highscore.platforms.virtual-boy");
+        var platform = PlatformRegister.get_instance ().get_platform (VIRTUAL_BOY);
+        settings = platform.get_settings ();
 
         StereoMode.bind_settings (
             settings, "stereo-mode", this, "stereo-mode", GET
