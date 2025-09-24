@@ -65,6 +65,9 @@ private class Highscore.PlatformRegister : Object {
         var result = new List<Platform> ();
 
         foreach (var platform in values) {
+            if (platform.guest != null)
+                continue;
+
             var mime_types = platform.get_mime_types ();
 
             if (mime in mime_types)
