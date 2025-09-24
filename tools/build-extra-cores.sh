@@ -1,41 +1,49 @@
 #!/bin/bash
 
-if [ ! -d cores ]; then
-  mkdir cores
+if [ ! -d cores-extra ]; then
+  mkdir cores-extra
 fi
 
-pushd cores
+pushd cores-extra
 
-echo "Building BlastEm..."
-pushd blastem-highscore/highscore
-meson setup build --prefix=/usr --optimization=2
-ninja -C build
-sudo ninja -C build install
-popd
-echo
+if [ -d 'blastem-highscore' ]; then
+  echo 'Building BlastEm...'
+  pushd blastem-highscore/highscore
+  meson setup build --prefix=/usr --optimization=2
+  ninja -C build
+  sudo ninja -C build install
+  popd
+  echo
+fi
 
-echo "Building bsnes JG..."
-pushd bsnes-jg/highscore
-meson setup build --prefix=/usr --optimization=2
-ninja -C build
-sudo ninja -C build install
-popd
-echo
+if [ -d 'bsnes-jg' ]; then
+  echo 'Building bsnes JG...'
+  pushd bsnes-jg/highscore
+  meson setup build --prefix=/usr --optimization=2
+  ninja -C build
+  sudo ninja -C build install
+  popd
+  echo
+fi
 
-echo "Building DeSmuME..."
-pushd desmume/desmume/src/frontend/highscore
-meson setup build --prefix=/usr --optimization=2
-ninja -C build
-sudo ninja -C build install
-popd
-echo
+if [ -d 'desmume' ]; then
+  echo 'Building DeSmuME...'
+  pushd desmume/desmume/src/frontend/highscore
+  meson setup build --prefix=/usr --optimization=2
+  ninja -C build
+  sudo ninja -C build install
+  popd
+  echo
+fi
 
-echo "Building Kronos..."
-pushd Kronos/yabause/src/highscore
-meson setup build --prefix=/usr --optimization=2
-ninja -C build
-sudo ninja -C build install
-popd
-echo
+if [ -d 'Kronos' ]; then
+  echo 'Building Kronos...'
+  pushd Kronos/yabause/src/highscore
+  meson setup build --prefix=/usr --optimization=2
+  ninja -C build
+  sudo ninja -C build install
+  popd
+  echo
+fi
 
 popd

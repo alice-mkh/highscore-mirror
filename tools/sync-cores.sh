@@ -6,122 +6,147 @@ fi
 
 pushd cores
 
-echo 'Syncing bsnes...'
-cd bsnes
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
-
-echo 'Syncing Gearsystem...'
-cd Gearsystem
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
-
-echo 'Syncing Genesis Plus GX...'
-cd Genesis-Plus-GX
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
-
-echo 'Syncing Mednafen...'
-cd mednafen-highscore
-MEDNAFEN_LATEST_FILENAME=`curl -s 'https://raw.githubusercontent.com/mednafen/mednafen.github.io/master/releases/files/mednafen-latest.tar.xz'`
-MEDNAFEN_LATEST=`echo $MEDNAFEN_LATEST_FILENAME | grep -Po '(?<=mednafen-).*(?=.tar.[gxb]z2?)'`
-MEDNAFEN_CURRENT=`head -n 1 'ChangeLog' | grep -Po '(?<=-- ).*(?=: --)'`
-if [[ $MEDNAFEN_CURRENT != $MEDNAFEN_LATEST ]]; then
-  echo "New version available: $MEDNAFEN_LATEST"
-  wget "https://raw.githubusercontent.com/mednafen/mednafen.github.io/master/releases/files/$MEDNAFEN_LATEST_FILENAME"
-else
-  echo "Up to date: $MEDNAFEN_CURRENT"
+if [ -d 'bsnes' ]; then
+  echo 'Syncing bsnes...'
+  pushd bsnes
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
 fi
-cd ..
-echo
 
-echo 'Syncing melonDS...'
-cd melonDS
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
+if [ -d 'Gearsystem' ]; then
+  echo 'Syncing Gearsystem...'
+  pushd Gearsystem
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
 
-echo 'Syncing mGBA...'
-cd mgba
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
+if [ -d 'Genesis-Plus-GX' ]; then
+  echo 'Syncing Genesis Plus GX...'
+  pushd Genesis-Plus-GX
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
 
-echo 'Syncing Mupen64Plus...'
-cd mupen64plus-highscore
-./sync-deps.sh
-cd ..
-echo
+if [ -d 'mednafen-highscore' ]; then
+  echo 'Syncing Mednafen...'
+  pushd mednafen-highscore
+  MEDNAFEN_LATEST_FILENAME=`curl -s 'https://raw.githubusercontent.com/mednafen/mednafen.github.io/master/releases/files/mednafen-latest.tar.xz'`
+  MEDNAFEN_LATEST=`echo $MEDNAFEN_LATEST_FILENAME | grep -Po '(?<=mednafen-).*(?=.tar.[gxb]z2?)'`
+  MEDNAFEN_CURRENT=`head -n 1 'ChangeLog' | grep -Po '(?<=-- ).*(?=: --)'`
+  if [[ $MEDNAFEN_CURRENT != $MEDNAFEN_LATEST ]]; then
+    echo "New version available: $MEDNAFEN_LATEST"
+    wget "https://raw.githubusercontent.com/mednafen/mednafen.github.io/master/releases/files/$MEDNAFEN_LATEST_FILENAME"
+  else
+    echo "Up to date: $MEDNAFEN_CURRENT"
+  fi
+  popd
+  echo
+fi
 
-echo 'Syncing Nestopia...'
-cd nestopia
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
+if [ -d 'melonDS' ]; then
+  echo 'Syncing melonDS...'
+  pushd melonDS
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
 
-echo 'Syncing PicoDrive...'
-cd picodrive
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
+if [ -d 'mgba' ]; then
+  echo 'Syncing mGBA...'
+  pushd mgba
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
 
-echo 'Syncing ProSystem...'
-cd prosystem
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
+if [ -d 'mupen64plus-highscore' ]; then
+  echo 'Syncing Mupen64Plus...'
+  pushd mupen64plus-highscore
+  ./sync-deps.sh
+  popd
+  echo
+fi
 
-echo 'Syncing SameBoy...'
-cd SameBoy
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
+if [ -d 'nestopia' ]; then
+  echo 'Syncing Nestopia JG...'
+  pushd nestopia
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
 
-echo 'Syncing Stella...'
-cd stella
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
+if [ -d 'picodrive' ]; then
+  echo 'Syncing PicoDrive...'
+  pushd picodrive
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
+
+if [ -d 'prosystem' ]; then
+  echo 'Syncing ProSystem JG...'
+  pushd prosystem
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
+
+if [ -d 'SameBoy' ]; then
+  echo 'Syncing SameBoy...'
+  pushd SameBoy
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
+
+if [ -d 'stella' ]; then
+  echo 'Syncing Stella...'
+  pushd stella
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+fi
 
 popd

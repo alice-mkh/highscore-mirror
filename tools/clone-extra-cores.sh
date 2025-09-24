@@ -2,43 +2,47 @@
 
 # Clones additional cores (WIP or unstable)
 
-if [ ! -d cores ]; then
-  mkdir cores
+if [ ! -d cores-extra ]; then
+  mkdir cores-extra
 fi
 
-pushd cores
+pushd cores-extra
 
 if [ ! -d 'blastem-highscore' ]; then
+  echo 'Cloning BlastEm...'
   git clone https://github.com/highscore-emu/blastem-highscore
-  cd blastem-highscore
+  pushd blastem-highscore
   git remote add upstream hg::https://www.retrodev.com/repos/blastem
   git fetch upstream
   git gc --aggressive
-  cd ..
+  popd
 fi
 
 if [ ! -d 'bsnes-jg' ]; then
+  echo 'Cloning bsnes JG...'
   git clone https://gitlab.com/highscore-emu/bsnes.git bsnes-jg
-  cd bsnes-jg
+  pushd bsnes-jg
   git remote add upstream https://gitlab.com/jgemu/bsnes.git
   git fetch upstream
-  cd ..
+  popd
 fi
 
 if [ ! -d 'desmume' ]; then
+  echo 'Cloning DeSmuME...'
   git clone https://github.com/highscore-emu/desmume
-  cd desmume
+  pushd desmume
   git remote add upstream https://github.com/TASEmulators/desmume
   git fetch upstream
-  cd ..
+  popd
 fi
 
 if [ ! -d 'Kronos' ]; then
+  echo 'Cloning Kronos...'
   git clone https://github.com/highscore-emu/Kronos
-  cd Kronos
+  pushd Kronos
   git remote add upstream https://github.com/FCare/Kronos
   git fetch upstream
-  cd ..
+  popd
 fi
 
 popd

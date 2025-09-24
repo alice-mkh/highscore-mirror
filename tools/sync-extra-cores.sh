@@ -1,49 +1,57 @@
 #!/bin/bash
 
-if [ ! -d cores ]; then
-  mkdir cores
+if [ ! -d cores-extra ]; then
+  mkdir cores-extra
 fi
 
-pushd cores
+pushd cores-extra
 
-echo 'Syncing blastem...'
-cd blastem-highscore
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
+if [ -d 'blastem-highscore' ]; then
+  echo 'Syncing BlastEm...'
+  pushd blastem-highscore
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
 
-echo 'Syncing bsnes JG...'
-cd bsnes-jg
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
+if [ -d 'bsnes-jg' ]; then
+  echo 'Syncing bsnes JG...'
+  pushd bsnes-jg
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
 
-echo 'Syncing DeSmuME...'
-cd desmume
-git checkout master
-git pull upstream master
-git fetch upstream -t
-git checkout highscore
-git merge master
-cd ..
-echo
+if [ -d 'desmume' ]; then
+  echo 'Syncing DeSmuME...'
+  pushd desmume
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
 
-echo 'Syncing Kronos...'
-cd kronos
-git checkout extui-align
-git pull upstream extui-align
-git fetch upstream -t
-git checkout highscore
-git merge extui-align
-cd ..
-echo
+if [ -d 'kronos' ]; then
+  echo 'Syncing Kronos...'
+  pushd kronos
+  git checkout extui-align
+  git pull upstream extui-align
+  git fetch upstream -t
+  git checkout highscore
+  git merge extui-align
+  popd
+  echo
+fi
 
 popd
