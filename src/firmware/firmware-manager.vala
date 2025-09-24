@@ -46,21 +46,17 @@ public class Highscore.FirmwareManager : Object {
 
     public FirmwareList? list_firmware_for_platform (
         Platform platform,
-        bool include_parent = true
+        bool exclude_parents = false
     ) {
-        if (platform in platform_to_list)
-            return platform_to_list[platform];
+        if (!(platform in platform_to_list))
+            return null;
 
-        if (include_parent) {
-            var parents = platform.get_parents ();
+        var list = platform_to_list[platform];
 
-            foreach (var parent in parents) {
-                if (parent in platform_to_list)
-                    return platform_to_list[parent];
-            }
-        }
+        if (exclude_parents && list.platform != platform.platform)
+            return null;
 
-        return null;
+        return list;
     }
 
     public Firmware[] list_firmware_for_platform_and_adapters (Platform platform) {

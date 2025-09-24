@@ -244,7 +244,7 @@ namespace Highscore.DebugInfo {
 
         var manager = FirmwareManager.get_instance ();
         foreach (var platform in platforms) {
-            var list = manager.list_firmware_for_platform (platform, false);
+            var list = manager.list_firmware_for_platform (platform, true);
             if (list == null)
                 continue;
 
