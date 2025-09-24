@@ -6,11 +6,15 @@ public class Highscore.GameGear.Platform : Highscore.Platform {
         id = "game-gear";
         name = _("Game Gear");
         icon_name = "platform-game-gear-symbolic";
-
-        set_mime_types ({ "application/x-gamegear-rom" });
-        set_extensions ({ "gg" });
-
         filter_categories = HANDHELD;
+    }
+
+    public override string[] get_mime_types () {
+        return { "application/x-gamegear-rom" };
+    }
+
+    public override string[] get_extensions () {
+        return { "gg" };
     }
 
     public override PlatformControls create_controls () {

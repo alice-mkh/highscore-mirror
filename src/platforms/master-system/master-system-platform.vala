@@ -7,11 +7,15 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
         /* translators: also known as "Sega Mark III" in eastern Asia */
         name = _("Master System");
         icon_name = "platform-master-system-symbolic";
-
-        set_mime_types ({ "application/x-sms-rom" });
-        set_extensions ({ "sms" });
-
         filter_categories = CONSOLE;
+    }
+
+    public override string[] get_mime_types () {
+        return { "application/x-sms-rom" };
+    }
+
+    public override string[] get_extensions () {
+        return { "sms" };
     }
 
     public override PlatformControls create_controls () {

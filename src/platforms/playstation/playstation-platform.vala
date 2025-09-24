@@ -6,11 +6,15 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
         id = "playstation";
         name = _("PlayStation");
         icon_name = "platform-playstation-symbolic";
-
-        set_mime_types ({ "application/x-cue" });
-        set_extensions ({ "bin+cue", "bin+cue+sbi" });
-
         filter_categories = CONSOLE;
+    }
+
+    public override string[] get_mime_types () {
+        return { "application/x-cue" };
+    }
+
+    public override string[] get_extensions () {
+        return { "bin+cue", "bin+cue+sbi" };
     }
 
     public override PlatformControls create_controls () {

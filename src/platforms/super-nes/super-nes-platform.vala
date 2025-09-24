@@ -10,11 +10,15 @@ public class Highscore.SuperNes.Platform : Highscore.Platform {
            doesn't fit into the sidebar */
         name = _("Super Nintendo (SNES)");
         icon_name = "platform-snes-symbolic";
-
-        set_mime_types ({ "application/vnd.nintendo.snes.rom" });
-        set_extensions ({ "sfc", "smc" });
-
         filter_categories = CONSOLE;
+    }
+
+    public override string[] get_mime_types () {
+        return { "application/vnd.nintendo.snes.rom" };
+    }
+
+    public override string[] get_extensions () {
+        return { "sfc", "smc" };
     }
 
     public override PlatformControls create_controls () {

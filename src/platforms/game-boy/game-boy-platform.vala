@@ -6,13 +6,6 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         id = "game-boy";
         name = _("Game Boy");
         icon_name = "platform-game-boy-symbolic";
-
-        set_mime_types ({
-            "application/x-gameboy-rom",
-            "application/x-gameboy-color-rom"
-        });
-        set_extensions ({ "gb", "gbc", "cgb", "sgb" });
-
         filter_categories = HANDHELD | CONSOLE;
 
         add_color_correction_preference (new ColorCorrectionPreference (
@@ -23,6 +16,17 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
             value => ((ColorCorrectionMode) value).get_display_name (),
             ColorCorrectionMode.bind_settings
         ));
+    }
+
+    public override string[] get_mime_types () {
+        return {
+            "application/x-gameboy-rom",
+            "application/x-gameboy-color-rom"
+        };
+    }
+
+    public override string[] get_extensions () {
+        return { "gb", "gbc", "cgb", "sgb" };
     }
 
     public override PlatformControls create_controls () {

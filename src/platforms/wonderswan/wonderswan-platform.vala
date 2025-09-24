@@ -6,14 +6,18 @@ public class Highscore.WonderSwan.Platform : Highscore.Platform {
         id = "wonderswan";
         name = _("WonderSwan");
         icon_name = "platform-wonderswan-symbolic";
+        filter_categories = HANDHELD;
+    }
 
-        set_mime_types ({
+    public override string[] get_mime_types () {
+        return {
             "application/x-wonderswan-rom",
             "application/x-wonderswan-color-rom",
-        });
-        set_extensions ({ "ws", "wsc" });
+        };
+    }
 
-        filter_categories = HANDHELD;
+    public override string[] get_extensions () {
+        return { "ws", "wsc" };
     }
 
     public override PlatformControls create_controls () {

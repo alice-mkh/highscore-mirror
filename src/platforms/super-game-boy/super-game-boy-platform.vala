@@ -10,9 +10,17 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         id = "super-game-boy";
         name = _("Super Game Boy");
         icon_name = "platform-super-game-boy-symbolic";
+    }
 
-        set_mime_types ({});
-        set_extensions ({});
+    public override string[] get_mime_types () {
+        return {
+            "application/x-gameboy-rom",
+            "application/x-gameboy-color-rom"
+        };
+    }
+
+    public override string[] get_extensions () {
+        return { "gb", "gbc", "cgb", "sgb" };
     }
 
     public override Highscore.Platform get_effective_platform (Game game) {

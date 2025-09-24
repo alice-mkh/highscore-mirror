@@ -7,9 +7,14 @@ public class Highscore.Fds.Platform : Nes.Platform {
         /* translators: only released in eastern Asia */
         name = _("Famicom Disk System");
         icon_name = "platform-fds-symbolic";
+    }
 
-        set_mime_types ({ "application/x-fds-disk" });
-        set_extensions ({ "fds" });
+    public override string[] get_mime_types () {
+        return { "application/x-fds-disk" };
+    }
+
+    public override string[] get_extensions () {
+        return { "fds" };
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {

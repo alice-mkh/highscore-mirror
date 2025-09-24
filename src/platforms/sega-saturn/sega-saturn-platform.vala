@@ -6,11 +6,15 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
         id = "sega-saturn";
         name = _("Sega Saturn");
         icon_name = "platform-sega-saturn-symbolic";
-
-        set_mime_types ({ "application/x-cue" });
-        set_extensions ({ "bin+cue" });
-
         filter_categories = CONSOLE;
+    }
+
+    public override string[] get_mime_types () {
+        return { "application/x-cue" };
+    }
+
+    public override string[] get_extensions () {
+        return { "bin+cue" };
     }
 
     public override PlatformControls create_controls () {

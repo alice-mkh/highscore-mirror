@@ -13,11 +13,15 @@ public class Highscore.Nes.Platform : Highscore.Platform {
            elsewhere. This string selects an icon and only those two values are
            allowed. */
         icon_name = "platform-%s-symbolic".printf (_("nes"));
-
-        set_mime_types ({ "application/x-n64-rom" });
-        set_extensions ({ "nes", "nez", "unf", "unif" });
-
         filter_categories = CONSOLE;
+    }
+
+    public override string[] get_mime_types () {
+        return { "application/x-nes-rom" };
+    }
+
+    public override string[] get_extensions () {
+        return { "nes", "nez", "unf", "unif" };
     }
 
     public override PlatformControls create_controls () {

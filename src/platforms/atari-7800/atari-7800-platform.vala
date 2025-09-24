@@ -6,11 +6,15 @@ public class Highscore.Atari7800.Platform : Highscore.Platform {
         id = "atari-7800";
         name = _("Atari 7800");
         icon_name = "platform-atari-7800-symbolic";
-
-        set_mime_types ({ "application/x-atari-7800-rom" });
-        set_extensions ({ "a78" });
-
         filter_categories = CONSOLE;
+    }
+
+    public override string[] get_mime_types () {
+        return { "application/x-atari-7800-rom" };
+    }
+
+    public override string[] get_extensions () {
+        return { "a78" };
     }
 
     public override PlatformControls create_controls () {

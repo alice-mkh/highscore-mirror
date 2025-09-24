@@ -7,9 +7,14 @@ public class Highscore.PcEngineCd.Platform : PcEngine.Platform {
         /* translators: known as "CD-ROM²" in eastern Asia and France */
         name = _("TurboGrafx-CD");
         icon_name = "platform-pc-engine-cd-symbolic";
+    }
 
-        set_mime_types ({ "application/x-cue" });
-        set_extensions ({ "bin+cue" });
+    public override string[] get_mime_types () {
+        return { "application/x-cue" };
+    }
+
+    public override string[] get_extensions () {
+        return { "bin+cue" };
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {

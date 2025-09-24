@@ -7,11 +7,15 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
         /* translators: known as "Mega Drive" in most of the world */
         name = _("Sega Genesis");
         icon_name = "platform-mega-drive-symbolic";
-
-        set_mime_types ({ "application/x-genesis-rom" });
-        set_extensions ({ "gen", "smd", "sgd" });
-
         filter_categories = CONSOLE;
+    }
+
+    public override string[] get_mime_types () {
+        return { "application/x-genesis-rom" };
+    }
+
+    public override string[] get_extensions () {
+        return { "gen", "smd", "sgd" };
     }
 
     public override PlatformControls create_controls () {

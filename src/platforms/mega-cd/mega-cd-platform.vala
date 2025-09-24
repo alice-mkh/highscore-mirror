@@ -7,9 +7,14 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
         /* translators: known as "Mega-CD" in most of the world */
         name = _("Sega CD");
         icon_name = "platform-mega-cd-symbolic";
+    }
 
-        set_mime_types ({ "application/x-cue" });
-        set_extensions ({ "bin+cue" });
+    public override string[] get_mime_types () {
+        return { "application/x-cue" };
+    }
+
+    public override string[] get_extensions () {
+        return { "bin+cue" };
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {

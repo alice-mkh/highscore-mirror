@@ -6,11 +6,15 @@ public class Highscore.VirtualBoy.Platform : Highscore.Platform {
         id = "virtual-boy";
         name = _("Virtual Boy");
         icon_name = "platform-virtual-boy-symbolic";
-
-        set_mime_types ({ "application/x-virtual-boy-rom" });
-        set_extensions ({ "vb" });
-
         filter_categories = HANDHELD;
+    }
+
+    public override string[] get_mime_types () {
+        return { "application/x-virtual-boy-rom" };
+    }
+
+    public override string[] get_extensions () {
+        return { "vb" };
     }
 
     public override PlatformControls create_controls () {

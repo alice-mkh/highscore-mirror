@@ -7,11 +7,15 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
         /* translators: known as "PC Engine" in eastern Asia and France */
         name = _("TurboGrafx-16");
         icon_name = "platform-pc-engine-symbolic";
-
-        set_mime_types ({ "application/x-pc-engine-rom" });
-        set_extensions ({ "pce" });
-
         filter_categories = CONSOLE;
+    }
+
+    public override string[] get_mime_types () {
+        return { "application/x-pc-engine-rom" };
+    }
+
+    public override string[] get_extensions () {
+        return { "pce" };
     }
 
     public override PlatformControls create_controls () {

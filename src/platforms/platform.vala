@@ -11,23 +11,12 @@ public abstract class Highscore.Platform : Object {
 
     public Platform guest { get; private set; }
 
-    private string[] mime_types;
-    private string[] extensions;
-
     private ColorCorrectionPreference[] color_correction_preferences;
     private Platform[] adapter_platforms;
 
     construct {
         color_correction_preferences = {};
         adapter_platforms = {};
-    }
-
-    protected void set_mime_types (string[] mime_types) {
-        this.mime_types = mime_types;
-    }
-
-    protected void set_extensions (string[] extensions) {
-        this.extensions = extensions;
     }
 
     public void add_adapter_platform (Platform platform) {
@@ -39,6 +28,10 @@ public abstract class Highscore.Platform : Object {
     public Platform[] get_adapter_platforms () {
         return adapter_platforms;
     }
+
+    public abstract string[] get_mime_types ();
+
+    public abstract string[] get_extensions ();
 
     public virtual Platform get_effective_platform (Game game) {
         return game.platform;
@@ -99,14 +92,6 @@ public abstract class Highscore.Platform : Object {
         result.sort (ColorCorrectionPreference.compare);
 
         return result;
-    }
-
-    public string[] get_mime_types () {
-        return mime_types;
-    }
-
-    public string[] get_extensions () {
-        return extensions;
     }
 
     public Settings get_settings () {

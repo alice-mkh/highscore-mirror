@@ -6,14 +6,18 @@ public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
         id = "neo-geo-pocket";
         name = _("Neo Geo Pocket");
         icon_name = "platform-neo-geo-pocket-symbolic";
+        filter_categories = HANDHELD;
+    }
 
-        set_mime_types ({
+    public override string[] get_mime_types () {
+        return {
             "application/x-neo-geo-pocket-rom",
             "application/x-neo-geo-pocket-color-rom"
-        });
-        set_extensions ({ "ngp", "ngc" });
+        };
+    }
 
-        filter_categories = HANDHELD;
+    public override string[] get_extensions () {
+        return { "ngp", "ngc" };
     }
 
     public override PlatformControls create_controls () {

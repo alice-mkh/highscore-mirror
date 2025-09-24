@@ -6,10 +6,6 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
         id = "nintendo-ds";
         name = _("Nintendo DS");
         icon_name = "platform-nintendo-ds-symbolic";
-
-        set_mime_types ({ "application/x-nintendo-ds-rom" });
-        set_extensions ({ "nds" });
-
         filter_categories = HANDHELD;
 
         add_color_correction_preference (new ColorCorrectionPreference (
@@ -20,6 +16,14 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
             value => ((ColorCorrectionMode) value).get_display_name (),
             ColorCorrectionMode.bind_settings
         ));
+    }
+
+    public override string[] get_mime_types () {
+        return { "application/x-nintendo-ds-rom" };
+    }
+
+    public override string[] get_extensions () {
+        return { "nds" };
     }
 
     public override PlatformControls create_controls () {
