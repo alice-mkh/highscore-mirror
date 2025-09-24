@@ -12,6 +12,9 @@ private class Highscore.PlatformRegister : Object {
     private HashTable<string, Platform> platforms_by_id;
 
     private PlatformRegister () {
+    }
+
+    construct {
         platforms = new HashTable<Hs.Platform, Platform> (direct_hash, direct_equal);
         platforms_by_id = new HashTable<string, Platform> (str_hash, str_equal);
 
@@ -105,42 +108,32 @@ private class Highscore.PlatformRegister : Object {
     }
 
     private void init_platforms () {
-        var gb_platform = new GameBoy.Platform ();
-        var md_platform = new MegaDrive.Platform ();
-        var mcd_platform = new MegaCd.Platform (md_platform);
-        var mcd32x_platform = new MegaCd32X.Platform (mcd_platform);
-        var nes_platform = new Nes.Platform ();
-        var pce_platform = new PcEngine.Platform ();
-        var snes_platform = new SuperNes.Platform ();
-        var sgb_platform = new SuperGameBoy.Platform (snes_platform);
-
         add_platform (new Atari2600.Platform ());
         add_platform (new Atari7800.Platform ());
         add_platform (new AtariLynx.Platform ());
-        add_platform (new Fds.Platform (nes_platform));
-        add_platform (gb_platform);
+        add_platform (new GameBoy.Platform ());
         add_platform (new GameBoyAdvance.Platform ());
         add_platform (new GameGear.Platform ());
         add_platform (new MasterSystem.Platform ());
-        add_platform (md_platform);
-        add_platform (new MegaDrive32X.Platform (md_platform));
-        add_platform (mcd_platform);
-        add_platform (mcd32x_platform);
+        add_platform (new MegaDrive.Platform ());
+        add_platform (new MegaDrive32X.Platform (get_platform (MEGA_DRIVE)));
+        add_platform (new MegaCd.Platform (get_platform (MEGA_DRIVE)));
+        add_platform (new MegaCd32X.Platform (get_platform (MEGA_CD)));
         add_platform (new NeoGeoPocket.Platform ());
-        add_platform (nes_platform);
+        add_platform (new Nes.Platform ());
+        add_platform (new Fds.Platform (get_platform (NES)));
         add_platform (new Nintendo64.Platform ());
         add_platform (new NintendoDs.Platform ());
-        add_platform (pce_platform);
-        add_platform (new PcEngineCd.Platform (pce_platform));
+        add_platform (new PcEngine.Platform ());
+        add_platform (new PcEngineCd.Platform (get_platform (PC_ENGINE)));
         add_platform (new PlayStation.Platform ());
         add_platform (new SegaSaturn.Platform ());
         add_platform (new Sg1000.Platform ());
-        add_platform (snes_platform);
-        add_platform (sgb_platform);
+        add_platform (new SuperNes.Platform ());
+        add_platform (new SuperGameBoy.Platform (
+            get_platform (SUPER_NES), get_platform (GAME_BOY)
+        ));
         add_platform (new VirtualBoy.Platform ());
         add_platform (new WonderSwan.Platform ());
-
-        mcd_platform.add_adapter_platform (mcd32x_platform);
-        gb_platform.add_adapter_platform (sgb_platform);
     }
 }

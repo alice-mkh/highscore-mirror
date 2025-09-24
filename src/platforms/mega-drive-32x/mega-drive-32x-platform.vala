@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.MegaDrive32X.Platform : MegaDrive.Platform {
-    public Platform (MegaDrive.Platform parent) {
-        Object (parent: parent);
+    public Platform (Highscore.Platform md_platform) {
+        Object (parent: md_platform);
     }
 
     construct {

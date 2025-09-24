@@ -1,8 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.MegaCd32X.Platform : MegaCd.Platform {
-    public Platform (MegaCd.Platform parent) {
-        Object (parent: parent);
+    public Platform (Highscore.Platform mcd_platform) {
+        Object (parent: mcd_platform);
+
+        mcd_platform.add_adapter_platform (this);
     }
 
     construct {

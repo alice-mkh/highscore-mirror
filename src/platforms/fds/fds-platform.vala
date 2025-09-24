@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Fds.Platform : Nes.Platform {
-    public Platform (Nes.Platform parent) {
-        Object (parent: parent);
+    public Platform (Highscore.Platform nes_platform) {
+        Object (parent: nes_platform);
     }
 
     construct {

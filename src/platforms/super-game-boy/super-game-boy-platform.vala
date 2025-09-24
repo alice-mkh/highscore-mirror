@@ -1,8 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
-    public Platform (SuperNes.Platform parent) {
-        Object (parent: parent);
+    public Platform (Highscore.Platform snes_platform, Highscore.Platform gb_platform) {
+        Object (parent: snes_platform);
+
+        gb_platform.add_adapter_platform (this);
     }
 
     construct {
