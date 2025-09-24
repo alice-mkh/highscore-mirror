@@ -111,28 +111,26 @@ private class Highscore.PlatformRegister : Object {
         add_platform (new Atari2600.Platform ());
         add_platform (new Atari7800.Platform ());
         add_platform (new AtariLynx.Platform ());
+        add_platform (new Fds.Platform ());
         add_platform (new GameBoy.Platform ());
         add_platform (new GameBoyAdvance.Platform ());
         add_platform (new GameGear.Platform ());
         add_platform (new MasterSystem.Platform ());
         add_platform (new MegaDrive.Platform ());
-        add_platform (new MegaDrive32X.Platform (get_platform (MEGA_DRIVE)));
-        add_platform (new MegaCd.Platform (get_platform (MEGA_DRIVE)));
+        add_platform (new MegaDrive32X.Platform ());
+        add_platform (new MegaCd.Platform ());
         add_platform (new MegaCd32X.Platform (get_platform (MEGA_CD)));
         add_platform (new NeoGeoPocket.Platform ());
         add_platform (new Nes.Platform ());
-        add_platform (new Fds.Platform (get_platform (NES)));
         add_platform (new Nintendo64.Platform ());
         add_platform (new NintendoDs.Platform ());
         add_platform (new PcEngine.Platform ());
-        add_platform (new PcEngineCd.Platform (get_platform (PC_ENGINE)));
+        add_platform (new PcEngineCd.Platform ());
         add_platform (new PlayStation.Platform ());
         add_platform (new SegaSaturn.Platform ());
         add_platform (new Sg1000.Platform ());
         add_platform (new SuperNes.Platform ());
-        add_platform (new SuperGameBoy.Platform (
-            get_platform (SUPER_NES), get_platform (GAME_BOY)
-        ));
+        add_platform (new SuperGameBoy.Platform (get_platform (GAME_BOY)));
         add_platform (new VirtualBoy.Platform ());
         add_platform (new WonderSwan.Platform ());
     }

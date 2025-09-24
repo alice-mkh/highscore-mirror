@@ -9,7 +9,6 @@ public abstract class Highscore.Platform : Object {
 
     public VideoFilterCategory filter_categories { get; protected set; default = 0; }
 
-    public Platform parent { get; protected set; }
     public Platform guest { get; private set; }
 
     private string[] mime_types;
@@ -108,26 +107,6 @@ public abstract class Highscore.Platform : Object {
 
     public string[] get_extensions () {
         return extensions;
-    }
-
-    public Platform[] get_parents () {
-        Platform[] ret = {};
-
-        var p = this;
-        while (p.parent != null) {
-            p = p.parent;
-            ret += p;
-        }
-
-        return ret;
-    }
-
-    public Platform get_first_parent () {
-        var p = this;
-        while (p.parent != null)
-            p = p.parent;
-
-        return p;
     }
 
     public Settings get_settings () {

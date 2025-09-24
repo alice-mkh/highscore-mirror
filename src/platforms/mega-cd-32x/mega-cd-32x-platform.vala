@@ -2,8 +2,6 @@
 
 public class Highscore.MegaCd32X.Platform : MegaCd.Platform {
     public Platform (Highscore.Platform mcd_platform) {
-        Object (parent: mcd_platform);
-
         mcd_platform.add_adapter_platform (this);
     }
 
