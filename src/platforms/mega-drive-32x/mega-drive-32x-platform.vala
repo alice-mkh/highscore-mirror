@@ -6,7 +6,7 @@ public class Highscore.MegaDrive32X.Platform : MegaDrive.Platform {
         id = "mega-drive-32x";
         /* translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places */
         name = _("Sega 32X");
-        icon_name = "platform-mega-drive-symbolic";
+        icon_name = "platform-mega-drive-32x-symbolic";
 
         set_mime_types ({ "application/x-genesis-32x-rom" });
         set_extensions ({ "32x", "mdx" });
