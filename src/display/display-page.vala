@@ -1080,7 +1080,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
         }
 
-        var base_platform = runner.platform.get_first_parent ();
+        var base_platform = PlatformRegister.get_instance ().get_platform (
+            runner.platform.platform.get_base_platform ()
+        );
 
         var title = _("%s").printf (controller.name);
         var popup = new NotificationPopup (
