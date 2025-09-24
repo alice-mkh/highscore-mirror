@@ -4,7 +4,6 @@ public abstract class Highscore.Platform : Object {
     public Hs.Platform platform { get; protected set; }
     public string id { get; protected set; }
     public string name { get; protected set; }
-
     public string icon_name { get; protected set; }
 
     public VideoFilterCategory filter_categories { get; protected set; default = 0; }
@@ -20,27 +19,9 @@ public abstract class Highscore.Platform : Object {
         adapter_platforms = {};
     }
 
-    public void add_adapter_platform (Platform platform) {
-        adapter_platforms += platform;
-
-        platform.guest = this;
-    }
-
-    public Platform[] get_adapter_platforms () {
-        return adapter_platforms;
-    }
-
     public abstract string[] get_mime_types ();
 
     public abstract string[] get_extensions ();
-
-    public virtual Platform get_effective_platform (Game game) {
-        return game.platform;
-    }
-
-    protected void add_color_correction_preference (ColorCorrectionPreference pref) {
-        color_correction_preferences += pref;
-    }
 
     public abstract PlatformControls create_controls ();
 
@@ -81,6 +62,14 @@ public abstract class Highscore.Platform : Object {
         return null;
     }
 
+    public virtual Platform get_effective_platform (Game game) {
+        return game.platform;
+    }
+
+    protected void add_color_correction_preference (ColorCorrectionPreference pref) {
+        color_correction_preferences += pref;
+    }
+
     public List<ColorCorrectionPreference> get_color_correction_preferences () {
         var result = new List<ColorCorrectionPreference> ();
 
@@ -93,6 +82,16 @@ public abstract class Highscore.Platform : Object {
         result.sort (ColorCorrectionPreference.compare);
 
         return result;
+    }
+
+    public void add_adapter_platform (Platform platform) {
+        adapter_platforms += platform;
+
+        platform.guest = this;
+    }
+
+    public Platform[] get_adapter_platforms () {
+        return adapter_platforms;
     }
 
     public Settings get_settings () {
