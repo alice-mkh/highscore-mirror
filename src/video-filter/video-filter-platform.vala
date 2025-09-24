@@ -65,9 +65,14 @@ public enum Highscore.VideoFilterPlatform {
             case Hs.Platform.MASTER_SYSTEM:
                 return MASTER_SYSTEM;
             case Hs.Platform.MEGA_DRIVE:
+            case Hs.Platform.MEGA_CD:
                 return MEGA_DRIVE;
+            case Hs.Platform.MEGA_DRIVE_32X:
+            case Hs.Platform.MEGA_CD_32X:
+                return MEGA_DRIVE_32X;
             case Hs.Platform.NEO_GEO_POCKET:
                 return NEO_GEO_POCKET;
+            case Hs.Platform.FAMICOM_DISK_SYSTEM:
             case Hs.Platform.NES:
                 return NES;
             case Hs.Platform.NINTENDO_64:
@@ -75,6 +80,7 @@ public enum Highscore.VideoFilterPlatform {
             case Hs.Platform.NINTENDO_DS:
                 return NINTENDO_DS;
             case Hs.Platform.PC_ENGINE:
+            case Hs.Platform.PC_ENGINE_CD:
                 return PC_ENGINE;
             case Hs.Platform.PLAYSTATION:
                 return PLAYSTATION;
@@ -83,6 +89,7 @@ public enum Highscore.VideoFilterPlatform {
             case Hs.Platform.SG1000:
                 return SG1000;
             case Hs.Platform.SUPER_NES:
+            case Hs.Platform.SUPER_GAME_BOY:
                 return SUPER_NES;
             case Hs.Platform.VIRTUAL_BOY:
                 return VIRTUAL_BOY;

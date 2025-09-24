@@ -198,7 +198,6 @@ highscore_sources = [
   'platforms/mega-drive/mega-drive-platform.vala',
   'platforms/mega-drive/mega-drive-proxy.vala',
   'platforms/mega-drive/mega-drive-runner-delegate.vala',
-  'platforms/mega-drive/mega-drive-screen-set.vala',
 
   'platforms/mega-drive-32x/mega-drive-32x-platform.vala',
 
