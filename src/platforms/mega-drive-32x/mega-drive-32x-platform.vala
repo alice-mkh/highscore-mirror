@@ -7,6 +7,7 @@ public class Highscore.MegaDrive32X.Platform : MegaDrive.Platform {
         /* translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places */
         name = _("Sega 32X");
         icon_name = "platform-mega-drive-32x-symbolic";
+        filter_platform = MEGA_DRIVE_32X;
     }
 
     public override string[] get_mime_types () {

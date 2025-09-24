@@ -8,6 +8,7 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
         name = _("Master System");
         icon_name = "platform-master-system-symbolic";
         filter_categories = CONSOLE;
+        filter_platform = MASTER_SYSTEM;
     }
 
     public override string[] get_mime_types () {

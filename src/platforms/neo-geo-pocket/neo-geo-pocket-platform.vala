@@ -7,6 +7,7 @@ public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
         name = _("Neo Geo Pocket");
         icon_name = "platform-neo-geo-pocket-symbolic";
         filter_categories = HANDHELD;
+        filter_platform = NEO_GEO_POCKET;
     }
 
     public override string[] get_mime_types () {

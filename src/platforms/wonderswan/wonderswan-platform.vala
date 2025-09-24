@@ -7,6 +7,7 @@ public class Highscore.WonderSwan.Platform : Highscore.Platform {
         name = _("WonderSwan");
         icon_name = "platform-wonderswan-symbolic";
         filter_categories = HANDHELD;
+        filter_platform = WONDERSWAN;
     }
 
     public override string[] get_mime_types () {

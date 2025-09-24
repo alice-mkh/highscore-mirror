@@ -7,6 +7,7 @@ public class Highscore.Sg1000.Platform : Highscore.Platform {
         name = _("SG-1000");
         icon_name = "platform-sg-1000-symbolic";
         filter_categories = CONSOLE;
+        filter_platform = SG1000;
     }
 
     public override string[] get_mime_types () {

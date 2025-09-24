@@ -14,6 +14,7 @@ public class Highscore.Nes.Platform : Highscore.Platform {
            allowed. */
         icon_name = "platform-%s-symbolic".printf (_("nes"));
         filter_categories = CONSOLE;
+        filter_platform = NES;
     }
 
     public override string[] get_mime_types () {

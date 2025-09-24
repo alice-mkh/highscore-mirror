@@ -46,7 +46,7 @@ public class Highscore.ScreenSet : Object {
     public virtual VideoFilterPlatform get_filter_platform () {
         var platform = (runner != null) ? runner.platform : game.platform;
 
-        return VideoFilterPlatform.from_platform (platform.platform);
+        return platform.filter_platform;
     }
 
     public static ScreenSet? create (

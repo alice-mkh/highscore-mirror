@@ -8,6 +8,7 @@ public abstract class Highscore.Platform : Object {
     public string icon_name { get; protected set; }
 
     public VideoFilterCategory filter_categories { get; protected set; default = 0; }
+    public VideoFilterPlatform filter_platform { get; protected set; default = UNKNOWN; }
 
     public Platform guest { get; private set; }
 

@@ -7,6 +7,7 @@ public class Highscore.GameGear.Platform : Highscore.Platform {
         name = _("Game Gear");
         icon_name = "platform-game-gear-symbolic";
         filter_categories = HANDHELD;
+        filter_platform = GAME_GEAR;
     }
 
     public override string[] get_mime_types () {

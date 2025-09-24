@@ -7,6 +7,7 @@ public class Highscore.Atari7800.Platform : Highscore.Platform {
         name = _("Atari 7800");
         icon_name = "platform-atari-7800-symbolic";
         filter_categories = CONSOLE;
+        filter_platform = ATARI_7800;
     }
 
     public override string[] get_mime_types () {

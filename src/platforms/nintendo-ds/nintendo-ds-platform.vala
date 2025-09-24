@@ -7,6 +7,7 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
         name = _("Nintendo DS");
         icon_name = "platform-nintendo-ds-symbolic";
         filter_categories = HANDHELD;
+        filter_platform = NINTENDO_DS;
 
         add_color_correction_preference (new ColorCorrectionPreference (
             this,

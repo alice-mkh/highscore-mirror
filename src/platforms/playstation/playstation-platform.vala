@@ -7,6 +7,7 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
         name = _("PlayStation");
         icon_name = "platform-playstation-symbolic";
         filter_categories = CONSOLE;
+        filter_platform = PLAYSTATION;
     }
 
     public override string[] get_mime_types () {

@@ -7,6 +7,7 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
         name = _("Game Boy Advance");
         icon_name = "platform-game-boy-advance-symbolic";
         filter_categories = HANDHELD;
+        filter_platform = GAME_BOY_ADVANCE;
 
         add_color_correction_preference (new ColorCorrectionPreference (
             this,

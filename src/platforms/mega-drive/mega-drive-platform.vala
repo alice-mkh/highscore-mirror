@@ -8,6 +8,7 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
         name = _("Sega Genesis");
         icon_name = "platform-mega-drive-symbolic";
         filter_categories = CONSOLE;
+        filter_platform = MEGA_DRIVE;
     }
 
     public override string[] get_mime_types () {
