@@ -544,9 +544,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private async void show_error_page (Error e) {
         var remote = DBusError.get_remote_error (e);
 
-//        get_suggested_core
-
-        if (remote == "org.gnome.gitlab.alicem.libhighscore.Error.MissingBIOS") {
+        if (remote == "org.gnome.gitlab.alicem.libhighscore.Error.MissingFirmware") {
             Firmware[] firmware = {};
 
             try {
@@ -556,11 +554,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 firmware = {};
             }
 
-            assert (firmware.length > 0);
-
             string description;
 
-            if (firmware.length == 1) {
+            if (firmware.length == 0) {
+                warning ("The core has emitted a missing firmware error, but haven't actually checked it");
+                description = _("Install firmware to run the game");
+            } else if (firmware.length == 1) {
                 description = _("Install %s to run the game").printf (firmware[0].name);
             } else {
                 string[] names = {};

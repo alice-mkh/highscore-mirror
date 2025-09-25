@@ -251,9 +251,9 @@ namespace Highscore.DebugInfo {
             builder.append (@"- $(platform.id):\n");
 
             foreach (var firmware in list.list_firmware ()) {
-                var id = firmware.id;
+                var nick = firmware.nick;
 
-                builder.append (@"  - $id: ");
+                builder.append (@"  - $nick: ");
 
                 try {
                     firmware.check ();

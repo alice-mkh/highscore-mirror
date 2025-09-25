@@ -26,6 +26,9 @@ public interface Highscore.RunnerProxy : Object {
     public abstract async uint get_current_media () throws Error;
     public abstract async void set_current_media (uint media) throws Error;
 
+    public abstract async void set_firmware_path (uint id, string path) throws Error;
+    public abstract async bool get_firmware_used (uint id) throws Error;
+
     public abstract async UnixInputStream get_input_buffer () throws Error;
     public abstract async UnixInputStream get_video_buffer () throws Error;
     public abstract async UnixInputStream get_dmabuf (out Variant metadata) throws Error;

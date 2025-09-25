@@ -326,7 +326,7 @@ public class Highscore.Runner : Object {
                 var file = f.get_file ();
 
                 if (file.query_exists ())
-                    yield list.load (f.id, file, this);
+                    yield proxy.set_firmware_path (f.id, file.peek_path ());
             }
         }
 
@@ -500,7 +500,14 @@ public class Highscore.Runner : Object {
         if (list == null)
             return {};
 
-        return yield list.get_used_firmware (this);
+        Firmware[] ret = {};
+
+        foreach (var firmware in list.list_firmware ()) {
+            if (yield proxy.get_firmware_used (firmware.id))
+                ret += firmware;
+        }
+
+        return ret;
     }
 
     public double get_aspect_ratio () requires (running) {

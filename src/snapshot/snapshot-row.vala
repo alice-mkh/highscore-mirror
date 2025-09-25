@@ -113,10 +113,10 @@ public class Highscore.SnapshotRow : Adw.Bin {
         if (flags == VERSION)
             return _("This snapshot was created with an older core version");
 
-        if (flags == DIFFERENT_BIOS)
+        if (flags == DIFFERENT_FIRMWARE)
             return _("This snapshot was created with different firmware");
 
-        if (flags == MISSING_BIOS)
+        if (flags == MISSING_FIRMWARE)
             return _("This snapshot was created with firmware that is missing");
 
         string[] reasons = {};
@@ -125,9 +125,9 @@ public class Highscore.SnapshotRow : Adw.Bin {
             reasons += _("Different core");
         if (VERSION in flags)
             reasons += _("Older core version");
-        if (DIFFERENT_BIOS in flags)
+        if (DIFFERENT_FIRMWARE in flags)
             reasons += _("Different firmware");
-        if (MISSING_BIOS in flags)
+        if (MISSING_FIRMWARE in flags)
             reasons += _("Missing firmware");
 
         var builder = new StringBuilder ();

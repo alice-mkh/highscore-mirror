@@ -63,7 +63,7 @@ public class Highscore.SnapshotManager : Object {
             Firmware? matching_firmware = null;
 
             foreach (var f in firmware) {
-                if (k == f.id) {
+                if (k == f.nick) {
                     matching_firmware = f;
                     break;
                 }
@@ -75,11 +75,11 @@ public class Highscore.SnapshotManager : Object {
             try {
                 if (matching_firmware.get_md5sum () != snapshot_firmware_checksums.md5 ||
                     matching_firmware.get_sha512sum () != snapshot_firmware_checksums.sha512) {
-                    snapshot.set_incompatible (DIFFERENT_BIOS);
+                    snapshot.set_incompatible (DIFFERENT_FIRMWARE);
                     return;
                 }
             } catch (Error e) {
-                snapshot.set_incompatible (MISSING_BIOS);
+                snapshot.set_incompatible (MISSING_FIRMWARE);
             }
         }
     }

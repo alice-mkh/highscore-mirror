@@ -21,7 +21,8 @@ public class Highscore.Firmware : Object {
         }
     }
 
-    public string id { get; construct; }
+    public uint id { get; construct; }
+    public string nick { get; construct; }
     public string name { get; construct; }
 
     public string filename { get; set; }
@@ -29,8 +30,8 @@ public class Highscore.Firmware : Object {
 
     public signal void changed ();
 
-    public Firmware (string id, string name) {
-        Object (id: id, name: name);
+    public Firmware (uint id, string nick, string name) {
+        Object (id: id, nick: nick, name: name);
 
         versions = {};
     }

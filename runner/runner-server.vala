@@ -152,4 +152,12 @@ public class Highscore.RunnerServer : Object {
     public async void set_current_media (uint media) throws Error {
         runner.current_media = media;
     }
+
+    public async void set_firmware_path (uint id, string path) throws Error {
+        runner.set_firmware_path (id, path);
+    }
+
+    public async bool get_firmware_used (uint id) throws Error {
+        return runner.get_firmware_used (id);
+    }
 }

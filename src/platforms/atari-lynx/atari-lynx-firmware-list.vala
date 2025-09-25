@@ -5,7 +5,9 @@ public class Highscore.AtariLynx.FirmwareList : Highscore.FirmwareList {
     construct {
         platform = ATARI_LYNX;
 
-        var firmware = new Firmware ("lynxboot", _("Lynx boot ROM"));
+        var firmware = new Firmware (
+            Hs.AtariLynxFirmware.BOOT_ROM, "lynxboot", _("Lynx boot ROM")
+        );
 
         firmware.filename = "lynxboot.img";
 
@@ -16,12 +18,5 @@ public class Highscore.AtariLynx.FirmwareList : Highscore.FirmwareList {
         );
 
         add_firmware (firmware);
-    }
-
-    public override async void load (string id, File file, Runner runner) throws Error {
-        var proxy = runner.get_platform_proxy (ATARI_LYNX) as Proxy;
-
-        if (id == "lynxboot")
-            yield proxy.set_bios_path (file.get_path ());
     }
 }

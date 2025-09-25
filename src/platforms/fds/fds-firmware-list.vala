@@ -5,7 +5,9 @@ public class Highscore.Fds.FirmwareList : Highscore.FirmwareList {
     construct {
         platform = FAMICOM_DISK_SYSTEM;
 
-        var firmware = new Firmware ("fds", _("Famicom Disk System BIOS"));
+        var firmware = new Firmware (
+            Hs.FdsFirmware.BIOS, "fds", _("Famicom Disk System BIOS")
+        );
 
         firmware.filename = "disksys.rom";
 
@@ -16,12 +18,5 @@ public class Highscore.Fds.FirmwareList : Highscore.FirmwareList {
         );
 
         add_firmware (firmware);
-    }
-
-    public override async void load (string id, File file, Runner runner) throws Error {
-        var proxy = runner.get_platform_proxy (FAMICOM_DISK_SYSTEM) as Proxy;
-
-        if (id == "fds")
-            yield proxy.set_bios_path (file.get_path ());
     }
 }

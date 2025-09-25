@@ -5,7 +5,9 @@ public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
     construct {
         platform = SEGA_SATURN;
 
-        var jp_firmware = new Firmware ("jp", _("Sega Saturn BIOS (Japan)"));
+        var jp_firmware = new Firmware (
+            Hs.SegaSaturnFirmware.JAPAN, "jp", _("Sega Saturn BIOS (Japan)")
+        );
 
         jp_firmware.filename = "saturn_bios_jp.bin";
 
@@ -30,7 +32,9 @@ public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (jp_firmware);
 
-        var us_eu_firmware = new Firmware ("us-eu", _("Sega Saturn BIOS (International)"));
+        var us_eu_firmware = new Firmware (
+            Hs.SegaSaturnFirmware.OVERSEAS, "us-eu", _("Sega Saturn BIOS (US, Europe)")
+        );
 
         us_eu_firmware.filename = "saturn_bios_us_eu.bin";
 
@@ -49,27 +53,5 @@ public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
         );
 
         add_firmware (us_eu_firmware);
-    }
-
-    public override async void load (string id, File file, Runner runner) throws Error {
-        var proxy = runner.get_platform_proxy (SEGA_SATURN) as Proxy;
-
-        if (id == "jp")
-            yield proxy.set_bios_path (JP, file.get_path ());
-        if (id == "us-eu")
-            yield proxy.set_bios_path (US_EU, file.get_path ());
-    }
-
-    public override async Firmware[] get_used_firmware (Runner runner) throws Error {
-        var proxy = runner.get_platform_proxy (SEGA_SATURN) as Proxy;
-
-        switch (yield proxy.get_used_bios ()) {
-            case JP:
-                return { get_firmware ("jp") };
-            case US_EU:
-                return { get_firmware ("us-eu") };
-            default:
-                assert_not_reached ();
-        }
     }
 }

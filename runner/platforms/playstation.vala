@@ -25,14 +25,4 @@ public class Highscore.PlayStation.Server : PlatformServer {
         var psx_core = core as Hs.PlayStationCore;
         return psx_core.set_dualshock_mode (player, mode);
     }
-
-    public async void set_bios_path (Hs.PlayStationBios bios, string path) throws Error {
-        var psx_core = core as Hs.PlayStationCore;
-        psx_core.set_bios_path (bios, path);
-    }
-
-    public async Hs.PlayStationBios get_used_bios () throws Error {
-        var psx_core = core as Hs.PlayStationCore;
-        return psx_core.get_used_bios ();
-    }
 }

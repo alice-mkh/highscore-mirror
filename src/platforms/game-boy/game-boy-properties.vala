@@ -106,8 +106,14 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
             return;
         }
 
-        string firmware_id = (model == SUPER_GAME_BOY_2) ? "sgb2" : "sgb";
-        var firmware = firmware_list.get_firmware (firmware_id);
+        Hs.SuperGameBoyFirmware id;
+
+        if (model == SUPER_GAME_BOY_2)
+            id = SGB2_ROM;
+        else
+            id = SGB_ROM;
+
+        var firmware = firmware_list.get_firmware (id);
 
         try {
             firmware.check ();

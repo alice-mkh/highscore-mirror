@@ -5,7 +5,9 @@ public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
     construct {
         platform = MEGA_CD;
 
-        var us_firmware = new Firmware ("us", _("Sega CD BIOS (US)"));
+        var us_firmware = new Firmware (
+            Hs.MegaCdFirmware.NORTH_AMERICA, "us", _("Sega CD BIOS (US)")
+        );
 
         us_firmware.filename = "bios_CD_U.bin";
 
@@ -81,7 +83,9 @@ public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (us_firmware);
 
-        var jp_firmware = new Firmware ("jp", _("Mega-CD BIOS (Japan)"));
+        var jp_firmware = new Firmware (
+            Hs.MegaCdFirmware.JAPAN, "jp", _("Mega-CD BIOS (Japan)")
+        );
 
         jp_firmware.filename = "bios_CD_J.bin";
 
@@ -164,7 +168,9 @@ public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (jp_firmware);
 
-        var eu_firmware = new Firmware ("eu", _("Mega-CD BIOS (Europe)"));
+        var eu_firmware = new Firmware (
+            Hs.MegaCdFirmware.EUROPE, "eu", _("Mega-CD BIOS (Europe)")
+        );
 
         eu_firmware.filename = "bios_CD_E.bin";
 
@@ -218,31 +224,5 @@ public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
         );
 
         add_firmware (eu_firmware);
-    }
-
-    public override async void load (string id, File file, Runner runner) throws Error {
-        var proxy = runner.get_platform_proxy (MEGA_CD) as Proxy;
-
-        if (id == "us")
-            yield proxy.set_bios_path (US, file.get_path ());
-        else if (id == "jp")
-            yield proxy.set_bios_path (JP, file.get_path ());
-        else if (id == "eu")
-            yield proxy.set_bios_path (EU, file.get_path ());
-    }
-
-    public override async Firmware[] get_used_firmware (Runner runner) throws Error {
-        var proxy = runner.get_platform_proxy (MEGA_CD) as Proxy;
-
-        switch (yield proxy.get_used_bios ()) {
-            case JP:
-                return { get_firmware ("jp") };
-            case US:
-                return { get_firmware ("us") };
-            case EU:
-                return { get_firmware ("eu") };
-            default:
-                assert_not_reached ();
-        }
     }
 }

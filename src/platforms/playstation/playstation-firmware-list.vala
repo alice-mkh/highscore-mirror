@@ -5,7 +5,9 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
     construct {
         platform = PLAYSTATION;
 
-        var jp_firmware = new Firmware ("jp", _("PlayStation BIOS (Japan)"));
+        var jp_firmware = new Firmware (
+            Hs.PlayStationFirmware.JAPAN, "jp", _("PlayStation BIOS (Japan)")
+        );
 
         jp_firmware.filename = "psx_bios_jp.bin";
 
@@ -60,7 +62,9 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (jp_firmware);
 
-        var us_firmware = new Firmware ("us", _("PlayStation BIOS (North America)"));
+        var us_firmware = new Firmware (
+            Hs.PlayStationFirmware.NORTH_AMERICA, "us", _("PlayStation BIOS (North America)")
+        );
 
         us_firmware.filename = "psx_bios_us.bin";
 
@@ -109,7 +113,9 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (us_firmware);
 
-        var eu_firmware = new Firmware ("eu", _("PlayStation BIOS (Europe)"));
+        var eu_firmware = new Firmware (
+            Hs.PlayStationFirmware.EUROPE, "eu", _("PlayStation BIOS (Europe)")
+        );
 
         eu_firmware.filename = "psx_bios_eu.bin";
 
@@ -149,31 +155,5 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
         );
 
         add_firmware (eu_firmware);
-    }
-
-    public override async void load (string id, File file, Runner runner) throws Error {
-        var proxy = runner.get_platform_proxy (PLAYSTATION) as Proxy;
-
-        if (id == "jp")
-            yield proxy.set_bios_path (JP, file.get_path ());
-        if (id == "us")
-            yield proxy.set_bios_path (US, file.get_path ());
-        if (id == "eu")
-            yield proxy.set_bios_path (EU, file.get_path ());
-    }
-
-    public override async Firmware[] get_used_firmware (Runner runner) throws Error {
-        var proxy = runner.get_platform_proxy (PLAYSTATION)  as Proxy;
-
-        switch (yield proxy.get_used_bios ()) {
-            case JP:
-                return { get_firmware ("jp") };
-            case US:
-                return { get_firmware ("us") };
-            case EU:
-                return { get_firmware ("eu") };
-            default:
-                assert_not_reached ();
-        }
     }
 }

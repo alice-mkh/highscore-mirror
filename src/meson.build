@@ -142,7 +142,6 @@ highscore_sources = [
   'platforms/atari-lynx/atari-lynx-overrides.vala',
   'platforms/atari-lynx/atari-lynx-parser.vala',
   'platforms/atari-lynx/atari-lynx-platform.vala',
-  'platforms/atari-lynx/atari-lynx-proxy.vala',
   'platforms/atari-lynx/atari-lynx-rotation.vala',
   'platforms/atari-lynx/atari-lynx-runner-delegate.vala',
   'platforms/atari-lynx/atari-lynx-screen-set.vala',
@@ -188,7 +187,6 @@ highscore_sources = [
   'platforms/mega-cd/mega-cd-firmware-list.vala',
   'platforms/mega-cd/mega-cd-parser.vala',
   'platforms/mega-cd/mega-cd-platform.vala',
-  'platforms/mega-cd/mega-cd-proxy.vala',
 
   'platforms/mega-cd-32x/mega-cd-32x-platform.vala',
 
@@ -249,7 +247,6 @@ highscore_sources = [
   'platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala',
   'platforms/pc-engine-cd/pc-engine-cd-parser.vala',
   'platforms/pc-engine-cd/pc-engine-cd-platform.vala',
-  'platforms/pc-engine-cd/pc-engine-cd-proxy.vala',
 
   'platforms/playstation/playstation-analog-mode.vala',
   'platforms/playstation/playstation-controls.vala',
@@ -282,7 +279,6 @@ highscore_sources = [
 
   'platforms/super-game-boy/super-game-boy-firmware-list.vala',
   'platforms/super-game-boy/super-game-boy-platform.vala',
-  'platforms/super-game-boy/super-game-boy-proxy.vala',
   'platforms/super-game-boy/super-game-boy-runner-delegate.vala',
 
   'platforms/super-nes/super-nes-controls.vala',

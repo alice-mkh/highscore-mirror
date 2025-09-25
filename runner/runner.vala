@@ -213,4 +213,12 @@ public class Highscore.Runner : Object {
     public void set_renderer (Renderer renderer) {
         this.renderer = renderer;
     }
+
+    public void set_firmware_path (uint id, string path) {
+        core.set_firmware_path (id, path);
+    }
+
+    public bool get_firmware_used (uint id) {
+        return core.get_firmware_used (id);
+    }
 }

@@ -2,8 +2,6 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 public interface Highscore.Fds.Proxy : Object {
-    public abstract async void set_bios_path (string path) throws Error;
-
     public abstract async uint get_n_sides () throws Error;
 
     public abstract async uint get_side () throws Error;

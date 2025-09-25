@@ -5,7 +5,9 @@ public class Highscore.PcEngineCd.FirmwareList : Highscore.FirmwareList {
     construct {
         platform = PC_ENGINE_CD;
 
-        var firmware = new Firmware ("syscard3", _("System Card 3 ROM"));
+        var firmware = new Firmware (
+            Hs.PcEngineCdFirmware.SYSTEM_CARD_3_0, "syscard3", _("System Card 3.0 ROM")
+        );
 
         firmware.filename = "syscard3.pce";
 
@@ -24,12 +26,5 @@ public class Highscore.PcEngineCd.FirmwareList : Highscore.FirmwareList {
         );
 
         add_firmware (firmware);
-    }
-
-    public override async void load (string id, File file, Runner runner) throws Error {
-        var proxy = runner.get_platform_proxy (PC_ENGINE_CD) as Proxy;
-
-        if (id == "syscard3")
-            yield proxy.set_bios_path (file.get_path ());
     }
 }

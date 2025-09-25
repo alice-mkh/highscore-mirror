@@ -15,7 +15,7 @@ public abstract class Highscore.FirmwareList : Object {
         return firmware;
     }
 
-    public Firmware? get_firmware (string id) {
+    public Firmware? get_firmware (uint id) {
         foreach (var f in firmware) {
             if (f.id == id)
                 return f;
@@ -43,11 +43,5 @@ public abstract class Highscore.FirmwareList : Object {
         }
 
         return false;
-    }
-
-    public virtual async void load (string id, File file, Runner runner) throws Error {}
-
-    public virtual async Firmware[] get_used_firmware (Runner runner) throws Error {
-        return firmware;
     }
 }

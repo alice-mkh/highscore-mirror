@@ -5,7 +5,9 @@ public class Highscore.SuperGameBoy.FirmwareList : Highscore.FirmwareList {
     construct {
         platform = SUPER_GAME_BOY;
 
-        var sgb_firmware = new Firmware ("sgb", _("Super Game Boy ROM"));
+        var sgb_firmware = new Firmware (
+            Hs.SuperGameBoyFirmware.SGB_ROM, "sgb", _("Super Game Boy ROM")
+        );
 
         sgb_firmware.filename = "sgb.sfc";
 
@@ -36,7 +38,9 @@ public class Highscore.SuperGameBoy.FirmwareList : Highscore.FirmwareList {
 
         add_firmware (sgb_firmware);
 
-        var sgb2_firmware = new Firmware ("sgb2", _("Super Game Boy 2 ROM"));
+        var sgb2_firmware = new Firmware (
+            Hs.SuperGameBoyFirmware.SGB2_ROM, "sgb2", _("Super Game Boy 2 ROM")
+        );
 
         sgb2_firmware.filename = "sgb2.sfc";
 
@@ -48,27 +52,5 @@ public class Highscore.SuperGameBoy.FirmwareList : Highscore.FirmwareList {
         );
 
         add_firmware (sgb2_firmware);
-    }
-
-    public override async void load (string id, File file, Runner runner) throws Error {
-        var proxy = runner.get_platform_proxy (SUPER_GAME_BOY) as Proxy;
-
-        if (id == "sgb")
-            yield proxy.set_bios_path (SGB, file.get_path ());
-        if (id == "sgb2")
-            yield proxy.set_bios_path (SGB2, file.get_path ());
-    }
-
-    public override async Firmware[] get_used_firmware (Runner runner) throws Error {
-        var proxy = runner.get_platform_proxy (SUPER_GAME_BOY) as Proxy;
-
-        switch (yield proxy.get_used_bios ()) {
-            case SGB:
-                return { get_firmware ("sgb") };
-            case SGB2:
-                return { get_firmware ("sgb2") };
-            default:
-                assert_not_reached ();
-        }
     }
 }

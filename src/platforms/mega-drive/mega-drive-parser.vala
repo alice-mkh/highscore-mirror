@@ -115,7 +115,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
         var mcd_platform = PlatformRegister.get_instance ().get_platform (MEGA_CD);
         var list = FirmwareManager.get_instance ().list_firmware_for_platform (mcd_platform);
 
-        // Mega-CD BIOS are valid MD ROMs, but we should skip them
+        // Mega-CD firmware ROMs are valid MD ROMs, but we should skip them
         if (list.matches (checksum, null))
             return false;
 

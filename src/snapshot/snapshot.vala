@@ -5,8 +5,8 @@ public class Highscore.Snapshot : Object {
     public enum IncompatibleFlags {
         CORE,
         VERSION,
-        DIFFERENT_BIOS,
-        MISSING_BIOS
+        DIFFERENT_FIRMWARE,
+        MISSING_FIRMWARE
     }
 
     public struct FirmwareChecksums {
@@ -330,7 +330,7 @@ public class Highscore.Snapshot : Object {
         this.platform_metadata = platform_metadata;
 
         foreach (var f in firmware) {
-            this.firmware[f.id] = { f.get_md5sum (), f.get_sha512sum () };
+            this.firmware[f.nick] = { f.get_md5sum (), f.get_sha512sum () };
         }
 
         block_metadata_writes = false;

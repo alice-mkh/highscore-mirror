@@ -6,6 +6,4 @@ public interface Highscore.PlayStation.Proxy : Object {
     public abstract async uint get_players () throws Error;
     public abstract async Hs.PlayStationDualShockMode get_dualshock_mode (uint player) throws Error;
     public abstract async bool set_dualshock_mode (uint player, Hs.PlayStationDualShockMode mode) throws Error;
-    public abstract async void set_bios_path (Hs.PlayStationBios bios, string path) throws Error;
-    public abstract async Hs.PlayStationBios get_used_bios () throws Error;
 }
