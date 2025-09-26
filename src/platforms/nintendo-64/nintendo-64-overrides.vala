@@ -74,6 +74,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "04150a63d1574673beab036e4eb5a249", 1, RUMBLE_PAK }, // Legend of Zelda, The - Majora's Mask (U) [T+RusPreAlpha_Alex&gottax]
         { "041813684340ce4d988b2eba341ce5c5", 4, 0 }, // Doctor V64 BIOS V1.31 (Blue)
         { "041ce6116c560c239023efb88705da94", 4, 0 }, // Split! 3D Demo by Lem (PD)
+        { "042d1cbd3f4705642d12d004f0649558", 1, RUMBLE_PAK }, // Space Station Silicon Valley (J) [f1] (ExpFBM Fix v1.2)
         { "0451768553ab8cdd6c9ca37514e6c339", 1, MEMORY_PAK | RUMBLE_PAK }, // Paperboy (U) [hI][f1] (PAL)
         { "0458bc47cd771d8bc66b0ceae6895724", 4, MEMORY_PAK | RUMBLE_PAK }, // Rally Challenge 2000 (U) [!]
         { "045e0b801f70ade69981fcbb2ede5376", 4, MEMORY_PAK | RUMBLE_PAK }, // All-Star Baseball '99 (U) [f1] (PAL)
@@ -600,6 +601,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "2e50bc853f6efc1e0d5e4679739f43c4", 4, RUMBLE_PAK }, // GoldenEye 007 (U) [t2]
         { "2e5fd9303138e8f558bf67bb9e799960", 4, MEMORY_PAK }, // Jikkyou World Soccer - World Cup France '98 (J) (V1.2) [!]
         { "2e8367ed95724816646131bad480bdd2", 4, 0 }, // SRAM Manager V2.0 (PD) [h2C]
+        { "2e91ffb252aa28b99e82d8f74bcc3831", 1, RUMBLE_PAK }, // Space Station Silicon Valley (E) (M7) [f1] (FBM Fix v1.2)
         { "2e95e5833894a6e1e3d109e3b3d809f1", 4, RUMBLE_PAK }, // F-ZERO X (E) [b3]
         { "2ee917366f64a06472d7622a2a05990e", 1, 0 }, // Mischief Makers (U) (V1.1) [!]
         { "2eea8d20bef26f88a5e82fdd39f87e75", 4, 0 }, // Sydney 2000 (U) (Prototype)
@@ -878,7 +880,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "4347174bb415ca970f2d50df2973f656", 2, MEMORY_PAK | RUMBLE_PAK }, // Top Gear Hyper Bike (J) [!]
         { "43475aa0d793806c23d8645f49f6656d", 4, 0 }, // Neon64 V1.2a by Halley's Comet Software (PD) [b1]
         { "434bb8de49011573ac38e893224c5623", 4, MEMORY_PAK | RUMBLE_PAK }, // Hydro Thunder (E) [!]
-        { "435d75d07878d305293ec4d591b86303", 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // GoldenEye X
+        { "435d75d07878d305293ec4d591b86303", 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // GoldenEye X [h3] (5e Cloudless)
         { "436ba873e9466aab237d9429348a5f70", 4, RUMBLE_PAK }, // Knife Edge - Nose Gunner (J) [!]
         { "4374a8342e612951148136194053967c", 1, RUMBLE_PAK }, // Neon Genesis Evangelion (J) [b2]
         { "4379c26bf067f7161bc6629445e22188", 4, MEMORY_PAK | RUMBLE_PAK }, // Snobow Kids (J) [h2C]
@@ -1216,7 +1218,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "5d29c01b96a738c3eb68254ef40552f3", 4, MEMORY_PAK | RUMBLE_PAK }, // All-Star Baseball 2000 (U) [f1] (PAL)
         { "5d3c7935193a3b7327021b5e4740deb6", 1, RUMBLE_PAK }, // Yoshi's Story (E) (M3) [b2]
         { "5d5dd380115abf43958a710c7b597771", 1, RUMBLE_PAK }, // Legend of Zelda, The - Majora's Mask (U) [T-Rus0.1_Alex]
-        { "5d72155e00bf2cab41b0f4a2f2e09c61", 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // Perfect Dark Plus
+        { "5d72155e00bf2cab41b0f4a2f2e09c61", 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // Perfect Dark Plus [h1]
         { "5d7368d95b89f451e68f0832ed2ba8ff", 4, MEMORY_PAK | RUMBLE_PAK }, // WCW Mayhem (U) [f1] (PAL)
         { "5d82e903f65341487ddc11af80ad607a", 1, MEMORY_PAK | RUMBLE_PAK }, // Disney's Tarzan (F) [!]
         { "5da2c22480a3f6fe9bef9c6ad4852d37", 4, MEMORY_PAK | RUMBLE_PAK }, // South Park Rally (U) [t1]
@@ -1301,6 +1303,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "63fa04c30c4a0fbe162bcdec3cb42888", 2, MEMORY_PAK | RUMBLE_PAK }, // Space Invaders (U) [f1] (PAL)
         { "64011dd56ff84cf9eb46153e7aeccd26", 4, 0 }, // Dragon Sword 64 (U) (Prototype) (1999-08-25)
         { "6402498e891455ffb86c95ad8abb87f6", 4, 0 }, // Pip's RPGs Beta 3 by Mr. Pips (PD)
+        { "640923b68b9281044ac1b518612e979b", 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // GoldenEye X [h4] (6a)
         { "640b928ad387b271094f64b9b93abbfc", 1, RUMBLE_PAK }, // Legend of Zelda, The - Ocarina of Time (U) (V1.0) [T+Dut]
         { "641a6513e4fe77b88085478f99f1857d", 4, MEMORY_PAK | RUMBLE_PAK }, // Snowboard Kids (U) [t1]
         { "6432c622c05ea9cd3217e280ac2ce37c", 4, MEMORY_PAK }, // FIFA 99 (E) (M8) [!]
@@ -1341,7 +1344,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "67836fe63901319874e0754bc918af7d", 4, 0 }, // N64 Stars Demo (PD)
         { "67afa5df80a5cfc91fce1dc918ea0a4f", 4, 0 }, // Action Replay Pro 64 V3.3 (Unl)
         { "67c96076459eb5f71733f39d7fcc76a3", 4, MEMORY_PAK | RUMBLE_PAK }, // Madden Football 64 (E) [!]
-        { "67f2e18ed18a5f0ea3fe2d913e3f1786", 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // GoldenEye X
+        { "67f2e18ed18a5f0ea3fe2d913e3f1786", 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // GoldenEye X [h2] (5e Clouds)
         { "67f75c4dd30922a001c8c32aeb9333ac", 4, RUMBLE_PAK }, // Waialae Country Club - True Golf Classics (U) (V1.1) [!]
         { "681df5a32e857e77194106b35304d6b5", 2, MEMORY_PAK | RUMBLE_PAK }, // Rush 2 - Extreme Racing USA (E) (M6) [!]
         { "68230d510015ff6817ef898c0b8b636c", 4, RUMBLE_PAK }, // Jinsei Game 64 (J) [!]
@@ -1895,8 +1898,10 @@ namespace Highscore.Nintendo64.Overrides {
         { "92c842fc8cf706ff290044d40a64d346", 1, RUMBLE_PAK }, // Legend of Zelda, The - Ocarina of Time (U) (V1.1) [T+Ita100]
         { "92d2bd868b17b3ca8a19116addb963b0", 4, MEMORY_PAK | RUMBLE_PAK }, // NBA In the Zone '98 (U) [o1]
         { "92e6117285ec6a2d836b1c6839ddfd9b", 4, RUMBLE_PAK }, // Jet Force Gemini (U) [b1]
+        { "92ee9af3dfeb19a1339f3c75baed1e6b", 1, RUMBLE_PAK }, // Space Station Silicon Valley (U) (M7) [f3] (ExpFBMLSelect Fix v1.2)
         { "9301923ae938320ff0186b7279afe6d8", 4, MEMORY_PAK }, // Hexen (U) [t1]
         { "930c7f6e5863471dde1816d28a10eb88", 4, MEMORY_PAK | RUMBLE_PAK }, // Bassmasters 2000 (U) [!]
+        { "9325e39af74fc9571b5f2effcc1676a9", 1, RUMBLE_PAK }, // Space Station Silicon Valley (U) (V1.1) (M7) [f1] (FBMLSelect Fix v1.2)
         { "933c474fc970a0e7d659f32334db6475", 1, 0 }, // Super Mario 64 (U) [b1]
         { "93582a59f442502cadaa39bd6cc1b2ce", 1, 0 }, // Super Wario 64 V1.0 by Rulesless (Super Mario 64 Hack)
         { "9358aa90887fc31c45bc2b849c37d6a0", 4, 0 }, // Pip's World Game 2 by Mr. Pips (PD)
@@ -3411,7 +3416,6 @@ namespace Highscore.Nintendo64.Overrides {
         { 0x0F5FD10BAAEDEBEB, 4, RUMBLE_PAK }, // Top Gear Overdrive (U) [t1]
         { 0x0F743195D8A6DB95, 4, MEMORY_PAK | RUMBLE_PAK }, // John Romero's Daikatana (E) (M3) [h1C]
         { 0x0FC42C708754F1CD, 1, MEMORY_PAK }, // Mahjong Master (J) [o1]
-        { 0x0FC70E2728FFE7AA, 1, RUMBLE_PAK }, // Space Station Silicon Valley (U) (V1.1) [!]
         { 0x0FE684A98BB77AC4, 2, 0 }, // Tetrisphere (E) [b2]
         { 0x1001F10C3D51D8C1, 4, MEMORY_PAK | RUMBLE_PAK }, // Mia Hamm Soccer 64 (U) (M2) [!]
         { 0x102888BF434888CA, 2, MEMORY_PAK | RUMBLE_PAK }, // Hybrid Heaven (U) [!]
@@ -4202,6 +4206,8 @@ namespace Highscore.Nintendo64.Overrides {
         { 0x7A6081FCFF8F7A78, 4, RUMBLE_PAK }, // 64 Trump Collection - Alice no Wakuwaku Trump World (J) [h1C]
         { 0x7AA65B36FDCEE5AD, 1, MEMORY_PAK }, // Doom 64 (J) [b1]
         { 0x7AADA8DD94DAB468, 1, MEMORY_PAK | RUMBLE_PAK }, // Mystical Ninja Starring Goemon (U) [t2]
+        { 0x7AB86C9BA6487448, 1, RUMBLE_PAK }, // Space Station Silicon Valley (J) [f1] (ExpFBM Fix v1.2)
+        { 0x7AB86C9D37CD109C, 1, RUMBLE_PAK }, // Space Station Silicon Valley (U) (M7) [f3] (ExpFBMLSelect Fix v1.2)
         { 0x7B016055F8AC6092, 4, RUMBLE_PAK }, // Jinsei Game 64 (J) [f1] (PAL)
         { 0x7BB18D4083138559, 1, 0 }, // Pokemon Snap (A) [!]
         { 0x7BB5698FD99BF02B, 1, MEMORY_PAK | RUMBLE_PAK }, // Ganbare Goemon - Neo Momoyama Bakufu no Odori (J) [h1C][t1]
@@ -4719,6 +4725,7 @@ namespace Highscore.Nintendo64.Overrides {
         { 0xBDA75F12BDDC1661, 1, 0 }, // Star Wars - Shadows of the Empire (U) (V1.0) [t2]
         { 0xBDA8F143B1AF2D62, 4, MEMORY_PAK | RUMBLE_PAK }, // Quake II (U) [!]
         { 0xBDF9766DBD068D70, 4, MEMORY_PAK | RUMBLE_PAK }, // ECW Hardcore Revolution (U) [!]
+        { 0xBE0052C32CA8CFB2, 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // GoldenEye X [h4] (6a)
         { 0xBE37CDC8A88CB420, 4, MEMORY_PAK | RUMBLE_PAK }, // South Park Rally (U) [t2]
         { 0xBE4AF7A014E3D32C, 4, 0 }, // CD64 BIOS EEPROM-Burner V1.10
         { 0xBE5973E089B0EDB8, 4, MEMORY_PAK | RUMBLE_PAK }, // Top Gear Rally 2 (U) [!]
@@ -5025,7 +5032,7 @@ namespace Highscore.Nintendo64.Overrides {
         { 0xE87D098B4C70341C, 4, 0 }, // Neon64 V1.0 by Halley's Comet Software (PD)
         { 0xE87F1ACE809F204B, 4, 0 }, // Bomberman 64 - Arcade Edition (J) [f2] (PAL-CRC)
         { 0xE896092BDC244D4E, 4, RUMBLE_PAK }, // Wheel of Fortune (U) [o1][b1]
-        { 0xE8B3F63DE5A997B1, 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // GoldenEye X
+        { 0xE8B3F63DE5A997B1, 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // GoldenEye X [h3] (5e Cloudless)
         { 0xE8BF8416F2D9DA43, 4, 0 }, // TopGun Demo by Horizon64 (PD)
         { 0xE8C95AFC35D121DA, 4, MEMORY_PAK | RUMBLE_PAK }, // Turok 2 - Seeds of Evil (U) (Kiosk Demo) [h1C]
         { 0xE8D29DA015E61D94, 4, 0 }, // J.League Tactics Soccer (J) (V1.0) [b1]
@@ -5161,13 +5168,14 @@ namespace Highscore.Nintendo64.Overrides {
         { 0xFAB972E41CB0882B, 4, 0 }, // CD64 BIOS Direct-Upgrade V1.11
         { 0xFB315F957786CBFB, 4, 0 }, // Star Wars - Shadows of the Empire (U) (Prototype)
         { 0xFB3C48D08D28F69F, 4, RUMBLE_PAK }, // Charlie Blast's Territory (E) [o1]
-        { 0xFB453D58AD565422, 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // Perfect Dark Plus
+        { 0xFB453D58AD565422, 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // Perfect Dark Plus [h1]
         { 0xFB610592898A9705, 2, MEMORY_PAK | RUMBLE_PAK }, // Hybrid Heaven (U) [f1] (PAL)
         { 0xFB8169896F442541, 4, RUMBLE_PAK }, // SmashRemix1.1.0
         { 0xFB816D353FC67AFF, 4, RUMBLE_PAK }, // SmashRemix1.1.1
         { 0xFBB9F1FA6BF88689, 1, RUMBLE_PAK }, // Lt. Duck Dodgers (Prototype)
         { 0xFC051819A46A48F6, 4, 0 }, // Pip's World Game 2 by Mr. Pips (PD)
-        { 0xFC70E27208FFE7AA, 1, RUMBLE_PAK }, // Space Station Silicon Valley (E) (M7) [b1]
+        { 0xFC70E270658EA161, 1, RUMBLE_PAK }, // Space Station Silicon Valley (U) (V1.1) (M7) [f1] (FBMLSelect Fix v1.2)
+        { 0xFC70E27208FFE7AA, 1, RUMBLE_PAK }, // Space Station Silicon Valley (U) (V1.1) [!]
         { 0xFC74D4759A0278AB, 2, 0 }, // Powerpuff Girls, The - Chemical X-Traction (U) [!]
         { 0xFC7797BF4A95E83C, 4, MEMORY_PAK | RUMBLE_PAK }, // Automobili Lamborghini (E) [o1]
         { 0xFC8BED44D640D904, 1, MEMORY_PAK }, // Aidyn Chronicles - The First Mage (U) (Beta) (2000-05-09)
@@ -5183,7 +5191,7 @@ namespace Highscore.Nintendo64.Overrides {
         { 0xFDA245D2A74A3D47, 4, MEMORY_PAK | RUMBLE_PAK }, // Extreme-G (U) [o1]
         { 0xFDAA963CFDCCD971, 2, MEMORY_PAK }, // AeroGauge (U) [f1] (PAL)
         { 0xFDD248B2569A020E, 1, MEMORY_PAK }, // F-1 Pole Position 64 (E) (M3) [b1]
-        { 0xFDF95D15618546CA, 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // GoldenEye X
+        { 0xFDF95D15618546CA, 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // GoldenEye X [h2] (5e Clouds)
         { 0xFDFC3328A0B2BA23, 4, RUMBLE_PAK }, // SmashRemix1.0.1
         { 0xFE05840B9393320C, 4, MEMORY_PAK | RUMBLE_PAK }, // Turok 2 - Seeds of Evil (G) [!]
         { 0xFE16991946F54C2D, 4, 0 }, // CD64 BIOS EEPROM-Burner V1.23
