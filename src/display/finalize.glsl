@@ -54,6 +54,7 @@ void main() {
   }
 
   v_texCoord = (origin + texCoord * size) / u_sourceSize;
+  v_texCoord *= 1.0001;
 
   gl_Position = u_mvp * vec4(position, 0.0, 1.0);
 }
