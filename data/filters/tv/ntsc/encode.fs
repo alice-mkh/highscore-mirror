@@ -31,8 +31,7 @@ bool useLinearFilter() {
 }
 
 bool useQuilezFiler() {
-  return useLinearFilter() ||
-         u_platform == PLATFORM_MASTER_SYSTEM ||
+  return u_platform == PLATFORM_MASTER_SYSTEM ||
          u_platform == PLATFORM_PC_ENGINE ||
          u_platform == PLATFORM_SG1000 ||
          u_platform == PLATFORM_SUPER_NES;
@@ -41,7 +40,7 @@ bool useQuilezFiler() {
 vec4 hs_main() {
   vec3 yuv;
 
-  if (SignalType == SIGNAL_COMPOSITE && useLinearFilter())
+  if (SignalType != SIGNAL_RGB && useLinearFilter())
     yuv = texture(u_passOutputYUV, v_texCoord).xyz;
   else if (SignalType != SIGNAL_RGB && useQuilezFiler())
     yuv = getTexelQuilez(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
