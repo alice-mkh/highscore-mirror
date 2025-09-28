@@ -4,6 +4,7 @@
 // Heavily modified to improve accuracy and add PAL support
 
 #include "defs.inc"
+#include "scale.inc"
 
 uniform float Tint;
 
@@ -11,7 +12,7 @@ in vec2 originalTexCoord;
 
 float getColorburstPhase(vec2 uv, vec3 yuv) {
   vec2 pix_no = uv * u_originalSize.xy;
-  float width = u_originalSize.x - u_overscan.x - u_overscan.z;
+  float width = getNominalWidth();
   float phase = float(u_colorburstPhase);
   float line = pix_no.y;
 
@@ -66,7 +67,7 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
     if (PAL)
       px_per_cycle = 2560.0 / width / 12.0;
     else
-      px_per_cycle = 2560.0 / width / 15.0;
+      px_per_cycle = 2048.0 / width / 12.0;
 
     chroma_phase = PI / 2.0;
   }
@@ -75,7 +76,7 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
     if (PAL)
       px_per_cycle = 2560.0 / width / 12.0;
     else
-      px_per_cycle = 2560.0 / width / 15.0;
+      px_per_cycle = 2048.0 / width / 12.0;
 
     chroma_phase = PI * mod(line + phase, 2.0);
   }
@@ -100,7 +101,7 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
       px_per_cycle = 2560.0 / width / 12.0;
       chroma_phase = -PI / 2.0 * mod(line + phase, 4.0);
     } else {
-      px_per_cycle = 8.0 / 12.0 * res;
+      px_per_cycle = 2048.0 / width / 12.0;
       chroma_phase = PI * mod(line + phase, 2.0);
     }
   }
