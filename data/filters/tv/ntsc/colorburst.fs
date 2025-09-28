@@ -55,10 +55,10 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
 
   else if (u_platform == PLATFORM_SG1000 || u_platform == PLATFORM_MASTER_SYSTEM) {
     if (PAL) {
-      px_per_cycle = 10.0 / 12.0;
+      px_per_cycle = 2560.0 / width / 12.0;
       chroma_phase = 0.0;
     } else {
-      px_per_cycle = 8.0 / 12.0;
+      px_per_cycle = 2048.0 / width / 12.0;
       chroma_phase = -PI / 3.0;
     }
   }
@@ -92,11 +92,6 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
   }
 
   else { // PLATFORM_NINTENDO_64, PLATFORM_PC_ENGINE, PLATFORM_PLAYSTATION
-    float res = 1.0;
-
-    if (width > 450.0)
-      res = 0.5;
-
     if (PAL) {
       px_per_cycle = 2560.0 / width / 12.0;
       chroma_phase = -PI / 2.0 * mod(line + phase, 4.0);
