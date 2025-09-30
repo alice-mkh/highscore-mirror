@@ -35,29 +35,29 @@ vec4 hs_main() {
   float sum = 0.0;
 
   for (int i = 0; i < KERNEL_SIZE; i++) {
-    float filter = lumaFilter[i];
+    float f = lumaFilter[i];
     vec2 offset = float(i - KERNEL_SIZE) * dx;
 
     vec3 tex = texture(u_source, v_texCoord + offset).xyz +
                texture(u_source, v_texCoord - offset).xyz;
 
     if (SignalType == SIGNAL_RGB)
-      signal += tex * filter;
+      signal += tex * f;
     else
-      signal.x += tex.x * filter;
+      signal.x += tex.x * f;
 
-    sum += filter * 2.0;
+    sum += f * 2.0;
   }
 
   vec4 tex = texture(u_source, v_texCoord);
-  float filter = lumaFilter[KERNEL_SIZE];
+  float f = lumaFilter[KERNEL_SIZE];
 
   if (SignalType == SIGNAL_RGB)
-    signal += tex.xyz * filter;
+    signal += tex.xyz * f;
   else
-    signal.x += tex.x * filter;
+    signal.x += tex.x * f;
 
-  sum += filter;
+  sum += f;
 
   signal /= sum;
 
