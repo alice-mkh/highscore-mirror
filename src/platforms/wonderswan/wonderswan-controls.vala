@@ -2,6 +2,8 @@
 
 public class Highscore.WonderSwan.Controls : PlatformControls {
     construct {
+        platform = WONDERSWAN;
+
         var controller = new PlatformController (
             "wonderswan-landscape", _("WonderSwan (Landscape)")
         );

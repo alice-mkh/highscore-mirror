@@ -2,6 +2,8 @@
 
 public class Highscore.GameBoyAdvance.Controls : PlatformControls {
     construct {
+        platform = GAME_BOY_ADVANCE;
+
         var controller = new PlatformController ("game-boy-advance", _("Game Boy Advance"));
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons", "menu", null

@@ -2,6 +2,7 @@
 
 public class Highscore.MegaDrive.Controls : PlatformControls {
     construct {
+        platform = MEGA_DRIVE;
         n_players = Hs.MEGA_DRIVE_MAX_PLAYERS;
 
         var controller = new PlatformController ("mega-drive", _("Control Pad"));

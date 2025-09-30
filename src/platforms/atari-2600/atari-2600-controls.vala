@@ -4,6 +4,8 @@ public class Highscore.Atari2600.Controls : PlatformControls {
     private const double PADDLE_SPEED = 4;
 
     construct {
+        platform = ATARI_2600;
+
         // There are two paddles for each slot, so there are twice as many players
         n_players = Hs.ATARI_2600_MAX_PLAYERS * 2;
 

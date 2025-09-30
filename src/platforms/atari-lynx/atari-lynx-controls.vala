@@ -2,6 +2,8 @@
 
 public class Highscore.AtariLynx.Controls : PlatformControls {
     construct {
+        platform = ATARI_LYNX;
+
         var controller = new PlatformController ("atari-lynx-landscape", _("Atari Lynx"));
         controller.add_sections ("joypad", "face-buttons", "menu", null);
 

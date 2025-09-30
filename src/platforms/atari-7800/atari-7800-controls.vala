@@ -2,6 +2,7 @@
 
 public class Highscore.Atari7800.Controls : PlatformControls {
     construct {
+        platform = ATARI_7800;
         n_players = Hs.ATARI_7800_MAX_PLAYERS;
 
         var controller = new PlatformController ("atari-7800", _("Pro-Line Joystick"));

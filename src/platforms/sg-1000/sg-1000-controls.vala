@@ -2,6 +2,7 @@
 
 public class Highscore.Sg1000.Controls : PlatformControls {
     construct {
+        platform = SG1000;
         n_players = Hs.SG1000_MAX_PLAYERS;
 
         var controller = new PlatformController ("sg-1000", _("SG-1000 Joystick"));

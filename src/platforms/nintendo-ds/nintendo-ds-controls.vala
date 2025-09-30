@@ -2,6 +2,8 @@
 
 public class Highscore.NintendoDs.Controls : PlatformControls {
     construct {
+        platform = NINTENDO_DS;
+
         var controller = new PlatformController ("nintendo-ds", _("Nintendo DS"));
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons",

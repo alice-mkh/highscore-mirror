@@ -2,6 +2,8 @@
 
 public class Highscore.GameBoy.Controls : PlatformControls {
     construct {
+        platform = GAME_BOY;
+
         var controller = new PlatformController ("game-boy", _("Game Boy"));
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 

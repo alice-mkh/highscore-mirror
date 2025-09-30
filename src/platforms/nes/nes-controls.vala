@@ -4,6 +4,7 @@ public class Highscore.Nes.Controls : PlatformControls {
     private const double PADDLE_SPEED = 4;
 
     construct {
+        platform = NES;
         n_players = Hs.NES_MAX_PLAYERS;
 
         var controller = new PlatformController ("nes", _("NES Controller"));

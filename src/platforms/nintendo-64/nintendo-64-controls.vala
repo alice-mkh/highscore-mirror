@@ -2,6 +2,7 @@
 
 public class Highscore.Nintendo64.Controls : PlatformControls {
     construct {
+        platform = NINTENDO_64;
         n_players = Hs.NINTENDO_64_MAX_PLAYERS;
 
         var controller = new PlatformController (

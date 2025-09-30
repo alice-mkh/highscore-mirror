@@ -2,6 +2,7 @@
 
 public class Highscore.MasterSystem.Controls : PlatformControls {
     construct {
+        platform = MASTER_SYSTEM;
         n_players = Hs.MASTER_SYSTEM_MAX_PLAYERS;
 
         var controller = new PlatformController ("master-system", _("Control Pad"));

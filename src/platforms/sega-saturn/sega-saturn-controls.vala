@@ -2,6 +2,7 @@
 
 public class Highscore.SegaSaturn.Controls : PlatformControls {
     construct {
+        platform = SEGA_SATURN;
         n_players = Hs.SEGA_SATURN_MAX_PLAYERS;
 
         var controller = new PlatformController ("sega-saturn", _("Control Pad"));

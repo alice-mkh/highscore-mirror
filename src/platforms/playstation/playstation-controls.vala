@@ -2,6 +2,7 @@
 
 public class Highscore.PlayStation.Controls : PlatformControls {
     construct {
+        platform = PLAYSTATION;
         n_players = Hs.PLAYSTATION_MAX_PLAYERS;
 
         var controller = new PlatformController ("playstation", _("PlayStation Controller"));

@@ -2,6 +2,7 @@
 
 public class Highscore.SuperNes.Controls : PlatformControls {
     construct {
+        platform = SUPER_NES;
         n_players = Hs.SUPER_NES_MAX_PLAYERS;
 
         var controller = new PlatformController ("super-nes", _("Super NES Controller"));

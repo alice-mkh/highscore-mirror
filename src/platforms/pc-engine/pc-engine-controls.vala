@@ -2,6 +2,7 @@
 
 public class Highscore.PcEngine.Controls : PlatformControls {
     construct {
+        platform = PC_ENGINE;
         n_players = Hs.PC_ENGINE_MAX_PLAYERS;
 
         // 2 button controller
