@@ -86,6 +86,7 @@ public class Highscore.VideoFilter : Object {
 
     private class PassScreenData {
         public GLFramebuffer framebuffer;
+        public GLFramebuffer last_framebuffer;
 
         public int output_width;
         public int output_height;
@@ -249,6 +250,20 @@ public class Highscore.VideoFilter : Object {
                 }
             }
 
+            for (int j = 0; j < passes.length; j++) {
+                var pass_desc = description.get_passes ()[j];
+
+                if (pass_desc.name != null) {
+                    builder.append_printf (
+                        "uniform sampler2D u_passFeedback%s;\n", pass_desc.name
+                    );
+                    builder.append_printf (
+                        "uniform vec4 u_passFeedback%sSize;\n", pass_desc.name
+                    );
+                    builder.append ("\n");
+                }
+            }
+
             for (int j = 0; j < history_frames; j++) {
                 builder.append_printf ("uniform sampler2D u_history%d;\n", j + 1);
                 builder.append_printf ("uniform vec4 u_history%dSize;\n", j + 1);
@@ -315,6 +330,7 @@ public class Highscore.VideoFilter : Object {
                     var data = new PassScreenData ();
 
                     data.framebuffer = new GLFramebuffer ();
+                    data.last_framebuffer = new GLFramebuffer ();
 
                     pass.screens += data;
                 }
@@ -413,8 +429,6 @@ public class Highscore.VideoFilter : Object {
 
                 if (screen.output_width != prev_output_width ||
                     screen.output_height != prev_output_height) {
-                    screen.framebuffer.bind ();
-
                     GLFilterMode filter_mode;
                     GLWrapMode wrap_mode;
 
@@ -428,12 +442,23 @@ public class Highscore.VideoFilter : Object {
                         wrap_mode = BORDER;
                     }
 
+                    screen.framebuffer.bind ();
                     screen.framebuffer.create_texture (
                         screen.output_width, screen.output_height,
                         filter_mode, filter_mode, wrap_mode, desc.format
                     );
-
                     screen.framebuffer.unbind ();
+
+                    screen.last_framebuffer.bind ();
+                    screen.last_framebuffer.create_texture (
+                        screen.output_width, screen.output_height,
+                        filter_mode, filter_mode, wrap_mode, desc.format
+                    );
+
+                    glClearColor (0.0f, 0.0f, 0.0f, 1.0f);
+                    glClear (GL_COLOR_BUFFER_BIT);
+
+                    screen.last_framebuffer.unbind ();
                 }
             }
         }
@@ -534,6 +559,19 @@ public class Highscore.VideoFilter : Object {
                     bind_fb_texture (
                         shader, ++next_texture, @"u_passOutput$(nth_pass_desc.name)",
                         nth_pass_screen_data.framebuffer
+                    );
+                }
+            }
+
+            for (int i = 0; i < passes.length; i++) {
+                var nth_pass_data = passes[i];
+                var nth_pass_desc = description.get_passes ()[i];
+                var nth_pass_screen_data = nth_pass_data.screens[screen];
+
+                if (nth_pass_desc.name != null) {
+                    bind_fb_texture (
+                        shader, ++next_texture, @"u_passFeedback$(nth_pass_desc.name)",
+                        nth_pass_screen_data.last_framebuffer
                     );
                 }
             }
@@ -684,6 +722,18 @@ public class Highscore.VideoFilter : Object {
                     );
                 }
             }
+
+            for (int i = 0; i < passes.length; i++) {
+                var nth_pass_data = passes[i];
+                var nth_pass_desc = description.get_passes ()[i];
+                var nth_pass_screen_data = nth_pass_data.screens[screen];
+
+                if (nth_pass_desc.name != null) {
+                    unbind_fb_texture (
+                        ++next_texture, nth_pass_screen_data.last_framebuffer
+                    );
+                }
+            }
         }
 
         for (int j = 0; j < history_frames; j++) {
@@ -713,6 +763,14 @@ public class Highscore.VideoFilter : Object {
             var data = passes[i];
 
             data.phase = (data.phase + (int) frames_elapsed) % desc.modulo;
+
+            for (int j = 0; j < data.screens.length; j++) {
+                var screen = data.screens[j];
+
+                var fb = screen.framebuffer;
+                screen.framebuffer = screen.last_framebuffer;
+                screen.last_framebuffer = fb;
+            }
         }
     }
 

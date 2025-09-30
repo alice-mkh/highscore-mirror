@@ -234,6 +234,13 @@ uniform vec4 u_viewportSize;
 uniform sampler2D u_passOutputNAME;
 uniform vec4 u_passOutputNAMESize;
 
+// Pass feedback (output of the of any pass from the previous frame (feedback) can be accessed by the
+// pass name as well. Unlike pass output, any pass feedback can be accessed from
+// any pass. If a pass is called Example, its feedback texture is
+// u_passFeedbackExample and the size is u_passFeedbackExampleSize
+uniform sampler2D u_passFeedbackNAME;
+uniform vec4 u_passFeedbackNAMESize;
+
 // Frame history. u_history1 corresponds to the previous frame, u_history2 to
 // the one before that and so on. The number of available frames is determined
 // by the HistoryFrames value in the metadata
