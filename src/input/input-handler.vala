@@ -18,8 +18,14 @@ public class Highscore.InputHandler : Object {
 
     private bool running;
 
-    private string? controller_types[ControllerManager.N_PLAYERS];
-    private PlayerHandler? player_handlers[ControllerManager.N_PLAYERS];
+    private class PlayerData {
+        public PlayerHandler? handler;
+        public string? controller_type;
+        public string? frozen_type;
+        public bool rumble_enabled;
+    }
+
+    private PlayerData player_data[ControllerManager.N_PLAYERS];
 
     private HashTable<Gamepad, PlayerHandler> gamepad_handlers;
     private int keyboard_player;
@@ -28,10 +34,7 @@ public class Highscore.InputHandler : Object {
 
     private PlayerHandler[] needs_rumble_indicator;
 
-    private bool rumble_enabled[ControllerManager.N_PLAYERS];
-
     private int freeze_controllers;
-    private string? frozen_controllers[ControllerManager.N_PLAYERS];
 
     public InputHandler (Runner runner) {
         Object (runner: runner);
@@ -43,6 +46,9 @@ public class Highscore.InputHandler : Object {
         keyboard_player = -1;
         pointer_player = -1;
         touch_player = -1;
+
+        for (int i = 0; i < player_data.length; i++)
+            player_data[i] = new PlayerData ();
 
         controls = runner.platform.create_controls ();
 
@@ -57,16 +63,6 @@ public class Highscore.InputHandler : Object {
         manager.controller_changed.disconnect (refresh_player);
     }
 
-    public string? get_controller_type (uint player) {
-        return controller_types[player];
-    }
-
-    public void set_controller_type (uint player, string? type) {
-        controller_types[player] = type;
-
-        refresh_player (player);
-    }
-
     private void refresh_player (uint player) {
         if (player >= controls.n_players)
             return;
@@ -74,19 +70,21 @@ public class Highscore.InputHandler : Object {
         var manager = ControllerManager.get_instance ();
         bool pointer = player == 0;
 
+        var type = player_data[player].controller_type;
+
         switch (manager.get_controller_type (player)) {
             case NONE:
                 setup_player (player, null, false, pointer, false, null);
                 break;
             case KEYBOARD:
-                setup_player (player, controller_types[player], true, pointer, false, null);
+                setup_player (player, type, true, pointer, false, null);
                 break;
             case TOUCHSCREEN:
-                setup_player (player, controller_types[player], false, pointer, true, null);
+                setup_player (player, type, false, pointer, true, null);
                 break;
             case GAMEPAD:
                 var gamepad = manager.get_gamepad (player);
-                setup_player (player, controller_types[player], false, pointer, false, gamepad);
+                setup_player (player, type, false, pointer, false, gamepad);
                 break;
             default:
                 assert_not_reached ();
@@ -98,7 +96,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void setup_player (uint player, string? type, bool keyboard, bool pointer, bool touch, Gamepad? gamepad) {
-        var handler = player_handlers[player];
+        var handler = player_data[player].handler;
 
         if (handler != null) {
             var gamepad_type = gamepad?.gamepad_type;
@@ -149,7 +147,7 @@ public class Highscore.InputHandler : Object {
             }
         }
 
-        player_handlers[player] = handler;
+        player_data[player].handler = handler;
 
         if (running && handler != null)
             handler.ensure_pressed ();
@@ -243,7 +241,7 @@ public class Highscore.InputHandler : Object {
         }
 
         if (running && keyboard_player >= 0) {
-            var handler = player_handlers[keyboard_player];
+            var handler = player_data[keyboard_player].handler;
             return handler.key_pressed (key);
         }
 
@@ -252,7 +250,7 @@ public class Highscore.InputHandler : Object {
 
     public void key_released (Keyboard.Key key) {
         if (running && keyboard_player >= 0) {
-            var handler = player_handlers[keyboard_player];
+            var handler = player_data[keyboard_player].handler;
             handler.key_released (key);
         }
 
@@ -261,7 +259,7 @@ public class Highscore.InputHandler : Object {
 
     public void focus_leave () {
         if (running && keyboard_player >= 0) {
-            var handler = player_handlers[keyboard_player];
+            var handler = player_data[keyboard_player].handler;
 
             foreach (var key in pressed_keys)
                 handler.key_released (key);
@@ -274,7 +272,7 @@ public class Highscore.InputHandler : Object {
         if (!running || pointer_player < 0)
             return Gdk.EVENT_PROPAGATE;
 
-        var handler = player_handlers[pointer_player];
+        var handler = player_data[pointer_player].handler;
         return handler.drag_begin (screen_id, x, y);
     }
 
@@ -282,7 +280,7 @@ public class Highscore.InputHandler : Object {
         if (!running || pointer_player < 0)
             return;
 
-        var handler = player_handlers[pointer_player];
+        var handler = player_data[pointer_player].handler;
         handler.drag_update (x, y);
     }
 
@@ -290,7 +288,7 @@ public class Highscore.InputHandler : Object {
         if (!running || pointer_player < 0)
             return;
 
-        var handler = player_handlers[pointer_player];
+        var handler = player_data[pointer_player].handler;
         handler.drag_end ();
     }
 
@@ -305,7 +303,7 @@ public class Highscore.InputHandler : Object {
         if (element == "menu")
             return;
 
-        var handler = player_handlers[touch_player];
+        var handler = player_data[touch_player].handler;
         handler.touch_button_pressed (element);
     }
 
@@ -318,7 +316,7 @@ public class Highscore.InputHandler : Object {
             return;
         }
 
-        var handler = player_handlers[touch_player];
+        var handler = player_data[touch_player].handler;
         handler.touch_button_released (element);
     }
 
@@ -326,46 +324,46 @@ public class Highscore.InputHandler : Object {
         if (!running || touch_player < 0)
             return;
 
-        var handler = player_handlers[touch_player];
+        var handler = player_data[touch_player].handler;
         handler.touch_stick_moved (element, x, y);
     }
 
     public void clear_touch_controls () {
-        foreach (var handler in player_handlers) {
-            if (handler != null)
-                handler.ensure_released ();
+        foreach (var data in player_data) {
+            if (data.handler != null)
+                data.handler.ensure_released ();
         }
     }
 
     public void start () {
         running = true;
 
-        foreach (var handler in player_handlers) {
-            if (handler != null)
-                handler.ensure_pressed ();
+        foreach (var data in player_data) {
+            if (data.handler != null)
+                data.handler.ensure_pressed ();
         }
     }
 
     public void set_rumble_enabled (uint player, bool enabled) {
-        if (rumble_enabled[player] == enabled)
+        var data = player_data[player];
+
+        if (data.rumble_enabled == enabled)
             return;
 
-        rumble_enabled[player] = enabled;
+        data.rumble_enabled = enabled;
 
-        var handler = player_handlers[player];
-
-        if (handler == null)
+        if (data.handler == null)
             return;
 
         if (!enabled)
-            handler.rumble (0, 0, 0);
+            data.handler.rumble (0, 0, 0);
 
         update_rumble_indicator ();
         rumble_indicators_changed ();
     }
 
     public void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds) {
-        var handler = player_handlers[player];
+        var handler = player_data[player].handler;
 
         if (handler == null)
             return;
@@ -377,11 +375,11 @@ public class Highscore.InputHandler : Object {
     }
 
     public void stop_rumble () {
-        foreach (var handler in player_handlers) {
-            if (handler == null)
+        foreach (var data in player_data) {
+            if (data.handler == null)
                 continue;
 
-            handler.rumble (0, 0, 0);
+            data.handler.rumble (0, 0, 0);
         }
 
         rumble_indicators_changed ();
@@ -393,7 +391,7 @@ public class Highscore.InputHandler : Object {
             return;
         }
 
-        var type = controller_types[touch_player];
+        var type = player_data[touch_player].controller_type;
         var controller = controls.get_controller (type);
 
         if (controller == null) {
@@ -407,17 +405,17 @@ public class Highscore.InputHandler : Object {
     private void update_rumble_indicator () {
         needs_rumble_indicator = {};
 
-        foreach (var handler in player_handlers) {
-            if (handler == null)
+        foreach (var data in player_data) {
+            if (data.handler == null)
                 continue;
 
-            if (!rumble_enabled[handler.player])
+            if (!data.rumble_enabled)
                 continue;
 
-            if (handler.supports_rumble)
+            if (data.handler.supports_rumble)
                 continue;
 
-            needs_rumble_indicator += handler;
+            needs_rumble_indicator += data.handler;
         }
 
         n_rumble_indicators = needs_rumble_indicator.length;
@@ -430,7 +428,7 @@ public class Highscore.InputHandler : Object {
             return;
         }
 
-        var handler = player_handlers[pointer_player];
+        var handler = player_data[pointer_player].handler;
         if (handler == null) {
             uses_pointer = false;
             pointer_input_changed ();
@@ -445,7 +443,7 @@ public class Highscore.InputHandler : Object {
         if (!uses_pointer)
             return false;
 
-        var handler = player_handlers[pointer_player];
+        var handler = player_data[pointer_player].handler;
         return handler.handles_screen (screen_id);
     }
 
@@ -460,18 +458,31 @@ public class Highscore.InputHandler : Object {
 
     public void freeze_controller_notify () {
         if (freeze_controllers == 0) {
-            for (uint p = 0; p < get_max_players (); p++)
-                frozen_controllers[p] = controller_types[p];
+            for (uint p = 0; p < get_max_players (); p++) {
+                var data = player_data[p];
+
+                data.frozen_type = data.controller_type;
+            }
         }
 
         freeze_controllers++;
     }
 
-    public void reset_controller (uint p) {
-        controller_types[p] = controls.default_controller;
+    public string? get_controller_type (uint player) {
+        return player_data[player].controller_type;
+    }
+
+    public void set_controller_type (uint player, string? type) {
+        player_data[player].controller_type = type;
+
+        refresh_player (player);
+    }
+
+    public void reset_controller (uint player) {
+        player_data[player].controller_type = controls.default_controller;
 
         if (freeze_controllers == 0)
-            refresh_player (p);
+            refresh_player (player);
     }
 
     public void thaw_controller_notify () {
@@ -479,7 +490,9 @@ public class Highscore.InputHandler : Object {
 
         if (freeze_controllers == 0) {
             for (uint p = 0; p < get_max_players (); p++) {
-                if (controller_types[p] != frozen_controllers[p])
+                var data = player_data[p];
+
+                if (data.controller_type != data.frozen_type)
                     refresh_player (p);
             }
         }
