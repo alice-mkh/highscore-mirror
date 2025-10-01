@@ -23,7 +23,7 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
             if (layout_mode != SEPARATE_WINDOWS)
                 last_layout_mode = layout_mode;
 
-            update_controller_type ();
+            update_controller ();
         });
         notify["show-bottom-screen"].connect (update_view_names);
 
@@ -46,11 +46,13 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", DEFAULT);
     }
 
-    private void update_controller_type () {
+    private void update_controller () {
         if (layout_mode == VERTICAL)
             runner.set_controller_type (0, "nintendo-ds-vertical");
         else
             runner.set_controller_type (0, "nintendo-ds");
+
+        runner.set_control_enabled (0, "swap-screens", layout_mode != VERTICAL);
     }
 
     private void update_view_names () {
@@ -68,7 +70,7 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        update_controller_type ();
+        update_controller ();
     }
 
     public override void secondary_view_closed () {
