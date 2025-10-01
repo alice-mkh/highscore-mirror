@@ -105,14 +105,12 @@ public class Highscore.Runner : Object {
             touch_player = input_handler.touch_player;
         });
 
-        input_handler.pointer_input_changed.connect (update_pointer_input);
-
         touch_overlay_name = input_handler.touch_overlay_name;
-        touch_overlay_name = input_handler.touch_overlay_name;
-
         input_handler.notify["touch-overlay-name"].connect (() => {
             touch_overlay_name = input_handler.touch_overlay_name;
         });
+
+        input_handler.pointer_input_changed.connect (update_pointer_input);
 
         input_handler.rumble_indicators_changed.connect (() => {
             rumble_indicators_changed ();
