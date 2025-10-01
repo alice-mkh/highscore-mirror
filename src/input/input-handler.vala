@@ -10,6 +10,7 @@ public class Highscore.InputHandler : Object {
 
     public int n_rumble_indicators { get; private set; }
     public string? touch_overlay_name { get; private set; }
+    public int touch_player { get; private set; }
     public bool uses_pointer { get; private set; }
 
     private Gee.HashSet<Keyboard.Key> pressed_keys;
@@ -23,6 +24,11 @@ public class Highscore.InputHandler : Object {
         public string? controller_type;
         public string? frozen_type;
         public bool rumble_enabled;
+        public GenericSet<string> disabled_controls;
+
+        public PlayerData () {
+            disabled_controls = new GenericSet<string> (str_hash, str_equal);
+        }
     }
 
     private PlayerData player_data[ControllerManager.N_PLAYERS];
@@ -30,7 +36,6 @@ public class Highscore.InputHandler : Object {
     private HashTable<Gamepad, PlayerHandler> gamepad_handlers;
     private int keyboard_player;
     private int pointer_player;
-    private int touch_player;
 
     private PlayerHandler[] needs_rumble_indicator;
 
@@ -54,16 +59,20 @@ public class Highscore.InputHandler : Object {
 
         var manager = ControllerManager.get_instance ();
 
-        manager.controller_changed.connect (refresh_player);
+        manager.controller_changed.connect (maybe_refresh_player);
     }
 
     ~InputHandler () {
         var manager = ControllerManager.get_instance ();
 
-        manager.controller_changed.disconnect (refresh_player);
+        manager.controller_changed.disconnect (maybe_refresh_player);
     }
 
-    private void refresh_player (uint player) {
+    private void maybe_refresh_player (uint player) {
+        refresh_player (player, false);
+    }
+
+    private void refresh_player (uint player, bool force) {
         if (player >= controls.n_players)
             return;
 
@@ -74,17 +83,17 @@ public class Highscore.InputHandler : Object {
 
         switch (manager.get_controller_type (player)) {
             case NONE:
-                setup_player (player, null, false, pointer, false, null);
+                setup_player (player, null, false, pointer, false, null, force);
                 break;
             case KEYBOARD:
-                setup_player (player, type, true, pointer, false, null);
+                setup_player (player, type, true, pointer, false, null, force);
                 break;
             case TOUCHSCREEN:
-                setup_player (player, type, false, pointer, true, null);
+                setup_player (player, type, false, pointer, true, null, force);
                 break;
             case GAMEPAD:
                 var gamepad = manager.get_gamepad (player);
-                setup_player (player, type, false, pointer, false, gamepad);
+                setup_player (player, type, false, pointer, false, gamepad, force);
                 break;
             default:
                 assert_not_reached ();
@@ -95,13 +104,22 @@ public class Highscore.InputHandler : Object {
         update_uses_pointer ();
     }
 
-    private void setup_player (uint player, string? type, bool keyboard, bool pointer, bool touch, Gamepad? gamepad) {
+    private void setup_player (
+        uint player,
+        string? type,
+        bool keyboard,
+        bool pointer,
+        bool touch,
+        Gamepad? gamepad,
+        bool force
+    ) {
         var handler = player_data[player].handler;
 
         if (handler != null) {
             var gamepad_type = gamepad?.gamepad_type;
 
-            if (type == handler.get_controller_type () &&
+            if (!force &&
+                type == handler.get_controller_type () &&
                 keyboard == handler.enable_keyboard &&
                 touch == handler.enable_touch &&
                 gamepad == handler.gamepad &&
@@ -225,7 +243,7 @@ public class Highscore.InputHandler : Object {
         if (handler == null)
             return;
 
-        refresh_player (handler.player);
+        maybe_refresh_player (handler.player);
     }
 
     public bool key_pressed (Keyboard.Key key) {
@@ -475,14 +493,34 @@ public class Highscore.InputHandler : Object {
     public void set_controller_type (uint player, string? type) {
         player_data[player].controller_type = type;
 
-        refresh_player (player);
+        maybe_refresh_player (player);
+    }
+
+    public bool get_control_enabled (uint player, string control) {
+        return !(control in player_data[player].disabled_controls);
+    }
+
+    public void set_control_enabled (uint player, string control, bool enabled) {
+        bool was_enabled = get_control_enabled (player, control);
+
+        if (was_enabled == enabled)
+            return;
+
+        var data = player_data[player];
+
+        if (enabled)
+            data.disabled_controls.remove (control);
+        else
+            data.disabled_controls.add (control);
+
+        refresh_player (player, true);
     }
 
     public void reset_controller (uint player) {
         player_data[player].controller_type = controls.default_controller;
 
         if (freeze_controllers == 0)
-            refresh_player (player);
+            maybe_refresh_player (player);
     }
 
     public void thaw_controller_notify () {
@@ -493,8 +531,32 @@ public class Highscore.InputHandler : Object {
                 var data = player_data[p];
 
                 if (data.controller_type != data.frozen_type)
-                    refresh_player (p);
+                    maybe_refresh_player (p);
             }
         }
+    }
+
+    public string[] get_disabled_controls (uint player) {
+        var data = player_data[player];
+        var values = data.disabled_controls.get_values ();
+
+        values.sort (strcmp);
+
+        string[] ret = {};
+
+        foreach (var control in values)
+            ret += control;
+
+        return ret;
+    }
+
+    public void set_disabled_controls (uint player, string[] controls) {
+        var data = player_data[player];
+
+        data.disabled_controls = new GenericSet<string> (str_hash, str_equal);
+        foreach (var control in controls)
+            data.disabled_controls.add (control);
+
+        refresh_player (player, true);
     }
 }

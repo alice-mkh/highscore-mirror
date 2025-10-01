@@ -4,6 +4,8 @@
 public class Highscore.KeyboardMappingPreview : Adw.Bin {
     public Game? game { get; construct; }
     public Platform platform { get; construct; }
+    public Runner? runner { get; construct; }
+    public uint player { get; construct; }
     public string? controller_type { get; set; }
 
     public bool compact { get; set; }
@@ -14,8 +16,8 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     [GtkChild]
     private unowned Gtk.FlowBox controls_box;
 
-    public KeyboardMappingPreview (Game? game, Platform platform) {
-        Object (game: game, platform: platform);
+    public KeyboardMappingPreview (Game? game, Platform platform, Runner? runner, uint player) {
+        Object (game: game, platform: platform, runner: runner, player: player);
     }
 
     construct {
@@ -86,6 +88,20 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
 
     private void add_controls (PlatformController controller, PlatformKeyboardMapping? mapping) {
         foreach (var section in controller.list_sections ()) {
+            if (runner != null) {
+                bool has_controls = false;
+
+                foreach (var control in section.list_controls ()) {
+                    if (runner.get_control_enabled (player, control.id)) {
+                        has_controls = true;
+                        break;
+                    }
+                }
+
+                if (!has_controls)
+                    break;
+            }
+
             var box = new Gtk.Box (VERTICAL, 12);
             box.add_css_class ("section");
             box.add_css_class (section.id);
@@ -116,6 +132,9 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     }
 
     private void add_control (Control control, PlatformKeyboardMapping? mapping) {
+        if (runner != null && !runner.get_control_enabled (player, control.id))
+            return;
+
         switch (control.get_control_type ()) {
             case BUTTON:
             case TRIGGER:
@@ -167,6 +186,9 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     }
 
     private void add_pointer_control (Control control) {
+        if (runner != null && !runner.get_control_enabled (player, control.id))
+            return;
+
         var box = new Gtk.Box (HORIZONTAL, 12);
         var icon = new Gtk.Image.from_icon_name ("pointer-input-symbolic");
         icon.add_css_class ("pointer-icon");

@@ -14,6 +14,11 @@ public class Highscore.Snapshot : Object {
         string sha512;
     }
 
+    public struct ControllerData {
+        string? type;
+        string[] disabled_controls;
+    }
+
     public unowned SnapshotManager manager { get; construct; }
     public File dir { get; construct; }
 
@@ -27,7 +32,6 @@ public class Highscore.Snapshot : Object {
     public bool automatic { get; private set; }
     public IncompatibleFlags incompatible_flags { get; private set; }
     public Hs.Region region { get; private set; }
-    public string[] controllers { get; private set; }
 
     public bool flipped { get; private set; }
     public double aspect_ratio { get; private set; }
@@ -39,6 +43,7 @@ public class Highscore.Snapshot : Object {
     public SnapshotPlatformMetadata? platform_metadata { get; private set; }
 
     private bool block_metadata_writes;
+    private ControllerData[] controllers;
 
     public Snapshot (SnapshotManager manager, File dir) {
         Object (manager: manager, dir: dir);
@@ -224,16 +229,25 @@ public class Highscore.Snapshot : Object {
             region = UNKNOWN;
         }
 
-        if (keyfile.has_group ("Controllers")) {
-            string[] controllers = {};
+        if (keyfile.has_group ("Controllers") || keyfile.has_group ("Disabled Controls")) {
+            ControllerData[] controllers = {};
 
             for (int i = 0; i < ControllerManager.N_PLAYERS; i++) {
                 var key_name = @"Player $(i + 1)";
 
-                if (!keyfile.has_key ("Controllers", key_name))
-                    break;
+                ControllerData data = {};
 
-                controllers += keyfile.get_string ("Controllers", key_name);
+                if (keyfile.has_group ("Controllers") && keyfile.has_key ("Controllers", key_name))
+                    data.type = keyfile.get_string ("Controllers", key_name);
+                else
+                    data.type = null;
+
+                if (keyfile.has_group ("Disabled Controls") && keyfile.has_key ("Disabled Controls", key_name))
+                    data.disabled_controls = keyfile.get_string_list ("Disabled Controls", key_name);
+                else
+                    data.disabled_controls = {};
+
+                controllers += data;
             }
 
             this.controllers = controllers;
@@ -301,7 +315,7 @@ public class Highscore.Snapshot : Object {
         Core core,
         string? name,
         Hs.Region region,
-        string[] controllers,
+        ControllerData[] controllers,
         bool flipped,
         double aspect_ratio,
         Hs.InterlacingMode interlacing,
@@ -373,8 +387,12 @@ public class Highscore.Snapshot : Object {
                 break;
         }
 
-        for (int i = 0; i < controllers.length; i++)
-            keyfile.set_string ("Controllers", @"Player $(i + 1)", controllers[i]);
+        for (int i = 0; i < controllers.length; i++) {
+            keyfile.set_string ("Controllers", @"Player $(i + 1)", controllers[i].type);
+            keyfile.set_string_list (
+                "Disabled Controls", @"Player $(i + 1)", controllers[i].disabled_controls
+            );
+        }
 
         keyfile.set_boolean ("Screenshot", "Flipped", flipped);
         keyfile.set_double ("Screenshot", "Aspect Ratio", aspect_ratio);
@@ -439,6 +457,18 @@ public class Highscore.Snapshot : Object {
         }
 
         return null;
+    }
+
+    public uint get_n_controllers () {
+        return controllers.length;
+    }
+
+    public string? get_controller_type (uint player) {
+        return controllers[player].type;
+    }
+
+    public string[] get_disabled_controls (uint player) {
+        return controllers[player].disabled_controls;
     }
 
     public async void delete_files () throws Error {

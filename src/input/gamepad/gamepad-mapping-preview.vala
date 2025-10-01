@@ -17,6 +17,8 @@ public enum Highscore.GamepadMappingPreviewSectionType {
 }
 
 public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
+    public Runner? runner { get; set; }
+    public uint player { get; set; }
     public Game? game { get; set; }
     public Gamepad gamepad { get; set; }
     public GamepadType gamepad_type { get; set; }
@@ -404,6 +406,9 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
         if (control == null)
             return null;
 
+        if (runner != null && !runner.get_control_enabled (player, control.id))
+            return null;
+
         if (parts.length > 1)
             return control.get_name_for_qualifier (parts[1]);
 
@@ -707,6 +712,8 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
 public class Highscore.GamepadMappingPreview : Adw.Bin {
     public Game? game { get; construct; }
     public Platform platform { get; construct; }
+    public Runner? runner { get; construct; }
+    public uint player { get; construct; }
     public Gamepad gamepad { get; construct; }
     public string controller_type { get; set; }
     public GamepadType gamepad_type { get; set; }
@@ -759,8 +766,8 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
 
     private LayerData[] layers;
 
-    public GamepadMappingPreview (Game? game, Platform platform, Gamepad gamepad) {
-        Object (game: game, platform: platform, gamepad: gamepad);
+    public GamepadMappingPreview (Game? game, Platform platform, Gamepad gamepad, Runner? runner, uint player) {
+        Object (game: game, platform: platform, gamepad: gamepad, runner: runner, player: player);
     }
 
     construct {
@@ -796,6 +803,8 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         foreach (var section in sections) {
             section.game = game;
             section.gamepad = gamepad;
+            section.runner = runner;
+            section.player = player;
 
             bind_property (
                 "gamepad-type", section, "gamepad-type", SYNC_CREATE
@@ -906,6 +915,79 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         }
     }
 
+    private bool has_control (PlatformController controller, string? id_with_qualifier) {
+        if (id_with_qualifier == null)
+            return false;
+
+        var parts = id_with_qualifier.split (":");
+        if (parts[0] == null)
+            return false;
+
+        var control = controller.get_control (parts[0]);
+        if (control == null)
+            return false;
+
+        if (runner != null && !runner.get_control_enabled (player, control.id))
+            return false;
+
+        return true;
+    }
+
+    private bool has_dpad (PlatformController controller, PlatformGamepadMapping mapping) {
+        var dpad_mapping = mapping.get_mapping_for_dpad ();
+        if (has_control (controller, dpad_mapping))
+            return true;
+
+        dpad_mapping = mapping.get_mapping_for_button (UP);
+        if (has_control (controller, dpad_mapping))
+            return true;
+
+        dpad_mapping = mapping.get_mapping_for_button (DOWN);
+        if (has_control (controller, dpad_mapping))
+            return true;
+
+        dpad_mapping = mapping.get_mapping_for_button (LEFT);
+        if (has_control (controller, dpad_mapping))
+            return true;
+
+        dpad_mapping = mapping.get_mapping_for_button (RIGHT);
+        if (has_control (controller, dpad_mapping))
+            return true;
+
+        return false;
+    }
+
+    private bool has_stick (
+        PlatformController controller,
+        PlatformGamepadMapping mapping,
+        Gamepad.Stick stick
+    ) {
+        var stick_mapping = mapping.get_mapping_for_stick (stick);
+        if (stick_mapping == null)
+            return false;
+
+        var parts = stick_mapping.split ("|");
+
+        if (parts.length == 1 && has_control (controller, stick_mapping))
+            return true;
+
+        if (parts.length == InputDirection.N_DIRECTIONS) {
+            bool found_stick = false;
+
+            foreach (var part in parts) {
+                if (has_control (controller, part)) {
+                    found_stick = true;
+                    break;
+                }
+            }
+
+            if (found_stick)
+                return true;
+        }
+
+        return false;
+    }
+
     private void update_dimming () {
         if (gamepad == null || controls == null)
             return;
@@ -932,21 +1014,11 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         {
             bool found_dpad = false;
 
-            if (mapping != null &&
-                (mapping.get_mapping_for_dpad () != null ||
-                 mapping.get_mapping_for_button (UP) != null ||
-                 mapping.get_mapping_for_button (DOWN) != null ||
-                 mapping.get_mapping_for_button (LEFT) != null ||
-                 mapping.get_mapping_for_button (RIGHT) != null)) {
+            if (mapping != null && has_dpad (controller, mapping))
                 found_dpad = true;
-            }
 
             if (!found_dpad && global_mapping != null &&
-                (global_mapping.get_mapping_for_dpad () != null ||
-                 global_mapping.get_mapping_for_button (UP) != null ||
-                 global_mapping.get_mapping_for_button (DOWN) != null ||
-                 global_mapping.get_mapping_for_button (LEFT) != null ||
-                 global_mapping.get_mapping_for_button (RIGHT) != null)) {
+                has_dpad (global_controller, global_mapping)) {
                 found_dpad = true;
             }
 
@@ -957,11 +1029,12 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
                     if (!layer.active)
                         continue;
 
-                    if (layer.mapping.get_mapping_for_dpad () != null ||
-                        layer.mapping.get_mapping_for_button (UP) != null ||
-                        layer.mapping.get_mapping_for_button (DOWN) != null ||
-                        layer.mapping.get_mapping_for_button (LEFT) != null ||
-                        layer.mapping.get_mapping_for_button (RIGHT) != null) {
+                    if (controller != null && has_dpad (controller, mapping)) {
+                        found_dpad = true;
+                        break;
+                    }
+
+                    if (global_controller != null && has_dpad (global_controller, mapping)) {
                         found_dpad = true;
                         break;
                     }
@@ -980,7 +1053,8 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
                 continue;
 
             if (mapping != null) {
-                if (mapping.get_mapping_for_button (button) != null)
+                var button_mapping = mapping.get_mapping_for_button (button);
+                if (has_control (controller, button_mapping))
                     continue;
 
                 if (mapping.get_layer_for_button (button) != null)
@@ -988,7 +1062,8 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
             }
 
             if (global_mapping != null) {
-                if (global_mapping.get_mapping_for_button (button) != null)
+                var button_mapping = global_mapping.get_mapping_for_button (button);
+                if (has_control (global_controller, button_mapping))
                     continue;
 
                 if (global_mapping.get_layer_for_button (button) != null)
@@ -1003,7 +1078,14 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
                 if (!layer.active)
                     continue;
 
-                if (layer.mapping.get_mapping_for_button (button) != null) {
+                var button_mapping = layer.mapping.get_mapping_for_button (button);
+
+                if (controller != null && has_control (controller, button_mapping)) {
+                    found_button = true;
+                    break;
+                }
+
+                if (global_controller != null && has_control (global_controller, button_mapping)) {
                     found_button = true;
                     break;
                 }
@@ -1017,7 +1099,8 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
 
         foreach (var trigger in Gamepad.Trigger.all ()) {
             if (mapping != null) {
-                if (mapping.get_mapping_for_trigger (trigger) != null)
+                var trigger_mapping = mapping.get_mapping_for_trigger (trigger);
+                if (has_control (controller, trigger_mapping))
                     continue;
 
                 if (mapping.get_layer_for_trigger (trigger) != null)
@@ -1025,7 +1108,8 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
             }
 
             if (global_mapping != null) {
-                if (global_mapping.get_mapping_for_trigger (trigger) != null)
+                var trigger_mapping = global_mapping.get_mapping_for_trigger (trigger);
+                if (has_control (global_controller, trigger_mapping))
                     continue;
 
                 if (global_mapping.get_layer_for_trigger (trigger) != null)
@@ -1040,7 +1124,14 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
                 if (!layer.active)
                     continue;
 
-                if (layer.mapping.get_mapping_for_trigger (trigger) != null) {
+                var trigger_mapping = layer.mapping.get_mapping_for_trigger (trigger);
+
+                if (controller != null && has_control (controller, trigger_mapping)) {
+                    found_trigger = true;
+                    break;
+                }
+
+                if (global_controller != null && has_control (global_controller, trigger_mapping)) {
                     found_trigger = true;
                     break;
                 }
@@ -1053,10 +1144,10 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         }
 
         foreach (var stick in Gamepad.Stick.all ()) {
-            if (mapping != null && mapping.get_mapping_for_stick (stick) != null)
+            if (mapping != null && has_stick (controller, mapping, stick))
                 continue;
 
-            if (global_mapping != null && global_mapping.get_mapping_for_stick (stick) != null)
+            if (global_mapping != null && has_stick (global_controller, global_mapping, stick))
                 continue;
 
             bool found_stick = false;
@@ -1067,7 +1158,12 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
                 if (!layer.active)
                     continue;
 
-                if (layer.mapping.get_mapping_for_stick (stick) != null) {
+                if (controller != null && has_stick (controller, layer.mapping, stick)) {
+                    found_stick = true;
+                    break;
+                }
+
+                if (global_controller != null && has_stick (global_controller, layer.mapping, stick)) {
                     found_stick = true;
                     break;
                 }

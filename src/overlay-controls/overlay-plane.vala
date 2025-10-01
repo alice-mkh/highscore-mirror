@@ -1,6 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.OverlayPlane : Gtk.Widget {
+    public signal bool get_control_enabled (string control);
     public signal void button_pressed (string element);
     public signal void button_released (string element);
     public signal void stick_moved (string element, double x, double y);
@@ -34,7 +35,13 @@ public class Highscore.OverlayPlane : Gtk.Widget {
         sequences = new GenericSet<Gdk.EventSequence> (direct_hash, direct_equal);
 
         decorations = {};
+        controls = {};
 
+        if (!desc.opaque)
+            add_css_class ("transparent");
+    }
+
+    public void build () {
         foreach (var data in desc.decorations) {
             if (!handle.has_sub (@"#$(data.element)$suffix")) {
                 warning ("Nonexistent decoration on plane %s: %s", desc.name, data.element);
@@ -46,8 +53,6 @@ public class Highscore.OverlayPlane : Gtk.Widget {
             decoration.set_parent (this);
             decorations += decoration;
         }
-
-        controls = {};
 
         foreach (var data in desc.controls) {
             OverlayControl control;
@@ -74,12 +79,11 @@ public class Highscore.OverlayPlane : Gtk.Widget {
                     assert_not_reached ();
             }
 
+            control.visible = get_control_enabled (data.element);
+
             control.set_parent (this);
             controls += control;
         }
-
-        if (!desc.opaque)
-            add_css_class ("transparent");
     }
 
     private OverlayControl create_button (OverlayDescription.ControlData data) {
@@ -433,5 +437,10 @@ public class Highscore.OverlayPlane : Gtk.Widget {
             return active_pointer;
 
         return sequence in sequences;
+    }
+
+    public void refresh_enabled () {
+        foreach (var control in controls)
+            control.visible = get_control_enabled (control.desc.element);
     }
 }

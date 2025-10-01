@@ -197,6 +197,10 @@ public class Highscore.PlayerHandler {
         uses_pointer = (pointer_handlers.size () > 0);
     }
 
+    private inline bool get_control_enabled (Control control) {
+        return input_handler.get_control_enabled (player, control.id);
+    }
+
     private ControlHandler ensure_handler (Control control) {
         if (!(control in control_handlers)) {
             var handler = ControlHandler.create (runner, player, control);
@@ -228,6 +232,9 @@ public class Highscore.PlayerHandler {
 
             var control = controller.get_control (parts[0]);
             var qualifier = parts.length > 1 ? parts[1] : null;
+
+            if (!get_control_enabled (control))
+                continue;
 
             if (control == null) {
                 throw new MappingError.INVALID_CONTROL (
@@ -318,6 +325,9 @@ public class Highscore.PlayerHandler {
         var control = controller.get_control (parts[0]);
         var qualifier = parts.length > 1 ? parts[1] : null;
 
+        if (!get_control_enabled (control))
+            return;
+
         if (control == null) {
             throw new MappingError.INVALID_CONTROL (
                 "No such control: '%s'", parts[0]
@@ -362,6 +372,9 @@ public class Highscore.PlayerHandler {
         var control = controller.get_control (parts[0]);
         var qualifier = parts.length > 1 ? parts[1] : null;
 
+        if (!get_control_enabled (control))
+            return;
+
         if (control == null) {
             throw new MappingError.INVALID_CONTROL (
                 "No such control: '%s'", parts[0]
@@ -405,6 +418,9 @@ public class Highscore.PlayerHandler {
 
         var control = controller.get_control (parts[0]);
         var qualifier = parts.length > 1 ? parts[1] : null;
+
+        if (!get_control_enabled (control))
+            return;
 
         if (control == null) {
             throw new MappingError.INVALID_CONTROL (
@@ -460,6 +476,9 @@ public class Highscore.PlayerHandler {
             var control = controller.get_control (parts[0]);
             var qualifier = parts.length > 1 ? parts[1] : null;
 
+            if (!get_control_enabled (control))
+                continue;
+
             if (control == null) {
                 throw new MappingError.INVALID_CONTROL (
                     "No such control: '%s'", parts[0]
@@ -511,6 +530,9 @@ public class Highscore.PlayerHandler {
                     if (control == null && global_controller != null)
                         control = global_controller.get_control (parts[0]);
 
+                    if (!get_control_enabled (control))
+                        continue;
+
                     var qualifier = parts.length > 1 ? parts[1] : null;
 
                     if (control == null) {
@@ -550,6 +572,9 @@ public class Highscore.PlayerHandler {
         var screens = controller.list_screens ();
         foreach (var screen in screens) {
             var control = controller.get_for_screen (screen);
+
+            if (!get_control_enabled (control))
+                continue;
 
             if (screen in pointer_handlers) {
                 throw new MappingError.DUPLICATE_MAPPING (

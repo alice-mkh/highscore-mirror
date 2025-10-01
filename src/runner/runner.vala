@@ -11,6 +11,7 @@ public class Highscore.Runner : Object {
     public signal void loading_snapshot (Snapshot snapshot);
     public signal void rumble_indicators_changed ();
     public signal void controller_type_changed (uint player);
+    public signal void controls_enabled_changed (uint player);
     public signal void show_toast (Adw.Toast toast);
 
     public signal void home_pressed ();
@@ -48,6 +49,7 @@ public class Highscore.Runner : Object {
 
     public int n_rumble_indicators { get; private set; }
     public string? touch_overlay_name { get; private set; }
+    public int touch_player { get; private set; }
 
     private SharedVideoBuffer video_buffer;
     public Dmabuf? dmabuf { get; private set; }
@@ -98,8 +100,14 @@ public class Highscore.Runner : Object {
             n_rumble_indicators = input_handler.n_rumble_indicators;
         });
 
+        touch_player = input_handler.touch_player;
+        input_handler.notify["touch-player"].connect (() => {
+            touch_player = input_handler.touch_player;
+        });
+
         input_handler.pointer_input_changed.connect (update_pointer_input);
 
+        touch_overlay_name = input_handler.touch_overlay_name;
         touch_overlay_name = input_handler.touch_overlay_name;
 
         input_handler.notify["touch-overlay-name"].connect (() => {
@@ -127,13 +135,21 @@ public class Highscore.Runner : Object {
         update_pointer_input ();
 
         if (will_show_snapshot) {
-            for (uint i = 0; i < initial_snapshot.controllers.length; i++) {
-                var type = initial_snapshot.controllers[i];
+            uint active_length = 0;
 
-                set_controller_type (i, type);
+            for (uint i = 0; i < initial_snapshot.get_n_controllers (); i++) {
+                var type = initial_snapshot.get_controller_type (i);
+                if (type != null) {
+                    set_controller_type (i, type);
+                    active_length = i;
+                }
+
+                var disabled_controls = initial_snapshot.get_disabled_controls (i);
+                input_handler.set_disabled_controls (i, disabled_controls);
+                controls_enabled_changed (i);
             }
 
-            for (uint i = initial_snapshot.controllers.length; i < get_max_players (); i++)
+            for (uint i = active_length; i < get_max_players (); i++)
                 input_handler.reset_controller (i);
         }
     }
@@ -467,9 +483,15 @@ public class Highscore.Runner : Object {
         yield snapshot.save_screenshot (screenshot);
 
         // Metadata
-        string[] controllers = {};
-        for (uint i = 0; i < get_max_players (); i++)
-            controllers += get_controller_type (i);
+        Snapshot.ControllerData[] controllers = {};
+        for (uint i = 0; i < get_max_players (); i++) {
+            Snapshot.ControllerData data = {};
+
+            data.type = get_controller_type (i);
+            data.disabled_controls = input_handler.get_disabled_controls (i);
+
+            controllers += data;
+        }
 
         var platform_metadata = platform.create_snapshot_metadata ();
         if (platform_metadata != null)
@@ -525,6 +547,16 @@ public class Highscore.Runner : Object {
         input_handler.set_controller_type (player, type);
 
         controller_type_changed (player);
+    }
+
+    public bool get_control_enabled (uint player, string control) {
+        return input_handler.get_control_enabled (player, control);
+    }
+
+    public void set_control_enabled (uint player, string control, bool enabled) {
+        input_handler.set_control_enabled (player, control, enabled);
+
+        controls_enabled_changed (player);
     }
 
     public bool key_pressed (Keyboard.Key key) {

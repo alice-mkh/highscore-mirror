@@ -1,6 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.OverlayLayoutView : Gtk.Widget {
+    public signal bool get_control_enabled (string control);
     public signal void button_pressed (string element);
     public signal void button_released (string element);
     public signal void stick_moved (string element, double x, double y);
@@ -30,7 +31,13 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
         } catch (Error e) {
             error ("Failed to set up overlay: %s", e.message);
         }
+    }
 
+    static construct {
+        set_css_name ("overlay-view");
+    }
+
+    public void build () {
         foreach (var plane in desc.planes) {
             if (!handle.has_sub (@"#$(plane.name)$(desc.suffix)")) {
                 warning ("Nonexistent plane: %s", plane.name);
@@ -39,18 +46,16 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
 
             var plane_widget = new OverlayPlane (handle, plane, desc.suffix);
 
+            plane_widget.get_control_enabled.connect (control => get_control_enabled (control));
             plane_widget.button_pressed.connect (element => button_pressed (element));
             plane_widget.button_released.connect (element => button_released (element));
             plane_widget.stick_moved.connect ((element, x, y) => stick_moved (element, x, y));
 
+            plane_widget.build ();
             plane_widget.set_parent (this);
 
             planes += plane_widget;
         }
-    }
-
-    static construct {
-        set_css_name ("overlay-view");
     }
 
     protected override void dispose () {
@@ -252,5 +257,10 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
             if (plane.is_active (sequence))
                 plane.drag_end (sequence);
         }
+    }
+
+    public void refresh_enabled () {
+        foreach (var plane in planes)
+            plane.refresh_enabled ();
     }
 }

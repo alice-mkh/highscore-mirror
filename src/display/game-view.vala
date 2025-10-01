@@ -29,7 +29,9 @@ public class Highscore.GameView : Adw.Bin {
                 uses_pointer_id = 0;
 
                 runner.notify["touch-overlay-name"].disconnect (recreate_touch_overlay);
+                runner.notify["touch-player"].disconnect (recreate_touch_overlay);
                 runner.notify["loading"].disconnect (recreate_touch_overlay);
+                runner.controls_enabled_changed.disconnect (controls_enabled_changed_cb);
             }
 
             _runner = value;
@@ -52,7 +54,9 @@ public class Highscore.GameView : Adw.Bin {
                 });
 
                 runner.notify["touch-overlay-name"].connect (recreate_touch_overlay);
+                runner.notify["touch-player"].connect (recreate_touch_overlay);
                 runner.notify["loading"].connect (recreate_touch_overlay);
+                runner.controls_enabled_changed.connect (controls_enabled_changed_cb);
 
                 if (runner.touch_overlay_name != null)
                     recreate_touch_overlay ();
@@ -350,16 +354,23 @@ public class Highscore.GameView : Adw.Bin {
         set_css_name ("game-view");
     }
 
-    private string? get_snapshot_overlay_name (Snapshot snapshot) {
+    private inline int get_touch_player () {
+        if (runner != null)
+            return runner.touch_player;
+
         var controller_manager = ControllerManager.get_instance ();
         if (!controller_manager.touch_enabled)
-            return null;
+            return -1;
 
-        int player = controller_manager.find_touch_player ();
+        return controller_manager.find_touch_player ();
+    }
+
+    private string? get_snapshot_overlay_name (Snapshot snapshot) {
+        int player = get_touch_player ();
         if (player < 0)
             return null;
 
-        var type = snapshot.controllers[player];
+        var type = snapshot.get_controller_type (player);
         if (type == null)
             return null;
 
@@ -383,8 +394,13 @@ public class Highscore.GameView : Adw.Bin {
             overlay_name = runner.touch_overlay_name;
         }
 
-        if (touch_overlay != null && overlay_name == touch_overlay.desc.name)
+        int touch_player = get_touch_player ();
+
+        if (touch_overlay != null &&
+            touch_overlay.player == touch_player &&
+            touch_overlay.desc.name == overlay_name) {
             return;
+        }
 
         if (touch_overlay != null) {
             overlay.remove_overlay (touch_overlay);
@@ -402,7 +418,7 @@ public class Highscore.GameView : Adw.Bin {
         if (desc == null)
             return;
 
-        touch_overlay = new OverlayView (desc);
+        touch_overlay = new OverlayView (desc, touch_player);
 
         bind_property ("top-inset", touch_overlay, "margin-top", SYNC_CREATE);
         bind_property ("bottom-inset", touch_overlay, "margin-bottom", SYNC_CREATE);
@@ -427,14 +443,37 @@ public class Highscore.GameView : Adw.Bin {
                 runner.touch_stick_moved (element, x, y);
         });
 
+        touch_overlay.get_control_enabled.connect (control => {
+            int player = get_touch_player ();
+            if (player < 0)
+                return false;
+
+            if (previewed_snapshot != null) {
+                var disabled_controls = previewed_snapshot.get_disabled_controls (player);
+
+                return control in disabled_controls;
+            }
+
+            return runner.get_control_enabled (player, control);
+        });
+
         touch_overlay.clear_touch_controls.connect (() => {
             if (runner != null)
                 runner.clear_touch_controls ();
         });
 
+        touch_overlay.rebuild ();
+
         overlay.add_overlay (touch_overlay);
 
         update_insets ();
+    }
+
+    private void controls_enabled_changed_cb (uint player) {
+        if (player != get_touch_player ())
+            return;
+
+        touch_overlay.refresh_enabled ();
     }
 
     private void update_insets () {

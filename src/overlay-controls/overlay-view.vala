@@ -1,12 +1,14 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.OverlayView : Adw.Bin {
+    public signal bool get_control_enabled (string control);
     public signal void button_pressed (string element);
     public signal void button_released (string element);
     public signal void stick_moved (string element, double x, double y);
     public signal void clear_touch_controls ();
 
     public OverlayDescription desc { get; construct; }
+    public int player { get; construct; }
 
     public double top_inset { get; private set; }
     public double bottom_inset { get; private set; }
@@ -18,8 +20,8 @@ public class Highscore.OverlayView : Adw.Bin {
 
     private HashTable<Adw.Breakpoint, OverlayDescription.LayoutData?> layouts;
 
-    public OverlayView (OverlayDescription desc) {
-        Object (desc: desc);
+    public OverlayView (OverlayDescription desc, int player) {
+        Object (desc: desc, player: player);
     }
 
     construct {
@@ -49,11 +51,9 @@ public class Highscore.OverlayView : Adw.Bin {
         }
 
         bin.notify["current-breakpoint"].connect (rebuild);
-
-        rebuild ();
     }
 
-    private void rebuild () {
+    public void rebuild () {
         OverlayDescription.LayoutData layout;
 
         if (bin.current_breakpoint == null)
@@ -73,6 +73,7 @@ public class Highscore.OverlayView : Adw.Bin {
         }
 
         if (current_view != null) {
+            current_view.get_control_enabled.connect (control => get_control_enabled (control));
             current_view.button_pressed.connect (element => button_pressed (element));
             current_view.button_released.connect (element => button_released (element));
             current_view.stick_moved.connect ((element, x, y) => stick_moved (element, x, y));
@@ -89,6 +90,8 @@ public class Highscore.OverlayView : Adw.Bin {
             current_view.notify["right-inset"].connect (() => {
                 right_inset = current_view.right_inset;
             });
+
+            current_view.build ();
         } else {
             top_inset = bottom_inset = left_inset = right_inset = 0;
         }
@@ -104,5 +107,10 @@ public class Highscore.OverlayView : Adw.Bin {
 
     public void drag_end (Gdk.EventSequence? sequence) {
         current_view.drag_end (sequence);
+    }
+
+    public void refresh_enabled () {
+        if (current_view != null)
+            current_view.refresh_enabled ();
     }
 }
