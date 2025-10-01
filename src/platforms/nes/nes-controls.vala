@@ -8,32 +8,6 @@ public class Highscore.Nes.Controls : PlatformControls {
         n_players = Hs.NES_MAX_PLAYERS;
 
         var controller = new PlatformController ("nes", _("NES Controller"));
-        controller.add_sections ("dpad", "face-buttons", "menu", null);
-
-        ControlHelpers.add_dpad (
-            controller, set_pressed,
-            "dpad", _("Control Pad"),
-            Hs.NesButton.UP,
-            Hs.NesButton.DOWN,
-            Hs.NesButton.LEFT,
-            Hs.NesButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
-            "a", _("A Button"), Hs.NesButton.A,
-            "b", _("B Button"), Hs.NesButton.B,
-            null
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
-            "select", _("Select"), Hs.NesButton.SELECT,
-            "start",  _("Start"),  Hs.NesButton.START,
-            null
-        );
-
-        add_controller (controller);
-
-        controller = new PlatformController ("nes-mic", _("NES Controller"));
         controller.add_sections ("dpad", "face-buttons", "menu", "mic", null);
 
         ControlHelpers.add_dpad (

@@ -40,7 +40,7 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {
         if (n_sides < 2)
-            return base.create_header_widget (view);
+            return null;
 
         string[] sides = {};
         for (uint i = 0; i < n_sides; i++)
@@ -52,11 +52,7 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
 
         bind_property ("side", switcher, "selected-media", SYNC_CREATE | BIDIRECTIONAL);
 
-        var box = new Gtk.Box (HORIZONTAL, 6);
-        box.append (switcher);
-        box.append (base.create_header_widget (view));
-
-        return box;
+        return switcher;
     }
 
     public override OverlayMenuAddin? create_overlay_menu () {

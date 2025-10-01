@@ -3,7 +3,6 @@
 public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
 
-    public bool has_mic { get; private set; }
     public Hs.NesMicLevel mic_level { get; set; default = QUIET; }
 
     public RunnerDelegate (Runner runner) {
@@ -36,14 +35,10 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
                 break;
         }
 
-        has_mic = yield proxy.get_has_mic ();
+        bool has_mic = yield proxy.get_has_mic ();
 
-        if (has_mic) {
-            for (int i = 0; i < n_players; i++) {
-                if (runner.get_controller_type (i) == "nes")
-                    runner.set_controller_type (i, "nes-mic");
-            }
-        }
+        for (int i = 0; i < n_players; i++)
+            runner.set_control_enabled (i, "toggle-mic", has_mic && i == 1);
     }
 
     public override async void after_reset (bool hard) throws Error {
@@ -56,30 +51,5 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override uint get_n_players () {
         return n_players;
-    }
-
-    public override Gtk.Widget? create_header_widget (FullscreenView view) {
-        var mic_button = new Gtk.ToggleButton () {
-            icon_name = "audio-input-microphone-symbolic",
-        };
-
-        bind_property ("has-mic", mic_button, "visible", SYNC_CREATE);
-        bind_property (
-            "mic-level", mic_button, "active",
-            SYNC_CREATE | BIDIRECTIONAL,
-            (binding, from_value, ref to_value) => {
-                to_value = from_value == Hs.NesMicLevel.LOUD;
-                return true;
-            },
-            (binding, from_value, ref to_value) => {
-                if (from_value == true)
-                    to_value = Hs.NesMicLevel.LOUD;
-                else
-                    to_value = Hs.NesMicLevel.QUIET;
-                return true;
-            }
-        );
-
-        return mic_button;
     }
 }
