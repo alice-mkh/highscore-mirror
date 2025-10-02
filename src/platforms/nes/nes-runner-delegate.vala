@@ -37,7 +37,7 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
         bool has_mic = yield proxy.get_has_mic ();
 
-        for (int i = 0; i < n_players; i++)
+        for (int i = 0; i < Hs.NES_MAX_PLAYERS; i++)
             runner.set_control_enabled (i, "toggle-mic", has_mic && i == 1);
     }
 
