@@ -143,7 +143,6 @@ highscore_sources = [
   'platforms/atari-lynx/atari-lynx-parser.vala',
   'platforms/atari-lynx/atari-lynx-platform.vala',
   'platforms/atari-lynx/atari-lynx-rotation.vala',
-  'platforms/atari-lynx/atari-lynx-runner-delegate.vala',
   'platforms/atari-lynx/atari-lynx-screen-set.vala',
 
   'platforms/fds/fds-firmware-list.vala',

@@ -34,10 +34,6 @@ public class Highscore.AtariLynx.Platform : Highscore.Platform {
         return new FirmwareList ();
     }
 
-    public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
-        return new RunnerDelegate (runner);
-    }
-
     public override Highscore.ScreenSet? create_screen_set (
         Highscore.ScreenSet.Mode mode,
         Game game,

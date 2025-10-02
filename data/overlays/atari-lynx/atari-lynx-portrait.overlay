@@ -1,5 +1,5 @@
 [Metadata]
-Name=Atari Lynx (Landscape)
+Name=Atari Lynx (Portrait)
 Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
 
 [Control a]
@@ -49,11 +49,11 @@ Controls=a;b;pause;
 [Layout portrait]
 Condition=min-height: 400px and max-aspect-ratio: 3/4
 Path=atari-lynx.svg
-Planes=bottom;
-BottomInsetPlane=bottom
+Planes=bottom-short;
+BottomInsetPlane=bottom-short
 Suffix=-portrait
 
-[Plane portrait:bottom]
+[Plane portrait:bottom-short]
 YAlign=1.0
 Controls=joypad;a;b;option1;pause;option2;
 
@@ -61,13 +61,17 @@ Controls=joypad;a;b;option1;pause;option2;
 
 # Phones with notch (portrait, e.g. 360x760)
 [Layout portrait-tall]
-Condition=min-height: 400px and max-aspect-ratio: 360/650
+Condition=min-height: 400px and max-aspect-ratio: 360/730
 Path=atari-lynx.svg
-Planes=bottom-tall;
-BottomInsetPlane=bottom-tall
+Planes=bottom-short;notch;
+BottomInsetPlane=bottom-short
+TopInsetPlane=notch
 Suffix=-portrait
 
-[Plane bottom-tall]
+[Plane notch]
+YAlign=0.0
+
+[Plane portrait-tall:bottom-short]
 YAlign=1.0
 Controls=joypad;a;b;option1;pause;option2;
 
@@ -96,7 +100,7 @@ Planes=bottom-short;
 BottomInsetPlane=bottom-short
 Suffix=-wide
 
-[Plane bottom-short]
+[Plane portrait-large-short:bottom-short]
 YAlign=1.0
 MinScale=0.5
 Controls=joypad;a;b;option1;pause;option2;
