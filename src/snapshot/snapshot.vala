@@ -464,10 +464,16 @@ public class Highscore.Snapshot : Object {
     }
 
     public string? get_controller_type (uint player) {
+        if (player >= controllers.length)
+            return null;
+
         return controllers[player].type;
     }
 
     public string[] get_disabled_controls (uint player) {
+        if (player >= controllers.length)
+            return {};
+
         return controllers[player].disabled_controls;
     }
 
