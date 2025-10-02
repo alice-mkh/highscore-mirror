@@ -8,3 +8,4 @@ r2=toggle-mic
 
 [Gamepad sega]
 c=swap-screens
+z=toggle-mic
