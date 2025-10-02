@@ -73,17 +73,6 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {
-        var box = new Gtk.Box (HORIZONTAL, 6);
-
-        var mic_button = new Gtk.ToggleButton () {
-            icon_name = "audio-input-microphone-symbolic",
-        };
-
-        bind_property (
-            "mic-active", mic_button, "active",
-            SYNC_CREATE | BIDIRECTIONAL
-        );
-
         var switcher = new LayoutSwitcher ();
 
         switcher.track_fullscreen (view);
@@ -101,10 +90,7 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
             "show-bottom-screen", switcher, "show-bottom-screen", SYNC_CREATE | BIDIRECTIONAL
         );
 
-        box.append (mic_button);
-        box.append (switcher);
-
-        return box;
+        return switcher;
     }
 
     public override OverlayMenuAddin? create_overlay_menu () {
