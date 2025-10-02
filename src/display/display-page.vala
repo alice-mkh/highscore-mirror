@@ -1070,12 +1070,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             if (last_controller != null) {
                 if (controller == last_controller)
                     return;
-
-                if (controller.similar_to == last_controller_type)
-                    return;
-
-                if (last_controller.similar_to == controller_type)
-                    return;
             }
         }
 
