@@ -47,11 +47,6 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     private void update_controller () {
-        if (layout_mode == VERTICAL)
-            runner.set_controller_type (0, "nintendo-ds-vertical");
-        else
-            runner.set_controller_type (0, "nintendo-ds");
-
         runner.set_control_enabled (0, "swap-screens", layout_mode != VERTICAL);
     }
 
@@ -70,7 +65,6 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        update_controller ();
     }
 
     public override void secondary_view_closed () {

@@ -161,6 +161,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
 
         layout_changed (animate);
         secondary_layout_changed (animate);
+        touch_overlay_changed ();
     }
 
     public override Screen[] get_screens () {
@@ -187,5 +188,12 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
             default:
                 assert_not_reached ();
         }
+    }
+
+    public override string? get_effective_touch_overlay_name (string? name) {
+        if (name == "nintendo-ds" && layout_mode == VERTICAL)
+            return "nintendo-ds-vertical";
+
+        return name;
     }
 }

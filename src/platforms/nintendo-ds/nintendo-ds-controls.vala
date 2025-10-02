@@ -49,54 +49,7 @@ public class Highscore.NintendoDs.Controls : PlatformControls {
 
         add_controller (controller);
 
-        controller = new PlatformController ("nintendo-ds-vertical", _("Nintendo DS"));
-        controller.similar_to = "nintendo-ds";
-        controller.add_sections (
-            "dpad", "face-buttons", "shoulder-buttons",
-            "menu", "touchscreen", null
-        );
-
-        ControlHelpers.add_dpad (
-            controller, set_pressed,
-            "dpad", _("Control Pad"),
-            Hs.NintendoDsButton.UP,
-            Hs.NintendoDsButton.DOWN,
-            Hs.NintendoDsButton.LEFT,
-            Hs.NintendoDsButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
-            "a", _("A Button"), Hs.NintendoDsButton.A,
-            "b", _("B Button"), Hs.NintendoDsButton.B,
-            "x", _("X Button"), Hs.NintendoDsButton.X,
-            "y", _("Y Button"), Hs.NintendoDsButton.Y,
-            null
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "shoulder-buttons",
-            "l", _("L Button"), Hs.NintendoDsButton.L,
-            "r", _("R Button"), Hs.NintendoDsButton.R,
-            null
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
-            "select", _("Select"), Hs.NintendoDsButton.SELECT,
-            "start",  _("Start"),  Hs.NintendoDsButton.START,
-            null
-        );
-
-        touchscreen = new PointerControl ("touchscreen", _("Touchscreen"));
-        touchscreen.pressed.connect (touchscreen_moved_cb);
-        touchscreen.moved.connect (touchscreen_moved_cb);
-        touchscreen.released.connect (touchscreen_released_cb);
-        controller.add_control ("touchscreen", touchscreen);
-
-        controller.set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
-
-        controller.mapping_name = "nintendo-ds";
-
-        add_controller (controller);
-        default_controller = "nintendo-ds-vertical";
+        default_controller = "nintendo-ds";
 
         // global
 
