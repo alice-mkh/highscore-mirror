@@ -410,6 +410,11 @@ public class Highscore.InputHandler : Object {
         }
 
         var type = player_data[touch_player].controller_type;
+        if (type == null) {
+            touch_overlay_name = null;
+            return;
+        }
+
         var controller = controls.get_controller (type);
 
         if (controller == null) {

@@ -13,6 +13,7 @@ public class Highscore.ScreenSet : Object {
     public signal void secondary_layout_changed (bool animate);
     public signal void filter_changed ();
     public signal void filter_platform_changed ();
+    public signal void touch_overlay_changed ();
 
     public Mode mode { get; construct; }
     public Game game { get; construct; }
@@ -47,6 +48,10 @@ public class Highscore.ScreenSet : Object {
         var platform = (runner != null) ? runner.platform : game.platform;
 
         return platform.filter_platform;
+    }
+
+    public virtual string? get_effective_touch_overlay_name (string? name) {
+        return name;
     }
 
     public static ScreenSet? create (

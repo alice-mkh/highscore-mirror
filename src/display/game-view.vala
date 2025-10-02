@@ -58,8 +58,7 @@ public class Highscore.GameView : Adw.Bin {
                 runner.notify["loading"].connect (recreate_touch_overlay);
                 runner.controls_enabled_changed.connect (controls_enabled_changed_cb);
 
-                if (runner.touch_overlay_name != null)
-                    recreate_touch_overlay ();
+                set_screen_set (runner.screen_set);
             }
         }
     }
@@ -81,6 +80,8 @@ public class Highscore.GameView : Adw.Bin {
     private bool pointer_pressed;
 
     private Snapshot? previewed_snapshot;
+
+    private ScreenSet? screen_set;
 
     public GameView (Game game, bool secondary) {
         Object (game: game, secondary: secondary);
@@ -382,8 +383,23 @@ public class Highscore.GameView : Adw.Bin {
         return controller.touch_overlay_name;
     }
 
+    private void set_screen_set (ScreenSet? new_screen_set) {
+        if (screen_set != null)
+            screen_set.touch_overlay_changed.disconnect (recreate_touch_overlay);
+
+        screen_set = new_screen_set;
+
+        if (screen_set != null)
+            screen_set.touch_overlay_changed.connect (recreate_touch_overlay);
+
+        recreate_touch_overlay ();
+    }
+
     private void recreate_touch_overlay () {
         string? overlay_name = null;
+
+        if (screen_set == null)
+            return;
 
         if (previewed_snapshot != null) {
             overlay_name = get_snapshot_overlay_name (previewed_snapshot);
@@ -393,6 +409,8 @@ public class Highscore.GameView : Adw.Bin {
 
             overlay_name = runner.touch_overlay_name;
         }
+
+        overlay_name = screen_set.get_effective_touch_overlay_name (overlay_name);
 
         int touch_player = get_touch_player ();
 
@@ -550,7 +568,7 @@ public class Highscore.GameView : Adw.Bin {
 
         display.show_snapshot (snapshot);
 
-        recreate_touch_overlay ();
+        set_screen_set (ScreenSet.create (DISPLAY, null, snapshot));
     }
 
     public void clear_snapshot (bool now) {
@@ -558,7 +576,7 @@ public class Highscore.GameView : Adw.Bin {
 
         display.clear_snapshot (now);
 
-        recreate_touch_overlay ();
+        set_screen_set (runner.screen_set);
     }
 
     public void clear () {
