@@ -64,9 +64,6 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         runner.secondary_view_name = secondary_name;
     }
 
-    public override async void after_load () throws Error {
-    }
-
     public override void secondary_view_closed () {
         if (layout_mode == SEPARATE_WINDOWS)
             layout_mode = last_layout_mode;
