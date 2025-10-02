@@ -219,7 +219,7 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
         }
     }
 
-    private void rebuild_ui () {
+    public void rebuild_ui () {
         if (gamepad == null || controls == null)
             return;
 
@@ -821,6 +821,9 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
             update_ui ();
         });
 
+        if (runner != null)
+            runner.controls_enabled_changed.connect (update);
+
         gamepad.button_pressed.connect (button_pressed_cb);
         gamepad.button_released.connect (button_released_cb);
         gamepad.trigger_moved.connect (trigger_moved_cb);
@@ -830,6 +833,9 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
     }
 
     ~GamepadMappingPreview () {
+        if (runner != null)
+            runner.controls_enabled_changed.disconnect (update);
+
         gamepad.button_pressed.disconnect (button_pressed_cb);
         gamepad.button_released.disconnect (button_released_cb);
         gamepad.trigger_moved.disconnect (trigger_moved_cb);
@@ -837,6 +843,14 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
 
     static construct {
         set_css_name ("gamepad-mapping-preview");
+    }
+
+    private void update () {
+        update_layers ();
+        update_ui ();
+
+        foreach (var section in sections)
+            section.rebuild_ui ();
     }
 
     private void update_layers () {

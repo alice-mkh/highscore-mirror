@@ -30,7 +30,15 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         notify["controller-type"].connect (update_ui);
         notify["compact"].connect (update_flowbox);
 
+        if (runner != null)
+            runner.controls_enabled_changed.connect (update_ui);
+
         update_ui ();
+    }
+
+    ~KeyboardMappingPreview () {
+        if (runner != null)
+            runner.controls_enabled_changed.disconnect (update_ui);
     }
 
     static construct {
