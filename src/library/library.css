@@ -107,7 +107,7 @@ game-cover .empty {
   opacity: .7;
 }
 
-entry.search {
+entry.search.rounded {
   border-radius: 999px;
   padding: 3px 12px;
 }
