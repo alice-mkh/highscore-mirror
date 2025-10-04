@@ -667,6 +667,10 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_int ("u_platform", platform);
         shader.set_uniform_int ("u_region", region);
 
+        if (pass == 0) {
+            print ("WTF %f\n", orig.width - overscan.left - overscan.right);
+        }
+
         var uniforms = description.get_uniforms ();
         if (uniforms != null) {
             foreach (unowned var uniform in uniforms)
