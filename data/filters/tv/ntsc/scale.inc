@@ -38,12 +38,3 @@ float getScale() {
 
   return 2.0;
 }
-
-float getTapSpacing() {
-  float effectiveWidth = getNominalWidth();
-
-  if (effectiveWidth > 550.0)
-    return 2.0;
-
-  return 1.0;
-}
