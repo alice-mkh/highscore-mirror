@@ -4,6 +4,7 @@
 // Heavily modified to improve accuracy and add PAL support
 
 #include "defs.inc"
+#include "scale.inc"
 
 #define KERNEL_SIZE 16
 
@@ -30,7 +31,7 @@ vec3 rotate_hue(vec3 yuv, float angle) {
 }
 
 vec4 hs_main() {
-  vec2 dx = vec2(u_sourceSize.z, 0.0);
+  vec2 dx = vec2(u_sourceSize.z, 0.0) * getTapSpacing();
   vec3 signal = vec3(0.0);
   float sum = 0.0;
 
