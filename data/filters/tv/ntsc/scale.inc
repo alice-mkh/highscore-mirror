@@ -17,6 +17,19 @@ float getNominalWidth() {
     return 640.0;
   }
 
+  if (u_platform == PLATFORM_SEGA_SATURN) {
+    if (effectiveWidth < 330.0)
+      return 320.0;
+
+    if (effectiveWidth < 400.0)
+      return 352.0;
+
+    if (effectiveWidth < 660.0)
+      return 640.0;
+
+    return 704.0;
+  }
+
   return effectiveWidth;
 }
 
