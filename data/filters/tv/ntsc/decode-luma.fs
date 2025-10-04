@@ -31,7 +31,7 @@ vec3 rotate_hue(vec3 yuv, float angle) {
 }
 
 vec4 hs_main() {
-  vec2 dx = vec2(u_sourceSize.z * 2.0, 0.0);
+  vec2 dx = vec2(u_sourceSize.z, 0.0) * getTapSpacing();
   vec3 signal = vec3(0.0);
   float sum = 0.0;
 

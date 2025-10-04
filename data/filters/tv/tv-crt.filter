@@ -90,9 +90,7 @@ Fragment=ntsc/rgb2yuv.fs
 
 [Pass 2]
 Name=Colorburst
-Width=400%
-# (160+14+14)*8
-MinWidth=1504px
+Width=1440px
 Height=100%
 Format=rgba16f
 Vertex=ntsc/colorburst-encode.vs
