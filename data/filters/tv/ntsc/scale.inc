@@ -27,23 +27,11 @@ float getScale() {
   if (w == 256 || w == 512)
     return 1024.0 / effectiveWidth;
 
-  if (w == 160 || w == 320)
-    return 640.0 / effectiveWidth;
-
-  if (w == 640)
+  if (w == 160 || w == 320 || w == 640)
     return 1280.0 / effectiveWidth;
 
   if (w == 192 || w == 384)
-    return 768.0 / effectiveWidth;
+    return 1536.0 / effectiveWidth;
 
   return 2.0;
-}
-
-float getTapSpacing() {
-  float effectiveWidth = getNominalWidth();
-
-  if (effectiveWidth > 550.0)
-    return 2.0;
-
-  return 1.0;
 }
