@@ -11,7 +11,7 @@ Grayscale=false
 DeinterlaceAfter=Finalize
 Passes=7
 
-Uniform Padding=0.5
+Uniform Padding=1.0
 
 [Setting signal]
 Uniform=SignalType
@@ -74,7 +74,7 @@ Fragment=ntsc/rgb2yuv.fs
 [Pass 2]
 Name=Colorburst
 Width=400%
-MaxWidth=1500px
+MaxWidth=1300px
 Height=100%
 Format=rgba16f
 Vertex=ntsc/colorburst-encode.vs
@@ -103,7 +103,7 @@ Format=rgba16f
 Fragment=ntsc/filter.fs
 
 [Pass 6]
-Width=50%
+Width=100%
 Height=100%
 Format=rgba16f
 Vertex=ntsc/decode-luma.vs

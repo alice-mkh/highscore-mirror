@@ -6,7 +6,8 @@ void hs_main() {
   float scale = getScale();
   float width = floor(u_originalSize.x * scale + 0.5);
 
-  width = min(width, u_passOutputColorburstSize.x) + Padding * 2.0 * scale;
+  width = min(width, u_passOutputColorburstSize.x);
+  width += Padding * 2.0;
 
   float start = floor((u_passOutputColorburstSize.x - width) / 2.0);
 
@@ -14,4 +15,6 @@ void hs_main() {
   width *= u_passOutputColorburstSize.z;
 
   v_texCoord.x = (v_texCoord.x * width) + start;
+
+  v_texCoord.x *= 1.0001;
 }

@@ -1,6 +1,13 @@
 float getNominalWidth() {
   float effectiveWidth = u_originalSize.x - u_overscan.x - u_overscan.z;
 
+  if (u_platform == PLATFORM_NINTENDO_64) {
+    if (effectiveWidth < 480.0)
+      return 320.0;
+
+    return 640.0;
+  }
+
   if (u_platform == PLATFORM_PLAYSTATION) {
     if (effectiveWidth < 300.0)
       return 256.0;
