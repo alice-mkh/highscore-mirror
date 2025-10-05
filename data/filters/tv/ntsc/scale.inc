@@ -1,63 +1,62 @@
 float getNominalWidth() {
-  float effectiveWidth = u_originalSize.x - u_overscan.x - u_overscan.z;
+  float width = u_originalSize.x - u_overscan.x - u_overscan.z;
 
   if (u_platform == PLATFORM_NINTENDO_64) {
-    if (effectiveWidth < 480.0)
+    if (width < 480.0)
       return 320.0;
 
     return 640.0;
   }
 
   if (u_platform == PLATFORM_PLAYSTATION) {
-    if (effectiveWidth < 300.0)
+    if (width < 300.0)
       return 256.0;
 
-    if (effectiveWidth < 365.0)
+    if (width < 365.0)
       return 320.0;
 
-    if (effectiveWidth < 450.0)
+    if (width < 450.0)
       return 384.0;
 
-    if (effectiveWidth < 600.0)
+    if (width < 600.0)
       return 512.0;
 
     return 640.0;
   }
 
   if (u_platform == PLATFORM_SEGA_SATURN) {
-    if (effectiveWidth < 330.0)
+    if (width < 330.0)
       return 320.0;
 
-    if (effectiveWidth < 400.0)
+    if (width < 400.0)
       return 352.0;
 
-    if (effectiveWidth < 660.0)
+    if (width < 660.0)
       return 640.0;
 
     return 704.0;
   }
 
-  return effectiveWidth;
+  return width;
 }
 
 float getScale() {
-  float effectiveWidth = getNominalWidth();
-  int w = int(effectiveWidth);
+  float width = getNominalWidth();
 
-  if (w == 256 || w == 512 || w == 1024)
-    return 768.0 / effectiveWidth;
+  if (width < 200.0)
+    return 4.0;
 
-  if (w == 160 || w == 320 || w == 640)
-    return 640.0 / effectiveWidth;
+  if (width < 300.0)
+    return 3.0;
 
-  if (w == 341)
-    return 682.0 / effectiveWidth;
+  if (width < 400.0)
+    return 2.0;
 
-  if (w == 352 || w == 704)
-    return 704.0 / effectiveWidth;
+  if (width < 600.0)
+    return 1.5;
 
-  if (w == 384)
-    return 768.0 / effectiveWidth;
+  if (width < 800.0)
+    return 1.0;
 
-  return 2.0;
+  return 0.75;
 }
