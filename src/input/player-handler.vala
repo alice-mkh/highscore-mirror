@@ -130,7 +130,7 @@ public class Highscore.PlayerHandler {
                 try {
                     load_keyboard_mapping (controller, keyboard_mapping);
                 } catch (MappingError e) {
-                    error ("Failed to load default keyboard mapping: %s", e.message);
+                    warning ("Failed to load keyboard mapping: %s", e.message);
                 }
             }
 
@@ -140,7 +140,7 @@ public class Highscore.PlayerHandler {
                     try {
                         load_gamepad_mapping (controller, gamepad_mapping, layers[0]);
                     } catch (MappingError e) {
-                        error ("Failed to load default gamepad mapping: %s", e.message);
+                        warning ("Failed to load gamepad mapping: %s", e.message);
                     }
                 }
             }
@@ -148,7 +148,7 @@ public class Highscore.PlayerHandler {
             try {
                 load_pointer_controls (controller);
             } catch (MappingError e) {
-                error ("Failed to load pointer controls: %s", e.message);
+                warning ("Failed to load pointer controls: %s", e.message);
             }
         }
 
@@ -160,7 +160,7 @@ public class Highscore.PlayerHandler {
                 try {
                     load_keyboard_mapping (global_controller, keyboard_mapping);
                 } catch (MappingError e) {
-                    error ("Failed to load default keyboard mapping: %s", e.message);
+                    warning ("Failed to load keyboard mapping: %s", e.message);
                 }
             }
 
@@ -170,7 +170,7 @@ public class Highscore.PlayerHandler {
                     try {
                         load_gamepad_mapping (global_controller, gamepad_mapping, layers[0]);
                     } catch (MappingError e) {
-                        error ("Failed to load default gamepad mapping: %s", e.message);
+                        warning ("Failed to load gamepad mapping: %s", e.message);
                     }
                 }
             }
@@ -178,7 +178,7 @@ public class Highscore.PlayerHandler {
             try {
                 load_pointer_controls (global_controller);
             } catch (MappingError e) {
-                error ("Failed to load pointer controls: %s", e.message);
+                warning ("Failed to load pointer controls: %s", e.message);
             }
         }
 
@@ -188,7 +188,7 @@ public class Highscore.PlayerHandler {
                 try {
                     load_touch_mapping (controller, global_controller, overlay_name);
                 } catch (MappingError e) {
-                    error ("Failed to load touch overlay: %s", e.message);
+                    warning ("Failed to load touch overlay: %s", e.message);
                 }
             }
         }
