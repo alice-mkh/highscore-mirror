@@ -169,7 +169,8 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
 
     private void add_control_with_qualifier (Control control, string? qualifier, PlatformKeyboardMapping mapping) {
         var key = mapping.get_key_for_control (control.id, qualifier);
-        assert (key != null);
+        if (key == null)
+            return;
 
         string control_name;
         if (qualifier == null)
