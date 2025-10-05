@@ -27,7 +27,7 @@ Return=start
 [Gamepad]
 dpad=dpad
 left-stick=left-stick
-right=stick=right-stick
+right-stick=right-stick
 south=x
 east=circle
 west=square
