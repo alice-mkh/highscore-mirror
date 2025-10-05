@@ -11,7 +11,7 @@
 uniform float Sharpness;
 
 #define KERNEL_SIZE 16
-#define LUMA_CUTOFF 0.15
+#define LUMA_CUTOFF 0.2
 
 out float lumaFilter[KERNEL_SIZE + 1];
 

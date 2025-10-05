@@ -45,19 +45,19 @@ float getScale() {
   int w = int(effectiveWidth);
 
   if (w == 256 || w == 512 || w == 1024)
-    return 1024.0 / effectiveWidth;
+    return 768.0 / effectiveWidth;
 
   if (w == 160 || w == 320 || w == 640)
     return 640.0 / effectiveWidth;
 
   if (w == 341)
-    return 1023.0 / effectiveWidth;
+    return 682.0 / effectiveWidth;
 
   if (w == 352 || w == 704)
     return 704.0 / effectiveWidth;
 
   if (w == 384)
-    return 1152.0 / effectiveWidth;
+    return 768.0 / effectiveWidth;
 
   return 2.0;
 }
