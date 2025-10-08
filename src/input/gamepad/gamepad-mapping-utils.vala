@@ -3,8 +3,11 @@
 namespace Highscore.GamepadMappingUtils {
     public delegate void ParseMappingFunc (string id, string value);
 
-    public void parse_mapping (Gamepad gamepad, ParseMappingFunc func) {
+    public bool parse_mapping (Gamepad gamepad, ParseMappingFunc func) {
         var mapping = gamepad.device.get_mapping ();
+        if (mapping == null)
+            return false;
+
         var parts = mapping.split (",");
 
         foreach (var part in parts) {
@@ -26,6 +29,8 @@ namespace Highscore.GamepadMappingUtils {
 
             func (id, value);
         }
+
+        return true;
     }
 
     public string[] get_missing_controls (string[] ids) {

@@ -313,9 +313,12 @@ namespace Highscore.DebugInfo {
                 if (gamepad.supports_mapping) {
                     builder.append ("  - Mapping:\n");
 
-                    GamepadMappingUtils.parse_mapping (gamepad, (id, value) => {
+                    bool has_mapping = GamepadMappingUtils.parse_mapping (gamepad, (id, value) => {
                         builder.append (@"    - $id: $value\n");
                     });
+
+                    if (!has_mapping)
+                        builder.append ("    - (none)\n");
                 }
             }
 
