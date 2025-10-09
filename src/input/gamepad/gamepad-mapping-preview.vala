@@ -1108,7 +1108,11 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
             if (found_button)
                 continue;
 
-            dimmed_controls += button.get_id ();
+            var id = gamepad_type.get_button_id (button);
+            if (id == null)
+                continue;
+
+            dimmed_controls += id;
         }
 
         foreach (var trigger in Gamepad.Trigger.all ()) {
@@ -1154,7 +1158,11 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
             if (found_trigger)
                 continue;
 
-            dimmed_controls += trigger.get_id ();
+            var id = gamepad_type.get_trigger_id (trigger);
+            if (id == null)
+                continue;
+
+            dimmed_controls += id;
         }
 
         foreach (var stick in Gamepad.Stick.all ()) {
@@ -1186,7 +1194,11 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
             if (found_stick)
                 continue;
 
-            dimmed_controls += stick.get_id ();
+            var id = gamepad_type.get_stick_id (stick);
+            if (id == null)
+                continue;
+
+            dimmed_controls += id;
         }
 
         gamepad_view.set_dimmed_controls (dimmed_controls);

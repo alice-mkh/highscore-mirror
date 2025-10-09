@@ -143,7 +143,9 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             if (!show_hidden && !gamepad.has_button (button))
                 continue;
 
-            var id = button.get_id ();
+            var id = gamepad_type.get_button_id (button);
+            if (id == null)
+                continue;
 
             union (ref ret, get_element_logical_bounds (id, viewport));
         }
@@ -152,7 +154,9 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             if (!show_hidden && !gamepad.has_trigger (trigger))
                 continue;
 
-            var id = trigger.get_id ();
+            var id = gamepad_type.get_trigger_id (trigger);
+            if (id == null)
+                continue;
 
             union (ref ret, get_element_logical_bounds (id, viewport));
         }
@@ -161,7 +165,9 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             if (!show_hidden && !gamepad.has_stick (stick))
                 continue;
 
-            var id = stick.get_id ();
+            var id = gamepad_type.get_stick_id (stick);
+            if (id == null)
+                continue;
 
             union (ref ret, get_element_logical_bounds (id, viewport));
             union (ref ret, get_element_logical_bounds (@"$id-base", viewport));
@@ -339,7 +345,11 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             if (!show_hidden && !has_button)
                 continue;
 
-            has_button &= !(button.get_id () in dimmed_controls);
+            var id = gamepad_type.get_button_id (button);
+            if (id == null)
+                continue;
+
+            has_button &= !(id in dimmed_controls);
 
             float scale = (float) Adw.lerp (
                 1,
@@ -352,7 +362,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
 
             rgba = has_button ? fg_color : hidden_color;
 
-            draw_element (snapshot, button.get_id (), rgba, transform);
+            draw_element (snapshot, id, rgba, transform);
         }
 
         // Draw triggers
@@ -361,9 +371,11 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             if (!show_hidden && !has_trigger)
                 continue;
 
-            has_trigger &= !(trigger.get_id () in dimmed_controls);
+            var id = gamepad_type.get_trigger_id (trigger);
+            if (id == null)
+                continue;
 
-            string id = trigger.get_id ();
+            has_trigger &= !(id in dimmed_controls);
 
             var transform = new Gsk.Transform ();
 
@@ -403,9 +415,12 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             if (!show_hidden && !has_stick)
                 continue;
 
-            has_stick &= !(stick.get_id () in dimmed_controls);
+            var id = gamepad_type.get_stick_id (stick);
+            if (id == null)
+                continue;
 
-            string id = stick.get_id ();
+            has_stick &= !(id in dimmed_controls);
+
             string base_id = @"$id-base";
             float x, y;
 
@@ -555,7 +570,9 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
             if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
                 continue;
 
-            string id = button.get_id ();
+            var id = gamepad_type.get_button_id (button);
+            if (id == null)
+                continue;
 
             if (is_within (id, x, y)) {
                 get_center (id, out center_x, out center_y);
@@ -565,7 +582,9 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         }
 
         foreach (var trigger in Gamepad.Trigger.all ()) {
-            string id = trigger.get_id ();
+            var id = gamepad_type.get_trigger_id (trigger);
+            if (id == null)
+                continue;
 
             if (is_within (id, x, y)) {
                 get_center (id, out center_x, out center_y);
@@ -575,7 +594,10 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         }
 
         foreach (var stick in Gamepad.Stick.all ()) {
-            string id = stick.get_id ();
+            var id = gamepad_type.get_stick_id (stick);
+            if (id == null)
+                continue;
+
             id = @"$id-base";
 
             if (is_within (id, x, y)) {
