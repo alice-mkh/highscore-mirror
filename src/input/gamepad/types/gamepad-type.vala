@@ -127,6 +127,18 @@ public abstract class Highscore.GamepadType : Object {
         return dpad_name != null;
     }
 
+    public string? get_button_id (Gamepad.Button button) {
+        return layout.get_button_id (button);
+    }
+
+    public string? get_trigger_id (Gamepad.Trigger trigger) {
+        return layout.get_trigger_id (trigger);
+    }
+
+    public string? get_stick_id (Gamepad.Stick stick) {
+        return layout.get_stick_id (stick);
+    }
+
     public string? get_button_name (Gamepad.Button button) {
         return button_names[button];
     }

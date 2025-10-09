@@ -27,6 +27,44 @@ namespace Highscore.GamepadLayoutSega {
             }
         }
 
+        public static Button? from_button (Gamepad.Button button) {
+            switch (button) {
+                case SOUTH:
+                    return A;
+                case EAST:
+                    return B;
+                case R:
+                    return C;
+                case WEST:
+                    return X;
+                case NORTH:
+                    return Y;
+                case L:
+                    return Z;
+                default:
+                    return null;
+            }
+        }
+
+        public string to_string () {
+            switch (this) {
+                case A:
+                    return "a";
+                case B:
+                    return "b";
+                case C:
+                    return "c";
+                case X:
+                    return "x";
+                case Y:
+                    return "y";
+                case Z:
+                    return "z";
+                default:
+                    assert_not_reached ();
+            }
+        }
+
         public static Button? from_string (string str) {
             if (str == "a")
                 return A;
@@ -63,6 +101,28 @@ namespace Highscore.GamepadLayoutSega {
                     return LEFT;
                 case R:
                     return RIGHT;
+                default:
+                    assert_not_reached ();
+            }
+        }
+
+        public static Trigger? from_trigger (Gamepad.Trigger trigger) {
+            switch (trigger) {
+                case LEFT:
+                    return L;
+                case RIGHT:
+                    return R;
+                default:
+                    return null;
+            }
+        }
+
+        public string to_string () {
+            switch (this) {
+                case L:
+                    return "l";
+                case R:
+                    return "r";
                 default:
                     assert_not_reached ();
             }
@@ -108,6 +168,26 @@ namespace Highscore.GamepadLayoutSega {
 
     public Gamepad.Stick? parse_stick (string id) {
         return Gamepad.Stick.from_id (id);
+    }
+
+    public string? get_button_id (Gamepad.Button button) {
+        var sega_button = Button.from_button (button);
+        if (sega_button != null)
+            return sega_button.to_string ();
+
+        return button.get_id ();
+    }
+
+    public string? get_trigger_id (Gamepad.Trigger trigger) {
+        var sega_trigger = Trigger.from_trigger (trigger);
+        if (sega_trigger != null)
+            return sega_trigger.to_string ();
+
+        return trigger.get_id ();
+    }
+
+    public string? get_stick_id (Gamepad.Stick stick) {
+        return stick.get_id ();
     }
 
     public Gamepad.Button[] get_select_buttons () {

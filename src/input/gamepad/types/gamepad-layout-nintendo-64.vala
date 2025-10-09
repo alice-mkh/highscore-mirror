@@ -27,6 +27,44 @@ namespace Highscore.GamepadLayoutNintendo64 {
             }
         }
 
+        public static Button? from_button (Gamepad.Button button) {
+            switch (button) {
+                case EAST:
+                    return A;
+                case SOUTH:
+                    return B;
+                case MISC1:
+                    return C_UP;
+                case MISC2:
+                    return C_LEFT;
+                case MISC3:
+                    return C_DOWN;
+                case MISC4:
+                    return C_RIGHT;
+                default:
+                    return null;
+            }
+        }
+
+        public string to_string () {
+            switch (this) {
+                case A:
+                    return "a";
+                case B:
+                    return "b";
+                case C_UP:
+                    return "c-up";
+                case C_LEFT:
+                    return "c-left";
+                case C_DOWN:
+                    return "c-down";
+                case C_RIGHT:
+                    return "c-right";
+                default:
+                    assert_not_reached ();
+            }
+        }
+
         public static Button? from_string (string str) {
             if (str == "a")
                 return A;
@@ -63,6 +101,28 @@ namespace Highscore.GamepadLayoutNintendo64 {
                     return LEFT;
                 case Z_RIGHT:
                     return RIGHT;
+                default:
+                    assert_not_reached ();
+            }
+        }
+
+        public static Trigger? from_trigger (Gamepad.Trigger trigger) {
+            switch (trigger) {
+                case LEFT:
+                    return Z_LEFT;
+                case RIGHT:
+                    return Z_RIGHT;
+                default:
+                    return null;
+            }
+        }
+
+        public string to_string () {
+            switch (this) {
+                case Z_LEFT:
+                    return "z-left";
+                case Z_RIGHT:
+                    return "z-right";
                 default:
                     assert_not_reached ();
             }
@@ -109,6 +169,29 @@ namespace Highscore.GamepadLayoutNintendo64 {
     public Gamepad.Stick? parse_stick (string id) {
         if (id == "stick")
             return Gamepad.Stick.LEFT;
+
+        return null;
+    }
+
+    public string? get_button_id (Gamepad.Button button) {
+        var n64_button = Button.from_button (button);
+        if (n64_button != null)
+            return n64_button.to_string ();
+
+        return button.get_id ();
+    }
+
+    public string? get_trigger_id (Gamepad.Trigger trigger) {
+        var n64_trigger = Trigger.from_trigger (trigger);
+        if (n64_trigger != null)
+            return n64_trigger.to_string ();
+
+        return trigger.get_id ();
+    }
+
+    public string? get_stick_id (Gamepad.Stick stick) {
+        if (stick == LEFT)
+            return "stick";
 
         return null;
     }

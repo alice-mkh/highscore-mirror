@@ -59,6 +59,45 @@ public enum Highscore.GamepadLayout {
         }
     }
 
+    public string? get_button_id (Gamepad.Button button) {
+        switch (this) {
+            case STANDARD:
+                return button.get_id ();
+            case NINTENDO_64:
+                return GamepadLayoutNintendo64.get_button_id (button);
+            case SEGA:
+                return GamepadLayoutSega.get_button_id (button);
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public string? get_trigger_id (Gamepad.Trigger trigger) {
+        switch (this) {
+            case STANDARD:
+                return trigger.get_id ();
+            case NINTENDO_64:
+                return GamepadLayoutNintendo64.get_trigger_id (trigger);
+            case SEGA:
+                return GamepadLayoutSega.get_trigger_id (trigger);
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public string? get_stick_id (Gamepad.Stick stick) {
+        switch (this) {
+            case STANDARD:
+                return stick.get_id ();
+            case NINTENDO_64:
+                return GamepadLayoutNintendo64.get_stick_id (stick);
+            case SEGA:
+                return GamepadLayoutSega.get_stick_id (stick);
+            default:
+                assert_not_reached ();
+        }
+    }
+
     public bool get_can_invert_navigation () {
         switch (this) {
             case STANDARD:
