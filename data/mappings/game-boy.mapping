@@ -15,3 +15,11 @@ south=b
 east=a
 select=select
 start=start
+
+[Gamepad nintendo-64]
+dpad=dpad
+stick=dpad
+a=a
+b=b
+select=select
+start=start

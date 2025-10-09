@@ -13,3 +13,10 @@ left-stick=dpad
 south=one
 east=two
 start=start
+
+[Gamepad nintendo-64]
+dpad=dpad
+stick=dpad
+b=one
+a=two
+start=start

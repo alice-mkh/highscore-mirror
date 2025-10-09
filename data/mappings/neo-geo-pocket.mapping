@@ -13,3 +13,10 @@ left-stick=joystick
 south=a
 east=b
 start=option
+
+[Gamepad nintendo-64]
+dpad=joystick
+stick=joystick
+b=a
+a=b
+start=option

@@ -20,6 +20,16 @@ r=r
 select=select
 start=start
 
+[Gamepad nintendo-64]
+dpad=dpad
+stick=dpad
+a=a
+b=b
+l=l
+r=r
+select=select
+start=start
+
 [Gamepad sega]
 dpad=dpad
 left-stick=dpad

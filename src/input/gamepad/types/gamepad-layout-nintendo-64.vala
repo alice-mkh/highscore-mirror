@@ -11,9 +11,9 @@ namespace Highscore.GamepadLayoutNintendo64 {
         public Gamepad.Button get_button () {
             switch (this) {
                 case A:
-                    return EAST;
-                case B:
                     return SOUTH;
+                case B:
+                    return EAST;
                 case C_UP:
                     return MISC1;
                 case C_LEFT:
@@ -29,9 +29,9 @@ namespace Highscore.GamepadLayoutNintendo64 {
 
         public static Button? from_button (Gamepad.Button button) {
             switch (button) {
-                case EAST:
-                    return A;
                 case SOUTH:
+                    return A;
+                case EAST:
                     return B;
                 case MISC1:
                     return C_UP;

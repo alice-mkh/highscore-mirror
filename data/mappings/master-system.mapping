@@ -11,3 +11,9 @@ dpad=dpad
 left-stick=dpad
 south=one
 east=two
+
+[Gamepad nintendo-64]
+dpad=dpad
+stick=dpad
+b=one
+a=two

@@ -11,3 +11,9 @@ dpad=joystick
 left-stick=joystick
 south=left
 east=right
+
+[Gamepad nintendo-64]
+dpad=joystick
+stick=joystick
+b=left
+a=right
