@@ -882,6 +882,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "434bb8de49011573ac38e893224c5623", 4, MEMORY_PAK | RUMBLE_PAK }, // Hydro Thunder (E) [!]
         { "435d75d07878d305293ec4d591b86303", 4, MEMORY_PAK | RUMBLE_PAK | TRANSFER_PAK }, // GoldenEye X [h3] (5e Cloudless)
         { "436ba873e9466aab237d9429348a5f70", 4, RUMBLE_PAK }, // Knife Edge - Nose Gunner (J) [!]
+        { "4372f74477fe54cd363fe4f14984625a", 4, 0 }, // Sim City 64 (J) [English v0.6.38]
         { "4374a8342e612951148136194053967c", 1, RUMBLE_PAK }, // Neon Genesis Evangelion (J) [b2]
         { "4379c26bf067f7161bc6629445e22188", 4, MEMORY_PAK | RUMBLE_PAK }, // Snobow Kids (J) [h2C]
         { "437efd7fd7f84f4c0f802d3bf1f8464e", 4, 0 }, // GameShark Pro V2.0 (Unl)
@@ -1605,6 +1606,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "7b5afa5d60f53fa640a5f2f24f5b2741", 2, MEMORY_PAK | RUMBLE_PAK }, // Fighter Destiny 2 (U) [f1] (PAL-NTSC)
         { "7b7b2916a857b9fc513c5f9619b36c98", 0, 0 }, // Wet Dreams Readme by Immortal (POM '99) (PD)
         { "7b815846ec91e6c4a8b8baa0ce4078f0", 4, 0 }, // Super Smash Bros. (Ch) (iQue) [!]
+        { "7b94cb9af6fe351ca7b47f59594af96c", 4, 0 }, // Mario Artist Polygon Studio (J) [English v3.0]
         { "7ba990008966bda71d8cb78fb7ba414e", 1, RUMBLE_PAK }, // Super Mario 64 - Shindou Edition (J) [h2C]
         { "7bb3974754a54ba27a93f96691dc4695", 4, 0 }, // Dezaemon 3D Expansion Disk (J) (Proto)
         { "7bbd5a1594526de1ce6a16f4faf82e7d", 1, MEMORY_PAK }, // Turok - Dinosaur Hunter (U) (V1.0) [h1C]
@@ -1733,7 +1735,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "843db032839bf1aa74759f2e39a2abdc", 4, RUMBLE_PAK }, // Donkey Kong 64 (U) (Kiosk Demo) [b1]
         { "84706e10026bd2ee9654da5e9821598d", 4, 0 }, // Dezaemon 3D Expansion Disk (J) (Proto)
         { "847a00f2c5da6696fc49702431df3150", 4, RUMBLE_PAK }, // WCW-nWo Revenge (U) [f2] (PAL)
-        { "8485643e5830cd67ed4c0a5fd49e2491", 4, 0 }, // Mario Artist Paint Studio (J)
+        { "8485643e5830cd67ed4c0a5fd49e2491", 4, TRANSFER_PAK }, // Mario Artist Paint Studio (J)
         { "849da5f1790a386b1cd9118ca1398e9d", 4, MEMORY_PAK }, // J.League Dynamite Soccer 64 (J) [b1]
         { "84b1421f658d5185812d861e23437520", 4, MEMORY_PAK | RUMBLE_PAK }, // Jikkyou J.League 1999 - Perfect Striker 2 (J) (V1.0) [b2]
         { "84dd20f80db23cb49bfe98639be6cd71", 2, MEMORY_PAK }, // Bust-A-Move 2 - Arcade Edition (U) [b1]
@@ -1773,7 +1775,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "88095c9bd22232383af82235f03b2658", 4, 0 }, // NBC-LFC Kings of Porn Vol 01 (PD)
         { "880bb39f8b31c087d66f7193d3528efe", 1, RUMBLE_PAK }, // Banjo-Kazooie (U) (V1.0) [b3]
         { "881e98b47f32093c330a8b0dad6bb65d", 4, MEMORY_PAK }, // NBA Showtime - NBA on NBC (U) [!]
-        { "88228e990b58a94e9b3460beff632304", 4, 0 }, // Mario Artist Talent Studio (J)
+        { "88228e990b58a94e9b3460beff632304", 4, TRANSFER_PAK }, // Mario Artist Talent Studio (J)
         { "882b30625b722b5c29d0d94e70d9302e", 4, 0 }, // N64 Seminar Demo - CPU by ZoRAXE (PD)
         { "8847bd6403ba49fd62899115d661b623", 4, 0 }, // Pom Part 1 Demo (PD)
         { "884ccca35cbeedb8ed288326f9662100", 4, RUMBLE_PAK }, // Lylat Wars (E) (M3) [!]
@@ -2306,6 +2308,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "b1271db50d6ef8f6b53cc640c3743e4f", 4, TRANSFER_PAK }, // Pokemon Stadium 2 (E) [!]
         { "b141c46c0fb2918d59933107ea8c1b7a", 4, MEMORY_PAK | RUMBLE_PAK }, // Jikkyou J.League 1999 - Perfect Striker 2 (J) (V1.0) [f1] (PAL)
         { "b15d755b8c6a4b5933802e5f227a183c", 4, 0 }, // Z64 BIOS V2.11NTSC
+        { "b17771664daf95d7e61d8549a8ceacc6", 4, TRANSFER_PAK }, // Mario Artist Paint Studio (J) [English v2.1]
         { "b182bbbc8ce22bd3f44bb6ed91f6acd4", 4, RUMBLE_PAK }, // Lylat Wars (A) (M3) [f1]
         { "b18bc60ea6b9c72048fd84a2b8f182d4", 1, 0 }, // Manic Miner by RedboX (PD)
         { "b19805b3dfecf85fea7e04614362dc28", 4, MEMORY_PAK }, // Onegai Monsters (J) [b1]
@@ -3138,6 +3141,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "f32e61e30c5bc232a01e52f8bc2eef07", 0, 0 }, // Dynamix Intro by Widget and Immortal (PD) [h1C]
         { "f3365b47e430011d89162fb0d7dd8de5", 4, MEMORY_PAK | RUMBLE_PAK }, // WinBack - Covert Operations (U) [f1] (PAL)
         { "f3515a45ec01d2c9feafbab2b85d72c4", 2, MEMORY_PAK }, // Rugrats in Paris - The Movie (U) [T+Spa0.10]
+        { "f3767735b1610c2bca3220b590d43232", 4, TRANSFER_PAK }, // Mario Artist Talent Studio (J) [English v2.1]
         { "f388ee4148a7a4a2c8a815823d23149c", 4, MEMORY_PAK | RUMBLE_PAK }, // Diddy Kong Racing (U) (M2) (V1.0) [b5]
         { "f38eca581bf6944ea35e3a816ad472df", 1, MEMORY_PAK }, // Pachinko 365 Nichi (J) [b2]
         { "f39476591e147906291ba48145f304b0", 1, RUMBLE_PAK }, // Bomberman Hero - Mirian Oujo wo Sukue! (J) [b3]
