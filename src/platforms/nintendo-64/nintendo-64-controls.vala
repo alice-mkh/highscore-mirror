@@ -13,10 +13,10 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
             "shoulder-buttons", "menu", null
         );
 
-        var stick = new StickControl ("stick", _("Control Stick"));
-        stick.moved.connect (control_stick_moved_cb);
-        controller.add_control ("stick", stick);
-
+        ControlHelpers.add_stick (
+            controller, control_stick_moved,
+            "stick", _("Control Stick")
+        );
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Control Pad"),
@@ -25,7 +25,6 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
             Hs.Nintendo64Button.LEFT,
             Hs.Nintendo64Button.RIGHT
         );
-
         ControlHelpers.add_buttons (
             controller, set_pressed, "face-buttons",
             "a", _("A Button"), Hs.Nintendo64Button.A,
@@ -63,7 +62,7 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         });
     }
 
-    private static void control_stick_moved_cb (Runner runner, uint player, double x, double y) {
+    private static void control_stick_moved (Runner runner, uint player, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             state->nintendo_64.pad_control_stick_x[player] = x;
             state->nintendo_64.pad_control_stick_y[player] = y;

@@ -58,10 +58,10 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
             "triggers", "menu", null
         );
 
-        var stick = new StickControl ("stick", _("3D Directional Pad"));
-        stick.moved.connect (stick_moved_cb);
-        controller.add_control ("stick", stick);
-
+        ControlHelpers.add_stick (
+            controller, stick_moved,
+            "stick", _("3D Directional Pad")
+        );
         ControlHelpers.add_dpad (
             controller, set_pressed,
             "dpad", _("Directional Pad"),
@@ -122,7 +122,7 @@ public class Highscore.SegaSaturn.Controls : PlatformControls {
         });
     }
 
-    private static void stick_moved_cb (Runner runner, uint player, double x, double y) {
+    private static void stick_moved (Runner runner, uint player, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             state->saturn.pad_stick_x[player] = x;
             state->saturn.pad_stick_y[player] = y;

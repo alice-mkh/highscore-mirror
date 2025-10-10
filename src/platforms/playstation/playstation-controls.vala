@@ -54,7 +54,7 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         );
         controller.add_sections (
             "left-stick", "face-buttons", "dpad", "right-stick",
-            "shoulder-buttons", "stick-buttons", "menu", null
+            "shoulder-buttons", "menu", null
         );
 
         ControlHelpers.add_dpad (
@@ -64,6 +64,16 @@ public class Highscore.PlayStation.Controls : PlatformControls {
             Hs.PlayStationButton.DOWN,
             Hs.PlayStationButton.LEFT,
             Hs.PlayStationButton.RIGHT
+        );
+        ControlHelpers.add_stick_with_button (
+            controller, left_stick_moved, set_pressed,
+            "left-stick", _("Left Stick"),
+            "l3", _("L3 Button"), Hs.PlayStationButton.L3
+        );
+        ControlHelpers.add_stick_with_button (
+            controller, right_stick_moved, set_pressed,
+            "right-stick", _("Right Stick"),
+            "r3", _("R3 Button"), Hs.PlayStationButton.R3
         );
         ControlHelpers.add_buttons (
             controller, set_pressed, "face-buttons",
@@ -92,20 +102,6 @@ public class Highscore.PlayStation.Controls : PlatformControls {
             null
         );
 
-        var left_stick = new StickControl ("left-stick", _("Left Stick"));
-        left_stick.moved.connect (left_stick_moved_cb);
-        controller.add_control ("left-stick", left_stick);
-        var right_stick = new StickControl ("right-stick", _("Right Stick"));
-        right_stick.moved.connect (right_stick_moved_cb);
-        controller.add_control ("right-stick", right_stick);
-
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "stick-buttons",
-            "l3", _("L3 Button"), Hs.PlayStationButton.L3,
-            "r3", _("R3 Button"), Hs.PlayStationButton.R3,
-            null
-        );
-
         add_controller (controller);
 
         default_controller = "playstation";
@@ -117,7 +113,7 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         });
     }
 
-    private static void left_stick_moved_cb (Runner runner, uint player, double x, double y) {
+    private static void left_stick_moved (Runner runner, uint player, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             var stick_index = (player * Hs.PLAYSTATION_N_STICKS) + Hs.PlayStationStick.LEFT;
             state->psx.pad_sticks_x[stick_index] = x;
@@ -125,7 +121,7 @@ public class Highscore.PlayStation.Controls : PlatformControls {
         });
     }
 
-    private static void right_stick_moved_cb (Runner runner, uint player, double x, double y) {
+    private static void right_stick_moved (Runner runner, uint player, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             var stick_index = (player * Hs.PLAYSTATION_N_STICKS) + Hs.PlayStationStick.RIGHT;
             state->psx.pad_sticks_x[stick_index] = x;

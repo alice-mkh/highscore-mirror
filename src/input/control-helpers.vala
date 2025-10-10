@@ -1,11 +1,25 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.ControlHelpers {
-    public delegate void SetButtonPressedFunc (Runner runner, uint player, int button, bool pressed);
+    public delegate void ButtonPressedFunc (Runner runner, uint player, int button, bool pressed);
+    public delegate void StickMovedFunc (Runner runner, uint player, double x, double y);
+
+    public void add_button (
+        PlatformController controller,
+        ButtonPressedFunc callback,
+        string id,
+        string name,
+        int button,
+        string? section = null
+    ) {
+        var control = new ButtonControl (id, name);
+        control.activate.connect ((runner, player, pressed) => callback (runner, player, button, pressed));
+        controller.add_control (section ?? id, control);
+    }
 
     public void add_buttons (
         PlatformController controller,
-        SetButtonPressedFunc callback,
+        ButtonPressedFunc callback,
         string section,
         ...
     ) {
@@ -19,15 +33,13 @@ namespace Highscore.ControlHelpers {
             string name = l.arg ();
             int button = l.arg ();
 
-            var control = new ButtonControl (id, name);
-            control.activate.connect ((runner, player, pressed) => callback (runner, player, button, pressed));
-            controller.add_control (section, control);
+            add_button (controller, callback, id, name, button, section);
         }
     }
 
     public void add_dpad (
         PlatformController controller,
-        SetButtonPressedFunc callback,
+        ButtonPressedFunc callback,
         string id,
         string name,
         int up_button,
@@ -55,5 +67,38 @@ namespace Highscore.ControlHelpers {
             }
         });
         controller.add_control (id, control);
+    }
+
+    public void add_stick (
+        PlatformController controller,
+        StickMovedFunc callback,
+        string id,
+        string name,
+        string? section = null
+    ) {
+        var stick = new StickControl (id, name);
+        stick.moved.connect ((runner, player, x, y) => {
+            callback (runner, player, x, y);
+        });
+        controller.add_control (section ?? id, stick);
+    }
+
+    public void add_stick_with_button (
+        PlatformController controller,
+        StickMovedFunc stick_callback,
+        ButtonPressedFunc button_callback,
+        string stick_id,
+        string stick_name,
+        string button_id,
+        string button_name,
+        int button
+    ) {
+        add_stick (
+            controller, stick_callback, stick_id, stick_name
+        );
+        add_button (
+            controller, button_callback,
+            button_id, button_name, button, stick_id
+        );
     }
 }
