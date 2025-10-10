@@ -93,6 +93,36 @@ public enum Highscore.InputDirection {
         }
     }
 
+    public InputDirection rotate_clockwise () {
+        switch (this) {
+            case UP:
+                return LEFT;
+            case DOWN:
+                return RIGHT;
+            case LEFT:
+                return DOWN;
+            case RIGHT:
+                return UP;
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public InputDirection rotate_counterclockwise () {
+        switch (this) {
+            case UP:
+                return RIGHT;
+            case DOWN:
+                return LEFT;
+            case LEFT:
+                return UP;
+            case RIGHT:
+                return DOWN;
+            default:
+                assert_not_reached ();
+        }
+    }
+
     public Gamepad.Button get_button () {
         switch (this) {
             case UP:
