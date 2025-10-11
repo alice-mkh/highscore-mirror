@@ -25,6 +25,8 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     private Hs.Border overscan;
     private int colorburst_phase;
 
+    private bool invalidated;
+
     public OpenGLRenderer (
         SharedVideoBuffer buffer,
         Hs.GLAPI api,
@@ -191,6 +193,8 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     public void swap_buffers () {
         glFlush ();
 
+        buffer.lock ();
+
         if (dmabuf != null) {
             // UI process already got the data, nothing to do here
         } else {
@@ -198,11 +202,13 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             // software rendering
             glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
 
-            buffer.lock ();
             var fb = buffer.get_pixels ();
             glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) fb);
-            buffer.unlock ();
         }
+
+        invalidated = true;
+
+        buffer.unlock ();
     }
 
     public void set_interlacing (Hs.InterlacingMode mode) {
@@ -239,8 +245,11 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             R8G8B8X8, area, width * 4, FLIPPED in flags,
             interlacing_mode, overscan, colorburst_phase
         );
+
+        bool ret = invalidated;
+        invalidated = false;
         buffer.unlock ();
 
-        return true;
+        return ret;
     }
 }
