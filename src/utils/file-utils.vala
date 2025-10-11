@@ -36,7 +36,11 @@ namespace Highscore.FileUtils {
 
         var path = info.get_attribute_string (HOST_PATH_ATTR);
 
-        return File.new_for_path (path);
+        var host_file = File.new_for_path (path);
+        if (!host_file.query_exists())
+            return file;
+
+        return host_file;
     }
 
     public void split_filename (string name, out string basename, out string extension) {
