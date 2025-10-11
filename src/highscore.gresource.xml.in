@@ -169,6 +169,7 @@
 
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-64.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-m30.svg</file>
+    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-neogeo.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-micro.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-pro-2.svg</file>
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-sn30-pro.svg</file>

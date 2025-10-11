@@ -7,6 +7,7 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         SN30_PRO,
         PRO_2,
         N64,
+        NEOGEO,
     }
 
     public Model model { get; construct; }
@@ -37,11 +38,20 @@ public class Highscore.GamepadType8BitDo : GamepadType {
                 id = "8bitdo-64";
                 name = _("8BitDo 64 Controller");
                 break;
+            case NEOGEO:
+                id = "8bitdo-neogeo";
+                name = _("8BitDo NEOGEO");
+                break;
             default:
                 assert_not_reached ();
         }
 
-        set_dpad (_("D-Pad"));
+        if (model == NEOGEO) {
+            set_dpad (_("Joystick"));
+            dpad_is_thumbstick = true;
+        } else {
+            set_dpad (_("D-Pad"));
+        }
 
         if (model == M30) {
             add_sega_button (A, _("A"), "a");
@@ -57,6 +67,11 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             add_nintendo_64_button (C_DOWN,  _("Down C"),  "c-down");
             add_nintendo_64_button (C_LEFT,  _("Left C"),  "c-left");
             add_nintendo_64_button (C_RIGHT, _("Right C"), "c-right");
+        } else if (model == NEOGEO) {
+            add_button (EAST,  _("A"), "a");
+            add_button (SOUTH, _("B"), "b");
+            add_button (NORTH, _("C"), "c");
+            add_button (WEST,  _("D"), "d");
         } else {
             add_button (EAST,  _("A"), "a");
             add_button (SOUTH, _("B"), "b");
@@ -88,7 +103,7 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             if (model == N64) {
                 add_trigger (LEFT,  _("Z (Left)"),  "z");
                 add_trigger (RIGHT, _("Z (Right)"), "z");
-            } else {
+            } else if (model != NEOGEO) {
                 add_trigger (LEFT,  _("L2"), "l2");
                 add_trigger (RIGHT, _("R2"), "r2");
             }
@@ -108,7 +123,7 @@ public class Highscore.GamepadType8BitDo : GamepadType {
 
         add_button (HOME, _("Home"), "home");
 
-        if (model == M30 || model == MICRO) {
+        if (model == M30 || model == MICRO || model == NEOGEO) {
             has_sticks = false;
         } else if (model == N64) {
             add_stick (LEFT,  _("Joystick"));
@@ -138,6 +153,8 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             start_position = TOP_RIGHT;
             home_position = BOTTOM_CENTER;
         } else {
+            select_position = TOP_CENTER;
+            start_position = TOP_CENTER;
             home_position = BOTTOM_RIGHT;
         }
 

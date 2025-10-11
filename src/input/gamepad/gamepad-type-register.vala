@@ -26,6 +26,7 @@ public class Highscore.GamepadTypeRegister : Object {
         add_type (new GamepadTypeSony (DUALSENSE));
         add_type (new GamepadType8BitDo (N64));
         add_type (new GamepadType8BitDo (M30));
+        add_type (new GamepadType8BitDo (NEOGEO));
         add_type (new GamepadType8BitDo (MICRO));
         add_type (new GamepadType8BitDo (SN30_PRO));
         add_type (new GamepadType8BitDo (PRO_2));
@@ -92,6 +93,9 @@ public class Highscore.GamepadTypeRegister : Object {
 
             if (lower.contains ("m30"))
                 return from_id ("8bitdo-m30");
+
+            if (lower.contains ("neogeo"))
+                return from_id ("8bitdo-neogeo");
 
             if (lower.contains ("micro"))
                 return from_id ("8bitdo-micro");
