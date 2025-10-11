@@ -2,6 +2,7 @@
 
 public class Highscore.GamepadLayoutView : Gtk.Widget {
     private const double PRESSED_BUTTON_SCALE = 0.9;
+    private const float DPAD_TILT_PERSPECTIVE = 75;
     private const float DPAD_TILT_ANGLE = 10;
     private const float TRIGGER_TILT_ANGLE = 7.5f;
 
@@ -321,14 +322,34 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
 
             has_dpad &= !("dpad" in dimmed_controls);
 
-            float x_tilt = (float) (right_value - left_value);
-            float y_tilt = (float) (up_value - down_value);
-
             var transform = new Gsk.Transform ();
 
-            transform = transform.perspective (75);
-            transform = transform.rotate_3d (x_tilt * DPAD_TILT_ANGLE, Graphene.Vec3.y_axis ());
-            transform = transform.rotate_3d (y_tilt * DPAD_TILT_ANGLE, Graphene.Vec3.x_axis ());
+            float x_tilt = (float) (right_value - left_value);
+            float y_tilt = (float) (down_value - up_value);
+
+            if (gamepad_type.dpad_is_thumbstick) {
+                float distance = float.max (x_tilt.abs (), y_tilt.abs ());
+                float angle = Math.atan2f (y_tilt, x_tilt);
+
+                float x = Math.cosf (angle) * distance;
+                float y = Math.sinf (angle) * distance;
+
+                try {
+                    Rsvg.Rectangle base_rect, rect;
+                    handle.get_geometry_for_layer ("#dpad-base", viewport, out base_rect, null);
+                    handle.get_geometry_for_layer ("#dpad", viewport, out rect, null);
+
+                    x *= (float) ((base_rect.width - rect.width) / 2 * global_scale);
+                    y *= (float) ((base_rect.height - rect.height) / 2 * global_scale);
+                } catch (Error e) {
+                }
+
+                transform = transform.translate ({ x, y });
+            } else {
+                transform = transform.perspective (DPAD_TILT_PERSPECTIVE);
+                transform = transform.rotate_3d (x_tilt * DPAD_TILT_ANGLE, Graphene.Vec3.y_axis ());
+                transform = transform.rotate_3d (-y_tilt * DPAD_TILT_ANGLE, Graphene.Vec3.x_axis ());
+            }
 
             rgba = has_dpad ? fg_color : hidden_color;
 
