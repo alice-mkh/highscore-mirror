@@ -132,7 +132,7 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             add_stick (RIGHT, _("Right Stick"));
         }
 
-        east_is_select = (model != M30);
+        east_is_select = (model != M30 && model != NEOGEO);
 
         if (model == M30) {
             select_position = BOTTOM_CENTER;
