@@ -5,7 +5,7 @@ private class Highscore.PreferencesGamepadPage : Adw.NavigationPage {
     public Gamepad gamepad { get; construct; }
 
     [GtkChild]
-    private unowned GamepadMappingView view;
+    private unowned GamepadPreferencesView view;
 
     public PreferencesGamepadPage (Gamepad gamepad) {
         Object (gamepad: gamepad);
