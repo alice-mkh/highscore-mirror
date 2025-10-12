@@ -195,4 +195,16 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         if (model != PRO_2 && !xbox)
             has_digital_triggers = true;
     }
+
+    public static GamepadType[] get_types () {
+        return {
+            new GamepadType8BitDo (M30),
+            new GamepadType8BitDo (MICRO),
+            new GamepadType8BitDo (SN30_PRO),
+            new GamepadType8BitDo (SN30_PRO_XBOX),
+            new GamepadType8BitDo (PRO_2),
+            new GamepadType8BitDo (N64),
+            new GamepadType8BitDo (NEOGEO),
+        };
+    }
 }

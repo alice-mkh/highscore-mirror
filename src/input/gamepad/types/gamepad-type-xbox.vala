@@ -74,4 +74,12 @@ public class Highscore.GamepadTypeXbox : GamepadType {
 
         left_stick_above_dpad = true;
     }
+
+    public static GamepadType[] get_types () {
+        return {
+            new GamepadTypeXbox (XBOX_360),
+            new GamepadTypeXbox (XBOX_ONE),
+            new GamepadTypeXbox (XBOX_SERIES_SX),
+        };
+    }
 }

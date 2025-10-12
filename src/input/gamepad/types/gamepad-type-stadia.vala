@@ -37,4 +37,10 @@ public class Highscore.GamepadTypeStadia : GamepadType {
         start_position = TOP_RIGHT;
         misc2_position = TOP_RIGHT;
     }
+
+    public static GamepadType[] get_types () {
+        return {
+            new GamepadTypeStadia (),
+        };
+    }
 }

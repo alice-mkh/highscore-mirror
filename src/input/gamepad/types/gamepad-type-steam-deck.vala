@@ -43,4 +43,10 @@ public class Highscore.GamepadTypeSteamDeck : GamepadType {
         home_position = BOTTOM_LEFT;
         misc1_position = BOTTOM_RIGHT;
     }
+
+    public static GamepadType[] get_types () {
+        return {
+            new GamepadTypeSteamDeck (),
+        };
+    }
 }

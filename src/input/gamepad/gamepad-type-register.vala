@@ -16,24 +16,27 @@ public class Highscore.GamepadTypeRegister : Object {
     construct {
         id_to_type = new HashTable<string, GamepadType> (str_hash, str_equal);
 
+        foreach (var type in GamepadTypeXbox.get_types ())
+            add_type (type);
+
+        foreach (var type in GamepadTypeSony.get_types ())
+            add_type (type);
+
+        foreach (var type in GamepadType8BitDo.get_types ())
+            add_type (type);
+
+        foreach (var type in GamepadTypeSteamDeck.get_types ())
+            add_type (type);
+
+        foreach (var type in GamepadTypeSwitchPro.get_types ())
+            add_type (type);
+
+        foreach (var type in GamepadTypeStadia.get_types ())
+            add_type (type);
+
         unknown = new GamepadTypeUnknown ();
 
         add_type (unknown);
-        add_type (new GamepadTypeXbox (XBOX_360));
-        add_type (new GamepadTypeXbox (XBOX_ONE));
-        add_type (new GamepadTypeXbox (XBOX_SERIES_SX));
-        add_type (new GamepadTypeSony (DUALSHOCK_4));
-        add_type (new GamepadTypeSony (DUALSENSE));
-        add_type (new GamepadType8BitDo (N64));
-        add_type (new GamepadType8BitDo (M30));
-        add_type (new GamepadType8BitDo (NEOGEO));
-        add_type (new GamepadType8BitDo (MICRO));
-        add_type (new GamepadType8BitDo (SN30_PRO));
-        add_type (new GamepadType8BitDo (SN30_PRO_XBOX));
-        add_type (new GamepadType8BitDo (PRO_2));
-        add_type (new GamepadTypeSteamDeck ());
-        add_type (new GamepadTypeSwitchPro ());
-        add_type (new GamepadTypeStadia ());
     }
 
     public static GamepadTypeRegister get_instance () {

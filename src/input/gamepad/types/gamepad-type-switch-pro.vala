@@ -33,4 +33,10 @@ public class Highscore.GamepadTypeSwitchPro : GamepadType {
         left_stick_above_dpad = true;
         home_position = BOTTOM_RIGHT;
     }
+
+    public static GamepadType[] get_types () {
+        return {
+            new GamepadTypeSwitchPro (),
+        };
+    }
 }

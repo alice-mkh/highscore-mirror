@@ -69,4 +69,11 @@ public class Highscore.GamepadTypeSony : GamepadType {
                 error ("Unsupported DualShock 4 select button value");
         }
     }
+
+    public static GamepadType[] get_types () {
+        return {
+            new GamepadTypeSony (DUALSHOCK_4),
+            new GamepadTypeSony (DUALSENSE),
+        };
+    }
 }
