@@ -135,6 +135,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
         if (show_hidden || gamepad.has_dpad ()) {
             union (ref ret, get_element_logical_bounds ("dpad", viewport));
             union (ref ret, get_element_logical_bounds ("dpad-base", viewport));
+            union (ref ret, get_element_logical_bounds ("dpad-decoration", viewport));
         }
 
         foreach (var button in Gamepad.Button.all ()) {
@@ -353,6 +354,7 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
 
             rgba = has_dpad ? fg_color : hidden_color;
 
+            draw_element (snapshot, "dpad-decoration", rgba, null);
             draw_element (snapshot, "dpad-base", rgba, null);
             draw_element (snapshot, "dpad", rgba, transform);
         }
