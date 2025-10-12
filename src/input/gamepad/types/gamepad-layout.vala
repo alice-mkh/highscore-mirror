@@ -101,10 +101,10 @@ public enum Highscore.GamepadLayout {
     public bool get_can_invert_navigation () {
         switch (this) {
             case STANDARD:
-            case SEGA:
-                return false;
             case NINTENDO_64:
                 return true;
+            case SEGA:
+                return false;
             default:
                 assert_not_reached ();
         }
