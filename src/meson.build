@@ -45,9 +45,9 @@ highscore_sources = [
 
   'input/gamepad/gamepad.vala',
   'input/gamepad/gamepad-controller.vala',
+  'input/gamepad/gamepad-diagram.vala',
   'input/gamepad/gamepad-hint-bar.vala',
   'input/gamepad/gamepad-hint-icon.vala',
-  'input/gamepad/gamepad-layout-view.vala',
   'input/gamepad/gamepad-manager.vala',
   'input/gamepad/gamepad-map-button-popover.vala',
   'input/gamepad/gamepad-map-button-section.vala',
@@ -569,3 +569,4 @@ executable('highscore', highscore_sources,
   vala_args: highscore_vala_args,
   install: true,
 )
+

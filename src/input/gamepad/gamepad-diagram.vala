@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadLayoutView : Gtk.Widget {
+public class Highscore.GamepadDiagram : Gtk.Widget {
     private const double PRESSED_BUTTON_SCALE = 0.9;
     private const float DPAD_TILT_PERSPECTIVE = 75;
     private const float DPAD_TILT_ANGLE = 10;
@@ -84,10 +84,10 @@ public class Highscore.GamepadLayoutView : Gtk.Widget {
     }
 
     static construct {
-        set_css_name ("gamepad-layout-view");
+        set_css_name ("gamepad-diagram");
     }
 
-    ~GamepadLayoutView () {
+    ~GamepadDiagram () {
         if (gamepad != null && show_input)
             unregister_input ();
     }

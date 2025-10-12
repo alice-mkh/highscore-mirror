@@ -5,7 +5,7 @@
   -gtk-icon-size: 24px;
 }
 
-gamepad-layout-view:disabled {
+gamepad-diagram:disabled {
   opacity: .3;
 }
 

@@ -719,7 +719,7 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
     public GamepadType gamepad_type { get; set; }
 
     [GtkChild]
-    private unowned GamepadLayoutView gamepad_view;
+    private unowned GamepadDiagram diagram;
 
     [GtkChild]
     private unowned GamepadMappingPreviewSection top_left_section;
@@ -790,10 +790,10 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
             "gamepad-type", this, "gamepad-type", SYNC_CREATE
         );
 
-        gamepad_view.gamepad = gamepad;
+        diagram.gamepad = gamepad;
 
         bind_property (
-            "gamepad-type", gamepad_view, "gamepad-type", SYNC_CREATE
+            "gamepad-type", diagram, "gamepad-type", SYNC_CREATE
         );
 
         controls = platform.create_controls ();
@@ -1201,7 +1201,7 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
             dimmed_controls += id;
         }
 
-        gamepad_view.set_dimmed_controls (dimmed_controls);
+        diagram.set_dimmed_controls (dimmed_controls);
     }
 
     private LayerData? find_layer_for_button (Gamepad.Button button, out int index) {

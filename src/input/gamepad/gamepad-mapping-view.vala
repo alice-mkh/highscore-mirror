@@ -14,7 +14,7 @@ public class Highscore.GamepadMappingView : Adw.Bin {
     [GtkChild]
     private unowned Adw.SwitchRow swap_select_cancel_row;
     [GtkChild]
-    private unowned GamepadLayoutView layout_view;
+    private unowned GamepadDiagram diagram;
     [GtkChild]
     private unowned Gtk.Label hint_label;
     [GtkChild]
@@ -84,8 +84,8 @@ public class Highscore.GamepadMappingView : Adw.Bin {
             "active", SYNC_CREATE | BIDIRECTIONAL
         );
 
-        bind_property ("gamepad",      layout_view, "gamepad",      DEFAULT);
-        bind_property ("gamepad-type", layout_view, "gamepad-type", SYNC_CREATE);
+        bind_property ("gamepad",      diagram, "gamepad",      DEFAULT);
+        bind_property ("gamepad-type", diagram, "gamepad-type", SYNC_CREATE);
 
         notify["gamepad"].connect (() => {
             if (device_cb_id > 0) {
@@ -120,28 +120,28 @@ public class Highscore.GamepadMappingView : Adw.Bin {
             gamepad.gamepad_type = gamepad_type;
         });
 
-        layout_view.button_clicked.connect ((button, x, y) => {
+        diagram.button_clicked.connect ((button, x, y) => {
             if (editor == null)
                 return;
 
             show_popover (new GamepadMapButtonPopover (editor, gamepad_type, button), x, y);
         });
 
-        layout_view.dpad_clicked.connect ((x, y) => {
+        diagram.dpad_clicked.connect ((x, y) => {
             if (editor == null)
                 return;
 
             show_popover (new GamepadMapDpadPopover (editor, gamepad_type), x, y);
         });
 
-        layout_view.trigger_clicked.connect ((trigger, x, y) => {
+        diagram.trigger_clicked.connect ((trigger, x, y) => {
             if (editor == null)
                 return;
 
             show_popover (new GamepadMapTriggerPopover (editor, gamepad_type, trigger), x, y);
         });
 
-        layout_view.stick_clicked.connect ((stick, x, y) => {
+        diagram.stick_clicked.connect ((stick, x, y) => {
             if (editor == null)
                 return;
 
@@ -168,7 +168,7 @@ public class Highscore.GamepadMappingView : Adw.Bin {
 
         notify_property ("modified");
 
-        layout_view.sensitive = (gamepad != null && gamepad.device != null);
+        diagram.sensitive = (gamepad != null && gamepad.device != null);
         hint_label.visible = (editor != null);
         connect_label.visible = (editor == null);
     }
@@ -180,7 +180,7 @@ public class Highscore.GamepadMappingView : Adw.Bin {
         });
 
         Graphene.Point point = {};
-        assert (layout_view.compute_point (this, { (float) x,  (float) y }, out point));
+        assert (diagram.compute_point (this, { (float) x,  (float) y }, out point));
 
         popover.set_parent (this);
         popover.set_pointing_to ({ (int) point.x, (int) point.y, 0, 0 });
