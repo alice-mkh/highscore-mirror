@@ -37,7 +37,7 @@ namespace Highscore.FileUtils {
         var path = info.get_attribute_string (HOST_PATH_ATTR);
 
         var host_file = File.new_for_path (path);
-        if (!host_file.query_exists())
+        if (!host_file.query_exists ())
             return file;
 
         return host_file;
