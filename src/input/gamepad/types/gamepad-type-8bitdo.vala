@@ -68,10 +68,10 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             add_nintendo_64_button (C_LEFT,  _("Left C"),  "c-left");
             add_nintendo_64_button (C_RIGHT, _("Right C"), "c-right");
         } else if (model == NEOGEO) {
-            add_button (EAST,  _("A"), "a");
-            add_button (SOUTH, _("B"), "b");
-            add_button (NORTH, _("C"), "c");
-            add_button (WEST,  _("D"), "d");
+            add_button (SOUTH, _("A"), "a");
+            add_button (EAST,  _("B"), "b");
+            add_button (WEST,  _("C"), "c");
+            add_button (NORTH, _("D"), "d");
         } else {
             add_button (EAST,  _("A"), "a");
             add_button (SOUTH, _("B"), "b");
