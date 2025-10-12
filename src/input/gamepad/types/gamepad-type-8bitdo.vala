@@ -5,6 +5,7 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         M30,
         MICRO,
         SN30_PRO,
+        SN30_PRO_XBOX,
         PRO_2,
         N64,
         NEOGEO,
@@ -29,6 +30,10 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             case SN30_PRO:
                 id = "8bitdo-sn30-pro";
                 name = _("8BitDo SN30 Pro");
+                break;
+            case SN30_PRO_XBOX:
+                id = "8bitdo-sn30-pro-xbox";
+                name = _("8BitDo SN30 Pro Xbox");
                 break;
             case PRO_2:
                 id = "8bitdo-pro-2";
@@ -72,6 +77,11 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             add_button (EAST,  _("B"), "b");
             add_button (WEST,  _("C"), "c");
             add_button (NORTH, _("D"), "d");
+        } else if (model == SN30_PRO_XBOX) {
+            add_button (EAST,  _("B"), "b");
+            add_button (SOUTH, _("A"), "a");
+            add_button (NORTH, _("Y"), "y");
+            add_button (WEST,  _("X"), "x");
         } else {
             add_button (EAST,  _("A"), "a");
             add_button (SOUTH, _("B"), "b");
@@ -82,6 +92,9 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         if (model == M30) {
             add_button (SELECT, _("-Select"), "minus");
             add_button (START,  _("+Start"),  "8bitdo-start");
+        } else if (model == SN30_PRO_XBOX) {
+            add_button (SELECT, _("View"), "xbox-view");
+            add_button (START,  _("Menu"), "xbox-menu");
         } else if (model == N64) {
             add_button (SELECT, _("Select"), "minus");
             add_button (START,  _("Start"),  "n64-start");
@@ -96,6 +109,12 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         if (model == M30) {
             add_trigger (LEFT,  _("L"), "l");
             add_trigger (RIGHT, _("R"), "r");
+        } else if (model == SN30_PRO_XBOX) {
+            add_button (L, _("LB"), "lb");
+            add_button (R, _("RB"), "rb");
+
+            add_trigger (LEFT,  _("LT"), "lt");
+            add_trigger (RIGHT, _("RT"), "rt");
         } else {
             add_button (L, _("L"), "l");
             add_button (R, _("R"), "r");
@@ -109,7 +128,10 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             }
         }
 
-        if (model != M30 && model != MICRO) {
+        if (model == SN30_PRO_XBOX) {
+            add_button (L3, _("LS"));
+            add_button (R3, _("RS"));
+        } else if (model != M30 && model != MICRO) {
             add_button (L3, _("L3"));
 
             if (model != N64)
@@ -121,7 +143,10 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             add_button (R4, _("P1"), "p1");
         }
 
-        add_button (HOME, _("Home"), "home");
+        if (model == SN30_PRO_XBOX)
+            add_button (HOME, _("Xbox"), "home");
+        else
+            add_button (HOME, _("Home"), "home");
 
         if (model == M30 || model == MICRO || model == NEOGEO) {
             has_sticks = false;
@@ -132,7 +157,7 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             add_stick (RIGHT, _("Right Stick"));
         }
 
-        east_is_select = (model != M30 && model != NEOGEO);
+        east_is_select = (model != M30 && model != NEOGEO && model != SN30_PRO_XBOX);
 
         if (model == M30) {
             select_position = BOTTOM_CENTER;
@@ -152,13 +177,17 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             select_position = TOP_LEFT;
             start_position = TOP_RIGHT;
             home_position = BOTTOM_CENTER;
+        } else if (model == SN30_PRO_XBOX) {
+            select_position = TOP_CENTER;
+            start_position = TOP_CENTER;
+            home_position = TOP_CENTER;
         } else {
             select_position = TOP_CENTER;
             start_position = TOP_CENTER;
             home_position = BOTTOM_RIGHT;
         }
 
-        if (model != PRO_2)
+        if (model != PRO_2 && model != SN30_PRO_XBOX)
             has_digital_triggers = true;
     }
 }
