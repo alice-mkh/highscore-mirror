@@ -2,6 +2,9 @@
 
 public class Highscore.GamepadTypeSteamDeck : GamepadType {
     construct {
+        category_id = "steam";
+        category_name = _("Steam");
+
         id = "steam-deck";
         name = _("Steam Deck");
 

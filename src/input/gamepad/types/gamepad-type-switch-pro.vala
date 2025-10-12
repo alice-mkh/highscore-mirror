@@ -2,6 +2,9 @@
 
 public class Highscore.GamepadTypeSwitchPro : GamepadType {
     construct {
+        category_id = "nintendo";
+        category_name = _("Nintendo");
+
         id = "switch-pro";
         name = _("Switch Pro Controller");
 

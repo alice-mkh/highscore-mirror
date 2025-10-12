@@ -14,6 +14,9 @@ public class Highscore.GamepadTypeXbox : GamepadType {
     }
 
     construct {
+        category_id = "xbox";
+        category_name = _("Xbox");
+
         switch (model) {
             case XBOX_360:
                 id = "xbox-360";

@@ -13,6 +13,9 @@ public class Highscore.GamepadTypeSony : GamepadType {
     }
 
     construct {
+        category_id = "sony";
+        category_name = _("Sony");
+
         if (model == DUALSHOCK_4) {
             id = "dualshock4";
             name = _("DualShock 4");

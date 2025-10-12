@@ -6,37 +6,52 @@ public class Highscore.GamepadTypeRegister : Object {
     private GamepadType unknown;
 
     private HashTable<string, GamepadType> id_to_type;
+    private ListModel all_types;
 
     private GamepadTypeRegister () {}
 
-    private inline void add_type (GamepadType type) {
-        id_to_type[type.id] = type;
+    private ListModel to_model (GamepadType[] types) {
+        var model = new ListStore (typeof (GamepadType));
+
+        foreach (var type in types) {
+            id_to_type[type.id] = type;
+            model.append (type);
+        }
+
+        model.sort ((o1, o2) => GamepadType.compare (
+            o1 as GamepadType, o2 as GamepadType
+        ));
+
+        return model;
     }
 
     construct {
         id_to_type = new HashTable<string, GamepadType> (str_hash, str_equal);
 
-        foreach (var type in GamepadTypeXbox.get_types ())
-            add_type (type);
-
-        foreach (var type in GamepadTypeSony.get_types ())
-            add_type (type);
-
-        foreach (var type in GamepadType8BitDo.get_types ())
-            add_type (type);
-
-        foreach (var type in GamepadTypeSteamDeck.get_types ())
-            add_type (type);
-
-        foreach (var type in GamepadTypeSwitchPro.get_types ())
-            add_type (type);
-
-        foreach (var type in GamepadTypeStadia.get_types ())
-            add_type (type);
+        var model = new ListStore (typeof (ListModel));
 
         unknown = new GamepadTypeUnknown ();
 
-        add_type (unknown);
+        model.append (to_model (GamepadTypeXbox.get_types ()));
+        model.append (to_model (GamepadTypeSony.get_types ()));
+        model.append (to_model (GamepadType8BitDo.get_types ()));
+        model.append (to_model (GamepadTypeSteamDeck.get_types ()));
+        model.append (to_model (GamepadTypeSwitchPro.get_types ()));
+        model.append (to_model (GamepadTypeStadia.get_types ()));
+
+        model.sort ((o1, o2) => {
+            var model1 = o1 as ListModel;
+            var model2 = o2 as ListModel;
+
+            var type1 = model1.get_item (0) as GamepadType;
+            var type2 = model2.get_item (0) as GamepadType;
+
+            return GamepadType.compare_category (type1, type2);
+        });
+
+        model.append (to_model ({ unknown }));
+
+        all_types = new Gtk.FlattenListModel (model);
     }
 
     public static GamepadTypeRegister get_instance () {
@@ -47,26 +62,7 @@ public class Highscore.GamepadTypeRegister : Object {
     }
 
     public ListModel list_types () {
-        var models_store = new ListStore (typeof (GamepadType));
-        var unknown_store = new ListStore (typeof (GamepadType));
-
-        foreach (var type in id_to_type.get_values ()) {
-            if (type == unknown)
-                unknown_store.append (unknown);
-            else
-                models_store.append (type);
-        }
-
-        models_store.sort ((o1, o2) => GamepadType.compare (
-            o1 as GamepadType, o2 as GamepadType
-        ));
-
-        var models = new ListStore (typeof (ListStore));
-        models.append (models_store);
-        models.append (unknown_store);
-
-        // We need a flatten model so we get sections
-        return new Gtk.FlattenListModel (models);
+        return all_types;
     }
 
     public unowned GamepadType? from_id (string id) {

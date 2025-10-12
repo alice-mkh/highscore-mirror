@@ -11,6 +11,9 @@ public abstract class Highscore.GamepadType : Object {
         NONE;
     }
 
+    public string category_id { get; set; }
+    public string category_name { get; set; }
+
     public string id { get; set; }
     public string name { get; set; }
 
@@ -214,5 +217,9 @@ public abstract class Highscore.GamepadType : Object {
 
     public static int compare (GamepadType a, GamepadType b) {
         return a.name.collate (b.name);
+    }
+
+    public static int compare_category (GamepadType a, GamepadType b) {
+        return a.category_name.collate (b.category_name);
     }
 }

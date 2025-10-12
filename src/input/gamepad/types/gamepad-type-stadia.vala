@@ -2,6 +2,9 @@
 
 public class Highscore.GamepadTypeStadia : GamepadType {
     construct {
+        category_id = "stadia";
+        category_name = _("Stadia");
+
         id = "stadia";
         name = _("Stadia Controller");
 

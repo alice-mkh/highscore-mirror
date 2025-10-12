@@ -2,6 +2,9 @@
 
 public class Highscore.GamepadTypeUnknown : GamepadType {
     construct {
+        category_id = "generic";
+        category_name = _("Generic");
+
         id = "unknown";
         name = _("Unknown");
 

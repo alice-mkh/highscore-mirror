@@ -18,6 +18,9 @@ public class Highscore.GamepadType8BitDo : GamepadType {
     }
 
     construct {
+        category_id = "8bitdo";
+        category_name = _("8BitDo");
+
         switch (model) {
             case M30:
                 id = "8bitdo-m30";
