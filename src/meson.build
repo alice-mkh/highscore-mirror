@@ -60,6 +60,7 @@ highscore_sources = [
   'input/gamepad/gamepad-mapping-preview.vala',
   'input/gamepad/gamepad-mapping-utils.vala',
   'input/gamepad/gamepad-preferences-view.vala',
+  'input/gamepad/gamepad-type-page.vala',
   'input/gamepad/gamepad-type-register.vala',
   'input/gamepad/platform-gamepad-mapping.vala',
 
@@ -441,6 +442,7 @@ highscore_blueprints = [
   'input/gamepad/gamepad-hint-bar.blp',
   'input/gamepad/gamepad-mapping-preview.blp',
   'input/gamepad/gamepad-preferences-view.blp',
+  'input/gamepad/gamepad-type-page.blp',
 
   'input/keyboard/keyboard-hint-bar.blp',
   'input/keyboard/keyboard-mapping-preview.blp',

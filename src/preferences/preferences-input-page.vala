@@ -67,7 +67,11 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
             var row = new PreferencesGamepadRow (gamepad);
 
             row.activated.connect (() => {
-                nav_view.push (new PreferencesGamepadPage (gamepad));
+                var page = new PreferencesGamepadPage (gamepad);
+
+                page.push_page.connect (nav_view.push);
+
+                nav_view.push (page);
             });
 
             return row;

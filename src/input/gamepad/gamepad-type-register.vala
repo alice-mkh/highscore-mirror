@@ -6,7 +6,7 @@ public class Highscore.GamepadTypeRegister : Object {
     private GamepadType unknown;
 
     private HashTable<string, GamepadType> id_to_type;
-    private ListModel all_types;
+    private ListModel categories;
 
     private GamepadTypeRegister () {}
 
@@ -51,7 +51,7 @@ public class Highscore.GamepadTypeRegister : Object {
 
         model.append (to_model ({ unknown }));
 
-        all_types = new Gtk.FlattenListModel (model);
+        categories = model;
     }
 
     public static GamepadTypeRegister get_instance () {
@@ -62,7 +62,12 @@ public class Highscore.GamepadTypeRegister : Object {
     }
 
     public ListModel list_types () {
-        return all_types;
+        return new Gtk.FlattenListModel (categories);
+
+    }
+
+    public ListModel list_categories () {
+        return categories;
     }
 
     public unowned GamepadType? from_id (string id) {

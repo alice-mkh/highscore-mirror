@@ -1,0 +1,83 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreGamepadTypePage: Adw.NavigationPage {
+  title: _("Select Gamepad Type");
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      title-widget: Adw.WindowTitle {
+        title: bind template.title;
+        subtitle: bind template.gamepad as <$HighscoreGamepad>.name;
+      };
+    }
+
+    content: Gtk.ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Gtk.Box {
+        orientation: vertical;
+        spacing: 12;
+        margin-top: 12;
+        margin-bottom: 12;
+
+        Adw.Clamp {
+          maximum-size: 400;
+          tightening-threshold: 400;
+          margin-start: 12;
+          margin-end: 12;
+
+          child: Gtk.SearchEntry search_entry {
+            placeholder-text: _("Search types");
+            search-changed => $search_changed_cb();
+            stop-search => $stop_search_cb();
+            activate => $activate_search_cb();
+
+            styles [
+              "rounded"
+            ]
+          };
+        }
+
+        Gtk.Stack stack {
+          vexpand: true;
+
+          Gtk.StackPage {
+            name: "flowbox";
+
+            child: Adw.Clamp {
+              margin-start: 12;
+              margin-end: 12;
+
+              child: Gtk.FlowBox flowbox {
+                column-spacing: 12;
+                row-spacing: 12;
+                min-children-per-line: 2;
+                max-children-per-line: 3;
+                homogeneous: true;
+                valign: start;
+                selection-mode: none;
+                child-activated => $child_activated_cb();
+
+                styles [
+                  "gamepad-type-grid"
+                ]
+              };
+            };
+          }
+
+          Gtk.StackPage {
+            name: "empty";
+
+            child: Adw.StatusPage {
+              icon-name: "edit-find-symbolic";
+              title: _("No Types Found");
+              description: _("Try a different search");
+            };
+          }
+        }
+      };
+    };
+  };
+}

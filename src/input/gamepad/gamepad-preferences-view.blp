@@ -13,19 +13,17 @@ template $HighscoreGamepadPreferencesView: Adw.Bin {
         sensitive: bind enabled_row.active;
       }
 
-      Adw.ComboRow type_row {
+      Adw.ActionRow {
         visible: bind template.supports-mapping;
         title: _("Type");
-        expression: expr item as <$HighscoreGamepadType>.name;
-        sensitive: bind enabled_row.active;
+        subtitle: bind template.gamepad-type as <$HighscoreGamepadType>.name;
+        activatable: true;
+        action-name: "gamepad.select-type";
 
-        header-factory: BuilderListItemFactory {
-          template ListHeader {
-            child: Separator {
-              visible: bind template.start;
-            };
-          }
-        };
+        Image {
+          icon-name: "go-next-symbolic";
+          accessible-role: presentation;
+        }
       }
 
       Adw.SwitchRow swap_select_cancel_row {

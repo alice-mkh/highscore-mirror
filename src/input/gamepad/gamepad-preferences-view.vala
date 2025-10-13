@@ -2,6 +2,8 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/input/gamepad/gamepad-preferences-view.ui")]
 public class Highscore.GamepadPreferencesView : Adw.Bin {
+    public signal void push_page (Adw.NavigationPage page);
+
     public Gamepad? gamepad { get; set; }
     public GamepadType gamepad_type { get; set; }
 
@@ -9,8 +11,6 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
     private unowned Adw.SwitchRow enabled_row;
     [GtkChild]
     private unowned Adw.EntryRow name_row;
-    [GtkChild]
-    private unowned Adw.ComboRow type_row;
     [GtkChild]
     private unowned Adw.SwitchRow swap_select_cancel_row;
     [GtkChild]
@@ -42,9 +42,6 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
     }
 
     construct {
-        type_row.model = GamepadTypeRegister.get_instance ().list_types ();
-        type_row.bind_property ("selected-item", this, "gamepad-type", SYNC_CREATE);
-
         gamepad_bindings = new BindingGroup ();
 
         gamepad_bindings.bind (
@@ -55,29 +52,9 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
             "enabled", enabled_row,
             "active", SYNC_CREATE | BIDIRECTIONAL
         );
-        gamepad_bindings.bind_property (
-            "gamepad-type", type_row,
-            "selected", SYNC_CREATE | BIDIRECTIONAL,
-            (binding, from_value, ref to_value) => {
-                var t = from_value.get_object () as GamepadType;
-
-                uint n = type_row.model.get_n_items ();
-                uint index = Gtk.INVALID_LIST_POSITION;
-
-                for (uint i = 0; i < n; i++) {
-                    var tt = type_row.model.get_item (i) as GamepadType;
-                    if (tt == t) {
-                        index = i;
-                        break;
-                    }
-                }
-                to_value = index;
-                return true;
-            },
-            (binding, from_value, ref to_value) => {
-                to_value.take_object (type_row.selected_item);
-                return true;
-            }
+        gamepad_bindings.bind (
+            "gamepad-type", this,
+            "gamepad-type", SYNC_CREATE | BIDIRECTIONAL
         );
         gamepad_bindings.bind (
             "swap-select-cancel", swap_select_cancel_row,
@@ -113,13 +90,6 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
             update_editor ();
         });
 
-        notify["gamepad-type"].connect (() => {
-            if (gamepad_type == null)
-                return;
-
-            gamepad.gamepad_type = gamepad_type;
-        });
-
         diagram.button_clicked.connect ((button, x, y) => {
             if (editor == null)
                 return;
@@ -146,6 +116,19 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
                 return;
 
             show_popover (new GamepadMapStickPopover (editor, gamepad_type, stick), x, y);
+        });
+    }
+
+    static construct {
+        install_action ("gamepad.select-type", null, widget => {
+            var self = widget as GamepadPreferencesView;
+            var page = new GamepadTypePage (self.gamepad);
+
+            self.bind_property (
+                "gamepad-type", page, "gamepad-type", SYNC_CREATE | BIDIRECTIONAL
+            );
+
+            self.push_page (page);
         });
     }
 

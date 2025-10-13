@@ -19,6 +19,10 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
 
     public bool show_hidden { get; set; }
 
+    public bool height_for_width { get; set; }
+    public bool can_shrink { get; set; }
+    public int natural_size { get; set; default = -1; }
+
     private bool _show_input;
     public bool show_input {
         get { return _show_input; }
@@ -71,6 +75,9 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
         add_controller (gesture);
 
         notify["show-hidden"].connect (queue_resize);
+        notify["height-for-width"].connect (queue_resize);
+        notify["natural-size"].connect (queue_resize);
+        notify["can-shrink"].connect (queue_resize);
     }
 
     private Adw.TimedAnimation create_animation () {
@@ -93,7 +100,10 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
     }
 
     protected override Gtk.SizeRequestMode get_request_mode () {
-        return HEIGHT_FOR_WIDTH;
+        if (height_for_width)
+            return HEIGHT_FOR_WIDTH;
+
+        return WIDTH_FOR_HEIGHT;
     }
 
     private inline void union (ref Rsvg.Rectangle? rect1, Rsvg.Rectangle? rect2) {
@@ -192,14 +202,20 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
 
         handle.get_intrinsic_size_in_pixels (out image_width, out image_height);
 
-        if (orientation == HORIZONTAL) {
-            var bounds = get_real_bounds ({ 0, 0, image_width, image_height });
+        Gtk.Orientation main_orientation;
 
-            minimum = 0;
-            natural = (int) Math.ceil (bounds.width);
+        if (height_for_width)
+            main_orientation = VERTICAL;
+        else
+            main_orientation = HORIZONTAL;
+
+        Rsvg.Rectangle viewport = {};
+
+        minimum = 0;
+
+        if (orientation == main_orientation) {
+            viewport = { 0, 0, image_width, image_height };
         } else {
-            Rsvg.Rectangle viewport = {};
-
             viewport.x = 0;
             viewport.y = 0;
 
@@ -207,15 +223,27 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
                 viewport.width = image_width;
                 viewport.height = image_height;
             } else {
-                viewport.width = for_size;
-                viewport.height = image_height * (double) for_size / image_width;
+                if (orientation == HORIZONTAL) {
+                    viewport.width = image_height * (double) for_size / image_width;
+                    viewport.height = for_size;
+                } else {
+                    viewport.width = for_size;
+                    viewport.height = image_height * (double) for_size / image_width;
+                }
             }
-
-            var bounds = get_real_bounds (viewport);
-
-            minimum = 0;
-            natural = (int) Math.ceil (bounds.height);
         }
+
+        var bounds = get_real_bounds (viewport);
+
+        if (natural_size >= 0)
+            natural = natural_size;
+        else if (orientation == HORIZONTAL)
+            natural = (int) Math.ceil (bounds.width);
+        else
+            natural = (int) Math.ceil (bounds.height);
+
+        if (!can_shrink && for_size > 0 && orientation == main_orientation)
+            minimum = natural;
 
         minimum_baseline = natural_baseline = -1;
     }

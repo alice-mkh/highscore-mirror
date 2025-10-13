@@ -10,9 +10,13 @@ private class Highscore.WelcomeGamepadDialog : Adw.Dialog {
     construct {
         content_width = 640;
 
+        var nav_view = new Adw.NavigationView ();
         var page = new PreferencesGamepadPage (gamepad);
 
-        child = page;
+        page.push_page.connect (nav_view.push);
+        nav_view.push (page);
+
+        child = nav_view;
     }
 }
 

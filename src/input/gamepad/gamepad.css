@@ -27,3 +27,15 @@ gamepad-mapping-preview .button-ps5-options {
   -gtk-icon-size: 32px;
   margin: -4px;
 }
+
+.gamepad-type-grid gamepad-diagram {
+  margin-left: 6px;
+  margin-right: 6px;
+}
+
+.gamepad-type-grid .selected-check {
+  background-color: var(--accent-bg-color);
+  color: var(--accent-fg-color);
+  padding: 4px;
+  border-radius: 999px;
+}

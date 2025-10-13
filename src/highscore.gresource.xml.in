@@ -13,6 +13,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-map-vertical-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/nintendo-ds-layouts-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/remove-custom-cover-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/selected-check-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/screenshot-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/snapshot-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/touchscreen-symbolic.svg</file>
@@ -188,6 +189,7 @@
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-hint-bar.ui</file>
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-mapping-preview.ui</file>
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-preferences-view.ui</file>
+    <file preprocess="xml-stripblanks">input/gamepad/gamepad-type-page.ui</file>
     <file>input/gamepad/gamepad.css</file>
 
     <file preprocess="xml-stripblanks">input/keyboard/keyboard-hint-bar.ui</file>

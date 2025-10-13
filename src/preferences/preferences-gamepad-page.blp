@@ -30,6 +30,8 @@ template $HighscorePreferencesGamepadPage: Adw.NavigationPage {
       }
     }
 
-    content: $HighscoreGamepadPreferencesView view {};
+    content: $HighscoreGamepadPreferencesView view {
+      push-page => $push_page_cb();
+    };
   };
 }
