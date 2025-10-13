@@ -175,6 +175,9 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
             union (ref ret, get_element_logical_bounds (@"$id-base", viewport));
         }
 
+        ret.x = viewport.x;
+        ret.width = viewport.width;
+
         return ret;
     }
 
