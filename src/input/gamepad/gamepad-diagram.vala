@@ -132,7 +132,7 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
     private Rsvg.Rectangle get_real_bounds (Rsvg.Rectangle viewport) {
         Rsvg.Rectangle? ret = null;
 
-        if (show_hidden || gamepad.has_dpad ()) {
+        if (show_hidden || gamepad == null || gamepad.has_dpad ()) {
             union (ref ret, get_element_logical_bounds ("dpad", viewport));
             union (ref ret, get_element_logical_bounds ("dpad-base", viewport));
             union (ref ret, get_element_logical_bounds ("dpad-decoration", viewport));
@@ -142,7 +142,7 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
             if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
                 continue;
 
-            if (!show_hidden && !gamepad.has_button (button))
+            if (!show_hidden && gamepad != null && !gamepad.has_button (button))
                 continue;
 
             var id = gamepad_type.get_button_id (button);
@@ -153,7 +153,7 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
         }
 
         foreach (var trigger in Gamepad.Trigger.all ()) {
-            if (!show_hidden && !gamepad.has_trigger (trigger))
+            if (!show_hidden && gamepad != null && !gamepad.has_trigger (trigger))
                 continue;
 
             var id = gamepad_type.get_trigger_id (trigger);
@@ -164,7 +164,7 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
         }
 
         foreach (var stick in Gamepad.Stick.all ()) {
-            if (!show_hidden && !gamepad.has_stick (stick))
+            if (!show_hidden && gamepad != null && !gamepad.has_stick (stick))
                 continue;
 
             var id = gamepad_type.get_stick_id (stick);
@@ -251,6 +251,8 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
     }
 
     private void button_changed (Gamepad.Button button) {
+        assert (gamepad != null);
+
         bool pressed = gamepad.get_button_pressed (button);
 
         var anim = button_animations[button];
@@ -312,7 +314,7 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
 
         Gdk.RGBA rgba;
 
-        bool has_dpad = gamepad.has_dpad ();
+        bool has_dpad = gamepad == null || gamepad.has_dpad ();
 
         // Draw dpad
         if (show_hidden || has_dpad) {
@@ -364,7 +366,7 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
             if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
                 continue;
 
-            bool has_button = gamepad.has_button (button);
+            bool has_button = gamepad == null || gamepad.has_button (button);
             if (!show_hidden && !has_button)
                 continue;
 
@@ -390,7 +392,7 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
 
         // Draw triggers
         foreach (var trigger in Gamepad.Trigger.all ()) {
-            bool has_trigger = gamepad.has_trigger (trigger);
+            bool has_trigger = gamepad == null || gamepad.has_trigger (trigger);
             if (!show_hidden && !has_trigger)
                 continue;
 
@@ -415,7 +417,7 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
             } else {
                 float pressure;
 
-                if (show_input)
+                if (show_input && gamepad != null)
                     pressure = (float) gamepad.get_trigger_pressure (trigger);
                 else
                     pressure = 0;
@@ -434,7 +436,7 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
 
         // Draw sticks
         foreach (var stick in Gamepad.Stick.all ()) {
-            bool has_stick = gamepad.has_stick (stick);
+            bool has_stick = gamepad == null || gamepad.has_stick (stick);
             if (!show_hidden && !has_stick)
                 continue;
 
@@ -447,7 +449,7 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
             string base_id = @"$id-base";
             float x, y;
 
-            if (show_input) {
+            if (show_input && gamepad != null) {
                 x = (float) gamepad.get_stick_x (stick);
                 y = (float) gamepad.get_stick_y (stick);
             } else {
