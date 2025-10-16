@@ -139,5 +139,6 @@ private class Highscore.PlatformRegister : Object {
         add_platform (new SuperGameBoy.Platform (get_platform (GAME_BOY)));
         add_platform (new VirtualBoy.Platform ());
         add_platform (new WonderSwan.Platform ());
+        add_platform (new WonderSwanColor.Platform ());
     }
 }

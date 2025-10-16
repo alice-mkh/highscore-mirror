@@ -26,19 +26,4 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
     public override string get_filter_path () {
         return "/app/drey/Highscore/platforms/wonderswan/wonderswan.glsl";
     }
-
-    public override void setup_filter (GLShader shader, int screen_id) {
-        var metadata = game.metadata as Metadata;
-
-        shader.set_uniform_bool ("u_isColor", metadata.color);
-    }
-
-    public override VideoFilterPlatform get_filter_platform () {
-        var metadata = game.metadata as Metadata;
-
-        if (metadata.color)
-            return WONDERSWAN_COLOR;
-
-        return WONDERSWAN;
-    }
 }

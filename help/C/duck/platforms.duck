@@ -77,5 +77,8 @@ Highscore allows to run games from the following platforms:
 * Virtual Boy
 * *.vb
 [tr]
-* WonderSwan, WonderSwan Color
-* *.ws, *.wsc
+* WonderSwan
+* *.ws
+[tr]
+* WonderSwan Color
+* *.wsc

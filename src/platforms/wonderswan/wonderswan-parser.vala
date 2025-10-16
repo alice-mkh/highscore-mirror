@@ -7,7 +7,6 @@ public class Highscore.WonderSwan.Parser : GameParser {
     private const uint8 MAGIC_NUMBER = 0xEA;
     private const size_t FLAGS_OFFSET = 0xC;
 
-    private bool color;
     private bool vertical;
 
     public Parser (Highscore.Platform platform, File file) {
@@ -29,9 +28,6 @@ public class Highscore.WonderSwan.Parser : GameParser {
             return false;
         }
 
-        var content_type = info.get_content_type ();
-        var mime_type = ContentType.get_mime_type (content_type);
-
         stream.seek (size - HEADER_LENGTH, SET);
 
         uint8 magic = stream.read_byte ();
@@ -45,18 +41,16 @@ public class Highscore.WonderSwan.Parser : GameParser {
         uint8 flags = stream.read_byte ();
 
         vertical = (flags & 1) > 0;
-        color = mime_type == "application/x-wonderswan-color-rom";
 
         parser_debug (
-            "Found metadata: %s, %s",
-            vertical ? "portrait" : "landscape",
-            color ? "color" : "monochrome"
+            "Found metadata: %s",
+            vertical ? "portrait" : "landscape"
         );
 
         return true;
     }
 
     public override GameMetadata? get_metadata () throws Error {
-        return new Metadata (vertical, color);
+        return new Metadata (vertical);
     }
 }

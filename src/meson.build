@@ -305,6 +305,9 @@ highscore_sources = [
   'platforms/wonderswan/wonderswan-runner-delegate.vala',
   'platforms/wonderswan/wonderswan-screen-set.vala',
 
+  'platforms/wonderswan-color/wonderswan-color-platform.vala',
+  'platforms/wonderswan-color/wonderswan-color-screen-set.vala',
+
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 

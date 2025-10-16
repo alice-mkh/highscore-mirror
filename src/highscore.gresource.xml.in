@@ -224,6 +224,7 @@
     <file>platforms/virtual-boy/virtual-boy.glsl</file>
     <file>platforms/wonderswan/wonderswan.css</file>
     <file>platforms/wonderswan/wonderswan.glsl</file>
+    <file>platforms/wonderswan-color/wonderswan-color.glsl</file>
 
     <file preprocess="xml-stripblanks">preferences/preferences-dialog.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-backup-restore-page.ui</file>

@@ -31,6 +31,7 @@ public class Highscore.PlatformList : Object {
         platform_names["super-game-boy"]   = _("Super Game Boy");
         platform_names["virtual-boy"]      = _("Virtual Boy");
         platform_names["wonderswan"]       = _("WonderSwan");
+        platform_names["wonderswan-color"] = _("WonderSwan Color");
     }
 
     public string get_name (string id) {

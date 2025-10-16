@@ -11,14 +11,11 @@ public class Highscore.WonderSwan.Platform : Highscore.Platform {
     }
 
     public override string[] get_mime_types () {
-        return {
-            "application/x-wonderswan-rom",
-            "application/x-wonderswan-color-rom",
-        };
+        return { "application/x-wonderswan-rom" };
     }
 
     public override string[] get_extensions () {
-        return { "ws", "wsc" };
+        return { "ws" };
     }
 
     public override PlatformControls create_controls () {
