@@ -29,7 +29,7 @@ template $HighscoreGamepadTypePage: Adw.NavigationPage {
           margin-end: 12;
 
           child: Gtk.SearchEntry search_entry {
-            placeholder-text: _("Search types");
+            placeholder-text: _("Search gamepad types");
             search-changed => $search_changed_cb();
             stop-search => $stop_search_cb();
             activate => $activate_search_cb();
