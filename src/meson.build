@@ -102,6 +102,7 @@ highscore_sources = [
   'library/cover-loader.vala',
   'library/database.vala',
   'library/database-error.vala',
+  'library/database-migrations.vala',
   'library/database-utils.vala',
   'library/game-cover.vala',
   'library/game-loader.vala',

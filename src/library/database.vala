@@ -19,7 +19,8 @@ private class Highscore.Database : Object {
         );
     """;
 
-    private const string CREATE_MEDIA_TABLE_QUERY = """
+    // Also used from DatabaseMigrations
+    internal const string CREATE_MEDIA_TABLE_QUERY = """
         CREATE TABLE IF NOT EXISTS media (
             id INTEGER PRIMARY KEY NOT NULL,
             game_uid TEXT NOT NULL,
@@ -232,43 +233,8 @@ private class Highscore.Database : Object {
 
                 DatabaseUtils.begin_transaction (database);
 
-                if (version <= 0) {
-                    DatabaseUtils.exec (database,
-                        "ALTER TABLE games ADD cover_path TEXT NULL;",
-                    null);
-                }
-
-                if (version <= 1) {
-                    DatabaseUtils.exec (database, CREATE_MEDIA_TABLE_QUERY, null);
-
-                    DatabaseUtils.exec (database, """
-                        INSERT INTO media (game_uid, position, uid, path, extra_paths)
-                        SELECT uid, 0, uid, path, extra_paths FROM games;
-                    """, null);
-
-                    DatabaseUtils.exec (database,
-                        "ALTER TABLE games DROP COLUMN path;",
-                    null);
-
-                    DatabaseUtils.exec (database,
-                        "ALTER TABLE games DROP COLUMN extra_paths;",
-                    null);
-                }
-
-                if (version <= 2) {
-                    DatabaseUtils.exec (database,
-                        "ALTER TABLE games DROP COLUMN cover_path;",
-                    null);
-
-                    DatabaseUtils.exec (database, """
-                        ALTER TABLE games
-                        ADD COLUMN metadata_version INTEGER NOT NULL DEFAULT 0;
-                    """, null);
-
-                    DatabaseUtils.exec (database,
-                        "ALTER TABLE games ADD COLUMN cover_path TEXT NULL;",
-                    null);
-                }
+                for (int i = version + 1; i <= VERSION; i++)
+                    DatabaseMigrations.migrate (database, i);
 
                 DatabaseUtils.exec (database, @"PRAGMA user_version = $VERSION;", null);
                 DatabaseUtils.commit (database);
