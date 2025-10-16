@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-10-12 20:03+0000\n"
-"PO-Revision-Date: 2025-10-13 09:45+0800\n"
+"POT-Creation-Date: 2025-10-16 19:03+0000\n"
+"PO-Revision-Date: 2025-10-17 07:41+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -1060,21 +1060,37 @@ msgstr "名称"
 msgid "Type"
 msgstr "类型"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:32
+#: src/input/gamepad/gamepad-preferences-view.blp:30
 msgid "Invert Navigation"
 msgstr "反转导航"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:33
+#: src/input/gamepad/gamepad-preferences-view.blp:31
 msgid "Swap select and cancel buttons"
 msgstr "交换选择和取消按钮"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:55
+#: src/input/gamepad/gamepad-preferences-view.blp:53
 msgid "Click on the controls to remap them"
 msgstr "点击控制来重新映射它们"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:65
+#: src/input/gamepad/gamepad-preferences-view.blp:63
 msgid "Connect the gamepad to remap controls"
 msgstr "连接游戏手柄来重新映射控制"
+
+#: src/input/gamepad/gamepad-type-page.blp:5
+msgid "Select Gamepad Type"
+msgstr "选择手柄类型"
+
+#: src/input/gamepad/gamepad-type-page.blp:32
+msgid "Search gamepad types"
+msgstr "搜索手柄类型"
+
+#: src/input/gamepad/gamepad-type-page.blp:75
+msgid "No Types Found"
+msgstr "未找到类型"
+
+#: src/input/gamepad/gamepad-type-page.blp:76 src/library/library-page.blp:229
+msgid "Try a different search"
+msgstr "尝试不同的搜索"
 
 #: src/input/keyboard/keyboard-utils.vala:10
 msgctxt "keyboard label"
@@ -1191,10 +1207,6 @@ msgstr "打开游戏库文件夹"
 #: src/library/library-page.vala:656
 msgid "No Games Found"
 msgstr "未找到游戏"
-
-#: src/library/library-page.blp:229
-msgid "Try a different search"
-msgstr "尝试不同的搜索"
 
 #: src/library/library-page.blp:278
 msgid "_Rescan Library"
@@ -3313,9 +3325,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Determines the gamepad's name."
 #~ msgstr "决定游戏手柄的名称"
-
-#~ msgid "Gamepad Type"
-#~ msgstr "游戏手柄类型"
 
 #~ msgid "Determines the gamepad layout and button labels."
 #~ msgstr "决定游戏手柄布局和按钮标签。"
