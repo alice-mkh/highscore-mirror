@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-10-13 08:23+0000\n"
-"PO-Revision-Date: 2025-10-13 18:55+0300\n"
+"POT-Creation-Date: 2025-10-16 01:33+0000\n"
+"PO-Revision-Date: 2025-10-16 21:26+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -523,7 +523,6 @@ msgid "Directional Pad"
 msgstr "Кнопки напрямку"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:22
-#| msgid "8BitDo M30"
 msgid "8BitDo"
 msgstr "8BitDo"
 
@@ -540,7 +539,6 @@ msgid "8BitDo SN30 Pro"
 msgstr "8BitDo SN30 Pro"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:39
-#| msgid "8BitDo SN30 Pro"
 msgid "8BitDo SN30 Pro Xbox"
 msgstr "8BitDo SN30 Pro Xbox"
 
@@ -904,7 +902,6 @@ msgid "QAM"
 msgstr "QAM"
 
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:6
-#| msgid "Nintendo 64"
 msgid "Nintendo"
 msgstr "Nintendo"
 
@@ -943,7 +940,6 @@ msgid "ZR"
 msgstr "ZR"
 
 #: src/input/gamepad/types/gamepad-type-unknown.vala:6
-#| msgid "General"
 msgid "Generic"
 msgstr "Типовий"
 
@@ -1064,21 +1060,40 @@ msgstr "Назва"
 msgid "Type"
 msgstr "Тип"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:32
+#: src/input/gamepad/gamepad-preferences-view.blp:30
 msgid "Invert Navigation"
 msgstr "Обернена навігація"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:33
+#: src/input/gamepad/gamepad-preferences-view.blp:31
 msgid "Swap select and cancel buttons"
 msgstr "Поміняти місцями кнопки «Вибрати» і «Скасувати»"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:55
+#: src/input/gamepad/gamepad-preferences-view.blp:53
 msgid "Click on the controls to remap them"
 msgstr "Клацніть на елементі керування, щоб перепризначити його"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:65
+#: src/input/gamepad/gamepad-preferences-view.blp:63
 msgid "Connect the gamepad to remap controls"
 msgstr "З'єднайте ігровий пульт з комп'ютером, щоб перепризначити кнопки"
+
+#: src/input/gamepad/gamepad-type-page.blp:5
+#| msgid "Gamepad Type"
+msgid "Select Gamepad Type"
+msgstr "Виберіть тип ігрового пульта"
+
+#: src/input/gamepad/gamepad-type-page.blp:32
+#| msgid "Search games"
+msgid "Search gamepad types"
+msgstr "Пошук типів ігрових пультів"
+
+#: src/input/gamepad/gamepad-type-page.blp:75
+#| msgid "No Games Found"
+msgid "No Types Found"
+msgstr "Типів не знайдено"
+
+#: src/input/gamepad/gamepad-type-page.blp:76 src/library/library-page.blp:229
+msgid "Try a different search"
+msgstr "Спробувати інші критерії пошуку"
 
 #: src/input/keyboard/keyboard-utils.vala:10
 msgctxt "keyboard label"
@@ -1196,10 +1211,6 @@ msgstr "Відкрити теку бібліотеки"
 msgid "No Games Found"
 msgstr "Не знайдено жодної гри"
 
-#: src/library/library-page.blp:229
-msgid "Try a different search"
-msgstr "Спробувати інші критерії пошуку"
-
 #: src/library/library-page.blp:278
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
@@ -1285,8 +1296,7 @@ msgstr "_Скасувати"
 #: src/library/library-page.vala:905
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
-msgid_plural ""
-"<span font_features='tnum=1'>%d</span> games removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з нещодавніх"
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
@@ -3386,9 +3396,6 @@ msgstr "Додано гру"
 
 #~ msgid "Determines the gamepad's name."
 #~ msgstr "Визначає назву ігрового пульта."
-
-#~ msgid "Gamepad Type"
-#~ msgstr "Тип ігрового пульта"
 
 #~ msgid "Determines the gamepad layout and button labels."
 #~ msgstr "Визначає розкладку ігрового пульта та мітки кнопок."
