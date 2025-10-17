@@ -93,7 +93,7 @@ public class Highscore.Library : Object {
                     // we have to treat it as removing the old game and adding
                     // a new one, atomically. We also migrate cover, settings
                     // and mappings
-                    if (new_game.uid == game.uid) {
+                    if (new_game.uid != game.uid) {
                         database.update_game_with_uid (game, new_game);
 
                         var old_cover = LibraryUtils.get_cover_override (game);
@@ -164,10 +164,10 @@ public class Highscore.Library : Object {
             foreach (var platform in platforms) {
                 var parser = platform.create_parser (m.file);
 
-                if (first_parser == null)
-                    first_parser = parser;
-
                 if (parser.parse ()) {
+                    if (first_parser == null)
+                        first_parser = parser;
+
                     media += parser.create_media ();
                     parsed = true;
                     break;
