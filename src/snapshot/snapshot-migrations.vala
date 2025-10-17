@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.SnapshotMigrations {
-    private int VERSION = 2;
+    private const int VERSION = 2;
 
     private async int read_version (File save_dir) throws Error {
         if (!save_dir.query_exists ())
