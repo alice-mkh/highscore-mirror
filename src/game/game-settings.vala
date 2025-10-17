@@ -9,9 +9,9 @@ public class Highscore.GameSettings : Object {
     private SettingsBackend backend;
 
     private Settings settings;
-    private Settings platform_settings;
     private Settings game_settings;
-    private Settings platform_game_settings;
+    private HashTable<Hs.Platform, Settings> platform_settings;
+    private HashTable<Hs.Platform, Settings> platform_game_settings;
 
     private enum SettingType {
         BOOLEAN,
@@ -20,7 +20,7 @@ public class Highscore.GameSettings : Object {
     }
 
     private struct SettingData {
-        bool platform;
+        Hs.Platform? platform;
         SettingType type;
     }
 
@@ -149,6 +149,9 @@ public class Highscore.GameSettings : Object {
     construct {
         var settings_dir = get_settings_dir ();
 
+        platform_settings = new HashTable<Hs.Platform, Settings> (direct_hash, direct_equal);
+        platform_game_settings = new HashTable<Hs.Platform, Settings> (direct_hash, direct_equal);
+
         try {
             if (!settings_dir.query_exists ())
                 settings_dir.make_directory_with_parents ();
@@ -200,20 +203,24 @@ public class Highscore.GameSettings : Object {
 
         var color_correction_prefs = game.platform.get_color_correction_preferences ();
 
+        var register = PlatformRegister.get_instance ();
+
         foreach (var pref in color_correction_prefs) {
-            if (platform_settings == null) {
-                platform_settings = game.platform.get_settings ();
-                platform_game_settings = get_platform (game.platform.platform);
+            var platform = register.get_platform (pref.platform);
+
+            if (!(pref.platform in platform_settings)) {
+                platform_settings[pref.platform] = platform.get_settings ();
+                platform_game_settings[pref.platform] = get_platform (pref.platform);
             }
 
-            register_platform_enum_setting (pref.key);
+            register_platform_enum_setting (pref.platform, pref.key);
         }
     }
 
     private void register_boolean_setting (string key) {
         assert (!(key in settings_data));
 
-        settings_data[key] = { false, BOOLEAN };
+        settings_data[key] = { null, BOOLEAN };
 
         settings.changed[key].connect (update_setting);
         game_settings.changed[key].connect (update_setting);
@@ -224,7 +231,7 @@ public class Highscore.GameSettings : Object {
     private void register_enum_setting (string key) {
         assert (!(key in settings_data));
 
-        settings_data[key] = { false, ENUM };
+        settings_data[key] = { null, ENUM };
 
         settings.changed[key].connect (update_setting);
         game_settings.changed[key].connect (update_setting);
@@ -235,7 +242,7 @@ public class Highscore.GameSettings : Object {
     private void register_double_setting (string key) {
         assert (!(key in settings_data));
 
-        settings_data[key] = { false, DOUBLE };
+        settings_data[key] = { null, DOUBLE };
 
         settings.changed[key].connect (update_setting);
         game_settings.changed[key].connect (update_setting);
@@ -243,13 +250,13 @@ public class Highscore.GameSettings : Object {
         update_setting (key);
     }
 
-    private void register_platform_enum_setting (string key) {
+    private void register_platform_enum_setting (Hs.Platform platform, string key) {
         assert (!(key in settings_data));
 
-        settings_data[key] = { true, ENUM };
+        settings_data[key] = { platform, ENUM };
 
-        platform_settings.changed[key].connect (update_platform_setting);
-        platform_game_settings.changed[key].connect (update_platform_setting);
+        platform_settings[platform].changed[key].connect (update_platform_setting);
+        platform_game_settings[platform].changed[key].connect (update_platform_setting);
 
         update_platform_setting (key);
     }
@@ -300,11 +307,19 @@ public class Highscore.GameSettings : Object {
     }
 
     private inline Settings get_settings (string key) {
-        return settings_data[key].platform ? platform_settings : settings;
+        var platform = settings_data[key].platform;
+        if (platform != null)
+            return platform_settings[platform];
+
+        return settings;
     }
 
     private inline Settings get_game_settings_for_key (string key) {
-        return settings_data[key].platform ? platform_game_settings : game_settings;
+        var platform = settings_data[key].platform;
+        if (platform != null)
+            return platform_game_settings[platform];
+
+        return game_settings;
     }
 
     public bool get_boolean (

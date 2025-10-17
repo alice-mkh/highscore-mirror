@@ -10,9 +10,9 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
         filter_platform = NINTENDO_DS;
 
         add_color_correction_preference (new ColorCorrectionPreference (
-            this,
+            NINTENDO_DS,
             "color-correction-mode",
-            null,
+            _("Nintendo DS"),
             typeof (ColorCorrectionMode),
             value => ((ColorCorrectionMode) value).get_display_name (),
             ColorCorrectionMode.bind_settings

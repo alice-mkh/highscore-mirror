@@ -64,7 +64,8 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
         var color_correction_prefs = register.list_color_correction_preferences ();
 
         foreach (var pref in color_correction_prefs) {
-            var settings = pref.platform.get_settings ();
+            var platform = register.get_platform (pref.platform);
+            var settings = platform.get_settings ();
 
             platform_settings += settings;
 

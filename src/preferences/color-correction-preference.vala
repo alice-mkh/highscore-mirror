@@ -10,7 +10,7 @@ public class Highscore.ColorCorrectionPreference : Object {
         SettingsBindFlags flags
     );
 
-    public Platform platform { get; construct; }
+    public Hs.Platform platform { get; construct; }
     public string key { get; construct; }
     public string title { get; construct; }
     public Type value_type { get; construct; }
@@ -19,9 +19,9 @@ public class Highscore.ColorCorrectionPreference : Object {
     private unowned BindSettingsFunc bind_settings_func;
 
     public ColorCorrectionPreference (
-        Platform platform,
+        Hs.Platform platform,
         string key,
-        string? title,
+        string title,
         Type value_type,
         GetValueNameFunc value_name_func,
         BindSettingsFunc bind_settings_func
@@ -29,7 +29,7 @@ public class Highscore.ColorCorrectionPreference : Object {
         Object (
             platform: platform,
             key: key,
-            title: title ?? platform.name,
+            title: title,
             value_type: value_type
         );
 
@@ -51,7 +51,7 @@ public class Highscore.ColorCorrectionPreference : Object {
     }
 
     public static uint hash (ColorCorrectionPreference pref) {
-        var str = @"$(pref.platform.id).$(pref.key)";
+        var str = @"$(pref.platform)/$(pref.key)";
 
         return str_hash (str);
     }

@@ -10,9 +10,9 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         filter_platform = GAME_BOY;
 
         add_color_correction_preference (new ColorCorrectionPreference (
-            this,
+            GAME_BOY,
             "color-correction-mode",
-            null,
+            _("Game Boy"),
             typeof (ColorCorrectionMode),
             value => ((ColorCorrectionMode) value).get_display_name (),
             ColorCorrectionMode.bind_settings

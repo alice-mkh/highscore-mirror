@@ -101,8 +101,10 @@ private class Highscore.PlatformRegister : Object {
             if (prefs == null)
                 continue;
 
-            foreach (var pref in prefs)
-                result.prepend (pref);
+            foreach (var pref in prefs) {
+                if (pref.platform == platform.platform)
+                    result.prepend (pref);
+            }
         }
 
         result.sort (ColorCorrectionPreference.compare);
@@ -116,6 +118,7 @@ private class Highscore.PlatformRegister : Object {
         add_platform (new AtariLynx.Platform ());
         add_platform (new Fds.Platform ());
         add_platform (new GameBoy.Platform ());
+        add_platform (new GameBoyColor.Platform ());
         add_platform (new GameBoyAdvance.Platform ());
         add_platform (new GameGear.Platform ());
         add_platform (new MasterSystem.Platform ());
