@@ -202,10 +202,12 @@ highscore_sources = [
 
   'platforms/neo-geo-pocket/neo-geo-pocket-controls.vala',
   'platforms/neo-geo-pocket/neo-geo-pocket-metadata.vala',
-  'platforms/neo-geo-pocket/neo-geo-pocket-overrides.vala',
   'platforms/neo-geo-pocket/neo-geo-pocket-parser.vala',
   'platforms/neo-geo-pocket/neo-geo-pocket-platform.vala',
   'platforms/neo-geo-pocket/neo-geo-pocket-screen-set.vala',
+
+  'platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala',
+  'platforms/neo-geo-pocket-color/neo-geo-pocket-color-screen-set.vala',
 
   'platforms/nes/nes-controls.vala',
   'platforms/nes/nes-platform.vala',

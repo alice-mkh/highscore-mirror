@@ -1,23 +1,22 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.NeoGeoPocket.Metadata : Object, GameMetadata {
-    public bool color { get; set; }
-
-    public Metadata (bool color) {
-        Object (color: color);
-    }
+    public Metadata () {}
 
     public Metadata.empty () {}
 
+    public override int get_version () {
+        return 2;
+    }
+
     protected VariantType serialize_type () {
-        return VariantType.BOOLEAN;
+        return new VariantType.tuple ({});
     }
 
     protected Variant serialize () {
-        return color;
+        return new Variant.tuple ({});
     }
 
     protected void deserialize (Variant variant) {
-        color = variant.get_boolean ();
     }
 }

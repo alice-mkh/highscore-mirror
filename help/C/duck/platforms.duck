@@ -35,8 +35,11 @@ Highscore allows to run games from the following platforms:
 * Master System
 * *.sms
 [tr]
-* Neo Geo Pocket, Neo Geo Pocket Color
-* *.ngp, *.ngpc
+* Neo Geo Pocket
+* *.ngp
+[tr]
+* Neo Geo Pocket Color
+* *.ngc
 [tr]
 * Nintendo 64
 * *.n64, *.z64, *.v64

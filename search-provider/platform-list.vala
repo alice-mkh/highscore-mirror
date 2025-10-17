@@ -19,6 +19,7 @@ public class Highscore.PlatformList : Object {
         platform_names["mega-cd"]          = _("Sega CD");
         platform_names["mega-cd-32x"]      = _("Sega CD 32X");
         platform_names["neo-geo-pocket"]   = _("Neo Geo Pocket");
+        platform_names["neo-geo-pocket-color"] = _("Neo Geo Pocket Color");
         platform_names["nes"]              = _("Nintendo (NES)");
         platform_names["nintendo-64"]      = _("Nintendo 64");
         platform_names["nintendo-ds"]      = _("Nintendo DS");

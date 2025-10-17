@@ -11,20 +11,19 @@ public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
     }
 
     public override string[] get_mime_types () {
-        return {
-            "application/x-neo-geo-pocket-rom",
-            "application/x-neo-geo-pocket-color-rom"
-        };
+        return { "application/x-neo-geo-pocket-rom" };
     }
 
     public override string[] get_extensions () {
-        return { "ngp", "ngc" };
+        return { "ngp" };
     }
 
     public override PlatformControls create_controls () {
         return new Controls ();
     }
 
+    // Empty metadata and parser with a bumped version
+    // for the purpose of migrating NGPC games
     public override GameMetadata? create_metadata () {
         return new Metadata.empty ();
     }
