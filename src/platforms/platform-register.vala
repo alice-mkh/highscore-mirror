@@ -125,7 +125,7 @@ private class Highscore.PlatformRegister : Object {
         add_platform (new MegaDrive.Platform ());
         add_platform (new MegaDrive32X.Platform ());
         add_platform (new MegaCd.Platform ());
-        add_platform (new MegaCd32X.Platform (get_platform (MEGA_CD)));
+        add_platform (new MegaCd32X.Platform ());
         add_platform (new NeoGeoPocket.Platform ());
         add_platform (new NeoGeoPocketColor.Platform ());
         add_platform (new Nes.Platform ());

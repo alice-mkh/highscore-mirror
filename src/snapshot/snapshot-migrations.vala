@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.SnapshotMigrations {
-    private const int VERSION = 2;
+    private const int VERSION = 3;
 
     private async int read_version (File save_dir) throws Error {
         if (!save_dir.query_exists ())
@@ -41,6 +41,9 @@ namespace Highscore.SnapshotMigrations {
 
         if (version < 2)
             yield migrate_color_snapshots (save_dir);
+
+        if (version < 3)
+            yield migrate_mega_cd_32x_snapshots (save_dir);
 
         yield write_version (save_dir);
     }
@@ -143,6 +146,35 @@ namespace Highscore.SnapshotMigrations {
             }
 
             yield FileUtils.delete_recursively (old_dir);
+        }
+    }
+
+    private async void migrate_mega_cd_32x_snapshots (File save_dir) throws Error {
+        var library_games = Library.get_instance ().model;
+        Game[] games = {};
+
+        var old_platform = PlatformRegister.get_instance ().get_platform (MEGA_CD);
+
+        uint n = library_games.get_n_items ();
+        for (uint i = 0; i < n; i++) {
+            var game = library_games.get_item (i) as Game;
+
+            if (game.platform.platform == MEGA_CD_32X)
+                games += game;
+        }
+
+        // We don't need to change the actual metadata, so just rename the directories
+        foreach (var game in games) {
+            var uid_base = game.uid.substring (game.platform.id.length, -1);
+            var old_uid = @"$(old_platform.id)$uid_base";
+
+            var old_dir = save_dir.get_child (old_uid);
+            var new_dir = save_dir.get_child (game.uid);
+
+            if (!old_dir.query_exists () || new_dir.query_exists ())
+                continue;
+
+            old_dir.move (new_dir, NONE);
         }
     }
 }

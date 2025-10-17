@@ -24,8 +24,4 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
     public override GameParser create_parser (File file) {
         return new Parser (this, file);
     }
-
-    public override Highscore.Platform get_effective_platform (Game game) {
-        return MegaDrive.Metadata.get_effective_cd_platform (game);
-    }
 }

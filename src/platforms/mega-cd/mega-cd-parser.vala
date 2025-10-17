@@ -12,7 +12,6 @@ public class Highscore.MegaCd.Parser : GameParser {
 
     private string serial;
     private string devices;
-    private bool requires_32x;
 
     private string[] data_paths;
     private string checksum;
@@ -61,7 +60,17 @@ public class Highscore.MegaCd.Parser : GameParser {
             return false;
         }
 
-        requires_32x = system_str == "SEGA 32X";
+        bool requires_32x = system_str == "SEGA 32X";
+
+        if (requires_32x && platform.platform != MEGA_CD_32X) {
+            parser_debug ("32X game, discarding");
+            return false;
+        }
+
+        if (!requires_32x && platform.platform == MEGA_CD_32X) {
+            parser_debug ("Non-32X game, discarding");
+            return false;
+        }
 
         serial = ISO9660.sanitize_string (
             (char[]) &system_area[SERIAL_OFFSET], (int) SERIAL_LENGTH
@@ -117,6 +126,6 @@ public class Highscore.MegaCd.Parser : GameParser {
     }
 
     public override GameMetadata? get_metadata () throws Error {
-        return new MegaDrive.Metadata (serial, devices, requires_32x);
+        return new MegaDrive.Metadata (serial, devices);
     }
 }
