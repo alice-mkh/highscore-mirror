@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-10-17 08:25+0000\n"
-"PO-Revision-Date: 2025-10-17 12:51+0200\n"
+"POT-Creation-Date: 2025-10-17 19:58+0000\n"
+"PO-Revision-Date: 2025-10-17 22:47+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -72,106 +72,118 @@ msgstr "Sistem Famicom"
 #: src/platforms/game-boy/game-boy-controls.vala:7
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-platform.vala:7
+#: src/platforms/game-boy/game-boy-platform.vala:15
 #: src/platforms/game-boy/game-boy-properties.blp:6
 #: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
+#: src/platforms/game-boy/game-boy-model.vala:48
+msgid "Game Boy Color"
+msgstr "Game Boy Color"
+
+#: search-provider/platform-list.vala:15
 #: src/platforms/game-boy/game-boy-model.vala:50
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:15
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
-#: search-provider/platform-list.vala:15
+#: search-provider/platform-list.vala:16
 #: src/platforms/game-gear/game-gear-controls.vala:7
 #: src/platforms/game-gear/game-gear-platform.vala:7
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #. translators: also known as "Sega Mark III" in eastern Asia
-#: search-provider/platform-list.vala:16
+#: search-provider/platform-list.vala:17
 #: src/platforms/master-system/master-system-platform.vala:8
 #: src/platforms/master-system/master-system-properties.blp:6
 msgid "Master System"
 msgstr "Master System"
 
 #. translators: known as "Mega Drive" in most of the world
-#: search-provider/platform-list.vala:17
+#: search-provider/platform-list.vala:18
 #: src/platforms/mega-drive/mega-drive-platform.vala:8
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
 #. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
-#: search-provider/platform-list.vala:18
+#: search-provider/platform-list.vala:19
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:8
 msgid "Sega 32X"
 msgstr "Sega 32X"
 
 #. translators: known as "Mega-CD" in most of the world
-#: search-provider/platform-list.vala:19
+#: search-provider/platform-list.vala:20
 #: src/platforms/mega-cd/mega-cd-platform.vala:8
 msgid "Sega CD"
 msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
-#: search-provider/platform-list.vala:20
+#: search-provider/platform-list.vala:21
 #: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:12
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
-#: search-provider/platform-list.vala:21
+#: search-provider/platform-list.vala:22
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala:6
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-platform.vala:7
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
+#: search-provider/platform-list.vala:23
+msgid "Neo Geo Pocket Color"
+msgstr "Neo Geo Pocket Color"
+
 #. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
 #. is used instead of "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
-#: search-provider/platform-list.vala:22 src/platforms/nes/nes-platform.vala:10
+#: search-provider/platform-list.vala:24 src/platforms/nes/nes-platform.vala:10
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
-#: search-provider/platform-list.vala:23
+#: search-provider/platform-list.vala:25
 #: src/platforms/nintendo-64/nintendo-64-platform.vala:7
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
-#: search-provider/platform-list.vala:24
+#: search-provider/platform-list.vala:26
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:7
 #: src/platforms/nintendo-ds/nintendo-ds-platform.vala:7
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:15
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #. translators: known as "PC Engine" in eastern Asia and France
-#: search-provider/platform-list.vala:25
+#: search-provider/platform-list.vala:27
 #: src/platforms/pc-engine/pc-engine-platform.vala:8
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
 #. translators: known as "CD-ROM²" in eastern Asia and France
-#: search-provider/platform-list.vala:26
+#: search-provider/platform-list.vala:28
 #: src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:8
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: search-provider/platform-list.vala:27
+#: search-provider/platform-list.vala:29
 #: src/input/gamepad/types/gamepad-type-sony.vala:51
 #: src/platforms/playstation/playstation-platform.vala:7
 #: src/platforms/playstation/playstation-properties.blp:9
 msgid "PlayStation"
 msgstr "PlayStation"
 
-#: search-provider/platform-list.vala:28
+#: search-provider/platform-list.vala:30
 #: src/platforms/sega-saturn/sega-saturn-platform.vala:7
 #: src/platforms/sega-saturn/sega-saturn-properties.blp:9
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
-#: search-provider/platform-list.vala:29
+#: search-provider/platform-list.vala:31
 #: src/platforms/sg-1000/sg-1000-platform.vala:7
 msgid "SG-1000"
 msgstr "SG-1000"
@@ -180,27 +192,31 @@ msgstr "SG-1000"
 #. "Super Nintendo (SNES)" is used instead of
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
-#: search-provider/platform-list.vala:30
+#: search-provider/platform-list.vala:32
 #: src/platforms/super-nes/super-nes-platform.vala:11
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
-#: search-provider/platform-list.vala:31
+#: search-provider/platform-list.vala:33
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/super-game-boy/super-game-boy-platform.vala:11
+#: src/platforms/super-game-boy/super-game-boy-platform.vala:12
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
-#: search-provider/platform-list.vala:32
+#: search-provider/platform-list.vala:34
 #: src/platforms/virtual-boy/virtual-boy-controls.vala:7
 #: src/platforms/virtual-boy/virtual-boy-platform.vala:7
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
-#: search-provider/platform-list.vala:33
+#: search-provider/platform-list.vala:35
 #: src/platforms/wonderswan/wonderswan-platform.vala:7
 msgid "WonderSwan"
 msgstr "WonderSwan"
+
+#: search-provider/platform-list.vala:36
+msgid "WonderSwan Color"
+msgstr "WonderSwan Color"
 
 #: src/display/controls-preview.vala:23 src/display/controls-preview.vala:152
 #: src/display/controls-preview.vala:160
@@ -310,84 +326,84 @@ msgstr "Igre ni bilo mogoče shraniti: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:514
+#: src/display/display-page.vala:515
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Zagon naslova URL je spodletel: %s"
 
-#: src/display/display-page.vala:561
+#: src/display/display-page.vala:562
 msgid "Install firmware to run the game"
 msgstr "Namestite vdelano programsko opremo za zagon igre"
 
-#: src/display/display-page.vala:563
+#: src/display/display-page.vala:564
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Namestite %s za zagon igre"
 
-#: src/display/display-page.vala:571
+#: src/display/display-page.vala:572
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Namestite naslednjo vdelano programsko opremo za zagon igre: %s"
 
-#: src/display/display-page.vala:575
+#: src/display/display-page.vala:576
 msgid "Missing Firmware"
 msgstr "Manjka vdelana programska oprema"
 
-#: src/display/display-page.vala:578
+#: src/display/display-page.vala:579
 msgid "Install _Firmware"
 msgstr "Namesti s_trojno programsko opremo"
 
-#: src/display/display-page.vala:584 src/standalone-window.vala:72
+#: src/display/display-page.vala:585 src/standalone-window.vala:72
 #: src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:585
+#: src/display/display-page.vala:586
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:645
+#: src/display/display-page.vala:646
 msgid "Unable to stop core"
 msgstr "Jedra ni mogoče ustaviti"
 
-#: src/display/display-page.vala:676 src/display/display-page.vala:690
+#: src/display/display-page.vala:677 src/display/display-page.vala:691
 msgid "Missing Core"
 msgstr "Manjkajoče jedro"
 
-#: src/display/display-page.vala:677
+#: src/display/display-page.vala:678
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Namestite razširitev %s za zagon igre"
 
-#: src/display/display-page.vala:679
+#: src/display/display-page.vala:680
 msgid "Install _Extension"
 msgstr "Namesti _razširitev"
 
-#: src/display/display-page.vala:691
+#: src/display/display-page.vala:692
 #, c-format
 msgid "No %s core found"
 msgstr "Jedra %s ni možno najti"
 
-#: src/display/display-page.vala:710 src/display/secondary-window.vala:177
+#: src/display/display-page.vala:711 src/display/secondary-window.vala:177
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:771
+#: src/display/display-page.vala:772
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka ni uspelo: %s"
 
-#: src/display/display-page.vala:846 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:847 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:848 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:849 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:872 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:873 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -395,34 +411,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:913
+#: src/display/display-page.vala:914
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/display-page.vala:1080
+#: src/display/display-page.vala:1081
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1084
+#: src/display/display-page.vala:1085
 msgid "Click to View Controls"
 msgstr "Kliknite za ogled kontrolnikov"
 
-#: src/display/display-page.vala:1112
+#: src/display/display-page.vala:1113
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče odpreti: %s"
 
-#: src/display/display-page.vala:1120
+#: src/display/display-page.vala:1121
 msgid "Screenshot saved"
 msgstr "Posnetek zaslona je shranjen"
 
-#: src/display/display-page.vala:1121
+#: src/display/display-page.vala:1122
 msgid "Click to open"
 msgstr "Kliknite za odpiranje"
 
-#: src/display/display-page.vala:1163
+#: src/display/display-page.vala:1164
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče shraniti: %s"
@@ -1147,12 +1163,12 @@ msgstr "Manjkajo naslednji mediji: %s"
 msgid "Unsupported format"
 msgstr "Nepodprta oblika zapisa"
 
-#: src/library/library.vala:715
+#: src/library/library.vala:786
 #, c-format
 msgid "Failed to move '%s' to trash: %s"
 msgstr "»%s« ni bilo mogoče premakniti v koš: %s"
 
-#: src/library/library.vala:730
+#: src/library/library.vala:801
 #, c-format
 msgid "Failed to unstar '%s': %s"
 msgstr "Igri »%s« ni bilo mogoče odvzeti zvezdico: %s"
@@ -1214,7 +1230,7 @@ msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
 #: src/library/library-page.vala:29 src/library/library-page.vala:624
-#: src/application.vala:185
+#: src/application.vala:191
 msgid "All Games"
 msgstr "Vse igre"
 
@@ -1566,10 +1582,6 @@ msgstr "Preklopi stran diska"
 #: src/platforms/game-boy/game-boy-screen-set.vala:13
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
-
-#: src/platforms/game-boy/game-boy-model.vala:48
-msgid "Game Boy Color"
-msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:54
 msgid "Super Game Boy 2"
@@ -2252,29 +2264,29 @@ msgstr "Shrani varnostno kopiranje"
 msgid "Select Backup"
 msgstr "Izberite varnostno kopijo"
 
-#: src/preferences/preferences-backup-restore-page.vala:59
+#: src/preferences/preferences-backup-restore-page.vala:56
 msgid "No snapshots to back up"
 msgstr "Ni posnetkov za varnostno kopiranje"
 
-#: src/preferences/preferences-backup-restore-page.vala:64
+#: src/preferences/preferences-backup-restore-page.vala:61
 msgid "Highscore Snapshots"
 msgstr "Posnetki Visokega rezultata"
 
-#: src/preferences/preferences-backup-restore-page.vala:77
+#: src/preferences/preferences-backup-restore-page.vala:74
 msgid "Creating Snapshot Backup"
 msgstr "Ustvarjanje varnostne kopije posnetka"
 
-#: src/preferences/preferences-backup-restore-page.vala:101
-#: src/preferences/preferences-backup-restore-page.vala:325
+#: src/preferences/preferences-backup-restore-page.vala:98
+#: src/preferences/preferences-backup-restore-page.vala:315
 #, c-format
 msgid "Backup failed: %s"
 msgstr "Varnostno kopiranje ni uspelo: %s"
 
-#: src/preferences/preferences-backup-restore-page.vala:150
+#: src/preferences/preferences-backup-restore-page.vala:137
 msgid "Replace Existing Snapshots?"
 msgstr "Ali želite zamenjati obstoječe posnetke?"
 
-#: src/preferences/preferences-backup-restore-page.vala:151
+#: src/preferences/preferences-backup-restore-page.vala:138
 msgid ""
 "Restoring a backup will delete all existing snapshots and cannot be undone. "
 "Continue anyway?"
@@ -2282,50 +2294,50 @@ msgstr ""
 "Če obnovite varnostno kopijo, boste izbrisali vse obstoječe posnetke in tega "
 "ni mogoče razveljaviti. Ali želite vseeno nadaljevati?"
 
-#: src/preferences/preferences-backup-restore-page.vala:154
+#: src/preferences/preferences-backup-restore-page.vala:141
 msgid "_Keep Existing Snapshots"
 msgstr "_Ohrani obstoječe posnetke"
 
-#: src/preferences/preferences-backup-restore-page.vala:155
+#: src/preferences/preferences-backup-restore-page.vala:142
 msgid "_Replace Snapshots"
 msgstr "_Zamenjaj posnetke"
 
-#: src/preferences/preferences-backup-restore-page.vala:231
+#: src/preferences/preferences-backup-restore-page.vala:221
 msgid "Restoring Snapshot Backup"
 msgstr "Obnavljanje varnostne kopije posnetkov"
 
-#: src/preferences/preferences-backup-restore-page.vala:244
-#: src/preferences/preferences-backup-restore-page.vala:388
+#: src/preferences/preferences-backup-restore-page.vala:234
+#: src/preferences/preferences-backup-restore-page.vala:378
 #, c-format
 msgid "Restore failed: %s"
 msgstr "Obnovitev ni uspela: %s"
 
-#: src/preferences/preferences-backup-restore-page.vala:258
+#: src/preferences/preferences-backup-restore-page.vala:248
 msgid "No firmware to back up"
 msgstr "Ni vdelane programske opreme za varnostno kopiranje"
 
-#: src/preferences/preferences-backup-restore-page.vala:263
+#: src/preferences/preferences-backup-restore-page.vala:253
 msgid "Highscore Firmware"
 msgstr "Vdelana programska oprema Visokega rezultata"
 
-#: src/preferences/preferences-backup-restore-page.vala:273
+#: src/preferences/preferences-backup-restore-page.vala:263
 msgid "Creating Firmware Backup"
 msgstr "Ustvarjanje varnostne kopije vdelane programske opreme"
 
-#: src/preferences/preferences-backup-restore-page.vala:296
+#: src/preferences/preferences-backup-restore-page.vala:286
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "Prikaz v Datotekah je spodletel: %s"
 
-#: src/preferences/preferences-backup-restore-page.vala:302
+#: src/preferences/preferences-backup-restore-page.vala:292
 msgid "Backup Created"
 msgstr "Varnostna kopija je ustvarjena"
 
-#: src/preferences/preferences-backup-restore-page.vala:303
+#: src/preferences/preferences-backup-restore-page.vala:293
 msgid "Show in Files"
 msgstr "Pokaži v Datotekah"
 
-#: src/preferences/preferences-backup-restore-page.vala:342
+#: src/preferences/preferences-backup-restore-page.vala:332
 msgid "Extracting Firmware Backup"
 msgstr "Ekstrahiranje varnostne kopije vdelane programske opreme"
 
@@ -2660,12 +2672,12 @@ msgstr "Shrani posnetek za začetek"
 msgid "_New Snapshot"
 msgstr "_Nov posnetek stanja"
 
-#: src/snapshot/snapshot-manager.vala:231 src/snapshot/snapshot-row.vala:94
+#: src/snapshot/snapshot-manager.vala:226 src/snapshot/snapshot-row.vala:94
 msgid "Autosave"
 msgstr "Samodejno shranjevanje"
 
-#: src/snapshot/snapshot-manager.vala:249
-#: src/snapshot/snapshot-manager.vala:281
+#: src/snapshot/snapshot-manager.vala:244
+#: src/snapshot/snapshot-manager.vala:276
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Nov posnetek stanja %s"
@@ -2906,48 +2918,48 @@ msgstr "Pokaži trenutno različico programa Highscore"
 msgid "[FILE…]"
 msgstr "[DATOTEKA ...]"
 
-#: src/application.vala:172 src/application.vala:262
+#: src/application.vala:178 src/application.vala:268
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Odpiranje datoteke ni uspelo: %s"
 
-#: src/application.vala:204
+#: src/application.vala:210
 msgid "Open Game"
 msgstr "Odpri igro"
 
-#: src/application.vala:308
+#: src/application.vala:314
 msgid "_Add Files"
 msgstr "_Dodaj datoteke"
 
-#: src/application.vala:395
+#: src/application.vala:401
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:396
+#: src/application.vala:402
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:403
+#: src/application.vala:409
 msgid "translator-credits"
 msgstr ""
 "Matej Urbančič <mateju@src@gnome.org>\n"
 "Martin Srebotnjak <miles@filmsi.net>"
 
-#: src/application.vala:408
+#: src/application.vala:414
 msgid "_Chat"
 msgstr "_Klepetaj"
 
-#: src/application.vala:426
+#: src/application.vala:432
 #, c-format
 msgid "%s Shader"
 msgstr "Senčilnik %s"
 
-#: src/application.vala:441
+#: src/application.vala:447
 #, c-format
 msgid "By %s"
 msgstr "Avtor/ica %s"
 
-#: src/application.vala:447
+#: src/application.vala:453
 msgid "LCD Color Correction Shaders"
 msgstr "Senčilniki za popravo barv LCD"
 
