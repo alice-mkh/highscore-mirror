@@ -45,7 +45,7 @@ public class Highscore.ScreenSet : Object {
     }
 
     public virtual VideoFilterPlatform get_filter_platform () {
-        var platform = (runner != null) ? runner.platform : game.platform;
+        var platform = (runner != null) ? runner.platform : snapshot.platform;
 
         return platform.filter_platform;
     }
@@ -67,7 +67,7 @@ public class Highscore.ScreenSet : Object {
             platform = runner.platform;
         } else {
             game = snapshot.manager.game;
-            platform = game.platform;
+            platform = snapshot.platform;
         }
 
         return platform.create_screen_set (mode, game, runner, snapshot);
