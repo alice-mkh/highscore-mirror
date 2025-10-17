@@ -277,7 +277,7 @@ public class Highscore.GameSettings : Object {
         changed[key] (key);
     }
 
-    private File get_settings_dir () {
+    public static File get_settings_dir () {
         var data_dir = Environment.get_user_data_dir ();
         var save_dir_path = Path.build_filename (data_dir, "highscore", "settings");
 

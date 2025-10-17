@@ -358,7 +358,7 @@ private class Highscore.Database : Object {
         return metadata;
     }
 
-    public bool add_game (Game game) throws DatabaseError {
+    public bool add_game (Game game, bool transaction = true) throws DatabaseError {
         var game_uid = game.uid;
         var default_title = game.default_title;
         var platform = game.platform.id;
@@ -366,7 +366,8 @@ private class Highscore.Database : Object {
         int metadata_version;
         var metadata = serialize_metadata (game, out metadata_version);
 
-        DatabaseUtils.begin_transaction (database);
+        if (transaction)
+            DatabaseUtils.begin_transaction (database);
 
         add_game_query.reset ();
         DatabaseUtils.bind_text (add_game_query, "$UID", game_uid);
@@ -379,12 +380,14 @@ private class Highscore.Database : Object {
         var result = add_game_query.step ();
 
         if (result == Sqlite.CONSTRAINT) {
-            DatabaseUtils.rollback (database);
+            if (transaction)
+                DatabaseUtils.rollback (database);
             return false;
         }
 
         if (result != Sqlite.DONE) {
-            DatabaseUtils.rollback (database);
+            if (transaction)
+                DatabaseUtils.rollback (database);
 
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't add game (%s, %s, %s, %s)",
@@ -409,12 +412,14 @@ private class Highscore.Database : Object {
             result = add_media_query.step ();
 
             if (result == Sqlite.CONSTRAINT) {
-                DatabaseUtils.rollback (database);
+                if (transaction)
+                    DatabaseUtils.rollback (database);
                 return false;
             }
 
             if (result != Sqlite.DONE) {
-                DatabaseUtils.rollback (database);
+                if (transaction)
+                    DatabaseUtils.rollback (database);
 
                 throw new DatabaseError.EXECUTION_FAILED (
                     "Couldn't add media (%s, %s, %s, %s)",
@@ -423,7 +428,8 @@ private class Highscore.Database : Object {
             }
         }
 
-        DatabaseUtils.commit (database);
+        if (transaction)
+            DatabaseUtils.commit (database);
 
         return true;
     }
@@ -473,6 +479,36 @@ private class Highscore.Database : Object {
                     media_uid, path, extra_paths
                 );
             }
+        }
+
+        DatabaseUtils.commit (database);
+    }
+
+    public void update_game_with_uid (Game old_game, Game new_game) throws DatabaseError {
+        DatabaseUtils.begin_transaction (database);
+
+        try {
+            remove_game (old_game, false);
+            add_game (new_game, false);
+
+            if (old_game.title != old_game.default_title) {
+                reset_game_title (old_game);
+                rename_game (new_game, old_game.title);
+            }
+
+            if (old_game.last_played != null) {
+                remove_from_recent (old_game);
+                update_last_played (new_game);
+            }
+
+            if (old_game.starred) {
+                unstar_game (old_game);
+                star_game (new_game);
+            }
+        } catch (DatabaseError e) {
+            DatabaseUtils.rollback (database);
+
+            throw e;
         }
 
         DatabaseUtils.commit (database);
@@ -687,7 +723,7 @@ private class Highscore.Database : Object {
         }
     }
 
-    public string? find_game_title (Game game) throws Error {
+    public string? find_game_title (Game game) throws DatabaseError {
         find_title_query.reset ();
         DatabaseUtils.bind_text (find_title_query, "$UID", game.uid);
 
@@ -697,7 +733,7 @@ private class Highscore.Database : Object {
         return null;
     }
 
-    public string? find_game_uid_from_media (Media media) throws Error {
+    public string? find_game_uid_from_media (Media media) throws DatabaseError {
         find_game_by_media_query.reset ();
         DatabaseUtils.bind_text (find_game_by_media_query, "$UID", media.uid);
 
@@ -707,7 +743,7 @@ private class Highscore.Database : Object {
         return null;
     }
 
-    public void update_last_played (Game game) throws Error {
+    public void update_last_played (Game game) throws DatabaseError {
         var last_played = game.last_played.format_iso8601 ();
 
         update_recent_query.reset ();
@@ -735,7 +771,7 @@ private class Highscore.Database : Object {
         }
     }
 
-    public void star_game (Game game) throws Error {
+    public void star_game (Game game) throws DatabaseError {
         star_game_query.reset ();
         DatabaseUtils.bind_text (star_game_query, "$UID", game.uid);
 
@@ -748,7 +784,7 @@ private class Highscore.Database : Object {
         }
     }
 
-    public void unstar_game (Game game) throws Error {
+    public void unstar_game (Game game) throws DatabaseError {
         unstar_game_query.reset ();
         DatabaseUtils.bind_text (unstar_game_query, "$UID", game.uid);
 

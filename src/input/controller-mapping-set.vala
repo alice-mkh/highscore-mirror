@@ -246,4 +246,13 @@ public class Highscore.ControllerMappingSet : Object {
             @"$id.mapping"
         );
     }
+
+    public static File get_user_mapping_dir_for_game (Game game) {
+        return File.new_build_filename (
+            Environment.get_user_data_dir (),
+            "highscore",
+            "mappings",
+            game.uid
+        );
+    }
 }

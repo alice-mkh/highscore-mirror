@@ -87,11 +87,40 @@ public class Highscore.Library : Object {
             foreach (var game in rescan_games) {
                 try {
                     var new_game = rescan_game (game);
-                    database.update_game (new_game);
+
+                    // Most of the time the UID will be the same, so we just
+                    // need to update the metadata and so on. If it's different,
+                    // we have to treat it as removing the old game and adding
+                    // a new one, atomically. We also migrate cover, settings
+                    // and mappings
+                    if (new_game.uid == game.uid) {
+                        database.update_game_with_uid (game, new_game);
+
+                        var old_cover = LibraryUtils.get_cover_override (game);
+                        var new_cover = LibraryUtils.get_cover_override (new_game);
+                        if (old_cover.query_exists () && !new_cover.query_exists ()) {
+                            old_cover.move (new_cover, NONE);
+                            invalidate_cover_cache_sync (game);
+                        }
+
+                        var settings_dir = GameSettings.get_settings_dir ();
+                        var old_settings = settings_dir.get_child (game.uid);
+                        var new_settings = settings_dir.get_child (new_game.uid);
+                        if (old_settings.query_exists () && !new_settings.query_exists ())
+                            old_settings.move (new_settings, NONE);
+
+                        var old_mappings = ControllerMappingSet.get_user_mapping_dir_for_game (game);
+                        var new_mappings = ControllerMappingSet.get_user_mapping_dir_for_game (new_game);
+                        if (old_mappings.query_exists () && !new_mappings.query_exists ())
+                            old_mappings.move (new_mappings, NONE);
+                    } else {
+                        database.update_game (new_game);
+                    }
+
                     games.append (new_game);
                     games_table[new_game.uid] = new_game;
                 } catch (Error e) {
-                    critical ("Failed to rescan game: %s", game.title);
+                    critical ("Failed to rescan game %s: %s", game.title, e.message);
 
                     try {
                         database.remove_game (game, false);
@@ -118,19 +147,38 @@ public class Highscore.Library : Object {
         GameParser? first_parser = null;
         Media[] media = {};
 
+        var register = PlatformRegister.get_instance ();
+
         foreach (var m in game.get_media ()) {
-            var parser = game.platform.create_parser (m.file);
+            var info = m.file.query_info (
+                FileAttribute.STANDARD_CONTENT_TYPE,
+                NOFOLLOW_SYMLINKS,
+                null
+            );
+            var content_type = info.get_content_type ();
+            var mime_type = ContentType.get_mime_type (content_type);
 
-            if (first_parser == null)
-                first_parser = parser;
+            var platforms = register.list_platforms_for_mime_type (mime_type);
+            bool parsed = false;
 
-            if (!parser.parse ()) {
+            foreach (var platform in platforms) {
+                var parser = platform.create_parser (m.file);
+
+                if (first_parser == null)
+                    first_parser = parser;
+
+                if (parser.parse ()) {
+                    media += parser.create_media ();
+                    parsed = true;
+                    break;
+                }
+            }
+
+            if (!parsed) {
                 throw new LibraryError.RESCAN_FAILED (
                     "Failed to rescan %s", game.title
                 );
             }
-
-            media += parser.create_media ();
         }
 
         var new_game = first_parser.create_game (media);
@@ -349,6 +397,29 @@ public class Highscore.Library : Object {
                 continue;
 
             yield image.delete_async ();
+        }
+
+        game.cover_changed ();
+    }
+
+    public void invalidate_cover_cache_sync (Game game) throws Error {
+        var cache_dir = LibraryUtils.get_cover_cache_dir ();
+        if (!cache_dir.query_exists ())
+            return;
+
+        var enumerator = cache_dir.enumerate_children (
+            FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+        );
+
+        for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
+            var name = info.get_name ();
+            var size_dir = cache_dir.get_child (name);
+            var image = size_dir.get_child (@"$(game.uid).png");
+
+            if (!image.query_exists ())
+                continue;
+
+            image.delete ();
         }
 
         game.cover_changed ();

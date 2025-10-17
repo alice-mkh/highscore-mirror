@@ -42,10 +42,10 @@ public class Highscore.Game : Object {
     }
 
     public void populate_data_from_previous (Game game) {
-        assert (uid == game.uid);
-
+        title = game.title;
         last_played = game.last_played;
         starred = game.starred;
+        cover = game.cover;
     }
 
     construct {
