@@ -312,7 +312,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         var platform = game.get_effective_platform ();
         var core = CoreRegister.get_instance ().get_core_for_platform (platform);
 
-        if (core != runner.core) {
+        if (platform.platform != runner.platform.platform || core != runner.core) {
             yield switch_core (core, platform, null);
         } else {
             try {
@@ -368,10 +368,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         try {
             var snapshot_core = CoreRegister.get_instance ().get_core (snapshot.core_name);
+            var snapshot_platform = snapshot.platform;
 
             assert (snapshot_core != null);
 
-            if (snapshot_core != runner.core) {
+            if (snapshot_platform.platform != runner.platform.platform || snapshot_core != runner.core) {
                 yield switch_core (snapshot_core, snapshot.platform, snapshot);
             }
 
