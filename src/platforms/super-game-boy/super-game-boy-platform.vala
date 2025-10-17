@@ -14,14 +14,11 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
     }
 
     public override string[] get_mime_types () {
-        return {
-            "application/x-gameboy-rom",
-            "application/x-gameboy-color-rom"
-        };
+        return {};
     }
 
     public override string[] get_extensions () {
-        return { "gb", "gbc", "cgb", "sgb" };
+        return {};
     }
 
     public override Highscore.Platform get_effective_platform (Game game) {
