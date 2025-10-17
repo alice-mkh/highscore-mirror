@@ -132,22 +132,10 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     public override void setup_filter (GLShader shader, int screen_id) {
-        shader.set_uniform_bool ("u_isMonochrome", model == GAME_BOY || model == GAME_BOY_POCKET);
-        shader.set_uniform_bool ("u_isGBC", model == GAME_BOY_COLOR);
-        shader.set_uniform_bool ("u_isGBA", model == GAME_BOY_ADVANCE);
         shader.set_uniform_int ("u_colorCorrectionMode", color_correction_mode);
     }
 
     public override VideoFilterPlatform get_filter_platform () {
-        if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2)
-            return SUPER_NES;
-
-        if (model == GAME_BOY_ADVANCE)
-            return GAME_BOY_ADVANCE;
-
-        if (model == GAME_BOY_COLOR)
-            return GAME_BOY_COLOR;
-
         switch (color_correction_mode) {
             case DMG:
                 return GAME_BOY;

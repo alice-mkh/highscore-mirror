@@ -70,9 +70,18 @@ namespace Highscore.GameBoy.Model {
             model = metadata.get_default_model ();
         }
 
-        if (model == SUPER_GAME_BOY || model == SUPER_GAME_BOY_2)
-            return PlatformRegister.get_instance ().get_platform (SUPER_GAME_BOY);
-
-        return game.platform;
+        switch (model) {
+            case GAME_BOY:
+            case GAME_BOY_POCKET:
+                return PlatformRegister.get_instance ().get_platform (GAME_BOY);
+            case GAME_BOY_COLOR:
+            case GAME_BOY_ADVANCE:
+                return PlatformRegister.get_instance ().get_platform (GAME_BOY_COLOR);
+            case SUPER_GAME_BOY:
+            case SUPER_GAME_BOY_2:
+                return PlatformRegister.get_instance ().get_platform (SUPER_GAME_BOY);
+            default:
+                assert_not_reached ();
+        }
     }
 }

@@ -1,8 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
-    public Platform (Highscore.Platform gb_platform) {
+    public Platform (Highscore.Platform gb_platform, Highscore.Platform gbc_platform) {
         gb_platform.add_adapter_platform (this);
+        gbc_platform.add_adapter_platform (this);
     }
 
     construct {
@@ -45,15 +46,6 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
         return new RunnerDelegate (runner);
-    }
-
-    public override Highscore.ScreenSet? create_screen_set (
-        Highscore.ScreenSet.Mode mode,
-        Game game,
-        Runner? runner,
-        Snapshot? snapshot
-    ) requires (runner != null || snapshot != null) {
-        return new GameBoy.ScreenSet (mode, game, runner, snapshot);
     }
 
     public override SnapshotPlatformMetadata? create_snapshot_metadata () {

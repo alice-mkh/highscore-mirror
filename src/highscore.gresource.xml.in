@@ -208,6 +208,7 @@
     <file preprocess="xml-stripblanks">platforms/game-boy/game-boy-properties.ui</file>
     <file>platforms/game-boy/game-boy.glsl</file>
     <file>platforms/game-boy-advance/game-boy-advance.glsl</file>
+    <file>platforms/game-boy-color/game-boy-color.glsl</file>
     <file>platforms/game-gear/game-gear.glsl</file>
     <file preprocess="xml-stripblanks">platforms/master-system/master-system-properties.ui</file>
     <file>platforms/neo-geo-pocket/neo-geo-pocket.glsl</file>

@@ -169,6 +169,9 @@ highscore_sources = [
   'platforms/game-boy-advance/game-boy-advance-runner-delegate.vala',
   'platforms/game-boy-advance/game-boy-advance-screen-set.vala',
 
+  'platforms/game-boy-color/game-boy-color-platform.vala',
+  'platforms/game-boy-color/game-boy-color-screen-set.vala',
+
   'platforms/game-gear/game-gear-controls.vala',
   'platforms/game-gear/game-gear-metadata.vala',
   'platforms/game-gear/game-gear-parser.vala',

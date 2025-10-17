@@ -11,6 +11,7 @@ public class Highscore.PlatformList : Object {
         platform_names["atari-lynx"]       = _("Atari Lynx");
         platform_names["fds"]              = _("Famicom Disk System");
         platform_names["game-boy"]         = _("Game Boy");
+        platform_names["game-boy-color"]   = _("Game Boy Color");
         platform_names["game-boy-advance"] = _("Game Boy Advance");
         platform_names["game-gear"]        = _("Game Gear");
         platform_names["master-system"]    = _("Master System");

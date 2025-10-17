@@ -23,8 +23,11 @@ Highscore allows to run games from the following platforms:
 * Famicom Disk System
 * *.fds
 [tr]
-* Game Boy, Game Boy Color
-* *.gb, *.gbc, *.cgb, *.sgb
+* Game Boy
+* *.gb, *.sgb
+[tr]
+* Game Boy Color
+* *.gbc, *.cgb
 [tr]
 * Game Boy Advance
 * *.gba, *.agb

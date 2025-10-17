@@ -5,37 +5,30 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
     public bool supports_sgb { get; set; }
     public bool supports_gbc { get; set; }
     public bool requires_gbc { get; set; }
-    public bool is_nintendo { get; set; }
 
     public Metadata (
         string title,
         bool supports_sgb,
         bool supports_gbc,
-        bool requires_gbc,
-        bool is_nintendo
+        bool requires_gbc
     ) {
         Object (
             title: title,
             supports_sgb: supports_sgb,
             supports_gbc: supports_gbc,
-            requires_gbc: requires_gbc,
-            is_nintendo: is_nintendo
+            requires_gbc: requires_gbc
         );
     }
 
     public Metadata.empty () {}
 
-    public bool is_gba_enhanced () {
-        if (!supports_gbc)
-            return false;
-
-        return Overrides.is_gba_enhanced (title);
+    public override int get_version () {
+        return 2;
     }
 
     protected VariantType serialize_type () {
         return new VariantType.tuple ({
             VariantType.BYTESTRING,
-            VariantType.BOOLEAN,
             VariantType.BOOLEAN,
             VariantType.BOOLEAN,
             VariantType.BOOLEAN
@@ -47,8 +40,7 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
             new Variant.bytestring (title),
             supports_sgb,
             supports_gbc,
-            requires_gbc,
-            is_nintendo,
+            requires_gbc
         });
     }
 
@@ -57,7 +49,6 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         supports_sgb = variant.get_child_value (1).get_boolean ();
         supports_gbc = variant.get_child_value (2).get_boolean ();
         requires_gbc = variant.get_child_value (3).get_boolean ();
-        is_nintendo = variant.get_child_value (4).get_boolean ();
     }
 
     public Hs.GameBoyModel get_default_model () {
@@ -69,6 +60,13 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         }
 
         return GAME_BOY;
+    }
+
+    private bool is_gba_enhanced () {
+        if (!supports_gbc)
+            return false;
+
+        return Overrides.is_gba_enhanced (title);
     }
 
     public Hs.GameBoyModel[] get_supported_models () {

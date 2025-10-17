@@ -8,15 +8,12 @@ public class Highscore.GameBoy.Parser : GameParser {
     private const uint8 GBC_SUPPORTED = 0x80;
     private const uint8 GBC_REQUIRED = 0xC0;
 
-    private const size_t NEW_LICENSEE_LENGTH = 2;
-    private const string NEW_LICENSEE_NINTENDO = "01";
-
+    private const uint8 SGB_FEATURES_OFFSET = 0x02;
     private const uint8 SGB_SUPPORTED = 0x03;
 
     // Relative offset after reading the SGB features byte
     private const size_t OLD_LICENSEE_OFFSET = 4;
     private const uint8 OLD_LICENSEE_POST_SGB = 0x33;
-    private const uint8 OLD_LICENSEE_NINTENDO = 0x01;
 
     private const uint8[] MANUFACTURER_CODE_PREFIXES = { 'A', 'B', 'K', 'V' };
     private const uint8[] MANUFACTURER_CODE_SUFFIXES = {
@@ -27,7 +24,6 @@ public class Highscore.GameBoy.Parser : GameParser {
     private bool supports_sgb;
     private bool supports_gbc;
     private bool requires_gbc;
-    private bool is_nintendo;
 
     public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
@@ -57,19 +53,11 @@ public class Highscore.GameBoy.Parser : GameParser {
             }
         }
 
-        var new_licensee = new uint8[NEW_LICENSEE_LENGTH];
-        stream.read (new_licensee);
-
+        stream.seek (SGB_FEATURES_OFFSET, CUR);
         uint8 sgb_features = stream.read_byte ();
 
         stream.seek (OLD_LICENSEE_OFFSET, CUR);
         uint8 old_licensee = stream.read_byte ();
-
-        bool new_licensee_is_nintendo = Posix.strncmp (
-            NEW_LICENSEE_NINTENDO,
-            (string) new_licensee,
-            NEW_LICENSEE_LENGTH
-        ) == 0;
 
         var title_builder = new StringBuilder ();
         title_builder.append_len ((string) title_buffer, (ssize_t) TITLE_LENGTH);
@@ -80,15 +68,12 @@ public class Highscore.GameBoy.Parser : GameParser {
         supports_gbc = gbc_features == GBC_SUPPORTED ||
                        gbc_features == GBC_REQUIRED;
         requires_gbc = gbc_features == GBC_REQUIRED;
-        is_nintendo = old_licensee == OLD_LICENSEE_NINTENDO ||
-                      new_licensee_is_nintendo;
 
         parser_debug (
-            "Found metadata: title '%s'%s%s%s%s", title,
+            "Found metadata: title '%s'%s%s%s", title,
             supports_sgb ? ", SGB" : "",
             supports_gbc ? ", GBC" : "",
-            requires_gbc ? ", GBC-only" : "",
-            is_nintendo ? ", first-party" : ""
+            requires_gbc ? ", GBC-only" : ""
         );
 
         return true;
@@ -96,7 +81,7 @@ public class Highscore.GameBoy.Parser : GameParser {
 
     public override GameMetadata? get_metadata () throws Error {
         return new Metadata (
-            title, supports_sgb, supports_gbc, requires_gbc, is_nintendo
+            title, supports_sgb, supports_gbc, requires_gbc
         );
     }
 }

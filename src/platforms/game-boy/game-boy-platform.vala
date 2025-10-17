@@ -20,14 +20,11 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
     }
 
     public override string[] get_mime_types () {
-        return {
-            "application/x-gameboy-rom",
-            "application/x-gameboy-color-rom"
-        };
+        return { "application/x-gameboy-rom" };
     }
 
     public override string[] get_extensions () {
-        return { "gb", "gbc", "cgb", "sgb" };
+        return { "gb", "sgb" };
     }
 
     public override PlatformControls create_controls () {
