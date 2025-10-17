@@ -73,6 +73,7 @@ src/platforms/game-boy/game-boy-screen-set.vala
 src/platforms/game-boy-advance/game-boy-advance-controls.vala
 src/platforms/game-boy-advance/game-boy-advance-platform.vala
 src/platforms/game-boy-advance/game-boy-advance-screen-set.vala
+src/platforms/game-boy-color/game-boy-color-platform.vala
 src/platforms/game-gear/game-gear-controls.vala
 src/platforms/game-gear/game-gear-platform.vala
 src/platforms/master-system/master-system-controls.vala
@@ -87,6 +88,7 @@ src/platforms/mega-drive/mega-drive-platform.vala
 src/platforms/mega-drive-32x/mega-drive-32x-platform.vala
 src/platforms/neo-geo-pocket/neo-geo-pocket-controls.vala
 src/platforms/neo-geo-pocket/neo-geo-pocket-platform.vala
+src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala
 src/platforms/nes/nes-controls.vala
 src/platforms/nes/nes-platform.vala
 src/platforms/nintendo-64/nintendo-64-controls.vala
@@ -136,6 +138,7 @@ src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp
 src/platforms/wonderswan/wonderswan-controls.vala
 src/platforms/wonderswan/wonderswan-orientation-button.vala
 src/platforms/wonderswan/wonderswan-platform.vala
+src/platforms/wonderswan-color/wonderswan-color-platform.vala
 src/preferences/preferences-backup-restore-page.blp
 src/preferences/preferences-backup-restore-page.vala
 src/preferences/preferences-controller-row.vala
