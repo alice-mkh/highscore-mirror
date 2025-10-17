@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-10-13 01:48+0000\n"
-"PO-Revision-Date: 2025-10-13 10:22+0200\n"
+"POT-Creation-Date: 2025-10-17 08:25+0000\n"
+"PO-Revision-Date: 2025-10-17 12:51+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -524,7 +524,6 @@ msgid "Directional Pad"
 msgstr "Smerna konzola"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:22
-#| msgid "8BitDo M30"
 msgid "8BitDo"
 msgstr "8BitDo"
 
@@ -541,7 +540,6 @@ msgid "8BitDo SN30 Pro"
 msgstr "8BitDo SN30 Pro"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:39
-#| msgid "8BitDo SN30 Pro"
 msgid "8BitDo SN30 Pro Xbox"
 msgstr "8BitDo SN30 Pro Xbox"
 
@@ -905,7 +903,6 @@ msgid "QAM"
 msgstr "QAM"
 
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:6
-#| msgid "Nintendo 64"
 msgid "Nintendo"
 msgstr "Nintendo"
 
@@ -1064,21 +1061,37 @@ msgstr "Ime"
 msgid "Type"
 msgstr "Vrsta"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:32
+#: src/input/gamepad/gamepad-preferences-view.blp:30
 msgid "Invert Navigation"
 msgstr "Preobrni krmarjenje"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:33
+#: src/input/gamepad/gamepad-preferences-view.blp:31
 msgid "Swap select and cancel buttons"
 msgstr "Zamenjaj gumba za izbor in preklic"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:55
+#: src/input/gamepad/gamepad-preferences-view.blp:53
 msgid "Click on the controls to remap them"
 msgstr "Kliknite kontrolnike, da jih preslikate"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:65
+#: src/input/gamepad/gamepad-preferences-view.blp:63
 msgid "Connect the gamepad to remap controls"
 msgstr "Priključite igralno konzolo za preslikavo kontrolnikov"
+
+#: src/input/gamepad/gamepad-type-page.blp:5
+msgid "Select Gamepad Type"
+msgstr "Izberite vrsto igralne konzole"
+
+#: src/input/gamepad/gamepad-type-page.blp:32
+msgid "Search gamepad types"
+msgstr "Poišči vrste igralnih konzol"
+
+#: src/input/gamepad/gamepad-type-page.blp:75
+msgid "No Types Found"
+msgstr "Ni najdenih vrst"
+
+#: src/input/gamepad/gamepad-type-page.blp:76 src/library/library-page.blp:229
+msgid "Try a different search"
+msgstr "Poskusite drugačno iskanje"
 
 #: src/input/keyboard/keyboard-utils.vala:10
 msgctxt "keyboard label"
@@ -1195,10 +1208,6 @@ msgstr "Odpri mapo knjižnice"
 #: src/library/library-page.vala:656
 msgid "No Games Found"
 msgstr "Ni najdenih iger"
-
-#: src/library/library-page.blp:229
-msgid "Try a different search"
-msgstr "Poskusite drugačno iskanje"
 
 #: src/library/library-page.blp:278
 msgid "_Rescan Library"
