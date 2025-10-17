@@ -51,10 +51,7 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
     }
 
     private async void backup_snapshots (Cancellable cancellable) throws Error {
-        var data_dir = Environment.get_user_data_dir ();
-        var saves_path = Path.build_filename (data_dir, "highscore", "saves");
-        var saves_dir = File.new_for_path (saves_path);
-
+        var saves_dir = SnapshotUtils.get_save_dir ();
         if (!saves_dir.query_exists ()) {
             show_toast (new Adw.Toast (_("No snapshots to back up")));
             return;
@@ -120,18 +117,8 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
             yield FileUtils.delete_recursively (dir);
     }
 
-    private inline File get_save_dir () {
-        var data_dir = Environment.get_user_data_dir ();
-
-        var save_dir_path = Path.build_filename (
-            data_dir, "highscore", "saves"
-        );
-
-        return File.new_for_path (save_dir_path);
-    }
-
     private async bool warn_overwrite_snapshots () throws Error {
-        var save_dir = get_save_dir ();
+        var save_dir = SnapshotUtils.get_save_dir ();
 
         // If there are no saves, then there's no need to warn the user that the
         // restore operation is destructive.
@@ -195,11 +182,14 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
         var tmp_dir = File.new_for_path (template);
         yield tmp_dir.delete_async ();
 
-        var save_dir = get_save_dir ();
+        var save_dir = SnapshotUtils.get_save_dir ();
         yield save_dir.move_async (tmp_dir, NONE, Priority.DEFAULT, null, null);
 
         var restore_dir = get_restore_dir ();
         yield restore_dir.move_async (save_dir, NONE, Priority.DEFAULT, null, null);
+
+        // Apply migrations since we might have restored an older version
+        yield SnapshotMigrations.migrate (restore_dir);
 
         // The rationale for this is that if the deletion process of old data is
         // aborted due to a crash, we want to be able to resume deletion at a

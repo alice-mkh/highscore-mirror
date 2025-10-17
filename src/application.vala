@@ -123,7 +123,7 @@ public class Highscore.Application : Adw.Application {
         load_games.begin (() => main_window.show_games ());
     }
 
-    public async void load_games () {
+    private async void load_games () {
         if (games_loaded)
             return;
 
@@ -144,6 +144,12 @@ public class Highscore.Application : Adw.Application {
             var library = Library.get_instance ();
 
             yield library.load_games ();
+        }
+
+        try {
+            yield SnapshotMigrations.migrate (SnapshotUtils.get_save_dir ());
+        } catch (Error e) {
+            critical ("Failed to migrate snapshots: %s", e.message);
         }
 
         games_loaded = true;

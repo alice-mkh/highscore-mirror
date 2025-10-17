@@ -23,12 +23,7 @@ public class Highscore.SnapshotManager : Object {
     }
 
     private File get_save_dir () {
-        var data_dir = Environment.get_user_data_dir ();
-        var save_dir_path = Path.build_filename (
-            data_dir, "highscore", "saves", game.uid
-        );
-
-        return File.new_for_path (save_dir_path);
+        return SnapshotUtils.get_save_dir ().get_child (game.uid);
     }
 
     construct {

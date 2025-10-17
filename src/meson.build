@@ -350,10 +350,12 @@ highscore_sources = [
   'snapshot/snapshot.vala',
   'snapshot/snapshot-list.vala',
   'snapshot/snapshot-manager.vala',
+  'snapshot/snapshot-migrations.vala',
   'snapshot/snapshot-placeholder-row.vala',
   'snapshot/snapshot-platform-metadata.vala',
   'snapshot/snapshot-row.vala',
   'snapshot/snapshot-thumbnail.vala',
+  'snapshot/snapshot-utils.vala',
 
   'utils/archive/archive-error.vala',
   'utils/archive/archive-extractor.vala',
