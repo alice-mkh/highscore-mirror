@@ -5,8 +5,7 @@ public class Highscore.NeoGeoPocketColor.Platform : NeoGeoPocket.Platform {
         platform = NEO_GEO_POCKET_COLOR;
         id = "neo-geo-pocket-color";
         name = _("Neo Geo Pocket Color");
-        // TODO have a unique icon
-        // icon_name = "platform-neo-geo-pocket-color-symbolic";
+        icon_name = "platform-neo-geo-pocket-color-symbolic";
         filter_categories = HANDHELD;
         filter_platform = NEO_GEO_POCKET_COLOR;
     }

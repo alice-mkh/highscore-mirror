@@ -5,8 +5,7 @@ public class Highscore.WonderSwanColor.Platform : WonderSwan.Platform {
         platform = WONDERSWAN_COLOR;
         id = "wonderswan-color";
         name = _("WonderSwan Color");
-        // TODO have a unique icon
-        // icon_name = "platform-wonderswan-color-symbolic";
+        icon_name = "platform-wonderswan-color-symbolic";
         filter_categories = HANDHELD;
         filter_platform = WONDERSWAN_COLOR;
     }

@@ -123,15 +123,18 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-famicom-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-fds-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-game-boy-advance-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-game-boy-color-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-game-boy-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-game-gear-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-master-system-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-master-system-light-phaser-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-mega-cd-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-mega-cd-32x-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-mega-drive-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-mega-drive-32x-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-mega-drive-6button-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-neo-geo-pocket-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-neo-geo-pocket-color-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-nes-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-nes-arkanoid-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-nes-zapper-symbolic.svg</file>
@@ -148,6 +151,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-playstation-dualshock-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-virtual-boy-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-color-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-portrait-symbolic.svg</file>
 
     <file>video-filter/deinterlace.glsl</file>

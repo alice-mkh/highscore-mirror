@@ -5,8 +5,7 @@ public class Highscore.GameBoyColor.Platform : GameBoy.Platform {
         platform = GAME_BOY_COLOR;
         id = "game-boy-color";
         name = _("Game Boy Color");
-        // TODO have a unique icon
-        icon_name = "platform-game-boy-symbolic";
+        icon_name = "platform-game-boy-color-symbolic";
         filter_categories = HANDHELD | CONSOLE;
         filter_platform = GAME_BOY_COLOR;
     }

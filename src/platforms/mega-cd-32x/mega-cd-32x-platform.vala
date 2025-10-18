@@ -6,7 +6,6 @@ public class Highscore.MegaCd32X.Platform : MegaCd.Platform {
         id = "mega-cd-32x";
         /* translators: known as "Mega-CD 32X" or "Super 32X CD" in other places */
         name = _("Sega CD 32X");
-        // TODO have a unique icon
-        // icon_name = "platform-mega-cd-32x-symbolic";
+        icon_name = "platform-mega-cd-32x-symbolic";
     }
 }
