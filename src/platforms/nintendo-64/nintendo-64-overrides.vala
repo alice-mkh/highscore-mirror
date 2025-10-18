@@ -535,6 +535,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "27cb290fab6c32faa75eb0e53be73418", 0, 0 }, // Ultrafox 64 by Megahawks (PD)
         { "27d3efbd35b1f580330961480b988fb5", 1, MEMORY_PAK }, // Holy Magic Century (F) [o1]
         { "27e4c31540e18e3e8cea97bff744cc11", 2, MEMORY_PAK }, // Robotron 64 (U) [o1]
+        { "27f1c0e40e2802ce57e5baafa958098c", 4, RUMBLE_PAK }, // RR64 - Ridge Racer 64 (widescreen hack)
         { "27f61a55e27ea7f1ede4ca11966acc7c", 4, MEMORY_PAK }, // Frogger 2 (U) (Alpha) [o1]
         { "27f761b7dd73e12bb311772780d6b9f4", 2, 0 }, // Mortal Kombat Trilogy (U) (V1.2) [t1] (Hit Anywhere)
         { "281e754123ec0cc688c4aa7c853de303", 4, RUMBLE_PAK }, // Lylat Wars (E) (M3) [t2] (No Damage-Unbreakable Wings)
@@ -970,6 +971,7 @@ namespace Highscore.Nintendo64.Overrides {
         { "48da6cdcab838153caa2ecc3dd592a65", 4, MEMORY_PAK | RUMBLE_PAK }, // WinBack - Covert Operations (U) [!]
         { "48e6a629101b200a70873589b5d2f524", 4, MEMORY_PAK | RUMBLE_PAK }, // Asteroids Hyper 64 (U) [o1][f1] (PAL)
         { "4903c39007aeacc113fe0e9e4bbe4711", 1, RUMBLE_PAK }, // Star Wars - Rogue Squadron (U) (M3) (V1.0) [t1]
+        { "49060b34ad97bf8eb741e650130ffaf8", 4, RUMBLE_PAK }, // Kirby 64 - The Crystal Shards (widescreen hack)
         { "49198056ddebb41b1a820a09289a2e3f", 1, MEMORY_PAK | RUMBLE_PAK }, // Nightmare Creatures (U) [t2]
         { "491d4db6718302489bf05fb962c73651", 4, 0 }, // Worms - Armageddon (U) (M3) [!]
         { "49551e729a39f9640058ab5771a49311", 4, MEMORY_PAK | RUMBLE_PAK }, // Diddy Kong Racing (U) (M2) (V1.0) [b1]
@@ -3554,6 +3556,7 @@ namespace Highscore.Nintendo64.Overrides {
         { 0x2256ECDA71AB1B9C, 1, RUMBLE_PAK }, // Mission Impossible (E) [b1]
         { 0x22AD2E8E73CC712C, 1, RUMBLE_PAK }, // Command & Conquer (U) [f1] (Z64)
         { 0x22CA2C52CA62736F, 4, MEMORY_PAK | RUMBLE_PAK }, // Jikkyou J.League 1999 - Perfect Striker 2 (J) (V1.0) [f2] (PAL)
+        { 0x22CEC23C76A9234F, 4, RUMBLE_PAK }, // RR64 - Ridge Racer 64 (widescreen hack)
         { 0x22E9623FB60E52AD, 2, MEMORY_PAK | RUMBLE_PAK }, // Flying Dragon (E) [!]
         { 0x22F301B6D0A03C3C, 4, RUMBLE_PAK }, // Kirby 64 - The Crystal Shards (U) [b2]
         { 0x2337D8E86B8E7CEC, 1, RUMBLE_PAK }, // Yoshi's Story (U) (M2) [!]
@@ -5060,6 +5063,7 @@ namespace Highscore.Nintendo64.Overrides {
         { 0xEAB7B429BAC92C57, 2, MEMORY_PAK | RUMBLE_PAK }, // Ready 2 Rumble Boxing (U) [!]
         { 0xEAC074190F9F72A0, 2, RUMBLE_PAK }, // Ken Griffey Jr.'s Slugfest (U) [f4] (Nosave-Z64)
         { 0xEAE6ACE2020B4384, 1, RUMBLE_PAK }, // Star Wars Episode I - Battle for Naboo (E) [!]
+        { 0xEAF8B4FBF12FEA81, 4, RUMBLE_PAK }, // Kirby 64 - The Crystal Shards (widescreen hack)
         { 0xEB38F792190EA246, 4, MEMORY_PAK | RUMBLE_PAK }, // Madden NFL 2001 (U) [!]
         { 0xEB499C8FCD4567B6, 4, MEMORY_PAK | RUMBLE_PAK }, // NBA Live 2000 (E) (M4) [!]
         { 0xEB7709E227A91031, 4, MEMORY_PAK | RUMBLE_PAK }, // NFL Blitz 2001 (U) [f1] (PAL-NTSC)
