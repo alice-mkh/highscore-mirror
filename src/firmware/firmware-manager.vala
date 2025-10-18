@@ -22,7 +22,7 @@ public class Highscore.FirmwareManager : Object {
 
         foreach (var platform in platforms) {
             var list = platform.create_firmware_list ();
-            if (list == null)
+            if (list == null || list.platform != platform.platform)
                 continue;
 
             lists += list;

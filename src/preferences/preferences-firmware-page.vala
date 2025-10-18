@@ -63,18 +63,15 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
         );
 
         foreach (var platform in platforms) {
-            if (platform.guest != null)
-                continue;
-
-            var list = manager.list_firmware_for_platform_and_adapters (platform);
-            if (list.length == 0)
+            var list = manager.list_firmware_for_platform (platform, true);
+            if (list == null)
                 continue;
 
             var group = new Adw.PreferencesGroup () {
                 title = platform.name,
             };
 
-            foreach (var f in list) {
+            foreach (var f in list.list_firmware ()) {
                 var row = new PreferencesFirmwareRow (f);
                 rows[f] = row;
                 group.add (row);
