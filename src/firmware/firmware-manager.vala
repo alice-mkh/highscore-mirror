@@ -3,17 +3,13 @@
 public class Highscore.FirmwareManager : Object {
     private static FirmwareManager? instance;
 
-    private FirmwareList[] lists;
     private Firmware[] all_firmware;
-    private HashTable<Platform, FirmwareList?> platform_to_list;
+    private HashTable<Hs.Platform, FirmwareList?> platform_to_list;
 
     private FirmwareManager () {}
 
     construct {
-        platform_to_list = new HashTable<Platform, FirmwareList?> (
-            Platform.hash, Platform.equal
-        );
-        lists = {};
+        platform_to_list = new HashTable<Hs.Platform, FirmwareList?> (direct_hash, direct_equal);
         all_firmware = {};
 
         var platforms = PlatformRegister.get_instance ().get_all_platforms (
@@ -22,18 +18,20 @@ public class Highscore.FirmwareManager : Object {
 
         foreach (var platform in platforms) {
             var list = platform.create_firmware_list ();
-            if (list == null || list.platform != platform.platform)
+            if (list == null)
                 continue;
 
-            lists += list;
-            platform_to_list[platform] = list;
-        }
+            if (list.platform in platform_to_list)
+                list = platform_to_list[list.platform];
 
-        foreach (var list in lists) {
-            var firmware = list.list_firmware ();
+            platform_to_list[platform.platform] = list;
 
-            foreach (var f in firmware)
-                all_firmware += f;
+            if (list.platform == platform.platform) {
+                var firmware = list.list_firmware ();
+
+                foreach (var f in firmware)
+                    all_firmware += f;
+            }
         }
     }
 
@@ -48,10 +46,10 @@ public class Highscore.FirmwareManager : Object {
         Platform platform,
         bool exclude_parents = false
     ) {
-        if (!(platform in platform_to_list))
+        if (!(platform.platform in platform_to_list))
             return null;
 
-        var list = platform_to_list[platform];
+        var list = platform_to_list[platform.platform];
 
         if (exclude_parents && list.platform != platform.platform)
             return null;
