@@ -1,0 +1,15 @@
+{
+    "name" : "libchdr",
+    "buildsystem" : "cmake-ninja",
+    "config-opts" : [
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DGTKDOC_ENABLED=OFF",
+        "-DWITH_SYSTEM_ZLIB=ON"
+    ],
+    "sources" : [
+        {
+            "type" : "git",
+            "url" : "https://github.com/rtissera/libchdr"
+        }
+    ]
+}

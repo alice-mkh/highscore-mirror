@@ -62,6 +62,7 @@
         "libmirage.json",
         "libfeedback.json",
         "libmanette.json",
+        "libchdr.json",
         "libhighscore.json",
         "cores/bsnes.json",
         "cores/gearsystem.json",

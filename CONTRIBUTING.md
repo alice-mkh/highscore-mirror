@@ -37,7 +37,7 @@ git clone https://github.com/cdemu/cdemu -b libmirage-3.2.8
 cd cdemu/libmirage
 mkdir build
 cd build
-cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
+cmake .. -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
 cmake --build . --parallel
 sudo cmake --install .
 ```
@@ -84,6 +84,18 @@ git clone https://gitlab.gnome.org/alicem/libhighscore.git
 meson setup build --prefix=/usr
 ninja -C build
 sudo ninja -C build install
+```
+
+### libchdr
+
+Build libchdr. Highscore itself won't use it, but some of the cores depend on it.
+
+```sh
+git clone https://github.com/rtissera/libchdr
+cd libchdr
+cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DWITH_SYSTEM_ZLIB=ON
+cmake --build . --parallel
+sudo cmake --install .
 ```
 
 ### Highscore
