@@ -59,12 +59,23 @@ game-cover .empty {
   -gtk-icon-size: 48px;
   color: color-mix(in srgb, currentColor 50%, transparent);
   background: color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 12px;
+}
+
+@media (not prefers-color-scheme: dark) or (prefers-contrast: more) {
+  game-cover scalable-image {
+    outline: 1px solid var(--border-color);
+    outline-offset: -1px;
+    border-radius: 12px;
+  }
 }
 
 @media (prefers-contrast: more) {
   game-cover .empty {
     color: inherit;
     background: color-mix(in srgb, currentColor 20%, transparent);
+    outline: 1px solid var(--border-color);
+    outline-offset: -1px;
   }
 }
 
