@@ -1,5 +1,5 @@
-fullscreen-view {
-  --window-bg-color: black;
+.display {
+  --window-bg-color: rgb(24 24 28);
   --window-fg-color: #f2f2f2;
 
   --headerbar-fg-color: inherit;
@@ -10,6 +10,13 @@ fullscreen-view {
   --popover-bg-color: rgb(24 24 28 / 90%);
   --popover-fg-color: white;
 
+  --standalone-color-oklab: max(l, 0.85) a b;
+  --accent-color: oklab(from var(--accent-bg-color) var(--standalone-color-oklab));
+
+  --scrollbar-outline-color: rgb(0 0 6 / 50%);
+}
+
+fullscreen-view {
   --accent-bg-color: rgb(255 255 255 / 75%);
   --accent-fg-color: rgb(0 0 0 / 75%);
   --accent-color: white;
