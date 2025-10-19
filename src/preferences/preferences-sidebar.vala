@@ -45,7 +45,7 @@ public class Highscore.PreferencesSidebar : Adw.Bin {
         row.child = box;
 
         var icon = new Gtk.Image.from_icon_name (page.icon_name);
-        icon.add_css_class ("sidebar-icon");
+        icon.add_css_class ("icon");
         box.append (icon);
 
         var title = new Gtk.Label (page.title) {

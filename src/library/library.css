@@ -98,13 +98,12 @@ game-cover .empty {
   min-height: 128px;
 }
 
-.sidebar-icon:disabled,
-.sidebar-button:disabled {
-  opacity: .385;
+.sidebar-icon {
+  opacity: 1;
 }
 
-.sidebar-button {
-  opacity: .7;
+.sidebar-icon:disabled {
+  opacity: var(--disabled-opacity);
 }
 
 entry.search.rounded {
