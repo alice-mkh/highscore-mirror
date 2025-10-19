@@ -7,7 +7,7 @@ public class Highscore.WonderSwanColor.Platform : WonderSwan.Platform {
         name = _("WonderSwan Color");
         icon_name = "platform-wonderswan-color-symbolic";
         filter_categories = HANDHELD;
-        filter_platform = WONDERSWAN_COLOR;
+        filter_platform = VideoFilterPlatform.WONDERSWAN_COLOR;
     }
 
     public override string[] get_mime_types () {

@@ -7,7 +7,7 @@ public class Highscore.AtariLynx.Platform : Highscore.Platform {
         name = _("Atari Lynx");
         icon_name = "platform-atari-lynx-symbolic";
         filter_categories = HANDHELD;
-        filter_platform = ATARI_LYNX;
+        filter_platform = VideoFilterPlatform.ATARI_LYNX;
     }
 
     public override string[] get_mime_types () {

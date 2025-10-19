@@ -7,7 +7,7 @@ public class Highscore.Nintendo64.Platform : Highscore.Platform {
         name = _("Nintendo 64");
         icon_name = "platform-nintendo-64-symbolic";
         filter_categories = CONSOLE;
-        filter_platform = NINTENDO_64;
+        filter_platform = VideoFilterPlatform.NINTENDO_64;
     }
 
     public override string[] get_mime_types () {

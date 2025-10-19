@@ -7,7 +7,7 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
         name = _("Sega Saturn");
         icon_name = "platform-sega-saturn-symbolic";
         filter_categories = CONSOLE;
-        filter_platform = SEGA_SATURN;
+        filter_platform = VideoFilterPlatform.SEGA_SATURN;
     }
 
     public override string[] get_mime_types () {

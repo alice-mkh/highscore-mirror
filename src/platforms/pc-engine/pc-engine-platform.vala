@@ -8,7 +8,7 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
         name = _("TurboGrafx-16");
         icon_name = "platform-pc-engine-symbolic";
         filter_categories = CONSOLE;
-        filter_platform = PC_ENGINE;
+        filter_platform = VideoFilterPlatform.PC_ENGINE;
     }
 
     public override string[] get_mime_types () {

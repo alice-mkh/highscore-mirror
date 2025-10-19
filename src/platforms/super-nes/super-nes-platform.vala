@@ -11,7 +11,7 @@ public class Highscore.SuperNes.Platform : Highscore.Platform {
         name = _("Super Nintendo (SNES)");
         icon_name = "platform-snes-symbolic";
         filter_categories = CONSOLE;
-        filter_platform = SUPER_NES;
+        filter_platform = VideoFilterPlatform.SUPER_NES;
     }
 
     public override string[] get_mime_types () {

@@ -7,7 +7,7 @@ public class Highscore.GameBoyColor.Platform : GameBoy.Platform {
         name = _("Game Boy Color");
         icon_name = "platform-game-boy-color-symbolic";
         filter_categories = HANDHELD | CONSOLE;
-        filter_platform = GAME_BOY_COLOR;
+        filter_platform = VideoFilterPlatform.GAME_BOY_COLOR;
     }
 
     public override string[] get_mime_types () {

@@ -7,7 +7,7 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         name = _("Game Boy");
         icon_name = "platform-game-boy-symbolic";
         filter_categories = HANDHELD | CONSOLE;
-        filter_platform = GAME_BOY;
+        filter_platform = VideoFilterPlatform.GAME_BOY;
 
         add_color_correction_preference (new ColorCorrectionPreference (
             GAME_BOY,

@@ -7,7 +7,7 @@ public class Highscore.VirtualBoy.Platform : Highscore.Platform {
         name = _("Virtual Boy");
         icon_name = "platform-virtual-boy-symbolic";
         filter_categories = HANDHELD;
-        filter_platform = VIRTUAL_BOY;
+        filter_platform = VideoFilterPlatform.VIRTUAL_BOY;
     }
 
     public override string[] get_mime_types () {
