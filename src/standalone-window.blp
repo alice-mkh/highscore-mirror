@@ -4,6 +4,10 @@ using Adw 1;
 template $HighscoreStandaloneWindow: Adw.ApplicationWindow {
   title: _("Highscore");
 
+  styles [
+    "display-window",
+  ]
+
   content: Adw.ToastOverlay toast_overlay {
     child: Stack stack {
       transition-type: crossfade;

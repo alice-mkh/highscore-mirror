@@ -63,6 +63,15 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
 
         display_page = new DisplayPage (game, false);
         display_page.add_toast.connect (add_toast);
+
+        display_page.shown.connect (() => {
+            add_css_class ("display-window");
+        });
+
+        display_page.hiding.connect (() => {
+            remove_css_class ("display-window");
+        });
+
         display_page.hidden.connect (() => {
             display_page = null;
             title = _("Highscore");
