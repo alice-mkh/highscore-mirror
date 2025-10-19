@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-10-17 20:55+0000\n"
-"PO-Revision-Date: 2025-10-18 07:50+0800\n"
+"POT-Creation-Date: 2025-10-19 19:19+0000\n"
+"PO-Revision-Date: 2025-10-20 07:48+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -24,7 +24,7 @@ msgstr ""
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
 #: src/library/library-page.blp:114 src/main-window.blp:5
-#: src/main-window.vala:68 src/standalone-window.blp:5
+#: src/main-window.vala:77 src/standalone-window.blp:5
 msgid "Highscore"
 msgstr "高分榜"
 
@@ -244,77 +244,77 @@ msgstr "触摸屏"
 msgid "No Controller"
 msgstr "无控制器"
 
-#: src/display/display-page.blp:84 src/display/display-page.blp:148
+#: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/library/library-page.blp:5
 #: src/preferences/preferences-general-page.blp:11
 msgid "Library"
 msgstr "游戏库"
 
-#: src/display/display-page.blp:88 src/display/display-page.blp:152
+#: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
 #: src/library/library-page.vala:794 src/library/library-page.vala:797
 msgid "Back"
 msgstr "返回"
 
-#: src/display/display-page.blp:99 src/display/display-page.blp:163
+#: src/display/display-page.blp:103 src/display/display-page.blp:167
 msgid "_Add to Library"
 msgstr "添加到游戏库(_A)"
 
-#: src/display/display-page.blp:109 src/display/display-page.blp:178
-#: src/display/secondary-window.blp:33 src/display/secondary-window.blp:64
+#: src/display/display-page.blp:113 src/display/display-page.blp:182
+#: src/display/secondary-window.blp:37 src/display/secondary-window.blp:68
 msgid "Restore"
 msgstr "还原"
 
-#: src/display/display-page.blp:129 src/display/display-page.blp:200
-#: src/display/secondary-window.blp:41 src/display/secondary-window.blp:72
+#: src/display/display-page.blp:133 src/display/display-page.blp:204
+#: src/display/secondary-window.blp:45 src/display/secondary-window.blp:76
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/display/display-page.blp:293 src/display/display-page.blp:340
+#: src/display/display-page.blp:297 src/display/display-page.blp:344
 msgid "_Restart"
 msgstr "重启(_R)"
 
-#: src/display/display-page.blp:299 src/display/display-page.blp:346
+#: src/display/display-page.blp:303 src/display/display-page.blp:350
 msgid "_Snapshots"
 msgstr "快照(_S)"
 
-#: src/display/display-page.blp:307 src/display/display-page.blp:354
+#: src/display/display-page.blp:311 src/display/display-page.blp:358
 #: src/display/overlay-menu/overlay-menu.blp:67
 msgid "Show Con_trols"
 msgstr "显示控制(_T)"
 
-#: src/display/display-page.blp:315 src/display/display-page.blp:362
+#: src/display/display-page.blp:319 src/display/display-page.blp:366
 msgid "_Screenshot"
 msgstr "截图(_S)"
 
-#: src/display/display-page.blp:323 src/display/display-page.blp:370
+#: src/display/display-page.blp:327 src/display/display-page.blp:374
 #: src/library/library-grid-item.blp:74
 msgid "_Properties"
 msgstr "属性(_P)"
 
-#: src/display/display-page.blp:331 src/display/display-page.blp:385
+#: src/display/display-page.blp:335 src/display/display-page.blp:389
 #: src/library/library-page.blp:285 src/properties/properties-main-page.blp:137
-#: src/standalone-window.blp:79
+#: src/standalone-window.blp:83
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.blp:378 src/library/library-page.blp:271
+#: src/display/display-page.blp:382 src/library/library-page.blp:271
 msgid "_Open Game…"
 msgstr "打开游戏(_O)…"
 
-#: src/display/display-page.blp:390 src/library/library-page.blp:290
-#: src/standalone-window.blp:84
+#: src/display/display-page.blp:394 src/library/library-page.blp:290
+#: src/standalone-window.blp:88
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.blp:395 src/library/library-page.blp:295
-#: src/standalone-window.blp:89
+#: src/display/display-page.blp:399 src/library/library-page.blp:295
+#: src/standalone-window.blp:93
 msgid "_Help"
 msgstr "帮助(_H)"
 
-#: src/display/display-page.blp:400 src/library/library-page.blp:300
-#: src/standalone-window.blp:94
+#: src/display/display-page.blp:404 src/library/library-page.blp:300
+#: src/standalone-window.blp:98
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
@@ -496,7 +496,7 @@ msgstr "选择"
 msgid "Screenshots"
 msgstr "截图"
 
-#: src/firmware/firmware-manager.vala:123
+#: src/firmware/firmware-manager.vala:121
 msgid "Not a firmware"
 msgstr "不是固件"
 
@@ -1232,7 +1232,7 @@ msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
 #: src/library/library-page.vala:29 src/library/library-page.vala:624
-#: src/application.vala:191
+#: src/application.vala:201
 msgid "All Games"
 msgstr "所有游戏"
 
@@ -2363,15 +2363,15 @@ msgstr "已安装"
 msgid "Missing"
 msgstr "缺失"
 
-#: src/preferences/preferences-firmware-page.vala:106
+#: src/preferences/preferences-firmware-page.vala:103
 msgid "Select Firmware"
 msgstr "选择固件"
 
-#: src/preferences/preferences-firmware-page.vala:129
+#: src/preferences/preferences-firmware-page.vala:126
 msgid "Replaced existing firmware"
 msgstr "替换现有固件"
 
-#: src/preferences/preferences-firmware-page.vala:132
+#: src/preferences/preferences-firmware-page.vala:129
 #, c-format
 msgid "Error installing: %s"
 msgstr "安装出错：%s"
@@ -2396,34 +2396,38 @@ msgstr "浏览…"
 msgid "Show Empty Platforms"
 msgstr "显示空平台"
 
-#: src/preferences/preferences-general-page.blp:37
+#: src/preferences/preferences-general-page.blp:36
+msgid "Always Use Dark Style"
+msgstr "总是使用暗色样式"
+
+#: src/preferences/preferences-general-page.blp:42
 #: src/properties/properties-preferences-page.blp:37
 msgid "Game"
 msgstr "游戏"
 
-#: src/preferences/preferences-general-page.blp:40
+#: src/preferences/preferences-general-page.blp:45
 msgid "Pause When Inactive"
 msgstr "不活动时暂停"
 
-#: src/preferences/preferences-general-page.blp:45
+#: src/preferences/preferences-general-page.blp:50
 #: src/properties/properties-preferences-page.blp:40
 msgid "Load State on Startup"
 msgstr "启动时加载状态"
 
-#: src/preferences/preferences-general-page.blp:50
+#: src/preferences/preferences-general-page.blp:55
 msgid "Automatic Saving"
 msgstr "自动保存"
 
-#: src/preferences/preferences-general-page.blp:51
+#: src/preferences/preferences-general-page.blp:56
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "在游戏运行时每 5 分钟建立一次快照"
 
-#: src/preferences/preferences-general-page.vala:40
+#: src/preferences/preferences-general-page.vala:42
 #: src/welcome/welcome-library-page.vala:41
 msgid "Select Library Folder"
 msgstr "选择游戏库文件夹"
 
-#: src/preferences/preferences-general-page.vala:52
+#: src/preferences/preferences-general-page.vala:54
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "选择游戏库文件夹失败：%s"
@@ -2898,28 +2902,28 @@ msgstr "显示高分榜的当前版本"
 msgid "[FILE…]"
 msgstr "[文件…]"
 
-#: src/application.vala:178 src/application.vala:268
+#: src/application.vala:188 src/application.vala:278
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "打开文件失败：%s"
 
-#: src/application.vala:210
+#: src/application.vala:220
 msgid "Open Game"
 msgstr "打开游戏"
 
-#: src/application.vala:314
+#: src/application.vala:324
 msgid "_Add Files"
 msgstr "添加文件(_A)"
 
-#: src/application.vala:401
+#: src/application.vala:411
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:402
+#: src/application.vala:412
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:409
+#: src/application.vala:419
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
@@ -2927,21 +2931,21 @@ msgstr ""
 "Dingzhong Chen <wsxy162@gmail.com>, 2020.\n"
 "lumingzh <lumingzh@qq.com>, 2022-2025."
 
-#: src/application.vala:414
+#: src/application.vala:424
 msgid "_Chat"
 msgstr "聊天(_C)"
 
-#: src/application.vala:432
+#: src/application.vala:442
 #, c-format
 msgid "%s Shader"
 msgstr "%s 着色器"
 
-#: src/application.vala:447
+#: src/application.vala:457
 #, c-format
 msgid "By %s"
 msgstr "作者 %s"
 
-#: src/application.vala:453
+#: src/application.vala:463
 msgid "LCD Color Correction Shaders"
 msgstr "LCD 色彩校正着色器"
 
@@ -2985,7 +2989,7 @@ msgctxt "shortcut window"
 msgid "Quit App"
 msgstr "退出应用"
 
-#: src/standalone-window.blp:72
+#: src/standalone-window.blp:76
 msgid "_Open Game"
 msgstr "打开游戏(_O)"
 
