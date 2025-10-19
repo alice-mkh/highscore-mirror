@@ -62,7 +62,7 @@ game-cover .empty {
   border-radius: 12px;
 }
 
-@media (not prefers-color-scheme: dark) or (prefers-contrast: more) {
+@media not (prefers-color-scheme: dark) or (prefers-contrast: more) {
   game-cover scalable-image {
     outline: 1px solid var(--border-color);
     outline-offset: -1px;
