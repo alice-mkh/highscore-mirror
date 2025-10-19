@@ -2,8 +2,8 @@
 
 public class Highscore.Application : Adw.Application {
     private bool games_loaded;
-
-    public weak MainWindow main_window;
+    private Settings settings;
+    private weak MainWindow main_window;
 
     public Application () {
         Object (
@@ -41,9 +41,19 @@ public class Highscore.Application : Adw.Application {
 
         base.startup ();
 
-        style_manager.color_scheme = PREFER_DARK;
+        settings = new Settings ("app.drey.Highscore");
+        settings.changed["always-dark"].connect (update_color_scheme);
+
+        update_color_scheme ();
 
         FeedbackdRumble.get_instance ().start.begin ();
+    }
+
+    private void update_color_scheme () {
+        if (settings.get_boolean ("always-dark"))
+            style_manager.color_scheme = FORCE_DARK;
+        else
+            style_manager.color_scheme = DEFAULT;
     }
 
     protected override int handle_local_options (VariantDict options) {

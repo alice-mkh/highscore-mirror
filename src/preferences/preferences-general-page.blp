@@ -31,6 +31,11 @@ template $HighscorePreferencesGeneralPage: $HighscorePreferencesPage {
           title: _("Show Empty Platforms");
           active: bind template.show-empty-platforms bidirectional;
         }
+
+        Adw.SwitchRow {
+          title: _("Always Use Dark Style");
+          active: bind template.always-dark bidirectional;
+        }
       }
 
       Adw.PreferencesGroup {

@@ -29,6 +29,9 @@
     <key name="autosave" type="b">
       <default>true</default>
     </key>
+    <key name="always-dark" type="b">
+      <default>false</default>
+    </key>
 
     <!-- Video -->
     <key name="console-video-filter" type="s">
