@@ -9,6 +9,7 @@ mime_types = [
   'application/x-gameboy-color-rom',
   'application/x-gamegear-rom',
   'application/x-genesis-rom',
+  'application/x-genesis-32x-rom',
   'application/x-gba-rom',
   'application/x-n64-rom',
   'application/x-neo-geo-pocket-rom',
