@@ -7,6 +7,10 @@ private class Highscore.ScalableImage : Gtk.Widget {
         notify["texture"].connect (queue_draw);
     }
 
+    static construct {
+        set_css_name ("scalable-image");
+    }
+
     protected override void snapshot (Gtk.Snapshot snapshot) {
         if (texture == null)
             return;
