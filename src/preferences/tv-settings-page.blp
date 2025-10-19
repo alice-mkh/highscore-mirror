@@ -33,7 +33,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
       }
 
       Adw.PreferencesGroup {
-        sensitive: bind template.is-rgb inverted;
+        sensitive: bind template.use-defaults inverted;
         visible: bind template.is-rgb inverted;
 
         $HighscoreSliderRow {
