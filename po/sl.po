@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-10-17 19:58+0000\n"
-"PO-Revision-Date: 2025-10-17 22:47+0200\n"
+"POT-Creation-Date: 2025-10-20 10:24+0000\n"
+"PO-Revision-Date: 2025-10-20 18:52+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -25,7 +25,7 @@ msgstr ""
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
 #: src/library/library-page.blp:114 src/main-window.blp:5
-#: src/main-window.vala:68 src/standalone-window.blp:5
+#: src/main-window.vala:77 src/standalone-window.blp:5
 msgid "Highscore"
 msgstr "Visok rezultat"
 
@@ -80,6 +80,7 @@ msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:48
+#: src/platforms/game-boy-color/game-boy-color-platform.vala:7
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
@@ -124,7 +125,7 @@ msgstr "Sega CD"
 
 #. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
 #: search-provider/platform-list.vala:21
-#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:12
+#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:8
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
@@ -135,6 +136,7 @@ msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
 #: search-provider/platform-list.vala:23
+#: src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala:7
 msgid "Neo Geo Pocket Color"
 msgstr "Neo Geo Pocket Color"
 
@@ -215,6 +217,7 @@ msgid "WonderSwan"
 msgstr "WonderSwan"
 
 #: search-provider/platform-list.vala:36
+#: src/platforms/wonderswan-color/wonderswan-color-platform.vala:7
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
@@ -242,77 +245,77 @@ msgstr "Zaslon na dotik"
 msgid "No Controller"
 msgstr "Brez krmilnika"
 
-#: src/display/display-page.blp:84 src/display/display-page.blp:148
+#: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/library/library-page.blp:5
 #: src/preferences/preferences-general-page.blp:11
 msgid "Library"
 msgstr "Knjižnica"
 
-#: src/display/display-page.blp:88 src/display/display-page.blp:152
+#: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
 #: src/library/library-page.vala:794 src/library/library-page.vala:797
 msgid "Back"
 msgstr "Nazaj"
 
-#: src/display/display-page.blp:99 src/display/display-page.blp:163
+#: src/display/display-page.blp:103 src/display/display-page.blp:167
 msgid "_Add to Library"
 msgstr "_Dodaj v knjižnico"
 
-#: src/display/display-page.blp:109 src/display/display-page.blp:178
-#: src/display/secondary-window.blp:33 src/display/secondary-window.blp:64
+#: src/display/display-page.blp:113 src/display/display-page.blp:182
+#: src/display/secondary-window.blp:37 src/display/secondary-window.blp:68
 msgid "Restore"
 msgstr "Obnovi"
 
-#: src/display/display-page.blp:129 src/display/display-page.blp:200
-#: src/display/secondary-window.blp:41 src/display/secondary-window.blp:72
+#: src/display/display-page.blp:133 src/display/display-page.blp:204
+#: src/display/secondary-window.blp:45 src/display/secondary-window.blp:76
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
-#: src/display/display-page.blp:293 src/display/display-page.blp:340
+#: src/display/display-page.blp:297 src/display/display-page.blp:344
 msgid "_Restart"
 msgstr "_Ponovno zaženi"
 
-#: src/display/display-page.blp:299 src/display/display-page.blp:346
+#: src/display/display-page.blp:303 src/display/display-page.blp:350
 msgid "_Snapshots"
 msgstr "_Zajemi zaslonske slike"
 
-#: src/display/display-page.blp:307 src/display/display-page.blp:354
+#: src/display/display-page.blp:311 src/display/display-page.blp:358
 #: src/display/overlay-menu/overlay-menu.blp:67
 msgid "Show Con_trols"
 msgstr "Pokaži kon_trolnike"
 
-#: src/display/display-page.blp:315 src/display/display-page.blp:362
+#: src/display/display-page.blp:319 src/display/display-page.blp:366
 msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
-#: src/display/display-page.blp:323 src/display/display-page.blp:370
+#: src/display/display-page.blp:327 src/display/display-page.blp:374
 #: src/library/library-grid-item.blp:74
 msgid "_Properties"
 msgstr "_Lastnosti"
 
-#: src/display/display-page.blp:331 src/display/display-page.blp:385
+#: src/display/display-page.blp:335 src/display/display-page.blp:389
 #: src/library/library-page.blp:285 src/properties/properties-main-page.blp:137
-#: src/standalone-window.blp:79
+#: src/standalone-window.blp:83
 msgid "_Preferences"
 msgstr "_Možnosti"
 
-#: src/display/display-page.blp:378 src/library/library-page.blp:271
+#: src/display/display-page.blp:382 src/library/library-page.blp:271
 msgid "_Open Game…"
 msgstr "_Odpri igro …"
 
-#: src/display/display-page.blp:390 src/library/library-page.blp:290
-#: src/standalone-window.blp:84
+#: src/display/display-page.blp:394 src/library/library-page.blp:290
+#: src/standalone-window.blp:88
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: src/display/display-page.blp:395 src/library/library-page.blp:295
-#: src/standalone-window.blp:89
+#: src/display/display-page.blp:399 src/library/library-page.blp:295
+#: src/standalone-window.blp:93
 msgid "_Help"
 msgstr "Po_moč"
 
-#: src/display/display-page.blp:400 src/library/library-page.blp:300
-#: src/standalone-window.blp:94
+#: src/display/display-page.blp:404 src/library/library-page.blp:300
+#: src/standalone-window.blp:98
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
 
@@ -494,7 +497,7 @@ msgstr "Izberi"
 msgid "Screenshots"
 msgstr "Posnetki zaslona"
 
-#: src/firmware/firmware-manager.vala:123
+#: src/firmware/firmware-manager.vala:121
 msgid "Not a firmware"
 msgstr "Ni strojno prog. oprema"
 
@@ -1230,7 +1233,7 @@ msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
 #: src/library/library-page.vala:29 src/library/library-page.vala:624
-#: src/application.vala:191
+#: src/application.vala:201
 msgid "All Games"
 msgstr "Vse igre"
 
@@ -2381,15 +2384,15 @@ msgstr "Nameščeno"
 msgid "Missing"
 msgstr "Manjkajoče"
 
-#: src/preferences/preferences-firmware-page.vala:106
+#: src/preferences/preferences-firmware-page.vala:103
 msgid "Select Firmware"
 msgstr "Izberite strojno prog. opremo"
 
-#: src/preferences/preferences-firmware-page.vala:129
+#: src/preferences/preferences-firmware-page.vala:126
 msgid "Replaced existing firmware"
 msgstr "Zamennjana vdelana programska oprema"
 
-#: src/preferences/preferences-firmware-page.vala:132
+#: src/preferences/preferences-firmware-page.vala:129
 #, c-format
 msgid "Error installing: %s"
 msgstr "Napaka pri namestitvi: %s"
@@ -2414,34 +2417,38 @@ msgstr "Prebrskaj …"
 msgid "Show Empty Platforms"
 msgstr "Pokaži prazne platforme"
 
-#: src/preferences/preferences-general-page.blp:37
+#: src/preferences/preferences-general-page.blp:36
+msgid "Always Use Dark Style"
+msgstr "Vedno uporabi temni slog"
+
+#: src/preferences/preferences-general-page.blp:42
 #: src/properties/properties-preferences-page.blp:37
 msgid "Game"
 msgstr "Igra"
 
-#: src/preferences/preferences-general-page.blp:40
+#: src/preferences/preferences-general-page.blp:45
 msgid "Pause When Inactive"
 msgstr "Premor ob neaktivnosti"
 
-#: src/preferences/preferences-general-page.blp:45
+#: src/preferences/preferences-general-page.blp:50
 #: src/properties/properties-preferences-page.blp:40
 msgid "Load State on Startup"
 msgstr "Naloži stanje ob zagonu"
 
-#: src/preferences/preferences-general-page.blp:50
+#: src/preferences/preferences-general-page.blp:55
 msgid "Automatic Saving"
 msgstr "Samodejno shranjevanje"
 
-#: src/preferences/preferences-general-page.blp:51
+#: src/preferences/preferences-general-page.blp:56
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "Naredi posnetek vsakih 5 minut, medtem ko igra poteka"
 
-#: src/preferences/preferences-general-page.vala:40
+#: src/preferences/preferences-general-page.vala:42
 #: src/welcome/welcome-library-page.vala:41
 msgid "Select Library Folder"
 msgstr "Izberite mapo knjižnice"
 
-#: src/preferences/preferences-general-page.vala:52
+#: src/preferences/preferences-general-page.vala:54
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Mapa knjižnice ni bila izbrana: %s"
@@ -2918,48 +2925,48 @@ msgstr "Pokaži trenutno različico programa Highscore"
 msgid "[FILE…]"
 msgstr "[DATOTEKA ...]"
 
-#: src/application.vala:178 src/application.vala:268
+#: src/application.vala:188 src/application.vala:278
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Odpiranje datoteke ni uspelo: %s"
 
-#: src/application.vala:210
+#: src/application.vala:220
 msgid "Open Game"
 msgstr "Odpri igro"
 
-#: src/application.vala:314
+#: src/application.vala:324
 msgid "_Add Files"
 msgstr "_Dodaj datoteke"
 
-#: src/application.vala:401
+#: src/application.vala:411
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:402
+#: src/application.vala:412
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:409
+#: src/application.vala:419
 msgid "translator-credits"
 msgstr ""
 "Matej Urbančič <mateju@src@gnome.org>\n"
 "Martin Srebotnjak <miles@filmsi.net>"
 
-#: src/application.vala:414
+#: src/application.vala:424
 msgid "_Chat"
 msgstr "_Klepetaj"
 
-#: src/application.vala:432
+#: src/application.vala:442
 #, c-format
 msgid "%s Shader"
 msgstr "Senčilnik %s"
 
-#: src/application.vala:447
+#: src/application.vala:457
 #, c-format
 msgid "By %s"
 msgstr "Avtor/ica %s"
 
-#: src/application.vala:453
+#: src/application.vala:463
 msgid "LCD Color Correction Shaders"
 msgstr "Senčilniki za popravo barv LCD"
 
@@ -3003,7 +3010,7 @@ msgctxt "shortcut window"
 msgid "Quit App"
 msgstr "Zapusti program"
 
-#: src/standalone-window.blp:72
+#: src/standalone-window.blp:76
 msgid "_Open Game"
 msgstr "_Odpri igro"
 
