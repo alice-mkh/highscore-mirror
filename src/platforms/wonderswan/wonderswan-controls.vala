@@ -97,10 +97,10 @@ public class Highscore.WonderSwan.Controls : PlatformControls {
     }
 
     private static void rotate_cb (Runner runner, uint player, bool pressed) {
-        if (runner.paused || pressed)
+        if (runner.paused || !pressed)
             return;
 
         var delegate = runner.delegate as RunnerDelegate;
-        delegate.rotated = !delegate.rotated;
+        delegate.rotate ();
     }
 }

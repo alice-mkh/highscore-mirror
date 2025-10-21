@@ -3,6 +3,8 @@
 public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
     public bool rotated { get; set; }
 
+    private uint rotate_id;
+
     private Settings settings;
 
     public RunnerDelegate (Runner runner) {
@@ -24,6 +26,17 @@ public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override async void after_load () throws Error {
         update_rotation ();
+    }
+
+    public void rotate () {
+        if (rotate_id > 0)
+            return;
+
+        rotate_id = Idle.add_once (() => {
+            rotate_id = 0;
+        });
+
+        rotated = !rotated;
     }
 
     private void update_rotation () {
