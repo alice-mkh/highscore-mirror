@@ -209,33 +209,23 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
         else
             main_orientation = HORIZONTAL;
 
-        Rsvg.Rectangle viewport = {};
-
-        minimum = 0;
-
-        if (orientation == main_orientation) {
-            viewport = { 0, 0, image_width, image_height };
-        } else {
-            viewport.x = 0;
-            viewport.y = 0;
-
-            if (for_size < 0) {
-                viewport.width = image_width;
-                viewport.height = image_height;
-            } else {
-                if (orientation == HORIZONTAL) {
-                    viewport.width = image_height * (double) for_size / image_width;
-                    viewport.height = for_size;
-                } else {
-                    viewport.width = for_size;
-                    viewport.height = image_height * (double) for_size / image_width;
-                }
-            }
-        }
+        Rsvg.Rectangle viewport = { 0, 0, image_width, image_height };
 
         var bounds = get_real_bounds (viewport);
 
-        if (natural_size >= 0)
+        if (orientation == main_orientation && for_size >= 0) {
+            if (height_for_width) {
+                bounds.height *= (double) for_size / bounds.width;
+                bounds.width = for_size;
+            } else {
+                bounds.width *= (double) for_size / bounds.height;
+                bounds.height = for_size;
+            }
+        }
+
+        minimum = 0;
+
+        if (orientation != main_orientation && natural_size >= 0)
             natural = natural_size;
         else if (orientation == HORIZONTAL)
             natural = (int) Math.ceil (bounds.width);
@@ -702,3 +692,4 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
         queue_draw ();
     }
 }
+
