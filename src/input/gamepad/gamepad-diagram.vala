@@ -692,4 +692,3 @@ public class Highscore.GamepadDiagram : Gtk.Widget {
         queue_draw ();
     }
 }
-
