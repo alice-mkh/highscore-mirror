@@ -395,8 +395,12 @@ public class Highscore.Runner : Object {
         input_handler.stop_rumble ();
 
         yield delegate.before_reset (hard);
+
         yield proxy.reset (hard);
+        region = yield proxy.get_region ();
+
         yield delegate.after_reset (hard);
+
     }
 
     public async void pause () throws Error requires (running) {
@@ -452,6 +456,7 @@ public class Highscore.Runner : Object {
 
             var savestate_path = snapshot.get_savestate_path ();
             yield proxy.load_state (savestate_path);
+            region = yield proxy.get_region ();
 
             yield delegate.after_load_state (snapshot.platform_metadata);
         } finally {
