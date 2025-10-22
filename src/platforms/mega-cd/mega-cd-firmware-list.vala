@@ -6,10 +6,11 @@ public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
         platform = MEGA_CD;
 
         var us_firmware = new Firmware (
-            Hs.MegaCdFirmware.NORTH_AMERICA, "us", _("Sega CD BIOS (US)")
+            Hs.MegaCdFirmware.NORTH_AMERICA,
+            "us",
+            _("Sega CD BIOS (US)"),
+            "bios_CD_U.bin"
         );
-
-        us_firmware.filename = "bios_CD_U.bin";
 
         // Sega CD (v1.00)
         us_firmware.add_version (
@@ -84,10 +85,11 @@ public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
         add_firmware (us_firmware);
 
         var jp_firmware = new Firmware (
-            Hs.MegaCdFirmware.JAPAN, "jp", _("Mega-CD BIOS (Japan)")
+            Hs.MegaCdFirmware.JAPAN,
+            "jp",
+            _("Mega-CD BIOS (Japan)"),
+            "bios_CD_J.bin"
         );
-
-        jp_firmware.filename = "bios_CD_J.bin";
 
         // Mega-CD (v1.00g) (Japan)
         jp_firmware.add_version (
@@ -169,10 +171,11 @@ public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
         add_firmware (jp_firmware);
 
         var eu_firmware = new Firmware (
-            Hs.MegaCdFirmware.EUROPE, "eu", _("Mega-CD BIOS (Europe)")
+            Hs.MegaCdFirmware.EUROPE,
+            "eu",
+            _("Mega-CD BIOS (Europe)"),
+            "bios_CD_E.bin"
         );
-
-        eu_firmware.filename = "bios_CD_E.bin";
 
         // Mega-CD (v1.00) (Europe)
         eu_firmware.add_version (

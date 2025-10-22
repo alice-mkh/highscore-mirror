@@ -6,10 +6,11 @@ public class Highscore.Fds.FirmwareList : Highscore.FirmwareList {
         platform = FAMICOM_DISK_SYSTEM;
 
         var firmware = new Firmware (
-            Hs.FdsFirmware.BIOS, "fds", _("Famicom Disk System BIOS")
+            Hs.FdsFirmware.BIOS,
+            "fds",
+            _("Famicom Disk System BIOS"),
+            "disksys.rom"
         );
-
-        firmware.filename = "disksys.rom";
 
         firmware.add_version (
             "fds",

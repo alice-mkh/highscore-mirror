@@ -6,10 +6,11 @@ public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
         platform = SEGA_SATURN;
 
         var jp_firmware = new Firmware (
-            Hs.SegaSaturnFirmware.JAPAN, "jp", _("Sega Saturn BIOS (Japan)")
+            Hs.SegaSaturnFirmware.JAPAN,
+            "jp",
+            _("Sega Saturn BIOS (Japan)"),
+            "saturn_bios_jp.bin"
         );
-
-        jp_firmware.filename = "saturn_bios_jp.bin";
 
         // Japanese BIOS v1.0
         jp_firmware.add_version (
@@ -33,10 +34,11 @@ public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
         add_firmware (jp_firmware);
 
         var us_eu_firmware = new Firmware (
-            Hs.SegaSaturnFirmware.OVERSEAS, "us-eu", _("Sega Saturn BIOS (US, Europe)")
+            Hs.SegaSaturnFirmware.OVERSEAS,
+            "us-eu",
+            _("Sega Saturn BIOS (US, Europe)"),
+            "saturn_bios_us_eu.bin"
         );
-
-        us_eu_firmware.filename = "saturn_bios_us_eu.bin";
 
         // North America / Europe BIOS v1.0
         us_eu_firmware.add_version (

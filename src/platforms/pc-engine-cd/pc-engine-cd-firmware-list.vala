@@ -6,10 +6,11 @@ public class Highscore.PcEngineCd.FirmwareList : Highscore.FirmwareList {
         platform = PC_ENGINE_CD;
 
         var firmware = new Firmware (
-            Hs.PcEngineCdFirmware.SYSTEM_CARD_3_0, "syscard3", _("System Card 3.0 ROM")
+            Hs.PcEngineCdFirmware.SYSTEM_CARD_3_0,
+            "syscard3",
+            _("System Card 3.0 ROM"),
+            "syscard3.pce"
         );
-
-        firmware.filename = "syscard3.pce";
 
         // Without header
         firmware.add_version (

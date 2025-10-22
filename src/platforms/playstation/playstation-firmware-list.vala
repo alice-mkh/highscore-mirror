@@ -6,10 +6,11 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
         platform = PLAYSTATION;
 
         var jp_firmware = new Firmware (
-            Hs.PlayStationFirmware.JAPAN, "jp", _("PlayStation BIOS (Japan)")
+            Hs.PlayStationFirmware.JAPAN,
+            "jp",
+            _("PlayStation BIOS (Japan)"),
+            "psx_bios_jp.bin"
         );
-
-        jp_firmware.filename = "psx_bios_jp.bin";
 
         // BIOS v1.0 (Japan)
         jp_firmware.add_version (
@@ -63,10 +64,11 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
         add_firmware (jp_firmware);
 
         var us_firmware = new Firmware (
-            Hs.PlayStationFirmware.NORTH_AMERICA, "us", _("PlayStation BIOS (North America)")
+            Hs.PlayStationFirmware.NORTH_AMERICA,
+            "us",
+            _("PlayStation BIOS (North America)"),
+            "psx_bios_us.bin"
         );
-
-        us_firmware.filename = "psx_bios_us.bin";
 
         // BIOS v2.2 (North America)
         us_firmware.add_version (
@@ -114,10 +116,11 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
         add_firmware (us_firmware);
 
         var eu_firmware = new Firmware (
-            Hs.PlayStationFirmware.EUROPE, "eu", _("PlayStation BIOS (Europe)")
+            Hs.PlayStationFirmware.EUROPE,
+            "eu",
+            _("PlayStation BIOS (Europe)"),
+            "psx_bios_eu.bin"
         );
-
-        eu_firmware.filename = "psx_bios_eu.bin";
 
         // BIOS v2.0 (Europe)
         eu_firmware.add_version (

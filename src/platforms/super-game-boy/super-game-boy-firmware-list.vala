@@ -6,10 +6,11 @@ public class Highscore.SuperGameBoy.FirmwareList : Highscore.FirmwareList {
         platform = SUPER_GAME_BOY;
 
         var sgb_firmware = new Firmware (
-            Hs.SuperGameBoyFirmware.SGB_ROM, "sgb", _("Super Game Boy ROM")
+            Hs.SuperGameBoyFirmware.SGB_ROM,
+            "sgb",
+            _("Super Game Boy ROM"),
+            "sgb.sfc"
         );
-
-        sgb_firmware.filename = "sgb.sfc";
 
         // Super Game Boy (Japan)
         sgb_firmware.add_version (
@@ -39,10 +40,11 @@ public class Highscore.SuperGameBoy.FirmwareList : Highscore.FirmwareList {
         add_firmware (sgb_firmware);
 
         var sgb2_firmware = new Firmware (
-            Hs.SuperGameBoyFirmware.SGB2_ROM, "sgb2", _("Super Game Boy 2 ROM")
+            Hs.SuperGameBoyFirmware.SGB2_ROM,
+            "sgb2",
+            _("Super Game Boy 2 ROM"),
+            "sgb2.sfc"
         );
-
-        sgb2_firmware.filename = "sgb2.sfc";
 
         // Super Game Boy 2 (Japan).sfc
         sgb2_firmware.add_version (
