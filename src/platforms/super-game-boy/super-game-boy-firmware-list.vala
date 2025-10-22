@@ -9,7 +9,8 @@ public class Highscore.SuperGameBoy.FirmwareList : Highscore.FirmwareList {
             Hs.SuperGameBoyFirmware.SGB_ROM,
             "sgb",
             _("Super Game Boy ROM"),
-            "sgb.sfc"
+            "sgb.sfc",
+            OPTIONAL
         );
 
         // Super Game Boy (Japan)
@@ -43,7 +44,8 @@ public class Highscore.SuperGameBoy.FirmwareList : Highscore.FirmwareList {
             Hs.SuperGameBoyFirmware.SGB2_ROM,
             "sgb2",
             _("Super Game Boy 2 ROM"),
-            "sgb2.sfc"
+            "sgb2.sfc",
+            OPTIONAL
         );
 
         // Super Game Boy 2 (Japan).sfc
