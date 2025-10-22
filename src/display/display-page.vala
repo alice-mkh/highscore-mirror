@@ -69,6 +69,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     private string? last_controller_type;
     private Firmware[]? missing_firmware;
+    private bool was_restarting;
 
     public DisplayPage (Game game, bool standalone) {
         Object (game: game, standalone: standalone);
@@ -315,6 +316,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         var platform = game.get_effective_platform ();
         var core = CoreRegister.get_instance ().get_core_for_platform (platform);
+
+        was_restarting = true;
 
         if (platform.platform != runner.platform.platform || core != runner.core) {
             yield switch_core (core, platform, null);
@@ -583,6 +586,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 _("Unable to run the game"),
                 _("Failed to start the game: %s").printf (e.message)
             );
+
+            was_restarting = false;
         }
 
         set_page ("error");
@@ -599,14 +604,18 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     public async void start_game () {
+        var game_settings = new GameSettings (game);
+        bool load_state = game_settings.load_state_on_startup;
+
+        yield start_game_full (load_state);
+    }
+
+    public async void start_game_full (bool load_state) {
         try {
             Library.get_instance ().update_last_played (game);
         } catch (Error e) {
             critical ("Failed to update last played: %s", e.message);
         }
-
-        var game_settings = new GameSettings (game);
-        bool load_state = game_settings.load_state_on_startup;
 
         if (snapshot_manager == null) {
             snapshot_manager = new SnapshotManager (game);
@@ -1180,8 +1189,13 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
 
             set_page ("game");
-            start_game.begin ();
 
+            if (was_restarting)
+                start_game_full.begin (true);
+            else
+                start_game.begin ();
+
+            was_restarting = false;
             missing_firmware = null;
         });
     }
