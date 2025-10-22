@@ -649,7 +649,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         runner = null;
         view.runner = null;
-        snapshot_manager = null;
 
         if (initial_snapshot == null)
             view.clear ();
@@ -704,7 +703,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             view.runner = null;
             this.runner = null;
-            snapshot_manager = null;
 
             if (error == null)
                 return;
