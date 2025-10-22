@@ -21,30 +21,28 @@ bool useLinearFilter() {
 }
 
 vec4 hs_main() {
+  if (SignalType == SIGNAL_RGB)
+    return getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord);
+
   vec3 yuv;
 
-  if (SignalType != SIGNAL_RGB && useLinearFilter())
+  if (useLinearFilter())
     yuv = texture(u_passOutputYUV, v_texCoord).xyz;
   else
     yuv = getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
 
-  if (SignalType == SIGNAL_RGB)
-    return vec4(yuv, 0.0);
-
-  vec4 colorburst = texture(u_passOutputColorburst, originalTexCoord);
-  vec2 encodeChromaMod = colorburst.xy;
-  vec2 decodeChromaMod = colorburst.zw;
+  vec2 colorburst = texture(u_passOutputColorburst, originalTexCoord).xy;
 
   if (SignalType == SIGNAL_COMPOSITE) {
-    float signal = dot(yuv, vec3(1.0, encodeChromaMod));
+    float signal = dot(yuv, vec3(1.0, colorburst));
 
-    return vec4(signal, signal * decodeChromaMod * 2.0, 0.0);
+    return vec4(signal, 0.0, 0.0, 0.0);
   }
 
   if (SignalType == SIGNAL_SVIDEO) {
     float luma = yuv.x;
-    float chroma = dot(yuv.yz, encodeChromaMod);
+    float chroma = dot(yuv.yz, colorburst);
 
-    return vec4(luma, chroma * decodeChromaMod * 2.0, 0.0);
+    return vec4(luma, chroma, 0.0, 0.0);
   }
 }

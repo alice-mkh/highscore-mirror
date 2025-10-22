@@ -9,7 +9,7 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/
 Overscan=keep
 Grayscale=false
 Deinterlace=false
-Passes=9
+Passes=10
 
 # NTSC uniforms
 Uniform Padding=1.0
@@ -106,38 +106,44 @@ Fragment=ntsc/encode.fs
 [Pass 4]
 Width=100%
 Height=100%
-Filter=nearest
 Format=rgba16f
-Vertex=ntsc/decode-chroma.vs
-Fragment=ntsc/decode-chroma.fs
+Fragment=ntsc/separate.fs
 
 [Pass 5]
 Width=100%
 Height=100%
 Filter=nearest
 Format=rgba16f
-Fragment=ntsc/filter.fs
+Vertex=ntsc/decode-chroma.vs
+Fragment=ntsc/decode-chroma.fs
 
 [Pass 6]
+Width=100%
+Height=100%
+Filter=nearest
+Format=rgba16f
+Fragment=ntsc/filter.fs
+
+[Pass 7]
 Width=100%
 Height=100%
 Format=rgba16f
 Vertex=ntsc/decode-luma.vs
 Fragment=ntsc/decode-luma.fs
 
-[Pass 7]
+[Pass 8]
 Name=Finalize
 Height=100%
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
 Uniform Quilez=false
 
-[Pass 8]
+[Pass 9]
 Width=100%
 Height=100%
 Filter=nearest
 Fragment=../shared/blank-overscan/blank-overscan.fs
 
-[Pass 9]
+[Pass 10]
 Vertex=crt-cyclon/crt-cyclon.vs
 Fragment=crt-cyclon/crt-cyclon.fs
