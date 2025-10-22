@@ -268,6 +268,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             critical ("Failed to save state: %s", e.message);
             view.runner = null;
             runner = null;
+            snapshot_manager = null;
         }
     }
 
@@ -288,12 +289,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             yield runner.stop ();
             view.runner = null;
             runner = null;
+            snapshot_manager = null;
             update_secondary_window ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
             critical ("Failed to save state and close: %s", e.message);
             view.runner = null;
             runner = null;
+            snapshot_manager = null;
         }
     }
 
@@ -596,6 +599,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         }
         view.runner = null;
         this.runner = null;
+        snapshot_manager = null;
         update_secondary_window ();
     }
 
@@ -650,6 +654,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         runner = null;
         view.runner = null;
+        snapshot_manager = null;
 
         if (initial_snapshot == null)
             view.clear ();
@@ -704,6 +709,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             view.runner = null;
             this.runner = null;
+            snapshot_manager = null;
 
             if (error == null)
                 return;
