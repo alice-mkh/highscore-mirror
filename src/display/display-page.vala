@@ -68,6 +68,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private uint show_controller_notification_id;
 
     private string? last_controller_type;
+    private Firmware[]? missing_firmware;
 
     public DisplayPage (Game game, bool standalone) {
         Object (game: game, standalone: standalone);
@@ -476,15 +477,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         install_action ("game.install-firmware", null, widget => {
             var self = widget as DisplayPage;
 
-            var dialog = new PreferencesDialog ();
-            dialog.show_page ("firmware");
-            dialog.present (self);
-            dialog.closed.connect (() => {
-                if (dialog.firmware_installed) {
-                    self.set_page ("game");
-                    self.start_game.begin ();
-                }
-            });
+            self.install_firmware_and_start ();
         });
 
         install_action ("game.install-extension", "s", (widget, action_name, param) => {
@@ -574,6 +567,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 var joined = string.joinv (", ", names);
                 description = _("Install the following firmware to run the game: %s").printf (joined);
             }
+
+            missing_firmware = firmware;
 
             error_page.show_error (
                 _("Missing Firmware"),
@@ -1171,5 +1166,25 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 e.message
             ));
         }
+    }
+
+    private void install_firmware_and_start () {
+        var dialog = new PreferencesDialog ();
+        dialog.show_page ("firmware");
+        dialog.present (this);
+        dialog.closed.connect (() => {
+            try {
+                foreach (var f in missing_firmware)
+                    f.check ();
+            } catch (Error e) {
+                // Firmware is still missing
+                return;
+            }
+
+            set_page ("game");
+            start_game.begin ();
+
+            missing_firmware = null;
+        });
     }
 }

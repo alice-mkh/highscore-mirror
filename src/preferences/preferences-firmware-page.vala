@@ -50,8 +50,6 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
     [GtkChild]
     private unowned Adw.PreferencesPage contents;
 
-    public bool firmware_installed { get; private set; }
-
     private HashTable<Firmware, PreferencesFirmwareRow> rows;
 
     construct {

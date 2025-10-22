@@ -8,14 +8,8 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
     private unowned Adw.NavigationSplitView split_view;
     [GtkChild]
     private unowned Adw.ViewStack stack;
-    [GtkChild]
-    private unowned PreferencesFirmwarePage firmware_page;
 
     private PreferencesPage? last_page;
-
-    public bool firmware_installed {
-        get { return firmware_page.firmware_installed; }
-    }
 
     public void show_page (string name) {
         stack.visible_child_name = name;
