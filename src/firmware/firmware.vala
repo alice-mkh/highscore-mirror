@@ -21,17 +21,30 @@ public class Highscore.Firmware : Object {
         }
     }
 
+    [Flags]
+    public enum FirmwareFlags {
+        NONE = 0,
+        OPTIONAL,
+    }
+
     public uint id { get; construct; }
     public string nick { get; construct; }
     public string name { get; construct; }
     public string filename { get; construct; }
+    public FirmwareFlags flags { get; construct; }
 
     private Version[] versions;
 
     public signal void changed ();
 
-    public Firmware (uint id, string nick, string name, string filename) {
-        Object (id: id, nick: nick, name: name, filename: filename);
+    public Firmware (
+        uint id,
+        string nick,
+        string name,
+        string filename,
+        FirmwareFlags flags = NONE
+    ) {
+        Object (id: id, nick: nick, name: name, filename: filename, flags: flags);
 
         versions = {};
     }

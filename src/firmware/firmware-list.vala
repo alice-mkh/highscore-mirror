@@ -29,9 +29,13 @@ public abstract class Highscore.FirmwareList : Object {
         firmware.changed.connect (() => changed (firmware));
     }
 
-    public void check () throws Error {
-        foreach (var f in firmware)
+    public void check (bool include_optional) throws Error {
+        foreach (var f in firmware) {
+            if (OPTIONAL in f.flags && !include_optional)
+                continue;
+
             f.check ();
+        }
     }
 
     public bool matches (string? md5, string? sha512) {

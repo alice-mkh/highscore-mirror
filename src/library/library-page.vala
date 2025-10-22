@@ -109,7 +109,7 @@ private class Highscore.LibrarySidebarRow : Gtk.ListBoxRow {
     private void update_firmware_icon () {
         try {
             foreach (var list in firmware_lists)
-                list.check ();
+                list.check (false);
             firmware_button.visible = false;
             tooltip_text = null;
         } catch (Error e) {
