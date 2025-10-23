@@ -108,18 +108,6 @@ vec3 inv_gamma(vec3 col, vec3 power) {
   return col;
 }
 
-// standard 6500k
-mat3 PAL = mat3(
-1.0740  ,   -0.0574 ,   -0.0119 ,
-0.0384  ,   0.9699  ,   -0.0059 ,
--0.0079 ,   0.0204  ,   0.9884  );
-
-// standard 6500k
-mat3 NTSC = mat3(
-0.9318  ,   0.0412  ,   0.0217  ,
-0.0135  ,   0.9711  ,   0.0148  ,
-0.0055  ,   -0.0143 ,   1.0085  );
-
 vec3 slot(vec2 pos) {
   float h = fract(pos.x/SlotMaskWidth);
   float v = fract(pos.y);
@@ -178,15 +166,6 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
 
   // Color Spaces
   res *= res;
-  if (u_region != REGION_UNKNOWN) {
-    res *= (u_region == REGION_PAL) ? PAL : NTSC;
-
-    // Apply CRT-like luminances
-    res /= vec3(0.24,0.69,0.07);
-    res *= vec3(0.29,0.6,0.11);
-    res = clamp(res,0.0,1.0);
-  }
-
   res = mix(vec3(0.0), res, vec3(bounds));
 
   float s = fract(bpos.y*u_originalSize.y-0.5);
