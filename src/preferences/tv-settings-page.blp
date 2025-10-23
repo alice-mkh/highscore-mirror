@@ -41,6 +41,9 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
           show-mark: true;
           mark: 1;
 
+          start-drag => $start_drag_cb();
+          stop-drag => $stop_drag_cb();
+
           adjustment: Adjustment {
             lower: 0;
             upper: 2;
@@ -53,6 +56,9 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
           title: _("Contrast");
           show-mark: true;
           mark: 1;
+
+          start-drag => $start_drag_cb();
+          stop-drag => $stop_drag_cb();
 
           adjustment: Adjustment {
             lower: 0;
@@ -67,6 +73,9 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
           show-mark: true;
           mark: 1;
 
+          start-drag => $start_drag_cb();
+          stop-drag => $stop_drag_cb();
+
           adjustment: Adjustment {
             lower: 0;
             upper: 2;
@@ -79,6 +88,9 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
           title: _("Color");
           show-mark: true;
           mark: 1;
+
+          start-drag => $start_drag_cb();
+          stop-drag => $stop_drag_cb();
 
           adjustment: Adjustment {
             lower: 0;
@@ -93,6 +105,9 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
           subtitle: _("Only applies to NTSC games");
           show-mark: true;
           mark: 0;
+
+          start-drag => $start_drag_cb();
+          stop-drag => $stop_drag_cb();
 
           adjustment: Adjustment {
             lower: -30;

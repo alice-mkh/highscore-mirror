@@ -44,4 +44,18 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     private string get_signal_name (TVSignal s) {
         return s.get_display_name ();
     }
+
+    [GtkCallback]
+    private void start_drag_cb (Gtk.Widget slider) {
+        var dialog = get_ancestor (typeof (PreviewDialog)) as PreviewDialog;
+
+        dialog.start_preview (slider);
+    }
+
+    [GtkCallback]
+    private void stop_drag_cb () {
+        var dialog = get_ancestor (typeof (PreviewDialog)) as PreviewDialog;
+
+        dialog.stop_preview ();
+    }
 }

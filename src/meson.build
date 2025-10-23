@@ -423,6 +423,7 @@ highscore_sources = [
   'widgets/icon-label.vala',
   'widgets/mask-bin.vala',
   'widgets/media-switcher.vala',
+  'widgets/preview-dialog.vala',
   'widgets/progress-dialog.vala',
   'widgets/reset-switch-row.vala',
   'widgets/scalable-image.vala',
