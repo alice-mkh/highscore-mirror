@@ -316,7 +316,10 @@ highscore_sources = [
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 
-  'preferences/color-correction-preference.vala',
+  'preferences/video/color-correction-preference.vala',
+  'preferences/video/preferences-video-page.vala',
+  'preferences/video/tv-settings-page.vala',
+
   'preferences/platform-performance-group.vala',
   'preferences/preferences-backup-restore-page.vala',
   'preferences/preferences-controller-row.vala',
@@ -328,8 +331,6 @@ highscore_sources = [
   'preferences/preferences-page.vala',
   'preferences/preferences-performance-page.vala',
   'preferences/preferences-sidebar.vala',
-  'preferences/preferences-video-page.vala',
-  'preferences/tv-settings-page.vala',
 
   'properties/platform-properties.vala',
   'properties/properties-dialog.vala',

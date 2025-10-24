@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-video-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/video/preferences-video-page.ui")]
 public class Highscore.PreferencesVideoPage : PreferencesPage {
     public string console_video_filter { get; set; }
     public bool crop_overscan { get; set; }

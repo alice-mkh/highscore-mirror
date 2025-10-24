@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/app/drey/Highscore/preferences/tv-settings-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/video/tv-settings-page.ui")]
 public class Highscore.TVSettingsPage : Adw.NavigationPage {
     public Settings settings { get; construct; }
     public bool show_use_default { get; construct; }
