@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-performance-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/performance/preferences-performance-page.ui")]
 public class Highscore.PreferencesPerformancePage : PreferencesPage {
     [GtkChild]
     private unowned Adw.PreferencesPage contents;

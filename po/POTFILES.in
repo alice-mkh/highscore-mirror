@@ -139,6 +139,7 @@ src/platforms/wonderswan/wonderswan-controls.vala
 src/platforms/wonderswan/wonderswan-orientation-button.vala
 src/platforms/wonderswan/wonderswan-platform.vala
 src/platforms/wonderswan-color/wonderswan-color-platform.vala
+src/preferences/performance/preferences-performance-page.blp
 src/preferences/video/preferences-video-page.blp
 src/preferences/video/preferences-video-page.vala
 src/preferences/video/tv-settings-page.blp
@@ -153,7 +154,6 @@ src/preferences/preferences-general-page.blp
 src/preferences/preferences-general-page.vala
 src/preferences/preferences-input-page.blp
 src/preferences/preferences-input-page.vala
-src/preferences/preferences-performance-page.blp
 src/properties/properties-dialog.blp
 src/properties/properties-main-page.blp
 src/properties/properties-main-page.vala
