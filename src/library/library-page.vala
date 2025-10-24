@@ -690,6 +690,18 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         search_filter.search = search_entry.text;
     }
 
+    [GtkCallback]
+    private void search_activated_cb () {
+        if (search_entry.text == null || search_entry.text == "")
+            return;
+
+        if (selection.get_n_items () == 0)
+            return;
+
+        selection.set_selected (0);
+        grid_view.grab_focus ();
+    }
+
     private void update_visibility () {
         if (model == null)
             return;
