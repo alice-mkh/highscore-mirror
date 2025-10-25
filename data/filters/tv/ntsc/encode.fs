@@ -26,7 +26,7 @@ vec4 hs_main() {
 
   vec3 yuv;
 
-  if (useLinearFilter())
+  if (useLinearFilter() && SignalType == SIGNAL_COMPOSITE)
     yuv = texture(u_passOutputYUV, v_texCoord).xyz;
   else
     yuv = getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
