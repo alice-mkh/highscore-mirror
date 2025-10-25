@@ -36,7 +36,6 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         sensitive: bind template.use-defaults inverted;
 
         $HighscoreSliderRow {
-          visible: bind template.is-rgb inverted;
           title: _("Brightness");
           show-mark: true;
           mark: 1;
@@ -50,7 +49,6 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         }
 
         $HighscoreSliderRow {
-          visible: bind template.is-rgb inverted;
           title: _("Contrast");
           show-mark: true;
           mark: 1;
