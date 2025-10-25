@@ -142,6 +142,7 @@ src/platforms/wonderswan-color/wonderswan-color-platform.vala
 src/preferences/input/preferences-controller-row.vala
 src/preferences/input/preferences-input-page.blp
 src/preferences/input/preferences-input-page.vala
+src/preferences/input/preferences-gamepad-page.blp
 src/preferences/performance/preferences-performance-page.blp
 src/preferences/video/preferences-video-page.blp
 src/preferences/video/preferences-video-page.vala
@@ -151,7 +152,6 @@ src/preferences/preferences-backup-restore-page.vala
 src/preferences/preferences-dialog.blp
 src/preferences/preferences-firmware-page.blp
 src/preferences/preferences-firmware-page.vala
-src/preferences/preferences-gamepad-page.blp
 src/preferences/preferences-general-page.blp
 src/preferences/preferences-general-page.vala
 src/properties/properties-dialog.blp
