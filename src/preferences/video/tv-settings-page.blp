@@ -34,9 +34,9 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
 
       Adw.PreferencesGroup {
         sensitive: bind template.use-defaults inverted;
-        visible: bind template.is-rgb inverted;
 
         $HighscoreSliderRow {
+          visible: bind template.is-rgb inverted;
           title: _("Brightness");
           show-mark: true;
           mark: 1;
@@ -50,6 +50,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         }
 
         $HighscoreSliderRow {
+          visible: bind template.is-rgb inverted;
           title: _("Contrast");
           show-mark: true;
           mark: 1;
@@ -76,6 +77,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         }
 
         $HighscoreSliderRow {
+          visible: bind template.is-rgb inverted;
           title: _("Color");
           show-mark: true;
           mark: 1;
@@ -89,6 +91,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         }
 
         $HighscoreSliderRow {
+          visible: bind template.is-rgb inverted;
           title: _("Tint");
           subtitle: _("Only applies to NTSC games");
           show-mark: true;
@@ -99,26 +102,6 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
             upper: 30;
             step-increment: 3;
             value: bind template.tint bidirectional;
-          };
-        }
-      }
-
-      Adw.PreferencesGroup {
-        visible: bind template.is-rgb;
-
-        Adw.PreferencesRow {
-          height-request: 54;
-          activatable: false;
-
-          child: Label {
-            label: _("Unavailable when using RGB");
-            justify: center;
-            wrap: true;
-            wrap-mode: word_char;
-
-            styles [
-              "dimmed",
-            ]
           };
         }
       }
