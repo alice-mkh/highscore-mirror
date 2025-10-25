@@ -23,7 +23,6 @@ Uniform ScanMaskBrightnessDep=0.3
 Uniform PotatoBoost=false
 Uniform TVAspectRatio=1.333333333
 Uniform BlendStrength=0.5
-Uniform ExternalGamma=false
 
 [Pass 1]
 Vertex=crt-cyclon.vs
