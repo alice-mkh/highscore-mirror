@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-gamepad-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/input/preferences-gamepad-page.ui")]
 private class Highscore.PreferencesGamepadPage : Adw.NavigationPage {
     public signal void push_page (Adw.NavigationPage page);
 

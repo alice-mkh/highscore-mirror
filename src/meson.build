@@ -316,6 +316,10 @@ highscore_sources = [
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 
+  'preferences/input/preferences-controller-row.vala',
+  'preferences/input/preferences-gamepad-page.vala',
+  'preferences/input/preferences-input-page.vala',
+
   'preferences/performance/platform-performance-group.vala',
   'preferences/performance/preferences-performance-page.vala',
 
@@ -324,12 +328,9 @@ highscore_sources = [
   'preferences/video/tv-settings-page.vala',
 
   'preferences/preferences-backup-restore-page.vala',
-  'preferences/preferences-controller-row.vala',
   'preferences/preferences-dialog.vala',
   'preferences/preferences-firmware-page.vala',
-  'preferences/preferences-gamepad-page.vala',
   'preferences/preferences-general-page.vala',
-  'preferences/preferences-input-page.vala',
   'preferences/preferences-page.vala',
   'preferences/preferences-sidebar.vala',
 
@@ -486,6 +487,9 @@ highscore_blueprints = [
   'platforms/virtual-boy/virtual-boy-overlay-menu.blp',
   'platforms/virtual-boy/virtual-boy-stereo-switcher.blp',
 
+  'preferences/input/preferences-gamepad-page.blp',
+  'preferences/input/preferences-input-page.blp',
+
   'preferences/performance/preferences-performance-page.blp',
 
   'preferences/video/preferences-video-page.blp',
@@ -494,9 +498,7 @@ highscore_blueprints = [
   'preferences/preferences-backup-restore-page.blp',
   'preferences/preferences-dialog.blp',
   'preferences/preferences-firmware-page.blp',
-  'preferences/preferences-gamepad-page.blp',
   'preferences/preferences-general-page.blp',
-  'preferences/preferences-input-page.blp',
 
   'properties/properties-dialog.blp',
   'properties/properties-main-page.blp',

@@ -232,6 +232,9 @@
     <file>platforms/wonderswan/wonderswan.glsl</file>
     <file>platforms/wonderswan-color/wonderswan-color.glsl</file>
 
+    <file preprocess="xml-stripblanks">preferences/input/preferences-gamepad-page.ui</file>
+    <file preprocess="xml-stripblanks">preferences/input/preferences-input-page.ui</file>
+
     <file preprocess="xml-stripblanks">preferences/performance/preferences-performance-page.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/video/preferences-video-page.ui</file>
@@ -240,9 +243,7 @@
     <file preprocess="xml-stripblanks">preferences/preferences-dialog.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-backup-restore-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-firmware-page.ui</file>
-    <file preprocess="xml-stripblanks">preferences/preferences-gamepad-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-general-page.ui</file>
-    <file preprocess="xml-stripblanks">preferences/preferences-input-page.ui</file>
     <file>preferences/preferences.css</file>
 
     <file>runner/screen/platform-default.glsl</file>
