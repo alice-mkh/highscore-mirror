@@ -44,7 +44,6 @@ uniform float ScanMaskBrightnessDep; // 0.2, goes between 0.0 and 0.333
 
 uniform bool PotatoBoost;            // Simple gamma, adjust mask, default: false
 
-uniform bool ExternalGamma;
 uniform float BlendStrength;
 
 in vec2 letterboxingScale;
@@ -166,8 +165,7 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   float l = dot(vec3(ScanMaskBrightnessDep),res);
 
   // Color Spaces
-  if (!ExternalGamma)
-    res *= res;
+  res *= res;
   res = mix(vec3(0.0), res, vec3(bounds));
 
   float s = fract(bpos.y*u_originalSize.y-0.5);
