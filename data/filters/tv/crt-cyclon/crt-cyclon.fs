@@ -147,11 +147,15 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   vec2 ps = u_originalSize.zw;
   vec2 dx = vec2(ps.x,0.0);
 
-  // Quilez
-  vec2 ogl2 = pos*u_originalSize.xy;
-  vec2 i = floor(pos*u_originalSize.xy) + 0.5;
-  float f = ogl2.y - i.y;
-  pos.y = (i.y + 4.0*f*f*f)*ps.y; // smooth
+  bool has_scanlines = u_originalSize.y < 300.0 || u_interlaced;
+
+  if (has_scanlines) {
+    // Quilez
+    vec2 ogl2 = pos*u_originalSize.xy;
+    vec2 i = floor(pos*u_originalSize.xy) + 0.5;
+    float f = ogl2.y - i.y;
+    pos.y = (i.y + 4.0*f*f*f)*ps.y; // smooth
+  }
 
   vec3 res = texture(u_source,pos).rgb;
 
@@ -169,10 +173,16 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   res = mix(vec3(0.0), res, vec3(bounds));
 
   float s = fract(bpos.y*u_originalSize.y-0.5);
-  // Calculate CRT-Geom scanlines weight and apply
-  float weight  = scanlineWeights(s, res, x);
-  float weight2 = scanlineWeights(1.0-s, res, x);
-  res *= weight + weight2;
+
+  if (has_scanlines) {
+    // Calculate CRT-Geom scanlines weight and apply
+    float weight  = scanlineWeights(s, res, x);
+    float weight2 = scanlineWeights(1.0-s, res, x);
+    res *= weight + weight2;
+  } else {
+    // Darken the image a bit, so that it's consistent with interlaced video
+    res *= 2.0 / 3.0;
+  }
 
   return vec4(res, l);
 }
