@@ -137,6 +137,7 @@ public class Highscore.GamepadTypePage : Adw.NavigationPage {
 
         flowbox.select_child (child);
         child.grab_focus ();
+        child.activate ();
     }
 
     [GtkCallback]
