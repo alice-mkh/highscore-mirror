@@ -700,6 +700,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         selection.set_selected (0);
         grid_view.grab_focus ();
+        grid_activate_cb (0);
     }
 
     private void update_visibility () {
