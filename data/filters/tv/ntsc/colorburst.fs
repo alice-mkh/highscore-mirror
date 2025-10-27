@@ -16,9 +16,14 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
   float phase = float(u_colorburstPhase);
   float line = pix_no.y;
 
+  // Prevent rounding errors
+  line *= 1.0001;
+
   // Restart line count for the bottom half when interlaced
   if (u_interlaced && uv.y > 0.5)
     line -= u_originalSize.y * 0.5;
+  else if (!u_interlaced && u_originalSize.y > 300.0)
+    line /= 2.0;
 
   line = floor(line + 0.25);
 
