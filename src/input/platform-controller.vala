@@ -97,18 +97,20 @@ public class Highscore.PlatformController : Object {
             warning ("Invalid user mapping %s: %s", mapping_name, e.message);
         }
 
-        try {
-            var file = ControllerMappingSet.get_user_mapping_file_for_game (
-                game, mapping_name
-            );
+        if (game != null) {
+            try {
+                var file = ControllerMappingSet.get_user_mapping_file_for_game (
+                    game, mapping_name
+                );
 
-            if (file.query_exists ())
-                mapping_set.load_from_file (file);
-        } catch (Error e) {
-            warning (
-                "Invalid user mapping %s for %s: %s",
-                mapping_name, game.title, e.message
-            );
+                if (file.query_exists ())
+                    mapping_set.load_from_file (file);
+            } catch (Error e) {
+                warning (
+                    "Invalid user mapping %s for %s: %s",
+                    mapping_name, game.title, e.message
+                );
+            }
         }
 
         return mapping_set;
