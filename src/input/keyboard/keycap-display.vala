@@ -2,6 +2,7 @@
 
 public class Highscore.KeycapDisplay : Adw.Bin {
     public Keyboard.Key key { get; set; }
+    public bool mask { get; set; }
 
     private Gtk.Label label;
 
@@ -10,17 +11,33 @@ public class Highscore.KeycapDisplay : Adw.Bin {
     }
 
     construct {
-        var bin = new MaskBin ();
-        child = bin;
-
         label = new Gtk.Label (null) {
             use_markup = true
         };
-        bin.child = label;
 
         notify["key"].connect (() => {
             label.label = KeyboardUtils.get_key_label (key);
         });
+
+        notify["mask"].connect (rebuild);
+
+        rebuild ();
+    }
+
+    private void rebuild () {
+        child = null;
+
+        if (mask) {
+            child = new MaskBin () {
+                child = label,
+            };
+
+            add_css_class ("mask");
+        } else {
+            child = label;
+
+            remove_css_class ("mask");
+        }
     }
 
     static construct {

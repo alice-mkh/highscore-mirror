@@ -180,7 +180,9 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
 
         var box = new Gtk.Box (HORIZONTAL, 12);
 
-        var keycap = new KeycapDisplay (key);
+        var keycap = new KeycapDisplay (key) {
+            mask = true,
+        };
 
         var mapping_label = new IconLabel (control_name);
         mapping_label.add_css_class ("numeric");
