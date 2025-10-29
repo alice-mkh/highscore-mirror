@@ -168,8 +168,8 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     }
 
     private void add_control_with_qualifier (Control control, string? qualifier, PlatformKeyboardMapping mapping) {
-        var key = mapping.get_key_for_control (control.id, qualifier);
-        if (key == null)
+        var keys = mapping.get_keys_for_control (control.id, qualifier);
+        if (keys.length == 0)
             return;
 
         string control_name;
@@ -179,15 +179,26 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
             control_name = control.get_name_for_qualifier (qualifier);
 
         var box = new Gtk.Box (HORIZONTAL, 12);
+        var keycaps_box = new Gtk.Box (HORIZONTAL, 6);
 
-        var keycap = new KeycapDisplay (key) {
-            mask = true,
-        };
+        for (int i = 0; i < keys.length; i++) {
+            if (i > 0) {
+                var label = new Gtk.Label ("/");
+                label.add_css_class ("dimmed");
+                keycaps_box.append (label);
+            }
+
+            var keycap = new KeycapDisplay (keys[i]) {
+                mask = true,
+            };
+
+            keycaps_box.append (keycap);
+        }
+
+        box.append (keycaps_box);
 
         var mapping_label = new IconLabel (control_name);
         mapping_label.add_css_class ("numeric");
-
-        box.append (keycap);
         box.append (mapping_label);
 
         var section_box = sections[control.section.id];
