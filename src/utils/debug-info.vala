@@ -5,41 +5,19 @@ namespace Highscore.DebugInfo {
         var builder = new StringBuilder ();
 
         append_version (builder);
-        builder.append ("\n");
-
         append_build_deps (builder);
-        builder.append ("\n");
-
         append_runtime_deps (builder);
-        builder.append ("\n");
-
         append_gtk (builder);
-        builder.append ("\n");
-
         append_system (builder);
-        builder.append ("\n");
-
-        if (append_flatpak (builder))
-            builder.append ("\n");
-
+        append_flatpak (builder);
         append_env (builder);
-        builder.append ("\n");
-
         append_available_cores (builder);
-        builder.append ("\n");
-
         append_used_cores (builder);
-        builder.append ("\n");
-
         append_firmware (builder);
-        builder.append ("\n");
-
         append_gamepads (builder);
-        builder.append ("\n");
-
         append_filters (builder);
 
-        return builder.free_and_steal ();
+        return builder.free_and_steal ().chomp ();
     }
 
     private void append_version (StringBuilder builder) {
@@ -56,6 +34,7 @@ namespace Highscore.DebugInfo {
 
         var suffix = string.joinv (", ", suffix_parts);
         builder.append (@"Highscore: $(Config.VERSION) ($suffix)\n");
+        builder.append ("\n");
     }
 
     private void append_build_deps (StringBuilder builder) {
@@ -77,6 +56,7 @@ namespace Highscore.DebugInfo {
         builder.append (@"- GTK: $gtk\n");
         builder.append (@"- libadwaita: $adw\n");
         builder.append (@"- libmanette: $manette\n");
+        builder.append ("\n");
     }
 
     private void append_runtime_deps (StringBuilder builder) {
@@ -104,6 +84,7 @@ namespace Highscore.DebugInfo {
         builder.append (@"- GTK: $gtk\n");
         builder.append (@"- libadwaita: $adw\n");
         builder.append (@"- libmanette: $manette\n");
+        builder.append ("\n");
     }
 
     private void append_gtk (StringBuilder builder) {
@@ -120,6 +101,7 @@ namespace Highscore.DebugInfo {
         builder.append ("GTK:\n");
         builder.append (@"- GDK backend: $backend_name\n");
         builder.append (@"- GSK renderer: $renderer_name\n");
+        builder.append ("\n");
 
         renderer.unrealize ();
         surface.destroy ();
@@ -132,11 +114,12 @@ namespace Highscore.DebugInfo {
         builder.append ("System:\n");
         builder.append (@"- Name: $os_name\n");
         builder.append (@"- Version: $os_version\n");
+        builder.append ("\n");
     }
 
-    private bool append_flatpak (StringBuilder builder) {
+    private void append_flatpak (StringBuilder builder) {
         if (!FlatpakUtils.is_flatpak ())
-            return false;
+            return;
 
         try {
             var keyfile = new KeyFile ();
@@ -159,12 +142,11 @@ namespace Highscore.DebugInfo {
 
             if (devel)
                 builder.append ("- Devel\n");
+
+            builder.append ("\n");
         } catch (Error e) {
             critical ("Failed to fetch Flatpak info: %s", e.message);
-            return false;
         }
-
-        return true;
     }
 
     private inline void maybe_append_var (StringBuilder builder, string name) {
@@ -194,6 +176,8 @@ namespace Highscore.DebugInfo {
         maybe_append_var (builder, "GTK_THEME");
         maybe_append_var (builder, "GTK_USE_PORTAL");
         maybe_append_var (builder, "ADW_DISABLE_PORTAL");
+
+        builder.append ("\n");
     }
 
     private void append_available_cores (StringBuilder builder) {
@@ -209,6 +193,8 @@ namespace Highscore.DebugInfo {
 
             builder.append ("\n");
         }
+
+        builder.append ("\n");
     }
 
     private void append_used_cores (StringBuilder builder) {
@@ -232,6 +218,8 @@ namespace Highscore.DebugInfo {
 
             builder.append (@"- $(platform.id): $name\n");
         }
+
+        builder.append ("\n");
     }
 
     private void append_firmware (StringBuilder builder) {
@@ -284,6 +272,8 @@ namespace Highscore.DebugInfo {
                 }
             }
         }
+
+        builder.append ("\n");
     }
 
     private void append_gamepads (StringBuilder builder) {
@@ -331,6 +321,8 @@ namespace Highscore.DebugInfo {
             if (connected && gamepad.supports_rumble)
                 builder.append ("  - Supports rumble\n");
         }
+
+        builder.append ("\n");
     }
 
     private void append_filters (StringBuilder builder) {
@@ -349,5 +341,7 @@ namespace Highscore.DebugInfo {
 
             builder.append (@"- $name\n");
         }
+
+        builder.append ("\n");
     }
 }
