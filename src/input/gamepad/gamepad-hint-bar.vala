@@ -7,11 +7,15 @@ public class Highscore.GamepadHintBar : Adw.Bin {
     [GtkChild]
     private unowned Gtk.Button select_btn;
     [GtkChild]
-    private unowned Adw.ButtonContent select_content;
+    private unowned Gtk.Box select_icons;
+    [GtkChild]
+    private unowned Gtk.Label select_label;
     [GtkChild]
     private unowned Gtk.Button cancel_btn;
     [GtkChild]
-    private unowned Adw.ButtonContent cancel_content;
+    private unowned Gtk.Box cancel_icons;
+    [GtkChild]
+    private unowned Gtk.Label cancel_label;
 
     public bool animate { get; set; default = true; }
 
@@ -44,7 +48,7 @@ public class Highscore.GamepadHintBar : Adw.Bin {
         controller_bindings = new BindingGroup ();
 
         controller_bindings.bind_property (
-            "select-label", select_content, "label", SYNC_CREATE
+            "select-label", select_label, "label", SYNC_CREATE
         );
 
         controller_bindings.bind_property (
@@ -57,7 +61,7 @@ public class Highscore.GamepadHintBar : Adw.Bin {
         );
 
         controller_bindings.bind_property (
-            "cancel-label", cancel_content, "label", SYNC_CREATE
+            "cancel-label", cancel_label, "label", SYNC_CREATE
         );
 
         controller_bindings.bind_property (
@@ -89,10 +93,26 @@ public class Highscore.GamepadHintBar : Adw.Bin {
             return;
         }
 
-        select_content.icon_name = controller.get_select_icon_name ();
-        cancel_content.icon_name = controller.get_cancel_icon_name ();
+        setup_icons (select_icons, controller.get_select_icon_names ());
+        setup_icons (cancel_icons, controller.get_cancel_icon_names ());
 
         set_revealed (true);
+    }
+
+    private void setup_icons (Gtk.Box box, string[] icon_names) {
+        while (box.get_first_child () != null)
+            box.remove (box.get_first_child ());
+
+        for (int i = 0; i < icon_names.length; i++) {
+            if (i > 0) {
+                var label = new Gtk.Label ("/");
+                label.add_css_class ("dimmed");
+                box.append (label);
+            }
+
+            var icon = new Gtk.Image.from_icon_name (icon_names[i]);
+            box.append (icon);
+        }
     }
 
     [GtkCallback]

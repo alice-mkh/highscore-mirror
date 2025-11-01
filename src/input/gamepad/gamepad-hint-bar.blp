@@ -8,10 +8,19 @@ template $HighscoreGamepadHintBar: Adw.Bin {
       clicked => $cancel_click_cb();
 
       styles [
+        "flat",
         "gamepad-hint",
       ]
 
-      child: Adw.ButtonContent cancel_content {};
+      child: Gtk.Box {
+        orientation: horizontal;
+
+        Gtk.Box cancel_icons {
+          orientation: horizontal;
+        }
+
+        Gtk.Label cancel_label {}
+      };
     }
 
     [end]
@@ -19,10 +28,19 @@ template $HighscoreGamepadHintBar: Adw.Bin {
       clicked => $select_click_cb();
 
       styles [
+        "flat",
         "gamepad-hint",
       ]
 
-      child: Adw.ButtonContent select_content {};
+      child: Gtk.Box {
+        orientation: horizontal;
+
+        Gtk.Box select_icons {
+          orientation: horizontal;
+        }
+
+        Gtk.Label select_label {}
+      };
     }
   };
 }

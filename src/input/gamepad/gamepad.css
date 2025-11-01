@@ -5,6 +5,19 @@
   -gtk-icon-size: 24px;
 }
 
+.gamepad-hint > box,
+.gamepad-hint > box > box {
+  border-spacing: 6px;
+}
+
+.gamepad-hint > box:dir(ltr) {
+  margin-right: 2px;
+}
+
+.gamepad-hint > box:dir(rtl) {
+  margin-left: 2px;
+}
+
 gamepad-diagram:disabled {
   opacity: .3;
 }

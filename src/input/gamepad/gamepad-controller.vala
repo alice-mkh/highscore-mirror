@@ -586,18 +586,28 @@ public class Highscore.GamepadController : Object {
             widget.remove_css_class ("gamepad-available");
     }
 
-    public string get_select_icon_name () {
+    public string[] get_select_icon_names () {
         if (main_gamepad_type == null)
-            return "";
+            return {};
 
-        return main_gamepad_type.get_button_icon_name (main_gamepad.get_select_buttons ()[0]);
+        string[] ret = {};
+
+        foreach (var button in main_gamepad.get_select_buttons ())
+            ret += main_gamepad_type.get_button_icon_name (button);
+
+        return ret;
     }
 
-    public string get_cancel_icon_name () {
+    public string[] get_cancel_icon_names () {
         if (main_gamepad_type == null)
-            return "";
+            return {};
 
-        return main_gamepad_type.get_button_icon_name (main_gamepad.get_cancel_buttons ()[0]);
+        string[] ret = {};
+
+        foreach (var button in main_gamepad.get_cancel_buttons ())
+            ret += main_gamepad_type.get_button_icon_name (button);
+
+        return ret;
     }
 
     public string get_prev_page_icon_name () {
