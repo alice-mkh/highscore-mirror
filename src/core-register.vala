@@ -7,7 +7,7 @@ public errordomain Highscore.CoreError {
 }
 
 public class Highscore.Core : Object {
-    public File file { get; private set; }
+    public Hs.CoreDescriptor descriptor { get; private set; }
     public string id { get; private set; }
     public string name { get; private set; }
     public string version { get; private set; }
@@ -18,81 +18,45 @@ public class Highscore.Core : Object {
     public string? license_text { get; private set; }
     public int state_version { get; private set; }
 
-    private Hs.Platform[] platforms;
-
     public Core (File file) throws CoreError {
         assert (Module.supported ());
 
-        this.file = file;
-
-        var basename = file.get_basename ();
-
-        // Remove the ".highscore" suffix
-        assert (basename.has_suffix (".highscore"));
-        id = basename.substring (0, basename.length - 10);
+        descriptor = new Hs.CoreDescriptor (file);
 
         try {
-            var keyfile = new KeyFile ();
-            keyfile.load_from_file (file.peek_path (), NONE);
-            name = keyfile.get_string ("Highscore", "Name");
-            version = keyfile.get_string ("Highscore", "Version");
-
-            if (keyfile.has_key ("Highscore", "Commit")) {
-                var commit = keyfile.get_string ("Highscore", "Commit");
-                if (commit != "")
-                    this.commit = commit;
-            }
-
-            authors = keyfile.get_string_list ("Highscore", "Authors");
-            copyright = keyfile.get_string_list ("Highscore", "Copyright");
-
-            string? license_type_str;
-            if (keyfile.has_key ("Highscore", "License"))
-                license_type_str = keyfile.get_string ("Highscore", "License");
-            else
-                license_type_str = null;
-
-            if (keyfile.has_key ("Highscore", "LicensePath")) {
-                var license_path = keyfile.get_string ("Highscore", "LicensePath");
-
-                try {
-                    license_text = read_license (license_path).strip ();
-                } catch (Error e) {
-                    throw new CoreError.INVALID_FILE (
-                        "Failed to read license: %s", e.message
-                    );
-                }
-            } else {
-                license_text = null;
-            }
-
-            if (license_type_str != null)
-                license = LicenseUtils.spdx_to_license (license_type_str);
-            else if (license_text != null)
-                license = CUSTOM;
-            else
-                throw new CoreError.MISSING_LICENSE ("Missing license");
-
-            var platform_names = keyfile.get_string_list ("Highscore", "Platforms");
-
-            if (keyfile.has_key ("Highscore", "StateVersion"))
-                state_version = keyfile.get_integer ("Highscore", "StateVersion");
-            else
-                state_version = 0;
-
-            platforms = {};
-
-            foreach (var platform_name in platform_names)
-                platforms += Hs.Platform.get_from_name (platform_name);
+            descriptor.parse ();
         } catch (Error e) {
             throw new CoreError.INVALID_CORE_DESCRIPTOR ("Invalid core descriptor: %s", e.message);
+        }
+
+        id = descriptor.id;
+        name = descriptor.name;
+        version = descriptor.version;
+        commit = descriptor.commit;
+        authors = descriptor.authors;
+        copyright = descriptor.copyright;
+        state_version = (int) descriptor.state_version;
+
+        if (descriptor.license != null)
+            license = LicenseUtils.spdx_to_license (descriptor.license);
+        else
+            license = CUSTOM;
+
+        if (descriptor.license_path != null) {
+            try {
+                license_text = read_license (descriptor.license_path).strip ();
+            } catch (Error e) {
+                throw new CoreError.INVALID_FILE (
+                    "Failed to read license: %s", e.message
+                );
+            }
         }
 
         debug ("Found core '%s' at %s", id, file.peek_path ());
     }
 
     private string read_license (string path) throws Error {
-        var dir = file.get_parent ();
+        var dir = descriptor.file.get_parent ();
         var license_file = File.new_build_filename (dir.peek_path (), path);
 
         uint8[] contents;
@@ -102,7 +66,7 @@ public class Highscore.Core : Object {
     }
 
     public Hs.Platform[] get_platforms () {
-        return platforms;
+        return descriptor.get_platforms ();
     }
 
     public static int compare (Core a, Core b) {

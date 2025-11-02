@@ -83,7 +83,7 @@ public class Highscore.Runner : Object {
         );
 
         process = new RunnerProcess (
-            game.title, core.file.peek_path (), platform.platform
+            game.title, core.descriptor.file.peek_path (), platform.platform
         );
 
         process.stopped.connect (error => {
