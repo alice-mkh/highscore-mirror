@@ -1,79 +1,5 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public errordomain Highscore.CoreError {
-    INVALID_CORE_DESCRIPTOR,
-    INVALID_FILE,
-    MISSING_LICENSE,
-}
-
-public class Highscore.Core : Object {
-    public Hs.CoreDescriptor descriptor { get; private set; }
-    public string id { get; private set; }
-    public string name { get; private set; }
-    public string version { get; private set; }
-    public string? commit { get; private set; }
-    public string[] authors { get; private set; }
-    public string[] copyright { get; private set; }
-    public Gtk.License license { get; private set; }
-    public string? license_text { get; private set; }
-    public int state_version { get; private set; }
-
-    public Core (File file) throws CoreError {
-        assert (Module.supported ());
-
-        descriptor = new Hs.CoreDescriptor (file);
-
-        try {
-            descriptor.parse ();
-        } catch (Error e) {
-            throw new CoreError.INVALID_CORE_DESCRIPTOR ("Invalid core descriptor: %s", e.message);
-        }
-
-        id = descriptor.id;
-        name = descriptor.name;
-        version = descriptor.version;
-        commit = descriptor.commit;
-        authors = descriptor.authors;
-        copyright = descriptor.copyright;
-        state_version = (int) descriptor.state_version;
-
-        if (descriptor.license != null)
-            license = LicenseUtils.spdx_to_license (descriptor.license);
-        else
-            license = CUSTOM;
-
-        if (descriptor.license_path != null) {
-            try {
-                license_text = read_license (descriptor.license_path).strip ();
-            } catch (Error e) {
-                throw new CoreError.INVALID_FILE (
-                    "Failed to read license: %s", e.message
-                );
-            }
-        }
-
-        debug ("Found core '%s' at %s", id, file.peek_path ());
-    }
-
-    private string read_license (string path) throws Error {
-        var dir = descriptor.file.get_parent ();
-        var license_file = File.new_build_filename (dir.peek_path (), path);
-
-        uint8[] contents;
-        license_file.load_contents (null, out contents, null);
-
-        return (string) contents;
-    }
-
-    public Hs.Platform[] get_platforms () {
-        return descriptor.get_platforms ();
-    }
-
-    public static int compare (Core a, Core b) {
-        return strcmp (a.id.ascii_down (), b.id.ascii_down ());
-    }
-}
-
 public class Highscore.CoreRegister : Object {
     public struct SuggestedCore {
         string name;
@@ -81,11 +7,11 @@ public class Highscore.CoreRegister : Object {
     }
 
     private static CoreRegister instance;
-    private HashTable<string, Core> cores;
+    private HashTable<string, Hs.CoreDescriptor> cores;
     private HashTable<string, SuggestedCore?> suggested_cores;
 
     private CoreRegister () {
-        cores = new HashTable<string, Core> (str_hash, str_equal);
+        cores = new HashTable<string, Hs.CoreDescriptor> (str_hash, str_equal);
         suggested_cores = new HashTable<string, SuggestedCore?> (str_hash, str_equal);
 
         try {
@@ -118,20 +44,18 @@ public class Highscore.CoreRegister : Object {
             if (!name.has_suffix (".highscore"))
                 continue;
 
-            // Remove the ".highscore" suffix
-            var id = name.substring (0, name.length - 10);
-
             try {
-                if (id in cores) {
-                    debug ("Duplicate core: %s", id);
+                var core = new Hs.CoreDescriptor (child_file);
+                core.parse ();
+
+                if (core.id in cores) {
+                    debug ("Duplicate core: %s", core.id);
                     continue;
                 }
 
-                cores[id] = new Core (child_file);
+                cores[core.id] = core;
             } catch (Error e) {
-                critical (
-                    "Error when parsing '%s' descriptor: %s", id, e.message
-                );
+                critical ("Error when parsing %s: %s", name, e.message);
             }
         }
     }
@@ -143,25 +67,25 @@ public class Highscore.CoreRegister : Object {
         return instance;
     }
 
-    public Core[] get_cores () {
+    public Hs.CoreDescriptor[] get_cores () {
         var values = cores.get_values ();
-        var result = new Gee.ArrayList<Core> ();
+        var result = new Gee.ArrayList<Hs.CoreDescriptor> ();
 
         foreach (var core in values)
             result.add (core);
 
-        result.sort (Core.compare);
+        result.sort (compare_cores);
 
         return result.to_array ();
     }
 
-    public Core get_core (string filename) {
+    public Hs.CoreDescriptor get_core (string filename) {
         return cores[filename];
     }
 
-    public Core[] find_cores_for_platform (Platform platform) {
+    public Hs.CoreDescriptor[] find_cores_for_platform (Platform platform) {
         var values = cores.get_values ();
-        var result = new Gee.ArrayList<Core> ();
+        var result = new Gee.ArrayList<Hs.CoreDescriptor> ();
 
         foreach (var core in values) {
             var platforms = core.get_platforms ();
@@ -170,14 +94,14 @@ public class Highscore.CoreRegister : Object {
                 result.add (core);
         }
 
-        result.sort (Core.compare);
+        result.sort (compare_cores);
 
         return result.to_array ();
     }
 
-    public Core[] find_cores_for_platform_or_adapters (Platform platform) {
+    public Hs.CoreDescriptor[] find_cores_for_platform_or_adapters (Platform platform) {
         var values = cores.get_values ();
-        var result = new Gee.ArrayList<Core> ();
+        var result = new Gee.ArrayList<Hs.CoreDescriptor> ();
 
         var adapters = platform.get_adapter_platforms ();
 
@@ -196,12 +120,12 @@ public class Highscore.CoreRegister : Object {
             }
         }
 
-        result.sort (Core.compare);
+        result.sort (compare_cores);
 
         return result.to_array ();
     }
 
-    public Core? get_core_for_platform (Platform platform) {
+    public Hs.CoreDescriptor? get_core_for_platform (Platform platform) {
         var settings = new Settings.with_path (
             "app.drey.Highscore.platform",
             @"/app/drey/Highscore/platform/$(platform.id)/"
@@ -257,5 +181,9 @@ public class Highscore.CoreRegister : Object {
             critical ("Failed to parse suggested cores: %s", e.message);
             suggested_cores.remove_all ();
         }
+    }
+
+    private static int compare_cores (Hs.CoreDescriptor a, Hs.CoreDescriptor b) {
+        return strcmp (a.id.ascii_down (), b.id.ascii_down ());
     }
 }

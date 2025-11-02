@@ -312,7 +312,7 @@ public class Highscore.Snapshot : Object {
     public void save_metadata (
         DateTime creation_date,
         Platform platform,
-        Core core,
+        Hs.CoreDescriptor core,
         string? name,
         Hs.Region region,
         ControllerData[] controllers,
@@ -331,7 +331,7 @@ public class Highscore.Snapshot : Object {
         this.core_name = core.id;
         this.core_version = core.version;
         this.core_commit = core.commit;
-        this.state_version = core.state_version;
+        this.state_version = (int) core.state_version;
         this.name = name;
         this.automatic = name == null;
         this.region = region;

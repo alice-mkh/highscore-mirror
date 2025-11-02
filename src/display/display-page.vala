@@ -623,7 +623,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             yield snapshot_manager.scan ();
         }
 
-        Core? core = null;
+        Hs.CoreDescriptor? core = null;
         var snapshot = snapshot_manager.get_latest (true);
         Platform platform = game.platform;
 
@@ -647,7 +647,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         yield start_runner (core, platform, snapshot, load_state, true);
     }
 
-    private async void switch_core (Core? core, Platform platform, Snapshot? initial_snapshot) {
+    private async void switch_core (Hs.CoreDescriptor? core, Platform platform, Snapshot? initial_snapshot) {
         try {
             yield runner.stop ();
         } catch (Error e) {
@@ -668,7 +668,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private async void start_runner (
-        Core? core,
+        Hs.CoreDescriptor? core,
         Platform platform,
         Snapshot? snapshot,
         bool load_state,

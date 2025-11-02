@@ -30,8 +30,12 @@ public class Highscore.SnapshotManager : Object {
         snapshots = new ListStore (typeof (Snapshot));
     }
 
-    private void check_compatible (Snapshot snapshot, Core[] cores, Firmware[] firmware) throws Error {
-        Core? used_core = null;
+    private void check_compatible (
+        Snapshot snapshot,
+        Hs.CoreDescriptor[] cores,
+        Firmware[] firmware
+    ) throws Error {
+        Hs.CoreDescriptor? used_core = null;
 
         foreach (var core in cores) {
             if (core.id == snapshot.core_name) {

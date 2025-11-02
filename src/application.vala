@@ -404,7 +404,6 @@ public class Highscore.Application : Adw.Application {
         yield run_game_standalone (game);
     }
 
-
     private void on_about_action () {
         var appdata = "/app/drey/Highscore/app.drey.Highscore.metainfo.xml";
         string[] developers = {
@@ -426,12 +425,18 @@ public class Highscore.Application : Adw.Application {
         var cores = CoreRegister.get_instance ().get_cores ();
 
         foreach (var core in cores) {
-            about.add_credit_section (core.name, core.authors);
+            Gtk.License license;
 
+            if (core.license != null)
+                license = LicenseUtils.spdx_to_license (core.license);
+            else
+                license = CUSTOM;
+
+            about.add_credit_section (core.name, core.authors);
             about.add_legal_section (
                 core.name,
                 string.joinv ("\n", core.copyright),
-                core.license,
+                license,
                 core.license_text
             );
         }

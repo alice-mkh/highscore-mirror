@@ -19,7 +19,7 @@ public class Highscore.Runner : Object {
     private uint last_current_media;
     public uint current_media { get; set; }
 
-    public unowned Core core { get; construct; }
+    public unowned Hs.CoreDescriptor core { get; construct; }
     public Platform platform { get; construct; }
     public Game game { get; construct; }
     public Snapshot? initial_snapshot { get; construct; }
@@ -68,7 +68,7 @@ public class Highscore.Runner : Object {
     private uint frame_number;
 
     public Runner (
-        Core core,
+        Hs.CoreDescriptor core,
         Platform platform,
         Game game,
         Snapshot? initial_snapshot,
@@ -83,7 +83,7 @@ public class Highscore.Runner : Object {
         );
 
         process = new RunnerProcess (
-            game.title, core.descriptor.file.peek_path (), platform.platform
+            game.title, core.file.peek_path (), platform.platform
         );
 
         process.stopped.connect (error => {
