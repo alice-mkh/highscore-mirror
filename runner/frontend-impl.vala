@@ -48,7 +48,7 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
         return Path.build_filename (
             Environment.get_user_cache_dir (),
             "highscore",
-            runner.core.id,
+            runner.core.descriptor.id,
             null
         );
     }
@@ -76,6 +76,6 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
                 assert_not_reached ();
         }
 
-        log_structured (runner.core.name, flags, "MESSAGE", message);
+        log_structured (runner.core.descriptor.name, flags, "MESSAGE", message);
     }
 }

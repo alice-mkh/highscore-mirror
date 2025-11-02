@@ -1,14 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.CoreModule : TypeModule {
-    private string module_path;
-    private string name;
-    private string id;
-
+    private Hs.CoreDescriptor descriptor;
+    private File dir;
     private Module module;
     private bool loaded;
-
-    private HashTable<string, string> env_variables;
 
     private Type type;
 
@@ -18,33 +14,12 @@ private class Highscore.CoreModule : TypeModule {
         assert (Module.supported ());
 
         var core_file = File.new_for_path (core_path);
-        var parent = core_file.get_parent ();
-        var basename = core_file.get_basename ();
-
-        // Remove the ".highscore" suffix
-        assert (basename.has_suffix (".highscore"));
-        id = basename.substring (0, basename.length - 10);
+        descriptor = new Hs.CoreDescriptor (core_file);
+        dir = core_file.get_parent ();
 
         try {
-            var keyfile = new KeyFile ();
-            keyfile.load_from_file (core_path, NONE);
-            var module_name = keyfile.get_string ("Highscore", "Module");
-            module_path = parent.get_child (module_name).get_path ();
-            name = keyfile.get_string ("Highscore", "Name");
-
-            if (keyfile.has_group ("Environment")) {
-                env_variables = new HashTable<string, string> (str_hash, str_equal);
-
-                var keys = keyfile.get_keys ("Environment");
-
-                foreach (var key in keys) {
-                    var value = keyfile.get_string ("Environment", key).strip ();
-
-                    env_variables[key] = value;
-                }
-            }
-        }
-        catch (Error e) {
+            descriptor.parse ();
+        } catch (Error e) {
             throw new CoreModuleError.INVALID_CORE_DESCRIPTOR ("Invalid core descriptor: %s", e.message);
         }
 
@@ -53,30 +28,29 @@ private class Highscore.CoreModule : TypeModule {
 
     public Hs.Core get_core (Hs.Platform platform) throws CoreModuleError {
         if (!loaded) {
-            // See https://github.com/bsnes-emu/bsnes/issues/254
-            if (env_variables != null) {
-                foreach (var key in env_variables.get_keys ()) {
-                    var value = env_variables[key];
+            foreach (var variable in descriptor.environment) {
+                var parts = variable.split ("=", 2);
 
-                    Environment.set_variable (key, value, true);
+                assert (parts.length == 2);
 
-                    debug ("Set %s=%s for %s", key, value, name);
-                }
+                Environment.set_variable (parts[0], parts[1], true);
+                debug ("Set %s=%s for %s", parts[0], parts[1], descriptor.name);
             }
 
-            if (!load ())
-                throw new CoreModuleError.NOT_A_CORE ("Failed to load the core module: %s", Module.error ());
+            if (!load ()) {
+                throw new CoreModuleError.NOT_A_CORE (
+                    "Failed to load the core module: %s", Module.error ()
+                );
+            }
         }
 
-        var object = Object.new (
-            type,
-            id: id,
-            name: name,
-            platform: platform
-        );
+        var object = Object.new (type, descriptor: descriptor, platform: platform);
 
-        if (!(object is Hs.Core))
-            throw new CoreModuleError.NOT_A_CORE ("Couldn’t create a new instance of core in “%s”", module_path);
+        if (!(object is Hs.Core)) {
+            throw new CoreModuleError.NOT_A_CORE (
+                "Couldn’t create a new instance of the “%s” core", descriptor.id
+            );
+        }
 
         return object as Hs.Core;
     }
@@ -84,6 +58,10 @@ private class Highscore.CoreModule : TypeModule {
     public override bool load () {
         if (loaded)
             return true;
+
+        var module_path = Path.build_filename (
+            dir.peek_path (), descriptor.module
+        );
 
 #if VALA_0_58
         try {
