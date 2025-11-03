@@ -50,6 +50,21 @@ public enum Highscore.InputDirection {
         }
     }
 
+    public string get_short_display_name () {
+        switch (this) {
+            case UP:
+                return _("↑");
+            case DOWN:
+                return _("↓");
+            case LEFT:
+                return _("←");
+            case RIGHT:
+                return _("→");
+            default:
+                assert_not_reached ();
+        }
+    }
+
     public double get_x () {
         switch (this) {
             case UP:
