@@ -14,11 +14,17 @@
   --accent-color: oklab(from var(--accent-bg-color) var(--standalone-color-oklab));
 
   --scrollbar-outline-color: rgb(0 0 6 / 50%);
+
+  color: var(--window-fg-color);
 }
 
 /* Workaround for glitchy window corners in GTK */
 .display-window {
   background: #222226;
+}
+
+.display-loading {
+  background: black;
 }
 
 @media not (prefers-color-scheme: dark) {

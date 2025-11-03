@@ -16,6 +16,10 @@ template $HighscoreStandaloneWindow: Adw.ApplicationWindow {
         name: "game";
 
         child: Overlay main_overlay {
+          styles [
+            "display",
+          ]
+
           child: Stack loading_stack {
             transition-type: crossfade;
 
@@ -24,6 +28,10 @@ template $HighscoreStandaloneWindow: Adw.ApplicationWindow {
 
               child: $HighscoreFullscreenView loading_fullscreen_view {
                 fullscreen: bind template.fullscreened;
+
+                styles [
+                  "display-loading",
+                ]
 
                 [top]
                 Adw.HeaderBar {
