@@ -38,7 +38,7 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
   }
 
   else if (u_platform == PLATFORM_ATARI_7800) {
-    px_per_cycle = 1.0 / 2.0;
+    px_per_cycle = PAL ? 0.625 : 0.5;
 
     // Atari 7800 changes artifact color phase between colorful and greyscale
     // stripes. Notably, in Tower Toppler the first tower should be blueish grey
@@ -49,7 +49,7 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
     // - https://www.youtube.com/watch?v=qHfC0gwkW4k
     // - https://www.youtube.com/watch?v=VhROjEIFWd0
     // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
-    if (abs(yuv.y) > 0.05 || abs(yuv.z) > 0.05)
+    if (!PAL && (abs(yuv.y) > 0.05 || abs(yuv.z) > 0.05))
       chroma_phase = PI / 3.0;
     else
       chroma_phase = 0.0;
