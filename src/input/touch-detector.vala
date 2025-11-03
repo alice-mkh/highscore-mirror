@@ -33,9 +33,9 @@ public class Highscore.TouchDetector : Object {
             propagation_phase = CAPTURE,
             button = 0,
         };
-        click_gesture.pressed.connect (() => {
-            decide (click_gesture.get_current_sequence () != null);
-            click_gesture.set_state (DENIED);
+        click_gesture.pressed.connect ((gesture, n_presses, x, y) => {
+            decide (gesture.get_current_sequence () != null);
+            gesture.set_state (DENIED);
         });
         widget.add_controller (click_gesture);
 

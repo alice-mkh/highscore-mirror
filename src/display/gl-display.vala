@@ -359,6 +359,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return;
         }
 
+        last_filter = video_filter;
         video_filter = create_filter (new_name);
 
         if (get_is_tv ())
@@ -640,10 +641,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         last_frame_number = frame_number;
 
         if (filter_changed) {
-            if (last_filter != null)
+            if (last_filter != null) {
                 last_filter.unrealize ();
-
-            last_filter = video_filter;
+                last_filter = null;
+            }
 
             try {
                 video_filter.realize (context);
@@ -653,7 +654,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     error ("%s", e.message);
                 } else {
                     warning ("%s", e.message);
-                    last_filter = video_filter = create_filter ("nearest");
+                    video_filter = create_filter ("nearest");
 
                     try {
                         video_filter.realize (context);

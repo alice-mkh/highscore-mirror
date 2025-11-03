@@ -21,12 +21,16 @@ public class Highscore.FadeInSpinner : Adw.Bin {
         child = revealer;
 
         timeout_animation = new Adw.TimedAnimation (
-            this, 0, 1, DELAY_MS, new Adw.CallbackAnimationTarget (value => {})
+            this, 0, 1, DELAY_MS, new Adw.CallbackAnimationTarget (animation_cb)
         );
         timeout_animation.follow_enable_animations_setting = false;
         timeout_animation.done.connect (() => {
             revealer.reveal_child = true;
         });
+    }
+
+    private static void animation_cb (double value) {
+        // Nothing
     }
 
     protected override void map () {

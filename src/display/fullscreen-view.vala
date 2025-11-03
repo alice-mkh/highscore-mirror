@@ -132,7 +132,7 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
             propagation_phase = CAPTURE,
             touch_only = true,
         };
-        gesture.pressed.connect ((n_press, x, y) => {
+        gesture.pressed.connect ((gesture, n_press, x, y) => {
             gesture.set_state (DENIED);
 
             is_touch = true;
