@@ -52,12 +52,7 @@ public class Highscore.GamepadHintBar : Adw.Bin {
         );
 
         controller_bindings.bind_property (
-            "select-label", select_btn, "visible", SYNC_CREATE,
-            (binding, from_value, ref to_value) => {
-                var str = from_value.get_string ();
-                to_value = (str != "");
-                return true;
-            }
+            "select-label", select_btn, "visible", SYNC_CREATE, string_is_not_empty
         );
 
         controller_bindings.bind_property (
@@ -65,12 +60,7 @@ public class Highscore.GamepadHintBar : Adw.Bin {
         );
 
         controller_bindings.bind_property (
-            "cancel-label", cancel_btn, "visible", SYNC_CREATE,
-            (binding, from_value, ref to_value) => {
-                var str = from_value.get_string ();
-                to_value = (str != "");
-                return true;
-            }
+            "cancel-label", cancel_btn, "visible", SYNC_CREATE, string_is_not_empty
         );
 
         bind_property ("controller", controller_bindings, "source", DEFAULT);
@@ -84,6 +74,17 @@ public class Highscore.GamepadHintBar : Adw.Bin {
                 action_bar.revealed = true;
             }
         });
+    }
+
+    ~GamepadHintBar () {
+        if (controller != null)
+            controller.buttons_changed.disconnect (update_ui);
+    }
+
+    private static bool string_is_not_empty (Binding binding, Value from_value, ref Value to_value) {
+        var str = from_value.get_string ();
+        to_value = (str != "");
+        return true;
     }
 
     private void update_ui () {

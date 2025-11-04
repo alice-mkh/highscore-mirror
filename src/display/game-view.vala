@@ -60,6 +60,8 @@ public class Highscore.GameView : Adw.Bin {
 
                 set_screen_set (runner.screen_set);
             }
+
+            display.runner = runner;
         }
     }
 
@@ -93,7 +95,6 @@ public class Highscore.GameView : Adw.Bin {
         overflow = HIDDEN;
 
         display = new GLDisplay (game, secondary);
-        bind_property ("runner", display, "runner", SYNC_CREATE);
 
         var offload = new Gtk.GraphicsOffload (display) {
             black_background = true
@@ -513,6 +514,7 @@ public class Highscore.GameView : Adw.Bin {
 
     private void runner_weak_notify_cb () {
         _runner = null;
+        display.runner = null;
         notify_property ("runner");
     }
 
@@ -549,9 +551,10 @@ public class Highscore.GameView : Adw.Bin {
         if (cursor_timeout_id > 0)
             Source.remove (cursor_timeout_id);
 
-        cursor_timeout_id = Timeout.add_once (CURSOR_HIDE_TIMEOUT, () => {
+        cursor_timeout_id = Timeout.add (CURSOR_HIDE_TIMEOUT, () => {
             display.cursor = new Gdk.Cursor.from_name ("none", null);
             cursor_timeout_id = 0;
+            return Source.REMOVE;
         });
     }
 

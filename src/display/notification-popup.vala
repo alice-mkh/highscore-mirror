@@ -35,11 +35,13 @@ public class Highscore.NotificationPopup : Adw.Bin {
     public void start_timer () {
         clear_timer ();
 
-        timeout_id = Timeout.add_once (TIMEOUT_MS, () => {
+        timeout_id = Timeout.add (TIMEOUT_MS, () => {
             timeout_id = 0;
             hiding = true;
 
             dismissed ();
+
+            return Source.REMOVE;
         });
     }
 

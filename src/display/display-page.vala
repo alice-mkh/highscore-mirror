@@ -762,9 +762,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             if (show_controller_notification_id > 0)
                 Source.remove (show_controller_notification_id);
 
-            show_controller_notification_id = Idle.add_once (() => {
+            show_controller_notification_id = Idle.add (() => {
                 show_controller_notification ();
                 show_controller_notification_id = 0;
+                return Source.REMOVE;
             });
         });
 
@@ -961,11 +962,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             if (unload_snapshots_idle_id > 0)
                 Source.remove (unload_snapshots_idle_id);
 
-            unload_snapshots_idle_id = Idle.add_once (() => {
+            unload_snapshots_idle_id = Idle.add (() => {
                 unload_snapshots_idle_id = 0;
 
                 snapshot_list.deinit ();
                 snapshots_bin.child = null;
+                return Source.REMOVE;
             });
         });
 
@@ -1055,7 +1057,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         close_menu ();
     }
 
-    public OverlayMenu get_overlay_menu () {
+    public unowned OverlayMenu get_overlay_menu () {
         return overlay_menu;
     }
 

@@ -226,10 +226,10 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
         if (timeout_id > 0)
             return;
 
-        timeout_id = Timeout.add_once (FULLSCREEN_HIDE_DELAY, () => {
+        timeout_id = Timeout.add (FULLSCREEN_HIDE_DELAY, () => {
             timeout_id = 0;
-
             hide_ui ();
+            return Source.REMOVE;
         });
     }
 

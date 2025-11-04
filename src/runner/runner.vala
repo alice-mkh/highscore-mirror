@@ -195,7 +195,10 @@ public class Highscore.Runner : Object {
             if (redraw_idle_id > 0 || changing_render_mode)
                 return;
 
-            redraw_idle_id = Idle.add_once (handle_redraw);
+            redraw_idle_id = Idle.add (() => {
+                handle_redraw ();
+                return Source.REMOVE;
+            });
         });
 
         proxy.rumble.connect ((player, strong_magnitude, weak_magnitude, milliseconds) => {

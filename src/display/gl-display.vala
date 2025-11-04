@@ -11,28 +11,23 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public int left_inset { get; set; }
     public int right_inset { get; set; }
 
-    private Runner _runner;
-    public Runner runner {
+    private unowned Runner _runner;
+    public unowned Runner runner {
         get { return _runner; }
         set {
             if (runner != null) {
-                runner.weak_unref (runner_weak_notify_cb);
-
                 runner.notify["dmabuf"].disconnect (update_dmabuf);
+                runner.loading_snapshot.disconnect (show_snapshot);
 
                 runner.disconnect (redraw_id);
                 redraw_id = 0;
-
-                runner.disconnect (load_id);
-                load_id = 0;
             }
 
             _runner = value;
 
             if (runner != null) {
-                runner.weak_ref (runner_weak_notify_cb);
-
                 runner.notify["dmabuf"].connect (update_dmabuf);
+                runner.loading_snapshot.connect (show_snapshot);
 
                 redraw_id = runner.redraw.connect (() => {
                     frame_number = runner.get_frame_number ();
@@ -55,8 +50,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     queue_render ();
                 });
 
-                load_id = runner.loading_snapshot.connect (show_snapshot);
-
                 if (runner.texture != null || runner.dmabuf != null) {
                     frame_number = runner.get_frame_number ();
                     region = runner.region;
@@ -66,8 +59,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     overscan = runner.overscan;
                     colorburst_phase = runner.colorburst_phase;
                     next_texture = runner.texture;
-
-                    set_screen_set (runner.screen_set);
 
                     frame_changed = true;
                 }
@@ -186,8 +177,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private Adw.SpringAnimation screen_layout_animation;
 
     private ulong redraw_id;
-    private ulong load_id;
     private ulong screen_layout_id;
+    private ulong screen_filter_changed_id;
+    private ulong screen_platform_changed_id;
 
     private GameSettings settings;
     private Settings global_settings;
@@ -276,6 +268,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         enable_frame_history = true;
 
         filter_platform = UNKNOWN;
+    }
+
+    ~GLDisplay () {
+        print ("GL gone\n");
     }
 
     private void update_dmabuf () {
@@ -387,15 +383,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         update_filter ();
         queue_render ();
-    }
-
-    ~GLDisplay () {
-        runner = null;
-    }
-
-    private void runner_weak_notify_cb () {
-        _runner = null;
-        notify_property ("runner");
     }
 
     private void set_screen_layout (ScreenLayout layout, bool animate) {
@@ -1481,6 +1468,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (screen_set != null) {
             screen_set.disconnect (screen_layout_id);
             screen_layout_id = 0;
+
+            screen_set.disconnect (screen_filter_changed_id);
+            screen_filter_changed_id = 0;
+
+            screen_set.disconnect (screen_platform_changed_id);
+            screen_platform_changed_id = 0;
         }
 
         screen_set = new_screen_set;
@@ -1503,13 +1496,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 });
             }
 
-            screen_set.filter_changed.connect (() => {
+            screen_filter_changed_id = screen_set.filter_changed.connect (() => {
                 prepare_filter_changed = true;
 
                 queue_render ();
             });
 
-            screen_set.filter_platform_changed.connect (update_filter_platform);
+            screen_platform_changed_id = screen_set.filter_platform_changed.connect (update_filter_platform);
         } else {
             screens = {};
             set_screen_layout (new SingleLayout (0), false);

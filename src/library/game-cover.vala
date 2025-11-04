@@ -125,13 +125,15 @@ private class Highscore.GameCover : Gtk.Widget {
         if (has_cover)
             return;
 
-        map_idle_id = Idle.add_once (() => {
+        map_idle_id = Idle.add (() => {
             map_idle_id = 0;
 
             if (game == null)
-                return;
+                return Source.REMOVE;
 
             start_loading_cover.begin ();
+
+            return Source.REMOVE;
         });
     }
 

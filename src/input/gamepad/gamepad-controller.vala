@@ -16,7 +16,7 @@ public class Highscore.GamepadController : Object {
     public signal void left_page ();
     public signal void right_page ();
 
-    public Gtk.Widget widget { get; construct; }
+    public unowned Gtk.Widget widget { get; construct; }
 
     public string select_label { get; set; default = ""; }
     public string cancel_label { get; set; default = ""; }
@@ -104,7 +104,7 @@ public class Highscore.GamepadController : Object {
         widget.realize.disconnect (realize_cb);
         widget.unrealize.disconnect (unrealize_cb);
 
-        manager.controller_changed.connect (controller_changed_cb);
+        manager.controller_changed.disconnect (controller_changed_cb);
     }
 
     protected override void dispose () {
@@ -367,9 +367,10 @@ public class Highscore.GamepadController : Object {
         if (repeat_delay_cb_id > 0)
             Source.remove (repeat_delay_cb_id);
 
-        repeat_delay_cb_id = Timeout.add_once (REPEAT_DELAY, () => {
+        repeat_delay_cb_id = Timeout.add (REPEAT_DELAY, () => {
             repeat_delay_cb_id = 0;
             start_repeat ();
+            return Source.REMOVE;
         });
     }
 
@@ -455,7 +456,10 @@ public class Highscore.GamepadController : Object {
             }
         }
 
-        repeat_cb_id = Timeout.add_once (duration, repeat_cb);
+        repeat_cb_id = Timeout.add (duration, () => {
+            repeat_cb ();
+            return Source.REMOVE;
+        });
     }
 
     private void realize_cb () {
