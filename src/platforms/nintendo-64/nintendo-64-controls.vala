@@ -33,10 +33,10 @@ public class Highscore.Nintendo64.Controls : PlatformControls {
         );
         ControlHelpers.add_buttons (
             controller, set_pressed, "c-buttons",
-            "c-up",    _("Up C Button"),    Hs.Nintendo64Button.C_UP,
-            "c-down",  _("Down C Button"),  Hs.Nintendo64Button.C_DOWN,
-            "c-left",  _("Left C Button"),  Hs.Nintendo64Button.C_LEFT,
-            "c-right", _("Right C Button"), Hs.Nintendo64Button.C_RIGHT,
+            "c-up",    _("C (↑) Button"), Hs.Nintendo64Button.C_UP,
+            "c-down",  _("C (↓) Button"), Hs.Nintendo64Button.C_DOWN,
+            "c-left",  _("C (←) Button"), Hs.Nintendo64Button.C_LEFT,
+            "c-right", _("C (→) Button"), Hs.Nintendo64Button.C_RIGHT,
             null
         );
         ControlHelpers.add_buttons (
